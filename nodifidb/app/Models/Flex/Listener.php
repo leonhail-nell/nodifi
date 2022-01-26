@@ -42,13 +42,29 @@ class Listener extends FlexModel
     public function getRelated()
     {
         return [
-            'owner' => 'listener-type',
+            'step'  => null,
+            'method' => null,
+            'event'  => null,
         ];
     }
 
-    public function listenerable()
+    public function event() {
+        return $this->belongsTo('\App\Models\Application\Event');
+    }
+
+    public function steps()
+    {
+        return $this->belongsTo("$this->modelPath\Step");
+    }
+
+    public function listenerables()
     {
         return $this->morphTo();
+    }
+
+    public function method()
+    {
+        return $this->belongsTo("$this->modelPath\Method");
     }
 
     public function owner()

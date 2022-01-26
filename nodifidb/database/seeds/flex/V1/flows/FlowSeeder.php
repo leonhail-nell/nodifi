@@ -40,6 +40,8 @@ use App\Models\Flex\Step;
 use App\Models\Flex\Subscription;
 use App\Models\Flex\Tag;
 use Database\Seeds\Flex\V1\Flows\Bits\BaseData;
+use App\Models\Application\Event;
+use App\Models\Flex\Listener;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Log;
 
@@ -60,6 +62,9 @@ class FlowSeeder extends Seeder
 
         $this->createRecordsForAllFlows();
 
+        // run the next process since all flows are already added
+        $this->processFlowsWithParent();
+
         Log::debug('FlowSeeder: Seed complete.');
     }
 
@@ -67,6 +72,12 @@ class FlowSeeder extends Seeder
     {
         foreach ($this->data as $data) {
             $this->createRecordsForFlow($data);
+        }
+    }
+
+    protected function processFlowsWithParent() {
+        foreach ($this->data as $data) {
+            $this->updateFlowParentSlug($data);
         }
     }
 
@@ -79,152 +90,254 @@ class FlowSeeder extends Seeder
             // IMPORTANT: ON PRODUCTION, NEVER EDIT/REMOVE EXISTING FLOWS (or their related records). It can result in id referencing misalignment.
 
             Log::debug("FlowSeeder: Flow with slug '{$data['slug']}' already exists. Proceeding to next flow.");
-        } else {
-            try {
+            return;
+        }
 
-                // flows
+        try {
 
-                $flow = new Flow([
-                                'slug' 			 => $data['slug'],
-                                'description' 	 => $data['description'],
-                                'parent_flow_id' => $data['parent-flow-id'] ?? null,
+            // flows
+            $flow = new Flow([
+                            'slug' 			 => $data['slug'],
+                            'description' 	 => $data['description']
+                            ]);
+            $flow->save();
+
+            Log::debug("FlowSeeder: Flow with slug '{$data['slug']}' created (flows.id = '{$flow->id}').");
+
+            // flow.tags
+
+            if (array_key_exists('tags', $data['config']['flow'])) {
+                $tags = $data['config']['flow']['tags'];
+
+                foreach ($tags as $tagName) {
+                    $flow->tags()->save(Tag::where('name', $tagName)->first());
+                }
+            }
+
+            // flow.redirect
+
+            if (array_key_exists('redirect', $data['config']['flow'])) {
+                // * the properties on the redirect are fields on the redirect resource
+                $redirect = $flow->redirect()->create(DataHelpers::arrayKeysToCase($data['config']['flow']['redirect'], 'snake'));
+            }
+
+            // flow.steps
+
+            $stepIndex = 1;
+
+            foreach ($data['config']['flow']['steps'] as $stepData) {
+                $stepData['icon']       =  $stepData['icon'] ?? null;
+                $stepData['can-bypass'] =  $stepData['can-bypass'] ?? null;
+
+                $step = new Step([
+                                'name' 			=> $stepData['name'],
+                                'icon' 			=> $stepData['icon'],
+                                'can_bypass' 	=> $stepData['can-bypass'],
+                                'index' 		=> $stepIndex++,
                                 ]);
-                $flow->save();
+                $step->flow()->associate($flow);
+                $step->save();
 
-                Log::debug("FlowSeeder: Flow with slug '{$data['slug']}' created (flows.id = '{$flow->id}').");
 
-                // flow.tags
-
-                if (array_key_exists('tags', $data['config']['flow'])) {
-                    $tags = $data['config']['flow']['tags'];
-
-                    foreach ($tags as $tagName) {
-                        $flow->tags()->save(Tag::where('name', $tagName)->first());
-                    }
+                // flow.steps.listeners
+                if (!empty($stepData['listeners'])) {
+                    $this->processListenersData($stepData, $flow, $step);
                 }
+                    
+                // flow.steps.states
 
-                // flow.redirect
+                if ($states = $stepData['states'] ?? null) {
+                    foreach ($states as $stateTypeName => $stateData) {
+                        $stateType = StateType::where('name', $stateTypeName)->first();
+                        $state = $step->states()->updateOrCreate(
+                            ['step_id' => $step->id],
+                            ['state_type_id' => $stateType->id]
+                        );
 
-                if (array_key_exists('redirect', $data['config']['flow'])) {
-                    // * the properties on the redirect are fields on the redirect resource
-                    $redirect = $flow->redirect()->create(DataHelpers::arrayKeysToCase($data['config']['flow']['redirect'], 'snake'));
-                }
-
-                // flow.steps
-
-                $stepIndex = 1;
-
-                foreach ($data['config']['flow']['steps'] as $stepData) {
-                    $stepData['icon'] = (isset($stepData['icon'])) ? $stepData['icon'] : null;
-                    $stepData['can-bypass'] = (isset($stepData['can-bypass'])) ? $stepData['can-bypass'] : null;
-
-                    $step = new Step([
-                                    'name' 			=> $stepData['name'],
-                                    'icon' 			=> $stepData['icon'],
-                                    'can_bypass' 	=> $stepData['can-bypass'],
-                                    'index' 		=> $stepIndex++,
-                                    ]);
-                    $step->flow()->associate($flow);
-                    $step->save();
-
-                    // flow.steps.states
-
-                    if ($states = $stepData['states'] ?? null) {
-                        foreach ($states as $stateTypeName => $stateData) {
-                            $stateType = StateType::where('name', $stateTypeName)->first();
-                            $state = $step->states()->updateOrCreate(
-                                ['step_id' => $step->id],
-                                ['state_type_id' => $stateType->id]
+                        foreach ($stateData['methods'] as $methodData) {
+                            $methodType = MethodType::where(['side' => $methodData['side'], 'name' => $methodData['name']])->first();
+                            $method = $state->methods()->updateOrCreate(
+                                [
+                                    'methodable_type' => 'states',
+                                    'methodable_id' => $state->id,
+                                ],
+                                [
+                                    'method_type_id' => $methodType->id,
+                                    'arguments' => $methodData['arguments'] ? json_encode($methodData['arguments']) : null,
+                                ]
                             );
-
-                            foreach ($stateData['methods'] as $methodData) {
-                                $methodType = MethodType::where(['side' => $methodData['side'], 'name' => $methodData['name']])->first();
-                                $method = $state->methods()->updateOrCreate(
-                                    [
-                                        'methodable_type' => 'states',
-                                        'methodable_id' => $state->id,
-                                    ],
-                                    [
-                                        'method_type_id' => $methodType->id,
-                                        'arguments' => $methodData['arguments'] ? json_encode($methodData['arguments']) : null,
-                                    ]
-                                );
-                            }
                         }
                     }
+                }
 
-                    // flow.steps.layout
+                // lets check if layout is in the step config no sense to continue if none
+                if (empty($stepData['layout']))
+                    continue;
 
-                    $layout = Layout::where('name', $stepData['layout']['name'])->firstOr(function () use ($data, $stepData) {
-                        $message = $this->errorLayoutNotFoundInData($stepData['layout']['name'], $data);
+                // flow.steps.layout
+
+                $layout = Layout::where('name', $stepData['layout']['name'])->firstOr(function () use ($data, $stepData) {
+                    $message = $this->errorLayoutNotFoundInData($stepData['layout']['name'], $data);
+                    throw new \Exception($message);
+                });
+                $layout->steps()->save($step);
+                $layout->save();
+
+                // flow.steps.layout.spaces
+
+                foreach ($stepData['layout']['spaces'] as $spaceData) {
+                    $space = Space::where('name', $spaceData['name'])->firstOr(function () use ($data, $spaceData) {
+                        $message = $this->errorSpaceNotFoundInData($spaceData['name'], $data);
                         throw new \Exception($message);
                     });
-                    $layout->steps()->save($step);
-                    $layout->save();
 
-                    // flow.steps.layout.spaces
+                    // flow.steps.layout.spaces.blocks
 
-                    foreach ($stepData['layout']['spaces'] as $spaceData) {
-                        $space = Space::where('name', $spaceData['name'])->firstOr(function () use ($data, $spaceData) {
-                            $message = $this->errorSpaceNotFoundInData($spaceData['name'], $data);
+                    $blockIndex = 1;
+
+                    foreach ($spaceData['blocks'] as $blockData) {
+                        $block = new Block(['order' => $blockIndex++]);
+                        $block->step()->associate($step);
+                        $block->space()->associate($space);
+                        $block->save();
+
+                        // flow.steps.layout.spaces.blocks.component
+
+                        $component = Component::where('name', $blockData['component']['name'])->firstOr(function () use ($data, $blockData) {
+                            $message = $this->errorComponentNotFoundInData($blockData['component']['name'], $data);
                             throw new \Exception($message);
                         });
+                        $component->blocks()->save($block);
+                        $component->save();
 
-                        // flow.steps.layout.spaces.blocks
+                        // flow.steps.layout.spaces.blocks.subscriptions
 
-                        $blockIndex = 1;
+                        if (isset($blockData['subscriptions'])) {
+                            foreach ($blockData['subscriptions'] as $subscriptionName) {
+                                $subscription = Subscription::where('name', $subscriptionName)->first();
 
-                        foreach ($spaceData['blocks'] as $blockData) {
-                            $block = new Block(['order' => $blockIndex++]);
-                            $block->step()->associate($step);
-                            $block->space()->associate($space);
-                            $block->save();
+                                // IMPORTANT: do not use save(). The syncWithoutDetaching() method prevents duplicate pairings in the pivot table
 
-                            // flow.steps.layout.spaces.blocks.component
-
-                            $component = Component::where('name', $blockData['component']['name'])->firstOr(function () use ($data, $blockData) {
-                                $message = $this->errorComponentNotFoundInData($blockData['component']['name'], $data);
-                                throw new \Exception($message);
-                            });
-                            $component->blocks()->save($block);
-                            $component->save();
-
-                            // flow.steps.layout.spaces.blocks.subscriptions
-
-                            if (isset($blockData['subscriptions'])) {
-                                foreach ($blockData['subscriptions'] as $subscriptionName) {
-                                    $subscription = Subscription::where('name', $subscriptionName)->first();
-
-                                    // IMPORTANT: do not use save(). The syncWithoutDetaching() method prevents duplicate pairings in the pivot table
-
-                                    $subscription->blocks()->syncWithoutDetaching($block->id);
-                                    $subscription->save();
-                                }
+                                $subscription->blocks()->syncWithoutDetaching($block->id);
+                                $subscription->save();
                             }
+                        }
 
-                            // flow.steps.layout.spaces.blocks.settings
+                        // flow.steps.layout.spaces.blocks.settings
 
-                            if (isset($blockData['settings'])) {
-                                foreach ($blockData['settings'] as $setting) {
-                                    $setting = new Setting([
-                                                                        'name' 		=> $setting['name'],
-                                                                        'value' 	=> is_array($setting['value']) ? json_encode($setting['value']) : $setting['value'],
-                                                                        'context'	=> $setting['context'],
-                                                                        ]);
+                        if (isset($blockData['settings'])) {
+                            foreach ($blockData['settings'] as $setting) {
+                                $setting = new Setting([
+                                                                    'name' 		=> $setting['name'],
+                                                                    'value' 	=> is_array($setting['value']) ? json_encode($setting['value']) : $setting['value'],
+                                                                    'context'	=> $setting['context'],
+                                                                    ]);
 
-                                    $setting->block()->associate($block);
-                                    $setting->save();
-                                }
+                                $setting->block()->associate($block);
+                                $setting->save();
                             }
                         }
                     }
                 }
-
-                Log::debug("FlowSeeder: Records successfully created for flow with slug '{$data['slug']}'");
-            } catch (Throwable $error) {
-                $this->handleError($flow, $error);
             }
+
+            Log::debug("FlowSeeder: Records successfully created for flow with slug '{$data['slug']}'");
+        } catch (Throwable $error) {
+            $this->handleError($flow, $error);
         }
+    }
+
+    /**
+     * This will process the listenrs data under
+     * steps attribute
+     */
+    private function processListenersData($stepData, $flow, $step) {
+        try {
+            // we are expecting array of object
+            if (!is_array($stepData['listeners']) || count($stepData['listeners']) < 1) {
+                return;
+            }
+
+            foreach($stepData['listeners'] as $listenerData) {
+                
+                // listeners.event
+                $eventName = $listenerData['event']['name'] ?? '';
+                $event  = Event::where(['name' => $eventName ])->first();
+                
+                if (empty($event)) 
+                    throw new \Exception("FlowSeeder: steps.listeners.event.name = '{$event}' is not seeded.");
+
+                // listeners.method
+                $methodSide = $listenerData['method']['side'] ?? '';
+                $methodName = $listenerData['method']['name'] ?? '';
+                $methodArgs = $listenerData['method']['arguments'] ?? '';
+                $methodType = MethodType::where(['side' => $methodSide, 'name' => $methodName])->first();
+                
+                if (empty($methodType)) 
+                    throw new \Exception("FlowSeeder: steps.listeners.event.method = '{$methodName}' is not seeded.");
+
+                // at this point we assume the one listener object is one event only
+                $listener = Listener::firstOrCreate([
+                    'listenerable_type' => 'steps',
+                    'listenerable_id'   => $step->id,
+                    'event_id'          => $event->id
+                ]);
+        
+
+                $method = $listener->method()->updateOrCreate(
+                    [
+                        'methodable_type' => 'listeners',
+                        'methodable_id' => $listener->id,
+                    ],
+                    [
+                        'method_type_id' => $methodType->id,
+                        'arguments' => !empty($methodArgs) ? json_encode($methodArgs) : null,
+                    ]
+                );
+
+                $listener->method()->associate($method);
+                $listener->save();
+
+             //   $listener->methods()->updateExistingPivot($method->id, "method_id");
+              //  $listener->methods()->sync($method)->save();
+            }
+
+
+        } catch (Throwable $error) {
+            $this->handleError($flow, $error);
+        }
+    }
+
+    /**
+     * This process will update the flow if there are
+     * parent slug dependencies for a certain flow
+     */
+    private function updateFlowParentSlug($data) {
+         // lets check if there is a parent flow id
+         $parentFlowId = null;
+         $configParentFlow = $data['config']['flow']['parent-flow'] ?? null;
+         
+         if (!empty($configParentFlow['slug'])) {
+             $pFlow = Flow::where('slug', $configParentFlow['slug'])->first();
+             if (empty($pFlow)) {
+                 Log::debug("FlowSeeder: Flow with slug '{$data['slug']}' has parent flow '{$configParentFlow['slug']}' that is not yet created.");
+                 return;
+             }
+             
+             $parentFlowId = $pFlow->id;
+         }
+
+         if (!empty($parentFlowId)) {
+            $flow = Flow::where('slug', $data['slug'])->first();
+            
+            if (empty($flow)) {
+                Log::debug("FlowSeeder: Flow '{$data['slug']}'  is not found. Unable to update parent flow '{$configParentFlow['slug']}.");
+                return;
+            }
+
+            $flow->parent_flow_id =  $parentFlowId;
+            $flow->save();
+         }
     }
 
     protected function parseConfigJsonFilesToArrays()

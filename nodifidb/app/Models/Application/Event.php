@@ -38,12 +38,17 @@ class Event extends Model
     {
         return [
             'eventLogs' => 'event-logs',
+            'listeners' => null,
         ];
     }
 
     public function eventLogs()
     {
         return $this->hasMany('\App\Models\Application\EventLog');
+    }
+
+    public function listeners() {
+        return $this->hasMany('\App\Models\Flex\Listener');
     }
 
     public function getCasts()

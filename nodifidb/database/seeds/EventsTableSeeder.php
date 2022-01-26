@@ -129,6 +129,10 @@ class EventsTableSeeder extends Seeder
                 'id'   => 23,
                 'name' => $this->resource('commitments')::EVENTS['created'],
             ],
+            [
+                'id'   => 24,
+                'name' => 'steps.beforeLoad',
+            ],
         ];
     }
 

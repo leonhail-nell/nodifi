@@ -1,5 +1,8 @@
 {
 	"flow": {
+		"parent-flow": {
+            "slug": "b2c-consumer-asset-4"
+        },
 		"tags": ["b2c", "invite"],
 	    "redirect": {
 	      "on-complete-flow": "completed-flows/b2c/on-complete/{flow}/{application}",
@@ -646,7 +649,25 @@
 						}
 					]
 				}
-			}
+			},
+			{ 
+                "name": "Finances",
+                "listeners": [
+                    {
+                        "event": {
+                            "name": "steps.beforeLoad"
+                        },
+                        "method": 
+                        {
+                            "side": "client",
+                            "name": "flexRedirect",
+                            "arguments": {
+                                "url": null
+                            }
+                        }
+                    }
+                ]
+            }
 		]
 	}
 }
