@@ -36,7 +36,7 @@ $factory->define(Purchase::class, function (Faker $faker) {
         'hours'                => $faker->randomDigit,
         'vendor_known'         => $faker->randomElement(config('values.boolean')),
         'vendor_name'          => $faker->word,
-        'vendor_phone'         => $faker->phoneNumber,
+        'vendor_phone'         => $faker->e164PhoneNumber,
     ];
 });
 
