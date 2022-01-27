@@ -62,7 +62,7 @@ abstract class TenantedTestCase extends TestCase
 
         // Initialising a universal tenant allows us to always have the same
         // tenant database created in testing to cover most testint cases.
-        $this->initUniversalTenant();
+        $this->tenant = $this->initUniversalTenant();
     }
 
     protected function tearDown(): void
@@ -92,12 +92,12 @@ abstract class TenantedTestCase extends TestCase
             TenantDatabaseState::$initialised = true;
         }
 
-        $this->beginDatabaseTransaction();
+        $this->beginDatabaseTransaction($tenant);
 
         return $tenant;
     }
 
-    private function prepareDomain(Tenant $tenant): void
+    protected function prepareDomain(Tenant $tenant): void
     {
         $domain = array_shift($tenant->domains);
 
@@ -106,7 +106,7 @@ abstract class TenantedTestCase extends TestCase
         $url->forceRootUrl("http://{$domain}");
     }
 
-    private function prepareTenantDatabase(Tenant $tenant): void
+    protected function prepareTenantDatabase(Tenant $tenant): void
     {
         $this->artisan('tenants:migrate', [
             '--tenants' => [$tenant->id],
@@ -118,17 +118,17 @@ abstract class TenantedTestCase extends TestCase
         ]);
     }
 
-    private function beginDatabaseTransaction(): void
+    protected function beginDatabaseTransaction(Tenant $tenant): void
     {
         /** @var \Illuminate\Database\DatabaseManager $db */
         $database = $this->app->make('db');
 
-        $database->connection('tenant')->beginTransaction();
+        $database->connection($tenant->getConnectionName())->beginTransaction();
 
         $this->seed(TestingSeeder::class);
 
-        $this->beforeApplicationDestroyed(function () use ($database) {
-            $database->connection('tenant')->rollBack();
+        $this->beforeApplicationDestroyed(function () use ($database, $tenant) {
+            $database->connection($tenant->getConnectionName())->rollBack();
 
             tenancy()->end();
         });
