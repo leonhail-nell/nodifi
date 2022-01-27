@@ -4,6 +4,7 @@ namespace Tests;
 
 use App\User;
 use Illuminate\Foundation\Testing\DatabaseMigrations;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Str;
@@ -24,6 +25,9 @@ abstract class TenantedTestCase extends TestCase
 {
     use CleansUpTenants;
     use DatabaseMigrations;
+
+    /** @var class-string[] */
+    protected array $seeders = [];
 
     public function createTenant(array $data = [], string $domain = 'testing.localhost'): Tenant
     {
@@ -125,12 +129,19 @@ abstract class TenantedTestCase extends TestCase
 
         $database->connection($tenant->getConnectionName())->beginTransaction();
 
-        $this->seed(TestingSeeder::class);
+        $this->runSeeders();
 
         $this->beforeApplicationDestroyed(function () use ($database, $tenant) {
             $database->connection($tenant->getConnectionName())->rollBack();
 
             tenancy()->end();
         });
+    }
+
+    protected function runSeeders(): void
+    {
+        foreach (Arr::wrap($this->seeders ?: TestingSeeder::class) as $seeder) {
+            $this->seed($seeder);
+        }
     }
 }
