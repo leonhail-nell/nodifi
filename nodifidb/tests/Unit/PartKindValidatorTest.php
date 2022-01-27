@@ -5,46 +5,92 @@ namespace Tests\Unit;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\Tests\CommonHelpers;
 use App\Http\Helpers\Tests\FactoryHelpers;
+use App\Models\Application\Part;
 use App\Nodifi\ValidationEngine\ValidationEngine;
 use App\Traits\TestLogging;
-use Tests\TenancyTestCase;
+use Tests\TenantedTestCase;
 
-class PartKindValidatorTest extends TenancyTestCase
+class PartKindValidatorTest extends TenantedTestCase
 {
     use TestLogging;
 
-    // See other Variables in Parent Class
+    public function partKindValidatorProvider(): array
+    {
+        return [
+            // Personal part references
+            'A loan (individual) has 2 parts (reference personal)' => [['2-5'], 2, null, ['2-6'], null, null, '3-12', '2-5', 2, true],
+            'A loan (sole trader) has 1 part (reference personal)' => [['2-5'], 2, null, ['2-6'], null, null, '3-12', '2-6', 1, true],
+            'A loan (company) has 1 part (reference personal)' => [['2-5'], 2, null, ['2-6'], null, null, '3-12', '2-2', 1, false],
+            'A loan (partnership) has 1 part (reference personal)' => [['2-5'], 2, null, ['2-6'], null, null, '3-12', '2-3', 1, false],
+            'A loan (trust) has 1 part (reference personal)' => [['2-5'], 3, null, ['2-6'], null, null, '3-12', '2-4', 1, false],
+        ];
+    }
 
     /**
-     * Can be set to refresh / delete
-     * null - recreates database. basically cleans it up
-     * retain - retains data
-     * delete - deletes tenant and database.
+     * @test
+     * @dataProvider partKindValidatorProvider
      */
-    protected $databaseSetting = null;
-    // Sometimes there's an issue where there are too many db connections,
-    // Set this to true if you encouter it.
-    protected $persistentConnection = false;
-    // Add other seeders to be run on tenant here
-    protected $seeders = [];
+    public function it_validates_that_a_loan_application_has_the_right_number_of_parts(
+        $requiredKinds,
+        $requiredMin,
+        $requiredMax,
+        $optionalKinds,
+        $optionalMin,
+        $optionalMax,
+        $partKind,
+        $validatableKind,
+        $partsCount,
+        $expectation
+    ) {
+        factory(Resources::getClass('validation-rules'))
+            ->states('loans', 'lenient')
+            ->create([
+                'name' => 'PartKindValidatorTest',
+                'value' => null,
+                'validator' => 'PartKind',
+                'data' => [
+                    'validatable' => [
+                        'required' => [
+                            [
+                                'kinds' => $requiredKinds, // Indivial (Loan)
+                                'min' => $requiredMin,
+                                'max' => $requiredMax,
+                            ],
+                        ],
+                        'optional' => [
+                            [
+                                'kinds' => $optionalKinds, // Sole Trader (Loan)
+                                'min' => $optionalMin,
+                                'max' => $optionalMax,
+                            ],
+                        ],
+                    ],
+                    'related' => [
+                        'relationship' => 'childParts',
+                        'kinds' => [$partKind], // Reference - Personal (Part)
+                    ],
+                ],
+            ]);
 
-    // This runs every for testFunction
-    public function setUp(): void
-    {
-        parent::setUp();
+        $application = factory(Resources::getClass('applications'))->create();
+        $kind = Resources::getModel('kinds')->find($validatableKind);
+
+        $loan = FactoryHelpers::makeResource('loans');
+        $loan->application()->associate($application);
+        $loan->kind()->associate($kind);
+        $loan->save();
+
+        factory(Resources::getClass('parts'), $partsCount)->make()->each(function (Part $part) use ($kind, $loan) {
+            $part->kind()->associate($kind);
+            $part->parent()->associate($loan);
+            $part->save();
+        });
+
+        $validations = ValidationEngine::validateResource($application->refresh(), 'loans', $loan->id);
+        $validation = array_pop($validations);
+
+        $this->assertSame($expectation, $validation->passed);
     }
-
-    // Add any one time initializations here
-    protected function init()
-    {
-    }
-
-    public function testStart()
-    {
-        $this->start();
-    }
-
-    // ****** Add your testFunctions here ******************************
 
     public function testLoanPartReferencePersonal()
     {
@@ -69,10 +115,7 @@ class PartKindValidatorTest extends TenancyTestCase
             'kinds' => [$partKind], // Reference - Personal (Part)
         ];
 
-        $rule = $this->makeRule($validatable, $related);
-
-        $this->description("Tests Loan-Part Kinds Relationship. Using Rule: \n".
-                            json_encode($rule->data, JSON_PRETTY_PRINT));
+        $this->makeRule($validatable, $related);
 
         $application = FactoryHelpers::makeResource('applications');
         $kinds = Resources::getClass('kinds');
@@ -167,34 +210,24 @@ class PartKindValidatorTest extends TenancyTestCase
 
     // ************************************************************
 
-    public function testEnd()
-    {
-        $this->end();
-    }
-
     private function makeRule($validatable, $related)
     {
         // remove all other rules to get a consistent test env
-        CommonHelpers::truncateTable('validation-rules');
-
-        $rule = Resources::getModel('validation-rules');
-        $rule->id = 'test-29';
-        $rule->active = 1;
-        $rule->field_id = null;
-        $rule->resource = 'loans';
-        $rule->strict = '0';
-        $rule->level = 'record';
-        $rule->name = 'PartKindValidator_Test';
-        $rule->value = null;
-        $rule->validator = 'PartKind';
-        $rule->data = [
-            'validatable' => $validatable,
-            'related' => $related,
-        ];
-
-        $rule->save();
-
-        return $rule;
+        return Resources::getModel('validation-rules')->forceCreate([
+            'id' => 'test-29',
+            'active' => 1,
+            'field_id' => null,
+            'resource' => 'loans',
+            'strict' => '0',
+            'level' => 'record',
+            'name' => 'PartKindValidator_Test',
+            'value' => null,
+            'validator' => 'PartKind',
+            'data' => [
+                'validatable' => $validatable,
+                'related' => $related,
+            ],
+        ]);
     }
 
     private function runScenario($application, $kinds, $validatableKind, $partKind, $partsCount, $expectedAssertion, $messages)
@@ -247,8 +280,6 @@ class PartKindValidatorTest extends TenancyTestCase
                 }, $loan->validations()->get()->all()),
             ],
         ]);
-
-        $this->log();
 
         $this->assertTrue($assertion);
     }
