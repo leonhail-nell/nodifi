@@ -27,10 +27,6 @@ $factory->define(Expense::class, function (Faker $faker) {
     ];
 });
 
-$factory->afterMaking(Expense::class, function ($resource) {
-    $resource->application()->associate(Helper::makeResource('applications'));
-});
-
 $factory->afterCreating(Expense::class, function ($resource) {
 
     // belongsTo

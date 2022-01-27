@@ -10,18 +10,17 @@ $factory->define(Application::class, function (Faker $faker) {
 });
 
 $factory->afterMaking(Application::class, function ($resource) {
-    $resource->group()->associate(Group::find(1)->first());
+    $resource->group()->associate(Group::first());
 });
 
 $factory->afterCreating(Application::class, function ($resource) {
 
     // belongsTo
-    $resource->creator()->associate(Helper::makeResource('users'));
     $resource->users()->save(Helper::makeResource('users'));
 
     // hasOne
     $resource->loan()->save(Helper::makeResource('loans'));
-    $resource->box()->save(Helper::makeResource('boxes'));
+    //$resource->box()->save(Helper::makeResource('boxes'));
     //$resource->sub()->save(Helper::makeResource('subs'));
 
     // hasMany

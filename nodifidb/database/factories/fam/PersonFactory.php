@@ -48,10 +48,6 @@ $factory->define(Person::class, function (Faker $faker) {
     ];
 });
 
-$factory->afterMaking(Person::class, function ($resource) {
-    $resource->application()->associate(Helper::makeResource('applications'));
-});
-
 $factory->afterCreating(Person::class, function ($resource) {
 
     // belongsTo

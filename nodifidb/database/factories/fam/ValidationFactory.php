@@ -24,7 +24,6 @@ $factory->afterCreating(Validation::class, function ($resource) {
     $validatableResource = CommonHelpers::randomize(['loans', 'people', 'businesses', 'references'], 1);
     $validatableResource = array_pop($validatableResource);
 
-    $resource->application()->associate(Helper::makeResource('applications'));
     $resource->field()->associate(Helper::getRandomRecords('fields'));
     $resource->validationRule()->associate(Helper::getRandomRecords('validation-rules', [
         'resource' => $validatableResource,

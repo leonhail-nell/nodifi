@@ -16,11 +16,7 @@ $factory->define(Group::class, function (Faker $faker) {
 });
 
 $factory->afterCreating(Group::class, function ($resource) {
-    $resource->creator()->associate(Helper::makeResource('users'));
-
     // hasMany
-    $resource->applications()->save(Helper::makeResource('applications'));
-    $resource->users()->save(Helper::makeResource('users'));
     $resource->themes()->save(Helper::getRandomRecords('themes'));
 
     $resource->activeTheme()->associate(Helper::getRandomRecords('themes'));

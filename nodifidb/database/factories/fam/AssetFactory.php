@@ -25,12 +25,7 @@ $factory->define(Asset::class, function (Faker $faker) {
     ];
 });
 
-$factory->afterMaking(Asset::class, function ($resource) {
-    $resource->application()->associate(Helper::makeResource('applications'));
-});
-
 $factory->afterCreating(Asset::class, function ($resource, $faker) {
-
     // belongsTo
     $resource->kind()->associate(Helper::getRandomRecords('kinds', [
         ['resource', 'assets'],

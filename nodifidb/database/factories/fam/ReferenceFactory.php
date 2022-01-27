@@ -18,10 +18,6 @@ $factory->define(Reference::class, function (Faker $faker) {
     ];
 });
 
-$factory->afterMaking(Reference::class, function ($resource) {
-    $resource->application()->associate(Helper::makeResource('applications'));
-});
-
 $factory->afterCreating(Reference::class, function ($resource) {
 
     // belongsTo

@@ -41,10 +41,6 @@ $factory->define(Loan::class, function (Faker $faker) {
     ];
 });
 
-$factory->afterMaking(Loan::class, function ($resource) {
-    $resource->application()->associate(Helper::makeResource('applications'));
-});
-
 $factory->afterCreating(Loan::class, function ($resource) {
 
     // belongsTo

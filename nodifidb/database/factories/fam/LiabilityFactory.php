@@ -23,10 +23,6 @@ $factory->define(Liability::class, function (Faker $faker) {
     ];
 });
 
-$factory->afterMaking(Liability::class, function ($resource) {
-    $resource->application()->associate(Helper::makeResource('applications'));
-});
-
 $factory->afterCreating(Liability::class, function ($resource) {
 
     // belongsTo

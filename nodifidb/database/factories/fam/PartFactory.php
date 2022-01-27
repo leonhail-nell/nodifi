@@ -14,9 +14,7 @@ $factory->define(Part::class, function (Faker $faker) {
 });
 
 $factory->afterCreating(Part::class, function ($resource) {
-
     // belongsTo
-    $resource->application()->associate(Helper::makeResource('applications'));
     $resource->kind()->associate(Helper::getRandomRecords('kinds', [
         ['resource', 'parts'],
         ['parent_kind_id', '<>', null],

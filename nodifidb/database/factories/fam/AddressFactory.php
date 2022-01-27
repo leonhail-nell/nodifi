@@ -16,10 +16,6 @@ $factory->define(Address::class, function (Faker $faker) {
     ];
 });
 
-$factory->afterMaking(Address::class, function ($resource) {
-    $resource->application()->associate(Helper::makeResource('applications'));
-});
-
 $factory->afterCreating(Address::class, function ($resource, $faker) {
 
     // belongsTo

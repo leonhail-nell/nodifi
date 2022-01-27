@@ -49,10 +49,6 @@ $factory->define(Income::class, function (Faker $faker) {
     ];
 });
 
-$factory->afterMaking(Income::class, function ($resource) {
-    $resource->application()->associate(Helper::makeResource('applications'));
-});
-
 $factory->afterCreating(Income::class, function ($resource) {
 
     // belongsTo
