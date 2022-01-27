@@ -192,7 +192,7 @@ abstract class ApiTestCase extends TenancyTestCase
 
             $relatedResource = Resources::getResourceFromRelationship($resource, $relationship);
             $relatedRecords = FactoryHelpers::getRandomRecords($relatedResource, $count);
-            $relatedRecords = $relatedRecords ?: FactoryHelpers::makeResource($relatedResource, $count);
+            $relatedRecords = $relatedRecords ?: FactoryHelpers::makeResource($relatedResource, [], $count);
 
             if ($isManyRelationship) {
                 foreach ($relatedRecords as $record) {
