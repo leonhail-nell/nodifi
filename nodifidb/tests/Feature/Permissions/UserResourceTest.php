@@ -37,12 +37,12 @@ class UserResourceTest extends TenantedTestCase
     public function userTypeProvider(): array
     {
         return [
-            ['user', ['testing.user']],
-            ['admin', ['testing.user', 'testing.admin', 'testing.app_manager', 'testing.app_viewer', 'testing.user_manager', 'testing.group_user_manager']],
-            ['app_manager', ['testing.user', 'testing.admin', 'testing.app_manager', 'testing.app_viewer', 'testing.user_manager', 'testing.group_user_manager']],
-            ['app_viewer', ['testing.user', 'testing.admin', 'testing.app_manager', 'testing.app_viewer', 'testing.user_manager', 'testing.group_user_manager']],
-            ['user_manager', ['testing.user_manager']],
-            ['group_user_manager', ['testing.group_user_manager']],
+            'regular user' => ['user', ['testing.user']],
+            'admin' => ['admin', ['testing.user', 'testing.admin', 'testing.app_manager', 'testing.app_viewer', 'testing.user_manager', 'testing.group_user_manager']],
+            'app manager' => ['app_manager', ['testing.user', 'testing.admin', 'testing.app_manager', 'testing.app_viewer', 'testing.user_manager', 'testing.group_user_manager']],
+            'app viewer' => ['app_viewer', ['testing.user', 'testing.admin', 'testing.app_manager', 'testing.app_viewer', 'testing.user_manager', 'testing.group_user_manager']],
+            'user manager' => ['user_manager', ['testing.user_manager']],
+            'group user manager' => ['group_user_manager', ['testing.group_user_manager']],
         ];
     }
 }
