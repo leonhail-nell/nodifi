@@ -784,6 +784,21 @@ class UsersTableSeeder extends UserSeeder
                         'b2b' => 1,
                     ],
                 ],
+
+                // gcfg-test (Genesis Chain Financial Group Test)
+
+                [
+                    'active'			=> '1',
+                    'username' 			=> 'gcfg-test.user1',
+                    'email'    			=> 'gcfg-test.user1@nodifi.com.au',
+                    'password' 			=> 'M$eJqx-jGH-.E2tb',
+                    'roles'				=> ['5-1'], // user
+                    'user_settings'		=> [
+                        'bid' => 0,
+                        'b2b' => 1,
+                    ],
+                    'groups'			=> ['6'], // auto incrememnt id, not reliable (confirm after seed)
+                ],
             ];
         }
     }
