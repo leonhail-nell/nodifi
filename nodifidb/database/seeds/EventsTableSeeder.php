@@ -133,6 +133,10 @@ class EventsTableSeeder extends Seeder
                 'id'   => 24,
                 'name' => 'steps.beforeLoad',
             ],
+            [
+                'id'   => 25,
+                'name' => 'components.click',
+            ],
         ];
     }
 

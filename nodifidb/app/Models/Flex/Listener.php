@@ -10,6 +10,7 @@ class Listener extends FlexModel
      * @var string
      */
     protected $table = '{prefix}listeners';
+   
 
     /**
      * The attributes that are mass assignable.
@@ -28,6 +29,7 @@ class Listener extends FlexModel
 
     protected const FOREIGN_KEY_NAME = 'listener_id';
 
+
     public static function foreignKeyName()
     {
         return self::FOREIGN_KEY_NAME;
@@ -42,9 +44,10 @@ class Listener extends FlexModel
     public function getRelated()
     {
         return [
-            'step'  => null,
+            'step'   => null,
             'method' => null,
             'event'  => null,
+            'block' => null,
         ];
     }
 
@@ -52,9 +55,14 @@ class Listener extends FlexModel
         return $this->belongsTo('\App\Models\Application\Event');
     }
 
-    public function steps()
+    public function step()
     {
         return $this->belongsTo("$this->modelPath\Step");
+    }
+
+    public function block()
+    {
+        return $this->belongsTo("$this->modelPath\Block");
     }
 
     public function listenerables()

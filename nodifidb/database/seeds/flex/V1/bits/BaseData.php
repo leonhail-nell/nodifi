@@ -151,6 +151,7 @@ class BaseData
         ['side' => 'server', 'name' => 'evaluateConditions'],
         ['side' => 'server', 'name' => 'allPreviousStepsAreValid'],
         ['side' => 'client', 'name' => 'flexRedirect'],
+        ['side' => 'client', 'name' => 'flexInviteApplicant'],
     ];
 
     // !! IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE METHOD TYPES ARRAY.

@@ -54,6 +54,7 @@ class FlowSeeder extends Seeder
 
     public function run()
     {
+
         Log::debug('FlowSeeder: Start seed.');
 
         $this->data = BaseData::flows();
@@ -141,7 +142,7 @@ class FlowSeeder extends Seeder
 
                 // flow.steps.listeners
                 if (!empty($stepData['listeners'])) {
-                    $this->processListenersData($stepData, $flow, $step);
+                    $this->processListenersData($stepData, $flow, $step->id, 'steps');
                 }
                     
                 // flow.steps.states
@@ -227,14 +228,20 @@ class FlowSeeder extends Seeder
 
                         if (isset($blockData['settings'])) {
                             foreach ($blockData['settings'] as $setting) {
-                                $setting = new Setting([
+                                $setting['value'] = $setting['value'] ?? '';
+                                $mSetting = new Setting([
                                                                     'name' 		=> $setting['name'],
                                                                     'value' 	=> is_array($setting['value']) ? json_encode($setting['value']) : $setting['value'],
-                                                                    'context'	=> $setting['context'],
+                                                                    'context'	=> $setting['context'] ?? null,
                                                                     ]);
 
-                                $setting->block()->associate($block);
-                                $setting->save();
+                                $mSetting->block()->associate($block);
+                                $mSetting->save();
+                                
+                                // flow.steps.layout.spaces.blocks.settings.listeners
+                                if (!empty($setting['listeners'])) {
+                                     $this->processListenersData($setting, $flow, $block->id, 'blocks');
+                                }
                             }
                         }
                     }
@@ -251,21 +258,21 @@ class FlowSeeder extends Seeder
      * This will process the listenrs data under
      * steps attribute
      */
-    private function processListenersData($stepData, $flow, $step) {
+    private function processListenersData($data, $flow, $listnerableId, $listenerableType) {
         try {
             // we are expecting array of object
-            if (!is_array($stepData['listeners']) || count($stepData['listeners']) < 1) {
+            if (!is_array($data['listeners']) || count($data['listeners']) < 1) {
                 return;
             }
 
-            foreach($stepData['listeners'] as $listenerData) {
+            foreach($data['listeners'] as $listenerData) {
                 
                 // listeners.event
                 $eventName = $listenerData['event']['name'] ?? '';
                 $event  = Event::where(['name' => $eventName ])->first();
                 
                 if (empty($event)) 
-                    throw new \Exception("FlowSeeder: steps.listeners.event.name = '{$event}' is not seeded.");
+                    throw new \Exception("FlowSeeder: {$listenerableType}.listeners.event.name = '{$event}' is not seeded.");
 
                 // listeners.method
                 $methodSide = $listenerData['method']['side'] ?? '';
@@ -274,12 +281,12 @@ class FlowSeeder extends Seeder
                 $methodType = MethodType::where(['side' => $methodSide, 'name' => $methodName])->first();
                 
                 if (empty($methodType)) 
-                    throw new \Exception("FlowSeeder: steps.listeners.event.method = '{$methodName}' is not seeded.");
-
+                    throw new \Exception("FlowSeeder: {$listenerableType}.listeners.event.method = '{$methodName}' is not seeded.");
+                    
                 // at this point we assume the one listener object is one event only
                 $listener = Listener::firstOrCreate([
-                    'listenerable_type' => 'steps',
-                    'listenerable_id'   => $step->id,
+                    'listenerable_type' => $listenerableType,
+                    'listenerable_id'   => $listnerableId,
                     'event_id'          => $event->id
                 ]);
         
@@ -298,8 +305,8 @@ class FlowSeeder extends Seeder
                 $listener->method()->associate($method);
                 $listener->save();
 
-             //   $listener->methods()->updateExistingPivot($method->id, "method_id");
-              //  $listener->methods()->sync($method)->save();
+
+
             }
 
 

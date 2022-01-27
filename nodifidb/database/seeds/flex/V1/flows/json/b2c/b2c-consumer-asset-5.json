@@ -133,6 +133,23 @@
 										"name": "showLeftSideBarToggleButton",
 										"value": 1,
 										"context": "component"
+									},
+									{   
+										"name": "InviteApplicantButton",
+										"label": "Invite Applicant",
+										"listeners": [
+											{
+												"event": {
+													"name": "components.click"
+												},
+												"method": 
+												{
+													"side": "client",
+													"name": "flexInviteApplicant",
+													"arguments": null
+												}
+											}
+										]
 									}
 								]
 							}]
