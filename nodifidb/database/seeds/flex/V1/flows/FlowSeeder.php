@@ -171,10 +171,6 @@ class FlowSeeder extends Seeder
                     }
                 }
 
-                // lets check if layout is in the step config no sense to continue if none
-                if (empty($stepData['layout']))
-                    continue;
-
                 // flow.steps.layout
 
                 $layout = Layout::where('name', $stepData['layout']['name'])->firstOr(function () use ($data, $stepData) {
@@ -240,7 +236,7 @@ class FlowSeeder extends Seeder
                                 
                                 // flow.steps.layout.spaces.blocks.settings.listeners
                                 if (!empty($setting['listeners'])) {
-                                     $this->processListenersData($setting, $flow, $block->id, 'blocks');
+                                     $this->processListenersData($setting, $flow, $mSetting->id, 'settings');
                                 }
                             }
                         }
@@ -283,7 +279,7 @@ class FlowSeeder extends Seeder
                 if (empty($methodType)) 
                     throw new \Exception("FlowSeeder: {$listenerableType}.listeners.event.method = '{$methodName}' is not seeded.");
                     
-                // at this point we assume the one listener object is one event only
+                // for now, every event is unique and cant have duplicate
                 $listener = Listener::firstOrCreate([
                     'listenerable_type' => $listenerableType,
                     'listenerable_id'   => $listnerableId,
@@ -302,7 +298,7 @@ class FlowSeeder extends Seeder
                     ]
                 );
 
-                $listener->method()->associate($method);
+                $listener->method_id = $method->id;
                 $listener->save();
 
 

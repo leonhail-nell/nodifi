@@ -552,7 +552,7 @@
 				}
 			},
 			{
-				"name": "Submit",
+				"name": "Finances",
 				"icon": "mdi-check-decagram",
 				"can-bypass": 1,
 				"states" : {
@@ -665,11 +665,8 @@
 							]
 						}
 					]
-				}
-			},
-			{ 
-                "name": "Finances",
-                "listeners": [
+				},
+				"listeners": [
                     {
                         "event": {
                             "name": "steps.beforeLoad"
@@ -684,7 +681,7 @@
                         }
                     }
                 ]
-            }
+			}
 		]
 	}
 }

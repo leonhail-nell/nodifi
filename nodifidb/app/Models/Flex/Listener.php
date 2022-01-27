@@ -44,10 +44,11 @@ class Listener extends FlexModel
     public function getRelated()
     {
         return [
-            'step'   => null,
-            'method' => null,
-            'event'  => null,
-            'block' => null,
+            'step'    => null,
+            'method'  => null,
+            'event'   => null,
+            'block'   => null,
+            'setting' => null
         ];
     }
 
@@ -58,6 +59,12 @@ class Listener extends FlexModel
     public function step()
     {
         return $this->belongsTo("$this->modelPath\Step");
+    }
+
+
+    public function setting()
+    {
+        return $this->belongsTo("$this->modelPath\Setting");
     }
 
     public function block()
@@ -72,17 +79,7 @@ class Listener extends FlexModel
 
     public function method()
     {
-        return $this->belongsTo("$this->modelPath\Method");
-    }
-
-    public function owner()
-    {
-        /**
-         * For now the listenerable_type will always be flx1_steps 
-         * but we will likely later expand this so we can 
-         * put listeners on flows and blocks etc.
-         */
-        return $this->belongsTo("$this->modelPath\Step");
+       return $this->morphMany("$this->modelPath\Method", 'methodable');
     }
 
 
