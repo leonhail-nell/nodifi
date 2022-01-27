@@ -40,31 +40,31 @@ return [
         'Full-Time' => 'Permanent Full Time',
         'Part-Time' => 'Permanent Part Time',
         'Casual' => 'Casual',
-        'Contract' => '',
-        'Self-Employed - Sole-Trader' => '',
-        'Self-Employed - Company' => '',
-        'Self-Employed - Other' => '',
-        'Not Gainfully Employed' => '',
+        'Contract' => 'Other',
+        'Self-Employed - Sole-Trader' => 'Self Employed',
+        'Self-Employed - Company' => 'Self Employed',
+        'Self-Employed - Other' => 'Self Employed',
+        'Not Gainfully Employed' => 'Other',
         'Other Income' => 'Other'
     ],
 
     'debt_type' => [
         'Cards & Credit' => 'Credit Card/Overdraft',
         'Loan - Asset' => 'Personal loan/Car loan',
-        'Loan - Other' => '',
+        'Loan - Other' => 'Personal loan/Car loan',
         'Loan - Real Estate' => 'Mortgage',
-        'Other Liability' => ''
+        'Other Liability' => 'Personal loan/Car loan'
     ],
 
-    'asset_type' => [
-        'Cash in Bank' => '',
-        'Home Contents' => '',
-        'Property - Investment' => '',
-        'Property - Owner Occupied' => '',
-        'Stock & Equipment' => '',
-        'Vehicle - Motor' => '',
-        'Vehicle - Other' => ''
-    ],
+    // 'asset_type' => [
+    //     'Cash in Bank' => '',
+    //     'Home Contents' => '',
+    //     'Property - Investment' => '',
+    //     'Property - Owner Occupied' => '',
+    //     'Stock & Equipment' => '',
+    //     'Vehicle - Motor' => '',
+    //     'Vehicle - Other' => ''
+    // ],
 
     'state' => [
         'New South Wales' => 'NSW',
@@ -83,5 +83,11 @@ return [
         'Fortnightly' => 'Fortnightly',
         'Monthly' => 'Monthly',
         'Annual' => 'Yearly',
+    ],
+
+    'loan_type' => [
+        'Unsecured' => 'Unsecured',
+        'Asset Finance' => 'Secured '
     ]
+
 ];

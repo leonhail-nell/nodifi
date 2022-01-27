@@ -145,7 +145,7 @@ trait SocietyOne
             $secIncome[] = [
                 'type' => $enum['income_type'][$income->employment_job_status] ?? null,
                 'name' => $income->employer_name ?? 'N/A',
-                'amount' => (int) $income->net_monthly_amount ?? 0,
+                'amount' => (int) $income->net_standard_pay ?? 0,
                 'frequency' => 'Monthly',
             ];
         }
@@ -163,7 +163,10 @@ trait SocietyOne
         $debts = [];
 
         if ($liabilities) {
+
             foreach ($liabilities as $key => $liability) {
+
+                $jointMortgage = false;
 
                 $kind = Helpers::getMostParentKindName('Liability', $liability->kind->id);
                 $type = $enum['debt_type'][$kind] ?? null;
@@ -176,6 +179,22 @@ trait SocietyOne
                         $sumClaimedMonthlyRepayment += $expense['payment_amount'];
                     }
 
+                    //* If mortgage belongs to Non borrower spouse and main applicant then set jointMortgage to true
+
+                    if ($type == 'Mortgage') {
+
+                        if (count($liability->people) > 1) {
+                            
+                            foreach ($liability->people as $key => $person) {
+                                
+                                if ($person->isNonBorrorwer()) {
+
+                                    $jointMortgage = true;
+                                } 
+                            }
+                        }                        
+                    }
+
                     $debts[] = [
                         'type' => $type,
                         'financialInstitution' => $liability->financial_institution,
@@ -184,7 +203,7 @@ trait SocietyOne
                         'amountOwing' => (int) $liability->amount_owing ?? 0,
                         'repaymentAmount' => (int) $sumClaimedMonthlyRepayment ?? 0,
                         'repaymentFrequency' => $enum['frequency'][$expense['payment_frequency']],
-                        'jointMortgage' => $type == 'Mortgage' ? true : false,
+                        'jointMortgage' => $jointMortgage,
                     ];
                 }
             }

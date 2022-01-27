@@ -82,7 +82,7 @@ class Personal extends BaseApi
         $occupancies = $person->occupancies;
         $incomes = $person->incomes;
         $expenses = $person->expenses;
-        $assets = $person->assets;
+        // $assets = $person->assets;
         $liabilities = $person->liabilities;
 
         // * Calculate Variables -------------------------------------
@@ -106,7 +106,7 @@ class Personal extends BaseApi
                 'amount' => (int) $loan->lead_loan_amount,
                 'term' => $this->mapTerms($loan->quoted_term_months),
                 'repaymentFrequency' => 'Monthly',
-                'loanType' => $loan->loan_type, //* need enum
+                'loanType' => $this->enums['loan_type'][$loan->loan_type],
                 'brokerServiceFee' => (int) $loan->requested_broker_fee,
             ],
             'primaryIncome' => [
