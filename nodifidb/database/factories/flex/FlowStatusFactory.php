@@ -15,7 +15,6 @@ $factory->define(FlowStatus::class, function (Faker $faker) {
 $factory->afterCreating(FlowStatus::class, function ($resource) {
 
     // belongsTo
-    $resource->application()->associate(Helper::makeResource('applications'));
     $resource->flow()->associate(Helper::makeResource('flows'));
 
     // hasMany
