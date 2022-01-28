@@ -3,6 +3,7 @@
 namespace Tests\Feature\Permissions;
 
 use App\Http\Helpers\JsonApi\Resources;
+use App\User;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Illuminate\Support\Str;
 use Laravel\Passport\Passport;
@@ -18,20 +19,15 @@ class UserResourceTest extends TenantedTestCase
      */
     public function it_shows_only_permitted_user_resources(string $actor, array $visible)
     {
-        // Parse the string actor to corresponding method i.e. admin_user to getAdminUser
-        $actor = Str::studly($actor);
+        Passport::actingAs($this->resolveActor($actor));
 
-        Passport::actingAs(
-            $actor = call_user_func([$this, "get{$actor}"])
-        );
-
-        $response = $this->withResourceType('users')->doSearch();
-
-        $response->assertStatus(200);
-
-        $response->assertFetchedMany(
-            Resources::getModel('users')->whereIn('username', $visible)->get()
-        );
+        $this
+            ->withResourceType('users')
+            ->doSearch()
+            ->assertStatus(200)
+            ->assertFetchedMany(
+                Resources::getModel('users')->whereIn('username', $visible)->pluck('id')
+            );
     }
 
     public function userTypeProvider(): array
@@ -44,5 +40,13 @@ class UserResourceTest extends TenantedTestCase
             'user manager' => ['user_manager', ['testing.user_manager']],
             'group user manager' => ['group_user_manager', ['testing.group_user_manager']],
         ];
+    }
+
+    /**
+     * Parse the string actor to corresponding method i.e. admin_user to getAdminUser.
+     */
+    private function resolveActor(string $actor): User
+    {
+        return call_user_func([$this, 'get'.Str::studly($actor)]);
     }
 }
