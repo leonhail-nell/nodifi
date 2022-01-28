@@ -3,9 +3,7 @@
 namespace Tests\Feature\Permissions;
 
 use App\Http\Helpers\JsonApi\Resources;
-use App\User;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
-use Illuminate\Support\Str;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
@@ -40,13 +38,5 @@ class UserResourceTest extends TenantedTestCase
             'user manager' => ['user_manager', ['testing.user_manager']],
             'group user manager' => ['group_user_manager', ['testing.group_user_manager']],
         ];
-    }
-
-    /**
-     * Parse the string actor to corresponding method i.e. admin_user to getAdminUser.
-     */
-    private function resolveActor(string $actor): User
-    {
-        return call_user_func([$this, 'get'.Str::studly($actor)]);
     }
 }
