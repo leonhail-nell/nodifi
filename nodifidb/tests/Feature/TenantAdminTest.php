@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\Event;
 use Stancl\Tenancy\Exceptions\DomainsOccupiedByOtherTenantException;
 use Stancl\Tenancy\Exceptions\TenantCouldNotBeIdentifiedException;
 use Stancl\Tenancy\Tenant;
-use Tests\CleansUpTenants;
+use Tests\Concerns\CleansUpTenants;
 use Tests\TestCase;
 
 class TenantAdminTest extends TestCase
