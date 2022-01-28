@@ -1,6 +1,7 @@
 <?php
 
-use App\Http\Helpers\Tests\FactoryHelpers as Helper;
+/** @var \Illuminate\Database\Eloquent\Factory $factory */
+
 use App\Models\Application\Address;
 use Faker\Generator as Faker;
 
@@ -14,25 +15,4 @@ $factory->define(Address::class, function (Faker $faker) {
         'postcode' => $faker->postcode,
         'country' => $faker->country,
     ];
-});
-
-$factory->afterCreating(Address::class, function ($resource, $faker) {
-
-    // belongsTo
-    $resource->location()->associate(Helper::makeResource('locations'));
-
-    // hasMany
-    $resource->references()->save(Helper::makeResource('references'));
-    $resource->assets()->save(Helper::makeResource('assets'));
-    $resource->expenses()->save(Helper::makeResource('expenses'));
-    $resource->incomes()->save(Helper::makeResource('incomes'));
-    $resource->occupancies()->save(Helper::makeResource('occupancies'));
-
-    // morphedByMany
-    $resource->businesses()->save(Helper::makeResource('businesses'));
-
-    // morphMany
-    $resource->validations()->save(Helper::makeResource('validations'));
-
-    $resource->save();
 });

@@ -14,12 +14,3 @@ $factory->define(Group::class, function (Faker $faker) {
         'created_by_user_id' => Helper::makeResource('users')->id, // cannot be null
     ];
 });
-
-$factory->afterCreating(Group::class, function ($resource) {
-    // hasMany
-    $resource->themes()->save(Helper::getRandomRecords('themes'));
-
-    $resource->activeTheme()->associate(Helper::getRandomRecords('themes'));
-
-    $resource->save();
-});

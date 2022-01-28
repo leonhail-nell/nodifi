@@ -2,7 +2,6 @@
 
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 
-use App\Http\Helpers\Tests\FactoryHelpers as Helper;
 use App\Models\Application\Occupancy;
 use Faker\Generator as Faker;
 
@@ -14,15 +13,4 @@ $factory->define(Occupancy::class, function (Faker $faker) {
         'occupancy_situation' => $faker->randomElement(['Current', 'Previous']),
         'estimated_term_in_months' => mt_rand(1, 12),
     ];
-});
-
-$factory->afterCreating(Occupancy::class, function ($resource) {
-    // belongsTo
-    $resource->address()->associate(Helper::makeResource('addresses'));
-    $resource->person()->associate(Helper::makeResource('people'));
-
-    // morphMany
-    $resource->validations()->save(Helper::makeResource('validations'));
-
-    $resource->save();
 });

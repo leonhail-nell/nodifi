@@ -2,8 +2,6 @@
 
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 
-use App\Http\Helpers\Tests\FactoryHelpers;
-use App\Http\Helpers\Tests\FactoryHelpers as Helper;
 use App\Models\Application\Business;
 use Faker\Generator as Faker;
 
@@ -22,33 +20,4 @@ $factory->define(Business::class, function (Faker $faker) {
         'last_tax_return_available'    => $faker->randomElement(['yes', 'no']),
         'cash_flow_forecast_available' => $faker->randomElement(['yes', 'no']),
     ];
-});
-
-$factory->afterCreating(Business::class, function ($resource) {
-
-    // belongsTo
-    $resource->kind()->associate(Helper::getRandomRecords('kinds', [
-        ['resource', 'businesses'],
-        ['parent_kind_id', '<>', null],
-    ]));
-
-    // morphedByMany
-    $resource->addresses()->save(Helper::makeResource('addresses'));
-    $resource->incomes()->save(Helper::makeResource('incomes'));
-    $resource->assets()->save(Helper::makeResource('assets'));
-    $resource->liabilities()->save(Helper::makeResource('liabilities'));
-    $resource->expenses()->save(Helper::makeResource('expenses'));
-
-    // ! [FLEX1-569]
-    // $resource->people()->save(Helper::makeResource('people'));
-    // $resource->businesses()->save(Helper::makeResource('businesses'));
-    // $resource->parentBusinesses()->save(Helper::makeResource('businesses'));
-    // $resource->parentLoans()->save(Helper::makeResource('loans'));
-    $resource->parentParts()->save(FactoryHelpers::makePart('parent', 'loans'));
-    $resource->childParts()->save(FactoryHelpers::makePart('child', 'businesses'));
-
-    // morphMany
-    $resource->validations()->save(Helper::makeResource('validations'));
-
-    $resource->save();
 });
