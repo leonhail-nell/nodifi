@@ -1,9 +1,10 @@
 <?php
 
-namespace Tests;
+namespace Tests\Concerns;
 
 use Illuminate\Support\Facades\Config;
 use Stancl\Tenancy\Tenant;
+use Tests\TenantDatabaseState;
 
 trait CleansUpTenants
 {
