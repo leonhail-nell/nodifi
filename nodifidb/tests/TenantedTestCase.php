@@ -12,6 +12,7 @@ use Stancl\Tenancy\Exceptions\TenantDatabaseAlreadyExistsException;
 use Stancl\Tenancy\Exceptions\TenantDoesNotExistException;
 use Stancl\Tenancy\Tenant;
 use TestingSeeder;
+use Tests\Concerns\CleansUpTenants;
 
 /**
  * @method \App\User getAdmin()
