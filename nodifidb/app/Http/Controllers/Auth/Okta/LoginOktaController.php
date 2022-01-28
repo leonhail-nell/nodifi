@@ -33,9 +33,19 @@ class LoginOktaController extends AuthenticateController
      */
     public function redirectToProvider()
     {
-        DataHelpers::changeEnvironmentVariable('OKTA_REDIRECT_URI', getNodifiDataUrl() . '/login/okta/callback');
+
+        //* set the env OKTA_REDIRECT_URI according to the tenant
+        
+        $url = getNodifiDataUrl() . '/login/okta/callback';
+
+        config(['services.okta.redirect' => $url]);
+
+        DataHelpers::changeEnvironmentVariable('OKTA_REDIRECT_URI', $url);
 
         Artisan::call('config:clear');
+
+        // Log::info('Redirect Okta URL ' . $url);
+        // Log::info('ENV Okta redirect ' . env('OKTA_REDIRECT_URI'));
 
         return Socialite::driver('okta')->redirect();
     }
