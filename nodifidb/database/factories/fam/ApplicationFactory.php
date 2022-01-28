@@ -1,5 +1,7 @@
 <?php
 
+/** @var \Illuminate\Database\Eloquent\Factory $factory */
+
 use App\Http\Helpers\Tests\FactoryHelpers as Helper;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
@@ -8,6 +10,10 @@ use Faker\Generator as Faker;
 $factory->define(Application::class, function (Faker $faker) {
     return [];
 });
+
+$factory->state(Application::class, 'guest', [
+    'owner_user_id' => null,
+]);
 
 $factory->afterMaking(Application::class, function ($resource) {
     $resource->group()->associate(Group::first());
