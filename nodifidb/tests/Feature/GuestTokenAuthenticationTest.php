@@ -37,7 +37,7 @@ class GuestTokenAuthenticationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_allows_a_guest_to_access_their_application_with_a_guid()
+    public function it_allows_a_guest_to_access_their_guest_application_with_a_guid_key()
     {
         $application = factory(Resources::getClass('applications'))->state('guest')->create();
 
@@ -55,7 +55,7 @@ class GuestTokenAuthenticationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_disallows_a_guest_to_access_an_application_with_an_invalid_guid()
+    public function it_disallows_a_guest_to_access_a_guest_application_with_an_invalid_guid_key()
     {
         $application = factory(Resources::getClass('applications'))->state('guest')->create();
 
@@ -72,7 +72,7 @@ class GuestTokenAuthenticationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_disallows_a_guest_to_access_an_application_without_a_guid()
+    public function it_disallows_a_guest_to_access_a_guest_application_without_a_guid_key()
     {
         $application = factory(Resources::getClass('applications'))->state('guest')->create();
 
