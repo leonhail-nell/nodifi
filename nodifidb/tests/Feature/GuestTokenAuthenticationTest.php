@@ -103,15 +103,6 @@ class GuestTokenAuthenticationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_requires_a_guest_token_in_order_to_create_a_guest_application()
-    {
-        $this
-            ->withResourceType('applications')
-            ->doCreate([])
-            ->assertUnauthorized();
-    }
-
-    /** @test */
     public function it_requires_a_valid_guest_token_in_order_to_create_a_guest_application()
     {
         $this
