@@ -5,12 +5,14 @@ namespace App\Http\Controllers\Auth\Okta;
 use App\Http\Controllers\Api\Auth\AuthenticateController;
 use App\Http\Controllers\Api\Auth\ResetPasswordController;
 use App\Http\Controllers\Controller;
+use App\Http\Helpers\DataHelpers;
 use App\User;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Artisan;
 use Socialite;
 
 class LoginOktaController extends AuthenticateController
@@ -31,6 +33,10 @@ class LoginOktaController extends AuthenticateController
      */
     public function redirectToProvider()
     {
+        DataHelpers::changeEnvironmentVariable('OKTA_REDIRECT_URI', getNodifiDataUrl() . '/login/okta/callback');
+
+        Artisan::call('config:clear');
+
         return Socialite::driver('okta')->redirect();
     }
 
@@ -55,7 +61,7 @@ class LoginOktaController extends AuthenticateController
             ->where('active', 1)
             ->first();
 
-        Log::debug('Loan Market Local User ', [$localUser]);
+        Log::info('Loan Market Local User ', [$localUser]);
 
         if (! $localUser) {
             Log::debug('User '.$user->email.' has no access in LMAF login page ');
