@@ -932,17 +932,99 @@ return [
         ],
     ],
     [
-        'id'        => '75',
-        'resource'  => $resource,
-        'active'    => '1',
-        'strict'    => '1',
-        'level'     => 'record',
-        'validator' => 'PolymorphicAllowedAuxiliaryTypes',
+        'id' => '75',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '2-31', // lender_plenti_customer_reason
+        'validator' => 'Laravel',
         'data' => [
-            'related' => [
-                'relationship'  => 'aux-loans',
-                'resource' => 'loans',
-            ],
+            'rule' => 'string',
+        ],
+    ],
+    [
+        'id' => '76',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '2-32', // lender_plenti_customer_reason_explanation
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'string',
+        ],
+    ],
+    [
+        'id' => '77',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '2-33', // lender_plenti_customer_paid_method_when_loan_due
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'string',
+        ],
+    ],
+    [
+        'id' => '78',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '2-31', // lender_plenti_customer_reason
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'in:'.implode(',', config('values.lenders.plenti.customer_reason')),
+        ],
+    ],
+    [
+        'id' => '79',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '2-33', // lender_plenti_customer_paid_method_when_loan_due
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'in:'.implode(',', config('values.lenders.plenti.customer_paid_method_when_loan_due')),
+        ],
+    ],
+    [
+        'id' => '80',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '2-31', // lender_plenti_customer_reason
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '81',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '2-32', // lender_plenti_customer_reason_explanation
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '82',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '2-33', // lender_plenti_customer_paid_method_when_loan_due
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
         ],
     ],
 ];

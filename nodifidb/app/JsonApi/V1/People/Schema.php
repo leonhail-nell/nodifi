@@ -20,11 +20,6 @@ class Schema extends BaseSchema
             'expenses'     => [],
             'occupancies'  => [],
             'validations'  => 'exclude',
-            'aux-people'      => [
-                self::DATA => function () use ($resource) {
-                    return $resource->auxPeople()->get();
-                },
-            ],
             'commitments' => 'exclude',
         ]);
     }

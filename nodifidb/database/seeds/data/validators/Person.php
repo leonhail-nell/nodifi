@@ -1815,17 +1815,39 @@ return [
         ],
     ],
     [
-        'id'        => '139',
-        'resource'  => $resource,
-        'active'    => '1',
-        'strict'    => '1',
-        'level'     => 'record',
-        'validator' => 'PolymorphicAllowedAuxiliaryTypes',
+        'id' => '139',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-30', // lender_plenti_residency
+        'validator' => 'Laravel',
         'data' => [
-            'related' => [
-                'relationship'  => 'aux-people',
-                'resource' => 'people',
-            ],
+            'rule' => 'string',
+        ],
+    ],
+    [
+        'id' => '140',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-30', // lender_plenti_residency
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'in:'.implode(',', config('values.lenders.plenti.residency')),
+        ],
+    ],
+    [
+        'id' => '141',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-30', // lender_plenti_residency
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
         ],
     ],
 ];

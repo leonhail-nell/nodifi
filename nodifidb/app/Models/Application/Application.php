@@ -108,9 +108,6 @@ class Application extends Model
             'quote'          => null,
             'mappingResults' => 'mapping-results',
             'fileNotes'      => 'file-notes',
-            'auxPeople'      => 'aux-people',
-            'auxIncomes'     => 'aux-incomes',
-            'auxLoans'       => 'aux-loans',
             'eventLogs'      => 'event-logs',
             'commitments'    => null,
             'lenderSubs'     => 'lender-subs',
@@ -317,21 +314,6 @@ class Application extends Model
     public function fileNotes()
     {
         return $this->hasMany('\App\Models\Application\FileNote');
-    }
-
-    public function auxPeople()
-    {
-        return $this->hasMany('\App\Models\Application\Auxiliary\Plenti\Person');
-    }
-
-    public function auxLoans()
-    {
-        return $this->hasMany('\App\Models\Application\Auxiliary\Plenti\Loan');
-    }
-
-    public function auxIncomes()
-    {
-        return $this->hasMany('\App\Models\Application\Auxiliary\Plenti\Income');
     }
 
     public function lenderSubs()

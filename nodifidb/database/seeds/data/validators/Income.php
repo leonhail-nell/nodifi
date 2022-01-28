@@ -2103,17 +2103,75 @@ return [
         ],
     ],
     [
-        'id'        => '147',
-        'resource'  => $resource,
-        'active'    => '1',
-        'strict'    => '1',
-        'level'     => 'record',
-        'validator' => 'PolymorphicAllowedAuxiliaryTypes',
+        'id' => '147',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '12-40', // lender_plenti_industry
+        'validator' => 'Laravel',
         'data' => [
-            'related' => [
-                'relationship'  => 'aux-incomes',
-                'resource' => 'incomes',
-            ],
+            'rule' => 'string',
+        ],
+    ],
+    [
+        'id' => '148',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '12-40', // lender_plenti_industry
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '149',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '12-40',
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'in:'.implode(',', config('values.lenders.plenti.industry')),
+        ],
+    ],
+    [
+        'id' => '150',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '12-41', // lender_plenti_occupation
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'string',
+        ],
+    ],
+    [
+        'id' => '151',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '12-41', // lender_plenti_occupation
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '152',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '12-41',
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'in:'.implode(',', config('values.lenders.plenti.occupation')),
         ],
     ],
 ];

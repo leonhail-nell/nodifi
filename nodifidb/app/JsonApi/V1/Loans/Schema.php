@@ -15,11 +15,6 @@ class Schema extends BaseSchema
             'kind'        => [],
             'child-parts' => [],
             'validations' => 'exclude',
-            'aux-loans'   => [
-                self::DATA => function () use ($resource) {
-                    return $resource->auxLoans()->get();
-                },
-            ],
         ]);
     }
 }

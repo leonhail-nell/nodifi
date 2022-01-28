@@ -197,4 +197,14 @@ return [
         'active'      => 1,
         'name'        => 'situation_casual_under_20_hours',
     ],
+    [
+        'id'          => '40',
+        'active'      => 1,
+        'name'        => 'lender_plenti_industry',
+    ],
+    [
+        'id'          => '41',
+        'active'      => 1,
+        'name'        => 'lender_plenti_occupation',
+    ],
 ];
