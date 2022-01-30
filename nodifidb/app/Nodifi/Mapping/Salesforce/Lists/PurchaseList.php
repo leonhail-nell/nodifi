@@ -3,54 +3,51 @@
 namespace App\Nodifi\Mapping\Salesforce\Lists;
 
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
-
 use App\Nodifi\Mapping\Salesforce\ApplicationData;
 
 class PurchaseList
 {
-    private $resource, $object, $levin;
+    private $resource;
+    private $object;
+    private $levin;
 
     public function getList()
     {
-        $this->resource = "Purchase";
-        $this->sf_object = "Purchase__c";
+        $this->resource = 'Purchase';
+        $this->sf_object = 'Purchase__c';
         $this->levin = ApplicationData::$levin;
         $resources = ApplicationData::$resources;
         $purchases = isset($resources['purchases']) ? $resources['purchases'] : null;
 
         if (is_array($purchases)) {
-
             return array_map(function ($purchase) {
-
-                $kind       = $purchase['relationships']['kind']['data']['id'];
+                $kind = $purchase['relationships']['kind']['data']['id'];
                 $attributes = $purchase['attributes'];
 
                 return $this->getPurchaseMapping($attributes, $kind);
             }, $resources['purchases']);
         }
-        
     }
 
     private function getPurchaseMapping($attributes, $kind)
     {
-        
         $is_child = true;
-        
-        list($assetType, $subAssetType) = Helpers::getParentChildKind($this->resource, $kind);
-        
-        $recordType = Helpers::getRecordTypeId($this->sf_object,$assetType,$subAssetType);
-        
+
+        [$assetType, $subAssetType] = Helpers::getParentChildKind($this->resource, $kind);
+
+        $recordType = Helpers::getRecordTypeId($this->sf_object, $assetType, $subAssetType);
+
         return [
-            "attributes" => [
-                "type" => "Purchase__c"
+            'attributes' => [
+                'type' => 'Purchase__c',
             ],
-            "Id" => "0",
-            "RecordTypeId"                              =>          $recordType,
-            "Application__c"                            =>          "levin-".$this->levin."-Application__c-0",
-            "Asset_Type__c"                             =>          $assetType,
-            "Asset_Sub_Type__c"                         =>          $subAssetType,
-            "Has_Asset_and_or_do_they_know_Vendor__c"   =>          "",
-            "Vehicle_Year__c"                           =>          $attributes['year-of-manufacture'],
+            'Id' => '0',
+            'RecordTypeId'                              =>          $recordType,
+            'Application__c'                            =>          'levin-'.$this->levin.'-Application__c-0',
+            'Asset_Type__c'                             =>          $assetType,
+            'Asset_Sub_Type__c'                         =>          $subAssetType,
+            'Has_Asset_and_or_do_they_know_Vendor__c'   =>          '',
+            'Vehicle_Year__c'                           =>          $attributes['year-of-manufacture'],
             'Vehicle_Make__c'                           =>          $attributes['make'],
             'Vehicle_Model__c'                          =>          $attributes['model'],
             'Purchase_Price__c'                         =>          $attributes['purchase-price'],
@@ -76,10 +73,7 @@ class PurchaseList
             'Vehicle_Body_Type__c'                      =>          $attributes['body-type'],
             'Vehicle_Colour__c'                         =>          $attributes['colour'],
             'Vehicle_Odometer_Reading__c'               =>          $attributes['odometer'],
-            'Hours__c'                                  =>          $attributes['hours']
+            'Hours__c'                                  =>          $attributes['hours'],
         ];
     }
-
 }
-
-?>

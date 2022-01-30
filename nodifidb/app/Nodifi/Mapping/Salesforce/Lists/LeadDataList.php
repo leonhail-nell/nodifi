@@ -2,22 +2,32 @@
 
 namespace App\Nodifi\Mapping\Salesforce\Lists;
 
-use App\Models\Application\Application;
 use App\Http\Controllers\SalesforceDataController;
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
-
+use App\Models\Application\Application;
 use App\Nodifi\Mapping\Salesforce\ApplicationData;
 
 class LeadDataList
 {
-    private $partition, $channel, $calculations, $accounts, $incomes, $primary_role, $loans,
-        $boxes, $current_address, $purchase_list, $addresses, $occupancies, $primary_income,
-        $secondary_income;
+    private $partition;
+    private $channel;
+    private $calculations;
+    private $accounts;
+    private $incomes;
+    private $primary_role;
+    private $loans;
+    private $boxes;
+    private $current_address;
+    private $purchase_list;
+    private $addresses;
+    private $occupancies;
+    private $primary_income;
+    private $secondary_income;
 
     public function getList()
     {
-        $business = array();
-        $lead_data = array();
+        $business = [];
+        $lead_data = [];
 
         $levin = ApplicationData::$levin;
         $resources = ApplicationData::$resources;
@@ -33,87 +43,69 @@ class LeadDataList
 
         $primary_role = Helpers::getPrimaryRole($resources['calculations'], $resources['accounts']);
 
-        if(isset($resources['people'])){
+        if (isset($resources['people'])) {
             $primary_people = Helpers::getLeadPrimaryPerson($resources['calculations'], $resources['people']);
             $primary_people_id = $primary_people['id'];
         } else {
             $primary_people_id = null;
         }
 
-
-        list($current_address, $current_occupancy) = Helpers::getCurrentOccupancy($this->occupancies,  $this->addresses, $primary_people_id);
+        [$current_address, $current_occupancy] = Helpers::getCurrentOccupancy($this->occupancies, $this->addresses, $primary_people_id);
 
         $purchaseList = new PurchaseList();
 
         $this->partition = $partition;
-        $this->channel   = $channel;
+        $this->channel = $channel;
         $this->calculations = $resources['calculations'];
         $this->boxes = ($resources['boxes']) ?? null;
         $this->current_address = $current_address;
         $this->purchase_list = $purchaseList->getList($resources);
         $this->loans = $resources['loans'];
 
-
         $lead_data = $this->getLoansLeadMapping($resources['loans']);
 
         foreach ($resources['accounts'] as $key => $value) {
-
             $attributes = $value['attributes'];
 
             if ($value['type'] == 'people') {
-
                 if ($primary_people_id == $value['id']) {
-
                     $this->primary_income = Helpers::getRelatedIncomeByPersonId($resources['incomes'], $value['id']);
                     $primary_person = $this->getLeadPrimaryPersonMapping($attributes);
 
                     $lead_data += $primary_person;
-
-                }else{
-
+                } else {
                     $this->secondary_income = Helpers::getRelatedIncomeByPersonId($resources['incomes'], $value['id']);
                     $secondary_person = $this->getSecondaryLeadMapping($value['id'], $attributes);
 
                     $lead_data += $secondary_person;
-
                 }
-
-
-            }elseif($value['id'] == $primary_role['id']){
-
+            } elseif ($value['id'] == $primary_role['id']) {
                 $business = $this->getLeadBusinessMapping($attributes);
-
             }
-
         }
 
-        if (!empty($business)) {
+        if (! empty($business)) {
             $lead_data = $lead_data += $business;
         }
 
-        
         $id = $resources['calculations']['relationships']['application']['data']['id'];
         $application = Application::find($id);
 
         // * Set Introducer / Introducer Support -------------------------
 
-        if (!empty($application)) {
-
+        if (! empty($application)) {
             $introducer = Helpers::setIntroducerAndSupport($application, 'Lead');
 
-            if (!empty($introducer)) {
+            if (! empty($introducer)) {
                 $lead_data = array_merge($lead_data, $introducer);
             }
         }
 
         return $lead_data;
-
     }
-
 
     public function getLeadBusinessMapping($attributes)
     {
-
         $salesforce = new SalesforceDataController();
 
         return [
@@ -129,19 +121,16 @@ class LeadDataList
                 'Last_Income_Tax_Return_Available__c'   =>      $attributes['last-tax-return-available'],
                 'Nature_of_Business__c'                 =>      $attributes['nature-of-business'],
 
-
         ];
-
     }
 
     public function getLeadPrimaryPersonMapping($attributes)
     {
-
         $salesforce = new SalesforceDataController();
         date_default_timezone_set('Australia/Adelaide');
         // $visa_expiry_date =  (!empty($attributes['visa-expiry-date'])) ? date('Y-m-d\TH:i:sP', strtotime($attributes['visa-expiry-date'])) : null;
-        $visa_expiry_date =  (!empty($attributes['visa-expiry-date'])) ? date('Y-m-d', strtotime($attributes['visa-expiry-date'])) : null;
-        $number_of_dependants = (!empty($attributes['number-of-dependants'])) ? $attributes['number-of-dependants'] : 0;
+        $visa_expiry_date = (! empty($attributes['visa-expiry-date'])) ? date('Y-m-d', strtotime($attributes['visa-expiry-date'])) : null;
+        $number_of_dependants = (! empty($attributes['number-of-dependants'])) ? $attributes['number-of-dependants'] : 0;
 
         return [
 
@@ -170,11 +159,10 @@ class LeadDataList
             'Primary_Visa_Sub_Class__c'                 =>      Helpers::getVisa($attributes['visa']),
             'Primary_Purchase_Asset_Type__c'            =>      $this->purchase_list[0]['Asset_Type__c'] ?? null,
             'Primary_Purchase_Asset_Sub_Type__c'        =>      $this->purchase_list[0]['Asset_Sub_Type__c'] ?? null,
-            "Primary_Employment_Start_Date__c"          =>      $this->primary_income['attributes']['start-date'] ?? null,
-            "Primary_Employment_Situation__c"           =>      $this->primary_income['attributes']['income-situation'] ?? null,
+            'Primary_Employment_Start_Date__c'          =>      $this->primary_income['attributes']['start-date'] ?? null,
+            'Primary_Employment_Situation__c'           =>      $this->primary_income['attributes']['income-situation'] ?? null,
 
         ];
-
     }
 
     public function getSecondaryLeadMapping($id, $attributes)
@@ -182,8 +170,8 @@ class LeadDataList
         $salesforce = new SalesforceDataController();
         date_default_timezone_set('Australia/Adelaide');
         // $visa_expiry_date =  (!empty($attributes['visa-expiry-date'])) ? date('Y-m-d\TH:i:sP', strtotime($attributes['visa-expiry-date'])) : null;
-        $visa_expiry_date =  (!empty($attributes['visa-expiry-date'])) ? date('Y-m-d', strtotime($attributes['visa-expiry-date'])) : null;
-        $number_of_dependants = (!empty($attributes['number-of-dependants'])) ? $attributes['number-of-dependants'] : 0;
+        $visa_expiry_date = (! empty($attributes['visa-expiry-date'])) ? date('Y-m-d', strtotime($attributes['visa-expiry-date'])) : null;
+        $number_of_dependants = (! empty($attributes['number-of-dependants'])) ? $attributes['number-of-dependants'] : 0;
 
         return [
 
@@ -207,8 +195,8 @@ class LeadDataList
             'Secondary_Secondary_Country_of_Citiz__c'   =>      $attributes['secondary-country-of-citizenship'],
             'Secondary_Visa_Expiry_Date__c'             =>      $visa_expiry_date,
             'Secondary_Visa_Sub_Class__c'               =>      Helpers::getVisa($attributes['visa']),
-            "Secondary_Employment_Start_Date__c"        =>      ($this->secondary_income != null) ? $this->secondary_income['attributes']['start-date'] : null,
-            "Secondary_Employment_Situation__c"         =>      ($this->secondary_income != null) ? $this->secondary_income['attributes']['income-situation'] : null,
+            'Secondary_Employment_Start_Date__c'        =>      ($this->secondary_income != null) ? $this->secondary_income['attributes']['start-date'] : null,
+            'Secondary_Employment_Situation__c'         =>      ($this->secondary_income != null) ? $this->secondary_income['attributes']['income-situation'] : null,
 
         ];
     }
@@ -222,35 +210,39 @@ class LeadDataList
         $purchase_price = isset($this->purchase_list[0]['Purchase_Price__c']) ? $this->purchase_list[0]['Purchase_Price__c'] : null;
         $loan_type = $this->getLeadLoanType($attributes);
         $pos_path = ($loan_type == 'Unsecured Personal Loan' || $loan_type == 'Business Funding' || $loan_type == 'Property') ? 'LPA - Loan' : 'LPA - Roles';
-        
-        $isTickNFlick = $this->app->leads()->where('form', "Tick n Flick")->exists();
-        // $nod_submission_type = ($isTickNFlick) ? "Lead" : "Full Application";
-        $nod_submission_type = Helpers::setSubmissionType($this->app);
 
+        // $isTickNFlick = $this->app->leads()->where('form', "Tick n Flick")->exists();
+        // $nod_submission_type = ($isTickNFlick) ? "Lead" : "Full Application";
+        $isPMC = $this->app->leads()->where('form', 'Price My Car')->exists();
+        $nod_submission_type = Helpers::setSubmissionType($this->app);
+        
+        $commitments = $this->app->commitments()->get();
+        $terms = $this->formatTermsAndCommitments($commitments);
+        
         return  [
 
-            "Finance_For_Business_Purposes__c"  =>      $attributes['finance-for-business-purposes'],
-            "Loan_Type__c"                      =>      $loan_type,
-            "Bypass_Dupecheck__c"               =>      true,
-            "Lead_Application_Type__c"          =>      Helpers::getApplicationType($this->calculations),
-            "Lead_Loan_Amount__c"               =>      empty($attributes['lead-loan-amount']) ? $required_loan_amunt : $attributes['lead-loan-amount'],
-            "Loan_Purpose__c"                   =>      Helpers::getLeadPurpose($asset_type, $sub_asset_type, $loan_type),
-            "Primary_Purchase_Sale_Type__c"     =>      $attributes['sale-type'],
-            "Purchase_Price__c"                 =>      $purchase_price,
-            "Requested_Payment_Frequency__c"    =>      $attributes['requested-payment-frequency'],
-            "Channel__c"                        =>      $this->channel,
-            "Partition__c"                      =>      $this->partition,
-            "NODIFI_Submission_Type__c"         =>      $this->partition == "Nodifi" ? $nod_submission_type : null,
-            "Is_FullApp__c"                     =>      ($nod_submission_type == 'Full Application') ? true : false,
-            "RecordTypeId"                      =>      Helpers::getLeadRecordType($attributes['loan-type']),
-            "Closed_Reason__c"                  =>      null,
-            "From_Positive_Path__c"             =>      false,
-            "Latest_Comment__c"                 =>      null,
-            "Lead_Creation_Method__c"           =>      "Frontend Load",
-            "Positive_Path_Latest_Screen__c"    =>      $pos_path,
-            "Selected_Path__c"                  =>      "Lead Preliminary Assessment",
-            "Stage__c"                          =>      "Open",
-            "Status"                            =>      "New",
+            'Finance_For_Business_Purposes__c'  =>      $attributes['finance-for-business-purposes'],
+            'Loan_Type__c'                      =>      $loan_type,
+            'Bypass_Dupecheck__c'               =>      true,
+            'Lead_Application_Type__c'          =>      Helpers::getApplicationType($this->calculations),
+            'Lead_Loan_Amount__c'               =>      empty($attributes['lead-loan-amount']) ? $required_loan_amunt : $attributes['lead-loan-amount'],
+            'Loan_Purpose__c'                   =>      Helpers::getLeadPurpose($asset_type, $sub_asset_type, $loan_type),
+            'Primary_Purchase_Sale_Type__c'     =>      $attributes['sale-type'],
+            'Purchase_Price__c'                 =>      $purchase_price,
+            'Requested_Payment_Frequency__c'    =>      $attributes['requested-payment-frequency'],
+            'Channel__c'                        =>      $this->channel,
+            'Partition__c'                      =>      $this->partition,
+            'NODIFI_Submission_Type__c'         =>      $this->partition == 'Nodifi' ? $nod_submission_type : null,
+            'Is_FullApp__c'                     =>      ($nod_submission_type == 'Full Application') ? true : false,
+            'RecordTypeId'                      =>      Helpers::getLeadRecordType($attributes['loan-type']),
+            'Closed_Reason__c'                  =>      null,
+            'From_Positive_Path__c'             =>      false,
+            'Latest_Comment__c'                 =>      null,
+            'Lead_Creation_Method__c'           =>      'Frontend Load',
+            'Positive_Path_Latest_Screen__c'    =>      $pos_path,
+            'Selected_Path__c'                  =>      'Lead Preliminary Assessment',
+            'Stage__c'                          =>      'Open',
+            'Status'                            =>      'New',
             'Inbound_Submission_Comments__c'    =>      $attributes['submission-comments'],
             'Client_Ideal_Repayment__c'         =>      number_format((float) $attributes['quoted-monthly-payments'], 2, '.', ''),
             // 'Term_Requested__c'                 =>      $attributes['quoted-term-months'] . ' months', Commenting this for now until FE resolved the issue in Indicative Quote
@@ -258,38 +250,31 @@ class LeadDataList
             'Balloon_Requested__c'              =>      $attributes['quoted-balloon'],
             'Mentioned_Rate__c'                 =>      $attributes['quoted-customer-rate'],
             'Scenario__c'                       =>      $this->sub->sf_scenario ?? null,
+            'LeadSource'                        =>      $isPMC ? 'Price My Car' : null,
+            'Accepted_Nodifi_Terms__c'          =>      $terms
 
         ];
-
-
     }
 
     private function setLocation($current_address, $person_id, $occupancies = null, $addresses = null)
     {
-        if (!empty($current_address)) {
-
-            if($occupancies!=null){
-                list($current_address) = Helpers::getCurrentOccupancy($occupancies, $addresses, $person_id);
+        if (! empty($current_address)) {
+            if ($occupancies != null) {
+                [$current_address] = Helpers::getCurrentOccupancy($occupancies, $addresses, $person_id);
             }
 
             return Helpers::getLocation($current_address);
         }
 
-        return null;
     }
 
     private function getLeadLoanType($loan)
     {
-
-        if ($loan['loan-type'] == "Unsecured") {
-            if ($loan['finance-for-business-purposes'] == "Yes") {
-
-                $loan_type = "Business Funding";
-
+        if ($loan['loan-type'] == 'Unsecured') {
+            if ($loan['finance-for-business-purposes'] == 'Yes') {
+                $loan_type = 'Business Funding';
             } else {
-
-                $loan_type = "Unsecured Personal Loan";
-
+                $loan_type = 'Unsecured Personal Loan';
             }
         } else {
             $loan_type = $loan['loan-type'];
@@ -297,11 +282,28 @@ class LeadDataList
 
         return $loan_type;
     }
+    
+    private function formatTermsAndCommitments($commitments){
+        
+        $terms = "";
+        
+        foreach ($commitments as $commitment) {
+            $dateTerm = date('Y-m-d', strtotime($commitment->created_at));
+            $terms .= "<b>Date: </b>". $dateTerm ."<br>";
+            $terms .= "<b>Terms and Conditions: </b>";
+            $commTerms = $commitment->terms()->pluck('content')->toArray();
+            $terms .= "<ul>";
+            foreach ($commTerms as $content) {
+                $terms .= "<li>".$content."</li><br>";
+            }
+            $terms .= "</ul>";
+            $terms .= "<br><br>";
+        }
+        
+        return $terms;
+    }
 
 
 
 
 }
-
-
-?>

@@ -2,11 +2,10 @@
 
 namespace App\Console\Commands;
 
-use Illuminate\Console\Command;
-use Symfony\Component\Process\Exception\ProcessFailedException;
-use Symfony\Component\Process\Process;
 use App\Http\Helpers\Console;
+use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Artisan;
+use Symfony\Component\Process\Process;
 
 class TestCommand extends Command
 {
@@ -25,15 +24,14 @@ class TestCommand extends Command
      * {--debug} option
      *
      *  - when included, additional logs will be output
-	 *
-     * {--include} option
-	 *
-	 * - this option only runs the ids specified (e.g. --include=1,2,3)
-	 *
-     * {--exclude} option
-	 *
-	 * - this option does not run the ids specified (e.g. --exclude=4,5,6)
      *
+     * {--include} option
+     *
+     * - this option only runs the ids specified (e.g. --include=1,2,3)
+     *
+     * {--exclude} option
+     *
+     * - this option does not run the ids specified (e.g. --exclude=4,5,6)
      */
     protected $signature = 'test {name?} {--d|debug} {--x|exclude}';
 
@@ -42,11 +40,11 @@ class TestCommand extends Command
      *
      * @var string
      */
-	protected $description = 'Continuos integration script';
+    protected $description = 'Continuos integration script';
 
-	private $debug;
-	private $exclude;
-	private $commands;
+    private $debug;
+    private $exclude;
+    private $commands;
 
     /**
      * Create a new command instance.
@@ -65,245 +63,232 @@ class TestCommand extends Command
      */
     public function handle()
     {
-		// arguments
+        // arguments
 
-		$nameArg = $this->argument('name');
+        $nameArg = $this->argument('name');
 
-		// options
+        // options
 
-		$this->debug = $this->option('debug');
-		$this->exclude = $this->option('exclude');
+        $this->debug = $this->option('debug');
+        $this->exclude = $this->option('exclude');
 
-		// config
+        // config
 
-		$this->commands = $this->getParsedConfigCommands();
+        $this->commands = $this->getParsedConfigCommands();
 
-		if ($nameArg == "list") {
-			$this->logList($this->commands); die();
-		}
+        if ($nameArg == 'list') {
+            $this->logList($this->commands);
+            die();
+        }
 
-		// if arg is null run all tests else filter them
-		$commands = is_null($nameArg) ? $this->commands : $this->filterCommands($nameArg);
+        // if arg is null run all tests else filter them
+        $commands = is_null($nameArg) ? $this->commands : $this->filterCommands($nameArg);
 
         $passed = true;
 
-        foreach($commands as $name => $command) {
+        foreach ($commands as $name => $command) {
+            $debug = $this->debug ? ' --debug' : '';
 
-        	$debug = $this->debug ? ' --debug' : '';
+            $id = array_search($name, $this->getCommandNames()) + 1;
 
-			$id = array_search($name, $this->getCommandNames()) + 1;
+            $this->logStart("Test $id - '$name' : $command$debug");
 
-			$this->logStart("Test $id - '$name' : $command$debug");
+            $process = new Process(explode(' ', $command.$debug));
+            $process->setTimeout(config('test.settings.timeout'));
+            $process->start();
 
-			$process = new Process(explode(' ', $command.$debug));
-			$process->setTimeout(config('test.settings.timeout'));
-	        $process->start();
+            foreach ($process as $type => $data) {
+                if ($process::OUT === $type) {
+                    echo $data;
+                } else { // $process::ERR === $type
+                    echo $data;
+                }
+            }
 
-			foreach ($process as $type => $data) {
-			    if ($process::OUT === $type) {
-			        echo $data;
-			    } else { // $process::ERR === $type
-			        echo $data;
-			    }
-			}
+            if (! $process->isSuccessful()) {
+                $passed = false;
+                $this->logTestResultFail();
+                break;
+            } else {
+                $this->logTestResultPass();
+            }
+        }
 
-			if (!$process->isSuccessful()) {
-				$passed = false;
-				$this->logTestResultFail();
-				break;
-			} else {
-				$this->logTestResultPass();
-			}
-
-		}
-
-		if (!$passed) {
-			$this->logFinalFail();
-		} else {
-			if (!$nameArg) { // all tests have run
-				$this->logFinalPass();
-			}
-		}
-
+        if (! $passed) {
+            $this->logFinalFail();
+        } else {
+            if (! $nameArg) { // all tests have run
+                $this->logFinalPass();
+            }
+        }
     }
 
-    private function getParsedConfigCommands() {
+    private function getParsedConfigCommands()
+    {
+        $allCommands = array_map(function ($test) {
+            return $test['command'];
+        }, config('test.tests'));
 
-		$allCommands = array_map(function($test) {
-			return $test['command'];
-		}, config('test.tests'));
-
-	    foreach($allCommands as $name => $command) {
-
-	        $allParsedCommands[$name] = str_replace("phpunit", config('test.settings.paths.phpunit'), $command);
+        foreach ($allCommands as $name => $command) {
+            $allParsedCommands[$name] = str_replace('phpunit', config('test.settings.paths.phpunit'), $command);
         }
 
         return $allParsedCommands;
     }
 
-    private function logStart($message) {
-
+    private function logStart($message)
+    {
         Console::log('');
-    	Console::info($message);
-    	Console::log('');
-    	Console::log('Running...');
-    	Console::log('');
+        Console::info($message);
+        Console::log('');
+        Console::log('Running...');
+        Console::log('');
     }
 
-    private function logTestResultFail() {
+    private function logTestResultFail()
+    {
+        Console::log('');
+        Console::alert('Result: fail');
+        Console::log('');
+        Console::log('--------------------------------------------------');
+    }
 
-    	Console::log('');
-		Console::alert('Result: fail');
-		Console::log('');
-		Console::log('--------------------------------------------------');
-	}
+    private function logTestResultPass()
+    {
+        Console::log('');
+        Console::success('Result: pass');
+        Console::log('');
+        Console::log('--------------------------------------------------');
+    }
 
-    private function logTestResultPass() {
+    private function logFinalFail()
+    {
+        Console::log('');
+        Console::alert('Tests FAILED. Please fix before git push. See test details in the output above.');
+        Console::log('');
+    }
 
-		Console::log('');
-		Console::success('Result: pass');
-		Console::log('');
-		Console::log('--------------------------------------------------');
-	}
+    private function logFinalPass()
+    {
+        Console::log('');
+        Console::success('All tests PASSED. Great Job! You may push your changes if you wish.');
+        Console::log('');
+    }
 
-	private function logFinalFail() {
+    private function logList($commands)
+    {
+        // src: https://tinyurl.com/ybvbpevd (Table layouts)
 
-    	Console::log('');
-	    Console::alert('Tests FAILED. Please fix before git push. See test details in the output above.');
-    	Console::log('');
-	}
+        $phpunitCommand = config('test.settings.paths.phpunit');
 
-	private function logFinalPass() {
+        $headers = ['ID', 'NAME', "COMMAND [$phpunitCommand]"];
 
-		Console::log('');
-	    Console::success('All tests PASSED. Great Job! You may push your changes if you wish.');
-		Console::log('');
-	}
+        $output = [];
+        foreach ($commands as $name => $command) {
+            $commandId = array_search($name, $this->getCommandNames()) + 1;
+            $command = explode(' ', $command)[1];
 
-	private function logList($commands)
-	{
-		// src: https://tinyurl.com/ybvbpevd (Table layouts)
+            $output[] = [
+                $commandId,
+                $name,
+                $command,
+            ];
+        }
 
-		$phpunitCommand = config('test.settings.paths.phpunit');
+        $this->table($headers, $output);
+    }
 
-		$headers = ['ID', 'NAME', "COMMAND [$phpunitCommand]"];
+    private function logTestNotFound($testName)
+    {
+        Console::alert("Error: test '$testName' not found");
+        Console::log("Hint 1: run 'php artisan config:cache' to refresh the config cache");
+        Console::log("Hint 2: run 'php artisan test list' to see all tests");
+    }
 
-		$output = [];
-		foreach($commands as $name => $command)
-		{
-			$commandId = array_search($name, $this->getCommandNames()) + 1;
-			$command = explode(' ', $command)[1];
+    private function filterCommands($filter)
+    {
+        $filter = explode(',', $filter);
 
-			$output[] = [
-				$commandId,
-				$name,
-				$command
-			];
-		}
+        $filter = array_filter($filter, function ($name) {
+            return ! empty($name);
+        });
+        $filter = array_map(function ($name) {
+            return trim($name);
+        }, $filter);
 
-		$this->table($headers, $output);
-	}
+        $filter = $this->parseRanges($filter);
 
-	private function logTestNotFound($testName) {
+        $filtered = [];
 
-		Console::alert("Error: test '$testName' not found");
-		Console::log("Hint 1: run 'php artisan config:cache' to refresh the config cache");
-		Console::log("Hint 2: run 'php artisan test list' to see all tests");
-	}
+        foreach ($this->commands as $name => $command) {
+            // So we're checking for either an id and/or a name in the filter
+            $commandId = array_search($name, $this->getCommandNames()) + 1;
+            $excludeCondition = ! in_array($commandId, $filter) && ! in_array($name, $filter);
+            $includeCondition = in_array($commandId, $filter) || in_array($name, $filter);
 
-	private function filterCommands($filter)
-	{
-		$filter = explode(',', $filter);
+            $condition = ($this->exclude) ? $excludeCondition : $includeCondition;
 
-		$filter = array_filter($filter, function($name) {
-			return !empty($name);
-		});
-		$filter = array_map(function($name) {
-			return trim($name);
-		}, $filter);
+            if ($condition) {
+                $filtered[$name] = $command;
+            }
+        }
 
-		$filter = $this->parseRanges($filter);
+        Console::info("\nRunning the following command(s)...");
+        $this->logList($filtered);
 
-		$filtered = [];
+        return $filtered;
+    }
 
-		foreach($this->commands as $name => $command)
-		{
-			// So we're checking for either an id and/or a name in the filter
-			$commandId = array_search($name, $this->getCommandNames()) + 1;
-			$excludeCondition = !in_array($commandId, $filter) && !in_array($name, $filter);
-			$includeCondition = in_array($commandId, $filter) || in_array($name, $filter);
+    private function parseRanges($input)
+    {
+        $output = [];
+        foreach ($input as $key) {
+            if (! str_contains($key, '-')) {
+                $output[] = $key;
+            } else {
+                $ranges = explode('-', $key);
+                $min = $ranges[0];
+                $max = $ranges[1];
 
-			$condition = ($this->exclude) ? $excludeCondition : $includeCondition;
+                if (! is_numeric($min)) {
+                    $output[] = $key;
+                } elseif (! is_numeric($max)) {
+                    if ($max == 'end') {
+                        $min = intval($min);
+                        $max = count($this->getCommandNames());
+                        while ($min <= $max) {
+                            $output[] = strval($min);
+                            $min++;
+                        }
+                    } else {
+                        $output[] = $key;
+                    }
+                } else {
+                    $min = intval($min);
+                    $max = intval($max);
 
-			if ($condition) {
-				$filtered[$name] = $command;
-			}
-		}
+                    if ($min > $max) {
+                        Console::alert("Range [$key] error: Min $min is greater than Max $max");
+                        die();
+                    } elseif ($min < 1 || $max > count($this->commands)) {
+                        Console::alert("Range [$key] error: Min $min or Max $max IDs does not exist in test list.");
+                        Artisan::call('test list');
+                        die();
+                    } else {
+                        while ($min <= $max) {
+                            $output[] = strval($min);
+                            $min++;
+                        }
+                    }
+                }
+            }
+        }
 
-		Console::info("\nRunning the following command(s)...");
-		$this->logList($filtered);
+        return $output;
+    }
 
-		return $filtered;
-	}
-
-	private function parseRanges($input)
-	{
-		$output = [];
-		foreach($input as $key)
-		{
-			if (!str_contains($key, '-')) {
-				$output[] = $key;
-			}
-			else
-			{
-				$ranges = explode('-', $key);
-				$min = $ranges[0];
-				$max = $ranges[1];
-
-				if (!is_numeric($min)) {
-					$output[] = $key;
-				}
-				else if (!is_numeric($max))
-				{
-					if ($max == 'end')
-					{
-						$min = intval($min);
-						$max = count($this->getCommandNames());
-						while($min <= $max) {
-							$output[] = strval($min);
-							$min++;
-						}
-					} else {
-						$output[] = $key;
-					}
-				}
-				else
-				{
-					$min = intval($min);
-					$max = intval($max);
-
-					if ($min > $max) {
-						Console::alert("Range [$key] error: Min $min is greater than Max $max"); die();
-					}
-					else if ($min < 1 || $max > count($this->commands)) {
-						Console::alert("Range [$key] error: Min $min or Max $max IDs does not exist in test list.");
-						Artisan::call('test list');
-						die();
-					}
-					else {
-						while($min <= $max) {
-							$output[] = strval($min);
-							$min++;
-						}
-					}
-				}
-			}
-		}
-
-		return $output;
-	}
-
-	private function getCommandNames() {
-		return array_keys($this->commands);
-	}
+    private function getCommandNames()
+    {
+        return array_keys($this->commands);
+    }
 }

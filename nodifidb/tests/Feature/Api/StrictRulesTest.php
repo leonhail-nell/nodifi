@@ -11,11 +11,11 @@ class StrictRulesTest extends ApiTestCase
 {
     // See other Variables in Parent Class
 
-	/**
+    /**
      * Can be set to refresh / delete
      * null - recreates database. basically cleans it up
      * retain - retains data
-     * delete - deletes tenant and database
+     * delete - deletes tenant and database.
      */
     protected $databaseSetting = 'retain';
     // Sometimes there's an issue where there are too many db connections,
@@ -29,14 +29,18 @@ class StrictRulesTest extends ApiTestCase
     private $scenarioNumber;
 
     // This runs every for testFunction
-    public function setUp(): void {
+    public function setUp(): void
+    {
         parent::setUp();
     }
 
     // Add any one time initializations here
-    protected function init() {}
+    protected function init()
+    {
+    }
 
-    public function testStart() {
+    public function testStart()
+    {
         $this->start();
     }
 
@@ -50,25 +54,26 @@ class StrictRulesTest extends ApiTestCase
                         ->select('validation_rules.id as rule_id', 'fields.name as field', 'strict', 'data')
                         ->get()->toArray();
 
-        $this->description("Tests strict rules functionality via API with rules: \n" . json_encode($rules, JSON_PRETTY_PRINT));
+        $this->description("Tests strict rules functionality via API with rules: \n".json_encode($rules, JSON_PRETTY_PRINT));
 
-        $this->runFirstScenario('passing', "Field has value.", 'post');
-        $this->runFirstScenario('passing', "Field has value.", 'patch');
-        $this->runFirstScenario('failing', "Field is NULL.", 'post');
-        $this->runFirstScenario('failing', "Field is NULL.", 'patch');
+        $this->runFirstScenario('passing', 'Field has value.', 'post');
+        $this->runFirstScenario('passing', 'Field has value.', 'patch');
+        $this->runFirstScenario('failing', 'Field is NULL.', 'post');
+        $this->runFirstScenario('failing', 'Field is NULL.', 'patch');
 
-        $this->runSecondScenario('passing', "Field is in selection.", 'post');
-        $this->runSecondScenario('passing', "Field is in selection.", 'patch');
-        $this->runSecondScenario('failing', "Field is NOT in selection.", 'post');
-        $this->runSecondScenario('failing', "Field is NOT in selection.", 'patch');
+        $this->runSecondScenario('passing', 'Field is in selection.', 'post');
+        $this->runSecondScenario('passing', 'Field is in selection.', 'patch');
+        $this->runSecondScenario('failing', 'Field is NOT in selection.', 'post');
+        $this->runSecondScenario('failing', 'Field is NOT in selection.', 'patch');
 
-        $this->runThirdScenario("[GET] Test with validation engine via query param validate=1");
-        $this->runFourthScenario("[POST] Test with validation engine via query param validate=1");
+        $this->runThirdScenario('[GET] Test with validation engine via query param validate=1');
+        $this->runFourthScenario('[POST] Test with validation engine via query param validate=1');
     }
 
     // ************************************************************
 
-    public function testEnd() {
+    public function testEnd()
+    {
         $this->end();
     }
 
@@ -102,18 +107,18 @@ class StrictRulesTest extends ApiTestCase
                 break;
 
             default:
-                # code...
+                // code...
                 break;
         }
 
         $content = json_decode($response->content());
 
-        $assertion = !isset($content->exception);
+        $assertion = ! isset($content->exception);
         $expected = ($this->scenarioType == 'passing') ? 'Exception is null' : 'Exception is NOT null';
         $actual = $assertion ? 'Exception is null' : 'Exception is NOT null';
 
         $this->debug([
-            'endpoint' => "[$httpMethod] " . $this->endpoint(),
+            'endpoint' => "[$httpMethod] ".$this->endpoint(),
             'response_payload' => [
                 'asset_id' => isset($content->data) ? $content->data->id : null,
                 'exception' => $content->exception ?? null,
@@ -150,18 +155,18 @@ class StrictRulesTest extends ApiTestCase
                 break;
 
             default:
-                # code...
+                // code...
                 break;
         }
 
         $content = json_decode($response->content());
 
-        $assertion = !isset($content->exception);
+        $assertion = ! isset($content->exception);
         $expected = ($this->scenarioType == 'passing') ? 'Exception is null' : 'Exception is NOT null';
         $actual = $assertion ? 'Exception is null' : 'Exception is NOT null';
 
         $this->debug([
-            'endpoint' => "[$httpMethod] " . $this->endpoint(),
+            'endpoint' => "[$httpMethod] ".$this->endpoint(),
             'response_payload' => [
                 'asset_id' => isset($content->data) ? $content->data->id : null,
                 'exception' => $content->exception ?? null,
@@ -202,12 +207,12 @@ class StrictRulesTest extends ApiTestCase
         $actual = $assertion ? $expected : 'Record has validation records';
 
         $this->debug([
-            'endpoint' => "[GET] " . $this->endpoint(),
+            'endpoint' => '[GET] '.$this->endpoint(),
             'asset' => [
                 'id' => $record->id,
                 'asset_description' => $record->asset_description,
                 'validations' => $validations->pluck('id'),
-            ]
+            ],
         ]);
 
         $this->result($assertion);
@@ -242,13 +247,13 @@ class StrictRulesTest extends ApiTestCase
         $actual = $assertion ? $expected : 'Exception is null or there are validation records';
 
         $this->debug([
-            'endpoint' => "[POST] " . $this->endpoint(),
+            'endpoint' => '[POST] '.$this->endpoint(),
             'request_body' => $this->body,
             'validations_count' => $validationsCount,
             'response_payload' => [
                 'exception' => $assertion ? $content->exception : null,
                 'message' => $assertion ? $content->message : null,
-            ]
+            ],
         ]);
 
         $this->result($assertion);
@@ -265,8 +270,7 @@ class StrictRulesTest extends ApiTestCase
     {
         if ($this->scenarioNumber == 1 && $this->scenarioType == 'failing') {
             $body['data']['attributes']['asset-description'] = '';
-        }
-        else if ($this->scenarioType == 'passing') {
+        } elseif ($this->scenarioType == 'passing') {
             $body['data']['attributes']['bank-account-name'] = 'Banco De Oro';
         }
     }

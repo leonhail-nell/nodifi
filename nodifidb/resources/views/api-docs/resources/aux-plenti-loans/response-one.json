@@ -1,0 +1,36 @@
+{
+    "data": {
+        "type": "aux-plenti-loans",
+        "id": "1",
+        "attributes": {
+            "customer-reason": "LowerMonthlyPayment",
+            "customer-reason-explanation": "Test reason explnation",
+            "customer-paid-method-when-loan-due": "Cash",
+            "created-at": "2021-12-01 07:12:05",
+            "updated-at": "2021-12-01 07:12:05"
+        },
+        "relationships": {
+            "application": {
+                "data": {
+                    "type": "applications",
+                    "id": "1"
+                }
+            },
+            "loan": {
+                "data": {
+                    "type": "loans",
+                    "id": "1"
+                }
+            },
+            "validations": {
+                "meta": {
+                    "data-excluded": 1
+                },
+                "links": {
+                    "self": "http://nodifi.dat.test/api/v1/aux-plenti-loans/1/relationships/validations",
+                    "related": "http://nodifi.dat.test/api/v1/aux-plenti-loans/1/validations"
+                }
+            }
+        }
+    }
+}

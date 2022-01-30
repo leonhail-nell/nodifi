@@ -1,15 +1,12 @@
-<?php 
+<?php
 
 namespace App\Http\Helpers\SalesforceApi;
 
-use Illuminate\Support\ServiceProvider;
 use App\Http\Helpers\SalesforceApi\Davispeixoto\ForceDotComToolkitForPhp\SforceEnterpriseClient as Client;
+use Illuminate\Support\ServiceProvider;
 
 /**
- * Class SalesforceServiceProvider
- * @package Davispeixoto\Laravel5Salesforce
- *
- * The Laravel Service Provider for Salesforce Service
+ * Class SalesforceServiceProvider.
  */
 class SalesforceServiceProvider extends ServiceProvider
 {
@@ -32,13 +29,9 @@ class SalesforceServiceProvider extends ServiceProvider
      */
     public function register()
     {
-        $config = __DIR__ . '/config/config.php';
-        $this->mergeConfigFrom($config, 'salesforce');
-        $this->publishes([$config => config_path('salesforce.php')]);
-
         $this->app->singleton('salesforce', function ($app) {
             $sf = new Salesforce(new Client());
-            $sf->connect($app['config']);
+            $sf->connect($app['config']->get('salesforce'));
 
             return $sf;
         });

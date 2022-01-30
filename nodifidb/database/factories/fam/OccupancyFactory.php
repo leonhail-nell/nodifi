@@ -2,8 +2,8 @@
 
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 
-use App\Models\Application\Occupancy;
 use App\Http\Helpers\Tests\FactoryHelpers as Helper;
+use App\Models\Application\Occupancy;
 use Faker\Generator as Faker;
 
 $factory->define(Occupancy::class, function (Faker $faker) {

@@ -3,7 +3,6 @@
 namespace App\Models\Application;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Collection;
 
 class Liability extends Model
 {
@@ -86,63 +85,56 @@ class Liability extends Model
     }
 
     /**
-     * Return Application attached
+     * Return Application attached.
      */
-
     public function application()
     {
         return $this->belongsTo('\App\Models\Application\Application');
     }
 
     /**
-     * Return businesses attached
+     * Return businesses attached.
      */
-
     public function businesses()
     {
         return $this->morphedByMany('\App\Models\Application\Business', 'liabilityable');
     }
 
     /**
-     * Return people attached
+     * Return people attached.
      */
-
     public function people()
     {
         return $this->morphedByMany('\App\Models\Application\Person', 'liabilityable');
     }
 
     /**
-     * Return assets attached
+     * Return assets attached.
      */
-
     public function assets()
     {
         return $this->morphToMany('\App\Models\Application\Asset', 'assetable');
     }
 
     /**
-     * Return expenses attached
+     * Return expenses attached.
      */
-
     public function expenses()
     {
         return $this->morphToMany('\App\Models\Application\Expense', 'expenseable');
     }
 
     /**
-     * Return kind attached
+     * Return kind attached.
      */
-
     public function kind()
     {
         return $this->belongsTo('\App\Models\Application\Kind');
     }
 
     /**
-     * Return validations attached
+     * Return validations attached.
      */
-
     public function validations()
     {
         return $this->morphMany('\App\Models\Application\Validation', 'validatable');

@@ -32,11 +32,11 @@ class NodifiServices
         return $next($request);
     }
 
-    private function checkMethodForQueryService() {
-
+    private function checkMethodForQueryService()
+    {
         $services = Service::list();
 
-        foreach($services as $service) {
+        foreach ($services as $service) {
             $service->cannotRun();
         }
     }

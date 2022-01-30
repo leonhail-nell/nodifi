@@ -7,7 +7,6 @@ use Illuminate\Support\Facades\DB;
 
 class UserSettingsTestSeeder extends Seeder
 {
-
     /**
      * Run the database seeds.
      *
@@ -24,13 +23,13 @@ class UserSettingsTestSeeder extends Seeder
                 'settingable_id'     => 1,
                 'settingable_type'   => 'users',
                 'bid'                => 0,
-                'b2b'                => 1
+                'b2b'                => 1,
             ],
             [
                 'settingable_id'     => $users::where('username', 'user1')->first()->id,
                 'settingable_type'   => 'users',
                 'bid'                => 0,
-                'b2b'                => 0
+                'b2b'                => 0,
             ],
         ]);
     }

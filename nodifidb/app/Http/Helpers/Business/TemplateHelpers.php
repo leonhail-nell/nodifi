@@ -7,61 +7,60 @@ use Illuminate\Support\Str;
 
 class TemplateHelpers
 {
-    static function attachLoan($app, $kindId, $attributes = [])
+    public static function attachLoan($app, $kindId, $attributes = [])
     {
         $loan = $app->loan()->where($attributes);
+
         return self::attachToOne($app, $loan, 'loans', $kindId, $attributes);
     }
 
-    static function attachBusiness($app, $kindId, $attributes = [])
+    public static function attachBusiness($app, $kindId, $attributes = [])
     {
         $businesses = $app->businesses();
         $business = $businesses->where('kind_id', $kindId)->where($attributes);
+
         return self::attachToMany($app, $business, 'businesses', $kindId, $attributes);
     }
 
-    static function attachPerson($app, $kindId, $attributes = [])
+    public static function attachPerson($app, $kindId, $attributes = [])
     {
         $people = $app->people();
         $person = $people->where('kind_id', $kindId);
+
         return self::attachToMany($app, $person, 'people', $kindId, $attributes);
     }
 
-    static function attachToOne($app, $appResource, $appResourceType, $kindId, $attributes = [])
+    public static function attachToOne($app, $appResource, $appResourceType, $kindId, $attributes = [])
     {
         $kind = Resources::getClass('kinds')::find($kindId);
 
-        if ($appResource->exists())
-        {
+        if ($appResource->exists()) {
             $appResource = $appResource->first();
             $appResourceKind = $appResource->kind()->first();
 
             if ($appResourceKind->id != $kind->id) {
                 $appResourceType = ucwords(Str::plural($appResourceType));
                 abort(400, "Cannot build template. Incorrect $appResourceType [$appResource->id] - Kind ($appResourceKind->name).");
-            }
-            else {
+            } else {
                 return $appResource;
             }
-        }
-        else {
+        } else {
             return self::attachApplicationResource($app, $appResourceType, $kind, $attributes);
         }
     }
 
-    static function attachToMany($app, $appResource, $appResourceType, $kindId, $attributes)
+    public static function attachToMany($app, $appResource, $appResourceType, $kindId, $attributes)
     {
         $kind = Resources::getClass('kinds')::find($kindId);
 
         if ($appResource->exists()) {
             return $appResource->first();
-        }
-        else {
+        } else {
             return self::attachApplicationResource($app, $appResourceType, $kind, $attributes);
         }
     }
 
-    static function attachApplicationResource($app, $appResourceType, $kind, $attributes)
+    public static function attachApplicationResource($app, $appResourceType, $kind, $attributes)
     {
         $resource = Resources::getModel($appResourceType);
 
@@ -70,7 +69,7 @@ class TemplateHelpers
         $resource->application()->associate($app);
 
         if ($attributes) {
-            foreach($attributes as $field => $value) {
+            foreach ($attributes as $field => $value) {
                 $resource->$field = $value;
             }
         }
@@ -80,16 +79,15 @@ class TemplateHelpers
         return $resource;
     }
 
-    static function relateParts($app, $partKind, $parentPart, $childPart, $attributes = [])
+    public static function relateParts($app, $partKind, $parentPart, $childPart, $attributes = [])
     {
         $part = $app->parts()->where('kind_id', $partKind)->where($attributes);
 
-        if ($part->doesntExist())
-        {
+        if ($part->doesntExist()) {
             $part = Resources::getModel('parts');
 
             if ($attributes) {
-                foreach($attributes as $field => $value) {
+                foreach ($attributes as $field => $value) {
                     $part->$field = $value;
                 }
             }
@@ -101,9 +99,7 @@ class TemplateHelpers
             $part->child()->associate($childPart);
 
             $part->save();
-        }
-        else
-        {
+        } else {
             $part = $part->first();
 
             if ($part->parent()->doesntExist()) {

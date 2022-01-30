@@ -8,12 +8,11 @@ use Closure;
 /**
  * note:
  * * solution source: https://stackoverflow.com/questions/44145080/laravel-passport-get-client-id-by-access-token
- * * Update if Passport package gets a breaking change
+ * * Update if Passport package gets a breaking change.
  */
 class AuthToken
 {
     /**
-     *
      * @param  \Illuminate\Http\Request  $request
      * @param  \Closure  $next
      * @return mixed
@@ -22,11 +21,15 @@ class AuthToken
     {
         $bearerToken = $request->bearerToken();
 
-        if (is_null($bearerToken)) return $next($request);
+        if (is_null($bearerToken)) {
+            return $next($request);
+        }
 
         $passportToken = $this->getPassportToken($bearerToken);
 
-        if (is_null($passportToken)) return $next($request);
+        if (is_null($passportToken)) {
+            return $next($request);
+        }
 
         $passportClient = $passportToken->client()->first();
 
@@ -56,7 +59,8 @@ class AuthToken
         return $token->setConnection('tenant')->find($tokenId);
     }
 
-    private function isTokenActive($expires_at) {
+    private function isTokenActive($expires_at)
+    {
         return Carbon::now() < Carbon::parse($expires_at);
     }
 }

@@ -1,0 +1,20 @@
+{
+    "data": {
+        "type": "term-groups",
+        "id": "1",
+        "attributes": {
+            "slug": "plenti-submission-terms-1",
+            "source": "api"
+        },
+        "relationships": {
+            "terms": {
+                "data": [
+                    {
+                        "type": "terms",
+                        "id": "1"
+                    }
+                ]
+            }
+        }
+    }
+}

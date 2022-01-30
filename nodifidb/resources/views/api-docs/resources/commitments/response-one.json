@@ -1,0 +1,51 @@
+{
+    "data": {
+        "type": "commitments",
+        "id": "1",
+        "attributes": {
+            "created-at": "2021-11-29 05:36:08",
+            "updated-at": "2021-11-29 05:36:08"
+        },
+        "relationships": {
+            "application": {
+                "data": {
+                    "type": "applications",
+                    "id": "1"
+                }
+            },
+            "terms": {
+                "data": [
+                    {
+                        "type": "terms",
+                        "id": "1"
+                    }
+                ]
+            },
+            "committed-people": {
+                "data": [
+                    {
+                        "type": "people",
+                        "id": "1"
+                    }
+                ]
+            },
+            "committed-businesses": {
+                "data": [
+                    {
+                        "type": "businesses",
+                        "id": "1"
+                    }
+                ]
+            },
+            "committed-users": {
+                "data": [],
+                "meta": {
+                    "data-filtered-by-auth": 1
+                }
+            },
+            "committer": {
+                "data": null
+            }
+        }
+    }
+}

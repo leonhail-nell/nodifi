@@ -20,7 +20,8 @@ class Adapter extends BaseAdapter
         event(new Created($application, []));
     }
 
-    protected function updated(Application $application) {
+    protected function updated(Application $application)
+    {
         event(new Updated($application));
     }
 
@@ -161,13 +162,33 @@ class Adapter extends BaseAdapter
     {
         return $this->hasMany();
     }
-    
+
     protected function auxPeople()
     {
         return $this->hasMany();
     }
 
+    protected function auxIncomes()
+    {
+        return $this->hasMany();
+    }
+
+    protected function auxLoans()
+    {
+        return $this->hasMany();
+    }
+
+    protected function commitments()
+    {
+        return $this->hasMany();
+    }
+
     protected function eventLogs()
+    {
+        return $this->hasMany();
+    }
+
+    protected function lenderSubs()
     {
         return $this->hasMany();
     }

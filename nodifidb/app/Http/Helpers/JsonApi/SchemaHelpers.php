@@ -11,8 +11,7 @@ class SchemaHelpers
         $fields = Resources::getSchemaFields($resourceType);
 
         $fieldsValues = [];
-        foreach($fields as $name => $type)
-        {
+        foreach ($fields as $name => $type) {
             $value = $resource->$name;
             $name = str_replace('_', '-', $name);
 
@@ -22,8 +21,8 @@ class SchemaHelpers
         return $fieldsValues;
     }
 
-    private static function getCustomFieldFormat($value, $type) {
-
+    private static function getCustomFieldFormat($value, $type)
+    {
         switch ($type) {
             case 'date':
             case 'datetime':
@@ -42,6 +41,7 @@ class SchemaHelpers
     private static function dateFieldFormat($type, $value)
     {
         $format = in_array($type, ['date', 'datetime:Y-m-d']) ? 'Y-m-d' : 'Y-m-d H:i:s';
+
         return Carbon::parse($value)->format($format);
     }
 }

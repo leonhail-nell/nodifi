@@ -29,7 +29,7 @@ class BoxAPIServiceProviderLaravel4 extends ServiceProvider
 
         // create appuser
         $app['boxappuser'] = $app->share(function ($app) {
-            return new BoxAppUser( $app['config']->get('boxapi::config') );
+            return new BoxAppUser($app['config']->get('boxapi::config'));
         });
 
         $app->alias('boxappuser', 'App\Helpers\Boxapi\BoxAppUser');

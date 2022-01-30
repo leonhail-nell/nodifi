@@ -1,6 +1,6 @@
 <?php
 
-return array(
+return [
     'resource' => 'occupancies',
     [
         'id'          => '1',
@@ -31,5 +31,5 @@ return array(
         'id'          => '6',
         'active'      => 1,
         'name'        => 'residential_category',
-    ]
-);
+    ],
+];

@@ -13,15 +13,15 @@ class ThemesTableSeeder extends ThemeSeeder
     // DO NOT remove any records (we may add soft deletes / deactivation flags later)
     // Theme slugs MUST be kebab-case (the integrityCheck will catch this)
 
-    protected function data(): Array
+    protected function data(): array
     {
-        return array(
+        return [
             [
                 'id'              => 1,
                 'name'            => 'Nodifi Default',
                 'slug'            => 'nodifi-default',
-                'organisation_id' => 1
+                'organisation_id' => 1,
             ],
-        );
+        ];
     }
 }

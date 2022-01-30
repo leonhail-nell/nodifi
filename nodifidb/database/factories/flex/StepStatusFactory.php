@@ -2,8 +2,8 @@
 
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 
-use App\Models\Flex\StepStatus;
 use App\Http\Helpers\Tests\FactoryHelpers as Helper;
+use App\Models\Flex\StepStatus;
 use Faker\Generator as Faker;
 
 $factory->define(StepStatus::class, function (Faker $faker) {
@@ -12,7 +12,7 @@ $factory->define(StepStatus::class, function (Faker $faker) {
     ];
 });
 
-$factory->afterCreating(StepStatus::class, function($resource) {
+$factory->afterCreating(StepStatus::class, function ($resource) {
 
     // ! see note on model
 

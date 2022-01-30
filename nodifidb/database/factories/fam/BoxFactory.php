@@ -2,8 +2,8 @@
 
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 
-use App\Models\Application\Box;
 use App\Http\Helpers\Tests\FactoryHelpers as Helper;
+use App\Models\Application\Box;
 use Faker\Generator as Faker;
 
 $factory->define(Box::class, function (Faker $faker) {

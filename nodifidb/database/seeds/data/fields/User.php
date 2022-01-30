@@ -1,6 +1,6 @@
 <?php
 
-return array(
+return [
 
     'resource' => 'users',
 
@@ -10,4 +10,4 @@ return array(
     ['id' => '4', 'active' => 1, 'name' => 'email_verified_at'],
     ['id' => '5', 'active' => 1, 'name' => 'password'],
     ['id' => '6', 'active' => 1, 'name' => 'remember_token'],
-);
+];

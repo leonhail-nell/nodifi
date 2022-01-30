@@ -1,29 +1,38 @@
 <?php
 
+// * Plenti Nodifi value => API value
+
 return [
-    'personal_loan_reason' => [
-        'Pay off credit cards or loans' => ['Debt Consolidation','Tax Debt'],
-        'Vehicle purchase' => 'Motor or Leisure Vehicle',
-        'Home improvement' => ['Furniture and Appliances','Home Improvements','Repairs'],
-        'Holiday' => 'Travel',
-        'Wedding' => 'Wedding',
-        'Education expenses' => 'Education',
-        'Medical expenses' => 'Medical Expenses',
-        'Other purposes' => ['Funeral Expenses','Other','Solar Energy']
+    'purpose' => [
+        'Debt Consolidation' => 'Pay off credit cards or loans',
+        'Education' => 'Education expenses',
+        'Funeral Expenses' => 'Other purposes',
+        'Furniture and Appliances' => 'Home improvement',
+        'Home Improvements' => 'Home improvement',
+        'Medical Expenses' => 'Medical expenses',
+        'Motor or Leisure Vehicle' => 'Vehicle purchase',
+        'Other' => 'Other purposes',
+        'Solar Energy' => 'Other purposes',
+        'Tax Debt' => 'Pay off credit cards or loans',
+        'Travel Vehicle' => 'Holiday',
+        'Repairs' => 'Home improvement',
+        'Wedding' => 'Wedding'
     ],
     
-    'quoted_term_months' => [
-        '2' => 24,
-        '3' => 36,
-        '5' => 60,
-        '7' => 84
+    'term' => [
+        '24' => 2,
+        '36' => 3,
+        '60' => 5,
+        '84' => 7
     ],
     
-    'residential_situation' => [
-        'Renting' => ['Employer Provided','Renter - Agent', 'Renter - Private'],
-        'Boarding' => 'Boarder',
-        'Living with Parents' => 'Living With Parents',
-        'Own home with mortgage' => 'Mortgage - Owner Occupied',
-        'Own home outright' => 'Own Outright'
+    'residence_type' => [
+        "Mortgage - Owner Occupied" => "Own home with mortgage",
+        "Own Outright" => "Own home outright",
+        "Employer Provided" => "Renting",
+        "Renter - Agent" => "Renting",
+        "Renter - Private" => "Renting",
+        "Living With Parents" => "Living with Parents",
+        "Boarder" => "Boarding"
     ]
 ];

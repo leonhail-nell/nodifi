@@ -2,10 +2,8 @@
 
 namespace Database\Seeds\Tenant;
 
-use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\DB;
-use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Organisation;
+use Illuminate\Database\Seeder;
 
 abstract class OrganisationSeeder extends Seeder
 {
@@ -21,15 +19,13 @@ abstract class OrganisationSeeder extends Seeder
         $data = $this->data();
 
         foreach ($data as $record) {
-
             Organisation::updateOrCreate(
                 ['slug' => $record['slug']],
                 $record
             );
-            
         }
     }
 
     // Data that will feed THEME resource
-    abstract protected function data(): Array;
+    abstract protected function data(): array;
 }

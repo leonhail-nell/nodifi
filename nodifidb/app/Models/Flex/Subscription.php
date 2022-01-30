@@ -9,7 +9,7 @@ class Subscription extends FlexModel
      *
      * @var string
      */
-    protected $table = "{prefix}subscriptions";
+    protected $table = '{prefix}subscriptions';
 
     /**
      * The attributes that are mass assignable.
@@ -38,13 +38,15 @@ class Subscription extends FlexModel
      'relationshipName' => 'relationship-name'
      * ****************************************
      */
-    public function getRelated() {
+    public function getRelated()
+    {
         return [
             'blocks' => null,
         ];
     }
 
-    public function blocks() {
+    public function blocks()
+    {
         $customTable = "{$this->prefix()}block_{$this->prefix()}subscription";
 
         return $this->belongsToMany("$this->modelPath\Block", $customTable);

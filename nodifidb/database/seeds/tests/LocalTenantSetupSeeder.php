@@ -23,7 +23,9 @@ class LocalTenantSetupSeeder extends Seeder
     {
         $clientRepository = new ClientRepository();
 
-        if (Passport::client()->where('name', 'admin')->exists()) return;
+        if (Passport::client()->where('name', 'admin')->exists()) {
+            return;
+        }
 
         $clientRepository->createPasswordGrantClient(null, 'admin', 'http://localhost');
     }
@@ -34,7 +36,7 @@ class LocalTenantSetupSeeder extends Seeder
             'username' => 'admin',
             'password' => Hash::make('secret'),
             'email'    => 'your-email@domain.com',
-            'active' => 1
+            'active' => 1,
         ]);
 
         $user->roles()->sync(['1-1', '5-1']);

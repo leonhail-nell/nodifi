@@ -1,6 +1,6 @@
 <?php
 
-return array(
+return [
     'resource' => 'incomes',
     [
         'id'          => '1',
@@ -196,5 +196,5 @@ return array(
         'id'          => '39',
         'active'      => 1,
         'name'        => 'situation_casual_under_20_hours',
-    ]
-);
+    ],
+];

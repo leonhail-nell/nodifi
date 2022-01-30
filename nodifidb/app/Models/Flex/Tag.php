@@ -9,7 +9,7 @@ class Tag extends FlexModel
      *
      * @var string
      */
-    protected $table = "{prefix}tags";
+    protected $table = '{prefix}tags';
 
     /**
      * The attributes that are mass assignable.
@@ -38,13 +38,15 @@ class Tag extends FlexModel
      'relationshipName' => 'relationship-name'
      * ****************************************
      */
-    public function getRelated() {
+    public function getRelated()
+    {
         return [
             'flows' => null,
         ];
     }
 
-    public function flows() {
+    public function flows()
+    {
         $customTable = "{$this->prefix()}flow_{$this->prefix()}tag";
 
         return $this->belongsToMany("$this->modelPath\Flow", $customTable);

@@ -2,18 +2,15 @@
 
 namespace App\Providers;
 
-use App\Models\Application\Group;
 use App\Models\Main\Domain;
-use Illuminate\Routing\Router;
+use Illuminate\Foundation\Support\Providers\RouteServiceProvider as ServiceProvider;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Schema;
-use Illuminate\Foundation\Support\Providers\RouteServiceProvider as ServiceProvider;
 
 class RouteServiceProvider extends ServiceProvider
 {
-
     /**
      * This namespace is applied to your controller routes.
      *
@@ -52,7 +49,7 @@ class RouteServiceProvider extends ServiceProvider
             $request = app(\Illuminate\Http\Request::class);
             $domain = explode('/', explode('//', $request->url())[1])[0];
             if (count($domain = Domain::where('domain', $domain)->get()) > 0) {
-                $database = Config::get('tenancy.database.prefix') . $domain[0]->tenant_id;
+                $database = Config::get('tenancy.database.prefix').$domain[0]->tenant_id;
                 Config::set('database.connections.mysql.database', $database);
                 Config::set('auth.guards.api.provider', 'tenant_users');
             }
@@ -90,7 +87,7 @@ class RouteServiceProvider extends ServiceProvider
     /**
      * Accesses the underlying PDO connection to check if it exists.
      *
-     * @return boolean
+     * @return bool
      *   True if the connection is active. False if not.
      */
     private function hasDbConnection()
@@ -99,8 +96,7 @@ class RouteServiceProvider extends ServiceProvider
 
         try {
             DB::connection('central')->getPdo();
-        }
-        catch (\Exception $ex) {
+        } catch (\Exception $ex) {
             $hasConnection = false;
         }
 

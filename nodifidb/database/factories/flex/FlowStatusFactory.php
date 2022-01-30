@@ -2,8 +2,8 @@
 
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 
-use App\Models\Flex\FlowStatus;
 use App\Http\Helpers\Tests\FactoryHelpers as Helper;
+use App\Models\Flex\FlowStatus;
 use Faker\Generator as Faker;
 
 $factory->define(FlowStatus::class, function (Faker $faker) {

@@ -1,4 +1,6 @@
-<?php namespace App\Http\Helpers\SalesforceApi\Davispeixoto\ForceDotComToolkitForPhp;
+<?php
+
+namespace App\Http\Helpers\SalesforceApi\Davispeixoto\ForceDotComToolkitForPhp;
 
     /*
      * Copyright (c) 2007, salesforce.com, inc.
@@ -27,7 +29,7 @@
      */
 
 /**
- * This class is used by PackageVersionHeader
+ * This class is used by PackageVersionHeader.
  * @see PackageVersionHeader
  */
 class PackageVersion
@@ -51,5 +53,3 @@ class PackageVersion
         $this->namespace = $namespace;
     }
 }
-
-?>

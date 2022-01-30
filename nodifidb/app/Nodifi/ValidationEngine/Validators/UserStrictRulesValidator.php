@@ -7,41 +7,44 @@ use App\Http\Helpers\JsonApi\Resources;
 
 class UserStrictRulesValidator extends StrictRulesValidator
 {
-    public function uniqueActiveEmail(RequestResource $resource) {
-
+    public function uniqueActiveEmail(RequestResource $resource)
+    {
         $attributes = $resource->attributes();
 
-        if ( !isset($attributes['email']) ) return;
+        if (! isset($attributes['email'])) {
+            return;
+        }
 
-        $activeEmailDoesntExist = Resources::getClass('users')::where([ 'email' => $attributes['email'], 'active' => 1 ])->doesntExist();
+        $activeEmailDoesntExist = Resources::getClass('users')::where(['email' => $attributes['email'], 'active' => 1])->doesntExist();
 
-        $this->errorMessage = "Email is already in use.";
-        $this->passed       = $activeEmailDoesntExist;
+        $this->errorMessage = 'Email is already in use.';
+        $this->passed = $activeEmailDoesntExist;
     }
 
-    public function uniqueUsername(RequestResource $resource) {
-
+    public function uniqueUsername(RequestResource $resource)
+    {
         $attributes = $resource->attributes();
 
-        if ( !isset($attributes['username']) ) return;
+        if (! isset($attributes['username'])) {
+            return;
+        }
 
         $usernameDoesntExist = Resources::getClass('users')::where('username', $attributes['username'])->doesntExist();
 
-        $this->errorMessage = "Username is already in use.";
-        $this->passed       = $usernameDoesntExist;
+        $this->errorMessage = 'Username is already in use.';
+        $this->passed = $usernameDoesntExist;
     }
 
-    public function passwordIsRequired(RequestResource $resource) {
-
+    public function passwordIsRequired(RequestResource $resource)
+    {
         $attributes = $resource->attributes();
 
-        $this->errorMessage = "Password is required and must not be empty.";
+        $this->errorMessage = 'Password is required and must not be empty.';
 
         if ($resource->requestMethod() == 'create') {
-            $this->passed = isset($attributes['password']) && !empty($attributes['password']);
-        }
-        else if ($resource->requestMethod() == 'update' && array_key_exists('password', $attributes)) {
-            $this->passed = !empty($attributes['password']);
+            $this->passed = isset($attributes['password']) && ! empty($attributes['password']);
+        } elseif ($resource->requestMethod() == 'update' && array_key_exists('password', $attributes)) {
+            $this->passed = ! empty($attributes['password']);
         }
     }
 }

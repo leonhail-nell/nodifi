@@ -2,8 +2,8 @@
 
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 
-use App\Models\Application\Income;
 use App\Http\Helpers\Tests\FactoryHelpers as Helper;
+use App\Models\Application\Income;
 use Faker\Generator as Faker;
 
 $factory->define(Income::class, function (Faker $faker) {
@@ -59,7 +59,7 @@ $factory->afterCreating(Income::class, function ($resource) {
     $resource->address()->associate(Helper::makeResource('addresses'));
     $resource->kind()->associate(Helper::getRandomRecords('kinds', [
         ['resource', 'incomes'],
-        ['parent_kind_id', '<>', null]
+        ['parent_kind_id', '<>', null],
     ]));
 
     // morphedByMany

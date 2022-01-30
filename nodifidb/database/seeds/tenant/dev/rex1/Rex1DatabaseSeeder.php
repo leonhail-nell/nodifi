@@ -1,8 +1,8 @@
 <?php
 
-use Illuminate\Database\Seeder;
 use Database\Seeds\Tenant\Dev\Rex1\Seeders\GroupsTableSeeder;
 use Database\Seeds\Tenant\Dev\Rex1\Seeders\ThemesTableSeeder;
+use Illuminate\Database\Seeder;
 
 class Rex1DatabaseSeeder extends Seeder
 {

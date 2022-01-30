@@ -9,6 +9,7 @@ use Illuminate\Database\Seeder;
 class SetupAppFlowSeeder extends Seeder
 {
     const STEP_STATUS_VALUES = ['pristine', 'dirty', 'valid'];
+
     /**
      * Run the database seeds.
      *
@@ -35,13 +36,13 @@ class SetupAppFlowSeeder extends Seeder
             'b2c-consumer-personal-3',
         ];
 
-        foreach($flows as $slug) {
+        foreach ($flows as $slug) {
             $this->createAppFlow($slug);
         }
     }
 
-    private function createAppFlow($slug) {
-
+    private function createAppFlow($slug)
+    {
         $flow = $this->resource('flows')::where('slug', $slug)->first();
 
         Console::log("Creating Application with Flow: $flow->slug", true);
@@ -66,11 +67,10 @@ class SetupAppFlowSeeder extends Seeder
         $flowConfig = json_decode($flow->config, true);
         $flowSteps = $flowConfig['flow']['steps'];
 
-        foreach($flowSteps as $step) {
-
+        foreach ($flowSteps as $step) {
             $stepStatus = $flowStatus->stepStatuses()->create([
                 'value' => self::STEP_STATUS_VALUES[array_rand(self::STEP_STATUS_VALUES, 1)],
-                'step_id' => $step['id']
+                'step_id' => $step['id'],
             ]);
 
             // Console::log("Created Step Status: $stepStatus->id", true);
@@ -78,10 +78,11 @@ class SetupAppFlowSeeder extends Seeder
 
         $this->createFamRecords($application);
 
-        Console::log("-----------------------------------------------------------", true);
+        Console::log('-----------------------------------------------------------', true);
     }
 
-    private function createFamRecords($app) {
+    private function createFamRecords($app)
+    {
 
         // * loan
         $app->loan()->create([
@@ -100,7 +101,7 @@ class SetupAppFlowSeeder extends Seeder
         // * purchases
         $app->purchases()->create(
             [
-                'purchase_known' => 'Yes'
+                'purchase_known' => 'Yes',
             ]
         );
 
@@ -132,7 +133,8 @@ class SetupAppFlowSeeder extends Seeder
         ]);
     }
 
-    private function resource($name) {
+    private function resource($name)
+    {
         return Resources::getClass($name);
     }
 }

@@ -1,7 +1,7 @@
 <?php
 
-use App\Models\Flex\Subscription;
 use App\Http\Helpers\Tests\FactoryHelpers as Helper;
+use App\Models\Flex\Subscription;
 use Faker\Generator as Faker;
 
 $factory->define(Subscription::class, function (Faker $faker) {
@@ -9,7 +9,6 @@ $factory->define(Subscription::class, function (Faker $faker) {
         'name' => $faker->name,
     ];
 });
-
 
 $factory->afterCreating(Subscription::class, function ($resource) {
 

@@ -24,7 +24,7 @@ class Schema extends BaseSchema
                 self::DATA => function () use ($resource) {
                     return $resource->mappingResults()->get();
                 },
-            ]
+            ],
         ];
     }
 }

@@ -8,7 +8,7 @@ class GroupsTableSeeder extends GroupSeeder
 {
     protected function data(): array
     {
-        return array(
+        return [
             [
                 'active_theme_id'         => 1,
                 'name'                    => 'Tyson',
@@ -21,6 +21,6 @@ class GroupsTableSeeder extends GroupSeeder
                 'slug'                    => 'ol-2021',
                 'themes'                  => [2],
             ],
-        );
+        ];
     }
 }

@@ -1,8 +1,9 @@
 <?php
+
 namespace App\Nodifi\Services;
 
-use App\Nodifi\Service;
 use App\Jobs\Salesforce\ScenarioCompleted;
+use App\Nodifi\Service;
 
 class SalesforceLeadToCaseService extends Service
 {
@@ -21,7 +22,4 @@ class SalesforceLeadToCaseService extends Service
 
         dispatch(new ScenarioCompleted(self::$lead));
     }
-
 }
-
-?>

@@ -1,13 +1,17 @@
 <?php
+
 namespace App\Nodifi\Services;
 
-use App\Nodifi\Service;
 use App\Jobs\Salesforce\LeadCompleted;
+use App\Nodifi\Service;
 
 class SalesforceLeadToLeadService extends Service
 {
-
-    public static $lead, $levin, $partition, $channel, $application;
+    public static $lead;
+    public static $levin;
+    public static $partition;
+    public static $channel;
+    public static $application;
 
     protected $name = 'salesforce-push-lead-to-lead';
     protected $allowedActions = ['update'];
@@ -22,9 +26,4 @@ class SalesforceLeadToLeadService extends Service
 
         dispatch(new LeadCompleted(self::$lead));
     }
-
-  
-
 }
-
-?>

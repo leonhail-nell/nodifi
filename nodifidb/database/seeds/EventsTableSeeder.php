@@ -1,7 +1,6 @@
 <?php
 
 use App\Http\Helpers\JsonApi\Resources;
-
 use App\Models\Application\Event;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
@@ -37,22 +36,22 @@ class EventsTableSeeder extends Seeder
         // DO NOT insert before or inbetween existing records.
         // DO NOT remove any records (we may add soft deletes / deactivation flags later)
 
-        return array(
+        return [
             [
                 'id'   => 1,
-                'name' => 'users.loggedIn'
+                'name' => 'users.loggedIn',
             ],
             [
                 'id'   => 2,
-                'name' => 'flows.started'
+                'name' => 'flows.started',
             ],
             [
                 'id'   => 3,
-                'name' => 'flows.completed'
+                'name' => 'flows.completed',
             ],
             [
                 'id'   => 4,
-                'name' => 'leads.created'
+                'name' => 'leads.created',
             ],
             [
                 'id'   => 5,
@@ -60,7 +59,7 @@ class EventsTableSeeder extends Seeder
             ],
             [
                 'id'   => 6,
-                'name' => $this->resource('bids')::generatedPdfEvent()
+                'name' => $this->resource('bids')::generatedPdfEvent(),
             ],
             [
                 'id'   => 7,
@@ -125,11 +124,16 @@ class EventsTableSeeder extends Seeder
             [
                 'id'   => 22,
                 'name' => 'users.registered',
-            ]
-        );
+            ],
+            [
+                'id'   => 23,
+                'name' => $this->resource('commitments')::EVENTS['created'],
+            ],
+        ];
     }
 
-    private function resource($name) {
+    private function resource($name)
+    {
         return Resources::getClass($name);
     }
 }

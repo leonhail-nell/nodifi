@@ -3,16 +3,16 @@
 namespace App\Nodifi\Services;
 
 use App\Http\Helpers\JsonApi\Resources;
+use App\Http\Helpers\Tests\CommonHelpers;
 use App\Libraries\Array2XML;
+use App\Nodifi\CalculationEngine;
 use App\Nodifi\Service;
+use Carbon;
 use GuzzleHttp\Client;
 use Illuminate\Support\Facades\Log;
-use Carbon;
-use App\Http\Helpers\Tests\CommonHelpers;
-use App\Nodifi\CalculationEngine;
 
-class EquifaxService extends Service {
-
+class EquifaxService extends Service
+{
     const GENDER_ALIAS = [
         'male' => 'M',
         'female' => 'F',
@@ -45,8 +45,8 @@ class EquifaxService extends Service {
         'Asset Finance' => 'AL',
     ];
 
-    const CONFIG_PATH_WINDOWS   = 'resources\files\lookup\Equifax';
-    const CONFIG_PATH_LINUX     = 'resources/files/lookup/Equifax';
+    const CONFIG_PATH_WINDOWS = 'resources\files\lookup\Equifax';
+    const CONFIG_PATH_LINUX = 'resources/files/lookup/Equifax';
 
     private $application;
     private $person;
@@ -54,15 +54,16 @@ class EquifaxService extends Service {
     protected $name = 'equifax';
     protected $allowedActions = ['update'];
 
-    protected function runService() {
-
+    protected function runService()
+    {
         $response = $this->getCreditScore();
 
-        $this->responseData   = $response['data'];
+        $this->responseData = $response['data'];
         $this->responseStatus = $response['status'];
     }
 
-    public function getCreditScore() {
+    public function getCreditScore()
+    {
 
         // * Prepare data -------------------------------------------------------------------------------------------------------------------
 
@@ -70,56 +71,53 @@ class EquifaxService extends Service {
 
         if ($this->isQueryService()) {
             $this->person = $data;
+        } else {
+            abort(404, 'Equifax route service not supported.');
 
-        }
-        else {
-			
-			abort(404, "Equifax route service not supported.");
-			
-			/*
-			
-			Dave note: 
-			
-			Route Service disabled for now, as it's not implemented to current design.
-			
-			This route service was implemented to accept a payload like this:
-			
-			{
-			    "data": {
-			        "person-id": "{{person_id}}"
-			    }
-			}
-			
-			We want the route service to accept a standalone payload, that has no dependency on the application/FAM records, more like the quote route service e.g. something like...
-			
-			{
-			    "data": {
-			        "first-name": ...
-			        "last-name": ...
-			        "addresses": [
-				        {
-					        "street-number": ...
-					        "street-name": ...
-							...etc
-				        },
-				        {
-					        "street-number": ...
-					        "street-name": ...
-							...etc
-				        },
-			        ],
-			        ...etc
-			    }
-			}
-			
-			Then Salesforce (and other clients) can use this service as a proxy without having to build application records first.
-			
-			We will do this later though. For now, we will just disable the route service code, and only use the query service.
-			
-			BE CAREFUL WHEN TESTING THIS WHEN WE IMPLEMENT IT LATER, TEST DATA PROVIDED BY EQUIFAX MUST BE USED TO AVOID TESTS DAMAGING REAL PEOPLES CREDIT SCORES AND CHARGING NODIFI PER REQUEST.
-			
-			*/
-			
+            /*
+
+            Dave note:
+
+            Route Service disabled for now, as it's not implemented to current design.
+
+            This route service was implemented to accept a payload like this:
+
+            {
+                "data": {
+                    "person-id": "{{person_id}}"
+                }
+            }
+
+            We want the route service to accept a standalone payload, that has no dependency on the application/FAM records, more like the quote route service e.g. something like...
+
+            {
+                "data": {
+                    "first-name": ...
+                    "last-name": ...
+                    "addresses": [
+                        {
+                            "street-number": ...
+                            "street-name": ...
+                            ...etc
+                        },
+                        {
+                            "street-number": ...
+                            "street-name": ...
+                            ...etc
+                        },
+                    ],
+                    ...etc
+                }
+            }
+
+            Then Salesforce (and other clients) can use this service as a proxy without having to build application records first.
+
+            We will do this later though. For now, we will just disable the route service code, and only use the query service.
+
+            BE CAREFUL WHEN TESTING THIS WHEN WE IMPLEMENT IT LATER, TEST DATA PROVIDED BY EQUIFAX MUST BE USED TO AVOID TESTS DAMAGING REAL PEOPLES CREDIT SCORES AND CHARGING NODIFI PER REQUEST.
+
+            */
+
 /*
             $data = $data['data'];
 
@@ -136,34 +134,30 @@ class EquifaxService extends Service {
         }
 
         //load street type lookup
-        $path = CommonHelpers::isWindows() ? self::CONFIG_PATH_WINDOWS . '\streettype.json' : self::CONFIG_PATH_LINUX . '/streettype.json';
+        $path = CommonHelpers::isWindows() ? self::CONFIG_PATH_WINDOWS.'\streettype.json' : self::CONFIG_PATH_LINUX.'/streettype.json';
         $streetTypePath = base_path($path);
         $this->streetTypes = json_decode(file_get_contents($streetTypePath), true);
 
-        $this->occupancies =  $this->person->occupancies;
+        $this->occupancies = $this->person->occupancies;
 
-        if (is_null($this->occupancies) ) {
-            abort(400, "Person must have related address record.");
+        if (is_null($this->occupancies)) {
+            abort(400, 'Person must have related address record.');
         }
 
         $incomes = $this->person->incomes;
 
         if ($incomes) {
-
             $currentIncome = $incomes->where('income_situation', 'Current')->first();
 
             if ($currentIncome) {
-
                 $this->employerName = $currentIncome->employer_name ?? null;
-
             }
-        }
-        else {
-            abort(400, "Person must have a current income.");
+        } else {
+            abort(400, 'Person must have a current income.');
         }
 
-        if ( !isset($this->employerName) ) {
-            abort(400, "Person must have Employer.");
+        if (! isset($this->employerName)) {
+            abort(400, 'Person must have Employer.');
         }
 
         $this->application = $this->person->application;
@@ -173,22 +167,21 @@ class EquifaxService extends Service {
 
         $this->calculation = $this->application->calculation;
 
-        if (!isset($this->calculation->loan_amount)) {
-            abort(400, "Loan Amount is required.");
+        if (! isset($this->calculation->loan_amount)) {
+            abort(400, 'Loan Amount is required.');
         }
 
-        if (!isset($this->loans->loan_type)) {
-            abort(400, "Loan Type is required.");
+        if (! isset($this->loans->loan_type)) {
+            abort(400, 'Loan Type is required.');
         }
 
-        if (isset($this->loans->loan_type) && $this->loans->loan_type == "Property Finance") {
-            abort(400, "Property Finance Loan is not supported of this service.");
+        if (isset($this->loans->loan_type) && $this->loans->loan_type == 'Property Finance') {
+            abort(400, 'Property Finance Loan is not supported of this service.');
         }
 
-        if (!$this->application->accessible('update')) {
+        if (! $this->application->accessible('update')) {
             abort(403, "Forbidden Access. [Person: {$this->person->id} - Application: {$this->application->id}]");
         }
-
 
         // * API Call --------------------------------------------------------------------------------------------------------------------------
 
@@ -209,7 +202,7 @@ class EquifaxService extends Service {
 
         if (is_numeric($comprehensiveScore)) {
 
-            /**
+            /*
              * * -------------------------------------------------------
              * TODO: Add CreditReport. Save result to CreditReports.
              * * -------------------------------------------------------
@@ -230,11 +223,9 @@ class EquifaxService extends Service {
                     'message' 	=> 'Credit Score Generated!',
                     'person-id'  => $this->person->id,
                     'score'   => $comprehensiveScore,
-                ]
+                ],
             ];
-
         } else {
-
             Log::debug(
                 "Error. Class Equifax. Application: {$this->application->id} - Person: {$this->person->id}",
                 ['Message' => $response]
@@ -244,60 +235,61 @@ class EquifaxService extends Service {
                 'status' => 400,
                 'data'   => [
                     'message' => 'Error. Unable to generate a Credit Score.',
-                    'person-id'  => $this->person->id
-                ]
+                    'person-id'  => $this->person->id,
+                ],
             ];
         }
-
     }
 
-    private function callApi() {
+    private function callApi()
+    {
 
         // * Prepare payload -------------------------------------------------------------------------------------------------------------------
 
         $payloadXml = $this->prepareXmlPayload();
 
         Log::info("Flag. Class Equifax. Application: {$this->application->id} - Person: {$this->person->id}",
-            [ 'Payload ' => $payloadXml ]
+            ['Payload ' => $payloadXml]
         );
 
         // * API Call --------------------------------------------------------------------------------------------------------------------------
 
-        if ( !$payloadXml ) {
-
+        if (! $payloadXml) {
             Log::info("Error. Class Equifax. No XML Payload for Application: {$this->application->id} - Person: {$this->person->id}");
-            return null;
+
+            return;
         }
 
         $client = new Client();
-        $url    = config('equifax.score-seeker.url');
+        $url = config('equifax.score-seeker.url');
         $request = [
             'headers' => [
                 'Content-Type' => 'text/xml',
             ],
             'body' => $payloadXml,
         ];
-        
+
         $response = $client->request('POST', $url, $request);
         $response = $response->getBody()->getContents();
         $response = $this->formatXmlResponse($response);
 
-        Log::debug("Equifax->callApi . Application: {$this->application->id} - Person: {$this->person->id}", [ 'Response' => $response ]);
+        Log::debug("Equifax->callApi . Application: {$this->application->id} - Person: {$this->person->id}", ['Response' => $response]);
 
         return $response;
     }
 
-    private function prepareXmlPayload() {
-
+    private function prepareXmlPayload()
+    {
         $xml = Array2XML::createXML('soapenv:Envelope', $this->xmlPayload())->saveXML();
-        $payload = trim(str_replace('<?xml version="1.0"?>', "", $xml));
+        $payload = trim(str_replace('<?xml version="1.0"?>', '', $xml));
+
         return $payload;
     }
 
-    private function xmlPayload() {
-
+    private function xmlPayload()
+    {
         $isProduction = config('equifax.mode') == 'production';
-		
+
         return [
 
             'soapenv:Header' => [
@@ -313,11 +305,11 @@ class EquifaxService extends Service {
                             'wsse:UsernameToken' => [
                                 'wsse:Username' => config('equifax.username'),
                                 'wsse:Password' => config('equifax.password'),
-                            ]
+                            ],
 
                     ],
                     'wsa:To'     => 'https://vedaxml.corp.dmz/sys2/soap11/score-seeker-v1-0',
-                    'wsa:Action' => 'http://vedaxml.com/score-seeker/EnquiryRequest'
+                    'wsa:Action' => 'http://vedaxml.com/score-seeker/EnquiryRequest',
             ],
 
             'soapenv:Body' => [
@@ -327,8 +319,8 @@ class EquifaxService extends Service {
                     'scor:enquiry-header' => [
 
                         'scor:client-reference'        => $isProduction ? $this->application->guid : 'my-ref-101',
-                        'scor:operator-id'             => $isProduction ? '00590000000GR15'        : 'I1N3',
-                        'scor:operator-name'           => $isProduction ? 'Luke Caesar'            : 'Adam Hills',
+                        'scor:operator-id'             => $isProduction ? '00590000000GR15' : 'I1N3',
+                        'scor:operator-name'           => $isProduction ? 'Luke Caesar' : 'Adam Hills',
                         'scor:permission-type-code'    => 'XY',
                         'scor:product-data-level-code' => 'C',
 
@@ -344,31 +336,31 @@ class EquifaxService extends Service {
                                 'scor:account-type-code' => $isProduction ? self::ACCOUNT_TYPE_CODE[$this->loans->loan_type ?? null] : 'PF',
                                 'scor:enquiry-amount' => [
                                     '@attributes' => [
-                                        "currency-code" => "AUD",
-                                    ], 
+                                        'currency-code' => 'AUD',
+                                    ],
                                     '@value' => $this->calculation->loan_amount ?? 0,
-                                ], 
+                                ],
                                 'scor:relationship-code' => 1,
                                 'scor:enquiry-client-reference' => $isProduction ? $this->person->id : 'SBehRef01',
-                            ]
-                        ]
+                            ],
+                        ],
                     ],
 
                     'scor:subject-identity' => [
 
                         'scor:current-name' => [
-                            'scor:family-name'      =>   $isProduction ? $this->person->last_name  : 'Hunt',
+                            'scor:family-name'      =>   $isProduction ? $this->person->last_name : 'Hunt',
                             'scor:first-given-name' =>   $isProduction ? $this->person->first_name : 'Matthew',
                         ],
 
                         'scor:addresses' => [
 
-                            $isProduction ? $this->addressArr() : $this->testaddressArr()
+                            $isProduction ? $this->addressArr() : $this->testaddressArr(),
 
                         ],
 
                         'scor:drivers-licence' => [
-                            'scor:number' => $isProduction ? ($this->person->drivers_licence_number ?? null) : '758811G'
+                            'scor:number' => $isProduction ? ($this->person->drivers_licence_number ?? null) : '758811G',
                         ],
 
                         'scor:gender-code'   => $isProduction ? self::GENDER_ALIAS[strtolower($this->person->gender ?? null)] ?? 'U' : 'M',
@@ -379,9 +371,9 @@ class EquifaxService extends Service {
                             'scor:employer' => [
 
                                 '@attributes' => [
-                                    "type" => "C",
+                                    'type' => 'C',
                                 ],
-                                "scor:name" => $isProduction ? $this->employerName : "DATA FISH PTY LTD"
+                                'scor:name' => $isProduction ? $this->employerName : 'DATA FISH PTY LTD',
 
                             ],
                         ],
@@ -391,28 +383,27 @@ class EquifaxService extends Service {
         ];
     }
 
-    private function formatXmlResponse($response) {
-
+    private function formatXmlResponse($response)
+    {
         $clean_xml = preg_replace(
             "/(<\/?)(\w+):([^>]*>)/",
-            "$1$2$3",
+            '$1$2$3',
             $response
         );
 
         $xml = new \SimpleXMLElement($clean_xml);
         $response = json_encode($xml->soapenvBody->vsresponse);
 
-        return json_decode($response, TRUE);
+        return json_decode($response, true);
     }
 
     private function testaddressArr()
     {
-
         return [
             [
                 [
                     '@attributes' => [
-                        "type" => "C",
+                        'type' => 'C',
                     ],
                     'scor:unit-number'   => '12',
                     'scor:street-number' => '4',
@@ -422,13 +413,13 @@ class EquifaxService extends Service {
                     'scor:state'         => 'NSW',
                     'scor:postcode'      => '2011',
                     'scor:country-code'  => 'AUS',
-                ]
+                ],
             ],
 
             [
                 [
                     '@attributes' => [
-                        "type" => "P",
+                        'type' => 'P',
                     ],
                     'scor:unit-number'   => '1',
                     'scor:street-number' => '85',
@@ -438,22 +429,20 @@ class EquifaxService extends Service {
                     'scor:state'         => 'NSW',
                     'scor:postcode'      => '2031',
                     'scor:country-code'  => 'AUS',
-                ]
+                ],
             ],
         ];
     }
 
     private function addressArr()
     {
-
         $addreses = [];
         foreach ($this->occupancies as $key => $value) {
-
             $address = $value->address;
 
             $addreses[] = [
                 '@attributes' => [
-                    "type" => self::OCCUPANCY_SITUATION_ALIAS[$value->occupancy_situation ?? null],
+                    'type' => self::OCCUPANCY_SITUATION_ALIAS[$value->occupancy_situation ?? null],
                 ],
                 'scor:street-number' => $address->street_number,
                 'scor:street-name'   => $address->street_name,

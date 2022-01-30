@@ -1,9 +1,9 @@
 <?php
 
-use Illuminate\Database\Seeder;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
 use App\User;
+use Illuminate\Database\Seeder;
 
 class OrgGroupRelationshipToUserSeeder extends Seeder
 {
@@ -54,7 +54,6 @@ class OrgGroupRelationshipToUserSeeder extends Seeder
             }
         }
 
-        return;
     }
 
     private function removeB2CUsersGroup()
@@ -69,7 +68,6 @@ class OrgGroupRelationshipToUserSeeder extends Seeder
             }
         }
 
-        return;
     }
 
     private function relateB2BUsersOrg()
@@ -81,7 +79,6 @@ class OrgGroupRelationshipToUserSeeder extends Seeder
             $b2bUser->save();
         }
 
-        return;
     }
 
     private function relateB2BUsersGroup()
@@ -96,7 +93,6 @@ class OrgGroupRelationshipToUserSeeder extends Seeder
             }
         }
 
-        return;
     }
 
     private function relateGroupOneToOrgOne()

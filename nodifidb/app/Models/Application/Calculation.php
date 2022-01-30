@@ -16,10 +16,10 @@ class Calculation extends Model
         'primary_applicant_id'   => 'integer',
         'primary_applicant_type' => 'string',
         'created_at'             => 'datetime',
-        'updated_at'             => 'datetime'
+        'updated_at'             => 'datetime',
     ];
 
-    static $excludeFromSchemaAttributes = [];
+    public static $excludeFromSchemaAttributes = [];
 
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'calculation_id';
@@ -33,7 +33,7 @@ class Calculation extends Model
     public function getRelated()
     {
         return [
-            'application'    => null
+            'application'    => null,
         ];
     }
 
@@ -51,7 +51,7 @@ class Calculation extends Model
     {
         return Calculation::FOREIGN_KEY_NAME;
     }
-    
+
     public static function createdEvent()
     {
         return 'run.calculate';

@@ -7,30 +7,30 @@ use Illuminate\Support\Facades\Route;
 
 class AuthScope
 {
-
     private $origin;
     private $middlewares;
 
     public function __construct()
     {
-        $this->origin      = request()->headers->get('origin');
+        $this->origin = request()->headers->get('origin');
         $this->middlewares = $this->setMiddlewares();
     }
 
     private function haveCustomConfig()
     {
-        if($this->origin) {
-            $originScope = Config::get('business.authscope.api.' . $this->origin);
+        if ($this->origin) {
+            $originScope = Config::get('business.authscope.api.'.$this->origin);
             if ($originScope) {
                 return true;
             }
         }
+
         return false;
     }
 
     private function setMiddlewares()
     {
-        if (!request()->headers->get('authorization') && $this->haveCustomConfig()) {
+        if (! request()->headers->get('authorization') && $this->haveCustomConfig()) {
             return $this->getCustomMiddlewares();
         }
 
@@ -39,8 +39,8 @@ class AuthScope
 
     private function getDefaultMiddlewares()
     {
-        $route            = Route::currentRouteName();
-        $defaultMiddlware = Config::get('business.authscope.api.default.' . explode('*', $route)[0]);
+        $route = Route::currentRouteName();
+        $defaultMiddlware = Config::get('business.authscope.api.default.'.explode('*', $route)[0]);
 
         if ($defaultMiddlware !== null) {
             return $defaultMiddlware;
@@ -51,10 +51,10 @@ class AuthScope
 
     private function getCustomMiddlewares()
     {
-        $originScope = Config::get('business.authscope.api.' . $this->origin);
+        $originScope = Config::get('business.authscope.api.'.$this->origin);
         if (isset($originScope['noauth'])) {
             $noauthRoutes = $originScope['noauth'][strtolower(request()->method())];
-            $route        = explode('*', Route::currentRouteName())[0];
+            $route = explode('*', Route::currentRouteName())[0];
 
             if (in_array($route, $noauthRoutes)) {
                 return [];

@@ -3,18 +3,12 @@
 namespace App\Models\Application;
 
 use Illuminate\Database\Eloquent\Model;
-use App\Models\Application\Application;
-use App\Models\Application\Kind;
-use App\Models\Application\Loan;
-use App\Models\Application\Business;
-use App\Models\Application\Person;
-use App\Models\Application\Reference;
 
 class Part extends Model
 {
     // No mass assignment.
     protected $fillable = [
-        'priority'
+        'priority',
     ];
 
     /**
@@ -51,11 +45,13 @@ class Part extends Model
         return $this->casts;
     }
 
-    public function application() {
+    public function application()
+    {
         return $this->belongsTo(Application::class);
     }
 
-    public function kind() {
+    public function kind()
+    {
         return $this->belongsTo(Kind::class);
     }
 

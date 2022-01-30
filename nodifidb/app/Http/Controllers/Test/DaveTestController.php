@@ -2,41 +2,36 @@
 
 namespace App\Http\Controllers\Test;
 
-use App\Tenant;
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
-use App\Models\Application\Application;
-use App\Models\Application\Loan;
-use App\Models\Application\Person;
-use App\Models\Application\Business;
 use App\Models\Application\Address;
-use App\Models\Application\Occupancy;
-use App\Role;
-use App\Models\Application\Kind;
+use App\Models\Application\Application;
 use App\Models\Application\Asset;
-use App\Models\Application\Income;
-use App\Models\Application\Liability;
-use App\Models\Application\Expense;
-use App\Models\Application\Purchase;
 use App\Models\Application\Box;
+use App\Models\Application\Business;
+use App\Models\Application\Expense;
+use App\Models\Application\Income;
+use App\Models\Application\Kind;
+use App\Models\Application\Liability;
+use App\Models\Application\Loan;
+use App\Models\Application\Occupancy;
+use App\Models\Application\Person;
+use App\Models\Application\Purchase;
 use App\Models\Application\Reference;
 use App\Models\Flex\Flow;
-use App\Models\Flex\FlowStatus;
 use App\Models\Flex\StepStatus;
 use App\Nodifi\ValidationEngine\ValidationEngine;
-
+use App\Role;
 
 class DaveTestController extends Controller
 {
-
     /**
-     * Basic examples for showing relationships
+     * Basic examples for showing relationships.
      *
      * @return Response
      */
     public function index()
     {
-		
+
         ////////////////////////////////////////////////////
         // create records
         ////////////////////////////////////////////////////
@@ -74,13 +69,13 @@ class DaveTestController extends Controller
 
         // fetch records
 
-        $kindCompany     = Kind::where('name', 'Company')->first();
+        $kindCompany = Kind::where('name', 'Company')->first();
         $kindPartnerShip = Kind::where('name', 'Partnership')->first();
-        $kindTrust       = Kind::where('name', 'Trust')->first();
-        $kindSoleTrader  = Kind::where('name', 'Sole Trader')->first();
-        $kindIndividual  = Kind::where('name', 'Individual')->first();
+        $kindTrust = Kind::where('name', 'Trust')->first();
+        $kindSoleTrader = Kind::where('name', 'Sole Trader')->first();
+        $kindIndividual = Kind::where('name', 'Individual')->first();
 
-        $application  = Application::find(1);
+        $application = Application::find(1);
         $application2 = Application::find(2);
         $application3 = Application::find(3);
 
@@ -96,7 +91,7 @@ class DaveTestController extends Controller
         $bPurchase = Purchase::where('description', 'B-Purchase')->first();
         $cPurchase = Purchase::where('description', 'C-Purchase')->first();
 
-        $alf  = Person::where('first_name', 'Alf')->first();
+        $alf = Person::where('first_name', 'Alf')->first();
         $brad = Person::where('first_name', 'Brad')->first();
         $carl = Person::where('first_name', 'Carl')->first();
         $doug = Person::where('first_name', 'Doug')->first();
@@ -139,8 +134,7 @@ class DaveTestController extends Controller
         $occ1 = Occupancy::find(1);
         $occ2 = Occupancy::find(2);
         $occ3 = Occupancy::find(3);
-		
-		
+
         // relate
 
         /////////////////////////////////////////////////////////////////////////////////
@@ -212,9 +206,6 @@ class DaveTestController extends Controller
         // dd($cBox->application()->get());
 
         // relationship: application->assets
-
-
-		
 
         // $application->assets()->save($aAsset);
         // $application->assets()->save($bAsset);
@@ -305,12 +296,12 @@ class DaveTestController extends Controller
 
         // relationship: business->addresses - WORKS
 
-/*
-        $aBiz->addresses()->save($cStreet);
-        $bStreet->businesses()->save($dBiz);
-        dd($dBiz->addresses()->get());
-        dd($cStreet->businesses()->get());
-*/
+        /*
+                $aBiz->addresses()->save($cStreet);
+                $bStreet->businesses()->save($dBiz);
+                dd($dBiz->addresses()->get());
+                dd($cStreet->businesses()->get());
+        */
 
         // relationship: address->assets - WORKS
 
@@ -476,7 +467,7 @@ class DaveTestController extends Controller
         //$aBiz->people()->save($carl, ['role_id' => 3]); // director role is id 3
         //$brad->parentBusinesses()->save($aBiz, ['role_id' => 3]);
         //$doug->parentBusinesses()->save($cBiz, ['role_id' => 3]);
-       
+
         //dd($aBiz->people()->get());
         //dd($aBiz->people()->get()->first()->pivot->role_id);
         //dd($brad->parentBusinesses()->get());
@@ -535,28 +526,28 @@ class DaveTestController extends Controller
         $output = [];
 
         /* income -> assets */
-            // $aIncome->assets()->save($bAsset);
-            // $aAsset->incomes()->save($bIncome); // inverse
-            // $output['aIncome_assets'] = $aIncome->assets()->get();
-            // $output['aAsset_incomes'] = $aAsset->incomes()->get(); // inverse
+        // $aIncome->assets()->save($bAsset);
+        // $aAsset->incomes()->save($bIncome); // inverse
+        // $output['aIncome_assets'] = $aIncome->assets()->get();
+        // $output['aAsset_incomes'] = $aAsset->incomes()->get(); // inverse
 
         /* asset -> liabilities */
-            // $aAsset->liabilities()->save($bLiab);
-            // $aLiab->assets()->save($bAsset); // inverse
-            // $output['aAsset_liabilities'] = $aAsset->liabilities()->get();
-            // $output['aLiability_assets'] = $aLiab->assets()->get(); // inverse
+        // $aAsset->liabilities()->save($bLiab);
+        // $aLiab->assets()->save($bAsset); // inverse
+        // $output['aAsset_liabilities'] = $aAsset->liabilities()->get();
+        // $output['aLiability_assets'] = $aLiab->assets()->get(); // inverse
 
         /* asset -> expenses */
-            // $aAsset->expenses()->save($bExpense);
-            // $aExpense->assets()->save($bAsset); // inverse
-            // $output['aAsset_expenses'] = $aAsset->expenses()->get();
-            // $output['aExpense_assets'] = $aExpense->assets()->get(); // inverse
+        // $aAsset->expenses()->save($bExpense);
+        // $aExpense->assets()->save($bAsset); // inverse
+        // $output['aAsset_expenses'] = $aAsset->expenses()->get();
+        // $output['aExpense_assets'] = $aExpense->assets()->get(); // inverse
 
         /* liability -> expenses */
-            // $aLiab->expenses()->save($bExpense);
-            // $aExpense->liabilities()->save($bLiab); // inverse
-            // $output['aLiability_expenses'] = $aLiab->expenses()->get();
-            // $output['aExpense_liabilities'] = $aExpense->liabilities()->get(); // inverse
+        // $aLiab->expenses()->save($bExpense);
+        // $aExpense->liabilities()->save($bLiab); // inverse
+        // $output['aLiability_expenses'] = $aLiab->expenses()->get();
+        // $output['aExpense_liabilities'] = $aExpense->liabilities()->get(); // inverse
 
         // dd($output);
 
@@ -608,73 +599,70 @@ class DaveTestController extends Controller
                 eables.expenseable_id = l.id
             where expenseable_type = 'liabilities';
         */
-		
+
         //$address1 = Address::find(1);
         //dd($address1->occupancies()->get());
-        
+
         //$person1 = Person::find(1);
         //dd($person1->occupancies()->get());
-        
+
         // dd($aIncome->assets()->where('asset_id', $aAsset->id)->get());
 
         // etc
-        
+
         /////////////////////////////////////////////////////////////////////////////////
         // Flex Status (flow_statuse, step_statuses)
         /////////////////////////////////////////////////////////////////////////////////
 
         //$ssa = StepStatus::find(1)->first()->application()->first()->guid;
-		//dd($ssa);
-		
+        //dd($ssa);
+
         //$ssf = StepStatus::find(1)->first()->flow()->first()->slug;
-		//dd($ssf);
-		
-		//$fs1 = Flow::find(1)->first()->stepStatuses()->first();
-		//dd($fs1);
+        //dd($ssf);
+
+        //$fs1 = Flow::find(1)->first()->stepStatuses()->first();
+        //dd($fs1);
 
         /////////////////////////////////////////////////////////////////////////////////
         /////////////////////////////////////////////////////////////////////////////////
-		
-		// validation tests
-		
-		$aAsset->bsb_number = "123";
-		
+
+        // validation tests
+
+        $aAsset->bsb_number = '123';
+
         //$application->assets()->save($aAsset);
-        
-		ValidationEngine::validateResource($application, 'assets', $aAsset->id);
-		
-		dd($aAsset->load('application')->toArray());
-		
+
+        ValidationEngine::validateResource($application, 'assets', $aAsset->id);
+
+        dd($aAsset->load('application')->toArray());
+
         /////////////////////////////////////////////////////////////////////////////////
         /////////////////////////////////////////////////////////////////////////////////
-		
-		
+
         $application = Application::with(
             [
                 'people', 'people.addresses', 'people.incomes', 'people.assets', 'people.liabilities', 'people.expenses',
                 'businesses', 'businesses.addresses', 'businesses.incomes', 'businesses.assets', 'businesses.liabilities', 'businesses.expenses',
-            ])
+            ]
+        )
             ->where('id', 1)->get();
 
         dd($application);
     }
 
-
     private function createRoles()
     {
-
-        if ( ! Role::find(1)) {
-
-            $role       = new Role();
-            $role->name = "Applicant";
+        if (! Role::find(1)) {
+            $role = new Role();
+            $role->name = 'Applicant';
             $role->save();
 
-            $role       = new Role();
-            $role->name = "Beneficial Owner";
+            $role = new Role();
+            $role->name = 'Beneficial Owner';
             $role->save();
 
-            $role       = new Role();
-            $role->name = "Director";
+            $role = new Role();
+            $role->name = 'Director';
             $role->save();
 
             // $role = new Role();
@@ -688,35 +676,31 @@ class DaveTestController extends Controller
             // $role = new Role();
             // $role->name = "Trustee";
             // $role->save();
-
         }
     }
 
     private function createKinds()
     {
-
-        if ( ! Kind::find(1)) {
-
-            $kind       = new Kind();
-            $kind->name = "Company";
+        if (! Kind::find(1)) {
+            $kind = new Kind();
+            $kind->name = 'Company';
             $kind->save();
 
-            $kind       = new Kind();
-            $kind->name = "Partnership";
+            $kind = new Kind();
+            $kind->name = 'Partnership';
             $kind->save();
 
-            $kind       = new Kind();
-            $kind->name = "Trust";
+            $kind = new Kind();
+            $kind->name = 'Trust';
             $kind->save();
 
-            $kind       = new Kind();
-            $kind->name = "Sole Trader";
+            $kind = new Kind();
+            $kind->name = 'Sole Trader';
             $kind->save();
 
-            $kind       = new Kind();
-            $kind->name = "Individual";
+            $kind = new Kind();
+            $kind->name = 'Individual';
             $kind->save();
-
         }
     }
 
@@ -730,15 +714,15 @@ class DaveTestController extends Controller
 
         // Application
 
-        if ( ! Application::find(1)) {
+        if (! Application::find(1)) {
             $application = new Application();
             $application->save();
         }
-        if ( ! Application::find(2)) {
+        if (! Application::find(2)) {
             $application = new Application();
             $application->save();
         }
-        if ( ! Application::find(3)) {
+        if (! Application::find(3)) {
             $application = new Application();
             $application->save();
         }
@@ -746,102 +730,86 @@ class DaveTestController extends Controller
 
     private function createLoans()
     {
-
-        if ( ! Loan::find(1)) {
-            $loan                   = new Loan();
+        if (! Loan::find(1)) {
+            $loan = new Loan();
             $loan->lead_loan_amount = 33; // just setting a field to help identify the record in the db (change it to whatever for testing)
             $loan->save();
-
         }
-        if ( ! Loan::find(2)) {
-            $loan                   = new Loan();
+        if (! Loan::find(2)) {
+            $loan = new Loan();
             $loan->lead_loan_amount = 66; // just setting a field to help identify the record in the db (change it to whatever for testing)
             $loan->save();
-
         }
-        if ( ! Loan::find(3)) {
-            $loan                   = new Loan();
+        if (! Loan::find(3)) {
+            $loan = new Loan();
             $loan->lead_loan_amount = 99; // just setting a field to help identify the record in the db (change it to whatever for testing)
             $loan->save();
-
         }
     }
 
     private function createPeople()
     {
-
-        if ( ! Person::where('first_name', 'Alf')->count()) {
-
-            $person             = new Person();
-            $person->first_name = "Alf";
+        if (! Person::where('first_name', 'Alf')->count()) {
+            $person = new Person();
+            $person->first_name = 'Alf';
             $person->save();
         }
-        if ( ! Person::where('first_name', 'Brad')->count()) {
-
-            $person             = new Person();
-            $person->first_name = "Brad";
+        if (! Person::where('first_name', 'Brad')->count()) {
+            $person = new Person();
+            $person->first_name = 'Brad';
             $person->save();
         }
-        if ( ! Person::where('first_name', 'Carl')->count()) {
-
-            $person             = new Person();
-            $person->first_name = "Carl";
+        if (! Person::where('first_name', 'Carl')->count()) {
+            $person = new Person();
+            $person->first_name = 'Carl';
             $person->save();
         }
-        if ( ! Person::where('first_name', 'Doug')->count()) {
-
-            $person             = new Person();
-            $person->first_name = "Doug";
+        if (! Person::where('first_name', 'Doug')->count()) {
+            $person = new Person();
+            $person->first_name = 'Doug';
             $person->save();
         }
-
     }
 
     private function createBusinesses()
     {
-
-        if ( ! Business::where('business_legal_name', 'A-Biz')->count()) {
-
-            $business                      = new Business();
-            $business->business_legal_name = "A-Biz";
+        if (! Business::where('business_legal_name', 'A-Biz')->count()) {
+            $business = new Business();
+            $business->business_legal_name = 'A-Biz';
             $business->save();
         }
-        if ( ! Business::where('business_legal_name', 'B-Biz')->count()) {
-
-            $business                      = new Business();
-            $business->business_legal_name = "B-Biz";
+        if (! Business::where('business_legal_name', 'B-Biz')->count()) {
+            $business = new Business();
+            $business->business_legal_name = 'B-Biz';
             $business->save();
         }
-        if ( ! Business::where('business_legal_name', 'C-Biz')->count()) {
-
-            $business                      = new Business();
-            $business->business_legal_name = "C-Biz";
+        if (! Business::where('business_legal_name', 'C-Biz')->count()) {
+            $business = new Business();
+            $business->business_legal_name = 'C-Biz';
             $business->save();
         }
-        if ( ! Business::where('business_legal_name', 'D-Biz')->count()) {
-
-            $business                      = new Business();
-            $business->business_legal_name = "D-Biz";
+        if (! Business::where('business_legal_name', 'D-Biz')->count()) {
+            $business = new Business();
+            $business->business_legal_name = 'D-Biz';
             $business->save();
         }
     }
 
     private function createReferences()
     {
-
-        if ( ! Reference::find(1)) {
+        if (! Reference::find(1)) {
             $ref = new Reference();
             $ref->save();
         }
-        if ( ! Reference::find(2)) {
+        if (! Reference::find(2)) {
             $ref = new Reference();
             $ref->save();
         }
-        if ( ! Reference::find(3)) {
+        if (! Reference::find(3)) {
             $ref = new Reference();
             $ref->save();
         }
-        if ( ! Reference::find(4)) {
+        if (! Reference::find(4)) {
             $ref = new Reference();
             $ref->save();
         }
@@ -854,55 +822,49 @@ class DaveTestController extends Controller
 
     private function createAddresses()
     {
-
-        if ( ! Address::where('street_name', 'Apple')->count()) {
-
-            $address                = new Address();
+        if (! Address::where('street_name', 'Apple')->count()) {
+            $address = new Address();
             $address->street_number = 1;
-            $address->street_name   = "Apple";
-            $address->street_type   = "Street";
+            $address->street_name = 'Apple';
+            $address->street_type = 'Street';
             $address->save();
         }
 
-        if ( ! Address::where('street_name', 'Banana')->count()) {
-
-            $address                = new Address();
+        if (! Address::where('street_name', 'Banana')->count()) {
+            $address = new Address();
             $address->street_number = 2;
-            $address->street_name   = "Banana";
-            $address->street_type   = "Street";
+            $address->street_name = 'Banana';
+            $address->street_type = 'Street';
             $address->save();
         }
 
-        if ( ! Address::where('street_name', 'Coconut')->count()) {
-
-            $address                = new Address();
+        if (! Address::where('street_name', 'Coconut')->count()) {
+            $address = new Address();
             $address->street_number = 3;
-            $address->street_name   = "Coconut";
-            $address->street_type   = "Street";
+            $address->street_name = 'Coconut';
+            $address->street_type = 'Street';
             $address->save();
         }
-        if ( ! Address::where('street_name', 'Durian')->count()) {
-
-            $address                = new Address();
+        if (! Address::where('street_name', 'Durian')->count()) {
+            $address = new Address();
             $address->street_number = 4;
-            $address->street_name   = "Durian";
-            $address->street_type   = "Street";
+            $address->street_name = 'Durian';
+            $address->street_type = 'Street';
             $address->save();
         }
     }
 
     private function createOccupancies()
     {
-
-        if ( ! Occupancy::find(1)) {
+        if (! Occupancy::find(1)) {
             $loan = new Occupancy();
             $loan->save();
         }
-        if ( ! Occupancy::find(2)) {
+        if (! Occupancy::find(2)) {
             $loan = new Occupancy();
             $loan->save();
         }
-        if ( ! Occupancy::find(3)) {
+        if (! Occupancy::find(3)) {
             $loan = new Occupancy();
             $loan->save();
         }
@@ -910,39 +872,34 @@ class DaveTestController extends Controller
 
     private function createPurchases()
     {
-
-        if ( ! Purchase::where('description', 'A-Purchase')->count()) {
-
-            $purchase              = new Purchase();
-            $purchase->description = "A-Purchase";
+        if (! Purchase::where('description', 'A-Purchase')->count()) {
+            $purchase = new Purchase();
+            $purchase->description = 'A-Purchase';
             $purchase->save();
         }
-        if ( ! Purchase::where('description', 'B-Purchase')->count()) {
-
-            $purchase              = new Purchase();
-            $purchase->description = "B-Purchase";
+        if (! Purchase::where('description', 'B-Purchase')->count()) {
+            $purchase = new Purchase();
+            $purchase->description = 'B-Purchase';
             $purchase->save();
         }
-        if ( ! Purchase::where('description', 'C-Purchase')->count()) {
-
-            $purchase              = new Purchase();
-            $purchase->description = "C-Purchase";
+        if (! Purchase::where('description', 'C-Purchase')->count()) {
+            $purchase = new Purchase();
+            $purchase->description = 'C-Purchase';
             $purchase->save();
         }
     }
 
     private function createBoxes()
     {
-
-        if ( ! Box::find(1)) {
+        if (! Box::find(1)) {
             $box = new Box();
             $box->save();
         }
-        if ( ! Box::find(2)) {
+        if (! Box::find(2)) {
             $box = new Box();
             $box->save();
         }
-        if ( ! Box::find(3)) {
+        if (! Box::find(3)) {
             $box = new Box();
             $box->save();
         }
@@ -955,119 +912,97 @@ class DaveTestController extends Controller
 
     private function createAssets()
     {
-
-        if ( ! Asset::where('asset_description', 'A-Asset')->count()) {
-
-            $asset                    = new Asset();
-            $asset->asset_description = "A-Asset";
+        if (! Asset::where('asset_description', 'A-Asset')->count()) {
+            $asset = new Asset();
+            $asset->asset_description = 'A-Asset';
             $asset->save();
         }
-        if ( ! Asset::where('asset_description', 'B-Asset')->count()) {
-
-            $asset                    = new Asset();
-            $asset->asset_description = "B-Asset";
+        if (! Asset::where('asset_description', 'B-Asset')->count()) {
+            $asset = new Asset();
+            $asset->asset_description = 'B-Asset';
             $asset->save();
         }
-        if ( ! Asset::where('asset_description', 'C-Asset')->count()) {
-
-            $asset                    = new Asset();
-            $asset->asset_description = "C-Asset";
+        if (! Asset::where('asset_description', 'C-Asset')->count()) {
+            $asset = new Asset();
+            $asset->asset_description = 'C-Asset';
             $asset->save();
         }
-        if ( ! Asset::where('asset_description', 'D-Asset')->count()) {
-
-            $asset                    = new Asset();
-            $asset->asset_description = "D-Asset";
+        if (! Asset::where('asset_description', 'D-Asset')->count()) {
+            $asset = new Asset();
+            $asset->asset_description = 'D-Asset';
             $asset->save();
         }
-
     }
 
     private function createLiabilities()
     {
-
-        if ( ! Liability::where('description_other', 'A-Liab')->count()) {
-
-            $asset                    = new Liability();
-            $asset->description_other = "A-Liab";
+        if (! Liability::where('description_other', 'A-Liab')->count()) {
+            $asset = new Liability();
+            $asset->description_other = 'A-Liab';
             $asset->save();
         }
-        if ( ! Liability::where('description_other', 'B-Liab')->count()) {
-
-            $asset                    = new Liability();
-            $asset->description_other = "B-Liab";
+        if (! Liability::where('description_other', 'B-Liab')->count()) {
+            $asset = new Liability();
+            $asset->description_other = 'B-Liab';
             $asset->save();
         }
-        if ( ! Liability::where('description_other', 'C-Liab')->count()) {
-
-            $asset                    = new Liability();
-            $asset->description_other = "C-Liab";
+        if (! Liability::where('description_other', 'C-Liab')->count()) {
+            $asset = new Liability();
+            $asset->description_other = 'C-Liab';
             $asset->save();
         }
-        if ( ! Liability::where('description_other', 'D-Liab')->count()) {
-
-            $asset                    = new Liability();
-            $asset->description_other = "D-Liab";
+        if (! Liability::where('description_other', 'D-Liab')->count()) {
+            $asset = new Liability();
+            $asset->description_other = 'D-Liab';
             $asset->save();
         }
     }
 
     private function createIncomes()
     {
-
-        if ( ! Income::where('additional_notes', 'A-Income')->count()) {
-
-            $income                   = new Income();
-            $income->additional_notes = "A-Income";
+        if (! Income::where('additional_notes', 'A-Income')->count()) {
+            $income = new Income();
+            $income->additional_notes = 'A-Income';
             $income->save();
         }
-        if ( ! Income::where('additional_notes', 'B-Income')->count()) {
-
-            $income                   = new Income();
-            $income->additional_notes = "B-Income";
+        if (! Income::where('additional_notes', 'B-Income')->count()) {
+            $income = new Income();
+            $income->additional_notes = 'B-Income';
             $income->save();
         }
-        if ( ! Income::where('additional_notes', 'C-Income')->count()) {
-
-            $income                   = new Income();
-            $income->additional_notes = "C-Income";
+        if (! Income::where('additional_notes', 'C-Income')->count()) {
+            $income = new Income();
+            $income->additional_notes = 'C-Income';
             $income->save();
         }
-        if ( ! Income::where('additional_notes', 'D-Income')->count()) {
-
-            $income                   = new Income();
-            $income->additional_notes = "D-Income";
+        if (! Income::where('additional_notes', 'D-Income')->count()) {
+            $income = new Income();
+            $income->additional_notes = 'D-Income';
             $income->save();
         }
     }
 
     private function createExpenses()
     {
-
-        if ( ! Expense::where('payment_amount', 1000)->count()) {
-
-            $expense                 = new Expense();
+        if (! Expense::where('payment_amount', 1000)->count()) {
+            $expense = new Expense();
             $expense->payment_amount = 1000;
             $expense->save();
         }
-        if ( ! Expense::where('payment_amount', 2000)->count()) {
-
-            $expense                 = new Expense();
+        if (! Expense::where('payment_amount', 2000)->count()) {
+            $expense = new Expense();
             $expense->payment_amount = 2000;
             $expense->save();
         }
-        if ( ! Expense::where('payment_amount', 3000)->count()) {
-
-            $expense                 = new Expense();
+        if (! Expense::where('payment_amount', 3000)->count()) {
+            $expense = new Expense();
             $expense->payment_amount = 3000;
             $expense->save();
         }
-        if ( ! Expense::where('payment_amount', 4000)->count()) {
-
-            $expense                 = new Expense();
+        if (! Expense::where('payment_amount', 4000)->count()) {
+            $expense = new Expense();
             $expense->payment_amount = 4000;
             $expense->save();
         }
     }
-
 }

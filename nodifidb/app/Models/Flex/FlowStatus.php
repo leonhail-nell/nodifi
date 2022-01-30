@@ -9,11 +9,11 @@ class FlowStatus extends FlexModel
      *
      * @var string
      */
-    protected $table = "{prefix}flow_statuses";
+    protected $table = '{prefix}flow_statuses';
 
     protected $fillable = [
         'current_step',
-        'completed'
+        'completed',
     ];
 
     protected $casts = [
@@ -40,7 +40,8 @@ class FlowStatus extends FlexModel
      'relationshipName' => 'relationship-name'
      * ****************************************
      */
-    public function getRelated() {
+    public function getRelated()
+    {
         return [
             'application'  => null,
             'flow'         => null,

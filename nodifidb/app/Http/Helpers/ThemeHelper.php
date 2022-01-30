@@ -2,13 +2,10 @@
 
 namespace App\Http\Helpers;
 
-class ThemeHelper 
+class ThemeHelper
 {
     public static function getTheme()
     {
         return 'WIP';
     }
 }
-
-
-?>

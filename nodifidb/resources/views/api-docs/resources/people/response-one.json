@@ -117,6 +117,14 @@
                     "id": "1"
                 }
             },
+            "aux-people": {
+                "data": [
+                    {
+                        "type": "aux-plenti-people",
+                        "id": "1"
+                    }
+                ]
+            },
             "validations": {
                 "meta": {
                     "data-excluded": 1

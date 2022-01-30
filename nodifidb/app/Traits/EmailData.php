@@ -1,16 +1,17 @@
 <?php
 
 namespace App\Traits;
+
 use App\Http\Controllers\Api\Auth\ResetPasswordController;
 
 trait EmailData
 {
     /**
-     * note: MOVING FORWARD, please use this function to generate email data
+     * note: MOVING FORWARD, please use this function to generate email data.
      */
-    public function getEmailData($template, ...$args) {
-
-        if ( !method_exists($this, $template) ) {
+    public function getEmailData($template, ...$args)
+    {
+        if (! method_exists($this, $template)) {
             abort(500, "Email Template Function [$template] does not exist.");
         }
 
@@ -18,9 +19,9 @@ trait EmailData
         return $this->$template($args);
     }
 
-    private function welcomeUsers($data) {
-
-        list($to) = $data;
+    private function welcomeUsers($data)
+    {
+        [$to] = $data;
 
         return [
             'to'       => $to,
@@ -42,12 +43,12 @@ trait EmailData
 
         $user_details = [
             'username' => $user->username,
-            'email' => $user->email
+            'email' => $user->email,
         ];
 
         $data = [
             'title' => $title,
-            'user-details' => $user_details
+            'user-details' => $user_details,
         ];
 
         return $data;
@@ -55,7 +56,6 @@ trait EmailData
 
     public function getForgotPasswordUserEmailBody($data)
     {
-
         $user = $data->user;
 
         $user_details = [
@@ -78,17 +78,17 @@ trait EmailData
         $title = 'Completed Flow '.$supportType;
         $application = $data->application->primaryApplicant();
 
-        $name = $application->first_name." ".$application->last_name;
+        $name = $application->first_name.' '.$application->last_name;
 
         $applicant_details = [
             'name' => $name,
             'phone' => $application->mobile_phone,
-            'email' => $application->email
+            'email' => $application->email,
         ];
 
         $data = [
             'title' => $title,
-            'applicant-details' => $applicant_details
+            'applicant-details' => $applicant_details,
         ];
 
         return $data;
@@ -97,23 +97,23 @@ trait EmailData
     public function getInviteApplicantEmailBody($data)
     {
         $urlRedirect = $data->urlRedirect;
-        $guid        = $data->application->guid;
-        $user        = $data->user;
+        $guid = $data->application->guid;
+        $user = $data->user;
 
         $reset = new ResetPasswordController();
         $token = $reset->generatePasswordResetToken($user->email);
 
-		$urlRedirect = empty($urlRedirect) ? null : "$urlRedirect?app=$guid&token=$token";
+        $urlRedirect = empty($urlRedirect) ? null : "$urlRedirect?app=$guid&token=$token";
 
         $data = [
-	        'token'             => $token,
+            'token'             => $token,
             'guid'              => $guid,
             'urlRedirect'       => $urlRedirect,
             'tenant'            => getCurrentTenant(),
             'applicant-details' => [
                 'email'    =>  $user->email,
-                'username' =>  $user->username
-            ]
+                'username' =>  $user->username,
+            ],
         ];
 
         return $data;
@@ -139,27 +139,24 @@ trait EmailData
             'url' => "$nodifiCloudUrl/$slug/applications/invite-completed-landing?app=".$application->guid,
         ];
     }
-    
+
     public static function getErrorPushtoSF($data)
     {
         return [
             'application-id' => $data->record,
             'sf-error-message' => $data->message,
             'sf-object' => $data->objectAPI,
-            'tenant' => explode(".", tenant()->domains[0])[0]
+            'tenant' => explode('.', tenant()->domains[0])[0],
         ];
     }
-    
+
     public function getErrorFileNoteBody($data)
     {
         return [
             'file-note-body' => $data->Body__c,
             'sf-lead-id' => $data->Lead__c,
             'application-id' => $data->Application_Id,
-            'tenant' => explode(".", tenant()->domains[0])[0],
+            'tenant' => explode('.', tenant()->domains[0])[0],
         ];
-        
     }
 }
-
-?>

@@ -7,10 +7,14 @@ use App\JsonApi\V1\FamAdapter;
 class Adapter extends FamAdapter
 {
     protected $resourceType = 'aux-plenti-people';
-    protected $hasAuxResource = 'source';
 
     // Relationships
-    protected function source()
+    protected function application()
+    {
+        return $this->belongsTo();
+    }
+
+    protected function person()
     {
         return $this->belongsTo();
     }

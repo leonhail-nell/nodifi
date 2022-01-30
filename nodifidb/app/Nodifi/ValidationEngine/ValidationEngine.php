@@ -2,18 +2,17 @@
 
 namespace App\Nodifi\ValidationEngine;
 
-use Illuminate\Support\Facades\Log;
+use App\Http\Helpers\JsonApi\RequestResource as JsonApiRequestResource;
 use App\Models\Application\Application;
 use App\Models\Application\Field;
 use App\Models\Application\Validation;
 use App\Models\Application\ValidationRule;
 use App\Nodifi\ValidationEngine\Validators\NotImplementedValidator;
-use App\Nodifi\ValidationEngine\ValidatorInterface;
 use App\Nodifi\ValidationEngine\Validators\Validator;
-use App\Http\Helpers\JsonApi\RequestResource as JsonApiRequestResource;
-use Illuminate\Support\Facades\Config;
+use App\Nodifi\ValidationEngine\Validators\StrictRulesValidator;
 use CloudCreativity\LaravelJsonApi\Document\Error;
-use Neomerx\JsonApi\Exceptions\JsonApiException;
+use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Facades\Log;
 
 /**
  * An abstract class containing static functions that allow
@@ -42,14 +41,12 @@ abstract class ValidationEngine
         'expenses',
         'subs',
         'bids',
-        'bid-lenders'
+        'bid-lenders',
     ];
 
     /**
-     * Status code constants. If adding more, copy them from here: https://www.restapitutorial.com/httpstatuscodes.html
-     *
+     * Status code constants. If adding more, copy them from here: https://www.restapitutorial.com/httpstatuscodes.html.
      */
-
     protected const STATUS_200 = '200 OK';
     protected const STATUS_400 = '400 Bad Request';
 
@@ -59,6 +56,7 @@ abstract class ValidationEngine
     {
         return self::STATUS_200;
     }
+
     public static function status400()
     {
         return self::STATUS_400;
@@ -74,11 +72,10 @@ abstract class ValidationEngine
      */
     public static function validateApplication(Application $application)
     {
-        Log::debug('in ValidationEngine::validateApplication(' . $application->id . ')');
+        Log::debug('in ValidationEngine::validateApplication('.$application->id.')');
 
         // Foreach member of an application.
-        foreach (self::$validatableResources as $resource)
-        {
+        foreach (self::$validatableResources as $resource) {
             $resourceId = ($resource == 'applications') ? $application->id : 0;
 
             self::validateResource($application, $resource, $resourceId);
@@ -103,7 +100,7 @@ abstract class ValidationEngine
      */
     public static function validateResource(Application $application, string $resource, int $resourceId = 0)
     {
-        Log::debug('in ValidationEngine::validateResource(' . $application->id . ', ' . $resource . ', ' . $resourceId . ')');
+        Log::debug('in ValidationEngine::validateResource('.$application->id.', '.$resource.', '.$resourceId.')');
 
         // Delete existing validations for this resource/record.
         self::deleteValidations($application, $resource, $resourceId);
@@ -119,8 +116,7 @@ abstract class ValidationEngine
                                             ->get();
 
         // For each validation rule.
-        foreach ($validationRules as $validationRule)
-        {
+        foreach ($validationRules as $validationRule) {
             // Get the validator.
             $validator = self::createValidatorFromRule($validationRule);
 
@@ -130,27 +126,22 @@ abstract class ValidationEngine
             // Get validation rule field
             $field = $validationRule->field()->first();
 
-            if (!$eloquentClass) {
-                Log::debug('The eloquent class for resource "' . $validationRule->resource . '" does not exist. Skipping this validation rule.');
+            if (! $eloquentClass) {
+                Log::debug('The eloquent class for resource "'.$validationRule->resource.'" does not exist. Skipping this validation rule.');
                 continue;
             }
 
             // Get the records we want to validate.
-            if (!$resourceId) // validates all resource records
-            {
+            if (! $resourceId) { // validates all resource records
                 if ($resource == 'applications') {
                     $records = $eloquentClass::get();
-                }
-                else {
+                } else {
                     $records = $eloquentClass::where('application_id', $application->id)->get();
                 }
-            }
-            else // validates specific record
-            {
+            } else { // validates specific record
                 if ($resource == 'applications') {
                     $records = $eloquentClass::where('id', $resourceId)->get();
-                }
-                else {
+                } else {
                     $records = $eloquentClass::where('application_id', $application->id)->where('id', $resourceId)->get();
                 }
             }
@@ -170,7 +161,7 @@ abstract class ValidationEngine
                     Log::error($ex);
                     $passed = false;
                     $path = explode('/', $ex->getFile());
-                    $message = 'The validator encountered the following error: "' . $ex->getMessage() . ' (' . end($path) . ':' . $ex->getLine() . ')". Please contact support.';
+                    $message = 'The validator encountered the following error: "'.$ex->getMessage().' ('.end($path).':'.$ex->getLine().')". Please contact support.';
                     $status = self::STATUS_400;
                 }
 
@@ -183,7 +174,7 @@ abstract class ValidationEngine
                 $validation->message = $message;
                 $validation->status = $status;
                 $validation->application()->associate($application);
-                if (!empty($field)) {
+                if (! empty($field)) {
                     $validation->field()->associate($field);
                 }
                 $validation->validationRule()->associate($validationRule);
@@ -216,7 +207,7 @@ abstract class ValidationEngine
             try {
                 $validator->validateRequest($resource, $rule);
 
-                if ( !$validator->passed() ) {
+                if (! $validator->passed()) {
                     return $validator->message();
                 }
             } catch (\Throwable $ex) {
@@ -227,10 +218,17 @@ abstract class ValidationEngine
                 Log::error($ex);
                 $path = explode('/', $ex->getFile());
 
-                $message = 'The validator encountered the following error: "' . $ex->getMessage() . ' (' . end($path) . ':' . $ex->getLine() . ')". Please contact support.';
+                $message = 'The validator encountered the following error: "'.$ex->getMessage().' ('.end($path).':'.$ex->getLine().')". Please contact support.';
 
                 return $message;
             }
+        }
+
+        $validator = new StrictRulesValidator();
+        $validator->validateRequest($resource, new ValidationRule);
+
+        if (!$validator->passed()) {
+            return $validator->message();
         }
 
         return null;
@@ -242,14 +240,15 @@ abstract class ValidationEngine
      */
     private static function createValidatorFromRule(ValidationRule $validationRule): Validator
     {
-        $class = '\App\Nodifi\ValidationEngine\Validators\\' . $validationRule->validator . 'Validator';
+        $class = '\App\Nodifi\ValidationEngine\Validators\\'.$validationRule->validator.'Validator';
         // Log::debug('Attempting to create class: ' . $class);
 
         if (class_exists($class)) {
             // Log::debug('Creating class: ' . $class);
             return new $class();
         } else {
-            Log::debug('Class not found: ' . $class);
+            Log::debug('Class not found: '.$class);
+
             return new NotImplementedValidator();
         }
     }
@@ -266,7 +265,7 @@ abstract class ValidationEngine
                 ->where('validatable_type', $obj->type)
                 ->where('validatable_id', $resourceId)
                 ->delete();
-        } else if ($resource) {
+        } elseif ($resource) {
             $model = self::getEloquentClass($resource);
             $obj = new $model();
             Validation::where('application_id', $application->id)
@@ -283,14 +282,16 @@ abstract class ValidationEngine
      */
     private static function getEloquentClass(string $resource): string
     {
-        Log::debug('Eloquent class for resource ' . $resource . ': ' . Config::get('json-api-v1.resources.' . $resource));
-        $eloquentClass = Config::get('json-api-v1.resources.' . $resource);
+        Log::debug('Eloquent class for resource '.$resource.': '.Config::get('json-api-v1.resources.'.$resource));
+        $eloquentClass = Config::get('json-api-v1.resources.'.$resource);
 
         if (class_exists($eloquentClass)) {
             Log::debug('Eloquent class exists.');
+
             return $eloquentClass;
         } else {
             Log::debug('Eloquent class does not exist.');
+
             return '';
         }
     }

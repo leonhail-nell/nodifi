@@ -2,21 +2,20 @@
 
 namespace App\Providers;
 
-use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
-use Laravel\Passport\Passport;
-use App\User;
 use App\Models\Application\Kind;
-use App\Policies\Application\KindPolicy; // not used yet
-use App\Policies\Application\UserPolicy;
 use App\Models\Passport\AuthCode;
 use App\Models\Passport\Client;
 use App\Models\Passport\PersonalAccessClient;
-use App\Models\Passport\RefreshToken;
+use App\Models\Passport\RefreshToken; // not used yet
 use App\Models\Passport\Token;
+use App\Policies\Application\KindPolicy;
+use App\Policies\Application\UserPolicy;
+use App\User;
+use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
+use Laravel\Passport\Passport;
 
 class AuthServiceProvider extends ServiceProvider
 {
-
     /**
      * The policy mappings for the application.
      *
@@ -24,7 +23,7 @@ class AuthServiceProvider extends ServiceProvider
      */
     protected $policies = [
         User::class => UserPolicy::class,
-        Kind::class => KindPolicy::class
+        Kind::class => KindPolicy::class,
     ];
 
     /**
@@ -39,7 +38,7 @@ class AuthServiceProvider extends ServiceProvider
         Passport::routes();
         Passport::$keyPath = storage_path('/');
 
-        /**
+        /*
          * note:
          *
          * * commented these out because we're not going to use the central database as

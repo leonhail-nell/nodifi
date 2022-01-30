@@ -2,19 +2,19 @@
 
 namespace Tests\Feature\Fam;
 
-use Tests\TenancyTestCase;
 use App\Http\Helpers\Console;
 use App\Http\Helpers\JsonApi\Resources;
+use Tests\TenancyTestCase;
 
 class PartsTest extends TenancyTestCase
 {
     // See other Variables in Parent Class
 
-	/**
+    /**
      * Can be set to refresh / delete
      * null - recreates database. basically cleans it up
      * retain - retains data
-     * delete - deletes tenant and database
+     * delete - deletes tenant and database.
      */
     protected $databaseSetting = null;
     // Sometimes there's an issue where there are too many db connections,
@@ -25,20 +25,25 @@ class PartsTest extends TenancyTestCase
     protected $debug = false;
 
     // This runs every for testFunction
-    public function setUp(): void {
+    public function setUp(): void
+    {
         parent::setUp();
     }
 
     // Add any one time initializations here
-    protected function init() {}
+    protected function init()
+    {
+    }
 
-    public function testStart() {
+    public function testStart()
+    {
         $this->start();
     }
 
     // ****** Add your testFunctions here ******************************
 
-    public function testRelation() {
+    public function testRelation()
+    {
         $this->loans();
         $this->businesses();
         $this->people();
@@ -47,7 +52,8 @@ class PartsTest extends TenancyTestCase
 
     // ************************************************************
 
-    public function testEnd() {
+    public function testEnd()
+    {
         $this->end();
     }
 
@@ -96,22 +102,21 @@ class PartsTest extends TenancyTestCase
 
         $this->assertTrue($assertion);
 
-
         // TEST FROM PARTS -------------------------------------------------------------
         /**
-         * * NOTE: Since we're getting the part from the record itself, we expect the part to be of the same type as the record
+         * * NOTE: Since we're getting the part from the record itself, we expect the part to be of the same type as the record.
          */
         $class = Resources::getClass($resource);
 
         $child_assertion = true;
         if ($child) {
-            $parts['child'] =  $parts['child']->parent;
+            $parts['child'] = $parts['child']->parent;
             $child_assertion = get_class($parts['child']) == $class;
         }
 
         $parent_assertion = true;
         if ($parent) {
-            $parts['parent'] =  $parts['parent']->child;
+            $parts['parent'] = $parts['parent']->child;
             $parent_assertion = get_class($parts['parent']) == $class;
         }
 

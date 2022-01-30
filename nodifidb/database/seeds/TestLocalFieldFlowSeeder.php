@@ -1,10 +1,9 @@
 <?php
 
-use Illuminate\Database\Seeder;
-
 use App\Models\Application\Field;
 use App\Models\Application\ValidationRule;
 use App\Models\Flex\Flow;
+use Illuminate\Database\Seeder;
 
 class TestLocalFieldFlowSeeder extends Seeder
 {
@@ -15,7 +14,7 @@ class TestLocalFieldFlowSeeder extends Seeder
         ['name' => 'requested_payment_frequency'],
         ['name' => 'submission_comments'],
         ['name' => 'sale_type'],
-        ['name' => 'sum_purchase_price']
+        ['name' => 'sum_purchase_price'],
     ];
 
     const VALIDATION_RULES = [
@@ -25,7 +24,7 @@ class TestLocalFieldFlowSeeder extends Seeder
         ['name' => 'requested_payment_frequency_required'],
         ['name' => 'submission_comments_required'],
         ['name' => 'sale_type_required'],
-        ['name' => 'sum_purchase_price_required']
+        ['name' => 'sum_purchase_price_required'],
     ];
 
     const FLOWS = [
@@ -51,36 +50,45 @@ class TestLocalFieldFlowSeeder extends Seeder
     public function run()
     {
         $this->call([
-	        FlowSeeder::class,
+            FlowSeeder::class,
         ]);
 
         $this->setFieldFlow();
         $this->setValidationRuleFlow();
     }
 
-    static function field($idx)
+    public static function field($idx)
     {
-        if (is_null($idx)) return null;
+        if (is_null($idx)) {
+            return;
+        }
 
         $name = SELF::FIELDS[$idx]['name'];
+
         return Field::where('name', $name)
-                    ->where('resource','loans')
+                    ->where('resource', 'loans')
                     ->first();
     }
 
-    static function flow($idx)
+    public static function flow($idx)
     {
-        if (is_null($idx)) return null;
+        if (is_null($idx)) {
+            return;
+        }
 
         $slug = SELF::FLOWS[$idx]['slug'];
+
         return Flow::where('slug', $slug)->first();
     }
 
-    static function validation_rule($idx)
+    public static function validation_rule($idx)
     {
-        if (is_null($idx)) return null;
+        if (is_null($idx)) {
+            return;
+        }
 
         $name = SELF::VALIDATION_RULES[$idx]['name'];
+
         return ValidationRule::where('name', $name)->first();
     }
 
@@ -92,7 +100,6 @@ class TestLocalFieldFlowSeeder extends Seeder
             $flow = SELF::flow($map['flx1_flow_idx']);
 
             foreach ($map['fields'] as $fieldIdx) {
-
                 $field = SELF::field($fieldIdx);
                 // prevent duplicates
                 if ($flow->fields()->where('field_id', $field->id)->count() == 0) {
@@ -101,7 +108,6 @@ class TestLocalFieldFlowSeeder extends Seeder
             }
         }
 
-        return;
     }
 
     public function setValidationRuleFlow()
@@ -112,7 +118,6 @@ class TestLocalFieldFlowSeeder extends Seeder
             $flow = SELF::flow($map['flx1_flow_idx']);
 
             foreach ($map['validation_rules'] as $fieldIdx) {
-
                 $validation_rule = SELF::validation_rule($fieldIdx);
                 // prevent duplicates
                 if ($flow->validationRules()->where('validation_rule_id', $validation_rule->id)->count() == 0) {
@@ -121,6 +126,5 @@ class TestLocalFieldFlowSeeder extends Seeder
             }
         }
 
-        return;
     }
 }

@@ -3,16 +3,16 @@
 namespace App\Http\Controllers\Api\Proxies\Nodifi;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
-use GuzzleHttp\Client;
-use App\Http\Helpers\Tests\CommonHelpers;
 use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
+use App\Http\Helpers\Tests\CommonHelpers;
+use GuzzleHttp\Client;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Config;
 
 class NodifiApiController extends Controller
 {
-    CONST CONFIG_PATH_WINDOWS = 'App\Http\Controllers\Api\Proxies\Nodifi\Config.php';
-	CONST CONFIG_PATH_LINUX 	= 'app/Http/Controllers/Api/Proxies/Nodifi/config.php';
+    const CONFIG_PATH_WINDOWS = 'App\Http\Controllers\Api\Proxies\Nodifi\Config.php';
+    const CONFIG_PATH_LINUX = 'app/Http/Controllers/Api/Proxies/Nodifi/config.php';
 
     protected $headers = [
         'Accept' => 'application/json',
@@ -23,19 +23,21 @@ class NodifiApiController extends Controller
     protected $apiRouteNOD;
 
     protected $nodifi_api_url;
-    
+
     protected $lenders;
 
     public function __construct(Request $request = null)
     {
         $this->nodifi_api_url = config('dat.nodifi_api_url');
         $this->lenders = config('lenders');
-        $this->token          = $this->getAuthToken();
+        $this->token = $this->getAuthToken();
         $this->setConfig();
 
-        if (is_null($request)) return;
+        if (is_null($request)) {
+            return;
+        }
 
-        if(isset($request['attributes'])) {
+        if (isset($request['attributes'])) {
             $this->setPostParams($request['attributes']);
         } else {
             $this->setPostParams($request->input());
@@ -46,16 +48,12 @@ class NodifiApiController extends Controller
     {
         $inputs = [];
 
-        if(isset($reqInputs["data"])){
-
-            $inputs = ProxyHelpers::standardPayload($reqInputs["data"]);
-
+        if (isset($reqInputs['data'])) {
+            $inputs = ProxyHelpers::standardPayload($reqInputs['data']);
         } else {
-
-            foreach($reqInputs as $k => $v) {
+            foreach ($reqInputs as $k => $v) {
                 $inputs[$k] = $v;
             }
-
         }
 
         $inputs['token'] = $this->token;
@@ -66,7 +64,7 @@ class NodifiApiController extends Controller
     private function getAuthToken()
     {
         $client = new Client();
-        $url    = $this->nodifi_api_url . '/login';
+        $url = $this->nodifi_api_url.'/login';
 
         $config = config('dat');
 
@@ -75,8 +73,8 @@ class NodifiApiController extends Controller
             'form_params' => [
                 'token'    => $config['nodifi_jwt_token'],
                 'email'    => $config['nodifi_username'],
-                'password' => $config['nodifi_password']
-            ]
+                'password' => $config['nodifi_password'],
+            ],
         ]);
 
         $response = json_decode($request->getBody()->getContents());
@@ -84,8 +82,8 @@ class NodifiApiController extends Controller
         return $response->data->token;
     }
 
-	private function setConfig()
-	{
+    private function setConfig()
+    {
         $path = CommonHelpers::isWindows() ? self::CONFIG_PATH_WINDOWS : self::CONFIG_PATH_LINUX;
         $configData = require base_path($path);
 
@@ -95,18 +93,17 @@ class NodifiApiController extends Controller
     public function nodAPICall()
     {
         $client = new Client();
-        $url    = $this->nodifi_api_url . '/v1/'.$this->apiRouteNOD;
+        $url = $this->nodifi_api_url.'/v1/'.$this->apiRouteNOD;
 
         $req = $client->request('POST', $url, [
             'headers'     => $this->headers,
-            'form_params' => $this->post_params
+            'form_params' => $this->post_params,
         ]);
 
         $response = json_decode($req->getBody()->getContents(), true);
 
-        $payloadData = ProxyHelpers::standardPayload($response,false,$this->apiRouteNOD);
+        $payloadData = ProxyHelpers::standardPayload($response, false, $this->apiRouteNOD);
 
         return $payloadData;
     }
-
 }

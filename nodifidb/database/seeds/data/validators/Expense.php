@@ -5,1266 +5,1265 @@
  * ! CHANGE THE FIELD's VALUE HERE. or
  * ! we parse this file in the artisan command and update it there.
  */
+$resource = 'expenses';
 
-$resource = "expenses";
-
-return array(
+return [
     [
-        "id" => "1",
+        'id' => '1',
         'resource' => $resource,
         'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
-            "validatable" => [
-                "kinds" => ["11-6", "11-7"]
+            'validatable' => [
+                'kinds' => ['11-6', '11-7'],
             ],
-            "related" => [
-                "relationship" => "assets",
-                "min" => 1,
-                "max" => 1,
-                "kinds" => ["10-16"]
-            ]
-        ]
+            'related' => [
+                'relationship' => 'assets',
+                'min' => 1,
+                'max' => 1,
+                'kinds' => ['10-16'],
+            ],
+        ],
     ],
     [
-        "id" => "2",
+        'id' => '2',
         'resource' => $resource,
         'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
-            "validatable" => ["kinds" => ["11-6"]],
-            "related" => [
-                "relationship" => "liabilities",
-                "min" => 1,
-                "max" => 1,
-                "kinds" => ["13-19", "13-21"]
-            ]
-        ]
+            'validatable' => ['kinds' => ['11-6']],
+            'related' => [
+                'relationship' => 'liabilities',
+                'min' => 1,
+                'max' => 1,
+                'kinds' => ['13-19', '13-21'],
+            ],
+        ],
     ],
     [
-        "id" => "3",
+        'id' => '3',
         'resource' => $resource,
         'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
-            "validatable" => ["kinds" => ["11-11"]],
-            "related" => [
-                "relationship" => "liabilities",
-                "min" => 1,
-                "max" => 1,
-                "kinds" => ["13-3"]
-            ]
-        ]
+            'validatable' => ['kinds' => ['11-11']],
+            'related' => [
+                'relationship' => 'liabilities',
+                'min' => 1,
+                'max' => 1,
+                'kinds' => ['13-3'],
+            ],
+        ],
     ],
     [
-        "id" => "4",
+        'id' => '4',
         'resource' => $resource,
         'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
-            "validatable" => ["kinds" => ["11-12"]],
-            "related" => [
-                "relationship" => "liabilities",
-                "min" => 1,
-                "max" => 1,
-                "kinds" => ["13-4"]
-            ]
-        ]
+            'validatable' => ['kinds' => ['11-12']],
+            'related' => [
+                'relationship' => 'liabilities',
+                'min' => 1,
+                'max' => 1,
+                'kinds' => ['13-4'],
+            ],
+        ],
     ],
     [
-        "id" => "5",
+        'id' => '5',
         'resource' => $resource,
         'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
-            "validatable" => ["kinds" => ["11-13"]],
-            "related" => [
-                "relationship" => "liabilities",
-                "min" => 1,
-                "max" => 1,
-                "kinds" => ["13-5"]
-            ]
-        ]
+            'validatable' => ['kinds' => ['11-13']],
+            'related' => [
+                'relationship' => 'liabilities',
+                'min' => 1,
+                'max' => 1,
+                'kinds' => ['13-5'],
+            ],
+        ],
     ],
     [
-        "id" => "6",
+        'id' => '6',
         'resource' => $resource,
         'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
-            "validatable" => ["kinds" => ["11-14"]],
-            "related" => [
-                "relationship" => "liabilities",
-                "min" => 1,
-                "max" => 1,
-                "kinds" => ["13-6"]
-            ]
-        ]
+            'validatable' => ['kinds' => ['11-14']],
+            'related' => [
+                'relationship' => 'liabilities',
+                'min' => 1,
+                'max' => 1,
+                'kinds' => ['13-6'],
+            ],
+        ],
     ],
     [
-        "id" => "7",
+        'id' => '7',
         'resource' => $resource,
         'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
-            "validatable" => ["kinds" => ["11-15"]],
-            "related" => [
-                "relationship" => "liabilities",
-                "min" => 1,
-                "max" => 1,
-                "kinds" => ["13-7"]
-            ]
-        ]
+            'validatable' => ['kinds' => ['11-15']],
+            'related' => [
+                'relationship' => 'liabilities',
+                'min' => 1,
+                'max' => 1,
+                'kinds' => ['13-7'],
+            ],
+        ],
     ],
     [
-        "id" => "8",
+        'id' => '8',
         'resource' => $resource,
         'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
-            "validatable" => ["kinds" => ["11-18", "11-20"]],
-            "related" => [
-                "relationship" => "assets",
-                "min" => 1,
-                "max" => 1,
-                "kinds" => ["10-33"]
-            ]
-        ]
+            'validatable' => ['kinds' => ['11-18', '11-20']],
+            'related' => [
+                'relationship' => 'assets',
+                'min' => 1,
+                'max' => 1,
+                'kinds' => ['10-33'],
+            ],
+        ],
     ],
     [
-        "id" => "9",
+        'id' => '9',
         'resource' => $resource,
         'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
-            "validatable" => ["kinds" => ["11-18"]],
-            "related" => [
-                "relationship" => "liabilities",
-                "min" => 1,
-                "max" => 1,
-                "kinds" => ["13-9"]
-            ]
-        ]
+            'validatable' => ['kinds' => ['11-18']],
+            'related' => [
+                'relationship' => 'liabilities',
+                'min' => 1,
+                'max' => 1,
+                'kinds' => ['13-9'],
+            ],
+        ],
     ],
     [
-        "id" => "10",
+        'id' => '10',
         'resource' => $resource,
         'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
-            "validatable" => ["kinds" => ["11-20"]],
-            "related" => [
-                "relationship" => "liabilities",
-                "min" => 1,
-                "max" => 1,
-                "kinds" => ["13-10"]
-            ]
-        ]
+            'validatable' => ['kinds' => ['11-20']],
+            'related' => [
+                'relationship' => 'liabilities',
+                'min' => 1,
+                'max' => 1,
+                'kinds' => ['13-10'],
+            ],
+        ],
     ],
     [
-        "id" => "11",
+        'id' => '11',
         'resource' => $resource,
         'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
-            "validatable" => ["kinds" => ["11-21"]],
-            "related" => [
-                "relationship" => "assets",
-                "min" => 1,
-                "max" => 1,
-                "kinds" => [
-                    "10-18", "10-19", "10-20", "10-21", "10-22",
-                    "10-23", "10-24", "10-25", "10-26", "10-28",
-                    "10-29", "10-35", "10-36", "10-37", "10-39",
-                    "10-40", "10-41", "10-42", "10-43", "10-44",
-                    "10-45", "10-46", "10-47", "10-48", "10-49"
-                ]
-            ]
-        ]
+            'validatable' => ['kinds' => ['11-21']],
+            'related' => [
+                'relationship' => 'assets',
+                'min' => 1,
+                'max' => 1,
+                'kinds' => [
+                    '10-18', '10-19', '10-20', '10-21', '10-22',
+                    '10-23', '10-24', '10-25', '10-26', '10-28',
+                    '10-29', '10-35', '10-36', '10-37', '10-39',
+                    '10-40', '10-41', '10-42', '10-43', '10-44',
+                    '10-45', '10-46', '10-47', '10-48', '10-49',
+                ],
+            ],
+        ],
     ],
     [
-        "id" => "12",
+        'id' => '12',
         'resource' => $resource,
         'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
-            "validatable" => ["kinds" => ["11-21"]],
-            "related" => [
-                "relationship" => "liabilities",
-                "min" => 1,
-                "max" => 1,
-                "kinds" => ["13-11"]
-            ]
-        ]
+            'validatable' => ['kinds' => ['11-21']],
+            'related' => [
+                'relationship' => 'liabilities',
+                'min' => 1,
+                'max' => 1,
+                'kinds' => ['13-11'],
+            ],
+        ],
     ],
     [
-        "id" => "13",
+        'id' => '13',
         'resource' => $resource,
         'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
-            "validatable" => ["kinds" => ["11-23"]],
-            "related" => [
-                "relationship" => "liabilities",
-                "min" => 1,
-                "max" => 1,
-                "kinds" => ["13-13"]
-            ]
-        ]
+            'validatable' => ['kinds' => ['11-23']],
+            'related' => [
+                'relationship' => 'liabilities',
+                'min' => 1,
+                'max' => 1,
+                'kinds' => ['13-13'],
+            ],
+        ],
     ],
     [
-        "id" => "14",
+        'id' => '14',
         'resource' => $resource,
         'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
-            "validatable" => ["kinds" => ["11-24", "11-29"]],
-            "related" => [
-                "relationship" => "assets",
-                "min" => 1,
-                "max" => 1,
-                "kinds" => ["10-14", "10-16"]
-            ]
-        ]
+            'validatable' => ['kinds' => ['11-24', '11-29']],
+            'related' => [
+                'relationship' => 'assets',
+                'min' => 1,
+                'max' => 1,
+                'kinds' => ['10-14', '10-16'],
+            ],
+        ],
     ],
     [
-        "id" => "15",
+        'id' => '15',
         'resource' => $resource,
         'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
-            "validatable" => ["kinds" => ["11-24"]],
-            "related" => [
-                "relationship" => "liabilities",
-                "min" => 1,
-                "max" => 1,
-                "kinds" => ["13-14"]
-            ]
-        ]
+            'validatable' => ['kinds' => ['11-24']],
+            'related' => [
+                'relationship' => 'liabilities',
+                'min' => 1,
+                'max' => 1,
+                'kinds' => ['13-14'],
+            ],
+        ],
     ],
     [
-        "id" => "16",
+        'id' => '16',
         'resource' => $resource,
         'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
-            "validatable" => ["kinds" => ["11-25"]],
-            "related" => [
-                "relationship" => "liabilities",
-                "min" => 1,
-                "max" => 1,
-                "kinds" => ["13-15"]
-            ]
-        ]
+            'validatable' => ['kinds' => ['11-25']],
+            'related' => [
+                'relationship' => 'liabilities',
+                'min' => 1,
+                'max' => 1,
+                'kinds' => ['13-15'],
+            ],
+        ],
     ],
     [
-        "id" => "17",
+        'id' => '17',
         'resource' => $resource,
         'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
-            "validatable" => ["kinds" => ["11-26"]],
-            "related" => [
-                "relationship" => "liabilities",
-                "min" => 1,
-                "max" => 1,
-                "kinds" => ["13-16"]
-            ]
-        ]
+            'validatable' => ['kinds' => ['11-26']],
+            'related' => [
+                'relationship' => 'liabilities',
+                'min' => 1,
+                'max' => 1,
+                'kinds' => ['13-16'],
+            ],
+        ],
     ],
     [
-        "id" => "18",
+        'id' => '18',
         'resource' => $resource,
         'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
-            "validatable" => ["kinds" => ["11-27"]],
-            "related" => [
-                "relationship" => "liabilities",
-                "min" => 1,
-                "max" => 1,
-                "kinds" => ["13-17"]
-            ]
-        ]
+            'validatable' => ['kinds' => ['11-27']],
+            'related' => [
+                'relationship' => 'liabilities',
+                'min' => 1,
+                'max' => 1,
+                'kinds' => ['13-17'],
+            ],
+        ],
     ],
     [
-        "id" => "19",
+        'id' => '19',
         'resource' => $resource,
         'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
-            "validatable" => ["kinds" => ["11-29"]],
-            "related" => [
-                "relationship" => "liabilities",
-                "min" => 1,
-                "max" => 1,
-                "kinds" => ["13-19"]
-            ]
-        ]
+            'validatable' => ['kinds' => ['11-29']],
+            'related' => [
+                'relationship' => 'liabilities',
+                'min' => 1,
+                'max' => 1,
+                'kinds' => ['13-19'],
+            ],
+        ],
     ],
     [
-        "id" => "20",
+        'id' => '20',
         'resource' => $resource,
         'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
-            "validatable" => ["kinds" => ["11-30"]],
-            "related" => [
-                "relationship" => "assets",
-                "min" => 1,
-                "max" => 1,
-                "kinds" => ["10-14"]
-            ]
-        ]
+            'validatable' => ['kinds' => ['11-30']],
+            'related' => [
+                'relationship' => 'assets',
+                'min' => 1,
+                'max' => 1,
+                'kinds' => ['10-14'],
+            ],
+        ],
     ],
     [
-        "id" => "21",
+        'id' => '21',
         'resource' => $resource,
         'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
-            "validatable" => ["kinds" => ["11-30"]],
-            "related" => [
-                "relationship" => "liabilities",
-                "min" => 1,
-                "max" => 1,
-                "kinds" => ["13-20"]
-            ]
-        ]
+            'validatable' => ['kinds' => ['11-30']],
+            'related' => [
+                'relationship' => 'liabilities',
+                'min' => 1,
+                'max' => 1,
+                'kinds' => ['13-20'],
+            ],
+        ],
     ],
     [
-        "id" => "22",
+        'id' => '22',
         'resource' => $resource,
         'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
-            "validatable" => ["kinds" => ["11-32"]],
-            "related" => [
-                "relationship" => "liabilities",
-                "min" => 1,
-                "max" => 1,
-                "kinds" => ["13-23"]
-            ]
-        ]
+            'validatable' => ['kinds' => ['11-32']],
+            'related' => [
+                'relationship' => 'liabilities',
+                'min' => 1,
+                'max' => 1,
+                'kinds' => ['13-23'],
+            ],
+        ],
     ],
     [
-        "id" => "23",
+        'id' => '23',
         'resource' => $resource,
         'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
-            "validatable" => ["kinds" => ["11-33"]],
-            "related" => [
-                "relationship" => "liabilities",
-                "min" => 1,
-                "max" => 1,
-                "kinds" => ["13-24"]
-            ]
-        ]
+            'validatable' => ['kinds' => ['11-33']],
+            'related' => [
+                'relationship' => 'liabilities',
+                'min' => 1,
+                'max' => 1,
+                'kinds' => ['13-24'],
+            ],
+        ],
     ],
     [
-        "id" => "24",
+        'id' => '24',
         'resource' => $resource,
         'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
-            "validatable" => ["kinds" => ["11-34"]],
-            "related" => [
-                "relationship" => "liabilities",
-                "min" => 1,
-                "max" => 1,
-                "kinds" => ["13-25"]
-            ]
-        ]
+            'validatable' => ['kinds' => ['11-34']],
+            'related' => [
+                'relationship' => 'liabilities',
+                'min' => 1,
+                'max' => 1,
+                'kinds' => ['13-25'],
+            ],
+        ],
     ],
     [
-        "id" => "25",
+        'id' => '25',
         'resource' => $resource,
-        "field_id" => "11-1", // 'expense_group',
+        'field_id' => '11-1', // 'expense_group',
         'active' => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => [
-                "required" => [
-                    "11-3",  "11-4",  "11-5",  "11-6",  "11-7",  "11-8",  "11-9",
-                    "11-11", "11-12", "11-13", "11-14", "11-15", "11-16", "11-18",
-                    "11-20", "11-21", "11-23", "11-24", "11-25", "11-26", "11-27",
-                    "11-29", "11-30", "11-32", "11-33", "11-34"
+            'kinds' => [
+                'required' => [
+                    '11-3',  '11-4',  '11-5',  '11-6',  '11-7',  '11-8',  '11-9',
+                    '11-11', '11-12', '11-13', '11-14', '11-15', '11-16', '11-18',
+                    '11-20', '11-21', '11-23', '11-24', '11-25', '11-26', '11-27',
+                    '11-29', '11-30', '11-32', '11-33', '11-34',
                 ],
-                "optional" => []
-            ]
-        ]
+                'optional' => [],
+            ],
+        ],
     ],
     [
-        "id" => "26",
+        'id' => '26',
         'resource' => $resource,
-        "field_id" => "11-2", // 'payment_amount',
+        'field_id' => '11-2', // 'payment_amount',
         'active' => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => [
-                "required" => [
-                    "11-3",  "11-4",  "11-5",  "11-6",  "11-7",  "11-8",  "11-9",
-                    "11-11", "11-12", "11-13", "11-14", "11-15", "11-18",
-                    "11-20", "11-21", "11-23", "11-24", "11-25", "11-26", "11-27",
-                    "11-29", "11-30", "11-32", "11-33", "11-34"
+            'kinds' => [
+                'required' => [
+                    '11-3',  '11-4',  '11-5',  '11-6',  '11-7',  '11-8',  '11-9',
+                    '11-11', '11-12', '11-13', '11-14', '11-15', '11-18',
+                    '11-20', '11-21', '11-23', '11-24', '11-25', '11-26', '11-27',
+                    '11-29', '11-30', '11-32', '11-33', '11-34',
                 ],
-                "optional" => []
-            ]
-        ]
+                'optional' => [],
+            ],
+        ],
     ],
     [
-        "id" => "27",
+        'id' => '27',
         'resource' => $resource,
-        "field_id" => "11-3", // 'payment_frequency',
+        'field_id' => '11-3', // 'payment_frequency',
         'active' => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => [
-                "required" => [
-                    "11-3",  "11-4",  "11-5",  "11-6",  "11-7",  "11-8",  "11-9",
-                    "11-11", "11-12", "11-13", "11-14", "11-15", "11-18",
-                    "11-20", "11-21", "11-23", "11-24", "11-25", "11-26", "11-27",
-                    "11-29", "11-30", "11-32", "11-33", "11-34"
+            'kinds' => [
+                'required' => [
+                    '11-3',  '11-4',  '11-5',  '11-6',  '11-7',  '11-8',  '11-9',
+                    '11-11', '11-12', '11-13', '11-14', '11-15', '11-18',
+                    '11-20', '11-21', '11-23', '11-24', '11-25', '11-26', '11-27',
+                    '11-29', '11-30', '11-32', '11-33', '11-34',
                 ],
-                "optional" => []
-            ]
-        ]
+                'optional' => [],
+            ],
+        ],
     ],
     [
-        "id" => "28",
+        'id' => '28',
         'resource' => $resource,
-        "field_id" => "11-4", // 'financial_institution',
+        'field_id' => '11-4', // 'financial_institution',
         'active' => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => [
-                "required" => [
-                    "11-6",  "11-11", "11-12", "11-13", "11-14", "11-15",
-                    "11-18", "11-20", "11-21", "11-23", "11-24", "11-25",
-                    "11-26", "11-27", "11-29", "11-30"
+            'kinds' => [
+                'required' => [
+                    '11-6',  '11-11', '11-12', '11-13', '11-14', '11-15',
+                    '11-18', '11-20', '11-21', '11-23', '11-24', '11-25',
+                    '11-26', '11-27', '11-29', '11-30',
                 ],
-                "optional" => []
-            ]
-        ]
+                'optional' => [],
+            ],
+        ],
     ],
     [
-        "id" => "29",
+        'id' => '29',
         'resource' => $resource,
-        "field_id" => "11-5", // 'other_institution',
+        'field_id' => '11-5', // 'other_institution',
         'active' => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'IfThenElseCondition',
         'data' => [
-            "if" => [
-                "function" => "and",
-                "conditions" =>  [
+            'if' => [
+                'function' => 'and',
+                'conditions' =>  [
                     [
-                        "field" => "kind.id",
-                        "value" => [
-                            "11-6",  "11-11", "11-12", "11-13", "11-14", "11-15",
-                            "11-16", "11-18", "11-20", "11-21", "11-23", "11-24",
-                            "11-25", "11-26", "11-27", "11-29", "11-30"
+                        'field' => 'kind.id',
+                        'value' => [
+                            '11-6',  '11-11', '11-12', '11-13', '11-14', '11-15',
+                            '11-16', '11-18', '11-20', '11-21', '11-23', '11-24',
+                            '11-25', '11-26', '11-27', '11-29', '11-30',
                         ],
-                        "operator" => "eq"
+                        'operator' => 'eq',
                     ],
                     [
-                        "field" => "financial_institution",
-                        "value" => "Other Institution",
-                        "operator" => "eq"
-                    ]
-                ]
-            ],
-            "else" => [
-                "field" => "other_institution",
-                "value" => "",
-                "operator" => "empty"
-            ],
-            "then" => [
-                "field" => "other_institution",
-                "value" => "",
-                "operator" => "required"
-            ],
-            "error" => "Expense of this kind require the 'other_institution' field to be populated if 'number_of_dependants' is set to 'Other Institution'. " .
-                "Otherwise, 'other_institution' must be left blank."
-        ]
-    ],
-    [
-        "id" => "30",
-        'resource' => $resource,
-        "field_id" => "11-6", // 'to_be_paid_out',
-        'active' => 1,
-        'strict' => '0',
-        'level' => 'field',
-        'validator' => 'RequiredByKinds',
-        'data' => [
-            "kinds" => [
-                "required" => [
-                    "11-11", "11-12", "11-13", "11-14", "11-15", "11-18",
-                    "11-20", "11-21", "11-23", "11-24", "11-25", "11-26",
-                    "11-27", "11-29", "11-30", "11-32", "11-33", "11-34"
+                        'field' => 'financial_institution',
+                        'value' => 'Other Institution',
+                        'operator' => 'eq',
+                    ],
                 ],
-                "optional" => []
-            ]
-        ]
+            ],
+            'else' => [
+                'field' => 'other_institution',
+                'value' => '',
+                'operator' => 'empty',
+            ],
+            'then' => [
+                'field' => 'other_institution',
+                'value' => '',
+                'operator' => 'required',
+            ],
+            'error' => "Expense of this kind require the 'other_institution' field to be populated if 'number_of_dependants' is set to 'Other Institution'. ".
+                "Otherwise, 'other_institution' must be left blank.",
+        ],
     ],
     [
-        "id" => "31",
+        'id' => '30',
         'resource' => $resource,
-        "field_id" => "11-7", // 'living_food_and_clothing',
+        'field_id' => '11-6', // 'to_be_paid_out',
         'active' => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => [
-                "required" => [ "11-16" ],
-                "optional" => []
-            ]
-        ]
+            'kinds' => [
+                'required' => [
+                    '11-11', '11-12', '11-13', '11-14', '11-15', '11-18',
+                    '11-20', '11-21', '11-23', '11-24', '11-25', '11-26',
+                    '11-27', '11-29', '11-30', '11-32', '11-33', '11-34',
+                ],
+                'optional' => [],
+            ],
+        ],
     ],
     [
-        "id" => "32",
+        'id' => '31',
         'resource' => $resource,
-        "field_id" => "11-8", // 'living_transport',
+        'field_id' => '11-7', // 'living_food_and_clothing',
         'active' => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => [
-                "required" => [ "11-16" ],
-                "optional" => []
-            ]
-        ]
+            'kinds' => [
+                'required' => ['11-16'],
+                'optional' => [],
+            ],
+        ],
     ],
     [
-        "id" => "33",
+        'id' => '32',
         'resource' => $resource,
-        "field_id" => "11-9", // 'living_utilities_and_rates',
+        'field_id' => '11-8', // 'living_transport',
         'active' => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => [
-                "required" => [ "11-16" ],
-                "optional" => []
-            ]
-        ]
+            'kinds' => [
+                'required' => ['11-16'],
+                'optional' => [],
+            ],
+        ],
     ],
     [
-        "id" => "34",
+        'id' => '33',
         'resource' => $resource,
-        "field_id" => "11-10", // 'living_lifestyle',
+        'field_id' => '11-9', // 'living_utilities_and_rates',
         'active' => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => [
-                "required" => [ "11-16" ],
-                "optional" => []
-            ]
-        ]
+            'kinds' => [
+                'required' => ['11-16'],
+                'optional' => [],
+            ],
+        ],
     ],
     [
-        "id" => "35",
+        'id' => '34',
         'resource' => $resource,
-        "field_id" => "11-11", // 'living_tv_and_communications',
+        'field_id' => '11-10', // 'living_lifestyle',
         'active' => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => [
-                "required" => [ "11-16" ],
-                "optional" => []
-            ]
-        ]
+            'kinds' => [
+                'required' => ['11-16'],
+                'optional' => [],
+            ],
+        ],
     ],
     [
-        "id" => "36",
+        'id' => '35',
         'resource' => $resource,
-        "field_id" => "11-12", // 'living_child_care_fees',
+        'field_id' => '11-11', // 'living_tv_and_communications',
         'active' => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => [
-                "required" => [ "11-16" ],
-                "optional" => []
-            ]
-        ]
+            'kinds' => [
+                'required' => ['11-16'],
+                'optional' => [],
+            ],
+        ],
     ],
     [
-        "id" => "37",
+        'id' => '36',
         'resource' => $resource,
-        "field_id" => "11-13", // 'living_family_maintenance',
+        'field_id' => '11-12', // 'living_child_care_fees',
         'active' => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => [
-                "required" => [ "11-16" ],
-                "optional" => []
-            ]
-        ]
+            'kinds' => [
+                'required' => ['11-16'],
+                'optional' => [],
+            ],
+        ],
     ],
     [
-        "id" => "38",
+        'id' => '37',
         'resource' => $resource,
-        "field_id" => "11-14", // 'living_insurance',
+        'field_id' => '11-13', // 'living_family_maintenance',
         'active' => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => [
-                "required" => [ "11-16" ],
-                "optional" => []
-            ]
-        ]
+            'kinds' => [
+                'required' => ['11-16'],
+                'optional' => [],
+            ],
+        ],
     ],
     [
-        "id" => "39",
+        'id' => '38',
         'resource' => $resource,
-        "field_id" => "11-15", // 'living_education',
+        'field_id' => '11-14', // 'living_insurance',
         'active' => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => [
-                "required" => [ "11-16" ],
-                "optional" => []
-            ]
-        ]
+            'kinds' => [
+                'required' => ['11-16'],
+                'optional' => [],
+            ],
+        ],
     ],
     [
-        "id" => "40",
+        'id' => '39',
         'resource' => $resource,
-        "field_id" => "11-16", // 'living_other_living_expenses',
+        'field_id' => '11-15', // 'living_education',
         'active' => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => [
-                "required" => [ "11-16" ],
-                "optional" => []
-            ]
-        ]
+            'kinds' => [
+                'required' => ['11-16'],
+                'optional' => [],
+            ],
+        ],
     ],
     [
-        "id" => "41",
-        "resource" => $resource,
+        'id' => '40',
+        'resource' => $resource,
+        'field_id' => '11-16', // 'living_other_living_expenses',
         'active' => 1,
-        "strict" => "0",
-        "level" => "field",
-        "field_id" => "11-1", // expense_group"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "required"
-        ]
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            'kinds' => [
+                'required' => ['11-16'],
+                'optional' => [],
+            ],
+        ],
     ],
     [
-        "id" => "42",
-        "resource" => $resource,
+        'id' => '41',
+        'resource' => $resource,
         'active' => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "11-1", // expense_group"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "string"
-        ]
+        'strict' => '0',
+        'level' => 'field',
+        'field_id' => '11-1', // expense_group"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'required',
+        ],
     ],
     [
-        "id" => "43",
-        "resource" => $resource,
+        'id' => '42',
+        'resource' => $resource,
         'active' => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "11-1", // expense_group"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "max:255"
-        ]
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-1', // expense_group"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'string',
+        ],
     ],
     [
-        "id" => "44",
-        "resource" => $resource,
+        'id' => '43',
+        'resource' => $resource,
         'active' => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "11-2", // payment_amount"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "numeric"
-        ]
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-1', // expense_group"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'max:255',
+        ],
     ],
     [
-        "id" => "45",
-        "resource" => $resource,
+        'id' => '44',
+        'resource' => $resource,
         'active' => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "11-3", // payment_frequency"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "string"
-        ]
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-2', // payment_amount"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'numeric',
+        ],
     ],
     [
-        "id" => "46",
-        "resource" => $resource,
+        'id' => '45',
+        'resource' => $resource,
         'active' => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "11-3", // payment_frequency"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "max:255"
-        ]
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-3', // payment_frequency"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'string',
+        ],
     ],
     [
-        "id" => "47",
-        "resource" => $resource,
+        'id' => '46',
+        'resource' => $resource,
         'active' => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "11-4", // financial_institution
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "string"
-        ]
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-3', // payment_frequency"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'max:255',
+        ],
     ],
     [
-        "id" => "48",
-        "resource" => $resource,
+        'id' => '47',
+        'resource' => $resource,
         'active' => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "11-4", // financial_institution"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "max:255"
-        ]
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-4', // financial_institution
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'string',
+        ],
     ],
     [
-        "id" => "49",
-        "resource" => $resource,
+        'id' => '48',
+        'resource' => $resource,
         'active' => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "11-5", // other_institution"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "string"
-        ]
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-4', // financial_institution"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'max:255',
+        ],
     ],
     [
-        "id" => "50",
-        "resource" => $resource,
+        'id' => '49',
+        'resource' => $resource,
         'active' => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "11-5", // other_institution"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "max:255"
-        ]
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-5', // other_institution"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'string',
+        ],
     ],
     [
-        "id" => "51",
-        "resource" => $resource,
+        'id' => '50',
+        'resource' => $resource,
         'active' => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "11-6", // to_be_paid_out"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "string"
-        ]
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-5', // other_institution"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'max:255',
+        ],
     ],
     [
-        "id" => "52",
-        "resource" => $resource,
+        'id' => '51',
+        'resource' => $resource,
         'active' => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "11-6", // to_be_paid_out"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "max:20"
-        ]
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-6', // to_be_paid_out"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'string',
+        ],
     ],
     [
-        "id" => "53",
-        "resource" => $resource,
+        'id' => '52',
+        'resource' => $resource,
         'active' => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "11-7", // living_food_and_clothing"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "numeric"
-        ]
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-6', // to_be_paid_out"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'max:20',
+        ],
     ],
     [
-        "id" => "54",
-        "resource" => $resource,
+        'id' => '53',
+        'resource' => $resource,
         'active' => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "11-8", // living_transport"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "numeric"
-        ]
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-7', // living_food_and_clothing"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'numeric',
+        ],
     ],
     [
-        "id" => "55",
-        "resource" => $resource,
+        'id' => '54',
+        'resource' => $resource,
         'active' => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "11-9", // living_utilities_and_rates"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "numeric"
-        ]
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-8', // living_transport"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'numeric',
+        ],
     ],
     [
-        "id" => "56",
-        "resource" => $resource,
+        'id' => '55',
+        'resource' => $resource,
         'active' => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "11-10", // living_lifestyle"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "numeric"
-        ]
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-9', // living_utilities_and_rates"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'numeric',
+        ],
     ],
     [
-        "id" => "57",
-        "resource" => $resource,
+        'id' => '56',
+        'resource' => $resource,
         'active' => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "11-11", // living_tv_and_communications"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "numeric"
-        ]
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-10', // living_lifestyle"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'numeric',
+        ],
     ],
     [
-        "id" => "58",
-        "resource" => $resource,
+        'id' => '57',
+        'resource' => $resource,
         'active' => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "11-12", // living_child_care_fees"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "numeric"
-        ]
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-11', // living_tv_and_communications"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'numeric',
+        ],
     ],
     [
-        "id" => "59",
-        "resource" => $resource,
+        'id' => '58',
+        'resource' => $resource,
         'active' => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "11-13", // living_family_maintenance"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "numeric"
-        ]
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-12', // living_child_care_fees"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'numeric',
+        ],
     ],
     [
-        "id" => "60",
-        "resource" => $resource,
+        'id' => '59',
+        'resource' => $resource,
         'active' => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "11-14", // living_insurance"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "numeric"
-        ]
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-13', // living_family_maintenance"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'numeric',
+        ],
     ],
     [
-        "id" => "61",
-        "resource" => $resource,
+        'id' => '60',
+        'resource' => $resource,
         'active' => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "11-15", // living_education"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "numeric"
-        ]
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-14', // living_insurance"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'numeric',
+        ],
     ],
     [
-        "id" => "62",
-        "resource" => $resource,
+        'id' => '61',
+        'resource' => $resource,
         'active' => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "11-16", // living_other_living_expenses"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "numeric"
-        ]
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-15', // living_education"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'numeric',
+        ],
     ],
     [
-        "id" => "63",
+        'id' => '62',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-16', // living_other_living_expenses"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'numeric',
+        ],
+    ],
+    [
+        'id' => '63',
         'resource' => $resource,
         'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'ChildKindRequired',
-        'data' => []
+        'data' => [],
     ],
     [
-        "id" => "64",
-        "resource" => $resource,
+        'id' => '64',
+        'resource' => $resource,
         'active' => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "11-1", // expense_group
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "nullable"
-        ]
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-1', // expense_group
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
     ],
     [
-        "id" => "65",
-        "resource" => $resource,
+        'id' => '65',
+        'resource' => $resource,
         'active' => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "11-2", // payment_amount
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "nullable"
-        ]
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-2', // payment_amount
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
     ],
     [
-        "id" => "66",
-        "resource" => $resource,
+        'id' => '66',
+        'resource' => $resource,
         'active' => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "11-3", // payment_frequency
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "nullable"
-        ]
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-3', // payment_frequency
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
     ],
     [
-        "id" => "67",
-        "resource" => $resource,
+        'id' => '67',
+        'resource' => $resource,
         'active' => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "11-4", // financial_institution
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "nullable"
-        ]
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-4', // financial_institution
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
     ],
     [
-        "id" => "68",
-        "resource" => $resource,
+        'id' => '68',
+        'resource' => $resource,
         'active' => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "11-5", // other_institution
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "nullable"
-        ]
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-5', // other_institution
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
     ],
     [
-        "id" => "69",
-        "resource" => $resource,
+        'id' => '69',
+        'resource' => $resource,
         'active' => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "11-6", // to_be_paid_out
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "nullable"
-        ]
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-6', // to_be_paid_out
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
     ],
     [
-        "id" => "70",
-        "resource" => $resource,
+        'id' => '70',
+        'resource' => $resource,
         'active' => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "11-7", // living_food_and_clothing
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "nullable"
-        ]
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-7', // living_food_and_clothing
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
     ],
     [
-        "id" => "71",
-        "resource" => $resource,
+        'id' => '71',
+        'resource' => $resource,
         'active' => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "11-8", // living_transport
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "nullable"
-        ]
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-8', // living_transport
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
     ],
     [
-        "id" => "72",
-        "resource" => $resource,
+        'id' => '72',
+        'resource' => $resource,
         'active' => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "11-9", // living_utilities_and_rates
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "nullable"
-        ]
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-9', // living_utilities_and_rates
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
     ],
     [
-        "id" => "73",
-        "resource" => $resource,
+        'id' => '73',
+        'resource' => $resource,
         'active' => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "11-10", // living_lifestyle
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "nullable"
-        ]
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-10', // living_lifestyle
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
     ],
     [
-        "id" => "74",
-        "resource" => $resource,
+        'id' => '74',
+        'resource' => $resource,
         'active' => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "11-11", // living_tv_and_communications
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "nullable"
-        ]
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-11', // living_tv_and_communications
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
     ],
     [
-        "id" => "75",
-        "resource" => $resource,
+        'id' => '75',
+        'resource' => $resource,
         'active' => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "11-12", // living_child_care_fees
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "nullable"
-        ]
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-12', // living_child_care_fees
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
     ],
     [
-        "id" => "76",
-        "resource" => $resource,
+        'id' => '76',
+        'resource' => $resource,
         'active' => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "11-13", // living_family_maintenance
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "nullable"
-        ]
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-13', // living_family_maintenance
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
     ],
     [
-        "id" => "77",
-        "resource" => $resource,
+        'id' => '77',
+        'resource' => $resource,
         'active' => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "11-14", // living_insurance
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "nullable"
-        ]
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-14', // living_insurance
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
     ],
     [
-        "id" => "78",
-        "resource" => $resource,
+        'id' => '78',
+        'resource' => $resource,
         'active' => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "11-15", // living_education
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "nullable"
-        ]
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-15', // living_education
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
     ],
     [
-        "id" => "79",
-        "resource" => $resource,
+        'id' => '79',
+        'resource' => $resource,
         'active' => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "11-16", // living_other_living_expenses
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "nullable"
-        ]
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-16', // living_other_living_expenses
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
     ],
     [
-        "id" => "80",
+        'id' => '80',
         'resource' => $resource,
         'active' => 1,
         'strict' => '1',
         'level' => 'record',
         'validator' => 'RelatedRequired',
         'data' => [
-            "related" => [
-                "relationship" => "application",
-                "min" => 1,
-                "max" => 1
-            ]
-        ]
+            'related' => [
+                'relationship' => 'application',
+                'min' => 1,
+                'max' => 1,
+            ],
+        ],
     ],
     [
-        "id" => "81",
-        "resource" => $resource,
+        'id' => '81',
+        'resource' => $resource,
         'active' => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "11-1", // expense_group
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "in:" . implode(',', config('values.expense_groups'))
-        ]
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-1', // expense_group
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'in:'.implode(',', config('values.expense_groups')),
+        ],
     ],
     [
-        "id" => "82",
-        "resource" => $resource,
+        'id' => '82',
+        'resource' => $resource,
         'active' => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "11-3", // payment_frequency
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "in:" . implode(',', config('values.frequencies'))
-        ]
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-3', // payment_frequency
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'in:'.implode(',', config('values.frequencies')),
+        ],
     ],
     [
-        "id" => "83",
-        "resource" => $resource,
+        'id' => '83',
+        'resource' => $resource,
         'active' => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "11-4", // financial_institution
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "in:" . implode(',', config('values.financial_institutions'))
-        ]
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-4', // financial_institution
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'in:'.implode(',', config('values.financial_institutions')),
+        ],
     ],
     [
-        "id" => "84",
-        "resource" => $resource,
+        'id' => '84',
+        'resource' => $resource,
         'active' => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "11-1", // expense_group
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "sometimes",
-        ]
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-1', // expense_group
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'sometimes',
+        ],
     ],
     [
-        "id" => "85",
-        "resource" => $resource,
+        'id' => '85',
+        'resource' => $resource,
         'active' => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "11-3", // payment_frequency
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "sometimes",
-        ]
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-3', // payment_frequency
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'sometimes',
+        ],
     ],
     [
-        "id" => "86",
-        "resource" => $resource,
+        'id' => '86',
+        'resource' => $resource,
         'active' => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "11-4", // financial_institution
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "sometimes",
-        ]
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-4', // financial_institution
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'sometimes',
+        ],
     ],
-);
+];

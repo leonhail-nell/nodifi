@@ -1,13 +1,13 @@
 <?php
 
 /**
- * note:
+ * note:.
  *
  * * matrix of assignable roles for admin, user managers, and base
  * * The strings here are role IDs
  */
 
-return array(
+return [
     // - admin
     '1-1' => [
         '2-1', '2-2', '2-3',
@@ -28,4 +28,4 @@ return array(
 
     // - base
     '6-1' => ['5-1'],
-);
+];

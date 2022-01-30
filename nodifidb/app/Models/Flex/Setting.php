@@ -9,14 +9,14 @@ class Setting extends FlexModel
      *
      * @var string
      */
-    protected $table = "{prefix}settings";
+    protected $table = '{prefix}settings';
 
     /**
      * The attributes that are mass assignable.
      *
      * @var array
      */
-    protected $fillable = [ /* 'block_id', */ 'name','value','context' ];
+    protected $fillable = [/* 'block_id', */ 'name', 'value', 'context'];
 
     protected $casts = [
         'id'                 => 'integer',
@@ -41,13 +41,15 @@ class Setting extends FlexModel
      'relationshipName' => 'relationship-name'
      * ****************************************
      */
-    public function getRelated() {
+    public function getRelated()
+    {
         return [
             'block' => null,
         ];
     }
 
-    public function block() {
+    public function block()
+    {
         return $this->belongsTo("$this->modelPath\Block");
     }
 }

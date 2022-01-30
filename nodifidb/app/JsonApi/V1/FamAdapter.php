@@ -10,10 +10,9 @@ use Illuminate\Support\Str;
 class FamAdapter extends BaseAdapter
 {
     protected $hasAppThrough = null;
-    protected $hasAuxResource = null;
 
-    protected function authFilter($query) {
-
+    protected function authFilter($query)
+    {
         $authFilter = new FamAuthFilter($this->resourceType, $query);
         $authFilter->setHasAppThrough($this->hasAppThrough);
 
@@ -30,43 +29,32 @@ class FamAdapter extends BaseAdapter
         $this->checkApplicationRelationship($record, 'update');
     }
 
-    protected function created($record) {
-
+    protected function created($record)
+    {
         $application = $this->getApplication($record);
 
         event(new FamUpdated($application));
     }
 
-    protected function updated($record) {
-
+    protected function updated($record)
+    {
         $application = $this->getApplication($record);
 
         event(new FamUpdated($application));
     }
 
-    protected function getApplication($record) {
+    protected function getApplication($record)
+    {
+        $relationship = $this->hasAppThrough;
 
-        if($this->hasAuxResource){
-            
-            $sourceRelationship = $this->hasAuxResource;
-            $resource = $record->$sourceRelationship->type;
-            
-            return is_null($resource) ? $record->$sourceRelationship : $record->$sourceRelationship->application;
-            
-        } else {
-            $relationship = $this->hasAppThrough;
-
-            return is_null($relationship) ? $record->application : $record->$relationship->application;
-        }
-        
+        return is_null($relationship) ? $record->application : $record->$relationship->application;
     }
 
     protected function checkApplicationRelationship($record, $action)
     {
         $application = $this->getApplication($record);
 
-        if ( $application && !$application->accessible($action) )
-        {
+        if ($application && ! $application->accessible($action)) {
             $id = $this->hasAppThrough ? $record->id : $application->id;
             $type = Str::plural($this->hasAppThrough ?? 'application');
 

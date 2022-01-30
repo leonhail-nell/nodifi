@@ -1,6 +1,6 @@
 <?php
 
-return array(
+return [
     'resource' => 'assets',
     [
         'id'          => '1',
@@ -71,5 +71,5 @@ return array(
         'id'          => '14',
         'active'      => 1,
         'name'        => 'year_of_manufacture',
-    ]
-);
+    ],
+];

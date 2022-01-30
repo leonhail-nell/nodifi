@@ -2,7 +2,7 @@
 
 $resource = 'user-settings';
 
-return array(
+return [
 
     'resource' => $resource,
 
@@ -110,4 +110,4 @@ return array(
         'action'   => 'delete',
         'level'    => 'guest',
     ],
-);
+];

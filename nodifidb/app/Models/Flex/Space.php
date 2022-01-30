@@ -9,7 +9,7 @@ class Space extends FlexModel
      *
      * @var string
      */
-    protected $table = "{prefix}spaces";
+    protected $table = '{prefix}spaces';
 
     /**
      * The attributes that are mass assignable.
@@ -32,26 +32,28 @@ class Space extends FlexModel
         return Space::FOREIGN_KEY_NAME;
     }
 
-
     /*
      * ****************************************
      ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
      'relationshipName' => 'relationship-name'
      * ****************************************
      */
-    public function getRelated() {
+    public function getRelated()
+    {
         return [
             'blocks'  => null,
             'layouts' => null,
         ];
     }
 
-    public function blocks() {
+    public function blocks()
+    {
         return $this->hasMany("$this->modelPath\Block");
     }
 
-    public function layouts() {
-        $customTable = $this->prefix() . "layout_space";
+    public function layouts()
+    {
+        $customTable = $this->prefix().'layout_space';
 
         return $this->belongsToMany("$this->modelPath\Layout", $customTable);
     }
