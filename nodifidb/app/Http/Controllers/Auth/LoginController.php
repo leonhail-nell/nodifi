@@ -3,11 +3,10 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\User;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use Log;
-use App\User;
 
 class LoginController extends Controller
 {
@@ -39,7 +38,7 @@ class LoginController extends Controller
     }
 
     /**
-     * * OVERWRITTEN
+     * * OVERWRITTEN.
      *
      * Handle a login request to the application.
      *
@@ -54,8 +53,8 @@ class LoginController extends Controller
 
         // apply custom rules for tenant user auth attempts
 
-        if (!$this->isCentral($request)) {
-            if (!$this->preAuthoriseTenantUser($request)) {
+        if (! $this->isCentral($request)) {
+            if (! $this->preAuthoriseTenantUser($request)) {
                 return $this->sendFailedLoginResponse($request);
             }
         }
@@ -89,7 +88,7 @@ class LoginController extends Controller
     }
 
     /**
-     * * OVERWRITTEN
+     * * OVERWRITTEN.
      *
      * Log the user out of the application.
      *
@@ -111,7 +110,7 @@ class LoginController extends Controller
         return $this->loggedOut($request) ?: redirect('/');
     }
 
-     /**
+    /**
      * The user has been authenticated.
      *
      * @param  \Illuminate\Http\Request  $request
@@ -122,14 +121,13 @@ class LoginController extends Controller
     {
         if ($this->isCentral($request)) {
             $this->redirectTo = 'tenant-admin';
-        }
-        else {
-            /**
+        } else {
+            /*
              * note:
              * * uncomment when roles are applied
              */
             // if ($user && $user->roles()->whereIn('id', ['1-1', '7-1'])->exists()) {
-                $this->redirectTo = 'api/docs/v1';
+            $this->redirectTo = 'api/docs/v1';
             // }
         }
     }
@@ -141,39 +139,36 @@ class LoginController extends Controller
 
     private function setDefaultDb($request, $reset = true)
     {
-        $db = (!$reset && $this->isCentral($request)) ? 'central' : $this->defaultDb;
+        $db = (! $reset && $this->isCentral($request)) ? 'central' : $this->defaultDb;
 
         config(['database.default' => $db]);
     }
 
-    private function isCentral($request) {
+    private function isCentral($request)
+    {
         return $request->getHost() == $this->centralDomain;
     }
 
-    private static function preAuthoriseTenantUser($request) {
-
+    private static function preAuthoriseTenantUser($request)
+    {
         $preAuthorised = true;
 
         $user = User::where('username', $request['username'])->first();
 
-        if (!$user) {
+        if (! $user) {
 
             // no user - deny
 
             $preAuthorised = false;
-
         } else {
-
             $userSetting = $user->userSetting()->first();
 
-            if (!$userSetting) {
-                
+            if (! $userSetting) {
+
                 // no user setting - deny
-                
+
                 $preAuthorised = false;
-
             } else {
-
                 if ($userSetting['b2b'] != 1) {
 
                     // user is not b2b - deny

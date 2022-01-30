@@ -2,7 +2,6 @@
 
 namespace Tests\Feature\Api\JsonApi;
 
-use Tests\Feature\Api\JsonApi\TestCase;
 use App\Http\Helpers\Console;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\Tests\CommonHelpers;
@@ -15,7 +14,7 @@ class CUDTest extends TestCase
      * Can be set to refresh / delete
      * null - recreates database. basically cleans it up
      * retain - retains data
-     * delete - deletes tenant and database
+     * delete - deletes tenant and database.
      */
     protected $databaseSetting;
     protected $persistentConnection = true;
@@ -28,6 +27,7 @@ class CUDTest extends TestCase
         // skip users for now. having issues on authentication on creation. and groups relationship in patch.
         if ($resource == 'users') {
             $this->assertTrue(true);
+
             return;
         }
 
@@ -44,10 +44,9 @@ class CUDTest extends TestCase
     {
         $response = $this->postRequest($this->resource);
 
-        list($assertion, $message) = $this->checkResponse('POST', $response);
+        [$assertion, $message] = $this->checkResponse('POST', $response);
 
-        if ($this->hasMethodSupport($message))
-        {
+        if ($this->hasMethodSupport($message)) {
             $this->responses['post'] = $response;
             $attributes = $this->getAttributesFromResponse($response);
 
@@ -55,13 +54,12 @@ class CUDTest extends TestCase
 
             $assertion = $record->isNotEmpty();
             $id = $record->first()->id;
-        }
-        else {
+        } else {
             $resource = FactoryHelpers::getRandomRecords($this->resource);
             $id = $resource ? $resource->id : (factory(Resources::getClass($this->resource))->create())->id;
         }
 
-        Console::assertion("[POST] Creation of Records", $assertion, false);
+        Console::assertion('[POST] Creation of Records', $assertion, false);
         $this->assertTrue($assertion);
 
         return $id;
@@ -71,10 +69,9 @@ class CUDTest extends TestCase
     {
         $response = $this->getRequest($this->resource, $id);
 
-        list($assertion, $message) = $this->checkResponse('GET', $response);
+        [$assertion, $message] = $this->checkResponse('GET', $response);
 
-        if ($this->hasMethodSupport($message))
-        {
+        if ($this->hasMethodSupport($message)) {
             $this->responses['get'] = $response;
 
             $content = json_decode($response->content());
@@ -84,21 +81,19 @@ class CUDTest extends TestCase
             Console::info("Record ID: $id | Response Resource ID: {$data->id}", false);
         }
 
-        Console::assertion("[GET] Retrieveing of Records", $assertion, false);
+        Console::assertion('[GET] Retrieveing of Records', $assertion, false);
         $this->assertTrue($assertion);
     }
 
     private function updateResource()
     {
-
         $record = FactoryHelpers::getRandomRecords($this->resource) ?: factory(Resources::getClass($this->resource))->create();
 
         $response = $this->patchRequest($this->resource, $record->id);
 
-        list($assertion, $message) = $this->checkResponse('PATCH', $response);
+        [$assertion, $message] = $this->checkResponse('PATCH', $response);
 
-        if ($this->hasMethodSupport($message))
-        {
+        if ($this->hasMethodSupport($message)) {
             $this->responses['patch'] = $response;
 
             $attributes = $this->getAttributesFromResponse($response);
@@ -115,7 +110,7 @@ class CUDTest extends TestCase
 
         $response = $this->deleteRequest($this->resource, $record->id);
 
-        list($assertion, $message) = $this->checkResponse('DELETE', $response);
+        [$assertion, $message] = $this->checkResponse('DELETE', $response);
 
         // if the Delete is not supported, automatically pass the test.
         $assertion = ($this->hasMethodSupport($message)) ? $this->getRecord(['id' => $record->id])->isEmpty() : true;
@@ -131,15 +126,16 @@ class CUDTest extends TestCase
         $assertion = true;
         $output = [];
 
-        foreach($this->responses as $type => $response)
-        {
+        foreach ($this->responses as $type => $response) {
             $content = json_decode($response->content());
 
-            if (!CommonHelpers::hasAttributes($content)) continue;
+            if (! CommonHelpers::hasAttributes($content)) {
+                continue;
+            }
 
             $attributes = array_keys(CommonHelpers::jsonToArray($content->data->attributes));
 
-            foreach($fkFields as $field) {
+            foreach ($fkFields as $field) {
                 if (in_array($field, $attributes)) {
                     $assertion = false;
                     $output[$type][] = $field;
@@ -149,7 +145,7 @@ class CUDTest extends TestCase
 
         Console::assertion("\nNo FK in attributes", $assertion, false);
 
-        if (!$assertion) {
+        if (! $assertion) {
             Console::info('Found Foreign Keys:', false);
             Console::dump($output, false);
         }
@@ -169,7 +165,7 @@ class CUDTest extends TestCase
 
     private function hasMethodSupport($message)
     {
-        if (strpos($message, "method is not supported for this route") !== FALSE) {
+        if (strpos($message, 'method is not supported for this route') !== false) {
             return false;
         }
 
@@ -191,17 +187,17 @@ class CUDTest extends TestCase
         $attributes = null;
         if (CommonHelpers::hasAttributes($content)) {
             $attributes = CommonHelpers::jsonToArray($content->data->attributes);
-        }
-        else {
-            $attributes = [ 'id' => $content->data->id ];
+        } else {
+            $attributes = ['id' => $content->data->id];
         }
 
         return $attributes;
     }
 
-    private function snakerizeKeys($arr) {
+    private function snakerizeKeys($arr)
+    {
         $formattedArr = [];
-        foreach($arr as $field => $value) {
+        foreach ($arr as $field => $value) {
             $field = str_replace('-', '_', $field);
             $formattedArr[$field] = $value;
         }

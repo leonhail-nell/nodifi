@@ -36,7 +36,7 @@ class Loan extends Model
         'customer_discount_rate',
         'quoted_results',
         'budgeted_payment_amount',
-        'finance_for_business_purposes'
+        'finance_for_business_purposes',
     ];
 
     /**
@@ -127,7 +127,7 @@ class Loan extends Model
     }
 
     /**
-     * Return businesses attached as children to this loan
+     * Return businesses attached as children to this loan.
      */
     // ! [FLEX1-569]
     // public function businesses()
@@ -137,7 +137,7 @@ class Loan extends Model
     // }
 
     /**
-     * Return people attached as children to this loan
+     * Return people attached as children to this loan.
      */
     // ! [FLEX1-569]
     // public function people()
@@ -147,7 +147,7 @@ class Loan extends Model
     // }
 
     /**
-     * Return references attached as children to this loan
+     * Return references attached as children to this loan.
      */
     // ! [FLEX1-569]
     // public function references()
@@ -157,28 +157,28 @@ class Loan extends Model
     // }
 
     /**
-     * Return kind attached
-    */
-
+     * Return kind attached.
+     */
     public function kind()
     {
         return $this->belongsTo('\App\Models\Application\Kind');
     }
 
     /**
-     * Return validations attached
+     * Return validations attached.
      */
-
     public function validations()
     {
         return $this->morphMany('\App\Models\Application\Validation', 'validatable');
     }
 
-    public function childParts() {
+    public function childParts()
+    {
         return $this->morphMany('App\Models\Application\Part', 'parent_partable');
     }
-    
-    public function auxLoans() {
+
+    public function auxLoans()
+    {
         return $this->hasMany('\App\Models\Application\Auxiliary\Plenti\Loan');
     }
 

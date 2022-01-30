@@ -3,12 +3,11 @@
 namespace App\Nodifi\ValidationEngine\Validators;
 
 use App\Http\Helpers\JsonApi\Resources;
-use App\Nodifi\ValidationEngine\Validators\RelatedRequiredValidator;
-use App\Nodifi\ValidationEngine\ValidatorInterface;
 use App\Models\Application\Kind;
+use App\Nodifi\ValidationEngine\ValidatorInterface;
 
 /**
- * This validator checks if resource has a particular kind and a particular related record, min, max & kinds constraints
+ * This validator checks if resource has a particular kind and a particular related record, min, max & kinds constraints.
  *
  * Examples of this validator's usage can be found in the `ValidationRulesSeeder` on the record level validations.
  */
@@ -55,14 +54,12 @@ class PartKindValidator extends RelatedRequiredValidator implements ValidatorInt
         $validatable = $ruleData['validatable'];
 
         // kind of part is mandatory
-        if ($data = $this->kindIs('required', $kind->id, $validatable))
-        {
+        if ($data = $this->kindIs('required', $kind->id, $validatable)) {
             $this->minVal = $data['min'];
             $this->maxVal = $data['max'];
         }
         // kind of part is optional
-        else if ($this->kindIs('optional', $kind->id, $validatable))
-        {
+        elseif ($this->kindIs('optional', $kind->id, $validatable)) {
             $this->minVal = null;
             $this->maxVal = null;
         }
@@ -70,10 +67,12 @@ class PartKindValidator extends RelatedRequiredValidator implements ValidatorInt
 
     private function kindIs($name, $kind_id, $container)
     {
-        if (!isset($container[$name])) return [];
+        if (! isset($container[$name])) {
+            return [];
+        }
 
         $container = $container[$name];
-        $data = array_filter($container, function($item) use ($kind_id) {
+        $data = array_filter($container, function ($item) use ($kind_id) {
             return in_array($kind_id, $item['kinds']);
         });
 
@@ -89,8 +88,7 @@ class PartKindValidator extends RelatedRequiredValidator implements ValidatorInt
 
         $kinds = Resources::getClass('kinds');
         $relatedKinds = [];
-        foreach($this->data['related']['kinds'] as $kindId)
-        {
+        foreach ($this->data['related']['kinds'] as $kindId) {
             $name = $kinds::find($kindId)->name;
             $relatedKinds[] = "'$name'";
         }

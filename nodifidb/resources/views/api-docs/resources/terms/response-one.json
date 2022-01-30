@@ -1,0 +1,33 @@
+{
+    "data": {
+        "type": "terms",
+        "id": "1",
+        "attributes": {
+            "content": "Content of the term here."
+        },
+        "relationships": {
+            "term-groups": {
+                "data": [
+                    {
+                        "meta": {
+                            "data-excluded": 1
+                        },
+                        "links": {
+                            "self": "https://tenant.domain.com.au/api/v1/terms/2/relationships/term-groups",
+                            "related": "https://tenant.domain.com.au/api/v1/terms/2/term-groups"
+                        }
+                    }
+                ]
+            },
+            "commitments": {
+                "meta": {
+                    "data-excluded": 1
+                },
+                "links": {
+                    "self": "https://tenant.domain.com.au/api/v1/terms/1/relationships/commitments",
+                    "related": "https://tenant.domain.com.au/api/v1/terms/1/commitments"
+                }
+            }
+        }
+    }
+}

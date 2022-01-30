@@ -2,4 +2,6 @@
 
 namespace App\Nodifi\ValidationEngine\Validators;
 
-class UserSettingStrictRulesValidator extends StrictRulesValidator {}
+class UserSettingStrictRulesValidator extends StrictRulesValidator
+{
+}

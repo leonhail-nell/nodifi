@@ -5,11 +5,13 @@ namespace App\Events;
 class CRUD
 {
     /**
-     * String - created, read, updated, deleted
+     * String - created, read, updated, deleted.
      */
     protected $type = '';
 
-    public $record, $eventName, $data;
+    public $record;
+    public $eventName;
+    public $data;
 
     /**
      * Create a new event instance.
@@ -18,8 +20,8 @@ class CRUD
      */
     public function __construct($record, $data = null)
     {
-        $this->record    = $record;
+        $this->record = $record;
         $this->eventName = $record::EVENTS[$this->type] ?? 'Unknown CRUD Event';
-        $this->data      = $data;
+        $this->data = $data;
     }
 }

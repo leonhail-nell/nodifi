@@ -13,7 +13,7 @@ class Adapter extends FamAdapter
     {
         return $this->belongsTo();
     }
-    
+
     protected function income()
     {
         return $this->belongsTo();

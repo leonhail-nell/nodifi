@@ -9,7 +9,7 @@ class State extends FlexModel
      *
      * @var string
      */
-    protected $table = "{prefix}states";
+    protected $table = '{prefix}states';
 
     /**
      * The attributes that are mass assignable.
@@ -39,22 +39,26 @@ class State extends FlexModel
      'relationshipName' => 'relationship-name'
      * ****************************************
      */
-    public function getRelated() {
+    public function getRelated()
+    {
         return [
             'step'      => null,
             'stateType' => 'state-type',
         ];
     }
 
-    public function step() {
+    public function step()
+    {
         return $this->belongsTo("$this->modelPath\Step");
     }
 
-    public function stateType() {
+    public function stateType()
+    {
         return $this->belongsTo("$this->modelPath\StateType");
     }
 
-    public function methods() {
+    public function methods()
+    {
         return $this->morphMany("$this->modelPath\Method", 'methodable');
     }
 }

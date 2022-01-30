@@ -39,9 +39,9 @@ return [
             'table' => 'jobs',
             'queue' => 'default',
             'retry_after' => 90,
-            'connection' => 'central'
+            'connection' => 'central',
         ],
-        
+
         'central' => [
             'driver' => 'database',
             'table' => 'jobs',
@@ -91,7 +91,7 @@ return [
     'failed' => [
         // 'database' => env('QUEUE_CONNECTION', 'mysql'),
         'database' => 'central',
-        'table' => 'failed_jobs'
+        'table' => 'failed_jobs',
     ],
 
 ];

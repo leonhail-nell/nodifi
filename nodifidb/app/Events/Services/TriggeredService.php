@@ -3,7 +3,6 @@
 namespace App\Events\Services;
 
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Log;
 
 class TriggeredService
 {
@@ -14,7 +13,7 @@ class TriggeredService
      */
     public function __construct($serviceEventName)
     {
-        $this->user        = Auth::user();
-        $this->eventName   = $serviceEventName;
+        $this->user = Auth::user();
+        $this->eventName = $serviceEventName;
     }
 }

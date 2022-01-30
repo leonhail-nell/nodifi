@@ -6,26 +6,24 @@ use App\Models\Application\Auxiliary\AuxModel;
 
 class Income extends AuxModel
 {
-    
     /**
      * The table associated with the model.
      *
      * @var string
      */
-    protected $table = "{prefix}plenti_incomes";
-    
+    protected $table = '{prefix}plenti_incomes';
+
     protected $fillable = [
         'industry',
-        'occupation'
+        'occupation',
     ];
 
-
     /**
-    * The attributes that should be cast to native types.
-    *
-    * @var array
-    */
-   protected $casts = [
+     * The attributes that should be cast to native types.
+     *
+     * @var array
+     */
+    protected $casts = [
        'id'                                    => 'integer',
        'industry'                              => 'string',
        'occupation'                            => 'string',
@@ -40,18 +38,18 @@ class Income extends AuxModel
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'income_id';
 
-     /*
-     * ****************************************
-     ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
-     'relationshipName' => 'relationship-name'
-     * ****************************************
-     */
+    /*
+    * ****************************************
+    ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
+    'relationshipName' => 'relationship-name'
+    * ****************************************
+    */
     public function getRelated()
     {
         return [
             'application'       => null,
-            'income'            => null
-         
+            'income'            => null,
+
         ];
     }
 
@@ -61,12 +59,11 @@ class Income extends AuxModel
     {
         return $this->belongsTo('\App\Models\Application\Application');
     }
-    
+
     public function income()
     {
         return $this->belongsTo('\App\Models\Application\Income');
     }
-    
 
     // ---------------------------------------------
 
@@ -81,9 +78,8 @@ class Income extends AuxModel
     }
 
     /**
-     * Return validations attached
-    */
-
+     * Return validations attached.
+     */
     public function validations()
     {
         return $this->morphMany('\App\Models\Application\Validation', 'validatable');

@@ -4,9 +4,9 @@ namespace App\JsonApi\V1;
 
 use App\Http\Helpers\JsonApi\ValidatorsHelpers as Helper;
 use CloudCreativity\LaravelJsonApi\Rules\AllowedFilterParameters;
-use CloudCreativity\LaravelJsonApi\Validation\AbstractValidators;
 use CloudCreativity\LaravelJsonApi\Rules\AllowedIncludePaths;
 use CloudCreativity\LaravelJsonApi\Rules\AllowedSortParameters;
+use CloudCreativity\LaravelJsonApi\Validation\AbstractValidators;
 
 class BaseValidators extends AbstractValidators
 {
@@ -68,7 +68,7 @@ class BaseValidators extends AbstractValidators
     {
         $default = [
             'page.number' => 'filled|numeric|min:1',
-            'page.size' => 'filled|numeric|between:1,500', // the max here is so we can grab entire tables of reference data in 1 request (like the 'kinds' resource)
+            'page.size' => 'filled|numeric|between:1,600', // the max here is so we can grab entire tables of reference data in 1 request (like the 'kinds' resource)
         ];
 
         return array_merge($default, $this->queryRules);
@@ -95,15 +95,15 @@ class BaseValidators extends AbstractValidators
     }
 
     /**
-    * Get a rule for the allowed filtering parameters.
-    *
-    * @return AllowedFilterParameters
-    */
-   protected function allowedFilteringParameters(): AllowedFilterParameters
-   {
-       $filteringParams = Helper::getAllowedFilteringParameters($this->resourceType, $this->blacklistedFilteringParameters);
-       $filteringParams = array_merge($filteringParams, [0]);
+     * Get a rule for the allowed filtering parameters.
+     *
+     * @return AllowedFilterParameters
+     */
+    protected function allowedFilteringParameters(): AllowedFilterParameters
+    {
+        $filteringParams = Helper::getAllowedFilteringParameters($this->resourceType, $this->blacklistedFilteringParameters);
+        $filteringParams = array_merge($filteringParams, [0]);
 
-       return new AllowedFilterParameters($filteringParams);
-   }
+        return new AllowedFilterParameters($filteringParams);
+    }
 }

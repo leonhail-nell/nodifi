@@ -2,8 +2,8 @@
 
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 
-use App\Models\Application\Reference;
 use App\Http\Helpers\Tests\FactoryHelpers as Helper;
+use App\Models\Application\Reference;
 use Faker\Generator as Faker;
 
 $factory->define(Reference::class, function (Faker $faker) {
@@ -28,7 +28,7 @@ $factory->afterCreating(Reference::class, function ($resource) {
     $resource->address()->associate(Helper::makeResource('addresses'));
     $resource->kind()->associate(Helper::getRandomRecords('kinds', [
         ['resource', 'references'],
-        ['parent_kind_id', '<>', null]
+        ['parent_kind_id', '<>', null],
     ]));
 
     // morphedByMany

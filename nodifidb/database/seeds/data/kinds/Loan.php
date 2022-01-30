@@ -1,6 +1,6 @@
 <?php
 
-return array(
+return [
 
     'resource' => 'loans',
 
@@ -11,4 +11,4 @@ return array(
     ['id' => '4', 'active' => 1, 	'parent_kind_id' => '1', 'name' => 'Trust'],
     ['id' => '5', 'active' => 1, 	'parent_kind_id' => '1', 'name' => 'Individual'],
     ['id' => '6', 'active' => 1, 	'parent_kind_id' => '1', 'name' => 'Sole Trader'],
-);
+];

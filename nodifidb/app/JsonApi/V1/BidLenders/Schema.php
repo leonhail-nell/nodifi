@@ -21,7 +21,7 @@ class Schema extends BaseSchema
             //         return $resource->application;
             //     },
             // ],
-            'bid' => array(),
+            'bid' => [],
             'validations' => 'exclude',
         ]);
     }

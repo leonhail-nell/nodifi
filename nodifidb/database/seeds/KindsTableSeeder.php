@@ -2,15 +2,14 @@
 
 use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\Tests\CommonHelpers;
-use Illuminate\Database\Seeder;
 use App\Models\Application\Kind;
+use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
 class KindsTableSeeder extends Seeder
 {
-
-	CONST DATA_PATH_WINDOWS = 'Database\Seeds\Data\Kinds';
-	CONST DATA_PATH_LINUX 	= 'database/seeds/data/kinds';
+    const DATA_PATH_WINDOWS = 'Database\Seeds\Data\Kinds';
+    const DATA_PATH_LINUX = 'database/seeds/data/kinds';
 
     /**
      * Run the database seeds.
@@ -29,8 +28,7 @@ class KindsTableSeeder extends Seeder
         // gets all Kinds Data from path
         $this->populate($kinds);
 
-        foreach ($kinds as $resourceData)
-        {
+        foreach ($kinds as $resourceData) {
             $resource = $this->extractResourceFromKind($resourceData);
 
             // change Head name to class base name
@@ -40,7 +38,8 @@ class KindsTableSeeder extends Seeder
         }
     }
 
-    private function extractResourceFromKind(&$data) {
+    private function extractResourceFromKind(&$data)
+    {
         $resource = $data['resource'];
         unset($data['resource']);
 
@@ -52,26 +51,25 @@ class KindsTableSeeder extends Seeder
         $prefix = Resources::getReferencePrefix($resource);
         $resource = Resources::getTable($resource);
 
-        foreach($data as $kind)
-        {
-            $kind['id'] = "$prefix-" . $kind['id'];
+        foreach ($data as $kind) {
+            $kind['id'] = "$prefix-".$kind['id'];
             $kind['resource'] = $resource;
 
-            if (isset($kind['parent_kind_id'])){
-                $kind['parent_kind_id'] = "$prefix-" . $kind['parent_kind_id'];
+            if (isset($kind['parent_kind_id'])) {
+                $kind['parent_kind_id'] = "$prefix-".$kind['parent_kind_id'];
             }
 
             Kind::create($kind);
         }
     }
 
-    private function populate(Array &$container): void {
+    private function populate(array &$container): void
+    {
+        $path = CommonHelpers::isWindows() ? SELF::DATA_PATH_WINDOWS : SELF::DATA_PATH_LINUX;
 
-		$path = CommonHelpers::isWindows() ? SELF::DATA_PATH_WINDOWS : SELF::DATA_PATH_LINUX;
+        $fullPath = base_path().'/'.$path; // absolute path is important so we can run this from processes initated from the browser
 
-        $fullPath = base_path()."/".$path; // absolute path is important so we can run this from processes initated from the browser
-
-        foreach (glob($fullPath."/*") as $filename) {
+        foreach (glob($fullPath.'/*') as $filename) {
             $container[] = require $filename;
         }
     }

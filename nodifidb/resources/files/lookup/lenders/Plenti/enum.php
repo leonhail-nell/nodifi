@@ -50,9 +50,9 @@ return [
         'Full-Time' => 'FullTime',
         'Part-Time' => 'PartTime',
         'Contract' => 'Contract',
-        'Self-Employed Other' => 'SelfEmployed',
-        'Self-Employed Company' => 'SelfEmployed',
-        'Self-Employed Sole Trader' => 'SoleTrader',
+        'Self-Employed - Other' => 'SelfEmployed',
+        'Self-Employed - Company' => 'SelfEmployed',
+        'Self-Employed - Sole-Trader' => 'SoleTrader',
         'Not Gainfully Employed' => 'CurrentlyUnemployed',
         'Casual' => 'Casual',
         'Other Income' => 'Contract'

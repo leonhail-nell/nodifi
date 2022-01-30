@@ -72,7 +72,7 @@ class UserPreference extends Model
         $accessibleUsers = Resources::getClass('users')::allAccessible($user);
         $accessibleUsers = $accessibleUsers->pluck('id')->toArray();
 
-        $records = collect(self::whereHas('user', function($query) use ($accessibleUsers) {
+        $records = collect(self::whereHas('user', function ($query) use ($accessibleUsers) {
             $query->whereIn('id', $accessibleUsers);
         })->get());
 

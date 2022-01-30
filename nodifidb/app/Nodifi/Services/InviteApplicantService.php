@@ -16,14 +16,14 @@ class InviteApplicantService extends Service
 
     protected function runService()
     {
-        list($application, $email, $urlRedirect, $firstName, $lastName) = $this->parseData($this->data());
+        [$application, $email, $urlRedirect, $firstName, $lastName] = $this->parseData($this->data());
 
         $application = Resources::getClass('applications')::find($application);
 
-        if ( !$application->accessible('update') ) {
+        if (! $application->accessible('update')) {
             $this->responseStatus = 403;
             $this->responseData = [
-                'message' => "Forbidden Access. You cannot invite user to this application. You do not own nor have access to this application."
+                'message' => 'Forbidden Access. You cannot invite user to this application. You do not own nor have access to this application.',
             ];
 
             return;
@@ -31,14 +31,14 @@ class InviteApplicantService extends Service
 
         $user = $this->getUser($email, $firstName, $lastName);
 
-        if ( is_null($application->users()->find($user)) ) {
+        if (is_null($application->users()->find($user))) {
             $application->users()->save($user);
         }
 
         event(new Invited($user, $application, $urlRedirect));
 
         $this->responseData = [
-            'message' => "Successfully invited user to application.",
+            'message' => 'Successfully invited user to application.',
             'data' => [
                 'user' => $user->id,
                 'email' => $user->email,
@@ -47,8 +47,8 @@ class InviteApplicantService extends Service
         ];
     }
 
-    private function parseData($data) {
-
+    private function parseData($data)
+    {
         $data = $data['data'];
 
         $this->validateData($data);
@@ -57,30 +57,27 @@ class InviteApplicantService extends Service
             $data['application'],
             $data['email'],
             $data['redirect-url'] ?? null,
-            $data['first-name']   ?? null,
-            $data['last-name']    ?? null,
+            $data['first-name'] ?? null,
+            $data['last-name'] ?? null,
         ];
     }
 
-    private function validateData($data) {
-
-        foreach(self::REQUIRED_DATA as $requiredKey) {
-
-            if ( !array_key_exists($requiredKey, $data) ) {
+    private function validateData($data)
+    {
+        foreach (self::REQUIRED_DATA as $requiredKey) {
+            if (! array_key_exists($requiredKey, $data)) {
                 abort(400, "Application Invite Failed. Missing Required Data: $requiredKey");
             }
         }
     }
 
-    private function getUser($email, $firstName, $lastName) {
-
+    private function getUser($email, $firstName, $lastName)
+    {
         $user = Resources::getClass('users')::where('email', $email)->where('active', 1);
 
-        if ( $user->exists() ) {
+        if ($user->exists()) {
             $user = $user->first();
-        }
-        else {
-
+        } else {
             $user = Resources::getClass('users')::create([
                 'username' => $this->createUsername($firstName, $lastName),
                 'email' => $email,
@@ -91,20 +88,21 @@ class InviteApplicantService extends Service
         return $user;
     }
 
-    private function createUsername($firstName, $lastName) {
+    private function createUsername($firstName, $lastName)
+    {
+        $defaultUsername = DataHelpers::readableRandomString(); // default to random string...
 
-		$defaultUsername = DataHelpers::readableRandomString(); // default to random string...
+        $username = ($firstName && $lastName) ? $this->sanitize("$firstName.$lastName") : $defaultUsername;
 
-        $username = ( $firstName && $lastName ) ? $this->sanitize("$firstName.$lastName") : $defaultUsername;
+        // add the auto increment id to ensure uniqueness (the user should be inserted directly after this to ensure the increment doesnt shift).
 
-		// add the auto increment id to ensure uniqueness (the user should be inserted directly after this to ensure the increment doesnt shift).
+        $latestId = Resources::getClass('users')::latest()->first()->id + 1;
 
-		$latestId = Resources::getClass('users')::latest()->first()->id + 1;
-
-		return "{$username}.{$latestId}";
+        return "{$username}.{$latestId}";
     }
 
-    private function sanitize($username) {
+    private function sanitize($username)
+    {
         return preg_replace('/[^\da-z.]/i', '', $username);
     }
 }

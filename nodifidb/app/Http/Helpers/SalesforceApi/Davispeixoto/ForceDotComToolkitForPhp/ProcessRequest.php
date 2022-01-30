@@ -1,4 +1,6 @@
-<?php namespace App\Http\Helpers\SalesforceApi\Davispeixoto\ForceDotComToolkitForPhp;
+<?php
+
+namespace App\Http\Helpers\SalesforceApi\Davispeixoto\ForceDotComToolkitForPhp;
 
 /*
  * Copyright (c) 2007, salesforce.com, inc.
@@ -31,5 +33,3 @@ abstract class ProcessRequest
     public $comments;
     public $nextApproverIds;
 }
-
-?>

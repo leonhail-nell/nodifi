@@ -4,8 +4,8 @@ namespace App\Events\Lead;
 
 class Expand
 {
-
-    public $lead, $eventName;
+    public $lead;
+    public $eventName;
 
     /**
      * Create a new event instance.

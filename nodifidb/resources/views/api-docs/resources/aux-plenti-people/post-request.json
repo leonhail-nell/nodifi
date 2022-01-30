@@ -1,0 +1,22 @@
+{
+    "data": {
+        "type": "aux-plenti-people",
+        "attributes": {
+            "residency" : "auPermanentResident"
+        },
+        "relationships": {
+            "application": {
+                "data": {
+                    "type": "applications",
+                    "id": "1"
+                }
+            },
+            "person": {
+                "data": {
+                    "type": "people",
+                    "id": "1"
+                }
+            }
+        }
+    }
+}

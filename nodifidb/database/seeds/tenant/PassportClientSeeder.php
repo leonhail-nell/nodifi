@@ -26,14 +26,15 @@ abstract class PassportClientSeeder extends Seeder
 
         $clients = array_merge(self::DEFAULT_PASSWORD_GRANT_CLIENTS, $this->clients());
 
-        foreach($clients as $name)
-        {
-            if (Passport::client()->where('name', $name)->exists()) continue;
+        foreach ($clients as $name) {
+            if (Passport::client()->where('name', $name)->exists()) {
+                continue;
+            }
 
             $clientRepository->createPasswordGrantClient(null, $name, $this->redirect);
         }
     }
 
     // Data that will feed CLIENTS
-    protected abstract function clients(): Array;
+    abstract protected function clients(): array;
 }

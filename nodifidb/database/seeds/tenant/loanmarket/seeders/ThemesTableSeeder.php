@@ -16,43 +16,43 @@ class ThemesTableSeeder extends ThemeSeeder
 
     protected function data(): array
     {
-        return array(
+        return [
             [
                 'id'              => 1,
                 'name'            => 'Loan Market A',
                 'slug'            => 'loan-market-a',
-                'organisation_id' => Organisation::slug('loanmarket')
+                'organisation_id' => Organisation::slug('loanmarket'),
             ],
             [
                 'id'              => 2,
                 'name'            => 'Nodifi Default',
                 'slug'            => 'nodifi-default',
-                'organisation_id' => Organisation::slug('loanmarket')
+                'organisation_id' => Organisation::slug('loanmarket'),
             ],
             [
                 'id'              => 3,
                 'name'            => 'Loan Market 2021',
                 'slug'            => 'loan-market-2021',
-                'organisation_id' => Organisation::slug('loanmarket')
+                'organisation_id' => Organisation::slug('loanmarket'),
             ],
             [
                 'id'              => 4,
                 'name'            => 'Loan Market B',
                 'slug'            => 'loan-market-b',
-                'organisation_id' => Organisation::slug('loanmarket')
+                'organisation_id' => Organisation::slug('loanmarket'),
             ],
             [
                 'id'              => 5,
                 'name'            => 'Loan Market C',
                 'slug'            => 'loan-market-c',
-                'organisation_id' => Organisation::slug('loanmarket')
+                'organisation_id' => Organisation::slug('loanmarket'),
             ],
             [
                 'id'              => 6,
                 'name'            => 'Loan Market D',
                 'slug'            => 'loan-market-d',
-                'organisation_id' => Organisation::slug('loanmarket')
+                'organisation_id' => Organisation::slug('loanmarket'),
             ],
-        );
+        ];
     }
 }

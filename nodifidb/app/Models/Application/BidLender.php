@@ -33,7 +33,7 @@ class BidLender extends Model
         'customer_rate',
         'brokerage_commission',
         'total_commission',
-        'monthly_payment'
+        'monthly_payment',
     ];
 
     /**
@@ -72,7 +72,7 @@ class BidLender extends Model
         'total_commission'          => 'decimal:2',
         'monthly_payment'           => 'decimal:2',
         'created_at'                => 'datetime',
-        'updated_at'                => 'datetime'
+        'updated_at'                => 'datetime',
     ];
 
     // foreign key name
@@ -89,7 +89,7 @@ class BidLender extends Model
         return [
             //'application' => null,
             'bid'         => null,
-            'validations' => null
+            'validations' => null,
         ];
     }
 
@@ -98,14 +98,14 @@ class BidLender extends Model
         return $this->casts;
     }
 
-    public function bid() {
+    public function bid()
+    {
         return $this->belongsTo('\App\Models\Application\Bid');
     }
 
     /**
-     * Return validations attached
+     * Return validations attached.
      */
-
     public function validations()
     {
         return $this->morphMany('\App\Models\Application\Validation', 'validatable');

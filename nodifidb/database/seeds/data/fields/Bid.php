@@ -1,6 +1,6 @@
 <?php
 
-return array(
+return [
     'resource' => 'bids',
     [
         'id'          => '1',
@@ -16,5 +16,5 @@ return array(
         'id'          => '3',
         'active'      => 1,
         'name'        => 'tmd_client_recommendation_reason_other',
-    ]
-);
+    ],
+];

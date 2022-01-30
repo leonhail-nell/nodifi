@@ -2,11 +2,9 @@
 
 namespace App\Nodifi\Services;
 
+use App\Events\Services\TriggeredService;
 use App\Jobs\Email as EmailJob;
 use App\Nodifi\Service;
-
-use App\Events\Services\TriggeredService;
-
 use App\Traits\EmailData;
 use Illuminate\Support\Facades\Log;
 
@@ -19,27 +17,27 @@ class EmailService extends Service
         'welcome' => 'welcomeUsers',
     ];
 
-    protected $name           = 'email';
-    protected $allowedActions = [ 'update' ];
+    protected $name = 'email';
+    protected $allowedActions = ['update'];
 
-    protected function runService() {
-
+    protected function runService()
+    {
         $user = $this->data();
-        $pv   = $this->paramValue();
+        $pv = $this->paramValue();
 
-        if ( !is_array($pv) || !array_key_exists('template', $pv) || is_null($pv['template'])) {
-            abort(400, "Email Service must contain a template.");
+        if (! is_array($pv) || ! array_key_exists('template', $pv) || is_null($pv['template'])) {
+            abort(400, 'Email Service must contain a template.');
         }
 
         $dataTemplate = self::DATA_TEMPLATE[$pv['template']];
-        $data         = $this->getEmailData($dataTemplate, $user->email);
+        $data = $this->getEmailData($dataTemplate, $user->email);
 
-        Log::info("Dispatching email to user", [
+        Log::info('Dispatching email to user', [
             'user'      => $user->id,
             'email'     => $user->email,
             'emailData' => $data,
         ]);
-        
+
         event(new TriggeredService('run.email'));
 
         dispatch(new EmailJob($data));

@@ -17,7 +17,9 @@ class CalculateService extends Service
         // * removed. only allows applications resource
         // $allowedResources = CalculationEngine::getCalculableResources();
 
-        if ($hasErrors = $this->validateData()) return;
+        if ($hasErrors = $this->validateData()) {
+            return;
+        }
 
         $data = $this->data()['data'];
 
@@ -26,7 +28,6 @@ class CalculateService extends Service
         // if (!in_array($application, $allowedResources)) return;
 
         try {
-
             CalculationEngine::calculateValuesInApplication($application);
 
             $this->responseData = [
@@ -34,54 +35,47 @@ class CalculateService extends Service
                 'data' => [
                     'application-id' => $application->id,
                     'calculation-id' => $application->calculation()->first()->id,
-                ]
+                ],
             ];
-            
+
             event(new Calculate($application->calculation()->first(), $application));
-
         } catch (Exception $e) {
-
             $this->responseStatus = 500;
             $this->responseData = [
                 'message'        => 'CalculationEngine error.',
                 'data' => [
                     'error' => $e->getMessage(),
                     'trace' => $e->getTrace(),
-                ]
+                ],
             ];
         }
     }
 
-    private function validateData() {
-
+    private function validateData()
+    {
         $data = $this->data();
 
-        if ( is_null($data['data'] ?? null) ) {
-
+        if (is_null($data['data'] ?? null)) {
             $this->responseStatus = 400;
             $this->responseData = [
-                'message' => 'Request body must contain data attribute.'
+                'message' => 'Request body must contain data attribute.',
             ];
-        }
-        else if ( is_null($data['data']['application-id'] ?? null) ) {
-
+        } elseif (is_null($data['data']['application-id'] ?? null)) {
             $this->responseStatus = 400;
             $this->responseData = [
-                'message' => 'Request body must contain data.application-id attribute.'
+                'message' => 'Request body must contain data.application-id attribute.',
             ];
-        }
-        else {
-
+        } else {
             $id = $data['data']['application-id'];
             $application = Resources::getClass('applications')::find($id);
 
-            if ( is_null($application) ) {
+            if (is_null($application)) {
                 $this->responseStatus = 400;
                 $this->responseData = [
-                    'message' => "Application does not exist.",
+                    'message' => 'Application does not exist.',
                     'data' => [
-                        'id' => $id
-                    ]
+                        'id' => $id,
+                    ],
                 ];
             }
         }

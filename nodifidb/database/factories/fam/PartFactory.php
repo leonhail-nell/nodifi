@@ -3,8 +3,8 @@
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 
 use App\Http\Helpers\Tests\CommonHelpers;
-use App\Models\Application\Part;
 use App\Http\Helpers\Tests\FactoryHelpers as Helper;
+use App\Models\Application\Part;
 use Faker\Generator as Faker;
 
 $factory->define(Part::class, function (Faker $faker) {
@@ -19,7 +19,7 @@ $factory->afterCreating(Part::class, function ($resource) {
     $resource->application()->associate(Helper::makeResource('applications'));
     $resource->kind()->associate(Helper::getRandomRecords('kinds', [
         ['resource', 'parts'],
-        ['parent_kind_id', '<>', null]
+        ['parent_kind_id', '<>', null],
     ]));
 
     $parent = CommonHelpers::randomize(['loans', 'businesses'], 1);

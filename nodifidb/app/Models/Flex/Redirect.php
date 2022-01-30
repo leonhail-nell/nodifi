@@ -9,7 +9,7 @@ class Redirect extends FlexModel
      *
      * @var string
      */
-    protected $table = "{prefix}redirects";
+    protected $table = '{prefix}redirects';
 
     /**
      * The attributes that are mass assignable.
@@ -40,13 +40,15 @@ class Redirect extends FlexModel
      'relationshipName' => 'relationship-name'
      * ****************************************
      */
-    public function getRelated() {
+    public function getRelated()
+    {
         return [
             'flow' => null,
         ];
     }
 
-    public function flow() {
+    public function flow()
+    {
         return $this->belongsTo("$this->modelPath\Flow");
     }
 }

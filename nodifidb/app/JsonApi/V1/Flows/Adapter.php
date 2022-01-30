@@ -8,23 +8,28 @@ class Adapter extends BaseAdapter
 {
     protected $resourceType = 'flows';
 
-    protected function steps() {
+    protected function steps()
+    {
         return $this->hasMany();
     }
 
-    protected function statuses() {
+    protected function statuses()
+    {
         return $this->hasMany();
     }
 
-    protected function stepStatuses() {
+    protected function stepStatuses()
+    {
         return $this->hasManyThrough();
     }
 
-    protected function validationRules() {
+    protected function validationRules()
+    {
         return $this->hasMany();
     }
 
-    protected function fields() {
+    protected function fields()
+    {
         return $this->hasMany();
     }
 

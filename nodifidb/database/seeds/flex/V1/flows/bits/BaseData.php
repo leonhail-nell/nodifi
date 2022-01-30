@@ -1,643 +1,641 @@
 <?php
 
 /*
-*
-* BaseData (for use in FlowSeeder)
-*
-* IMPORTANT!
-*
-* ONCE A FLOW IS ON PRODUCTION
-*
-* DO NOT edit existing flows. This can break references to existing record ids.
-* - DO NOT edit existing json data once the flow has been seeded on production.
-* - DO NOT change the json file that a flow uses.
-*
-* To add a flow:
-* Create a new json file (or duplicate and rename an existing one) then make a new entry in the FLOWS const to point to it
-*
-* To edit a flow:
-* DO NOT EDIT FLOWS ON PRODUCTION.
-* If you want to make an update to an existing flow, duplicate the json file into a new file, then make a new entry in the FLOWS const to point to it.
-*
-* To remove a flow:
-* DO NOT REMOVE FLOWS ON PRODUCTION.
-*
-* PRE-PRODUCTION DEVELOPEMENT
-*
-* If you are working on a flow that HAS NOT YET BEEN DEPLOYED TO PRODUCTION, and you want to refesh its seeding,
-* the FlowSeeder wont allow this because it won't let you change existing flows.
-* However, you can go into the database and delete the seeded 'flows' record (this will cascade delete the supporting table records also, steps, blocks etc)
-* You can then make updates to the json or FLOWS config and re-seed as if it were a new flow.
-*
-* WIP - We will be introducing a versioning system so to help manage and reference flows.
-*
-* Read more here: https://positivegroup.atlassian.net/browse/FLEX1-854
-*
-*/
+ *
+ * BaseData (for use in FlowSeeder)
+ *
+ * IMPORTANT!
+ *
+ * ONCE A FLOW IS ON PRODUCTION
+ *
+ * DO NOT edit existing flows. This can break references to existing record ids.
+ * - DO NOT edit existing json data once the flow has been seeded on production.
+ * - DO NOT change the json file that a flow uses.
+ *
+ * To add a flow:
+ * Create a new json file (or duplicate and rename an existing one) then make a new entry in the FLOWS const to point to it
+ *
+ * To edit a flow:
+ * DO NOT EDIT FLOWS ON PRODUCTION.
+ * If you want to make an update to an existing flow, duplicate the json file into a new file, then make a new entry in the FLOWS const to point to it.
+ *
+ * To remove a flow:
+ * DO NOT REMOVE FLOWS ON PRODUCTION.
+ *
+ * PRE-PRODUCTION DEVELOPEMENT
+ *
+ * If you are working on a flow that HAS NOT YET BEEN DEPLOYED TO PRODUCTION, and you want to refesh its seeding,
+ * the FlowSeeder wont allow this because it won't let you change existing flows.
+ * However, you can go into the database and delete the seeded 'flows' record (this will cascade delete the supporting table records also, steps, blocks etc)
+ * You can then make updates to the json or FLOWS config and re-seed as if it were a new flow.
+ *
+ * WIP - We will be introducing a versioning system so to help manage and reference flows.
+ *
+ * Read more here: https://positivegroup.atlassian.net/browse/FLEX1-854
+ *
+ */
 
 namespace Database\Seeds\Flex\V1\Flows\Bits;
 
 class BaseData
 {
+    const FLOWS = [
+        [
+            'slug' => 'phpunit-test-1',
+            'description' => 'Do not remove. Is original test flow (used to be flex-1-test-1). Used in unit tests.',
+            'config' => 'test/phpunit-test-1.json',
+        ],
+        [
+            'slug' => 'paul-test-1',
+            'description' => "Test import from Paul's my-flow-app-59 test flow.",
+            'config' => 'test/paul-test-1.json',
+        ],
+        [
+            'slug' => 'paul-test-2',
+            'description' => "Test import from Paul's my-flow-app-59 test flow. Steps re-arranged.",
+            'config' => 'test/paul-test-2.json',
+        ],
+        [
+            'slug' => 'paul-test-2',
+            'description' => "Test import from Paul's my-flow-app-59 test flow. Steps re-arranged.",
+            'config' => 'test/paul-test-2.json',
+        ],
+        [
+            'slug' => 'paul-test-4',
+            'description' => "Test import from Paul's my-flow-app-59 test flow. Steps and layouts changed.",
+            'config' => 'test/paul-test-4.json',
+        ],
+        [
+            'slug' => 'b2b-consumer-asset',
+            'description' => 'B2B full application for consumer asset loans.',
+            'config' => 'b2b/b2b-consumer-asset.json',
+        ],
+        [
+            'slug' => 'b2b-consumer-personal',
+            'description' => 'B2B full application for consumer personal loans.',
+            'config' => 'b2b/b2b-consumer-personal.json',
+        ],
+        [
+            'slug' => 'flow-1',
+            'description' => 'B2C flow 1 application for consumer asset loans.',
+            'config' => 'b2c/flow-1.json',
+        ],
+        [
+            'slug' => 'dave-test-1',
+            'description' => "Dave's test flow 1.",
+            'config' => 'test/dave-test-1.json',
+        ],
+        [
+            'slug' => 'appable-test-1',
+            'description' => 'Test for Appable subscription.',
+            'config' => 'test/appable-test-1.json',
+        ],
+        [
+            'slug' => 'paul-test-5',
+            'description' => 'Duplicate of Paul Test 4 but all use FullWidth layout and each page has a StepIndicator1',
+            'config' => 'test/paul-test-5.json',
+        ],
+        [
+            'slug' => 'flow-2',
+            'description' => 'B2C flow 2 application for consumer asset loans. FullWidth layout and each page has a StepIndicator1',
+            'config' => 'b2c/flow-2.json',
+        ],
+        [
+            'slug' => 'flow-2-1',
+            'description' => 'B2C flow 2 application for consumer asset loans. FullWidth layout and each page has a StepIndicator1. Short label names.',
+            'config' => 'b2c/flow-2-1.json',
+        ],
+        [
+            'slug' => 'flow-3',
+            'description' => 'B2C flow 3 application for consumer asset loans. FullWidth layout and each page has a StepIndicator1. Short label names. With StepHeader1 components.',
+            'config' => 'b2c/flow-3.json',
+        ],
+        [
+            'slug' => 'menu-test-1',
+            'description' => 'Clone of the b2b-consumer-personal flow. Menu button settings changed to test single toggle.',
+            'config' => 'test/menu-test-1.json',
+        ],
+        [
+            'slug' => 'flow-4',
+            'description' => 'B2C flow 4 application for consumer asset loans. FullWidth layout and each page has a StepIndicator1. Designed to obtain details needed for Equifax credit check.',
+            'config' => 'b2c/flow-4.json',
+        ],
+        [
+            'slug' => 'flow-3-1',
+            'description' => 'B2C flow 3 application for consumer asset loans. FullWidth layout and each page has a StepIndicator1. Short label names. With StepHeader1 components. Apply step only has 1 block/component (CallToAction1).',
+            'config' => 'b2c/flow-3-1.json',
+        ],
+        [
+            'slug' => 'flow-4-1',
+            'description' => 'B2C flow 4 application for consumer asset loans. FullWidth layout and each page has a StepIndicator1. Designed to obtain details needed for Equifax credit check. Apply step only has 1 block/component (CallToAction2).',
+            'config' => 'b2c/flow-4-1.json',
+        ],
+        [
+            'slug' => 'flow-5-1',
+            'description' => 'B2C flow 5 application for consumer asset loans. Is flow-4-1 but uses the older ResidentialHistoryEditor and EmploymentHistoryEditor components from flow-3-1.',
+            'config' => 'b2c/flow-5-1.json',
+        ],
+        [
+            'slug' => 'flow-5',
+            'description' => 'B2C flow 5 application for consumer asset loans. Is flow-4 but uses the older ResidentialHistoryEditor and EmploymentHistoryEditor components from flow-3.',
+            'config' => 'b2c/flow-5.json',
+        ],
+        [
+            'slug' => 'paul-test-6',
+            'description' => 'Paul Test. B2B full application for consumer asset loans with Applicant Editor.',
+            'config' => 'test/paul-test-6.json',
+        ],
+        [
+            'slug' => 'b2b-commercial-asset',
+            'description' => 'B2B full application for commercial asset loans.',
+            'config' => 'b2b/b2b-commercial-asset.json',
+        ],
+        [
+            'slug' => 'b2b-commercial-funding',
+            'description' => 'B2B full application for commercial business funding loans.',
+            'config' => 'b2b/b2b-commercial-funding.json',
+        ],
+        //JOY: Temporarily used the menu-test-1.json for seeder
+        [
+            'slug' => 'quick-quote-1',
+            'description' => 'Quick Quote Form',
+            'config' => 'test/menu-test-1.json',
+        ],
+        [
+            'slug' => 'pre-approval-1',
+            'description' => 'Pre Approval Form',
+            'config' => 'test/menu-test-1.json',
+        ],
+        [
+            'slug' => 'credit-check-1',
+            'description' => 'Credit Check Form',
+            'config' => 'test/menu-test-1.json',
+        ],
+        [
+            'slug' => 'start-quote-1',
+            'description' => 'Start Quote Form',
+            'config' => 'test/menu-test-1.json',
+        ],
+        [
+            'slug' => 'tick-n-flick-1',
+            'description' => 'Tick n Flick Form',
+            'config' => 'test/menu-test-1.json',
+        ],
+        [
+            'slug' => 'scenario-1',
+            'description' => 'Scenario Form',
+            'config' => 'test/menu-test-1.json',
+        ],
+        [
+            'slug' => 'b2b-consumer-asset-bid',
+            'description' => 'B2B full application for consumer asset loans (BID).',
+            'config' => 'b2b/b2b-consumer-asset-bid.json',
+        ],
+        [
+            'slug' => 'b2b-consumer-personal-bid',
+            'description' => 'B2B full application for consumer personal loans (BID).',
+            'config' => 'b2b/b2b-consumer-personal-bid.json',
+        ],
+        [
+            'slug' => 'leon-test-1',
+            'description' => 'Leon Test. Based off paul test 6. With AppSubmitter1 as final step component',
+            'config' => 'test/leon-test-1.json',
+        ],
+        [
+            'slug' => 'b2b-commercial-individual-asset',
+            'description' => 'B2B full application for commercial asset loans where primary applicant is an individual (e.g. Sole Trader or PAYG Chattel Mortgage).',
+            'config' => 'b2b/b2b-commercial-individual-asset.json',
+        ],
+        [
+            'slug' => 'b2b-commercial-individual-funding',
+            'description' => 'B2B full application for commercial business funding loans where primary applicant is an individual (e.g. Sole Trader or PAYG Chattel Mortgage).',
+            'config' => 'b2b/b2b-commercial-individual-funding.json',
+        ],
+        [
+            'slug' => 'b2c-consumer-asset',
+            'description' => 'B2C full application for consumer asset loans.',
+            'config' => 'b2c/b2c-consumer-asset.json',
+        ],
+        [
+            'slug' => 'b2c-consumer-personal',
+            'description' => 'B2C full application for consumer personal loans.',
+            'config' => 'b2c/b2c-consumer-personal.json',
+        ],
+        [
+            'slug' => 'b2c-commercial-asset',
+            'description' => 'B2C full application for commercial asset loans.',
+            'config' => 'b2c/b2c-commercial-asset.json',
+        ],
+        [
+            'slug' => 'b2c-commercial-funding',
+            'description' => 'B2C full application for commercial business funding loans.',
+            'config' => 'b2c/b2c-commercial-funding.json',
+        ],
+        [
+            'slug' => 'b2c-commercial-individual-asset',
+            'description' => 'B2C full application for commercial asset loans where primary applicant is an individual (e.g. Sole Trader or PAYG Chattel Mortgage).',
+            'config' => 'b2c/b2c-commercial-individual-asset.json',
+        ],
+        [
+            'slug' => 'b2c-commercial-individual-funding',
+            'description' => 'B2C full application for commercial business funding loans where primary applicant is an individual (e.g. Sole Trader or PAYG Chattel Mortgage).',
+            'config' => 'b2c/b2c-commercial-individual-funding.json',
+        ],
+        [
+            'slug' => 'paul-test-7',
+            'description' => 'NEW Online Loans Theme. B2C flow 3 application for consumer asset loans. FullWidth layout and each page has a StepIndicator2. Short label names. With StepHeader1 components. Apply step only has 1 block/component (CallToAction1).',
+            'config' => 'test/paul-test-7.json',
+        ],
+        [
+            'slug' => 'flow-3-2',
+            'description' => 'B2C flow 3 application for consumer asset loans. FullWidth layout and each page has a StepIndicator1. Short label names. With StepHeader1 components. Apply step only has 1 block/component (CallToAction1). StepIndicator is fixed in Header, not in the scrollable Page.',
+            'config' => 'b2c/flow-3-2.json',
+        ],
+        [
+            'slug' => 'flow-5-2',
+            'description' => 'B2C flow 5 application for consumer asset loans. Is flow-4-1 but uses the older ResidentialHistoryEditor and EmploymentHistoryEditor components from flow-3-1. StepIndicator is fixed in Header, not in the scrollable Page.',
+            'config' => 'b2c/flow-5-2.json',
+        ],
+        [
+            'slug' => 'flow-3-3',
+            'description' => 'B2C flow 3 application for consumer asset loans. FullWidth layout and each page has a StepIndicator1. Short label names. With StepHeader1 components. Apply step only has 1 block/component (CallToAction1). StepIndicator is fixed in Header, not in the scrollable Page. StepHeader2 used for page headers.',
+            'config' => 'b2c/flow-3-3.json',
+        ],
+        [
+            'slug' => 'flow-5-3',
+            'description' => 'B2C flow 5 application for consumer asset loans. Is flow-4-1 but uses the older ResidentialHistoryEditor and EmploymentHistoryEditor components from flow-3-1. StepIndicator is fixed in Header, not in the scrollable Page. StepHeader2 used for page headers.',
+            'config' => 'b2c/flow-5-3.json',
+        ],
+        [
+            'slug' => 'flow-3-4',
+            'description' => 'B2C flow 3 application for consumer asset loans. Updated QuoteResult2 Component.',
+            'config' => 'b2c/flow-3-4.json',
+        ],
+        [
+            'slug' => 'flow-5-4',
+            'description' => 'B2C flow 5 application for consumer asset loans. Updated QuoteResult2 Component.',
+            'config' => 'b2c/flow-5-4.json',
+        ],
+        [
+            'slug' => 'b2c-consumer-asset-1',
+            'description' => 'B2C full application for consumer asset loans.',
+            'config' => 'b2c/b2c-consumer-asset-1.json',
+        ],
+        [
+            'slug' => 'b2c-consumer-personal-1',
+            'description' => 'B2C full application for consumer personal loans.',
+            'config' => 'b2c/b2c-consumer-personal-1.json',
+        ],
+        [
+            'slug' => 'b2c-commercial-asset-1',
+            'description' => 'B2C full application for commercial asset loans.',
+            'config' => 'b2c/b2c-commercial-asset-1.json',
+        ],
+        [
+            'slug' => 'b2c-commercial-funding-1',
+            'description' => 'B2C full application for commercial business funding loans.',
+            'config' => 'b2c/b2c-commercial-funding-1.json',
+        ],
+        [
+            'slug' => 'b2c-commercial-individual-asset-1',
+            'description' => 'B2C full application for commercial asset loans where primary applicant is an individual (e.g. Sole Trader or PAYG Chattel Mortgage).',
+            'config' => 'b2c/b2c-commercial-individual-asset-1.json',
+        ],
+        [
+            'slug' => 'b2c-commercial-individual-funding-1',
+            'description' => 'B2C full application for commercial business funding loans where primary applicant is an individual (e.g. Sole Trader or PAYG Chattel Mortgage).',
+            'config' => 'b2c/b2c-commercial-individual-funding-1.json',
+        ],
 
-	const FLOWS = [
-		[
-			'slug' => 'phpunit-test-1',
-			'description' => "Do not remove. Is original test flow (used to be flex-1-test-1). Used in unit tests.",
-			'config' => 'test/phpunit-test-1.json',
-		],
-		[
-			'slug' => 'paul-test-1',
-			'description' => "Test import from Paul's my-flow-app-59 test flow.",
-			'config' => 'test/paul-test-1.json',
-		],
-		[
-			'slug' => 'paul-test-2',
-			'description' => "Test import from Paul's my-flow-app-59 test flow. Steps re-arranged.",
-			'config' => 'test/paul-test-2.json',
-		],
-		[
-			'slug' => 'paul-test-2',
-			'description' => "Test import from Paul's my-flow-app-59 test flow. Steps re-arranged.",
-			'config' => 'test/paul-test-2.json',
-		],
-		[
-			'slug' => 'paul-test-4',
-			'description' => "Test import from Paul's my-flow-app-59 test flow. Steps and layouts changed.",
-			'config' => 'test/paul-test-4.json',
-		],
-		[
-			'slug' => 'b2b-consumer-asset',
-			'description' => "B2B full application for consumer asset loans.",
-			'config' => 'b2b/b2b-consumer-asset.json',
-		],
-		[
-			'slug' => 'b2b-consumer-personal',
-			'description' => "B2B full application for consumer personal loans.",
-			'config' => 'b2b/b2b-consumer-personal.json',
-		],
-		[
-			'slug' => 'flow-1',
-			'description' => "B2C flow 1 application for consumer asset loans.",
-			'config' => 'b2c/flow-1.json',
-		],
-		[
-			'slug' => 'dave-test-1',
-			'description' => "Dave's test flow 1.",
-			'config' => 'test/dave-test-1.json',
-		],
-		[
-			'slug' => 'appable-test-1',
-			'description' => "Test for Appable subscription.",
-			'config' => 'test/appable-test-1.json',
-		],
-		[
-			'slug' => 'paul-test-5',
-			'description' => "Duplicate of Paul Test 4 but all use FullWidth layout and each page has a StepIndicator1",
-			'config' => 'test/paul-test-5.json',
-		],
-		[
-			'slug' => 'flow-2',
-			'description' => "B2C flow 2 application for consumer asset loans. FullWidth layout and each page has a StepIndicator1",
-			'config' => 'b2c/flow-2.json',
-		],
-		[
-			'slug' => 'flow-2-1',
-			'description' => "B2C flow 2 application for consumer asset loans. FullWidth layout and each page has a StepIndicator1. Short label names.",
-			'config' => 'b2c/flow-2-1.json',
-		],
-		[
-			'slug' => 'flow-3',
-			'description' => "B2C flow 3 application for consumer asset loans. FullWidth layout and each page has a StepIndicator1. Short label names. With StepHeader1 components.",
-			'config' => 'b2c/flow-3.json',
-		],
-		[
-			'slug' => 'menu-test-1',
-			'description' => "Clone of the b2b-consumer-personal flow. Menu button settings changed to test single toggle.",
-			'config' => 'test/menu-test-1.json',
-		],
-		[
-			'slug' => 'flow-4',
-			'description' => "B2C flow 4 application for consumer asset loans. FullWidth layout and each page has a StepIndicator1. Designed to obtain details needed for Equifax credit check.",
-			'config' => 'b2c/flow-4.json',
-		],
-		[
-			'slug' => 'flow-3-1',
-			'description' => "B2C flow 3 application for consumer asset loans. FullWidth layout and each page has a StepIndicator1. Short label names. With StepHeader1 components. Apply step only has 1 block/component (CallToAction1).",
-			'config' => 'b2c/flow-3-1.json',
-		],
-		[
-			'slug' => 'flow-4-1',
-			'description' => "B2C flow 4 application for consumer asset loans. FullWidth layout and each page has a StepIndicator1. Designed to obtain details needed for Equifax credit check. Apply step only has 1 block/component (CallToAction2).",
-			'config' => 'b2c/flow-4-1.json',
-		],
-		[
-			'slug' => 'flow-5-1',
-			'description' => "B2C flow 5 application for consumer asset loans. Is flow-4-1 but uses the older ResidentialHistoryEditor and EmploymentHistoryEditor components from flow-3-1.",
-			'config' => 'b2c/flow-5-1.json',
-		],
-		[
-			'slug' => 'flow-5',
-			'description' => "B2C flow 5 application for consumer asset loans. Is flow-4 but uses the older ResidentialHistoryEditor and EmploymentHistoryEditor components from flow-3.",
-			'config' => 'b2c/flow-5.json',
-		],
-		[
-			'slug' => 'paul-test-6',
-			'description' => "Paul Test. B2B full application for consumer asset loans with Applicant Editor.",
-			'config' => 'test/paul-test-6.json',
-		],
-		[
-			'slug' => 'b2b-commercial-asset',
-			'description' => "B2B full application for commercial asset loans.",
-			'config' => 'b2b/b2b-commercial-asset.json',
-		],
-		[
-			'slug' => 'b2b-commercial-funding',
-			'description' => "B2B full application for commercial business funding loans.",
-			'config' => 'b2b/b2b-commercial-funding.json',
-		],
-		//JOY: Temporarily used the menu-test-1.json for seeder
-		[
-			'slug' => 'quick-quote-1',
-			'description' => "Quick Quote Form",
-			'config' => 'test/menu-test-1.json',
-		],
-		[
-			'slug' => 'pre-approval-1',
-			'description' => "Pre Approval Form",
-			'config' => 'test/menu-test-1.json',
-		],
-		[
-			'slug' => 'credit-check-1',
-			'description' => "Credit Check Form",
-			'config' => 'test/menu-test-1.json',
-		],
-		[
-			'slug' => 'start-quote-1',
-			'description' => "Start Quote Form",
-			'config' => 'test/menu-test-1.json',
-		],
-		[
-			'slug' => 'tick-n-flick-1',
-			'description' => "Tick n Flick Form",
-			'config' => 'test/menu-test-1.json',
-		],
-		[
-			'slug' => 'scenario-1',
-			'description' => "Scenario Form",
-			'config' => 'test/menu-test-1.json'
-		],
-		[
-			'slug' => 'b2b-consumer-asset-bid',
-			'description' => "B2B full application for consumer asset loans (BID).",
-			'config' => 'b2b/b2b-consumer-asset-bid.json',
-		],
-		[
-			'slug' => 'b2b-consumer-personal-bid',
-			'description' => "B2B full application for consumer personal loans (BID).",
-			'config' => 'b2b/b2b-consumer-personal-bid.json',
-		],
-		[
-			'slug' => 'leon-test-1',
-			'description' => "Leon Test. Based off paul test 6. With AppSubmitter1 as final step component",
-			'config' => 'test/leon-test-1.json',
-		],
-		[
-			'slug' => 'b2b-commercial-individual-asset',
-			'description' => "B2B full application for commercial asset loans where primary applicant is an individual (e.g. Sole Trader or PAYG Chattel Mortgage).",
-			'config' => 'b2b/b2b-commercial-individual-asset.json',
-		],
-		[
-			'slug' => 'b2b-commercial-individual-funding',
-			'description' => "B2B full application for commercial business funding loans where primary applicant is an individual (e.g. Sole Trader or PAYG Chattel Mortgage).",
-			'config' => 'b2b/b2b-commercial-individual-funding.json',
-		],
-		[
-			'slug' => 'b2c-consumer-asset',
-			'description' => "B2C full application for consumer asset loans.",
-			'config' => 'b2c/b2c-consumer-asset.json',
-		],
-		[
-			'slug' => 'b2c-consumer-personal',
-			'description' => "B2C full application for consumer personal loans.",
-			'config' => 'b2c/b2c-consumer-personal.json',
-		],
-		[
-			'slug' => 'b2c-commercial-asset',
-			'description' => "B2C full application for commercial asset loans.",
-			'config' => 'b2c/b2c-commercial-asset.json',
-		],
-		[
-			'slug' => 'b2c-commercial-funding',
-			'description' => "B2C full application for commercial business funding loans.",
-			'config' => 'b2c/b2c-commercial-funding.json',
-		],
-		[
-			'slug' => 'b2c-commercial-individual-asset',
-			'description' => "B2C full application for commercial asset loans where primary applicant is an individual (e.g. Sole Trader or PAYG Chattel Mortgage).",
-			'config' => 'b2c/b2c-commercial-individual-asset.json',
-		],
-		[
-			'slug' => 'b2c-commercial-individual-funding',
-			'description' => "B2C full application for commercial business funding loans where primary applicant is an individual (e.g. Sole Trader or PAYG Chattel Mortgage).",
-			'config' => 'b2c/b2c-commercial-individual-funding.json',
-		],
-		[
-			'slug' => 'paul-test-7',
-			'description' => "NEW Online Loans Theme. B2C flow 3 application for consumer asset loans. FullWidth layout and each page has a StepIndicator2. Short label names. With StepHeader1 components. Apply step only has 1 block/component (CallToAction1).",
-			'config' => 'test/paul-test-7.json',
-		],
-		[
-			'slug' => 'flow-3-2',
-			'description' => "B2C flow 3 application for consumer asset loans. FullWidth layout and each page has a StepIndicator1. Short label names. With StepHeader1 components. Apply step only has 1 block/component (CallToAction1). StepIndicator is fixed in Header, not in the scrollable Page.",
-			'config' => 'b2c/flow-3-2.json',
-		],
-		[
-			'slug' => 'flow-5-2',
-			'description' => "B2C flow 5 application for consumer asset loans. Is flow-4-1 but uses the older ResidentialHistoryEditor and EmploymentHistoryEditor components from flow-3-1. StepIndicator is fixed in Header, not in the scrollable Page.",
-			'config' => 'b2c/flow-5-2.json',
-		],
-		[
-			'slug' => 'flow-3-3',
-			'description' => "B2C flow 3 application for consumer asset loans. FullWidth layout and each page has a StepIndicator1. Short label names. With StepHeader1 components. Apply step only has 1 block/component (CallToAction1). StepIndicator is fixed in Header, not in the scrollable Page. StepHeader2 used for page headers.",
-			'config' => 'b2c/flow-3-3.json',
-		],
-		[
-			'slug' => 'flow-5-3',
-			'description' => "B2C flow 5 application for consumer asset loans. Is flow-4-1 but uses the older ResidentialHistoryEditor and EmploymentHistoryEditor components from flow-3-1. StepIndicator is fixed in Header, not in the scrollable Page. StepHeader2 used for page headers.",
-			'config' => 'b2c/flow-5-3.json',
-		],
-		[
-			'slug' => 'flow-3-4',
-			'description' => "B2C flow 3 application for consumer asset loans. Updated QuoteResult2 Component.",
-			'config' => 'b2c/flow-3-4.json',
-		],
-		[
-			'slug' => 'flow-5-4',
-			'description' => "B2C flow 5 application for consumer asset loans. Updated QuoteResult2 Component.",
-			'config' => 'b2c/flow-5-4.json',
-		],
-		[
-			'slug' => 'b2c-consumer-asset-1',
-			'description' => "B2C full application for consumer asset loans.",
-			'config' => 'b2c/b2c-consumer-asset-1.json',
-		],
-		[
-			'slug' => 'b2c-consumer-personal-1',
-			'description' => "B2C full application for consumer personal loans.",
-			'config' => 'b2c/b2c-consumer-personal-1.json',
-		],
-		[
-			'slug' => 'b2c-commercial-asset-1',
-			'description' => "B2C full application for commercial asset loans.",
-			'config' => 'b2c/b2c-commercial-asset-1.json',
-		],
-		[
-			'slug' => 'b2c-commercial-funding-1',
-			'description' => "B2C full application for commercial business funding loans.",
-			'config' => 'b2c/b2c-commercial-funding-1.json',
-		],
-		[
-			'slug' => 'b2c-commercial-individual-asset-1',
-			'description' => "B2C full application for commercial asset loans where primary applicant is an individual (e.g. Sole Trader or PAYG Chattel Mortgage).",
-			'config' => 'b2c/b2c-commercial-individual-asset-1.json',
-		],
-		[
-			'slug' => 'b2c-commercial-individual-funding-1',
-			'description' => "B2C full application for commercial business funding loans where primary applicant is an individual (e.g. Sole Trader or PAYG Chattel Mortgage).",
-			'config' => 'b2c/b2c-commercial-individual-funding-1.json',
-		],
+        // b2b v2
 
-		// b2b v2
+        [
+            'slug' => 'b2b-commercial-asset-2',
+            'description' => 'B2B full application for commercial asset loans.',
+            'config' => 'b2b/b2b-commercial-asset-2.json',
+        ],
+        [
+            'slug' => 'b2b-commercial-funding-2',
+            'description' => 'B2B full application for commercial funding loans.',
+            'config' => 'b2b/b2b-commercial-funding-2.json',
+        ],
+        [
+            'slug' => 'b2b-commercial-individual-asset-2',
+            'description' => 'B2B full application for commercial individual-asset loans.',
+            'config' => 'b2b/b2b-commercial-individual-asset-2.json',
+        ],
+        [
+            'slug' => 'b2b-commercial-individual-funding-2',
+            'description' => 'B2B full application for commercial individual-funding loans.',
+            'config' => 'b2b/b2b-commercial-individual-funding-2.json',
+        ],
+        [
+            'slug' => 'b2b-consumer-asset-2',
+            'description' => 'B2B full application for consumer asset loans.',
+            'config' => 'b2b/b2b-consumer-asset-2.json',
+        ],
+        [
+            'slug' => 'b2b-consumer-personal-2',
+            'description' => 'B2B full application for consumer personal loans.',
+            'config' => 'b2b/b2b-consumer-personal-2.json',
+        ],
+        [
+            'slug' => 'b2b-consumer-asset-bid-2',
+            'description' => 'B2B full application for consumer asset bid loans.',
+            'config' => 'b2b/b2b-consumer-asset-bid-2.json',
+        ],
+        [
+            'slug' => 'b2b-consumer-personal-bid-2',
+            'description' => 'B2B full application for consumer personal bid loans.',
+            'config' => 'b2b/b2b-consumer-personal-bid-2.json',
+        ],
 
-		[
-			'slug' => 'b2b-commercial-asset-2',
-			'description' => "B2B full application for commercial asset loans.",
-			'config' => 'b2b/b2b-commercial-asset-2.json',
-		],
-		[
-			'slug' => 'b2b-commercial-funding-2',
-			'description' => "B2B full application for commercial funding loans.",
-			'config' => 'b2b/b2b-commercial-funding-2.json',
-		],
-		[
-			'slug' => 'b2b-commercial-individual-asset-2',
-			'description' => "B2B full application for commercial individual-asset loans.",
-			'config' => 'b2b/b2b-commercial-individual-asset-2.json',
-		],
-		[
-			'slug' => 'b2b-commercial-individual-funding-2',
-			'description' => "B2B full application for commercial individual-funding loans.",
-			'config' => 'b2b/b2b-commercial-individual-funding-2.json',
-		],
-		[
-			'slug' => 'b2b-consumer-asset-2',
-			'description' => "B2B full application for consumer asset loans.",
-			'config' => 'b2b/b2b-consumer-asset-2.json',
-		],
-		[
-			'slug' => 'b2b-consumer-personal-2',
-			'description' => "B2B full application for consumer personal loans.",
-			'config' => 'b2b/b2b-consumer-personal-2.json',
-		],
-		[
-			'slug' => 'b2b-consumer-asset-bid-2',
-			'description' => "B2B full application for consumer asset bid loans.",
-			'config' => 'b2b/b2b-consumer-asset-bid-2.json',
-		],
-		[
-			'slug' => 'b2b-consumer-personal-bid-2',
-			'description' => "B2B full application for consumer personal bid loans.",
-			'config' => 'b2b/b2b-consumer-personal-bid-2.json',
-		],
+        // b2c v2
 
-		// b2c v2
+        [
+            'slug' => 'b2c-commercial-asset-2',
+            'description' => 'B2C full application for commercial asset loans.',
+            'config' => 'b2c/b2c-commercial-asset-2.json',
+        ],
+        [
+            'slug' => 'b2c-commercial-funding-2',
+            'description' => 'B2C full application for commercial funding loans.',
+            'config' => 'b2c/b2c-commercial-funding-2.json',
+        ],
+        [
+            'slug' => 'b2c-commercial-individual-asset-2',
+            'description' => 'B2C full application for commercial individual-asset loans.',
+            'config' => 'b2c/b2c-commercial-individual-asset-2.json',
+        ],
+        [
+            'slug' => 'b2c-commercial-individual-funding-2',
+            'description' => 'B2C full application for commercial individual-funding loans.',
+            'config' => 'b2c/b2c-commercial-individual-funding-2.json',
+        ],
+        [
+            'slug' => 'b2c-consumer-asset-2',
+            'description' => 'B2C full application for consumer asset loans.',
+            'config' => 'b2c/b2c-consumer-asset-2.json',
+        ],
+        [
+            'slug' => 'b2c-consumer-personal-2',
+            'description' => 'B2C full application for consumer personal loans.',
+            'config' => 'b2c/b2c-consumer-personal-2.json',
+        ],
 
-		[
-			'slug' => 'b2c-commercial-asset-2',
-			'description' => "B2C full application for commercial asset loans.",
-			'config' => 'b2c/b2c-commercial-asset-2.json',
-		],
-		[
-			'slug' => 'b2c-commercial-funding-2',
-			'description' => "B2C full application for commercial funding loans.",
-			'config' => 'b2c/b2c-commercial-funding-2.json',
-		],
-		[
-			'slug' => 'b2c-commercial-individual-asset-2',
-			'description' => "B2C full application for commercial individual-asset loans.",
-			'config' => 'b2c/b2c-commercial-individual-asset-2.json',
-		],
-		[
-			'slug' => 'b2c-commercial-individual-funding-2',
-			'description' => "B2C full application for commercial individual-funding loans.",
-			'config' => 'b2c/b2c-commercial-individual-funding-2.json',
-		],
-		[
-			'slug' => 'b2c-consumer-asset-2',
-			'description' => "B2C full application for consumer asset loans.",
-			'config' => 'b2c/b2c-consumer-asset-2.json',
-		],
-		[
-			'slug' => 'b2c-consumer-personal-2',
-			'description' => "B2C full application for consumer personal loans.",
-			'config' => 'b2c/b2c-consumer-personal-2.json',
-		],
+        // b2c v3
 
-		// b2c v3
+        [
+            'slug' => 'b2c-commercial-asset-3',
+            'description' => 'B2C full application for commercial asset loans with Tags.',
+            'config' => 'b2c/b2c-commercial-asset-3.json',
+        ],
+        [
+            'slug' => 'b2c-commercial-funding-3',
+            'description' => 'B2C full application for commercial funding loans with Tags.',
+            'config' => 'b2c/b2c-commercial-funding-3.json',
+        ],
+        [
+            'slug' => 'b2c-commercial-individual-asset-3',
+            'description' => 'B2C full application for commercial individual-asset loans with Tags.',
+            'config' => 'b2c/b2c-commercial-individual-asset-3.json',
+        ],
+        [
+            'slug' => 'b2c-commercial-individual-funding-3',
+            'description' => 'B2C full application for commercial individual-funding loans with Tags.',
+            'config' => 'b2c/b2c-commercial-individual-funding-3.json',
+        ],
+        [
+            'slug' => 'b2c-consumer-asset-3',
+            'description' => 'B2C full application for consumer asset loans with Tags.',
+            'config' => 'b2c/b2c-consumer-asset-3.json',
+        ],
+        [
+            'slug' => 'b2c-consumer-personal-3',
+            'description' => 'B2C full application for consumer personal loans with Tags.',
+            'config' => 'b2c/b2c-consumer-personal-3.json',
+        ],
 
-		[
-			'slug' => 'b2c-commercial-asset-3',
-			'description' => "B2C full application for commercial asset loans with Tags.",
-			'config' => 'b2c/b2c-commercial-asset-3.json',
-		],
-		[
-			'slug' => 'b2c-commercial-funding-3',
-			'description' => "B2C full application for commercial funding loans with Tags.",
-			'config' => 'b2c/b2c-commercial-funding-3.json',
-		],
-		[
-			'slug' => 'b2c-commercial-individual-asset-3',
-			'description' => "B2C full application for commercial individual-asset loans with Tags.",
-			'config' => 'b2c/b2c-commercial-individual-asset-3.json',
-		],
-		[
-			'slug' => 'b2c-commercial-individual-funding-3',
-			'description' => "B2C full application for commercial individual-funding loans with Tags.",
-			'config' => 'b2c/b2c-commercial-individual-funding-3.json',
-		],
-		[
-			'slug' => 'b2c-consumer-asset-3',
-			'description' => "B2C full application for consumer asset loans with Tags.",
-			'config' => 'b2c/b2c-consumer-asset-3.json',
-		],
-		[
-			'slug' => 'b2c-consumer-personal-3',
-			'description' => "B2C full application for consumer personal loans with Tags.",
-			'config' => 'b2c/b2c-consumer-personal-3.json',
-		],
+        //
 
-		//
+        [
+            'slug' => 'flow-5-5',
+            'description' => 'B2C flow 5 application for consumer asset loans. QuoteResult2 component settings: hideLenderNames=0, customerDiscountRate=1.0, originationFee=495.00.',
+            'config' => 'b2c/flow-5-5.json',
+        ],
+        [
+            'slug' => 'flow-5-6',
+            'description' => 'B2C flow 5 application for consumer asset loans. QuoteResult2 component settings: hideLenderNames=1, customerDiscountRate=1.0, originationFee=495.00.',
+            'config' => 'b2c/flow-5-6.json',
+        ],
 
-		[
-			'slug' => 'flow-5-5',
-			'description' => "B2C flow 5 application for consumer asset loans. QuoteResult2 component settings: hideLenderNames=0, customerDiscountRate=1.0, originationFee=495.00.",
-			'config' => 'b2c/flow-5-5.json',
-		],
-		[
-			'slug' => 'flow-5-6',
-			'description' => "B2C flow 5 application for consumer asset loans. QuoteResult2 component settings: hideLenderNames=1, customerDiscountRate=1.0, originationFee=495.00.",
-			'config' => 'b2c/flow-5-6.json',
-		],
+        // FLEX1-5190
 
-		// FLEX1-5190
+        [
+            'slug' => 'flow-6-1',
+            'description' => 'B2C flow 6 application for consumer asset loans with Purchase step. Steps: Purchase, Residential, Employment, Credit History, Quote, You, Submit.',
+            'config' => 'b2c/flow-6-1.json',
+        ],
+        [
+            'slug' => 'flow-6-2',
+            'description' => 'B2C flow 6 application for consumer asset loans without Purchase step. Quote step requires purchase data to be set prior to flow. Steps: Residential, Employment, Credit History, Quote, You, Submit.',
+            'config' => 'b2c/flow-6-2.json',
+        ],
+        [
+            'slug' => 'flow-7-1',
+            'description' => 'B2C flow 7 application for consumer asset loans with Purchase step. Steps: Purchase, Residential, Employment, You, Quote, Submit.',
+            'config' => 'b2c/flow-7-1.json',
+        ],
+        [
+            'slug' => 'flow-7-2',
+            'description' => 'B2C flow 7 application for consumer asset loans without Purchase step. Quote step requires purchase data to be set prior to flow. Steps: Residential, Employment, You, Quote, Submit.',
+            'config' => 'b2c/flow-7-2.json',
+        ],
 
-		[
-			'slug' => 'flow-6-1',
-			'description' => "B2C flow 6 application for consumer asset loans with Purchase step. Steps: Purchase, Residential, Employment, Credit History, Quote, You, Submit.",
-			'config' => 'b2c/flow-6-1.json',
-		],
-		[
-			'slug' => 'flow-6-2',
-			'description' => "B2C flow 6 application for consumer asset loans without Purchase step. Quote step requires purchase data to be set prior to flow. Steps: Residential, Employment, Credit History, Quote, You, Submit.",
-			'config' => 'b2c/flow-6-2.json',
-		],
-		[
-			'slug' => 'flow-7-1',
-			'description' => "B2C flow 7 application for consumer asset loans with Purchase step. Steps: Purchase, Residential, Employment, You, Quote, Submit.",
-			'config' => 'b2c/flow-7-1.json',
-		],
-		[
-			'slug' => 'flow-7-2',
-			'description' => "B2C flow 7 application for consumer asset loans without Purchase step. Quote step requires purchase data to be set prior to flow. Steps: Residential, Employment, You, Quote, Submit.",
-			'config' => 'b2c/flow-7-2.json',
-		],
+        // FLEX1-5307
 
-		// FLEX1-5307
+        [
+            'slug' => 'flow-6-1-1',
+            'description' => 'B2C flow 6 application for consumer asset loans with Purchase step. Steps: Purchase, Residential, Employment, Credit History, Quote, You, Submit. HIDDEN LENDER.',
+            'config' => 'b2c/flow-6-1-1.json',
+        ],
+        [
+            'slug' => 'flow-6-2-1',
+            'description' => 'B2C flow 6 application for consumer asset loans without Purchase step. Quote step requires purchase data to be set prior to flow. Steps: Residential, Employment, Credit History, Quote, You, Submit. HIDDEN LENDER.',
+            'config' => 'b2c/flow-6-2-1.json',
+        ],
+        [
+            'slug' => 'flow-7-1-1',
+            'description' => 'B2C flow 7 application for consumer asset loans with Purchase step. Steps: Purchase, Residential, Employment, You, Quote, Submit. HIDDEN LENDER.',
+            'config' => 'b2c/flow-7-1-1.json',
+        ],
+        [
+            'slug' => 'flow-7-2-1',
+            'description' => 'B2C flow 7 application for consumer asset loans without Purchase step. Quote step requires purchase data to be set prior to flow. Steps: Residential, Employment, You, Quote, Submit. HIDDEN LENDER.',
+            'config' => 'b2c/flow-7-2-1.json',
+        ],
 
-		[
-			'slug' => 'flow-6-1-1',
-			'description' => "B2C flow 6 application for consumer asset loans with Purchase step. Steps: Purchase, Residential, Employment, Credit History, Quote, You, Submit. HIDDEN LENDER.",
-			'config' => 'b2c/flow-6-1-1.json',
-		],
-		[
-			'slug' => 'flow-6-2-1',
-			'description' => "B2C flow 6 application for consumer asset loans without Purchase step. Quote step requires purchase data to be set prior to flow. Steps: Residential, Employment, Credit History, Quote, You, Submit. HIDDEN LENDER.",
-			'config' => 'b2c/flow-6-2-1.json',
-		],
-		[
-			'slug' => 'flow-7-1-1',
-			'description' => "B2C flow 7 application for consumer asset loans with Purchase step. Steps: Purchase, Residential, Employment, You, Quote, Submit. HIDDEN LENDER.",
-			'config' => 'b2c/flow-7-1-1.json',
-		],
-		[
-			'slug' => 'flow-7-2-1',
-			'description' => "B2C flow 7 application for consumer asset loans without Purchase step. Quote step requires purchase data to be set prior to flow. Steps: Residential, Employment, You, Quote, Submit. HIDDEN LENDER.",
-			'config' => 'b2c/flow-7-2-1.json',
-		],
+        // FLEX1-5006
+        [
+            'slug' => 'flow-8-1',
+            'description' => 'B2C flow 8. Online Loans - Mini App. Dynamic Fields.',
+            'config' => 'b2c/flow-8-1.json',
+        ],
 
-		// FLEX1-5006
-		[
-			'slug' => 'flow-8-1',
-			'description' => "B2C flow 8. Online Loans - Mini App. Dynamic Fields.",
-			'config' => 'b2c/flow-8-1.json',
-		],
+        // FLEX1-5857 (allPreviousStepsAreValid convert to BE)
+        [
+            'slug' => 'b2b-consumer-asset-3',
+            'description' => 'B2C flow 8. Online Loans - Mini App. Dynamic Fields.',
+            'config' => 'b2b/b2b-consumer-asset-3.json',
+        ],
+        [
+            'slug' => 'b2b-consumer-personal-3',
+            'description' => 'B2C flow 8. Online Loans - Mini App. Dynamic Fields.',
+            'config' => 'b2b/b2b-consumer-personal-3.json',
+        ],
+        [
+            'slug' => 'b2b-commercial-asset-3',
+            'description' => 'B2C flow 8. Online Loans - Mini App. Dynamic Fields.',
+            'config' => 'b2b/b2b-commercial-asset-3.json',
+        ],
+        [
+            'slug' => 'b2b-commercial-funding-3',
+            'description' => 'B2C flow 8. Online Loans - Mini App. Dynamic Fields.',
+            'config' => 'b2b/b2b-commercial-funding-3.json',
+        ],
+        [
+            'slug' => 'b2b-commercial-individual-asset-3',
+            'description' => 'B2C flow 8. Online Loans - Mini App. Dynamic Fields.',
+            'config' => 'b2b/b2b-commercial-individual-asset-3.json',
+        ],
+        [
+            'slug' => 'b2b-commercial-individual-funding-3',
+            'description' => 'B2C flow 8. Online Loans - Mini App. Dynamic Fields.',
+            'config' => 'b2b/b2b-commercial-individual-funding-3.json',
+        ],
+        [
+            'slug' => 'b2b-consumer-personal-bid-3',
+            'description' => 'B2C flow 8. Online Loans - Mini App. Dynamic Fields.',
+            'config' => 'b2b/b2b-consumer-personal-bid-3.json',
+        ],
+        [
+            'slug' => 'b2b-consumer-asset-bid-3',
+            'description' => 'B2C flow 8. Online Loans - Mini App. Dynamic Fields.',
+            'config' => 'b2b/b2b-consumer-asset-bid-3.json',
+        ],
+        [
+            'slug' => 'b2c-consumer-asset-4',
+            'description' => 'B2C flow 8. Online Loans - Mini App. Dynamic Fields.',
+            'config' => 'b2c/b2c-consumer-asset-4.json',
+        ],
+        [
+            'slug' => 'b2c-consumer-personal-4',
+            'description' => 'B2C flow 8. Online Loans - Mini App. Dynamic Fields.',
+            'config' => 'b2c/b2c-consumer-personal-4.json',
+        ],
+        [
+            'slug' => 'b2c-commercial-asset-4',
+            'description' => 'B2C flow 8. Online Loans - Mini App. Dynamic Fields.',
+            'config' => 'b2c/b2c-commercial-asset-4.json',
+        ],
+        [
+            'slug' => 'b2c-commercial-funding-4',
+            'description' => 'B2C flow 8. Online Loans - Mini App. Dynamic Fields.',
+            'config' => 'b2c/b2c-commercial-funding-4.json',
+        ],
+        [
+            'slug' => 'b2c-commercial-individual-asset-4',
+            'description' => 'B2C flow 8. Online Loans - Mini App. Dynamic Fields.',
+            'config' => 'b2c/b2c-commercial-individual-asset-4.json',
+        ],
+        [
+            'slug' => 'b2c-commercial-individual-funding-4',
+            'description' => 'B2C flow 8. Online Loans - Mini App. Dynamic Fields.',
+            'config' => 'b2c/b2c-commercial-individual-funding-4.json',
+        ],
+        // OL Short Flows
+        [
+            'slug' => 'flow-8-2',
+            'description' => 'B2C flow 8 for OL short flows',
+            'config' => 'b2c/flow-8-2.json',
+        ],
+        // version 4 Flows
+        [
+            'slug' => 'b2b-consumer-asset-bid-4',
+            'description' => 'B2B full application for consumer asset bid loans.',
+            'config' => 'b2b/b2b-consumer-asset-bid-4.json',
+        ],
+        [
+            'slug' => 'b2b-consumer-personal-bid-4',
+            'description' => 'B2B full application for consumer personal bid loans.',
+            'config' => 'b2b/b2b-consumer-personal-bid-4.json',
+        ],
+        [
+            'slug' => 'b2b-consumer-personal-4',
+            'description' => 'B2B full application for consumer personal loans.',
+            'config' => 'b2b/b2b-consumer-personal-4.json',
+        ],
+        [
+            'slug' => 'b2b-consumer-asset-4',
+            'description' => 'B2B full application for consumer asset loans.',
+            'config' => 'b2b/b2b-consumer-asset-4.json',
+        ],
+        [
+            'slug' => 'b2b-commercial-asset-4',
+            'description' => 'B2B full application for commercial asset loans.',
+            'config' => 'b2b/b2b-commercial-asset-4.json',
+        ],
+        [
+            'slug' => 'b2b-commercial-individual-asset-4',
+            'description' => 'B2B full application for commercial asset loans where primary applicant is an individual (e.g. Sole Trader or PAYG Chattel Mortgage).',
+            'config' => 'b2b/b2b-commercial-individual-asset-4.json',
+        ],
 
-		// FLEX1-5857 (allPreviousStepsAreValid convert to BE)
-		[
-			'slug' => 'b2b-consumer-asset-3',
-			'description' => "B2C flow 8. Online Loans - Mini App. Dynamic Fields.",
-			'config' => 'b2b/b2b-consumer-asset-3.json',
-		],
-		[
-			'slug' => 'b2b-consumer-personal-3',
-			'description' => "B2C flow 8. Online Loans - Mini App. Dynamic Fields.",
-			'config' => 'b2b/b2b-consumer-personal-3.json',
-		],
-		[
-			'slug' => 'b2b-commercial-asset-3',
-			'description' => "B2C flow 8. Online Loans - Mini App. Dynamic Fields.",
-			'config' => 'b2b/b2b-commercial-asset-3.json',
-		],
-		[
-			'slug' => 'b2b-commercial-funding-3',
-			'description' => "B2C flow 8. Online Loans - Mini App. Dynamic Fields.",
-			'config' => 'b2b/b2b-commercial-funding-3.json',
-		],
-		[
-			'slug' => 'b2b-commercial-individual-asset-3',
-			'description' => "B2C flow 8. Online Loans - Mini App. Dynamic Fields.",
-			'config' => 'b2b/b2b-commercial-individual-asset-3.json',
-		],
-		[
-			'slug' => 'b2b-commercial-individual-funding-3',
-			'description' => "B2C flow 8. Online Loans - Mini App. Dynamic Fields.",
-			'config' => 'b2b/b2b-commercial-individual-funding-3.json',
-		],
-		[
-			'slug' => 'b2b-consumer-personal-bid-3',
-			'description' => "B2C flow 8. Online Loans - Mini App. Dynamic Fields.",
-			'config' => 'b2b/b2b-consumer-personal-bid-3.json',
-		],
-		[
-			'slug' => 'b2b-consumer-asset-bid-3',
-			'description' => "B2C flow 8. Online Loans - Mini App. Dynamic Fields.",
-			'config' => 'b2b/b2b-consumer-asset-bid-3.json',
-		],
-		[
-			'slug' => 'b2c-consumer-asset-4',
-			'description' => "B2C flow 8. Online Loans - Mini App. Dynamic Fields.",
-			'config' => 'b2c/b2c-consumer-asset-4.json',
-		],
-		[
-			'slug' => 'b2c-consumer-personal-4',
-			'description' => "B2C flow 8. Online Loans - Mini App. Dynamic Fields.",
-			'config' => 'b2c/b2c-consumer-personal-4.json',
-		],
-		[
-			'slug' => 'b2c-commercial-asset-4',
-			'description' => "B2C flow 8. Online Loans - Mini App. Dynamic Fields.",
-			'config' => 'b2c/b2c-commercial-asset-4.json',
-		],
-		[
-			'slug' => 'b2c-commercial-funding-4',
-			'description' => "B2C flow 8. Online Loans - Mini App. Dynamic Fields.",
-			'config' => 'b2c/b2c-commercial-funding-4.json',
-		],
-		[
-			'slug' => 'b2c-commercial-individual-asset-4',
-			'description' => "B2C flow 8. Online Loans - Mini App. Dynamic Fields.",
-			'config' => 'b2c/b2c-commercial-individual-asset-4.json',
-		],
-		[
-			'slug' => 'b2c-commercial-individual-funding-4',
-			'description' => "B2C flow 8. Online Loans - Mini App. Dynamic Fields.",
-			'config' => 'b2c/b2c-commercial-individual-funding-4.json',
-		],
-		// OL Short Flows
-		[
-			'slug' => 'flow-8-2',
-			'description' => "B2C flow 8 for OL short flows",
-			'config' => 'b2c/flow-8-2.json',
-		],
-		// version 4 Flows
-		[
-			'slug' => 'b2b-consumer-asset-bid-4',
-			'description' => "B2B full application for consumer asset bid loans.",
-			'config' => 'b2b/b2b-consumer-asset-bid-4.json',
-		],
-		[
-			'slug' => 'b2b-consumer-personal-bid-4',
-			'description' => "B2B full application for consumer personal bid loans.",
-			'config' => 'b2b/b2b-consumer-personal-bid-4.json',
-		],
-		[
-			'slug' => 'b2b-consumer-personal-4',
-			'description' => "B2B full application for consumer personal loans.",
-			'config' => 'b2b/b2b-consumer-personal-4.json',
-		],
-		[
-			'slug' => 'b2b-consumer-asset-4',
-			'description' => "B2B full application for consumer asset loans.",
-			'config' => 'b2b/b2b-consumer-asset-4.json',
-		],
-		[
-			'slug' => 'b2b-commercial-asset-4',
-			'description' => "B2B full application for commercial asset loans.",
-			'config' => 'b2b/b2b-commercial-asset-4.json',
-		],
-		[
-			'slug' => 'b2b-commercial-individual-asset-4',
-			'description' => "B2B full application for commercial asset loans where primary applicant is an individual (e.g. Sole Trader or PAYG Chattel Mortgage).",
-			'config' => 'b2b/b2b-commercial-individual-asset-4.json',
-		],
+        // FLEX1-6747 (App Owner info)
+        [
+            'slug' => 'b2b-consumer-personal-5',
+            'description' => 'B2B full application for consumer personal loans with app owner info in sidebar.',
+            'config' => 'b2b/b2b-consumer-personal-5.json',
+        ],
+        [
+            'slug' => 'b2b-consumer-asset-5',
+            'description' => 'B2B full application for consumer asset loans with app owner info in sidebar.',
+            'config' => 'b2b/b2b-consumer-asset-5.json',
+        ],
+        [
+            'slug' => 'b2b-commercial-asset-5',
+            'description' => 'B2B full application for commercial asset loans with app owner info in sidebar.',
+            'config' => 'b2b/b2b-commercial-asset-5.json',
+        ],
+        [
+            'slug' => 'b2b-commercial-funding-5',
+            'description' => 'B2B full application for commercial funding loans with app owner info in sidebar.',
+            'config' => 'b2b/b2b-commercial-funding-5.json',
+        ],
+        [
+            'slug' => 'b2b-commercial-individual-asset-5',
+            'description' => 'B2B full application for commercial individual asset loans with app owner info in sidebar.',
+            'config' => 'b2b/b2b-commercial-individual-asset-5.json',
+        ],
+        [
+            'slug' => 'b2b-commercial-individual-funding-5',
+            'description' => 'B2B full application for commercial individual funding loans with app owner info in sidebar.',
+            'config' => 'b2b/b2b-commercial-individual-funding-5.json',
+        ],
+        [
+            'slug' => 'b2b-consumer-asset-bid-5',
+            'description' => 'B2B full application for consumer asset bid loans with app owner info in sidebar.',
+            'config' => 'b2b/b2b-consumer-asset-bid-5.json',
+        ],
+        [
+            'slug' => 'b2b-consumer-personal-bid-5',
+            'description' => 'B2B full application for consumer personal bid loans with app owner info in sidebar.',
+            'config' => 'b2b/b2b-consumer-personal-bid-5.json',
+        ],
+    ];
 
-		// FLEX1-6747 (App Owner info)
-		[
-			'slug' => 'b2b-consumer-personal-5',
-			'description' => "B2B full application for consumer personal loans with app owner info in sidebar.",
-			'config' => 'b2b/b2b-consumer-personal-5.json',
-		],
-		[
-			'slug' => 'b2b-consumer-asset-5',
-			'description' => "B2B full application for consumer asset loans with app owner info in sidebar.",
-			'config' => 'b2b/b2b-consumer-asset-5.json',
-		],
-		[
-			'slug' => 'b2b-commercial-asset-5',
-			'description' => "B2B full application for commercial asset loans with app owner info in sidebar.",
-			'config' => 'b2b/b2b-commercial-asset-5.json',
-		],
-		[
-			'slug' => 'b2b-commercial-funding-5',
-			'description' => "B2B full application for commercial funding loans with app owner info in sidebar.",
-			'config' => 'b2b/b2b-commercial-funding-5.json',
-		],
-		[
-			'slug' => 'b2b-commercial-individual-asset-5',
-			'description' => "B2B full application for commercial individual asset loans with app owner info in sidebar.",
-			'config' => 'b2b/b2b-commercial-individual-asset-5.json',
-		],
-		[
-			'slug' => 'b2b-commercial-individual-funding-5',
-			'description' => "B2B full application for commercial individual funding loans with app owner info in sidebar.",
-			'config' => 'b2b/b2b-commercial-individual-funding-5.json',
-		],
-		[
-			'slug' => 'b2b-consumer-asset-bid-5',
-			'description' => "B2B full application for consumer asset bid loans with app owner info in sidebar.",
-			'config' => 'b2b/b2b-consumer-asset-bid-5.json',
-		],
-		[
-			'slug' => 'b2b-consumer-personal-bid-5',
-			'description' => "B2B full application for consumer personal bid loans with app owner info in sidebar.",
-			'config' => 'b2b/b2b-consumer-personal-bid-5.json',
-		]
-	];
-
-	public static function flows()
-	{
-
-		return self::FLOWS;
-	}
+    public static function flows()
+    {
+        return self::FLOWS;
+    }
 }

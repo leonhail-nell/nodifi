@@ -7,7 +7,8 @@ use App\Nodifi\Services\EvaluateStepStatesService as EvaluateService;
 
 class StepEventSubscriber
 {
-    public function evaluateAllStepStates(StepStatusUpdated $event) {
+    public function evaluateAllStepStates(StepStatusUpdated $event)
+    {
         (new EvaluateService($event->flowStatus, false))->process();
     }
 
@@ -20,7 +21,7 @@ class StepEventSubscriber
     {
         $events->listen(
             StepStatusUpdated::class,
-            self::class . '@evaluateAllStepStates'
+            self::class.'@evaluateAllStepStates'
         );
     }
 }

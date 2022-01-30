@@ -2,11 +2,11 @@
 
 $resource = 'applications';
 
-return array(
+return [
     [
         'id' => '1',
         'resource' => $resource,
-        "active" => 1,
+        'active' => 1,
         'strict' => '1',
         'level' => 'record',
         'value' => null,
@@ -16,9 +16,9 @@ return array(
             'related' => [
                 'relationship' => 'group',
                 'min' => 1,
-                'max' => 1
-            ]
-        ]
+                'max' => 1,
+            ],
+        ],
     ],
     [
         'id'        => '2',
@@ -83,10 +83,10 @@ return array(
         'level'     => 'record',
         'validator' => 'PolymorphicAllowedAuxiliaryTypes',
         'data' => [
-            "related" => [
-                "relationship"  => "aux-people",
-                "resource" => "people"
-            ]
+            'related' => [
+                'relationship'  => 'aux-people',
+                'resource' => 'people',
+            ],
         ],
     ],
     [
@@ -97,10 +97,10 @@ return array(
         'level'     => 'record',
         'validator' => 'PolymorphicAllowedAuxiliaryTypes',
         'data' => [
-            "related" => [
-                "relationship"  => "aux-loans",
-                "resource" => "loans"
-            ]
+            'related' => [
+                'relationship'  => 'aux-loans',
+                'resource' => 'loans',
+            ],
         ],
     ],
     [
@@ -111,10 +111,10 @@ return array(
         'level'     => 'record',
         'validator' => 'PolymorphicAllowedAuxiliaryTypes',
         'data' => [
-            "related" => [
-                "relationship"  => "aux-incomes",
-                "resource" => "incomes"
-            ]
+            'related' => [
+                'relationship'  => 'aux-incomes',
+                'resource' => 'incomes',
+            ],
         ],
     ],
-);
+];

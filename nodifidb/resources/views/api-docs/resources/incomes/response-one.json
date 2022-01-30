@@ -99,6 +99,14 @@
                     "id": "9-3"
                 }
             },
+            "aux-incomes": {
+                "data": [
+                    {
+                        "type": "aux-plenti-incomes",
+                        "id": "1"
+                    }
+                ]
+            },
             "validations": {
                 "meta": {
                     "data-excluded": 1

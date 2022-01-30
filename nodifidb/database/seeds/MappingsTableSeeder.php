@@ -14,74 +14,73 @@ class MappingsTableSeeder extends Seeder
      */
     public function run()
     {
-    //    truncate the mappings table
-       DB::statement('SET FOREIGN_KEY_CHECKS=0;');
-       DB::table(Resources::getTable('mappings'))->truncate();
-       DB::statement('SET FOREIGN_KEY_CHECKS=1;');
+        //    truncate the mappings table
+        DB::statement('SET FOREIGN_KEY_CHECKS=0;');
+        DB::table(Resources::getTable('mappings'))->truncate();
+        DB::statement('SET FOREIGN_KEY_CHECKS=1;');
 
-       $records = $this->data();
+        $records = $this->data();
 
-       foreach($records as $record) {
+        foreach ($records as $record) {
+            $mapping = new Mapping($record);
 
-           $mapping = new Mapping($record);
+            $id = explode('-', $record['id']);
+            $software = Software::find($id[0]);
 
-           $id = explode("-",$record['id']);
-           $software = Software::find($id[0]);
+            $mapping->software()->associate($software);
 
-           $mapping->software()->associate($software);
-
-           $mapping->save();
-       }
+            $mapping->save();
+        }
     }
 
     private function data()
     {
 
-	    // Prefix the Mappings with the id of the Software the belong to
+        // Prefix the Mappings with the id of the Software the belong to
 
-        return array(
+        return [
 
-	        // 1-*
-	        // salesforce-nodifi
+            // 1-*
+            // salesforce-nodifi
 
             [
-                "id"          => "1-1",
-                "method"      => "\App\Nodifi\Mapping\Salesforce\ApplicationLeadData@map",
-                "description" => "Application lead data for Nodifi Salesforce."
+                'id'          => '1-1',
+                'method'      => "\App\Nodifi\Mapping\Salesforce\ApplicationLeadData@map",
+                'description' => 'Application lead data for Nodifi Salesforce.',
             ],
             [
-                "id"          => "1-2",
-                "method"      => "\App\Nodifi\Mapping\Salesforce\ApplicationToRelatedData@map",
-                "description" => "Application related data for Nodifi Salesforce."
+                'id'          => '1-2',
+                'method'      => "\App\Nodifi\Mapping\Salesforce\ApplicationToRelatedData@map",
+                'description' => 'Application related data for Nodifi Salesforce.',
             ],
             [
-                "id"          => "1-3",
-                "method"      => "\App\Nodifi\Mapping\Salesforce\ApplicationToUnbounceRelatedData@map",
-                "description" => "Unbounce Application related data for Nodifi Salesforce."
+                'id'          => '1-3',
+                'method'      => "\App\Nodifi\Mapping\Salesforce\ApplicationToUnbounceRelatedData@map",
+                'description' => 'Unbounce Application related data for Nodifi Salesforce.',
             ],
             [
-                "id"          => "1-4",
-                "method"      => "\App\Nodifi\Mapping\Salesforce\ApplicationToUnbounceFileNote@map",
-                "description" => "Unbounce Application related data for Nodifi Salesforce."
+                'id'          => '1-4',
+                'method'      => "\App\Nodifi\Mapping\Salesforce\ApplicationToUnbounceFileNote@map",
+                'description' => 'Unbounce Application related data for Nodifi Salesforce.',
             ],
             [
-                "id"          => "1-5",
-                "method"      => "\App\Nodifi\Mapping\Salesforce\LeadToCaseData@map",
-                "description" => "Scenario Case data for Nodifi Salesforce."
+                'id'          => '1-5',
+                'method'      => "\App\Nodifi\Mapping\Salesforce\LeadToCaseData@map",
+                'description' => 'Scenario Case data for Nodifi Salesforce.',
             ],
             [
-                "id"          => "1-6",
-                "method"      => "\App\Nodifi\Mapping\Salesforce\LeadToLeadData@map",
-                "description" => "Tick n Flick Application lead data for Nodifi Salesforce."
+                'id'          => '1-6',
+                'method'      => "\App\Nodifi\Mapping\Salesforce\LeadToLeadData@map",
+                'description' => 'Tick n Flick Application lead data for Nodifi Salesforce.',
             ],
             [
-                "id"          => "1-7",
-                "method"      => "\App\Nodifi\Mapping\Salesforce\LeadToRelatedData@map",
-                "description" => "Tick n Flick Application related data for Nodifi Salesforce."
-            ]
-            
-	        // 2-*
-	        // okta-loanmarket
-        );
+                'id'          => '1-7',
+                'method'      => "\App\Nodifi\Mapping\Salesforce\LeadToRelatedData@map",
+                'description' => 'Tick n Flick Application related data for Nodifi Salesforce.',
+            ],
+
+            // 2-*
+            // okta-loanmarket
+        ];
     }
 }

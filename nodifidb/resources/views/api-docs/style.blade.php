@@ -284,5 +284,27 @@
 	.keyword-description p {
 		margin-bottom: 15px;
 	}
+	
+	.main-section ul{
+		list-style-type: "#";
+		color: #01a2ff;
+	}
+	.main-section ul li{
+		list-style-type: "#";
+		margin-bottom: -20px;
+		padding: 10px;
+	}
+	.main-section a{
+		color: #201547;
+	}
+	.main-section a:hover{
+		text-decoration: none;
+		color: #01a2ff;
+	}
+	
+	.sub-nav{
+		list-style-type: none;
+		margin-left: -15px;
+	}
 
 </style>

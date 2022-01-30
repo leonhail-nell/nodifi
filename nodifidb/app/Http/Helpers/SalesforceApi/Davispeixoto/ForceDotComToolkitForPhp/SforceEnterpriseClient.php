@@ -1,4 +1,6 @@
-<?php namespace App\Http\Helpers\SalesforceApi\Davispeixoto\ForceDotComToolkitForPhp;
+<?php
+
+namespace App\Http\Helpers\SalesforceApi\Davispeixoto\ForceDotComToolkitForPhp;
 
     /*
      * Copyright (c) 2007, salesforce.com, inc.
@@ -26,7 +28,7 @@
      * POSSIBILITY OF SUCH DAMAGE.
      */
 
-    /**
+    /*
      * This file contains two classes.
      * @package SalesforceSoapClient
      */
@@ -36,8 +38,6 @@ use stdClass;
 
 /**
  * SforceEnterpriseClient class.
- *
- * @package SalesforceSoapClient
  */
 class SforceEnterpriseClient extends SforceBaseClient
 {
@@ -63,7 +63,7 @@ class SforceEnterpriseClient extends SforceBaseClient
             $xmlStr = '';
             if (isset($sObject->fieldsToNull) && is_array($sObject->fieldsToNull)) {
                 foreach ($sObject->fieldsToNull as $fieldToNull) {
-                    $xmlStr .= '<fieldsToNull>' . $fieldToNull . '</fieldsToNull>';
+                    $xmlStr .= '<fieldsToNull>'.$fieldToNull.'</fieldsToNull>';
                 }
             }
 
@@ -76,7 +76,7 @@ class SforceEnterpriseClient extends SforceBaseClient
             $arg[] = $soapObject;
         }
 
-        return parent::_create(new SoapParam($arg, "sObjects"));
+        return parent::_create(new SoapParam($arg, 'sObjects'));
     }
 
     /**
@@ -95,7 +95,7 @@ class SforceEnterpriseClient extends SforceBaseClient
             $xmlStr = '';
             if (isset($sObject->fieldsToNull) && is_array($sObject->fieldsToNull)) {
                 foreach ($sObject->fieldsToNull as $fieldToNull) {
-                    $xmlStr .= '<fieldsToNull>' . $fieldToNull . '</fieldsToNull>';
+                    $xmlStr .= '<fieldsToNull>'.$fieldToNull.'</fieldsToNull>';
                 }
             }
 
@@ -133,7 +133,7 @@ class SforceEnterpriseClient extends SforceBaseClient
             $xmlStr = '';
             if (isset($sObject->fieldsToNull) && is_array($sObject->fieldsToNull)) {
                 foreach ($sObject->fieldsToNull as $fieldToNull) {
-                    $xmlStr .= '<fieldsToNull>' . $fieldToNull . '</fieldsToNull>';
+                    $xmlStr .= '<fieldsToNull>'.$fieldToNull.'</fieldsToNull>';
                 }
             }
 
@@ -150,10 +150,10 @@ class SforceEnterpriseClient extends SforceBaseClient
     }
 
     /**
-     * Merge records
+     * Merge records.
      *
      * @param stdclass $mergeRequest
-     * @param String $type
+     * @param string $type
      * @return unknown
      */
     public function merge($mergeRequest, $type)

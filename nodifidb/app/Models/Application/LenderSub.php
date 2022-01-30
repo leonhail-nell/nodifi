@@ -8,16 +8,15 @@ class LenderSub extends Model
 {
     protected $fillable = [
         'name',
-        'external_reference'
+        'external_reference',
     ];
 
-
     /**
-    * The attributes that should be cast to native types.
-    *
-    * @var array
-    */
-   protected $casts = [
+     * The attributes that should be cast to native types.
+     *
+     * @var array
+     */
+    protected $casts = [
        'id'                    => 'integer',
        'name'                  => 'string',
        'external_reference'    => 'string',
@@ -32,17 +31,17 @@ class LenderSub extends Model
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'lender_sub_id';
 
-     /*
-     * ****************************************
-     ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
-     'relationshipName' => 'relationship-name'
-     * ****************************************
-     */
+    /*
+    * ****************************************
+    ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
+    'relationshipName' => 'relationship-name'
+    * ****************************************
+    */
     public function getRelated()
     {
         return [
-            'application'       => null
-         
+            'application'       => null,
+
         ];
     }
 
@@ -52,7 +51,7 @@ class LenderSub extends Model
     {
         return $this->belongsTo('\App\Models\Application\Application');
     }
-    
+
     // ---------------------------------------------
 
     public function getCasts()
@@ -66,9 +65,8 @@ class LenderSub extends Model
     }
 
     /**
-     * Return validations attached
-    */
-
+     * Return validations attached.
+     */
     public function validations()
     {
         return $this->morphMany('\App\Models\Application\Validation', 'validatable');

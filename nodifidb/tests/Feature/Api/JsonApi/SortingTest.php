@@ -2,10 +2,9 @@
 
 namespace Tests\Feature\Api\JsonApi;
 
-use Tests\Feature\Api\JsonApi\TestCase;
 use App\Http\Helpers\Console;
-use App\Http\Helpers\JsonApi\ValidatorsHelpers;
 use App\Http\Helpers\JsonApi\Resources;
+use App\Http\Helpers\JsonApi\ValidatorsHelpers;
 use App\Http\Helpers\Tests\CommonHelpers;
 
 class SortingTest extends TestCase
@@ -15,7 +14,7 @@ class SortingTest extends TestCase
      * Can be set to refresh / delete
      * null - recreates database. basically cleans it up
      * retain - retains data
-     * delete - deletes tenant and database
+     * delete - deletes tenant and database.
      */
     protected $databaseSetting = null;
     // Sometimes there's an issue where there are too many db connections,
@@ -44,23 +43,23 @@ class SortingTest extends TestCase
 
     private function sortTest($model)
     {
-        list($responseData, $responseId) = array_values($this->getSortedAPIResponse());
+        [$responseData, $responseId] = array_values($this->getSortedAPIResponse());
         // $responseData = array_values($this->getSortedAPIResponse());
         $recordsData = array_values($this->getSortedRecords($model, count($responseId)));
 
-        Console::info("Data from Response:", false);
+        Console::info('Data from Response:', false);
         // Console::dump($responseData, false);
         Console::dump($responseData, false);
         // Console::dump(implode(',', $responseData), false);
 
         $assertion = $responseId == $recordsData;
 
-        if (!$assertion) {
-            Console::info("Response Data:", false);
+        if (! $assertion) {
+            Console::info('Response Data:', false);
             Console::dump($responseId, false);
-            Console::info("Records Data:", false);
+            Console::info('Records Data:', false);
             Console::dump($recordsData, false);
-            Console::info("Sorted Records Data:", false);
+            Console::info('Sorted Records Data:', false);
             Console::dump($this->records, false);
         }
 
@@ -70,8 +69,9 @@ class SortingTest extends TestCase
 
     private function foreignKeyIsNotAllowed()
     {
-        $fkFields = Resources::getTableColumns($this->resource, function($field) {
+        $fkFields = Resources::getTableColumns($this->resource, function ($field) {
             $lastThreeChars = substr($field, -3);
+
             return $lastThreeChars === '_id';
         });
 
@@ -81,12 +81,9 @@ class SortingTest extends TestCase
 
         // no foreign keys for table
         if (empty($fkFields)) {
-
             $assertion = true;
-            Console::assertion("Passing Automatically. No Foreign keys Found.", true, false);
-        }
-        else {
-
+            Console::assertion('Passing Automatically. No Foreign keys Found.', true, false);
+        } else {
             $sortFields = $this->applyRandomSorting($fkFields);
             $response = $this->getRequest($this->resource, null, $this->buildQueryParam($sortFields));
             $content = json_decode($response->content());
@@ -97,14 +94,14 @@ class SortingTest extends TestCase
             if (property_exists($content, 'message')) {
                 $message = $content->message;
 
-                if (strpos($message, "Sort parameter") !== FALSE && strpos($message, "not allowed")) {
+                if (strpos($message, 'Sort parameter') !== false && strpos($message, 'not allowed')) {
                     $assertion = true;
                 }
             }
         }
 
-        if (!$assertion) {
-            Console::info("Failing. Response Payload.Content Info:", false);
+        if (! $assertion) {
+            Console::info('Failing. Response Payload.Content Info:', false);
             Console::dump($content, false);
         }
 
@@ -123,50 +120,47 @@ class SortingTest extends TestCase
 
         $sortdata = array_keys($this->sortFields);
 
-        if (!array_key_exists('id', $sortdata)) {
+        if (! array_key_exists('id', $sortdata)) {
             array_push($sortdata, 'id');
         }
 
-        $sortedRecordData = array();
-        $sortedRecordIds = array();
+        $sortedRecordData = [];
+        $sortedRecordIds = [];
 
         foreach ($data as $key => $value) {
-
-            if (!isset($value->attributes)) continue;
+            if (! isset($value->attributes)) {
+                continue;
+            }
 
             $attributes = (array) $value->attributes;
-            $sortedRecordData[] = array_merge(array('id'=>$value->id), $attributes);
+            $sortedRecordData[] = array_merge(['id'=>$value->id], $attributes);
         }
 
         foreach ($sortedRecordData as $key => $sort) {
-
             foreach ($sort as $k => $value) {
-
                 if ($k == 'id') {
                     $sortedRecordIds[] = (int) $value;
                 }
 
-                if (!in_array($k, $sortdata)) {
-
+                if (! in_array($k, $sortdata)) {
                     unset($sortedRecordData[$key][$k]);
                 }
-
             }
         }
 
-        return array($sortedRecordData, $sortedRecordIds);
+        return [$sortedRecordData, $sortedRecordIds];
     }
 
     private function getSortedRecords($model, $limit)
     {
         $records = $model::select('id');
-        foreach($this->sortFields as $field => $sorting) {
-            $records->orderBy(str_replace('-', '_',$field), $sorting);
+        foreach ($this->sortFields as $field => $sorting) {
+            $records->orderBy(str_replace('-', '_', $field), $sorting);
         }
         // JSON API Pacakage has this behavior of sorting everything by ID in the end.
         $records = $records->orderBy('id')->get();
 
-        $sortedRecordIds = array_map(function($record) {
+        $sortedRecordIds = array_map(function ($record) {
             return $record['id'];
         }, $records->toArray());
 
@@ -178,9 +172,9 @@ class SortingTest extends TestCase
     private function buildQueryParam($sortFields)
     {
         $args = [];
-        foreach($sortFields as $field => $sort) {
+        foreach ($sortFields as $field => $sort) {
             $sortSymbol = ($sort === 'asc') ? '' : '-';
-            $args[] = $sortSymbol . $field;
+            $args[] = $sortSymbol.$field;
         }
         $args = implode(',', $args);
 
@@ -201,12 +195,11 @@ class SortingTest extends TestCase
 
     private function applyRandomSorting($fields)
     {
-        return CommonHelpers::randomize($fields, 2, function($data)
-        {
+        return CommonHelpers::randomize($fields, 2, function ($data) {
             $sorting = ['asc', 'desc'];
 
             $output = [];
-            foreach($data as $field) {
+            foreach ($data as $field) {
                 $sort = $sorting[mt_rand(0, 1)];
                 $output[$field] = $sort;
             }

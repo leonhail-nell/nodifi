@@ -16,13 +16,13 @@ class ThemesTableSeeder extends ThemeSeeder
 
     protected function data(): array
     {
-        return array(
+        return [
             [
                 'id'              => 1,
                 'name'            => 'Nodifi Default',
                 'slug'            => 'nodifi-default',
-                'organisation_id' => Organisation::slug('sandbox1')
+                'organisation_id' => Organisation::slug('sandbox1'),
             ],
-        );
+        ];
     }
 }

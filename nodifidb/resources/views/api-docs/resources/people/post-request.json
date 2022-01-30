@@ -115,6 +115,14 @@
                     "type": "kinds",
                     "id": "1"
                 }
+            },
+            "aux-people": {
+                "data": [
+                    {
+                        "type": "aux-plenti-people",
+                        "id": "1"
+                    }
+                ]
             }
         }
     }

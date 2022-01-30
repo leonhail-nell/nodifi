@@ -2,8 +2,8 @@
 
 namespace App\Providers;
 
-use Illuminate\Support\Facades\Event;
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
+use Illuminate\Support\Facades\Event;
 
 class EventServiceProvider extends ServiceProvider
 {
@@ -18,7 +18,7 @@ class EventServiceProvider extends ServiceProvider
         ],
         \SocialiteProviders\Manager\SocialiteWasCalled::class => [
             // add your listeners (aka providers) here
-            \SocialiteProviders\Okta\OktaExtendSocialite::class . '@handle',
+            \SocialiteProviders\Okta\OktaExtendSocialite::class.'@handle',
         ],
     ];
 
@@ -34,7 +34,6 @@ class EventServiceProvider extends ServiceProvider
         //
     }
 
-
     /**
      * The subscriber classes to register.
      *
@@ -49,10 +48,10 @@ class EventServiceProvider extends ServiceProvider
         'App\Listeners\EmailEventSubscriber',
         'App\Listeners\EventLogEventSubscriber',
         'App\Listeners\ApplicationEventSubscriber',
+        'App\Listeners\tenant\group\PriceMyCarEventSubscriber',
         'App\Listeners\StepEventSubscriber',
         'App\Listeners\GroupEventSubscriber',
         'App\Listeners\QuoteSettingSubscriber',
+        'App\Listeners\CommitmentEventSubscriber',
     ];
-
-
 }

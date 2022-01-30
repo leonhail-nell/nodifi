@@ -16,39 +16,44 @@ class Resources
         'loans', 'locations', 'occupancies', 'parts',
         'people', 'purchases', 'references', 'bids', 'bid-lenders',
         'leads', 'aux-plenti-people', 'aux-plenti-loans',
-        'aux-plenti-incomes','lender-subs'
+        'aux-plenti-incomes', 'lender-subs',
     ];
 
     const FAM_SYSTEM = [
-        'subs', 'user-settings', 'mapping-results'
+        'subs', 'user-settings', 'mapping-results',
     ];
 
     const FAM_REFERENCE = [
         'fields', 'kinds', 'themes',
-        'validation-rules', 'visas'
+        'validation-rules', 'visas',
     ];
+
+    const FAM_FIXED = [
+        'commitments', 'file-notes'
+    ];
+
     const FLEX = [
         'blocks', 'components', 'flows',
         'layouts', 'settings', 'spaces', 'steps', 'subscriptions',
     ];
 
-    static function getConfig($name)
+    public static function getConfig($name)
     {
         $configPath = "models.tenants.$name";
         $config = config($configPath);
 
-        if (!isset($config)) {
+        if (! isset($config)) {
             dd("Resource [$name] not found in config. Please check model.php file.");
         }
 
         return $configPath;
     }
 
-    static function getClass($name, $shorthand = false)
+    public static function getClass($name, $shorthand = false)
     {
-        $class = config(self::getConfig($name) . ".class");
+        $class = config(self::getConfig($name).'.class');
 
-        if (!isset($class)) {
+        if (! isset($class)) {
             dd("Model Class for [$name] not found in config. Please check model.php file.");
         }
 
@@ -60,43 +65,44 @@ class Resources
         return $class;
     }
 
-    static function getForeignKey($name)
+    public static function getForeignKey($name)
     {
-        $foreignKey = config(self::getConfig($name) . ".foreign_key");
+        $foreignKey = config(self::getConfig($name).'.foreign_key');
 
-        if (!isset($foreignKey)) {
+        if (! isset($foreignKey)) {
             dd("Model Foreign Key for [$name] not found in config. Please check model.php file.");
         }
 
         return $foreignKey;
     }
 
-    static function getReferencePrefix($name) {
-        return config(self::getConfig($name) . ".reference_prefix");
+    public static function getReferencePrefix($name)
+    {
+        return config(self::getConfig($name).'.reference_prefix');
     }
 
-    static function getModel($name) {
+    public static function getModel($name)
+    {
         $model = self::getClass($name);
 
         return new $model;
     }
 
-    static function getRelated($name)
+    public static function getRelated($name)
     {
         $model = self::getModel($name);
 
         return $model->getRelated();
     }
 
-    static function getSchemaFields($name, $exludeIdFields = true)
+    public static function getSchemaFields($name, $exludeIdFields = true)
     {
         $model = self::getModel($name);
         $fields = $model->getCasts();
 
         $exclude = self::getClass($name)::$excludeFromSchemaAttributes ?? [];
 
-        if ($exludeIdFields)
-        {
+        if ($exludeIdFields) {
             $exclude = array_merge($exclude, self::getFkFields($name));
             $exclude[] = 'id';
         }
@@ -110,18 +116,19 @@ class Resources
             }
         }
 
-        $fields = array_filter($fields, function($field) use ($exclude) {
-            return !in_array($field, $exclude);
+        $fields = array_filter($fields, function ($field) use ($exclude) {
+            return ! in_array($field, $exclude);
         }, ARRAY_FILTER_USE_KEY);
 
         return $fields;
     }
 
-    static function getTable($name) {
+    public static function getTable($name)
+    {
         return self::getModel($name)->getTable();
     }
 
-    static function getResourceFromRelationship($resource, $relationship)
+    public static function getResourceFromRelationship($resource, $relationship)
     {
         $resourceInstance = self::getModel($resource);
         $classBasename = class_basename($resourceInstance->{$relationship}()->getRelated());
@@ -130,31 +137,30 @@ class Resources
         return $relatedResource;
     }
 
-    static function getFieldName($name, $field)
+    public static function getFieldName($name, $field)
     {
         $table = self::getTable($name);
 
         // Check if Table Has the field
-        if (!in_array($field, self::getTableColumns($name))) {
-            Console::alert("Field [$field] not found in table [$table]"); die();
+        if (! in_array($field, self::getTableColumns($name))) {
+            Console::alert("Field [$field] not found in table [$table]");
+            die();
         }
 
         return $field;
     }
 
-    static function getTableColumns(String $name, $blacklist = null)
+    public static function getTableColumns(String $name, $blacklist = null)
     {
         $columns = Schema::getColumnListing(self::getTable($name));
 
-        if (isset($blacklist))
-        {
+        if (isset($blacklist)) {
             if (is_callable($blacklist)) {
                 $filterFn = $blacklist;
-            }
-            else {
-                $filterFn = function($column) use ($blacklist) {
+            } else {
+                $filterFn = function ($column) use ($blacklist) {
                     // return columns that are NOT in blacklist2
-                    return !in_array($column, $blacklist);
+                    return ! in_array($column, $blacklist);
                 };
             }
 
@@ -164,12 +170,12 @@ class Resources
         return array_values($columns);
     }
 
-    static function getRelatedAliases($resource)
+    public static function getRelatedAliases($resource)
     {
         $related = self::getRelated($resource);
 
         $aliases = [];
-        foreach($related as $relationship => $alias) {
+        foreach ($related as $relationship => $alias) {
             $path = is_null($alias) ? $relationship : $alias;
 
             $aliases[$path] = $relationship;
@@ -178,15 +184,16 @@ class Resources
         return $aliases;
     }
 
-    static function getFkFields($resource)
+    public static function getFkFields($resource)
     {
-        return self::getTableColumns($resource, function($field) {
+        return self::getTableColumns($resource, function ($field) {
             $lastThreeChars = substr($field, -3);
+
             return $lastThreeChars === '_id';
         });
     }
 
-    static function getRandomRecords($resource, $filter = [], $count = 1, $min = 1)
+    public static function getRandomRecords($resource, $filter = [], $count = 1, $min = 1)
     {
         $resourceClass = self::getClass($resource);
 
@@ -197,7 +204,8 @@ class Resources
         return $count == 1 ? array_pop($records) : $records;
     }
 
-    static function hasBasePermissions($action, $resource, $level = null) {
+    public static function hasBasePermissions($action, $resource, $level = null)
+    {
         return self::getClass('roles')::basePermissions($action, $resource, $level)->exists();
     }
 }

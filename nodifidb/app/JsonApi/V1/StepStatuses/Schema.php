@@ -11,8 +11,8 @@ class Schema extends BaseSchema
     public function getRelationships($resource, $isPrimary, array $includeRelationships)
     {
         return $this->formatRelationships($resource, [
-            'flow-status' => array(),
-            'step'        => array(),
+            'flow-status' => [],
+            'step'        => [],
             // ! see note on model
 
             // 'flow' => [

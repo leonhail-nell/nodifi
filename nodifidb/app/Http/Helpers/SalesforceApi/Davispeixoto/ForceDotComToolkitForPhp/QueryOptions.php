@@ -1,4 +1,6 @@
-<?php namespace App\Http\Helpers\SalesforceApi\Davispeixoto\ForceDotComToolkitForPhp;
+<?php
+
+namespace App\Http\Helpers\SalesforceApi\Davispeixoto\ForceDotComToolkitForPhp;
 
     /*
      * Copyright (c) 2007, salesforce.com, inc.
@@ -28,8 +30,6 @@
 
 /**
  * To be used with Retrieve, Query, and QueryMore operations.
- *
- * @package SalesforceSoapClient
  */
 class QueryOptions
 {
@@ -37,7 +37,7 @@ class QueryOptions
     public $batchSize;
 
     /**
-     * Constructor
+     * Constructor.
      *
      * @param int $limit Batch size
      */
@@ -46,5 +46,3 @@ class QueryOptions
         $this->batchSize = $limit;
     }
 }
-
-?>

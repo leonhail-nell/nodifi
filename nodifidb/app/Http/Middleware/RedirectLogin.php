@@ -22,18 +22,16 @@ class RedirectLogin
             config(['database.default' => 'central']);
         }
 
-        if (config('app.env') == 'local' || $user = Auth::user())
-        {
+        if (config('app.env') == 'local' || $user = Auth::user()) {
             if ($isCentral) {
                 $redirectTo = 'tenant-admin';
-            }
-            else {
+            } else {
                 /**
                  * note:
-                 * * uncomment when roles are applied
+                 * * uncomment when roles are applied.
                  */
                 // if ($user && $user->roles()->whereIn('id', ['1-1', '7-1'])->exists()) {
-                    $redirectTo = 'api/docs/v1';
+                $redirectTo = 'api/docs/v1';
                 // }
             }
 
@@ -43,7 +41,8 @@ class RedirectLogin
         return $next($request);
     }
 
-    private function isCentral($request) {
+    private function isCentral($request)
+    {
         return $request->getHost() == config('tenancy.central_domain');
     }
 }

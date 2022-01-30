@@ -2,12 +2,11 @@
 
 namespace Tests\Feature\Api;
 
-use Tests\ApiTestCase;
 use App\Http\Helpers\Console;
-use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\Tests\CommonHelpers;
 use App\Http\Helpers\Tests\FactoryHelpers;
 use App\Traits\TestLogging;
+use Tests\ApiTestCase;
 
 class NullFieldsTest extends ApiTestCase
 {
@@ -15,11 +14,11 @@ class NullFieldsTest extends ApiTestCase
 
     // See other Variables in Parent Class
 
-	/**
+    /**
      * Can be set to refresh / delete
      * null - recreates database. basically cleans it up
      * retain - retains data
-     * delete - deletes tenant and database
+     * delete - deletes tenant and database.
      */
     protected $databaseSetting = null;
     // Sometimes there's an issue where there are too many db connections,
@@ -29,14 +28,18 @@ class NullFieldsTest extends ApiTestCase
     protected $seeders = [];
 
     // This runs every for testFunction
-    public function setUp(): void {
+    public function setUp(): void
+    {
         parent::setUp();
     }
 
     // Add any one time initializations here
-    protected function init() {}
+    protected function init()
+    {
+    }
 
-    public function testStart() {
+    public function testStart()
+    {
         $this->start();
     }
 
@@ -45,10 +48,9 @@ class NullFieldsTest extends ApiTestCase
     public function testScenario()
     {
         $resources = ['addresses', 'assets', 'businesses', 'expenses', 'incomes', 'liabilities', 'people', 'purchases', 'references'];
-        $this->description("Running POST/PATCH Requests with null fields in attributes.");
+        $this->description('Running POST/PATCH Requests with null fields in attributes.');
 
-        foreach($resources as $resource)
-        {
+        foreach ($resources as $resource) {
             $this->requestAndAssert($resource, 'post');
 
             $this->requestAndAssert($resource, 'patch');
@@ -57,7 +59,8 @@ class NullFieldsTest extends ApiTestCase
 
     // ************************************************************
 
-    public function testEnd() {
+    public function testEnd()
+    {
         $this->end();
     }
 
@@ -81,7 +84,7 @@ class NullFieldsTest extends ApiTestCase
 
         $content = json_decode($response->content());
 
-        $assertion = !isset($content->exception);
+        $assertion = ! isset($content->exception);
         $expect = 'Successful request.';
         $actual = $assertion ? $expect : 'Unsuccessful. Has exception.';
 
@@ -104,7 +107,7 @@ class NullFieldsTest extends ApiTestCase
 
     protected function modifyRequestBody(&$body)
     {
-        foreach($body['data']['attributes'] as $field => $value) {
+        foreach ($body['data']['attributes'] as $field => $value) {
             $body['data']['attributes'][$field] = null;
         }
     }

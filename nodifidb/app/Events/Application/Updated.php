@@ -4,7 +4,8 @@ namespace App\Events\Application;
 
 class Updated
 {
-    public $application, $data;
+    public $application;
+    public $data;
 
     /**
      * Create a new event instance.
@@ -14,7 +15,7 @@ class Updated
     public function __construct($application, $data = null)
     {
         $this->application = $application;
-        $this->eventName   = $application::EVENTS['updated'];
-        $this->data        = $data;
+        $this->eventName = $application::EVENTS['updated'];
+        $this->data = $data;
     }
 }

@@ -3,7 +3,6 @@
 namespace App\Models\Application\Auxiliary;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\DB;
 
 class AuxModel extends Model
 {
@@ -15,7 +14,8 @@ class AuxModel extends Model
     public $type;
     public $baseRoute;
 
-    public function __construct(array $attributes = []) {
+    public function __construct(array $attributes = [])
+    {
         parent::__construct($attributes);
 
         $this->table = str_replace('{prefix}', $this->prefix(), $this->table);
@@ -28,8 +28,8 @@ class AuxModel extends Model
         return $this->casts;
     }
 
-    protected function prefix() {
-        return self::PREFIX . '_';
+    protected function prefix()
+    {
+        return self::PREFIX.'_';
     }
-
 }

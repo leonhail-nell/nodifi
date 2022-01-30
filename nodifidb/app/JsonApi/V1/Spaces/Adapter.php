@@ -8,11 +8,13 @@ class Adapter extends BaseAdapter
 {
     protected $resourceType = 'spaces';
 
-    protected function blocks() {
+    protected function blocks()
+    {
         return $this->hasMany();
     }
 
-    protected function layouts() {
+    protected function layouts()
+    {
         return $this->hasMany();
     }
 }

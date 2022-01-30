@@ -2,18 +2,15 @@
 
 namespace Tests\Feature\Api\JsonApi;
 
-use Tests\Feature\Api\JsonApi\TestCase;
 use App\Http\Helpers\Console;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\JsonApi\ValidatorsHelpers;
 use App\Http\Helpers\Tests\CommonHelpers;
-use App\Http\Helpers\Tests\FactoryHelpers;
-use CloudCreativity\LaravelJsonApi\Pagination\Page;
 
 class FilteringTest extends TestCase
 {
     /**
-     * @param String $databaseSetting This runs AFTER all the TESTS
+     * @param string $databaseSetting This runs AFTER all the TESTS
      * null - removes all data
      * retain - retains data
      * delete - deletes tenant and database
@@ -51,22 +48,21 @@ class FilteringTest extends TestCase
         $fields = CommonHelpers::arr_str_replace('-', '_', $filteringParams, 'values');
         $model = Resources::getModel($this->resource);
 
-        $records = $model::selectRaw('`' . implode('`,`', $fields) . '`')->limit(mt_rand(1, 3))->get();
+        $records = $model::selectRaw('`'.implode('`,`', $fields).'`')->limit(mt_rand(1, 3))->get();
 
         $filterData = [];
-        foreach($records as $record)
-        {
+        foreach ($records as $record) {
             $record = $record->toArray();
 
-            foreach($record as $field => $value) {
+            foreach ($record as $field => $value) {
                 $field = str_replace('_', '-', $field);
                 $filterData[$field][] = $value;
             }
         }
 
         $filterQuery = [];
-        foreach($filterData as $field => $values) {
-            $filterQuery[] = "filter[$field]=" . urlencode(implode(',', $values));
+        foreach ($filterData as $field => $values) {
+            $filterQuery[] = "filter[$field]=".urlencode(implode(',', $values));
         }
 
         $filterQueryParam = implode('&', $filterQuery);
@@ -76,14 +72,15 @@ class FilteringTest extends TestCase
         $data = json_decode($response->content())->data;
 
         $assertion = true;
-        foreach($filterData as $field => $values) {
-            foreach($data as $record)
-            {
-                if (!CommonHelpers::hasAttributes(json_decode($response->content()))) continue;
+        foreach ($filterData as $field => $values) {
+            foreach ($data as $record) {
+                if (! CommonHelpers::hasAttributes(json_decode($response->content()))) {
+                    continue;
+                }
 
                 $value = $record->attributes->$field;
 
-                if (!in_array($value, $values)) {
+                if (! in_array($value, $values)) {
                     Console::info("Field [$field] value [$value] not in query param", $this->debug);
                     $assertion = false;
                     break;
@@ -94,7 +91,7 @@ class FilteringTest extends TestCase
         $output = Commonhelpers::printableArr(CommonHelpers::formatAPIResponse($response, $filteringParams));
         Console::log($output, $this->debug);
 
-        Console::assertion("Filtering Query Param", $assertion, $this->debug);
+        Console::assertion('Filtering Query Param', $assertion, $this->debug);
 
         $this->assertTrue($assertion);
     }
@@ -108,11 +105,9 @@ class FilteringTest extends TestCase
 
         if (empty($foreignKeys)) {
             $assertion = true;
-        }
-        else
-        {
+        } else {
             $filterQuery = [];
-            foreach($foreignKeys as $field) {
+            foreach ($foreignKeys as $field) {
                 $filterQuery[] = "filter[$field]=1";
             }
 

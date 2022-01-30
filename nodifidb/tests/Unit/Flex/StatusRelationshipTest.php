@@ -2,13 +2,13 @@
 
 namespace Tests\Unit\Flex;
 
-use Tests\TestCase;
-
-use Illuminate\Foundation\Testing\RefreshDatabase;
-use FlowStepStatusSeeder, FlexSeeder, FlowSeeder as Fl1T1Seeder;
-
-use App\Models\Application\Application;
 use App\Http\Helpers\Console;
+use App\Models\Application\Application;
+use FlexSeeder;
+use FlowSeeder as Fl1T1Seeder;
+use FlowStepStatusSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
 
 class StatusRelationshipTest extends TestCase
 {
@@ -32,17 +32,19 @@ class StatusRelationshipTest extends TestCase
         self::$application = Application::find(1);
     }
 
-    public function testApplication() {
+    public function testApplication()
+    {
         self::$flowStatuses = self::$application->flowStatuses()->get();
         self::$stepStatuses = self::$application->stepStatuses()->get();
 
-        Console::assertion("Application flowStatuses()", self::$flowStatuses->isNotEmpty(), false);
-        Console::assertion("Application stepStatuses()", self::$stepStatuses->isNotEmpty(), false);
+        Console::assertion('Application flowStatuses()', self::$flowStatuses->isNotEmpty(), false);
+        Console::assertion('Application stepStatuses()', self::$stepStatuses->isNotEmpty(), false);
 
         $this->assertTrue(self::$flowStatuses->isNotEmpty() && self::$stepStatuses->isNotEmpty());
     }
 
-    public function testFlowStatus() {
+    public function testFlowStatus()
+    {
         if (self::$flowStatuses->isEmpty() && self::$flowStatuses->isEmpty()) {
             $this->assertTrue(false);
         }
@@ -53,14 +55,15 @@ class StatusRelationshipTest extends TestCase
         $application = $flowStatus->application()->get();
         $stepStatus = $flowStatus->stepStatuses()->get();
 
-        Console::assertion("FlowStatus flow()", self::$flow->isNotEmpty(), false);
-        Console::assertion("FlowStatus application()", $application->isNotEmpty(), false);
-        Console::assertion("FlowStatus stepStatuses()", $stepStatus->isNotEmpty(), false);
+        Console::assertion('FlowStatus flow()', self::$flow->isNotEmpty(), false);
+        Console::assertion('FlowStatus application()', $application->isNotEmpty(), false);
+        Console::assertion('FlowStatus stepStatuses()', $stepStatus->isNotEmpty(), false);
 
         $this->assertTrue(self::$flow->isNotEmpty() && $application->isNotEmpty() && $stepStatus->isNotEmpty());
     }
 
-    public function testFlow() {
+    public function testFlow()
+    {
         if (self::$flow->isEmpty()) {
             $this->assertTrue(false);
         }
@@ -69,13 +72,14 @@ class StatusRelationshipTest extends TestCase
         $statuses = $flow->statuses()->get();
         $stepStatuses = $flow->stepStatuses()->get();
 
-        Console::assertion("Flow statuses()", $statuses->isNotEmpty(), false);
-        Console::assertion("Flow stepStatuses()", $stepStatuses->isNotEmpty(), false);
+        Console::assertion('Flow statuses()', $statuses->isNotEmpty(), false);
+        Console::assertion('Flow stepStatuses()', $stepStatuses->isNotEmpty(), false);
 
         $this->assertTrue($statuses->isNotEmpty() && $stepStatuses->isNotEmpty());
     }
 
-    public function testStepStatus() {
+    public function testStepStatus()
+    {
         if (self::$stepStatuses->isEmpty() && self::$stepStatuses->isEmpty()) {
             $this->assertTrue(false);
         }
@@ -88,8 +92,8 @@ class StatusRelationshipTest extends TestCase
         // $flow = $stepStatus->flow()->get();
         // $application = $stepStatus->application()->get();
 
-        Console::assertion("StepStatus flowStatus()", $flowStatus->isNotEmpty(), false);
-        Console::assertion("StepStatus step()", self::$step->isNotEmpty(), false);
+        Console::assertion('StepStatus flowStatus()', $flowStatus->isNotEmpty(), false);
+        Console::assertion('StepStatus step()', self::$step->isNotEmpty(), false);
         // Console::assertion("StepStatus flow()", $flow->isNotEmpty(), false);
         // Console::assertion("StepStatus application()", $application->isNotEmpty(), false);
 
@@ -97,14 +101,15 @@ class StatusRelationshipTest extends TestCase
         // && $flow->isNotEmpty() && $application->isNotEmpty()
     }
 
-    public function testStep() {
+    public function testStep()
+    {
         if (self::$step->isEmpty()) {
             $this->assertTrue(false);
         }
 
-        $statuses =  self::$step->first()->statuses()->get();
+        $statuses = self::$step->first()->statuses()->get();
 
-        Console::assertion("Step statuses()", $statuses->isNotEmpty(), false);
+        Console::assertion('Step statuses()', $statuses->isNotEmpty(), false);
 
         $this->assertTrue($statuses->isNotEmpty());
     }

@@ -12,9 +12,9 @@ class Updated
      *
      * @return void
      */
-    public function __construct($stepStatus) {
-
-        $this->stepStatus  = $stepStatus;
-        $this->flowStatus  = $stepStatus->flowStatus;
+    public function __construct($stepStatus)
+    {
+        $this->stepStatus = $stepStatus;
+        $this->flowStatus = $stepStatus->flowStatus;
     }
 }

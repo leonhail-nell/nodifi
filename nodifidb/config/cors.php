@@ -12,7 +12,7 @@ $allowedOrigins = [
 
 // add dev/local origins when on dev envs (note: sometimes local clients connect to dev envs)
 
-if (env('APP_ENV') != "production") {
+if (env('APP_ENV') != 'production') {
     $allowedOrigins = array_merge($allowedOrigins, [
         '*.localhost:3000',
         '*.dev-nodifi.cloud',
@@ -21,6 +21,8 @@ if (env('APP_ENV') != "production") {
         '*.2nodifi.cloud',
         '*.3nodifi.cloud',
         '*.1nodificloud.com',
+        '*.2nodificloud.com',
+        '*.3nodificloud.com',
         '*.dev-nodifi.com.au',
     ]);
 }
@@ -49,8 +51,8 @@ return [
     'paths' => ['*'],
 
     /*
-    * Matches the request method. `[*]` allows all methods.
-    */
+     * Matches the request method. `[*]` allows all methods.
+     */
     'allowed_methods' => ['*'],
 
     /*

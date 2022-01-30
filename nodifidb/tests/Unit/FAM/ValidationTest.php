@@ -2,20 +2,20 @@
 
 namespace Tests\Unit\FAM;
 
-use Tests\TenancyTestCase;
 use App\Http\Helpers\Console;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\Tests\FactoryHelpers;
+use Tests\TenancyTestCase;
 
 class ValidationTest extends TenancyTestCase
 {
     // See other Variables in Parent Class
 
-	/**
+    /**
      * Can be set to refresh / delete
      * null - recreates database. basically cleans it up
      * retain - retains data
-     * delete - deletes tenant and database
+     * delete - deletes tenant and database.
      */
     protected $databaseSetting;
     // Sometimes there's an issue where there are too many db connections,
@@ -35,47 +35,47 @@ class ValidationTest extends TenancyTestCase
 
     public function testFieldValidationRuleRelationship()
     {
-        $parentData = [ 'fields', 'hasMany', 'validationRules'];
-        $childData = [ 'validation-rules', 'belongsTo', 'field'];
+        $parentData = ['fields', 'hasMany', 'validationRules'];
+        $childData = ['validation-rules', 'belongsTo', 'field'];
 
         $this->relationshipChecker($parentData, $childData);
     }
 
-
     public function testFieldValidationRelationship()
     {
-        $parentData = [ 'fields', 'hasMany', 'validations'];
-        $childData = [ 'validations', 'belongsTo', 'field'];
+        $parentData = ['fields', 'hasMany', 'validations'];
+        $childData = ['validations', 'belongsTo', 'field'];
 
         $this->relationshipChecker($parentData, $childData);
     }
 
     public function testFieldFlowRelationship()
     {
-        $parentData = [ 'fields', 'belongsToMany', 'flows'];
-        $childData = [ 'flows', 'belongsToMany', 'fields'];
+        $parentData = ['fields', 'belongsToMany', 'flows'];
+        $childData = ['flows', 'belongsToMany', 'fields'];
 
         $this->relationshipChecker($parentData, $childData);
     }
 
     public function testValidationRuleFlowRelationship()
     {
-        $parentData = [ 'validation-rules', 'belongsToMany', 'flows'];
-        $childData = [ 'flows', 'belongsToMany', 'validationRules'];
+        $parentData = ['validation-rules', 'belongsToMany', 'flows'];
+        $childData = ['flows', 'belongsToMany', 'validationRules'];
 
         $this->relationshipChecker($parentData, $childData);
     }
 
     //************************************************************
 
-    public function testEnd() {
+    public function testEnd()
+    {
         $this->end();
     }
 
     private function relationshipChecker($parentData, $childData)
     {
-        list($parent, $parentRelationshipType, $relationshipToChild) = $parentData;
-        list($child, $childRelationshipType, $relationshipToParent) = $childData;
+        [$parent, $parentRelationshipType, $relationshipToChild] = $parentData;
+        [$child, $childRelationshipType, $relationshipToParent] = $childData;
 
         $parents = FactoryHelpers::makeResource($parent, 2);
         $children = FactoryHelpers::makeResource($child, 2);
@@ -122,11 +122,11 @@ class ValidationTest extends TenancyTestCase
 
         $output = [
             'relationship' => [
-                $parent => $parentData->toArray()
+                $parent => $parentData->toArray(),
             ],
             'inverse-relationship' => [
-                $child => $childData->toArray()
-            ]
+                $child => $childData->toArray(),
+            ],
         ];
 
         Console::assertion("$parent - $child relationship", $assertion, $this->debug);

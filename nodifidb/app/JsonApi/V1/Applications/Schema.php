@@ -11,33 +11,33 @@ class Schema extends BaseSchema
     public function getRelationships($resource, $isPrimary, array $includeRelationships)
     {
         return $this->formatRelationships($resource, [
-            'addresses'   => array(),
-            'assets'      => array(),
-            'bid'         => array(),
-            'bid-lenders' => array(),
-            'box'         => array(),
-            'businesses'  => array(),
+            'addresses'   => [],
+            'assets'      => [],
+            'bid'         => [],
+            'bid-lenders' => [],
+            'box'         => [],
+            'businesses'  => [],
             'calculation' => [
                 self::DATA => function () use ($resource) {
                     return $resource->calculation()->first();
                 },
             ],
-            'expenses'    => array(),
-            'group'       => array(),
-            'incomes'     => array(),
-            'leads'       => array(),
-            'liabilities' => array(),
-            'loan'        => array(),
-            'occupancies' => array(),
-            'people'      => array(),
-            'purchases'   => array(),
-            'references'  => array(),
-            'sub'         => array(),
-            'owner'       => array(),
+            'expenses'    => [],
+            'group'       => [],
+            'incomes'     => [],
+            'leads'       => [],
+            'liabilities' => [],
+            'loan'        => [],
+            'occupancies' => [],
+            'people'      => [],
+            'purchases'   => [],
+            'references'  => [],
+            'sub'         => [],
+            'owner'       => [],
             'users'       => 'exclude',
-            'flow-statuses' => array(),
-            'step-statuses' => array(),
-            'parts'         => array(),
+            'flow-statuses' => [],
+            'step-statuses' => [],
+            'parts'         => [],
             'validations' => 'exclude',
             'quote' => [
                 self::DATA => function () use ($resource) {
@@ -45,12 +45,13 @@ class Schema extends BaseSchema
                 },
             ],
             'mapping-results' => 'exclude',
-            'file-notes'      => array(),
+            'file-notes'      => [],
             'aux-people'      => [
                 self::DATA => function () use ($resource) {
                     return $resource->auxPeople()->get();
                 },
             ],
+            'commitments'     => [],
             'aux-incomes'      => [
                 self::DATA => function () use ($resource) {
                     return $resource->auxIncomes()->get();
@@ -66,7 +67,7 @@ class Schema extends BaseSchema
                     return $resource->lenderSubs()->get();
                 },
             ],
-            'event-logs'      => 'exclude'
+            'event-logs'      => 'exclude',
         ]);
     }
 }

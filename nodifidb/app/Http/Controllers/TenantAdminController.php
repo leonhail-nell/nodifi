@@ -2,12 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use Stancl\Tenancy\Tenant;
-use Illuminate\Http\Request;
 use App\Models\Flex\Flow;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Redirect;
 use Laravel\Passport\Passport;
+use Stancl\Tenancy\Tenant;
 
 class TenantAdminController extends Controller
 {
@@ -60,7 +60,7 @@ class TenantAdminController extends Controller
     }
 
     /**
-     * run seeders for a tenant
+     * run seeders for a tenant.
      *
      * @return Response
      */
@@ -74,7 +74,7 @@ class TenantAdminController extends Controller
     }
 
     /**
-     * run seeders for a tenant
+     * run seeders for a tenant.
      *
      * @return Response
      */
@@ -83,10 +83,9 @@ class TenantAdminController extends Controller
         $uuid = $request->input('tenant_uuid');
         $className = $request->input('class_name');
 
-		if (is_null($className)) {
+        if (is_null($className)) {
             $response['message'] = "Missing form-data 'class_name'. Cannot seed.";
-        }
-        else if (class_exists($className)) {
+        } elseif (class_exists($className)) {
             Artisan::call('tenants:seed', [
                 '--tenants' => [$uuid],
                 '--class' => $className,
@@ -94,8 +93,7 @@ class TenantAdminController extends Controller
             ]);
 
             $response['message'] = "$className successfully seeded!";
-        }
-        else {
+        } else {
             $response['message'] = "Seeder $className does not exist. Please check name or run composer dump-autoload.";
         }
 
@@ -103,7 +101,7 @@ class TenantAdminController extends Controller
     }
 
     /**
-     * run seeders for a tenant
+     * run seeders for a tenant.
      *
      * @return Response
      */
@@ -111,13 +109,13 @@ class TenantAdminController extends Controller
     {
         $uuid = $request->input('tenant_uuid');
 
-		$this->goSetupFlex($uuid);
+        $this->goSetupFlex($uuid);
 
         return Redirect::action('TenantAdminController@index');
     }
 
     /**
-     * run seeders for a tenant
+     * run seeders for a tenant.
      *
      * @return Response
      */
@@ -135,7 +133,7 @@ class TenantAdminController extends Controller
     }
 
     /**
-     * Refresh a tenant - caution: clears tenant database and re-migrates and runs seeders
+     * Refresh a tenant - caution: clears tenant database and re-migrates and runs seeders.
      *
      * @return Response
      */
@@ -143,7 +141,7 @@ class TenantAdminController extends Controller
     {
         $uuid = $request->input('tenant_uuid');
 
-		$this->refreshAndSeed($uuid);
+        $this->refreshAndSeed($uuid);
 
         return Redirect::action('TenantAdminController@index');
     }
@@ -154,43 +152,39 @@ class TenantAdminController extends Controller
 
         $this->refreshAndSeed($uuid);
 
-        $response = config('app.env') == 'local' ? [ 'client_secret' => Passport::client()->first()->secret ] : [ 'message' => 'Only available for local environments' ];
+        $response = config('app.env') == 'local' ? ['client_secret' => Passport::client()->first()->secret] : ['message' => 'Only available for local environments'];
 
         return response()->json($response);
     }
 
     /**
-     * deletes tenant
+     * deletes tenant.
      *
      * @return Response
      */
     public function delete(Request $request)
     {
+        if (config('app.env') === 'production') {
+            echo 'Production environment detected. Delete request denied. This function is disabled on production to prevent data loss resulting from user error. If you really do want to delete this tenant, do it via CLI.';
+            die();
+        } else {
+            $uuid = $request->input('tenant_uuid');
 
-	    if (config('app.env') === "production") {
+            Artisan::call('tenants:delete', [
+                '--tenants' => $uuid, // note: this custom command takes just 1 tenant id (string) not an array like the tenant commands from the package
+                '--database' => true,
+                '--no-interaction' => true,
+                '--force' => true, // note: will not run in production env since the feature will be hidden from the admin dashboard
+            ]);
 
-			echo 'Production environment detected. Delete request denied. This function is disabled on production to prevent data loss resulting from user error. If you really do want to delete this tenant, do it via CLI.';
-			die();
-
-		} else {
-
-	        $uuid = $request->input('tenant_uuid');
-
-	        Artisan::call('tenants:delete', [
-	            '--tenants' => $uuid, // note: this custom command takes just 1 tenant id (string) not an array like the tenant commands from the package
-	            '--database' => true,
-	            '--no-interaction' => true,
-	            '--force' => true, // note: will not run in production env since the feature will be hidden from the admin dashboard
-	        ]);
-
-	        return Redirect::action('TenantAdminController@index');
-
+            return Redirect::action('TenantAdminController@index');
         }
     }
 
-    protected function goSetupFlex($uuid) {
+    protected function goSetupFlex($uuid)
+    {
 
-	    // setup flex (seed and generate config)
+        // setup flex (seed and generate config)
 
         Artisan::call('tenants:seed', [
             '--tenants' => [$uuid],
@@ -209,18 +203,14 @@ class TenantAdminController extends Controller
         $tenant = tenancy()->find($uuid);
 
         $flowIds = $tenant->run(function ($tenant) {
+            return Flow::all()->pluck('id')->toArray();
+        });
 
-	        return Flow::all()->pluck('id')->toArray();
-
-		});
-
-		foreach($flowIds as $flowId) {
-
-	        Artisan::call('flow:config', [
-	            '--tenants' => $uuid, // note: this custom command takes just 1 tenant id (string) not an array like the tenant commands from the package
-	            '--id' => $flowId,
-	        ]);
-
+        foreach ($flowIds as $flowId) {
+            Artisan::call('flow:config', [
+                '--tenants' => $uuid, // note: this custom command takes just 1 tenant id (string) not an array like the tenant commands from the package
+                '--id' => $flowId,
+            ]);
         }
     }
 
@@ -228,24 +218,20 @@ class TenantAdminController extends Controller
     {
         // migrate refresh
 
-	    if (config('app.env') === "production") {
+        if (config('app.env') === 'production') {
+            echo 'Production environment detected. Refresh request denied. This function is disabled on production to prevent data loss resulting from user error. If you really do want to refresh this tenant, do it via CLI.';
+            die();
+        } else {
+            Artisan::call('tenants:migrate-fresh', [
+                '--tenants' => [$id],
+            ]);
 
-			echo 'Production environment detected. Refresh request denied. This function is disabled on production to prevent data loss resulting from user error. If you really do want to refresh this tenant, do it via CLI.';
-			die();
+            // seed
 
-		} else {
+            $this->seedTenant($id);
 
-	        Artisan::call('tenants:migrate-fresh', [
-	            '--tenants' => [$id]
-	        ]);
-
-	        // seed
-
-	        $this->seedTenant($id);
-
-			$this->goSetupFlex($id);
-
-		}
+            $this->goSetupFlex($id);
+        }
     }
 
     private function seedTenant($id)
@@ -258,10 +244,9 @@ class TenantAdminController extends Controller
 
         $domain = $this->getTenantDomain($id);
 
-		$tenantDatabaseSeederClass = "{$domain}DatabaseSeeder";
-		
-		if (class_exists($tenantDatabaseSeederClass)) {
+        $tenantDatabaseSeederClass = "{$domain}DatabaseSeeder";
 
+        if (class_exists($tenantDatabaseSeederClass)) {
             Artisan::call('tenants:seed', [
                 '--tenants' => [$id],
                 '--class' => $tenantDatabaseSeederClass,
@@ -285,7 +270,8 @@ class TenantAdminController extends Controller
         return $domain;
     }
 
-    private function getTenant($id) {
+    private function getTenant($id)
+    {
         return tenancy()->all($id)->first();
     }
 }

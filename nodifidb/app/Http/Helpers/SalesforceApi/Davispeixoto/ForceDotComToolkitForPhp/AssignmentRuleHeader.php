@@ -1,4 +1,6 @@
-<?php namespace App\Http\Helpers\SalesforceApi\Davispeixoto\ForceDotComToolkitForPhp;
+<?php
+
+namespace App\Http\Helpers\SalesforceApi\Davispeixoto\ForceDotComToolkitForPhp;
 
     /*
      * Copyright (c) 2007, salesforce.com, inc.
@@ -29,8 +31,6 @@
 /**
  * To be used with Create and Update operations.
  * Only one attribute can be set at a time.
- *
- * @package SalesforceSoapClient
  */
 class AssignmentRuleHeader
 {
@@ -43,7 +43,7 @@ class AssignmentRuleHeader
      * Constructor.  Only one param can be set.
      *
      * @param int $id AssignmentRuleId
-     * @param boolean $flag UseDefaultRule flag
+     * @param bool $flag UseDefaultRule flag
      */
     public function __construct($id = null, $flag = null)
     {
@@ -56,5 +56,3 @@ class AssignmentRuleHeader
         }
     }
 }
-
-?>

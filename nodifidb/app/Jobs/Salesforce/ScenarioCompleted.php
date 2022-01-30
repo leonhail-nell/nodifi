@@ -2,29 +2,34 @@
 
 namespace App\Jobs\Salesforce;
 
+use App\Http\Controllers\SalesforceDataController;
+use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
+use App\Models\Application\Lead;
+use App\Nodifi\Mapping\Salesforce\FrontendSubmission;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Log;
+use App\Http\Helpers\DataHelpers;
 use Exception;
 
-use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
-use App\Http\Controllers\SalesforceDataController;
-use App\Models\Application\Lead;
-use App\Nodifi\Mapping\Salesforce\FrontendSubmission;
 
 use App\Nodifi\Services\SalesforceLeadToCaseService;
 
 class ScenarioCompleted implements ShouldQueue
 {
-
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
-    protected $sub, $leads;
+    protected $sub;
+    protected $leads;
 
-    public static $lead, $levin, $partition, $channel, $application;
+    public static $lead;
+    public static $levin;
+    public static $partition;
+    public static $channel;
+    public static $application;
 
     /**
      * Create a new job instance.
@@ -34,7 +39,6 @@ class ScenarioCompleted implements ShouldQueue
     public function __construct($leads)
     {
         $this->leads = $leads;
-
     }
 
     /**
@@ -50,7 +54,7 @@ class ScenarioCompleted implements ShouldQueue
     public static function pushToSalesforce($lead)
     {
         if (empty($lead)) {
-            abort(400, "Lead data is empty.");
+            abort(400, 'Lead data is empty.');
         }
 
         self::$levin = time();
@@ -63,7 +67,6 @@ class ScenarioCompleted implements ShouldQueue
         $caseDataJSON = self::leadData($lead);
 
         try {
-
             $caseDataJSON = json_decode($caseDataJSON, true);
 
             $salesforce = new SalesforceDataController();
@@ -79,15 +82,14 @@ class ScenarioCompleted implements ShouldQueue
 
                 // $sf_object_id = "00Q2O000001TvCkUAK";
 
-                if (!is_array($sf_object_id)) {
-
-                    Log::info('Created Case Record. Lead Id: ' . $lead->id . ', SF Object ID: ' . $sf_object_id);
+                if (! is_array($sf_object_id)) {
+                    Log::info('Created Case Record. Lead Id: '.$lead->id.', SF Object ID: '.$sf_object_id);
 
                     $sub->application_number = $salesforce->fetchCaseApplicationNumber($sf_object_id);
                     $sub->sf_scenario = $sf_object_id;
                     $sub->save();
 
-                    Log::info('Updated Sub Record. Subs ID: ' . $sub->id . ', SF Object ID: ' . $sf_object_id);
+                    Log::info('Updated Sub Record. Subs ID: '.$sub->id.', SF Object ID: '.$sf_object_id);
 
                     // * Insert Frontend Submission -------------------------------------------------------------------------------------------------------------------
 
@@ -95,13 +97,10 @@ class ScenarioCompleted implements ShouldQueue
                     $feSubmissionData = $feSubmission->mapData();
 
                     if ($feSubmissionData) {
-
-                        $sf_fe_submission_id  = $salesforce->insertSalesforceObj('Frontend_Submission__c', $feSubmissionData, self::$application->id);
-                        Log::info('Created FE Submission Record. Lead Id: ' . $lead->id .  ', SF Object ID: ' . $sf_fe_submission_id);
-
+                        $sf_fe_submission_id = $salesforce->insertSalesforceObj('Frontend_Submission__c', $feSubmissionData, self::$application->id);
+                        Log::info('Created FE Submission Record. Lead Id: '.$lead->id.', SF Object ID: '.$sf_fe_submission_id);
                     } else {
-
-                        Log::error('Error. Frontend Submission Data is empty. Lead Id: ' . $lead->id);
+                        Log::error('Error. Frontend Submission Data is empty. Lead Id: '.$lead->id);
                     }
 
                     return [
@@ -111,62 +110,47 @@ class ScenarioCompleted implements ShouldQueue
                             'message'               => 'Case Record Created in Salesforce.',
                             'lead-id'               => $lead->id,
                             'Salesforce Object Id'  => $sf_object_id,
-                        ]
+                        ],
                     ];
                 }
-
-
             } else {
 
                 // * Update Case -------------------------------------------------------------------------------------------------------------------
 
-                if(empty($caseSalesforce)){
-
-                    if(!empty($sub->sf_scenario)){
-
+                if (empty($caseSalesforce)) {
+                    if (! empty($sub->sf_scenario)) {
                         $caseDataJSON['Id'] = $sub->sf_scenario;
-
                     } else {
-
-                        Log::error('Cannot update the case. No Case ID found. Lead Id: ' . $lead->id);
+                        Log::error('Cannot update the case. No Case ID found. Lead Id: '.$lead->id);
                     }
-
                 } else {
-
                     $sub->application_number = $salesforce->fetchCaseApplicationNumber($caseSalesforce);
                     $sub->sf_scenario = $caseSalesforce;
                     $sub->save();
 
-                    Log::info('Updated Sub Record. Subs ID: ' . $sub->id . ', SF Object ID: ' . $caseSalesforce);
+                    Log::info('Updated Sub Record. Subs ID: '.$sub->id.', SF Object ID: '.$caseSalesforce);
 
                     $caseDataJSON['Id'] = $caseSalesforce;
                 }
 
                 $case_id = $salesforce->updateSalesforceObj('Case', $caseDataJSON, self::$application->id);
-                Log::info('Updated Case Record. Application ID: ' . self::$application->id . ', SF Object ID: ' . $case_id);
-
+                Log::info('Updated Case Record. Application ID: '.self::$application->id.', SF Object ID: '.$case_id);
             }
-
-
         } catch (\Throwable $ex) {
-
             Log::error($ex);
             $path = explode('/', $ex->getFile());
-            $message = 'Error: "' . $ex->getMessage() . ' (' . end($path) . ':' . $ex->getLine() . ')". Please contact support.';
+            $message = 'Error: "'.$ex->getMessage().' ('.end($path).':'.$ex->getLine().')". Please contact support.';
             abort(400, $message);
-
         }
-
     }
 
     public static function leadData($lead)
     {
-
         $finalJSONList = [
 
             "Finance_For_Business_Purposes__c" => $lead->finance_for_business_purposes,
             "Additional_Information__c"        => $lead->notes,
-            "Subject"                          => "Scenario - " . $lead->name,
+            "Subject"                          => "Scenario - " . DataHelpers::sanitizeNames($lead->name),
             "Description"                      => $lead->description,
             "Strengths__c"                     => $lead->strengths,
             "Concerns__c"                      => $lead->concerns,
@@ -183,13 +167,11 @@ class ScenarioCompleted implements ShouldQueue
 
         $introducer = Helpers::setIntroducerAndSupport(self::$application, 'Case', Lead::EVENTS['created']);
 
-        if (!empty($introducer)) {
+        if (! empty($introducer)) {
             $finalJSONList = array_merge($finalJSONList, $introducer);
         }
 
         return json_encode($finalJSONList);
-
     }
 
 }
-?>

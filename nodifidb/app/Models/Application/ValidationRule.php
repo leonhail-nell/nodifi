@@ -2,7 +2,6 @@
 
 namespace App\Models\Application;
 
-use App\Http\Helpers\JsonApi\Resources;
 use Illuminate\Database\Eloquent\Model;
 
 class ValidationRule extends Model
@@ -62,7 +61,7 @@ class ValidationRule extends Model
 
     public function flows()
     {
-        return $this->belongsToMany('\App\Models\Flex\Flow','flx1_flow_validation_rule');
+        return $this->belongsToMany('\App\Models\Flex\Flow', 'flx1_flow_validation_rule');
     }
 
     public static function foreignKeyName()

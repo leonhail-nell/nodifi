@@ -3,8 +3,8 @@
 namespace App\Http\Middleware;
 
 use Closure;
-use Illuminate\Auth\Middleware\Authenticate as Auth;
 use Illuminate\Auth\AuthenticationException;
+use Illuminate\Auth\Middleware\Authenticate as Auth;
 
 class Authenticate extends Auth
 {
@@ -20,8 +20,7 @@ class Authenticate extends Auth
      */
     public function handle($request, Closure $next, ...$guards)
     {
-        if (config('app.env') != 'local' || in_array('api', $guards))
-        {
+        if (config('app.env') != 'local' || in_array('api', $guards)) {
             if ($request->getHost() == config('tenancy.central_domain')) {
                 config(['database.default' => 'central']);
             }
@@ -31,7 +30,7 @@ class Authenticate extends Auth
 
         return $next($request);
     }
-    
+
     /**
      * * OVERWRITTEN to allow guest token
      * Determine if the user is logged in to any of the given guards.
@@ -48,17 +47,14 @@ class Authenticate extends Auth
             $guards = [null];
         }
 
-        foreach ($guards as $guard)
-        {
+        foreach ($guards as $guard) {
             $authGuard = $this->auth->guard($guard);
 
             if ($authGuard->check()) {
                 return $this->auth->shouldUse($guard);
-            }
-            else if ($authGuard->guest() && config('auth.token.active')) {
+            } elseif ($authGuard->guest() && config('auth.token.active')) {
                 return;
-            }
-            else if (config('auth.token.invalid')) {
+            } elseif (config('auth.token.invalid')) {
                 throw new AuthenticationException('Invalid Token.', $guards);
             }
         }

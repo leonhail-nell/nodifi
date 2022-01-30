@@ -1,4 +1,5 @@
 <?php
+
 return [
 
     /*
@@ -12,19 +13,16 @@ return [
     'username' => env('SALESFORCE_USERNAME'),
     'password' => env('SALESFORCE_PASSWORD'),
     'token' => env('SALESFORCE_TOKEN'),
-
-    // production
-
-    'wsdl' => storage_path('app/' . env('SALESFORCE_WSDL', 'wsdl/enterprise_new.wsdl.xml')),
-    // 'wsdl' => "storage/app/wsdl/enterprise_uat_17nov.xml",
+    'wsdl' => ! blank(env('SALESFORCE_WSDL'))
+        ? storage_path('app/'.env('SALESFORCE_WSDL'))
+        : app_path('Http/Helpers/SalesforceApi/Wsdl/enterprise.wsdl.xml'),
 
     'url' => env('SALESFORCE_URL', 'https://positive-group.my.salesforce.com'), // note: this url is not used in the API. It's just used for creating links back to SF records in the email notifications
-
 
     // salesforce api
 
     'api_url'       => env('SALESFORCE_API_URL', 'https://positive-group.my.salesforce.com/services'),
     'client_id'     => env('SALESFORCE_API_CLIENT_ID'),
     'client_secret' => env('SALESFORCE_API_CLIENT_SECRET'),
-    'path'          => env('SALESFORCE_API_LM_ENDPOINT') // note: This path is for loan market only (as of time of coding). We'll need to update this as the need arise.
+    'path'          => env('SALESFORCE_API_LM_ENDPOINT'), // note: This path is for loan market only (as of time of coding). We'll need to update this as the need arise.
 ];

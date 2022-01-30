@@ -2,10 +2,9 @@
 
 namespace App\JsonApi\V1\FlowStatuses;
 
-use App\Events\FlowStatus\Created;
 use App\Events\FlowStatus\Completed;
+use App\Events\FlowStatus\Created;
 use App\JsonApi\V1\FamAdapter;
-
 use Illuminate\Http\Request;
 
 class Adapter extends FamAdapter
@@ -14,15 +13,18 @@ class Adapter extends FamAdapter
     protected $creatingWithApplication;
     protected $updatingWithApplication;
 
-    protected function application() {
+    protected function application()
+    {
         return $this->belongsTo();
     }
 
-    protected function flow() {
+    protected function flow()
+    {
         return $this->belongsTo();
     }
 
-    protected function stepStatuses() {
+    protected function stepStatuses()
+    {
         return $this->hasMany();
     }
 
@@ -37,13 +39,12 @@ class Adapter extends FamAdapter
             parent::created($flowStatus); // trigger FamUpdated
             $data = [
                 'eventName' => $flowStatus->completedEvent(),
-                'ip'        => request()->server('REMOTE_ADDR')
+                'ip'        => request()->server('REMOTE_ADDR'),
             ];
             event(new Completed($flowStatus, $data));
-        }else{
+        } else {
             event(new Created($flowStatus, $flowStatus->createdEvent()));
         }
-
     }
 
     protected function updated($flowStatus)
@@ -52,24 +53,23 @@ class Adapter extends FamAdapter
             $flowStatus->highest_step = $flowStatus->current_step;
             $flowStatus->save();
         }
-        
-        if(request()->has('source')){
+
+        if (request()->has('source')) {
             $source = request()->query('source');
             $flow = $flowStatus->flow;
-            
-            if(in_array($source, $flow::SOURCE_NAMES)){
+
+            if (in_array($source, $flow::SOURCE_NAMES)) {
                 $flow->source_name = $source;
             } else {
                 abort(400, "Source '$source' name not found. It m not yet set in the Flow model");
             }
         }
-        
-        
+
         if ($flowStatus->completed == 1) {
             parent::updated($flowStatus); // trigger FamUpdated
             $data = [
                 'eventName' => $flowStatus->completedEvent(),
-                'ip'        => request()->server('REMOTE_ADDR')
+                'ip'        => request()->server('REMOTE_ADDR'),
             ];
             event(new Completed($flowStatus, $data));
         }

@@ -2,19 +2,16 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
-
 use PDF;
 use URL;
+
 class GeneratePdfController extends Controller
 {
-
     // * Use this method to generate the pdf
 
     public static function generatePDF($filePath, $blade, $pdfData, $resource, $isSave = false)
     {
-
         if (file_exists($filePath)) {
             unlink($filePath);
         }
@@ -31,18 +28,13 @@ class GeneratePdfController extends Controller
             ->setOption('zoom', env('WKHTML_TO_PDF_ZOOM', 1));
         $pdf->save($filePath);
 
-        Log::info('PDF has been successfully generated. File Path => '. $filePath);
+        Log::info('PDF has been successfully generated. File Path => '.$filePath);
 
-        if($isSave){
-
-            $resource->file_url = URL::to('/' . $filePath);
+        if ($isSave) {
+            $resource->file_url = URL::to('/'.$filePath);
             $resource->save();
-            
-            Log::info('PDF has been successfully saved. File Url => ' . $resource->file_url);
 
+            Log::info('PDF has been successfully saved. File Url => '.$resource->file_url);
         }
-
     }
-  
-
 }

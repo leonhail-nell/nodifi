@@ -67,9 +67,8 @@ class QuoteSetting extends Model
     ];
 
     /**
-     *  Setup model event hooks for guid
+     *  Setup model event hooks for guid.
      */
-
     public static function boot()
     {
         parent::boot();
@@ -142,7 +141,7 @@ class QuoteSetting extends Model
         'updated_at'                          => 'datetime',
     ];
 
-    static $excludeFromSchemaAttributes = [];
+    public static $excludeFromSchemaAttributes = [];
 
     // default `type`
     const TYPE = 'quote-settings';
@@ -188,11 +187,13 @@ class QuoteSetting extends Model
     {
         $records = collect([]);
 
-        if ( is_null($user) ) return $records;
+        if (is_null($user)) {
+            return $records;
+        }
 
         $users = Resources::getClass('users')::allAccessible($user)->pluck('id')->toArray();
 
-        $records = $records->merge(self::whereHas('owner', function($query) use ($users) {
+        $records = $records->merge(self::whereHas('owner', function ($query) use ($users) {
             $query->whereIn('id', $users);
         })->get());
 

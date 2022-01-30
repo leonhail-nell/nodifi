@@ -11,8 +11,8 @@ class FamAdapter extends BaseAdapter
 {
     protected $hasAppThrough = null;
 
-    protected function authFilter($query) {
-
+    protected function authFilter($query)
+    {
         $authFilter = new FamAuthFilter($this->resourceType, $query);
         $authFilter->setHasAppThrough($this->hasAppThrough);
 
@@ -29,22 +29,22 @@ class FamAdapter extends BaseAdapter
         $this->checkApplicationRelationship($record, 'update');
     }
 
-    protected function created($record) {
-
+    protected function created($record)
+    {
         $application = $this->getApplication($record);
 
         event(new FamUpdated($application));
     }
 
-    protected function updated($record) {
-
+    protected function updated($record)
+    {
         $application = $this->getApplication($record);
 
         event(new FamUpdated($application));
     }
 
-    protected function getApplication($record) {
-        
+    protected function getApplication($record)
+    {
         $relationship = $this->hasAppThrough;
 
         return is_null($relationship) ? $record->application : $record->$relationship->application;
@@ -54,8 +54,7 @@ class FamAdapter extends BaseAdapter
     {
         $application = $this->getApplication($record);
 
-        if ( $application && !$application->accessible($action) )
-        {
+        if ($application && ! $application->accessible($action)) {
             $id = $this->hasAppThrough ? $record->id : $application->id;
             $type = Str::plural($this->hasAppThrough ?? 'application');
 

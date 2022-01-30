@@ -11,7 +11,7 @@ class Schema extends BaseSchema
     public function getRelationships($resource, $isPrimary, array $includeRelationships)
     {
         return $this->formatRelationships($resource, [
-            'owner' => array(),
+            'owner' => [],
             'quote' => [
                 self::DATA => function () use ($resource) {
                     return $resource->quote()->first();
