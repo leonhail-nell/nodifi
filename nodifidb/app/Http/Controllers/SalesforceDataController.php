@@ -46,7 +46,6 @@ class SalesforceDataController extends Controller
         if ($result) {
             return $result[0]->ConvertedOpportunityId;
         }
-
     }
 
     public static function fetchLead($data)
@@ -87,7 +86,6 @@ class SalesforceDataController extends Controller
         if ($result) {
             return $result[0]->Id;
         }
-
     }
 
     public static function fetchFileNoteBody($lead_id)
@@ -108,7 +106,6 @@ class SalesforceDataController extends Controller
         if ($result) {
             return $result[0];
         }
-
     }
 
     public static function fetchLeadEnquiryNumber($lead_id)
@@ -128,7 +125,6 @@ class SalesforceDataController extends Controller
         if ($result) {
             return $result[0]->Enquiry_Number__c;
         }
-
     }
 
     public static function fetchCaseApplicationNumber($case_id)
@@ -148,7 +144,6 @@ class SalesforceDataController extends Controller
         if ($result) {
             return $result[0]->Application_Name__r->Name;
         }
-
     }
 
     public static function fetchVisaSubClass($visa)
@@ -168,7 +163,6 @@ class SalesforceDataController extends Controller
         if ($result) {
             return $result[0]->Id;
         }
-
     }
 
     public static function fetchLocation($attributes)
@@ -227,14 +221,23 @@ class SalesforceDataController extends Controller
 
     public static function insertAddress($address)
     {
+        $toSanitize = [
+            'suburb',
+            'street_number',
+            'street_name',
+            'street_type',
+            'suburb',
+            'postcode',
+        ];
+
+        $address = DataHelpers::sanitizeNames($address, $toSanitize);
+
         foreach ($address as $key => $value) {
             ${$key} = $value;
         }
 
-        $suburb = DataHelpers::sanitizeNames($suburb);
         $suburb = strtoupper($suburb);
-        $street_name = DataHelpers::sanitizeNames($street_name);
-
+        
         $query_input_data = [
             'Street_Number__c' => $street_number,
             'Street_Name__c' => $street_name,
@@ -244,6 +247,7 @@ class SalesforceDataController extends Controller
             'Postcode__c' => $postcode,
             'Country__c' => $country,
         ];
+
 
         $query_input_data = DataHelpers::removeEmptyItemsFromArray($query_input_data);
 
@@ -734,7 +738,6 @@ class SalesforceDataController extends Controller
         if ($result) {
             return $result[0]->ConvertedOpportunityId;
         }
-
     }
 
     public static function fetchCase($case)
@@ -755,6 +758,5 @@ class SalesforceDataController extends Controller
         if ($result) {
             return $result[0]->Id;
         }
-
     }
 }
