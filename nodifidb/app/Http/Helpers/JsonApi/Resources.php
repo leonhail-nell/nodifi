@@ -29,7 +29,7 @@ class Resources
     ];
 
     const FAM_FIXED = [
-        'commitments',
+        'commitments', 'file-notes'
     ];
 
     const FLEX = [

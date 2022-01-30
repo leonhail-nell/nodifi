@@ -13,6 +13,7 @@ class ClientSeeder extends PassportClientSeeder
             'cybercx-1',
             'cybercx-2',
             'dealercell',
+            'gcfg', // Genesis Chain Financial Group
         ];
     }
 }

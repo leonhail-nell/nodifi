@@ -7,13 +7,13 @@
             "email": "augustine80@smitham.biz"
         },
         "relationships": {
-            "created-applications": {
+            "owned-applications": {
                 "meta": {
                     "data-excluded": 1
                 },
                 "links": {
-                    "self": "http://tenant.domain/api/v1/users/1/relationships/created-applications",
-                    "related": "http://tenant.domain/api/v1/users/1/created-applications"
+                    "self": "http://tenant.domain/api/v1/users/1/relationships/owned-applications",
+                    "related": "http://tenant.domain/api/v1/users/1/owned-applications"
                 }
             },
             "applications": {

@@ -201,13 +201,13 @@ return [
                 'page'           => 'resource-terms',
                 'plural'         => 'terms',
                 'singular'       => 'term',
-                'build-examples' => ['get-all', 'get-one'],
+                'build-examples' => ['post', 'get-all', 'get-one'],
             ],
             [
                 'page'           => 'resource-term-groups',
                 'plural'         => 'term-groups',
                 'singular'       => 'term-group',
-                'build-examples' => ['get-all', 'get-one'],
+                'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
             ],
             [
                 'page'           => 'resource-themes',
@@ -649,10 +649,6 @@ return [
                 'registration_state' => 'states',
             ],
 
-            'References' => [
-                'relationship' => 'relationships',
-            ],
-
             'Quote Settings' => [
                 'loan_product' 						  => 'loan_products',
                 'term_requested'  					  => 'preferred_loan_terms',
@@ -665,6 +661,14 @@ return [
                 'sub_asset_type' 					  => 'sub_asset_types',
                 'vendor_type' 						  => 'sale_types',
                 'vehicle_condition' 				  => 'conditions',
+            ],
+
+            'References' => [
+                'relationship' => 'relationships',
+            ],
+
+            'Term Groups' => [
+                'source' => 'sources',
             ],
         ],
 
@@ -698,6 +702,12 @@ return [
 
         'user-settings' => [
             'update' => [['b2b'], []],
+        ],
+
+        'term-groups' => [
+            //'create' => [['source'], []],
+            'update' => [['source'], []],
+            'delete' => [['source'], []],
         ],
     ],
 ];

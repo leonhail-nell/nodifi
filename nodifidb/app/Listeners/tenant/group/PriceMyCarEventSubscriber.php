@@ -45,13 +45,14 @@ class PriceMyCarEventSubscriber implements ShouldQueue
             $mobile = $primaryPerson->mobile_phone;
         }
 
-        $link = getNodifiCloudUrl().self::FE_ROUTE.$application->guid.'?lead_id='.$lead->id.'&flow=flow-8-2';
+        // $link = getNodifiCloudUrl().self::FE_ROUTE.$application->guid.'?lead_id='.$lead->id.'&flow=flow-8-2';
 
-        Log::info('LISTEN PriceMyCarEventSubscriber. Params: ', [$link, $name, $mobile]);
+        Log::info('LISTEN PriceMyCarEventSubscriber. Params: ', [$name, $mobile]);
 
         if (! empty($name) && empty(! $mobile)) {
             $params = [
-                'sms_text'      =>  "Hi {$name},\nTo receive your Competitive finance quote, please click the link below.\n{$link}\n“No Cost, no obligation, and no impact to your credit score quote”.\nOnline Loans - Price my Car",
+                // 'sms_text'      =>  "Hi {$name},\nTo receive your Competitive finance quote, please click the link below.\n{$link}\n“No Cost, no obligation, and no impact to your credit score quote”.\nOnline Loans - Price my Car",
+                'sms_text'      =>  "Hi {$name},\nThank you for requesting a finance quote. One of the team members from Online Loans Team will be in touch with you shortly to discuss.",
                 'mobile_number' =>  $mobile,
                 'sender_id'     =>  self::SENDER,
             ];

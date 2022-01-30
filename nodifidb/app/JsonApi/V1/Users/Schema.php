@@ -15,7 +15,7 @@ class Schema extends BaseSchema
             'roles'                => [],
             'groups'               => [],
             'quote-settings'       => 'exclude',
-            'created-applications' => 'exclude',
+            'owned-applications'   => 'exclude',
             'applications'         => 'exclude',
             'committed-commitments' => 'exclude',
             'committer-commitments' => 'exclude',

@@ -27,4 +27,28 @@ return [
             'rule' => 'string',
         ],
     ],
+    [
+        "id" => "3",
+        "resource" => "$resource",
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "56-2",
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "string",
+        ],
+    ],
+    [
+        "id" => "4",
+        "resource" => "$resource",
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "56-3",
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "string",
+        ],
+    ]
 ];

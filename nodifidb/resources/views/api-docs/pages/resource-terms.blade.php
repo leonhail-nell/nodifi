@@ -12,6 +12,8 @@
 
 			<p style="margin-bottom: 20px;">The terms resource is where the terms and conditions data are stored.</p>
 
+			<p style="margin-bottom: 20px;"><strong>NOTE :</strong> Terms cannot be updated/deleted.</p>
+
 			@include('api-docs.bits.resource', ['data' => $data])
 
 		</div>

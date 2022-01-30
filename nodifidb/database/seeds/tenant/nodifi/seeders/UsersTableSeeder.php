@@ -11,7 +11,7 @@ class UsersTableSeeder extends UserSeeder
     {
         if (config('app.env') === 'production') {
 
-            /*
+            /**
              * note:
              * * Please ALWAYS ADD 'registered' role (5-1) to a new user.
              * * Roles that are here replace the existing roles the user already has if the seeder is re-run
@@ -45,7 +45,7 @@ class UsersTableSeeder extends UserSeeder
             ];
         } else {
 
-            /*
+            /**
              * note:
              * * Please ALWAYS ADD 'registered' role (5-1) to a new user.
              * * Roles that are here replace the existing roles the user already has if the seeder is re-run
@@ -783,6 +783,21 @@ class UsersTableSeeder extends UserSeeder
                         'bid' => 0,
                         'b2b' => 1,
                     ],
+                ],
+
+                // gcfg-test (Genesis Chain Financial Group Test)
+
+                [
+                    'active'			=> '1',
+                    'username' 			=> 'gcfg-test.user1',
+                    'email'    			=> 'gcfg-test.user1@nodifi.com.au',
+                    'password' 			=> 'M$eJqx-jGH-.E2tb',
+                    'roles'				=> ['5-1'], // user
+                    'user_settings'		=> [
+                        'bid' => 0,
+                        'b2b' => 1,
+                    ],
+                    'groups'			=> ['6'], // auto incrememnt id, not reliable (confirm after seed)
                 ],
             ];
         }
