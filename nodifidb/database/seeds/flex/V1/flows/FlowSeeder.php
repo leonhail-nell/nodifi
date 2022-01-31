@@ -142,7 +142,7 @@ class FlowSeeder extends Seeder
 
                 // flow.steps.listeners
                 if (!empty($stepData['listeners'])) {
-                    $this->processListenersData($stepData, $flow, $step->id, 'steps');
+                    $this->processListenersEventsData($stepData, $flow, $step->id, 'steps', 'listener');
                 }
                     
                 // flow.steps.states
@@ -224,19 +224,21 @@ class FlowSeeder extends Seeder
 
                         if (isset($blockData['settings'])) {
                             foreach ($blockData['settings'] as $setting) {
-                                $setting['value'] = $setting['value'] ?? '';
+                                $setting['value'] = $setting['value'] ?? '';                               
                                 $mSetting = new Setting([
-                                                                    'name' 		=> $setting['name'],
-                                                                    'value' 	=> is_array($setting['value']) ? json_encode($setting['value']) : $setting['value'],
-                                                                    'context'	=> $setting['context'] ?? null,
-                                                                    ]);
+                                                'name' 		=> $setting['name'],
+                                                'value' 	=> is_array($setting['value']) ? json_encode($setting['value']) : $setting['value'],
+                                                'context'	=> $setting['context'] ?? null,
+                                                ]);
 
                                 $mSetting->block()->associate($block);
                                 $mSetting->save();
-                                
-                                // flow.steps.layout.spaces.blocks.settings.listeners
-                                if (!empty($setting['listeners'])) {
-                                     $this->processListenersData($setting, $flow, $mSetting->id, 'settings');
+
+                                // lets update the value of current setting if has event
+                                $value = $this->procesSettingsWithEvent($setting['value'], $flow, $mSetting->id);
+                                if (!empty($value)) {
+                                    $mSetting->value = json_encode($value);
+                                    $mSetting->save();
                                 }
                             }
                         }
@@ -251,10 +253,37 @@ class FlowSeeder extends Seeder
     }
 
     /**
+     * This will check if value have event config 
+     * and reconstruct the value as needed
+     */
+    private function procesSettingsWithEvent($settingValue, $flow, $settingId) {
+        // one property tha has event listener it should be array of data
+        if (!is_array($settingValue) || empty($setting['events']))
+            return null;
+
+        $valueConfig = [];
+        foreach($settingValue as $value) {
+            $tmpConfig = [
+                'name'  => $value['name'],
+                'label' => $value['label'] ??  null,
+                'icon'  => $value['icon'] ?? null,
+            ];
+
+             if (!empty($setting['listeners'])) {
+                $id = $this->processListenersEventsData($setting, $flow, $settingId, 'settings', 'event');
+                $tmpConfig['listener'] = $id;
+           }
+           $valueConfig[] = $tmpConfig;
+        }
+
+        return $valueConfig;
+    }
+
+    /**
      * This will process the listenrs data under
      * steps attribute
      */
-    private function processListenersData($data, $flow, $listnerableId, $listenerableType) {
+    private function processListenersEventsData($data, $flow, $listnerableId, $listenerableType, $configType = 'listener') {
         try {
             // we are expecting array of object
             if (!is_array($data['listeners']) || count($data['listeners']) < 1) {
@@ -262,9 +291,13 @@ class FlowSeeder extends Seeder
             }
 
             foreach($data['listeners'] as $listenerData) {
-                
-                // listeners.event
+                // since listener is our default lets query for listener config
                 $eventName = $listenerData['event']['name'] ?? '';
+
+                // if event config, it does not have event attribute inside 
+                if (strtolower($configType) == 'event')
+                    $eventName = $listenerData['name'] ?? '';
+
                 $event  = Event::where(['name' => $eventName ])->first();
                 
                 if (empty($event)) 
@@ -300,9 +333,7 @@ class FlowSeeder extends Seeder
 
                 $listener->method_id = $method->id;
                 $listener->save();
-
-
-
+                return $listener->id;
             }
 
 
