@@ -84,9 +84,4 @@ class Adapter extends FamAdapter
     {
         return $this->hasMany();
     }
-
-    protected function auxPeople()
-    {
-        return $this->hasMany();
-    }
 }

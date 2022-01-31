@@ -28,7 +28,10 @@
             "requested-writing-rate": 30.00,
             "customer-discount-rate": 3.00,
             "quoted-results": null,
-            "finance-for-business-purposes": "No"
+            "finance-for-business-purposes": "No",
+            "lender-plenti-customer-reason" : "LowerMonthlyPayment",
+            "lender-plenti-customer-reason-explanation" : "Test reason explnation",
+            "lender-plenti-customer-paid-method-when-loan-due" : "Cash"
         },
         "relationships": {
             "application": {
@@ -46,14 +49,6 @@
                     {
                         "type": "parts",
                         "id": "2"
-                    }
-                ]
-            },
-            "aux-loans": {
-                "data": [
-                    {
-                        "type": "aux-plenti-loans",
-                        "id": "1"
                     }
                 ]
             },

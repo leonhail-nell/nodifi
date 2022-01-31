@@ -15,9 +15,7 @@ class Resources
         'businesses', 'expenses', 'incomes', 'liabilities',
         'loans', 'locations', 'occupancies', 'parts',
         'people', 'purchases', 'references', 'bids', 'bid-lenders',
-        'leads', 'aux-plenti-people', 'aux-plenti-loans',
-        'aux-plenti-incomes','lender-subs','aux-now-finance-expenses',
-        'aux-now-finance-incomes'
+        'leads', 'lender-subs',
     ];
 
     const FAM_SYSTEM = [
@@ -30,7 +28,7 @@ class Resources
     ];
 
     const FAM_FIXED = [
-        'commitments', 'file-notes'
+        'commitments', 'file-notes',
     ];
 
     const FLEX = [

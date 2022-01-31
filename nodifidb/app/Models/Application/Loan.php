@@ -37,6 +37,9 @@ class Loan extends Model
         'quoted_results',
         'budgeted_payment_amount',
         'finance_for_business_purposes',
+        'lender_plenti_customer_reason',
+        'lender_plenti_customer_reason_explanation',
+        'lender_plenti_customer_paid_method_when_loan_due'
     ];
 
     /**
@@ -84,6 +87,9 @@ class Loan extends Model
         'requested_writing_rate'           => 'decimal:2',
         'customer_discount_rate'           => 'decimal:2',
         'quoted_results'                   => 'string',
+        'lender_plenti_customer_reason'    => 'string',
+        'lender_plenti_customer_reason_explanation'   => 'string',
+        'lender_plenti_customer_paid_method_when_loan_due'  => 'string',
         'created_at'                       => 'datetime',
         'updated_at'                       => 'datetime',
     ];
@@ -111,8 +117,7 @@ class Loan extends Model
             // 'references'  => null,
             'kind'        => null,
             'childParts'  => 'child-parts',
-            'validations' => null,
-            'auxLoans'    => 'auxLoans',
+            'validations' => null
         ];
     }
 
@@ -175,11 +180,6 @@ class Loan extends Model
     public function childParts()
     {
         return $this->morphMany('App\Models\Application\Part', 'parent_partable');
-    }
-
-    public function auxLoans()
-    {
-        return $this->hasMany('\App\Models\Application\Auxiliary\Plenti\Loan');
     }
 
     public static function foreignKeyName()
