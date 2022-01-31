@@ -25,4 +25,5 @@ return [
     'client_id'     => env('SALESFORCE_API_CLIENT_ID'),
     'client_secret' => env('SALESFORCE_API_CLIENT_SECRET'),
     'path'          => env('SALESFORCE_API_LM_ENDPOINT'), // note: This path is for loan market only (as of time of coding). We'll need to update this as the need arise.
+    'redirect'      => env('SALESFORCE_REDIRECT_URL'),
 ];
