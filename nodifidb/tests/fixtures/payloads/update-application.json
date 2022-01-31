@@ -1,0 +1,15 @@
+{
+    "type": "applications",
+    "id": "{applicationId}",
+    "attributes": {},
+    "relationships": {
+        "people": {
+            "data": [ 
+                {
+                    "type": "people",
+                    "id": "{personId}"
+                }
+            ]       
+        }
+    }
+}

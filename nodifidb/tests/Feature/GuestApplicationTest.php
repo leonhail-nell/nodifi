@@ -2,11 +2,14 @@
 
 namespace Tests\Feature;
 
+use App\Http\Helpers\JsonApi\Resources;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
+use Tests\Concerns\CreatesGuestTokens;
 use Tests\TenantedTestCase;
 
 class GuestApplicationTest extends TenantedTestCase
 {
+    use CreatesGuestTokens;
     use MakesJsonApiRequests;
 
     // Guest user
@@ -14,43 +17,132 @@ class GuestApplicationTest extends TenantedTestCase
     /** @test */
     public function it_allows_a_guest_to_create_their_own_application()
     {
-        $this->markTestIncomplete();
+        $this
+            ->withResourceType('applications')
+            ->doCreate($this->payload('create-application', [
+                'group' => (string) Resources::getModel('groups')->value('id'),
+            ]), [], [
+                'Authorization' => "Bearer {$this->guestToken()}",
+            ])
+            ->assertStatusCode(201);
     }
 
     /** @test */
     public function it_allows_a_guest_to_read_their_own_application()
     {
-        $this->markTestIncomplete();
+        $application = factory(Resources::getClass('applications'))->state('guest')->create();
+
+        $this
+            ->withResourceType('applications')
+            ->doRead($application->id, [
+                'key' => [
+                    'guid' => $application->guid,
+                ],
+            ], [
+                'Authorization' => "Bearer {$this->guestToken()}",
+            ])
+            ->assertOk();
     }
 
     /** @test */
     public function it_allows_a_guest_to_update_their_own_application()
     {
-        $this->markTestIncomplete();
+        $application = factory(Resources::getClass('applications'))->state('guest')->create();
+        $person = factory(Resources::getClass('people'))->create();
+
+        $this
+            ->withResourceType('applications')
+            ->doUpdate($this->payload('update-application', [
+                'applicationId' => $application->id,
+                'personId' => $person->id,
+            ]), [
+                'key' => [
+                    'guid' => $application->guid,
+                ],
+            ], [
+                'Authorization' => "Bearer {$this->guestToken()}",
+            ])
+            ->assertOk();
+
+        $this->assertTrue(
+            $application->whereHas('people', fn ($q) => $q->where('id', $person->id))->exists()
+        );
     }
 
     /** @test */
     public function it_disallows_a_guest_to_delete_their_own_application()
     {
-        $this->markTestIncomplete();
+        $application = factory(Resources::getClass('applications'))->state('guest')->create();
+
+        $this
+            ->withResourceType('applications')
+            ->doDelete($application->id, [
+                'key' => [
+                    'guid' => $application->guid,
+                ],
+            ], [
+                'Authorization' => "Bearer {$this->guestToken()}",
+            ])
+            ->assertForbidden();
     }
 
     /** @test */
     public function it_disallows_a_guest_to_read_another_guests_application()
     {
-        $this->markTestIncomplete();
+        $mine = factory(Resources::getClass('applications'))->state('guest')->create();
+        $theirs = factory(Resources::getClass('applications'))->state('guest')->create();
+
+        $this
+            ->withResourceType('applications')
+            ->doRead($theirs->id, [
+                'key' => [
+                    'guid' => $mine->guid,
+                ],
+            ], [
+                'Authorization' => "Bearer {$this->guestToken()}",
+            ])
+            ->assertForbidden();
     }
 
     /** @test */
     public function it_disallows_a_guest_to_update_another_guests_application()
     {
-        $this->markTestIncomplete();
+        $mine = factory(Resources::getClass('applications'))->state('guest')->create();
+        $theirs = factory(Resources::getClass('applications'))->state('guest')->create();
+
+        $person = factory(Resources::getClass('people'))->create();
+
+        $this
+            ->withResourceType('applications')
+            ->doUpdate($this->payload('update-application', [
+                'applicationId' => $theirs->id,
+                'personId' => $person->id,
+            ]), [
+                'key' => [
+                    'guid' => $mine->guid,
+                ],
+            ], [
+                'Authorization' => "Bearer {$this->guestToken()}",
+            ])
+            ->assertForbidden();
     }
 
     /** @test */
     public function it_disallows_a_guest_to_delete_another_guests_application()
     {
-        $this->markTestIncomplete();
+        $mine = factory(Resources::getClass('applications'))->state('guest')->create();
+        $theirs = factory(Resources::getClass('applications'))->state('guest')->create();
+
+        $this
+            ->withResourceType('applications')
+            ->doDelete($theirs->id, [
+                'key' => [
+                    'guid' => $mine->guid,
+                ],
+            ], [
+                'Authorization' => "Bearer {$this->guestToken()}",
+            ])
+            ->assertForbidden();
     }
 
     // Group app manager
