@@ -1265,5 +1265,29 @@ return [
         'data' => [
             'rule' => 'sometimes',
         ],
+    ],
+    [
+        'id' => '87',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-17', // lender_now_finance_accommodations_payed_by_partner
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '88',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-18', // lender_now_finance_living_expenses_payed_by_partner
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
     ]
 ];

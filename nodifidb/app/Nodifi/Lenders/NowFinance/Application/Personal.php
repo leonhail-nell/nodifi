@@ -18,7 +18,7 @@ class Personal extends BaseApi
 
     const LOAN_TYPE = 'personal';
 
-    const LENDER_PREFIX = 'aux_now_finance_';
+    const LENDER_PREFIX = 'lender_now_finance_';
 
     private $endpointAccessSeeker = 'getCustomerAccessSeekerEligibility';
     private $endpointSubmitApp = 'customerApplicationSubmission';
@@ -140,29 +140,24 @@ class Personal extends BaseApi
         $livingExpensesDetails = $this->getLivingExpensesDetails($this->expenses, $this->enums);
         $accomodationExpensesDetails = $this->getAccommodationExpensesDetails($this->liabilities, $this->enums);
 
-        $auxExpenses = $this->application->auxExpenses()->get();
-        $auxExpense = LenderHelpers::aux($auxExpenses, self::LENDER_PREFIX.'expenses');
-
-        $auxIncomes = $this->application->auxIncomes()->get();
-        $auxIncome = LenderHelpers::aux($auxIncomes, 'aux_plenti_incomes');
-
         $termGroup = ($this->isJointApplication) ? self::NOW_FINANCE_JOINT_SLUG : self::NOW_FINANCE_INDIVIDUAL_SLUG;
 
         $params = [$this->application, $termGroup, $this->termSlugs, $this->isJointApplication];
 
         $termCommitments = $this->getTermCommitments($params);
+        
+        $primaryApplicantExp = $this->primaryApplicant->expenses()->first();
+        $primaryApplicantInc = $this->primaryApplicant->incomes()->first();
 
-        if (! empty($auxExpense)) {
-            $accommodationPayedByPartner = (! empty($auxExpense->accommodations_payed_by_partner)) ? $auxExpense->accommodations_payed_by_partner : 0;
+        $accommodationPayedByPartner = (! empty($primaryApplicantExp->lender_now_finance_accommodations_payed_by_partner)) ? $primaryApplicantExp->lender_now_finance_accommodations_payed_by_partner : 0;
 
-            $livingExpensesPayedByPartner = (! empty($auxExpense->living_expenses_payed_by_partner)) ? $auxExpense->living_expenses_payed_by_partner : 0;
-        }
+        $livingExpensesPayedByPartner = (! empty($primaryApplicantExp->lender_now_finance_living_expenses_payed_by_partner)) ? $primaryApplicantExp->lender_now_finance_living_expenses_payed_by_partner : 0;
 
         return array_merge($applicantEmployerDetails, $livingExpensesDetails, $accomodationExpensesDetails, $termCommitments, [
             'customer_id'=> "$customerId",
             'hash'=> "$hash",
 
-            'partner_employed'=> $auxIncome->partner_employed,
+            'partner_employed'=> $primaryApplicantInc->lender_now_finance_partner_employed,
             'accommodations_payed_by_partner'=> $accommodationPayedByPartner,
             'living_expenses_payed_by_partner'=> $livingExpensesPayedByPartner,
         ]);

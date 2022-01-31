@@ -545,8 +545,8 @@ return [
                 'reporting_period'           => 'reporting_periods',
                 'same_industry'              => 'boolean',
                 'situation_casual_under_20_hours' => 'boolean',
-                'industry' => 'lenders.plenti.industry',
-                'occupation' => 'lenders.plenti.occupation',
+                'lender_plenti_industry' => 'lenders.plenti.industry',
+                'lender_plenti_occupation' => 'lenders.plenti.occupation',
             ],
 
             'Leads' => [
@@ -568,8 +568,8 @@ return [
                 'sale_type'                     => 'sale_types',
                 'personal_loan_reason'          => 'personal_loan_reasons',
                 'finance_for_business_purposes' => 'boolean',
-                'customer_reason'               => 'lenders.plenti.customer_reason',
-                'customer_paid_method_when_loan_due' => 'lenders.plenti.customer_paid_method_when_loan_due',
+                'lender_plenti_customer_reason'               => 'lenders.plenti.customer_reason',
+                'lender_plenti_customer_paid_method_when_loan_due' => 'lenders.plenti.customer_paid_method_when_loan_due',
             ],
 
             'Occupancies' => [
@@ -586,7 +586,7 @@ return [
                 'marital_status'                   => 'marital_statuses',
                 'primary_country_of_citizenship'   => 'countries',
                 'visa'							   => 'visas',
-                'residency'   => 'lenders.plenti.residency',
+                'lender_plenti_residency'   => 'lenders.plenti.residency',
             ],
 
             'Purchases' => [
