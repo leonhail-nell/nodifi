@@ -18,12 +18,7 @@ class Schema extends BaseSchema
             'address'     => [],
             'assets'      => [],
             'liabilities' => [],
-            'validations' => 'exclude',
-            'aux-expenses'      => [
-                self::DATA => function () use ($resource) {
-                    return $resource->auxExpenses()->get();
-                },
-            ],
+            'validations' => 'exclude'
         ]);
     }
 }
