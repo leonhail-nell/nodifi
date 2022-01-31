@@ -6,6 +6,7 @@ use App\User;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\Support\Str;
 use Laravel\Socialite\Facades\Socialite;
+use SocialiteProviders\Manager\OAuth2\User as SocialiteUser;
 
 class SalesForceController
 {
@@ -23,7 +24,7 @@ class SalesForceController
         ));
     }
 
-    protected function nodifiUser(User $user): ?User
+    protected function nodifiUser(SocialiteUser $user): ?User
     {
         return User::firstWhere([
             'email' => $user->email,
