@@ -1265,19 +1265,5 @@ return [
         'data' => [
             'rule' => 'sometimes',
         ],
-    ],
-    [
-        'id'        => '87',
-        'resource'  => $resource,
-        'active'    => '1',
-        'strict'    => '1',
-        'level'     => 'record',
-        'validator' => 'PolymorphicAllowedAuxiliaryTypes',
-        'data' => [
-            "related" => [
-                "relationship"  => "aux-expenses",
-                "resource" => "expenses"
-            ]
-        ],
-    ],
+    ]
 ];
