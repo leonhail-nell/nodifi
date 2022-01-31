@@ -19,18 +19,9 @@ class GuestTokenAuthenticationTest extends TenantedTestCase
 
         $this
             ->withResourceType('applications')
-            ->doCreate([
-                'type' => 'applications',
-                'attributes' => (object) [],
-                'relationships' => [
-                    'group' => [
-                        'data' => [
-                            'type' => 'groups',
-                            'id' => (string) Resources::getModel('groups')->value('id'),
-                        ],
-                    ],
-                ],
-            ], [], [
+            ->doCreate($this->payload('create-application', [
+                'group' => (string) Resources::getModel('groups')->value('id'),
+            ]), [], [
                 'Authorization' => "Bearer {$this->guestToken($client)}",
             ])
             ->assertStatusCode(201);
