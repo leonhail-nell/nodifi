@@ -63,7 +63,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
         JsonApi::register('v1')->middleware('debug')->defaultController('JsonApiController')->routes(function ($api, $router) {
             // CORE ---------------------------------------------------------------------------------------
             $api->resource('users')->controller('UsersController')->relationships(function ($relation) {
-                $relation->hasMany('created-applications');
+                $relation->hasMany('owned-applications');
                 $relation->hasMany('applications');
                 $relation->hasMany('groups');
                 $relation->hasMany('roles');
