@@ -207,4 +207,9 @@ return [
         'active'      => 1,
         'name'        => 'lender_plenti_occupation',
     ],
+    [
+        'id'          => '42',
+        'active'      => 1,
+        'name'        => 'lender_now_finance_partner_employed',
+    ],
 ];

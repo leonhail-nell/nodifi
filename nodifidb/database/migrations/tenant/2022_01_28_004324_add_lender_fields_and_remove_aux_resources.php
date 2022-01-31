@@ -31,6 +31,7 @@ class AddLenderFieldsAndRemoveAuxResources extends Migration
         Schema::table('people', function (Blueprint $table) {
             $table->string('lender_plenti_residency')->after('visa')->nullable();
         });
+        
     }
 
     /**
@@ -51,19 +52,19 @@ class AddLenderFieldsAndRemoveAuxResources extends Migration
         Schema::table('people', function (Blueprint $table) {
             $table->dropColumn(['lender_plenti_residency']);
         });
-
+        
         Schema::create('aux_plenti_people', function (Blueprint $table) {
             $table->increments('id');
-            $table->unsignedInteger('application_id')->after('id')->nullable();
-            $table->unsignedInteger('person_id')->after('application_id')->nullable();
+            $table->unsignedInteger('application_id')->nullable();
+            $table->unsignedInteger('person_id')->nullable();
             $table->string('residency')->nullable();
             $table->timestamps();
         });
 
         Schema::create('aux_plenti_incomes', function (Blueprint $table) {
             $table->increments('id');
-            $table->unsignedInteger('application_id')->after('id')->nullable();
-            $table->unsignedInteger('income_id')->after('application_id')->nullable();
+            $table->unsignedInteger('application_id')->nullable();
+            $table->unsignedInteger('income_id')->nullable();
             $table->string('industry')->nullable();
             $table->string('occupation')->nullable();
             $table->timestamps();
@@ -71,12 +72,13 @@ class AddLenderFieldsAndRemoveAuxResources extends Migration
 
         Schema::create('aux_plenti_loans', function (Blueprint $table) {
             $table->increments('id');
-            $table->unsignedInteger('application_id')->after('id')->nullable();
-            $table->unsignedInteger('loan_id')->after('application_id')->nullable();
+            $table->unsignedInteger('application_id')->nullable();
+            $table->unsignedInteger('loan_id')->nullable();
             $table->text('customer_reason')->nullable();
             $table->text('customer_reason_explanation')->nullable();
             $table->text('customer_paid_method_when_loan_due')->nullable();
             $table->timestamps();
         });
+
     }
 }

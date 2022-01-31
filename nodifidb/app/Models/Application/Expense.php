@@ -24,6 +24,8 @@ class Expense extends Model
         'living_insurance',
         'living_education',
         'living_other_living_expenses',
+        'lender_now_finance_accommodations_payed_by_partner',
+        'lender_now_finance_living_expenses_payed_by_partner'
     ];
 
     /**
@@ -57,6 +59,8 @@ class Expense extends Model
         'living_insurance'             => 'double',
         'living_education'             => 'double',
         'living_other_living_expenses' => 'double',
+        'lender_now_finance_accommodations_payed_by_partner' => 'double',
+        'lender_now_finance_living_expenses_payed_by_partner' => 'double',
         'created_at'                   => 'datetime',
         'updated_at'                   => 'datetime',
     ];

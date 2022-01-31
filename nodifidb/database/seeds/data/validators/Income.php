@@ -2174,4 +2174,16 @@ return [
             'rule' => 'in:'.implode(',', config('values.lenders.plenti.occupation')),
         ],
     ],
+    [
+        'id' => '153',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '12-42', // lender_now_finance_partner_employed
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
 ];

@@ -44,7 +44,8 @@
             "estimated-gap-before-in-weeks": 23,
             "work-allowance-net-monthly": 0.93,
             "lender-plenti-industry": "Defence",
-            "lender-plenti-occupation": "Administrator"
+            "lender-plenti-occupation": "Administrator",
+            "lender-now-finance-partner-employed": 1
         },
         "relationships": {
             "application": {

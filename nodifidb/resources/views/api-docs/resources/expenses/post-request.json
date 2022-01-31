@@ -17,7 +17,9 @@
             "living-family-maintenance": 595.35,
             "living-insurance": 5886268.08,
             "living-education": 94.63,
-            "living-other-living-expenses": 3686396.28
+            "living-other-living-expenses": 3686396.28,
+            "lender-now-finance-accommodations-payed-by-partner": 25.5,
+            "lender-now-finance-living-expenses-payed-by-partner": 25.5
         },
         "relationships": {
             "application": {

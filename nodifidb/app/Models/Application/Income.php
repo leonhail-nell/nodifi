@@ -49,7 +49,8 @@ class Income extends Model
         'start_date',
         'end_date',
         'lender_plenti_industry',
-        'lender_plenti_occupation'
+        'lender_plenti_occupation',
+        'lender_now_finance_partner_employed'
     ];
 
     /**
@@ -109,6 +110,7 @@ class Income extends Model
         'work_allowance_net_monthly'        => 'double',
         'lender_plenti_industry'            => 'string',
         'lender_plenti_occupation'          => 'string',
+        'lender_now_finance_partner_employed'          => 'string',
         'created_at'                        => 'datetime',
         'updated_at'                        => 'datetime',
     ];
