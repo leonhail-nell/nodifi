@@ -85,6 +85,7 @@ class Expense extends Model
             'liabilities' => null,
             'kind'        => null,
             'validations' => null,
+            'auxExpenses' => null,
         ];
     }
 
@@ -147,6 +148,14 @@ class Expense extends Model
     public function kind()
     {
         return $this->belongsTo('\App\Models\Application\Kind');
+    }
+
+    /**
+     * Return auxExpenses attached.
+     */
+    public function auxExpenses()
+    {
+        return $this->hasMany('\App\Models\Application\Auxiliary\NowFinance\Expense');
     }
 
     /**

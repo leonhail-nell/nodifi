@@ -29,7 +29,8 @@
             "gender": "Male",
             "credit-status": "No Infringements",
             "comprehensive-credit-score": 500,
-            "visa": "457"
+            "visa": "457",
+            "lender-plenti-residency" : "auPermanentResident"
         },
         "relationships": {
             "application": {
@@ -115,14 +116,6 @@
                     "type": "kinds",
                     "id": "1"
                 }
-            },
-            "aux-people": {
-                "data": [
-                    {
-                        "type": "aux-plenti-people",
-                        "id": "1"
-                    }
-                ]
             }
         }
     }

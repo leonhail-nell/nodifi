@@ -42,7 +42,9 @@
             "start-date": "2017-02-07",
             "estimated-term-in-months": 11,
             "estimated-gap-before-in-weeks": 26,
-            "work-allowance-net-monthly": 8.1632659
+            "work-allowance-net-monthly": 8.1632659,
+            "lender-plenti-industry": "Defence",
+            "lender-plenti-occupation": "Administrator"
         },
         "relationships": {
             "application": {
@@ -90,14 +92,6 @@
                     {
                         "type": "assets",
                         "id": "2"
-                    }
-                ]
-            },
-            "aux-incomes": {
-                "data": [
-                    {
-                        "type": "aux-plenti-incomes",
-                        "id": "1"
                     }
                 ]
             },

@@ -42,7 +42,9 @@
             "start-date": "2020-06-29",
             "estimated-term-in-months": 5,
             "estimated-gap-before-in-weeks": 23,
-            "work-allowance-net-monthly": 0.93
+            "work-allowance-net-monthly": 0.93,
+            "lender-plenti-industry": "Defence",
+            "lender-plenti-occupation": "Administrator"
         },
         "relationships": {
             "application": {
@@ -98,14 +100,6 @@
                     "type": "kinds",
                     "id": "9-3"
                 }
-            },
-            "aux-incomes": {
-                "data": [
-                    {
-                        "type": "aux-plenti-incomes",
-                        "id": "1"
-                    }
-                ]
             },
             "validations": {
                 "meta": {

@@ -1,0 +1,23 @@
+{
+    "data": {
+        "type": "aux-now-finance-incomes",
+        "id": "1",
+        "attributes": {
+            "partner-employed": 1
+        },
+        "relationships": {
+            "application": {
+                "data": {
+                    "type": "applications",
+                    "id": "1"
+                }
+            },
+            "income": {
+                "data": {
+                    "type": "incomes",
+                    "id": "1"
+                }
+            }
+        }
+    }
+}

@@ -15,7 +15,7 @@ class Asset extends BaseApi
 
     const LOAN_TYPE = 'asset';
 
-    const LENDER_PREFIX = 'aux_plenti_';
+    const LENDER_PREFIX = 'lender_plenti_';
 
     private $endpoint = 'lenderApplication?version=v2';
 
@@ -134,19 +134,10 @@ class Asset extends BaseApi
 
         $ownershipStatus = $this->mapOwnershipStatusFullapp($assets, $address['Current Occupancy']);
 
-        // * AUX Fields -------------------------------------
-        $auxPeople = $person->auxPeople;
-        $auxLoans = $loan->auxLoans;
-        $auxIncomes = $income->auxIncomes;
-
-        $auxPerson = LenderHelpers::aux($auxPeople, self::LENDER_PREFIX.'people');
-        $auxLoan = LenderHelpers::aux($auxLoans, self::LENDER_PREFIX.'loans');
-        $auxIncome = LenderHelpers::aux($auxIncomes, self::LENDER_PREFIX.'incomes');
-
         // * Array Map -------------------------------------
 
         $secIncomesArr = $this->getSecondaryIncomes($secondaryIncomes, $this->enums);
-        $employmentArr = $this->mapEmployment($income, $this->enums, $auxIncome);
+        $employmentArr = $this->mapEmployment($income, $this->enums);
         $debtsArr = $this->mapDebts($liabilities, $this->enums);
 
         $isLocal = config('app.env') != 'production' ? true : false;
@@ -166,7 +157,7 @@ class Asset extends BaseApi
                         'isoString' => date('Y-m-d\TH:i:s', strtotime($person->date_of_birth)),
                     ],
                     'maritalStatus' => $this->enums['marital_status'][$person->marital_status],
-                    'residency' => $auxPerson->residency ?? null,
+                    'residency' => $person->lender_plenti_residency ?? null,
                 ],
                 'contact' => [
                     'mobileNumber' => $person->mobile_phone,
@@ -255,9 +246,9 @@ class Asset extends BaseApi
                     'enableBalloonPayment' => ! empty($loan->quoted_balloon) ? true : false,
                     'balloonPaymentAmount' => $loan->quoted_balloon ?? 0,
                     'balloonPaymentPercentage' => $loan->quoted_balloon > 0 ? ($loan->quoted_balloon / $purchase->required_loan_amount) * 100 : 0,
-                    'customerReason' => $auxLoan->customer_reason ?? null,
-                    'customerReasonExplanation' => $auxLoan->customer_reason_explanation ?? null,
-                    'customerPaidMethodWhenLoanDue' => $auxLoan->customer_paid_method_when_loan_due ?? null,
+                    'customerReason' => $loan->lender_plenti_customer_reason ?? null,
+                    'customerReasonExplanation' => $loan->lender_plenti_customer_reason_explanation ?? null,
+                    'customerPaidMethodWhenLoanDue' => $loan->lender_plenti_customer_paid_method_when_loan_due ?? null,
                 ],
             ],
         ];

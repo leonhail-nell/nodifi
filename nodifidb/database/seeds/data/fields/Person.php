@@ -147,4 +147,9 @@ return [
         'active'      => 1,
         'name'        => 'visa',
     ],
+    [
+        'id'          => '30',
+        'active'      => 1,
+        'name'        => 'lender_plenti_residency',
+    ],
 ];

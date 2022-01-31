@@ -55,4 +55,9 @@ class Adapter extends FamAdapter
     {
         return $this->hasMany();
     }
+
+    protected function auxExpenses()
+    {
+        return $this->hasMany();
+    }
 }
