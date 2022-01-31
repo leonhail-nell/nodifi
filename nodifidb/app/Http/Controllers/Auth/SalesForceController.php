@@ -17,11 +17,13 @@ class SalesForceController
 
     public function handleProviderCallback()
     {
-        return Redirect::to($this->redirectUrl(
-            $this->nodifiUser(
-                Socialite::driver('salesforce')->user()
-            )
-        ));
+        $nodifiUser = $this->nodifiUser(
+            Socialite::driver('salesforce')->user()
+        );
+
+        return Redirect::to(
+            $this->redirectUrl($nodifiUser)
+        );
     }
 
     protected function nodifiUser(SocialiteUser $user): ?User
