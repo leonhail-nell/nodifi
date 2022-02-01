@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Feature;
+namespace Tests\Feature\Permissions;
 
 use App\Http\Helpers\JsonApi\Resources;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
@@ -15,7 +15,7 @@ class GuestApplicationTest extends TenantedTestCase
     // Guest user
 
     /** @test */
-    public function it_allows_a_guest_to_create_their_own_application()
+    public function it_allows_a_guest_to_create_their_guest_application()
     {
         $this
             ->withResourceType('applications')
@@ -28,7 +28,7 @@ class GuestApplicationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_allows_a_guest_to_read_their_own_application()
+    public function it_allows_a_guest_to_read_their_guest_application()
     {
         $application = factory(Resources::getClass('applications'))->state('guest')->create();
 
@@ -45,7 +45,7 @@ class GuestApplicationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_allows_a_guest_to_update_their_own_application()
+    public function it_allows_a_guest_to_update_their_guest_application()
     {
         $application = factory(Resources::getClass('applications'))->state('guest')->create();
         $person = factory(Resources::getClass('people'))->create();
@@ -70,7 +70,7 @@ class GuestApplicationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_disallows_a_guest_to_delete_their_own_application()
+    public function it_disallows_a_guest_to_delete_their_guest_application()
     {
         $application = factory(Resources::getClass('applications'))->state('guest')->create();
 
