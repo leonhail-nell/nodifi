@@ -3,6 +3,7 @@
 namespace App\Http\Helpers\Tests;
 
 use App\Http\Helpers\JsonApi\Resources;
+use Illuminate\Database\Eloquent\FactoryBuilder;
 
 class FactoryHelpers
 {
@@ -12,8 +13,8 @@ class FactoryHelpers
         $count = max(1, $count);
 
         return $count == 1
-            ? factory(Resources::getClass($name))->make($data)
-            : factory(Resources::getClass($name), $count)->make($data);
+            ? static::factory($name)->make($data)
+            : static::factory($name)->times($count)->make($data);
     }
 
     // the reason for this function is to avoid errors with polymorphic relationships in the json api package
@@ -43,5 +44,10 @@ class FactoryHelpers
     public static function getRandomRecords($resource, $filter = [], $count = 1)
     {
         return Resources::getRandomRecords($resource, $filter, $count);
+    }
+
+    public static function factory($name): FactoryBuilder
+    {
+        return factory(Resources::getClass($name));
     }
 }
