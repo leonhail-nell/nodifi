@@ -16,7 +16,7 @@ class Step extends FlexModel
      *
      * @var array
      */
-    protected $fillable = [/* 'flow_id', 'layout_id',  */'index', 'name'];
+    protected $fillable = [/* 'flow_id', 'layout_id',  */'index', 'name', 'css_class'];
 
     protected $casts = [
         'id'                  => 'integer',
@@ -24,6 +24,7 @@ class Step extends FlexModel
         'layout_id'           => 'integer',
         'index'               => 'integer',
         'name'                => 'string',
+        'css_class'           => 'string',
         'can_bypass'          => 'integer',
         'created_at'          => 'datetime',
         'updated_at'          => 'datetime',

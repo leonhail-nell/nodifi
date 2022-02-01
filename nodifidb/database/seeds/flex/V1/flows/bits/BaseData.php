@@ -632,6 +632,12 @@ class BaseData
             'description' => 'B2B full application for consumer personal bid loans with app owner info in sidebar.',
             'config' => 'b2b/b2b-consumer-personal-bid-5.json',
         ],
+        // FLX-7276 Lender Flow Theme Support
+        [
+            'slug' => 'flow-theme-test',
+            'description' => 'B2C full application for consumer asset loans test flow for theme support.',
+            'config' => 'test/flow-theme-test.json',
+        ],
     ];
 
     public static function flows()
