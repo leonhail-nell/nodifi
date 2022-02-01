@@ -19,6 +19,7 @@ use Tests\Concerns\CleansUpTenants;
  * @method \App\User getAppManager()
  * @method \App\User getAppViewer()
  * @method \App\User getUserManager()
+ * @method \App\User getGroupAppManager()
  * @method \App\User getGroupUserManager()
  * @method \App\User getUser()
  */
