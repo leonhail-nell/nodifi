@@ -3,6 +3,7 @@
 namespace Tests\Feature\Permissions;
 
 use App\Http\Helpers\JsonApi\Resources;
+use App\Http\Helpers\Tests\FactoryHelpers;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Tests\Concerns\CreatesGuestTokens;
 use Tests\TenantedTestCase;
@@ -20,17 +21,19 @@ class GuestApplicationTest extends TenantedTestCase
         $this
             ->withResourceType('applications')
             ->doCreate($this->payload('create-application', [
-                'group' => (string) Resources::getModel('groups')->value('id'),
+                'group' => Resources::getModel('groups')->value('id'),
             ]), [], [
                 'Authorization' => "Bearer {$this->guestToken()}",
             ])
-            ->assertStatusCode(201);
+            ->assertStatus(201);
+
+        $this->assertSame(1, Resources::getModel('applications')->count());
     }
 
     /** @test */
     public function it_allows_a_guest_to_read_their_guest_application()
     {
-        $application = factory(Resources::getClass('applications'))->state('guest')->create();
+        $application = FactoryHelpers::factory('applications')->state('guest')->create();
 
         $this
             ->withResourceType('applications')
@@ -41,14 +44,15 @@ class GuestApplicationTest extends TenantedTestCase
             ], [
                 'Authorization' => "Bearer {$this->guestToken()}",
             ])
+            ->assertFetchedOne($application)
             ->assertOk();
     }
 
     /** @test */
     public function it_allows_a_guest_to_update_their_guest_application()
     {
-        $application = factory(Resources::getClass('applications'))->state('guest')->create();
-        $person = factory(Resources::getClass('people'))->create();
+        $application = FactoryHelpers::factory('applications')->state('guest')->create();
+        $person = FactoryHelpers::factory('people')->create();
 
         $this
             ->withResourceType('applications')
@@ -72,7 +76,7 @@ class GuestApplicationTest extends TenantedTestCase
     /** @test */
     public function it_disallows_a_guest_to_delete_their_guest_application()
     {
-        $application = factory(Resources::getClass('applications'))->state('guest')->create();
+        $application = FactoryHelpers::factory('applications')->state('guest')->create();
 
         $this
             ->withResourceType('applications')
@@ -84,13 +88,17 @@ class GuestApplicationTest extends TenantedTestCase
                 'Authorization' => "Bearer {$this->guestToken()}",
             ])
             ->assertForbidden();
+
+        $this->assertTrue(
+            Resources::getModel('applications')->where('id', $application->id)->exists()
+        );
     }
 
     /** @test */
     public function it_disallows_a_guest_to_read_another_guests_application()
     {
-        $mine = factory(Resources::getClass('applications'))->state('guest')->create();
-        $theirs = factory(Resources::getClass('applications'))->state('guest')->create();
+        $mine = FactoryHelpers::factory('applications')->state('guest')->create();
+        $theirs = FactoryHelpers::factory('applications')->state('guest')->create();
 
         $this
             ->withResourceType('applications')
@@ -107,8 +115,8 @@ class GuestApplicationTest extends TenantedTestCase
     /** @test */
     public function it_disallows_a_guest_to_update_another_guests_application()
     {
-        $mine = factory(Resources::getClass('applications'))->state('guest')->create();
-        $theirs = factory(Resources::getClass('applications'))->state('guest')->create();
+        $mine = FactoryHelpers::factory('applications')->state('guest')->create();
+        $theirs = FactoryHelpers::factory('applications')->state('guest')->create();
 
         $person = factory(Resources::getClass('people'))->create();
 
@@ -125,13 +133,17 @@ class GuestApplicationTest extends TenantedTestCase
                 'Authorization' => "Bearer {$this->guestToken()}",
             ])
             ->assertForbidden();
+
+        $this->assertTrue(
+            $theirs->whereHas('people', fn ($q) => $q->where('id', $person->id))->doesntExist()
+        );
     }
 
     /** @test */
     public function it_disallows_a_guest_to_delete_another_guests_application()
     {
-        $mine = factory(Resources::getClass('applications'))->state('guest')->create();
-        $theirs = factory(Resources::getClass('applications'))->state('guest')->create();
+        $mine = FactoryHelpers::factory('applications')->state('guest')->create();
+        $theirs = FactoryHelpers::factory('applications')->state('guest')->create();
 
         $this
             ->withResourceType('applications')
@@ -143,6 +155,10 @@ class GuestApplicationTest extends TenantedTestCase
                 'Authorization' => "Bearer {$this->guestToken()}",
             ])
             ->assertForbidden();
+
+        $this->assertTrue(
+            Resources::getModel('applications')->where('id', $theirs->id)->exists()
+        );
     }
 
     // Group app manager
