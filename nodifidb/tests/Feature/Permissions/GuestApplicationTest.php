@@ -238,25 +238,62 @@ class GuestApplicationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_disallows_a_group_app_manager_to_create_a_guest_application_in_another_group()
+    public function it_disallows_a_group_app_manager_to_create_a_guest_application_in_a_group_they_are_not_in()
     {
-        $this->markTestIncomplete();
+        $this->markTestIncomplete('Need to clarify permissions for this scenario.');
+
+        Passport::actingAs($this->getGroupAppManager());
+
+        $group = FactoryHelpers::factory('groups')->create();
+
+        $this
+            ->withResourceType('applications')
+            ->doCreate($this->payload('create-application', [
+                'group' => $group->id,
+            ]))
+            ->assertForbidden();
     }
 
     /** @test */
-    public function it_disallows_a_group_app_manager_to_read_a_guest_application_in_another_group()
+    public function it_disallows_a_group_app_manager_to_read_a_guest_application_in_a_group_they_are_not_in()
     {
-        $this->markTestIncomplete();
+        $this->markTestIncomplete('Need to clarify permissions for this scenario.');
+
+        Passport::actingAs($this->getGroupAppManager());
+
+        $application = FactoryHelpers::factory('applications')->create([
+            'group_id' => FactoryHelpers::factory('groups'),
+        ]);
+
+        $this
+            ->withResourceType('applications')
+            ->doRead($application->id)
+            ->assertStatus(403);
     }
 
     /** @test */
-    public function it_disallows_a_group_app_manager_to_update_a_guest_application_in_another_group()
+    public function it_disallows_a_group_app_manager_to_update_a_guest_application_in_a_group_they_are_not_in()
     {
-        $this->markTestIncomplete();
+        $this->markTestIncomplete('Need to clarify permissions for this scenario.');
+
+        Passport::actingAs($this->getGroupAppManager());
+
+        $person = FactoryHelpers::factory('people')->create();
+        $application = FactoryHelpers::factory('applications')->create([
+            'group_id' => FactoryHelpers::factory('groups'),
+        ]);
+
+        $this
+            ->withResourceType('applications')
+            ->doUpdate($this->payload('update-application', [
+                'applicationId' => $application->id,
+                'personId' => $person->id,
+            ]))
+            ->assertStatus(403);
     }
 
     /** @test */
-    public function it_disallows_a_group_app_manager_to_delete_a_guest_application_in_another_group()
+    public function it_disallows_a_group_app_manager_to_delete_a_guest_application_in_a_group_they_are_not_in()
     {
         $this->markTestIncomplete();
     }
