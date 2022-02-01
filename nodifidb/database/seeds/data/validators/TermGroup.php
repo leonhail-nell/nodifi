@@ -9,7 +9,7 @@ return [
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
-        'field_id' => '57-1',
+        'field_id' => '54-1',
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'required',
@@ -21,7 +21,7 @@ return [
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
-        'field_id' => '57-1',
+        'field_id' => '54-1',
         'validator' => 'CommonStrictRules',
         'data' => [
             'validation' => 'uniqueSlug',
@@ -33,7 +33,7 @@ return [
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
-        'field_id' => '57-1', // slug
+        'field_id' => '54-1', // slug
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
@@ -45,7 +45,7 @@ return [
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
-        'field_id' => '57-2', // description
+        'field_id' => '54-2', // description
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
@@ -57,7 +57,7 @@ return [
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
-        'field_id' => '57-3', // source
+        'field_id' => '54-3', // source
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
@@ -69,7 +69,7 @@ return [
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
-        'field_id' => '57-3', // source"
+        'field_id' => '54-3', // source"
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'in:'.implode(',', config('values.sources')),

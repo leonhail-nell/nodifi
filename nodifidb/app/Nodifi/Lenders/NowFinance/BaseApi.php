@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Lenders\NowFinance;
 
+use App\Http\Controllers\EmailController;
 use App\Http\Helpers\LenderHelpers;
 use App\Http\Helpers\Tests\CommonHelpers;
 use App\Nodifi\Lenders\Traits\NowFinance as NowFinanceTraits;
@@ -16,6 +17,8 @@ abstract class BaseApi
     protected $name = 'now-finance';
     protected $logo = 'lender-logo-nowfinance';
     private $application;
+    private $url;
+    private $request;
 
     protected $quoteResponse = [
         'name' => 'NowFinance',
@@ -39,8 +42,11 @@ abstract class BaseApi
     {
         $this->application = $application;
 
+        //* Load all the enums
         $lenderName = ucfirst(Str::camel($this->name));
         $this->enums = LenderHelpers::getEnumValues($lenderName);
+
+        $this->termSlugs = LenderHelpers::getTermSlugsValues($lenderName);
     }
 
     protected function data()
@@ -55,31 +61,12 @@ abstract class BaseApi
         return $this->runLender();
     }
 
-    protected function preparePayload()
+    protected function setRequest($endpoint, $payload)
     {
-        $loan = $this->application->loan;
-        $person = $this->application->primaryApplicant();
-
-        $orginationFeeCriteria = $this->getOriginationFeeCriteria($loan->lead_loan_amount);
-        $originationFee = min($loan->requested_broker_fee, $orginationFeeCriteria);
-
-        return [
-            'score' => $person->comprehensive_credit_score,
-            'loan_amount' => $loan->lead_loan_amount,
-            'term_in_months' => $loan->quoted_term_months,
-            'billing_frequency' => $this->enums['billing_frequency'][$loan->requested_payment_frequency],
-            'origination_fee' => $originationFee,
-        ];
-    }
-
-    protected function post($payload, $endpoint)
-    {
-        $client = new Client();
-
-        $url = config('services.'.$this->name.'.url').'/'.$endpoint;
+        $url = config('services.'.$this->name.'.url');
         $tokenKey = config('services.'.$this->name.'.token-key');
 
-        $request = [
+        $this->request = [
             'headers' => [
                 'Content-Type' => 'application/json',
                 'Accept' => 'application/json',
@@ -88,15 +75,43 @@ abstract class BaseApi
             'body' => json_encode($payload),
         ];
 
+        $this->url = $url.'/'.$endpoint;
+    }
+
+    protected function post($payload)
+    {
+        $client = new Client();
+
+        $endpoint = (strpos($this->url, 'getCustomerAccessSeekerEligibility') !== false) ? 'getCustomerAccessSeekerEligibility' : false;
+
+        if (! $endpoint) {
+            $endpoint = (strpos($this->url, 'customerApplicationSubmission') !== false) ? 'customerApplicationSubmission' : false;
+        }
+
+        // * email sent to chris
+        if (config('app.env') == 'dev' && ($endpoint)) {
+            $nodifiURL = LenderHelpers::getApplicationURL($this->application);
+
+            $emailData = [
+                'to' => 'chris.sims@nodifi.com.au',
+                'cc' => ['joy.tapar@nodifi.com.au', 'vianca.aquino@nodifi.com.au'],
+                'subject' => ucfirst(config('app.env')).' - Now Finance JSON Request - '.$endpoint,
+                'body' =>  ['url'=> $nodifiURL, 'body' =>  json_encode($payload)],
+                'template' => 'emails/templates/bits/any',
+            ];
+
+            $email = new EmailController((object) $emailData);
+            $email->sendMail();
+        }
+
         try {
-            $response = $client->request('POST', $url, $request);
+            $response = $client->request('POST', $this->url, $this->request);
             $response = $response->getBody()->getContents();
         } catch (\Exception $exception) {
-            
             if (config('app.env') == 'production' && $endpoint != 'getCustomerRate') {
                 $data = [
                     'application' => $this->application,
-                    'api-endpoint' => $url,
+                    'api-endpoint' => $endpoint,
                     'error-message' => $exception->getMessage(),
                     'request-payload' => json_encode($payload),
                 ];
@@ -107,7 +122,7 @@ abstract class BaseApi
             }
 
             Log::error('Application ID: '.$this->application->id.' | NowFinance unable to run: '.$exception->getMessage().' | Payload : '.json_encode($payload));
-            
+
             return [
                 'code' => 500,
                 'message' => 'NowFinance unable to run. It might be an internal error.',

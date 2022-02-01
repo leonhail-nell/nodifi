@@ -19,10 +19,10 @@
             <li><a href="#relationship-update-strategies__default"> Default </a></li>
             <li><a href="#relationship-update-strategies__multiple-strategies"> Multiple Strategies </a></li>
         </ul>
-        <li><b><a href="#aux-resources"> Auxiliary Resources </a></b></li>
+        {{-- <li><b><a href="#aux-resources"> Auxiliary Resources </a></b></li>
         <ul>
             <li><a href="#aux-resource-relationships"> Auxiliary Resource Relationships </a></li>
-        </ul>
+        </ul> --}}
     </ul>
     
 </div>
@@ -489,7 +489,7 @@
 }
 </code></pre>
 
-    <a class="anchor" id="aux-resources"></a>
+    {{-- <a class="anchor" id="aux-resources"></a>
 	<h3 class="item-title">Auxiliary Resources</h3>
     <p>Auxiliary Resources are the supplementary support to <strong>FAM resources</strong>. CRUD operations are also performed on these resources via Get, Post, Patch and Delete methods. Post and Patch methods require a payload to describe the data you wish to write.</p>
     
@@ -512,7 +512,7 @@
     
     <h4 class="item-title">More Info on Auxiliary Resources</h3>
 
-     <p>Each resource is documented in detail on its page, found under the <strong>Aux Resources</strong> category in the left sidebar menu.</p>
+     <p>Each resource is documented in detail on its page, found under the <strong>Aux Resources</strong> category in the left sidebar menu.</p> --}}
 
 
 	</div> {{-- end of .item #introduction div --}}
