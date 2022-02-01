@@ -5,6 +5,7 @@ namespace Tests\Feature\Permissions;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\Tests\FactoryHelpers;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
+use Laravel\Passport\Passport;
 use Tests\Concerns\CreatesGuestTokens;
 use Tests\TenantedTestCase;
 
@@ -166,25 +167,74 @@ class GuestApplicationTest extends TenantedTestCase
     /** @test */
     public function it_allows_a_group_app_manager_to_create_a_guest_application_in_their_own_group()
     {
-        $this->markTestIncomplete();
+        Passport::actingAs($actor = $this->getGroupAppManager());
+
+        $this
+            ->withResourceType('applications')
+            ->doCreate($this->payload('create-application', [
+                'group' => $actor->groups->first()->id,
+            ]))
+            ->assertStatus(201);
+
+        $this->assertSame(1, Resources::getModel('applications')->count());
     }
 
     /** @test */
     public function it_allows_a_group_app_manager_to_read_a_guest_application_in_their_own_group()
     {
-        $this->markTestIncomplete();
+        Passport::actingAs($actor = $this->getGroupAppManager());
+
+        $application = FactoryHelpers::factory('applications')->state('guest')->create([
+            'group_id' => $actor->groups()->value('id'),
+        ]);
+
+        $this
+            ->withResourceType('applications')
+            ->doRead($application->id)
+            ->assertFetchedOne($application)
+            ->assertOk();
     }
 
     /** @test */
     public function it_allows_a_group_app_manager_to_update_a_guest_application_in_their_own_group()
     {
-        $this->markTestIncomplete();
+        Passport::actingAs($actor = $this->getGroupAppManager());
+
+        $person = FactoryHelpers::factory('people')->create();
+        $application = FactoryHelpers::factory('applications')->state('guest')->create([
+            'group_id' => $actor->groups()->value('id'),
+        ]);
+
+        $this
+            ->withResourceType('applications')
+            ->doUpdate($this->payload('update-application', [
+                'applicationId' => $application->id,
+                'personId' => $person->id,
+            ]))
+            ->assertOk();
+
+        $this->assertTrue(
+            $application->whereHas('people', fn ($q) => $q->where('id', $person->id))->exists()
+        );
     }
 
     /** @test */
     public function it_allows_a_group_app_manager_to_delete_a_guest_application_in_their_own_group()
     {
-        $this->markTestIncomplete();
+        Passport::actingAs($actor = $this->getGroupAppManager());
+
+        $application = FactoryHelpers::factory('applications')->state('guest')->create([
+            'group_id' => $actor->groups()->value('id'),
+        ]);
+
+        $this
+            ->withResourceType('applications')
+            ->doDelete($application->id)
+            ->assertNoContent();
+
+        $this->assertTrue(
+            Resources::getModel('applications')->where('id', $application->id)->doesntExist()
+        );
     }
 
     /** @test */
