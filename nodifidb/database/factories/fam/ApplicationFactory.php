@@ -22,5 +22,7 @@ $factory->state(Application::class, 'owned', function () {
 });
 
 $factory->afterMaking(Application::class, function ($resource) {
-    $resource->group()->associate(Group::first());
+    if (! $resource->group_id) {
+        $resource->group()->associate(Group::first());
+    }
 });
