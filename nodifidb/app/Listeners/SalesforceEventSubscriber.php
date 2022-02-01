@@ -95,6 +95,7 @@ class SalesforceEventSubscriber implements ShouldQueue
             case 'Tick n Flick':
             case 'Quick Quote':
             case 'Price My Car':
+            case 'Start Quote':
                 $job = new LeadCompleted($event->lead);
                 $job->handle();
                 break;

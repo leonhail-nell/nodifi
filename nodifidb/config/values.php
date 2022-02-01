@@ -635,9 +635,9 @@ return [
     ],
     'forms' => [
         'Start Quote',
-        'Quick Quote',
-        'Pre-Approval',
-        'Credit Check',
+        // 'Quick Quote',
+        // 'Pre-Approval',
+        // 'Credit Check',
         'Tick n Flick',
         'Scenario',
         'Price My Car',
