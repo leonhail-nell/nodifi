@@ -402,7 +402,7 @@ trait Plenti
         }
     }
 
-    public function mapEmployment($income, $enum, $auxIncome)
+    public function mapEmployment($income, $enum)
     {
         $type = null;
         $kind = Helpers::getKindName('Income', $income->kind->id);
@@ -421,8 +421,8 @@ trait Plenti
             return [
                 'type' => $type,
                 'employer' => $income->employer_name ?? 'N/A',
-                'industry' => $auxIncome->industry ?? null,
-                'occupation' =>  $auxIncome->occupation ?? null,
+                'industry' => $income->lender_plenti_industry ?? null,
+                'occupation' =>  $income->lender_plenti_occupation ?? null,
                 'years' => $numberOfYears,
                 'months' => $numberOfMonths,
                 'isCurrent' => true,

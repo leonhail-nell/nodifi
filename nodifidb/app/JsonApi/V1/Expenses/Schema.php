@@ -18,7 +18,7 @@ class Schema extends BaseSchema
             'address'     => [],
             'assets'      => [],
             'liabilities' => [],
-            'validations' => 'exclude',
+            'validations' => 'exclude'
         ]);
     }
 }

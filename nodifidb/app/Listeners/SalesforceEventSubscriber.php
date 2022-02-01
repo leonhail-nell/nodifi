@@ -94,8 +94,8 @@ class SalesforceEventSubscriber implements ShouldQueue
         switch ($event->lead->form) {
             case 'Tick n Flick':
             case 'Quick Quote':
-            // case 'Pre-Approval':
-            // case 'Credit Check':
+            case 'Price My Car':
+            case 'Start Quote':
                 $job = new LeadCompleted($event->lead);
                 $job->handle();
                 break;

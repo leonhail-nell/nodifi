@@ -91,7 +91,6 @@ return [
         'mappings'         => \App\Models\Application\Mapping::class,
         'mapping-results'  => \App\Models\Application\MappingResult::class,
         'file-notes'       => \App\Models\Application\FileNote::class,
-        'aux-plenti-people' => \App\Models\Application\AuxPlentiPerson::class,
         'terms'            => \App\Models\Application\Term::class,
         'term-groups'      => \App\Models\Application\TermGroup::class,
         'commitments'      => \App\Models\Application\Commitment::class,
@@ -99,11 +98,6 @@ return [
         'events'           => \App\Models\Application\Event::class,
         'event-logs'       => \App\Models\Application\EventLog::class,
         'lender-subs'       => \App\Models\Application\LenderSub::class,
-
-        // aux
-        'aux-plenti-people' => \App\Models\Application\Auxiliary\Plenti\Person::class,
-        'aux-plenti-incomes' => \App\Models\Application\Auxiliary\Plenti\Income::class,
-        'aux-plenti-loans' => \App\Models\Application\Auxiliary\Plenti\Loan::class,
 
         // flex
         'blocks'        => \App\Models\Flex\Block::class,
