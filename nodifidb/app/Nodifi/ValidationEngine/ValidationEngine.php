@@ -9,6 +9,7 @@ use App\Models\Application\Validation;
 use App\Models\Application\ValidationRule;
 use App\Nodifi\ValidationEngine\Validators\NotImplementedValidator;
 use App\Nodifi\ValidationEngine\Validators\Validator;
+use App\Nodifi\ValidationEngine\Validators\StrictRulesValidator;
 use CloudCreativity\LaravelJsonApi\Document\Error;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Log;
@@ -223,6 +224,14 @@ abstract class ValidationEngine
             }
         }
 
+        $validator = new StrictRulesValidator();
+        $validator->validateRequest($resource, new ValidationRule);
+
+        if (!$validator->passed()) {
+            return $validator->message();
+        }
+
+        return null;
     }
 
     /**

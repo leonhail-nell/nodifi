@@ -2,6 +2,7 @@
 
 namespace App\Http\Helpers;
 
+use App\Http\Controllers\EmailController;
 use App\Http\Helpers\Tests\CommonHelpers;
 use App\Models\Application\Term;
 
@@ -81,14 +82,28 @@ class LenderHelpers
         $flowsStatuses = $application->flowStatuses;
 
         foreach ($flowsStatuses as $key => $flowStatus) {
-
             if (strpos($flowStatus->flow->slug, 'b2b') !== false) {
-
                 $flow = $flowStatus->flow->slug;
                 $step = $flowStatus->current_step;
             }
         }
 
-        return getNodifiCloudUrl() . '/' . 'nodifi/flows/' . $flow . '/' . $step . '/' . $guid;
+        return getNodifiCloudUrl().'/'.'nodifi/flows/'.$flow.'/'.$step.'/'.$guid;
+    }
+
+    public static function sendErrorEmailNotif($data, $lenderName)
+    {
+        $nodifiURL = self::getApplicationURL($data['application']);
+
+        $emailData = [
+                'to' => ['joy.tapar@nodifi.com.au', 'vianca.aquino@nodifi.com.au', 'chris.sims@nodifi.com.au'],
+                // 'cc' => ['joy.tapar@nodifi.com.au', 'vianca.aquino@nodifi.com.au'],
+                'subject' => ucfirst(config('app.env')).' - '.$lenderName.' Internal Error',
+                'body' =>  ['url' => $nodifiURL, 'application-id' => $data['application']->id, 'api-endpoint' => $data['api-endpoint'], 'error-message' => $data['error-message'], 'request-payload' => $data['request-payload']],
+                'template' => 'emails/templates/bits/error-lender-api',
+            ];
+
+        $email = new EmailController((object) $emailData);
+        $email->sendMail();
     }
 }

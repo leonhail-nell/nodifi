@@ -7,6 +7,8 @@ use Illuminate\Support\Facades\Log;
 
 class Personal extends BaseApi
 {
+    private $endpoint = 'getCustomerRate';
+
     protected function runLender()
     {
         $application = $this->data();
@@ -15,7 +17,7 @@ class Personal extends BaseApi
         $validate = $this->getValidation($payload);
 
         if (! $validate->fails()) {
-            $results = $this->callAPI($payload);
+            $results = $this->post($payload, $this->endpoint);
 
             if (! isset($results['code'])) {
                 $this->formatResponse($results, $application);
@@ -46,7 +48,7 @@ class Personal extends BaseApi
         }
 
         $termInMonths = $response['data']['loan_term'];
-        $monthlyPayment = $response['data']['repayment_amount'];
+        $monthlyPayment = $this->getMonthlyPayment($response['data']['repayment_frequency'], $response['data']['repayment_amount']);
         $amountFinance = $response['data']['total_amount_inc_fees'];
         $originationFee = (isset($response['data']['origination_fee'])) ? $response['data']['origination_fee'] : $response['origination_fee'];
 
@@ -77,6 +79,5 @@ class Personal extends BaseApi
                 return $rateEstimate;
             }
         }
-
     }
 }

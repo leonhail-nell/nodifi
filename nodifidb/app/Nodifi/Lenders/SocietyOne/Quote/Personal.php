@@ -7,6 +7,8 @@ use Illuminate\Support\Facades\Log;
 
 class Personal extends BaseApi
 {
+    private $endpoint = 'get-rate-estimate';
+
     protected function runLender()
     {
         $application = $this->data();
@@ -15,7 +17,7 @@ class Personal extends BaseApi
         $validate = $this->getValidation($payload);
 
         if (! $validate->fails()) {
-            $results = $this->callAPI($payload);
+            $results = $this->post($payload, $this->endpoint);
 
             if (! isset($results['code'])) {
                 $this->formatResponse($results, $application);
@@ -77,6 +79,5 @@ class Personal extends BaseApi
                 return $rateEstimate;
             }
         }
-
     }
 }

@@ -17,12 +17,9 @@ class Asset extends BaseApi
 
     const LENDER_PREFIX = 'aux_plenti_';
 
-    protected $updateURL = 'FinanceQuote/application/';
-
-    protected $param = '?version=v2';
+    private $endpoint = 'lenderApplication?version=v2';
 
     private $request;
-    private $endpoint;
     private $payload;
 
     protected function runLender()
@@ -38,7 +35,7 @@ class Asset extends BaseApi
 
         $this->setPostRequest();
 
-        $response = $this->post($this->request, $this->endpoint.$this->param);
+        $response = $this->post($this->request, $this->endpoint);
 
         if (is_array($response)) {
             abort('400', $response['message']);
@@ -77,7 +74,6 @@ class Asset extends BaseApi
     private function setPostRequest()
     {
         $this->request = $this->setRequest(self::LOAN_TYPE, $this->payload);
-        $this->endpoint = config('services.'.$this->name.'.full-app.url');
     }
 
     private function setPatchRequest()
@@ -231,7 +227,7 @@ class Asset extends BaseApi
                 'broker' => [
                     'brokerEmail' => $isLocal ? 'carol.he+positivelending2@plenti.com.au' : $broker->email,
                     'brokerageAmount' => $brokerageAmount ?? 0,
-                    'rateDiscount' => $loan->customer_discount_rate ?? 0,
+                    'rateDiscount' => $loan->customer_discount_rate * 100 ?? 0,
                 ],
                 'debts' => $debtsArr, // * Debts can be 1 or more
                 'loan' => [

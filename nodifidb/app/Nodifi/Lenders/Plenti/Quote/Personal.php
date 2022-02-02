@@ -7,6 +7,9 @@ use Illuminate\Support\Facades\Log;
 
 class Personal extends BaseApi
 {
+
+    private $endpoint = 'FinanceQuote/application/quote';
+
     protected function runLender()
     {
         $application = $this->data();
@@ -15,10 +18,9 @@ class Personal extends BaseApi
         $validate = $this->getValidation($payload);
 
         $request = $this->setRequest('personal', $payload);
-        $endpoint = config('services.'.$this->name.'.get-rate.url').'/quote';
 
         if (! $validate->fails()) {
-            $results = $this->post($request, $endpoint);
+            $results = $this->post($request, $this->endpoint);
 
             if (! isset($results['code'])) {
                 $this->formatQuoteResponse($results);
@@ -49,6 +51,8 @@ class Personal extends BaseApi
         $income = $this->getCurrentIncome($person->incomes()->get());
         $termInMonthsEmployment = $this->getTimeInEmploymentMonths($person->incomes()->get());
         $termInYearsEmployment = $this->getTimeInEmploymentYears($person->incomes()->get());
+        $originationFee = $this->getOriginationFee($loan->lead_loan_amount,$loan->requested_broker_fee);
+        
 
         return [
             'experience' => 'Standard',
@@ -69,7 +73,9 @@ class Personal extends BaseApi
             'housing'=> [
                 'ownershipStatus'=> $this->enums['ownership_status'][$occupancy->residential_situation],
             ],
-            'extraFields'=> (object) [],
+            'extraFields'=> [
+                'brokerage' => $originationFee
+            ],
             'platform'=> 'Retail',
         ];
     }
