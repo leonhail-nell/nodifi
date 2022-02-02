@@ -1,0 +1,641 @@
+{
+    "flow": {
+      "redirect": {
+        "on-complete-flow": "completed-flows/b2c/on-complete/{flow}/{application}",
+        "on-request-completed-flow": "completed-flows/b2c/completed/{flow}/{application}"
+      },
+      "steps": [
+        {
+          "name": "People",
+          "icon": "mdi-account-group",
+          "can-bypass": 0,
+          "layout": {
+            "name": "FullWidth1",
+            "spaces": [
+              {
+                "name": "Header",
+                "blocks": [
+                  {
+                    "component": {
+                      "name": "Header3"
+                    },
+                    "subscriptions": [],
+                    "settings": [
+                        {
+                            "name": "subComponents",
+                            "value":
+                            [
+                                {   
+                                    "name": "InviteApplicantButton",
+                                    "label": "Invite Applicant",
+                                    "listeners": [
+                                        {
+                                            "event": {
+                                                "name": "components.click"
+                                            },
+                                            "method": 
+                                            {
+                                                "side": "client",
+                                                "name": "flexInviteApplicant",
+                                                "arguments": null
+                                            }
+                                        }
+                                    ]
+                                },
+                                {   
+                                    "name": "SaveButton",
+                                    "label": "Save",
+                                    "listeners": [
+                                        {
+                                            "event": {
+                                                "name": "components.click"
+                                            },
+                                            "method": 
+                                            {
+                                                "side": "client",
+                                                "name": "flexSave",
+                                                "arguments": null
+                                            }
+                                        }
+                                    ]
+                                }
+                            ],
+                            "context": "component"
+                        }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "Page",
+                "blocks": [
+                  {
+                    "component": {
+                      "name": "ApplicantCreator1"
+                    },
+                    "subscriptions": [
+                      "Stepable"
+                    ],
+                    "settings": [
+                        {
+                            "name": "subComponents",
+                            "value":
+                            [
+                                {   
+                                    "name": "Button1",
+                                    "label": null,
+                                    "icon": "mdi-pencil",
+                                    "listeners": [
+                                        {
+                                            "event": {
+                                              "name": "components.click"
+                                            },
+                                            "method": 
+                                            {
+                                                "side": "client",
+                                                "name": "editEntity",
+                                                "arguments": {
+                                                    "url": "/{route.group-slug}/flows/b2c-consumer-asset-5-people-1/current/{route.application-guid}/people/{this.target.props.person.id}"
+                                                }
+                
+                                            }
+                                        }
+                                    ]
+                                },
+                                {   
+                                  "name": "EditPersonRecordButton",
+                                  "label": "Edit",
+                                  "listeners": [
+                                      {
+                                          "event": {
+                                              "name": "components.click"
+                                          },
+                                          "method": 
+                                          {
+                                              "side": "client",
+                                              "name": "flexRedirect",
+                                              "arguments": {
+                                                  "url": "/{route.group-slug}/flows/b2c-consumer-asset-5-people-1/current/{route.application-guid}/people/{this.target.props.person.id}"
+                                              }
+                                          }
+                                      }
+                                  ]
+                              },
+                              {   
+                                  "name": "DeletePersonRecordButton",
+                                  "label": "Delete",
+                                  "listeners": [
+                                      {
+                                          "event": {
+                                              "name": "components.click"
+                                          },
+                                          "method": 
+                                          {
+                                              "side": "client",
+                                              "name": "flexDelete",
+                                              "arguments": null
+                                          }
+                                      }
+                                  ]
+                              }
+                            ],
+                            "context": "component"
+                        }
+                    ]
+                  },
+                  {
+                    "component": {
+                      "name": "StepIncrementer2"
+                    },
+                    "subscriptions": [
+                      "Navable"
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "Footer",
+                "blocks": [
+                  {
+                    "component": {
+                      "name": "Footer1"
+                    },
+                    "subscriptions": []
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "Finances",
+          "icon": "mdi-home",
+          "can-bypass": 0,
+          "layout": {
+            "name": "FullWidth1",
+            "spaces": [
+                {
+                "name": "Header",
+                "blocks": [
+                    {
+                    "component": {
+                        "name": "Header3"
+                    },
+                    "subscriptions": [],
+                    "settings": [
+                      {
+                          "name": "subComponents",
+                          "value":
+                          [
+                              {   
+                                  "name": "InviteApplicantButton",
+                                  "label": "Invite Applicant",
+                                  "listeners": [
+                                      {
+                                          "event": {
+                                              "name": "components.click"
+                                          },
+                                          "method": 
+                                          {
+                                              "side": "client",
+                                              "name": "flexInviteApplicant",
+                                              "arguments": null
+                                          }
+                                      }
+                                  ]
+                              },
+                              {   
+                                  "name": "SaveButton",
+                                  "label": "Save",
+                                  "listeners": [
+                                      {
+                                          "event": {
+                                              "name": "components.click"
+                                          },
+                                          "method": 
+                                          {
+                                              "side": "client",
+                                              "name": "flexSave",
+                                              "arguments": null
+                                          }
+                                      }
+                                  ]
+                              }
+                          ],
+                          "context": "component"
+                      }
+                 ]
+                    }
+                ]
+                },
+                {
+                "name": "Page",
+                "blocks": []
+                },
+                {
+                "name": "Footer",
+                "blocks": [
+                    {
+                    "component": {
+                        "name": "Footer1"
+                    },
+                    "subscriptions": []
+                    }
+                ]
+                }
+            ]
+          },
+          "listeners": [
+            {
+                "event": {
+                    "name": "steps.beforeLoad"
+                },
+                "method": 
+                {
+                    "side": "client",
+                    "name": "flexRedirect",
+                    "arguments": {
+                        "url": null
+                    }
+                }
+            }
+            ]
+        },
+        {
+          "name": "Purchases",
+          "icon": "mdi-handshake",
+          "can-bypass": 0,
+          "layout": {
+            "name": "FullWidth1",
+            "spaces": [ {
+                "name": "Header",
+                "blocks": [
+                  {
+                    "component": {
+                      "name": "Header3"
+                    },
+                    "subscriptions": [],
+                    "settings": [
+                      {
+                          "name": "subComponents",
+                          "value":
+                          [
+                              {   
+                                  "name": "InviteApplicantButton",
+                                  "label": "Invite Applicant",
+                                  "listeners": [
+                                      {
+                                          "event": {
+                                              "name": "components.click"
+                                          },
+                                          "method": 
+                                          {
+                                              "side": "client",
+                                              "name": "flexInviteApplicant",
+                                              "arguments": null
+                                          }
+                                      }
+                                  ]
+                              },
+                              {   
+                                  "name": "SaveButton",
+                                  "label": "Save",
+                                  "listeners": [
+                                      {
+                                          "event": {
+                                              "name": "components.click"
+                                          },
+                                          "method": 
+                                          {
+                                              "side": "client",
+                                              "name": "flexSave",
+                                              "arguments": null
+                                          }
+                                      }
+                                  ]
+                              }
+                          ],
+                          "context": "component"
+                      }
+                 ]
+                  }
+                ]
+              },
+              {
+                "name": "Page",
+                "blocks": [
+                  {
+                    "component": {
+                      "name": "PurchaseEditor6"
+                    },
+                    "subscriptions": [
+                      "Stepable"
+                    ]
+                  },
+                  {
+                    "component": {
+                      "name": "StepIncrementer2"
+                    },
+                    "subscriptions": [
+                      "Navable"
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "Footer",
+                "blocks": [
+                  {
+                    "component": {
+                      "name": "Footer1"
+                    },
+                    "subscriptions": []
+                  }
+                ]
+              } ]
+          }
+        },
+        {
+          "name": "References",
+          "icon": "mdi-file-document-edit-outline",
+          "can-bypass": 0,
+          "layout": {
+            "name": "FullWidth1",
+            "spaces": [{
+                "name": "Header",
+                "blocks": [
+                  {
+                    "component": {
+                      "name": "Header3"
+                    },
+                    "subscriptions": [],
+                    "settings": [
+                      {
+                          "name": "subComponents",
+                          "value":
+                          [
+                              {   
+                                  "name": "InviteApplicantButton",
+                                  "label": "Invite Applicant",
+                                  "listeners": [
+                                      {
+                                          "event": {
+                                              "name": "components.click"
+                                          },
+                                          "method": 
+                                          {
+                                              "side": "client",
+                                              "name": "flexInviteApplicant",
+                                              "arguments": null
+                                          }
+                                      }
+                                  ]
+                              },
+                              {   
+                                  "name": "SaveButton",
+                                  "label": "Save",
+                                  "listeners": [
+                                      {
+                                          "event": {
+                                              "name": "components.click"
+                                          },
+                                          "method": 
+                                          {
+                                              "side": "client",
+                                              "name": "flexSave",
+                                              "arguments": null
+                                          }
+                                      }
+                                  ]
+                              }
+                          ],
+                          "context": "component"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "Page",
+                "blocks": [
+                  {
+                    "component": {
+                      "name": "ReferenceEditor2"
+                    },
+                    "subscriptions": [
+                      "Stepable"
+                    ]
+                  },
+                  {
+                    "component": {
+                      "name": "StepIncrementer2"
+                    },
+                    "subscriptions": [
+                      "Navable"
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "Footer",
+                "blocks": [
+                  {
+                    "component": {
+                      "name": "Footer1"
+                    },
+                    "subscriptions": []
+                  }
+                ]
+              } ]
+          }
+        },
+        {
+          "name": "Summary",
+          "icon": "mdi-account",
+          "can-bypass": 0,
+          "layout": {
+            "name": "FullWidth1",
+            "spaces": [{
+                "name": "Header",
+                "blocks": [
+                  {
+                    "component": {
+                      "name": "Header3"
+                    },
+                    "subscriptions": [],
+                    "settings": [
+                        {
+                            "name": "subComponents",
+                            "value":
+                            [
+                                {   
+                                    "name": "InviteApplicantButton",
+                                    "label": "Invite Applicant",
+                                    "listeners": [
+                                        {
+                                            "event": {
+                                                "name": "components.click"
+                                            },
+                                            "method": 
+                                            {
+                                                "side": "client",
+                                                "name": "flexInviteApplicant",
+                                                "arguments": null
+                                            }
+                                        }
+                                    ]
+                                },
+                                {   
+                                    "name": "SaveApplicationButton",
+                                    "label": "Save",
+                                    "listeners": [
+                                        {
+                                            "event": {
+                                                "name": "components.click"
+                                            },
+                                            "method": 
+                                            {
+                                                "side": "client",
+                                                "name": "flexSaveApplication",
+                                                "arguments": null
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "Page",
+                "blocks": [
+                  {
+                    "component": {
+                      "name": "QuoteResult2"
+                    },
+                    "subscriptions": [
+                      "Stepable"
+                    ],
+                    "settings": [
+						{
+							"name": "hideLenderNames",
+							"value": 1,
+							"context": "component"
+						},
+						{
+							"name": "customerDiscountRate",
+							"value": 1.0,
+							"context": "component"
+						},
+						{
+							"name": "originationFee",
+							"value": 495.00,
+							"context": "component"
+						}
+					]
+                  }
+                ]
+              },
+              {
+                "name": "Footer",
+                "blocks": [
+                  {
+                    "component": {
+                      "name": "Footer1"
+                    },
+                    "subscriptions": []
+                  }
+                ]
+              } ]
+          }
+        },
+        {
+          "name": "Estimate",
+          "icon": "mdi-comment-quote-outline",
+          "can-bypass": 0,
+          "layout": {
+            "name": "FullWidth1",
+            "spaces": [{
+                "name": "Header",
+                "blocks": [
+                  {
+                    "component": {
+                      "name": "Header3"
+                    },
+                    "subscriptions": [],
+                    "settings": [
+                        {
+                            "name": "subComponents",
+                            "value":
+                            [
+                                {   
+                                    "name": "InviteApplicantButton",
+                                    "label": "Invite Applicant",
+                                    "listeners": [
+                                        {
+                                            "event": {
+                                                "name": "components.click"
+                                            },
+                                            "method": 
+                                            {
+                                                "side": "client",
+                                                "name": "flexInviteApplicant",
+                                                "arguments": null
+                                            }
+                                        }
+                                    ]
+                                },
+                                {   
+                                    "name": "SaveApplicationButton",
+                                    "label": "Save",
+                                    "listeners": [
+                                        {
+                                            "event": {
+                                                "name": "components.click"
+                                            },
+                                            "method": 
+                                            {
+                                                "side": "client",
+                                                "name": "flexSaveApplication",
+                                                "arguments": null
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "Page",
+                "blocks": [
+                  {
+                    "component": {
+                      "name": "CallToAction2"
+                    },
+                    "subscriptions": [
+                      "Stepable"
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "Footer",
+                "blocks": [
+                  {
+                    "component": {
+                      "name": "Footer1"
+                    },
+                    "subscriptions": []
+                  }
+                ]
+              } ]
+          }
+        }
+      ]
+    }
+  }
