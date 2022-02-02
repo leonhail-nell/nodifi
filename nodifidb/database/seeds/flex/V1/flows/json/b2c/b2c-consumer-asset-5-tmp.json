@@ -25,15 +25,15 @@
                             "name": "subComponents",
                             "value":
                             [
-                                {   
-                                    "name": "InviteApplicantButton",
+                                {
+                                    "name": "InviteApplicantButton1",
                                     "label": "Invite Applicant",
                                     "listeners": [
                                         {
                                             "event": {
                                                 "name": "components.click"
                                             },
-                                            "method": 
+                                            "method":
                                             {
                                                 "side": "client",
                                                 "name": "flexInviteApplicant",
@@ -42,15 +42,15 @@
                                         }
                                     ]
                                 },
-                                {   
-                                    "name": "SaveButton",
+                                {
+                                    "name": "SaveButton1",
                                     "label": "Save",
                                     "listeners": [
                                         {
                                             "event": {
                                                 "name": "components.click"
                                             },
-                                            "method": 
+                                            "method":
                                             {
                                                 "side": "client",
                                                 "name": "flexSave",
@@ -81,7 +81,7 @@
                             "name": "subComponents",
                             "value":
                             [
-                                {   
+                                {
                                     "name": "Button1",
                                     "label": null,
                                     "icon": "mdi-pencil",
@@ -90,27 +90,27 @@
                                             "event": {
                                               "name": "components.click"
                                             },
-                                            "method": 
+                                            "method":
                                             {
                                                 "side": "client",
                                                 "name": "editEntity",
                                                 "arguments": {
                                                     "url": "/{route.group-slug}/flows/b2c-consumer-asset-5-people-1/current/{route.application-guid}/people/{this.target.props.person.id}"
                                                 }
-                
+
                                             }
                                         }
                                     ]
                                 },
-                                {   
-                                  "name": "EditPersonRecordButton",
+                                {
+                                  "name": "EditPersonRecordButton1",
                                   "label": "Edit",
                                   "listeners": [
                                       {
                                           "event": {
                                               "name": "components.click"
                                           },
-                                          "method": 
+                                          "method":
                                           {
                                               "side": "client",
                                               "name": "flexRedirect",
@@ -121,15 +121,15 @@
                                       }
                                   ]
                               },
-                              {   
-                                  "name": "DeletePersonRecordButton",
+                              {
+                                  "name": "DeletePersonRecordButton1",
                                   "label": "Delete",
                                   "listeners": [
                                       {
                                           "event": {
                                               "name": "components.click"
                                           },
-                                          "method": 
+                                          "method":
                                           {
                                               "side": "client",
                                               "name": "flexDelete",
@@ -187,15 +187,15 @@
                           "name": "subComponents",
                           "value":
                           [
-                              {   
-                                  "name": "InviteApplicantButton",
+                              {
+                                  "name": "InviteApplicantButton1",
                                   "label": "Invite Applicant",
                                   "listeners": [
                                       {
                                           "event": {
                                               "name": "components.click"
                                           },
-                                          "method": 
+                                          "method":
                                           {
                                               "side": "client",
                                               "name": "flexInviteApplicant",
@@ -204,15 +204,15 @@
                                       }
                                   ]
                               },
-                              {   
-                                  "name": "SaveButton",
+                              {
+                                  "name": "SaveButton1",
                                   "label": "Save",
                                   "listeners": [
                                       {
                                           "event": {
                                               "name": "components.click"
                                           },
-                                          "method": 
+                                          "method":
                                           {
                                               "side": "client",
                                               "name": "flexSave",
@@ -250,7 +250,7 @@
                 "event": {
                     "name": "steps.beforeLoad"
                 },
-                "method": 
+                "method":
                 {
                     "side": "client",
                     "name": "flexRedirect",
@@ -280,15 +280,15 @@
                           "name": "subComponents",
                           "value":
                           [
-                              {   
-                                  "name": "InviteApplicantButton",
+                              {
+                                  "name": "InviteApplicantButton1",
                                   "label": "Invite Applicant",
                                   "listeners": [
                                       {
                                           "event": {
                                               "name": "components.click"
                                           },
-                                          "method": 
+                                          "method":
                                           {
                                               "side": "client",
                                               "name": "flexInviteApplicant",
@@ -297,15 +297,15 @@
                                       }
                                   ]
                               },
-                              {   
-                                  "name": "SaveButton",
+                              {
+                                  "name": "SaveButton1",
                                   "label": "Save",
                                   "listeners": [
                                       {
                                           "event": {
                                               "name": "components.click"
                                           },
-                                          "method": 
+                                          "method":
                                           {
                                               "side": "client",
                                               "name": "flexSave",
@@ -374,15 +374,15 @@
                           "name": "subComponents",
                           "value":
                           [
-                              {   
-                                  "name": "InviteApplicantButton",
+                              {
+                                  "name": "InviteApplicantButton1",
                                   "label": "Invite Applicant",
                                   "listeners": [
                                       {
                                           "event": {
                                               "name": "components.click"
                                           },
-                                          "method": 
+                                          "method":
                                           {
                                               "side": "client",
                                               "name": "flexInviteApplicant",
@@ -391,15 +391,15 @@
                                       }
                                   ]
                               },
-                              {   
-                                  "name": "SaveButton",
+                              {
+                                  "name": "SaveButton1",
                                   "label": "Save",
                                   "listeners": [
                                       {
                                           "event": {
                                               "name": "components.click"
                                           },
-                                          "method": 
+                                          "method":
                                           {
                                               "side": "client",
                                               "name": "flexSave",
@@ -468,15 +468,15 @@
                             "name": "subComponents",
                             "value":
                             [
-                                {   
-                                    "name": "InviteApplicantButton",
+                                {
+                                    "name": "InviteApplicantButton1",
                                     "label": "Invite Applicant",
                                     "listeners": [
                                         {
                                             "event": {
                                                 "name": "components.click"
                                             },
-                                            "method": 
+                                            "method":
                                             {
                                                 "side": "client",
                                                 "name": "flexInviteApplicant",
@@ -485,15 +485,15 @@
                                         }
                                     ]
                                 },
-                                {   
-                                    "name": "SaveApplicationButton",
+                                {
+                                    "name": "SaveButton1",
                                     "label": "Save",
                                     "listeners": [
                                         {
                                             "event": {
                                                 "name": "components.click"
                                             },
-                                            "method": 
+                                            "method":
                                             {
                                                 "side": "client",
                                                 "name": "flexSaveApplication",
@@ -570,15 +570,15 @@
                             "name": "subComponents",
                             "value":
                             [
-                                {   
-                                    "name": "InviteApplicantButton",
+                                {
+                                    "name": "InviteApplicantButton1",
                                     "label": "Invite Applicant",
                                     "listeners": [
                                         {
                                             "event": {
                                                 "name": "components.click"
                                             },
-                                            "method": 
+                                            "method":
                                             {
                                                 "side": "client",
                                                 "name": "flexInviteApplicant",
@@ -587,15 +587,15 @@
                                         }
                                     ]
                                 },
-                                {   
-                                    "name": "SaveApplicationButton",
+                                {
+                                    "name": "SaveButton1",
                                     "label": "Save",
                                     "listeners": [
                                         {
                                             "event": {
                                                 "name": "components.click"
                                             },
-                                            "method": 
+                                            "method":
                                             {
                                                 "side": "client",
                                                 "name": "flexSaveApplication",
