@@ -1,6 +1,5 @@
 <?php
 
-use App\Http\Controllers\Auth\SalesForceController;
 use Illuminate\Support\Facades\Route;
 
 /*
