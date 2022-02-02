@@ -201,17 +201,28 @@ class Flow extends FlexModel
                         $settings = $block->settings()->get();
 
                         foreach ($settings as $setting) {
+                            // default value
+                            $settingValue =  $setting->value;
+
+                            // lets check the value for listeners then overwrite
+                            $values = json_decode($settingValue, true);
+                            $settingConfig = [];
+                            if(is_array($values) && count($values) > 0) {
+                                foreach($values as $value) {
+                                    if (!empty($value['listeners'])) {
+                                        $listenerConfig = SELF::constructListenerConfig($setting);
+                                        $value['listeners'] = $listenerConfig;
+                                    }
+                                    $settingConfig[] = $value;
+                                }
+                                $settingValue = json_encode($settingConfig);
+                            }
+
                             $settingConfig = [
                                 'name' => $setting->name,
-                                'value' => $setting->value,
+                                'value' => $settingValue,
                                 'context' => $setting->context,
                             ];
-
-                            // listeners
-                            if (!empty($setting->listeners()->first())) {
-                                $listenerConfig = SELF::constructListenerConfig($setting);
-                                $settingConfig['listeners'] = $listenerConfig;
-                            }
 
                             $block_config['settings'][] = $settingConfig;
                         }
@@ -228,6 +239,7 @@ class Flow extends FlexModel
 
         return json_encode($config);
     }
+
 
     /**
      * This will return constructed listener config
@@ -254,8 +266,8 @@ class Flow extends FlexModel
                 'arguments' => $method->arguments
             ];
 
-            $listenerConfig[] = $config;
+            $listenersConfig[] = $config;
         }
-       return $listenerConfig;
+       return $listenersConfig;
     }
 }

@@ -71,7 +71,7 @@ class FlowSeeder extends Seeder
 
     protected function createRecordsForAllFlows()
     {
-        foreach ($this->data as $data) {
+        foreach ($this->data as $data) {                
             $this->createRecordsForFlow($data);
         }
     }
@@ -227,7 +227,6 @@ class FlowSeeder extends Seeder
                                 $setting['value'] = $setting['value'] ?? '';                               
                                 $mSetting = new Setting([
                                                 'name' 		=> $setting['name'],
-                                                'value' 	=> is_array($setting['value']) ? json_encode($setting['value']) : $setting['value'],
                                                 'context'	=> $setting['context'] ?? null,
                                                 ]);
 
@@ -235,11 +234,10 @@ class FlowSeeder extends Seeder
                                 $mSetting->save();
 
                                 // lets update the value of current setting if has event
-                                $value = $this->procesSettingsWithEvent($setting['value'], $flow, $mSetting->id);
-                                if (!empty($value)) {
-                                    $mSetting->value = json_encode($value);
-                                    $mSetting->save();
-                                }
+                                $setting['value'] = $this->procesSettingsWithListeners($setting['value'], $flow, $mSetting->id);
+                                $setting['value'] = is_array($setting['value']) ? json_encode($setting['value']) : $setting['value'];
+                                $mSetting->value = $setting['value'];
+                                $mSetting->save();
                             }
                         }
                     }
@@ -256,26 +254,31 @@ class FlowSeeder extends Seeder
      * This will check if value have event config 
      * and reconstruct the value as needed
      */
-    private function procesSettingsWithEvent($settingValue, $flow, $settingId) {
-        // one property tha has event listener it should be array of data
-        if (!is_array($settingValue) || empty($setting['events']))
-            return null;
+    private function procesSettingsWithListeners($settingValue, $flow, $settingId) {
+
+        if (!is_array($settingValue))
+            return $settingValue;
 
         $valueConfig = [];
         foreach($settingValue as $value) {
+            // one property tha has event listener it should be array of data
+            if (empty($value['listeners']) || !is_array($value['listeners'])) {
+                $valueConfig[] = $value;
+                continue;
+            }
+
             $tmpConfig = [
                 'name'  => $value['name'],
                 'label' => $value['label'] ??  null,
                 'icon'  => $value['icon'] ?? null,
             ];
 
-             if (!empty($setting['listeners'])) {
-                $id = $this->processListenersEventsData($setting, $flow, $settingId, 'settings', 'event');
-                $tmpConfig['listener'] = $id;
-           }
+            if (!empty($value['listeners'])) {
+                $id = $this->processListenersEventsData($value, $flow, $settingId, 'settings', 'event');
+                $tmpConfig['listeners'] = $id;
+            }
            $valueConfig[] = $tmpConfig;
         }
-
         return $valueConfig;
     }
 
@@ -291,17 +294,16 @@ class FlowSeeder extends Seeder
             }
 
             foreach($data['listeners'] as $listenerData) {
-                // since listener is our default lets query for listener config
+                // we expect listener have always name if none send error
                 $eventName = $listenerData['event']['name'] ?? '';
 
-                // if event config, it does not have event attribute inside 
-                if (strtolower($configType) == 'event')
-                    $eventName = $listenerData['name'] ?? '';
+                if (empty($eventName))
+                throw new \Exception("FlowSeeder: {$listenerableType}.listeners.event.name = '{$eventName}' is not seeded cant find event name.");
 
                 $event  = Event::where(['name' => $eventName ])->first();
                 
                 if (empty($event)) 
-                    throw new \Exception("FlowSeeder: {$listenerableType}.listeners.event.name = '{$event}' is not seeded.");
+                    throw new \Exception("FlowSeeder: {$listenerableType}.listeners.event.name = '{$event}' is not seeded no record in event.");
 
                 // listeners.method
                 $methodSide = $listenerData['method']['side'] ?? '';

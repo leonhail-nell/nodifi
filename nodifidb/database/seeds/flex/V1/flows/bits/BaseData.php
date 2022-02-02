@@ -637,7 +637,7 @@ class BaseData
         [
             'slug' => 'b2c-consumer-asset-5',
             'description' => 'B2C full application for consumer asset loans.',
-            'config' => 'b2c/b2c-consumer-asset-5.json',
+            'config' => 'b2c/b2c-consumer-asset-5-tmp.json',
         ],
 
         // FLX-7138
