@@ -632,6 +632,21 @@ class BaseData
             'description' => 'B2B full application for consumer personal bid loans with app owner info in sidebar.',
             'config' => 'b2b/b2b-consumer-personal-bid-5.json',
         ],
+
+        // version 5 flows
+        [
+            'slug' => 'b2c-consumer-asset-5',
+            'description' => 'B2C full application for consumer asset loans.',
+            'config' => 'b2c/b2c-consumer-asset-5-tmp.json',
+        ],
+
+        // FLX-7138
+        // [
+        //     'slug' => 'b2c-consumer-asset-5-person-1',
+        //     'description' => 'B2C full application for consumer asset loans person 1 w/ parent flow.',
+        //     'config' => 'b2c/b2c-consumer-asset-5-person-1.json',
+        //     'parent-flow-id' => '',
+        // ],
     ];
 
     public static function flows()

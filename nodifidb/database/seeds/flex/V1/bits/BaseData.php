@@ -114,6 +114,14 @@ class BaseData
         ['name' => 'PurchaseEditor5'],
         ['name' => 'QuoteTool2'],
         ['name' => 'AppOwnerInfo1'],
+        ['name' => 'Header3'],
+        ['name' => 'ApplicantCreator1'],
+        ['name' => 'PurchaseEditor6'],
+        ['name' => 'ReferenceEditor2'],
+        ['name' => 'InviteApplicantButton1'],
+        ['name' => 'SaveButton1'],
+        ['name' => 'DeletePersonRecordButton1'],
+        ['name' => 'EditPersonRecordButton1'],
     ];
 
     // !! IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE SUBSCRIPTIONS ARRAY.
@@ -150,6 +158,12 @@ class BaseData
         ['side' => 'client', 'name' => 'allPreviousStepsAreValid'],
         ['side' => 'server', 'name' => 'evaluateConditions'],
         ['side' => 'server', 'name' => 'allPreviousStepsAreValid'],
+        ['side' => 'client', 'name' => 'flexRedirect'],
+        ['side' => 'client', 'name' => 'flexInviteApplicant'],
+        ['side' => 'client', 'name' => 'flexSaveApplication'],
+        ['side' => 'client', 'name' => 'editEntity'],
+        ['side' => 'client', 'name' => 'flexSave'],
+        ['side' => 'client', 'name' => 'flexDelete'],
     ];
 
     // !! IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE METHOD TYPES ARRAY.
@@ -190,6 +204,5 @@ class BaseData
                 $layout->spaces()->save($space);
             }
         }
-
     }
 }
