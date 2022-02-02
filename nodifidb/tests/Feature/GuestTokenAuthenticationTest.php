@@ -4,25 +4,23 @@ namespace Tests\Feature;
 
 use App\Http\Helpers\JsonApi\Resources;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
-use Tests\Concerns\CreatesGuestTokens;
+use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\TenantedTestCase;
 
 class GuestTokenAuthenticationTest extends TenantedTestCase
 {
-    use CreatesGuestTokens;
+    use AuthenticatesApiUsers;
     use MakesJsonApiRequests;
 
     /** @test */
     public function it_allows_a_guest_to_create_an_application()
     {
-        $client = $this->createClient();
-
         $this
             ->withResourceType('applications')
             ->doCreate($this->payload('create-application', [
                 'group' => (string) Resources::getModel('groups')->value('id'),
             ]), [], [
-                'Authorization' => "Bearer {$this->guestToken($client)}",
+                'Authorization' => "Bearer {$this->authenticateAsGuest()}",
             ])
             ->assertStatusCode(201);
     }
@@ -39,7 +37,7 @@ class GuestTokenAuthenticationTest extends TenantedTestCase
                     'guid' => $application->guid,
                 ],
             ], [
-                'Authorization' => "Bearer {$this->guestToken()}",
+                'Authorization' => "Bearer {$this->authenticateAsGuest()}",
             ])
             ->assertOk()
             ->assertFetchedOne($application);
@@ -57,7 +55,7 @@ class GuestTokenAuthenticationTest extends TenantedTestCase
                     'guid' => 'this-guid-is-invalid',
                 ],
             ], [
-                'Authorization' => "Bearer {$this->guestToken()}",
+                'Authorization' => "Bearer {$this->authenticateAsGuest()}",
             ])
             ->assertStatusCode(403);
     }
