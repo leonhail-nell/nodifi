@@ -122,6 +122,12 @@ class BaseData
         ['name' => 'SaveButton1'],
         ['name' => 'DeletePersonRecordButton1'],
         ['name' => 'EditPersonRecordButton1'],
+        ['name' => 'SubNavigation1'],
+        ['name' => 'ApplicantEditor5'],
+        ['name' => 'IdentificationEditor1'],
+        ['name' => 'CreditHistoryEditor2'],
+        ['name' => 'ResidentialHistoryEditor5'],
+        ['name' => 'EmploymentHistoryEditor4'],
     ];
 
     // !! IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE SUBSCRIPTIONS ARRAY.
