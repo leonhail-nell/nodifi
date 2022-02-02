@@ -115,6 +115,10 @@ class BaseData
         ['name' => 'QuoteTool2'],
         ['name' => 'AppOwnerInfo1'],
         ['name' => 'Header3'],
+        ['name' => 'ApplicantCreator1'],
+        ['name' => 'PurchaseEditor6'],
+        ['name' => 'ReferenceEditor2'],
+
     ];
 
     // !! IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE SUBSCRIPTIONS ARRAY.
@@ -154,6 +158,7 @@ class BaseData
         ['side' => 'client', 'name' => 'flexRedirect'],
         ['side' => 'client', 'name' => 'flexInviteApplicant'],
         ['side' => 'client', 'name' => 'flexSaveApplication'],
+        ['side' => 'client', 'name' => 'editEntity'],
     ];
 
     // !! IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE METHOD TYPES ARRAY.
