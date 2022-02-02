@@ -6,12 +6,12 @@ use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\Tests\FactoryHelpers;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
-use Tests\Concerns\CreatesGuestTokens;
+use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\TenantedTestCase;
 
 class GuestApplicationTest extends TenantedTestCase
 {
-    use CreatesGuestTokens;
+    use AuthenticatesApiUsers;
     use MakesJsonApiRequests;
 
     // Guest user
@@ -24,7 +24,7 @@ class GuestApplicationTest extends TenantedTestCase
             ->doCreate($this->payload('create-application', [
                 'group' => Resources::getModel('groups')->value('id'),
             ]), [], [
-                'Authorization' => "Bearer {$this->guestToken()}",
+                'Authorization' => "Bearer {$this->authenticateAsGuest()}",
             ])
             ->assertStatus(201);
 
@@ -43,7 +43,7 @@ class GuestApplicationTest extends TenantedTestCase
                     'guid' => $application->guid,
                 ],
             ], [
-                'Authorization' => "Bearer {$this->guestToken()}",
+                'Authorization' => "Bearer {$this->authenticateAsGuest()}",
             ])
             ->assertFetchedOne($application)
             ->assertOk();
@@ -65,7 +65,7 @@ class GuestApplicationTest extends TenantedTestCase
                     'guid' => $application->guid,
                 ],
             ], [
-                'Authorization' => "Bearer {$this->guestToken()}",
+                'Authorization' => "Bearer {$this->authenticateAsGuest()}",
             ])
             ->assertOk();
 
@@ -86,7 +86,7 @@ class GuestApplicationTest extends TenantedTestCase
                     'guid' => $application->guid,
                 ],
             ], [
-                'Authorization' => "Bearer {$this->guestToken()}",
+                'Authorization' => "Bearer {$this->authenticateAsGuest()}",
             ])
             ->assertForbidden();
 
@@ -108,7 +108,7 @@ class GuestApplicationTest extends TenantedTestCase
                     'guid' => $mine->guid,
                 ],
             ], [
-                'Authorization' => "Bearer {$this->guestToken()}",
+                'Authorization' => "Bearer {$this->authenticateAsGuest()}",
             ])
             ->assertForbidden();
     }
@@ -131,7 +131,7 @@ class GuestApplicationTest extends TenantedTestCase
                     'guid' => $mine->guid,
                 ],
             ], [
-                'Authorization' => "Bearer {$this->guestToken()}",
+                'Authorization' => "Bearer {$this->authenticateAsGuest()}",
             ])
             ->assertForbidden();
 
@@ -153,7 +153,7 @@ class GuestApplicationTest extends TenantedTestCase
                     'guid' => $mine->guid,
                 ],
             ], [
-                'Authorization' => "Bearer {$this->guestToken()}",
+                'Authorization' => "Bearer {$this->authenticateAsGuest()}",
             ])
             ->assertForbidden();
 
