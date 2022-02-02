@@ -6,6 +6,7 @@ use App\Models\Application\Theme;
 use App\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\Hash;
 use Laravel\Passport\ClientRepository;
 
 class TestingSeeder extends Seeder
@@ -87,7 +88,7 @@ class TestingSeeder extends Seeder
                 'active' => true,
                 'username' => "testing.{$configuration['type']}",
                 'email' => "testing.{$configuration['type']}@nodifi.com.au",
-                'password' => 'secret',
+                'password' => Hash::make('secret'),
             ]);
 
             $user->userSetting()->create(['settingable_id' => $user->id], $configuration['settings']);
