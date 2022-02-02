@@ -10,29 +10,38 @@ use Laravel\Passport\ClientRepository;
 trait AuthenticatesApiUsers
 {
     /**
-     * Generate a guest access_token.
+     * Generate a guest access token and return relevant authorisation header.
      *
      * @param  \Laravel\Passport\Client  $client  If no client provided, a new one will be created
-     * @return string
+     * @return array<string, string>
      */
-    public function authenticateAsGuest(Client $client = null): string
+    public function authenticateAsGuest(Client $client = null): array
     {
         $client ??= $this->createClient();
 
-        return $this
+        $token = $this
             ->postJson(route('passport.token'), [
                 'client_id' => $client->id,
                 'client_secret' => $client->secret,
                 'grant_type' => 'client_credentials',
             ])
             ->json('access_token');
+
+        return ['Authorization' => "Bearer {$token}"];
     }
 
-    public function authenticateAs(User $user, string $password = 'secret'): string
+    /**
+     * Generate a password grant token and return relevant authorisation header.
+     *
+     * @param  \App\User  $user
+     * @param  string  $password
+     * @return array<string, string>
+     */
+    public function authenticateAs(User $user, string $password = 'secret'): array
     {
         $client = $this->createClient($user);
 
-        return $this
+        $token = $this
             ->postJson(route('passport.token'), [
                 'client_id' => $client->id,
                 'client_secret' => $client->secret,
@@ -40,7 +49,9 @@ trait AuthenticatesApiUsers
                 'password' => $password,
                 'grant_type' => 'password',
             ])
-            ->json('access_token');
+            ->json('access_token', '');
+
+        return ['Authorization' => "Bearer {$token}"];
     }
 
     /**
