@@ -19,9 +19,7 @@ class GuestTokenAuthenticationTest extends TenantedTestCase
             ->withResourceType('applications')
             ->doCreate($this->payload('create-application', [
                 'group' => (string) Resources::getModel('groups')->value('id'),
-            ]), [], [
-                'Authorization' => "Bearer {$this->authenticateAsGuest()}",
-            ])
+            ]), [], $this->authenticateAsGuest())
             ->assertStatusCode(201);
     }
 
@@ -36,9 +34,7 @@ class GuestTokenAuthenticationTest extends TenantedTestCase
                 'key' => [
                     'guid' => $application->guid,
                 ],
-            ], [
-                'Authorization' => "Bearer {$this->authenticateAsGuest()}",
-            ])
+            ], $this->authenticateAsGuest())
             ->assertOk()
             ->assertFetchedOne($application);
     }
@@ -54,9 +50,7 @@ class GuestTokenAuthenticationTest extends TenantedTestCase
                 'key' => [
                     'guid' => 'this-guid-is-invalid',
                 ],
-            ], [
-                'Authorization' => "Bearer {$this->authenticateAsGuest()}",
-            ])
+            ], $this->authenticateAsGuest())
             ->assertStatusCode(403);
     }
 
@@ -67,9 +61,7 @@ class GuestTokenAuthenticationTest extends TenantedTestCase
 
         $this
             ->withResourceType('applications')
-            ->doRead($application->id, [], [
-                'Authorization' => "Bearer {$this->guestToken()}",
-            ])
+            ->doRead($application->id, [], $this->authenticateAsGuest())
             ->assertStatusCode(400);
     }
 
@@ -85,9 +77,7 @@ class GuestTokenAuthenticationTest extends TenantedTestCase
                 'key' => [
                     'guid' => $application->guid,
                 ],
-            ], [
-                'Authorization' => "Bearer {$this->guestToken()}",
-            ])
+            ], $this->authenticateAsGuest())
             ->assertForbidden();
     }
 

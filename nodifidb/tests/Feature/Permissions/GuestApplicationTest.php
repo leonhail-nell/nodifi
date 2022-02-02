@@ -5,7 +5,6 @@ namespace Tests\Feature\Permissions;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\Tests\FactoryHelpers;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
-use Laravel\Passport\Passport;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\TenantedTestCase;
 
@@ -23,9 +22,7 @@ class GuestApplicationTest extends TenantedTestCase
             ->withResourceType('applications')
             ->doCreate($this->payload('create-application', [
                 'group' => Resources::getModel('groups')->value('id'),
-            ]), [], [
-                'Authorization' => "Bearer {$this->authenticateAsGuest()}",
-            ])
+            ]), [], $this->authenticateAsGuest())
             ->assertStatus(201);
 
         $this->assertSame(1, Resources::getModel('applications')->count());
@@ -42,9 +39,7 @@ class GuestApplicationTest extends TenantedTestCase
                 'key' => [
                     'guid' => $application->guid,
                 ],
-            ], [
-                'Authorization' => "Bearer {$this->authenticateAsGuest()}",
-            ])
+            ], $this->authenticateAsGuest())
             ->assertFetchedOne($application)
             ->assertOk();
     }
@@ -64,9 +59,7 @@ class GuestApplicationTest extends TenantedTestCase
                 'key' => [
                     'guid' => $application->guid,
                 ],
-            ], [
-                'Authorization' => "Bearer {$this->authenticateAsGuest()}",
-            ])
+            ], $this->authenticateAsGuest())
             ->assertOk();
 
         $this->assertTrue(
@@ -85,9 +78,7 @@ class GuestApplicationTest extends TenantedTestCase
                 'key' => [
                     'guid' => $application->guid,
                 ],
-            ], [
-                'Authorization' => "Bearer {$this->authenticateAsGuest()}",
-            ])
+            ], $this->authenticateAsGuest())
             ->assertForbidden();
 
         $this->assertTrue(
@@ -107,9 +98,7 @@ class GuestApplicationTest extends TenantedTestCase
                 'key' => [
                     'guid' => $mine->guid,
                 ],
-            ], [
-                'Authorization' => "Bearer {$this->authenticateAsGuest()}",
-            ])
+            ], $this->authenticateAsGuest())
             ->assertForbidden();
     }
 
@@ -130,9 +119,7 @@ class GuestApplicationTest extends TenantedTestCase
                 'key' => [
                     'guid' => $mine->guid,
                 ],
-            ], [
-                'Authorization' => "Bearer {$this->authenticateAsGuest()}",
-            ])
+            ], $this->authenticateAsGuest())
             ->assertForbidden();
 
         $this->assertTrue(
@@ -152,9 +139,7 @@ class GuestApplicationTest extends TenantedTestCase
                 'key' => [
                     'guid' => $mine->guid,
                 ],
-            ], [
-                'Authorization' => "Bearer {$this->authenticateAsGuest()}",
-            ])
+            ], $this->authenticateAsGuest())
             ->assertForbidden();
 
         $this->assertTrue(
@@ -167,13 +152,13 @@ class GuestApplicationTest extends TenantedTestCase
     /** @test */
     public function it_allows_a_group_app_manager_to_create_a_guest_application_in_their_own_group()
     {
-        Passport::actingAs($actor = $this->getGroupAppManager());
+        $actor = $this->getGroupAppManager();
 
         $this
             ->withResourceType('applications')
             ->doCreate($this->payload('create-application', [
                 'group' => $actor->groups->first()->id,
-            ]))
+            ]), [], $this->authenticateAs($actor))
             ->assertStatus(201);
 
         $this->assertSame(1, Resources::getModel('applications')->count());
@@ -182,7 +167,7 @@ class GuestApplicationTest extends TenantedTestCase
     /** @test */
     public function it_allows_a_group_app_manager_to_read_a_guest_application_in_their_own_group()
     {
-        Passport::actingAs($actor = $this->getGroupAppManager());
+        $actor = $this->getGroupAppManager();
 
         $application = FactoryHelpers::factory('applications')->state('guest')->create([
             'group_id' => $actor->groups()->value('id'),
@@ -190,7 +175,7 @@ class GuestApplicationTest extends TenantedTestCase
 
         $this
             ->withResourceType('applications')
-            ->doRead($application->id)
+            ->doRead($application->id, [], $this->authenticateAs($actor))
             ->assertFetchedOne($application)
             ->assertOk();
     }
@@ -198,7 +183,7 @@ class GuestApplicationTest extends TenantedTestCase
     /** @test */
     public function it_allows_a_group_app_manager_to_update_a_guest_application_in_their_own_group()
     {
-        Passport::actingAs($actor = $this->getGroupAppManager());
+        $actor = $this->getGroupAppManager();
 
         $person = FactoryHelpers::factory('people')->create();
         $application = FactoryHelpers::factory('applications')->state('guest')->create([
@@ -210,7 +195,7 @@ class GuestApplicationTest extends TenantedTestCase
             ->doUpdate($this->payload('update-application', [
                 'applicationId' => $application->id,
                 'personId' => $person->id,
-            ]))
+            ]), [], $this->authenticateAs($actor))
             ->assertOk();
 
         $this->assertTrue(
@@ -221,7 +206,7 @@ class GuestApplicationTest extends TenantedTestCase
     /** @test */
     public function it_allows_a_group_app_manager_to_delete_a_guest_application_in_their_own_group()
     {
-        Passport::actingAs($actor = $this->getGroupAppManager());
+        $actor = $this->getGroupAppManager();
 
         $application = FactoryHelpers::factory('applications')->state('guest')->create([
             'group_id' => $actor->groups()->value('id'),
@@ -229,7 +214,7 @@ class GuestApplicationTest extends TenantedTestCase
 
         $this
             ->withResourceType('applications')
-            ->doDelete($application->id)
+            ->doDelete($application->id, [], $this->authenticateAs($actor))
             ->assertNoContent();
 
         $this->assertTrue(
@@ -240,43 +225,35 @@ class GuestApplicationTest extends TenantedTestCase
     /** @test */
     public function it_disallows_a_group_app_manager_to_create_a_guest_application_in_a_group_they_are_not_in()
     {
-        $this->markTestIncomplete('Need to clarify permissions for this scenario.');
-
-        Passport::actingAs($this->getGroupAppManager());
-
+        $actor = $this->getGroupAppManager();
         $group = FactoryHelpers::factory('groups')->create();
 
         $this
             ->withResourceType('applications')
             ->doCreate($this->payload('create-application', [
                 'group' => $group->id,
-            ]))
-            ->assertForbidden();
+            ]), [], $this->authenticateAs($actor))
+            ->assertStatus(400);
     }
 
     /** @test */
     public function it_disallows_a_group_app_manager_to_read_a_guest_application_in_a_group_they_are_not_in()
     {
-        $this->markTestIncomplete('Need to clarify permissions for this scenario.');
-
-        Passport::actingAs($this->getGroupAppManager());
-
+        $actor = $this->getGroupAppManager();
         $application = FactoryHelpers::factory('applications')->create([
             'group_id' => FactoryHelpers::factory('groups'),
         ]);
 
         $this
             ->withResourceType('applications')
-            ->doRead($application->id)
-            ->assertStatus(403);
+            ->doRead($application->id, [], $this->authenticateAs($actor))
+            ->assertStatus(400);
     }
 
     /** @test */
     public function it_disallows_a_group_app_manager_to_update_a_guest_application_in_a_group_they_are_not_in()
     {
-        $this->markTestIncomplete('Need to clarify permissions for this scenario.');
-
-        Passport::actingAs($this->getGroupAppManager());
+        $actor = $this->getGroupAppManager();
 
         $person = FactoryHelpers::factory('people')->create();
         $application = FactoryHelpers::factory('applications')->create([
@@ -288,8 +265,8 @@ class GuestApplicationTest extends TenantedTestCase
             ->doUpdate($this->payload('update-application', [
                 'applicationId' => $application->id,
                 'personId' => $person->id,
-            ]))
-            ->assertStatus(403);
+            ]), [], $this->authenticateAs($actor))
+            ->assertStatus(400);
     }
 
     /** @test */
