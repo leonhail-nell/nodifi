@@ -26,8 +26,6 @@ class StrictRulesValidator extends Validator
 
     public function validateRequest(RequestResource $resource, $rule): void
     {
-        Log::debug('StrictRulesValidator - validateRequest');
-
         $this->resource = $resource;
 
         $this->runValidations();
@@ -117,7 +115,6 @@ class StrictRulesValidator extends Validator
                 }
 
                 if (!$requestMatchesExistingState) {
-                    Log::debug("check");
                     $this->passed = is_null($relatedRecord->$parentRelationship);
                 }
             }

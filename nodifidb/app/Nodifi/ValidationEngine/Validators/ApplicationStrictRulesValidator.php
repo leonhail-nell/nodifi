@@ -4,14 +4,11 @@ namespace App\Nodifi\ValidationEngine\Validators;
 
 use App\Http\Helpers\JsonApi\RequestResource;
 use App\Http\Helpers\JsonApi\Resources;
-use Log;
 
 class ApplicationStrictRulesValidator extends StrictRulesValidator
 {
     public function validateOwner(RequestResource $application)
     {
-        Log::debug('ApplicationStrictRulesValidator - validateOwner');
-
         $owner = $application->relationships('owner');
 
         if ($application->requestMethod() == 'update') {
@@ -41,8 +38,6 @@ class ApplicationStrictRulesValidator extends StrictRulesValidator
 
     public function validateUsers(RequestResource $application)
     {
-        Log::debug('ApplicationStrictRulesValidator - validateUsers');
-
         $users = $application->relationships('users');
 
         if (empty($users)) {
@@ -66,14 +61,12 @@ class ApplicationStrictRulesValidator extends StrictRulesValidator
 
     public function relatableGroup(RequestResource $application)
     {
-        Log::debug('ApplicationStrictRulesValidator - relatableGroup');
-        
         $group = $application->relationships('group');
 
         if (empty($group)) {
             return;
         }
-        
+
         if ($isGuest = is_null($this->authUser) || // is guest
             !$this->authUser->userSetting()->first()->b2b || // is b2c user
              $this->authUser->hasPermission(['create', 'update'], 'applications', 'all')) { // is b2b user with high enough authorisation
@@ -88,8 +81,6 @@ class ApplicationStrictRulesValidator extends StrictRulesValidator
 
     public function groupCannotChange(RequestResource $application)
     {
-        Log::debug('ApplicationStrictRulesValidator - groupCannotChange');
-
         $group = $application->relationships('group');
 
         if (empty($group) || $application->requestMethod() !== 'update') {
@@ -106,8 +97,6 @@ class ApplicationStrictRulesValidator extends StrictRulesValidator
 
     public function canGroupOwnApps(RequestResource $application)
     {
-        Log::debug('ApplicationStrictRulesValidator - canGroupOwnApps');
-
         $group = $application->relationships('group');
 
         if (empty($group)) {
