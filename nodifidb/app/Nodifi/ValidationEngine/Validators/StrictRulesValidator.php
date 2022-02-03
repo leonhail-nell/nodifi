@@ -7,12 +7,15 @@ use App\Http\Helpers\JsonApi\Resources;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphOne;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Auth;
 use Log;
 
 // * General Strict Validations
 
 class StrictRulesValidator extends Validator
 {
+    protected $errorMessage = 'Error in Validation';
+    protected $authUser;
     private $resource;
 
     // - NOT USED
@@ -23,9 +26,24 @@ class StrictRulesValidator extends Validator
 
     public function validateRequest(RequestResource $resource, $rule): void
     {
+        Log::debug('StrictRulesValidator - validateRequest');
+
         $this->resource = $resource;
 
         $this->runValidations();
+
+        $this->authUser = Auth::user();
+
+        if ($rule->data != null) {
+            $validation = $rule->data['validation'];
+
+            if (method_exists($this, $validation)) {
+                $this->$validation($resource);
+                $this->message = $this->makeMessage($this->passed, $this->errorMessage);
+            } else {
+                abort(404, "Error in {$resource->type()} Validation. Validation [$validation] does not exist.");
+            }
+        }
     }
 
     private function runValidations()
