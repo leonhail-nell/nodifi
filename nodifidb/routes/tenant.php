@@ -20,6 +20,7 @@ Route::group(['prefix' => 'test'], function () {
     Route::get('/jobs/{resource}', 'Test\JobsTestController@index');
     Route::get('/jobs/salesforce-flow-completed/{flow}/{app_id}', 'Test\JobsTestController@salesforceFlowCompleted');
     Route::get('/salesforce-fetch-broker-data/{broker_id}', 'Test\SalesforceFetchBrokerDataTestController@index');
+    Route::get('/simple-kyc', 'Test\SimpleKycTestController@index');
 });
 
 Route::middleware('universal')->group(function () {

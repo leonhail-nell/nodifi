@@ -1,0 +1,7 @@
+{
+	"response": false,
+	"message": "Invalid params",
+	"error_stack": [
+		"BN is not valid."
+	]
+}

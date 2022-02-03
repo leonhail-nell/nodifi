@@ -1,0 +1,62 @@
+{
+    "response": true,
+    "message": "Application status has been retrieved successfully",
+    "data": {
+        "operationalStatus": [
+            {
+                "item": "DataObject",
+                "status": "complete",
+                "dateTime": "16-01-2022 22:45:48"
+            },
+            {
+                "item": "SimpleDataObject",
+                "status": "complete",
+                "dateTime": "16-01-2022 22:45:48"
+            },
+            {
+                "item": "AbrHistoricalData",
+                "status": "complete",
+                "dateTime": "16-01-2022 22:45:56"
+            },
+            {
+                "item": "MapImages",
+                "status": "complete",
+                "dateTime": "16-01-2022 22:46:01"
+            },
+            {
+                "item": "Tree",
+                "status": "complete",
+                "dateTime": "16-01-2022 22:45:51"
+            },
+            {
+                "item": "TreeSnapshot",
+                "status": "complete",
+                "dateTime": "16-01-2022 22:46:13"
+            },
+            {
+                "item": "ABNHistoricalScreenshots",
+                "status": "complete",
+                "dateTime": "16-01-2022 22:46:05"
+            },
+            {
+                "item": "FormattedAddresses",
+                "status": "complete",
+                "dateTime": "16-01-2022 22:46:21"
+            },
+            {
+                "item": "AsicConnect",
+                "status": "complete",
+                "dateTime": "16-01-2022 22:46:15"
+            },
+            {
+                "item": "Report",
+                "status": "complete",
+                "dateTime": "16-01-2022 22:46:25"
+            }
+        ],
+        "applicationStatus": "complete",
+        "overallStatus": "complete"
+    },
+    "applicationId": "8200-2396-7882-4078",
+    "responseCode": "SKYC-200"
+}
