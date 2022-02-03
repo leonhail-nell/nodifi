@@ -4,9 +4,10 @@ namespace Tests\Feature;
 
 use App\Http\Helpers\JsonApi\Resources;
 use Illuminate\Support\Facades\Config;
-use Tests\TestCase;
+use Illuminate\Support\Str;
+use Tests\TenantedTestCase;
 
-class SalesForceCanvasTest extends TestCase
+class SalesForceCanvasTest extends TenantedTestCase
 {
     /** @test */
     public function it_requires_the_consumer_secret_to_be_set()
@@ -75,11 +76,11 @@ class SalesForceCanvasTest extends TestCase
                     'parameters' => [
                         'nodUserData' => [
                             'tenant' => 'some tenant',
-                            'nodUserId' => ($user = factory(Resources::getClass('users'))->create())->id,
+                            'nodUserId' => factory(Resources::getClass('users'))->state('active')->create()->id,
                             'active' => true,
                         ],
                         'oppData' => [
-                            'guid' => ($application = factory(Resources::getClass('applications'))->create())->guid,
+                            'guid' => factory(Resources::getClass('applications'))->create()->guid,
                         ],
                     ],
                 ],
@@ -91,7 +92,67 @@ class SalesForceCanvasTest extends TestCase
             ->post(route('authorise-salesforce-canvas', [
                 'signed_request' => $context,
             ]))
-            ->assertNoContent();
+            ->assertRedirectContains(getNodifiCloudUrl().'/login/salesforce/redirect?access_token=');
+    }
+
+    /** @test */
+    public function it_only_authorises_an_active_user()
+    {
+        Config::set(['services.salesforce.canvas.consumer_secret' => 'super-secret']);
+
+        $payload = [
+            'context' => [
+                'environment' => [
+                    'parameters' => [
+                        'nodUserData' => [
+                            'tenant' => 'some tenant',
+                            'nodUserId' => factory(Resources::getClass('users'))->state('inactive')->create()->id,
+                            'active' => true,
+                        ],
+                        'oppData' => [
+                            'guid' => factory(Resources::getClass('applications'))->create()->guid,
+                        ],
+                    ],
+                ],
+            ],
+        ];
+        $context = vsprintf('%s.%s', $this->signedContext($payload));
+
+        $this
+            ->post(route('authorise-salesforce-canvas', [
+                'signed_request' => $context,
+            ]))
+            ->assertSessionHasErrors('context.environment.parameters.nodUserData.nodUserId');
+    }
+
+    /** @test */
+    public function it_only_authorises_a_valid_application()
+    {
+        Config::set(['services.salesforce.canvas.consumer_secret' => 'super-secret']);
+
+        $payload = [
+            'context' => [
+                'environment' => [
+                    'parameters' => [
+                        'nodUserData' => [
+                            'tenant' => 'some tenant',
+                            'nodUserId' => factory(Resources::getClass('users'))->state('inactive')->create()->id,
+                            'active' => true,
+                        ],
+                        'oppData' => [
+                            'guid' => Str::uuid(),
+                        ],
+                    ],
+                ],
+            ],
+        ];
+        $context = vsprintf('%s.%s', $this->signedContext($payload));
+
+        $this
+            ->post(route('authorise-salesforce-canvas', [
+                'signed_request' => $context,
+            ]))
+            ->assertSessionHasErrors('context.environment.parameters.oppData.guid');
     }
 
     private function signPayload(string $payload)
