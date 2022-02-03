@@ -152,8 +152,8 @@ class Flow extends FlexModel
 
                 // listeners
                 if (!empty($step->listeners()->first())) {
-                    $listenerConfig = SELF::constructListenerConfig($step);
-                    $step_config['listeners'] = $listenerConfig;
+              //      $listenerConfig = SELF::constructListenerConfig($step);
+                //    $step_config['listeners'] = $listenerConfig;
                 }
 
                 $states = $step->states()->get();
@@ -215,12 +215,12 @@ class Flow extends FlexModel
                                     }
                                     $settingConfig[] = $value;
                                 }
-                                $settingValue = json_encode($settingConfig);
+                                $settingValue = $settingConfig;
                             }
 
                             $settingConfig = [
-                                'name' => $setting->name,
-                                'value' => $settingValue,
+                                'name'    => $setting->name,
+                                'value'   => $settingValue,
                                 'context' => $setting->context,
                             ];
 
@@ -259,7 +259,6 @@ class Flow extends FlexModel
 
             $method = $listener->method()->first();
             $methodType = $method->methodType()->first();
-
             $config['method'] = [
                 'side'      => $methodType->side,
                 'name'      => $methodType->name,
@@ -268,6 +267,7 @@ class Flow extends FlexModel
 
             $listenersConfig[] = $config;
         }
+
        return $listenersConfig;
     }
 }
