@@ -2,6 +2,8 @@
 
 namespace App\Nodifi\ValidationEngine\Validators;
 
+use Log;
+
 /**
  * This validator checks if resource has a particular related record based on the the resource, min and max constraints.
  *
