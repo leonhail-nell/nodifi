@@ -71,7 +71,7 @@ class FlowSeeder extends Seeder
 
     protected function createRecordsForAllFlows()
     {
-        foreach ($this->data as $data) {                
+        foreach ($this->data as $data) {   
             $this->createRecordsForFlow($data);
         }
     }
@@ -235,7 +235,7 @@ class FlowSeeder extends Seeder
 
                                 // lets update the value of current setting if has event
                                 $setting['value'] = $this->procesSettingsWithListeners($setting['value'], $flow, $mSetting->id);
-                                $setting['value'] = is_array($setting['value']) ? json_encode($setting['value']) : $setting['value'];
+                              //  $setting['value'] = is_array($setting['value']) ? json_encode($setting['value']) : $setting['value'];
                                 $mSetting->value = $setting['value'];
                                 $mSetting->save();
                             }
@@ -315,12 +315,12 @@ class FlowSeeder extends Seeder
                     throw new \Exception("FlowSeeder: {$listenerableType}.listeners.event.method = '{$methodName}' is not seeded.");
                     
                 // for now, every event is unique and cant have duplicate
-                $listener = Listener::firstOrCreate([
+                $listener = new Listener([
                     'listenerable_type' => $listenerableType,
                     'listenerable_id'   => $listnerableId,
                     'event_id'          => $event->id
                 ]);
-        
+                $listener->save();
 
                 $method = $listener->method()->updateOrCreate(
                     [
@@ -329,7 +329,7 @@ class FlowSeeder extends Seeder
                     ],
                     [
                         'method_type_id' => $methodType->id,
-                        'arguments' => !empty($methodArgs) ? json_encode($methodArgs) : null,
+                        'arguments' =>  $methodArgs,
                     ]
                 );
 
