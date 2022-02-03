@@ -5,10 +5,13 @@ namespace Tests\Feature;
 use App\Http\Helpers\JsonApi\Resources;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Str;
+use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\TenantedTestCase;
 
 class SalesForceCanvasTest extends TenantedTestCase
 {
+    use AuthenticatesApiUsers;
+
     /** @test */
     public function it_requires_the_consumer_secret_to_be_set()
     {
@@ -63,9 +66,11 @@ class SalesForceCanvasTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_authorised_a_validly_signed_request()
+    public function it_authorises_a_validly_signed_request()
     {
         Config::set(['services.salesforce.canvas.consumer_secret' => 'super-secret']);
+
+        $this->createClient(null, true);
 
         $payload = [
             'context' => [
@@ -73,7 +78,7 @@ class SalesForceCanvasTest extends TenantedTestCase
                     'parameters' => [
                         'nodUserData' => [
                             'tenant' => 'some tenant',
-                            'nodUserId' => factory(Resources::getClass('users'))->state('active')->create()->id,
+                            'nodUserId' => ($user = factory(Resources::getClass('users'))->state('active')->create())->id,
                             'active' => true,
                         ],
                         'oppData' => [
@@ -89,6 +94,8 @@ class SalesForceCanvasTest extends TenantedTestCase
                 'signed_request' => $this->signedContext($payload),
             ]))
             ->assertRedirectContains(getNodifiCloudUrl().'/login/salesforce/redirect?access_token=');
+
+        $this->assertSame(1, $user->tokens()->count());
     }
 
     /** @test */

@@ -24,7 +24,7 @@ class AuthoriseSalesForceCanvas extends Controller
 
         return Redirect::away(
             getNodifiCloudUrl().'/login/salesforce/redirect?'.http_build_query([
-                'access_token' => 'something',
+                'access_token' => $this->fetchPersonalAccessToken(),
             ])
         );
     }
@@ -78,5 +78,12 @@ class AuthoriseSalesForceCanvas extends Controller
                 Rule::exists(Application::class, 'guid'),
             ],
         ]);
+    }
+
+    private function fetchPersonalAccessToken(): string
+    {
+        $user = User::find($this->request->input('context.environment.parameters.nodUserData.nodUserId'));
+
+        return $user->createToken('SalesForce Canvas')->accessToken;
     }
 }
