@@ -50,12 +50,9 @@ class SalesForceCanvasTest extends TenantedTestCase
     {
         Config::set(['services.salesforce.canvas.consumer_secret' => 'super-secret']);
 
-        $payload = ['some-secret' => 'context'];
-        $context = vsprintf('%s.%s', $this->signedContext($payload));
-
         $this
             ->post(route('authorise-salesforce-canvas', [
-                'signed_request' => $context,
+                'signed_request' => $this->signedContext(['some-secret' => 'context']),
             ]))
             ->assertSessionHasErrors([
                 'context',
@@ -86,11 +83,10 @@ class SalesForceCanvasTest extends TenantedTestCase
                 ],
             ],
         ];
-        $context = vsprintf('%s.%s', $this->signedContext($payload));
 
         $this
             ->post(route('authorise-salesforce-canvas', [
-                'signed_request' => $context,
+                'signed_request' => $this->signedContext($payload),
             ]))
             ->assertRedirectContains(getNodifiCloudUrl().'/login/salesforce/redirect?access_token=');
     }
@@ -116,11 +112,10 @@ class SalesForceCanvasTest extends TenantedTestCase
                 ],
             ],
         ];
-        $context = vsprintf('%s.%s', $this->signedContext($payload));
 
         $this
             ->post(route('authorise-salesforce-canvas', [
-                'signed_request' => $context,
+                'signed_request' => $this->signedContext($payload),
             ]))
             ->assertSessionHasErrors('context.environment.parameters.nodUserData.nodUserId');
     }
@@ -146,11 +141,10 @@ class SalesForceCanvasTest extends TenantedTestCase
                 ],
             ],
         ];
-        $context = vsprintf('%s.%s', $this->signedContext($payload));
 
         $this
             ->post(route('authorise-salesforce-canvas', [
-                'signed_request' => $context,
+                'signed_request' => $this->signedContext($payload),
             ]))
             ->assertSessionHasErrors('context.environment.parameters.oppData.guid');
     }
@@ -162,11 +156,11 @@ class SalesForceCanvasTest extends TenantedTestCase
         );
     }
 
-    private function signedContext($payload): array
+    private function signedContext($payload): string
     {
         $payload = base64_encode(json_encode($payload));
         $signature = $this->signPayload($payload);
 
-        return [$signature, $payload];
+        return "{$signature}.{$payload}";
     }
 }
