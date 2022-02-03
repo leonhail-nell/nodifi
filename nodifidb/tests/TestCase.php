@@ -2,19 +2,30 @@
 
 namespace Tests;
 
+use App\Nodifi\Facades\Flex;
+use App\User;
+use Illuminate\Foundation\Testing\Assert;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
+use Illuminate\Foundation\Testing\TestResponse;
+use Illuminate\Support\Str;
 
 abstract class TestCase extends BaseTestCase
 {
     use CreatesApplication;
 
-    public function fixture(string $fixture): array
+    protected function setUp(): void
     {
-        $path = base_path("tests/fixtures/{$fixture}.json");
+        parent::setUp();
 
-        return file_exists($path)
-            ? json_decode(file_get_contents($path), true)
-            : [];
+        // This was added in Laravel 8.65.0, so can be removed later.
+        TestResponse::macro('assertRedirectContains', function ($uri) {
+            Assert::assertTrue($this->isRedirect());
+
+            Assert::assertTrue(
+                Str::contains($this->headers->get('Location'), $uri),
+                "Redirect location [{$this->headers->get('Location')}] does not contain [{$uri}]."
+            );
+        });
     }
 
     public function centralUser(): User
