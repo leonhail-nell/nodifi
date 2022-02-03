@@ -39,6 +39,12 @@ class SalesForceCanvasTest extends TenantedTestCase
     {
         Config::set(['services.salesforce.canvas.consumer_secret' => 'really-secret']);
 
+        $this
+            ->post(route('authorise-salesforce-canvas', [
+                'signed_request' => 'notASignatureAndTheContextIsInvalid',
+            ]))
+            ->assertStatus(400);
+
         $payload = base64_encode(json_encode(['some-secret' => 'context']));
 
         $this

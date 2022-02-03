@@ -7,6 +7,7 @@ use App\Models\Application\Application;
 use App\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Redirect;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
 class AuthoriseSalesForceCanvas extends Controller
@@ -36,7 +37,9 @@ class AuthoriseSalesForceCanvas extends Controller
 
     private function ensureContextPresent(): void
     {
-        abort_unless($this->request->filled('signed_request'), 401);
+        abort_unless($this->request->filled('signed_request'), 401, 'Invalid request.');
+
+        abort_unless(Str::contains($this->request->input('signed_request'), '.'), 400, 'Invalid request.');
     }
 
     private function ensureSignatureValid(): void
