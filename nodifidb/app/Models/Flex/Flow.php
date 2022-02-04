@@ -150,10 +150,15 @@ class Flow extends FlexModel
                     ],
                 ];
 
-                // listeners
-                if (!empty($step->listeners()->first())) {
-              //      $listenerConfig = SELF::constructListenerConfig($step);
-                //    $step_config['listeners'] = $listenerConfig;
+                // steps.listeners
+                if (count($step->listeners()->get()) > 0) {
+                    $stepListeners = $step->listeners()->get();
+                    $step_config['listeners'] = [];
+
+                    foreach($stepListeners as $stepListener) {
+                        $listenerConfig = SELF::constructListenerConfig($step, $stepListener->id);
+                        $step_config['listeners'][] = $listenerConfig;
+                    }
                 }
 
                 $states = $step->states()->get();
@@ -209,8 +214,8 @@ class Flow extends FlexModel
                             $settingConfig = [];
                             if(is_array($values) && count($values) > 0) {
                                 foreach($values as $value) {
-                                    if (!empty($value['listeners'])) {
-                                        $listenerConfig = SELF::constructListenerConfig($setting);
+                                    if (!empty($value['listeners']) && intval($value['listeners']) > 0) {
+                                        $listenerConfig = SELF::constructListenerConfig($setting, $value['listeners']);
                                         $value['listeners'] = $listenerConfig;
                                     }
                                     $settingConfig[] = $value;
@@ -244,13 +249,18 @@ class Flow extends FlexModel
     /**
      * This will return constructed listener config
      */
-    private static function constructListenerConfig($listenerable) {
+    private static function constructListenerConfig($listenerable, $listenerId) {
     
         $listenersConfig = [];
         $listeners = $listenerable->listeners()->get();
 
+
         foreach($listeners as $listener) {
-            
+            // since there is a possibility of multiple listeners in one event
+            // we only need the specific listener
+            if (intval($listenerId) != $listener->id)
+                continue;
+
             $event = $listener->event()->first();
             $config['event']= [
                 'id'   => $event->id,
