@@ -92,7 +92,7 @@ class TestingSeeder extends Seeder
                 'password' => Hash::make('secret'),
             ]);
 
-            $user->userSetting()->create(['settingable_id' => $user->id], $configuration['settings']);
+            $user->userSetting()->create($configuration['settings']);
             $user->roles()->sync($configuration['roles']);
             $user->groups()->sync([$this->group->id]);
         }
