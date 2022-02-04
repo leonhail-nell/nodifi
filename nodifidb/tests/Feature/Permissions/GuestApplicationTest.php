@@ -251,6 +251,24 @@ class GuestApplicationTest extends TenantedTestCase
     }
 
     /** @test */
+    public function it_allows_a_group_app_manager_to_read_a_guest_application_in_a_group_they_are_not_in_with_the_guid()
+    {
+        $actor = $this->getGroupAppManager();
+        $application = FactoryHelpers::factory('applications')->create([
+            'group_id' => FactoryHelpers::factory('groups')->state('can-own-applications'),
+        ]);
+
+        $this
+            ->withResourceType('applications')
+            ->doRead($application->id, [
+                'key' => [
+                    'guid' => $application->guid,
+                ],
+            ], $this->authenticateAs($actor))
+            ->assertStatus(200);
+    }
+
+    /** @test */
     public function it_disallows_a_group_app_manager_to_update_a_guest_application_in_a_group_they_are_not_in()
     {
         $actor = $this->getGroupAppManager();
@@ -272,7 +290,35 @@ class GuestApplicationTest extends TenantedTestCase
     /** @test */
     public function it_disallows_a_group_app_manager_to_delete_a_guest_application_in_a_group_they_are_not_in()
     {
-        $this->markTestIncomplete();
+        $actor = $this->getGroupAppManager();
+
+        $application = FactoryHelpers::factory('applications')->create([
+            'group_id' => FactoryHelpers::factory('groups'),
+        ]);
+
+        $this
+            ->withResourceType('applications')
+            ->doDelete($application->id, [], $this->authenticateAs($actor))
+            ->assertStatus(400);
+    }
+
+    /** @test */
+    public function it_disallows_a_group_app_manager_to_delete_a_guest_application_in_a_group_they_are_not_in_with_the_guid()
+    {
+        $actor = $this->getGroupAppManager();
+
+        $application = FactoryHelpers::factory('applications')->create([
+            'group_id' => FactoryHelpers::factory('groups'),
+        ]);
+
+        $this
+            ->withResourceType('applications')
+            ->doDelete($application->id, [
+                'key' => [
+                    'guid' => $application->guid,
+                ],
+            ], $this->authenticateAs($actor))
+            ->assertForbidden();
     }
 
     // Group app support
