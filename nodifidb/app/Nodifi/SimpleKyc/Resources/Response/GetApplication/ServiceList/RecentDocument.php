@@ -4,9 +4,9 @@ namespace App\Nodifi\SimpleKyc\Resources\Response\GetApplication\ServiceList;
 
 use App\Nodifi\SimpleKyc\Concerns\ParsesDates;
 use Carbon\CarbonInterface;
-use Spatie\DataTransferObject\DataTransferObject;
+use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class RecentDocument extends DataTransferObject
+class RecentDocument extends FlexibleDataTransferObject
 {
     use ParsesDates;
 

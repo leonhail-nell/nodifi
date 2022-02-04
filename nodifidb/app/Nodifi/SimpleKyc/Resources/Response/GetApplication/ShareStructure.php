@@ -2,9 +2,9 @@
 
 namespace App\Nodifi\SimpleKyc\Resources\Response\GetApplication;
 
-use Spatie\DataTransferObject\DataTransferObject;
+use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class ShareStructure extends DataTransferObject
+class ShareStructure extends FlexibleDataTransferObject
 {
     public string $shareClass;
 

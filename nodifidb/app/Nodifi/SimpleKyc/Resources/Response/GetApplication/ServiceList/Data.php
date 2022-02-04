@@ -7,9 +7,9 @@ use App\Nodifi\SimpleKyc\Concerns\ParsesDates;
 use App\Nodifi\SimpleKyc\Resources\Response\ASICEntityClass;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplication\ContactDetails;
 use Carbon\CarbonInterface;
-use Spatie\DataTransferObject\DataTransferObject;
+use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class Data extends DataTransferObject
+class Data extends FlexibleDataTransferObject
 {
     use ParsesDates, NormaliseArray;
 

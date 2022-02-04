@@ -3,9 +3,9 @@
 namespace App\Nodifi\SimpleKyc\Resources\Response\GetApplication\ServiceList;
 
 use App\Nodifi\SimpleKyc\Concerns\NormaliseArray;
-use Spatie\DataTransferObject\DataTransferObject;
+use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class CompanyExtendedDetails extends DataTransferObject
+class CompanyExtendedDetails extends FlexibleDataTransferObject
 {
     use NormaliseArray;
 

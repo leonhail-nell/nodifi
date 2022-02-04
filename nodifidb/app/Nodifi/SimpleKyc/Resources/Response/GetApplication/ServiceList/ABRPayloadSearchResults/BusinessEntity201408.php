@@ -4,9 +4,9 @@ namespace App\Nodifi\SimpleKyc\Resources\Response\GetApplication\ServiceList\ABR
 
 use App\Nodifi\SimpleKyc\Concerns\NormaliseArray;
 use App\Nodifi\SimpleKyc\Resources\EffectivityMeta;
-use Spatie\DataTransferObject\DataTransferObject;
+use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class BusinessEntity201408 extends DataTransferObject
+class BusinessEntity201408 extends FlexibleDataTransferObject
 {
     use NormaliseArray;
 

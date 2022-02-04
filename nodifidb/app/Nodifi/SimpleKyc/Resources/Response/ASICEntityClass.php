@@ -2,9 +2,9 @@
 
 namespace App\Nodifi\SimpleKyc\Resources\Response;
 
-use Spatie\DataTransferObject\DataTransferObject;
+use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class ASICEntityClass extends DataTransferObject
+class ASICEntityClass extends FlexibleDataTransferObject
 {
     public string $code;
 

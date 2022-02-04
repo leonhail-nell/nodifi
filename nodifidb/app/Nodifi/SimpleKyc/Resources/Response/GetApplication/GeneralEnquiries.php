@@ -2,9 +2,9 @@
 
 namespace App\Nodifi\SimpleKyc\Resources\Response\GetApplication;
 
-use Spatie\DataTransferObject\DataTransferObject;
+use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class GeneralEnquiries extends DataTransferObject
+class GeneralEnquiries extends FlexibleDataTransferObject
 {
     /** @var null|\App\Nodifi\SimpleKyc\Resources\Response\Enquiry[] */
     public ?array $Enquiry;

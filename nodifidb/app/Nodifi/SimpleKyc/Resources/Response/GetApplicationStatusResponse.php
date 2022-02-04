@@ -2,9 +2,9 @@
 
 namespace App\Nodifi\SimpleKyc\Resources\Response;
 
-use Spatie\DataTransferObject\DataTransferObject;
+use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class GetApplicationStatusResponse extends DataTransferObject
+class GetApplicationStatusResponse extends FlexibleDataTransferObject
 {
     public const COMPLETE = 'complete';
 

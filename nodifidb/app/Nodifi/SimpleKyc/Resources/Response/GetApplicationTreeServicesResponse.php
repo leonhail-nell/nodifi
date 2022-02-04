@@ -2,9 +2,9 @@
 
 namespace App\Nodifi\SimpleKyc\Resources\Response;
 
-use Spatie\DataTransferObject\DataTransferObject;
+use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class GetApplicationTreeServicesResponse extends DataTransferObject
+class GetApplicationTreeServicesResponse extends FlexibleDataTransferObject
 {
     public bool $response;
 

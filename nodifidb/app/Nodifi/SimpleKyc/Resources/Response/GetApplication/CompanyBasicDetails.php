@@ -2,9 +2,9 @@
 
 namespace App\Nodifi\SimpleKyc\Resources\Response\GetApplication;
 
-use Spatie\DataTransferObject\DataTransferObject;
+use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class CompanyBasicDetails extends DataTransferObject
+class CompanyBasicDetails extends FlexibleDataTransferObject
 {
     public string $OrganisationName;
 

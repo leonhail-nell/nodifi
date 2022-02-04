@@ -2,9 +2,9 @@
 
 namespace App\Nodifi\SimpleKyc\Resources\Response\GetApplication\ServiceList;
 
-use Spatie\DataTransferObject\DataTransferObject;
+use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class SummaryInformation extends DataTransferObject
+class SummaryInformation extends FlexibleDataTransferObject
 {
     public int $CourtActionsCount;
 

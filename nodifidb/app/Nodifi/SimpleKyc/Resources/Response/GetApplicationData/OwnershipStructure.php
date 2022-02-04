@@ -2,9 +2,9 @@
 
 namespace App\Nodifi\SimpleKyc\Resources\Response\GetApplicationData;
 
-use Spatie\DataTransferObject\DataTransferObject;
+use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class OwnershipStructure extends DataTransferObject
+class OwnershipStructure extends FlexibleDataTransferObject
 {
     /** @var \App\Nodifi\SimpleKyc\Resources\Response\GetApplicationData\IssuedCapital[]|null */
     public ?array $issuedCapital;
