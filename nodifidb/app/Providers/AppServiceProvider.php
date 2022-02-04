@@ -5,8 +5,11 @@ namespace App\Providers;
 use App\Http\Controllers\EmailController;
 use App\Http\Helpers\RouteHelpers;
 use App\Http\Helpers\Tests\CommonHelpers;
+use App\Nodifi\SimpleKyc\Contracts\Client;
+use App\Nodifi\SimpleKyc\SimpleKycClient;
 use CloudCreativity\LaravelJsonApi\LaravelJsonApi;
 use Illuminate\Database\Eloquent\Relations\Relation;
+use Illuminate\Foundation\Application;
 use Illuminate\Queue\Events\JobFailed;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Log;
@@ -30,6 +33,18 @@ class AppServiceProvider extends ServiceProvider
     {
         Passport::ignoreMigrations();
         Passport::routes(null, ['middleware' => 'tenancy']);
+
+        $this->app->singleton(Client::class, function (Application $app) {
+            $config = $app['config']->get('services.simplekyc');
+
+            return new SimpleKycClient(
+                $config['api']['base_url'],
+                $config['ocp_apim_subscription_key'],
+                $config['api']['username'],
+                $config['api']['password'],
+                $config['api']['token_timeout'],
+            );
+        });
     }
 
     /**

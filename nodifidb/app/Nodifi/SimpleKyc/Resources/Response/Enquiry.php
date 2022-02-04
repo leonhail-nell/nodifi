@@ -1,0 +1,23 @@
+<?php
+
+namespace App\Nodifi\SimpleKyc\Resources\Response;
+
+use App\Nodifi\SimpleKyc\Concerns\ParsesDates;
+use Carbon\CarbonInterface;
+use Spatie\DataTransferObject\DataTransferObject;
+
+class Enquiry extends DataTransferObject
+{
+    use ParsesDates;
+
+    public CarbonInterface $Date;
+
+    public string $Name;
+
+    public function __construct(array $parameters)
+    {
+        $parameters['Date'] = $this->parseDateArray(data_get($parameters, 'Date'));
+
+        parent::__construct($parameters);
+    }
+}

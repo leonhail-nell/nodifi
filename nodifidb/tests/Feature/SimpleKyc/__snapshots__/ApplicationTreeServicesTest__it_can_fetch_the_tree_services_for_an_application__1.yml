@@ -1,0 +1,19 @@
+response: true
+status: done
+services:
+    - country
+    - url
+    - url_guest
+    - ubos
+    - nominee
+    - unknown
+    - vectorial
+    - html_report
+    - pdf_report
+    - cdds
+    - flags
+    - parties
+    - ultimate_ownership
+    - service_list
+    - id_verification_results
+    - pc

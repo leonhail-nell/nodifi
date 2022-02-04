@@ -67,9 +67,10 @@ class ApplicationStrictRulesValidator extends StrictRulesValidator
             return;
         }
 
-        if ($isGuest = is_null($this->authUser) ||
-             $this->authUser->hasPermission(['create', 'update'], 'applications', 'all')) {
-            return;
+        if ($isGuest = is_null($this->authUser) || // is guest
+            !$this->authUser->userSetting()->first()->b2b || // is b2c user
+             $this->authUser->hasPermission(['create', 'update'], 'applications', 'all')) { // is b2b user with high enough authorisation
+            return; // can relate to any group
         }
 
         [$type, $id] = collect($group)->first();

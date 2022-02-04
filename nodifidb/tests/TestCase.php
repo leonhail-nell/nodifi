@@ -8,10 +8,12 @@ abstract class TestCase extends BaseTestCase
 {
     use CreatesApplication;
 
-    public function setUp(): void
+    public function fixture(string $fixture): array
     {
-        parent::setUp();
+        $path = base_path("tests/fixtures/{$fixture}.json");
 
-        \Artisan::call('config:clear'); // ensures values from phpunit.xml are used
+        return file_exists($path)
+            ? json_decode(file_get_contents($path), true)
+            : [];
     }
 }
