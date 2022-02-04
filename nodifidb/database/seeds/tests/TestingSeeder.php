@@ -67,6 +67,7 @@ class TestingSeeder extends Seeder
             'name' => 'Testing Group',
             'slug' => 'testing-group',
             'organisation_id' => $this->organisation->id,
+            'can_own_applications' => 1,
         ]);
 
         $this->group->themes()->sync([$this->theme->id]);
