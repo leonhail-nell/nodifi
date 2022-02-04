@@ -3,8 +3,11 @@
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 
 use App\Http\Helpers\JsonApi\Resources;
+use App\Http\Helpers\Tests\FactoryHelpers;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
+use App\Nodifi\Service;
+use App\Nodifi\Services\CalculateService;
 use Faker\Generator as Faker;
 
 $factory->define(Application::class, function (Faker $faker) {
@@ -24,3 +27,65 @@ $factory->state(Application::class, 'owned', function () {
         'owner_user_id' => factory(Resources::getClass('users')),
     ];
 });
+
+$factory
+    ->state(Application::class, 'consumer-individual', [
+        'group_id' => Resources::getModel('groups')->first(),
+    ])
+    ->afterCreatingState(Application::class, 'consumer-individual', function (Application $application, Faker $faker) {
+        /** @var \App\Models\Application\Loan $loan */
+        $loan = $application->loan()->save(
+            FactoryHelpers::factory('loans')->state('consumer-individual')->make()
+        );
+
+        /** @var \App\Models\Application\Person $person */
+        $person = $application->people()->save(
+            FactoryHelpers::factory('people')->state('consumer-individual')->make()
+        );
+
+        /** @var \App\Models\Application\Address $address */
+        $address = $application->addresses()->save(
+            FactoryHelpers::factory('addresses')->make()
+        );
+
+        $part = $application->parts()->save(
+            FactoryHelpers::factory('parts')->state('consumer-individual')->make()
+        );
+
+        $part->parent()->associate($loan);
+        $part->child()->associate($person);
+        $part->save();
+
+        /** @var \App\Models\Application\Occupancy $occupancy */
+        $occupancy = $application->occupancies()->save(
+            FactoryHelpers::factory('occupancies')->make()
+        );
+
+        $occupancy->address()->associate($address);
+        $occupancy->person()->associate($person);
+        $occupancy->save();
+
+        /** @var \App\Models\Application\Income $income */
+        $income = $application->incomes()->save(
+            FactoryHelpers::factory('incomes')->state('consumer-individual')->make()
+        );
+
+        $income->people()->attach($person);
+        $income->save();
+
+        $application->purchases()->save(
+            FactoryHelpers::factory('purchases')->state('consumer-individual')->make()
+        );
+
+        $application->box()->save(
+            FactoryHelpers::factory('boxes')->make()
+        );
+
+        Service::$routeName = 'calculate';
+
+        (new CalculateService([
+            'data' => [
+                'application-id' => $application->id,
+            ],
+        ], false))->run();
+    });
