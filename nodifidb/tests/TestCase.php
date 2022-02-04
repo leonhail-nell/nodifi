@@ -32,6 +32,25 @@ abstract class TestCase extends BaseTestCase
         });
     }
 
+    public function payload(string $fixture, array $replacements = [])
+    {
+        $payload = [];
+
+        $path = base_path("tests/fixtures/payloads/{$fixture}.json");
+
+        if (file_exists($path)) {
+            $payload = file_get_contents($path);
+
+            foreach ($replacements as $key => $value) {
+                $payload = str_replace(sprintf('{%s}', $key), $value, $payload);
+            }
+
+            $payload = json_decode($payload);
+        }
+
+        return $payload;
+    }
+
     public function simulateProduction(): void
     {
         Flex::shouldReceive('isInProduction')->andReturn(true);
