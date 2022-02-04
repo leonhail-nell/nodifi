@@ -12,3 +12,11 @@ $factory->define(Group::class, function (Faker $faker) {
         'active_theme_id' => $faker->unique()->numberBetween(1, 100),
     ];
 });
+
+$factory->state(Group::class, 'can-own-applications', [
+    'can_own_applications' => 1,
+]);
+
+$factory->state(Group::class, 'cannot-own-applications', [
+    'can_own_applications' => 0,
+]);
