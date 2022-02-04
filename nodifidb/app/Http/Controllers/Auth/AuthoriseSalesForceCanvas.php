@@ -33,7 +33,7 @@ class AuthoriseSalesForceCanvas extends Controller
 
     private function ensureSecretConfigured(): void
     {
-        abort_if(blank(config('services.salesforce.canvas.consumer_secret')), 500, 'Integration not configured.');
+        abort_if(blank(config('salesforce.canvas.consumer_secret')), 500, 'Integration not configured.');
     }
 
     private function ensureContextPresent(): void
@@ -50,7 +50,7 @@ class AuthoriseSalesForceCanvas extends Controller
         $calculated = base64_encode(hash_hmac(
             'sha256',
             $context,
-            config('services.salesforce.canvas.consumer_secret'),
+            config('salesforce.canvas.consumer_secret'),
             true
         ));
 

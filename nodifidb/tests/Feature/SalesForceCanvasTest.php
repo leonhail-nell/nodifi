@@ -15,7 +15,7 @@ class SalesForceCanvasTest extends TenantedTestCase
     /** @test */
     public function it_requires_the_consumer_secret_to_be_set()
     {
-        Config::set(['services.salesforce.canvas.consumer_secret' => '']);
+        Config::set(['salesforce.canvas.consumer_secret' => '']);
 
         $this
             ->post(route('authorise-salesforce-canvas'))
@@ -25,7 +25,7 @@ class SalesForceCanvasTest extends TenantedTestCase
     /** @test */
     public function it_requires_the_signed_request_be_present_in_the_payload()
     {
-        Config::set(['services.salesforce.canvas.consumer_secret' => 'some-secret']);
+        Config::set(['salesforce.canvas.consumer_secret' => 'some-secret']);
 
         $this
             ->post(route('authorise-salesforce-canvas'), [
@@ -37,7 +37,7 @@ class SalesForceCanvasTest extends TenantedTestCase
     /** @test */
     public function it_does_not_authorise_an_invalid_signed_request()
     {
-        Config::set(['services.salesforce.canvas.consumer_secret' => 'really-secret']);
+        Config::set(['salesforce.canvas.consumer_secret' => 'really-secret']);
 
         $this
             ->post(route('authorise-salesforce-canvas', [
@@ -57,7 +57,7 @@ class SalesForceCanvasTest extends TenantedTestCase
     /** @test */
     public function it_requires_a_valid_request_context()
     {
-        Config::set(['services.salesforce.canvas.consumer_secret' => 'super-secret']);
+        Config::set(['salesforce.canvas.consumer_secret' => 'super-secret']);
 
         $this
             ->post(route('authorise-salesforce-canvas', [
@@ -74,7 +74,7 @@ class SalesForceCanvasTest extends TenantedTestCase
     /** @test */
     public function it_authorises_a_validly_signed_request()
     {
-        Config::set(['services.salesforce.canvas.consumer_secret' => 'super-secret']);
+        Config::set(['salesforce.canvas.consumer_secret' => 'super-secret']);
 
         $this->createClient(null, true);
 
@@ -107,7 +107,7 @@ class SalesForceCanvasTest extends TenantedTestCase
     /** @test */
     public function it_only_authorises_an_active_user()
     {
-        Config::set(['services.salesforce.canvas.consumer_secret' => 'super-secret']);
+        Config::set(['salesforce.canvas.consumer_secret' => 'super-secret']);
 
         $payload = [
             'context' => [
@@ -136,7 +136,7 @@ class SalesForceCanvasTest extends TenantedTestCase
     /** @test */
     public function it_only_authorises_a_valid_application()
     {
-        Config::set(['services.salesforce.canvas.consumer_secret' => 'super-secret']);
+        Config::set(['salesforce.canvas.consumer_secret' => 'super-secret']);
 
         $payload = [
             'context' => [
@@ -165,7 +165,7 @@ class SalesForceCanvasTest extends TenantedTestCase
     private function signPayload(string $payload)
     {
         return base64_encode(
-            hash_hmac('sha256', $payload, Config::get('services.salesforce.canvas.consumer_secret'), true)
+            hash_hmac('sha256', $payload, Config::get('salesforce.canvas.consumer_secret'), true)
         );
     }
 
