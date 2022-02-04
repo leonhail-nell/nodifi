@@ -226,14 +226,14 @@ class GuestApplicationTest extends TenantedTestCase
     public function it_disallows_a_group_app_manager_to_create_a_guest_application_in_a_group_they_are_not_in()
     {
         $actor = $this->getGroupAppManager();
-        $group = FactoryHelpers::factory('groups')->create();
+        $group = FactoryHelpers::factory('groups')->state('can-own-applications')->create();
 
         $this
             ->withResourceType('applications')
             ->doCreate($this->payload('create-application', [
                 'group' => $group->id,
             ]), [], $this->authenticateAs($actor))
-            ->assertStatus(400);
+            ->assertStatus(422);
     }
 
     /** @test */
@@ -241,7 +241,7 @@ class GuestApplicationTest extends TenantedTestCase
     {
         $actor = $this->getGroupAppManager();
         $application = FactoryHelpers::factory('applications')->create([
-            'group_id' => FactoryHelpers::factory('groups'),
+            'group_id' => FactoryHelpers::factory('groups')->state('can-own-applications'),
         ]);
 
         $this
