@@ -28,6 +28,15 @@ abstract class TestCase extends BaseTestCase
         });
     }
 
+    public function fixture(string $fixture): array
+    {
+        $path = base_path("tests/fixtures/{$fixture}.json");
+
+        return file_exists($path)
+            ? json_decode(file_get_contents($path), true)
+            : [];
+    }
+
     public function payload(string $fixture, array $replacements = [])
     {
         $payload = [];
