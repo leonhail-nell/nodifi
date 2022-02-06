@@ -2,9 +2,9 @@
 
 namespace App\Nodifi\SimpleKyc\Resources\Response;
 
-use Spatie\DataTransferObject\DataTransferObject;
+use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class PhoneNum extends DataTransferObject
+class PhoneNum extends FlexibleDataTransferObject
 {
     public string $AreaCode;
 

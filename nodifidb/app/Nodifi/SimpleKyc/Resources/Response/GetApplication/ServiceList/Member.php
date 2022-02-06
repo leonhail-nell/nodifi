@@ -3,9 +3,9 @@
 namespace App\Nodifi\SimpleKyc\Resources\Response\GetApplication\ServiceList;
 
 use App\Nodifi\SimpleKyc\Resources\Response\Address;
-use Spatie\DataTransferObject\DataTransferObject;
+use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class Member extends DataTransferObject
+class Member extends FlexibleDataTransferObject
 {
     public string $FirstName;
 

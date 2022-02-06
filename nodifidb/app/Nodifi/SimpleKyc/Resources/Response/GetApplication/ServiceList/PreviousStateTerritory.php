@@ -2,9 +2,9 @@
 
 namespace App\Nodifi\SimpleKyc\Resources\Response\GetApplication\ServiceList;
 
-use Spatie\DataTransferObject\DataTransferObject;
+use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class PreviousStateTerritory extends DataTransferObject
+class PreviousStateTerritory extends FlexibleDataTransferObject
 {
     public string $number;
 

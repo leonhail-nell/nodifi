@@ -2,9 +2,9 @@
 
 namespace App\Nodifi\SimpleKyc\Resources\Response\GetApplication\ServiceList\ABRPayloadSearchResults;
 
-use Spatie\DataTransferObject\DataTransferObject;
+use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class IdentifierSearchRequest extends DataTransferObject
+class IdentifierSearchRequest extends FlexibleDataTransferObject
 {
     public string $identifierType;
 

@@ -2,9 +2,9 @@
 
 namespace App\Nodifi\SimpleKyc\Resources\Response\GetApplicationData;
 
-use Spatie\DataTransferObject\DataTransferObject;
+use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class IntermediateBeneficialOwnership extends DataTransferObject
+class IntermediateBeneficialOwnership extends FlexibleDataTransferObject
 {
     public string $name;
 

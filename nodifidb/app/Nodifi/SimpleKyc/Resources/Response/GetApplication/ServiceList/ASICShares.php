@@ -2,9 +2,9 @@
 
 namespace App\Nodifi\SimpleKyc\Resources\Response\GetApplication\ServiceList;
 
-use Spatie\DataTransferObject\DataTransferObject;
+use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class ASICShares extends DataTransferObject
+class ASICShares extends FlexibleDataTransferObject
 {
     public IssuedCapitalDetails $IssuedCapitalDetails;
 

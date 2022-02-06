@@ -2,9 +2,9 @@
 
 namespace App\Nodifi\SimpleKyc\Resources\Response\GetApplicationData;
 
-use Spatie\DataTransferObject\DataTransferObject;
+use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class AdditionalInformation extends DataTransferObject
+class AdditionalInformation extends FlexibleDataTransferObject
 {
     public ?int $courtActions;
 

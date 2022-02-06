@@ -2,9 +2,9 @@
 
 namespace App\Nodifi\SimpleKyc\Resources\Response\GetApplication\ServiceList;
 
-use Spatie\DataTransferObject\DataTransferObject;
+use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class IssuedCapitalItem extends DataTransferObject
+class IssuedCapitalItem extends FlexibleDataTransferObject
 {
     public ?string $DocumentNum;
 
