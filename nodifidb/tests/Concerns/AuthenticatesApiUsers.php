@@ -9,6 +9,11 @@ use Laravel\Passport\ClientRepository;
 
 trait AuthenticatesApiUsers
 {
+    public function resolveActor(string $actor): ?User
+    {
+        return User::firstWhere('username', "testing.{$actor}");
+    }
+
     /**
      * Generate a guest access token and return relevant authorisation header.
      *
