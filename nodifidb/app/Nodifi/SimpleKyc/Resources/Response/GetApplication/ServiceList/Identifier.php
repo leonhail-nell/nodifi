@@ -2,9 +2,9 @@
 
 namespace App\Nodifi\SimpleKyc\Resources\Response\GetApplication\ServiceList;
 
-use Spatie\DataTransferObject\DataTransferObject;
+use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class Identifier extends DataTransferObject
+class Identifier extends FlexibleDataTransferObject
 {
     public string $numberHeading;
 

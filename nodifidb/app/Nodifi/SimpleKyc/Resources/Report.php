@@ -2,9 +2,9 @@
 
 namespace App\Nodifi\SimpleKyc\Resources;
 
-use Spatie\DataTransferObject\DataTransferObject;
+use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class Report extends DataTransferObject
+class Report extends FlexibleDataTransferObject
 {
     public string $name;
 

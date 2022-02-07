@@ -2,9 +2,9 @@
 
 namespace App\Nodifi\SimpleKyc\Resources\Response\GetApplication\ServiceList\RecentDocument;
 
-use Spatie\DataTransferObject\DataTransferObject;
+use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class AdditionalDescription extends DataTransferObject
+class AdditionalDescription extends FlexibleDataTransferObject
 {
     public string $subformCode;
 

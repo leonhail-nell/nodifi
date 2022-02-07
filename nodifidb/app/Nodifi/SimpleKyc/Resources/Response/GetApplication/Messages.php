@@ -2,8 +2,8 @@
 
 namespace App\Nodifi\SimpleKyc\Resources\Response\GetApplication;
 
-use Spatie\DataTransferObject\DataTransferObject;
+use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class Messages extends DataTransferObject
+class Messages extends FlexibleDataTransferObject
 {
 }

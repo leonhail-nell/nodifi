@@ -2,9 +2,9 @@
 
 namespace App\Nodifi\SimpleKyc\Resources\Response\GetApplication\ServiceList;
 
-use Spatie\DataTransferObject\DataTransferObject;
+use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class DocumentsReceived extends DataTransferObject
+class DocumentsReceived extends FlexibleDataTransferObject
 {
     /** @var null|\App\Nodifi\SimpleKyc\Resources\Response\GetApplication\ServiceList\PreASICDocument[] */
     public $PreASICDocument;

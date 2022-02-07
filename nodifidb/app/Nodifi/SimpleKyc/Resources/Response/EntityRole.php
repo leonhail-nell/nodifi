@@ -2,9 +2,9 @@
 
 namespace App\Nodifi\SimpleKyc\Resources\Response;
 
-use Spatie\DataTransferObject\DataTransferObject;
+use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class EntityRole extends DataTransferObject
+class EntityRole extends FlexibleDataTransferObject
 {
     public ?string $role;
 

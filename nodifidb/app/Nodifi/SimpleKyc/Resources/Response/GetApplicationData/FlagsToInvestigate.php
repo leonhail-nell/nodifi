@@ -2,9 +2,9 @@
 
 namespace App\Nodifi\SimpleKyc\Resources\Response\GetApplicationData;
 
-use Spatie\DataTransferObject\DataTransferObject;
+use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class FlagsToInvestigate extends DataTransferObject
+class FlagsToInvestigate extends FlexibleDataTransferObject
 {
     public string $colour;
 

@@ -1,6 +1,7 @@
 response: true
 status: done
 services:
+    - app_info
     - country
     - url
     - url_guest

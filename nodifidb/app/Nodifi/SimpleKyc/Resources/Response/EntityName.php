@@ -3,9 +3,9 @@
 namespace App\Nodifi\SimpleKyc\Resources\Response;
 
 use App\Nodifi\SimpleKyc\Concerns\ParsesDates;
-use Spatie\DataTransferObject\DataTransferObject;
+use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class EntityName extends DataTransferObject
+class EntityName extends FlexibleDataTransferObject
 {
     use ParsesDates;
 
