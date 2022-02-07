@@ -63,7 +63,7 @@ abstract class PassportClientSeeder extends Seeder
     // Data that will feed CLIENTS
     abstract protected function clients(): array;
 
-    private function createPasswordGrantClients()
+    private function createPasswordGrantClients(): void
     {
         foreach ($this->getClients() as $name) {
             if (Passport::client()->where('name', $name)->exists()) {
@@ -74,17 +74,15 @@ abstract class PassportClientSeeder extends Seeder
         }
     }
 
-    private function createPersonalAccessClients()
+    private function createPersonalAccessClients(): void
     {
-        foreach ($this->getClients() as $name) {
-            $name = "{$name}-pat";
+        $name = 'salesforce-pat';
 
-            if (Passport::client()->where('name', $name)->exists()) {
-                continue;
-            }
-
-            $this->clientRepository->createPersonalAccessClient(null, $name, $this->redirect);
+        if (Passport::client()->where('name', $name)->exists()) {
+            return;
         }
+
+        $this->clientRepository->createPersonalAccessClient(null, $name, $this->redirect);
     }
 
     private function getClients(): array
