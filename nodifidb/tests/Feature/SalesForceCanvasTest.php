@@ -66,6 +66,7 @@ class SalesForceCanvasTest extends TenantedTestCase
             ->assertSessionHasErrors([
                 'context',
                 'context.environment.parameters.nodUserData',
+                'context.environment.parameters.nodUserData.nodifiUsername',
                 'context.environment.parameters.nodUserData.active',
                 'context.environment.parameters.oppData.guid',
             ]);
@@ -84,7 +85,7 @@ class SalesForceCanvasTest extends TenantedTestCase
                     'parameters' => [
                         'nodUserData' => [
                             'tenant' => 'some tenant',
-                            'nodUserId' => ($user = factory(Resources::getClass('users'))->state('active')->create())->id,
+                            'nodifiUsername' => ($user = factory(Resources::getClass('users'))->state('active')->create())->username,
                             'active' => true,
                         ],
                         'oppData' => [
@@ -115,7 +116,7 @@ class SalesForceCanvasTest extends TenantedTestCase
                     'parameters' => [
                         'nodUserData' => [
                             'tenant' => 'some tenant',
-                            'nodUserId' => factory(Resources::getClass('users'))->state('inactive')->create()->id,
+                            'nodifiUsername' => factory(Resources::getClass('users'))->state('inactive')->create()->username,
                             'active' => true,
                         ],
                         'oppData' => [
@@ -130,7 +131,36 @@ class SalesForceCanvasTest extends TenantedTestCase
             ->post(route('authorise-salesforce-canvas', [
                 'signed_request' => $this->signedContext($payload),
             ]))
-            ->assertSessionHasErrors('context.environment.parameters.nodUserData.nodUserId');
+            ->assertSessionHasErrors('context.environment.parameters.nodUserData.nodifiUsername');
+    }
+
+    /** @test */
+    public function it_only_authorises_an_active_user_flagged_by_salesforce()
+    {
+        Config::set(['salesforce.canvas.consumer_secret' => 'super-secret']);
+
+        $payload = [
+            'context' => [
+                'environment' => [
+                    'parameters' => [
+                        'nodUserData' => [
+                            'tenant' => 'some tenant',
+                            'nodifiUsername' => factory(Resources::getClass('users'))->state('active')->create()->username,
+                            'active' => false,
+                        ],
+                        'oppData' => [
+                            'guid' => factory(Resources::getClass('applications'))->create()->guid,
+                        ],
+                    ],
+                ],
+            ],
+        ];
+
+        $this
+            ->post(route('authorise-salesforce-canvas', [
+                'signed_request' => $this->signedContext($payload),
+            ]))
+            ->assertSessionHasErrors('context.environment.parameters.nodUserData.active');
     }
 
     /** @test */
@@ -144,7 +174,7 @@ class SalesForceCanvasTest extends TenantedTestCase
                     'parameters' => [
                         'nodUserData' => [
                             'tenant' => 'some tenant',
-                            'nodUserId' => factory(Resources::getClass('users'))->state('inactive')->create()->id,
+                            'nodifiUsername' => factory(Resources::getClass('users'))->state('active')->create()->username,
                             'active' => true,
                         ],
                         'oppData' => [

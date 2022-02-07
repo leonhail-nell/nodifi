@@ -68,9 +68,9 @@ class AuthoriseSalesForceCanvas extends Controller
             'context.environment.parameters.nodUserData' => [
                 'required',
             ],
-            'context.environment.parameters.nodUserData.nodUserId' => [
+            'context.environment.parameters.nodUserData.nodifiUsername' => [
                 'required',
-                Rule::exists(User::class, 'id')->where('active', 1),
+                Rule::exists(User::class, 'username')->where('active', 1),
             ],
             'context.environment.parameters.nodUserData.active' => [
                 'required',
@@ -86,7 +86,7 @@ class AuthoriseSalesForceCanvas extends Controller
 
     private function fetchPersonalAccessToken(): string
     {
-        $user = User::find($this->request->input('context.environment.parameters.nodUserData.nodUserId'));
+        $user = User::firstWhere('username', $this->request->input('context.environment.parameters.nodUserData.nodifiUsername'));
 
         return $user->createToken('SalesForce Canvas')->accessToken;
     }
