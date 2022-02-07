@@ -1,0 +1,364 @@
+{
+    "flow": {
+      "parent-flow": {
+        "slug": "b2c-consumer-asset-5"
+      },
+      "redirect": {
+        "on-complete-flow": "completed-flows/b2c/on-complete/{flow}/{application}",
+        "on-request-completed-flow": "completed-flows/b2c/completed/{flow}/{application}"
+      },
+      "steps": [
+        {
+          "name": "Assets",
+          "icon": "mdi-account",
+          "can-bypass": 0,
+          "layout": {
+            "name": "FullWidth1",
+            "spaces": [
+              {
+                "name": "Header",
+                "blocks": [
+                  {
+                    "component": {
+                      "name": "Header3"
+                    },
+                    "subscriptions": [],
+                    "settings": [
+                        {
+                          "name": "stepSelectorFlowSlug",
+                          "value": "{config.flow.parent-flow.slug}",
+                          "context": "component"
+                        },
+                        {
+                            "name": "subComponents",
+                            "value":
+                            [
+                                {
+                                    "name": "SaveButton1",
+                                    "label": "Save",
+                                    "listeners": [
+                                        {
+                                            "event": {
+                                                "name": "components.click"
+                                            },
+                                            "method":
+                                            {
+                                                "side": "client",
+                                                "name": "flexSave",
+                                                "arguments": null
+                                            }
+                                        }
+                                    ]
+                                }
+                            ],
+                            "context": "component"
+                        }
+                    ]
+                  },
+                  {
+                    "component": {
+                      "name": "SubNavigation1"
+                    },
+                    "subscriptions": [],
+                    "settings": [
+                        {
+                          "name": "showRecordSelector",
+                          "value": 0,
+                          "context": "component"
+                        }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "Page",
+                "blocks": [
+                  {
+                    "component": {
+                      "name": "AssetEditor1"
+                    },
+                    "subscriptions": [
+                      "Stepable"
+                    ],
+                    "settings": []
+                  },
+                  {
+                    "component": {
+                      "name": "StepIncrementer1"
+                    },
+                    "subscriptions": [
+                      "Navable"
+                    ],
+                    "settings": [
+                        {
+                            "name": "subComponents",
+                            "value":
+                            [
+                                {   
+                                    "name": "PrevStepButton",
+                                    "label": "Back",
+                                    "listeners": [
+                                        {
+                                            "event": {
+                                                "name": "components.click"
+                                            },
+                                            "method": 
+                                            {
+                                                "side": "client",
+                                                "name": "flexRedirect",
+                                                "arguments": {
+                                                    "url": "/{route.group-slug}/flows/{config.flow.parent-flow.slug}/previous/{route.application-guid}"
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            ],
+                            "context": "component"
+                        }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "Footer",
+                "blocks": [
+                  {
+                    "component": {
+                      "name": "Footer1"
+                    },
+                    "subscriptions": []
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "Liabilities",
+          "icon": "mdi-account",
+          "can-bypass": 0,
+          "layout": {
+            "name": "FullWidth1",
+            "spaces": [
+              {
+                "name": "Header",
+                "blocks": [
+                  {
+                    "component": {
+                      "name": "Header3"
+                    },
+                    "subscriptions": [],
+                    "settings": [
+                        {
+                          "name": "stepSelectorFlowSlug",
+                          "value": "{config.flow.parent-flow.slug}",
+                          "context": "component"
+                        },
+                        {
+                            "name": "subComponents",
+                            "value":
+                            [
+                                {
+                                    "name": "SaveButton1",
+                                    "label": "Save",
+                                    "listeners": [
+                                        {
+                                            "event": {
+                                                "name": "components.click"
+                                            },
+                                            "method":
+                                            {
+                                                "side": "client",
+                                                "name": "flexSave",
+                                                "arguments": null
+                                            }
+                                        }
+                                    ]
+                                }
+                            ],
+                            "context": "component"
+                        }
+                    ]
+                  },
+                  {
+                    "component": {
+                      "name": "SubNavigation1"
+                    },
+                    "subscriptions": [],
+                    "settings": [
+                        {
+                          "name": "showRecordSelector",
+                          "value": 0,
+                          "context": "component"
+                        }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "Page",
+                "blocks": [
+                  {
+                    "component": {
+                      "name": "LiabilityEditor1"
+                    },
+                    "subscriptions": [
+                      "Stepable"
+                    ],
+                    "settings": []
+                  },
+                  {
+                    "component": {
+                      "name": "StepIncrementer1"
+                    },
+                    "subscriptions": [
+                      "Navable"
+                    ],
+                    "settings": []
+                  }
+                ]
+              },
+              {
+                "name": "Footer",
+                "blocks": [
+                  {
+                    "component": {
+                      "name": "Footer1"
+                    },
+                    "subscriptions": []
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "Expenses",
+          "icon": "mdi-account",
+          "can-bypass": 0,
+          "layout": {
+            "name": "FullWidth1",
+            "spaces": [
+              {
+                "name": "Header",
+                "blocks": [
+                  {
+                    "component": {
+                      "name": "Header3"
+                    },
+                    "subscriptions": [],
+                    "settings": [
+                        {
+                          "name": "stepSelectorFlowSlug",
+                          "value": "{config.flow.parent-flow.slug}",
+                          "context": "component"
+                        },
+                        {
+                            "name": "subComponents",
+                            "value":
+                            [
+                                {
+                                    "name": "SaveButton1",
+                                    "label": "Save",
+                                    "listeners": [
+                                        {
+                                            "event": {
+                                                "name": "components.click"
+                                            },
+                                            "method":
+                                            {
+                                                "side": "client",
+                                                "name": "flexSave",
+                                                "arguments": null
+                                            }
+                                        }
+                                    ]
+                                }
+                            ],
+                            "context": "component"
+                        }
+                    ]
+                  },
+                  {
+                    "component": {
+                      "name": "SubNavigation1"
+                    },
+                    "subscriptions": [],
+                    "settings": [
+                        {
+                          "name": "showRecordSelector",
+                          "value": 0,
+                          "context": "component"
+                        }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "Page",
+                "blocks": [
+                  {
+                    "component": {
+                      "name": "ExpenseEditor1"
+                    },
+                    "subscriptions": [
+                      "Stepable"
+                    ],
+                    "settings": []
+                  },
+                  {
+                    "component": {
+                      "name": "StepIncrementer1"
+                    },
+                    "subscriptions": [
+                      "Navable"
+                    ],
+                    "settings": [
+                        {
+                            "name": "subComponents",
+                            "value":
+                            [
+                                {   
+                                    "name": "NextStepButton",
+                                    "label": "Next",
+                                    "listeners": [
+                                        {
+                                            "event": {
+                                                "name": "components.click"
+                                            },
+                                            "method": 
+                                            {
+                                                "side": "client",
+                                                "name": "flexRedirect",
+                                                "arguments": {
+                                                    "url": "/{route.group-slug}/flows/{config.flow.parent-flow.slug}/next/{route.application-guid}"
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            ],
+                            "context": "component"
+                        }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "Footer",
+                "blocks": [
+                  {
+                    "component": {
+                      "name": "Footer1"
+                    },
+                    "subscriptions": []
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }

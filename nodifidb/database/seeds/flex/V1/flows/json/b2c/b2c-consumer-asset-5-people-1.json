@@ -147,7 +147,7 @@
                                                 "side": "client",
                                                 "name": "flexRedirect",
                                                 "arguments": {
-                                                    "url": "/{route.group.slug}/flows/{config.flow.parent-flow.slug}/current/{route.application-guid}"
+                                                    "url": "/{route.group-slug}/flows/{config.flow.parent-flow.slug}/current/{route.application-guid}"
                                                 }
                                             }
                                         }
@@ -730,7 +730,7 @@
                                                 "side": "client",
                                                 "name": "flexRedirect",
                                                 "arguments": {
-                                                  "url": "/{route.group.slug}/flows/{config.flow.parent-flow.slug}/current/{route.application-guid}"
+                                                  "url": "/{route.group-slug}/flows/{config.flow.parent-flow.slug}/current/{route.application-guid}"
                                                 }
                                             }
                                         }

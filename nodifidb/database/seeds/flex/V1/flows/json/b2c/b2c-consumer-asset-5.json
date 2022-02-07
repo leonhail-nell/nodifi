@@ -255,7 +255,7 @@
                     "side": "client",
                     "name": "flexRedirect",
                     "arguments": {
-                        "url": null
+                        "url": "/{route.group-slug}/flows/b2c-consumer-asset-5-finances-1/current/{route.application-guid}"
                     }
                 }
             }
