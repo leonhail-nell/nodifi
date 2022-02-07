@@ -128,6 +128,9 @@ class BaseData
         ['name' => 'CreditHistoryEditor2'],
         ['name' => 'ResidentialHistoryEditor5'],
         ['name' => 'EmploymentHistoryEditor4'],
+        ['name' => 'AssetEditor1'],
+        ['name' => 'LiabilityEditor1'],
+        ['name' => 'ExpenseEditor1'],
     ];
 
     // !! IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE SUBSCRIPTIONS ARRAY.
