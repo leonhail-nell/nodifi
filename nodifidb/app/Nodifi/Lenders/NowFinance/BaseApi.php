@@ -89,7 +89,7 @@ abstract class BaseApi
         }
 
         // * email sent to chris
-        if (config('app.env') == 'dev' && ($endpoint)) {
+        if (config('app.env') == 'dev' && $endpoint != 'getCustomerRate') {
             $nodifiURL = LenderHelpers::getApplicationURL($this->application);
 
             $emailData = [
