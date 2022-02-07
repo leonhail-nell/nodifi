@@ -9,6 +9,7 @@
             "clone": 0,
             "meta-data": null,
             "tnf": null,
+            "hybrid-tnf": null,
             "created-at": "2021-10-15 00:58:26",
             "updated-at": "2021-10-15 00:58:26",
             "archived-at": null
