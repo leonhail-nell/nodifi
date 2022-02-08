@@ -2,7 +2,7 @@
 
 namespace Tests\Feature;
 
-use App\Http\Helpers\JsonApi\Resources;
+use App\Http\Helpers\Tests\FactoryHelpers;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Str;
 use Tests\Concerns\AuthenticatesApiUsers;
@@ -85,11 +85,11 @@ class SalesForceCanvasTest extends TenantedTestCase
                     'parameters' => [
                         'nodUserData' => [
                             'tenant' => 'some tenant',
-                            'nodifiUsername' => ($user = factory(Resources::getClass('users'))->state('active')->create())->username,
+                            'nodifiUsername' => ($user = FactoryHelpers::factory('users')->state('active')->create())->username,
                             'active' => true,
                         ],
                         'oppData' => [
-                            'guid' => factory(Resources::getClass('applications'))->create()->guid,
+                            'guid' => FactoryHelpers::factory('applications')->create()->guid,
                         ],
                     ],
                 ],
@@ -116,11 +116,11 @@ class SalesForceCanvasTest extends TenantedTestCase
                     'parameters' => [
                         'nodUserData' => [
                             'tenant' => 'some tenant',
-                            'nodifiUsername' => factory(Resources::getClass('users'))->state('inactive')->create()->username,
+                            'nodifiUsername' => FactoryHelpers::factory('users')->state('inactive')->create()->username,
                             'active' => true,
                         ],
                         'oppData' => [
-                            'guid' => factory(Resources::getClass('applications'))->create()->guid,
+                            'guid' => FactoryHelpers::factory('applications')->create()->guid,
                         ],
                     ],
                 ],
@@ -145,11 +145,11 @@ class SalesForceCanvasTest extends TenantedTestCase
                     'parameters' => [
                         'nodUserData' => [
                             'tenant' => 'some tenant',
-                            'nodifiUsername' => factory(Resources::getClass('users'))->state('active')->create()->username,
+                            'nodifiUsername' => FactoryHelpers::factory('users')->state('active')->create()->username,
                             'active' => false,
                         ],
                         'oppData' => [
-                            'guid' => factory(Resources::getClass('applications'))->create()->guid,
+                            'guid' => FactoryHelpers::factory('applications')->create()->guid,
                         ],
                     ],
                 ],
@@ -174,7 +174,7 @@ class SalesForceCanvasTest extends TenantedTestCase
                     'parameters' => [
                         'nodUserData' => [
                             'tenant' => 'some tenant',
-                            'nodifiUsername' => factory(Resources::getClass('users'))->state('active')->create()->username,
+                            'nodifiUsername' => FactoryHelpers::factory('users')->state('active')->create()->username,
                             'active' => true,
                         ],
                         'oppData' => [
