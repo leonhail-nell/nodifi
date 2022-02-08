@@ -47,7 +47,7 @@ class PrimaryApplicantTest extends TenancyTestCase
     public function testRelationships()
     {
         $application = FactoryHelpers::makeResource('applications');
-        $people = FactoryHelpers::makeResource('people', 3);
+        $people = FactoryHelpers::makeResource('people', [], 3);
         $kind = Resources::getClass('kinds');
         $applicantKind = $kind::where('resource', 'parts')->where('name', 'Applicant')->first();
 

@@ -2,7 +2,6 @@
 
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 
-use App\Http\Helpers\Tests\FactoryHelpers as Helper;
 use App\User;
 use Faker\Generator as Faker;
 
@@ -14,15 +13,4 @@ $factory->define(User::class, function (Faker $faker) {
         'password' => $faker->password,
         'remember_token' => 'yes',
     ];
-});
-
-$factory->afterCreating(User::class, function ($resource) {
-    $application = Helper::makeResource('applications');
-    $resource->createdApplications()->save($application);
-    $resource->applications()->save($application);
-
-    $resource->role()->associate(Helper::makeResource('roles'));
-    $resource->groups()->save(Helper::makeResource('groups'));
-
-    $resource->save();
 });
