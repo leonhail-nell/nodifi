@@ -16,17 +16,21 @@
         "doctrine/dbal": "^2.10",
         "fideloper/proxy": "^4.0",
         "fruitcake/laravel-cors": "^2.0",
+        "kitetail/zttp": "^0.6.0",
         "laravel/framework": "6.*",
         "laravel/passport": "^8.0",
         "laravel/tinker": "^1.0",
         "lcobucci/jwt": "3.3.3",
         "socialiteproviders/okta": "^4.1",
+        "spatie/data-transfer-object": "^2.8",
+        "spatie/enum": "^3.11",
         "stancl/tenancy": "^2.3",
         "symfony/process": "^4.4",
         "webpatser/laravel-uuid": "^3.0",
         "wemersonjanuario/wkhtmltopdf-windows": "0.12.2.3"
     },
     "require-dev": {
+        "barryvdh/laravel-ide-helper": "^2.8",
         "beyondcode/laravel-dump-server": "^1.0",
         "cloudcreativity/json-api-testing": "^1.2|^2.0",
         "filp/whoops": "^2.0",
@@ -34,14 +38,15 @@
         "matt-allan/laravel-code-style": "^0.4.0",
         "mockery/mockery": "^1.0",
         "nunomaduro/collision": "^3.0",
-        "phpunit/phpunit": "^7.5"
+        "phpunit/phpunit": "^8.5",
+        "spatie/phpunit-snapshot-assertions": "^4.2"
     },
     "config": {
         "optimize-autoloader": true,
         "preferred-install": "dist",
         "sort-packages": true,
         "platform": {
-            "php": "7.2"
+            "php": "7.4"
         }
     },
     "extra": {
@@ -80,6 +85,10 @@
             "@php artisan key:generate --ansi"
         ],
         "check-style": "php-cs-fixer fix --dry-run --diff",
-        "fix-style": "php-cs-fixer fix"
+        "fix-style": "php-cs-fixer fix",
+        "helpers": [
+            "@php artisan ide-helper:generate",
+            "@php artisan ide-helper:models -N"
+        ]
     }
 }

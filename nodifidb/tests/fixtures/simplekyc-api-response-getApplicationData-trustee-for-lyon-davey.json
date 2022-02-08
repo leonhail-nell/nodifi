@@ -1,0 +1,321 @@
+{
+    "response": true,
+    "message": "Get App has successfully",
+    "applicationId": "1848-8544-5271-7587",
+    "responseCode": "SKYC-200",
+    "data": {
+        "reportDetails": {
+            "businessNumber": "83408364338",
+            "skycReference": "1848-8544-5271-7587",
+            "customerReference": "PositiveLendingSolutions-Nodifi-61e4fe134e79c",
+            "createdOn": "17\/01\/2022 at 04:26 PM",
+            "userId": "positivelendingsolutions user",
+            "userGroup": "positivelendingsolutions",
+            "primaryCustomer": "DAVEY GROUP (WA) PTY LTD \u0026 The Trustee for LYON DAVEY UNIT TRUST "
+        },
+        "businessOverview": {
+            "legalBusinessName": "DAVEY GROUP (WA) PTY LTD \u0026 The Trustee for LYON DAVEY UNIT TRUST",
+            "entityType": "Partnership",
+            "companyNumber": "",
+            "companyNumberStatus": "",
+            "businessNumber": "83408364338",
+            "businessNumberStatus": "Active",
+            "arbn": "",
+            "registeredOffice": "",
+            "principalPlaceOfBusiness": "",
+            "mailingAddress": "",
+            "registeredLocation": "",
+            "abrAddress": "",
+            "website": "",
+            "email": "",
+            "previousStateOfNumber": "",
+            "previousStateOfRegistration": "",
+            "duns": "",
+            "dateOfEstablishment": "",
+            "countryOfEstablishment": "Australia",
+            "typeOfCompany": "",
+            "companyClass": "",
+            "companySubclass": "",
+            "typeOfNonProfit": "Na",
+            "phone": "",
+            "parentCompany": "",
+            "lineOfBusiness": "",
+            "sicCode": "",
+            "gstStatus": "",
+            "abnLastUpdated": "11-02-2021",
+            "nextReviewDate": "",
+            "dateDeRegistered": "",
+            "typeOfTrust": "",
+            "typeOfDistribution": "",
+            "legalBusinessNameOnAbr": ""
+        },
+        "reportSummary": [],
+        "formerNames": [],
+        "businessNames": [],
+        "tradingNames": [
+            {
+                "name": "DAVEY REAL ESTATE CENTRAL PTY LTD AS BARE TRUSTEE FOR THE PARTNERSHIP OF THE TRUSTEE FOR THE LYON DAVEY UNIT TRUST AND THE TRUSTEE FOR THE MOORE FAMILY TRUST",
+                "effectiveFrom": "01 Oct 2006",
+                "effectiveTo": "(Current)"
+            }
+        ],
+        "abrHistoricalDetails": {
+            "entityName": [
+                {
+                    "value": "DAVEY GROUP (WA) PTY LTD \u0026 The Trustee for LYON DAVEY UNIT TRUST",
+                    "from": "27 Feb 2020",
+                    "to": "(Current)"
+                },
+                {
+                    "value": "THE TRUSTEE FOR THE LYON DAVEY UNIT TRUST \u0026 THE TRUSTEE FOR THE MOORE FAMILY TRUST",
+                    "from": "01 Oct 2006",
+                    "to": "27 Feb 2020"
+                }
+            ],
+            "abnStatus": [
+                {
+                    "value": "Active",
+                    "from": "01 Oct 2006",
+                    "to": "(Current)"
+                }
+            ],
+            "entityType": "Other Partnership",
+            "gst": [
+                {
+                    "value": "Registered",
+                    "from": "01 Oct 2006",
+                    "to": "16 Dec 2020"
+                }
+            ],
+            "mainBusinessLocation": [
+                {
+                    "value": "WA 6024",
+                    "from": "23 Sep 2014",
+                    "to": "(Current)"
+                },
+                {
+                    "value": "WA 6024",
+                    "from": "17 Jan 2014",
+                    "to": "23 Sep 2014"
+                },
+                {
+                    "value": "WA 6024",
+                    "from": "01 Oct 2006",
+                    "to": "17 Jan 2014"
+                }
+            ],
+            "businessName": [
+                {
+                    "value": "Davey Real Estate Central",
+                    "from": "25 Apr 2015",
+                    "to": "11 Feb 2021"
+                }
+            ],
+            "tradingName": [
+                {
+                    "name": "DAVEY REAL ESTATE CENTRAL PTY LTD AS BARE TRUSTEE FOR THE PARTNERSHIP OF THE TRUSTEE FOR THE LYON DAVEY UNIT TRUST AND THE TRUSTEE FOR THE MOORE FAMILY TRUST",
+                    "effectiveFrom": "01 Oct 2006",
+                    "effectiveTo": "(Current)"
+                }
+            ]
+        },
+        "interestedPersons": [],
+        "nonBeneficialOwnership": [],
+        "unidentified": [],
+        "intermediateBeneficialOwnership": [
+            {
+                "name": "DAVEY GROUP (WA) PTY LTD \u0026 The Trustee for LYON DAVEY UNIT TRUST ",
+                "entityType": "Partnership",
+                "roles": "Primary Costumer",
+                "ownershipPercentage": "100%",
+                "address": "",
+                "country": "AU",
+                "pepAndSanctions": "Not Checked",
+                "pcn": "",
+                "id": 10371,
+                "abn": "",
+                "acn": "",
+                "other": "",
+                "sources": [
+                    {
+                        "source": "Google Maps Snapshots",
+                        "extractDate": "17\/01\/2022",
+                        "status": "No Match Found"
+                    },
+                    {
+                        "source": "ASIC Connect",
+                        "extractDate": "17\/01\/2022",
+                        "status": "No Match Found"
+                    }
+                ],
+                "nameScreening": [],
+                "mediaCheck": []
+            }
+        ],
+        "ultimateOwnership": {
+            "naturalPeople": [],
+            "holdingEntities": []
+        },
+        "flagsToInvestigate": [],
+        "entitiesDetail": [
+            {
+                "name": "DAVEY GROUP (WA) PTY LTD \u0026 The Trustee for LYON DAVEY UNIT TRUST ",
+                "sources": [
+                    {
+                        "source": "Google Maps Snapshots",
+                        "extractDate": "17\/01\/2022",
+                        "status": "No Match Found"
+                    },
+                    {
+                        "source": "ASIC Connect",
+                        "extractDate": "17\/01\/2022",
+                        "status": "No Match Found"
+                    }
+                ],
+                "entityDetails": {
+                    "legalBusinessName": "DAVEY GROUP (WA) PTY LTD \u0026 The Trustee for LYON DAVEY UNIT TRUST",
+                    "entityType": "Partnership",
+                    "companyNumber": "",
+                    "companyNumberStatus": "",
+                    "businessNumber": "83408364338",
+                    "businessNumberStatus": "Active",
+                    "arbn": "",
+                    "registeredOffice": "",
+                    "principalPlaceOfBusiness": "",
+                    "mailingAddress": "",
+                    "registeredLocation": "",
+                    "abrAddress": "",
+                    "website": "",
+                    "email": "",
+                    "previousStateOfNumber": "",
+                    "previousStateOfRegistration": "",
+                    "duns": "",
+                    "dateOfEstablishment": "",
+                    "countryOfEstablishment": "Australia",
+                    "typeOfCompany": "",
+                    "companyClass": "",
+                    "companySubclass": "",
+                    "typeOfNonProfit": "Na",
+                    "phone": "",
+                    "parentCompany": "",
+                    "lineOfBusiness": "",
+                    "sicCode": "",
+                    "gstStatus": "",
+                    "abnLastUpdated": "11-02-2021",
+                    "nextReviewDate": "",
+                    "dateDeRegistered": "",
+                    "typeOfTrust": "",
+                    "typeOfDistribution": "",
+                    "legalBusinessNameOnAbr": ""
+                },
+                "formerNames": [],
+                "businessNames": [],
+                "tradingNames": [
+                    {
+                        "name": "DAVEY REAL ESTATE CENTRAL PTY LTD AS BARE TRUSTEE FOR THE PARTNERSHIP OF THE TRUSTEE FOR THE LYON DAVEY UNIT TRUST AND THE TRUSTEE FOR THE MOORE FAMILY TRUST",
+                        "effectiveFrom": "01 Oct 2006",
+                        "effectiveTo": "(Current)"
+                    }
+                ],
+                "abrHistoricalDetails": {
+                    "entityName": [
+                        {
+                            "value": "DAVEY GROUP (WA) PTY LTD \u0026 The Trustee for LYON DAVEY UNIT TRUST",
+                            "from": "27 Feb 2020",
+                            "to": "(Current)"
+                        },
+                        {
+                            "value": "THE TRUSTEE FOR THE LYON DAVEY UNIT TRUST \u0026 THE TRUSTEE FOR THE MOORE FAMILY TRUST",
+                            "from": "01 Oct 2006",
+                            "to": "27 Feb 2020"
+                        }
+                    ],
+                    "abnStatus": [
+                        {
+                            "value": "Active",
+                            "from": "01 Oct 2006",
+                            "to": "(Current)"
+                        }
+                    ],
+                    "entityType": "Other Partnership",
+                    "gst": [
+                        {
+                            "value": "Registered",
+                            "from": "01 Oct 2006",
+                            "to": "16 Dec 2020"
+                        }
+                    ],
+                    "mainBusinessLocation": [
+                        {
+                            "value": "WA 6024",
+                            "from": "23 Sep 2014",
+                            "to": "(Current)"
+                        },
+                        {
+                            "value": "WA 6024",
+                            "from": "17 Jan 2014",
+                            "to": "23 Sep 2014"
+                        },
+                        {
+                            "value": "WA 6024",
+                            "from": "01 Oct 2006",
+                            "to": "17 Jan 2014"
+                        }
+                    ],
+                    "businessName": [
+                        {
+                            "value": "Davey Real Estate Central",
+                            "from": "25 Apr 2015",
+                            "to": "11 Feb 2021"
+                        }
+                    ],
+                    "tradingName": [
+                        {
+                            "name": "DAVEY REAL ESTATE CENTRAL PTY LTD AS BARE TRUSTEE FOR THE PARTNERSHIP OF THE TRUSTEE FOR THE LYON DAVEY UNIT TRUST AND THE TRUSTEE FOR THE MOORE FAMILY TRUST",
+                            "effectiveFrom": "01 Oct 2006",
+                            "effectiveTo": "(Current)"
+                        }
+                    ]
+                },
+                "primaryCustomerCheckedAsic": [],
+                "ultimateBosCheckedAsic": [],
+                "acncDetails": [],
+                "ownershipStructure": {
+                    "issuedCapital": [],
+                    "shareholders": [],
+                    "partner": []
+                },
+                "officerRoles": [],
+                "additionalInformation": [],
+                "generalEnquiries": [],
+                "documentsLodgedWithAsic": [],
+                "austrac": [],
+                "fairTrading": [],
+                "trusts": [],
+                "professionalRegisterVerification": []
+            }
+        ],
+        "googleSearchScreenshots": [],
+        "googleNewsScreenshots": [],
+        "weblinks": {
+            "tree": "https:\/\/sandbox.simplekyc.com\/autologin\/134?expires=2273200754\u0026path=S-BFUQT1STqF1MPVlRCFVUtM1LpBXYtUWZyR3L-S\u0026signature=59065d95ce540015c5bc5b502c9b206f6ca31720e656f5b2e13c699e744027ed",
+            "report": "https:\/\/sandbox.simplekyc.com\/autologin\/134?expires=2273200754\u0026path=S-BFUQT1STqF1MPVlRCFVUtM1L0J3bwVmctkGch9SZyVHdjVnc0N3L-S\u0026signature=8be59795eac20dab90f7871f886abb0a8ec63961cc6808321bc73eea3c15bea8"
+        },
+        "settingsApplied": {
+            "countryRiskLevel": "Afghanistan (extreme risk), Bosnia and Herzegovina (extreme risk), Korea, Democratic People\u00b4s Republic of (extreme risk), Guyana (extreme risk), Iran (Islamic Republic of) (extreme risk), Iraq (extreme risk), Lao People\u00b4s Democratic Republic (extreme risk), Syrian Arab Republic (extreme risk), Uganda (extreme risk), Vanuatu (extreme risk), Yemen (extreme risk)",
+            "beneficialOwnershipControl": "",
+            "beneficialOwnershipUltimateControl": {
+                "beneficialOwnershipThreshold": ">= 25%",
+                "ownershipCalculationMethod": "Total Outstanding Shares",
+                "calculateBasedOffIssuedSharesOrAllocatedShares": "100 % = Number of Allocated Shares"
+            },
+            "jointOwnershipSettings": "Duplicated over shareholding entities",
+            "visualTreeAutomaticPullSettings": {
+                "stopAtLessThanTwentyFivePercentDefinedAsBeneficialOwnership": "Yes",
+                "stopIfHitMaximumOfRegistryPulls": "6",
+                "stopIfNonBeneficiallyOwned": "No",
+                "stopIfCompanyIsAShareholderOfANonBeneficiallyOwnedCompany": "Yes"
+            }
+        }
+    }
+}

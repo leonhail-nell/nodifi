@@ -2,7 +2,6 @@
 
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 
-use App\Http\Helpers\Tests\FactoryHelpers as Helper;
 use App\Models\Application\Income;
 use Faker\Generator as Faker;
 
@@ -47,30 +46,4 @@ $factory->define(Income::class, function (Faker $faker) {
         'estimated_gap_before_in_weeks'     => mt_rand(10, 40),
         'work_allowance_net_monthly'        => $faker->randomFloat(),
     ];
-});
-
-$factory->afterMaking(Income::class, function ($resource) {
-    $resource->application()->associate(Helper::makeResource('applications'));
-});
-
-$factory->afterCreating(Income::class, function ($resource) {
-
-    // belongsTo
-    $resource->address()->associate(Helper::makeResource('addresses'));
-    $resource->kind()->associate(Helper::getRandomRecords('kinds', [
-        ['resource', 'incomes'],
-        ['parent_kind_id', '<>', null],
-    ]));
-
-    // morphedByMany
-    $resource->businesses()->save(Helper::makeResource('businesses'));
-    $resource->people()->save(Helper::makeResource('people'));
-
-    // morphToMany
-    $resource->assets()->save(Helper::makeResource('assets'));
-
-    // morphMany
-    $resource->validations()->save(Helper::makeResource('validations'));
-
-    $resource->save();
 });

@@ -1,0 +1,403 @@
+{
+    "response": true,
+    "message": "Get App has successfully",
+    "applicationId": "4819-5889-8690-4403",
+    "responseCode": "SKYC-200",
+    "data": {
+        "reportDetails": {
+            "businessNumber": "11005693553",
+            "skycReference": "4819-5889-8690-4403",
+            "customerReference": "PositiveLendingSolutions-Nodifi-61e4fd8568eb4",
+            "createdOn": "17\/01\/2022 at 04:24 PM",
+            "userId": "positivelendingsolutions user",
+            "userGroup": "positivelendingsolutions",
+            "primaryCustomer": "DEPARTMENT OF JUSTICE "
+        },
+        "businessOverview": {
+            "legalBusinessName": "DEPARTMENT OF JUSTICE",
+            "entityType": "Government Body",
+            "companyNumber": "",
+            "companyNumberStatus": "",
+            "businessNumber": "11005693553",
+            "businessNumberStatus": "Active",
+            "arbn": "",
+            "registeredOffice": "",
+            "principalPlaceOfBusiness": "",
+            "mailingAddress": "",
+            "registeredLocation": "",
+            "abrAddress": "NSW, 2150 Effective from: 24 Sep 2014",
+            "website": "",
+            "email": "",
+            "previousStateOfNumber": "",
+            "previousStateOfRegistration": "",
+            "duns": "",
+            "dateOfEstablishment": "",
+            "countryOfEstablishment": "",
+            "typeOfCompany": "",
+            "companyClass": "",
+            "companySubclass": "",
+            "typeOfNonProfit": "Na",
+            "phone": "",
+            "parentCompany": "",
+            "lineOfBusiness": "",
+            "sicCode": "",
+            "gstStatus": "Effective from: 01 Jul 2009",
+            "abnLastUpdated": "05-09-2019",
+            "nextReviewDate": "",
+            "dateDeRegistered": "",
+            "typeOfTrust": "",
+            "typeOfDistribution": "",
+            "legalBusinessNameOnAbr": ""
+        },
+        "reportSummary": [],
+        "formerNames": [],
+        "businessNames": [
+            {
+                "name": "Juvenile Justice NSW",
+                "effectiveFrom": "18 Oct 2017",
+                "effectiveTo": "(Current)"
+            },
+            {
+                "name": "Graffiti Removal Day",
+                "effectiveFrom": "14 Mar 2014",
+                "effectiveTo": "(Current)"
+            }
+        ],
+        "tradingNames": [
+            {
+                "name": "DEPARTMENT OF JUSTICE AND ATTORNEY GENERAL",
+                "effectiveFrom": "19 Oct 2009",
+                "effectiveTo": "(Current)"
+            }
+        ],
+        "abrHistoricalDetails": {
+            "entityName": [
+                {
+                    "value": "DEPARTMENT OF JUSTICE",
+                    "from": "05 Sep 2019",
+                    "to": "(Current)"
+                },
+                {
+                    "value": "Department of Justice",
+                    "from": "01 Jul 2014",
+                    "to": "05 Sep 2019"
+                },
+                {
+                    "value": "Department of Attorney General and Justice",
+                    "from": "08 Apr 2011",
+                    "to": "01 Jul 2014"
+                },
+                {
+                    "value": "Department of Justice and Attorney General",
+                    "from": "01 Jul 2009",
+                    "to": "08 Apr 2011"
+                }
+            ],
+            "abnStatus": [
+                {
+                    "value": "Active",
+                    "from": "01 Jul 2009",
+                    "to": "(Current)"
+                }
+            ],
+            "entityType": "State Government Statutory Authority",
+            "gst": [
+                {
+                    "value": "Registered",
+                    "from": "01 Jul 2009",
+                    "to": "(Current)"
+                }
+            ],
+            "mainBusinessLocation": [
+                {
+                    "value": "NSW 2150",
+                    "from": "24 Sep 2014",
+                    "to": "(Current)"
+                },
+                {
+                    "value": "NSW 2150",
+                    "from": "20 Apr 2012",
+                    "to": "24 Sep 2014"
+                },
+                {
+                    "value": "NSW 2150",
+                    "from": "01 Jul 2009",
+                    "to": "20 Apr 2012"
+                }
+            ],
+            "businessName": [
+                {
+                    "value": "Juvenile Justice NSW",
+                    "from": "18 Oct 2017",
+                    "to": "(Current)"
+                },
+                {
+                    "value": "Graffiti Removal Day",
+                    "from": "14 Mar 2014",
+                    "to": "(Current)"
+                },
+                {
+                    "value": "Screen NSW",
+                    "from": "14 Nov 2015",
+                    "to": "23 May 2017"
+                }
+            ],
+            "tradingName": [
+                {
+                    "name": "DEPARTMENT OF JUSTICE AND ATTORNEY GENERAL",
+                    "effectiveFrom": "19 Oct 2009",
+                    "effectiveTo": "(Current)"
+                },
+                {
+                    "name": "CORRECTIVE SERVICES NSW",
+                    "effectiveFrom": "26 Aug 2009",
+                    "effectiveTo": "19 Oct 2009"
+                },
+                {
+                    "name": "Corrective Services NSW",
+                    "effectiveFrom": "01 Jul 2009",
+                    "effectiveTo": "26 Aug 2009"
+                }
+            ]
+        },
+        "interestedPersons": [],
+        "nonBeneficialOwnership": [],
+        "unidentified": [],
+        "intermediateBeneficialOwnership": [
+            {
+                "name": "DEPARTMENT OF JUSTICE ",
+                "entityType": "Government Body",
+                "roles": "Primary Costumer",
+                "ownershipPercentage": "100%",
+                "address": "",
+                "country": "AU",
+                "pepAndSanctions": "Not Checked",
+                "pcn": "",
+                "id": 10367,
+                "abn": "",
+                "acn": "",
+                "other": "",
+                "sources": [
+                    {
+                        "source": "Google Maps Snapshots",
+                        "extractDate": "17\/01\/2022",
+                        "status": "No Match Found"
+                    },
+                    {
+                        "source": "ASIC Connect",
+                        "extractDate": "17\/01\/2022",
+                        "status": "No Match Found"
+                    }
+                ],
+                "nameScreening": [],
+                "mediaCheck": []
+            }
+        ],
+        "ultimateOwnership": {
+            "naturalPeople": [],
+            "holdingEntities": []
+        },
+        "flagsToInvestigate": [],
+        "entitiesDetail": [
+            {
+                "name": "DEPARTMENT OF JUSTICE ",
+                "sources": [
+                    {
+                        "source": "Google Maps Snapshots",
+                        "extractDate": "17\/01\/2022",
+                        "status": "No Match Found"
+                    },
+                    {
+                        "source": "ASIC Connect",
+                        "extractDate": "17\/01\/2022",
+                        "status": "No Match Found"
+                    }
+                ],
+                "entityDetails": {
+                    "legalBusinessName": "DEPARTMENT OF JUSTICE",
+                    "entityType": "Government Body",
+                    "companyNumber": "",
+                    "companyNumberStatus": "",
+                    "businessNumber": "11005693553",
+                    "businessNumberStatus": "Active",
+                    "arbn": "",
+                    "registeredOffice": "",
+                    "principalPlaceOfBusiness": "",
+                    "mailingAddress": "",
+                    "registeredLocation": "",
+                    "abrAddress": "NSW, 2150 Effective from: 24 Sep 2014",
+                    "website": "",
+                    "email": "",
+                    "previousStateOfNumber": "",
+                    "previousStateOfRegistration": "",
+                    "duns": "",
+                    "dateOfEstablishment": "",
+                    "countryOfEstablishment": "",
+                    "typeOfCompany": "",
+                    "companyClass": "",
+                    "companySubclass": "",
+                    "typeOfNonProfit": "Na",
+                    "phone": "",
+                    "parentCompany": "",
+                    "lineOfBusiness": "",
+                    "sicCode": "",
+                    "gstStatus": "Effective from: 01 Jul 2009",
+                    "abnLastUpdated": "05-09-2019",
+                    "nextReviewDate": "",
+                    "dateDeRegistered": "",
+                    "typeOfTrust": "",
+                    "typeOfDistribution": "",
+                    "legalBusinessNameOnAbr": ""
+                },
+                "formerNames": [],
+                "businessNames": [
+                    {
+                        "name": "Juvenile Justice NSW",
+                        "effectiveFrom": "18 Oct 2017",
+                        "effectiveTo": "(Current)"
+                    },
+                    {
+                        "name": "Graffiti Removal Day",
+                        "effectiveFrom": "14 Mar 2014",
+                        "effectiveTo": "(Current)"
+                    }
+                ],
+                "tradingNames": [
+                    {
+                        "name": "DEPARTMENT OF JUSTICE AND ATTORNEY GENERAL",
+                        "effectiveFrom": "19 Oct 2009",
+                        "effectiveTo": "(Current)"
+                    }
+                ],
+                "abrHistoricalDetails": {
+                    "entityName": [
+                        {
+                            "value": "DEPARTMENT OF JUSTICE",
+                            "from": "05 Sep 2019",
+                            "to": "(Current)"
+                        },
+                        {
+                            "value": "Department of Justice",
+                            "from": "01 Jul 2014",
+                            "to": "05 Sep 2019"
+                        },
+                        {
+                            "value": "Department of Attorney General and Justice",
+                            "from": "08 Apr 2011",
+                            "to": "01 Jul 2014"
+                        },
+                        {
+                            "value": "Department of Justice and Attorney General",
+                            "from": "01 Jul 2009",
+                            "to": "08 Apr 2011"
+                        }
+                    ],
+                    "abnStatus": [
+                        {
+                            "value": "Active",
+                            "from": "01 Jul 2009",
+                            "to": "(Current)"
+                        }
+                    ],
+                    "entityType": "State Government Statutory Authority",
+                    "gst": [
+                        {
+                            "value": "Registered",
+                            "from": "01 Jul 2009",
+                            "to": "(Current)"
+                        }
+                    ],
+                    "mainBusinessLocation": [
+                        {
+                            "value": "NSW 2150",
+                            "from": "24 Sep 2014",
+                            "to": "(Current)"
+                        },
+                        {
+                            "value": "NSW 2150",
+                            "from": "20 Apr 2012",
+                            "to": "24 Sep 2014"
+                        },
+                        {
+                            "value": "NSW 2150",
+                            "from": "01 Jul 2009",
+                            "to": "20 Apr 2012"
+                        }
+                    ],
+                    "businessName": [
+                        {
+                            "value": "Juvenile Justice NSW",
+                            "from": "18 Oct 2017",
+                            "to": "(Current)"
+                        },
+                        {
+                            "value": "Graffiti Removal Day",
+                            "from": "14 Mar 2014",
+                            "to": "(Current)"
+                        },
+                        {
+                            "value": "Screen NSW",
+                            "from": "14 Nov 2015",
+                            "to": "23 May 2017"
+                        }
+                    ],
+                    "tradingName": [
+                        {
+                            "name": "DEPARTMENT OF JUSTICE AND ATTORNEY GENERAL",
+                            "effectiveFrom": "19 Oct 2009",
+                            "effectiveTo": "(Current)"
+                        },
+                        {
+                            "name": "CORRECTIVE SERVICES NSW",
+                            "effectiveFrom": "26 Aug 2009",
+                            "effectiveTo": "19 Oct 2009"
+                        },
+                        {
+                            "name": "Corrective Services NSW",
+                            "effectiveFrom": "01 Jul 2009",
+                            "effectiveTo": "26 Aug 2009"
+                        }
+                    ]
+                },
+                "primaryCustomerCheckedAsic": [],
+                "ultimateBosCheckedAsic": [],
+                "acncDetails": [],
+                "ownershipStructure": {
+                    "issuedCapital": [],
+                    "shareholders": [],
+                    "partner": []
+                },
+                "officerRoles": [],
+                "additionalInformation": [],
+                "generalEnquiries": [],
+                "documentsLodgedWithAsic": [],
+                "austrac": [],
+                "fairTrading": [],
+                "trusts": [],
+                "professionalRegisterVerification": []
+            }
+        ],
+        "googleSearchScreenshots": [],
+        "googleNewsScreenshots": [],
+        "weblinks": {
+            "tree": "https:\/\/sandbox.simplekyc.com\/autologin\/134?expires=2273200592\u0026path=S-BFUQT1STqF1MOVlRCFVUtM1LpBXYtUWZyR3L-S\u0026signature=37d9377af779330d7f9165e2ccb4f54614592b92ab91676b6deaba815b7affe4",
+            "report": "https:\/\/sandbox.simplekyc.com\/autologin\/134?expires=2273200592\u0026path=S-BFUQT1STqF1MOVlRCFVUtM1L0J3bwVmctkGch9SZyVHdjVnc0N3L-S\u0026signature=55ff72d9abd30912bea3cd294bae2279b5d0e8b0b2354ee8aebe7f7562c0d2d6"
+        },
+        "settingsApplied": {
+            "countryRiskLevel": "Afghanistan (extreme risk), Bosnia and Herzegovina (extreme risk), Korea, Democratic People\u00b4s Republic of (extreme risk), Guyana (extreme risk), Iran (Islamic Republic of) (extreme risk), Iraq (extreme risk), Lao People\u00b4s Democratic Republic (extreme risk), Syrian Arab Republic (extreme risk), Uganda (extreme risk), Vanuatu (extreme risk), Yemen (extreme risk)",
+            "beneficialOwnershipControl": "director, signatory",
+            "beneficialOwnershipUltimateControl": {
+                "beneficialOwnershipThreshold": ">= 25%",
+                "ownershipCalculationMethod": "Total Outstanding Shares",
+                "calculateBasedOffIssuedSharesOrAllocatedShares": "100 % = Number of Allocated Shares"
+            },
+            "jointOwnershipSettings": "Duplicated over shareholding entities",
+            "visualTreeAutomaticPullSettings": {
+                "stopAtLessThanTwentyFivePercentDefinedAsBeneficialOwnership": "Yes",
+                "stopIfHitMaximumOfRegistryPulls": "6",
+                "stopIfNonBeneficiallyOwned": "No",
+                "stopIfCompanyIsAShareholderOfANonBeneficiallyOwnedCompany": "Yes"
+            }
+        }
+    }
+}

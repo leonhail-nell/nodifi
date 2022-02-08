@@ -1,0 +1,270 @@
+{
+    "response": true,
+    "message": "Get App has successfully",
+    "applicationId": "9737-1982-4007-5395",
+    "responseCode": "SKYC-200",
+    "data": {
+        "reportDetails": {
+            "businessNumber": "65428407637",
+            "skycReference": "9737-1982-4007-5395",
+            "customerReference": "PositiveLendingSolutions-Nodifi-61e4fd795fb61",
+            "createdOn": "17\/01\/2022 at 04:24 PM",
+            "userId": "positivelendingsolutions user",
+            "userGroup": "positivelendingsolutions",
+            "primaryCustomer": "The Trustee for LDF Discretionary Trust "
+        },
+        "businessOverview": {
+            "legalBusinessName": "The Trustee for LDF Discretionary Trust",
+            "entityType": "Trust",
+            "companyNumber": "",
+            "companyNumberStatus": "",
+            "businessNumber": "65428407637",
+            "businessNumberStatus": "Active",
+            "arbn": "",
+            "registeredOffice": "",
+            "principalPlaceOfBusiness": "",
+            "mailingAddress": "",
+            "registeredLocation": "",
+            "abrAddress": "",
+            "website": "",
+            "email": "",
+            "previousStateOfNumber": "",
+            "previousStateOfRegistration": "",
+            "duns": "",
+            "dateOfEstablishment": "",
+            "countryOfEstablishment": "Australia",
+            "typeOfCompany": "",
+            "companyClass": "",
+            "companySubclass": "",
+            "typeOfNonProfit": "Na",
+            "phone": "",
+            "parentCompany": "",
+            "lineOfBusiness": "",
+            "sicCode": "",
+            "gstStatus": "",
+            "abnLastUpdated": "05-03-2019",
+            "nextReviewDate": "",
+            "dateDeRegistered": "",
+            "typeOfTrust": "",
+            "typeOfDistribution": "Discretionary",
+            "legalBusinessNameOnAbr": "The Trustee for LDF Discretionary Trust"
+        },
+        "reportSummary": [],
+        "formerNames": [],
+        "businessNames": [],
+        "tradingNames": [],
+        "abrHistoricalDetails": {
+            "entityName": [
+                {
+                    "value": "The Trustee for LDF Discretionary Trust",
+                    "from": "25 May 2015",
+                    "to": "(Current)"
+                }
+            ],
+            "abnStatus": [
+                {
+                    "value": "Active",
+                    "from": "25 May 2015",
+                    "to": "(Current)"
+                }
+            ],
+            "entityType": "Discretionary Trading Trust",
+            "gst": [
+                {
+                    "value": "Registered",
+                    "from": "25 Aug 2015",
+                    "to": "17 Sep 2015"
+                }
+            ],
+            "mainBusinessLocation": [
+                {
+                    "value": "QLD 4226",
+                    "from": "25 May 2015",
+                    "to": "(Current)"
+                }
+            ],
+            "businessName": [
+                {
+                    "value": "SOCCER VILLAGE",
+                    "from": "25 Sep 2015",
+                    "to": "07 Feb 2019"
+                }
+            ],
+            "tradingName": []
+        },
+        "interestedPersons": [],
+        "nonBeneficialOwnership": [],
+        "unidentified": [],
+        "intermediateBeneficialOwnership": [
+            {
+                "name": "The Trustee for LDF Discretionary Trust ",
+                "entityType": "Trust",
+                "roles": "Primary Costumer",
+                "ownershipPercentage": "100%",
+                "address": "",
+                "country": "AU",
+                "pepAndSanctions": "Not Checked",
+                "pcn": "",
+                "id": 10366,
+                "abn": "",
+                "acn": "",
+                "other": "",
+                "sources": [
+                    {
+                        "source": "Google Maps Snapshots",
+                        "extractDate": "17\/01\/2022",
+                        "status": "No Match Found"
+                    },
+                    {
+                        "source": "ASIC Connect",
+                        "extractDate": "17\/01\/2022",
+                        "status": "No Match Found"
+                    }
+                ],
+                "nameScreening": [],
+                "mediaCheck": []
+            }
+        ],
+        "ultimateOwnership": {
+            "naturalPeople": [],
+            "holdingEntities": []
+        },
+        "flagsToInvestigate": [],
+        "entitiesDetail": [
+            {
+                "name": "The Trustee for LDF Discretionary Trust ",
+                "sources": [
+                    {
+                        "source": "Google Maps Snapshots",
+                        "extractDate": "17\/01\/2022",
+                        "status": "No Match Found"
+                    },
+                    {
+                        "source": "ASIC Connect",
+                        "extractDate": "17\/01\/2022",
+                        "status": "No Match Found"
+                    }
+                ],
+                "entityDetails": {
+                    "legalBusinessName": "The Trustee for LDF Discretionary Trust",
+                    "entityType": "Trust",
+                    "companyNumber": "",
+                    "companyNumberStatus": "",
+                    "businessNumber": "65428407637",
+                    "businessNumberStatus": "Active",
+                    "arbn": "",
+                    "registeredOffice": "",
+                    "principalPlaceOfBusiness": "",
+                    "mailingAddress": "",
+                    "registeredLocation": "",
+                    "abrAddress": "",
+                    "website": "",
+                    "email": "",
+                    "previousStateOfNumber": "",
+                    "previousStateOfRegistration": "",
+                    "duns": "",
+                    "dateOfEstablishment": "",
+                    "countryOfEstablishment": "Australia",
+                    "typeOfCompany": "",
+                    "companyClass": "",
+                    "companySubclass": "",
+                    "typeOfNonProfit": "Na",
+                    "phone": "",
+                    "parentCompany": "",
+                    "lineOfBusiness": "",
+                    "sicCode": "",
+                    "gstStatus": "",
+                    "abnLastUpdated": "05-03-2019",
+                    "nextReviewDate": "",
+                    "dateDeRegistered": "",
+                    "typeOfTrust": "",
+                    "typeOfDistribution": "Discretionary",
+                    "legalBusinessNameOnAbr": "The Trustee for LDF Discretionary Trust"
+                },
+                "formerNames": [],
+                "businessNames": [],
+                "tradingNames": [],
+                "abrHistoricalDetails": {
+                    "entityName": [
+                        {
+                            "value": "The Trustee for LDF Discretionary Trust",
+                            "from": "25 May 2015",
+                            "to": "(Current)"
+                        }
+                    ],
+                    "abnStatus": [
+                        {
+                            "value": "Active",
+                            "from": "25 May 2015",
+                            "to": "(Current)"
+                        }
+                    ],
+                    "entityType": "Discretionary Trading Trust",
+                    "gst": [
+                        {
+                            "value": "Registered",
+                            "from": "25 Aug 2015",
+                            "to": "17 Sep 2015"
+                        }
+                    ],
+                    "mainBusinessLocation": [
+                        {
+                            "value": "QLD 4226",
+                            "from": "25 May 2015",
+                            "to": "(Current)"
+                        }
+                    ],
+                    "businessName": [
+                        {
+                            "value": "SOCCER VILLAGE",
+                            "from": "25 Sep 2015",
+                            "to": "07 Feb 2019"
+                        }
+                    ],
+                    "tradingName": []
+                },
+                "primaryCustomerCheckedAsic": [],
+                "ultimateBosCheckedAsic": [],
+                "acncDetails": [],
+                "ownershipStructure": [],
+                "officerRoles": [],
+                "additionalInformation": [],
+                "generalEnquiries": [],
+                "documentsLodgedWithAsic": [],
+                "austrac": [],
+                "fairTrading": [],
+                "trusts": {
+                    "distributionStructure": {
+                        "distributionCalculationMethod": "% of Ownership",
+                        "numberOfSharesUnitsIssued": "",
+                        "extensiveShareholding": ""
+                    },
+                    "beneficiaries": []
+                },
+                "professionalRegisterVerification": []
+            }
+        ],
+        "googleSearchScreenshots": [],
+        "googleNewsScreenshots": [],
+        "weblinks": {
+            "tree": "https:\/\/sandbox.simplekyc.com\/autologin\/134?expires=2273199889\u0026path=S-BFUQT1STqF1MOVkRCFVUtM1LpBXYtUWZyR3L-S\u0026signature=07c45cf5e33fcb61305f2439ee048c93ddc1c3767f0aaa836e0fb96cd2eff3d9",
+            "report": "https:\/\/sandbox.simplekyc.com\/autologin\/134?expires=2273199889\u0026path=S-BFUQT1STqF1MOVkRCFVUtM1L0J3bwVmctkGch9SZyVHdjVnc0N3L-S\u0026signature=3fb978545ac8b4576f247a3925542ae4769219ce1bf77959e39a894dcc3c6dd9"
+        },
+        "settingsApplied": {
+            "countryRiskLevel": "Afghanistan (extreme risk), Bosnia and Herzegovina (extreme risk), Korea, Democratic People\u00b4s Republic of (extreme risk), Guyana (extreme risk), Iran (Islamic Republic of) (extreme risk), Iraq (extreme risk), Lao People\u00b4s Democratic Republic (extreme risk), Syrian Arab Republic (extreme risk), Uganda (extreme risk), Vanuatu (extreme risk), Yemen (extreme risk)",
+            "beneficialOwnershipControl": "appointor, protector, settlor, trustee",
+            "beneficialOwnershipUltimateControl": {
+                "beneficialOwnershipThreshold": ">= 25%",
+                "ownershipCalculationMethod": "Total Outstanding Shares",
+                "calculateBasedOffIssuedSharesOrAllocatedShares": "100 % = Number of Allocated Shares"
+            },
+            "jointOwnershipSettings": "Duplicated over shareholding entities",
+            "visualTreeAutomaticPullSettings": {
+                "stopAtLessThanTwentyFivePercentDefinedAsBeneficialOwnership": "Yes",
+                "stopIfHitMaximumOfRegistryPulls": "6",
+                "stopIfNonBeneficiallyOwned": "No",
+                "stopIfCompanyIsAShareholderOfANonBeneficiallyOwnedCompany": "Yes"
+            }
+        }
+    }
+}

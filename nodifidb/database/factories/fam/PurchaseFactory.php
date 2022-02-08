@@ -2,7 +2,6 @@
 
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 
-use App\Http\Helpers\Tests\FactoryHelpers as Helper;
 use App\Models\Application\Purchase;
 use Faker\Generator as Faker;
 
@@ -36,24 +35,6 @@ $factory->define(Purchase::class, function (Faker $faker) {
         'hours'                => $faker->randomDigit,
         'vendor_known'         => $faker->randomElement(config('values.boolean')),
         'vendor_name'          => $faker->word,
-        'vendor_phone'         => $faker->phoneNumber,
+        'vendor_phone'         => $faker->e164PhoneNumber,
     ];
-});
-
-$factory->afterMaking(Purchase::class, function ($resource) {
-    $resource->application()->associate(Helper::makeResource('applications'));
-});
-
-$factory->afterCreating(Purchase::class, function ($resource) {
-
-    // belongsTo
-    $resource->kind()->associate(Helper::getRandomRecords('kinds', [
-        ['resource', 'purchases'],
-        ['parent_kind_id', '<>', null],
-    ]));
-
-    // morphMany
-    $resource->validations()->save(Helper::makeResource('validations'));
-
-    $resource->save();
 });
