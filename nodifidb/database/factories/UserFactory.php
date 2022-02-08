@@ -23,3 +23,7 @@ $factory->state(User::class, 'active', [
 $factory->state(User::class, 'inactive', [
     'active' => 0,
 ]);
+
+$factory
+    ->state(User::class, 'registered', [])
+    ->afterCreatingState(User::class, 'registered', fn (User $user) => $user->roles()->sync(['5-1']));

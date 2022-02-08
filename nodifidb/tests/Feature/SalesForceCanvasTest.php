@@ -41,7 +41,7 @@ class SalesForceCanvasTest extends TenantedTestCase
 
         $this
             ->post(route('authorise-salesforce-canvas', [
-                'signed_request' => 'notASignatureAndTheContextIsInvalid',
+                'signed_request' => 'theSignatureIsMadeUpAndTheContextDoesntMatter',
             ]))
             ->assertStatus(400);
 
@@ -190,6 +190,47 @@ class SalesForceCanvasTest extends TenantedTestCase
                 'signed_request' => $this->signedContext($payload),
             ]))
             ->assertSessionHasErrors('context.environment.parameters.oppData.guid');
+    }
+
+    /** @test */
+    public function it_disallows_access_to_an_application_if_the_request_user_does_not_have_permission_to_it()
+    {
+        Config::set(['salesforce.canvas.consumer_secret' => 'super-secret']);
+
+        $this->createClient(null, true);
+
+        /** @var \App\User $user */
+        $owner = FactoryHelpers::factory('users')->states('active', 'registered')->create();
+
+        /** @var \App\User $abuser */
+        $abuser = FactoryHelpers::factory('users')->states('active', 'registered')->create();
+
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')->create();
+        $application->owner()->associate($owner)->save();
+
+        $payload = [
+            'context' => [
+                'environment' => [
+                    'parameters' => [
+                        'nodUserData' => [
+                            'tenant' => 'some tenant',
+                            'nodifiUsername' => $abuser->username,
+                            'active' => true,
+                        ],
+                        'oppData' => [
+                            'guid' => $application->guid,
+                        ],
+                    ],
+                ],
+            ],
+        ];
+
+        $this
+            ->post(route('authorise-salesforce-canvas', [
+                'signed_request' => $this->signedContext($payload),
+            ]))
+            ->assertForbidden();
     }
 
     private function signPayload(string $payload)

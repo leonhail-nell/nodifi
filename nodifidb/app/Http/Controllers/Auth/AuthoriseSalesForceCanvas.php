@@ -3,16 +3,23 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\JsonApi\V1\Applications\Authorizer;
 use App\Models\Application\Application;
 use App\User;
+use CloudCreativity\LaravelJsonApi\Auth\AuthorizesRequests;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
 class AuthoriseSalesForceCanvas extends Controller
 {
+    use AuthorizesRequests;
+
     protected Request $request;
+
+    protected User $user;
 
     public function __invoke(Request $request)
     {
@@ -22,6 +29,7 @@ class AuthoriseSalesForceCanvas extends Controller
         $this->ensureContextPresent();
         $this->ensureSignatureValid();
         $this->ensureValidContext();
+        $this->ensureUserCanAccessApplication();
 
         return Redirect::away(
             getNodifiCloudUrl().'/login/salesforce/redirect?'.http_build_query([
@@ -86,8 +94,19 @@ class AuthoriseSalesForceCanvas extends Controller
 
     private function fetchPersonalAccessToken(): string
     {
-        $user = User::firstWhere('username', $this->request->input('context.environment.parameters.nodUserData.nodifiUsername'));
+        return $this->user->createToken('SalesForce Canvas')->accessToken;
+    }
 
-        return $user->createToken('SalesForce Canvas')->accessToken;
+    private function ensureUserCanAccessApplication()
+    {
+        $this->user = User::firstWhere('username', $this->request->input('context.environment.parameters.nodUserData.nodifiUsername'));
+
+        // Force the current user to be authenticated for this request
+        Auth::guard('api')->setUser($this->user);
+
+        // Check the user has access to read the application in the request
+        (new Authorizer)->read(Application::firstWhere([
+            'guid' => $this->request->input('context.environment.parameters.oppData.guid'),
+        ]), $this->request);
     }
 }
