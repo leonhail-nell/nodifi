@@ -9,9 +9,9 @@ class GlassesGuideController extends NodifiApiController
 {
     protected $apiRouteNOD = 'glasses-guides';
 
-    public function run(Request $request)
+    public function handle(?Request $request = null)
     {
-        if (! empty($response = $this->nodAPICall($this->apiRouteNOD))) {
+        if (! empty($response = $this->nodAPICall())) {
             event(new TriggeredService('run.glassesGuide'));
 
             return $response;

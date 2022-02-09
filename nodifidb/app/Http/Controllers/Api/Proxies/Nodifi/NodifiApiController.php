@@ -10,7 +10,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Config;
 
-class NodifiApiController extends Controller
+abstract class NodifiApiController extends Controller
 {
     const CONFIG_PATH_WINDOWS = 'App\Http\Controllers\Api\Proxies\Nodifi\Config.php';
     const CONFIG_PATH_LINUX = 'app/Http/Controllers/Api/Proxies/Nodifi/config.php';
@@ -27,7 +27,16 @@ class NodifiApiController extends Controller
 
     protected $lenders;
 
-    public function __construct(Request $request = null)
+    abstract public function handle(?Request $request = null);
+
+    public function run(?Request $request = null)
+    {
+        $this->init();
+
+        return $this->handle($request);
+    }
+
+    public function init(Request $request = null)
     {
         $this->nodifi_api_url = config('dat.nodifi_api_url');
         $this->lenders = config('lenders');
