@@ -7,17 +7,11 @@ use Illuminate\Http\Request;
 
 class AbnController extends NodifiApiController
 {
-    public function __construct(Request $request = null)
-    {
-        $this->apiRouteNOD = 'abn-lookups';
-        parent::__construct($request);
-    }
+    protected $apiRouteNOD = 'abn-lookups';
 
     public function run(Request $request)
     {
-        $response = $this->nodAPICall($this->apiRouteNOD);
-
-        if (! empty($response)) {
+        if (! empty($response = $this->nodAPICall($this->apiRouteNOD))) {
             event(new TriggeredService('run.abnLookup'));
 
             return $response;
