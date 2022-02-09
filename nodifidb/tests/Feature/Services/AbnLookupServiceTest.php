@@ -21,14 +21,19 @@ class AbnLookupServiceTest extends TenantedTestCase
 
         $this->mockGuzzle([
             new Response(200, [], json_encode(['data' => ['token' => 'thisisthetoken']])),
-            new Response(200, [], json_encode([
-                'status' => 'ok',
-            ])),
+            new Response(200, [], json_encode(['status' => 'ok'])),
         ]);
 
         $this
             ->post(route('run-abn-lookup'), [], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertOk();
+            ->assertOk()
+            ->assertJsonFragment([
+                'attributes' => [
+                    'output' => [
+                        'status' => 'ok',
+                    ],
+                ],
+            ]);
 
         Event::assertDispatched(TriggeredService::class, function (TriggeredService $event) {
             return $event->eventName === 'run.abnLookups';

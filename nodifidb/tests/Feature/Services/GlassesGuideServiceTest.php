@@ -25,8 +25,25 @@ class GlassesGuideServiceTest extends TenantedTestCase
         ]);
 
         $this
-            ->post(route('run-glasses-guide'), [], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertOk();
+            ->post(route('run-glasses-guide'), [
+                'data' => [
+                    'type' => 'glasses-guides',
+                    'attributes' => [
+                        'input' => [
+                            'end-point' => 'something',
+                            'params' => [],
+                        ],
+                    ],
+                ],
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertOk()
+            ->assertJsonFragment([
+                'attributes' => [
+                    'output' => [
+                        'status' => 'ok',
+                    ],
+                ],
+            ]);
 
         Event::assertDispatched(TriggeredService::class, function (TriggeredService $event) {
             return $event->eventName === 'run.glassesGuides';
