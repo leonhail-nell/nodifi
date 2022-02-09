@@ -46,7 +46,8 @@ class Personal extends BaseApi
         $person = $application->primaryApplicant();
 
         $orginationFeeCriteria = $this->getOriginationFeeCriteria($loan->lead_loan_amount);
-        $originationFee = min($loan->requested_broker_fee, $orginationFeeCriteria);
+        $requestedBrokerFee = $loan->requested_broker_fee ?? 0;
+        $originationFee = min($requestedBrokerFee, $orginationFeeCriteria);
 
         return [
             'score' => $person->comprehensive_credit_score,
