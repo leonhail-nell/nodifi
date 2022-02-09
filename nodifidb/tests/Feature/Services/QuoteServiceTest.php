@@ -27,7 +27,7 @@ class QuoteServiceTest extends TenantedTestCase
                 'attributes' => [
                     'lenders' => [],
                     'output' => [
-                        'success' => true,
+                        'status' => 'ok',
                     ],
                 ],
             ])),
@@ -37,7 +37,17 @@ class QuoteServiceTest extends TenantedTestCase
             ->post(route('run-quote'), [
                 'some' => 'data',
             ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertOk();
+            ->assertOk()
+            ->assertJsonFragment([
+                'attributes' => [
+                    'output' => [
+                        'lenders' =>[],
+                        'output' => [
+                            'status' => 'ok',
+                        ],
+                    ],
+                ],
+            ]);
 
         Event::assertDispatched(TriggeredService::class, function (TriggeredService $event) {
             return $event->eventName === 'run.quote';
