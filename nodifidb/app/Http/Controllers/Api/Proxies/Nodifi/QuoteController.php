@@ -15,18 +15,12 @@ class QuoteController extends NodifiApiController
 
     protected $lendersSelected;
 
-    public function __construct(Request $request = null)
-    {
-        $this->apiRouteNOD = 'quotes/run';
-        parent::__construct($request);
-    }
+    protected $apiRouteNOD = 'quotes/run';
 
     public function run(Request $request)
     {
         // Log::info('Payload: '.json_encode($this->post_params, JSON_PRETTY_PRINT)); // for debug
-        $response = $this->nodAPICall();
-
-        if (! empty($response)) {
+        if (! empty($response = $this->nodAPICall())) {
             event(new TriggeredService('run.quote'));
 
             return $response;
