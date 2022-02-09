@@ -639,24 +639,24 @@ class BaseData
             'config' => 'test/flow-theme-test.json',
         ],
         [
-            'slug' => 'b2b-consumer-asset-6-lender-now-finance-1',
+            'slug' => 'b2b-consumer-asset-7-lender-now-finance-1',
             'description' => 'B2B full application for consumer asset loans sub flow 1 for now finance lender w/ theme support.',
-            'config' => 'b2b/b2b-consumer-asset-6-lender-now-finance-1.json',
+            'config' => 'b2b/b2b-consumer-asset-7-lender-now-finance-1.json',
         ],
         [
-            'slug' => 'b2b-consumer-asset-6-lender-now-finance-2',
+            'slug' => 'b2b-consumer-asset-7-lender-now-finance-2',
             'description' => 'B2B full application for consumer asset loans sub flow 2 for now finance lender w/ theme support.',
-            'config' => 'b2b/b2b-consumer-asset-6-lender-now-finance-2.json',
+            'config' => 'b2b/b2b-consumer-asset-7-lender-now-finance-2.json',
         ],
         [
-            'slug' => 'b2b-consumer-asset-6-lender-plenti-1',
+            'slug' => 'b2b-consumer-asset-7-lender-plenti-1',
             'description' => 'B2B full application for consumer asset loans sub flow 1 for plenti lender w/ theme support.',
-            'config' => 'b2b/b2b-consumer-asset-6-lender-plenti-1.json',
+            'config' => 'b2b/b2b-consumer-asset-7-lender-plenti-1.json',
         ],
         [
-            'slug' => 'b2b-consumer-asset-6',
+            'slug' => 'b2b-consumer-asset-7',
             'description' => 'B2B full application for consumer asset loans parent flow w/ theme support.',
-            'config' => 'b2b/b2b-consumer-asset-6.json',
+            'config' => 'b2b/b2b-consumer-asset-7.json',
         ]
     ];
 
