@@ -7,6 +7,7 @@ use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
 use App\Http\Helpers\Tests\CommonHelpers;
 use GuzzleHttp\Client;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Config;
 
 class NodifiApiController extends Controller
@@ -63,7 +64,7 @@ class NodifiApiController extends Controller
 
     private function getAuthToken()
     {
-        $client = new Client();
+        $client = App::make(Client::class);
         $url = $this->nodifi_api_url.'/login';
 
         $config = config('dat');
@@ -92,7 +93,7 @@ class NodifiApiController extends Controller
 
     public function nodAPICall()
     {
-        $client = new Client();
+        $client = App::make(Client::class);
         $url = $this->nodifi_api_url.'/v1/'.$this->apiRouteNOD;
 
         $req = $client->request('POST', $url, [
