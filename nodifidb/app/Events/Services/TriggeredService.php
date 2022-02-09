@@ -6,6 +6,9 @@ use Illuminate\Support\Facades\Auth;
 
 class TriggeredService
 {
+    public $user;
+    public $eventName;
+
     /**
      * Create a new event instance.
      *
