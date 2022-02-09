@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\Proxies\Nodifi;
 
+use App\Events\Services\TriggeredService;
 use App\Http\Controllers\Controller;
 use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
 use App\Http\Helpers\Tests\CommonHelpers;
@@ -9,6 +10,7 @@ use GuzzleHttp\Client;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Str;
 
 abstract class NodifiApiController extends Controller
 {
@@ -27,7 +29,16 @@ abstract class NodifiApiController extends Controller
 
     protected $lenders;
 
-    abstract public function handle(?Request $request = null);
+    protected $serviceName = null;
+
+    public function handle(?Request $request = null)
+    {
+        if (! empty($response = $this->nodAPICall())) {
+            $this->serviceTriggered();
+
+            return $response;
+        }
+    }
 
     public function run(?Request $request = null)
     {
@@ -115,5 +126,12 @@ abstract class NodifiApiController extends Controller
         $payloadData = ProxyHelpers::standardPayload($response, false, $this->apiRouteNOD);
 
         return $payloadData;
+    }
+
+    private function serviceTriggered()
+    {
+        $service = $this->serviceName ?: Str::camel($this->apiRouteNOD);
+
+        event(new TriggeredService("run.{$service}"));
     }
 }
