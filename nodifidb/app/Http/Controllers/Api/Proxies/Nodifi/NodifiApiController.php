@@ -29,20 +29,11 @@ abstract class NodifiApiController extends Controller
 
     protected $lenders;
 
-    protected $serviceName = null;
+    abstract public function handle(?Request $request = null);
 
-    public function handle(Request $request)
+    public function run(?Request $request = null)
     {
-        if (! empty($response = $this->nodAPICall())) {
-            $this->serviceTriggered();
-
-            return $response;
-        }
-    }
-
-    public function run(Request $request)
-    {
-        $this->init($request);
+        $this->init();
 
         return $this->handle($request);
     }
