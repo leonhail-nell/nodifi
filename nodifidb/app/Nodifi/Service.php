@@ -107,7 +107,7 @@ abstract class Service
     public function name()
     {
         if (! isset($this->name)) {
-            throw new Exception('Service Name not set in your Service Class.');
+            throw new Exception('Service Name not set in your Service Class ['.class_basename($this).']');
         }
 
         return $this->isQueryService() ? self::PARAM_PREFIX.$this->name : $this->name;
