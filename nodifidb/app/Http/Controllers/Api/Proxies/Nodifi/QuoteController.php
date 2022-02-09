@@ -17,7 +17,7 @@ class QuoteController extends NodifiApiController
 
     protected $apiRouteNOD = 'quotes/run';
 
-    public function run(Request $request)
+    public function handle(?Request $request = null)
     {
         // Log::info('Payload: '.json_encode($this->post_params, JSON_PRETTY_PRINT)); // for debug
         if (! empty($response = $this->nodAPICall())) {
