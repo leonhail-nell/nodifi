@@ -2,21 +2,36 @@
 
 namespace Tests\Feature\Services;
 
-use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Foundation\Testing\WithFaker;
-use Tests\TestCase;
+use App\Events\Services\TriggeredService;
+use GuzzleHttp\Psr7\Response;
+use Illuminate\Support\Facades\Event;
+use Tests\Concerns\AuthenticatesApiUsers;
+use Tests\Concerns\MocksGuzzle;
+use Tests\TenantedTestCase;
 
-class AbnLookupServiceTest extends TestCase
+class AbnLookupServiceTest extends TenantedTestCase
 {
-    /**
-     * A basic feature test example.
-     *
-     * @return void
-     */
-    public function testExample()
-    {
-        $response = $this->get('/');
+    use AuthenticatesApiUsers;
+    use MocksGuzzle;
 
-        $response->assertStatus(200);
+    /** @test */
+    public function it_can_run_the_abn_lookup_service()
+    {
+        Event::fake(TriggeredService::class);
+
+        $this->mockGuzzle([
+            new Response(200, [], json_encode(['data' => ['token' => 'thisisthetoken']])),
+            new Response(200, [], json_encode([
+                'status' => 'ok',
+            ])),
+        ]);
+
+        $this
+            ->post(route('run-abn-lookup'), [], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertOk();
+
+        Event::assertDispatched(TriggeredService::class, function (TriggeredService $event) {
+            return $event->eventName === 'run.abnLookup';
+        });
     }
 }
