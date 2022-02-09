@@ -31,7 +31,7 @@ abstract class NodifiApiController extends Controller
 
     protected $serviceName = null;
 
-    public function handle(?Request $request = null)
+    public function handle(Request $request)
     {
         if (! empty($response = $this->nodAPICall())) {
             $this->serviceTriggered();
@@ -40,9 +40,9 @@ abstract class NodifiApiController extends Controller
         }
     }
 
-    public function run(?Request $request = null)
+    public function run(Request $request)
     {
-        $this->init();
+        $this->init($request);
 
         return $this->handle($request);
     }
