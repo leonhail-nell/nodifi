@@ -12,6 +12,7 @@ use App\Models\Application\Lead;
 use App\Models\Flex\FlowStatus;
 use App\User;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Request;
 use Laravel\Passport\Passport;
 
 class EventLogController extends Controller
@@ -139,7 +140,7 @@ class EventLogController extends Controller
         $eventLogs->event()->associate($events);
 
         //ip address
-        $eventLogs->ip = (! empty($ip)) ? $ip : \Request::server('REMOTE_ADDR');
+        $eventLogs->ip = (! empty($ip)) ? $ip : Request::ip();
 
         //flow_id
         if (! empty($flow)) {
