@@ -7,17 +7,11 @@ use Illuminate\Http\Request;
 
 class GlassesGuideController extends NodifiApiController
 {
-    public function __construct(Request $request = null)
-    {
-        $this->apiRouteNOD = 'glasses-guides';
-        parent::__construct($request);
-    }
+    protected $apiRouteNOD = 'glasses-guides';
 
     public function run(Request $request)
     {
-        $response = $this->nodAPICall($this->apiRouteNOD);
-
-        if (! empty($response)) {
+        if (! empty($response = $this->nodAPICall($this->apiRouteNOD))) {
             event(new TriggeredService('run.glassesGuide'));
 
             return $response;
