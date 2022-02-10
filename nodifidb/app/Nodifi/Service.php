@@ -4,6 +4,7 @@ namespace App\Nodifi;
 
 use App\Http\Helpers\Tests\CommonHelpers;
 use Exception;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
 
 abstract class Service
@@ -91,9 +92,9 @@ abstract class Service
     }
 
     // * get your service data through this function
-    protected function data()
+    protected function data(string $key = null)
     {
-        return $this->data;
+        return Arr::get($this->data, $key);
     }
 
     protected function meta()
