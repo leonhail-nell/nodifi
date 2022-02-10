@@ -55,5 +55,7 @@ class AdoptApplicationService extends Service
             $this->application = Resources::getModel('applications')->firstWhere('guid', $this->data('data.application-id')),
             static::$request
         );
+
+        //(new Authorizer)->read($this->application, static::$request);
     }
 }
