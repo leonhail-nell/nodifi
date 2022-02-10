@@ -9,6 +9,7 @@ return [
     /*
      * nod-assset-lender-name
      */
+    'nod-asset-angle'            => ['lender-logo-angle', 'Angle', ''],
     'nod-asset-anz-edge'         => ['lender-logo-anz', 'ANZ Edge', ''],
     'nod-asset-anz-other-wheels' => ['lender-logo-anz', 'ANZ Other Edge', ''],
     'nod-asset-macquarie'        => ['lender-logo-mcquarie', 'Macquarie', ''],
