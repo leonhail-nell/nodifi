@@ -487,6 +487,10 @@ return [
                         'label' => 'Init Flow',
                         'url'   => 'service-init-flow',
                     ],
+                    [
+                        'label' => 'Register User',
+                        'url'   => 'service-register-user',
+                    ],
                 ],
             ],
 
@@ -513,7 +517,7 @@ return [
             'Assets' => [
                 'financial_institution' => 'financial_institutions',
             ],
-            
+
             'Bids' => [
                 'tmd_client_fit' => 'boolean',
                 'tmd_client_recommendation_reason' => 'tmd_client_recommendation_reasons',
