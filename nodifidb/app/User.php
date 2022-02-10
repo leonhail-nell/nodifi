@@ -65,6 +65,11 @@ class User extends Authenticatable
         'saved'   => Saved::class,
     ];
 
+    public function nextId(): int
+    {
+        return static::max('id') + 1;
+    }
+
     public function getRelated()
     {
         return [
