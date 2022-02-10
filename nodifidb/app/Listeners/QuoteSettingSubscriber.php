@@ -5,7 +5,7 @@ namespace App\Listeners;
 use App\Events\User\Registered;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\QuoteSetting;
-use Illuminate\Support\Facades\Artisan;
+use App\Http\Helpers\Console;
 
 class QuoteSettingSubscriber
 {
@@ -15,16 +15,45 @@ class QuoteSettingSubscriber
         Artisan::call('config:clear');
 
         // lets pull the default values in config
-        $defaultValues = config('quotesetting.templates');
+        $configTemplates = config('quotesetting.templates');
 
         $user = Resources::getClass('users')::find($event->user->id);
-        foreach ($defaultValues as $type => $res) {
-            $quoteSetting = new QuoteSetting;
-            foreach ($res as $field => $val) {
-                $quoteSetting->$field = $val;
+        $userSettings = $user->userSetting()->get()->toArray();
+
+        // lets loop on user settngs
+        foreach($userSettings[0] as $fieldPermission => $permissionValue)  {
+            // lets loop on template
+            foreach($configTemplates as $template) {
+                if (!$this->hasTemplatePermission($fieldPermission, $permissionValue, $template['permissions'])) {
+                    Console::info('Attribute ['. $fieldPermission . '] dont have permission to create [' . $template['template_id']. '] quote template');
+                    continue;
+                }
+
+                // since it pass here we can create the template for the user
+                $quoteSetting = new QuoteSetting;
+                foreach($template['settings'] as $field => $val) {
+                    $quoteSetting->$field = $val;
+                }
+                $user->quoteSettings()->save($quoteSetting);
             }
-            $user->quoteSettings()->save($quoteSetting);
         }
+        
+
+    }
+
+    /**
+     * This will just check if the field permission
+     * is added in the template permission
+     */
+    private function hasTemplatePermission($fieldPermission, $permissionValue , $templatePermissions) {
+        // check if template have permission value if not its malformed config 
+        if (empty($template['permission']))
+            return false;
+
+        if (!in_array($fieldPermission, $templatePermissions) || $permissionValue != 1)
+            return false;
+        
+        return true;
     }
 
     /**
