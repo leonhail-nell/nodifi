@@ -615,4 +615,24 @@ class ProxyHelpers
 
         return $directorPartnerPeople;
     }
+
+    public static function setPropertyOwner($assets)
+    {
+        foreach ($assets as $key => $asset) {
+
+            if (!empty($asset->kind) ) {
+                
+                if (in_array($asset->kind->id, ['10-14','10-13','10-16','10-15'])) {
+                    
+                    return 'Yes';
+
+                }
+
+            }
+
+        }
+
+        return 'No';
+
+    }
 }

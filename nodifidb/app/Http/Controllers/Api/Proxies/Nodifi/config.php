@@ -205,6 +205,13 @@ $quotes = [
         'function' => null,
     ],
 
+    //assets
+    'property_owner' => [
+        'resource' => 'assets',
+        'field' => null,
+        'function' => 'setPropertyOwner',
+    ],
+
 ];
 
 $glassesGuides = [
