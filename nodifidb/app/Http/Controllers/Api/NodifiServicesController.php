@@ -26,6 +26,7 @@ class NodifiServicesController extends Controller
         'CalculateService',
         'SalesforceAccountProvisionService',
         'LenderSubmitService',
+        'RegisterUserService',
     ];
 
     public function run(Request $request, $serviceName)
