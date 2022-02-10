@@ -21,6 +21,14 @@ class UserSetting extends Model
         'can_select_app_owner_others',
         'attach_to_users_on_applications_created',
         'attach_to_users_on_applications_updated',
+        'can_select_application',
+        'can_select_quote',
+        'can_select_tnf',
+        'can_select_scenario',
+        'can_select_app_consumer_asset',
+        'can_select_app_consumer_personal',
+        'can_select_app_commercial_asset',
+        'can_select_app_commercial_funding',
     ];
 
     /**
@@ -39,9 +47,16 @@ class UserSetting extends Model
         'can_submit_app_own'                      => 'integer',
         'can_submit_app_others'                   => 'integer',
         'can_select_app_owner_own'                => 'integer',
-        'can_select_app_owner_others'             => 'integer',
         'attach_to_users_on_applications_created' => 'integer',
         'attach_to_users_on_applications_updated' => 'integer',
+        'can_select_application'                  => 'integer',
+        'can_select_quote'                        => 'integer',
+        'can_select_tnf'                          => 'integer',
+        'can_select_scenario'                     => 'integer',
+        'can_select_app_consumer_asset'           => 'integer',
+        'can_select_app_consumer_personal'        => 'integer',
+        'can_select_app_commercial_asset'         => 'integer',
+        'can_select_app_commercial_funding'       => 'integer',
     ];
 
     /**
