@@ -14,3 +14,5 @@ $factory->define(User::class, function (Faker $faker) {
         'remember_token' => 'yes',
     ];
 });
+
+$factory->state(User::class, 'active', ['active' => 1]);
