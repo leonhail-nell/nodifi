@@ -26,6 +26,7 @@ return [
     'nod-asset-latitude'         => ['lender-logo-latitude', 'Latitude', ''],
     'nod-asset-wisr-auto'        => ['lender-logo-wisr', 'Wisr Auto', ''],
     'nod-asset-resimac'          => ['lender-logo-resimac', 'Resimac', ''],
+    'nod-asset-morris'          => ['lender-logo-morris', 'Morris', ''],
 
     /*
      * nod-personal-lender-name
