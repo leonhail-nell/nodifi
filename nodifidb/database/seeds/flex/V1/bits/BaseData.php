@@ -173,6 +173,7 @@ class BaseData
         ['side' => 'client', 'name' => 'editEntity'],
         ['side' => 'client', 'name' => 'flexSave'],
         ['side' => 'client', 'name' => 'flexDelete'],
+        ['side' => 'client', 'name' => 'flexSaveAndRedirect'],
     ];
 
     // !! IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE METHOD TYPES ARRAY.

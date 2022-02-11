@@ -327,20 +327,10 @@
                                             "event": {
                                                 "name": "components.click"
                                             },
-                                            "method": {
-                                                "side": "client",
-                                                "name": "flexSave",
-                                                "arguments": null
-                                            }
-                                        },
-                                        {
-                                            "event": {
-                                                "name": "components.click"
-                                            },
                                             "method":
                                             {
                                                 "side": "client",
-                                                "name": "flexRedirect",
+                                                "name": "flexSaveAndRedirect",
                                                 "arguments": {
                                                     "url": "/{route.group-slug}/flows/{config.flow.parent-flow.slug}/next/{route.application-guid}"
                                                 }
