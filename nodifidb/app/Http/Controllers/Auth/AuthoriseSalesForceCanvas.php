@@ -101,12 +101,8 @@ class AuthoriseSalesForceCanvas extends Controller
     {
         $this->user = User::firstWhere('username', $this->request->input('context.environment.parameters.nodUserData.nodifiUsername'));
 
-        // Force the current user to be authenticated for this request
-        Auth::guard('api')->setUser($this->user);
-
-        // Check the user has access to read the application in the request
-        (new Authorizer)->read(Application::firstWhere([
+        abort_unless(Application::firstWhere([
             'guid' => $this->request->input('context.environment.parameters.oppData.guid'),
-        ]), $this->request);
+        ])->accessible('update', $this->user), 403);
     }
 }
