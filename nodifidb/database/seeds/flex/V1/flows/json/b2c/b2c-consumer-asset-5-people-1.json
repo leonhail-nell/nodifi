@@ -28,7 +28,7 @@
                             "name": "subComponents",
                             "value":
                             [
-                                {   
+                                {
                                   "name": "ReturnToPeopleButton1",
                                   "label": "Return to People",
                                   "listeners": [
@@ -36,7 +36,7 @@
                                           "event": {
                                               "name": "components.click"
                                           },
-                                          "method": 
+                                          "method":
                                           {
                                               "side": "client",
                                               "name": "flexRedirect",
@@ -84,7 +84,7 @@
                             "name": "subComponents",
                             "value":
                             [
-                              {   
+                              {
                                 "name": "EditPersonRecordButton",
                                 "label": "Edit",
                                 "listeners": [
@@ -92,7 +92,7 @@
                                         "event": {
                                             "name": "components.click"
                                         },
-                                        "method": 
+                                        "method":
                                         {
                                             "side": "client",
                                             "name": "flexRedirect",
@@ -134,7 +134,7 @@
                             "name": "subComponents",
                             "value":
                             [
-                                {   
+                                {
                                     "name": "PrevStepButton",
                                     "label": "Back",
                                     "listeners": [
@@ -142,7 +142,7 @@
                                             "event": {
                                                 "name": "components.click"
                                             },
-                                            "method": 
+                                            "method":
                                             {
                                                 "side": "client",
                                                 "name": "flexRedirect",
@@ -194,7 +194,7 @@
                             "name": "subComponents",
                             "value":
                             [
-                                {   
+                                {
                                   "name": "ReturnToPeopleButton1",
                                   "label": "Return to People",
                                   "listeners": [
@@ -202,7 +202,7 @@
                                           "event": {
                                               "name": "components.click"
                                           },
-                                          "method": 
+                                          "method":
                                           {
                                               "side": "client",
                                               "name": "flexRedirect",
@@ -250,7 +250,7 @@
                             "name": "subComponents",
                             "value":
                             [
-                              {   
+                              {
                                 "name": "EditPersonRecordButton",
                                 "label": "Edit",
                                 "listeners": [
@@ -258,7 +258,7 @@
                                         "event": {
                                             "name": "components.click"
                                         },
-                                        "method": 
+                                        "method":
                                         {
                                             "side": "client",
                                             "name": "flexRedirect",
@@ -333,7 +333,7 @@
                             "name": "subComponents",
                             "value":
                             [
-                                {   
+                                {
                                   "name": "ReturnToPeopleButton1",
                                   "label": "Return to People",
                                   "listeners": [
@@ -341,7 +341,7 @@
                                           "event": {
                                               "name": "components.click"
                                           },
-                                          "method": 
+                                          "method":
                                           {
                                               "side": "client",
                                               "name": "flexRedirect",
@@ -389,7 +389,7 @@
                             "name": "subComponents",
                             "value":
                             [
-                              {   
+                              {
                                 "name": "EditPersonRecordButton",
                                 "label": "Edit",
                                 "listeners": [
@@ -397,7 +397,7 @@
                                         "event": {
                                             "name": "components.click"
                                         },
-                                        "method": 
+                                        "method":
                                         {
                                             "side": "client",
                                             "name": "flexRedirect",
@@ -472,7 +472,7 @@
                             "name": "subComponents",
                             "value":
                             [
-                                {   
+                                {
                                   "name": "ReturnToPeopleButton1",
                                   "label": "Return to People",
                                   "listeners": [
@@ -480,7 +480,7 @@
                                           "event": {
                                               "name": "components.click"
                                           },
-                                          "method": 
+                                          "method":
                                           {
                                               "side": "client",
                                               "name": "flexRedirect",
@@ -528,7 +528,7 @@
                             "name": "subComponents",
                             "value":
                             [
-                              {   
+                              {
                                 "name": "EditPersonRecordButton",
                                 "label": "Edit",
                                 "listeners": [
@@ -536,7 +536,7 @@
                                         "event": {
                                             "name": "components.click"
                                         },
-                                        "method": 
+                                        "method":
                                         {
                                             "side": "client",
                                             "name": "flexRedirect",
@@ -611,7 +611,7 @@
                             "name": "subComponents",
                             "value":
                             [
-                                {   
+                                {
                                   "name": "ReturnToPeopleButton1",
                                   "label": "Return to People",
                                   "listeners": [
@@ -619,7 +619,7 @@
                                           "event": {
                                               "name": "components.click"
                                           },
-                                          "method": 
+                                          "method":
                                           {
                                               "side": "client",
                                               "name": "flexRedirect",
@@ -667,7 +667,7 @@
                             "name": "subComponents",
                             "value":
                             [
-                              {   
+                              {
                                 "name": "EditPersonRecordButton",
                                 "label": "Edit",
                                 "listeners": [
@@ -675,7 +675,7 @@
                                         "event": {
                                             "name": "components.click"
                                         },
-                                        "method": 
+                                        "method":
                                         {
                                             "side": "client",
                                             "name": "flexRedirect",
@@ -717,7 +717,7 @@
                             "name": "subComponents",
                             "value":
                             [
-                                {   
+                                {
                                     "name": "NextStepButton",
                                     "label": "Next",
                                     "listeners": [
@@ -725,7 +725,17 @@
                                             "event": {
                                                 "name": "components.click"
                                             },
-                                            "method": 
+                                            "method": {
+                                                "side": "client",
+                                                "name": "flexSave",
+                                                "arguments": null
+                                            }
+                                        },
+                                        {
+                                            "event": {
+                                                "name": "components.click"
+                                            },
+                                            "method":
                                             {
                                                 "side": "client",
                                                 "name": "flexRedirect",
