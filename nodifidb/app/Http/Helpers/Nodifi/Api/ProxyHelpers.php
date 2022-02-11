@@ -549,7 +549,7 @@ class ProxyHelpers
         $term_in_months = $data['Term in Months'];
         $monthly_payment = $data['Monthly Payment'];
         $amount_finance = $data['NAF'];
-        $balloon = $data['Balloon'];
+        $balloon = empty($data['Balloon']) ? 0 : $data['Balloon'];
 
         return round(self::RATE($term_in_months, $monthly_payment, $amount_finance, $balloon) * 12 * 100, 2);
     }
