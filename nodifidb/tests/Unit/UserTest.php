@@ -3,6 +3,8 @@
 namespace Tests\Unit;
 
 use App\Http\Helpers\JsonApi\Resources;
+use App\Http\Helpers\Tests\FactoryHelpers;
+use App\User;
 use Tests\TenantedTestCase;
 
 class UserTest extends TenantedTestCase
@@ -15,5 +17,17 @@ class UserTest extends TenantedTestCase
 
         // Make sure that the nextId is the current latest + 1
         $this->assertSame($latest + 1, Resources::getModel('users')->nextId());
+    }
+
+    /** @test */
+    public function it_identifies_b2b_users()
+    {
+        tap(FactoryHelpers::factory('users')->state('b2b')->create(), function (User $user) {
+            $this->assertTrue($user->isB2b());
+        });
+
+        tap(FactoryHelpers::factory('users')->create(), function (User $user) {
+            $this->assertFalse($user->isB2b());
+        });
     }
 }
