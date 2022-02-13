@@ -14,7 +14,7 @@ return [
             [
             'template_id'    =>  'consumer_owner',
             'permissions' => [
-                'can_select_quote_consumer_asset'
+                'can_select_app_consumer_asset'
             ],
             'settings'    => [
                 'active'                             => 1,
@@ -45,7 +45,7 @@ return [
         [
             'template_id'    =>  'consumer_renter',
             'permissions' => [
-                'can_select_quote_consumer_asset',
+                'can_select_app_consumer_asset',
             ],
             'settings'    => [
                 'active'                             => 1,
@@ -76,7 +76,7 @@ return [
         [
             'template_id'    =>  'commercial_rigid',
             'permissions'  => [
-                'can_select_quote_commercial_asset'
+                'can_select_app_commercial_asset'
             ],
             'settings'     =>  [
                 'active'                             => 1,
@@ -111,7 +111,7 @@ return [
         [
             'template_id'    =>  'commercial_new_car',
             'permissions'    => [
-                'can_select_quote_commercial_asset'
+                'can_select_app_commercial_asset'
             ],
             'settings'       => [
                 'active'                             => 1,
