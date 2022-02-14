@@ -121,6 +121,7 @@ class BaseData
         ['name' => 'Disclaimers1'],
         ['name' => 'AppSubmitter3'],
         ['name' => 'Entities1'],
+        ['name' => 'SaveAndRedirectToLenderSubmission'],
     ];
 
     // !! IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE SUBSCRIPTIONS ARRAY.

@@ -657,7 +657,12 @@ class BaseData
             'slug' => 'b2b-consumer-asset-7',
             'description' => 'B2B full application for consumer asset loans parent flow w/ theme support.',
             'config' => 'b2b/b2b-consumer-asset-7.json',
-        ]
+        ],
+        [
+            'slug' => 'b2b-consumer-personal-7',
+            'description' => 'B2B full application for consumer personal loans parent flow w/ theme support.',
+            'config' => 'b2b/b2b-consumer-personal-7.json',
+        ],
     ];
 
     public static function flows()
