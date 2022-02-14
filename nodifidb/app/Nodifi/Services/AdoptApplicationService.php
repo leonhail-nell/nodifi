@@ -19,7 +19,7 @@ class AdoptApplicationService extends Service
 
     protected Application $application;
 
-    protected function runService()
+    protected function runService(): void
     {
         $this->validate(static::$request, [
             'data.application-id' => [
@@ -34,7 +34,8 @@ class AdoptApplicationService extends Service
             ],
         ]);
 
-        $this->ensureUserCanAccessApplication();
+        $this->ensureActorCanAccessAdoptee();
+        $this->ensureApplicationIsAccessibleToUsers();
 
         $this->application->owner()->associate(static::$request->user())->save();
 
@@ -49,13 +50,29 @@ class AdoptApplicationService extends Service
         ];
     }
 
-    private function ensureUserCanAccessApplication()
+    /**
+     * @throws \Symfony\Component\HttpKernel\Exception\HttpException
+     */
+    private function ensureActorCanAccessAdoptee(): void
     {
-        (new Authorizer)->update(
-            $this->application = Resources::getModel('applications')->firstWhere('guid', $this->data('data.application-id')),
-            static::$request
-        );
+    }
 
-        //(new Authorizer)->read($this->application, static::$request);
+    /**
+     * @throws \Symfony\Component\HttpKernel\Exception\HttpException
+     */
+    private function ensureApplicationIsAccessibleToUsers(): void
+    {
+        /** @var \App\User $adoptee */
+        $adoptee = Resources::getModel('users')->firstWhere('id', $this->data('data.user-id'));
+
+        $this->application = Resources::getModel('applications')->firstWhere('guid', $this->data('data.application-id'));
+
+        if (static::$request->user()->isB2b()) {
+            // check request user has access to application
+            (new Authorizer)->authorizeForUser(static::$request->user(), 'update', $this->application);
+
+            // check adopting user has access to application
+            (new Authorizer)->authorizeForUser($adoptee, 'read', $this->application);
+        }
     }
 }

@@ -8,7 +8,7 @@ use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\MocksGuzzle;
 use Tests\TenantedTestCase;
 
-class AdoptServiceTest extends TenantedTestCase
+class AdoptApplicationServiceTest extends TenantedTestCase
 {
     use MocksGuzzle;
     use AuthenticatesApiUsers;
@@ -62,9 +62,28 @@ class AdoptServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_disallows_a_b2b_user_from_assigning_an_adopting_an_application_they_do_not_have_access_to()
+    public function it_cannot_adopt_an_application_to_a_user_that_does_not_exist()
     {
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')->state('guest')->create();
+
+        $this
+            ->post(route('run-service', 'adopt'), [
+                'user-id' => 1,
+                'application-id' => $application->guid,
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertStatus(422);
+
+        $this->assertTrue($application->owner()->doesntExist());
+    }
+
+    /** @test */
+    public function it_disallows_a_b2b_user_from_allocating_an_application_they_do_not_have_access_to()
+    {
+        /** @var \App\User $user */
         $user = FactoryHelpers::factory('users')->state('active')->create();
+
+        /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->state('guest')->create();
 
         $this
@@ -73,8 +92,8 @@ class AdoptServiceTest extends TenantedTestCase
                     'user-id' => $user->id,
                     'application-id' => $application->guid,
                 ],
-            ], $this->authenticateAs($this->resolveActor('app_manager')))
-            ->assertStatus(400);
+            ], $this->authenticateAs($this->resolveActor('group_app_manager')))
+            ->assertForbidden();
 
         $this->assertNull($application->fresh()->owner_user_id);
     }
