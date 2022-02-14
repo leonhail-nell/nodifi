@@ -232,7 +232,7 @@ class LeadDataList
             'Requested_Payment_Frequency__c'    =>      $attributes['requested-payment-frequency'],
             'Channel__c'                        =>      $this->channel,
             'Partition__c'                      =>      $this->partition,
-            'NODIFI_Submission_Type__c'         =>      $this->partition == 'Nodifi' ? $nod_submission_type : null,
+            'NODIFI_Submission_Type__c'         =>      ($this->partition == 'Nodifi' && !$isPMC) ? $nod_submission_type : null,
             'Is_FullApp__c'                     =>      ($nod_submission_type == 'Full Application' || $this->app->hybrid_tnf) ? true : false,
             'Is_Hybrid_TnF__c'                  =>      $this->app->hybrid_tnf ? true : false,
             'RecordTypeId'                      =>      Helpers::getLeadRecordType($attributes['loan-type']),
