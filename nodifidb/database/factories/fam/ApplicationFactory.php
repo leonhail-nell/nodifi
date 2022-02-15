@@ -24,3 +24,9 @@ $factory->state(Application::class, 'owned', function () {
         'owner_user_id' => FactoryHelpers::factory('users'),
     ];
 });
+
+$factory->state(Application::class, 'grouped', function () {
+    return [
+        'group_id' => FactoryHelpers::factory('groups'),
+    ];
+});
