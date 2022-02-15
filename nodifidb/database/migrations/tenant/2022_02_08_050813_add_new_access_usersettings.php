@@ -14,14 +14,14 @@ class AddNewAccessUsersettings extends Migration
     public function up()
     {
         Schema::table('user_settings', function (Blueprint $table) {
-            $table->boolean('can_select_application')->after('attach_to_users_on_applications_updated');
-            $table->boolean('can_select_quote')->after('attach_to_users_on_applications_updated');
-            $table->boolean('can_select_tnf')->after('attach_to_users_on_applications_updated');
-            $table->boolean('can_select_scenario')->after('attach_to_users_on_applications_updated');
-            $table->boolean('can_select_app_consumer_asset')->after('attach_to_users_on_applications_updated');
-            $table->boolean('can_select_app_consumer_personal')->after('attach_to_users_on_applications_updated');
-            $table->boolean('can_select_app_commercial_asset')->after('attach_to_users_on_applications_updated');
-            $table->boolean('can_select_app_commercial_funding')->after('attach_to_users_on_applications_updated');
+            $table->boolean('can_select_application')->default(0)->after('attach_to_users_on_applications_updated');
+            $table->boolean('can_select_quote')->default(0)->after('attach_to_users_on_applications_updated');
+            $table->boolean('can_select_tnf')->default(0)->after('attach_to_users_on_applications_updated');
+            $table->boolean('can_select_scenario')->default(0)->after('attach_to_users_on_applications_updated');
+            $table->boolean('can_select_app_consumer_asset')->default(0)->after('attach_to_users_on_applications_updated');
+            $table->boolean('can_select_app_consumer_personal')->default(0)->after('attach_to_users_on_applications_updated');
+            $table->boolean('can_select_app_commercial_asset')->default(0)->after('attach_to_users_on_applications_updated');
+            $table->boolean('can_select_app_commercial_funding')->default(0)->after('attach_to_users_on_applications_updated');
 
         });
     }
