@@ -2,7 +2,7 @@
 
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 
-use App\Http\Helpers\JsonApi\Resources;
+use App\Http\Helpers\Tests\FactoryHelpers;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
 use Faker\Generator as Faker;
@@ -21,6 +21,6 @@ $factory->state(Application::class, 'ownerless', [
 
 $factory->state(Application::class, 'owned', function () {
     return [
-        'owner_user_id' => factory(Resources::getClass('users')),
+        'owner_user_id' => FactoryHelpers::factory('users'),
     ];
 });
