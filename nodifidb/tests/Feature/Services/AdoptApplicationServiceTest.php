@@ -16,8 +16,7 @@ class AdoptApplicationServiceTest extends TenantedTestCase
     /** @test */
     public function it_can_adopt_an_ownerless_application()
     {
-        /** @var \App\User $actor */
-        $actor = $this->resolveActor('group_app_manager');
+        $actor = $this->getGroupAppManager();
 
         /** @var \App\User $user */
         $user = FactoryHelpers::factory('users')->state('active')->create();
@@ -141,14 +140,5 @@ class AdoptApplicationServiceTest extends TenantedTestCase
     public function it_disallows_a_b2b_user_from_adopting_an_application_to_a_user_they_do_not_have_access_to()
     {
         $this->markTestIncomplete('B2B authorisation for application adoption is not yet implemented.');
-    }
-
-    /** @test */
-    public function it_disallows_a_b2b_user_from_application_an_application_to_a_user_they_do_not_have_access_to()
-    {
-        /** @var \App\User $user */
-        $user = FactoryHelpers::factory('users')->state('active', 'grouped')->create();
-
-        /* @var */
     }
 }
