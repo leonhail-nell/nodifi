@@ -77,8 +77,8 @@ class ValidationTest extends TenancyTestCase
         [$parent, $parentRelationshipType, $relationshipToChild] = $parentData;
         [$child, $childRelationshipType, $relationshipToParent] = $childData;
 
-        $parents = FactoryHelpers::makeResource($parent, 2);
-        $children = FactoryHelpers::makeResource($child, 2);
+        $parents = FactoryHelpers::makeResource($parent, [], 2);
+        $children = FactoryHelpers::makeResource($child, [], 2);
 
         // relationship
         $parents[0]->$relationshipToChild()->save($children[0]);

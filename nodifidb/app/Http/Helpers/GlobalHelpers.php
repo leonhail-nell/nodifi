@@ -78,3 +78,14 @@ if (! function_exists('getNodifiCloudUrl')) {
         return "$protocol://$subDomain.$domain";
     }
 }
+
+if (! function_exists('getNodifiDataUrl')) {
+    function getNodifiDataUrl()
+    {
+        $protocol = config('app.nodifi_cloud_protocol');
+        $subDomain = getCurrentTenantSubDomain();
+        $domain = config('tenancy.central_domain');
+
+        return "$protocol://$subDomain.$domain";
+    }
+}

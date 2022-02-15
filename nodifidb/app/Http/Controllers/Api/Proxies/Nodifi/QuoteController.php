@@ -122,6 +122,10 @@ class QuoteController extends NodifiApiController
                     }
                 break;
 
+                case 'assets':
+                    $resource = $application->assets;
+                break;
+
                 default:
                     $resource = $application->{$relationship}()->first();
                 break;

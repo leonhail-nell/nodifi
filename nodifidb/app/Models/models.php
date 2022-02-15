@@ -55,17 +55,11 @@ $resources = [
         'file-notes'         => ['FileNote',  null, '49'],
         'events'             => ['Event',  null, '50'],
         'event-logs'         => ['EventLog',  null, '51'],
-        'lender-subs'        => ['LenderSub',  null, '55'],
-        'terms'              => ['Term',  null, '56'],
-        'term-groups'        => ['TermGroup',  null, '57'],
-        'commitments'        => ['Commitment',  null, '58'],
+        'lender-subs'        => ['LenderSub',  null, '52'],
+        'terms'              => ['Term',  null, '53'],
+        'term-groups'        => ['TermGroup',  null, '54'],
+        'commitments'        => ['Commitment',  null, '55'],
 
-    ],
-
-    'App\Models\Application\Auxiliary\Plenti' => [
-        'aux-plenti-people'  => ['Person',  null, '52'],
-        'aux-plenti-loans'   => ['Loan',  null, '53'],
-        'aux-plenti-incomes' => ['Income',  null, '54'],
     ],
 
     'App\Models\Flex' => [

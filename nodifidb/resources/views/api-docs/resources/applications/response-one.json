@@ -7,6 +7,7 @@
             "clone": 0,
             "meta-data": null,
             "tnf": null,
+            "hybrid-tnf": null,
             "archived-at": null
         },
         "relationships": {
@@ -225,30 +226,6 @@
                     "type": "subs",
                     "id": "1"
                 }
-            },
-            "aux-people": {
-                "data": [
-                    {
-                        "type": "aux-plenti-people",
-                        "id": "1"
-                    }
-                ]
-            },
-            "aux-incomes": {
-                "data": [
-                    {
-                        "type": "aux-plenti-incomes",
-                        "id": "1"
-                    }
-                ]
-            },
-            "aux-loans": {
-                "data": [
-                    {
-                        "type": "aux-plenti-loans",
-                        "id": "1"
-                    }
-                ]
             }
         }
     }

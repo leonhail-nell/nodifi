@@ -218,7 +218,7 @@ trait BidPDF
             $liabilities = $person->liabilities()->get();
 
             foreach ($liabilities as $liability) {
-                if (Helpers::isNotShared($liability, $return_data[$primaryPerson])) {
+                if (Helpers::isNotShared($liability, $return_data[$applicantName])) {
                     $monthly_expenses = self::getSumMonthlyTotalExpense($liability);
 
                     $data = [

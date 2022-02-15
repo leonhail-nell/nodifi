@@ -9,7 +9,7 @@ return [
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
-        'field_id' => '56-1',
+        'field_id' => '53-1',
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'required',
@@ -21,10 +21,34 @@ return [
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
-        'field_id' => '56-1',
+        'field_id' => '53-1',
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
         ],
     ],
+    [
+        "id" => "3",
+        "resource" => "$resource",
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "53-2",
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "string",
+        ],
+    ],
+    [
+        "id" => "4",
+        "resource" => "$resource",
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "53-3",
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "string",
+        ],
+    ]
 ];

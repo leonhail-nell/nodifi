@@ -1,0 +1,14 @@
+{
+    "response": true,
+    "message": "OK. report list sucessfully",
+    "applicationId": "8200-2396-7882-4078",
+    "responseCode": "SKYC-200",
+    "data": [
+        {
+            "name": "SKYC_MainReport_PositiveLendingSolutions-Nodifi-61e4a0112d7de_20220117_0946.pdf",
+            "hash": "22c6201c95171783fab988d70c74a96973362488",
+            "documentType": "Main Report",
+            "url": "https:\/\/sandbox.simplekyc.com\/autologin\/134?expires=1642459836\u0026path=S-BFUQT1STqFVMOtmRCFVUtM1L0J3bwVmctkGch9SZyVHdjVnc0N3L-S\u0026signature=01c4918f5346a46b7349a4fc404510f2c4e3cefc6a6043c4b46f845dc4f11655"
+        }
+    ]
+}

@@ -138,14 +138,14 @@ abstract class BaseApi
 
             $email = new EmailController((object) $emailData);
             $email->sendMail();
-        }
+        } 
 
         try {
             $response = $client->request('POST', $url, $request);
             $response = $response->getBody()->getContents();
         } catch (\Exception $exception) {
             
-            if (config('app.env') == 'production') {
+            if (config('app.env') == 'production' && strpos($endpoint, 'lenderApplication') !== false) {
                 $data = [
                     'application' => $this->application,
                     'api-endpoint' => $endpoint,

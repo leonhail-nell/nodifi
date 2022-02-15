@@ -36,6 +36,7 @@ class Person extends Model
         'credit_status',
         'visa',
         'comprehensive_credit_score',
+        'lender_plenti_residency',
     ];
 
     /**
@@ -82,6 +83,7 @@ class Person extends Model
         'comprehensive_credit_score'            => 'integer',
         'comprehensive_credit_score_source'     => 'string',
         'visa'                                  => 'string',
+        'lender_plenti_residency'               => 'string',
         'created_at'                            => 'datetime',
         'updated_at'                            => 'datetime',
     ];
@@ -114,7 +116,6 @@ class Person extends Model
             // 'parentLoans'      => 'parent-loans',
             'kind'             => null,
             'parentParts'      => 'parent-parts',
-            'auxPeople'        => 'aux-people',
             'commitments'      => null,
         ];
     }
@@ -212,11 +213,6 @@ class Person extends Model
     public function parentParts()
     {
         return $this->morphMany('App\Models\Application\Part', 'child_partable');
-    }
-
-    public function auxPeople()
-    {
-        return $this->hasMany('App\Models\Application\Auxiliary\Plenti\Person');
     }
 
     public function commitments()

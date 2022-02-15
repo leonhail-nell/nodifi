@@ -26,7 +26,7 @@ class ReferenceList
                 $attributes = $reference['attributes'];
                 $relationships = $reference['relationships'];
 
-                if (isset($relationships['kind']['data']['id'])) {
+                if (isset($relationships['kind']['data']['id']) && !empty($relationships['kind']['data']['id'])) {
                     $kind = $relationships['kind']['data']['id'];
                     $address_id = ($relationships['address']['data']['id']) ?? null;
 

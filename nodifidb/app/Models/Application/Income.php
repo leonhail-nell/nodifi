@@ -48,6 +48,9 @@ class Income extends Model
         'estimated_gap_before_in_weeks',
         'start_date',
         'end_date',
+        'lender_plenti_industry',
+        'lender_plenti_occupation',
+        'lender_now_finance_partner_employed'
     ];
 
     /**
@@ -105,6 +108,9 @@ class Income extends Model
         'estimated_term_in_months'          => 'integer',
         'estimated_gap_before_in_weeks'     => 'integer',
         'work_allowance_net_monthly'        => 'double',
+        'lender_plenti_industry'            => 'string',
+        'lender_plenti_occupation'          => 'string',
+        'lender_now_finance_partner_employed'          => 'string',
         'created_at'                        => 'datetime',
         'updated_at'                        => 'datetime',
     ];
@@ -131,8 +137,7 @@ class Income extends Model
             'address'     => null,
             'assets'      => null,
             'kind'        => null,
-            'validations' => null,
-            'auxIncomes'   => 'aux-incomes',
+            'validations' => null
 
         ];
     }
@@ -180,11 +185,6 @@ class Income extends Model
     public function assets()
     {
         return $this->morphToMany('\App\Models\Application\Asset', 'assetable');
-    }
-
-    public function auxIncomes()
-    {
-        return $this->hasMany('\App\Models\Application\Auxiliary\Plenti\Income');
     }
 
     /**

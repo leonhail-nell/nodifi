@@ -132,8 +132,8 @@ abstract class BaseApi
             $response = $response->getBody()->getContents();
             
         } catch (\Exception $exception) {
-
-            if (config('app.env') == 'production') {
+            
+            if (config('app.env') == 'production' && $endpoint != 'get-rate-estimate') {
                 $data = [
                     'application' => $this->application,
                     'api-endpoint' => $endpoint,

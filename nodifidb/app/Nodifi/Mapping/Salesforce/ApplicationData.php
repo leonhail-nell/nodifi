@@ -40,8 +40,8 @@ abstract class ApplicationData extends AuthenticateController
          *  TEMPORARY LOAD THE JSON FILE FROM THE STORAGE
          */
 
-        //$fullPath = base_path() . "//" . "storage/app/dat//tests//complex-scenario.json"; ---> dev ND
-        //$json = json_decode(file_get_contents($fullPath), true);
+        // $fullPath = base_path() . "//" . "storage/app/dat//tests//full-app.json"; //---> dev ND
+        // $json = json_decode(file_get_contents($fullPath), true);
         self::$application = $json['data'];
 
         self::$channel = Helpers::getChannel();

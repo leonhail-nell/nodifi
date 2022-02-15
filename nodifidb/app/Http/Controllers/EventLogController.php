@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Helpers\Console;
 use App\Models\Application\Application;
 use App\Models\Application\Bid;
 use App\Models\Application\Calculation;
@@ -23,7 +22,6 @@ class EventLogController extends Controller
     {
         $this->eventName = $eventName;
 
-        Console::info($eventName);
         switch ($eventName) {
 
             case Group::EVENTS['created']:

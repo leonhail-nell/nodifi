@@ -216,6 +216,9 @@ class LeadDataList
         $isPMC = $this->app->leads()->where('form', 'Price My Car')->exists();
         $nod_submission_type = Helpers::setSubmissionType($this->app);
 
+        $commitments = $this->app->commitments()->get();
+        $terms = $this->formatTermsAndCommitments($commitments);
+
         return  [
 
             'Finance_For_Business_Purposes__c'  =>      $attributes['finance-for-business-purposes'],
@@ -229,8 +232,9 @@ class LeadDataList
             'Requested_Payment_Frequency__c'    =>      $attributes['requested-payment-frequency'],
             'Channel__c'                        =>      $this->channel,
             'Partition__c'                      =>      $this->partition,
-            'NODIFI_Submission_Type__c'         =>      $this->partition == 'Nodifi' ? $nod_submission_type : null,
-            'Is_FullApp__c'                     =>      ($nod_submission_type == 'Full Application') ? true : false,
+            'NODIFI_Submission_Type__c'         =>      ($this->partition == 'Nodifi' && !$isPMC) ? $nod_submission_type : null,
+            'Is_FullApp__c'                     =>      ($nod_submission_type == 'Full Application' || $this->app->hybrid_tnf) ? true : false,
+            'Is_Hybrid_TnF__c'                  =>      $this->app->hybrid_tnf ? true : false,
             'RecordTypeId'                      =>      Helpers::getLeadRecordType($attributes['loan-type']),
             'Closed_Reason__c'                  =>      null,
             'From_Positive_Path__c'             =>      false,
@@ -248,6 +252,7 @@ class LeadDataList
             'Mentioned_Rate__c'                 =>      $attributes['quoted-customer-rate'],
             'Scenario__c'                       =>      $this->sub->sf_scenario ?? null,
             'LeadSource'                        =>      $isPMC ? 'Price My Car' : null,
+            'Accepted_Nodifi_Terms__c'          =>      $terms,
 
         ];
     }
@@ -261,7 +266,6 @@ class LeadDataList
 
             return Helpers::getLocation($current_address);
         }
-
     }
 
     private function getLeadLoanType($loan)
@@ -277,5 +281,25 @@ class LeadDataList
         }
 
         return $loan_type;
+    }
+
+    private function formatTermsAndCommitments($commitments)
+    {
+        $terms = '';
+
+        foreach ($commitments as $commitment) {
+            $dateTerm = date('Y-m-d', strtotime($commitment->created_at));
+            $terms .= '<b>Date: </b>'.$dateTerm.'<br>';
+            $terms .= '<b>Terms and Conditions: </b>';
+            $commTerms = $commitment->terms()->pluck('content')->toArray();
+            $terms .= '<ul>';
+            foreach ($commTerms as $content) {
+                $terms .= '<li>'.$content.'</li><br>';
+            }
+            $terms .= '</ul>';
+            $terms .= '<br><br>';
+        }
+
+        return $terms;
     }
 }

@@ -3,6 +3,7 @@
 namespace App\Jobs\Salesforce;
 
 use App\Http\Controllers\SalesforceDataController;
+use App\Http\Helpers\DataHelpers;
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 use App\Models\Application\Lead;
 use App\Nodifi\Mapping\Salesforce\FrontendSubmission;
@@ -145,7 +146,7 @@ class ScenarioCompleted implements ShouldQueue
 
             'Finance_For_Business_Purposes__c' => $lead->finance_for_business_purposes,
             'Additional_Information__c'        => $lead->notes,
-            'Subject'                          => 'Scenario - '.self::sanitizeName($lead->name),
+            'Subject'                          => 'Scenario - '.DataHelpers::sanitizeNames($lead->name),
             'Description'                      => $lead->description,
             'Strengths__c'                     => $lead->strengths,
             'Concerns__c'                      => $lead->concerns,
@@ -167,10 +168,5 @@ class ScenarioCompleted implements ShouldQueue
         }
 
         return json_encode($finalJSONList);
-    }
-
-    public static function sanitizeName($name)
-    {
-        return str_replace("'", '`', $name);
     }
 }

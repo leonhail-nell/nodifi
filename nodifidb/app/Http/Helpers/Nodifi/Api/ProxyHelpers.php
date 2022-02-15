@@ -549,7 +549,7 @@ class ProxyHelpers
         $term_in_months = $data['Term in Months'];
         $monthly_payment = $data['Monthly Payment'];
         $amount_finance = $data['NAF'];
-        $balloon = $data['Balloon'];
+        $balloon = empty($data['Balloon']) ? 0 : $data['Balloon'];
 
         return round(self::RATE($term_in_months, $monthly_payment, $amount_finance, $balloon) * 12 * 100, 2);
     }
@@ -614,5 +614,25 @@ class ProxyHelpers
         }
 
         return $directorPartnerPeople;
+    }
+
+    public static function setPropertyOwner($assets)
+    {
+        foreach ($assets as $key => $asset) {
+
+            if (!empty($asset->kind) ) {
+                
+                if (in_array($asset->kind->id, ['10-14','10-13','10-16','10-15'])) {
+                    
+                    return 'Yes';
+
+                }
+
+            }
+
+        }
+
+        return 'No';
+
     }
 }
