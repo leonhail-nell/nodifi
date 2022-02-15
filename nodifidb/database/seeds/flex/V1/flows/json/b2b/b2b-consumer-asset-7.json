@@ -687,7 +687,7 @@
 										},
 										{
 											"context": "component",
-											"value": "SaveAndRedirectToLenderSubmission",
+											"value": "saveAndRedirectToLenderSubmission",
 											"name": "onClick"
 										}
 									]

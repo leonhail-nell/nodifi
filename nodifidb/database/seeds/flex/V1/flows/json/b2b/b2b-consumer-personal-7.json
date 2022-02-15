@@ -556,7 +556,7 @@
 									"subscriptions": [
 										"Stepable"
 									],
-									"settings": [  
+									"settings": [
 										{
 											"context": "component",
 											"value": "Submit",
@@ -564,7 +564,7 @@
 										},
 										{
 											"context": "component",
-											"value": "SaveAndRedirectToLenderSubmission",
+											"value": "saveAndRedirectToLenderSubmission",
 											"name": "onClick"
 										}
 									]
