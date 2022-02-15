@@ -16,8 +16,7 @@ class AdoptApplicationServiceTest extends TenantedTestCase
     /** @test */
     public function it_can_adopt_an_ownerless_application()
     {
-        /** @var \App\User $actor */
-        $actor = $this->resolveActor('group_app_manager');
+        $actor = $this->getGroupAppManager();
 
         /** @var \App\User $user */
         $user = FactoryHelpers::factory('users')->state('active')->create();
@@ -59,7 +58,6 @@ class AdoptApplicationServiceTest extends TenantedTestCase
         $application = FactoryHelpers::factory('applications')->state('ownerless')->create();
 
         $this
-            ->withoutExceptionHandling()
             ->postJson(route('run-service', 'adopt'), [
                 'data' => [
                     'application-id' => $application->guid,
@@ -120,7 +118,7 @@ class AdoptApplicationServiceTest extends TenantedTestCase
             'group_id' => FactoryHelpers::factory('groups')->state('can-own-applications'),
         ]);
 
-        $actor = $this->resolveActor('group_app_manager');
+        $actor = $this->getGroupAppManager();
 
         $this
             ->postJson(route('run-service', 'adopt'), [

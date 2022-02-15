@@ -71,12 +71,16 @@ class AdoptApplicationService extends Service
             ->firstWhere('guid', $this->data('data.application-id'));
 
         if (static::$request->user()->isB2b()) {
-            // check request user has access to application
-            abort_unless($this->application->accessible('update', static::$request->user()), 403,
+            // Check request user has access to application
+            // We use `allAccessible` on the application model here to ensure we skip guest checks.
+            abort_unless(
+                Application::allAccessible(static::$request->user())->contains('guid', $this->application->guid),
+                403,
                 "Requesting user does not have access to the application's group."
             );
 
-            // check adopting user has access to application
+            // Check adopting user has access to application
+            // We use `accessible` on the application directly here, as this will perform guest checks.
             abort_unless($this->application->accessible('read', $this->adoptee), 403,
                 "Adopting user does not have access to the application's group."
             );
