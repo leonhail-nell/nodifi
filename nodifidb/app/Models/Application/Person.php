@@ -37,6 +37,7 @@ class Person extends Model
         'visa',
         'comprehensive_credit_score',
         'lender_plenti_residency',
+        'lender_society_one_visa_status',
     ];
 
     /**
@@ -84,6 +85,7 @@ class Person extends Model
         'comprehensive_credit_score_source'     => 'string',
         'visa'                                  => 'string',
         'lender_plenti_residency'               => 'string',
+        'lender_society_one_visa_status'        => 'string',
         'created_at'                            => 'datetime',
         'updated_at'                            => 'datetime',
     ];

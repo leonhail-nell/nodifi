@@ -43,6 +43,7 @@ abstract class BaseApi
         //* Load all the enums
         $lenderName = ucfirst(Str::camel($this->name));
         $this->enums = LenderHelpers::getEnumValues($lenderName);
+        $this->date = date('Y-m-d 00:00:00');
 
          //* Society One URL
         $this->url = config('services.'.$this->name.'.url');
@@ -132,7 +133,7 @@ abstract class BaseApi
             $response = $response->getBody()->getContents();
             
         } catch (\Exception $exception) {
-            
+
             if (config('app.env') == 'production' && $endpoint != 'get-rate-estimate') {
                 $data = [
                     'application' => $this->application,

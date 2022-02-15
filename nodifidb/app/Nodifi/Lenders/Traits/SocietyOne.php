@@ -94,6 +94,14 @@ trait SocietyOne
         return $address;
     }
 
+    public function getNumberOfStay($start_date, $end_date, $interval) //* interval - m or y
+    {
+        $start = \Carbon\Carbon::parse(strtotime($start_date));
+        $end = \Carbon\Carbon::parse(strtotime($end_date));
+
+        return $end->diff($start)->format('%'.$interval);
+    }
+
     public function sumLivingExpenses($expenses)
     {
         $totalExpenses = 0;
@@ -291,6 +299,18 @@ trait SocietyOne
                 return 3;
                 break;
         }
+
+    }
+
+    public function getVisaStatus($person)
+    {
+        if ($person->primary_country_of_citizenship == 'Australia' || $person->secondary_country_of_citizenship == 'Australia' ) {
+            
+            return 'Australian Citizen';
+
+        }
+
+        return 'Permanent Resident';
 
     }
 

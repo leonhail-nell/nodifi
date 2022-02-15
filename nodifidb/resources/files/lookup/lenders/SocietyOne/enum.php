@@ -1,6 +1,6 @@
 <?php
 
-// * Plenti Nodifi value => API value
+// * Society One Nodifi value => API value
 
 return [
     'purpose' => [

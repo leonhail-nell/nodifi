@@ -23,7 +23,8 @@ class Personal extends BaseApi
     // const PLENTI_SLUG = 'plenti-submission-terms-1';
 
     private $request;
-    private $endpoint = 'submit-application';
+    // private $endpoint = 'submit-application';
+    private $endpoint = 'get-quote';
     private $param;
     private $payload;
 
@@ -37,7 +38,10 @@ class Personal extends BaseApi
 
         $response = $this->post($this->payload, $this->endpoint);
 
+        //* 3a4afed0-6028-4469-8858-675f1c6434bd
+
         dd($response);
+        
 
         if (is_array($response)) {
             abort('400', $response['message']);
@@ -53,7 +57,88 @@ class Personal extends BaseApi
         $lenderSub->save();
     }
 
+
     protected function preparePayload()
+    {
+        $application = $this->application;
+
+        $loan = $application->loan;
+        // $people = $application->people;
+        $person = $application->getPrimaryPerson();
+
+        // * Financial Objects -------------------------------------
+
+        $occupancies = $person->occupancies;
+        $incomes = $person->incomes;
+
+        $income = $this->getCurrentIncome($incomes);
+
+        $address = $this->getCurrentAddressOccupancy($occupancies);
+
+        $arr = [
+
+            'loan' => [
+                'amount' => (int) $loan->lead_loan_amount,
+                'purpose' => $this->enums['purpose'][$loan->lead_purpose] ?? null,
+                'term' => $this->mapTerms($loan->quoted_term_months),
+                'repaymentFrequency' => $loan->requested_payment_frequency ?? 'Monthly',
+                'brokerServiceFee' => (int) $loan->requested_broker_fee, //* max is $990, FE should add validation to this before allowing the user to submit app
+            ],
+            'applicant' => [
+                'firstName' => $person->first_name,
+                'lastName' => $person->last_name,
+                'dateOfBirth' => $person->date_of_birth->format('d/m/Y') ?? null,
+                'driverLicenseNumber' => $person->drivers_licence_number,
+                'email' => $person->email,
+                'mobileNumber' => $person->mobile_phone,
+                'visaStatus' => $this->getVisaStatus($person), //* add lender-society-one-visa-status
+                'relationshipStatus' => $person->marital_status,
+                'dependants' => "".$person->number_of_dependants."" ?? "0",
+            ],
+            'currentAddress' => [
+                'unitNumber' => null,
+                'streetNumber' => $address['Current Address']->street_number,
+                'streetName' => $address['Current Address']->street_name,
+                'streetType' => $address['Current Address']->street_type,
+                'city' => $address['Current Address']->suburb,
+                'state' => $this->enums['state'][$address['Current Address']->state] ?? $address['Current Address']->state,
+                'postCode' => $address['Current Address']->postcode,
+                'residenceType' => $this->enums['residence_type'][$address['Current Occupancy']->residential_situation],
+                'timeAtAddressMonths' => (int) $this->getNumberOfStay($address['Current Occupancy']->start_date, $this->date, 'm') ?? 0,
+                'timeAtAddressYears' => (int) $this->getNumberOfStay($address['Current Occupancy']->start_date, $this->date, 'y') ?? 0 ,
+            ],
+            'employment' => [
+                'occupation' => 'Professional (IT)', //* add lender-society-one-occupation new field
+                'employmentType' => $this->enums['income_type'][$income->employment_job_status],
+                'currentEmploymentTimeYears' => (int) $this->getNumberOfStay($income->start_date, $this->date, 'y') ?? 0,
+                'currentEmploymentTimeMonths' => (int) $this->getNumberOfStay($income->start_date, $this->date, 'm') ?? 0,
+            ],
+            'termsAndConditions' => [
+                'privacyDisclosureStatement' => true, //* need to add this in terms and conditions, temporarily set this to true
+                'electronicCommunicationConsent' => true,
+                'creditCheckConsent' => true,
+            ]
+        ];
+
+        if (isset($address['Previous Address'])) {
+
+            $arr['previousAddress']['unitNumber'] = null;
+            $arr['previousAddress']['streetNumber'] = $address['Previous Address']->street_number;
+            $arr['previousAddress']['streetName'] = $address['Previous Address']->street_name;
+            $arr['previousAddress']['streetType'] = $address['Previous Address']->street_type;
+            $arr['previousAddress']['city'] = $address['Previous Address']->suburb;
+            $arr['previousAddress']['state'] = $this->enums['state'][$address['Previous Address']->state] ?? $address['Previous Address']->state;
+            $arr['previousAddress']['postCode'] = $address['Previous Address']->postcode;
+            $arr['previousAddress']['residenceType'] = $this->enums['residence_type'][$address['Previous Occupancy']->residential_situation];
+            $arr['previousAddress']['timeAtAddressMonths'] = (int) $this->getNumberOfStay($address['Previous Occupancy']->start_date, $this->date, 'm');
+            $arr['previousAddress']['timeAtAddressYears'] = (int) $this->getNumberOfStay($address['Previous Occupancy']->start_date, $address['Current Occupancy']->start_date, 'y');
+        }
+
+        return $arr;
+        
+    }
+
+    protected function preparePayloadForApplication()
     {
 
         // * Personal Data -------------------------------------
