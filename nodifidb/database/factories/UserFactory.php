@@ -44,3 +44,9 @@ $factory
     ->afterCreatingState(User::class, 'b2b', function (User $user) {
         $user->userSetting()->create(['b2b' => 1]);
     });
+
+$factory
+    ->state(User::class, 'grouped', [])
+    ->afterCreatingState(User::class, 'grouped', function (User $user) {
+        $user->groups()->save(FactoryHelpers::factory('groups')->make());
+    });
