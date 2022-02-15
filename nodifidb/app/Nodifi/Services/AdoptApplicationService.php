@@ -3,9 +3,9 @@
 namespace App\Nodifi\Services;
 
 use App\Http\Helpers\JsonApi\Resources;
-use App\JsonApi\V1\Applications\Authorizer;
 use App\Models\Application\Application;
 use App\Nodifi\Service;
+use CloudCreativity\LaravelJsonApi\Auth\AuthorizesRequests;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Foundation\Validation\ValidatesRequests;
 use Illuminate\Http\Response;
@@ -13,6 +13,7 @@ use Illuminate\Validation\Rule;
 
 class AdoptApplicationService extends Service
 {
+    use AuthorizesRequests;
     use ValidatesRequests;
 
     protected $name = 'adopt';
@@ -37,7 +38,7 @@ class AdoptApplicationService extends Service
         $this->ensureActorCanAccessAdoptee();
         $this->ensureApplicationIsAccessibleToUsers();
 
-        $this->application->owner()->associate(static::$request->user())->save();
+        $this->application->owner()->associate($this->adoptee)->save();
 
         $this->responseStatus = Response::HTTP_OK;
         $this->responseData = [
@@ -62,17 +63,23 @@ class AdoptApplicationService extends Service
      */
     private function ensureApplicationIsAccessibleToUsers(): void
     {
-        /** @var \App\User $adoptee */
-        $adoptee = Resources::getModel('users')->firstWhere('id', $this->data('data.user-id'));
+        /* @var \App\User $adoptee */
+        $this->adoptee = Resources::getModel('users')->firstWhere('id', $this->data('data.user-id'));
 
-        $this->application = Resources::getModel('applications')->firstWhere('guid', $this->data('data.application-id'));
+        $this->application = Resources::getModel('applications')
+            ->with('group')
+            ->firstWhere('guid', $this->data('data.application-id'));
 
         if (static::$request->user()->isB2b()) {
             // check request user has access to application
-            (new Authorizer)->authorizeForUser(static::$request->user(), 'update', $this->application);
+            abort_unless($this->application->accessible('update', static::$request->user()), 403,
+                "Requesting user does not have access to the application's group."
+            );
 
             // check adopting user has access to application
-            (new Authorizer)->authorizeForUser($adoptee, 'read', $this->application);
+            abort_unless($this->application->accessible('read', $this->adoptee), 403,
+                "Adopting user does not have access to the application's group."
+            );
         }
     }
 }

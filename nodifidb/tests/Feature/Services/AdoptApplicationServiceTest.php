@@ -16,16 +16,24 @@ class AdoptApplicationServiceTest extends TenantedTestCase
     /** @test */
     public function it_can_adopt_an_ownerless_application()
     {
+        /** @var \App\User $actor */
+        $actor = $this->resolveActor('group_app_manager');
+
+        /** @var \App\User $user */
         $user = FactoryHelpers::factory('users')->state('active')->create();
-        $application = FactoryHelpers::factory('applications')->state('guest')->create();
+
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')->state('ownerless')->create([
+            'group_id' => $actor->groups()->first()->id,
+        ]);
 
         $this
-            ->post(route('run-service', 'adopt'), [
+            ->postJson(route('run-service', 'adopt'), [
                 'data' => [
                     'application-id' => $application->guid,
                     'user-id' => $user->id,
                 ],
-            ], $this->authenticateAs($user))
+            ], $this->authenticateAs($actor))
             ->assertOk()
             ->assertJsonStructure([
                 'message',
@@ -40,6 +48,30 @@ class AdoptApplicationServiceTest extends TenantedTestCase
     }
 
     /** @test */
+    public function it_cannot_adopt_an_ownerless_application_in_a_group_inaccessible_to_the_actor()
+    {
+        /** @var \App\User $user */
+        $user = FactoryHelpers::factory('users')->state('active')->create();
+
+        $actor = $this->getGroupAppManager();
+
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')->state('ownerless')->create();
+
+        $this
+            ->withoutExceptionHandling()
+            ->postJson(route('run-service', 'adopt'), [
+                'data' => [
+                    'application-id' => $application->guid,
+                    'user-id' => $user->id,
+                ],
+            ], $this->authenticateAs($actor))
+            ->assertForbidden();
+
+        $this->assertNull($application->fresh()->owner);
+    }
+
+    /** @test */
     public function it_cannot_adopt_an_owned_application()
     {
         $user = FactoryHelpers::factory('users')->state('active')->create();
@@ -47,7 +79,7 @@ class AdoptApplicationServiceTest extends TenantedTestCase
         $owner = $application->owner;
 
         $this
-            ->post(route('run-service', 'adopt'), [
+            ->postJson(route('run-service', 'adopt'), [
                 'data' => [
                     'user-id' => $user->id,
                     'application-id' => $application->guid,
@@ -65,11 +97,11 @@ class AdoptApplicationServiceTest extends TenantedTestCase
     public function it_cannot_adopt_an_application_to_a_user_that_does_not_exist()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->state('guest')->create();
+        $application = FactoryHelpers::factory('applications')->state('ownerless')->create();
 
         $this
-            ->post(route('run-service', 'adopt'), [
-                'user-id' => 1,
+            ->postJson(route('run-service', 'adopt'), [
+                'user-id' => 'fakeyfakerson',
                 'application-id' => $application->guid,
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertStatus(422);
@@ -84,17 +116,30 @@ class AdoptApplicationServiceTest extends TenantedTestCase
         $user = FactoryHelpers::factory('users')->state('active')->create();
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->state('guest')->create();
+        $application = FactoryHelpers::factory('applications')->states('ownerless')->create([
+            'group_id' => FactoryHelpers::factory('groups')->state('can-own-applications'),
+        ]);
+
+        $actor = $this->resolveActor('group_app_manager');
 
         $this
-            ->post(route('run-service', 'adopt'), [
+            ->postJson(route('run-service', 'adopt'), [
                 'data' => [
                     'user-id' => $user->id,
                     'application-id' => $application->guid,
                 ],
-            ], $this->authenticateAs($this->resolveActor('group_app_manager')))
+            ], $this->authenticateAs($actor))
             ->assertForbidden();
 
         $this->assertNull($application->fresh()->owner_user_id);
+    }
+
+    /** @test */
+    public function it_disallows_a_b2b_user_from_application_an_application_to_a_user_they_do_not_have_access_to()
+    {
+        /** @var \App\User $user */
+        $user = FactoryHelpers::factory('users')->state('active', 'grouped')->create();
+
+        /* @var */
     }
 }
