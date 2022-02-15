@@ -663,6 +663,16 @@ class BaseData
             'description' => 'B2B full application for consumer personal loans parent flow w/ theme support.',
             'config' => 'b2b/b2b-consumer-personal-7.json',
         ],
+        [
+            'slug' => 'lender-submission-plenti-1',
+            'description' => 'Lender submission flows for plenti lender w/ theme support.',
+            'config' => 'common/lender-submission-plenti-1.json',
+        ],
+        [
+            'slug' => 'lender-submission-now-finance-1',
+            'description' => 'Lender submission flows for now finance lender w/ theme support.',
+            'config' => 'common/lender-submission-now-finance-1.json',
+        ],
     ];
 
     public static function flows()
