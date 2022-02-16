@@ -21,7 +21,7 @@ class RegisterUserService extends Service
         $this->validate(static::$request, [
             'data.first-name' => ['required'],
             'data.last-name' => ['required'],
-            'data.email' => ['required', 'email:rfc', Rule::unique(User::class, 'email')],
+            'data.email' => ['required', 'email:rfc', Rule::unique(Resources::getClass('users'), 'email')],
         ]);
 
         $user = $this->register();

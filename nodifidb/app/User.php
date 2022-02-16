@@ -261,4 +261,9 @@ class User extends Authenticatable
             $query->whereIn('id', $groups);
         });
     }
+
+    public function isB2b(): bool
+    {
+        return ($this->userSetting->b2b ?? 0) === 1;
+    }
 }
