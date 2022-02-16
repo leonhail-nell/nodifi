@@ -16,15 +16,11 @@ class AdoptApplicationServiceTest extends TenantedTestCase
     /** @test */
     public function it_can_adopt_an_ownerless_application()
     {
-        $actor = $this->getGroupAppManager();
-
         /** @var \App\User $user */
         $user = FactoryHelpers::factory('users')->state('active')->create();
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->state('ownerless')->create([
-            'group_id' => $actor->groups()->first()->id,
-        ]);
+        $application = FactoryHelpers::factory('applications')->state('ownerless')->create();
 
         $this
             ->postJson(route('run-service', 'adopt'), [
@@ -32,14 +28,13 @@ class AdoptApplicationServiceTest extends TenantedTestCase
                     'application-id' => $application->guid,
                     'user-id' => $user->id,
                 ],
-            ], $this->authenticateAs($actor))
+            ], $this->authenticateAs($user))
             ->assertOk()
-            ->assertJsonStructure([
-                'message',
+            ->assertJsonFragment([
                 'data' => [
-                    'user-id',
-                    'application-id',
-                    'application-guid',
+                    'user-id' => $user->id,
+                    'application-id' => $application->id,
+                    'application-guid' => $application->guid,
                 ],
             ]);
 
@@ -47,7 +42,7 @@ class AdoptApplicationServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_cannot_adopt_an_ownerless_application_in_a_group_inaccessible_to_the_actor()
+    public function it_disallows_b2b_users_from_adopting_application_services()
     {
         /** @var \App\User $user */
         $user = FactoryHelpers::factory('users')->state('active')->create();
@@ -64,6 +59,9 @@ class AdoptApplicationServiceTest extends TenantedTestCase
                     'user-id' => $user->id,
                 ],
             ], $this->authenticateAs($actor))
+            ->assertJsonFragment([
+                'message' => 'B2B users cannot adopt applications.',
+            ])
             ->assertForbidden();
 
         $this->assertNull($application->fresh()->owner);
@@ -83,6 +81,7 @@ class AdoptApplicationServiceTest extends TenantedTestCase
                     'application-id' => $application->guid,
                 ],
             ], $this->authenticateAs($user))
+            ->assertJsonValidationErrors('application-id')
             ->assertStatus(422);
 
         tap($application->refresh(), function (Application $application) use ($user, $owner) {
@@ -99,9 +98,12 @@ class AdoptApplicationServiceTest extends TenantedTestCase
 
         $this
             ->postJson(route('run-service', 'adopt'), [
-                'user-id' => 'fakeyfakerson',
-                'application-id' => $application->guid,
+                'data' => [
+                    'user-id' => 'fakeyfakerson',
+                    'application-id' => $application->guid,
+                ],
             ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertJsonValidationErrors('user-id')
             ->assertStatus(422);
 
         $this->assertTrue($application->owner()->doesntExist());
@@ -110,34 +112,12 @@ class AdoptApplicationServiceTest extends TenantedTestCase
     /** @test */
     public function it_disallows_a_b2b_user_from_allocating_an_application_they_do_not_have_access_to()
     {
-        /** @var \App\User $user */
-        $user = FactoryHelpers::factory('users')->state('active')->create();
-
-        /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->states('ownerless')->create([
-            'group_id' => FactoryHelpers::factory('groups')->state('can-own-applications'),
-        ]);
-
-        $actor = $this->getGroupAppManager();
-
-        $this
-            ->postJson(route('run-service', 'adopt'), [
-                'data' => [
-                    'user-id' => $user->id,
-                    'application-id' => $application->guid,
-                ],
-            ], $this->authenticateAs($actor))
-            ->assertForbidden();
-
-        $this->assertNull($application->fresh()->owner_user_id);
+        $this->markTestIncomplete('B2B authorisation for application adoption is not yet implemented.');
     }
 
     /** @test */
-    public function it_disallows_a_b2b_user_from_application_an_application_to_a_user_they_do_not_have_access_to()
+    public function it_disallows_a_b2b_user_from_adopting_an_application_to_a_user_they_do_not_have_access_to()
     {
-        /** @var \App\User $user */
-        $user = FactoryHelpers::factory('users')->state('active', 'grouped')->create();
-
-        /* @var */
+        $this->markTestIncomplete('B2B authorisation for application adoption is not yet implemented.');
     }
 }
