@@ -15,6 +15,7 @@ class Application extends Model
         'meta_data',
         'archived_at',
         'tnf',
+        'hybrid_tnf',
     ];
 
     /**
@@ -49,6 +50,7 @@ class Application extends Model
         'source_application_id' => 'integer',
         'meta_data'             => 'string',
         'tnf'                   => 'integer',
+        'hybrid_tnf'            => 'integer',
         'created_at'            => 'datetime',
         'updated_at'            => 'datetime',
         'archived_at'           => 'datetime',
@@ -68,7 +70,7 @@ class Application extends Model
         'invite'    => 'run.invite',
         'clone'     => 'run.clone',
         'template'  => 'run.template',
-        'convert'  => 'run.convert',
+        'convert'   => 'run.convert',
         'submitted' => 'applications.submitted',
     ];
 
