@@ -30,4 +30,12 @@ class UserTest extends TenantedTestCase
             $this->assertFalse($user->isB2b());
         });
     }
+
+    /** @test */
+    public function it_identifies_b2c_users()
+    {
+        tap(FactoryHelpers::factory('users')->state('b2c')->create(), function (User $user) {
+            $this->assertTrue($user->isB2c());
+        });
+    }
 }

@@ -266,4 +266,9 @@ class User extends Authenticatable
     {
         return ($this->userSetting->b2b ?? 0) === 1;
     }
+
+    public function isB2c(): bool
+    {
+        return ($this->userSetting->b2b ?? 0) === 0;
+    }
 }

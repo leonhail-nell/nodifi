@@ -22,7 +22,13 @@ $factory->state(User::class, 'active', ['active' => 1]);
 $factory
     ->state(User::class, 'b2b', [])
     ->afterCreatingState(User::class, 'b2b', function (User $user) {
-        $user->userSetting()->create(['b2b' => 1]);
+        $user->userSetting()->create(['bid' => 0, 'b2b' => 1]);
+    });
+
+$factory
+    ->state(User::class, 'b2c', [])
+    ->afterCreatingState(User::class, 'b2c', function (User $user) {
+        $user->userSetting()->create(['bid' => 0, 'b2b' => 0]);
     });
 
 $factory
