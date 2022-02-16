@@ -16,8 +16,6 @@ class AdoptApplicationServiceTest extends TenantedTestCase
     /** @test */
     public function it_can_adopt_an_ownerless_application()
     {
-        $actor = $this->getGroupAppManager();
-
         /** @var \App\User $user */
         $user = FactoryHelpers::factory('users')->state('active')->create();
 
@@ -30,7 +28,7 @@ class AdoptApplicationServiceTest extends TenantedTestCase
                     'application-guid' => $application->guid,
                     'user-id' => $user->id,
                 ],
-            ], $this->authenticateAs($actor))
+            ], $this->authenticateAs($user))
             ->assertOk()
             ->assertJsonFragment([
                 'data' => [
