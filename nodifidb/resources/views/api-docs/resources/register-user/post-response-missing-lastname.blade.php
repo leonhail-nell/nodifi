@@ -1,7 +1,7 @@
 {
   "errors": {
-    "data.last-name": [
-      "The data.last-name field is required."
+    "last-name": [
+      "The last-name field is required."
     ]
   }
 }

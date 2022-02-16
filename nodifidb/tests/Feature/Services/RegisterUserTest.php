@@ -56,7 +56,7 @@ class RegisterUserTest extends TenantedTestCase
                     'email' => 'prince.nofirstname@purple.com',
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertJsonValidationErrors('data.first-name');
+            ->assertJsonValidationErrors('first-name');
     }
 
     /** @test */
@@ -69,7 +69,7 @@ class RegisterUserTest extends TenantedTestCase
                     'email' => 'michael@nolastname.com',
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertJsonValidationErrors('data.last-name');
+            ->assertJsonValidationErrors('last-name');
     }
 
     /** @test */
@@ -82,7 +82,7 @@ class RegisterUserTest extends TenantedTestCase
                     'last-name' => 'Longbottom',
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertJsonValidationErrors('data.email');
+            ->assertJsonValidationErrors('email');
     }
 
     /** @test */
@@ -96,6 +96,6 @@ class RegisterUserTest extends TenantedTestCase
                     'email' => 'dave.longbottom',
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertJsonValidationErrors('data.email');
+            ->assertJsonValidationErrors('email');
     }
 }

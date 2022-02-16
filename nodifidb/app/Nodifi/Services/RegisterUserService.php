@@ -6,51 +6,75 @@ use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\TenantUserHelpers;
 use App\Nodifi\Service;
 use App\User;
-use Illuminate\Foundation\Validation\ValidatesRequests;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 
 class RegisterUserService extends Service
 {
-    use ValidatesRequests;
-
     protected $name = 'register-user';
 
-    protected function runService()
+    protected User $user;
+
+    /**
+     * @throws \Illuminate\Validation\ValidationException|\Symfony\Component\HttpKernel\Exception\HttpException
+     */
+    protected function runService(): void
     {
-        $this->validate(static::$request, [
-            'data.first-name' => ['required'],
-            'data.last-name' => ['required'],
-            'data.email' => ['required', 'email:rfc', Rule::unique(Resources::getClass('users'), 'email')],
-        ]);
-
-        $user = $this->register();
-
-        $this->responseStatus = Response::HTTP_CREATED;
-        $this->responseData = [
-            'message' => 'User successfully registered.',
-            'data' => [
-                'user-id' => $user->id,
-                'username' => $user->username,
-            ],
-        ];
+        $this
+            ->ensureValidPayload()
+            ->registerUser()
+            ->setResponse();
+    }
     }
 
-    private function register(): User
+    /**
+     * @throws \Illuminate\Validation\ValidationException
+     */
+    private function ensureValidPayload(): self
+    {
+        Validator::make($this->data('data'), [
+            'first-name' => ['required'],
+            'last-name' => ['required'],
+            'email' => ['required', 'email:rfc', Rule::unique(Resources::getClass('users'), 'email')],
+        ])->validate();
+
+        return $this;
+    }
+
+    private function registerUser(): self
     {
         $data = $this->data('data');
 
-        return tap(Resources::getModel('users')->create([
+        $this->user = Resources::getModel('users')->create([
             'username' => TenantUserHelpers::createUsername($data['first-name'], $data['last-name']),
             'email' => $data['email'],
             'active' => 1,
-        ]), function (User $user) {
-            $user->roles()->sync(['5-1']);
-            $user->userSetting()->create([
-                'bid' => 0,
-                'b2b' => 0,
-            ]);
-            $user->save();
-        });
+        ]);
+
+        $this->user->roles()->sync(['5-1']); // Registered user role
+
+        // Default user settings make this a B2C user
+        $this->user->userSetting()->create([
+            'bid' => 0,
+            'b2b' => 0,
+        ]);
+
+        $this->user->save();
+
+        return $this;
+    }
+
+    private function setResponse(): void
+    {
+        $this->responseStatus = Response::HTTP_CREATED;
+
+        $this->responseData = [
+            'message' => 'User successfully registered.',
+            'data' => [
+                'user-id' => $this->user->id,
+                'username' => $this->user->username,
+            ],
+        ];
     }
 }

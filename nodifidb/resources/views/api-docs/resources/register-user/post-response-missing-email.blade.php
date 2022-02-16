@@ -1,7 +1,7 @@
 {
   "errors": {
-    "data.email": [
-      "The data.email field is required."
+    "email": [
+      "The email field is required."
     ]
   }
 }
