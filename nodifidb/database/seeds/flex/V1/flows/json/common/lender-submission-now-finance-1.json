@@ -103,7 +103,7 @@
 									"settings": [
 										{
                                             "name": "name",
-                                            "value": "lender-submission-logo-plenti",
+                                            "value": "lender-submission-logo-now-finance",
                                             "context": "component"
                                         }
 									]
@@ -219,7 +219,7 @@
 								"settings": [
 									{
 										"name": "name",
-										"value": "lender-submission-logo-plenti",
+										"value": "lender-submission-logo-now-finance",
 										"context": "component"
 									}
 								]
@@ -334,7 +334,7 @@
 								"settings": [
 									{
 										"name": "name",
-										"value": "lender-submission-logo-plenti",
+										"value": "lender-submission-logo-now-finance",
 										"context": "component"
 									}
 								]
@@ -449,7 +449,7 @@
 								"settings": [
 									{
 										"name": "name",
-										"value": "lender-submission-logo-plenti",
+										"value": "lender-submission-logo-now-finance",
 										"context": "component"
 									}
 								]
