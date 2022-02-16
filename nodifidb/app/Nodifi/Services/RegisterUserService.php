@@ -4,6 +4,7 @@ namespace App\Nodifi\Services;
 
 use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\TenantUserHelpers;
+use App\JsonApi\V1\Users\Authorizer;
 use App\Nodifi\Service;
 use App\User;
 use Illuminate\Http\Response;
@@ -22,10 +23,20 @@ class RegisterUserService extends Service
     protected function runService(): void
     {
         $this
+            ->ensureAuthorisedRegistration()
             ->ensureValidPayload()
             ->registerUser()
             ->setResponse();
     }
+
+    /**
+     * @throws \Symfony\Component\HttpKernel\Exception\HttpException
+     */
+    private function ensureAuthorisedRegistration(): self
+    {
+        (new Authorizer)->create('users', static::$request);
+
+        return $this;
     }
 
     /**

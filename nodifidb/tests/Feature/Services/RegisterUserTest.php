@@ -3,6 +3,7 @@
 namespace Tests\Feature\Services;
 
 use App\Http\Helpers\JsonApi\Resources;
+use App\Http\Helpers\TenantUserHelpers;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\TenantedTestCase;
 
@@ -44,6 +45,36 @@ class RegisterUserTest extends TenantedTestCase
             'bid' => 0,
             'b2b' => 0,
         ])->exists());
+    }
+
+    /**
+     * @test
+     * @dataProvider invalidCreationUsers
+     */
+    public function it_only_registers_users_for_authorised_users($actor)
+    {
+        $username = TenantUserHelpers::createUsername('Invalid', 'User');
+
+        $this
+            ->postJson(route('run-service', 'register-user'), [
+                'data' => [
+                    'first-name' => 'Invalid',
+                    'last-name' => 'User',
+                    'email' => 'invalid.user@nodifi.com.au',
+                ],
+            ], $this->authenticateAs($this->resolveActor($actor)))
+            ->assertForbidden();
+
+        $this->assertTrue(Resources::getModel('users')->where('username', $username)->doesntExist());
+    }
+
+    public function invalidCreationUsers(): array
+    {
+        return [
+            'registered user' => ['user'],
+            'group app manager' => ['group_app_manager'],
+            'tenant app manager' => ['tenant_app_manager'],
+        ];
     }
 
     /** @test */
