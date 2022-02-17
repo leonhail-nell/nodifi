@@ -127,6 +127,23 @@ abstract class BaseApi
 
         $lenderName = ucwords(str_replace('-', ' ', $this->name));
 
+        // * email sent to chris
+        if (config('app.env') == 'dev' && ($endpoint == 'get-quote' || $endpoint == 'submit-application')) {
+
+            $nodifiURL = LenderHelpers::getApplicationURL($this->application);
+
+            $emailData = [
+                'to' => 'chris.sims@nodifi.com.au',
+                'cc' => ['joy.tapar@nodifi.com.au', 'vianca.aquino@nodifi.com.au'],
+                'subject' => ucfirst(config('app.env')).' - Plenti JSON Request',
+                'body' =>  ['url'=> $nodifiURL, 'body' =>  $request['body']],
+                'template' => 'emails/templates/bits/any',
+            ];
+
+            $email = new EmailController((object) $emailData);
+            $email->sendMail();
+        } 
+
         try {
 
             $response = $client->request('POST', $url, $request);
@@ -152,6 +169,8 @@ abstract class BaseApi
                 'message' => $lenderName . ' unable to run. '.$exception->getMessage(),
             ];
         }
+
+        Log::debug('Society One Endpoint: ' . $endpoint . ' Response: ', [$response]);
 
         return $response;
     }

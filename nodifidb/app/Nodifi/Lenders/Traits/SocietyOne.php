@@ -4,6 +4,7 @@ namespace App\Nodifi\Lenders\Traits;
 
 use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
+use App\Http\Helpers\LenderHelpers;
 
 trait SocietyOne
 {
@@ -150,10 +151,12 @@ trait SocietyOne
 
         foreach ($secondaryIncomes as $income) {
             
+            // echo $income->employment_job_status; echo "<br>";
+
             $secIncome[] = [
-                'type' => $enum['income_type'][$income->employment_job_status] ?? null,
+                'type' =>  $enum['income_type'][$income->employment_job_status] ?? 'Other',
                 'name' => $income->employer_name ?? 'N/A',
-                'amount' => (int) $income->net_standard_pay ?? 0,
+                'amount' => !empty($income->net_standard_pay) ? (int) $income->net_standard_pay : (int) $income->investment_income,
                 'frequency' => 'Monthly',
             ];
         }
@@ -186,6 +189,8 @@ trait SocietyOne
                     foreach ($expenses as $k => $expense) {
                         $sumClaimedMonthlyRepayment += $expense['payment_amount'];
                     }
+
+                    // echo $kind . ' -- ' .$sumClaimedMonthlyRepayment; echo "<br>";
 
                     //* If mortgage belongs to Non borrower spouse and main applicant then set jointMortgage to true
 
@@ -304,6 +309,11 @@ trait SocietyOne
 
     public function getVisaStatus($person)
     {
+        if (!empty($person->lender_society_one_visa_status)) {
+            
+            return $person->lender_society_one_visa_status;
+        }
+
         if ($person->primary_country_of_citizenship == 'Australia' || $person->secondary_country_of_citizenship == 'Australia' ) {
             
             return 'Australian Citizen';
