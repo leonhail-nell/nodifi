@@ -1,60 +1,47 @@
 <?php
 
-namespace App\Http\Controllers\Auth\Okta;
+namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Api\Auth\AuthenticateController;
 use App\Http\Controllers\Api\Auth\ResetPasswordController;
-use App\Http\Controllers\Controller;
-use App\Http\Helpers\DataHelpers;
 use App\User;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
-use Illuminate\Support\Facades\Artisan;
-use Socialite;
+use Laravel\Socialite\Facades\Socialite;
 
-class LoginOktaController extends AuthenticateController
+class ProviderLoginController extends AuthenticateController
 {
     use AuthenticatesUsers;
 
-    protected $username;
-    protected $password;
+    protected string $username;
+    protected string $password;
 
-    public function __construct()
-    {
-    }
+    /** @var string[] */
+    protected $configuredProviders = [
+        'okta',
+    ];
 
     /**
      * Redirect the user to the Okta authentication page.
      *
      * @return \Illuminate\Http\Response
      */
-    public function redirectToProvider()
+    public function redirectToProvider(string $provider)
     {
+        $this->ensureValidProvider($provider);
 
-        //* set the env OKTA_REDIRECT_URI according to the tenant
-        
-        $url = getNodifiDataUrl() . '/login/okta/callback';
+        $url = route('sso-callback', 'okta');
 
-        config(['services.okta.redirect' => $url]);
-
-        DataHelpers::changeEnvironmentVariable('OKTA_REDIRECT_URI', $url);
-
-        Artisan::call('config:clear');
+        config(["services.{$provider}.redirect" => $url]);
 
         // Log::info('Redirect Okta URL ' . $url);
         // Log::info('ENV Okta redirect ' . env('OKTA_REDIRECT_URI'));
 
-        return Socialite::driver('okta')->redirect();
+        return Socialite::driver($provider)->redirect();
     }
-
-    /**
-     * Create a new controller instance.
-     *
-     * @return void
-     */
 
     /**
      * Obtain the user information from Okta.
@@ -120,5 +107,17 @@ class LoginOktaController extends AuthenticateController
         return redirect(getNodifiCloudUrl().'/login/okta/redirect?access_token='.$this->access_token);
 
         // return redirect()->intended('/');
+    }
+
+    /**
+     * Determine if the given provider is one that we have configured via Socialite.
+     *
+     * This is a simple in_array check, where we currently only support one provider (Okta).
+     *
+     * @throws \Symfony\Component\HttpKernel\Exception\HttpException
+     */
+    private function ensureValidProvider(string $provider): void
+    {
+        abort_unless(in_array($provider, $this->configuredProviders), 400, 'Unknown SSO provider.');
     }
 }

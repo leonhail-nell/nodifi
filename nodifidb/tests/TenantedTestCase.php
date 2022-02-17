@@ -105,7 +105,7 @@ abstract class TenantedTestCase extends TestCase
 
     protected function prepareDomain(Tenant $tenant): void
     {
-        $domain = array_shift($tenant->domains);
+        $domain = Arr::first($tenant->domains);
 
         /** @var \Illuminate\Routing\UrlGenerator $url */
         $url = App::make('url');

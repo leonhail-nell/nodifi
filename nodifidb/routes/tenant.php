@@ -1,5 +1,7 @@
 <?php
 
+use Illuminate\Support\Facades\Route;
+
 /*
 |--------------------------------------------------------------------------
 | Tenant Routes
@@ -30,8 +32,8 @@ Route::middleware('universal')->group(function () {
     Route::post('login', 'Auth\LoginController@login');
     Route::post('logout', 'Auth\LoginController@logout');
 
-    Route::get('login/okta', 'Auth\Okta\LoginOktaController@redirectToProvider')->name('login-okta');
-    Route::get('login/okta/callback', 'Auth\Okta\LoginOktaController@handleProviderCallback');
+    Route::get('login/okta', 'Auth\ProviderLoginController@redirectToProvider')->name('sso-login');
+    Route::get('login/okta/callback', 'Auth\ProviderLoginController@handleProviderCallback')->name('sso-callback');
 });
 
 Route::middleware('auth')->group(function () {
