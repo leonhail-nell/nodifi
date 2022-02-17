@@ -9,7 +9,7 @@
 				"name": "Customisations",
 				"icon": "mdi-file-document-edit-outline",
 				"can-bypass": 0,
-				"css-class": "lender-now-finance",
+				"css-class": "lender-societyone",
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [
@@ -103,7 +103,7 @@
 									"settings": [
 										{
                                             "name": "name",
-                                            "value": "lender-submission-logo-plenti",
+                                            "value": "lender-submission-logo-societyone",
                                             "context": "component"
                                         }
 									]
@@ -123,10 +123,10 @@
 				}
 			},
 			{
-				"name": "Spouse",
+				"name": "People",
 				"icon": "mdi-account-group",
 				"can-bypass": 0,
-				"css-class": "lender-now-finance",
+				"css-class": "lender-societyone",
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [{
@@ -172,7 +172,7 @@
 							},
 							{
 								"component": {
-									"name": "SpouseEditor1"
+									"name": "LenderSocietyOnePeople1"
 								},
 								"subscriptions": [
 									"Stepable"
@@ -219,7 +219,7 @@
 								"settings": [
 									{
 										"name": "name",
-										"value": "lender-submission-logo-plenti",
+										"value": "lender-submission-logo-societyone",
 										"context": "component"
 									}
 								]
@@ -238,10 +238,10 @@
 				}
 			},
 			{
-				"name": "Disclaimers",
+				"name": "Terms",
 				"icon": "mdi-map-marker",
 				"can-bypass": 0,
-				"css-class": "lender-now-finance",
+				"css-class": "lender-societyone",
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [{
@@ -334,7 +334,7 @@
 								"settings": [
 									{
 										"name": "name",
-										"value": "lender-submission-logo-plenti",
+										"value": "lender-submission-logo-societyone",
 										"context": "component"
 									}
 								]
@@ -356,7 +356,7 @@
 				"name": "Submit",
 				"icon": "mdi-widgets",
 				"can-bypass": 0,
-				"css-class": "lender-now-finance",
+				"css-class": "lender-societyone",
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [{
@@ -449,7 +449,7 @@
 								"settings": [
 									{
 										"name": "name",
-										"value": "lender-submission-logo-plenti",
+										"value": "lender-submission-logo-societyone",
 										"context": "component"
 									}
 								]

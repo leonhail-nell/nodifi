@@ -9,7 +9,7 @@
 				"name": "Customisations",
 				"icon": "mdi-file-document-edit-outline",
 				"can-bypass": 0,
-				"css-class": "lender-plenti",
+				"css-class": "lender-nowfinance",
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [
@@ -103,7 +103,7 @@
 									"settings": [
 										{
                                             "name": "name",
-                                            "value": "lender-submission-logo-plenti",
+                                            "value": "lender-submission-logo-nowfinance",
                                             "context": "component"
                                         }
 									]
@@ -123,10 +123,21 @@
 				}
 			},
 			{
-				"name": "Entities",
+				"name": "Spouse",
 				"icon": "mdi-account-group",
 				"can-bypass": 0,
-				"css-class": "lender-plenti",
+				"css-class": "lender-nowfinance",
+				"states" : {
+					"included": {
+						"methods" : [
+							{
+								"side": "server",
+								"name": "isApplicationTypeConsumerIndividualNonBorrowingSpouse",
+								"arguments": null
+							}
+						]
+					}
+				},
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [{
@@ -172,7 +183,7 @@
 							},
 							{
 								"component": {
-									"name": "Entities1"
+									"name": "LenderNowFinanceSpouse1"
 								},
 								"subscriptions": [
 									"Stepable"
@@ -219,7 +230,7 @@
 								"settings": [
 									{
 										"name": "name",
-										"value": "lender-submission-logo-plenti",
+										"value": "lender-submission-logo-nowfinance",
 										"context": "component"
 									}
 								]
@@ -241,7 +252,7 @@
 				"name": "Disclaimers",
 				"icon": "mdi-map-marker",
 				"can-bypass": 0,
-				"css-class": "lender-plenti",
+				"css-class": "lender-nowfinance",
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [{
@@ -334,7 +345,7 @@
 								"settings": [
 									{
 										"name": "name",
-										"value": "lender-submission-logo-plenti",
+										"value": "lender-submission-logo-nowfinance",
 										"context": "component"
 									}
 								]
@@ -356,7 +367,7 @@
 				"name": "Submit",
 				"icon": "mdi-widgets",
 				"can-bypass": 0,
-				"css-class": "lender-plenti",
+				"css-class": "lender-nowfinance",
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [{
@@ -449,7 +460,7 @@
 								"settings": [
 									{
 										"name": "name",
-										"value": "lender-submission-logo-plenti",
+										"value": "lender-submission-logo-nowfinance",
 										"context": "component"
 									}
 								]

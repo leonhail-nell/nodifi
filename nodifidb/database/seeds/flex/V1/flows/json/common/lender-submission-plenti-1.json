@@ -172,7 +172,7 @@
 							},
 							{
 								"component": {
-									"name": "Entities1"
+									"name": "LenderPlentiEntities1"
 								},
 								"subscriptions": [
 									"Stepable"
@@ -353,7 +353,7 @@
 				}
 			},
 			{
-				"name": "Submit",
+				"name": "Notes and Documents",
 				"icon": "mdi-widgets",
 				"can-bypass": 0,
 				"css-class": "lender-plenti",

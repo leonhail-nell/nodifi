@@ -121,6 +121,9 @@ class BaseData
         ['name' => 'Disclaimers1'],
         ['name' => 'AppSubmitter3'],
         ['name' => 'Entities1'],
+        ['name' => 'LenderPlentiEntities1'],
+        ['name' => 'LenderNowFinanceSpouse1'],
+        ['name' => 'LenderSocietyOnePeople1'],
     ];
 
     // !! IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE SUBSCRIPTIONS ARRAY.
@@ -157,6 +160,7 @@ class BaseData
         ['side' => 'client', 'name' => 'allPreviousStepsAreValid'],
         ['side' => 'server', 'name' => 'evaluateConditions'],
         ['side' => 'server', 'name' => 'allPreviousStepsAreValid'],
+        ['side' => 'server', 'name' => 'isApplicationTypeConsumerIndividualNonBorrowingSpouse'],
     ];
 
     // !! IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE METHOD TYPES ARRAY.
