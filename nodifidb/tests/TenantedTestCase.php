@@ -31,7 +31,7 @@ abstract class TenantedTestCase extends TestCase
     /** @var class-string[] */
     protected array $seeders = [];
 
-    public function createTenant(array $data = [], string $domain = 'testing.localhost'): Tenant
+    public function createTenant(array $data = [], string $domain = 'nodifi.testing.localhost'): Tenant
     {
         try {
             $tenant = Tenant::create($domain, $data);
