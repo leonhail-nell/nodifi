@@ -107,9 +107,7 @@ abstract class TenantedTestCase extends TestCase
     {
         $domain = Arr::first($tenant->domains);
 
-        /** @var \Illuminate\Routing\UrlGenerator $url */
-        $url = App::make('url');
-        $url->forceRootUrl("http://{$domain}");
+        App::make('url')->forceRootUrl("http://{$domain}");
     }
 
     protected function prepareTenantDatabase(Tenant $tenant): void
