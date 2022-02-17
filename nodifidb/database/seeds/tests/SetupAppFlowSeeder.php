@@ -5,8 +5,7 @@ use App\Http\Helpers\JsonApi\Resources;
 use App\Nodifi\Services\EvaluateStepStatesService;
 use Illuminate\Database\Seeder;
 
-// php artisan tenant:seed --class=SetupAppFlowSeeder --tenants=your-tenant-id
-class SetupAppFlowSeeder extends Seeder
+class InitStatusesSeeder extends Seeder
 {
     const STEP_STATUS_VALUES = ['pristine', 'dirty', 'valid'];
 
