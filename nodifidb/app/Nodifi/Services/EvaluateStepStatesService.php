@@ -5,7 +5,6 @@ namespace App\Nodifi\Services;
 use App\Nodifi\Service;
 use App\Nodifi\StateMethods\StateMethod;
 
-// - setup test: php artisan tenant:seed --class=SetupAppFlowSeeder --tenants=
 class EvaluateStepStatesService extends Service
 {
     protected $name = 'evaluate-states';

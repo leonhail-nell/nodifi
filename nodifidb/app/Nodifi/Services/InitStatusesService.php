@@ -5,9 +5,9 @@ namespace App\Nodifi\Services;
 use App\Models\Flex\Flow;
 use App\Nodifi\Service;
 
-class SetupAppFlowService extends Service
+class InitStatusesService extends Service
 {
-    protected $name = 'init-flow';
+    protected $name = 'init-statuses';
     protected $allowedActions = ['update'];
 
     protected function runService()
