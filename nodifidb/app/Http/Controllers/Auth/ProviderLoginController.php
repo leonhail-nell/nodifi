@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\User;
 use Illuminate\Support\Facades\Log;
+use Laravel\Socialite\AbstractUser;
 use Laravel\Socialite\Facades\Socialite;
 
 class ProviderLoginController
@@ -24,14 +25,7 @@ class ProviderLoginController
     {
         $this->ensureValidProvider($provider);
 
-        $url = route('sso-callback', $provider);
-
-        // TODO: Later on, when we want to support per-tenant providers, we will
-        // want to store the encrypted client_id and client_secret against the
-        // tenant database record such that we can swap this out on the fly.
-        config(["services.{$provider}.redirect" => $url]);
-
-        // Log::info('Redirect Okta URL ' . $url);
+        $this->configureProvider($provider);
 
         return Socialite::driver($provider)->redirect();
     }
@@ -47,31 +41,17 @@ class ProviderLoginController
     {
         $this->ensureValidProvider($provider);
 
-        // TODO: Likewise when supporting per-tenant providers we will need to swap
-        // out the client_id and client_secret values in the provider config for
-        // the encrypted values that we are storing against the tenant record.
+        $this->configureProvider($provider);
 
-        $user = Socialite::driver($provider)->user();
-
-        Log::debug('SSO User ', [$user]);
-
-        /** @var \App\USer $localUser */
-        $localUser = User::firstWhere([
-            'email' => $user->getEmail(),
-            'active' => 1,
-        ]);
-
-        Log::info('Local Nodifi User ', [$localUser]);
-
-        if (! $localUser) {
-            Log::debug('User '.$user->email.' has no access in LMAF login page ');
-
+        if (! $localUser = $this->getLocalUser(Socialite::driver($provider)->user())) {
             return redirect()->away(getNodifiCloudUrl('/error', ['type' => 'user_not_configured']));
         }
 
-        $token = $localUser->createToken("{$provider} authentication")->accessToken;
-
-        return redirect()->away(getNodifiCloudUrl("/login/{$provider}/redirect", ['access_token' => $token]));
+        return redirect()->away(
+            getNodifiCloudUrl("/login/{$provider}/redirect", [
+                'access_token' => $this->getAccessToken($localUser, $provider),
+            ])
+        );
     }
 
     /**
@@ -83,6 +63,56 @@ class ProviderLoginController
      */
     private function ensureValidProvider(string $provider): void
     {
-        abort_unless(in_array($provider, $this->configuredProviders), 400, 'Unknown SSO provider.');
+        abort_unless(
+            in_array($provider, $this->configuredProviders),
+            400,
+            'Unknown SSO provider.'
+        );
+    }
+
+    /**
+     * Set the relevant provider configuration.
+     *
+     * TODO: Later on, when we want to support per-tenant providers, we will
+     * want to store the encrypted client_id and client_secret against the
+     * tenant database record such that we can swap this out on the fly.
+     */
+    private function configureProvider(string $provider)
+    {
+        $url = route('sso-callback', $provider);
+
+        Log::info("Configured {$provider} redirect URL", [
+            'url' => $url,
+        ]);
+
+        config([
+            "services.{$provider}.redirect" => $url,
+        ]);
+    }
+
+    /**
+     * Locate the corresponding local platform user for the authenticating SSO user.
+     */
+    private function getLocalUser(AbstractUser $user): ?User
+    {
+        Log::debug('SSO User', [$user]);
+
+        $localUser = User::firstWhere([
+            'email' => $user->getEmail(),
+            'active' => 1,
+        ]);
+
+        Log::info('Local platform user', [$localUser]);
+
+        if (! $localUser) {
+            Log::debug("User {$user->getEmail()} has no access in login page.");
+        }
+
+        return $localUser;
+    }
+
+    private function getAccessToken(?User $localUser, string $provider): string
+    {
+        return $localUser->createToken("{$provider} authentication")->accessToken;
     }
 }
