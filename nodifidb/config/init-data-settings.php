@@ -9,7 +9,7 @@ return [
     */
     'response_format' => [
         // -- init flow format
-       'init-flow' => [
+       'init_flow' => [
             'data' => [
                 'type' => 'init-flow',
                 'output' => [
@@ -19,8 +19,8 @@ return [
                 ]
             ]
         ],
-        // -- default format
-        'default' => [
+        // -- standard format
+        'standard' => [
             'data' => [
                 'id'            => null,
                 'attributes'    => null,

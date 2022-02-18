@@ -229,14 +229,14 @@ abstract class Service
     public function formatResponseData($dataSet, $formatName = '', $configFile = '' )
     {
         if (empty($formatName) || empty($configFile))
-            return [];
+            return $dataSet;
 
         // lets get the config file
         Artisan::call('config:clear');
         $configFormat = config($configFile)[$formatName] ?? [];
 
         if (empty($configFormat))
-            return [];
+            return $dataSet;
 
 
         // now lets start to parse
