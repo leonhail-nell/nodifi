@@ -65,7 +65,7 @@ class ProviderLoginController
     {
         abort_unless(
             in_array($provider, $this->configuredProviders),
-            400,
+            500,
             'Unknown SSO provider.'
         );
     }

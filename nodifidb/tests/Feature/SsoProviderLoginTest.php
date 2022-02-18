@@ -14,11 +14,11 @@ class SsoProviderLoginTest extends TenantedTestCase
     {
         $this
             ->get(route('sso-login', 'definitelynotreal'))
-            ->assertStatus(400);
+            ->assertStatus(500);
 
         $this
             ->get(route('sso-callback', 'stillnotreal'))
-            ->assertStatus(400);
+            ->assertStatus(500);
     }
 
     /**
