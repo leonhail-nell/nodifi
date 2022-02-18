@@ -2,23 +2,12 @@
 
 namespace App\Http\Controllers\Auth;
 
-use App\Http\Controllers\Api\Auth\AuthenticateController;
-use App\Http\Controllers\Api\Auth\ResetPasswordController;
 use App\User;
-use Illuminate\Foundation\Auth\AuthenticatesUsers;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Str;
 use Laravel\Socialite\Facades\Socialite;
 
-class ProviderLoginController extends AuthenticateController
+class ProviderLoginController
 {
-    use AuthenticatesUsers;
-
-    protected string $username;
-    protected string $password;
-
     /** @var string[] */
     protected $configuredProviders = [
         'okta',
@@ -27,18 +16,22 @@ class ProviderLoginController extends AuthenticateController
     /**
      * Redirect the user to the Okta authentication page.
      *
+     * @throws \Symfony\Component\HttpKernel\Exception\HttpException
+     *
      * @return \Illuminate\Http\Response
      */
     public function redirectToProvider(string $provider)
     {
         $this->ensureValidProvider($provider);
 
-        $url = route('sso-callback', 'okta');
+        $url = route('sso-callback', $provider);
 
+        // TODO: Later on, when we want to support per-tenant providers, we will
+        // want to store the encrypted client_id and client_secret against the
+        // tenant database record such that we can swap this out on the fly.
         config(["services.{$provider}.redirect" => $url]);
 
         // Log::info('Redirect Okta URL ' . $url);
-        // Log::info('ENV Okta redirect ' . env('OKTA_REDIRECT_URI'));
 
         return Socialite::driver($provider)->redirect();
     }
@@ -46,67 +39,39 @@ class ProviderLoginController extends AuthenticateController
     /**
      * Obtain the user information from Okta.
      *
+     * @throws \Symfony\Component\HttpKernel\Exception\HttpException
+     *
      * @return \Illuminate\Http\Response
      */
-    public function handleProviderCallback(Request $request)
+    public function handleProviderCallback(string $provider)
     {
-        $user = Socialite::driver('okta')->user();
+        $this->ensureValidProvider($provider);
 
-        Log::debug('Okta User ', [$user]);
+        // TODO: Likewise when supporting per-tenant providers we will need to swap
+        // out the client_id and client_secret values in the provider config for
+        // the encrypted values that we are storing against the tenant record.
 
-        $localUser = User::where('email', $user->email)
-            ->where('active', 1)
-            ->first();
+        $user = Socialite::driver($provider)->user();
 
-        Log::info('Loan Market Local User ', [$localUser]);
+        Log::debug('SSO User ', [$user]);
+
+        /** @var \App\USer $localUser */
+        $localUser = User::firstWhere([
+            'email' => $user->getEmail(),
+            'active' => 1,
+        ]);
+
+        Log::info('Local Nodifi User ', [$localUser]);
 
         if (! $localUser) {
             Log::debug('User '.$user->email.' has no access in LMAF login page ');
 
-            // * Work around to throw an error in frontend. We will provide fake token
-
-            return redirect(getNodifiCloudUrl().'/login/okta/redirect?access_token='.Str::random(20));
+            return redirect()->away(getNodifiCloudUrl('/error', ['type' => 'user_not_configured']));
         }
 
-        $this->username = $localUser->username;
-        $this->password = Str::random(10);
+        $token = $localUser->createToken("{$provider} authentication")->accessToken;
 
-        // Log::debug('Generate Random Password: ' . $this->password); // DO NOT LEAVE PASSWORDS IN THE LOG
-
-        try {
-            $request->request->add([
-                'data' => [
-                    'attributes' => [
-                        'email' => $localUser->email,
-                        'password' =>  $this->password,
-                        'password-confirmation' =>  $this->password,
-                    ],
-                ],
-            ]);
-
-            // Log::debug('Request to Reset Password ' , array($request->all())); // DO NOT LEAVE PASSWORDS IN THE LOG
-
-            $resetController = new ResetPasswordController;
-            $resetResponse = $resetController->resetPassword($request);
-
-            Log::debug('resetResponse ', [$resetResponse]);
-
-            parent::__construct($this->username, $this->password);
-
-            Log::debug('Access Token '.$this->access_token);
-
-            // Auth::login($localUser);
-
-            Log::debug('Local User attempt to Login : ', [$localUser]);
-        } catch (\Throwable $e) {
-            Log::error('Error. Unable to login. '.$e->getMessage(), [$localUser]);
-
-            return redirect(getNodifiCloudUrl().'/login/okta/redirect?access_token='.Str::random(20));
-        }
-
-        return redirect(getNodifiCloudUrl().'/login/okta/redirect?access_token='.$this->access_token);
-
-        // return redirect()->intended('/');
+        return redirect()->away(getNodifiCloudUrl("/login/{$provider}/redirect", ['access_token' => $token]));
     }
 
     /**
