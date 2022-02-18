@@ -21,6 +21,16 @@ class SsoProviderLoginTest extends TenantedTestCase
             ->assertStatus(500);
     }
 
+    /** @test */
+    public function it_handles_known_but_unconfigured_providers()
+    {
+        config(['services.okta' => null]);
+
+        $this
+            ->get(route('sso-login', 'okta'))
+            ->assertStatus(500);
+    }
+
     /**
      * @test
      * @dataProvider validProvidersProvider

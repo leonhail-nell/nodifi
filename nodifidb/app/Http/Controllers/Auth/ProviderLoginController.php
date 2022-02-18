@@ -68,6 +68,12 @@ class ProviderLoginController
             500,
             'Unknown SSO provider.'
         );
+
+        abort_if(
+            blank(config("services.{$provider}")),
+            500,
+            'SSO provider not configured.'
+        );
     }
 
     /**
