@@ -48,7 +48,7 @@ class LenderHelpers
 
             foreach ($termGroup as $key => $tg) {
                 if (isset($tg->slug) && (strpos($tg->slug, strtolower($lender)) !== false)) {
-                    $lenderTerms[] = $term->id;
+                    $lenderTerms[] = $term->slug;
                 }
             }
         }
@@ -64,8 +64,8 @@ class LenderHelpers
 
                 if (! empty($terms)) {
                     foreach ($terms as $key => $t) {
-                        if (in_array($t->id, $lenderTerms)) {
-                            $termList[] = $t->id;
+                        if (in_array($t->slug, $lenderTerms)) {
+                            $termList[] = $t->slug;
                         }
                     }
 
