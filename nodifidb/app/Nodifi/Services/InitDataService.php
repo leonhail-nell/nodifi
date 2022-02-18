@@ -10,6 +10,20 @@ class InitDataService extends Service
 
     protected function runService()
     {
-        $data = $this->data();
+        $attributes = $this->data();
+        $others = ['result of other data'];
+        $relationships = ['result of relationship'];
+        
+        
+        $this->responseStatus = 200;
+        $this->responseData = $this->formatResponseData(
+            compact(
+                'others',
+                'attributes',
+                'relationships'
+            ), 
+            'default',
+            'init-data-settings.response_format');
+       
     }
 }
