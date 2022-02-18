@@ -298,7 +298,7 @@
 							},
 							{
 								"component": {
-									"name": "Disclaimers1"
+									"name": "LenderNowFinanceDisclaimers1"
 								},
 								"subscriptions": [
 									"Stepable"

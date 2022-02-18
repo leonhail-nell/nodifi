@@ -124,6 +124,9 @@ class BaseData
         ['name' => 'LenderPlentiEntities1'],
         ['name' => 'LenderNowFinanceSpouse1'],
         ['name' => 'LenderSocietyOnePeople1'],
+        ['name' => 'LenderPlentiDisclaimers1'],
+        ['name' => 'LenderNowFinanceDisclaimers1'],
+        ['name' => 'LenderSocietyOneDisclaimers1'],
     ];
 
     // !! IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE SUBSCRIPTIONS ARRAY.
