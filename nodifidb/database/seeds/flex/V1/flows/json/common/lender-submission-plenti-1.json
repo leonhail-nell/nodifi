@@ -52,7 +52,13 @@
 										"name": "StepHeader1"
 									},
 									"subscriptions": [],
-									"settings": []
+									"settings": [
+										{
+											"value": "0",
+											"name": "showInviteApplicantButton",
+											"context": "component"
+										}
+									]
 								},
 								{
 									"component": {
@@ -168,7 +174,13 @@
 									"name": "StepHeader1"
 								},
 								"subscriptions": [],
-								"settings": []
+								"settings": [
+									{
+										"value": "0",
+										"name": "showInviteApplicantButton",
+										"context": "component"
+									}
+								]
 							},
 							{
 								"component": {
@@ -283,7 +295,13 @@
 									"name": "StepHeader1"
 								},
 								"subscriptions": [],
-								"settings": []
+								"settings": [
+									{
+										"value": "0",
+										"name": "showInviteApplicantButton",
+										"context": "component"
+									}
+								]
 							},
 							{
 								"component": {
@@ -398,7 +416,13 @@
 									"name": "StepHeader1"
 								},
 								"subscriptions": [],
-								"settings": []
+								"settings": [
+									{
+										"value": "0",
+										"name": "showInviteApplicantButton",
+										"context": "component"
+									}
+								]
 							},
 							{
 								"component": {
