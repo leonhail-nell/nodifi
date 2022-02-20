@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\User;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Log;
 use Laravel\Socialite\AbstractUser;
 use Laravel\Socialite\Facades\Socialite;
@@ -18,10 +19,8 @@ class ProviderLoginController
      * Redirect the user to the Okta authentication page.
      *
      * @throws \Symfony\Component\HttpKernel\Exception\HttpException
-     *
-     * @return \Illuminate\Http\Response
      */
-    public function redirectToProvider(string $provider)
+    public function redirectToProvider(string $provider): RedirectResponse
     {
         $this->ensureValidProvider($provider);
 
@@ -34,10 +33,8 @@ class ProviderLoginController
      * Obtain the user information from Okta.
      *
      * @throws \Symfony\Component\HttpKernel\Exception\HttpException
-     *
-     * @return \Illuminate\Http\Response
      */
-    public function handleProviderCallback(string $provider)
+    public function handleProviderCallback(string $provider): RedirectResponse
     {
         $this->ensureValidProvider($provider);
 
@@ -117,7 +114,10 @@ class ProviderLoginController
         return $localUser;
     }
 
-    private function getAccessToken(?User $localUser, string $provider): string
+    /**
+     * Create a new access token for the given user.
+     */
+    private function getAccessToken(User $localUser, string $provider): string
     {
         return $localUser->createToken("{$provider} authentication")->accessToken;
     }
