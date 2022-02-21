@@ -4,6 +4,7 @@ namespace Tests\Feature\Services;
 
 use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\TenantUserHelpers;
+use App\Http\Helpers\Tests\FactoryHelpers;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\TenantedTestCase;
 
@@ -128,5 +129,43 @@ class RegisterUserTest extends TenantedTestCase
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertJsonValidationErrors('email');
+    }
+
+    /** @test */
+    public function it_requires_a_unique_email_to_register_a_user()
+    {
+        FactoryHelpers::factory('users')->state('active')->create([
+            'email' => 'dave.longbottom@nodifi.com.au',
+        ]);
+
+        $this
+            ->post(route('run-service', 'register-user'), [
+                'data' => [
+                    'first-name' => 'Dave',
+                    'last-name' => 'Longbottom',
+                    'email' => 'dave.longbottom@nodifi.com.au',
+                ],
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertJsonValidationErrors('email');
+    }
+
+    /** @test */
+    public function it_can_reuse_an_email_address_if_the_account_is_inactive()
+    {
+        FactoryHelpers::factory('users')->state('inactive')->create([
+            'email' => 'dave.longbottom@nodifi.com.au',
+        ]);
+
+        $this
+            ->post(route('run-service', 'register-user'), [
+                'data' => [
+                    'first-name' => 'Dave',
+                    'last-name' => 'Longbottom',
+                    'email' => 'dave.longbottom@nodifi.com.au',
+                    'password' => 'Seceret123!',
+                ],
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->tap(fn ($r) => dump($r->json()))
+            ->assertCreated();
     }
 }

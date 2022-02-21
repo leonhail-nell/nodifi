@@ -47,7 +47,11 @@ class RegisterUserService extends Service
         Validator::make($this->data('data'), [
             'first-name' => ['required'],
             'last-name' => ['required'],
-            'email' => ['required', 'email:rfc', Rule::unique(Resources::getClass('users'), 'email')],
+            'email' => [
+                'required',
+                'email:rfc',
+                Rule::unique(Resources::getClass('users'))->where('active', 1),
+            ],
         ])->validate();
 
         return $this;
