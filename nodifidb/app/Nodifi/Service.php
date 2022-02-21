@@ -5,6 +5,7 @@ namespace App\Nodifi;
 use App\Http\Helpers\Tests\CommonHelpers;
 use Exception;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Artisan;
 
 abstract class Service
 {
@@ -220,4 +221,55 @@ abstract class Service
      * @required in your service implementation. This is where your service logic will be located in.
      */
     abstract protected function runService();
+
+
+    /**
+     * Added to to format response according to config
+     */
+    public function formatResponseData($dataSet, $formatName = '', $configFile = '' )
+    {
+        if (empty($formatName) || empty($configFile))
+            return $dataSet;
+
+        // lets get the config file
+        Artisan::call('config:clear');
+        $configFormat = config($configFile)[$formatName] ?? [];
+
+        if (empty($configFormat))
+            return $dataSet;
+
+
+        // now lets start to parse
+        $result = $configFormat;
+        
+        foreach($dataSet as $key => $data) {
+            $prestine = true;
+            $result = $this->setResponseDataToArray($key, $data, $result, $prestine);
+           
+            if($prestine) {
+                $result[$key] = $data;
+            }
+        }
+
+        return $result;
+    }
+
+
+    private function setResponseDataToArray($keyword, $data, $configFormat ,&$prestine)
+    {
+        $result = $configFormat;
+        foreach($configFormat as  $key=>$val) {
+            if (is_array($val)) {
+                $tmp[$key] =  $this->setResponseDataToArray($keyword, $data, $val, $prestine);
+                $result = array_merge($result, $tmp );
+            } 
+
+            if (strtolower($key) == strtolower($keyword)) {
+                $result[$key] = $data;
+                $prestine = false;
+            }
+        }
+
+        return $result;
+    }
 }
