@@ -15,7 +15,8 @@ return [
                 'output' => [
                     'application' => null,
                     'flow'        => null,
-                    'term-group'  => null
+                    'term-group'  => null,
+                    'box'         => null
                 ]
             ]
         ],
@@ -30,7 +31,7 @@ return [
         ],
         // default error format
         'error' => [
-            'message' => 'message'
+            'message' => null
         ]
     ],
 
