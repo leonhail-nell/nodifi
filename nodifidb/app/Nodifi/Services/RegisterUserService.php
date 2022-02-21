@@ -4,7 +4,6 @@ namespace App\Nodifi\Services;
 
 use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\TenantUserHelpers;
-use App\JsonApi\V1\Users\Authorizer;
 use App\Nodifi\Service;
 use App\Rules\Password;
 use App\User;
@@ -32,8 +31,7 @@ class RegisterUserService extends Service
     }
 
     /**
-     *
-     * RegisterUserService Authorisation
+     * RegisterUserService Authorisation.
      *
      * This service is unprotected by authorisation (e.g. guests need to be able to use it to create themselves a user)
      * This conflicts with the role assignment of 'users' resource CREATE permissions (ATM only admin roles have this permission)

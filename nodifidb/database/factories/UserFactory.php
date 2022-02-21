@@ -21,6 +21,8 @@ $factory->state(User::class, 'active', ['active' => 1]);
 
 $factory->state(User::class, 'inactive', ['active' => 0]);
 
+$factory->state(User::class, 'inactive', ['active' => 0]);
+
 $factory
     ->state(User::class, 'b2b', [])
     ->afterCreatingState(User::class, 'b2b', function (User $user) {
