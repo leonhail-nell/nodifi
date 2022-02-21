@@ -181,6 +181,8 @@ class Personal extends BaseApi
         $income = $this->getCurrentIncome($incomes);
         $address = $this->getCurrentAddressOccupancy($occupancies);
 
+        //* hardcoded some values to skip the credit check
+
         $arr = [
 
             'loan' => [
@@ -191,9 +193,9 @@ class Personal extends BaseApi
                 'brokerServiceFee' => (int) $loan->requested_broker_fee, //* max is $990, FE should add validation to this before allowing the user to submit app
             ],
             'applicant' => [
-                'firstName' => $person->first_name,
-                'lastName' => $person->last_name,
-                'dateOfBirth' => $person->date_of_birth->format('d/m/Y') ?? null,
+                'firstName' => $this->isLocal ? 'Frank' : $person->first_name,
+                'lastName' => $this->isLocal ? 'Thorn' : $person->last_name,
+                'dateOfBirth' => $this->isLocal ? '11/10/1983' :  $person->date_of_birth->format('d/m/Y') ?? null,
                 'driverLicenseNumber' => $person->drivers_licence_number,
                 'email' => $person->email,
                 'mobileNumber' => $person->mobile_phone,
@@ -203,12 +205,12 @@ class Personal extends BaseApi
             ],
             'currentAddress' => [
                 'unitNumber' => null,
-                'streetNumber' => $address['Current Address']->street_number,
-                'streetName' => $address['Current Address']->street_name,
-                'streetType' => $address['Current Address']->street_type,
-                'city' => $address['Current Address']->suburb,
-                'state' => $this->enums['state'][$address['Current Address']->state] ?? $address['Current Address']->state,
-                'postCode' => $address['Current Address']->postcode,
+                'streetNumber' => $this->isLocal ?  '18' : $address['Current Address']->street_number,
+                'streetName' => $this->isLocal ?  'Henty' : $address['Current Address']->street_name,
+                'streetType' => $this->isLocal ?  'Pl' : $address['Current Address']->street_type,
+                'city' => $this->isLocal ?  'Bonnyrigg' : $address['Current Address']->suburb,
+                'state' => $this->isLocal ?  'NSW' : $this->enums['state'][$address['Current Address']->state] ?? $address['Current Address']->state,
+                'postCode' => $this->isLocal ?  '2177' : $address['Current Address']->postcode,
                 'residenceType' => $this->enums['residence_type'][$address['Current Occupancy']->residential_situation],
                 'timeAtAddressMonths' => (int) $this->getNumberOfStay($address['Current Occupancy']->start_date, $this->date, 'm') ?? 0,
                 'timeAtAddressYears' => (int) $this->getNumberOfStay($address['Current Occupancy']->start_date, $this->date, 'y') ?? 0 ,

@@ -47,6 +47,8 @@ abstract class BaseApi
 
          //* Society One URL
         $this->url = config('services.'.$this->name.'.url');
+        
+        $this->isLocal = config('app.env') != 'production' ? true : false;
     }
 
     protected function data()
