@@ -30,14 +30,6 @@ class LenderHelpers
         return $enumMapList;
     }
 
-    public static function getTermSlugsValues($lender)
-    {
-        $path = CommonHelpers::isWindows() ? self::CONFIG_PATH_WINDOWS.'\\'.$lender.'\term.php' : self::CONFIG_PATH_LINUX.'/'.$lender.'/term.php';
-        $termMapList = include base_path($path);
-
-        return $termMapList;
-    }
-
     public static function getTermsPerLender($lender)
     {
         $terms = Term::all();
@@ -48,7 +40,7 @@ class LenderHelpers
 
             foreach ($termGroup as $key => $tg) {
                 if (isset($tg->slug) && (strpos($tg->slug, strtolower($lender)) !== false)) {
-                    $lenderTerms[] = $term->id;
+                    $lenderTerms[] = $term->slug;
                 }
             }
         }
@@ -64,8 +56,8 @@ class LenderHelpers
 
                 if (! empty($terms)) {
                     foreach ($terms as $key => $t) {
-                        if (in_array($t->id, $lenderTerms)) {
-                            $termList[] = $t->id;
+                        if (in_array($t->slug, $lenderTerms)) {
+                            $termList[] = $t->slug;
                         }
                     }
 
