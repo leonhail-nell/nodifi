@@ -60,10 +60,11 @@ class LenderHelpers
                             $termList[] = $t->slug;
                         }
                     }
-
-                    return $termList ?? [];
+                   
                 }
             }
+
+            return $termList ?? [];
         }
     }
 
