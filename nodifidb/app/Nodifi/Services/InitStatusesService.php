@@ -52,6 +52,15 @@ class InitStatusesService extends Service
     private function setClassVars()
     {
         $this->application = $this->data();
-        $this->param = $this->paramValue()['flow'];
+        $this->param = !empty($this->param) ? $this->param : $this->paramValue()['flow'];
+    }
+
+    /**
+     * Added to be able to force data / parameter
+     * for the usage of call the service within php classes
+     */
+    public function setParams($param)
+    {
+        $this->param =  $param;
     }
 }

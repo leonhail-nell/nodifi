@@ -10,15 +10,26 @@ return [
     'response_format' => [
         // -- init flow format
        'init_flow' => [
-            'data' => [
-                'type' => 'init-flow',
-                'output' => [
-                    'application' => null,
-                    'flow'        => null,
-                    'term-group'  => null
-                ]
+            'type' => 'init-flow',
+            'output' => [
+                'application' => null,
+                'flow'        => null,
+                'term-group'  => null,
+                'box'         => null
             ]
         ],
+
+        // -- application
+       'init_flow' => [
+        'type' => 'init-flow',
+        'output' => [
+            'application' => null,
+            'flow'        => null,
+            'term-group'  => null,
+            'box'         => null
+            ]
+        ],
+        
         // -- standard format
         'standard' => [
             'data' => [
@@ -30,7 +41,7 @@ return [
         ],
         // default error format
         'error' => [
-            'message' => 'message'
+            'message' => null
         ]
     ],
 
@@ -41,7 +52,7 @@ return [
     'flow_group' => [
 
         'b2b-consumer-asset' => [
-            'default' => 'b2b-consumer-asset-6'
+            'default' => 'b2b-consumer-asset-5'
         ],
 
         'b2b-consumer-personal' => [

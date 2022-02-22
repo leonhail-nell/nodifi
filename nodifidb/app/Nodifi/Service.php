@@ -6,6 +6,7 @@ use App\Http\Helpers\Tests\CommonHelpers;
 use Exception;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Artisan;
+use PhpParser\Node\Expr\FuncCall;
 
 abstract class Service
 {
@@ -69,8 +70,16 @@ abstract class Service
 
     public $responseStatus = 200;
 
-    public function __construct($data, $isQueryService = true)
-    {
+    /**
+     * $data = default/legacy 
+     * $isQueryService = default/legacy 
+     * $name = added to set name instead of request payload and run service in other php class
+     */
+    public function __construct($data, $isQueryService = true, $name = null)
+    {   
+        if (!is_null($name))
+            $this->name = $name;
+
         $this->data = $data;
         $this->isQueryService = $isQueryService;
     }
@@ -147,7 +156,6 @@ abstract class Service
          * *    ...
          * * ]
          */
-
         return $this->queryParams()[$this->name()] ?? null;
     }
 
@@ -247,7 +255,7 @@ abstract class Service
             $result = $this->setResponseDataToArray($key, $data, $result, $prestine);
            
             if($prestine) {
-                $result[$key] = $data;
+                $result[$this->formatKeyToCase($key, 'kebab-case')] = $data;
             }
         }
 
@@ -264,12 +272,21 @@ abstract class Service
                 $result = array_merge($result, $tmp );
             } 
 
-            if (strtolower($key) == strtolower($keyword)) {
+            //
+            if (strtolower($key) == $this->formatKeyToCase($keyword, 'kebab-case')) {
                 $result[$key] = $data;
                 $prestine = false;
             }
         }
 
         return $result;
+    }
+
+    private function formatKeyToCase($key, $case = 'snake_case') {
+        if ($case == 'snake_case')
+            return strtolower(str_replace('-', '_', $key));
+
+        if ($case == 'kebab-case')
+            return strtolower(str_replace('_', '-', $key));
     }
 }
