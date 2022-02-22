@@ -6,8 +6,10 @@ use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\TenantUserHelpers;
 use App\JsonApi\V1\Users\Authorizer;
 use App\Nodifi\Service;
+use App\Rules\Password;
 use App\User;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 
@@ -52,6 +54,7 @@ class RegisterUserService extends Service
                 'email:rfc',
                 Rule::unique(Resources::getClass('users'))->where('active', 1),
             ],
+            'password' => ['required', new Password],
         ])->validate();
 
         return $this;
@@ -63,6 +66,7 @@ class RegisterUserService extends Service
 
         $this->user = Resources::getModel('users')->create([
             'username' => TenantUserHelpers::createUsername($data['first-name'], $data['last-name']),
+            'password' => Hash::make($data['password']),
             'email' => $data['email'],
             'active' => 1,
         ]);
