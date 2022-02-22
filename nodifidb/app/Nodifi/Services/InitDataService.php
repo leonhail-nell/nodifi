@@ -71,7 +71,7 @@ class InitDataService extends Service
          $this->runCalculate($app->id);
 
         // run init statuses service on app w/ app id
-        $this->runInitStatuses($app->id, $flowSlug);
+        $this->runInitStatuses($app->id, $flowSlug, $app);
 
         return $this->formatResponseData(
             compact(
@@ -163,10 +163,10 @@ class InitDataService extends Service
      * @param [type] $flow
      * @return void
      */
-    private function runInitStatuses($applicationId, $flowSlug)
+    private function runInitStatuses($applicationId, $flowSlug, $app)
     {
-        $initStatuses = new InitStatusesService(["data" => ["application-id" =>'"'.$applicationId.'"']]);
-        $initStatuses->setParams( $flowSlug);
+        $initStatuses = new InitStatusesService([]);
+        $initStatuses->setParams( $flowSlug, $app);
         $initStatuses->runService();
     }
 
