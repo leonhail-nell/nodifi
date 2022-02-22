@@ -105,8 +105,8 @@ class Personal extends BaseApi
     {
         $liabilities = $this->primaryApplicant->liabilities()->get();
 
-        $orginationFeeCriteria = $this->getOriginationFeeCriteria($loan->lead_loan_amount);
-        $originationFee = min($loan->requested_broker_fee, $orginationFeeCriteria);
+        $orginationFeeCriteria = $this->getOriginationFeeCriteria($this->loan->lead_loan_amount);
+        $originationFee = min($this->loan->requested_broker_fee, $orginationFeeCriteria);
 
         $numOfDebts = $this->getNumberOfDebts($this->loan->personal_loan_reason, $liabilities);
         $debtsDetails = ($numOfDebts > 0) ? $this->getDebtsDetails($liabilities) : [];
