@@ -196,7 +196,7 @@ class Personal extends BaseApi
                 'firstName' => $this->isLocal ? 'Frank' : $person->first_name,
                 'lastName' => $this->isLocal ? 'Thorn' : $person->last_name,
                 'dateOfBirth' => $this->isLocal ? '11/10/1983' :  $person->date_of_birth->format('d/m/Y') ?? null,
-                'driverLicenseNumber' => $person->drivers_licence_number,
+                'driverLicenseNumber' => $this->isLocal ? '4444DL' : $person->drivers_licence_number,
                 'email' => $person->email,
                 'mobileNumber' => $person->mobile_phone,
                 'visaStatus' => $this->getVisaStatus($person),
