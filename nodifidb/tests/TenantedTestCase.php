@@ -2,30 +2,19 @@
 
 namespace Tests;
 
-use App\User;
 use Illuminate\Foundation\Testing\DatabaseMigrations;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Config;
-use Illuminate\Support\Str;
 use Stancl\Tenancy\Exceptions\TenantDatabaseAlreadyExistsException;
 use Stancl\Tenancy\Exceptions\TenantDoesNotExistException;
 use Stancl\Tenancy\Tenant;
 use TestingSeeder;
-use Tests\Concerns\CleansUpTenants;
+use Tests\Concerns\AuthenticatesApiUsers;
 
-/**
- * @method \App\User getAdmin()
- * @method \App\User getAppManager()
- * @method \App\User getAppViewer()
- * @method \App\User getUserManager()
- * @method \App\User getGroupAppManager()
- * @method \App\User getGroupUserManager()
- * @method \App\User getUser()
- */
 abstract class TenantedTestCase extends TestCase
 {
-    use CleansUpTenants;
+    use AuthenticatesApiUsers;
     use DatabaseMigrations;
 
     /** @var class-string[] */
@@ -45,17 +34,6 @@ abstract class TenantedTestCase extends TestCase
         }
 
         return $tenant;
-    }
-
-    public function __call($name, $arguments)
-    {
-        // Look for method calls like getAdmin, getUserManager, etc., to provide
-        // dynamic lookup and return of seeded test users of different types.
-        if (Str::startsWith($name, 'get')) {
-            $type = Str::after($name, 'get');
-
-            return User::firstWhere('username', 'testing.'.Str::snake($type));
-        }
     }
 
     protected function setUp(): void
