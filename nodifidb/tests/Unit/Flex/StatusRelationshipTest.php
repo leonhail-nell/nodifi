@@ -24,6 +24,8 @@ class StatusRelationshipTest extends TestCase
     {
         parent::setUp();
 
+        $this->markTestSkipped('Needs to be migrated to modern testing structure.');
+
         $this->artisan('migrate', ['--path' => 'database/migrations/tenant']);
         $this->seed(FlexSeeder::class);
         $this->seed(Fl1T1Seeder::class);
