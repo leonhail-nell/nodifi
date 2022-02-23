@@ -30,6 +30,9 @@
         <server name="QUEUE_CONNECTION" value="sync"/>
         <server name="SESSION_DRIVER" value="array"/>
         <server name="DB_CONNECTION" value="mysql"/>
-        <server name="DB_DATABASE" value="dummy"/>
+        <server name="DB_DATABASE" value="test_dat_central"/>
+        <server name="CENTRAL_DB_DATABASE" value="test_dat_central"/>
+        <server name="CENTRAL_DOMAIN" value="localhost"/>
+        <server name="TENANT_DATABASE_PREFIX" value="test_dat_"/>
     </php>
 </phpunit>
