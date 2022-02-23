@@ -41,10 +41,11 @@ class InitDataService extends Service
     }
 
     /**
-     * ================ INIT-STEP ===============
      * This will process the step initializeation
-     * ========================================= 
-     */
+    *
+    * @param [type] $payload
+    * @return void
+    */
     private function initProcessInitFlow($payload) {
         // get application based on guid in the request payload
         $app = $this->getApp($payload['input']['guid']);
@@ -92,7 +93,8 @@ class InitDataService extends Service
             $step_statuses[] = $this->attributesToFields($ss, ['application_id', 'created_at', 'updated_at']);
         }
 
-        $term_group = $this->getTermGroupSlug($flowSlug, $app);
+        $lenderSelected = $loan['attributes']['quoted_lender_selected'] ?? '';
+        $term_group = $this->getTermGroupSlug($lenderSelected , $app);
 
         $attr= $this->attributesToFields($app);
         $id = $attr['id'];
@@ -117,10 +119,12 @@ class InitDataService extends Service
         return $response;
     }
 
-
     /**
      * This will return box data depending on the application id.
      * It always expects for application applicationId
+     *
+     * @param [type] $applicationId
+     * @return void
      */
     private function getBox($applicationId) {
         $result = [
@@ -150,6 +154,9 @@ class InitDataService extends Service
     /**
      * this will prepare the data of application
      * relationships
+     *
+     * @param [type] $app
+     * @return void
      */
     private function getApplicationRelationships($app) 
     {
@@ -164,6 +171,8 @@ class InitDataService extends Service
         
         $relatedResource =  Resources::getRelatedAliases('applications');
         foreach($relatedResource as $resourceName => $resource) {
+            $data['data'] = [];
+
             if (in_array($resourceName, $excludeResource)) {
                 $url = substr($requestUrl, 0, strpos($requestUrl,'run'));
                 $data['data'][] = [
@@ -179,7 +188,6 @@ class InitDataService extends Service
               
 
             $items = $app->{$resource}()->get();
-            $data['data'] = [];
 
             foreach($items as $item) {
                 $type =  empty($item->type) ? $item->baseRoute : $item->type;
@@ -221,6 +229,7 @@ class InitDataService extends Service
     /**
      * @param [type] $slug
      * @return flow
+     * @return app
      */
     private function getUrlFlowSlug($slug, $app)
     {
@@ -228,9 +237,9 @@ class InitDataService extends Service
         $config = config('init-data-settings');
 
         if ($this->isAsset($app)) {
-            return $config['flow_group'][$slug]['asset'] ?? null;
+            return $config['flow_group'][$slug]['asset'] ?? $slug;
         }
-        return $config['flow_group'][$slug]['default']?? null;
+        return $config['flow_group'][$slug]['default']?? $slug;
    }
 
     /**
@@ -255,8 +264,12 @@ class InitDataService extends Service
         $initStatuses->runService();
     }
 
-     /**
+    /**
      * This will just prepare the data to needed format
+     *
+     * @param [type] $resourceData
+     * @param array $exceptFields
+     * @return void
      */
     private function attributesToFields($resourceData, $exceptFields = []) {
         $id = $resourceData->id ?? null;
@@ -284,18 +297,20 @@ class InitDataService extends Service
     }
 
     /**
-     * @param [type] $slug
-     * @return flow
+     * @param [type] $lender
+     * @param [type] $app
+     * @return termGroupSlug
      */
-    private function getTermGroupSlug($slug, $app)
+    private function getTermGroupSlug($lender, $app)
     {
         Artisan::call('config:clear');
         $config = config('init-data-settings');
 
         if ($this->isIndividual($app)) {
-            return $config['term_group'][$slug]['individual'] ?? null;
+            return $config['term_group'][$lender]['individual'] ?? $config['term_group'][$lender]['default'] ?? null;
         }
-        return $config['term_group'][$slug]['joint']?? null;
+
+        return $config['term_group'][$lender]['joint'] ?? $config['term_group'][$lender]['default'] ?? null;
     }
 
     /**
