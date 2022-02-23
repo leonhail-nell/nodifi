@@ -7,9 +7,8 @@ use App\Nodifi\SimpleKyc\Resources\Application;
 use Illuminate\Contracts\Support\MessageBag;
 use Illuminate\Support\Facades\App;
 use Illuminate\Validation\ValidationException;
-use Tests\TestCase;
 
-class CreateApplicationTest extends TestCase
+class CreateApplicationTest extends SimpleKycTest
 {
     protected Client $client;
 
