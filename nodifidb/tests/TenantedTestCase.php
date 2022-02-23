@@ -138,9 +138,15 @@ abstract class TenantedTestCase extends TestCase
         });
     }
 
+    /** @return class-string[] */
+    protected function seeders(): array
+    {
+        return array_unique(array_merge([TestingSeeder::class], $this->seeders));
+    }
+
     protected function runSeeders(): void
     {
-        foreach (Arr::wrap($this->seeders ?: TestingSeeder::class) as $seeder) {
+        foreach ($this->seeders() as $seeder) {
             $this->seed($seeder);
         }
     }
