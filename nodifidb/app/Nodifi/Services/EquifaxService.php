@@ -3,7 +3,7 @@
 namespace App\Nodifi\Services;
 
 use App\Http\Helpers\JsonApi\Resources;
-use App\Http\Helpers\Tests\CommonHelpers;
+use App\Http\Helpers\CommonHelpers;
 use App\Libraries\Array2XML;
 use App\Nodifi\CalculationEngine;
 use App\Nodifi\Service;

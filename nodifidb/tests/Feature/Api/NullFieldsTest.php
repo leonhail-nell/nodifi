@@ -3,7 +3,7 @@
 namespace Tests\Feature\Api;
 
 use App\Http\Helpers\Console;
-use App\Http\Helpers\Tests\CommonHelpers;
+use App\Http\Helpers\CommonHelpers;
 use Tests\FactoryHelpers;
 use App\Traits\TestLogging;
 use Tests\ApiTestCase;
