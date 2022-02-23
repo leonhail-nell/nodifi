@@ -9,10 +9,13 @@ class InitStatusesService extends Service
 {
     protected $name = 'init-statuses';
     protected $allowedActions = ['update'];
+    protected $setFromClass = false;
 
     protected function runService()
     {
-        $this->setClassVars();
+        if (!$this->setFromClass) {
+            $this->setClassVars();
+        }
 
         if (is_null($this->param)) {
             abort(400, 'Setup app flow service must contain a flow.');
@@ -51,8 +54,8 @@ class InitStatusesService extends Service
 
     private function setClassVars()
     {
-        $this->application =  !empty($this->application->id) ? $this->application : $this->data();
-        $this->param = !empty($this->param) ? $this->param : $this->paramValue()['flow'];
+        $this->application =  $this->data();
+        $this->param       =  $this->paramValue()['flow'];
     }
 
     /**
@@ -61,6 +64,7 @@ class InitStatusesService extends Service
      */
     public function setParams($param, $application)
     {
+        $this->setFromClass = true;
         $this->application  = $application;
         $this->param =  $param;
     }

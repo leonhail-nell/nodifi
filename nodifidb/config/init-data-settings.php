@@ -7,44 +7,6 @@ return [
     |--------------------------------------------------------------------------
     |
     */
-    'response_format' => [
-        // -- init flow format
-       'init_flow' => [
-            'type' => 'init-flow',
-            'output' => [
-                'application' => null,
-                'flow'        => null,
-                'term-group'  => null,
-                'box'         => null
-            ]
-        ],
-
-        // -- application
-       'init_flow' => [
-        'type' => 'init-flow',
-        'output' => [
-            'application' => null,
-            'flow'        => null,
-            'term-group'  => null,
-            'box'         => null
-            ]
-        ],
-        
-        // -- standard format
-        'standard' => [
-            'data' => [
-                'id'            => null,
-                'attributes'    => null,
-                'relationships' => null,
-                'included'      => null
-            ]
-        ],
-        // default error format
-        'error' => [
-            'message' => null
-        ]
-    ],
-
 
     /**
      * FLOW GROUP MAP
@@ -68,6 +30,26 @@ return [
             'default' => 'lender-submission-society-one-4',
             'asset'   => 'lender-submission-society-one-3'
         ],
+    ],
+
+    
+    /**
+     * TERM GROUP MAP
+     */
+    'term_group' => [
+
+        'plenti' => [
+            'individual' => 'plenti-asset-submission'
+        ],
+
+        'now-finance' => [
+            'individual' => 'now-pl-submission-individual',
+            'joint'   => 'now-pl-submission-joint'
+        ],
+
+        'society-one' => [
+            'individual' => 'society-submission'
+        ]
     ]
 
 ];
