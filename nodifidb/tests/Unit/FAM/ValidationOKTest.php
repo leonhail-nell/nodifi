@@ -3,11 +3,11 @@
 namespace Tests\Unit\FAM;
 
 use App\Http\Helpers\Console;
-use App\Http\Helpers\Tests\FactoryHelpers as Helper;
 use App\Models\Application\Application;
 use App\Models\Application\Kind;
 use App\Models\Application\Validation;
 use App\Nodifi\ValidationEngine\ValidationEngine;
+use Tests\FactoryHelpers;
 use Tests\TenancyTestCase;
 
 class ValidationOKTest extends TenancyTestCase
@@ -119,7 +119,7 @@ class ValidationOKTest extends TenancyTestCase
     public function testValidations()
     {
         $app = new Application();
-        $app->group()->associate(Helper::makeResource('groups'))->save();
+        $app->group()->associate(FactoryHelpers::makeResource('groups'))->save();
 
         foreach ($this->resources as $resourceConfig) {
             $result = self::runResourceValidations($app, $resourceConfig, $this->debug);
@@ -163,7 +163,7 @@ class ValidationOKTest extends TenancyTestCase
                 Console::log($kind->id." \t ".$kind->name, $debug);
 
                 $resource = new $fullClassPath();
-                $resource->kind()->associate(Helper::getRandomRecords('kinds', [
+                $resource->kind()->associate(FactoryHelpers::getRandomRecords('kinds', [
                     ['resource', $resourceName],
                     ['parent_kind_id', '<>', null],
                 ]));

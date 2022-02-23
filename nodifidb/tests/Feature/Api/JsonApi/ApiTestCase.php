@@ -4,7 +4,7 @@ namespace Tests\Feature\Api\JsonApi;
 
 use App\Http\Helpers\Console;
 use App\Http\Helpers\JsonApi\Resources;
-use App\Http\Helpers\Tests\FactoryHelpers;
+use Tests\FactoryHelpers;
 use Illuminate\Support\Facades\URL;
 use Tests\TenancyTestCase;
 

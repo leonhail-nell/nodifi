@@ -9,7 +9,7 @@ namespace Tests\Feature\Api;
 
 use App\Http\Helpers\Console;
 use App\Http\Helpers\JsonApi\Resources;
-use App\Http\Helpers\Tests\FactoryHelpers;
+use Tests\FactoryHelpers;
 use App\Traits\TestLogging;
 use Illuminate\Support\Str;
 use Tests\ApiTestCase;

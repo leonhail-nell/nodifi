@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Helpers\Tests;
+namespace Tests;
 
 use App\Http\Helpers\JsonApi\Resources;
 use Illuminate\Database\Eloquent\FactoryBuilder;
