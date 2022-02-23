@@ -30,8 +30,10 @@ abstract class TestCase extends BaseTestCase
 
     public function centralUser(): User
     {
-        // Create a user without attaching any tenanted resources
-        return tap(factory(User::class)->make(), function (User $user): void {
+        return tap(FactoryHelpers::factory('users')->make(), function (User $user): void {
+            $user->setConnection('central');
+            $user->makeVisible('password');
+
             // Central user does not use updated_at; disable timestamps and set created_at manually
             $user->timestamps = false;
             $user->created_at = now();
