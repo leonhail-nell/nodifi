@@ -32,7 +32,26 @@
                         {
                             "name": "subComponents",
                             "value":
-                            [
+                            [ 
+                              {
+                              "name": "ReturnToPeopleButton1",
+                              "label": "Return to People",
+                              "listeners": [
+                                  {
+                                      "event": {
+                                          "name": "components.click"
+                                      },
+                                      "method":
+                                      {
+                                          "side": "client",
+                                          "name": "flexRedirect",
+                                          "arguments": {
+                                              "url": "/{route.group-slug}/flows/{config.flow.parent-flow.slug}/current/{route.application-guid}"
+                                          }
+                                      }
+                                  }
+                              ]
+                          },
                                 {
                                     "name": "SaveButton1",
                                     "label": "Save",
@@ -159,6 +178,25 @@
                             "name": "subComponents",
                             "value":
                             [
+                              {
+                                "name": "ReturnToPeopleButton1",
+                                "label": "Return to People",
+                                "listeners": [
+                                    {
+                                        "event": {
+                                            "name": "components.click"
+                                        },
+                                        "method":
+                                        {
+                                            "side": "client",
+                                            "name": "flexRedirect",
+                                            "arguments": {
+                                                "url": "/{route.group-slug}/flows/{config.flow.parent-flow.slug}/current/{route.application-guid}"
+                                            }
+                                        }
+                                    }
+                                ]
+                            },
                                 {
                                     "name": "SaveButton1",
                                     "label": "Save",
@@ -258,6 +296,25 @@
                             "name": "subComponents",
                             "value":
                             [
+                              {
+                                "name": "ReturnToPeopleButton1",
+                                "label": "Return to People",
+                                "listeners": [
+                                    {
+                                        "event": {
+                                            "name": "components.click"
+                                        },
+                                        "method":
+                                        {
+                                            "side": "client",
+                                            "name": "flexRedirect",
+                                            "arguments": {
+                                                "url": "/{route.group-slug}/flows/{config.flow.parent-flow.slug}/current/{route.application-guid}"
+                                            }
+                                        }
+                                    }
+                                ]
+                            },
                                 {
                                     "name": "SaveButton1",
                                     "label": "Save",

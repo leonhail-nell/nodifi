@@ -42,6 +42,7 @@ use App\Models\Flex\Tag;
 use Database\Seeds\Flex\V1\Flows\Bits\BaseData;
 use App\Models\Application\Event;
 use App\Models\Flex\Listener;
+use App\Models\Flex\Method;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Log;
 
@@ -274,8 +275,8 @@ class FlowSeeder extends Seeder
             ];
 
             if (!empty($value['listeners'])) {
-                $id = $this->processListenersEventsData($value, $flow, $settingId, 'settings', 'event');
-                $tmpConfig['listeners'] = $id;
+                $ids = $this->processListenersEventsData($value, $flow, $settingId, 'settings', 'event');
+                $tmpConfig['listeners'] = $ids;
             }
            $valueConfig[] = $tmpConfig;
         }
@@ -287,6 +288,8 @@ class FlowSeeder extends Seeder
      * steps attribute
      */
     private function processListenersEventsData($data, $flow, $listnerableId, $listenerableType, $configType = 'listener') {
+        
+        $listenerIds = [];
         try {
             // we are expecting array of object
             if (!is_array($data['listeners']) || count($data['listeners']) < 1) {
@@ -322,26 +325,24 @@ class FlowSeeder extends Seeder
                 ]);
                 $listener->save();
 
-                $method = $listener->method()->updateOrCreate(
-                    [
-                        'methodable_type' => 'listeners',
-                        'methodable_id' => $listener->id,
-                    ],
-                    [
-                        'method_type_id' => $methodType->id,
-                        'arguments' =>  $methodArgs,
-                    ]
-                );
+                $method = $listener->method()->create([
+                    'methodable_type' => 'listeners',
+                    'methodable_id'   => $listener->id,
+                    'method_type_id'  => $methodType->id,
+                    'arguments'       =>  $methodArgs,
+                ]);
 
                 $listener->method_id = $method->id;
                 $listener->save();
-                return $listener->id;
+                $listenerIds[] = $listener->id;
             }
 
 
         } catch (Throwable $error) {
             $this->handleError($flow, $error);
         }
+
+        return  $listenerIds;
     }
 
     /**
