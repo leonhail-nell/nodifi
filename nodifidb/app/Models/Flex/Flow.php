@@ -277,6 +277,10 @@ class Flow extends FlexModel
             ];
 
             $listenersConfig[] = $config;
+
+            // since steps properly seeded in listeners
+            if ($listenerableType == 'steps')
+                $listenersConfig = $config;
         }
 
        return $listenersConfig;
