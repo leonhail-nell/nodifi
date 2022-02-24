@@ -106,7 +106,7 @@ use Tests\TenantedTestCase;
 
 class MySpecialTest extends TenantedTestCase
 {
-    /** @var class-string[] */
+    /** @return class-string[] */
     protected function seeders(): array
     {
         // Only the `ClientSeeder::class` will be run against the universal tenant 
