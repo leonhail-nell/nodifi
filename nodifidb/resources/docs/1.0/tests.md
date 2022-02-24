@@ -1,5 +1,6 @@
 # Tests
 
+<a name="streamlined-testing" />
 ## Streamlined testing
 
 In an effort to provide a more robust framework for testing, and code quality assurances, we have started to return to a test architecture more closely aligned with Laravel's defaults.
@@ -144,7 +145,7 @@ factory(Resources::getClass('users')->create());
 factory(Users::class)->create();
 ```
 
-**Note**: All of the `afterCreating` factory hooks that existed in the [#legacy-testing](legacy testing) environment have been removed, as these were error prone and often led to cyclic relationships and stack overflows.
+**Note**: All of the `afterCreating` factory hooks that existed in the [legacy testing](#legacy-testing) environment have been removed, as these were error prone and often led to cyclic relationships and stack overflows.
 
 <a name="fixtures" />
 ### Fixtures
@@ -267,6 +268,8 @@ Should you need to generate additional OAuth clients, you may use the `createCli
 
 <a name="legacy-testing" />
 ## Legacy testing
+
+**Note**: All legacy tests are currently executed with `markTestSkipped()` until such time as they are either refactored to the [streamlined testing](#streamlined-testing), or removed.
 
 ### Configuration
 If you need to set your `phpunit` path to something custom, you can do this with a .env setting e.g.
