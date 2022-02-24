@@ -39,11 +39,11 @@ class TestingSeeder extends Seeder
 
     protected function clients(): self
     {
-        App::make(ClientRepository::class)->createPasswordGrantClient(
-            null,
-            'testing',
-            App::make('url')->to('')
-        );
+        tap(App::make(ClientRepository::class), function (ClientRepository $clientRepository) {
+            $clientRepository->createPasswordGrantClient(null, 'testing', App::make('url')->to(''));
+
+            $clientRepository->createPersonalAccessClient(null, 'testing pat', App::make('url')->to(''));
+        });
 
         return $this;
     }

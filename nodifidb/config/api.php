@@ -484,8 +484,8 @@ return [
                         'url'   => 'service-clone',
                     ],
                     [
-                        'label' => 'Init Flow',
-                        'url'   => 'service-init-flow',
+                        'label' => 'Init Statuses',
+                        'url'   => 'service-init-statuses',
                     ],
                 ],
             ],

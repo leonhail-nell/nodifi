@@ -5,6 +5,8 @@ namespace App\Nodifi\MakeFile\pdf;
 use App\Http\Controllers\GeneratePDFController;
 use App\Models\Application\QuoteSetting;
 use App\Traits\AppPDF;
+
+use Carbon\Carbon;
 use URL;
 
 class QuotePdf
@@ -46,7 +48,8 @@ class QuotePdf
             foreach ($fields['Quote PDF'][$lb] as $key => $field) {
                 switch ($field['type']) {
                     case 'date':
-                        $val = self::formatDate($qs->$key);
+                        $date = Carbon::parse(strtotime($qs->$key));
+                        $val = self::formatDate($date);
                         break;
                     case 'money':
                         $val = self::formatMoney($qs->$key);

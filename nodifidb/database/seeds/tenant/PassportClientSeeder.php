@@ -6,6 +6,8 @@ use Illuminate\Database\Seeder;
 use Laravel\Passport\ClientRepository;
 use Laravel\Passport\Passport;
 
+// hello1
+
 abstract class PassportClientSeeder extends Seeder
 {
     const DEFAULT_PASSWORD_GRANT_CLIENTS = [

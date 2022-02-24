@@ -74,8 +74,8 @@
 				         <td><span class="filter-example-description">Runs the <code>expand</code> service. with the "consumer-individual" setting, on the <code>leads</code> record where id is 1.</span></td>
 				      </tr>
 					  <tr>
-				         <td><span class="filter-example-request"><code>applications/1?run-init-flow[flow]="b2c-consumer-asset-3"</code></span></td>
-				         <td><span class="filter-example-description">Runs the <code>init-flow[flow]</code> service. with the "b2c-consumer-asset-3" setting, on the <code>applications</code> record where id is 1.</span></td>
+				         <td><span class="filter-example-request"><code>applications/1?run-init-statuses[flow]="b2c-consumer-asset-3"</code></span></td>
+				         <td><span class="filter-example-description">Runs the <code>init-statuses[flow]</code> service. with the "b2c-consumer-asset-3" setting, on the <code>applications</code> record where id is 1.</span></td>
 				      </tr>
 					</tbody>
 			    </table>

@@ -31,7 +31,7 @@ abstract class TenantedTestCase extends TestCase
     /** @var class-string[] */
     protected array $seeders = [];
 
-    public function createTenant(array $data = [], string $domain = 'testing.localhost'): Tenant
+    public function createTenant(array $data = [], string $domain = 'nodifi.testing.localhost'): Tenant
     {
         try {
             $tenant = Tenant::create($domain, $data);
@@ -105,11 +105,9 @@ abstract class TenantedTestCase extends TestCase
 
     protected function prepareDomain(Tenant $tenant): void
     {
-        $domain = array_shift($tenant->domains);
+        $domain = Arr::first($tenant->domains);
 
-        /** @var \Illuminate\Routing\UrlGenerator $url */
-        $url = App::make('url');
-        $url->forceRootUrl("http://{$domain}");
+        App::make('url')->forceRootUrl("http://{$domain}");
     }
 
     protected function prepareTenantDatabase(Tenant $tenant): void

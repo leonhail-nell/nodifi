@@ -1,6 +1,8 @@
 <?php
 
-/**
+use Illuminate\Support\Arr;
+
+/*
  * note:.
  *
  * * Add functions here that can be accessed globally. An example of this is the laravel config() function.
@@ -62,20 +64,22 @@ if (! function_exists('getCurrentTenant')) {
 if (! function_exists('getCurrentTenantSubDomain')) {
     function getCurrentTenantSubDomain()
     {
-        $domain = collect(tenant()->domains)->first();
+        $domain = Arr::first(tenant()->domains);
 
-        return collect(explode('.', $domain))->first();
+        return Arr::first(explode('.', $domain));
     }
 }
 
 if (! function_exists('getNodifiCloudUrl')) {
-    function getNodifiCloudUrl()
+    function getNodifiCloudUrl(string $path = null, array $queryParams = [])
     {
         $protocol = config('app.nodifi_cloud_protocol');
         $subDomain = getCurrentTenantSubDomain();
         $domain = config('app.nodifi_cloud_domain');
+        $path = ltrim($path, '/');
 
-        return "$protocol://$subDomain.$domain";
+        // We trim trailing characters in the event we have no path, no query params, or neither.
+        return rtrim("{$protocol}://{$subDomain}.{$domain}/{$path}?".http_build_query($queryParams), '?/');
     }
 }
 
