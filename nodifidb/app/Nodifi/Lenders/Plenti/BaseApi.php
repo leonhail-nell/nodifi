@@ -5,6 +5,7 @@ namespace App\Nodifi\Lenders\Plenti;
 use App\Http\Controllers\EmailController;
 use App\Http\Helpers\LenderHelpers;
 use App\Http\Helpers\Tests\CommonHelpers;
+use App\Models\Application\LenderSub;
 use App\Nodifi\Lenders\Traits\Plenti as PlentiTraits;
 use GuzzleHttp\Client;
 use Illuminate\Support\Facades\Log;
@@ -13,34 +14,16 @@ use Str;
 
 abstract class BaseApi
 {
-    use PlentiTraits;
-    protected $name = 'plenti';
-    protected $logo = 'lender-logo-plenti';
+    protected $name = 'plenti'; //* get this from the service request
     public $application;
-
-    protected $headers = ['Content-Type' => 'application/json'];
-
-    protected $quoteResponse = [
-        'name' => 'Plenti',
-        'logo-class' => 'lender-logo-plenti',
-        'supporting-docs' => [
-            'Please check with lender.',
-        ],
-        'quotable' => 'No',
-        'actual-payment' => [],
-        'variables' => [],
-    ];
-
-    const CONFIG_PATH_WINDOWS = 'resources\files\lookup\lenders\Plenti';
-    const CONFIG_PATH_LINUX = 'resources/files/lookup/lenders/Plenti';
 
     public function __construct($application)
     {
+        
         $this->application = $application;
 
         //* Load all the enums
-        $lenderName = ucfirst(Str::camel($this->name));
-        $this->enums = LenderHelpers::getEnumValues($lenderName);
+        $this->enums = LenderHelpers::getEnumValues(ucfirst(Str::camel($this->name)));
 
         //* Plenti URL
         $this->url = config('services.'.$this->name.'.url');
@@ -52,71 +35,12 @@ abstract class BaseApi
     }
 
     abstract protected function runLender();
+    abstract protected function setRequest();
+    abstract protected function setPayload();
 
     public function run()
     {
         return $this->runLender();
-    }
-
-    protected function setRequest($loanType, $payload = null)
-    {
-        $partnerId = config('services.'.$this->name.'.partner-'.$loanType.'-id');
-        $this->headers['partnerId'] = $partnerId;
-
-        if (empty($payload)) {
-            return  ['headers' => $this->headers];
-        } else {
-            return  [
-                'headers' => $this->headers,
-                'body' => json_encode($payload),
-            ];
-        }
-    }
-
-    protected function formatQuoteResponse($response)
-    {
-        $response = json_decode($response, true);
-
-        if (empty($response)) {
-            return;
-        }
-
-        $loanTerm = $this->application->loan->quoted_term_months;
-        $productQuotes = $response['productQuotes'];
-
-        foreach ($productQuotes as $productQuote) {
-            if ($productQuote['term'] == $loanTerm) {
-                $termInMonths = $productQuote['term'];
-                $monthlyPayment = $productQuote['repayment'];
-                $amountFinance = $productQuote['loanAmount'];
-
-                $comparison_rate = $this->getComparisonRate($termInMonths, $monthlyPayment, $amountFinance, 0);
-                
-                list($bankFees,$monthlyAccountFee,$commissionIncGst, $riskFee, $originationFee) = $this->getUpfrontRepaymentFees($productQuote, $amountFinance);
-
-                $this->quoteResponse['quotable'] = 'Yes';
-
-                $this->quoteResponse['actual-payment'] = [
-                    'base-rate' => $productQuote['financierRate'],
-                    'customer-rate' => $productQuote['annualRate'],
-                    'term-in-months' => $termInMonths,
-                    'monthly-payment' => $monthlyPayment,
-                    'commission-inc-gst' => $commissionIncGst,
-                    'bank-fees' => $bankFees,
-                    'broker-fee' => $originationFee,
-                    'naf' => $amountFinance,
-                    'balloon' => 0,
-                    'account-fee' => $monthlyAccountFee,
-                    'comparison-rate' => $comparison_rate,
-                ];
-                
-                $this->quoteResponse['variables'] = [
-                    'ppsr' => 0,
-                    'monthly-account-fee' => $monthlyAccountFee,
-                    'setup-risk-fee' => $riskFee,
-                ];
-            }
-        }
     }
 
     protected function post($request, $endpoint)
@@ -211,9 +135,8 @@ abstract class BaseApi
         return $response;
     }
 
-    public function getValidation($payload)
+    protected function validate($payload, $path)
     {
-        $path = CommonHelpers::isWindows() ? self::CONFIG_PATH_WINDOWS.'\validation.php' : self::CONFIG_PATH_LINUX.'/validation.php';
         $fields = include base_path($path);
         $rules = [];
 
@@ -227,5 +150,20 @@ abstract class BaseApi
         }
 
         return Validator::make($validatablePayload, $rules);
+    }
+
+    protected function saveReferenceId($responseId, $name)
+    {
+        if (!empty($responseId)) {
+            $lenderSub = new LenderSub();
+            $lenderSub->application()->associate($this->application);
+            $lenderSub->application;
+            $lenderSub->external_reference = $responseId ?? null;
+            $lenderSub->name = $name;
+            $lenderSub->save();
+        }else{
+            Log::error('Error. Unable to save external reference Id. Lender Name : ', $name . ' Application Id : '. $this->application->id);
+        }
+        
     }
 }

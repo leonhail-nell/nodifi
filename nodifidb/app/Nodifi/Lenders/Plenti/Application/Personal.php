@@ -3,7 +3,6 @@
 namespace App\Nodifi\Lenders\Plenti\Application;
 
 use App\Http\Helpers\LenderHelpers;
-use App\Models\Application\LenderSub;
 use App\Nodifi\Lenders\Plenti\BaseApi;
 use App\Nodifi\Lenders\Traits\Plenti;
 use Illuminate\Support\Facades\Log;
@@ -14,13 +13,9 @@ class Personal extends BaseApi
 
     use Plenti;
 
-    const LENDER_NAME = 'api-personal-plenti';
+    const LENDER_NAME = 'api-personal-plenti';  //* I dont want this here, please get this from service request
 
-    const LOAN_TYPE = 'personal';
-
-    const LENDER_PREFIX = 'lender_plenti_';
-
-    const PLENTI_SLUG = 'plenti-submission-terms-1';
+    const TERM_GROUP_SLUG = 'plenti-asset-submission';
 
     private $endpoint = 'lenderApplication';
 
@@ -30,14 +25,9 @@ class Personal extends BaseApi
 
     protected function runLender()
     {
-        $lenderSubs = $this->application->lenderSubs;
-        $lenderSub = $lenderSubs->where('name', self::LENDER_NAME)->first();
+        $this->setPayload();
 
-        $this->payload = $this->preparePayload();
-
-        // if (is_null($lenderSub) ) {
-
-        $this->setPostRequest();
+        $this->setRequest();
 
         $response = $this->post($this->request, $this->endpoint);
 
@@ -47,51 +37,34 @@ class Personal extends BaseApi
 
         $response = json_decode($response, true);
 
-        $lenderSub = new LenderSub;
-        $lenderSub->application()->associate($this->application);
-        $lenderSub->application;
-        $lenderSub->external_reference = $response['Id'] ?? null;
-        $lenderSub->name = self::LENDER_NAME;
-        $lenderSub->save();
+        $this->saveReferenceId($response['Id'] ?? null, self::LENDER_NAME);
 
-        // }else{
-
-        //     Log::error("Update Application is not supported of Plenti API.");
-
-        // }
     }
 
-    private function setPostRequest()
+    protected function setRequest()
     {
-        $this->request = $this->setRequest(self::LOAN_TYPE, $this->payload);
-    }
-
-    private function setPatchRequest()
-    {
-        $appId = [
-            'ApplicationId' => $this->referenceId,
+        $this->request = [
+            'headers' => ['Content-Type' => 'application/json',
+                        'experience' => 'Personal',
+                        'partnerId' => config('services.plenti.partner-personal-id')],
+            'body' => json_encode($this->payload),
         ];
-
-        $payloadwithAppId = array_merge($appId, $this->payload);
-
-        $this->request = $this->setRequest(self::LOAN_TYPE, $payloadwithAppId);
-
-        $this->endpoint = $this->updateURL.'/'.$this->referenceId.'/userquote';
     }
 
-    protected function preparePayload()
+    protected function setPayload()
     {
 
         // * Personal Data -------------------------------------
         $application = $this->application;
 
         $loan = $application->loan;
+
         $people = $application->people;
         $person = $application->getPrimaryPerson();
 
         // * Terms and Conditions -------------------------------------
 
-        $terms = LenderHelpers::getTermsPerLender(self::PLENTI_SLUG);
+        $terms = LenderHelpers::getTermsPerLender(self::TERM_GROUP_SLUG);
         $commitments = $application->commitments;
         $commitedTerms = LenderHelpers::getCommitedTermPerLender($commitments, $terms);
 
@@ -134,7 +107,7 @@ class Personal extends BaseApi
         $isLocal = config('app.env') != 'production' ? true : false;
         $broker = $application->owner;
 
-        return [
+        $this->payload = [
 
             'Type' => 2,
             'DefinitionName' => 'personalLoanBrokerApplication',
@@ -188,8 +161,8 @@ class Personal extends BaseApi
                 'housing' => [
                     'ownershipStatus' => $ownershipStatus,
                     'propertyValue' => $this->mapPropertyValue($assets, $ownershipStatus),
-                    'monthlyMortgage' => $this->mapMonthlyMortgage($expenses, $ownershipStatus),
-                    'mortgageBalance' => $this->mapMortgageBalance($liabilities, $ownershipStatus),
+                    'monthlyMortgage' => $this->mapMonthlyMortgage($expenses, $ownershipStatus) ?? 0,
+                    'mortgageBalance' => $this->mapMortgageBalance($liabilities, $ownershipStatus) ?? 0,
                 ],
                 'income' => [
                     'hasYTDDetail' => true,
@@ -220,9 +193,9 @@ class Personal extends BaseApi
                     'term' => $this->getRequestedTerm($loan->quoted_term_months),
                 ],
                 'termsAndConditions' => [
-                    'privacyAgreement' => true,//LenderHelpers::getCommitment($commitedTerms, 1), //* second param is the id in terms
-                    'creditReportingAgreement' => true, //LenderHelpers::getCommitment($commitedTerms, 2), //* second param is the id in terms
-                    'creditGuideConfirmation' => true, //LenderHelpers::getCommitment($commitedTerms, 3), //* second param is the id in terms
+                    'privacyAgreement' => LenderHelpers::getCommitment($commitedTerms, 'plenti-privacy-001'),
+                    'creditReportingAgreement' => LenderHelpers::getCommitment($commitedTerms, 'plenti-credit-reporting-001'),
+                    'creditGuideConfirmation' => LenderHelpers::getCommitment($commitedTerms, 'plenti-credit-guide-001'),
                 ],
                 'borrowerMetaInfo' => [
                     'sourceFromApi' => true,

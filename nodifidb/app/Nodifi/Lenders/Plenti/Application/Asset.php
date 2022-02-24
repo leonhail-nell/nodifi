@@ -3,7 +3,6 @@
 namespace App\Nodifi\Lenders\Plenti\Application;
 
 use App\Http\Helpers\LenderHelpers;
-use App\Models\Application\LenderSub;
 use App\Nodifi\Lenders\Plenti\BaseApi;
 use App\Nodifi\Lenders\Traits\Plenti;
 
@@ -11,11 +10,9 @@ class Asset extends BaseApi
 {
     use Plenti;
 
-    const LENDER_NAME = 'api-asset-plenti';
+    const LENDER_NAME = 'api-asset-plenti'; //* I dont want this here, please get this from service request
 
-    const LOAN_TYPE = 'asset';
-
-    const LENDER_PREFIX = 'lender_plenti_';
+    const TERM_GROUP_SLUG = 'plenti-asset-submission';
 
     private $endpoint = 'lenderApplication?version=v2';
 
@@ -24,16 +21,9 @@ class Asset extends BaseApi
 
     protected function runLender()
     {
-        $lenderSubs = $this->application->lenderSubs;
-        $lenderSub = $lenderSubs->where('name', self::LENDER_NAME)->first();
+        $this->setPayload();
 
-        $this->payload = $this->preparePayload();
-
-        //* Temporary removing the lender sub condition
-
-        // if (is_null($lenderSub) ) {
-
-        $this->setPostRequest();
+        $this->setRequest();
 
         $response = $this->post($this->request, $this->endpoint);
 
@@ -43,55 +33,21 @@ class Asset extends BaseApi
 
         $response = json_decode($response, true);
 
-        $lenderSub = new LenderSub;
-        $lenderSub->application()->associate($this->application);
-        $lenderSub->application;
-        $lenderSub->external_reference = $response['Id'] ?? null;
-        $lenderSub->name = self::LENDER_NAME;
-        $lenderSub->save();
+        $this->saveReferenceId($response['Id'] ?? null, self::LENDER_NAME);
 
-        // }else{
-
-        //     $this->referenceId = $lenderSub->external_reference;
-
-        //     $this->setPatchRequest();
-
-        //     $response = $this->put($this->request, $this->endpoint);
-
-        //     if (is_array($response)) {
-
-        //         abort("400", $response['message']);
-        //     }
-
-        //     $response = json_decode($response, TRUE);
-
-        //     $lenderSub->external_reference = $response['Id'] ?? null;
-        //     $lenderSub->save();
-
-        // }
     }
 
-    private function setPostRequest()
+    protected function setRequest()
     {
-        $this->request = $this->setRequest(self::LOAN_TYPE, $this->payload);
+        $this->request = [
+            'headers' => ['Content-Type' => 'application/json',
+                        'experience' => 'Standard',
+                        'partnerId' => config('services.plenti.partner-asset-id')],
+            'body' => json_encode($this->payload),
+        ];
     }
 
-    private function setPatchRequest()
-    {
-        // note: this function is not being used. If it is to be used, you will need to define $this->updateURL or refactor
-
-        // $appId = [
-        //     'ApplicationId' => $this->referenceId,
-        // ];
-
-        // $payloadwithAppId = array_merge($appId, $this->payload);
-
-        // $this->request = $this->setRequest(self::LOAN_TYPE, $payloadwithAppId);
-
-        // $this->endpoint = $this->updateURL.'/'.$this->referenceId.'/userquote';
-    }
-
-    protected function preparePayload()
+    protected function setPayload()
     {
 
         // * Personal Data -------------------------------------
@@ -99,6 +55,12 @@ class Asset extends BaseApi
         $loan = $application->loan;
         $people = $application->people;
         $person = $application->getPrimaryPerson();
+
+        // * Terms and Conditions -------------------------------------
+
+        $terms = LenderHelpers::getTermsPerLender(self::TERM_GROUP_SLUG);
+        $commitments = $application->commitments;
+        $commitedTerms = LenderHelpers::getCommitedTermPerLender($commitments, $terms);
 
         //* Quote -------------------------------------
         $quote = $application->quote;
@@ -143,7 +105,7 @@ class Asset extends BaseApi
         $isLocal = config('app.env') != 'production' ? true : false;
         $broker = $application->owner;
 
-        return [
+        $this->payload = [
 
             'Type' => 2,
             'DefinitionName' => 'wholesaleApplication',
@@ -234,10 +196,10 @@ class Asset extends BaseApi
                     'modelYear' => $purchase->year_of_manufacture,
                 ],
                 'termsAndConditions' => [
-                    'privacyAgreement' => true, // * collect from lender submission page
-                    'creditReportingAgreement' => true, // * collect from lender submission page
-                    'creditGuideConfirmation' => true, // * collect from lender submission page
-                    'balloonPaymentConsentConfirmation' => true, // * collect from lender submission page
+                    'privacyAgreement' => LenderHelpers::getCommitment($commitedTerms, 'plenti-privacy-001'),
+                    'creditReportingAgreement' => LenderHelpers::getCommitment($commitedTerms, 'plenti-credit-reporting-001'),
+                    'creditGuideConfirmation' => LenderHelpers::getCommitment($commitedTerms, 'plenti-credit-guide-001'),
+                    'balloonPaymentConsentConfirmation' => LenderHelpers::getCommitment($commitedTerms, 'plenti-balloon-001'),
                 ],
                 'borrowerMetaInfo' => [
                     'sourceFromApi' => true,
