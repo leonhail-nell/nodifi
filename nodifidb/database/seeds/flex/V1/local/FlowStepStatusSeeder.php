@@ -1,7 +1,7 @@
 <?php
 
 use Illuminate\Database\Seeder;
-use Tests\FactoryHelpers;
+use Tests\Concerns\FactoryHelpers;
 
 class FlowStepStatusSeeder extends Seeder
 {

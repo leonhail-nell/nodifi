@@ -3,7 +3,7 @@
 namespace Tests\Unit\FAM;
 
 use App\Http\Helpers\Console;
-use Tests\FactoryHelpers;
+use Tests\Concerns\FactoryHelpers;
 use App\Models\Application\Business;
 use App\Models\Application\Expense;
 use App\Models\Application\Income;

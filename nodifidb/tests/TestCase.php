@@ -8,6 +8,7 @@ use Illuminate\Foundation\Testing\Assert;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
 use Illuminate\Foundation\Testing\TestResponse;
 use Illuminate\Support\Str;
+use Tests\Concerns\FactoryHelpers;
 
 abstract class TestCase extends BaseTestCase
 {

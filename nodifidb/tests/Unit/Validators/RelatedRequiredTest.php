@@ -4,7 +4,7 @@ namespace Tests\Unit\Validators;
 
 use App\Http\Helpers\Console;
 use App\Http\Helpers\JsonApi\Resources;
-use Tests\FactoryHelpers;
+use Tests\Concerns\FactoryHelpers;
 use Tests\TenancyTestCase;
 
 class RelatedRequiredTest extends TenancyTestCase

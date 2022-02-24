@@ -7,7 +7,7 @@ use App\Models\Application\Application;
 use App\Models\Application\Kind;
 use App\Models\Application\Validation;
 use App\Nodifi\ValidationEngine\ValidationEngine;
-use Tests\FactoryHelpers;
+use Tests\Concerns\FactoryHelpers;
 use Tests\TenancyTestCase;
 
 class ValidationOKTest extends TenancyTestCase

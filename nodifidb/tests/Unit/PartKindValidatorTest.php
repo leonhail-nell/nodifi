@@ -4,7 +4,7 @@ namespace Tests\Unit;
 
 use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\CommonHelpers;
-use Tests\FactoryHelpers;
+use Tests\Concerns\FactoryHelpers;
 use App\Nodifi\ValidationEngine\ValidationEngine;
 use App\Traits\TestLogging;
 use Tests\TenancyTestCase;

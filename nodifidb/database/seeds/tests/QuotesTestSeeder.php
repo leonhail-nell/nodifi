@@ -1,7 +1,7 @@
 <?php
 
 use App\Http\Helpers\Console;
-use Tests\FactoryHelpers;
+use Tests\Concerns\FactoryHelpers;
 use Illuminate\Database\Seeder;
 
 class QuotesTestSeeder extends Seeder
