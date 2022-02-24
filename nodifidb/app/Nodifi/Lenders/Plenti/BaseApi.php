@@ -4,9 +4,7 @@ namespace App\Nodifi\Lenders\Plenti;
 
 use App\Http\Controllers\EmailController;
 use App\Http\Helpers\LenderHelpers;
-use App\Http\Helpers\Tests\CommonHelpers;
 use App\Models\Application\LenderSub;
-use App\Nodifi\Lenders\Traits\Plenti as PlentiTraits;
 use GuzzleHttp\Client;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
@@ -17,15 +15,24 @@ abstract class BaseApi
     protected $name = 'plenti'; //* get this from the service request
     public $application;
 
+    //* list of endpoints you want to send a notification
+    protected $notifEndpoints = [
+        'lenderApplication',
+        'lenderApplication?version=v2'
+    ];
+
     public function __construct($application)
     {
         
         $this->application = $application;
 
-        //* Load all the enums
-        $this->enums = LenderHelpers::getEnumValues(ucfirst(Str::camel($this->name)));
+        //* beautify lender name
+        $this->lenderName = ucfirst(Str::camel($this->name));
 
-        //* Plenti URL
+        //* Load all the enums
+        $this->enums = LenderHelpers::getEnumValues($this->lenderName);
+
+        //* API URL
         $this->url = config('services.'.$this->name.'.url');
     }
 
@@ -49,13 +56,14 @@ abstract class BaseApi
         $url = $this->url.'/'.$endpoint;
 
         // * email sent to chris
-        if (config('app.env') == 'dev' && strpos($endpoint, 'lenderApplication') !== false) {
+        if (config('app.env') == 'dev' && in_array($endpoint, $this->notifEndpoints)) {
+            
             $nodifiURL = LenderHelpers::getApplicationURL($this->application);
 
             $emailData = [
                 'to' => 'chris.sims@nodifi.com.au',
                 'cc' => ['joy.tapar@nodifi.com.au', 'vianca.aquino@nodifi.com.au'],
-                'subject' => ucfirst(config('app.env')).' - Plenti JSON Request',
+                'subject' => ucfirst(config('app.env')).' - ' .$this->lenderName. ' JSON Request',
                 'body' =>  ['url'=> $nodifiURL, 'body' =>  $request['body']],
                 'template' => 'emails/templates/bits/any',
             ];
@@ -65,29 +73,22 @@ abstract class BaseApi
         } 
 
         try {
+
             $response = $client->request('POST', $url, $request);
             $response = $response->getBody()->getContents();
+
         } catch (\Exception $exception) {
             
-            if (config('app.env') == 'production' && strpos($endpoint, 'lenderApplication') !== false) {
-                $data = [
-                    'application' => $this->application,
-                    'api-endpoint' => $endpoint,
-                    'error-message' => $exception->getMessage(),
-                    'request-payload' => $request['body'],
-                ];
-    
-                $lenderName = ucwords(str_replace('-', ' ', $this->name));
-    
-                LenderHelpers::sendErrorEmailNotif($data, $lenderName);
+            if (config('app.env') == 'production' && in_array($endpoint, $this->notifEndpoints)) {
+
+                $this->sendNotification($endpoint, $exception, $request);
             } 
             
-            Log::error('Application ID: '.$this->application->id.' | Plenti unable to run POST method: '.$exception->getMessage().' | Payload : '.$request['body']);
+            Log::error('Application ID: '.$this->application->id.' | ' .$this->lenderName. ' unable to run POST method: '.$exception->getMessage().' | Payload : '.$request['body']);
             
-
             return [
                 'code' => 500,
-                'message' => 'Plenti unable to run. '.$exception->getMessage(),
+                'message' => $this->lenderName. ' unable to run. '.$exception->getMessage(),
             ];
         }
 
@@ -100,35 +101,17 @@ abstract class BaseApi
         $url = $this->url.'/'.$endpoint;
 
         try {
+
             $response = $client->request('GET', $url, $request);
             $response = $response->getBody()->getContents();
+
         } catch (\Exception $exception) {
-            Log::error('Application ID: '.$this->application->id.' | Plenti unable to run GET method: '.$exception->getMessage());
+
+            Log::error('Application ID: '.$this->application->id.' | ' .$this->lenderName. ' unable to run GET method: '.$exception->getMessage());
 
             return [
-                'code' => 400,
-                'message' => 'Plenti unable to run. '.$exception->getMessage(),
-            ];
-        }
-
-        return $response;
-    }
-
-    protected function put($request, $endpoint)
-    {
-        $client = new Client();
-
-        $url = $this->url.'/'.$endpoint;
-
-        try {
-            $response = $client->request('PUT', $url, $request);
-            $response = $response->getBody()->getContents();
-        } catch (\Exception $exception) {
-            Log::error('Application ID: '.$this->application->id.' | Plenti unable to run: '.$exception->getMessage().' | Payload : '.$request['body']);
-
-            return [
-                'code' => 400,
-                'message' => 'Plenti unable to run. '.$exception->getMessage(),
+                'code' => 500,
+                'message' => $this->lenderName. ' unable to run. '.$exception->getMessage(),
             ];
         }
 
@@ -165,5 +148,18 @@ abstract class BaseApi
             Log::error('Error. Unable to save external reference Id. Lender Name : ', $name . ' Application Id : '. $this->application->id);
         }
         
+    }
+
+    private function sendNotification($endpoint, $exception, $request)
+    {
+        $data = [
+            'application' => $this->application,
+            'api-endpoint' => $endpoint,
+            'error-message' => $exception->getMessage(),
+            'request-payload' => $request['body'],
+        ];
+
+        LenderHelpers::sendErrorEmailNotif($data, $this->lenderName);
+
     }
 }
