@@ -21,11 +21,12 @@ class LenderSubmitService extends Service
 
         $lenderSelected = $data['lenders']['name'];
 
-        [$lenderLogo, $lenderName, $assetType] = config('lenders.'.$lenderSelected);
+        [$logo, $lender, $class] = config('lenders.'.$lenderSelected);
 
-        $lenderServiceFolder = self::LENDERS_PATH.str_replace(' ', '', $lenderName);
+        $lenderServiceFolder = self::LENDERS_PATH.str_replace(' ', '', $lender);
 
-        $lenderServiceClass = $lenderServiceFolder.'\\Application\\'.$assetType;
+        //$lenderServiceClass = $lenderServiceFolder.'\\Application\\'.$assetType;
+        $lenderServiceClass = $lenderServiceFolder.'\\'.$class;
 
         if (! class_exists($lenderServiceClass)) {
             return false;

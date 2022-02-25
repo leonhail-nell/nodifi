@@ -34,6 +34,12 @@ abstract class BaseApi
 
         //* API URL
         $this->url = config('services.'.$this->name.'.url');
+
+        //* Loan Type
+        $this->loanType = 'personal'; // temporary hardcode this
+
+        //* If not production
+        $this->isLocal = config('app.env') != 'production' ? true : false;
     }
 
     protected function data()
