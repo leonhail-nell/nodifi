@@ -10,8 +10,6 @@ class LenderSubmitService extends Service
     protected $name = 'lender-submit';
     protected $allowedActions = ['update'];
 
-    private const LENDERS_PATH = 'App\Nodifi\Lenders\\';
-
     protected function runService()
     {
         $data = $this->meta();

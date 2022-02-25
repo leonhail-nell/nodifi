@@ -9,8 +9,6 @@ use Illuminate\Support\Facades\Log;
 
 class SubmitApplication extends BaseApi
 {
-    //* Reference: https://api.ratesetter.com.au/integrationguide/personalLoan
-
     use Plenti;
 
     const TERM_GROUP_SLUG = 'plenti-asset-submission';
@@ -102,7 +100,6 @@ class SubmitApplication extends BaseApi
         $debtsArr = $this->mapDebts($liabilities, $this->enums);
         
         $broker = $application->owner;
-
 
         $this->payload = [
 
@@ -201,23 +198,35 @@ class SubmitApplication extends BaseApi
                     'privacyAgreement' => LenderHelpers::getCommitment($commitedTerms, 'plenti-privacy-001'),
                     'creditReportingAgreement' => LenderHelpers::getCommitment($commitedTerms, 'plenti-credit-reporting-001'),
                     'creditGuideConfirmation' => LenderHelpers::getCommitment($commitedTerms, 'plenti-credit-guide-001'),
-                    'balloonPaymentConsentConfirmation' => !empty($loan->quoted_balloon) ? LenderHelpers::getCommitment($commitedTerms, 'plenti-balloon-001') : null
                 ],
                 'borrowerMetaInfo' => [
                     'sourceFromApi' => true,
                 ],
-                'balloonPayment' => [
-                    'enableBalloonPayment' => ! empty($loan->quoted_balloon) ? true : false,
-                    'balloonPaymentAmount' => $loan->quoted_balloon ?? 0,
-                    'balloonPaymentPercentage' => $loan->quoted_balloon > 0 ? ($loan->quoted_balloon / $purchase->required_loan_amount) * 100 : 0,
-                    'customerReason' => $loan->lender_plenti_customer_reason ?? null,
-                    'customerReasonExplanation' => $loan->lender_plenti_customer_reason_explanation ?? null,
-                    'customerPaidMethodWhenLoanDue' => $loan->lender_plenti_customer_paid_method_when_loan_due ?? null,
-                ],
             ],
         ];
+
+        //* Require the following attributes if quoted_balloon is greater than 0
+
+        if (!empty($loan->quoted_balloon) && $loan->quoted_balloon > 0) {
+            
+            $this->payload['Application']['termsAndConditions']['balloonPaymentConsentConfirmation'] = LenderHelpers::getCommitment($commitedTerms, 'plenti-balloon-001');
+
+            $baloonPayment = [
+                'enableBalloonPayment' => ! empty($loan->quoted_balloon) ? true : false,
+                'balloonPaymentAmount' => (int) $loan->quoted_balloon ?? 0,
+                'balloonPaymentPercentage' => $loan->quoted_balloon > 0 ? round(($loan->quoted_balloon / $purchase->required_loan_amount) * 100,2) : 0,
+                'customerReason' => $loan->lender_plenti_customer_reason ?? null,
+                'customerReasonExplanation' => $loan->lender_plenti_customer_reason_explanation ?? null,
+                'customerPaidMethodWhenLoanDue' => $loan->lender_plenti_customer_paid_method_when_loan_due ?? null,
+            ];
+
+            $this->payload['Application']['balloonPayment'] = $baloonPayment;
+
+        }
+
     }
 
+    
     private function sampleResponse()
     {
         return [

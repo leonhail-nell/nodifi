@@ -44,5 +44,5 @@ return [
     /**
      * api-asset-lender-name
      */
-    'api-asset-plenti'           => ['lender-logo-plenti', 'Plenti', 'Asset'],
+    'api-asset-plenti'           => ['lender-logo-plenti', 'Plenti', 'SubmitApplication'],
 ];
