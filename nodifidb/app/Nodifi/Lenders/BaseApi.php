@@ -17,7 +17,9 @@ abstract class BaseApi
     //* list of endpoints you want to send a notification
     protected $notifEndpoints = [
         'lenderApplication',
-        'lenderApplication?version=v2'
+        'lenderApplication?version=v2',
+        'get-quote',
+        'submit-application'
     ];
 
     public function __construct($application, $lenderKey)
