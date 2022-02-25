@@ -141,6 +141,7 @@ class Flow extends FlexModel
                 $step_config = [
                     'id' => $step->id,
                     'name' => $step->name,
+                    'css-class' => $step->css_class,
                     'icon' => $step->icon,
                     'can-bypass' => $step->can_bypass,
                     'layout' => [
@@ -154,7 +155,7 @@ class Flow extends FlexModel
                     $stepListeners = $step->listeners()->get();
                     $step_config['listeners'] = [];
                     foreach($stepListeners as $stepListener) {
-                        $listenerConfig = SELF::constructListenerConfig($step, $stepListener->id);
+                        $listenerConfig = SELF::constructListenerConfig($step, $stepListener->id, 'steps');
                         $step_config['listeners'][] = $listenerConfig;
                     }
                 }
@@ -213,7 +214,7 @@ class Flow extends FlexModel
                             if(is_array($values) && count($values) > 0) {
                                 foreach($values as $value) {
                                     if (!empty($value['listeners']) && intval($value['listeners']) > 0) {
-                                        $listenerConfig = SELF::constructListenerConfig($setting, $value['listeners']);
+                                        $listenerConfig = SELF::constructListenerConfig($setting, $value['listeners'], 'settings');
                                         $value['listeners'] = $listenerConfig;
                                     }
                                     $settingConfig[] = $value;
@@ -247,20 +248,25 @@ class Flow extends FlexModel
     /**
      * This will return constructed listener config
      */
-    private static function constructListenerConfig($listenerable, $listenerId)
+    private static function constructListenerConfig($listenerable, $listenerId, $listenerableType )
     {
 
         $listenersConfig = [];
         $listeners = $listenerable->listeners()->get();
         foreach($listeners as $listener) {
             // since there is a possibility of multiple listeners in one event
-            if(is_array($listenerId) && !in_array($listener->id, $listenerId)) 
-                continue;
-
-            if ( intval($listenerId) != $listener->id )
+            // we only need the specific listener if within the steps config
+            if ( $listenerableType == 'steps' && intval($listenerId) != $listener->id )
                 continue;
             
-
+            if ($listenerableType == 'settings' ) {
+                if (is_array($listenerId) && in_array($listener->id, $listenerId))
+                    continue;
+                
+                if (intval($listenerId) != $listener->id )
+                    continue;
+            }
+                
 
 
             $event = $listener->event()->first();
@@ -277,13 +283,11 @@ class Flow extends FlexModel
                 'arguments' => $method->arguments
             ];
 
-            // if array we will return array
-            if (is_array($listenerId)) {
-                $listenersConfig[] = $config;
-                continue;
-            }
-                
-            $listenersConfig = $config;
+            $listenersConfig[] = $config;
+
+            // since steps properly seeded in listeners
+            if ($listenerableType == 'steps')
+                $listenersConfig = $config;
         }
 
        return $listenersConfig;
