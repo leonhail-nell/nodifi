@@ -3,7 +3,7 @@
 namespace App\Nodifi\Lenders\Plenti;
 
 use App\Http\Helpers\LenderHelpers;
-use App\Nodifi\Lenders\Plenti\BaseApi;
+use App\Nodifi\Lenders\BaseApi;
 use App\Nodifi\Lenders\Traits\Plenti;
 use Illuminate\Support\Facades\Log;
 
@@ -12,8 +12,6 @@ class SubmitApplication extends BaseApi
     //* Reference: https://api.ratesetter.com.au/integrationguide/personalLoan
 
     use Plenti;
-
-    const LENDER_NAME = 'api-personal-plenti';  //* I dont want this here, please get this from service request
 
     const TERM_GROUP_SLUG = 'plenti-asset-submission';
 
@@ -37,7 +35,7 @@ class SubmitApplication extends BaseApi
 
         $response = json_decode($response, true);
 
-        $this->saveReferenceId($response['Id'] ?? null, self::LENDER_NAME);
+        $this->saveReferenceId($response['Id'] ?? null);
 
     }
 

@@ -3,7 +3,7 @@
 namespace App\Nodifi\Lenders\Plenti;
 
 use App\Http\Helpers\Tests\CommonHelpers;
-use App\Nodifi\Lenders\Plenti\BaseApi;
+use App\Nodifi\Lenders\BaseApi;
 use App\Nodifi\Lenders\Traits\Plenti;
 use Illuminate\Support\Facades\Log;
 
@@ -12,17 +12,7 @@ class RunQuote extends BaseApi
     use Plenti;
 
     private $endpoint = 'FinanceQuote/application/quote';
-    private $quoteResponse = [
-        'name' => 'Plenti',
-        'logo-class' => 'lender-logo-plenti',
-        'supporting-docs' => [
-            'Please check with lender.',
-        ],
-        'quotable' => 'No',
-        'actual-payment' => [],
-        'variables' => [],
-    ];
-
+   
     const CONFIG_PATH_WINDOWS = 'resources\files\lookup\lenders\Plenti';
     const CONFIG_PATH_LINUX = 'resources/files/lookup/lenders/Plenti';
 

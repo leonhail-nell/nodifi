@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Nodifi\Lenders\Plenti;
+namespace App\Nodifi\Lenders;
 
 use App\Http\Controllers\EmailController;
 use App\Http\Helpers\LenderHelpers;
@@ -12,7 +12,6 @@ use Str;
 
 abstract class BaseApi
 {
-    protected $name = 'plenti'; //* get this from the service request
     public $application;
 
     //* list of endpoints you want to send a notification
@@ -21,25 +20,28 @@ abstract class BaseApi
         'lenderApplication?version=v2'
     ];
 
-    public function __construct($application)
+    public function __construct($application, $lenderKey)
     {
-        
         $this->application = $application;
+        $this->lenderKey = $lenderKey;
 
-        //* beautify lender name
-        $this->lenderName = ucfirst(Str::camel($this->name));
+        [$this->logo, $this->lenderName, $this->class] = config('lenders.'.$this->lenderKey);
 
         //* Load all the enums
         $this->enums = LenderHelpers::getEnumValues($this->lenderName);
 
         //* API URL
-        $this->url = config('services.'.$this->name.'.url');
+        $this->url = config('services.'.strtolower(str_replace(" ", "-", $this->lenderName)).'.url');
 
         //* Loan Type
-        $this->loanType = 'personal'; // temporary hardcode this
+        $this->loanType = strtok(substr($this->lenderKey, strpos($this->lenderKey, "-") + 1), '-'); 
 
         //* If not production
         $this->isLocal = config('app.env') != 'production' ? true : false;
+
+        //* Set the Default Quote Response
+        $this->setDefaultQuoteResponse();
+
     }
 
     protected function data()
@@ -50,6 +52,20 @@ abstract class BaseApi
     abstract protected function runLender();
     abstract protected function setRequest();
     abstract protected function setPayload();
+
+    protected function setDefaultQuoteResponse()
+    {
+        $this->quoteResponse = [
+            'name' => $this->lenderName,
+            'logo-class' => $this->logo,
+            'supporting-docs' => [
+                'Please check with lender.',
+        ],
+            'quotable' => 'No',
+            'actual-payment' => [],
+            'variables' => [],
+        ];
+    }
 
     public function run()
     {
@@ -141,17 +157,17 @@ abstract class BaseApi
         return Validator::make($validatablePayload, $rules);
     }
 
-    protected function saveReferenceId($responseId, $name)
+    protected function saveReferenceId($responseId)
     {
         if (!empty($responseId)) {
             $lenderSub = new LenderSub();
             $lenderSub->application()->associate($this->application);
             $lenderSub->application;
             $lenderSub->external_reference = $responseId ?? null;
-            $lenderSub->name = $name;
+            $lenderSub->name = $this->lenderKey;
             $lenderSub->save();
         }else{
-            Log::error('Error. Unable to save external reference Id. Lender Name : ', $name . ' Application Id : '. $this->application->id);
+            Log::error('Error. Unable to save external reference Id. Lender Name : ', $this->lenderKey . ' Application Id : '. $this->application->id);
         }
         
     }

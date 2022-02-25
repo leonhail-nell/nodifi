@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Services;
 
+use App\Http\Controllers\Api\LenderApiController;
 use App\Nodifi\Service;
 
 class LenderSubmitService extends Service
@@ -19,24 +20,15 @@ class LenderSubmitService extends Service
             abort('400', 'No Lenders Attribute');
         }
 
-        $lenderSelected = $data['lenders']['name'];
-
-        [$logo, $lender, $class] = config('lenders.'.$lenderSelected);
-
-        $lenderServiceFolder = self::LENDERS_PATH.str_replace(' ', '', $lender);
-
-        //$lenderServiceClass = $lenderServiceFolder.'\\Application\\'.$assetType;
-        $lenderServiceClass = $lenderServiceFolder.'\\'.$class;
-
-        if (! class_exists($lenderServiceClass)) {
-            return false;
-        }
+        $lenderKey = $data['lenders']['name'];
 
         $request = $this->data();
         $application = $request['record'];
 
-        $lenderService = new $lenderServiceClass($application);
+        [$logo, $lenderName, $class] = config('lenders.'.$lenderKey);
 
-        return $lenderService->run();
+        $lenderApiClass = new LenderApiController($lenderKey, $application, $class);
+        $lenderApiClass->run();
+
     }
 }
