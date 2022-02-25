@@ -39,7 +39,7 @@ return [
      */
     'api-personal-society-one'   => ['lender-logo-society','Society One', 'Personal'],
     'api-personal-plenti'        => ['lender-logo-plenti','Plenti', 'SubmitApplication'], 
-    'api-personal-now-finance'   => ['lender-logo-nowfinance','Now Finance', 'Personal'],
+    'api-personal-now-finance'   => ['lender-logo-nowfinance','Now Finance', 'SubmitApplication'],
     
     /**
      * api-asset-lender-name

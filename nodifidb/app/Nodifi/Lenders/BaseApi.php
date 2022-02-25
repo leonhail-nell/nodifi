@@ -28,7 +28,7 @@ abstract class BaseApi
         [$this->logo, $this->lenderName, $this->class] = config('lenders.'.$this->lenderKey);
 
         //* Load all the enums
-        $this->enums = LenderHelpers::getEnumValues($this->lenderName);
+        $this->enums = LenderHelpers::getEnumValues(str_replace(' ', '', $this->lenderName));
 
         //* API URL
         $this->url = config('services.'.strtolower(str_replace(" ", "-", $this->lenderName)).'.url');
