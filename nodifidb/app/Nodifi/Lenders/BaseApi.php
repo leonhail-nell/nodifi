@@ -167,7 +167,7 @@ abstract class BaseApi
             $lenderSub->name = $this->lenderKey;
             $lenderSub->save();
         }else{
-            Log::error('Error. Unable to save external reference Id. Lender Name : ', $this->lenderKey . ' Application Id : '. $this->application->id);
+            Log::error('Error. Unable to save external reference Id. Lender Name : '. $this->lenderKey . ' Application Id : '. $this->application->id);
         }
         
     }
