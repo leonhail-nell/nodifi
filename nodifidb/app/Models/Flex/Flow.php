@@ -259,13 +259,10 @@ class Flow extends FlexModel
             if ( $listenerableType == 'steps' && intval($listenerId) != $listener->id )
                 continue;
             
-            if ($listenerableType == 'settings' ) {
-                if (is_array($listenerId) && in_array($listener->id, $listenerId))
-                    continue;
+            if ($listenerableType == 'settings' && in_array($listener->id, $listenerId))
+                continue;
                 
-                if (intval($listenerId) != $listener->id )
-                    continue;
-            }
+
                 
 
 

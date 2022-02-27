@@ -650,6 +650,13 @@ class BaseData
             'config' => 'b2c/b2c-consumer-asset-5-finances-1.json',
         ],
 
+        // test
+
+        [
+            'slug' => 'test-multiple-listeners-in-settings',
+            'description' => 'Test seeder to test support for many events on 1 component (block) settings',
+            'config' => 'test/test-multiple-listeners-in-settings.json',
+        ],
 
         // FLX-7138
         // [
