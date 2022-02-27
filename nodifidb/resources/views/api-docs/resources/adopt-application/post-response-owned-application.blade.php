@@ -1,7 +1,7 @@
 {
   "errors": {
-    "application-id": [
-      "The selected application-id is invalid."
+    "application-guid": [
+      "The selected application-guid is invalid."
     ]
   }
 }

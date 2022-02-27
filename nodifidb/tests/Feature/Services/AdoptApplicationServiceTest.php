@@ -25,7 +25,7 @@ class AdoptApplicationServiceTest extends TenantedTestCase
         $this
             ->postJson(route('run-service', 'adopt'), [
                 'data' => [
-                    'application-id' => $application->guid,
+                    'application-guid' => $application->guid,
                     'user-id' => $user->id,
                 ],
             ], $this->authenticateAs($user))
@@ -55,7 +55,7 @@ class AdoptApplicationServiceTest extends TenantedTestCase
         $this
             ->postJson(route('run-service', 'adopt'), [
                 'data' => [
-                    'application-id' => $application->guid,
+                    'application-guid' => $application->guid,
                     'user-id' => $user->id,
                 ],
             ], $this->authenticateAs($actor))
@@ -78,10 +78,10 @@ class AdoptApplicationServiceTest extends TenantedTestCase
             ->postJson(route('run-service', 'adopt'), [
                 'data' => [
                     'user-id' => $user->id,
-                    'application-id' => $application->guid,
+                    'application-guid' => $application->guid,
                 ],
             ], $this->authenticateAs($user))
-            ->assertJsonValidationErrors('application-id')
+            ->assertJsonValidationErrors('application-guid')
             ->assertStatus(422);
 
         tap($application->refresh(), function (Application $application) use ($user, $owner) {
@@ -103,7 +103,7 @@ class AdoptApplicationServiceTest extends TenantedTestCase
             ->postJson(route('run-service', 'adopt'), [
                 'data' => [
                     'user-id' => 'fakeyfakerson',
-                    'application-id' => $application->guid,
+                    'application-guid' => $application->guid,
                 ],
             ], $this->authenticateAs($user))
             ->assertJsonValidationErrors('user-id')

@@ -7,7 +7,10 @@
 		<div class="item-content">
 			
 			<h4>Description</h4>
-			<p>The service provides a way for B2C users within your tenancy to adopt guest applications.</p>
+			<p>
+				The service provides a way for B2C users within your tenancy to adopt guest applications.<br>
+				Requests to this service endpoint are inaccessible to B2B and guest users, and will return a <code>403 Forbidden</code> response.
+			</p>
 			
 			@include('api-docs.bits.resource-headers', ['data' => $data])
 			
@@ -114,31 +117,33 @@
 				
 			</div>
 
-			<div class="example" id="example-post-2">
-				<h6><span class="example-method">Post</span> <code>run/adopt</code></span></h6>
-				
-				<p>Request body:</p>
-						
-				<pre>
-					<code>
+			@foreach (['B2B', 'Guest'] as $userType)
+				<div class="example" id="example-post-2">
+					<h6><span class="example-method">Post</span> <code>run/adopt</code></span></h6>
+					
+					<p>Request body:</p>
+							
+					<pre>
+						<code>
 @include('api-docs.resources.adopt-application.post-request')
-					</code>
-				</pre>
-				
-				<p>Response status: <code>403 Forbidden</code></p>
-				
-				<p>Response body:
-						
-				<pre>
-					<code>
-@include('api-docs.resources.adopt-application.post-response-invalid-request-user')
-					</code>
-				</pre>
-				
-				</p>
-				
+						</code>
+					</pre>
+					
+					<p>Response status: <code>403 Forbidden</code></p>
+					
+					<p>Response body:
+							
+					<pre>
+						<code>
+@include('api-docs.resources.adopt-application.post-response-invalid-request-user', ['type' => $userType])
+						</code>
+					</pre>
+					
+					</p>
+					
+				</div>
 			</div>
-		</div>
+		@endforeach
 		
 	</div>
 

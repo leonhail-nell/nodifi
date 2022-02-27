@@ -38,7 +38,7 @@ class AdoptApplicationService extends Service
     private function ensureValidPayload(): self
     {
         Validator::make($this->data('data'), [
-            'application-id' => [
+            'application-guid' => [
                 'required',
                 Rule::exists(Resources::getClass('applications'), 'guid')->where(function (Builder $query) {
                     $query->whereNull('owner_user_id');
@@ -63,7 +63,7 @@ class AdoptApplicationService extends Service
 
         $this->application = Resources::getModel('applications')
             ->with('group')
-            ->firstWhere('guid', $this->data('data.application-id'));
+            ->firstWhere('guid', $this->data('data.application-guid'));
 
         // Check adopting user has access to application
         abort_unless($this->application->accessible('update', $this->adoptee), 403,
