@@ -93,6 +93,9 @@ class AdoptApplicationServiceTest extends TenantedTestCase
     /** @test */
     public function it_cannot_adopt_an_application_to_a_user_that_does_not_exist()
     {
+        /** @var \App\User $user */
+        $user = FactoryHelpers::factory('users')->state('active')->create();
+
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->state('ownerless')->create();
 
@@ -102,11 +105,27 @@ class AdoptApplicationServiceTest extends TenantedTestCase
                     'user-id' => 'fakeyfakerson',
                     'application-id' => $application->guid,
                 ],
-            ], $this->authenticateAs($this->resolveActor('admin')))
+            ], $this->authenticateAs($user))
             ->assertJsonValidationErrors('user-id')
             ->assertStatus(422);
 
         $this->assertTrue($application->owner()->doesntExist());
+    }
+
+    /** @test */
+    public function it_disallows_guest_access_to_adopt_applications()
+    {
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')->state('ownerless')->create();
+
+        $this
+            ->postJson(route('run-service', 'adopt'), [
+                'data' => [
+                    'user-id' => 'inaccessibleanyway',
+                    'application-guid' => $application->guid,
+                ],
+            ], $this->authenticateAsGuest())
+            ->assertForbidden();
     }
 
     /** @test */

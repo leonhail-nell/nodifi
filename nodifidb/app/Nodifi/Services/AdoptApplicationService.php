@@ -25,8 +25,8 @@ class AdoptApplicationService extends Service
     protected function runService(): void
     {
         $this
-            ->ensureValidPayload()
             ->ensureB2CUserAdoption()
+            ->ensureValidPayload()
             ->ensureApplicationIsAccessibleToAdoptee()
             ->adoptApplication()
             ->setResponse();
@@ -78,6 +78,8 @@ class AdoptApplicationService extends Service
      */
     private function ensureB2CUserAdoption(): self
     {
+        abort_unless(static::$request->user(), 403, 'Guest users cannot adopt applications.');
+
         // NOTE: At the moment we simply deny B2B user access to this service due to complications
         // with resolving authorisation logic for user and application access for the auth user.
         abort_if(static::$request->user()->isB2b(), 403, 'B2B users cannot adopt applications.');
