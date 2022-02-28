@@ -346,7 +346,7 @@ trait NowFinance
         return $termCurrentResidential + $termPreviousResidential;
     }
 
-    public function getTermCommitments($params)
+    public function getTermCommitments($params, $accessSeeker=false)
     {
         list($application,$termGroup,$isJointApp) = $params;
 
@@ -356,25 +356,40 @@ trait NowFinance
         $termSlugSuffix = ($isJointApp) ? '002' : '001';
 
         if(!empty($commitedTerms)){
-            return [
-                "accuracy_acknowledgement"=> LenderHelpers::getCommitment($commitedTerms, "now-accuracy-".$termSlugSuffix),
-                "privacy_consent_provided"=> LenderHelpers::getCommitment($commitedTerms, "now-privacy-".$termSlugSuffix),
-                "discretionary_expenses_acknowledgement"=> LenderHelpers::getCommitment($commitedTerms, "now-discretionary-expenses-".$termSlugSuffix),
-                "electronic_communication_acknowledgement"=> LenderHelpers::getCommitment($commitedTerms, "now-electronic-communication-".$termSlugSuffix),
-                "equifax_ve_acknowledgement"=> LenderHelpers::getCommitment($commitedTerms, "now-equifax-verification-exchange-".$termSlugSuffix)
-            ];
+            
+            if($accessSeeker){
+                return [
+                    "access_seeker_authorisation"=> LenderHelpers::getCommitment($commitedTerms, "now-access-".$termSlugSuffix),
+                ];
+            } else {
+                return [
+                    "accuracy_acknowledgement"=> LenderHelpers::getCommitment($commitedTerms, "now-accuracy-".$termSlugSuffix),
+                    "privacy_consent_provided"=> LenderHelpers::getCommitment($commitedTerms, "now-privacy-".$termSlugSuffix),
+                    "discretionary_expenses_acknowledgement"=> LenderHelpers::getCommitment($commitedTerms, "now-discretionary-expenses-".$termSlugSuffix),
+                    "electronic_communication_acknowledgement"=> LenderHelpers::getCommitment($commitedTerms, "now-electronic-communication-".$termSlugSuffix),
+                    "equifax_ve_acknowledgement"=> LenderHelpers::getCommitment($commitedTerms, "now-equifax-verification-exchange-".$termSlugSuffix)
+                ];
+            }
+            
         } else {
-            return [
-                "accuracy_acknowledgement"=> false,
-                "privacy_consent_provided"=> false,
-                "discretionary_expenses_acknowledgement"=> false,
-                "electronic_communication_acknowledgement"=> false,
-                "equifax_ve_acknowledgement"=> false
-            ];
+            
+            if($accessSeeker){
+                return [
+                    "access_seeker_authorisation"=> false
+                ];
+            } else {
+                return [
+                    "accuracy_acknowledgement"=> false,
+                    "privacy_consent_provided"=> false,
+                    "discretionary_expenses_acknowledgement"=> false,
+                    "electronic_communication_acknowledgement"=> false,
+                    "equifax_ve_acknowledgement"=> false
+                ];
+            }
         }
         
     }
-
+    
     public function getTermSlugsPerApplicationType()
     {
         return [
