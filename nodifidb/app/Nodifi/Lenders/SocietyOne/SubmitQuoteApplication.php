@@ -18,6 +18,8 @@ class SubmitQuoteApplication extends BaseApi
     private $endpoint = 'get-quote';
     private $payload;
 
+    const TERM_GROUP_SLUG = 'society-pl-submission';
+
     protected function runLender()
     {
         $this->setPayload();
@@ -57,6 +59,12 @@ class SubmitQuoteApplication extends BaseApi
         $application = $this->application;
         $loan = $application->loan;
         $person = $application->getPrimaryPerson();
+
+        // * Terms and Conditions -------------------------------------
+
+        $terms = LenderHelpers::getTermsPerLender(self::TERM_GROUP_SLUG);
+        $commitments = $application->commitments;
+        $commitedTerms = LenderHelpers::getCommitedTermPerLender($commitments, $terms);
 
         // * Financial Objects -------------------------------------
 
@@ -106,9 +114,9 @@ class SubmitQuoteApplication extends BaseApi
                 'currentEmploymentTimeMonths' => (int) $this->getNumberOfStay($income->start_date, Carbon::now()->format('Y-m-d'), 'm') ?? 0,
             ],
             'termsAndConditions' => [
-                'privacyDisclosureStatement' => true, //* this has been added in branch FLX-7558-society-one-terms-conditions - need to confirm with Chris if terms and conditions are finalized
-                'electronicCommunicationConsent' => true, //* this has been added in branch FLX-7558-society-one-terms-conditions - need to confirm with Chris if terms and conditions are finalized
-                'creditCheckConsent' => true, //* this has been added in branch FLX-7558-society-one-terms-conditions - need to confirm with Chris if terms and conditions are finalized
+                'privacyDisclosureStatement' => LenderHelpers::getCommitment($commitedTerms, 'society-privacy-disclosure-001'),
+                'electronicCommunicationConsent' => LenderHelpers::getCommitment($commitedTerms, 'society-privacy-disclosure-001'),
+                'creditCheckConsent' => LenderHelpers::getCommitment($commitedTerms, 'society-credit-check-001')
             ]
         ];
 

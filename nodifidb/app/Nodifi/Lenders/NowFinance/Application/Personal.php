@@ -113,8 +113,12 @@ class Personal extends BaseApi
         $this->isJointApplication = ($this->calculation->application_type == 'Consumer - Joint') ? 1 : 0;
 
         $applicantDetails = $this->getApplicantDetails($this->applicants, $this->enums);
+        
+        $termGroup = ($this->isJointApplication) ? self::NOW_FINANCE_JOINT_SLUG : self::NOW_FINANCE_INDIVIDUAL_SLUG;
+        $params = [$this->application, $termGroup, $this->termSlugs, $this->isJointApplication];
+        $accessSeekerAuthorisation = $this->getTermCommitments($params,true);
 
-        return array_merge($debtsDetails, $applicantDetails, [
+        return array_merge($debtsDetails, $applicantDetails, $accessSeekerAuthorisation, [
             'loan_purpose' => $this->enums['loan_purpose'][$this->loan->personal_loan_reason],
             'loan_amount' => $this->loan->lead_loan_amount,
             'term_in_months' => $this->loan->quoted_term_months,
@@ -123,7 +127,6 @@ class Personal extends BaseApi
 
             'no_of_debts'=> $numOfDebts,
 
-            'access_seeker_authorisation' => true,
             'secured_application' => '0',
 
             'origination_fee' => $originationFee,
