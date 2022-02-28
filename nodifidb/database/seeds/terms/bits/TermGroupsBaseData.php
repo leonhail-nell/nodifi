@@ -47,6 +47,7 @@ class TermGroupsBaseData
             'description' => 'Used for Now Finance Personal Loan submissions for INDIVIDUAL applicants',
             'terms' => [
                 "now-accuracy-001",
+                "now-access-001",
                 "now-privacy-001",
                 "now-discretionary-expenses-001",
                 "now-electronic-communication-001",
@@ -58,6 +59,7 @@ class TermGroupsBaseData
             'description' => 'Used for Now Finance Personal Loan submissions for JOINT applicants',
             'terms' => [
                 "now-accuracy-002",
+                "now-access-002",
                 "now-privacy-002",
                 "now-discretionary-expenses-002",
                 "now-electronic-communication-002",
