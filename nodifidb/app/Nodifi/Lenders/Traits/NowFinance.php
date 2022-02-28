@@ -353,6 +353,7 @@ trait NowFinance
         $terms = LenderHelpers::getTermsPerLender($termGroup);
         $commitments = $application->commitments;
         $commitedTerms = LenderHelpers::getCommitedTermPerLender($commitments, $terms);
+        
         $termSlugSuffix = ($isJointApp) ? '002' : '001';
 
         if(!empty($commitedTerms)){
