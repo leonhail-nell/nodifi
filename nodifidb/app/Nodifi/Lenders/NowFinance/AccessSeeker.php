@@ -8,9 +8,6 @@ use App\Nodifi\Lenders\Traits\NowFinance;
 class AccessSeeker
 {
     use NowFinance;
-    const NOW_FINANCE_INDIVIDUAL_SLUG = 'now-pl-submission-individual';
-    const NOW_FINANCE_JOINT_SLUG = 'now-pl-submission-joint';
-
     public $endpoint = 'getCustomerAccessSeekerEligibility';
 
     private $loan, $primaryApplicant,$isJointApplication,$calculation,$applicants,$enums;
