@@ -167,4 +167,9 @@ return [
         'active'      => 1,
         'name'        => 'lender_plenti_customer_paid_method_when_loan_due',
     ],
+    [
+        'id'          => '34',
+        'active'      => 1,
+        'name'        => 'submit_to_lender',
+    ],
 ];

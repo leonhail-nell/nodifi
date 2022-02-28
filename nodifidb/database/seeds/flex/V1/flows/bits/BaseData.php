@@ -632,6 +632,47 @@ class BaseData
             'description' => 'B2B full application for consumer personal bid loans with app owner info in sidebar.',
             'config' => 'b2b/b2b-consumer-personal-bid-5.json',
         ],
+        // FLX-7276 Lender Flow Theme Support
+        [
+            'slug' => 'flow-theme-test',
+            'description' => 'B2C full application for consumer asset loans test flow for theme support.',
+            'config' => 'test/flow-theme-test.json',
+        ],
+        [
+            'slug' => 'b2b-consumer-asset-7-lender-now-finance-1',
+            'description' => 'B2B full application for consumer asset loans sub flow 1 for now finance lender w/ theme support.',
+            'config' => 'b2b/b2b-consumer-asset-7-lender-now-finance-1.json',
+        ],
+        [
+            'slug' => 'b2b-consumer-asset-7-lender-now-finance-2',
+            'description' => 'B2B full application for consumer asset loans sub flow 2 for now finance lender w/ theme support.',
+            'config' => 'b2b/b2b-consumer-asset-7-lender-now-finance-2.json',
+        ],
+        [
+            'slug' => 'b2b-consumer-asset-7-lender-plenti-1',
+            'description' => 'B2B full application for consumer asset loans sub flow 1 for plenti lender w/ theme support.',
+            'config' => 'b2b/b2b-consumer-asset-7-lender-plenti-1.json',
+        ],
+        [
+            'slug' => 'b2b-consumer-asset-7',
+            'description' => 'B2B full application for consumer asset loans parent flow w/ theme support.',
+            'config' => 'b2b/b2b-consumer-asset-7.json',
+        ],
+        [
+            'slug' => 'b2b-consumer-personal-7',
+            'description' => 'B2B full application for consumer personal loans parent flow w/ theme support.',
+            'config' => 'b2b/b2b-consumer-personal-7.json',
+        ],
+        [
+            'slug' => 'lender-submission-plenti-1',
+            'description' => 'Lender submission flows for plenti lender w/ theme support.',
+            'config' => 'common/lender-submission-plenti-1.json',
+        ],
+        [
+            'slug' => 'lender-submission-now-finance-1',
+            'description' => 'Lender submission flows for now finance lender w/ theme support.',
+            'config' => 'common/lender-submission-now-finance-1.json',
+        ],
     ];
 
     public static function flows()

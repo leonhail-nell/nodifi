@@ -37,6 +37,7 @@ class Loan extends Model
         'quoted_results',
         'budgeted_payment_amount',
         'finance_for_business_purposes',
+        'submit_to_lender',
         'lender_plenti_customer_reason',
         'lender_plenti_customer_reason_explanation',
         'lender_plenti_customer_paid_method_when_loan_due'
@@ -87,6 +88,7 @@ class Loan extends Model
         'requested_writing_rate'           => 'decimal:2',
         'customer_discount_rate'           => 'decimal:2',
         'quoted_results'                   => 'string',
+        'submit_to_lender'                 => 'string',
         'lender_plenti_customer_reason'    => 'string',
         'lender_plenti_customer_reason_explanation'   => 'string',
         'lender_plenti_customer_paid_method_when_loan_due'  => 'string',
