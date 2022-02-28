@@ -186,4 +186,26 @@ abstract class BaseApi
         LenderHelpers::sendErrorEmailNotif($data, $this->lenderName);
 
     }
+
+    public function commit($commitments, $slug)
+    {
+        if (!is_null($commitments)) {
+
+            foreach ($commitments as $key => $commitment) {
+
+                $terms = $commitment->terms;
+
+                foreach ($terms as $key => $term) {
+
+                    if ($term->slug == $slug) {
+                        
+                        return true;
+                    }
+                }
+            }
+        }
+
+        return false;
+        
+    }
 }

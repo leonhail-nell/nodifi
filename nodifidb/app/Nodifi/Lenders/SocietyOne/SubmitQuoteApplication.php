@@ -2,7 +2,6 @@
 
 namespace App\Nodifi\Lenders\SocietyOne;
 
-use App\Http\Helpers\LenderHelpers;
 use App\Nodifi\Lenders\BaseApi;
 use App\Nodifi\Lenders\Traits\SocietyOne;
 use Carbon\Carbon;
@@ -17,8 +16,6 @@ class SubmitQuoteApplication extends BaseApi
     private $request;
     private $endpoint = 'get-quote';
     private $payload;
-
-    const TERM_GROUP_SLUG = 'society-pl-submission';
 
     protected function runLender()
     {
@@ -61,10 +58,7 @@ class SubmitQuoteApplication extends BaseApi
         $person = $application->getPrimaryPerson();
 
         // * Terms and Conditions -------------------------------------
-
-        $terms = LenderHelpers::getTermsPerLender(self::TERM_GROUP_SLUG);
-        $commitments = $application->commitments;
-        $commitedTerms = LenderHelpers::getCommitedTermPerLender($commitments, $terms);
+        $commitments = $application->commitments;  
 
         // * Financial Objects -------------------------------------
 
@@ -114,9 +108,9 @@ class SubmitQuoteApplication extends BaseApi
                 'currentEmploymentTimeMonths' => (int) $this->getNumberOfStay($income->start_date, Carbon::now()->format('Y-m-d'), 'm') ?? 0,
             ],
             'termsAndConditions' => [
-                'privacyDisclosureStatement' => LenderHelpers::getCommitment($commitedTerms, 'society-privacy-disclosure-001'),
-                'electronicCommunicationConsent' => LenderHelpers::getCommitment($commitedTerms, 'society-privacy-disclosure-001'),
-                'creditCheckConsent' => LenderHelpers::getCommitment($commitedTerms, 'society-credit-check-001')
+                'privacyDisclosureStatement' => $this->commit($commitments, 'society-privacy-disclosure-001'),
+                'electronicCommunicationConsent' => $this->commit($commitments, 'society-privacy-disclosure-001'),
+                'creditCheckConsent' => $this->commit($commitments, 'society-credit-check-001')
             ]
         ];
 
