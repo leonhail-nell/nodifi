@@ -2,14 +2,17 @@
 
 namespace App\Http\Controllers\Api\Proxies\Nodifi;
 
+use App\Events\Services\TriggeredService;
 use App\Http\Controllers\Controller;
 use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
 use App\Http\Helpers\Tests\CommonHelpers;
 use GuzzleHttp\Client;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Str;
 
-class NodifiApiController extends Controller
+abstract class NodifiApiController extends Controller
 {
     const CONFIG_PATH_WINDOWS = 'App\Http\Controllers\Api\Proxies\Nodifi\Config.php';
     const CONFIG_PATH_LINUX = 'app/Http/Controllers/Api/Proxies/Nodifi/config.php';
@@ -26,7 +29,25 @@ class NodifiApiController extends Controller
 
     protected $lenders;
 
-    public function __construct(Request $request = null)
+    protected $serviceName = null;
+
+    public function handle(Request $request)
+    {
+        if (! empty($response = $this->nodAPICall())) {
+            $this->serviceTriggered();
+
+            return $response;
+        }
+    }
+
+    public function run(Request $request)
+    {
+        $this->init($request);
+
+        return $this->handle($request);
+    }
+
+    public function init(Request $request = null)
     {
         $this->nodifi_api_url = config('dat.nodifi_api_url');
         $this->lenders = config('lenders');
@@ -63,7 +84,7 @@ class NodifiApiController extends Controller
 
     private function getAuthToken()
     {
-        $client = new Client();
+        $client = App::make(Client::class);
         $url = $this->nodifi_api_url.'/login';
 
         $config = config('dat');
@@ -92,7 +113,7 @@ class NodifiApiController extends Controller
 
     public function nodAPICall()
     {
-        $client = new Client();
+        $client = App::make(Client::class);
         $url = $this->nodifi_api_url.'/v1/'.$this->apiRouteNOD;
 
         $req = $client->request('POST', $url, [
@@ -105,5 +126,12 @@ class NodifiApiController extends Controller
         $payloadData = ProxyHelpers::standardPayload($response, false, $this->apiRouteNOD);
 
         return $payloadData;
+    }
+
+    private function serviceTriggered()
+    {
+        $service = $this->serviceName ?: Str::camel($this->apiRouteNOD);
+
+        event(new TriggeredService("run.{$service}"));
     }
 }

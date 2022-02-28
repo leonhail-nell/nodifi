@@ -487,6 +487,18 @@ return [
                         'label' => 'Init Statuses',
                         'url'   => 'service-init-statuses',
                     ],
+                    [
+                        'label' => 'Register User',
+                        'url'   => 'service-register-user',
+                    ],
+                    [
+                        'label' => 'Register User',
+                        'url'   => 'service-register-user',
+                    ],
+                    [
+                        'label' => 'Adopt Application',
+                        'url'   => 'service-adopt-application',
+                    ],
                 ],
             ],
 
@@ -513,7 +525,7 @@ return [
             'Assets' => [
                 'financial_institution' => 'financial_institutions',
             ],
-            
+
             'Bids' => [
                 'tmd_client_fit' => 'boolean',
                 'tmd_client_recommendation_reason' => 'tmd_client_recommendation_reasons',

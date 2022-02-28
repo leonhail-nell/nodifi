@@ -5,8 +5,6 @@ namespace App\Http\Controllers\Api\Proxies\Nodifi;
 use App\Events\Services\TriggeredService;
 use App\Http\Controllers\Api\LenderApiController;
 use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
-use Illuminate\Http\Request;
-use  Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 
 class QuoteController extends NodifiApiController
@@ -15,23 +13,9 @@ class QuoteController extends NodifiApiController
 
     protected $lendersSelected;
 
-    public function __construct(Request $request = null)
-    {
-        $this->apiRouteNOD = 'quotes/run';
-        parent::__construct($request);
-    }
+    protected $apiRouteNOD = 'quotes/run';
 
-    public function run(Request $request)
-    {
-        // Log::info('Payload: '.json_encode($this->post_params, JSON_PRETTY_PRINT)); // for debug
-        $response = $this->nodAPICall();
-
-        if (! empty($response)) {
-            event(new TriggeredService('run.quote'));
-
-            return $response;
-        }
-    }
+    protected $serviceName = 'quote';
 
     public function runFullApp($application, $meta = [])
     {

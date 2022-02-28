@@ -4,6 +4,7 @@ namespace App\Nodifi;
 
 use App\Http\Helpers\Tests\CommonHelpers;
 use Exception;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
 
 abstract class Service
@@ -91,9 +92,9 @@ abstract class Service
     }
 
     // * get your service data through this function
-    protected function data()
+    protected function data(string $key = null)
     {
-        return $this->data;
+        return Arr::get($this->data, $key);
     }
 
     protected function meta()
@@ -107,7 +108,7 @@ abstract class Service
     public function name()
     {
         if (! isset($this->name)) {
-            throw new Exception('Service Name not set in your Service Class.');
+            throw new Exception('Service Name not set in your Service Class ['.class_basename($this).']');
         }
 
         return $this->isQueryService() ? self::PARAM_PREFIX.$this->name : $this->name;
