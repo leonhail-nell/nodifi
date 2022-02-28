@@ -116,6 +116,11 @@ return [
             'name' => env('MAIL_FROM_NAME', 'Positive Lending Solutions'),
         ],
 
+        'medezi' => [
+            'address' => env('MAIL_FROM_ADDRESS', 'medezi@nodifi.com'),
+            'name' => env('MAIL_FROM_NAME', 'Medezi'),
+        ],
+
     ],
 
     'to' => [
