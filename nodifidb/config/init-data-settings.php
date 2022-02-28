@@ -1,0 +1,107 @@
+<?php
+
+return [
+    /*
+    |--------------------------------------------------------------------------
+    | CONFIG USE MAINLY FOR NODIFI INIT DATA SERVICE
+    |--------------------------------------------------------------------------
+    |
+    */
+
+    /**
+     * FLOW GROUP MAP
+     */
+    'flow_group' => [
+        // BID
+        'b2b-consumer-personal-bid' => [
+            'default' => 'b2b-consumer-personal-bid-5'
+        ],
+
+        'b2b-consumer-asset-bid' => [
+            'default' => 'b2b-consumer-asset-bid-5'
+        ],
+
+        // B2C
+        'b2c-commercial-individual-funding' => [
+            'default' => 'b2c-commercial-individual-funding-4'
+        ],
+
+        'b2c-commercial-individual-asset' => [
+            'default' => 'b2c-commercial-individual-asset-4'
+        ],
+
+        'b2c-commercial-funding' => [
+            'default' => 'b2c-commercial-funding-4'
+        ],
+
+        'b2c-commercial-asset' => [
+            'default' => 'b2c-commercial-asset-4'
+        ],
+
+        'b2c-consumer-personal' => [
+            'default' => 'b2c-consumer-personal-4'
+        ],
+
+        'b2c-consumer-asset' => [
+            'default' => 'b2c-consumer-asset-4'
+        ],
+
+        // B2B
+        'b2b-commercial-individual-funding' => [
+            'default' => 'b2b-commercial-individual-funding-5'
+        ],
+
+        'b2b-commercial-individual-asset"' => [
+            'default' => 'b2b-commercial-individual-asset-5'
+        ],
+
+        'b2b-commercial-funding' => [
+            'default' => 'b2b-commercial-funding-5'
+        ],
+
+        'b2b-commercial-asset' => [
+            'default' => 'b2b-commercial-asset-5'
+        ],
+
+        'b2b-consumer-personal' => [
+            'default' => 'b2b-consumer-personal-5'
+        ],
+
+        'b2b-consumer-asset' => [
+            'default' => 'b2b-consumer-asset-5'
+        ],
+        
+        // LENDER SUBMISSION
+        'lender-submission-nowfinance' => [
+            'default' => 'lender-submission-now-finance-2',
+            'asset'   => 'lender-submission-now-finance-1'
+        ],
+         
+        'lender-submission-societyone' => [
+            'default' => 'lender-submission-society-one-4',
+            'asset'   => 'lender-submission-society-one-3'
+        ],
+    ],
+    
+    /**
+     * TERM GROUP MAP
+     */
+    'term_group' => [
+
+        'Plenti' => [
+            'default' => 'plenti-asset-submission',
+        ],
+
+        'NowFinance' => [
+            'default'    => 'now-pl-submission-individual',
+            'individual' => 'now-pl-submission-individual',
+            'joint'      => 'now-pl-submission-joint'
+        ],
+
+        'SocietyOne' => [
+            'default' => 'society-pl-submission'
+        ]
+    ]
+
+];
+

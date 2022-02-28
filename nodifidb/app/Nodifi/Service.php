@@ -5,6 +5,8 @@ namespace App\Nodifi;
 use App\Http\Helpers\Tests\CommonHelpers;
 use Exception;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Artisan;
+
 
 abstract class Service
 {
@@ -68,8 +70,16 @@ abstract class Service
 
     public $responseStatus = 200;
 
-    public function __construct($data, $isQueryService = true)
-    {
+    /**
+     * $data = default/legacy 
+     * $isQueryService = default/legacy 
+     * $name = added to set name instead of request payload and run service in other php class
+     */
+    public function __construct($data, $isQueryService = true, $name = null)
+    {   
+        if (!is_null($name))
+            $this->name = $name;
+
         $this->data = $data;
         $this->isQueryService = $isQueryService;
     }
@@ -146,7 +156,6 @@ abstract class Service
          * *    ...
          * * ]
          */
-
         return $this->queryParams()[$this->name()] ?? null;
     }
 

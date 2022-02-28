@@ -1,0 +1,325 @@
+<?php
+
+namespace App\Nodifi\Services;
+
+use App\Nodifi\Service;
+use App\Nodifi\Services\CalculateService;
+use App\Nodifi\Services\InitStatusesService;
+use Illuminate\Support\Facades\Artisan;
+use App\Http\Helpers\JsonApi\Resources;
+use App\Jobs\CreateBox as BoxJob;
+use App\Models\Flex\Flow;
+use Illuminate\Support\Arr;
+
+
+
+class InitDataService extends Service
+{
+    protected $name = 'init-data';
+
+    protected function runService()
+    {
+        $data = $this->data()['data'] ?? null;
+
+        if (empty($data)) {
+            $this->responseStatus = 400;
+            $this->responseData = ['message'=> 'Invalid request'];
+            return;
+        }
+
+        // lets loop on init data to be procecessed
+        $response = [];
+        foreach($data as $input) {
+            if (strtolower($input['type']) == 'init-flow') {
+                $response['data'][] = $this->initProcessInitFlow($input);
+            }
+        }
+
+        $this->responseStatus = 200;
+        $this->responseData = $response;
+
+    }
+
+    /**
+     * This will process the step initializeation
+    *
+    * @param [type] $payload
+    * @return void
+    */
+    private function initProcessInitFlow($payload) {
+        // get application based on guid in the request payload
+        $app = $this->getApp($payload['input']['guid']);
+
+        if(empty($app->id)) {
+            return [
+                'type'    => 'init-flow',
+                'output'  => null,
+                'message' => 'Application not found',
+            ];
+        }
+
+        // get box info
+        $box = $this->getBox($app->id);
+
+        // get url flow based on flow-slug in the request payload through the init-data-settings config
+        $flowSlug = $this->getUrlFlowSlug($payload['input']['slug'], $app);
+        $flowConfig = $this->getFlowConfig($flowSlug);
+        $flow = [
+            'flow-slug' => $flowSlug, 
+            'config'    =>  $flowConfig
+        ];
+
+         // run calculate service on app w/ app id
+         $this->runCalculate($app->id);
+        
+         // run init statuses service on app w/ app id
+        $this->runInitStatuses($app->id, $flowSlug, $app);
+
+        $calculation = $this->attributesToFields($app->calculation()->first(),  ['application_id', 'created_at', 'updated_at']);
+
+        $loan = $this->attributesToFields($app->loan()->first(), ['application_id', 'created_at', 'updated_at']);
+
+        // process flow status
+        $flowStatusData = $app->flowStatuses()->get();
+        $flow_statuses = [];
+        foreach($flowStatusData as $fs) {
+            $flow_statuses[] = $this->attributesToFields($fs, ['application_id', 'created_at', 'updated_at']);
+        }
+        
+        // process step status
+        $stepStatusData = $app->stepStatuses()->get();
+        $step_statuses = [];
+        foreach($stepStatusData as $ss) {
+            $step_statuses[] = $this->attributesToFields($ss, ['application_id', 'created_at', 'updated_at']);
+        }
+
+        $lenderSelected = $loan['attributes']['quoted_lender_selected'] ?? '';
+        $term_group = $this->getTermGroupSlug($lenderSelected , $app);
+
+        $attr= $this->attributesToFields($app);
+        $id = $attr['id'];
+        $attributes = $attr['attributes'];
+        $relationships = $this->getApplicationRelationships($app);
+
+
+        // lets construct the response
+        $response = [];
+        data_set($response, 'type', 'init-flow');
+        data_set($response, 'output.application.data.id', $id);
+        data_set($response, 'output.application.data.attributes', $attributes);
+        data_set($response, 'output.application.data.relationships', $relationships);
+        data_set($response, 'output.application.included.loan', $loan);
+        data_set($response, 'output.application.included.calculation', $calculation);
+        data_set($response, 'output.application.included.flow-statuses', $flow_statuses);
+        data_set($response, 'output.application.included.step-statuses', $step_statuses);
+        data_set($response, 'output.application.included.box', $box);
+        data_set($response, 'output.flow', $flow);
+        data_set($response, 'output.term-group', $term_group);
+
+        return $response;
+    }
+
+    /**
+     * This will return box data depending on the application id.
+     * It always expects for application applicationId
+     *
+     * @param [type] $applicationId
+     * @return void
+     */
+    private function getBox($applicationId) {
+        $result = [
+            'folder-status' => 'new',
+            'data' => []
+        ];
+        // lets query if box folder exist
+        $boxInfo = Resources::getClass('boxes')::where(['application_id' => $applicationId])->first();
+
+        if (empty($boxInfo)) { 
+            dispatch(new BoxJob($applicationId));
+            return $result;
+        } 
+
+        $data = $this->attributesToFields($boxInfo);
+        
+        $id = $data['id'];
+        $attributes = $data['attributes'];
+
+        $response = [];
+        data_set($response, 'type', 'boxes');
+        data_set($response, 'data.id', $id);
+        data_set($response, 'data.attributes', $attributes);
+        return $response;
+    }
+
+    /**
+     * this will prepare the data of application
+     * relationships
+     *
+     * @param [type] $app
+     * @return void
+     */
+    private function getApplicationRelationships($app) 
+    {
+        $requestUrl = url()->current();
+        $excludeResource = [
+            'users',
+            'validations',
+            'mapping-results',
+            'event-logs'
+        ];
+        $resultData = [];
+        
+        $relatedResource =  Resources::getRelatedAliases('applications');
+        foreach($relatedResource as $resourceName => $resource) {
+            $data['data'] = [];
+
+            if (in_array($resourceName, $excludeResource)) {
+                $url = substr($requestUrl, 0, strpos($requestUrl,'run'));
+                $data['data'][] = [
+                    'meta'  => ['data-excluded' => 1],
+                    'links' => [
+                        'self'    => $url . 'applications/' . $app->id . '/relationships/' . $resourceName,
+                        'related' => $url . 'applications/' . $app->id . '/' . $resourceName
+                    ]
+                ];
+                $resultData[$resourceName] =   $data;
+                continue;
+            }
+              
+
+            $items = $app->{$resource}()->get();
+
+            foreach($items as $item) {
+                $type =  empty($item->type) ? $item->baseRoute : $item->type;
+                $type = empty($type) ? $resourceName : $type;
+
+                $data['data'][] = [
+                    'type' => $type,
+                    'id'   => $item->id,
+                ];  
+            }
+
+            $resultData[$resourceName] =   $data;
+        }
+
+        return $resultData;
+    }
+
+
+    /**
+     * @param [type] $guid
+     * @return application
+     */
+    private function getApp($guid)
+    {
+        return Resources::getClass('applications')::guid($guid);
+    }
+    
+
+    /**
+     * @param [type] $applicationId
+     * @return void
+     */
+    private function runCalculate($applicationId)
+    {
+        $calculate = new CalculateService(["data" => ["application-id" => $applicationId]]);
+        $calculate->runService();
+    }
+
+    /**
+     * @param [type] $slug
+     * @return flow
+     * @return app
+     */
+    private function getUrlFlowSlug($slug, $app)
+    {
+        Artisan::call('config:clear');
+        $config = config('init-data-settings');
+
+        if ($this->isAsset($app)) {
+            return $config['flow_group'][$slug]['asset'] ?? $slug;
+        }
+        return $config['flow_group'][$slug]['default']?? $slug;
+   }
+
+    /**
+     *
+     * @param [type] $flowSlug
+     * @return flow config
+     */
+    private function getFlowConfig($flowSlug)
+    {
+        return Flow::where('slug', $flowSlug)->first()->config ?? null;
+    }
+
+    /**
+     * @param [type] $applicationId
+     * @param [type] $flow
+     * @return void
+     */
+    private function runInitStatuses($applicationId, $flowSlug, $app)
+    {
+        $initStatuses = new InitStatusesService([]);
+        $initStatuses->setParams( $flowSlug, $app);
+        $initStatuses->runService();
+    }
+
+    /**
+     * This will just prepare the data to needed format
+     *
+     * @param [type] $resourceData
+     * @param array $exceptFields
+     * @return void
+     */
+    private function attributesToFields($resourceData, $exceptFields = []) {
+        $id = $resourceData->id ?? null;
+        $attributes = [];    
+        foreach($resourceData->getAttributes() as $k => $v) {
+            if (in_array($k, $exceptFields) || $k == 'id')
+                continue;
+
+            $attributes[$k] = $v;
+        }
+
+        return [
+            'id' => $id,
+            'attributes' => $attributes
+        ];
+    }
+
+    /**
+     * @param [type] $app
+     * @return boolean
+     */
+    private function isAsset($app)
+    {
+        return $app->loan()->first()->loan_type === 'Asset Finance' ? true : false;
+    }
+
+    /**
+     * @param [type] $lender
+     * @param [type] $app
+     * @return termGroupSlug
+     */
+    private function getTermGroupSlug($lender, $app)
+    {
+        Artisan::call('config:clear');
+        $config = config('init-data-settings');
+
+        if ($this->isIndividual($app)) {
+            return $config['term_group'][$lender]['individual'] ?? $config['term_group'][$lender]['default'] ?? null;
+        }
+
+        return $config['term_group'][$lender]['joint'] ?? $config['term_group'][$lender]['default'] ?? null;
+    }
+
+    /**
+     * @param [type] $app
+     * @return boolean
+     */
+    private function isIndividual($app)
+    {
+        return strpos($app->calculation()->first()->application_type, 'Individual') ? true : false;
+    }
+
+}
