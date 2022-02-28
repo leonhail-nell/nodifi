@@ -19,13 +19,14 @@ class Flow extends FlexModel
     protected $fillable = ['slug', 'description', 'controller', 'config'];
 
     protected $casts = [
-        'id'           => 'integer',
-        'slug'         => 'string',
-        'description'  => 'string',
-        'controller'   => 'string',
-        'config'       => 'object',
-        'created_at'   => 'datetime',
-        'updated_at'   => 'datetime',
+        'id'             => 'integer',
+        'slug'           => 'string',
+        'description'    => 'string',
+        'controller'     => 'string',
+        'config'         => 'object',
+        'parent_flow_id' => 'integer',
+        'created_at'     => 'datetime',
+        'updated_at'     => 'datetime',
     ];
 
     protected const FOREIGN_KEY_NAME = 'flow_id';
@@ -109,12 +110,21 @@ class Flow extends FlexModel
     {
         $config = [];
         $flows = ($id) ? [Flow::find($id)] : Flow::all();
-
+    
         foreach ($flows as $flow) {
             $tags = $flow->tags()->get();
 
             foreach ($tags as $tag) {
                 $config['flow']['tags'][] = $tag->name;
+            }
+
+           // parent flow 
+           $parentFlow = Flow::find($flow->parent_flow_id);
+            if(!empty($parentFlow)) {
+                $config['flow']['parent-flow'] = [
+                    'id'   => $parentFlow->id,
+                    'slug' => $parentFlow->slug
+                ];
             }
 
             $redirect = $flow->redirect()->first();
@@ -128,7 +138,6 @@ class Flow extends FlexModel
 
             foreach ($steps as $step) {
                 $layout = $step->layout()->first();
-
                 $step_config = [
                     'id' => $step->id,
                     'name' => $step->name,
@@ -140,6 +149,16 @@ class Flow extends FlexModel
                         'spaces' => [],
                     ],
                 ];
+
+                // steps.listeners
+                if (count($step->listeners()->get()) > 0) {
+                    $stepListeners = $step->listeners()->get();
+                    $step_config['listeners'] = [];
+                    foreach($stepListeners as $stepListener) {
+                        $listenerConfig = SELF::constructListenerConfig($step, $stepListener->id, 'steps');
+                        $step_config['listeners'][] = $listenerConfig;
+                    }
+                }
 
                 $states = $step->states()->get();
 
@@ -186,13 +205,30 @@ class Flow extends FlexModel
                         $settings = $block->settings()->get();
 
                         foreach ($settings as $setting) {
-                            $setting = [
-                                'name' => $setting->name,
-                                'value' => $setting->value,
+                            // default value
+                            $settingValue =  $setting->value;
+
+                            // lets check the value for listeners then overwrite
+                            $values = json_decode($settingValue, true);
+                            $settingConfig = [];
+                            if(is_array($values) && count($values) > 0) {
+                                foreach($values as $value) {
+                                    if (!empty($value['listeners']) && intval($value['listeners']) > 0) {
+                                        $listenerConfig = SELF::constructListenerConfig($setting, $value['listeners'], 'settings');
+                                        $value['listeners'] = $listenerConfig;
+                                    }
+                                    $settingConfig[] = $value;
+                                }
+                                $settingValue = $settingConfig;
+                            }
+
+                            $settingConfig = [
+                                'name'    => $setting->name,
+                                'value'   => $settingValue,
                                 'context' => $setting->context,
                             ];
 
-                            $block_config['settings'][] = $setting;
+                            $block_config['settings'][] = $settingConfig;
                         }
 
                         $space_config['blocks'][] = $block_config;
@@ -206,5 +242,51 @@ class Flow extends FlexModel
         }
 
         return json_encode($config);
+    }
+
+
+    /**
+     * This will return constructed listener config
+     */
+    private static function constructListenerConfig($listenerable, $listenerId, $listenerableType )
+    {
+
+        $listenersConfig = [];
+        $listeners = $listenerable->listeners()->get();
+        foreach($listeners as $listener) {
+            // since there is a possibility of multiple listeners in one event
+            // we only need the specific listener if within the steps config
+            if ( $listenerableType == 'steps' && intval($listenerId) != $listener->id )
+                continue;
+            
+            if ($listenerableType == 'settings' && in_array($listener->id, $listenerId))
+                continue;
+                
+
+                
+
+
+            $event = $listener->event()->first();
+            $config['event']= [
+                'id'   => $event->id,
+                'name' => $event->name
+            ];
+
+            $method = $listener->method()->where('id', $listener->method_id)->first();
+            $methodType = $method->methodType()->first();
+            $config['method'] = [
+                'side'      => $methodType->side,
+                'name'      => $methodType->name,
+                'arguments' => $method->arguments
+            ];
+
+            $listenersConfig[] = $config;
+
+            // since steps properly seeded in listeners
+            if ($listenerableType == 'steps')
+                $listenersConfig = $config;
+        }
+
+       return $listenersConfig;
     }
 }

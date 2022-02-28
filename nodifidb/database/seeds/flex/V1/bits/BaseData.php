@@ -121,6 +121,23 @@ class BaseData
         ['name' => 'Disclaimers1'],
         ['name' => 'AppSubmitter3'],
         ['name' => 'Entities1'],
+        ['name' => 'Header3'],
+        ['name' => 'ApplicantCreator1'],
+        ['name' => 'PurchaseEditor6'],
+        ['name' => 'ReferenceEditor2'],
+        ['name' => 'InviteApplicantButton1'],
+        ['name' => 'SaveButton1'],
+        ['name' => 'DeletePersonRecordButton1'],
+        ['name' => 'EditPersonRecordButton1'],
+        ['name' => 'SubNavigation1'],
+        ['name' => 'ApplicantEditor5'],
+        ['name' => 'IdentificationEditor1'],
+        ['name' => 'CreditHistoryEditor2'],
+        ['name' => 'ResidentialHistoryEditor5'],
+        ['name' => 'EmploymentHistoryEditor4'],
+        ['name' => 'AssetEditor1'],
+        ['name' => 'LiabilityEditor1'],
+        ['name' => 'ExpenseEditor1'],
     ];
 
     // !! IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE SUBSCRIPTIONS ARRAY.
@@ -157,6 +174,13 @@ class BaseData
         ['side' => 'client', 'name' => 'allPreviousStepsAreValid'],
         ['side' => 'server', 'name' => 'evaluateConditions'],
         ['side' => 'server', 'name' => 'allPreviousStepsAreValid'],
+        ['side' => 'client', 'name' => 'flexRedirect'],
+        ['side' => 'client', 'name' => 'flexInviteApplicant'],
+        ['side' => 'client', 'name' => 'flexSaveApplication'],
+        ['side' => 'client', 'name' => 'editEntity'],
+        ['side' => 'client', 'name' => 'flexSave'],
+        ['side' => 'client', 'name' => 'flexDelete'],
+        ['side' => 'client', 'name' => 'flexSaveAndRedirect'],
     ];
 
     // !! IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE METHOD TYPES ARRAY.

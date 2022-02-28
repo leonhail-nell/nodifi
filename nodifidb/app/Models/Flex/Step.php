@@ -51,6 +51,7 @@ class Step extends FlexModel
             'layout'   => null,
             'statuses' => null,
             'states'   => null,
+            'listeners' => null,
         ];
     }
 
@@ -78,4 +79,10 @@ class Step extends FlexModel
     {
         return $this->hasMany("$this->modelPath\State");
     }
+
+    public function listeners()
+    {
+        return $this->morphMany("$this->modelPath\Listener", "listenerable");
+    }
+    
 }
