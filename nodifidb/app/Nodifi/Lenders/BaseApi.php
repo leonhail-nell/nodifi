@@ -12,14 +12,16 @@ use Str;
 
 abstract class BaseApi
 {
-    public $application;
+    public $application, $payload;
 
     //* list of endpoints you want to send a notification
     protected $notifEndpoints = [
         'lenderApplication',
         'lenderApplication?version=v2',
         'get-quote',
-        'submit-application'
+        'submit-application',
+        'customerApplicationSubmission',
+        'getCustomerAccessSeekerEligibility'
     ];
 
     public function __construct($application, $lenderKey)
