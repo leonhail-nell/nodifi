@@ -138,6 +138,12 @@ class BaseData
         ['name' => 'AssetEditor1'],
         ['name' => 'LiabilityEditor1'],
         ['name' => 'ExpenseEditor1'],
+        ['name' => 'LenderPlentiEntities1'],
+        ['name' => 'LenderNowFinanceSpouse1'],
+        ['name' => 'LenderSocietyOnePeople1'],
+        ['name' => 'LenderPlentiDisclaimers1'],
+        ['name' => 'LenderNowFinanceDisclaimers1'],
+        ['name' => 'LenderSocietyOneDisclaimers1'],
     ];
 
     // !! IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE SUBSCRIPTIONS ARRAY.
@@ -181,6 +187,7 @@ class BaseData
         ['side' => 'client', 'name' => 'flexSave'],
         ['side' => 'client', 'name' => 'flexDelete'],
         ['side' => 'client', 'name' => 'flexSaveAndRedirect'],
+        ['side' => 'server', 'name' => 'isApplicationTypeConsumerIndividualNonBorrowingSpouse'],
     ];
 
     // !! IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE METHOD TYPES ARRAY.

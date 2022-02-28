@@ -671,9 +671,14 @@ class BaseData
             'config' => 'common/lender-submission-plenti-1.json',
         ],
         [
-            'slug' => 'lender-submission-now-finance-1',
-            'description' => 'Lender submission flows for now finance lender w/ theme support.',
-            'config' => 'common/lender-submission-now-finance-1.json',
+            'slug' => 'lender-submission-nowfinance-1',
+            'description' => 'Lender submission flows for nowfinance lender w/ theme support.',
+            'config' => 'common/lender-submission-nowfinance-1.json',
+        ],
+        [
+            'slug' => 'lender-submission-societyone-1',
+            'description' => 'Lender submission flows for societyone lender w/ theme support.',
+            'config' => 'common/lender-submission-societyone-1.json',
         ],
 
         // version 5 flows

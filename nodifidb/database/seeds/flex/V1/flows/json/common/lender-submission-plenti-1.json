@@ -52,7 +52,13 @@
 										"name": "StepHeader1"
 									},
 									"subscriptions": [],
-									"settings": []
+									"settings": [
+										{
+											"value": "0",
+											"name": "showInviteApplicantButton",
+											"context": "component"
+										}
+									]
 								},
 								{
 									"component": {
@@ -168,11 +174,17 @@
 									"name": "StepHeader1"
 								},
 								"subscriptions": [],
-								"settings": []
+								"settings": [
+									{
+										"value": "0",
+										"name": "showInviteApplicantButton",
+										"context": "component"
+									}
+								]
 							},
 							{
 								"component": {
-									"name": "Entities1"
+									"name": "LenderPlentiEntities1"
 								},
 								"subscriptions": [
 									"Stepable"
@@ -283,11 +295,17 @@
 									"name": "StepHeader1"
 								},
 								"subscriptions": [],
-								"settings": []
+								"settings": [
+									{
+										"value": "0",
+										"name": "showInviteApplicantButton",
+										"context": "component"
+									}
+								]
 							},
 							{
 								"component": {
-									"name": "Disclaimers1"
+									"name": "LenderPlentiDisclaimers1"
 								},
 								"subscriptions": [
 									"Stepable"
@@ -353,7 +371,7 @@
 				}
 			},
 			{
-				"name": "Submit",
+				"name": "Notes and Documents",
 				"icon": "mdi-widgets",
 				"can-bypass": 0,
 				"css-class": "lender-plenti",
@@ -398,7 +416,13 @@
 									"name": "StepHeader1"
 								},
 								"subscriptions": [],
-								"settings": []
+								"settings": [
+									{
+										"value": "0",
+										"name": "showInviteApplicantButton",
+										"context": "component"
+									}
+								]
 							},
 							{
 								"component": {
