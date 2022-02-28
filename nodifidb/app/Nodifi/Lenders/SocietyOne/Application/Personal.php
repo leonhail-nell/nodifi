@@ -18,6 +18,7 @@ class Personal extends BaseApi
     const LENDER_NAME = 'api-personal-society-one';
 
     const LOAN_TYPE = 'personal';
+    const TERM_GROUP_SLUG = 'society-pl-submission';
 
     private $request;
     private $endpoint = 'submit-application';
@@ -135,44 +136,17 @@ class Personal extends BaseApi
         ];
     }
 
-    private function sampleResponse()
-    {
-        return [
-            "quoteRequest"=> [
-                "applicationId"=> "db92f9de-c9f3-42c4-bd27-dc292a5eebe7",
-                "createdAt"=> "2022-02-16T00=>18=>54.526Z",
-                "amount"=> 45000,
-                "term"=> 3,
-                "repaymentFrequency"=> "Monthly",
-                "brokerServiceFee"=> 1000
-            ],
-            "quotes"=> [
-                [
-                    "loanType"=> "Unsecured",
-                    "repaymentAmount"=> 1542.81,
-                    "interestRate"=> 11.49,
-                    "totalLoanAmount"=> 46595,
-                    "establishmentFee"=> 595
-                ],
-                [
-                    "loanType"=> "Secured",
-                    "repaymentAmount"=> 1520.18,
-                    "interestRate"=> 10.49,
-                    "totalLoanAmount"=> 46595,
-                    "establishmentFee"=> 595,
-                    "minSecurityValue"=> 5000
-                ]
-            ],
-            "statusCode"=> 200
-        ];
-
-    }
-
     private function getQuote()
     {
         $application = $this->application;
         $loan = $application->loan;
         $person = $application->getPrimaryPerson();
+
+         // * Terms and Conditions -------------------------------------
+
+        $terms = LenderHelpers::getTermsPerLender(self::TERM_GROUP_SLUG);
+        $commitments = $application->commitments;
+        $commitedTerms = LenderHelpers::getCommitedTermPerLender($commitments, $terms);
 
         // * Financial Objects -------------------------------------
 
@@ -222,9 +196,9 @@ class Personal extends BaseApi
                 'currentEmploymentTimeMonths' => (int) $this->getNumberOfStay($income->start_date, $this->date, 'm') ?? 0,
             ],
             'termsAndConditions' => [
-                'privacyDisclosureStatement' => true, //* need to add this in terms and conditions, temporarily set this to true
-                'electronicCommunicationConsent' => true,
-                'creditCheckConsent' => true,
+                'privacyDisclosureStatement' => LenderHelpers::getCommitment($commitedTerms, 'society-privacy-disclosure-001'),
+                'electronicCommunicationConsent' => LenderHelpers::getCommitment($commitedTerms, 'society-privacy-disclosure-001'),
+                'creditCheckConsent' => LenderHelpers::getCommitment($commitedTerms, 'society-credit-check-001'),
             ]
         ];
 
@@ -246,5 +220,38 @@ class Personal extends BaseApi
 
         return $arr;
         
+    }
+
+    private function sampleResponse()
+    {
+        return [
+            "quoteRequest"=> [
+                "applicationId"=> "db92f9de-c9f3-42c4-bd27-dc292a5eebe7",
+                "createdAt"=> "2022-02-16T00=>18=>54.526Z",
+                "amount"=> 45000,
+                "term"=> 3,
+                "repaymentFrequency"=> "Monthly",
+                "brokerServiceFee"=> 1000
+            ],
+            "quotes"=> [
+                [
+                    "loanType"=> "Unsecured",
+                    "repaymentAmount"=> 1542.81,
+                    "interestRate"=> 11.49,
+                    "totalLoanAmount"=> 46595,
+                    "establishmentFee"=> 595
+                ],
+                [
+                    "loanType"=> "Secured",
+                    "repaymentAmount"=> 1520.18,
+                    "interestRate"=> 10.49,
+                    "totalLoanAmount"=> 46595,
+                    "establishmentFee"=> 595,
+                    "minSecurityValue"=> 5000
+                ]
+            ],
+            "statusCode"=> 200
+        ];
+
     }
 }

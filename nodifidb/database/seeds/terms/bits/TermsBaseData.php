@@ -136,6 +136,21 @@ class TermsBaseData
             'description' => '*joint application',
             'content' => 'now/now-equifax-verification-exchange-002.jsonc',
         ],
+
+        // society one pl-submission
+        [
+            'slug' => 'society-privacy-disclosure-001',
+            'description' => '',
+            'content' => 'society/society-privacy-disclosure-001.jsonc',
+        ],
+        [
+            'slug' => 'society-credit-check-001',
+            'description' => '',
+            'content' => 'society/society-credit-check-001.jsonc',
+        ],
+
+
+
     ];
 
     public static function terms()
