@@ -71,14 +71,13 @@ class SubmitApplication extends BaseApi
 
         $livingExpensesDetails = $this->getLivingExpensesDetails($this->expenses, $this->enums);
         $accomodationExpensesDetails = $this->getAccommodationExpensesDetails($this->liabilities, $this->enums);
-
+        
+        $this->isJointApplication = ($this->calculation->application_type == 'Consumer - Joint') ? 1 : 0;
         $termGroup = ($this->isJointApplication) ? self::NOW_FINANCE_JOINT_SLUG : self::NOW_FINANCE_INDIVIDUAL_SLUG;
         $application = $this->data();
         $params = [$application, $termGroup, $this->isJointApplication];
 
         $termCommitments = $this->getTermCommitments($params);
-        
-        dd($termCommitments);
         
         $primaryApplicantExp = $this->primaryApplicant->expenses()->first();
         $primaryApplicantInc = $this->primaryApplicant->incomes()->first();

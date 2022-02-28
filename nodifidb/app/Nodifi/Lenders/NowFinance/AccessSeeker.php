@@ -23,22 +23,6 @@ class AccessSeeker
         $this->enums = $enums;
     }
     
-    public function runLender()
-    {
-        
-        dd($this->payload,$this->request);
-
-        $response = $this->post($this->request, $this->endpoint);
-
-        if (is_array($response)) {
-            abort('400', $response['message']);
-        }
-
-        $accessSeeker = json_decode($response, true);
-
-        return [$accessSeeker['data']['customerId'], $accessSeeker['data']['hash']]; 
-    }
-
     public function setPayload()
     {
         $liabilities = $this->primaryApplicant->liabilities()->get();
