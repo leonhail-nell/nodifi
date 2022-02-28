@@ -212,4 +212,9 @@ return [
         'active'      => 1,
         'name'        => 'lender_now_finance_partner_employed',
     ],
+    [
+        'id'          => '43',
+        'active'      => 1,
+        'name'        => 'lender_society_one_occupation',
+    ],
 ];

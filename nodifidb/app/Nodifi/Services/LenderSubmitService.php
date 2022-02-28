@@ -23,7 +23,7 @@ class LenderSubmitService extends Service
 
         [$lenderLogo, $lenderName, $assetType] = config('lenders.'.$lenderSelected);
 
-        $lenderServiceFolder = self::LENDERS_PATH.$lenderName;
+        $lenderServiceFolder = self::LENDERS_PATH.str_replace(' ', '', $lenderName);
 
         $lenderServiceClass = $lenderServiceFolder.'\\Application\\'.$assetType;
 

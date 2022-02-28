@@ -2186,4 +2186,40 @@ return [
             'rule' => 'nullable',
         ],
     ],
+       [
+        'id' => '154',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '12-43', // lender_society_one_occupation
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'string',
+        ],
+    ],
+    [
+        'id' => '155',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '12-43', // lender_society_one_occupation
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '156',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '12-43', // lender_society_one_occupation
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'in:'.implode(',', config('values.lenders.society_one.occupation')),
+        ],
+    ]
 ];

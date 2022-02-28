@@ -156,6 +156,7 @@ class LeadCompleted implements ShouldQueue
         $loanType = self::getLeadLoanType($lead);
         $posPath = ($loanType == 'Unsecured Personal Loan' || $loanType == 'Business Funding' || $loanType == 'Property') ? 'LPA - Loan' : 'LPA - Roles';
         $isPMC = $lead->where('form', 'Price My Car')->exists();
+        $nod_submission_type = Helpers::setSubmissionType(self::$application);
 
         $finalJSONList = [
 
@@ -179,11 +180,13 @@ class LeadCompleted implements ShouldQueue
             'Status'                            =>      'New',
             'Channel__c'                        =>      self::$channel,
             'Partition__c'                      =>      self::$partition,
-            'NODIFI_Submission_Type__c'         =>      'Lead',
+            'NODIFI_Submission_Type__c'         =>      (self::$partition == 'Nodifi' && !$isPMC) ? $nod_submission_type : null,
             'Lead_Loan_Amount__c'               =>      $lead->purchase_1_purchase_price ?? null,
             'Purchase_Price__c'                 =>      $lead->purchase_1_purchase_price ?? null,
             'Is_FullApp__c'                     =>      false,
-            'LeadSource'                        =>      $isPMC ? 'Price My Car' : null
+            'LeadSource'                        =>      $isPMC ? 'Price My Car' : null,
+            'Is_Hybrid_TnF__c'                  =>      self::$application->hybrid_tnf ? true : false,
+
         ];
 
         // * Set Introducer / Introducer Support -------------------------
