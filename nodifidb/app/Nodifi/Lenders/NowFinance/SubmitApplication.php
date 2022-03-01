@@ -16,7 +16,7 @@ class SubmitApplication extends BaseApi
     const NOW_FINANCE_JOINT_SLUG = 'now-pl-submission-joint';
 
     private $endpoint = 'customerApplicationSubmission';
-    private $income, $loan, $primaryApplicant, $occupancies, $liabilities, $expenses, $isJointApplication, $customerId, $hash;
+    private $income, $loan, $primaryApplicant, $occupancies, $liabilities, $expenses, $isJointApplication, $customerId, $hash,$commitments,$appType;
 
     protected function runLender()
     {
@@ -27,10 +27,13 @@ class SubmitApplication extends BaseApi
         $this->applicants = $application->people()->has('parentParts')->get();
         $this->liabilities = $application->liabilities()->get();
         $this->expenses = $application->expenses()->get();
+        $this->commitments = $application->commitments;
+        $this->appType = ($this->calculation->application_type == 'Consumer - Joint') ? 'joint' : 'individual';
         
         //run access Seeker
         $accessSeeker = new AccessSeeker($application,$this->enums);
         $this->payload = $accessSeeker->setPayload();
+        $this->payload["access_seeker_authorisation"] = $this->commit($this->commitments, $this->enums['access_seeker_authorisation'][$this->appType]);
         $this->setRequest();
         
         $response = $this->post($this->request, $accessSeeker->endpoint);
@@ -72,13 +75,6 @@ class SubmitApplication extends BaseApi
         $livingExpensesDetails = $this->getLivingExpensesDetails($this->expenses, $this->enums);
         $accomodationExpensesDetails = $this->getAccommodationExpensesDetails($this->liabilities, $this->enums);
         
-        $this->isJointApplication = ($this->calculation->application_type == 'Consumer - Joint') ? 1 : 0;
-        $termGroup = ($this->isJointApplication) ? self::NOW_FINANCE_JOINT_SLUG : self::NOW_FINANCE_INDIVIDUAL_SLUG;
-        $application = $this->data();
-        $params = [$application, $termGroup, $this->isJointApplication];
-
-        $termCommitments = $this->getTermCommitments($params);
-        
         $primaryApplicantExp = $this->primaryApplicant->expenses()->first();
         $primaryApplicantInc = $this->primaryApplicant->incomes()->first();
 
@@ -86,9 +82,15 @@ class SubmitApplication extends BaseApi
 
         $livingExpensesPayedByPartner = (! empty($primaryApplicantExp->lender_now_finance_living_expenses_payed_by_partner)) ? $primaryApplicantExp->lender_now_finance_living_expenses_payed_by_partner : 0;
 
-        $this->payload = array_merge($applicantEmployerDetails, $livingExpensesDetails, $accomodationExpensesDetails, $termCommitments, [
+        $this->payload = array_merge($applicantEmployerDetails, $livingExpensesDetails, $accomodationExpensesDetails,[
             'customer_id'=> "".$this->customerId,
             'hash'=> "".$this->hash,
+            
+            "accuracy_acknowledgement"=> $this->commit($this->commitments, $this->enums['accuracy_acknowledgement'][$this->appType]),
+            "privacy_consent_provided"=> $this->commit($this->commitments, $this->enums['privacy_consent_provided'][$this->appType]),
+            "discretionary_expenses_acknowledgement"=> $this->commit($this->commitments, $this->enums['discretionary_expenses_acknowledgement'][$this->appType]),
+            "electronic_communication_acknowledgement"=> $this->commit($this->commitments, $this->enums['electronic_communication_acknowledgement'][$this->appType]),
+            "equifax_ve_acknowledgement"=> $this->commit($this->commitments, $this->enums['equifax_ve_acknowledgement'][$this->appType]),
 
             'partner_employed'=> $primaryApplicantInc->lender_now_finance_partner_employed,
             'accommodations_payed_by_partner'=> $accommodationPayedByPartner,
