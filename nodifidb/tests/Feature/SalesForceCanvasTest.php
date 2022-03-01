@@ -101,7 +101,7 @@ class SalesForceCanvasTest extends TenantedTestCase
             ->post(route('authorise-salesforce-canvas', [
                 'signed_request' => $this->signedContext($payload),
             ]))
-            ->assertRedirectContains(getNodifiCloudUrl().'/login/salesforce/redirect?access_token=');
+            ->assertRedirectContains(getNodifiCloudUrl('/login/salesforce/redirect', ['access_token' => '']));
 
         $this->assertSame(1, $user->tokens()->count());
     }
