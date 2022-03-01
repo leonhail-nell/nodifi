@@ -183,14 +183,14 @@ class SubmitApplication extends BaseApi
                     'term' => $this->getRequestedTerm($loan->quoted_term_months),
                     'financeType' => $this->enums['finance_type'][$loan->sale_type] ?? null,
                     'saleType' => $this->enums['sale_type'][$loan->sale_type] ?? null,
-                    'deposit' => (int) $purchase->cash_deposit + (int) $purchase->trade_in_amount,
+                    'deposit' => $this->loanType == 'asset' ? (int) $purchase->cash_deposit + (int) $purchase->trade_in_amount ?? 0 : 0,
                     'addon' => '0', 
-                    'purchasedPrice' => (int) $purchase->purchase_price ?? null,
-                    'vehicleCondition' => $purchase->condition ?? null,
-                    'modelYear' => $purchase->year_of_manufacture ?? null,
+                    'purchasedPrice' => $this->loanType == 'asset' ? (int) $purchase->purchase_price ?? 0 : 0,
+                    'vehicleCondition' => $this->loanType == 'asset' ? $purchase->condition ?? null : null,
+                    'modelYear' => $this->loanType == 'asset' ? $purchase->year_of_manufacture ?? null: null,
                 ],
                 'borrowerMetaInfo' => [
-                    'sourceFromApi' => true,
+                    'sourceFromApi' => true
                 ],
             ],
         ];
