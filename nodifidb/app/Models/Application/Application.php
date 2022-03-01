@@ -12,6 +12,7 @@ use Illuminate\Support\Str;
 class Application extends Model
 {
     protected $fillable = [
+        'guid',
         'meta_data',
         'archived_at',
         'tnf',
