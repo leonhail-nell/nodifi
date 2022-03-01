@@ -231,12 +231,14 @@ class QuoteController extends NodifiApiController
                 $result['lenders'][$lender] = $nv1Lenders[$lender];
                 unset($includedLenders[$key]);
             } else {
-                $nonProxyLenders = new LenderApiController($lender, $application);
-                $nonProxyLenders = $nonProxyLenders->run();
+                if(substr($lender,0,3) == "api"){
+                    $nonProxyLenders = new LenderApiController($lender, $application);
+                    $nonProxyLenders = $nonProxyLenders->run();
 
-                if ($nonProxyLenders) {
-                    $result['lenders'] = array_merge($result['lenders'], $nonProxyLenders);
-                    unset($includedLenders[$key]);
+                    if ($nonProxyLenders) {
+                        $result['lenders'] = array_merge($result['lenders'], $nonProxyLenders);
+                        unset($includedLenders[$key]);
+                    }
                 }
             }
         }
