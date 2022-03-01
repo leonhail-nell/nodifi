@@ -1,3 +1,3 @@
 {
-  "message": "B2B users cannot adopt applications."
+  "message": "{{ $type ?? 'B2B' }} users cannot adopt applications."
 }

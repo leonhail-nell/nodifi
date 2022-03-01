@@ -25,7 +25,7 @@ class AdoptApplicationServiceTest extends TenantedTestCase
         $this
             ->postJson(route('run-service', 'adopt'), [
                 'data' => [
-                    'application-id' => $application->guid,
+                    'application-guid' => $application->guid,
                     'user-id' => $user->id,
                 ],
             ], $this->authenticateAs($user))
@@ -55,7 +55,7 @@ class AdoptApplicationServiceTest extends TenantedTestCase
         $this
             ->postJson(route('run-service', 'adopt'), [
                 'data' => [
-                    'application-id' => $application->guid,
+                    'application-guid' => $application->guid,
                     'user-id' => $user->id,
                 ],
             ], $this->authenticateAs($actor))
@@ -78,10 +78,10 @@ class AdoptApplicationServiceTest extends TenantedTestCase
             ->postJson(route('run-service', 'adopt'), [
                 'data' => [
                     'user-id' => $user->id,
-                    'application-id' => $application->guid,
+                    'application-guid' => $application->guid,
                 ],
             ], $this->authenticateAs($user))
-            ->assertJsonValidationErrors('application-id')
+            ->assertJsonValidationErrors('application-guid')
             ->assertStatus(422);
 
         tap($application->refresh(), function (Application $application) use ($user, $owner) {
@@ -93,6 +93,9 @@ class AdoptApplicationServiceTest extends TenantedTestCase
     /** @test */
     public function it_cannot_adopt_an_application_to_a_user_that_does_not_exist()
     {
+        /** @var \App\User $user */
+        $user = FactoryHelpers::factory('users')->state('active')->create();
+
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->state('ownerless')->create();
 
@@ -100,13 +103,29 @@ class AdoptApplicationServiceTest extends TenantedTestCase
             ->postJson(route('run-service', 'adopt'), [
                 'data' => [
                     'user-id' => 'fakeyfakerson',
-                    'application-id' => $application->guid,
+                    'application-guid' => $application->guid,
                 ],
-            ], $this->authenticateAs($this->resolveActor('admin')))
+            ], $this->authenticateAs($user))
             ->assertJsonValidationErrors('user-id')
             ->assertStatus(422);
 
         $this->assertTrue($application->owner()->doesntExist());
+    }
+
+    /** @test */
+    public function it_disallows_guest_access_to_adopt_applications()
+    {
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')->state('ownerless')->create();
+
+        $this
+            ->postJson(route('run-service', 'adopt'), [
+                'data' => [
+                    'user-id' => 'inaccessibleanyway',
+                    'application-guid' => $application->guid,
+                ],
+            ], $this->authenticateAsGuest())
+            ->assertForbidden();
     }
 
     /** @test */

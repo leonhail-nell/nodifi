@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Auth;
 class BaseAuthorizer extends AbstractAuthorizer
 {
     protected $resourceType;
-    protected User $authUser;
+    protected ?User $authUser;
     protected $forbiddenMessage = 'Forbidden Access';
 
     // * PARENT ATTRIBUTES / HELPERS
