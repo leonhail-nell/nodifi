@@ -85,7 +85,7 @@ class AuthoriseSalesForceCanvas extends Controller
             ],
             'context.environment.parameters.oppData.guid' => [
                 'required',
-                Rule::exists(Application::class, 'guid'),
+                'uuid',
             ],
         ]);
     }

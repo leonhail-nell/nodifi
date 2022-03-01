@@ -164,7 +164,7 @@ class SalesForceCanvasTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_only_authorises_a_valid_application()
+    public function it_requires_a_valid_opportunity_guid()
     {
         Config::set(['salesforce.canvas.consumer_secret' => 'super-secret']);
 
@@ -178,7 +178,7 @@ class SalesForceCanvasTest extends TenantedTestCase
                             'active' => true,
                         ],
                         'oppData' => [
-                            'guid' => Str::uuid(),
+                            'guid' => 'this is not a guid',
                         ],
                     ],
                 ],
