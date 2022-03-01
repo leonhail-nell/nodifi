@@ -8,25 +8,31 @@ class LenderApiController extends Controller
 {
     private const LENDERS_PATH = 'App\Nodifi\Lenders\\';
 
-    public function run($lenderKey, $application)
+    public function __construct($lenderKey, $application, $class = 'RunQuote')
+    {
+        $this->lenderKey = $lenderKey;
+        $this->application = $application;
+        $this->class = $class;
+    }
+
+    public function run()
     {
         $results = [];
 
-        $lenders = config('lenders');
-        [$lenderLogo, $lenderName, $loanType] = $lenders[$lenderKey];
+        [$logo, $lenderName, $class] = config('lenders.'.$this->lenderKey);
 
-        $lenderClass = self::LENDERS_PATH.str_replace(' ', '', $lenderName).'\Quote\\'.$loanType;
+        $lenderClass = self::LENDERS_PATH.str_replace(' ', '', $lenderName).'\\'.$this->class;
 
         if (! class_exists($lenderClass)) {
             return false;
         }
 
-        $lender = new $lenderClass($application);
+        $lender = new $lenderClass($this->application, $this->lenderKey);
 
         $lenderRes = $lender->run();
 
         if ($lenderRes) {
-            $results[$lenderKey] = $lenderRes;
+            $results[$this->lenderKey] = $lenderRes;
         }
 
         return $results;

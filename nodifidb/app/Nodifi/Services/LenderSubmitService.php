@@ -2,14 +2,13 @@
 
 namespace App\Nodifi\Services;
 
+use App\Http\Controllers\Api\LenderApiController;
 use App\Nodifi\Service;
 
 class LenderSubmitService extends Service
 {
     protected $name = 'lender-submit';
     protected $allowedActions = ['update'];
-
-    private const LENDERS_PATH = 'App\Nodifi\Lenders\\';
 
     protected function runService()
     {
@@ -19,23 +18,15 @@ class LenderSubmitService extends Service
             abort('400', 'No Lenders Attribute');
         }
 
-        $lenderSelected = $data['lenders']['name'];
-
-        [$lenderLogo, $lenderName, $assetType] = config('lenders.'.$lenderSelected);
-
-        $lenderServiceFolder = self::LENDERS_PATH.str_replace(' ', '', $lenderName);
-
-        $lenderServiceClass = $lenderServiceFolder.'\\Application\\'.$assetType;
-
-        if (! class_exists($lenderServiceClass)) {
-            return false;
-        }
+        $lenderKey = $data['lenders']['name'];
 
         $request = $this->data();
         $application = $request['record'];
 
-        $lenderService = new $lenderServiceClass($application);
+        [$logo, $lenderName, $class] = config('lenders.'.$lenderKey);
 
-        return $lenderService->run();
+        $lenderApiClass = new LenderApiController($lenderKey, $application, $class);
+        $lenderApiClass->run();
+
     }
 }
