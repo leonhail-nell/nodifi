@@ -26,7 +26,6 @@
         "spatie/enum": "^3.11",
         "stancl/tenancy": "^2.3",
         "symfony/process": "^4.4",
-        "webpatser/laravel-uuid": "^3.0",
         "wemersonjanuario/wkhtmltopdf-windows": "0.12.2.3"
     },
     "require-dev": {

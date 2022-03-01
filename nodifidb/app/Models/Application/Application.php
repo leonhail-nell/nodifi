@@ -7,7 +7,7 @@ use App\Models\Flex\Step;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
-use Webpatser\Uuid\Uuid;
+use Illuminate\Support\Str;
 
 class Application extends Model
 {
@@ -32,7 +32,7 @@ class Application extends Model
     {
         parent::boot();
         self::creating(function ($model) {
-            $model->guid = (string) Uuid::generate(4);
+            $model->guid = (string) Str::uuid();
         });
     }
 
