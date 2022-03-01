@@ -3,7 +3,6 @@
 namespace App\Models\Application;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Collection;
 
 class Expense extends Model
 {
@@ -25,6 +24,8 @@ class Expense extends Model
         'living_insurance',
         'living_education',
         'living_other_living_expenses',
+        'lender_now_finance_accommodations_payed_by_partner',
+        'lender_now_finance_living_expenses_payed_by_partner'
     ];
 
     /**
@@ -58,6 +59,8 @@ class Expense extends Model
         'living_insurance'             => 'double',
         'living_education'             => 'double',
         'living_other_living_expenses' => 'double',
+        'lender_now_finance_accommodations_payed_by_partner' => 'double',
+        'lender_now_finance_living_expenses_payed_by_partner' => 'double',
         'created_at'                   => 'datetime',
         'updated_at'                   => 'datetime',
     ];
@@ -95,72 +98,64 @@ class Expense extends Model
     }
 
     /**
-     * Return Application attached
+     * Return Application attached.
      */
-
     public function application()
     {
         return $this->belongsTo('\App\Models\Application\Application');
     }
 
     /**
-     * Return businesses attached
+     * Return businesses attached.
      */
-
     public function businesses()
     {
         return $this->morphedByMany('\App\Models\Application\Business', 'expenseable');
     }
 
     /**
-     * Return people attached
+     * Return people attached.
      */
-
     public function people()
     {
         return $this->morphedByMany('\App\Models\Application\Person', 'expenseable');
     }
 
     /**
-     * Return addresses attached
+     * Return addresses attached.
      */
-
     public function address()
     {
         return $this->belongsTo('\App\Models\Application\Address');
     }
 
     /**
-     * Return assets attached
+     * Return assets attached.
      */
-
     public function assets()
     {
         return $this->morphToMany('\App\Models\Application\Asset', 'assetable');
     }
 
     /**
-     * Return liabilities attached
+     * Return liabilities attached.
      */
-
     public function liabilities()
     {
         return $this->morphedByMany('\App\Models\Application\Liability', 'expenseable');
     }
 
     /**
-     * Return kind attached
+     * Return kind attached.
      */
-
     public function kind()
     {
         return $this->belongsTo('\App\Models\Application\Kind');
     }
 
     /**
-     * Return validations attached
+     * Return validations attached.
      */
-
     public function validations()
     {
         return $this->morphMany('\App\Models\Application\Validation', 'validatable');

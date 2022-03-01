@@ -12,14 +12,14 @@ class BoxAPIServiceProvider extends ServiceProvider
      * @var bool
      */
     protected $defer = false;
-    
+
     /**
-     * Actual provider
+     * Actual provider.
      *
      * @var \Illuminate\Support\ServiceProvider
-     */  
+     */
     protected $provider;
-    
+
     /**
      * Create a new service provider instance.
      *
@@ -31,7 +31,7 @@ class BoxAPIServiceProvider extends ServiceProvider
         parent::__construct($app);
         $this->provider = $this->getProvider();
     }
-    
+
     /**
      * Bootstrap the application events.
      *
@@ -41,7 +41,7 @@ class BoxAPIServiceProvider extends ServiceProvider
     {
         return $this->provider->boot();
     }
-    
+
     /**
      * Register the service provider.
      *
@@ -53,7 +53,7 @@ class BoxAPIServiceProvider extends ServiceProvider
     }
 
     /**
-     * Return ServiceProvider according to Laravel version
+     * Return ServiceProvider according to Laravel version.
      *
      * @return \App\Helpers\Boxapi\Provider\ProviderInterface
      */
@@ -66,7 +66,7 @@ class BoxAPIServiceProvider extends ServiceProvider
         } else {
             $provider = '\App\Helpers\Boxapi\BoxAPIServiceProviderLaravel5';
         }
+
         return new $provider($this->app);
     }
-
 }

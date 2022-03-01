@@ -2,11 +2,11 @@
 
 $resource = 'bid-lenders';
 
-return array(
+return [
     [
         'id' => '1',
         'resource' => $resource,
-        "active" => 1,
+        'active' => 1,
         'strict' => '1',
         'level' => 'record',
         'value' => null,
@@ -16,8 +16,8 @@ return array(
             'related' => [
                 'relationship' => 'bid',
                 'min' => 1,
-                'max' => 1
-            ]
-        ]
-    ]
-);
+                'max' => 1,
+            ],
+        ],
+    ],
+];

@@ -8,15 +8,18 @@ class Adapter extends BaseAdapter
 {
     protected $resourceType = 'fields';
 
-    protected function validations() {
+    protected function validations()
+    {
         return $this->hasMany();
     }
 
-    protected function validationRules() {
+    protected function validationRules()
+    {
         return $this->hasMany();
     }
 
-    protected function flows() {
+    protected function flows()
+    {
         return $this->hasMany();
     }
 }

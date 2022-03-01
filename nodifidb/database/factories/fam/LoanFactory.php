@@ -3,8 +3,6 @@
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 
 use App\Models\Application\Loan;
-use App\Http\Helpers\Tests\FactoryHelpers as Helper;
-use App\Http\Helpers\Tests\FactoryHelpers;
 use Faker\Generator as Faker;
 
 $factory->define(Loan::class, function (Faker $faker) {
@@ -33,35 +31,10 @@ $factory->define(Loan::class, function (Faker $faker) {
         'bank_account_number'              => $faker->word,
         'personal_loan_reason'             => $faker->randomElement(config('values.person_loan_reasons')),
         'requested_broker_fee'             => $faker->randomFloat(),
-        'requested_writing_rate'           => $faker->randomFloat(),
-        'customer_discount_rate'           => $faker->randomFloat(),
+        'requested_writing_rate'           => $faker->randomFloat(2, 0, 99),
+        'customer_discount_rate'           => $faker->randomFloat(2, 0, 99),
         'quoted_results'                   => $faker->text,
         'budgeted_payment_amount'          => $faker->randomFloat(),
-        'finance_for_business_purposes'    => $faker->randomElement(config('values.boolean'))
+        'finance_for_business_purposes'    => $faker->randomElement(config('values.boolean')),
     ];
-});
-
-$factory->afterMaking(Loan::class, function ($resource) {
-    $resource->application()->associate(Helper::makeResource('applications'));
-});
-
-$factory->afterCreating(Loan::class, function ($resource) {
-
-    // belongsTo
-    $resource->kind()->associate(Helper::getRandomRecords('kinds', [
-        ['resource', 'loans'],
-        ['parent_kind_id', '<>', null]
-    ]));
-
-    // morphedToMany
-    // ! [FLEX1-569]
-    // $resource->businesses()->save(Helper::makeResource('businesses'));
-    // $resource->people()->save(Helper::makeResource('people'));
-    // $resource->references()->save(Helper::makeResource('references'));
-    $resource->childParts()->save(FactoryHelpers::makePart('child', 'businesses'));
-
-    // morphMany
-    $resource->validations()->save(Helper::makeResource('validations'));
-
-    $resource->save();
 });

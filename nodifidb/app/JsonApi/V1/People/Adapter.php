@@ -50,6 +50,11 @@ class Adapter extends FamAdapter
         return $this->hasMany();
     }
 
+    protected function commitments()
+    {
+        return $this->hasMany();
+    }
+
     // ! [FLEX1-569]
     // protected function parentBusinesses()
     // {
@@ -76,11 +81,6 @@ class Adapter extends FamAdapter
     }
 
     protected function validations()
-    {
-        return $this->hasMany();
-    }
-    
-    protected function auxPeople()
     {
         return $this->hasMany();
     }

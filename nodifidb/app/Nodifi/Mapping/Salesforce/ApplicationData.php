@@ -3,22 +3,21 @@
 namespace App\Nodifi\Mapping\Salesforce;
 
 use App\Http\Controllers\Api\Auth\AuthenticateController;
-
-use App\Traits\Nodifi\APIRequest;
-
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
-
-use App\Nodifi\CalculationEngine;
 use App\Models\Application\Application;
-
-use Exception;
+use App\Nodifi\CalculationEngine;
+use App\Traits\Nodifi\APIRequest;
 
 abstract class ApplicationData extends AuthenticateController
 {
+    public static $levin;
+    public static $address_list;
+    public static $resources;
+    public static $application;
+    public static $channel;
+    public static $partition;
 
-    public static $levin, $address_list,$resources,$application,$channel,$partition;
-
-    private $include_resources = ['parts','loan','businesses','people','references','purchases','assets','liabilities','expenses','incomes','occupancies','addresses','calculation','box','leads'];
+    private $include_resources = ['parts', 'loan', 'businesses', 'people', 'references', 'purchases', 'assets', 'liabilities', 'expenses', 'incomes', 'occupancies', 'addresses', 'calculation', 'box', 'leads'];
 
     use APIRequest;
 
@@ -27,30 +26,29 @@ abstract class ApplicationData extends AuthenticateController
         parent::__construct();
         $application = Application::find($app_id);
         CalculationEngine::calculateValuesInApplication($application);
-        $this->apiRouteNOD = 'applications/'.$app_id.'?include='.implode(',',$this->include_resources);
+        $this->apiRouteNOD = 'applications/'.$app_id.'?include='.implode(',', $this->include_resources);
         self::$resources = $this->data();
         self::$levin = time();
     }
 
     // * get your application data through this function
-    private function data() {
-
+    private function data()
+    {
         $json = $this->get($this->apiRouteNOD, $this->access_token);
 
         /*
          *  TEMPORARY LOAD THE JSON FILE FROM THE STORAGE
-        */
+         */
 
-        //$fullPath = base_path() . "//" . "storage/app/dat//tests//complex-scenario.json"; ---> dev ND
-        //$json = json_decode(file_get_contents($fullPath), true);
+        // $fullPath = base_path() . "//" . "storage/app/dat//tests//full-app.json"; //---> dev ND
+        // $json = json_decode(file_get_contents($fullPath), true);
         self::$application = $json['data'];
 
         self::$channel = Helpers::getChannel();
         self::$partition = Helpers::getPartition(self::$channel);
 
         foreach ($json['included'] as $key => $value) {
-
-            switch($value['type']){
+            switch ($value['type']) {
 
                 case 'businesses':
                 case 'people':
@@ -69,7 +67,6 @@ abstract class ApplicationData extends AuthenticateController
                     break;
 
             }
-
         }
 
         // dd($resources['leads']);
@@ -77,13 +74,10 @@ abstract class ApplicationData extends AuthenticateController
         return $resources;
     }
 
-
-
-    public function map() {
-
+    public function map()
+    {
         return $this->mapData();
-
     }
 
-	abstract protected function mapData();
+    abstract protected function mapData();
 }

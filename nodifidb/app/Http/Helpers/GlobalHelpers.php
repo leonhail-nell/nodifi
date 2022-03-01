@@ -1,15 +1,15 @@
 <?php
 
-/**
- * note:
+use Illuminate\Support\Arr;
+
+/*
+ * note:.
  *
  * * Add functions here that can be accessed globally. An example of this is the laravel config() function.
  */
-
-if (! function_exists('debug'))
-{
+if (! function_exists('debug')) {
     /**
-     * Output data from request by using debug=name in the query parameter
+     * Output data from request by using debug=name in the query parameter.
      *
      * @param  string  $name
      * @param  mixed  $data
@@ -24,63 +24,71 @@ if (! function_exists('debug'))
     }
 }
 
-if (! function_exists('parseUrl'))
-{
+if (! function_exists('parseUrl')) {
     function parseUrl($request)
     {
         $namespace = config('json-api-v1.url.namespace');
         $resourceUrl = \Illuminate\Support\Str::after($request->url(), $namespace);
 
-        list($resourceType, $id) = array_pad(explode('/', $resourceUrl), 2, null);
+        [$resourceType, $id] = array_pad(explode('/', $resourceUrl), 2, null);
 
         return [$resourceType, $id, $request->fullUrl()];
     }
 }
 
-if (! function_exists('setMiddlewareData'))
-{
+if (! function_exists('setMiddlewareData')) {
     function setMiddlewareData($class, $data, $property = 'data')
     {
         $middleware = \Illuminate\Support\Str::afterLast($class, '\\');
 
         config([
-            "middleware.$middleware.$property" => $data
+            "middleware.$middleware.$property" => $data,
         ]);
     }
 }
 
-if (! function_exists('getMiddlewareData'))
-{
+if (! function_exists('getMiddlewareData')) {
     function getMiddlewareData($middleware, $property = 'data')
     {
         return config("middleware.$middleware.$property");
     }
 }
 
-if (! function_exists('getCurrentTenant'))
-{
-    function getCurrentTenant() {
+if (! function_exists('getCurrentTenant')) {
+    function getCurrentTenant()
+    {
         return tenant()->data['name'] ?? 'Nodifi';
     }
 }
 
-if (! function_exists('getCurrentTenantSubDomain'))
-{
-    function getCurrentTenantSubDomain() {
+if (! function_exists('getCurrentTenantSubDomain')) {
+    function getCurrentTenantSubDomain()
+    {
+        $domain = Arr::first(tenant()->domains);
 
-        $domain = collect(tenant()->domains)->first();
-
-        return collect(explode('.', $domain))->first();
+        return Arr::first(explode('.', $domain));
     }
 }
 
-if (! function_exists('getNodifiCloudUrl'))
-{
-    function getNodifiCloudUrl()
+if (! function_exists('getNodifiCloudUrl')) {
+    function getNodifiCloudUrl(string $path = null, array $queryParams = [])
     {
         $protocol = config('app.nodifi_cloud_protocol');
         $subDomain = getCurrentTenantSubDomain();
         $domain = config('app.nodifi_cloud_domain');
+        $path = ltrim($path, '/');
+
+        // We trim trailing characters in the event we have no path, no query params, or neither.
+        return rtrim("{$protocol}://{$subDomain}.{$domain}/{$path}?".http_build_query($queryParams), '?/');
+    }
+}
+
+if (! function_exists('getNodifiDataUrl')) {
+    function getNodifiDataUrl()
+    {
+        $protocol = config('app.nodifi_cloud_protocol');
+        $subDomain = getCurrentTenantSubDomain();
+        $domain = config('tenancy.central_domain');
 
         return "$protocol://$subDomain.$domain";
     }

@@ -2,16 +2,68 @@
 
 namespace Tests;
 
+use App\Nodifi\Facades\Flex;
+use App\User;
+use Illuminate\Foundation\Testing\Assert;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
+use Illuminate\Foundation\Testing\TestResponse;
+use Illuminate\Support\Str;
 
 abstract class TestCase extends BaseTestCase
 {
     use CreatesApplication;
 
-    public function setUp(): void {
-	    
-	    parent::setUp();
-	    
-	    \Artisan::call('config:clear'); // ensures values from phpunit.xml are used
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        // This was added in Laravel 8.65.0, so can be removed later.
+        TestResponse::macro('assertRedirectContains', function ($uri) {
+            Assert::assertTrue($this->isRedirect());
+
+            Assert::assertTrue(
+                Str::contains($this->headers->get('Location'), $uri),
+                "Redirect location [{$this->headers->get('Location')}] does not contain [{$uri}]."
+            );
+        });
+    }
+
+    public function centralUser(): User
+    {
+        // Create a user without attaching any tenanted resources
+        return tap(factory(User::class)->make(), function (User $user): void {
+            // Central user does not use updated_at; disable timestamps and set created_at manually
+            $user->timestamps = false;
+            $user->created_at = now();
+
+            // Central user does not have email_verified_at
+            unset($user->email_verified_at);
+
+            $user->save();
+        });
+    }
+
+    public function payload(string $fixture, array $replacements = [])
+    {
+        $payload = [];
+
+        $path = base_path("tests/fixtures/payloads/{$fixture}.json");
+
+        if (file_exists($path)) {
+            $payload = file_get_contents($path);
+
+            foreach ($replacements as $key => $value) {
+                $payload = str_replace(sprintf('{%s}', $key), $value, $payload);
+            }
+
+            $payload = json_decode($payload);
+        }
+
+        return $payload;
+    }
+
+    public function simulateProduction(): void
+    {
+        Flex::shouldReceive('isInProduction')->andReturn(true);
     }
 }

@@ -69,5 +69,4 @@ class Adapter extends BaseAdapter
     {
         return $this->belongsTo();
     }
-
 }

@@ -66,7 +66,7 @@ return [
     */
 
     'folder_id'        => env('BOX_FOLDER_ID'),
-    
+
     /*
     |--------------------------------------------------------------------------
     | Folder list limit
@@ -76,7 +76,7 @@ return [
     |
     */
 
-    'folder_limit'        => env('BOX_FOLDER_ITEM_LIMIT', "2000"),
+    'folder_limit'        => env('BOX_FOLDER_ITEM_LIMIT', '2000'),
 
     /*
     |--------------------------------------------------------------------------
@@ -90,7 +90,7 @@ return [
     */
 
     'public_key_id'     => env('BOX_PUBLIC_KEY_ID'),
-    'private_key_file'  => base_path() . '/box_private_key.pem',
+    'private_key_file'  => base_path().'/box_private_key.pem',
     'passphrase'        => env('BOX_PASSPHRASE'),
 
 ];

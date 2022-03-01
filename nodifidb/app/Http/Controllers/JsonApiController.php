@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Nodifi\ValidationEngine\ValidationEngine;
 use CloudCreativity\LaravelJsonApi\Http\Controllers\JsonApiController as JAC;
 use CloudCreativity\LaravelJsonApi\Http\Requests\ValidatedRequest;
-use App\Nodifi\ValidationEngine\ValidationEngine;
 
 class JsonApiController extends JAC
 {
@@ -12,31 +12,36 @@ class JsonApiController extends JAC
     // * USE Fam Adapter (see adapters of BidLenders, Bids, Calculations)
     const FAM_RESOURCES = [
         'loans', 'people', 'businesses', 'references', 'purchases', 'addresses', 'occupancies',
-            'incomes', 'expenses', 'assets', 'liabilities', 'boxes', 'parts'
+            'incomes', 'expenses', 'assets', 'liabilities', 'boxes', 'parts',
     ];
 
     // runs this before the record is created
-    protected function creating($request) {
+    protected function creating($request)
+    {
         $this->runRequestValidations($request);
     }
 
     // runs this before the record is updated
-    protected function updating($record, $request) {
+    protected function updating($record, $request)
+    {
         $this->runRequestValidations($request);
     }
 
     // runs this after the record is created
-    protected function created($record, $request) {
+    protected function created($record, $request)
+    {
         $this->runValidations($record, $request);
     }
 
     // runs this after the record is updated
-    protected function updated($record, $request) {
+    protected function updated($record, $request)
+    {
         $this->runValidations($record, $request);
     }
 
     // for fetching of specific record in a resource
-    protected function reading($record, $request) {
+    protected function reading($record, $request)
+    {
         $this->runValidations($record, $request);
     }
 
@@ -47,31 +52,35 @@ class JsonApiController extends JAC
 
         $allowedResources = ValidationEngine::getValidatableResources();
 
-        if (!isset($validate) || !in_array($resource, $allowedResources)) return;
+        if (! isset($validate) || ! in_array($resource, $allowedResources)) {
+            return;
+        }
 
         // run non-strict rules
 
         // # if resource is not applications, get the related application instance
         if ($resource == 'applications') {
             $application = $record;
-        }
-        else {
+        } else {
             $application = $record->application()->first();
 
             // check if record has related application
-            if (is_null($application)) abort(400, "Resource does not contain required application relationship. Cannot validate.");
+            if (is_null($application)) {
+                abort(400, 'Resource does not contain required application relationship. Cannot validate.');
+            }
         }
-
 
         if ($validate == 'app') {
             ValidationEngine::validateApplication($application);
-        }
-        else if ($validate == 'this') {
+        } elseif ($validate == 'this') {
             ValidationEngine::validateResource($application, $resource, $record->id);
         }
     }
 
-    private function runRequestValidations($request) {
-        if ($error = ValidationEngine::validateRequest($request)) abort(422, $error);
+    private function runRequestValidations($request)
+    {
+        if ($error = ValidationEngine::validateRequest($request)) {
+            abort(422, $error);
+        }
     }
 }

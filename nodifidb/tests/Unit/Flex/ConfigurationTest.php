@@ -2,20 +2,18 @@
 
 namespace Tests\Unit\Flex;
 
-use Tests\TestCase;
-use Illuminate\Foundation\Testing\WithFaker;
-use Illuminate\Foundation\Testing\RefreshDatabase;
-
-use App\Models\Flex\Flow;
-use Illuminate\Support\Facades\Storage;
-
 use App\Http\Helpers\Console;
+use App\Models\Flex\Flow;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Storage;
+use Tests\TestCase;
 
 class ConfigurationTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function setUp(): void {
+    public function setUp(): void
+    {
         parent::setUp();
 
         $this->artisan('migrate', ['--path' => 'database/migrations/tenant']);
@@ -23,6 +21,7 @@ class ConfigurationTest extends TestCase
         $this->seed('FlexSeeder');
         $this->seed('FlowSeeder');
     }
+
     /**
      * A basic test example.
      *
@@ -30,7 +29,7 @@ class ConfigurationTest extends TestCase
      */
     public function testExample()
     {
-        $fileOutputPath = "flex/tests/config.json";
+        $fileOutputPath = 'flex/tests/config.json';
 
         // currently the only flow in the config example that the database has
 
@@ -38,7 +37,7 @@ class ConfigurationTest extends TestCase
 
         Storage::disk('local')->put($fileOutputPath, Flow::configuration($flow->id));
 
-        Console::info("File output: ".Storage::url("app/$fileOutputPath"), false);
+        Console::info('File output: '.Storage::url("app/$fileOutputPath"), false);
 
         $this->assertTrue(true);
     }

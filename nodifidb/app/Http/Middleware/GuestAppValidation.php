@@ -10,7 +10,8 @@ use Illuminate\Support\Facades\Auth;
 
 class GuestAppValidation
 {
-    static $isGUID = false;
+    public static $isGUID = false;
+
     /**
      * Handle an incoming request.
      *
@@ -20,26 +21,24 @@ class GuestAppValidation
      */
     public function handle($request, Closure $next)
     {
-        list($resourceType, $id) = parseUrl($request);
+        [$resourceType, $id] = parseUrl($request);
 
-        if ($this->userHasPermissions($request, $resourceType, $id)) return $next($request);
+        if ($this->userHasPermissions($request, $resourceType, $id)) {
+            return $next($request);
+        }
 
         $resource = Resources::getClass($resourceType);
 
         if (strtolower($request->method()) == 'post') {
             $this->checkRelatedApplication($request);
-            // $this->checkRelatedResources($request);
-        }
-        else {
-
+        // $this->checkRelatedResources($request);
+        } else {
             setMiddlewareData(self::class, [-1]);
 
             if (($resource = $resource::find($id)) && $resource->exists()) {
-
                 if ($resourceType == 'applications') {
                     $app = $resource;
-                }
-                else if ($resource = $resource->application) {
+                } elseif ($resource = $resource->application) {
                     $app = $resource;
                 }
 
@@ -51,28 +50,34 @@ class GuestAppValidation
                     $this->checkRelatedApplication($request);
                 }
             }
-            else if (is_null($id) && $request->has('key')) {
-                $this->getGuid($request);
-            }
+            // else if (is_null($id) && $request->has('key')) {
+            //     $this->getGuid($request);
+            // }
         }
 
         return $next($request);
     }
 
-    private function checkRelatedApplication($request) {
-
+    private function checkRelatedApplication($request)
+    {
         $data = json_decode($request->getContent(), true)['data'] ?? null;
 
-        if (is_null($data)) return;
+        if (is_null($data)) {
+            return;
+        }
 
-        $noRelationships = !array_key_exists('relationships', $data);
+        $noRelationships = ! array_key_exists('relationships', $data);
 
-        if ( $noRelationships || !array_key_exists('application', $data['relationships']) ) return;
+        if ($noRelationships || ! array_key_exists('application', $data['relationships'])) {
+            return;
+        }
 
         $applicationId = $data['relationships']['application']['data']['id'];
         $application = Resources::getClass('applications')::find($applicationId);
 
-        if ($application) $this->validateAppGuid($application);
+        if ($application) {
+            $this->validateAppGuid($application);
+        }
     }
 
     // * Supposed to be used to check related resource (that isn't an application). But can't relate a resource already related to an app
@@ -117,48 +122,52 @@ class GuestAppValidation
     //     }
     // }
 
-    private function userHasPermissions($request, $resourceType, $id) {
-
-        try
-        {
+    private function userHasPermissions($request, $resourceType, $id)
+    {
+        try {
             (new BaseAuthorizer)->authenticate();
 
             $user = Auth::user();
             $method = strtolower($request->method());
             $action = Permission::HTTP_METHOD_ACTIONS[$method] ?? null;
 
-            if (is_null($action)) abort(400, "Undefined HTTP Method [$action]");
+            if (is_null($action)) {
+                abort(400, "Undefined HTTP Method [$action]");
+            }
 
             $resource = Resources::getClass($resourceType)::find($id);
 
-            $_getApp = function() use ($resource) {
+            $_getApp = function () use ($resource) {
                 return $resource && method_exists($resource, 'application') ? $resource->application : null;
             };
 
             $app = ($resourceType == 'applications') ? $resource : $_getApp();
 
-            if ( is_null($app) ) return true;
+            if (is_null($app)) {
+                $app = $this->getRelatedApp($request);
+            }
 
-            if ($user->hasPermission($action, $resourceType, 'all')) return true;
+            if ($user->hasPermission($action, $resourceType, 'all')) {
+                return true;
+            }
 
             if ($user->hasPermission($action, $resourceType, 'group')) {
-
                 $appGroup = $app->group()->first();
 
-                if ( $user->groups()->where('id', $appGroup->id)->exists() ) {
+                if ($user->groups()->where('id', $appGroup->id)->exists()) {
                     return true;
                 }
             }
-        }
-        catch (\Throwable $th) {
+
+            //$this->validateAppGuid($app);
+        } catch (\Throwable $th) {
             //throw $th;
         }
     }
 
     private function validateAppGuid($app)
     {
-        if ($app->exists() && $app->isGuest())
-        {
+        if ($app->exists() && $app->isGuest()) {
             if (is_null(getMiddlewareData('StoreKeys', 'keys'))) {
                 abort(403, 'Key is required for access.');
             }
@@ -169,9 +178,29 @@ class GuestAppValidation
                 abort(400, 'Key needs to have GUID property.');
             }
 
-            if ( count($guids) === 1 && !in_array($app->guid, $guids) ) {
-                abort(403, "Key is incorrect for this/related application.");
+            if (count($guids) === 1 && ! in_array($app->guid, $guids)) {
+                abort(403, 'Key is incorrect for this/related application.');
             }
         }
+    }
+
+    private function getRelatedApp($request)
+    {
+        $data = json_decode($request->getContent(), true)['data'] ?? null;
+
+        if (is_null($data)) {
+            return;
+        }
+
+        $noRelationships = !array_key_exists('relationships', $data);
+
+        if ($noRelationships || !array_key_exists('application', $data['relationships'])) {
+            return;
+        }
+
+        $applicationId = $data['relationships']['application']['data']['id'];
+        $application = Resources::getClass('applications')::find($applicationId);
+
+        return $application ?? null;
     }
 }

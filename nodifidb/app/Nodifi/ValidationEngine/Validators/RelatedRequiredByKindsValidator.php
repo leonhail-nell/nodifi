@@ -2,12 +2,11 @@
 
 namespace App\Nodifi\ValidationEngine\Validators;
 
-use App\Nodifi\ValidationEngine\Validators\RelatedRequiredValidator;
-use App\Nodifi\ValidationEngine\ValidatorInterface;
 use App\Models\Application\Kind;
+use App\Nodifi\ValidationEngine\ValidatorInterface;
 
 /**
- * This validator checks if resource has a particular kind and a particular related record, min, max & kinds constraints
+ * This validator checks if resource has a particular kind and a particular related record, min, max & kinds constraints.
  *
  * Examples of this validator's usage can be found in the `ValidationRulesSeeder` on the record level validations.
  */

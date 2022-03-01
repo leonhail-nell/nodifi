@@ -5,8 +5,8 @@ namespace App\Http\Helpers\JsonApi\Filters;
 use App\Http\Helpers\JsonApi\Resources;
 use Illuminate\Support\Facades\Auth;
 
-class RelationshipAuthFilter {
-
+class RelationshipAuthFilter
+{
     private $records;
     private $filteredRecords;
     private $unfilteredRecords;
@@ -25,17 +25,17 @@ class RelationshipAuthFilter {
         $this->relationship = $relationship;
     }
 
-    public function run() {
-
+    public function run()
+    {
         $authUser = Auth::user();
         $relationshipClass = $this->getRelationshipClass();
         $relationshipType = $this->getRelationshipType($relationshipClass);
 
-        if ( !$this->hasRecords() ||
-             !method_exists($relationshipClass, 'allAccessible') ||
-             $this->hasPermission($authUser, $relationshipType) ) {
-
+        if (! $this->hasRecords() ||
+             ! method_exists($relationshipClass, 'allAccessible') ||
+             $this->hasPermission($authUser, $relationshipType)) {
             $this->records = $this->query;
+
             return;
         }
 
@@ -47,36 +47,40 @@ class RelationshipAuthFilter {
         $this->records = $this->queryType == 'hasOne' ? $this->filteredRecords->first() : $this->filteredRecords;
     }
 
-    public function isFiltered() {
+    public function isFiltered()
+    {
         return $this->filteredRecords->count() !== $this->unfilteredRecords->count();
     }
 
-    public function getRecords() {
+    public function getRecords()
+    {
         return $this->records;
     }
 
-    protected function hasRecords() {
-
+    protected function hasRecords()
+    {
         if ($this->queryType == 'hasMany') {
             return $this->query->isNotEmpty();
         }
 
         if ($this->queryType == 'hasOne') {
-            return !is_null($this->query);
+            return ! is_null($this->query);
         }
     }
 
-    protected function getQueryType() {
+    protected function getQueryType()
+    {
         return $this->query instanceof \Illuminate\Database\Eloquent\Collection ? 'hasMany' : 'hasOne';
     }
 
-    protected function getRelationshipClass() {
+    protected function getRelationshipClass()
+    {
         return get_class($this->resource->{$this->relationship}()->getRelated());
     }
 
-    private function getRelationshipType($relationshipClass) {
-
-        $_getModelConfigByClass = function($model) use ($relationshipClass) {
+    private function getRelationshipType($relationshipClass)
+    {
+        $_getModelConfigByClass = function ($model) use ($relationshipClass) {
             return $model['class'] == $relationshipClass;
         };
 
@@ -86,8 +90,8 @@ class RelationshipAuthFilter {
         return $resource;
     }
 
-    private function hasPermission($user, $resource) {
-
+    private function hasPermission($user, $resource)
+    {
         $hasAllPermissions = $user && $user->hasPermission('read', $resource, 'all');
         $hasBasePermissions = Resources::hasBasePermissions('read', $resource);
 

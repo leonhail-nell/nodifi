@@ -1,4 +1,4 @@
-<?php 
+<?php
 
 namespace App\Http\Helpers\SalesforceApi\Davispeixoto\ForceDotComToolkitForPhp;
 
@@ -37,5 +37,3 @@ class AllowFieldTruncationHeader
         $this->allowFieldTruncation = $allowFieldTruncation;
     }
 }
-
-?>

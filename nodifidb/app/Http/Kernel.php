@@ -76,7 +76,7 @@ class Kernel extends HttpKernel
         'guest.app.validation' => \App\Http\Middleware\GuestAppValidation::class,
         'lead.expand'          => \App\Http\Middleware\LeadExpand::class,
         'resource.links'       => \App\Http\Middleware\ResourceLinks::class,
-        'wildcard.include'     => \App\Http\Middleware\WildcardInclude::class
+        'wildcard.include'     => \App\Http\Middleware\WildcardInclude::class,
     ];
 
     /**

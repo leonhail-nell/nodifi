@@ -4,10 +4,9 @@ namespace App\JsonApi\V1\Leads;
 
 use App\Events\Lead\Created;
 use App\JsonApi\V1\FamAdapter;
-
 use App\Nodifi\Service;
-use App\Nodifi\Services\SalesforceLeadToLeadService;
 use App\Nodifi\Services\SalesforceLeadToCaseService;
+use App\Nodifi\Services\SalesforceLeadToLeadService;
 
 class Adapter extends FamAdapter
 {
@@ -19,15 +18,15 @@ class Adapter extends FamAdapter
         return $this->belongsTo();
     }
 
-    protected function created($leads) {
-
+    protected function created($leads)
+    {
         parent::created($leads);
 
         event(new Created($leads));
     }
 
-    protected function updated($leads) {
-
+    protected function updated($leads)
+    {
         parent::updated($leads);
 
         Service::runMany([
@@ -35,5 +34,4 @@ class Adapter extends FamAdapter
             'case@pushToSalesforce' => new SalesforceLeadToCaseService($leads),
         ]);
     }
-
 }

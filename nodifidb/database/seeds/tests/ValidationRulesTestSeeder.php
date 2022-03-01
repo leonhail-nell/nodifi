@@ -5,7 +5,6 @@ use Illuminate\Support\Facades\DB;
 
 class ValidationRulesTestSeeder extends Seeder
 {
-
     /**
      * Run the database seeds.
      *
@@ -25,7 +24,7 @@ class ValidationRulesTestSeeder extends Seeder
                 'value'     => 'validator',
                 'validator' => 'Laravel',
                 'data'      => json_encode([
-                    "rule" => "required"
+                    'rule' => 'required',
                 ]),
             ],
             [
@@ -39,7 +38,7 @@ class ValidationRulesTestSeeder extends Seeder
                 'value'     => 'validator',
                 'validator' => 'Laravel',
                 'data'      => json_encode([
-                    "rule" => "in:Banco De Oro,Security Bank"
+                    'rule' => 'in:Banco De Oro,Security Bank',
                 ]),
             ],
             [
@@ -56,10 +55,10 @@ class ValidationRulesTestSeeder extends Seeder
                     'related' => [
                         'relationship' => 'loan',
                         'min' => 1,
-                        'max' => 1
-                    ]
+                        'max' => 1,
+                    ],
                 ]),
-            ]
+            ],
         ]);
     }
 }

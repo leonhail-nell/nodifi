@@ -1,6 +1,6 @@
 <?php
 
-return array(
+return [
 
     'resource' => 'incomes',
 
@@ -35,4 +35,4 @@ return array(
     ['id' => '28',  'active' => 1, 	'parent_kind_id' => '1',  	'name' => 'PAYG Employment'],
     ['id' => '29',  'active' => 1, 	'parent_kind_id' => '1',  	'name' => 'Self-Employed'],
     ['id' => '30',  'active' => 1, 	'parent_kind_id' => '1',  	'name' => 'Business Income'],
-);
+];

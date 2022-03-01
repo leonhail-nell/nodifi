@@ -9,12 +9,12 @@ class ClientSeeder extends PassportClientSeeder
     protected function clients(): array
     {
         return [
-	        'jitterbit',
-        	'autocx',
-        	'gforces',
-        	'finweb',
-        	'motorscout',
-        	'acacia',
+            'jitterbit',
+            'autocx',
+            'gforces',
+            'finweb',
+            'motorscout',
+            'acacia',
         ];
     }
 }

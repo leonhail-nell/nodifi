@@ -1,4 +1,7 @@
-<?php namespace App\Http\Helpers\SalesforceApi\Davispeixoto\ForceDotComToolkitForPhp;
+<?php
+
+namespace App\Http\Helpers\SalesforceApi\Davispeixoto\ForceDotComToolkitForPhp;
+
 /*
  * Copyright (c) 2007, salesforce.com, inc.
  * All rights reserved.
@@ -28,7 +31,7 @@
 class PackageVersionHeader
 {
     /**
-     * @var array $packageVersions
+     * @var array
      */
     public $packageVersions;
 
@@ -43,6 +46,3 @@ class PackageVersionHeader
         $this->packageVersions = $packageVersions;
     }
 }
-
-
-?>

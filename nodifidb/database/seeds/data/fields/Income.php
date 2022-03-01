@@ -1,6 +1,6 @@
 <?php
 
-return array(
+return [
     'resource' => 'incomes',
     [
         'id'          => '1',
@@ -196,5 +196,25 @@ return array(
         'id'          => '39',
         'active'      => 1,
         'name'        => 'situation_casual_under_20_hours',
-    ]
-);
+    ],
+    [
+        'id'          => '40',
+        'active'      => 1,
+        'name'        => 'lender_plenti_industry',
+    ],
+    [
+        'id'          => '41',
+        'active'      => 1,
+        'name'        => 'lender_plenti_occupation',
+    ],
+    [
+        'id'          => '42',
+        'active'      => 1,
+        'name'        => 'lender_now_finance_partner_employed',
+    ],
+    [
+        'id'          => '43',
+        'active'      => 1,
+        'name'        => 'lender_society_one_occupation',
+    ],
+];

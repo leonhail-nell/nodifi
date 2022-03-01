@@ -4,26 +4,24 @@ namespace App\Http\Helpers;
 
 use App\User;
 use GuzzleHttp\Client;
-use App\Http\Helpers\PassportHelpers;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Facades\Hash;
 
 class TenantUserHelpers
 {
-
     private $isAuthorized = false;
     public $domain = null;
 
     public function createUser($url, $params)
     {
         $client = new Client();
-        $res    = $client->request('POST', $url . '/user', [
+        $res = $client->request('POST', $url.'/user', [
             'headers'  => [
-                'Authorization' => 'Bearer ' . Config::get('dat.admin_passport_token')
+                'Authorization' => 'Bearer '.Config::get('dat.admin_passport_token'),
             ],
             'name'     => $params->username,
             'password' => $params->password,
-            'email'    => $params->email
+            'email'    => $params->email,
         ]);
 
         return $res->getBody();
@@ -34,7 +32,7 @@ class TenantUserHelpers
         $user = User::where('email', $email)->first();
         if ($user) {
             if (Hash::check($password, $user->password)) {
-                $this->user         = $user;
+                $this->user = $user;
                 $this->isAuthorized = true;
             }
         }
@@ -44,34 +42,35 @@ class TenantUserHelpers
 
     public function getApiAuthorizationFields($url, $credentials)
     {
-        $domain   = $this->domain = $this->getDomainUrl($url);
+        $domain = $this->domain = $this->getDomainUrl($url);
         $oauthBag = $this->curlOAuth($domain, $credentials);
+
         return $oauthBag;
     }
 
     private function getDomainUrl($url)
     {
-        $url_arr  = explode('//', $url);
+        $url_arr = explode('//', $url);
         $base_arr = explode('/', $url_arr[1]);
 
-        return $url_arr[0] . '//' . $base_arr[0];
+        return $url_arr[0].'//'.$base_arr[0];
     }
 
     private function curlOAuth($domain, $credentials)
     {
         $client = new Client();
-        $res    = $client->request('POST', $domain . '/oauth/token', [
+        $res = $client->request('POST', $domain.'/oauth/token', [
             'headers'     => [
                 'Accept'       => 'application/json',
-                'Contant-Type' => 'application/x-www-form-urlencoded'
+                'Contant-Type' => 'application/x-www-form-urlencoded',
             ],
             'form_params' => [
                 'client_id'     => $credentials->client_id,
                 'client_secret' => $credentials->client_secret,
                 'grant_type'    => 'password',
                 'username'      => $credentials->username,
-                'password'      => $credentials->password
-            ]
+                'password'      => $credentials->password,
+            ],
         ]);
 
         return $res->getBody()->getContents();
@@ -81,28 +80,30 @@ class TenantUserHelpers
     {
         $client = new Client();
 
-        $res = $client->request('GET', $url . '/api/v1/urls', [
+        $res = $client->request('GET', $url.'/api/v1/urls', [
             'headers' => [
                 'Accept'        => 'application/json',
                 'Contant-Type'  => 'application/json',
-                'Authorization' => 'Bearer ' . $token
+                'Authorization' => 'Bearer '.$token,
             ],
             'query'   => [
-                'domain' => $url
-            ]
+                'domain' => $url,
+            ],
         ]);
 
         return $res->getBody()->getContents();
     }
-    
-    public static function randomPassword($length=16) {
-	    $alphabet = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890!@#$%^&*()_+{}:<>?[];,.~`-=';
-	    $pass = array(); //remember to declare $pass as an array
-	    $alphaLength = strlen($alphabet) - 1; //put the length -1 in cache
-	    for ($i = 0; $i < $length; $i++) {
-	        $n = rand(0, $alphaLength);
-	        $pass[] = $alphabet[$n];
-	    }
-	    return implode($pass); //turn the array into a string
-	}
+
+    public static function randomPassword($length = 16)
+    {
+        $alphabet = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890!@#$%^&*()_+{}:<>?[];,.~`-=';
+        $pass = []; //remember to declare $pass as an array
+        $alphaLength = strlen($alphabet) - 1; //put the length -1 in cache
+        for ($i = 0; $i < $length; $i++) {
+            $n = rand(0, $alphaLength);
+            $pass[] = $alphabet[$n];
+        }
+
+        return implode($pass); //turn the array into a string
+    }
 }

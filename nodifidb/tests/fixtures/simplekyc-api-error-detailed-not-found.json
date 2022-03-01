@@ -1,0 +1,12 @@
+{
+	"errorId": "ERROR-400",
+	"message": "The application 1111-1111-1111-1111 does not exist in the database.",
+	"informationLink": "",
+	"details": {
+		"errorCode": "SK-400-4",
+		"issue": "The application 1111-1111-1111-1111 does not exist in the database.",
+		"field": "",
+		"location": "",
+		"value": ""
+	}
+}

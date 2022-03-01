@@ -2,9 +2,7 @@
 
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 
-use App\Http\Helpers\Tests\CommonHelpers;
 use App\Models\Application\Expense;
-use App\Http\Helpers\Tests\FactoryHelpers as Helper;
 use Faker\Generator as Faker;
 
 $factory->define(Expense::class, function (Faker $faker) {
@@ -26,31 +24,4 @@ $factory->define(Expense::class, function (Faker $faker) {
         'living_education'             => $faker->randomFloat(),
         'living_other_living_expenses' => $faker->randomFloat(),
     ];
-});
-
-$factory->afterMaking(Expense::class, function ($resource) {
-    $resource->application()->associate(Helper::makeResource('applications'));
-});
-
-$factory->afterCreating(Expense::class, function ($resource) {
-
-    // belongsTo
-    $resource->address()->associate(Helper::makeResource('addresses'));
-    $resource->kind()->associate(Helper::getRandomRecords('kinds', [
-        ['resource', 'expenses'],
-        ['parent_kind_id', '<>', null]
-    ]));
-
-    // morphedByMany
-    $resource->businesses()->save(Helper::makeResource('businesses'));
-    $resource->people()->save(Helper::makeResource('people'));
-    $resource->liabilities()->save(Helper::makeResource('liabilities'));
-
-    // morphToMany
-    $resource->assets()->save(Helper::makeResource('assets'));
-
-    // morphMany
-    $resource->validations()->save(Helper::makeResource('validations'));
-
-    $resource->save();
 });

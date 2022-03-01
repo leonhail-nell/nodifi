@@ -68,44 +68,44 @@ return [
 
         'loanmarket' => [
             'address' => env('MAIL_FROM_LM_ADDRESS', 'loanmarket@nodifi.com'),
-            'name' => env('MAIL_FROM_LM_NAME', 'Loan Market'),  
+            'name' => env('MAIL_FROM_LM_NAME', 'Loan Market'),
         ],
 
         'choice' => [
             'address' => env('MAIL_FROM_CHOICE_ADDRESS', 'choice@nodifi.com'),
-            'name' => env('MAIL_FROM_CHOICE_NAME', 'Choice'),  
+            'name' => env('MAIL_FROM_CHOICE_NAME', 'Choice'),
         ],
 
         'fast' => [
             'address' => env('MAIL_FROM_FAST_ADDRESS', 'fast@nodifi.com'),
-            'name' => env('MAIL_FROM_FAST_NAME', 'Fast'),  
+            'name' => env('MAIL_FROM_FAST_NAME', 'Fast'),
         ],
 
         'plan' => [
             'address' => env('MAIL_FROM_PLAN_ADDRESS', 'plan@nodifi.com'),
-            'name' => env('MAIL_FROM_PLAN_NAME', 'Plan'),  
+            'name' => env('MAIL_FROM_PLAN_NAME', 'Plan'),
         ],
 
         'loanmarket1' => [
             'address' => env('MAIL_FROM_LM1_ADDRESS', 'loanmarket@nodifi.com'),
-            'name' => env('MAIL_FROM_LM1_NAME', 'Loan Market'),  
+            'name' => env('MAIL_FROM_LM1_NAME', 'Loan Market'),
         ],
 
         'nodifi' => [
             'address' => env('MAIL_FROM_ADDRESS', 'nodifi@nodifi.com'),
-            'name' => env('MAIL_FROM_NAME', 'Nodifi'),  
+            'name' => env('MAIL_FROM_NAME', 'Nodifi'),
         ],
-        
+
         'iselect1' => [
             'address' => env('MAIL_FROM_IS_ADDRESS', 'iselect1@nodifi.com'),
             'name' => env('MAIL_FROM_IS_NAME', 'iSelect'),
         ],
-        
+
         'iselect1' => [
             'address' => env('MAIL_FROM_IS1_ADDRESS', 'iselect1@nodifi.com'),
             'name' => env('MAIL_FROM_IS1_NAME', 'iSelect1'),
         ],
-        
+
         'money3' => [
             'address' => env('MAIL_FROM_M3_ADDRESS', 'money3@nodifi.com'),
             'name' => env('MAIL_FROM_M3_NAME', 'Money3'),
@@ -113,28 +113,33 @@ return [
 
         'pls' => [
             'address' => env('MAIL_FROM_ADDRESS', 'positivelendingsolutions@nodifi.com'),
-            'name' => env('MAIL_FROM_NAME', 'Positive Lending Solutions'),  
+            'name' => env('MAIL_FROM_NAME', 'Positive Lending Solutions'),
         ],
-       
+
+        'medezi' => [
+            'address' => env('MAIL_FROM_ADDRESS', 'medezi@nodifi.com'),
+            'name' => env('MAIL_FROM_NAME', 'Medezi'),
+        ],
+
     ],
-    
+
     'to' => [
-        
+
         /*
-        * override
-        *
-        * Can be used during testing to override all 'to' addresses (I haven't added the override to all implementations yet, but we will do this as we go) 
-        * SHOULD ALWAYS BE false on production, so mails go to where they are configured to go
-        *
-        */
-        
+         * override
+         *
+         * Can be used during testing to override all 'to' addresses (I haven't added the override to all implementations yet, but we will do this as we go)
+         * SHOULD ALWAYS BE false on production, so mails go to where they are configured to go
+         *
+         */
+
         'override' => [
             'on' => env('MAIL_TO_OVERRIDE_ON', false),
             'address' => env('MAIL_TO_OVERRIDE_ADDRESS', 'dev.positivegroup@gmail.com'),
         ],
-        
+
         //
-        
+
         'admin' => [
             [
                 'address' => 'dave.longbottom+test.admin@positive.group.com.au',
@@ -182,20 +187,20 @@ return [
 
         'web_dev_support' => [
             'address' => [
-                'dave.Longbottom@positivegroup.com.au',
-                'vianca.aquino@positivegroup.com.au', 
+                'dave.longbottom@nodifi.com.au',
+                'vianca.aquino@positivegroup.com.au',
                 'mary.tapar@positivelendingsolutions.com.au',
                 'ralph.sison@positivegroup.com.au',
-                'juan.garcia@positivegroup.com.au',
-                'chris.sims@positivegroup.com.au'
+                'felix.notarte@nodifi.com.au',
+                'chris.sims@positivegroup.com.au',
             ],
             'name' => 'Devs',
-        ]
+        ],
     ],
-    
+
     'bcc' => [
         'web_support' => [
-            'address' => ['vianca.aquino@positivegroup.com.au','mary.tapar@positivelendingsolutions.com.au'],
+            'address' => ['vianca.aquino@positivegroup.com.au', 'mary.tapar@positivelendingsolutions.com.au'],
             'name' => 'Devs',
         ],
     ],

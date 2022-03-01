@@ -43,55 +43,57 @@ return [
             'tolerance' => env('STRIPE_WEBHOOK_TOLERANCE', 300),
         ],
     ],
-    
-    /**
-     * 
+
+    'simplekyc' => [
+        'ocp_apim_subscription_key' => env('SIMPLEKYC_OCP_APIM_SUBSCRIPTION_KEY'),
+
+        'api' => [
+            'base_url' => env('SIMPLEKYC_API_BASE_URL'),
+            'username' => env('SIMPLEKYC_API_USERNAME'),
+            'password' => env('SIMPLEKYC_API_PASSWORD'),
+            'token' => env('SIMPLEKYC_API_TOKEN'),
+            'token_timeout' => env('SIMPLEKYC_TOKEN_TIMEOUT', 11 * 60 * 60), // 11 hours in seconds
+        ],
+    ],
+
+    /*
+     *
      * Identity Providers
-     * 
+     *
      */
 
     'okta' => [
         'client_id' => env('OKTA_CLIENT_ID'),
         'client_secret' => env('OKTA_CLIENT_SECRET'),
         'redirect' => env('OKTA_REDIRECT_URI'),
-        'base_url' => env('OKTA_BASE_URL')
+        'base_url' => env('OKTA_BASE_URL'),
     ],
-    
-    /**
-     * 
+
+    /*
+     *
      * Lenders
-     * 
+     *
      */
-    
+
     'society-one' => [
-        'mode' => env('SOCIETYONE_MODE', 'development'), 
-        'rate-estimate' => [
-            'url' => env('SOCIETYONE_API_ENDPOINT')
-        ],
+        'url' => env('SOCIETYONE_URL'),
+        'mode' => env('SOCIETYONE_MODE', 'development'),
+        'url' => env('SOCIETYONE_URL'),
         'aggregator-id' => env('SOCIETYONE_AGGREGATOR_ID'),
         'broker-id' => env('SOCIETYONE_BROKER_ID'),
-        'api-key' => env('SOCIETYONE_API_KEY'), 
+        'api-key' => env('SOCIETYONE_API_KEY'),
     ],
 
     'plenti' => [
         'url' => env('PLENTI_URL'),
         'mode' => env('PLENTI_MODE', 'development'),
-        'get-rate' => [
-            'url' => env('PLENTI_GET_RATE_ENDPOINT')
-        ],
-        'full-app' => [
-            'url' => env('PLENTI_API_FULLAPP_ENDPOINT')
-        ],       
         'partner-personal-id' => env('PLENTI_PERSONAL_PARTNER_ID'),
         'partner-asset-id' => env('PLENTI_ASSET_PARTNER_ID'),
     ],
-    
+
     'now-finance' => [
         'mode' => env('NOWFINANCE_MODE', 'development'),
-        'get-customer-rate' => [
-            'url' => env('NOWFINANCE_API_ENDPOINT')
-        ],
+        'url' => env('NOWFINANCE_URL'),
         'token-key' => env('NOWFINANCE_TOKEN_KEY'),
-    ]
-
+    ],
 ];

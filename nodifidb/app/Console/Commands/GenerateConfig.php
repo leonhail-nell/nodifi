@@ -2,9 +2,9 @@
 
 namespace App\Console\Commands;
 
-use Illuminate\Console\Command;
 use App\Http\Helpers\Console;
 use App\Models\Flex\Flow;
+use Illuminate\Console\Command;
 
 class GenerateConfig extends Command
 {
@@ -53,8 +53,7 @@ class GenerateConfig extends Command
         if ($flow->save()) {
             Console::success("Success: Config generated for tenant: {$tenantId} and saved in flows.config record with id: {$flowId}.");
         } else {
-            Console::alert("Config was not saved.");
+            Console::alert('Config was not saved.');
         }
-
     }
 }

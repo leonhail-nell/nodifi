@@ -1,19 +1,15 @@
 <?php
 
-use Illuminate\Database\Seeder;
-
-use App\Http\Helpers\JsonApi\Resources;
-use App\Http\Helpers\Tests\FactoryHelpers;
-use App\Http\Helpers\DataHelpers;
 use App\Http\Helpers\Console;
-
-use App\Models\Application\Kind;
+use App\Http\Helpers\Tests\FactoryHelpers;
+use Illuminate\Database\Seeder;
 
 class QuotesTestSeeder extends Seeder
 {
     protected $scenarioCtr = 0;
+
     /**
-     * !! This seeder is ONLY TEST data for Quotes Endpoints (proxy service to NOD)
+     * !! This seeder is ONLY TEST data for Quotes Endpoints (proxy service to NOD).
      *
      * Run the database seeds.
      *
@@ -21,30 +17,30 @@ class QuotesTestSeeder extends Seeder
      */
     public function run()
     {
-        $this->makeLoanApplication("Consumer");
-        $this->makeLoanApplication("Commercial");
-        $this->makeLoanApplication("Consumer");
-        $this->makeLoanApplication("Consumer");
-        $this->makeLoanApplication("Commercial");
+        $this->makeLoanApplication('Consumer');
+        $this->makeLoanApplication('Commercial');
+        $this->makeLoanApplication('Consumer');
+        $this->makeLoanApplication('Consumer');
+        $this->makeLoanApplication('Commercial');
     }
 
     public function makeLoanApplication($loanProduct)
     {
-        $commercial_kinds = ['2-2','2-3','2-4','2-6'];
-        $employment_type = ['Full-Time','Part-Time','Casual','Self-Employed - Sole-Trader','Self-Employed - Company'];
+        $commercial_kinds = ['2-2', '2-3', '2-4', '2-6'];
+        $employment_type = ['Full-Time', 'Part-Time', 'Casual', 'Self-Employed - Sole-Trader', 'Self-Employed - Company'];
         $income_verification_method = ['Full Documentation', 'Self Declaration'];
-        $term_months = [12,24,36,48,60,72,84];
+        $term_months = [12, 24, 36, 48, 60, 72, 84];
         $sale_type = ['Private Sale', 'Dealer'];
         $vehicle_condition = ['Used', 'New'];
-        $year = ['2015','2016','2019','2020'];
-        $credit_history = ['No Infringements','Paid Infringements'];
-        $purchases_kinds = ['9-2','9-10','9-11', '9-12', '9-14', '9-27'];
+        $year = ['2015', '2016', '2019', '2020'];
+        $credit_history = ['No Infringements', 'Paid Infringements'];
+        $purchases_kinds = ['9-2', '9-10', '9-11', '9-12', '9-14', '9-27'];
         $residential_status = ['Renter Agent', 'Mortgage', 'Own Outright'];
 
         $application = FactoryHelpers::makeResource('applications');
-        
+
         $loans = new App\Models\Application\Loan();
-        $loans->kind_id = ($loanProduct == "Consumer") ? '2-5' : $commercial_kinds[$this->getRandomIndex($commercial_kinds)];
+        $loans->kind_id = ($loanProduct == 'Consumer') ? '2-5' : $commercial_kinds[$this->getRandomIndex($commercial_kinds)];
         $loans->quoted_term_months = $term_months[$this->getRandomIndex($term_months)];
         $loans->sale_type = $sale_type[$this->getRandomIndex($sale_type)];
         $loans->quoted_broker_fee = 2500;
@@ -58,7 +54,7 @@ class QuotesTestSeeder extends Seeder
 
         $person = new App\Models\Application\Person();
         $person->credit_status = $credit_history[$this->getRandomIndex($credit_history)];
-        $person->date_of_birth = "1980-12-25";
+        $person->date_of_birth = '1980-12-25';
         $person->application()->associate($application)->save();
 
         $purchase = new App\Models\Application\Purchase();
@@ -70,12 +66,10 @@ class QuotesTestSeeder extends Seeder
         $purchase->year_of_manufacture = $year[$this->getRandomIndex($year)];
         $purchase->application()->associate($application)->save();
 
+        for ($ctr = 1; $ctr <= 2; $ctr++) {
+            $situation = ($ctr == 1) ? 'Current' : 'Previous';
 
-        for($ctr=1; $ctr<=2; $ctr++) {
-
-            $situation = ($ctr == 1) ? "Current" : "Previous";
-
-			$income = new App\Models\Application\Income();
+            $income = new App\Models\Application\Income();
             $income->income_situation = $situation;
             $income->employment_job_status = $employment_type[$this->getRandomIndex($employment_type)];
             $income->income_verification_method = $income_verification_method[$this->getRandomIndex($income_verification_method)];
@@ -86,7 +80,7 @@ class QuotesTestSeeder extends Seeder
             $income->people()->attach($person);
             $income->businesses()->attach($business);
 
-			$occupancy = new App\Models\Application\Occupancy();
+            $occupancy = new App\Models\Application\Occupancy();
             $occupancy->occupancy_situation = $situation;
             $occupancy->residential_situation = $residential_status[$this->getRandomIndex($residential_status)];
             $occupancy->start_date = '2010-08-05';
@@ -95,20 +89,18 @@ class QuotesTestSeeder extends Seeder
             $occupancy->person()->associate($person);
             $occupancy->save();
 
-            if($situation == "Current"){
-                $this->makePart($application,$income,$person);
-                $this->makePart($application,$occupancy,$person);
+            if ($situation == 'Current') {
+                $this->makePart($application, $income, $person);
+                $this->makePart($application, $occupancy, $person);
             }
-
         }
-        
-        $this->scenarioCtr++;
-        
-        Console::log("Scenario ".$this->scenarioCtr." Application ID: $application->id", true);
 
+        $this->scenarioCtr++;
+
+        Console::log('Scenario '.$this->scenarioCtr." Application ID: $application->id", true);
     }
 
-    public function makePart($application,$parent,$child)
+    public function makePart($application, $parent, $child)
     {
         $part = new App\Models\Application\Part();
         $part->application()->associate($application);
@@ -117,12 +109,12 @@ class QuotesTestSeeder extends Seeder
         $part->parent()->associate($parent);
         $part->child()->associate($child);
         $part->save();
-
     }
 
-    public function getRandomIndex($array,$start=0)
+    public function getRandomIndex($array, $start = 0)
     {
         $end = count($array) - 1;
-        return rand($start,$end);
+
+        return rand($start, $end);
     }
 }

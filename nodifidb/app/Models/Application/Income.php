@@ -3,7 +3,6 @@
 namespace App\Models\Application;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Collection;
 
 class Income extends Model
 {
@@ -49,8 +48,11 @@ class Income extends Model
         'estimated_gap_before_in_weeks',
         'start_date',
         'end_date',
+        'lender_plenti_industry',
+        'lender_plenti_occupation',
+        'lender_now_finance_partner_employed',
+        'lender_society_one_occupation'
     ];
-
 
     /**
      * Primary key type.
@@ -107,6 +109,10 @@ class Income extends Model
         'estimated_term_in_months'          => 'integer',
         'estimated_gap_before_in_weeks'     => 'integer',
         'work_allowance_net_monthly'        => 'double',
+        'lender_plenti_industry'            => 'string',
+        'lender_plenti_occupation'          => 'string',
+        'lender_now_finance_partner_employed' => 'string',
+        'lender_society_one_occupation'     => 'string',
         'created_at'                        => 'datetime',
         'updated_at'                        => 'datetime',
     ];
@@ -133,8 +139,7 @@ class Income extends Model
             'address'     => null,
             'assets'      => null,
             'kind'        => null,
-            'validations' => null,
-            'auxIncomes'   => 'aux-incomes',
+            'validations' => null
 
         ];
     }
@@ -145,68 +150,56 @@ class Income extends Model
     }
 
     /**
-     * Return Application attached
+     * Return Application attached.
      */
-
     public function application()
     {
         return $this->belongsTo('\App\Models\Application\Application');
     }
 
     /**
-     * Return businesses attached
+     * Return businesses attached.
      */
-
     public function businesses()
     {
         return $this->morphedByMany('\App\Models\Application\Business', 'incomeable');
     }
 
     /**
-     * Return people attached
+     * Return people attached.
      */
-
     public function people()
     {
         return $this->morphedByMany('\App\Models\Application\Person', 'incomeable');
     }
 
     /**
-     * Return addresses attached
+     * Return addresses attached.
      */
-
     public function address()
     {
         return $this->belongsTo('\App\Models\Application\Address');
     }
 
     /**
-     * Return assets attached
+     * Return assets attached.
      */
-
     public function assets()
     {
         return $this->morphToMany('\App\Models\Application\Asset', 'assetable');
     }
 
-    public function auxIncomes()
-    {
-        return $this->hasMany('\App\Models\Application\Auxiliary\Plenti\Income');
-    }
-
     /**
-     * Return validations attached
+     * Return validations attached.
      */
-
     public function validations()
     {
         return $this->morphMany('\App\Models\Application\Validation', 'validatable');
     }
 
     /**
-     * Return kind attached
+     * Return kind attached.
      */
-
     public function kind()
     {
         return $this->belongsTo('\App\Models\Application\Kind');

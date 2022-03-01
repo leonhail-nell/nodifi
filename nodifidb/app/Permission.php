@@ -54,7 +54,7 @@ class Permission extends Model
     public function getRelated()
     {
         return [
-            'roles' => null
+            'roles' => null,
         ];
     }
 
@@ -69,11 +69,11 @@ class Permission extends Model
     }
 
     // * SCOPES -----------------------------------------
+
     /**
      * note:
-     * * reference: https://laravel.com/docs/6.x/eloquent#query-scopes
+     * * reference: https://laravel.com/docs/6.x/eloquent#query-scopes.
      */
-
     public function scopeSearch($query, $actions, $levels, $resources)
     {
         $this->searchPermission('action', $actions, $query);
@@ -83,21 +83,24 @@ class Permission extends Model
         return $query;
     }
 
-    public function scopeResource($query, $resources) {
+    public function scopeResource($query, $resources)
+    {
         return $this->searchPermission('resource', $resources, $query);
     }
 
-    public function scopeAction($query, $actions) {
+    public function scopeAction($query, $actions)
+    {
         return $this->searchPermission('action', $actions, $query);
     }
 
-    public function scopeLevel($query, $levels) {
+    public function scopeLevel($query, $levels)
+    {
         return $this->searchPermission('level', $levels, $query);
     }
 
     private function searchPermission($type, $data, $query)
     {
-        return $query->when($data, function($query, $data) use ($type) {
+        return $query->when($data, function ($query, $data) use ($type) {
             $condition = is_array($data) ? 'whereIn' : 'where';
             $query->$condition($type, $data);
         });

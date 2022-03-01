@@ -2,12 +2,12 @@
 
 namespace App\Http\Helpers\JsonApi;
 
-use App\Models\Application\ValidationRule;
 use App\Http\Helpers\Tests\CommonHelpers;
+use App\Models\Application\ValidationRule;
 
 class ValidatorsHelpers
 {
-    static function getAllowedIncludePaths(String $resource)
+    public static function getAllowedIncludePaths(String $resource)
     {
         $related = Resources::getRelated($resource);
 
@@ -19,7 +19,7 @@ class ValidatorsHelpers
         return $allowedIncludePaths;
     }
 
-    static function getAllowedFilteringParameters(String $resource, $blacklist = [])
+    public static function getAllowedFilteringParameters(String $resource, $blacklist = [])
     {
         $fields = self::getFieldsWithoutFk($resource, $blacklist);
         $relationships = array_keys(Resources::getRelatedAliases($resource));
@@ -29,43 +29,42 @@ class ValidatorsHelpers
         return $allowedFiltering;
     }
 
-    static function getAllowedSortParameters(String $resource, $blacklist = [])
+    public static function getAllowedSortParameters(String $resource, $blacklist = [])
     {
         return self::getFieldsWithoutFk($resource, $blacklist);
     }
 
-    static function getFieldsWithoutFk($resource, $blacklist = [])
+    public static function getFieldsWithoutFk($resource, $blacklist = [])
     {
         $foreignKeys = Resources::getFkFields($resource);
         $fields = Resources::getTableColumns($resource, function ($field) use ($foreignKeys, $blacklist) {
-            return !in_array($field, $foreignKeys) && !in_array($field, $blacklist);
+            return ! in_array($field, $foreignKeys) && ! in_array($field, $blacklist);
         });
 
         return CommonHelpers::dasherizeArr($fields, 'values');
     }
 
-    static function getStrictRules($resourceType)
+    public static function getStrictRules($resourceType)
     {
         $rulesRecords = ValidationRule::strictRules($resourceType)->get();
 
         $rules = [];
-        foreach($rulesRecords as $rule)
-        {
+        foreach ($rulesRecords as $rule) {
             // if ($rule->validator != "Laravel") {
-	        //     throw new \Exception('Error: Database misconfiguration. Validation rules that do not use the Laravel validator can not be strict (feature not supported yet).');
+            //     throw new \Exception('Error: Database misconfiguration. Validation rules that do not use the Laravel validator can not be strict (feature not supported yet).');
             // } else {
             //     $field = $rule->field()->first();
             //     $fieldName = str_replace('_', '-', $field->name);
             // 	$rules[$fieldName][] = $rule->data['rule'];
             // }
-            if ($rule->validator == "Laravel") {
+            if ($rule->validator == 'Laravel') {
                 $field = $rule->field()->first();
                 $fieldName = str_replace('_', '-', $field->name);
-            	$rules[$fieldName][] = $rule->data['rule'];
+                $rules[$fieldName][] = $rule->data['rule'];
             }
         }
 
-        foreach($rules as $field => $rulesArr) {
+        foreach ($rules as $field => $rulesArr) {
             $rules[$field] = implode('|', $rulesArr);
         }
 

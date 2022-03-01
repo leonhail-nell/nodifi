@@ -9,7 +9,7 @@ class Layout extends FlexModel
      *
      * @var string
      */
-    protected $table = "{prefix}layouts";
+    protected $table = '{prefix}layouts';
 
     /**
      * The attributes that are mass assignable.
@@ -38,19 +38,23 @@ class Layout extends FlexModel
      'relationshipName' => 'relationship-name'
      * ****************************************
      */
-    public function getRelated() {
+    public function getRelated()
+    {
         return [
             'steps'  => null,
             'spaces' => null,
         ];
     }
 
-    public function steps() {
+    public function steps()
+    {
         return $this->hasMany("$this->modelPath\Step");
     }
 
-    public function spaces() {
-        $customTable = $this->prefix() . "layout_space";
+    public function spaces()
+    {
+        $customTable = $this->prefix().'layout_space';
+
         return $this->belongsToMany("$this->modelPath\Space", $customTable);
     }
 }

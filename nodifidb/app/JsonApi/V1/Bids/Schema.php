@@ -16,8 +16,8 @@ class Schema extends BaseSchema
     public function getRelationships($resource, $isPrimary, array $includeRelationships)
     {
         return $this->formatRelationships($resource, [
-            'application' => array(),
-            'bid-lenders' => array(),
+            'application' => [],
+            'bid-lenders' => [],
             'validations' => 'exclude',
         ]);
     }

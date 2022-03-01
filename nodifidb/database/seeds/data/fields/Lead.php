@@ -1,6 +1,6 @@
 <?php
 
-return array(
+return [
     'resource' => 'leads',
     [
         'id'          => '1',
@@ -95,81 +95,81 @@ return array(
     [
         'id' => '19',
         'active' => 1,
-        'name' => 'person_1_address_1_street_number'
+        'name' => 'person_1_address_1_street_number',
     ],
     [
         'id' => '20',
         'active' => 1,
-        'name' => 'person_1_address_1_street_name'
+        'name' => 'person_1_address_1_street_name',
     ],
     [
         'id' => '21',
         'active' => 1,
-        'name' => 'person_1_address_1_street_type'
+        'name' => 'person_1_address_1_street_type',
     ],
     [
         'id' => '22',
         'active' => 1,
-        'name' => 'person_1_address_1_suburb'
+        'name' => 'person_1_address_1_suburb',
     ],
     [
         'id' => '23',
         'active' => 1,
-        'name' => 'person_1_address_1_state'
+        'name' => 'person_1_address_1_state',
     ],
     [
         'id' => '24',
         'active' => 1,
-        'name' => 'person_1_address_1_postcode'
+        'name' => 'person_1_address_1_postcode',
     ],
     [
         'id' => '25',
         'active' => 1,
-        'name' => 'person_1_address_1_country'
+        'name' => 'person_1_address_1_country',
     ],
     [
         'id' => '26',
         'active' => 1,
-        'name' => 'person_1_part'
+        'name' => 'person_1_part',
     ],
     [
         'id' => '27',
         'active' => 1,
-        'name' => 'purchase_1_purchase_price'
+        'name' => 'purchase_1_purchase_price',
     ],
     [
         'id' => '28',
         'active' => 1,
-        'name' => 'purchase_1_nvic'
+        'name' => 'purchase_1_nvic',
     ],
     [
         'id' => '29',
         'active' => 1,
-        'name' => 'purchase_1_year_of_manufacture'
+        'name' => 'purchase_1_year_of_manufacture',
     ],
     [
         'id' => '30',
         'active' => 1,
-        'name' => 'purchase_1_make'
+        'name' => 'purchase_1_make',
     ],
     [
         'id' => '31',
         'active' => 1,
-        'name' => 'purchase_1_model'
+        'name' => 'purchase_1_model',
     ],
     [
         'id' => '32',
         'active' => 1,
-        'name' => 'purchase_1_variant'
+        'name' => 'purchase_1_variant',
     ],
     [
         'id' => '33',
         'active' => 1,
-        'name' => 'expanded'
+        'name' => 'expanded',
     ],
     [
         'id' => '34',
         'active' => 1,
-        'name' => 'financials_available'
+        'name' => 'financials_available',
     ],
-);
+];

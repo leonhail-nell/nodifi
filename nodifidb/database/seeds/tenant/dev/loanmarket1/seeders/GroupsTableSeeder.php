@@ -9,7 +9,7 @@ class GroupsTableSeeder extends GroupSeeder
 {
     protected function data(): array
     {
-        return array(
+        return [
             [
                 'active_theme_id'         => 1,
                 'name'                    => 'Loan Market Test Group A',
@@ -23,7 +23,7 @@ class GroupsTableSeeder extends GroupSeeder
                 'slug'                    => 'group-b',
                 'themes'                  => [1, 2],
                 'organisation_id'         => Organisation::slug('loanmarket'),
-            ]
-        );
+            ],
+        ];
     }
 }

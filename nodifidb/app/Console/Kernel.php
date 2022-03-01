@@ -2,11 +2,9 @@
 
 namespace App\Console;
 
+use App\Http\Controllers\FileExpireController;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
-
-use App\Jobs\MoveExpireFiles;
-use App\Http\Controllers\FileExpireController;
 
 class Kernel extends ConsoleKernel
 {

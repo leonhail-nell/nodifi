@@ -1,6 +1,6 @@
 <?php
 
-return array(
+return [
     'resource' => 'people',
     [
         'id'          => '1',
@@ -146,5 +146,15 @@ return array(
         'id'          => '29',
         'active'      => 1,
         'name'        => 'visa',
-    ]
-);
+    ],
+    [
+        'id'          => '30',
+        'active'      => 1,
+        'name'        => 'lender_plenti_residency',
+    ],
+    [
+        'id'          => '31',
+        'active'      => 1,
+        'name'        => 'lender_society_one_visa_status',
+    ],
+];

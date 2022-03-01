@@ -1,0 +1,1256 @@
+{
+    "response": true,
+    "message": "Get App has successfully",
+    "applicationId": "8200-2396-7882-4078",
+    "responseCode": "SKYC-200",
+    "data": {
+        "reportDetails": {
+            "businessNumber": "92108952085",
+            "skycReference": "8200-2396-7882-4078",
+            "customerReference": "PositiveLendingSolutions-Nodifi-61e4a0112d7de",
+            "createdOn": "16\/01\/2022 at 09:45 AM",
+            "userId": "positivelendingsolutions user",
+            "userGroup": "positivelendingsolutions",
+            "primaryCustomer": "AMERICAN EXPRESS AUSTRALIA LIMITED "
+        },
+        "businessOverview": {
+            "legalBusinessName": "AMERICAN EXPRESS AUSTRALIA LIMITED",
+            "entityType": "Company",
+            "companyNumber": "108952085",
+            "companyNumberStatus": "Registered",
+            "businessNumber": "92108952085",
+            "businessNumberStatus": "Active",
+            "arbn": "",
+            "registeredOffice": "level 1, \u0027american express\u0027 house, 12, Shelley Street,  sydney, NSW, 2000, AUSTRALIA, AU",
+            "principalPlaceOfBusiness": "level 1, american express house, 12, Shelley Street, Sydney, NSW, 2000, AUSTRALIA, AU",
+            "mailingAddress": "",
+            "registeredLocation": "SYDNEY, NSW, 2000, AU",
+            "abrAddress": "NSW, 2000 Effective from: 01 Aug 2004",
+            "website": "americanexpress.com.au",
+            "email": "enquiries@fftravel.com.au",
+            "previousStateOfNumber": "",
+            "previousStateOfRegistration": "",
+            "duns": "752478276",
+            "dateOfEstablishment": "05 May 2004",
+            "countryOfEstablishment": "Australia",
+            "typeOfCompany": "Australian Public Company",
+            "companyClass": "Limited By Shares",
+            "companySubclass": "Unlisted Public Company",
+            "typeOfNonProfit": "Na",
+            "phone": "\n                      \n                      \n                    ",
+            "parentCompany": "",
+            "lineOfBusiness": "Provides commercial banking and financial services; holding company",
+            "sicCode": "6022: Engaged as state commercial banks 6099: Engaged in  functions related to deposit banking 7389: Provides  business services 6719: Engaged as holding companies ",
+            "gstStatus": "Effective from: 01 Aug 2004",
+            "abnLastUpdated": "01-08-2004",
+            "nextReviewDate": "05 May 2022",
+            "dateDeRegistered": "",
+            "typeOfTrust": "",
+            "typeOfDistribution": "",
+            "legalBusinessNameOnAbr": ""
+        },
+        "reportSummary": [
+            {
+                "sources": [
+                    {
+                        "source": "Green ID",
+                        "extractDate": "",
+                        "status": "Not Run"
+                    },
+                    {
+                        "source": "World Check",
+                        "extractDate": "",
+                        "status": "Not Run"
+                    }
+                ],
+                "name": "CORRINA  DAVISON",
+                "dateOfBirth": "1972-7-20",
+                "address": "american express australia limited cd american express, house g 12-20, Shelley Street, Sydney, NSW, 2000, AUSTRALIA, AU",
+                "placeOfBirth": "",
+                "birthStateCountry": "",
+                "nameScreening": [],
+                "mediaCheck": []
+            },
+            {
+                "sources": [
+                    {
+                        "source": "Green ID",
+                        "extractDate": "",
+                        "status": "Not Run"
+                    },
+                    {
+                        "source": "World Check",
+                        "extractDate": "",
+                        "status": "Not Run"
+                    }
+                ],
+                "name": "SORINE SOPHIA MARTINOLLI",
+                "dateOfBirth": "1959-3-6",
+                "address": "level 1, american express australia limited, sorine martinolli, 12-20, Shelley Street, Sydney, NSW, 2000, AUSTRALIA, AU",
+                "placeOfBirth": "",
+                "birthStateCountry": "",
+                "nameScreening": [],
+                "mediaCheck": []
+            },
+            {
+                "sources": [
+                    {
+                        "source": "Green ID",
+                        "extractDate": "",
+                        "status": "Not Run"
+                    },
+                    {
+                        "source": "World Check",
+                        "extractDate": "",
+                        "status": "Not Run"
+                    }
+                ],
+                "name": "ROBERT JOSEPH TEDESCO",
+                "dateOfBirth": "1973-3-3",
+                "address": "58, Yanko Road, WEST PYMBLE, NSW, 2073, AUSTRALIA, AU",
+                "placeOfBirth": "",
+                "birthStateCountry": "",
+                "nameScreening": [],
+                "mediaCheck": []
+            },
+            {
+                "sources": [
+                    {
+                        "source": "Green ID",
+                        "extractDate": "",
+                        "status": "Not Run"
+                    },
+                    {
+                        "source": "World Check",
+                        "extractDate": "",
+                        "status": "Not Run"
+                    }
+                ],
+                "name": "MADELAINE  JURETA",
+                "dateOfBirth": "1968-10-3",
+                "address": "3, Cardinal Street, Mosman, NSW, 2088, AUSTRALIA, AU",
+                "placeOfBirth": "",
+                "birthStateCountry": "",
+                "nameScreening": [],
+                "mediaCheck": []
+            },
+            {
+                "sources": [
+                    {
+                        "source": "Green ID",
+                        "extractDate": "",
+                        "status": "Not Run"
+                    },
+                    {
+                        "source": "World Check",
+                        "extractDate": "",
+                        "status": "Not Run"
+                    }
+                ],
+                "name": "HIMANSHU  GUPTA",
+                "dateOfBirth": "1978-10-11",
+                "address": "51, Somerset Avenue, NORTH TURRAMURRA, NSW, 2074, AUSTRALIA, AU",
+                "placeOfBirth": "",
+                "birthStateCountry": "",
+                "nameScreening": [],
+                "mediaCheck": []
+            },
+            {
+                "sources": [
+                    {
+                        "source": "Green ID",
+                        "extractDate": "",
+                        "status": "Not Run"
+                    },
+                    {
+                        "source": "World Check",
+                        "extractDate": "",
+                        "status": "Not Run"
+                    }
+                ],
+                "name": "EMILY  DOWD",
+                "dateOfBirth": "1978-7-2",
+                "address": "15, Maida Street, LILYFIELD, NSW, 2040, AUSTRALIA, AU",
+                "placeOfBirth": "",
+                "birthStateCountry": "",
+                "nameScreening": [],
+                "mediaCheck": []
+            }
+        ],
+        "formerNames": [],
+        "businessNames": [],
+        "tradingNames": [],
+        "abrHistoricalDetails": {
+            "entityName": [
+                {
+                    "value": "AMERICAN EXPRESS AUSTRALIA LIMITED",
+                    "from": "01 Aug 2004",
+                    "to": "(Current)"
+                }
+            ],
+            "abnStatus": [
+                {
+                    "value": "Active",
+                    "from": "01 Aug 2004",
+                    "to": "(Current)"
+                }
+            ],
+            "entityType": "Australian Public Company",
+            "gst": [
+                {
+                    "value": "Registered",
+                    "from": "01 Aug 2004",
+                    "to": "(Current)"
+                }
+            ],
+            "mainBusinessLocation": [
+                {
+                    "value": "NSW 2000",
+                    "from": "01 Aug 2004",
+                    "to": "(Current)"
+                }
+            ],
+            "businessName": [],
+            "tradingName": []
+        },
+        "interestedPersons": [
+            {
+                "name": "CORRINA DAVISON ",
+                "roles": "Director",
+                "ownership": "",
+                "dob": "20-07-1972",
+                "address": "american express australia limited cd american express, house g 12-20, Shelley Street, Sydney, NSW, 2000, AUSTRALIA, AU",
+                "country": "AU",
+                "signatory": "Unknown",
+                "idVerification": "Unknown",
+                "proofOfAddress": "Unknown",
+                "pepAndSanctions": "Not Checked",
+                "pcn": "",
+                "id": 10218
+            },
+            {
+                "name": "SORINE SOPHIA MARTINOLLI ",
+                "roles": "Director",
+                "ownership": "",
+                "dob": "06-03-1959",
+                "address": "level 1, american express australia limited, sorine martinolli, 12-20, Shelley Street, Sydney, NSW, 2000, AUSTRALIA, AU",
+                "country": "AU",
+                "signatory": "Unknown",
+                "idVerification": "Unknown",
+                "proofOfAddress": "Unknown",
+                "pepAndSanctions": "Not Checked",
+                "pcn": "",
+                "id": 10219
+            },
+            {
+                "name": "ROBERT JOSEPH TEDESCO ",
+                "roles": "Director",
+                "ownership": "",
+                "dob": "03-03-1973",
+                "address": "58, Yanko Road, WEST PYMBLE, NSW, 2073, AUSTRALIA, AU",
+                "country": "AU",
+                "signatory": "Unknown",
+                "idVerification": "Unknown",
+                "proofOfAddress": "Unknown",
+                "pepAndSanctions": "Not Checked",
+                "pcn": "",
+                "id": 10220
+            },
+            {
+                "name": "MADELAINE JURETA ",
+                "roles": "Director",
+                "ownership": "",
+                "dob": "03-10-1968",
+                "address": "3, Cardinal Street, Mosman, NSW, 2088, AUSTRALIA, AU",
+                "country": "AU",
+                "signatory": "Unknown",
+                "idVerification": "Unknown",
+                "proofOfAddress": "Unknown",
+                "pepAndSanctions": "Not Checked",
+                "pcn": "",
+                "id": 10221
+            },
+            {
+                "name": "HIMANSHU GUPTA ",
+                "roles": "Director",
+                "ownership": "",
+                "dob": "11-10-1978",
+                "address": "51, Somerset Avenue, NORTH TURRAMURRA, NSW, 2074, AUSTRALIA, AU",
+                "country": "AU",
+                "signatory": "Unknown",
+                "idVerification": "Unknown",
+                "proofOfAddress": "Unknown",
+                "pepAndSanctions": "Not Checked",
+                "pcn": "",
+                "id": 10222
+            },
+            {
+                "name": "EMILY DOWD ",
+                "roles": "Director",
+                "ownership": "",
+                "dob": "02-07-1978",
+                "address": "15, Maida Street, LILYFIELD, NSW, 2040, AUSTRALIA, AU",
+                "country": "AU",
+                "signatory": "Unknown",
+                "idVerification": "Unknown",
+                "proofOfAddress": "Unknown",
+                "pepAndSanctions": "Not Checked",
+                "pcn": "",
+                "id": 10223
+            }
+        ],
+        "nonBeneficialOwnership": [],
+        "unidentified": [],
+        "intermediateBeneficialOwnership": [
+            {
+                "name": "AMERICAN EXPRESS AUSTRALIA LIMITED ",
+                "entityType": "Company",
+                "roles": "Primary Costumer",
+                "ownershipPercentage": "100%",
+                "address": "level 1, american express house, 12, Shelley Street, Sydney, NSW, 2000, AUSTRALIA, AU",
+                "country": "AU",
+                "pepAndSanctions": "Not Checked",
+                "pcn": "",
+                "id": 10224,
+                "abn": "",
+                "acn": "",
+                "other": "",
+                "sources": [
+                    {
+                        "source": "Illion-ASIC",
+                        "extractDate": "05\/01\/2022",
+                        "status": "Match Found"
+                    },
+                    {
+                        "source": "Google Maps Snapshots",
+                        "extractDate": "17\/01\/2022",
+                        "status": "Match Found"
+                    },
+                    {
+                        "source": "ASIC Connect",
+                        "extractDate": "17\/01\/2022",
+                        "status": "Match Found"
+                    }
+                ],
+                "nameScreening": [],
+                "mediaCheck": []
+            }
+        ],
+        "ultimateOwnership": {
+            "naturalPeople": [],
+            "holdingEntities": []
+        },
+        "flagsToInvestigate": [
+            {
+                "colour": "Blue",
+                "entity": "AMERICAN EXPRESS AUSTRALIA LIMITED ",
+                "flagDetail": "This is an Unlisted Public Company."
+            },
+            {
+                "colour": "Blue",
+                "entity": "AMERICAN EXPRESS COMPANY ",
+                "flagDetail": "Please pull registry information to get entity status."
+            },
+            {
+                "colour": "Blue",
+                "entity": "AMERICAN EXPRESS COMPANY ",
+                "flagDetail": "Asic pull below config threshold. Please pull manually in tree."
+            },
+            {
+                "colour": "Red",
+                "entity": "Extensive shareholding ",
+                "flagDetail": "Entity identified as Possible Public Company"
+            }
+        ],
+        "entitiesDetail": [
+            {
+                "name": "AMERICAN EXPRESS AUSTRALIA LIMITED ",
+                "sources": [
+                    {
+                        "source": "Illion-ASIC",
+                        "extractDate": "05\/01\/2022",
+                        "status": "Match Found"
+                    },
+                    {
+                        "source": "Google Maps Snapshots",
+                        "extractDate": "17\/01\/2022",
+                        "status": "Match Found"
+                    },
+                    {
+                        "source": "ASIC Connect",
+                        "extractDate": "17\/01\/2022",
+                        "status": "Match Found"
+                    }
+                ],
+                "entityDetails": {
+                    "legalBusinessName": "AMERICAN EXPRESS AUSTRALIA LIMITED",
+                    "entityType": "Company",
+                    "companyNumber": "108952085",
+                    "companyNumberStatus": "Registered",
+                    "businessNumber": "92108952085",
+                    "businessNumberStatus": "Active",
+                    "arbn": "",
+                    "registeredOffice": "level 1, \u0027american express\u0027 house, 12, Shelley Street,  sydney, NSW, 2000, AUSTRALIA, AU",
+                    "principalPlaceOfBusiness": "level 1, american express house, 12, Shelley Street, Sydney, NSW, 2000, AUSTRALIA, AU",
+                    "mailingAddress": "",
+                    "registeredLocation": "SYDNEY, NSW, 2000, AU",
+                    "abrAddress": "NSW, 2000 Effective from: 01 Aug 2004",
+                    "website": "americanexpress.com.au",
+                    "email": "enquiries@fftravel.com.au",
+                    "previousStateOfNumber": "",
+                    "previousStateOfRegistration": "",
+                    "duns": "752478276",
+                    "dateOfEstablishment": "05 May 2004",
+                    "countryOfEstablishment": "Australia",
+                    "typeOfCompany": "Australian Public Company",
+                    "companyClass": "Limited By Shares",
+                    "companySubclass": "Unlisted Public Company",
+                    "typeOfNonProfit": "Na",
+                    "phone": "\n                      \n                      \n                    ",
+                    "parentCompany": "",
+                    "lineOfBusiness": "Provides commercial banking and financial services; holding company",
+                    "sicCode": "6022: Engaged as state commercial banks 6099: Engaged in  functions related to deposit banking 7389: Provides  business services 6719: Engaged as holding companies ",
+                    "gstStatus": "Effective from: 01 Aug 2004",
+                    "abnLastUpdated": "01-08-2004",
+                    "nextReviewDate": "05 May 2022",
+                    "dateDeRegistered": "",
+                    "typeOfTrust": "",
+                    "typeOfDistribution": "",
+                    "legalBusinessNameOnAbr": ""
+                },
+                "formerNames": [],
+                "businessNames": [],
+                "tradingNames": [],
+                "abrHistoricalDetails": {
+                    "entityName": [
+                        {
+                            "value": "AMERICAN EXPRESS AUSTRALIA LIMITED",
+                            "from": "01 Aug 2004",
+                            "to": "(Current)"
+                        }
+                    ],
+                    "abnStatus": [
+                        {
+                            "value": "Active",
+                            "from": "01 Aug 2004",
+                            "to": "(Current)"
+                        }
+                    ],
+                    "entityType": "Australian Public Company",
+                    "gst": [
+                        {
+                            "value": "Registered",
+                            "from": "01 Aug 2004",
+                            "to": "(Current)"
+                        }
+                    ],
+                    "mainBusinessLocation": [
+                        {
+                            "value": "NSW 2000",
+                            "from": "01 Aug 2004",
+                            "to": "(Current)"
+                        }
+                    ],
+                    "businessName": [],
+                    "tradingName": []
+                },
+                "primaryCustomerCheckedAsic": [],
+                "ultimateBosCheckedAsic": [],
+                "acncDetails": [],
+                "ownershipStructure": {
+                    "issuedCapital": [
+                        {
+                            "documentNumber": "027231262",
+                            "classCode": "ORD",
+                            "classTitle": "ORDINARY SHARES",
+                            "sharesIssued": "355645559",
+                            "totalPaidOnShares": "354734368.29",
+                            "totalAmountDue": "0"
+                        }
+                    ],
+                    "shareholders": [
+                        {
+                            "name": "Extensive shareholding ",
+                            "entityType": "Extensive Shareholding",
+                            "cn": "",
+                            "address": "",
+                            "dateOfBirth": "",
+                            "classCode": "ORD",
+                            "numberOfSharesHeld": 355645559,
+                            "percentageInShareClass": 0,
+                            "beneficiallyHeld": "Yes",
+                            "paid": "No",
+                            "document_num": "",
+                            "source": "Illion-ASIC"
+                        }
+                    ],
+                    "partner": []
+                },
+                "officerRoles": [
+                    {
+                        "name": "AMERICAN EXPRESS COMPANY",
+                        "officerRole": "Ultimate Holding Company",
+                        "residentialAddress": "",
+                        "dateOfBirth": "",
+                        "placeOfBirth": "",
+                        "appointedDate": "",
+                        "source": "Illion-ASIC"
+                    },
+                    {
+                        "name": "EMILY DOWD",
+                        "officerRole": "Director",
+                        "residentialAddress": "15, Maida Street,  lilyfield, NSW, 2040, AUSTRALIA, AU",
+                        "dateOfBirth": "1978-7-2",
+                        "placeOfBirth": "CAMBERLEY, SURREY (UNITED KINGDOM)",
+                        "appointedDate": "2021-11-25",
+                        "source": "Illion-ASIC"
+                    },
+                    {
+                        "name": "HIMANSHU GUPTA",
+                        "officerRole": "Director",
+                        "residentialAddress": "51, Somerset Avenue,  north turramurra, NSW, 2074, AUSTRALIA, AU",
+                        "dateOfBirth": "1978-10-11",
+                        "placeOfBirth": "GHAZIABAD, UTTAR PRADESH (INDIA)",
+                        "appointedDate": "2020-6-25",
+                        "source": "Illion-ASIC"
+                    },
+                    {
+                        "name": "MADELAINE JURETA",
+                        "officerRole": "Director",
+                        "residentialAddress": "3, Cardinal Street, Mosman, NSW, 2088, AUSTRALIA, AU",
+                        "dateOfBirth": "1968-10-3",
+                        "placeOfBirth": "SYDNEY (NSW)",
+                        "appointedDate": "2020-2-19",
+                        "source": "Illion-ASIC"
+                    },
+                    {
+                        "name": "ROBERT JOSEPH TEDESCO",
+                        "officerRole": "Director",
+                        "residentialAddress": "58, Yanko Road,  west pymble, NSW, 2073, AUSTRALIA, AU",
+                        "dateOfBirth": "1973-3-3",
+                        "placeOfBirth": "RYDE (NSW)",
+                        "appointedDate": "2019-12-3",
+                        "source": "Illion-ASIC"
+                    },
+                    {
+                        "name": "SORINE SOPHIA MARTINOLLI",
+                        "officerRole": "Director",
+                        "residentialAddress": "level 1, american express australia limited, sorine martinolli, 12-20, Shelley Street, Sydney, NSW, 2000, AUSTRALIA, AU",
+                        "dateOfBirth": "1959-3-6",
+                        "placeOfBirth": "KIMBERLEY (SOUTH AFRICA)",
+                        "appointedDate": "2019-3-11",
+                        "source": "Illion-ASIC"
+                    },
+                    {
+                        "name": "CORRINA DAVISON",
+                        "officerRole": "Director",
+                        "residentialAddress": "american express australia limited cd american express, house g 12-20, Shelley Street, Sydney, NSW, 2000, AUSTRALIA, AU",
+                        "dateOfBirth": "1972-7-20",
+                        "placeOfBirth": "PENRITH (NSW)",
+                        "appointedDate": "2018-11-19",
+                        "source": "Illion-ASIC"
+                    }
+                ],
+                "additionalInformation": {
+                    "courtActions": "1",
+                    "enquiries": "2",
+                    "collections": "0",
+                    "directors": "6",
+                    "directorCourtActions": "0",
+                    "directorFailedBusiness": "0",
+                    "tradeReferences": "21"
+                },
+                "generalEnquiries": [
+                    {
+                        "name": "HSBC Bank Australia Limited",
+                        "type": "",
+                        "amountAud": "",
+                        "date": "08 Dec 2021"
+                    },
+                    {
+                        "name": "BUTN CO PTY LTD",
+                        "type": "",
+                        "amountAud": "",
+                        "date": "08 Jun 2021"
+                    }
+                ],
+                "documentsLodgedWithAsic": [
+                    {
+                        "documentNumber": "7EBO82856",
+                        "dateReceived": "14 Jan 2022",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484E",
+                                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7EBO48205",
+                        "dateReceived": "22 Dec 2021",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484E",
+                                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "031258859",
+                        "dateReceived": "28 Apr 2021",
+                        "formCode": "902",
+                        "description": "SUPPLEMENTARY DOCUMENT",
+                        "detailDescription": [
+                            {
+                                "formCode": "484E",
+                                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7EBG16834",
+                        "dateReceived": "01 Apr 2021",
+                        "formCode": "388",
+                        "description": "FINANCIAL REPORT",
+                        "detailDescription": [
+                            {
+                                "formCode": "388A",
+                                "description": "FINANCIAL REPORT - PUBLIC COMPANY OR DISCLOSING ENTITY"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7EAZ11316",
+                        "dateReceived": "31 Jul 2020",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484E",
+                                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7EAX14849",
+                        "dateReceived": "03 Jun 2020",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484E",
+                                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7EAV23528",
+                        "dateReceived": "31 Mar 2020",
+                        "formCode": "388",
+                        "description": "FINANCIAL REPORT",
+                        "detailDescription": [
+                            {
+                                "formCode": "388A",
+                                "description": "FINANCIAL REPORT - PUBLIC COMPANY OR DISCLOSING ENTITY"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7EAU08145",
+                        "dateReceived": "21 Feb 2020",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484E",
+                                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7EAT63289",
+                        "dateReceived": "07 Feb 2020",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484E",
+                                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7EAR71209",
+                        "dateReceived": "27 Nov 2019",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484E",
+                                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7EAM93413",
+                        "dateReceived": "01 Jul 2019",
+                        "formCode": "492",
+                        "description": "REQUEST FOR CORRECTION",
+                        "detailDescription": [
+                            {
+                                "formCode": "484E",
+                                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7EAJ67966",
+                        "dateReceived": "22 Mar 2019",
+                        "formCode": "388",
+                        "description": "FINANCIAL REPORT",
+                        "detailDescription": [
+                            {
+                                "formCode": "388A",
+                                "description": "FINANCIAL REPORT - PUBLIC COMPANY OR DISCLOSING ENTITY"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7EAJ63901",
+                        "dateReceived": "21 Mar 2019",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484E",
+                                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7EAI84582",
+                        "dateReceived": "22 Feb 2019",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484E",
+                                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7EAH16272",
+                        "dateReceived": "17 Dec 2018",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484E",
+                                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7EAG40378",
+                        "dateReceived": "23 Nov 2018",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484E",
+                                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7EAD08170",
+                        "dateReceived": "13 Aug 2018",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484E",
+                                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "8E0046044",
+                        "dateReceived": "29 Mar 2018",
+                        "formCode": "388",
+                        "description": "FINANCIAL REPORT",
+                        "detailDescription": [
+                            {
+                                "formCode": "388A",
+                                "description": "FINANCIAL REPORT - PUBLIC COMPANY OR DISCLOSING ENTITY"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7E9949045",
+                        "dateReceived": "28 Feb 2018",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484E",
+                                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7E9863372",
+                        "dateReceived": "01 Feb 2018",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484E",
+                                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7E8930976",
+                        "dateReceived": "31 Mar 2017",
+                        "formCode": "388",
+                        "description": "FINANCIAL REPORT",
+                        "detailDescription": [
+                            {
+                                "formCode": "388A",
+                                "description": "FINANCIAL REPORT - PUBLIC COMPANY OR DISCLOSING ENTITY"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7E8786789",
+                        "dateReceived": "20 Feb 2017",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484E",
+                                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7E8786769",
+                        "dateReceived": "20 Feb 2017",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484A1",
+                                "description": "CHANGE OFFICEHOLDER NAME OR ADDRESS"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7E8533325",
+                        "dateReceived": "17 Nov 2016",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484E",
+                                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7E8320880",
+                        "dateReceived": "07 Sep 2016",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484E",
+                                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7E8014740",
+                        "dateReceived": "01 Jun 2016",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484A1",
+                                "description": "CHANGE OFFICEHOLDER NAME OR ADDRESS"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7E8014667",
+                        "dateReceived": "01 Jun 2016",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484E",
+                                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7E7818864",
+                        "dateReceived": "24 Mar 2016",
+                        "formCode": "388",
+                        "description": "FINANCIAL REPORT",
+                        "detailDescription": [
+                            {
+                                "formCode": "388A",
+                                "description": "FINANCIAL REPORT - PUBLIC COMPANY OR DISCLOSING ENTITY"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7E6836944",
+                        "dateReceived": "30 Mar 2015",
+                        "formCode": "388",
+                        "description": "FINANCIAL REPORT",
+                        "detailDescription": [
+                            {
+                                "formCode": "388A",
+                                "description": "FINANCIAL REPORT - PUBLIC COMPANY OR DISCLOSING ENTITY"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7E6179789",
+                        "dateReceived": "02 Jul 2014",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484E",
+                                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7E6073033",
+                        "dateReceived": "25 May 2014",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484E",
+                                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7E5949099",
+                        "dateReceived": "31 Mar 2014",
+                        "formCode": "388",
+                        "description": "FINANCIAL REPORT",
+                        "detailDescription": [
+                            {
+                                "formCode": "388A",
+                                "description": "FINANCIAL REPORT - PUBLIC COMPANY OR DISCLOSING ENTITY"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7E5857228",
+                        "dateReceived": "21 Feb 2014",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484A1",
+                                "description": "CHANGE OFFICEHOLDER NAME OR ADDRESS"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7E5235904",
+                        "dateReceived": "22 May 2013",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484E",
+                                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7E5235684",
+                        "dateReceived": "22 May 2013",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484E",
+                                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7E5119676",
+                        "dateReceived": "28 Mar 2013",
+                        "formCode": "388",
+                        "description": "FINANCIAL REPORT",
+                        "detailDescription": [
+                            {
+                                "formCode": "388A",
+                                "description": "FINANCIAL REPORT - PUBLIC COMPANY OR DISCLOSING ENTITY"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7E5035745",
+                        "dateReceived": "20 Feb 2013",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484A1",
+                                "description": "CHANGE OFFICEHOLDER NAME OR ADDRESS"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "0L0310424",
+                        "dateReceived": "20 Nov 2012",
+                        "formCode": "FS02",
+                        "description": "COPY OF AFS LICENCE",
+                        "detailDescription": [
+                            {
+                                "formCode": "484A1",
+                                "description": "CHANGE OFFICEHOLDER NAME OR ADDRESS"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "1F0422165",
+                        "dateReceived": "31 Oct 2012",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484A1",
+                                "description": "CHANGE OFFICEHOLDER NAME OR ADDRESS"
+                            },
+                            {
+                                "formCode": "484E",
+                                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7E4370584",
+                        "dateReceived": "30 Mar 2012",
+                        "formCode": "388",
+                        "description": "FINANCIAL REPORT",
+                        "detailDescription": [
+                            {
+                                "formCode": "388C",
+                                "description": "FINANCIAL REPORT - SUPPLEMENTARY - COMPANY"
+                            },
+                            {
+                                "formCode": "484E",
+                                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7E4370559",
+                        "dateReceived": "30 Mar 2012",
+                        "formCode": "388",
+                        "description": "FINANCIAL REPORT",
+                        "detailDescription": [
+                            {
+                                "formCode": "388A",
+                                "description": "FINANCIAL REPORT - PUBLIC COMPANY OR DISCLOSING ENTITY"
+                            },
+                            {
+                                "formCode": "484E",
+                                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "028038083",
+                        "dateReceived": "15 Mar 2012",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484E",
+                                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+                            },
+                            {
+                                "formCode": "484E",
+                                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "027890699",
+                        "dateReceived": "13 Mar 2012",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484E",
+                                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+                            },
+                            {
+                                "formCode": "484E",
+                                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "027995692",
+                        "dateReceived": "02 Feb 2012",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484E",
+                                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+                            },
+                            {
+                                "formCode": "484E",
+                                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "027231262",
+                        "dateReceived": "02 Dec 2011",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484G",
+                                "description": "NOTIFICATION OF SHARE ISSUE"
+                            },
+                            {
+                                "formCode": "484O",
+                                "description": "CHANGES TO SHARE STRUCTURE"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "027231261",
+                        "dateReceived": "02 Dec 2011",
+                        "formCode": "902",
+                        "description": "SUPPLEMENTARY DOCUMENT",
+                        "detailDescription": [
+                            {
+                                "formCode": "484G",
+                                "description": "NOTIFICATION OF SHARE ISSUE"
+                            },
+                            {
+                                "formCode": "484O",
+                                "description": "CHANGES TO SHARE STRUCTURE"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "1F0368566",
+                        "dateReceived": "19 Aug 2011",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484E",
+                                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+                            },
+                            {
+                                "formCode": "484O",
+                                "description": "CHANGES TO SHARE STRUCTURE"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "027685027",
+                        "dateReceived": "29 Jul 2011",
+                        "formCode": "205",
+                        "description": "NOTIFICATION OF RESOLUTION",
+                        "detailDescription": [
+                            {
+                                "formCode": "205J",
+                                "description": "ALTERATION TO CONSTITUTION"
+                            },
+                            {
+                                "formCode": "484O",
+                                "description": "CHANGES TO SHARE STRUCTURE"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "027192507",
+                        "dateReceived": "04 Jul 2011",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484E",
+                                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+                            },
+                            {
+                                "formCode": "484O",
+                                "description": "CHANGES TO SHARE STRUCTURE"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "027400724",
+                        "dateReceived": "31 Mar 2011",
+                        "formCode": "388",
+                        "description": "FINANCIAL REPORT",
+                        "detailDescription": [
+                            {
+                                "formCode": "388A",
+                                "description": "FINANCIAL REPORT - PUBLIC COMPANY OR DISCLOSING ENTITY"
+                            },
+                            {
+                                "formCode": "484O",
+                                "description": "CHANGES TO SHARE STRUCTURE"
+                            }
+                        ]
+                    }
+                ],
+                "austrac": [],
+                "fairTrading": [],
+                "trusts": [],
+                "professionalRegisterVerification": []
+            }
+        ],
+        "googleSearchScreenshots": [],
+        "googleNewsScreenshots": [],
+        "weblinks": {
+            "tree": "https:\/\/sandbox.simplekyc.com\/autologin\/134?expires=2273198874\u0026path=S-BFUQT1STqFVMOtmRCFVUtM1LpBXYtUWZyR3L-S\u0026signature=27ee51e51abb065c40ebbcd3ed9122a7c94c64f9cc104559d4539b3377f20c94",
+            "report": "https:\/\/sandbox.simplekyc.com\/autologin\/134?expires=2273198874\u0026path=S-BFUQT1STqFVMOtmRCFVUtM1L0J3bwVmctkGch9SZyVHdjVnc0N3L-S\u0026signature=34b2f38eee495499c1eec19fb253f5cdd528cbb305b41ec5766253b45df73fbb"
+        },
+        "settingsApplied": {
+            "countryRiskLevel": "Afghanistan (extreme risk), Bosnia and Herzegovina (extreme risk), Korea, Democratic People\u00b4s Republic of (extreme risk), Guyana (extreme risk), Iran (Islamic Republic of) (extreme risk), Iraq (extreme risk), Lao People\u00b4s Democratic Republic (extreme risk), Syrian Arab Republic (extreme risk), Uganda (extreme risk), Vanuatu (extreme risk), Yemen (extreme risk)",
+            "beneficialOwnershipControl": "director, other controller, Ultimate Holding Company",
+            "beneficialOwnershipUltimateControl": {
+                "beneficialOwnershipThreshold": ">= 25%",
+                "ownershipCalculationMethod": "Total Outstanding Shares",
+                "calculateBasedOffIssuedSharesOrAllocatedShares": "100 % = Number of Allocated Shares"
+            },
+            "jointOwnershipSettings": "Duplicated over shareholding entities",
+            "visualTreeAutomaticPullSettings": {
+                "stopAtLessThanTwentyFivePercentDefinedAsBeneficialOwnership": "Yes",
+                "stopIfHitMaximumOfRegistryPulls": "6",
+                "stopIfNonBeneficiallyOwned": "No",
+                "stopIfCompanyIsAShareholderOfANonBeneficiallyOwnedCompany": "Yes"
+            }
+        }
+    }
+}

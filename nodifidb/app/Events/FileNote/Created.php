@@ -6,8 +6,8 @@ use Illuminate\Support\Facades\Auth;
 
 class Created
 {
-
-    public $fileNote, $authuser;
+    public $fileNote;
+    public $authuser;
 
     /**
      * Create a new event instance.

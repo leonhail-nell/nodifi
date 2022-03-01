@@ -5,1828 +5,1885 @@
  * ! CHANGE THE FIELD's VALUE HERE. or
  * ! we parse this file in the artisan command and update it there.
  */
-
 $resource = 'people';
 
 return [
     [
-        "id" => '1',
+        'id' => '1',
         'resource' => $resource,
-        "active" => 1,
+        'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'Timespan',
         'data' => [
-            "criteria" => [
-                "operator" => "gteq",
-                "amount" => "3",
-                "unit" => "years"
+            'criteria' => [
+                'operator' => 'gteq',
+                'amount' => '3',
+                'unit' => 'years',
             ],
-            "considerables" => [
-                "relationship" => "occupancies",
-                "start_date_field" => "start_date",
-                "end_date_field" => "end_date"
-            ]
-        ]
+            'considerables' => [
+                'relationship' => 'occupancies',
+                'start_date_field' => 'start_date',
+                'end_date_field' => 'end_date',
+            ],
+        ],
     ],
     [
-        "id" => '2',
+        'id' => '2',
         'resource' => $resource,
-        "active" => 1,
+        'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'Timespan',
         'data' => [
-            "criteria" => [
-                "operator" => "gteq",
-                "amount" => "3",
-                "unit" => "years"
+            'criteria' => [
+                'operator' => 'gteq',
+                'amount' => '3',
+                'unit' => 'years',
             ],
-            "considerables" => [
-                "relationship" => "incomes",
-                "start_date_field" => "start_date",
-                "end_date_field" => "end_date"
-            ]
-        ]
+            'considerables' => [
+                'relationship' => 'incomes',
+                'start_date_field' => 'start_date',
+                'end_date_field' => 'end_date',
+            ],
+        ],
     ],
     [
-        "id" => '3',
+        'id' => '3',
         'resource' => $resource,
-        "active" => 1,
+        'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'NoGaps',
         'data' => [
-            "criteria" => [
-                "operator" => "lteq",
-                "amount" => "1"
+            'criteria' => [
+                'operator' => 'lteq',
+                'amount' => '1',
             ],
-            "considerables" => [
-                "relationship" => "occupancies",
-                "previous_end_date_field" => "end_date",
-                "current_start_date_field" => "start_date"
+            'considerables' => [
+                'relationship' => 'occupancies',
+                'previous_end_date_field' => 'end_date',
+                'current_start_date_field' => 'start_date',
             ],
-            "error" => "Previous residency must not have a gap on your current residency"
-        ]
+            'error' => 'Previous residency must not have a gap on your current residency',
+        ],
     ],
     [
-        "id" => '4',
+        'id' => '4',
         'resource' => $resource,
-        "active" => 1,
+        'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'NoGaps',
         'data' => [
-            "criteria" => [
-                "operator" => "lt",
-                "amount" => "35"
+            'criteria' => [
+                'operator' => 'lt',
+                'amount' => '35',
             ],
-            "considerables" => [
-                "relationship" => "incomes",
-                "previous_end_date_field" => "end_date",
-                "current_start_date_field" => "start_date"
+            'considerables' => [
+                'relationship' => 'incomes',
+                'previous_end_date_field' => 'end_date',
+                'current_start_date_field' => 'start_date',
             ],
-            "error" => "Previous income must not have more than 35 days gap on your current income"
-        ]
+            'error' => 'Previous income must not have more than 35 days gap on your current income',
+        ],
     ],
     [
-        "id" => '5',
+        'id' => '5',
         'resource' => $resource,
-        "active" => 1,
+        'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'ChronologicalDates',
         'data' => [
-            "criteria" => ["operator" => "lteq"],
-            "considerables" => [
-                "relationship" => "occupancies",
-                "previous_end_date_field" => "end_date",
-                "current_start_date_field" => "start_date"
+            'criteria' => ['operator' => 'lteq'],
+            'considerables' => [
+                'relationship' => 'occupancies',
+                'previous_end_date_field' => 'end_date',
+                'current_start_date_field' => 'start_date',
             ],
-            "error" => "Previous and current residency dates must be in the right order."
-        ]
+            'error' => 'Previous and current residency dates must be in the right order.',
+        ],
     ],
     [
-        "id" => '6',
+        'id' => '6',
         'resource' => $resource,
-        "active" => 1,
+        'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'ChronologicalDates',
         'data' => [
-            "criteria" => ["operator" => "lteq"],
-            "considerables" => [
-                "relationship" => "incomes",
-                "previous_end_date_field" => "end_date",
-                "current_start_date_field" => "start_date"
+            'criteria' => ['operator' => 'lteq'],
+            'considerables' => [
+                'relationship' => 'incomes',
+                'previous_end_date_field' => 'end_date',
+                'current_start_date_field' => 'start_date',
             ],
-            "error" => "Previous and current income dates must be in the right order."
-        ]
+            'error' => 'Previous and current income dates must be in the right order.',
+        ],
     ],
     [
-        "id" => '7',
+        'id' => '7',
         'resource' => $resource,
-        "active" => 1,
+        'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'NoOverlap',
         'data' => [
-            "criteria" => ["operator" => "neq"],
-            "considerables" => [
-                "relationship" => "occupancies",
-                "previous_end_date_field" => "end_date",
-                "current_start_date_field" => "start_date"
+            'criteria' => ['operator' => 'neq'],
+            'considerables' => [
+                'relationship' => 'occupancies',
+                'previous_end_date_field' => 'end_date',
+                'current_start_date_field' => 'start_date',
             ],
-            "error" => "Previous residency must not have an overlap on your current residency."
-        ]
+            'error' => 'Previous residency must not have an overlap on your current residency.',
+        ],
     ],
     [
-        "id" => '8',
+        'id' => '8',
         'resource' => $resource,
-        "active" => 1,
+        'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'CompleteDates',
         'data' => [
-            "criteria" => ["operator" => "neq"],
-            "considerables" => [
-                "relationship" => "occupancies",
-                "start_date_field" => "start_date",
-                "end_date_field" => "end_date"
+            'criteria' => ['operator' => 'neq'],
+            'considerables' => [
+                'relationship' => 'occupancies',
+                'start_date_field' => 'start_date',
+                'end_date_field' => 'end_date',
             ],
-            "error" => "Dates must be complete."
-        ]
+            'error' => 'Dates must be complete.',
+        ],
     ],
     [
-        "id" => '9',
+        'id' => '9',
         'resource' => $resource,
-        "active" => 1,
+        'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'HasOneCurrent',
         'data' => [
-            "criteria" => [
-                "operator" => "eq",
-                "amount" => "1"
+            'criteria' => [
+                'operator' => 'eq',
+                'amount' => '1',
             ],
-            "considerables" => [
-                "relationship" => "occupancies",
-                "is_current_field" => "is_current"
+            'considerables' => [
+                'relationship' => 'occupancies',
+                'is_current_field' => 'is_current',
             ],
-            "error" => "Residency must have exactly one current address."
-        ]
+            'error' => 'Residency must have exactly one current address.',
+        ],
     ],
     [
-        "id" => '10',
+        'id' => '10',
         'resource' => $resource,
-        "active" => 1,
+        'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'HasOneCurrent',
         'data' => [
-            "criteria" => [
-                "operator" => "eq",
-                "amount" => "1"
+            'criteria' => [
+                'operator' => 'eq',
+                'amount' => '1',
             ],
-            "considerables" => [
-                "relationship" => "incomes",
-                "is_current_field" => "is_current"
+            'considerables' => [
+                'relationship' => 'incomes',
+                'is_current_field' => 'is_current',
             ],
-            "error" => "Income must have exactly one current income."
-        ]
+            'error' => 'Income must have exactly one current income.',
+        ],
     ],
     [
-        "id" => '11',
+        'id' => '11',
         'resource' => $resource,
-        "active" => 1,
+        'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'MostRecent',
         'data' => [
-            "criteria" => ["operator" => "lteq"],
-            "considerables" => [
-                "relationship" => "occupancies",
-                "start_date_field" => "start_date",
-                "end_date_field" => "end_date",
-                "is_current_field" => "is_current"
+            'criteria' => ['operator' => 'lteq'],
+            'considerables' => [
+                'relationship' => 'occupancies',
+                'start_date_field' => 'start_date',
+                'end_date_field' => 'end_date',
+                'is_current_field' => 'is_current',
             ],
-            "error" => "Current residency must be the most recent."
-        ]
+            'error' => 'Current residency must be the most recent.',
+        ],
     ],
     [
-        "id" => '12',
+        'id' => '12',
         'resource' => $resource,
-        "active" => 1,
+        'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'SameNumber',
         'data' => [
-            "criteria" => ["operator" => "eq"],
-            "considerables" => [
-                "number_of_dependants_field" => "number_of_dependants",
-                "age_of_dependants_field" => "age_of_dependants"
+            'criteria' => ['operator' => 'eq'],
+            'considerables' => [
+                'number_of_dependants_field' => 'number_of_dependants',
+                'age_of_dependants_field' => 'age_of_dependants',
             ],
-            "error" => "Number of dependants should match the number of the ages of the dependants."
-        ]
+            'error' => 'Number of dependants should match the number of the ages of the dependants.',
+        ],
     ],
     [
-        "id" => '13',
+        'id' => '13',
         'resource' => $resource,
-        "active" => 1,
+        'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'HasMedicare',
         'data' => [
-            "criteria" => ["operator" => "neq"],
-            "considerables" => [
-                "primary_country_field" => "primary_country_of_citizenship",
-                "secondary_country_field" => "secondary_country_of_citizenship",
-                "medicare_number_field" => "medicare_number"
+            'criteria' => ['operator' => 'neq'],
+            'considerables' => [
+                'primary_country_field' => 'primary_country_of_citizenship',
+                'secondary_country_field' => 'secondary_country_of_citizenship',
+                'medicare_number_field' => 'medicare_number',
             ],
-            "error" => "Primary or secondary citizenship is australian, should have medicare number."
-        ]
+            'error' => 'Primary or secondary citizenship is australian, should have medicare number.',
+        ],
     ],
     [
-        "id" => '14',
+        'id' => '14',
         'resource' => $resource,
-        "active" => 1,
+        'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'NonAustralian',
         'data' => [
-            "criteria" => ["operator" => "neq"],
-            "considerables" => [
-                "primary_country_field" => "primary_country_of_citizenship",
-                "visa_field" => "visa",
-                "passport_number_field" => "passport_number"
+            'criteria' => ['operator' => 'neq'],
+            'considerables' => [
+                'primary_country_field' => 'primary_country_of_citizenship',
+                'visa_field' => 'visa',
+                'passport_number_field' => 'passport_number',
             ],
-            "error" => "Primary passport number and visa subclass is validated if primary citizenship is not Australia and New Zealand."
-        ]
+            'error' => 'Primary passport number and visa subclass is validated if primary citizenship is not Australia and New Zealand.',
+        ],
     ],
     [
-        "id" => '15',
+        'id' => '15',
         'resource' => $resource,
-        "field_id" => "4-1", // first_name
-        "active" => 1,
+        'field_id' => '4-1', // first_name
+        'active' => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => [
-                "required" => [ "4-2" ],
-                "optional" => []
-            ]
-        ]
+            'kinds' => [
+                'required' => ['4-2'],
+                'optional' => [],
+            ],
+        ],
     ],
     [
-        "id" => '16',
+        'id' => '16',
         'resource' => $resource,
-        "field_id" => "4-3", // last_name
-        "active" => 1,
+        'field_id' => '4-3', // last_name
+        'active' => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => [
-                "required" => [ "4-2" ],
-                "optional" => []
-            ]
-        ]
+            'kinds' => [
+                'required' => ['4-2'],
+                'optional' => [],
+            ],
+        ],
     ],
     [
-        "id" => '17',
+        'id' => '17',
         'resource' => $resource,
-        "field_id" => "4-4", // date_of_birth
-        "active" => 1,
+        'field_id' => '4-4', // date_of_birth
+        'active' => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => [
-                "required" => [ "4-2" ],
-                "optional" => []
-            ]
-        ]
+            'kinds' => [
+                'required' => ['4-2'],
+                'optional' => [],
+            ],
+        ],
     ],
     [
-        "id" => '18',
+        'id' => '18',
         'resource' => $resource,
-        "field_id" => "4-5", // marital_status
-        "active" => 1,
+        'field_id' => '4-5', // marital_status
+        'active' => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => [
-                "required" => [ "4-2" ],
-                "optional" => []
-            ]
-        ]
+            'kinds' => [
+                'required' => ['4-2'],
+                'optional' => [],
+            ],
+        ],
     ],
     [
-        "id" => '19',
+        'id' => '19',
         'resource' => $resource,
-        "field_id" => "4-6", // number_of_dependants
-        "active" => 1,
+        'field_id' => '4-6', // number_of_dependants
+        'active' => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => [
-                "required" => [ "4-2" ],
-                "optional" => []
-            ]
-        ]
+            'kinds' => [
+                'required' => ['4-2'],
+                'optional' => [],
+            ],
+        ],
     ],
     [
-        "id" => '20',
+        'id' => '20',
         'resource' => $resource,
-        "field_id" => "4-7", // age_of_dependants
-        "active" => 1,
+        'field_id' => '4-7', // age_of_dependants
+        'active' => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'IfThenElseCondition',
         'data' => [
-            "if" => [
-                "function" => "and",
-                "conditions" =>  [
+            'if' => [
+                'function' => 'and',
+                'conditions' =>  [
                     [
-                        "field" => "kind.id",
-                        "value" => ["4-1"],
-                        "operator" => "eq"
+                        'field' => 'kind.id',
+                        'value' => ['4-1'],
+                        'operator' => 'eq',
                     ],
                     [
-                        "field" => "number_of_dependants",
-                        "value" => "0",
-                        "operator" => "gt"
-                    ]
-                ]
+                        'field' => 'number_of_dependants',
+                        'value' => '0',
+                        'operator' => 'gt',
+                    ],
+                ],
             ],
-            "else" => [
-                "field" => "age_of_dependants",
-                "value" => "",
-                "operator" => "empty"
+            'else' => [
+                'field' => 'age_of_dependants',
+                'value' => '',
+                'operator' => 'empty',
             ],
-            "then" => [
-                "field" => "age_of_dependants",
-                "value" => "",
-                "operator" => "required"
+            'then' => [
+                'field' => 'age_of_dependants',
+                'value' => '',
+                'operator' => 'required',
             ],
-            "error" => "Person of this kind require the \'age_of_dependants\' field to be populated if \'number_of_dependants\' is set to \'null\'. Otherwise, \'age_of_dependants\' must be left blank."
-        ]
+            'error' => "Person of this kind require the \'age_of_dependants\' field to be populated if \'number_of_dependants\' is set to \'null\'. Otherwise, \'age_of_dependants\' must be left blank.",
+        ],
     ],
     [
-        "id" => '21',
+        'id' => '21',
         'resource' => $resource,
-        "field_id" => "4-8", // mobile_phone
-        "active" => 1,
+        'field_id' => '4-8', // mobile_phone
+        'active' => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
-        'data' => [ "kinds" => [
-            "required" => [ "4-2" ],
-            "optional" => []
-            ]
-        ]
+        'data' => ['kinds' => [
+            'required' => ['4-2'],
+            'optional' => [],
+            ],
+        ],
     ],
     [
-        "id" => '22',
+        'id' => '22',
         'resource' => $resource,
-        "field_id" => "4-10", // email
-        "active" => 1,
+        'field_id' => '4-10', // email
+        'active' => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
-        'data' => [ "kinds" => [
-            "required" => [ "4-2" ],
-            "optional" => []
-            ]
-        ]
+        'data' => ['kinds' => [
+            'required' => ['4-2'],
+            'optional' => [],
+            ],
+        ],
     ],
     [
-        "id" => '23',
+        'id' => '23',
         'resource' => $resource,
-        "field_id" => "4-11", // primary_country_of_citizenship
-        "active" => 1,
+        'field_id' => '4-11', // primary_country_of_citizenship
+        'active' => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
-        'data' => [ "kinds" => [
-            "required" => [ "4-2" ],
-            "optional" => []
-            ]
-        ]
+        'data' => ['kinds' => [
+            'required' => ['4-2'],
+            'optional' => [],
+            ],
+        ],
     ],
     [
-        "id" => '24',
+        'id' => '24',
         'resource' => $resource,
-        "field_id" => "4-14", // previous_bankrupt
-        "active" => 1,
+        'field_id' => '4-14', // previous_bankrupt
+        'active' => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
-        'data' => [ "kinds" => [
-            "required" => [ "4-2" ],
-            "optional" => []
-            ]
-        ]
+        'data' => ['kinds' => [
+            'required' => ['4-2'],
+            'optional' => [],
+            ],
+        ],
     ],
     [
-        "id" => '25',
+        'id' => '25',
         'resource' => $resource,
-        "field_id" => "4-18", // medicare_number
-        "active" => 1,
+        'field_id' => '4-18', // medicare_number
+        'active' => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
-        'data' => [ "kinds" => [
-            "required" => [ "4-2" ],
-            "optional" => []
-            ]
-        ]
+        'data' => ['kinds' => [
+            'required' => ['4-2'],
+            'optional' => [],
+            ],
+        ],
     ],
     [
-        "id" => '26',
+        'id' => '26',
         'resource' => $resource,
-        "field_id" => "4-19", // drivers_licence_number
-        "active" => 1,
+        'field_id' => '4-19', // drivers_licence_number
+        'active' => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
-        'data' => [ "kinds" => [
-            "required" => [ "4-2" ],
-            "optional" => []
-            ]
-        ]
+        'data' => ['kinds' => [
+            'required' => ['4-2'],
+            'optional' => [],
+            ],
+        ],
     ],
     [
-        "id" => '27',
+        'id' => '27',
         'resource' => $resource,
-        "field_id" => "4-20", // drivers_licence_state
-        "active" => 1,
+        'field_id' => '4-20', // drivers_licence_state
+        'active' => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
-        'data' => [ "kinds" => [
-            "required" => [ "4-2" ],
-            "optional" => []
-            ]
-        ]
+        'data' => ['kinds' => [
+            'required' => ['4-2'],
+            'optional' => [],
+            ],
+        ],
     ],
     [
-        "id" => '28',
+        'id' => '28',
         'resource' => $resource,
-        "field_id" => "4-22", // drivers_licence_expiry
-        "active" => 1,
+        'field_id' => '4-22', // drivers_licence_expiry
+        'active' => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
-        'data' => [ "kinds" => [
-            "required" => [ "4-2" ],
-            "optional" => []
-            ]
-        ]
+        'data' => ['kinds' => [
+            'required' => ['4-2'],
+            'optional' => [],
+            ],
+        ],
     ],
     [
-        "id" => '29',
+        'id' => '29',
         'resource' => $resource,
-        "field_id" => "4-25", // gender
-        "active" => 1,
+        'field_id' => '4-25', // gender
+        'active' => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
-        'data' => [ "kinds" => [
-            "required" => [ "4-2" ],
-            "optional" => []
-            ]
-        ]
+        'data' => ['kinds' => [
+            'required' => ['4-2'],
+            'optional' => [],
+            ],
+        ],
     ],
     [
-        "id" => '30',
+        'id' => '30',
         'resource' => $resource,
-        "field_id" => "4-26", // credit_status
-        "active" => 1,
+        'field_id' => '4-26', // credit_status
+        'active' => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
-        'data' => [ "kinds" => [
-            "required" => [ "4-2" ],
-            "optional" => []
-            ]
-        ]
+        'data' => ['kinds' => [
+            'required' => ['4-2'],
+            'optional' => [],
+            ],
+        ],
     ],
     [
-        "id" => "31",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "0",
-        "level" => "field",
-        "field_id" => "4-1", // first_name"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "required"
-        ]
+        'id' => '31',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '0',
+        'level' => 'field',
+        'field_id' => '4-1', // first_name"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'required',
+        ],
     ],
     [
-        "id" => "32",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-1", // first_name"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "string"
-        ]
+        'id' => '32',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-1', // first_name"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'string',
+        ],
     ],
     [
-        "id" => "33",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-1", // first_name"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "max:40"
-        ]
+        'id' => '33',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-1', // first_name"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'max:40',
+        ],
     ],
     [
-        "id" => "34",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "0",
-        "level" => "field",
-        "field_id" => "4-3", // last_name"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "required"
-        ]
+        'id' => '34',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '0',
+        'level' => 'field',
+        'field_id' => '4-3', // last_name"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'required',
+        ],
     ],
     [
-        "id" => "35",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-3", // last_name"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "string"
-        ]
+        'id' => '35',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-3', // last_name"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'string',
+        ],
     ],
     [
-        "id" => "36",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-3", // last_name"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "max:40"
-        ]
+        'id' => '36',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-3', // last_name"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'max:40',
+        ],
     ],
     [
-        "id" => "37",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "0",
-        "level" => "field",
-        "field_id" => "4-4", // date_of_birth"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "required"
-        ]
+        'id' => '37',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '0',
+        'level' => 'field',
+        'field_id' => '4-4', // date_of_birth"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'required',
+        ],
     ],
     [
-        "id" => "38",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-4", // date_of_birth"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "date"
-        ]
+        'id' => '38',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-4', // date_of_birth"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'date',
+        ],
     ],
     [
-        "id" => "39",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "0",
-        "level" => "field",
-        "field_id" => "4-5", // marital_status"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "required"
-        ]
+        'id' => '39',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '0',
+        'level' => 'field',
+        'field_id' => '4-5', // marital_status"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'required',
+        ],
     ],
     [
-        "id" => "40",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-5", // marital_status"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "string"
-        ]
+        'id' => '40',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-5', // marital_status"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'string',
+        ],
     ],
     [
-        "id" => "41",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-5", // marital_status"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "max:255"
-        ]
+        'id' => '41',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-5', // marital_status"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'max:255',
+        ],
     ],
     [
-        "id" => "42",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "0",
-        "level" => "field",
-        "field_id" => "4-6", // number_of_dependants"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "required"
-        ]
+        'id' => '42',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '0',
+        'level' => 'field',
+        'field_id' => '4-6', // number_of_dependants"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'required',
+        ],
     ],
     [
-        "id" => "43",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-6", // number_of_dependants"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "integer"
-        ]
+        'id' => '43',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-6', // number_of_dependants"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'integer',
+        ],
     ],
     [
-        "id" => "44",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-6", // number_of_dependants"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "max:100"
-        ]
+        'id' => '44',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-6', // number_of_dependants"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'max:100',
+        ],
     ],
     [
-        "id" => "45",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-7", // age_of_dependants"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "string"
-        ]
+        'id' => '45',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-7', // age_of_dependants"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'string',
+        ],
     ],
     [
-        "id" => "46",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-7", // age_of_dependants"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "max:255"
-        ]
+        'id' => '46',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-7', // age_of_dependants"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'max:255',
+        ],
     ],
     [
-        "id" => "47",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "0",
-        "level" => "field",
-        "field_id" => "4-8", // mobile_phone"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "required"
-        ]
+        'id' => '47',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '0',
+        'level' => 'field',
+        'field_id' => '4-8', // mobile_phone"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'required',
+        ],
     ],
     [
-        "id" => "48",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-8", // mobile_phone"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "string"
-        ]
+        'id' => '48',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-8', // mobile_phone"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'string',
+        ],
     ],
     [
-        "id" => "49",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-8", // mobile_phone"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "max:255"
-        ]
+        'id' => '49',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-8', // mobile_phone"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'max:255',
+        ],
     ],
     [
-        "id" => "50",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-9", // other_phone"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "string"
-        ]
+        'id' => '50',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-9', // other_phone"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'string',
+        ],
     ],
     [
-        "id" => "51",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-9", // other_phone"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "max:255"
-        ]
+        'id' => '51',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-9', // other_phone"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'max:255',
+        ],
     ],
     [
-        "id" => "52",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "0",
-        "level" => "field",
-        "field_id" => "4-10", // email"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "required"
-        ]
+        'id' => '52',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '0',
+        'level' => 'field',
+        'field_id' => '4-10', // email"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'required',
+        ],
     ],
     [
-        "id" => "53",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-10", // email"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "string"
-        ]
+        'id' => '53',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-10', // email"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'string',
+        ],
     ],
     [
-        "id" => "54",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-10", // email"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "max:255"
-        ]
+        'id' => '54',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-10', // email"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'max:255',
+        ],
     ],
     [
-        "id" => "55",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "0",
-        "level" => "field",
-        "field_id" => "4-11", // primary_country_of_citizenship"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "required"
-        ]
+        'id' => '55',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '0',
+        'level' => 'field',
+        'field_id' => '4-11', // primary_country_of_citizenship"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'required',
+        ],
     ],
     [
-        "id" => "56",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-11", // primary_country_of_citizenship"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "string"
-        ]
+        'id' => '56',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-11', // primary_country_of_citizenship"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'string',
+        ],
     ],
     [
-        "id" => "57",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-11", // primary_country_of_citizenship"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "max:255"
-        ]
+        'id' => '57',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-11', // primary_country_of_citizenship"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'max:255',
+        ],
     ],
     [
-        "id" => "58",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-12", // secondary_country_of_citizenship"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "string"
-        ]
+        'id' => '58',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-12', // secondary_country_of_citizenship"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'string',
+        ],
     ],
     [
-        "id" => "59",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-12", // secondary_country_of_citizenship"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "max:255"
-        ]
+        'id' => '59',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-12', // secondary_country_of_citizenship"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'max:255',
+        ],
     ],
     [
-        "id" => "60",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-13", // visa_expiry_date"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "date"
-        ]
+        'id' => '60',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-13', // visa_expiry_date"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'date',
+        ],
     ],
     [
-        "id" => "61",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "0",
-        "level" => "field",
-        "field_id" => "4-14", // previous_bankrupt"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "required"
-        ]
+        'id' => '61',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '0',
+        'level' => 'field',
+        'field_id' => '4-14', // previous_bankrupt"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'required',
+        ],
     ],
     [
-        "id" => "62",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-14", // previous_bankrupt"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "string"
-        ]
+        'id' => '62',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-14', // previous_bankrupt"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'string',
+        ],
     ],
     [
-        "id" => "63",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-14", // previous_bankrupt"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "max:20"
-        ]
+        'id' => '63',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-14', // previous_bankrupt"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'max:20',
+        ],
     ],
     [
-        "id" => "64",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-15", // bankruptcy_status"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "string"
-        ]
+        'id' => '64',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-15', // bankruptcy_status"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'string',
+        ],
     ],
     [
-        "id" => "65",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-15", // bankruptcy_status"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "max:255"
-        ]
+        'id' => '65',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-15', // bankruptcy_status"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'max:255',
+        ],
     ],
     [
-        "id" => "66",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-16", // bankruptcy_declared_date"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "date"
-        ]
+        'id' => '66',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-16', // bankruptcy_declared_date"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'date',
+        ],
     ],
     [
-        "id" => "67",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-17", // bankruptcy_discharge_date"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "date"
-        ]
+        'id' => '67',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-17', // bankruptcy_discharge_date"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'date',
+        ],
     ],
     [
-        "id" => "68",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "0",
-        "level" => "field",
-        "field_id" => "4-18", // medicare_number"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "required"
-        ]
+        'id' => '68',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '0',
+        'level' => 'field',
+        'field_id' => '4-18', // medicare_number"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'required',
+        ],
     ],
     [
-        "id" => "69",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-18", // medicare_number"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "string"
-        ]
+        'id' => '69',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-18', // medicare_number"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'string',
+        ],
     ],
     [
-        "id" => "70",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-18", // medicare_number"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "max:20"
-        ]
+        'id' => '70',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-18', // medicare_number"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'max:20',
+        ],
     ],
     [
-        "id" => "71",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "0",
-        "level" => "field",
-        "field_id" => "4-19", // drivers_licence_number"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "required"
-        ]
+        'id' => '71',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '0',
+        'level' => 'field',
+        'field_id' => '4-19', // drivers_licence_number"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'required',
+        ],
     ],
     [
-        "id" => "72",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-19", // drivers_licence_number"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "string"
-        ]
+        'id' => '72',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-19', // drivers_licence_number"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'string',
+        ],
     ],
     [
-        "id" => "73",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-19", // drivers_licence_number"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "max:20"
-        ]
+        'id' => '73',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-19', // drivers_licence_number"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'max:20',
+        ],
     ],
     [
-        "id" => "74",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "0",
-        "level" => "field",
-        "field_id" => "4-20", // drivers_licence_state"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "required"
-        ]
+        'id' => '74',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '0',
+        'level' => 'field',
+        'field_id' => '4-20', // drivers_licence_state"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'required',
+        ],
     ],
     [
-        "id" => "75",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-20", // drivers_licence_state"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "string"
-        ]
+        'id' => '75',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-20', // drivers_licence_state"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'string',
+        ],
     ],
     [
-        "id" => "76",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-20", // drivers_licence_state"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "max:255"
-        ]
+        'id' => '76',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-20', // drivers_licence_state"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'max:255',
+        ],
     ],
     [
-        "id" => "77",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-21", // drivers_licence_card_number"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "string"
-        ]
+        'id' => '77',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-21', // drivers_licence_card_number"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'string',
+        ],
     ],
     [
-        "id" => "78",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-21", // drivers_licence_card_number"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "max:255"
-        ]
+        'id' => '78',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-21', // drivers_licence_card_number"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'max:255',
+        ],
     ],
     [
-        "id" => "79",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-22", // drivers_licence_expiry"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "date"
-        ]
+        'id' => '79',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-22', // drivers_licence_expiry"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'date',
+        ],
     ],
     [
-        "id" => "80",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-23", // passport_number"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "string"
-        ]
+        'id' => '80',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-23', // passport_number"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'string',
+        ],
     ],
     [
-        "id" => "81",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-23", // passport_number"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "max:100"
-        ]
+        'id' => '81',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-23', // passport_number"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'max:100',
+        ],
     ],
     [
-        "id" => "82",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-24", // passport_expiry"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "date"
-        ]
+        'id' => '82',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-24', // passport_expiry"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'date',
+        ],
     ],
     [
-        "id" => "83",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "0",
-        "level" => "field",
-        "field_id" => "4-25", // gender"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "required"
-        ]
+        'id' => '83',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '0',
+        'level' => 'field',
+        'field_id' => '4-25', // gender"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'required',
+        ],
     ],
     [
-        "id" => "84",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-25", // gender"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "in:" . implode(',', config('values.genders'))
-        ]
+        'id' => '84',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-25', // gender"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'in:'.implode(',', config('values.genders')),
+        ],
     ],
     [
-        "id" => "85",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "0",
-        "level" => "field",
-        "field_id" => "4-26", // credit_status"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "required"
-        ]
+        'id' => '85',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '0',
+        'level' => 'field',
+        'field_id' => '4-26', // credit_status"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'required',
+        ],
     ],
     [
-        "id" => "86",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-26", // credit_status"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "string"
-        ]
+        'id' => '86',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-26', // credit_status"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'string',
+        ],
     ],
     [
-        "id" => "87",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-26", // credit_status"
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "max:255"
-        ]
+        'id' => '87',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-26', // credit_status"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'max:255',
+        ],
     ],
     [
-        "id" => "88",
+        'id' => '88',
         'resource' => $resource,
-        "active" => 1,
+        'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'ChildKindRequired',
-        'data' => []
+        'data' => [],
     ],
     [
-        "id" => "89",
-        "resource" => $resource,
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-1", // first_name
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "nullable"
-        ]
-    ],
-    [
-        "id" => "90",
-        "resource" => $resource,
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-2", // middle_name
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "nullable"
-        ]
-    ],
-    [
-        "id" => "91",
-        "resource" => $resource,
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-3", // last_name
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "nullable"
-        ]
-    ],
-    [
-        "id" => "92",
-        "resource" => $resource,
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-4", // date_of_birth
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "nullable"
-        ]
-    ],
-    [
-        "id" => "93",
-        "resource" => $resource,
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-5", // marital_status
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "nullable"
-        ]
-    ],
-    [
-        "id" => "94",
-        "resource" => $resource,
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-6", // number_of_dependants
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "nullable"
-        ]
-    ],
-    [
-        "id" => "95",
-        "resource" => $resource,
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-7", // age_of_dependants
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "nullable"
-        ]
-    ],
-    [
-        "id" => "96",
-        "resource" => $resource,
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-8", // mobile_phone
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "nullable"
-        ]
-    ],
-    [
-        "id" => "97",
-        "resource" => $resource,
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-9", // other_phone
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "nullable"
-        ]
-    ],
-    [
-        "id" => "98",
-        "resource" => $resource,
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-10", // mail
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "nullable"
-        ]
-    ],
-    [
-        "id" => "99",
-        "resource" => $resource,
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-11", // primary_country_of_citizenship
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "nullable"
-        ]
-    ],
-    [
-        "id" => "100",
-        "resource" => $resource,
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-12", // secondary_country_of_citizenship
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "nullable"
-        ]
-    ],
-    [
-        "id" => "101",
-        "resource" => $resource,
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-13", // visa_expiry_date
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "nullable"
-        ]
-    ],
-    [
-        "id" => "102",
-        "resource" => $resource,
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-14", // previous_bankrupt
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "nullable"
-        ]
-    ],
-    [
-        "id" => "103",
-        "resource" => $resource,
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-15", // bankruptcy_status
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "nullable"
-        ]
-    ],
-    [
-        "id" => "104",
-        "resource" => $resource,
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-16", // bankruptcy_declared_date
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "nullable"
-        ]
-    ],
-    [
-        "id" => "105",
-        "resource" => $resource,
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-17", // bankruptcy_discharge_date
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "nullable"
-        ]
-    ],
-    [
-        "id" => "106",
-        "resource" => $resource,
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-18", // medicare_number
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "nullable"
-        ]
-    ],
-    [
-        "id" => "107",
-        "resource" => $resource,
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-19", // drivers_licence_number
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "nullable"
-        ]
-    ],
-    [
-        "id" => "108",
-        "resource" => $resource,
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-20", // drivers_licence_state
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "nullable"
-        ]
-    ],
-    [
-        "id" => "109",
-        "resource" => $resource,
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-21", // drivers_licence_card_number
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "nullable"
-        ]
-    ],
-    [
-        "id" => "110",
-        "resource" => $resource,
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-22", // drivers_licence_expiry
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "nullable"
-        ]
-    ],
-    [
-        "id" => "111",
-        "resource" => $resource,
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-23", // passport_number
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "nullable"
-        ]
-    ],
-    [
-        "id" => "112",
-        "resource" => $resource,
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-24", // passport_expiry
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "nullable"
-        ]
-    ],
-    [
-        "id" => "113",
-        "resource" => $resource,
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-25", // lender
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "nullable"
-        ]
-    ],
-    [
-        "id" => "114",
-        "resource" => $resource,
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-26", // credit_status
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "nullable"
-        ]
-    ],
-    [
-        "id" => '115',
+        'id' => '89',
         'resource' => $resource,
-        "field_id" => "4-9", // other_phone
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-1', // first_name
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '90',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-2', // middle_name
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '91',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-3', // last_name
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '92',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-4', // date_of_birth
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '93',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-5', // marital_status
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '94',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-6', // number_of_dependants
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '95',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-7', // age_of_dependants
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '96',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-8', // mobile_phone
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '97',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-9', // other_phone
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '98',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-10', // mail
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '99',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-11', // primary_country_of_citizenship
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '100',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-12', // secondary_country_of_citizenship
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '101',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-13', // visa_expiry_date
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '102',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-14', // previous_bankrupt
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '103',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-15', // bankruptcy_status
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '104',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-16', // bankruptcy_declared_date
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '105',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-17', // bankruptcy_discharge_date
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '106',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-18', // medicare_number
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '107',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-19', // drivers_licence_number
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '108',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-20', // drivers_licence_state
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '109',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-21', // drivers_licence_card_number
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '110',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-22', // drivers_licence_expiry
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '111',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-23', // passport_number
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '112',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-24', // passport_expiry
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '113',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-25', // lender
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '114',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-26', // credit_status
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '115',
+        'resource' => $resource,
+        'field_id' => '4-9', // other_phone
         'active' => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
-        'data' => [ "kinds" => [
-            "required" => [],
-            "optional" => [ "4-2" ]
-            ]
-        ]
+        'data' => ['kinds' => [
+            'required' => [],
+            'optional' => ['4-2'],
+            ],
+        ],
     ],
     [
-        "id" => '116',
+        'id' => '116',
         'resource' => $resource,
-        "field_id" => "4-12", // secondary_country_of_citizenship
+        'field_id' => '4-12', // secondary_country_of_citizenship
         'active' => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
-        'data' => [ "kinds" => [
-            "required" => [],
-            "optional" => [ "4-2" ]
-            ]
-        ]
+        'data' => ['kinds' => [
+            'required' => [],
+            'optional' => ['4-2'],
+            ],
+        ],
     ],
     [
-        "id" => "117",
+        'id' => '117',
         'resource' => $resource,
         'active' => 1,
         'strict' => '1',
         'level' => 'record',
         'validator' => 'RelatedRequired',
         'data' => [
-            "related" => [
-                "relationship" => "application",
-                "min" => 1,
-                "max" => 1
-            ]
-        ]
-    ],
-    [
-        "id" => "118",
-        "resource" => $resource,
-        'active' => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-12", // secondary_country_of_citizenship
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "in:" . implode(',', config('values.countries'))
-        ]
-    ],
-    [
-        "id" => "119",
-        "resource" => $resource,
-        'active' => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-20", // drivers_licence_state
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "in:" . implode(',', config('values.states'))
-        ]
-    ],
-    [
-        "id" => "120",
-        "resource" => $resource,
-        'active' => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-26", // credit_status
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "in:" . implode(',', config('values.credit_statuses'))
-        ]
-    ],
-    [
-        "id" => "121",
-        "resource" => $resource,
-        'active' => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-5", // marital_status
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "in:" . implode(',', config('values.marital_statuses'))
-        ]
-    ],
-    [
-        "id" => "122",
-        "resource" => $resource,
-        'active' => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-11", // primary_country_of_citizenship
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "in:" . implode(',', config('values.countries'))
-        ]
-    ],
-    [
-        "id" => "123",
-        "resource" => $resource,
-        'active' => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-5", // marital_status
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "sometimes",
-        ]
-    ],
-    [
-        "id" => "124",
-        "resource" => $resource,
-        'active' => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-11", // primary_country_of_citizenship
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "sometimes",
-        ]
-    ],
-    [
-        "id" => "125",
-        "resource" => $resource,
-        'active' => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-12", // secondary_country_of_citizenship
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "sometimes",
-        ]
-    ],
-    [
-        "id" => "126",
-        "resource" => $resource,
-        'active' => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-20", // drivers_licence_state
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "sometimes",
-        ]
-    ],
-    [
-        "id" => "127",
-        "resource" => $resource,
-        'active' => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-26", // credit_status
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "sometimes",
-        ]
-    ],
-    [
-        "id" => "128",
-        "resource" => $resource,
-        'active' => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-29", // visa
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "in:" . implode(',', config('values.visas'))
-        ]
-    ],
-    [
-        "id" => "129",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-29", // visa
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "string"
-        ]
-    ],
-    [
-        "id" => "130",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-29", // visa
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "max:255"
-        ]
-    ],
-    [
-        "id" => "131",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-29", // visa
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "nullable"
-        ]
-    ],
-    [
-        "id" => "132",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-29", // visa
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "sometimes",
+            'related' => [
+                'relationship' => 'application',
+                'min' => 1,
+                'max' => 1,
+            ],
         ],
     ],
     [
-        "id" => "133",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-4", // date_of_birth
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "date_format:Y-m-d",
-        ],
-    ],
-    [
-        "id" => "134",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-13", // visa_expiry_date
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "date_format:Y-m-d",
-        ],
-    ],
-    [
-        "id" => "135",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-16", // bankruptcy_declared_date
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "date_format:Y-m-d",
-        ],
-    ],
-    [
-        "id" => "136",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-17", // bankruptcy_discharge_date
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "date_format:Y-m-d",
-        ],
-    ],
-    [
-        "id" => "137",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-22", // drivers_licence_expiry
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "date_format:Y-m-d",
-        ],
-    ],
-    [
-        "id" => "138",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-24", // passport_expiry
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "date_format:Y-m-d",
-        ],
-    ],
-    [
-        'id'        => '139',
-        'resource'  => $resource,
-        'active'    => '1',
-        'strict'    => '1',
-        'level'     => 'record',
-        'validator' => 'PolymorphicAllowedAuxiliaryTypes',
+        'id' => '118',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-12', // secondary_country_of_citizenship
+        'validator' => 'Laravel',
         'data' => [
-            "related" => [
-                "relationship"  => "aux-people",
-                "resource" => "people"
-            ]
+            'rule' => 'in:'.implode(',', config('values.countries')),
         ],
-    ]
+    ],
+    [
+        'id' => '119',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-20', // drivers_licence_state
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'in:'.implode(',', config('values.states')),
+        ],
+    ],
+    [
+        'id' => '120',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-26', // credit_status
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'in:'.implode(',', config('values.credit_statuses')),
+        ],
+    ],
+    [
+        'id' => '121',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-5', // marital_status
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'in:'.implode(',', config('values.marital_statuses')),
+        ],
+    ],
+    [
+        'id' => '122',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-11', // primary_country_of_citizenship
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'in:'.implode(',', config('values.countries')),
+        ],
+    ],
+    [
+        'id' => '123',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-5', // marital_status
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'sometimes',
+        ],
+    ],
+    [
+        'id' => '124',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-11', // primary_country_of_citizenship
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'sometimes',
+        ],
+    ],
+    [
+        'id' => '125',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-12', // secondary_country_of_citizenship
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'sometimes',
+        ],
+    ],
+    [
+        'id' => '126',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-20', // drivers_licence_state
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'sometimes',
+        ],
+    ],
+    [
+        'id' => '127',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-26', // credit_status
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'sometimes',
+        ],
+    ],
+    [
+        'id' => '128',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-29', // visa
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'in:'.implode(',', config('values.visas')),
+        ],
+    ],
+    [
+        'id' => '129',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-29', // visa
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'string',
+        ],
+    ],
+    [
+        'id' => '130',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-29', // visa
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'max:255',
+        ],
+    ],
+    [
+        'id' => '131',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-29', // visa
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '132',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-29', // visa
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'sometimes',
+        ],
+    ],
+    [
+        'id' => '133',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-4', // date_of_birth
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'date_format:Y-m-d',
+        ],
+    ],
+    [
+        'id' => '134',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-13', // visa_expiry_date
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'date_format:Y-m-d',
+        ],
+    ],
+    [
+        'id' => '135',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-16', // bankruptcy_declared_date
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'date_format:Y-m-d',
+        ],
+    ],
+    [
+        'id' => '136',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-17', // bankruptcy_discharge_date
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'date_format:Y-m-d',
+        ],
+    ],
+    [
+        'id' => '137',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-22', // drivers_licence_expiry
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'date_format:Y-m-d',
+        ],
+    ],
+    [
+        'id' => '138',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-24', // passport_expiry
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'date_format:Y-m-d',
+        ],
+    ],
+    [
+        'id' => '139',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-30', // lender_plenti_residency
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'string',
+        ],
+    ],
+    [
+        'id' => '140',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-30', // lender_plenti_residency
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'in:'.implode(',', config('values.lenders.plenti.residency')),
+        ],
+    ],
+    [
+        'id' => '141',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-30', // lender_plenti_residency
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '142',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-31', // lender_society_one_visa_status
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'string',
+        ],
+    ],
+    [
+        'id' => '143',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-31', // lender_society_one_visa_status
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'in:'.implode(',', config('values.lenders.society_one.visa_status')),
+        ],
+    ],
+    [
+        'id' => '144',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-31', // lender_society_one_visa_status
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
 ];

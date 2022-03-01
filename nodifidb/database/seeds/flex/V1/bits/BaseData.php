@@ -2,12 +2,11 @@
 
 namespace Database\Seeds\Flex\V1\Bits;
 
-use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Flex\Layout;
 use App\Models\Flex\Space;
 
-class BaseData {
-
+class BaseData
+{
     // !! IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE LAYOUTS ARRAY.
     //
     // Existing ids must not shift (generated via auto increment).
@@ -35,8 +34,8 @@ class BaseData {
         ['name' => 'RightSideBar'],
     ];
 
-	// NOTE: The order of the array elements in the LAYOUT_SPACE_MAPPING array isn't critical (it's just pivot data)
-	// but unless you have a good reason, just append any new reocrds to the end, to keep in good habits.
+    // NOTE: The order of the array elements in the LAYOUT_SPACE_MAPPING array isn't critical (it's just pivot data)
+    // but unless you have a good reason, just append any new reocrds to the end, to keep in good habits.
 
     const LAYOUT_SPACE_MAPPING = [
         ['layout_name' => 'FullWidth1', 	'space_names' => ['Header', 'Footer', 'Page']],
@@ -114,7 +113,7 @@ class BaseData {
         ['name' => 'CallToAction3'],
         ['name' => 'PurchaseEditor5'],
         ['name' => 'QuoteTool2'],
-        ['name' => 'AppOwnerInfo1']
+        ['name' => 'AppOwnerInfo1'],
     ];
 
     // !! IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE SUBSCRIPTIONS ARRAY.
@@ -138,7 +137,7 @@ class BaseData {
     const STATE_TYPES = [
         ['name' => 'enabled'],
         ['name' => 'visible'],
-        ['name' => 'included']
+        ['name' => 'included'],
     ];
 
     // !! IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE METHOD TYPES ARRAY.
@@ -148,9 +147,9 @@ class BaseData {
     // DO NOT remove any records (we may add soft deletes / deactivation flags later)
 
     const METHOD_TYPES = [
-        [ 'side' => 'client', 'name' => 'allPreviousStepsAreValid' ],
-        [ 'side' => 'server', 'name' => 'evaluateConditions' ],
-        [ 'side' => 'server', 'name' => 'allPreviousStepsAreValid' ],
+        ['side' => 'client', 'name' => 'allPreviousStepsAreValid'],
+        ['side' => 'server', 'name' => 'evaluateConditions'],
+        ['side' => 'server', 'name' => 'allPreviousStepsAreValid'],
     ];
 
     // !! IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE METHOD TYPES ARRAY.
@@ -160,12 +159,12 @@ class BaseData {
     // DO NOT remove any records (we may add soft deletes / deactivation flags later)
 
     const TAGS = [
-        [ 'name' => 'b2b' ],
-        [ 'name' => 'b2c' ],
-        [ 'name' => 'invite' ],
+        ['name' => 'b2b'],
+        ['name' => 'b2c'],
+        ['name' => 'invite'],
     ];
 
-    static function getConstants()
+    public static function getConstants()
     {
         return [
             'components'    => SELF::COMPONENTS,
@@ -178,25 +177,19 @@ class BaseData {
         ];
     }
 
-    static function setLayoutSpace()
+    public static function setLayoutSpace()
     {
-
         $mapping = SELF::LAYOUT_SPACE_MAPPING;
 
         foreach ($mapping as $map) {
+            $layout = Layout::where('name', $map['layout_name'])->first();
 
-	        $layout = Layout::where('name', $map['layout_name'])->first();
+            foreach ($map['space_names'] as $spaceName) {
+                $space = Space::where('name', $spaceName)->first();
 
-	        foreach($map['space_names'] as $spaceName) {
-
-	        	$space = Space::where('name', $spaceName)->first();
-
-				$layout->spaces()->save($space);
-
-	        }
-
+                $layout->spaces()->save($space);
+            }
         }
 
-        return;
     }
 }

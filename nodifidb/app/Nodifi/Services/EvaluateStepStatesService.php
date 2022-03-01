@@ -5,7 +5,6 @@ namespace App\Nodifi\Services;
 use App\Nodifi\Service;
 use App\Nodifi\StateMethods\StateMethod;
 
-// - setup test: php artisan tenant:seed --class=SetupAppFlowSeeder --tenants=
 class EvaluateStepStatesService extends Service
 {
     protected $name = 'evaluate-states';
@@ -22,43 +21,45 @@ class EvaluateStepStatesService extends Service
         'enabled',
     ];
 
-    protected function runService() {
+    protected function runService()
+    {
         $this->process();
     }
 
-    public function process() {
-
+    public function process()
+    {
         $flowStatus = $this->data();
 
-        $this->app       = $flowStatus->application;
-        $stepStatuses    = $flowStatus->stepStatuses;
+        $this->app = $flowStatus->application;
+        $stepStatuses = $flowStatus->stepStatuses;
         $stepsWithStates = self::getStepWithStates($flowStatus->flow);
 
-        foreach($stepStatuses as $stepStatus) {
-
+        foreach ($stepStatuses as $stepStatus) {
             $stepStates = $stepsWithStates->where('id', $stepStatus->step->id)->first();
-            $states     = $stepStates['data'] ?? null;
+            $states = $stepStates['data'] ?? null;
 
             // check if the step-status doesn't belong to the step with state
-            if ( is_null($states) ) continue;
+            if (is_null($states)) {
+                continue;
+            }
 
             $this->currentStepStatus = $stepStatus;
-            $this->currentStep       = $stepStatus->step;
+            $this->currentStep = $stepStatus->step;
 
             $this->evaluateStates($stepStatus, $states);
         }
     }
 
-    public static function getStepWithStates($flow) {
-
+    public static function getStepWithStates($flow)
+    {
         $flowConfig = json_decode($flow->config, true);
         $flowSteps = $flowConfig['flow']['steps'];
 
-        $steps = array_filter($flowSteps, function($step) {
+        $steps = array_filter($flowSteps, function ($step) {
             return $step['states'] ?? false;
         });
 
-        return collect(array_map(function($step) {
+        return collect(array_map(function ($step) {
             return [
                 'id'   => $step['id'],
                 'data' => $step['states'],
@@ -66,12 +67,11 @@ class EvaluateStepStatesService extends Service
         }, $steps));
     }
 
-    private function evaluateStates($stepStatus, $states) {
-
+    private function evaluateStates($stepStatus, $states)
+    {
         $orderedStates = $this->getOrderedStates($stateTypes = array_keys($states));
 
-        foreach($orderedStates as $state) {
-
+        foreach ($orderedStates as $state) {
             $data = $states[$state];
 
             $stateResult = $this->runMethods($this->filterServerSideMethods($data['methods']));
@@ -81,16 +81,14 @@ class EvaluateStepStatesService extends Service
         }
     }
 
-    private function getOrderedStates($states) {
-
+    private function getOrderedStates($states)
+    {
         $orderedStates = array_filter(self::STATE_PRIORITIES, function ($state) use ($states) {
             return in_array($state, $states);
         });
 
-        foreach($states as $state) {
-
-            if ( !in_array($state, $orderedStates) )  {
-
+        foreach ($states as $state) {
+            if (! in_array($state, $orderedStates)) {
                 $orderedStates[] = $state;
             }
         }
@@ -98,24 +96,26 @@ class EvaluateStepStatesService extends Service
         return $orderedStates;
     }
 
-    private function filterServerSideMethods($methods) {
-        return array_filter($methods, function($method) {
+    private function filterServerSideMethods($methods)
+    {
+        return array_filter($methods, function ($method) {
             return $method['side'] == 'server';
         });
     }
 
-    private function runMethods($data) {
-
+    private function runMethods($data)
+    {
         foreach ($data as $methodData) {
-
             $method = $methodData['name'];
-            $args   = json_decode($methodData['arguments'], true);
+            $args = json_decode($methodData['arguments'], true);
 
             $stateMethod = new StateMethod($this->app, $this->currentStep, $this->currentStepStatus);
             $stepState = $stateMethod->run($method, $args);
 
             // - for now, when one of the methods fails, it'll no longer do the consequent methods
-            if ($stepState === 0) break;
+            if ($stepState === 0) {
+                break;
+            }
         }
 
         // by default we 'enable' and/or 'include' the step.

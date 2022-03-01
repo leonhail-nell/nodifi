@@ -1,22 +1,12 @@
 <?php
 
+/** @var \Illuminate\Database\Eloquent\Factory $factory */
+
 use App\Models\Flex\Space;
-use App\Http\Helpers\Tests\FactoryHelpers as Helper;
 use Faker\Generator as Faker;
 
 $factory->define(Space::class, function (Faker $faker) {
     return [
-        'name' => $faker->name
+        'name' => $faker->name,
     ];
-});
-
-$factory->afterCreating(Space::class, function ($resource) {
-
-    // hasMany
-    $resource->blocks()->save(Helper::makeResource('blocks'));
-
-    // belongsToMany
-    $resource->layouts()->save(Helper::makeResource('layouts'));
-
-    $resource->save();
 });

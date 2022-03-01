@@ -2,7 +2,7 @@
 
 $resource = 'quote-settings';
 
-return array(
+return [
     [
         'id'        => '1',
         'resource'  => $resource,
@@ -13,7 +13,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'numeric',
-        ]
+        ],
     ],
     [
         'id'        => '2',
@@ -25,7 +25,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'in:1,0',
-        ]
+        ],
     ],
     [
         'id'        => '3',
@@ -37,7 +37,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
-        ]
+        ],
     ],
     [
         'id'        => '4',
@@ -49,7 +49,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'nullable',
-        ]
+        ],
     ],
     [
         'id'        => '5',
@@ -61,7 +61,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
-        ]
+        ],
     ],
     [
         'id'        => '6',
@@ -73,7 +73,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'nullable',
-        ]
+        ],
     ],
     [
         'id'        => '7',
@@ -85,7 +85,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'numeric',
-        ]
+        ],
     ],
     [
         'id'        => '8',
@@ -97,7 +97,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
-        ]
+        ],
     ],
     [
         'id'        => '9',
@@ -109,7 +109,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'nullable',
-        ]
+        ],
     ],
     [
         'id'        => '10',
@@ -121,7 +121,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'numeric',
-        ]
+        ],
     ],
     [
         'id'        => '11',
@@ -133,7 +133,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
-        ]
+        ],
     ],
     [
         'id'        => '12',
@@ -145,7 +145,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'nullable',
-        ]
+        ],
     ],
     [
         'id'        => '13',
@@ -157,7 +157,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
-        ]
+        ],
     ],
     [
         'id'        => '14',
@@ -169,7 +169,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'nullable',
-        ]
+        ],
     ],
     [
         'id'        => '15',
@@ -181,7 +181,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
-        ]
+        ],
     ],
     [
         'id'        => '16',
@@ -193,7 +193,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'nullable',
-        ]
+        ],
     ],
     [
         'id'        => '17',
@@ -205,7 +205,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
-        ]
+        ],
     ],
     [
         'id'        => '18',
@@ -217,7 +217,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'nullable',
-        ]
+        ],
     ],
     [
         'id'        => '19',
@@ -229,7 +229,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
-        ]
+        ],
     ],
     [
         'id'        => '20',
@@ -241,7 +241,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'nullable',
-        ]
+        ],
     ],
     [
         'id'        => '21',
@@ -253,7 +253,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
-        ]
+        ],
     ],
     [
         'id'        => '22',
@@ -265,7 +265,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'nullable',
-        ]
+        ],
     ],
     [
         'id'        => '23',
@@ -277,7 +277,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'numeric',
-        ]
+        ],
     ],
     [
         'id'        => '24',
@@ -289,7 +289,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'numeric',
-        ]
+        ],
     ],
     [
         'id'        => '25',
@@ -301,7 +301,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'numeric',
-        ]
+        ],
     ],
     [
         'id'        => '26',
@@ -313,7 +313,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
-        ]
+        ],
     ],
     [
         'id'        => '27',
@@ -325,7 +325,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'nullable',
-        ]
+        ],
     ],
     [
         'id'        => '28',
@@ -337,7 +337,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
-        ]
+        ],
     ],
     [
         'id'        => '29',
@@ -349,7 +349,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'nullable',
-        ]
+        ],
     ],
     [
         'id'        => '30',
@@ -361,7 +361,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
-        ]
+        ],
     ],
     [
         'id'        => '31',
@@ -373,7 +373,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'nullable',
-        ]
+        ],
     ],
     [
         'id'        => '32',
@@ -385,7 +385,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
-        ]
+        ],
     ],
     [
         'id'        => '33',
@@ -397,7 +397,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'nullable',
-        ]
+        ],
     ],
     [
         'id'        => '34',
@@ -409,7 +409,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
-        ]
+        ],
     ],
     [
         'id'        => '35',
@@ -421,7 +421,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'nullable',
-        ]
+        ],
     ],
     [
         'id'        => '36',
@@ -433,7 +433,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
-        ]
+        ],
     ],
     [
         'id'        => '37',
@@ -445,7 +445,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'nullable',
-        ]
+        ],
     ],
     [
         'id'        => '38',
@@ -457,7 +457,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
-        ]
+        ],
     ],
     [
         'id'        => '39',
@@ -469,7 +469,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'nullable',
-        ]
+        ],
     ],
     [
         'id'        => '40',
@@ -481,7 +481,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
-        ]
+        ],
     ],
     [
         'id'        => '41',
@@ -493,7 +493,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'nullable',
-        ]
+        ],
     ],
     [
         'id'        => '42',
@@ -505,7 +505,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'numeric',
-        ]
+        ],
     ],
     [
         'id'        => '43',
@@ -517,7 +517,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'numeric',
-        ]
+        ],
     ],
     [
         'id'        => '44',
@@ -529,7 +529,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
-        ]
+        ],
     ],
     [
         'id'        => '45',
@@ -541,7 +541,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'nullable',
-        ]
+        ],
     ],
     [
         'id'        => '46',
@@ -553,7 +553,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'numeric',
-        ]
+        ],
     ],
     [
         'id'        => '47',
@@ -565,7 +565,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
-        ]
+        ],
     ],
     [
         'id'        => '48',
@@ -577,7 +577,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'nullable',
-        ]
+        ],
     ],
     [
         'id'        => '49',
@@ -589,7 +589,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
-        ]
+        ],
     ],
     [
         'id'        => '50',
@@ -601,7 +601,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'nullable',
-        ]
+        ],
     ],
     [
         'id'        => '51',
@@ -613,7 +613,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
-        ]
+        ],
     ],
     [
         'id'        => '52',
@@ -625,7 +625,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'nullable',
-        ]
+        ],
     ],
     [
         'id'        => '53',
@@ -637,7 +637,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
-        ]
+        ],
     ],
     [
         'id'        => '54',
@@ -649,7 +649,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'nullable',
-        ]
+        ],
     ],
     [
         'id'        => '55',
@@ -661,7 +661,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
-        ]
+        ],
     ],
     [
         'id'        => '56',
@@ -673,7 +673,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'nullable',
-        ]
+        ],
     ],
     [
         'id'        => '57',
@@ -685,7 +685,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
-        ]
+        ],
     ],
     [
         'id'        => '58',
@@ -697,7 +697,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'nullable',
-        ]
+        ],
     ],
     [
         'id'        => '59',
@@ -709,7 +709,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
-        ]
+        ],
     ],
     [
         'id'        => '60',
@@ -721,7 +721,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'nullable',
-        ]
+        ],
     ],
     [
         'id'        => '61',
@@ -733,7 +733,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
-        ]
+        ],
     ],
     [
         'id'        => '62',
@@ -745,7 +745,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'nullable',
-        ]
+        ],
     ],
     [
         'id'        => '63',
@@ -757,7 +757,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
-        ]
+        ],
     ],
     [
         'id'        => '64',
@@ -769,7 +769,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'nullable',
-        ]
+        ],
     ],
     [
         'id'        => '65',
@@ -781,7 +781,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
-        ]
+        ],
     ],
     [
         'id'        => '66',
@@ -793,7 +793,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'nullable',
-        ]
+        ],
     ],
     [
         'id'        => '67',
@@ -805,7 +805,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
-        ]
+        ],
     ],
     [
         'id'        => '68',
@@ -817,7 +817,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'nullable',
-        ]
+        ],
     ],
     [
         'id'        => '69',
@@ -829,7 +829,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
-        ]
+        ],
     ],
     [
         'id'        => '70',
@@ -841,7 +841,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'nullable',
-        ]
+        ],
     ],
     [
         'id'        => '71',
@@ -853,7 +853,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
-        ]
+        ],
     ],
     [
         'id'        => '72',
@@ -865,7 +865,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'nullable',
-        ]
+        ],
     ],
     [
         'id'        => '73',
@@ -877,7 +877,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
-        ]
+        ],
     ],
     [
         'id'        => '74',
@@ -889,7 +889,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'nullable',
-        ]
+        ],
     ],
     [
         'id'        => '75',
@@ -901,7 +901,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
-        ]
+        ],
     ],
     [
         'id'        => '76',
@@ -913,7 +913,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'nullable',
-        ]
+        ],
     ],
     [
         'id'        => '77',
@@ -925,7 +925,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
-        ]
+        ],
     ],
     [
         'id'        => '78',
@@ -937,7 +937,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'nullable',
-        ]
+        ],
     ],
     [
         'id'        => '79',
@@ -949,7 +949,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
-        ]
+        ],
     ],
     [
         'id'        => '80',
@@ -961,7 +961,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'nullable',
-        ]
+        ],
     ],
     [
         'id'        => '81',
@@ -973,7 +973,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
-        ]
+        ],
     ],
     [
         'id'        => '82',
@@ -985,7 +985,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'nullable',
-        ]
+        ],
     ],
     [
         'id'        => '83',
@@ -997,7 +997,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
-        ]
+        ],
     ],
     [
         'id'        => '84',
@@ -1009,7 +1009,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'nullable',
-        ]
+        ],
     ],
     [
         'id'        => '85',
@@ -1021,7 +1021,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'date',
-        ]
+        ],
     ],
     [
         'id'        => '86',
@@ -1033,7 +1033,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
-        ]
+        ],
     ],
     [
         'id'        => '87',
@@ -1045,7 +1045,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'nullable',
-        ]
+        ],
     ],
     [
         'id'        => '88',
@@ -1057,7 +1057,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
-        ]
+        ],
     ],
     [
         'id'        => '89',
@@ -1069,7 +1069,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'nullable',
-        ]
+        ],
     ],
     [
         'id'        => '90',
@@ -1081,7 +1081,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
-        ]
+        ],
     ],
     [
         'id'        => '91',
@@ -1093,7 +1093,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'nullable',
-        ]
+        ],
     ],
     [
         'id'        => '92',
@@ -1105,7 +1105,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
-        ]
+        ],
     ],
     [
         'id'        => '93',
@@ -1117,7 +1117,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'nullable',
-        ]
+        ],
     ],
     [
         'id'        => '94',
@@ -1129,7 +1129,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'nullable',
-        ]
+        ],
     ],
     [
         'id'        => '95',
@@ -1141,7 +1141,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'nullable',
-        ]
+        ],
     ],
     [
         'id'        => '96',
@@ -1153,7 +1153,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'nullable',
-        ]
+        ],
     ],
     [
         'id'        => '97',
@@ -1165,7 +1165,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'nullable',
-        ]
+        ],
     ],
     [
         'id'        => '98',
@@ -1177,7 +1177,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'nullable',
-        ]
+        ],
     ],
     [
         'id'        => '99',
@@ -1189,7 +1189,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'nullable',
-        ]
+        ],
     ],
     [
         'id'        => '100',
@@ -1201,7 +1201,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'nullable',
-        ]
+        ],
     ],
     [
         'id'        => '101',
@@ -1213,7 +1213,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'nullable',
-        ]
+        ],
     ],
     [
         'id'        => '102',
@@ -1225,7 +1225,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'nullable',
-        ]
+        ],
     ],
     [
         'id'        => '103',
@@ -1237,7 +1237,7 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'nullable',
-        ]
+        ],
     ],
     [
         'id'        => '104',
@@ -1249,6 +1249,126 @@ return array(
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'nullable',
-        ]
-    ]
-);
+        ],
+    ],
+    [
+        'id' => '105',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '44-3', // loan_product
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'in:'.implode(',', config('values.loan_products')),
+        ],
+    ],
+    [
+        'id'        => '106',
+        'resource'  => $resource,
+        'active'    => 1,
+        'strict'    => '1',
+        'level'     => 'field',
+        'field_id'  => '44-5', // term_requested
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'in:'.implode(',', config('values.preferred_loan_terms')),
+        ],
+    ],
+    [
+        'id'        => '107',
+        'resource'  => $resource,
+        'active'    => 1,
+        'strict'    => '1',
+        'level'     => 'field',
+        'field_id'  => '44-50', // payment_terms
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'in:'.implode(',', config('values.payment_terms')),
+        ],
+    ],
+    [
+        'id'        => '108',
+        'resource'  => $resource,
+        'active'    => 1,
+        'strict'    => '1',
+        'level'     => 'field',
+        'field_id'  => '44-17', // residential_status
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'in:'.implode(',', config('values.residential_situations')),
+        ],
+    ],
+    [
+        'id'        => '109',
+        'resource'  => $resource,
+        'active'    => 1,
+        'strict'    => '1',
+        'level'     => 'field',
+        'field_id'  => '44-18', // employment_type
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'in:'.implode(',', config('values.employment_job_statuses')),
+        ],
+    ],
+    [
+        'id'        => '110',
+        'resource'  => $resource,
+        'active'    => 1,
+        'strict'    => '1',
+        'level'     => 'field',
+        'field_id'  => '44-19', // credit_history
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'in:'.implode(',', config('values.credit_statuses')),
+        ],
+    ],
+    [
+        'id'        => '111',
+        'resource'  => $resource,
+        'active'    => 1,
+        'strict'    => '1',
+        'level'     => 'field',
+        'field_id'  => '44-45', // business_income_verification_method
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'in:'.implode(',', config('values.income_verification_methods')),
+        ],
+    ],
+    [
+        'id'        => '112',
+        'resource'  => $resource,
+        'active'    => 1,
+        'strict'    => '1',
+        'level'     => 'field',
+        'field_id'  => '44-7', // asset_type
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'in:'.implode(',', config('values.asset_types')),
+        ],
+    ],
+    [
+        'id'        => '113',
+        'resource'  => $resource,
+        'active'    => 1,
+        'strict'    => '1',
+        'level'     => 'field',
+        'field_id'  => '44-9', // vendor_type
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'in:'.implode(',', config('values.sale_types')),
+        ],
+    ],
+    [
+        'id'        => '114',
+        'resource'  => $resource,
+        'active'    => 1,
+        'strict'    => '1',
+        'level'     => 'field',
+        'field_id'  => '44-10', // vehicle_condition
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'in:'.implode(',', config('values.conditions')),
+        ],
+    ],
+];

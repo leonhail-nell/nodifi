@@ -7,7 +7,8 @@ use Illuminate\Support\Facades\Log;
 
 class Cloned
 {
-    public $application, $clonedApp;
+    public $application;
+    public $clonedApp;
 
     /**
      * Create a new event instance.
@@ -16,13 +17,13 @@ class Cloned
      */
     public function __construct($sourceApp, $clonedApp)
     {
-        $this->user        = Auth::user();
+        $this->user = Auth::user();
         $this->application = $sourceApp;
-        $this->clonedApp   = $clonedApp;
+        $this->clonedApp = $clonedApp;
 
-        $this->eventName   = $sourceApp::EVENTS['clone'];
+        $this->eventName = $sourceApp::EVENTS['clone'];
 
-        Log::info("EVENT: Application cloned.", [
+        Log::info('EVENT: Application cloned.', [
             'requesting-user-id'       => $this->user->id,
             'source-application-id' => $this->application->id,
             'cloned-application-id' => $this->clonedApp->id,

@@ -2,14 +2,13 @@
 
 namespace App\Nodifi\ValidationEngine\Validators;
 
-use App\Nodifi\ValidationEngine\ValidatorInterface;
+use Log;
 
 /**
- * This validator checks if resource has a particular related record based on the the resource, min and max constraints
+ * This validator checks if resource has a particular related record based on the the resource, min and max constraints.
  *
  * Examples of this validator's usage can be found in the `ValidationRulesSeeder` on the record level validations.
  */
-
 class RelatedRequiredValidator extends Validator
 {
     protected $data;
@@ -84,8 +83,7 @@ class RelatedRequiredValidator extends Validator
     // if validator rule data has related {resource}, we will filter relationship.
     protected function getRelatedRecords($record)
     {
-        if ($record instanceof \App\Http\Helpers\JsonApi\RequestResource)
-        {
+        if ($record instanceof \App\Http\Helpers\JsonApi\RequestResource) {
             $records = $record->relationships($this->relationship);
 
             // if the records are empty and the user is trying to update it
@@ -94,8 +92,7 @@ class RelatedRequiredValidator extends Validator
                 $record = $record->record();
                 $records = $record->{$this->relationship}()->get();
             }
-        }
-        else {
+        } else {
             $records = $record->{$this->relationship}()->get();
         }
 
@@ -105,7 +102,8 @@ class RelatedRequiredValidator extends Validator
     // overwritable - defaults to true
     // depends on the validatable property of validationRule->data
     // if validator rule data has validatable, child validator class will overwrite this to suit its needs
-    protected function isValidatable($record) {
+    protected function isValidatable($record)
+    {
         return true;
     }
 
@@ -118,12 +116,13 @@ class RelatedRequiredValidator extends Validator
      *
      * return type is int or null
      */
-
-    protected function min(): ?int {
+    protected function min(): ?int
+    {
         return $this->related['min'];
     }
 
-    protected function max(): ?int {
+    protected function max(): ?int
+    {
         return $this->related['max'];
     }
 }

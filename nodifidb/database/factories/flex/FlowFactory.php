@@ -1,7 +1,6 @@
 <?php
 
 use App\Models\Flex\Flow;
-use App\Http\Helpers\Tests\FactoryHelpers as Helper;
 use Faker\Generator as Faker;
 
 $factory->define(Flow::class, function (Faker $faker) {
@@ -11,22 +10,4 @@ $factory->define(Flow::class, function (Faker $faker) {
         'controller' => $faker->word,
         // 'config' => 'N/A' // not fillable.
     ];
-});
-
-$factory->afterCreating(Flow::class, function($resource) {
-
-    // hasMany
-    $step = Helper::makeResource('steps');
-    $resource->steps()->save($step);
-    $resource->statuses()->save(Helper::makeResource('flow-statuses'));
-
-    // hasManyThrough
-    $step->statuses()->save(Helper::makeResource('step-statuses'));
-    $step->save();
-
-    // belongsToMany
-    $resource->validationRules()->save(Helper::getRandomRecords('validation-rules'));
-    $resource->fields()->save(Helper::getRandomRecords('fields'));
-
-    $resource->save();
 });

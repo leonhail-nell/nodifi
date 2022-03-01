@@ -1,4 +1,6 @@
-<?php namespace App\Http\Helpers\SalesforceApi\Davispeixoto\ForceDotComToolkitForPhp;
+<?php
+
+namespace App\Http\Helpers\SalesforceApi\Davispeixoto\ForceDotComToolkitForPhp;
 
     /*
      * Copyright (c) 2007, salesforce.com, inc.
@@ -26,11 +28,9 @@
      * POSSIBILITY OF SUCH DAMAGE.
      */
 
-    /**
-     * SforceSoapClient class.
-     *
-     * @package SalesforceSoapClient
-     */
+/**
+ * SforceSoapClient class.
+ */
 // When parsing partner WSDL, when PHP SOAP sees NewValue and OldValue, since
 // the element has a xsi:type attribute with value 'string', it drops the
 // string content into the parsed output and loses the tag name. Removing the
@@ -61,5 +61,3 @@ class SforceSoapClient extends \SoapClient
         return $dom->saveXML();
     }
 }
-
-?>

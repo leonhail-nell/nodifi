@@ -7,7 +7,6 @@ use Laravel\Passport\Passport;
 
 class EventLog extends Model
 {
-
     protected $fillable = [
         'client_id',
         'user_id',
@@ -16,7 +15,7 @@ class EventLog extends Model
         'flow_id',
         'event_id',
         'ip',
-        'group_id'
+        'group_id',
     ];
 
     // foreign key name
@@ -44,7 +43,7 @@ class EventLog extends Model
             'application' => null,
             'event'       => null,
             'flow'        => null,
-            'group'       => null
+            'group'       => null,
         ];
     }
 
@@ -54,9 +53,8 @@ class EventLog extends Model
     }
 
     /**
-     * Return users attached
+     * Return users attached.
      */
-
     public function client()
     {
         return $this->belongsTo(Passport::clientModel());
@@ -69,7 +67,7 @@ class EventLog extends Model
 
     public function application()
     {
-        return $this->belongsTo('\App\Models\Application\Application','application_id');
+        return $this->belongsTo('\App\Models\Application\Application', 'application_id');
     }
 
     public function flow()
@@ -84,7 +82,7 @@ class EventLog extends Model
 
     public function group()
     {
-        return $this->belongsTo('\App\Models\Application\Group','group_id');
+        return $this->belongsTo('\App\Models\Application\Group', 'group_id');
     }
 
     public static function foreignKeyName()

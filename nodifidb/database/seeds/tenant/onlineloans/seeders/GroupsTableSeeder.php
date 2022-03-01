@@ -9,12 +9,12 @@ class GroupsTableSeeder extends GroupSeeder
 {
     protected function data(): array
     {
-        return array(
+        return [
             [
                 'active_theme_id'    => 5,
                 'name'               => 'Leads',
                 'slug'               => 'leads',
-                'themes'             => [1,2,3,4,5],
+                'themes'             => [1, 2, 3, 4, 5],
                 'organisation_id'    => Organisation::slug('onlineloans'),
                 'can_own_applications'  => 1,
             ],
@@ -22,10 +22,10 @@ class GroupsTableSeeder extends GroupSeeder
                 'active_theme_id'       => 5,
                 'name'                  => 'Price My Car',
                 'slug'                  => 'pricemycar',
-                'themes'                => [1,2,3,4,5],
+                'themes'                => [1, 2, 3, 4, 5],
                 'organisation_id'       => Organisation::slug('pricemycar'),
                 'can_own_applications'  => 1,
             ],
-        );
+        ];
     }
 }

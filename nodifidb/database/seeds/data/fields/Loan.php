@@ -1,6 +1,6 @@
 <?php
 
-return array(
+return [
     'resource' => 'loans',
     [
         'id'          => '1',
@@ -152,4 +152,19 @@ return array(
         'active'      => 1,
         'name'        => 'loan_type',
     ],
-);
+    [
+        'id'          => '31',
+        'active'      => 1,
+        'name'        => 'lender_plenti_customer_reason',
+    ],
+    [
+        'id'          => '32',
+        'active'      => 1,
+        'name'        => 'lender_plenti_customer_reason_explanation',
+    ],
+    [
+        'id'          => '33',
+        'active'      => 1,
+        'name'        => 'lender_plenti_customer_paid_method_when_loan_due',
+    ],
+];

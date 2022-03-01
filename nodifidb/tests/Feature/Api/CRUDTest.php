@@ -2,17 +2,17 @@
 
 /**
  * * THIS WAS ONLY USED TO GENERATED API REQUEST AND RESPONSE PAYLOAD (POST/PATCH) FOR THE API DOCS
- * * Maybe modified to an actual test in the future
+ * * Maybe modified to an actual test in the future.
  */
 
 namespace Tests\Feature\Api;
 
-use Tests\ApiTestCase;
 use App\Http\Helpers\Console;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\Tests\FactoryHelpers;
-use Illuminate\Support\Str;
 use App\Traits\TestLogging;
+use Illuminate\Support\Str;
+use Tests\ApiTestCase;
 
 class CRUDTest extends ApiTestCase
 {
@@ -20,11 +20,11 @@ class CRUDTest extends ApiTestCase
 
     // See other Variables in Parent Class
 
-	/**
+    /**
      * Can be set to refresh / delete
      * null - recreates database. basically cleans it up
      * retain - retains data
-     * delete - deletes tenant and database
+     * delete - deletes tenant and database.
      */
     protected $databaseSetting = null;
     // Sometimes there's an issue where there are too many db connections,
@@ -37,14 +37,18 @@ class CRUDTest extends ApiTestCase
     private $relationships = null;
 
     // This runs every for testFunction
-    public function setUp(): void {
+    public function setUp(): void
+    {
         parent::setUp();
     }
 
     // Add any one time initializations here
-    protected function init() {}
+    protected function init()
+    {
+    }
 
-    public function testStart() {
+    public function testStart()
+    {
         $this->start();
     }
 
@@ -53,10 +57,9 @@ class CRUDTest extends ApiTestCase
     public function testScenario()
     {
         $resources = ['expenses']; // * Change this to the FAM resource
-        $this->description("Generates request body and response body");
+        $this->description('Generates request body and response body');
 
-        foreach($resources as $resource)
-        {
+        foreach ($resources as $resource) {
             $this->resource = $resource;
             // ! DO NOT CHANGE ORDER
             $this->requestAndAssert('post');
@@ -71,7 +74,8 @@ class CRUDTest extends ApiTestCase
 
     // ************************************************************
 
-    public function testEnd() {
+    public function testEnd()
+    {
         $this->end();
     }
 
@@ -108,7 +112,7 @@ class CRUDTest extends ApiTestCase
 
         $content = json_decode($response->content());
 
-        $assertion = !isset($content->exception);
+        $assertion = ! isset($content->exception);
         $expect = 'Successful request.';
         $actual = $assertion ? $expect : 'Unsuccessful. Has exception.';
 
@@ -119,7 +123,7 @@ class CRUDTest extends ApiTestCase
         $this->debug([
             'endpoint'     => $this->endpoint(),
             'request_body' => json_encode($this->body),
-            'response_body'=> $content->message ?? str_replace('\/', '/', json_encode($content))
+            'response_body'=> $content->message ?? str_replace('\/', '/', json_encode($content)),
         ]);
 
         $this->log();
@@ -129,19 +133,20 @@ class CRUDTest extends ApiTestCase
 
     protected function modifyRequestBody(&$body)
     {
-        if (!in_array($this->httpMethod, ['post', 'patch'])) return;
+        if (! in_array($this->httpMethod, ['post', 'patch'])) {
+            return;
+        }
 
         $relatedBlacklist = ['box', 'field', 'flow-status', 'flow', 'role', 'step-status', 'theme', 'validation', 'validation-rule'];
-        $pluralized = array_map(function($item) {
+        $pluralized = array_map(function ($item) {
             return Str::plural($item);
         }, $relatedBlacklist);
 
         $relatedBlacklist = array_merge($relatedBlacklist, $pluralized);
 
-
         $related = Resources::getRelated($this->resource);
-        $related = array_filter($related, function($value, $key) use ($relatedBlacklist) {
-            return !in_array($value, $relatedBlacklist) && !in_array($key, $relatedBlacklist);
+        $related = array_filter($related, function ($value, $key) use ($relatedBlacklist) {
+            return ! in_array($value, $relatedBlacklist) && ! in_array($key, $relatedBlacklist);
         }, ARRAY_FILTER_USE_BOTH);
 
         $this->relationships = $this->relationships ?? $this->generateRelationships($this->resource, $related);

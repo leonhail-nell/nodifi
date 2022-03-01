@@ -9,7 +9,6 @@ use Illuminate\Support\Facades\Config;
 
 class UserPolicy
 {
-
     use HandlesAuthorization;
 
     /**
@@ -27,6 +26,7 @@ class UserPolicy
     public function create(User $user)
     {
         $ruleBag = Config::get('business.rules.permissions.user.create.user');
+
         return $this->ruleReader->init($ruleBag, $user)->allow();
     }
 }

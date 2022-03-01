@@ -30,7 +30,8 @@
             "gender": "Male",
             "credit-status": "No Infringements",
             "comprehensive-credit-score": 500,
-            "visa": "457"
+            "visa": "457",
+            "lender-plenti-residency" : "onVisa"
         },
         "relationships": {
             "application": {

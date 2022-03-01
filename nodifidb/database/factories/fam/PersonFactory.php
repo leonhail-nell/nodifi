@@ -1,20 +1,9 @@
 <?php
 
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
-use App\Models\Application\Person;
-use App\Http\Helpers\Tests\FactoryHelpers as Helper;
-use Faker\Generator as Faker;
 
-/*
-|--------------------------------------------------------------------------
-| Model Factories
-|--------------------------------------------------------------------------
-|
-| This directory should contain each of the model factory definitions for
-| your application. Factories provide a convenient way to generate new
-| model instances for testing / seeding your application's database.
-|
-*/
+use App\Models\Application\Person;
+use Faker\Generator as Faker;
 
 $factory->define(Person::class, function (Faker $faker) {
     return [
@@ -44,39 +33,6 @@ $factory->define(Person::class, function (Faker $faker) {
         'passport_expiry'                  => $faker->date(),
         'gender'                           => $faker->randomElement(['Male', 'Female']),
         'credit_status'                    => $faker->word,
-        'visa'                             => $faker->ean8
+        'visa'                             => $faker->ean8,
     ];
-});
-
-$factory->afterMaking(Person::class, function ($resource) {
-    $resource->application()->associate(Helper::makeResource('applications'));
-});
-
-$factory->afterCreating(Person::class, function ($resource) {
-
-    // belongsTo
-    $resource->kind()->associate(Helper::getRandomRecords('kinds', [
-        ['resource', 'people'],
-        ['parent_kind_id', '<>', null]
-    ]));
-
-    // morphToMany
-    $resource->incomes()->save(Helper::makeResource('incomes'));
-    $resource->assets()->save(Helper::makeResource('assets'));
-    $resource->liabilities()->save(Helper::makeResource('liabilities'));
-    $resource->expenses()->save(Helper::makeResource('expenses'));
-
-    // hasMany
-    $resource->occupancies()->save(Helper::makeResource('occupancies'));
-
-    // morphedByMany
-    // ! [FLEX1-569]
-    // $resource->parentBusinesses()->save(Helper::makeResource('businesses'));
-    // $resource->parentLoans()->save(Helper::makeResource('loans'));
-    $resource->parentParts()->save(Helper::makePart('parent', 'businesses'));
-
-    // morphMany
-    $resource->validations()->save(Helper::makeResource('validations'));
-
-    $resource->save();
 });

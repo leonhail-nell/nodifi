@@ -1,0 +1,2918 @@
+{
+    "response": true,
+    "message": "Get App has successfully",
+    "applicationId": "3285-4024-4257-4958",
+    "responseCode": "SKYC-200",
+    "data": {
+        "reportDetails": {
+            "businessNumber": "72606370576",
+            "skycReference": "3285-4024-4257-4958",
+            "customerReference": "PositiveLendingSolutions-Nodifi-61e4f27c4f61f",
+            "createdOn": "17\/01\/2022 at 03:37 PM",
+            "userId": "positivelendingsolutions user",
+            "userGroup": "positivelendingsolutions",
+            "primaryCustomer": "CREDIT DATA SOLUTIONS PTY LTD "
+        },
+        "businessOverview": {
+            "legalBusinessName": "CREDIT DATA SOLUTIONS PTY LTD",
+            "entityType": "Company",
+            "companyNumber": "606370576",
+            "companyNumberStatus": "Registered",
+            "businessNumber": "72606370576",
+            "businessNumberStatus": "Active",
+            "arbn": "",
+            "registeredOffice": "g, 479, St Kilda Road, Melbourne, VIC, 3004, AUSTRALIA, AU",
+            "principalPlaceOfBusiness": "g, 479, St Kilda Road, melbourne 3004, VIC, AUSTRALIA, AU",
+            "mailingAddress": "",
+            "registeredLocation": "MELBOURNE, VIC, 3004, AU",
+            "abrAddress": "VIC, 3004 Effective from: 23 Sep 2015",
+            "website": "",
+            "email": "publicrelations@illion.com.au",
+            "previousStateOfNumber": "",
+            "previousStateOfRegistration": "",
+            "duns": "743972968",
+            "dateOfEstablishment": "11 Jun 2015",
+            "countryOfEstablishment": "Australia",
+            "typeOfCompany": "Australian Proprietary Company",
+            "companyClass": "Limited By Shares",
+            "companySubclass": "Proprietary  Company",
+            "typeOfNonProfit": "Na",
+            "phone": "\n                      \n                      \n                    ",
+            "parentCompany": "",
+            "lineOfBusiness": "Operates as a holding company",
+            "sicCode": "6719: Engaged as holding companies ",
+            "gstStatus": "Effective from: 11 Jun 2015",
+            "abnLastUpdated": "19-10-2021",
+            "nextReviewDate": "17 Aug 2022",
+            "dateDeRegistered": "",
+            "typeOfTrust": "",
+            "typeOfDistribution": "",
+            "legalBusinessNameOnAbr": ""
+        },
+        "reportSummary": [
+            {
+                "sources": [
+                    {
+                        "source": "Green ID",
+                        "extractDate": "",
+                        "status": "Not Run"
+                    },
+                    {
+                        "source": "World Check",
+                        "extractDate": "",
+                        "status": "Not Run"
+                    }
+                ],
+                "name": "JEREMY MARK TASKER",
+                "dateOfBirth": "1963-1-15",
+                "address": "5, Raglan Street, Mosman, NSW, 2088, AUSTRALIA, AU",
+                "placeOfBirth": "",
+                "birthStateCountry": "",
+                "nameScreening": [],
+                "mediaCheck": []
+            },
+            {
+                "sources": [
+                    {
+                        "source": "Green ID",
+                        "extractDate": "",
+                        "status": "Not Run"
+                    },
+                    {
+                        "source": "World Check",
+                        "extractDate": "",
+                        "status": "Not Run"
+                    }
+                ],
+                "name": "JULIAN  DODMAN",
+                "dateOfBirth": "1971-5-18",
+                "address": "25, Arcadia Road, Glebe, NSW, 2037, AUSTRALIA, AU",
+                "placeOfBirth": "",
+                "birthStateCountry": "",
+                "nameScreening": [],
+                "mediaCheck": []
+            },
+            {
+                "sources": [
+                    {
+                        "source": "Green ID",
+                        "extractDate": "",
+                        "status": "Not Run"
+                    },
+                    {
+                        "source": "World Check",
+                        "extractDate": "",
+                        "status": "Not Run"
+                    }
+                ],
+                "name": "BENJAMIN FREDERICK WESTCOTT FREWIN",
+                "dateOfBirth": "1975-3-4",
+                "address": "7, Kardinia Road, Mosman, NSW, 2088, AUSTRALIA, AU",
+                "placeOfBirth": "",
+                "birthStateCountry": "",
+                "nameScreening": [],
+                "mediaCheck": []
+            },
+            {
+                "sources": [
+                    {
+                        "source": "Green ID",
+                        "extractDate": "",
+                        "status": "Not Run"
+                    },
+                    {
+                        "source": "World Check",
+                        "extractDate": "",
+                        "status": "Not Run"
+                    }
+                ],
+                "name": "CLARK  BUTLER",
+                "dateOfBirth": "1969-2-26",
+                "address": "110, Glenmore Road, PADDINGTON, NSW, 2021, AUSTRALIA, AU",
+                "placeOfBirth": "",
+                "birthStateCountry": "",
+                "nameScreening": [],
+                "mediaCheck": []
+            }
+        ],
+        "formerNames": [],
+        "businessNames": [],
+        "tradingNames": [],
+        "abrHistoricalDetails": {
+            "entityName": [
+                {
+                    "value": "CREDIT DATA SOLUTIONS PTY LTD",
+                    "from": "11 Jun 2015",
+                    "to": "(Current)"
+                }
+            ],
+            "abnStatus": [
+                {
+                    "value": "Active",
+                    "from": "11 Jun 2015",
+                    "to": "(Current)"
+                }
+            ],
+            "entityType": "Australian Private Company",
+            "gst": [
+                {
+                    "value": "Registered",
+                    "from": "11 Jun 2015",
+                    "to": "(Current)"
+                }
+            ],
+            "mainBusinessLocation": [
+                {
+                    "value": "VIC 3004",
+                    "from": "23 Sep 2015",
+                    "to": "(Current)"
+                },
+                {
+                    "value": "NSW 2000",
+                    "from": "17 Sep 2015",
+                    "to": "23 Sep 2015"
+                },
+                {
+                    "value": "NSW 2000",
+                    "from": "24 Aug 2015",
+                    "to": "17 Sep 2015"
+                },
+                {
+                    "value": "NSW 2000",
+                    "from": "01 Jul 2015",
+                    "to": "24 Aug 2015"
+                },
+                {
+                    "value": "NSW 2000",
+                    "from": "11 Jun 2015",
+                    "to": "01 Jul 2015"
+                }
+            ],
+            "businessName": [],
+            "tradingName": []
+        },
+        "interestedPersons": [
+            {
+                "name": "JEREMY MARK TASKER ",
+                "roles": "Director",
+                "ownership": "",
+                "dob": "15-01-1963",
+                "address": "5, Raglan Street, Mosman, NSW, 2088, AUSTRALIA, AU",
+                "country": "AU",
+                "signatory": "Unknown",
+                "idVerification": "Unknown",
+                "proofOfAddress": "Unknown",
+                "pepAndSanctions": "Not Checked",
+                "pcn": "",
+                "id": 10240
+            },
+            {
+                "name": "JULIAN DODMAN ",
+                "roles": "Director",
+                "ownership": "",
+                "dob": "18-05-1971",
+                "address": "25, Arcadia Road, Glebe, NSW, 2037, AUSTRALIA, AU",
+                "country": "AU",
+                "signatory": "Unknown",
+                "idVerification": "Unknown",
+                "proofOfAddress": "Unknown",
+                "pepAndSanctions": "Not Checked",
+                "pcn": "",
+                "id": 10241
+            },
+            {
+                "name": "BENJAMIN FREDERICK WESTCOTT FREWIN ",
+                "roles": "Director",
+                "ownership": "",
+                "dob": "04-03-1975",
+                "address": "7, Kardinia Road, Mosman, NSW, 2088, AUSTRALIA, AU",
+                "country": "AU",
+                "signatory": "Unknown",
+                "idVerification": "Unknown",
+                "proofOfAddress": "Unknown",
+                "pepAndSanctions": "Not Checked",
+                "pcn": "",
+                "id": 10242
+            },
+            {
+                "name": "CLARK BUTLER ",
+                "roles": "Director",
+                "ownership": "",
+                "dob": "26-02-1969",
+                "address": "110, Glenmore Road, PADDINGTON, NSW, 2021, AUSTRALIA, AU",
+                "country": "AU",
+                "signatory": "Unknown",
+                "idVerification": "Unknown",
+                "proofOfAddress": "Unknown",
+                "pepAndSanctions": "Not Checked",
+                "pcn": "",
+                "id": 10243
+            }
+        ],
+        "nonBeneficialOwnership": [
+            {
+                "name": "ARCHER CAPITAL VCLP5, LP ",
+                "entityType": "Company",
+                "ownershipPercentage": "41.2%",
+                "address": "suite 7, \u0027pier 2 \/ 3\u0027, 13, Hickson Road, DAWES POINT, NSW, 2000, AUSTRALIA, AU",
+                "country": "",
+                "pcn": "",
+                "id": "",
+                "abn": "",
+                "acn": "",
+                "other": ""
+            }
+        ],
+        "unidentified": [],
+        "intermediateBeneficialOwnership": [
+            {
+                "name": "CREDIT DATA SOLUTIONS PTY LTD ",
+                "entityType": "Company",
+                "roles": "Primary Costumer",
+                "ownershipPercentage": "100%",
+                "address": "g, 479, St Kilda Road, melbourne 3004, MELBOURNE, VIC, 3004, AUSTRALIA, AU",
+                "country": "AU",
+                "pepAndSanctions": "Not Checked",
+                "pcn": "",
+                "id": 10244,
+                "abn": "",
+                "acn": "",
+                "other": "",
+                "sources": [
+                    {
+                        "source": "Illion-ASIC",
+                        "extractDate": "10\/01\/2022",
+                        "status": "Match Found"
+                    },
+                    {
+                        "source": "Google Maps Snapshots",
+                        "extractDate": "17\/01\/2022",
+                        "status": "Match Found"
+                    },
+                    {
+                        "source": "ASIC Connect",
+                        "extractDate": "17\/01\/2022",
+                        "status": "Match Found"
+                    }
+                ],
+                "nameScreening": [],
+                "mediaCheck": []
+            },
+            {
+                "name": "ARCHER CAPITAL VCLP5, LP ",
+                "entityType": "Company",
+                "roles": "Shareholder",
+                "ownershipPercentage": "41.2%",
+                "address": "suite 7, \u0027pier 2 \/ 3\u0027, 13, Hickson Road, DAWES POINT, NSW, 2000, AUSTRALIA, AU",
+                "country": "AU",
+                "pepAndSanctions": "Not Checked",
+                "pcn": "",
+                "id": 10245,
+                "abn": "",
+                "acn": "",
+                "other": "",
+                "sources": [
+                    {
+                        "source": "Illion-ASIC",
+                        "extractDate": "10\/01\/2022",
+                        "status": "Match Found"
+                    },
+                    {
+                        "source": "Google Maps Snapshots",
+                        "extractDate": "17\/01\/2022",
+                        "status": "Match Found"
+                    },
+                    {
+                        "source": "ASIC Connect",
+                        "extractDate": "17\/01\/2022",
+                        "status": "Match Found"
+                    }
+                ],
+                "nameScreening": [],
+                "mediaCheck": []
+            }
+        ],
+        "ultimateOwnership": {
+            "naturalPeople": [
+                {
+                    "name": "CLARK BUTLER ",
+                    "dob": "",
+                    "address": "110, Glenmore Road, PADDINGTON, NSW, 2021, AUSTRALIA, AU",
+                    "country": "AU",
+                    "totalPercentage": "1.1%",
+                    "boPercentage": "0%",
+                    "nonBeneficialOwnership": "1.1%"
+                },
+                {
+                    "name": "LOUISE HERRON ",
+                    "dob": "",
+                    "address": "110, Glenmore Road, PADDINGTON, NSW, 2021, AUSTRALIA, AU",
+                    "country": "AU",
+                    "totalPercentage": "1.1%",
+                    "boPercentage": "0%",
+                    "nonBeneficialOwnership": "1.1%"
+                },
+                {
+                    "name": "STEVEN WARREN BROWN ",
+                    "dob": "",
+                    "address": "8, Blanche Avenue, PARKDALE, VIC, 3195, AUSTRALIA, AU",
+                    "country": "AU",
+                    "totalPercentage": "0.6%",
+                    "boPercentage": "0%",
+                    "nonBeneficialOwnership": "0.6%"
+                },
+                {
+                    "name": "DAVID SCOGNAMIGLIO ",
+                    "dob": "",
+                    "address": "92, Amalfi Drive, SURFERS PARADISE, QLD, 4217, AUSTRALIA, AU",
+                    "country": "AU",
+                    "totalPercentage": "0.4%",
+                    "boPercentage": "0.4%",
+                    "nonBeneficialOwnership": "0%"
+                },
+                {
+                    "name": "DAVID ANDREW ELLENS ",
+                    "dob": "",
+                    "address": "10, Ozone Street, FRESHWATER, NSW, 2096, AUSTRALIA, AU",
+                    "country": "AU",
+                    "totalPercentage": "0.3%",
+                    "boPercentage": "0.3%",
+                    "nonBeneficialOwnership": "0%"
+                },
+                {
+                    "name": "JANINE KATHARINE TUCKER ",
+                    "dob": "",
+                    "address": "30, Storey Avenue, Research, VIC, 3095, AUSTRALIA, AU",
+                    "country": "AU",
+                    "totalPercentage": "0.2%",
+                    "boPercentage": "0.2%",
+                    "nonBeneficialOwnership": "0%"
+                },
+                {
+                    "name": "IAN KAPLAN ",
+                    "dob": "",
+                    "address": "51, St Georges Crescent, HEATHERTON, VIC, 3202, AUSTRALIA, AU",
+                    "country": "AU",
+                    "totalPercentage": "0.2%",
+                    "boPercentage": "0.2%",
+                    "nonBeneficialOwnership": "0%"
+                },
+                {
+                    "name": "MELISSA MILNER ",
+                    "dob": "",
+                    "address": "23, Elm Street, FLEMINGTON, VIC, 3031, AUSTRALIA, AU",
+                    "country": "AU",
+                    "totalPercentage": "0.2%",
+                    "boPercentage": "0%",
+                    "nonBeneficialOwnership": "0.2%"
+                },
+                {
+                    "name": "DARIN JUSTIN MILNER ",
+                    "dob": "",
+                    "address": "23, Elm Street, FLEMINGTON, VIC, 3031, AUSTRALIA, AU",
+                    "country": "AU",
+                    "totalPercentage": "0.2%",
+                    "boPercentage": "0%",
+                    "nonBeneficialOwnership": "0.2%"
+                },
+                {
+                    "name": "ADAM SIDDIQUE ",
+                    "dob": "",
+                    "address": "unit 5, 120, Shirley Road, Wollstonecraft, NSW, 2065, AUSTRALIA, AU",
+                    "country": "AU",
+                    "totalPercentage": "0.2%",
+                    "boPercentage": "0%",
+                    "nonBeneficialOwnership": "0.2%"
+                },
+                {
+                    "name": "NICOLE TARTAGLIA ",
+                    "dob": "",
+                    "address": "unit 5, 120, Shirley Road, Wollstonecraft, NSW, 2065, AUSTRALIA, AU",
+                    "country": "AU",
+                    "totalPercentage": "0.2%",
+                    "boPercentage": "0%",
+                    "nonBeneficialOwnership": "0.2%"
+                },
+                {
+                    "name": "CHRISTOPHER JOHN WALKER ",
+                    "dob": "",
+                    "address": "438, Como Pde W, PARKDALE, VIC, 3195, AUSTRALIA, AU",
+                    "country": "AU",
+                    "totalPercentage": "0.1%",
+                    "boPercentage": "0.1%",
+                    "nonBeneficialOwnership": "0%"
+                },
+                {
+                    "name": "TANYA MORGAN ",
+                    "dob": "",
+                    "address": "69, Fewster Road, Hampton, VIC, 3188, AUSTRALIA, AU",
+                    "country": "AU",
+                    "totalPercentage": "0.1%",
+                    "boPercentage": "0.1%",
+                    "nonBeneficialOwnership": "0%"
+                },
+                {
+                    "name": "GRANT PAUL DE LEEUW ",
+                    "dob": "",
+                    "address": "16, Tizard Road, birkenhead, Auckland, NEW ZEALAND, NZ",
+                    "country": "NZ",
+                    "totalPercentage": "0.1%",
+                    "boPercentage": "0.1%",
+                    "nonBeneficialOwnership": "0%"
+                },
+                {
+                    "name": "JARED SAMUEL MORRIS ",
+                    "dob": "",
+                    "address": "po box 540, WYNNUM, QLD, 4178, AUSTRALIA, AU",
+                    "country": "AU",
+                    "totalPercentage": "0.1%",
+                    "boPercentage": "0.1%",
+                    "nonBeneficialOwnership": "0%"
+                },
+                {
+                    "name": "IAN SHEPPARD ",
+                    "dob": "",
+                    "address": "3, Gardere Avenue, CURL CURL, NSW, 2096, AUSTRALIA, AU",
+                    "country": "AU",
+                    "totalPercentage": "0.1%",
+                    "boPercentage": "0.1%",
+                    "nonBeneficialOwnership": "0%"
+                },
+                {
+                    "name": "LAWRENCE HAMSON ",
+                    "dob": "",
+                    "address": "101, South Road, BRIGHTON, VIC, 3186, AUSTRALIA, AU",
+                    "country": "AU",
+                    "totalPercentage": "0%",
+                    "boPercentage": "0%",
+                    "nonBeneficialOwnership": "0%"
+                },
+                {
+                    "name": "BENJAMIN ASAF FREUND ",
+                    "dob": "",
+                    "address": "34, Murray Street, ELSTERNWICK, VIC, 3185, AUSTRALIA, AU",
+                    "country": "AU",
+                    "totalPercentage": "0%",
+                    "boPercentage": "0%",
+                    "nonBeneficialOwnership": "0%"
+                },
+                {
+                    "name": "LOLITA LEORA FREUND ",
+                    "dob": "",
+                    "address": "34, Murray Street, ELSTERNWICK, VIC, 3185, AUSTRALIA, AU",
+                    "country": "AU",
+                    "totalPercentage": "0%",
+                    "boPercentage": "0%",
+                    "nonBeneficialOwnership": "0%"
+                },
+                {
+                    "name": "RICHARD JAMES ATKINSON ",
+                    "dob": "",
+                    "address": "38, Bellevue Street, FAIRLIGHT, NSW, 2094, AUSTRALIA, AU",
+                    "country": "AU",
+                    "totalPercentage": "0%",
+                    "boPercentage": "0%",
+                    "nonBeneficialOwnership": "0%"
+                },
+                {
+                    "name": "NICOLE HASSELDINE ",
+                    "dob": "",
+                    "address": "3, Dumblane Street, HUGHESDALE, VIC, 3166, AUSTRALIA, AU",
+                    "country": "AU",
+                    "totalPercentage": "0%",
+                    "boPercentage": "0%",
+                    "nonBeneficialOwnership": "0%"
+                },
+                {
+                    "name": "BARRETT HASSELDINE ",
+                    "dob": "",
+                    "address": "3, Dumblane Street, HUGHESDALE, VIC, 3166, AUSTRALIA, AU",
+                    "country": "AU",
+                    "totalPercentage": "0%",
+                    "boPercentage": "0%",
+                    "nonBeneficialOwnership": "0%"
+                },
+                {
+                    "name": "PETER GRIFFITHS ",
+                    "dob": "",
+                    "address": "23, Larne Avenue, Donvale, VIC, 3111, AUSTRALIA, AU",
+                    "country": "AU",
+                    "totalPercentage": "0%",
+                    "boPercentage": "0%",
+                    "nonBeneficialOwnership": "0%"
+                },
+                {
+                    "name": "TONY MEREDITH ",
+                    "dob": "",
+                    "address": "96, Victoria Street, BALMORAL, QLD, 4171, AUSTRALIA, AU",
+                    "country": "AU",
+                    "totalPercentage": "0%",
+                    "boPercentage": "0%",
+                    "nonBeneficialOwnership": "0%"
+                },
+                {
+                    "name": "NEIL WALTER WEBB ",
+                    "dob": "",
+                    "address": "unit 479, g, St Kilda Road, melbourne 3004, MELBOURNE, VIC, 3004, AUSTRALIA, AU",
+                    "country": "AU",
+                    "totalPercentage": "0%",
+                    "boPercentage": "0%",
+                    "nonBeneficialOwnership": "0%"
+                }
+            ],
+            "holdingEntities": [
+                {
+                    "name": "ARCHER CAPITAL VCLP5, LP ",
+                    "entity": "Company",
+                    "address": "suite 7, \u0027pier 2 \/ 3\u0027, 13, Hickson Road, DAWES POINT, NSW, 2000, AUSTRALIA, AU",
+                    "country": "AU",
+                    "totalPercentage": "41.2%",
+                    "boPercentage": "0%",
+                    "possibleNomineeOwnershipPercentage": "41.2%",
+                    "pcn": "",
+                    "id": 10291,
+                    "abn": "",
+                    "acn": "",
+                    "other": ""
+                },
+                {
+                    "name": "ARCHER CAPITAL NOMINEES PTY LTD ",
+                    "entity": "Company",
+                    "address": "suite 7, \u0027pier 2 \/ 3\u0027, 13, Hickson Road, DAWES POINT, NSW, 2000, AUSTRALIA, AU",
+                    "country": "AU",
+                    "totalPercentage": "24%",
+                    "boPercentage": "0%",
+                    "possibleNomineeOwnershipPercentage": "24%",
+                    "pcn": "",
+                    "id": 10263,
+                    "abn": "",
+                    "acn": "",
+                    "other": ""
+                },
+                {
+                    "name": "MACQUARIE PRINCIPAL FINANCE PTY LIMITED ",
+                    "entity": "Company",
+                    "address": "level 6, 50, Martin Place, SYDNEY, NSW, 2000, AUSTRALIA, AU",
+                    "country": "AU",
+                    "totalPercentage": "17.1%",
+                    "boPercentage": "17.1%",
+                    "possibleNomineeOwnershipPercentage": "0%",
+                    "pcn": "",
+                    "id": 10289,
+                    "abn": "",
+                    "acn": "",
+                    "other": ""
+                },
+                {
+                    "name": "CDS SHAREHOLDER NOMINEES PTY LTD ",
+                    "entity": "Company",
+                    "address": "level 3, 31, Alfred Street, SYDNEY, NSW, 2000, AUSTRALIA, AU",
+                    "country": "AU",
+                    "totalPercentage": "5.3%",
+                    "boPercentage": "0%",
+                    "possibleNomineeOwnershipPercentage": "5.3%",
+                    "pcn": "",
+                    "id": 10288,
+                    "abn": "",
+                    "acn": "",
+                    "other": ""
+                },
+                {
+                    "name": "WINTEN (NO. 40) PTY LIMITED ",
+                    "entity": "Company",
+                    "address": "level 20, 100, Arthur Street, NORTH SYDNEY, NSW, 2060, AUSTRALIA, AU",
+                    "country": "AU",
+                    "totalPercentage": "4.6%",
+                    "boPercentage": "0%",
+                    "possibleNomineeOwnershipPercentage": "4.6%",
+                    "pcn": "",
+                    "id": 10290,
+                    "abn": "",
+                    "acn": "",
+                    "other": ""
+                },
+                {
+                    "name": "ACMT1 PTY LTD ",
+                    "entity": "Company",
+                    "address": "suite 7, \u0027pier 2 \/ 3\u0027, 13, Hickson Road, DAWES POINT, NSW, 2000, AUSTRALIA, AU",
+                    "country": "AU",
+                    "totalPercentage": "0.7%",
+                    "boPercentage": "0%",
+                    "possibleNomineeOwnershipPercentage": "0.7%",
+                    "pcn": "",
+                    "id": 10287,
+                    "abn": "",
+                    "acn": "",
+                    "other": ""
+                },
+                {
+                    "name": "CHAMADAME EQUITY PTY LTD ",
+                    "entity": "Company",
+                    "address": "28, Vicki Street, BLACKBURN SOUTH, VIC, 3130, AUSTRALIA, AU",
+                    "country": "AU",
+                    "totalPercentage": "0.5%",
+                    "boPercentage": "0%",
+                    "possibleNomineeOwnershipPercentage": "0.5%",
+                    "pcn": "",
+                    "id": 10249,
+                    "abn": "",
+                    "acn": "",
+                    "other": ""
+                },
+                {
+                    "name": "THE SAILS GUY PTY LTD ",
+                    "entity": "Company",
+                    "address": "level 15, 31, Market Street, SYDNEY, NSW, 2000, AUSTRALIA, AU",
+                    "country": "AU",
+                    "totalPercentage": "0.4%",
+                    "boPercentage": "0%",
+                    "possibleNomineeOwnershipPercentage": "0.4%",
+                    "pcn": "",
+                    "id": 10259,
+                    "abn": "",
+                    "acn": "",
+                    "other": ""
+                },
+                {
+                    "name": "THEDIXS PTY LTD ",
+                    "entity": "Company",
+                    "address": "suite 1, level 1, 1, Taylor Street, MOORABBIN, VIC, 3189, AUSTRALIA, AU",
+                    "country": "AU",
+                    "totalPercentage": "0.3%",
+                    "boPercentage": "0%",
+                    "possibleNomineeOwnershipPercentage": "0.3%",
+                    "pcn": "",
+                    "id": 10280,
+                    "abn": "",
+                    "acn": "",
+                    "other": ""
+                },
+                {
+                    "name": "MACPHAIL HOLDINGS PTY LTD ",
+                    "entity": "Company",
+                    "address": "\u0027city centre\u0027 level 18, 55, Market Street, SYDNEY, NSW, 2000, AUSTRALIA, AU",
+                    "country": "AU",
+                    "totalPercentage": "0.3%",
+                    "boPercentage": "0%",
+                    "possibleNomineeOwnershipPercentage": "0.3%",
+                    "pcn": "",
+                    "id": 10254,
+                    "abn": "",
+                    "acn": "",
+                    "other": ""
+                },
+                {
+                    "name": "JOHBRUKIT SMSF PTY LTD ",
+                    "entity": "Company",
+                    "address": "28, Vicki Street, BLACKBURN SOUTH, VIC, 3130, AUSTRALIA, AU",
+                    "country": "AU",
+                    "totalPercentage": "0.3%",
+                    "boPercentage": "0%",
+                    "possibleNomineeOwnershipPercentage": "0.3%",
+                    "pcn": "",
+                    "id": 10250,
+                    "abn": "",
+                    "acn": "",
+                    "other": ""
+                },
+                {
+                    "name": "L9 PENDRAGON PTY LTD ",
+                    "entity": "Company",
+                    "address": "unit 103, 133, Goulburn Street, SURRY HILLS, NSW, 2010, AUSTRALIA, AU",
+                    "country": "AU",
+                    "totalPercentage": "0.2%",
+                    "boPercentage": "0%",
+                    "possibleNomineeOwnershipPercentage": "0.2%",
+                    "pcn": "",
+                    "id": 10251,
+                    "abn": "",
+                    "acn": "",
+                    "other": ""
+                },
+                {
+                    "name": "ARTAY PTY LTD ",
+                    "entity": "Company",
+                    "address": "6, Benambra Drive, TEMPLESTOWE LOWER, VIC, 3107, AUSTRALIA, AU",
+                    "country": "AU",
+                    "totalPercentage": "0.2%",
+                    "boPercentage": "0%",
+                    "possibleNomineeOwnershipPercentage": "0.2%",
+                    "pcn": "",
+                    "id": 10286,
+                    "abn": "",
+                    "acn": "",
+                    "other": ""
+                },
+                {
+                    "name": "VIKANDBOX PTY LTD ",
+                    "entity": "Company",
+                    "address": "suite 1, level 1, 1, Taylor Street, MOORABBIN, VIC, 3189, AUSTRALIA, AU",
+                    "country": "AU",
+                    "totalPercentage": "0.2%",
+                    "boPercentage": "0%",
+                    "possibleNomineeOwnershipPercentage": "0.2%",
+                    "pcn": "",
+                    "id": 10281,
+                    "abn": "",
+                    "acn": "",
+                    "other": ""
+                },
+                {
+                    "name": "C \u0026 SS HOLDINGS PTY LTD ",
+                    "entity": "Company",
+                    "address": "suite 11, 431, Bourke Road, GLEN IRIS, VIC, 3146, AUSTRALIA, AU",
+                    "country": "AU",
+                    "totalPercentage": "0.2%",
+                    "boPercentage": "0%",
+                    "possibleNomineeOwnershipPercentage": "0.2%",
+                    "pcn": "",
+                    "id": 10261,
+                    "abn": "",
+                    "acn": "",
+                    "other": ""
+                },
+                {
+                    "name": "BUTLER HERRON SUPER FUND ",
+                    "entity": "Company",
+                    "address": "110, Glenmore Road, PADDINGTON, NSW, 2021, AUSTRALIA, AU",
+                    "country": "AU",
+                    "totalPercentage": "0.1%",
+                    "boPercentage": "0%",
+                    "possibleNomineeOwnershipPercentage": "0.1%",
+                    "pcn": "",
+                    "id": 10292,
+                    "abn": "",
+                    "acn": "",
+                    "other": ""
+                },
+                {
+                    "name": "ARCHER CAPITAL GP5 LIMITED ",
+                    "entity": "Foreign Company",
+                    "address": "fifth floor, esplanade ands, 37, Je1 2tr Channel Isl Je, St Helier, JE",
+                    "country": "JE",
+                    "totalPercentage": "0.1%",
+                    "boPercentage": "0%",
+                    "possibleNomineeOwnershipPercentage": "0.1%",
+                    "pcn": "",
+                    "id": 10262,
+                    "abn": "",
+                    "acn": "",
+                    "other": ""
+                },
+                {
+                    "name": "GOODNESS CORP PTY LTD ",
+                    "entity": "Company",
+                    "address": "12, Wilgra Avenue, ASHBURTON, VIC, 3147, AUSTRALIA, AU",
+                    "country": "AU",
+                    "totalPercentage": "0.1%",
+                    "boPercentage": "0%",
+                    "possibleNomineeOwnershipPercentage": "0.1%",
+                    "pcn": "",
+                    "id": 10258,
+                    "abn": "",
+                    "acn": "",
+                    "other": ""
+                },
+                {
+                    "name": "M11 PTY LTD ",
+                    "entity": "Company",
+                    "address": "unit 24, 100, Barcom Avenue, Darlinghurst, NSW, 2010, AUSTRALIA, AU",
+                    "country": "AU",
+                    "totalPercentage": "0.1%",
+                    "boPercentage": "0%",
+                    "possibleNomineeOwnershipPercentage": "0.1%",
+                    "pcn": "",
+                    "id": 10273,
+                    "abn": "",
+                    "acn": "",
+                    "other": ""
+                },
+                {
+                    "name": "MJB RUSSELL SUPER PTY LTD ",
+                    "entity": "Company",
+                    "address": "unit 103, 133, Goulburn Street, SURRY HILLS, NSW, 2010, AUSTRALIA, AU",
+                    "country": "AU",
+                    "totalPercentage": "0.1%",
+                    "boPercentage": "0%",
+                    "possibleNomineeOwnershipPercentage": "0.1%",
+                    "pcn": "",
+                    "id": 10252,
+                    "abn": "",
+                    "acn": "",
+                    "other": ""
+                },
+                {
+                    "name": "SCACHOLEARY PTY LTD ",
+                    "entity": "Company",
+                    "address": "16, Tyrone Street, ORMOND, VIC, 3204, AUSTRALIA, AU",
+                    "country": "AU",
+                    "totalPercentage": "0%",
+                    "boPercentage": "0%",
+                    "possibleNomineeOwnershipPercentage": "0%",
+                    "pcn": "",
+                    "id": 10264,
+                    "abn": "",
+                    "acn": "",
+                    "other": ""
+                }
+            ]
+        },
+        "flagsToInvestigate": [
+            {
+                "colour": "Blue",
+                "entity": "CREDIT DATA SOLUTIONS PTY LTD ",
+                "flagDetail": "Joint ownership identified with less than 10% of the investigated entity."
+            },
+            {
+                "colour": "Blue",
+                "entity": "J.O.:CLARK BUTLER  and LOUISE HERRON ",
+                "flagDetail": "Non Beneficially Held Shares detected, with ownership identified with less than 10% of the investigated entity."
+            },
+            {
+                "colour": "Blue",
+                "entity": "CHAMADAME EQUITY PTY LTD ",
+                "flagDetail": "Non Beneficially Held Shares detected, with ownership identified with less than 10% of the investigated entity."
+            },
+            {
+                "colour": "Blue",
+                "entity": "JOHBRUKIT SMSF PTY LTD ",
+                "flagDetail": "Non Beneficially Held Shares detected, with ownership identified with less than 10% of the investigated entity."
+            },
+            {
+                "colour": "Blue",
+                "entity": "L9 PENDRAGON PTY LTD ",
+                "flagDetail": "Non Beneficially Held Shares detected, with ownership identified with less than 10% of the investigated entity."
+            },
+            {
+                "colour": "Blue",
+                "entity": "MJB RUSSELL SUPER PTY LTD ",
+                "flagDetail": "Non Beneficially Held Shares detected, with ownership identified with less than 10% of the investigated entity."
+            },
+            {
+                "colour": "Blue",
+                "entity": "MACPHAIL HOLDINGS PTY LTD ",
+                "flagDetail": "Non Beneficially Held Shares detected, with ownership identified with less than 10% of the investigated entity."
+            },
+            {
+                "colour": "Blue",
+                "entity": "CREDIT DATA SOLUTIONS PTY LTD ",
+                "flagDetail": "Joint ownership identified with less than 10% of the investigated entity."
+            },
+            {
+                "colour": "Blue",
+                "entity": "J.O.:ADAM SIDDIQUE  and NICOLE TARTAGLIA ",
+                "flagDetail": "Non Beneficially Held Shares detected, with ownership identified with less than 10% of the investigated entity."
+            },
+            {
+                "colour": "Blue",
+                "entity": "GOODNESS CORP PTY LTD ",
+                "flagDetail": "Non Beneficially Held Shares detected, with ownership identified with less than 10% of the investigated entity."
+            },
+            {
+                "colour": "Blue",
+                "entity": "THE SAILS GUY PTY LTD ",
+                "flagDetail": "Non Beneficially Held Shares detected, with ownership identified with less than 10% of the investigated entity."
+            },
+            {
+                "colour": "Blue",
+                "entity": "C \u0026 SS HOLDINGS PTY LTD ",
+                "flagDetail": "Non Beneficially Held Shares detected, with ownership identified with less than 10% of the investigated entity."
+            },
+            {
+                "colour": "Blue",
+                "entity": "ARCHER CAPITAL GP5 LIMITED ",
+                "flagDetail": "Non Beneficially Held Shares detected, with ownership identified with less than 10% of the investigated entity."
+            },
+            {
+                "colour": "Blue",
+                "entity": "ARCHER CAPITAL NOMINEES PTY LTD ",
+                "flagDetail": "Keyword Nominee in name, indicating a possible Trust, with ownership identified with less than 10% of the investigated entity."
+            },
+            {
+                "colour": "Blue",
+                "entity": "ARCHER CAPITAL NOMINEES PTY LTD ",
+                "flagDetail": "Non Beneficially Held Shares detected, with ownership identified with less than 10% of the investigated entity."
+            },
+            {
+                "colour": "Blue",
+                "entity": "SCACHOLEARY PTY LTD ",
+                "flagDetail": "Non Beneficially Held Shares detected, with ownership identified with less than 10% of the investigated entity."
+            },
+            {
+                "colour": "Blue",
+                "entity": "CREDIT DATA SOLUTIONS PTY LTD ",
+                "flagDetail": "Joint ownership identified with less than 10% of the investigated entity."
+            },
+            {
+                "colour": "Blue",
+                "entity": "J.O.:BENJAMIN ASAF FREUND  and LOLITA LEORA FREUND ",
+                "flagDetail": "Non Beneficially Held Shares detected, with ownership identified with less than 10% of the investigated entity."
+            },
+            {
+                "colour": "Blue",
+                "entity": "CREDIT DATA SOLUTIONS PTY LTD ",
+                "flagDetail": "Joint ownership identified with less than 10% of the investigated entity."
+            },
+            {
+                "colour": "Blue",
+                "entity": "J.O.:DARIN JUSTIN MILNER  and MELISSA MILNER ",
+                "flagDetail": "Non Beneficially Held Shares detected, with ownership identified with less than 10% of the investigated entity."
+            },
+            {
+                "colour": "Blue",
+                "entity": "M11 PTY LTD ",
+                "flagDetail": "Non Beneficially Held Shares detected, with ownership identified with less than 10% of the investigated entity."
+            },
+            {
+                "colour": "Blue",
+                "entity": "PETER GRIFFITHS ",
+                "flagDetail": "Non Beneficially Held Shares detected, with ownership identified with less than 10% of the investigated entity."
+            },
+            {
+                "colour": "Blue",
+                "entity": "CREDIT DATA SOLUTIONS PTY LTD ",
+                "flagDetail": "Joint ownership identified with less than 10% of the investigated entity."
+            },
+            {
+                "colour": "Blue",
+                "entity": "J.O.:BARRETT HASSELDINE  and NICOLE HASSELDINE ",
+                "flagDetail": "Non Beneficially Held Shares detected, with ownership identified with less than 10% of the investigated entity."
+            },
+            {
+                "colour": "Blue",
+                "entity": "THEDIXS PTY LTD ",
+                "flagDetail": "Non Beneficially Held Shares detected, with ownership identified with less than 10% of the investigated entity."
+            },
+            {
+                "colour": "Blue",
+                "entity": "VIKANDBOX PTY LTD ",
+                "flagDetail": "Non Beneficially Held Shares detected, with ownership identified with less than 10% of the investigated entity."
+            },
+            {
+                "colour": "Blue",
+                "entity": "STEVEN WARREN BROWN ",
+                "flagDetail": "Non Beneficially Held Shares detected, with ownership identified with less than 10% of the investigated entity."
+            },
+            {
+                "colour": "Blue",
+                "entity": "ARTAY PTY LTD ",
+                "flagDetail": "Non Beneficially Held Shares detected, with ownership identified with less than 10% of the investigated entity."
+            },
+            {
+                "colour": "Blue",
+                "entity": "ACMT1 PTY LTD ",
+                "flagDetail": "Non Beneficially Held Shares detected, with ownership identified with less than 10% of the investigated entity."
+            },
+            {
+                "colour": "Blue",
+                "entity": "CDS SHAREHOLDER NOMINEES PTY LTD ",
+                "flagDetail": "Keyword Nominee in name, indicating a possible Trust, with ownership identified with less than 10% of the investigated entity."
+            },
+            {
+                "colour": "Blue",
+                "entity": "CDS SHAREHOLDER NOMINEES PTY LTD ",
+                "flagDetail": "Non Beneficially Held Shares detected, with ownership identified with less than 10% of the investigated entity."
+            },
+            {
+                "colour": "Blue",
+                "entity": "MACQUARIE PRINCIPAL FINANCE PTY LIMITED ",
+                "flagDetail": "Please pull registry information to get entity status."
+            },
+            {
+                "colour": "Orange",
+                "entity": "MACQUARIE PRINCIPAL FINANCE PTY LIMITED ",
+                "flagDetail": "Asic pull below config threshold. Please pull manually in tree."
+            },
+            {
+                "colour": "Blue",
+                "entity": "WINTEN (NO. 40) PTY LIMITED ",
+                "flagDetail": "Non Beneficially Held Shares detected, with ownership identified with less than 10% of the investigated entity."
+            },
+            {
+                "colour": "Orange",
+                "entity": "ARCHER CAPITAL NOMINEES PTY LTD ",
+                "flagDetail": "Keyword Nominee in name, indicating a possible Trust, with ownership greater than 10%, but less than 25%, of the investigated entity."
+            },
+            {
+                "colour": "Orange",
+                "entity": "ARCHER CAPITAL NOMINEES PTY LTD ",
+                "flagDetail": "Non Beneficially Held Shares detected, with ownership greater than 10%, but less than 25%, of the investigated entity."
+            },
+            {
+                "colour": "Red",
+                "entity": "ARCHER CAPITAL VCLP5, LP ",
+                "flagDetail": "Non Beneficially Held Shares detected, with ownership greater than 25% of the investigated entity."
+            },
+            {
+                "colour": "Blue",
+                "entity": "BUTLER HERRON SUPER FUND ",
+                "flagDetail": "Non Beneficially Held Shares detected, with ownership identified with less than 10% of the investigated entity."
+            }
+        ],
+        "entitiesDetail": [
+            {
+                "name": "CREDIT DATA SOLUTIONS PTY LTD ",
+                "sources": [
+                    {
+                        "source": "Illion-ASIC",
+                        "extractDate": "10\/01\/2022",
+                        "status": "Match Found"
+                    },
+                    {
+                        "source": "Google Maps Snapshots",
+                        "extractDate": "17\/01\/2022",
+                        "status": "Match Found"
+                    },
+                    {
+                        "source": "ASIC Connect",
+                        "extractDate": "17\/01\/2022",
+                        "status": "Match Found"
+                    }
+                ],
+                "entityDetails": {
+                    "legalBusinessName": "CREDIT DATA SOLUTIONS PTY LTD",
+                    "entityType": "Company",
+                    "companyNumber": "606370576",
+                    "companyNumberStatus": "Registered",
+                    "businessNumber": "72606370576",
+                    "businessNumberStatus": "Active",
+                    "arbn": "",
+                    "registeredOffice": "g, 479, St Kilda Road, Melbourne, VIC, 3004, AUSTRALIA, AU",
+                    "principalPlaceOfBusiness": "g, 479, St Kilda Road, melbourne 3004, VIC, AUSTRALIA, AU",
+                    "mailingAddress": "",
+                    "registeredLocation": "MELBOURNE, VIC, 3004, AU",
+                    "abrAddress": "VIC, 3004 Effective from: 23 Sep 2015",
+                    "website": "",
+                    "email": "publicrelations@illion.com.au",
+                    "previousStateOfNumber": "",
+                    "previousStateOfRegistration": "",
+                    "duns": "743972968",
+                    "dateOfEstablishment": "11 Jun 2015",
+                    "countryOfEstablishment": "Australia",
+                    "typeOfCompany": "Australian Proprietary Company",
+                    "companyClass": "Limited By Shares",
+                    "companySubclass": "Proprietary  Company",
+                    "typeOfNonProfit": "Na",
+                    "phone": "\n                      \n                      \n                    ",
+                    "parentCompany": "",
+                    "lineOfBusiness": "Operates as a holding company",
+                    "sicCode": "6719: Engaged as holding companies ",
+                    "gstStatus": "Effective from: 11 Jun 2015",
+                    "abnLastUpdated": "19-10-2021",
+                    "nextReviewDate": "17 Aug 2022",
+                    "dateDeRegistered": "",
+                    "typeOfTrust": "",
+                    "typeOfDistribution": "",
+                    "legalBusinessNameOnAbr": ""
+                },
+                "formerNames": [],
+                "businessNames": [],
+                "tradingNames": [],
+                "abrHistoricalDetails": {
+                    "entityName": [
+                        {
+                            "value": "CREDIT DATA SOLUTIONS PTY LTD",
+                            "from": "11 Jun 2015",
+                            "to": "(Current)"
+                        }
+                    ],
+                    "abnStatus": [
+                        {
+                            "value": "Active",
+                            "from": "11 Jun 2015",
+                            "to": "(Current)"
+                        }
+                    ],
+                    "entityType": "Australian Private Company",
+                    "gst": [
+                        {
+                            "value": "Registered",
+                            "from": "11 Jun 2015",
+                            "to": "(Current)"
+                        }
+                    ],
+                    "mainBusinessLocation": [
+                        {
+                            "value": "VIC 3004",
+                            "from": "23 Sep 2015",
+                            "to": "(Current)"
+                        },
+                        {
+                            "value": "NSW 2000",
+                            "from": "17 Sep 2015",
+                            "to": "23 Sep 2015"
+                        },
+                        {
+                            "value": "NSW 2000",
+                            "from": "24 Aug 2015",
+                            "to": "17 Sep 2015"
+                        },
+                        {
+                            "value": "NSW 2000",
+                            "from": "01 Jul 2015",
+                            "to": "24 Aug 2015"
+                        },
+                        {
+                            "value": "NSW 2000",
+                            "from": "11 Jun 2015",
+                            "to": "01 Jul 2015"
+                        }
+                    ],
+                    "businessName": [],
+                    "tradingName": []
+                },
+                "primaryCustomerCheckedAsic": [],
+                "ultimateBosCheckedAsic": [],
+                "acncDetails": [],
+                "ownershipStructure": {
+                    "issuedCapital": [
+                        {
+                            "documentNumber": "",
+                            "classCode": "A",
+                            "classTitle": "CLASS A SHARES",
+                            "sharesIssued": "8790001",
+                            "totalPaidOnShares": "8830000.5",
+                            "totalAmountDue": "0"
+                        },
+                        {
+                            "documentNumber": "",
+                            "classCode": "M",
+                            "classTitle": "CLASS M SHARES",
+                            "sharesIssued": "14188800",
+                            "totalPaidOnShares": "14188800",
+                            "totalAmountDue": "0"
+                        },
+                        {
+                            "documentNumber": "",
+                            "classCode": "ORD",
+                            "classTitle": "ORDINARY SHARES",
+                            "sharesIssued": "42477867",
+                            "totalPaidOnShares": "42477867",
+                            "totalAmountDue": "0"
+                        }
+                    ],
+                    "shareholders": [
+                        {
+                            "name": "J.O.:CLARK BUTLER  and LOUISE HERRON ",
+                            "entityType": "shareparcel",
+                            "cn": "",
+                            "address": "",
+                            "dateOfBirth": "",
+                            "classCode": "A",
+                            "numberOfSharesHeld": 750000,
+                            "percentageInShareClass": 1.1,
+                            "beneficiallyHeld": "No",
+                            "paid": "Yes",
+                            "document_num": "029536143",
+                            "source": "Illion-ASIC"
+                        },
+                        {
+                            "name": "CHAMADAME EQUITY PTY LTD ",
+                            "entityType": "Company",
+                            "cn": "",
+                            "address": "28, Vicki Street,  blackburn south, VIC, 3130, AUSTRALIA, AU",
+                            "dateOfBirth": "",
+                            "classCode": "A",
+                            "numberOfSharesHeld": 300000,
+                            "percentageInShareClass": 0.5,
+                            "beneficiallyHeld": "No",
+                            "paid": "Yes",
+                            "document_num": "029536143",
+                            "source": "Illion-ASIC"
+                        },
+                        {
+                            "name": "JOHBRUKIT SMSF PTY LTD ",
+                            "entityType": "Company",
+                            "cn": "",
+                            "address": "28, Vicki Street,  blackburn south, VIC, 3130, AUSTRALIA, AU",
+                            "dateOfBirth": "",
+                            "classCode": "A",
+                            "numberOfSharesHeld": 200000,
+                            "percentageInShareClass": 0.3,
+                            "beneficiallyHeld": "No",
+                            "paid": "Yes",
+                            "document_num": "029536143",
+                            "source": "Illion-ASIC"
+                        },
+                        {
+                            "name": "L9 PENDRAGON PTY LTD ",
+                            "entityType": "Company",
+                            "cn": "",
+                            "address": "unit 103, 133, Goulburn Street,  surry hills, NSW, 2010, AUSTRALIA, AU",
+                            "dateOfBirth": "",
+                            "classCode": "A",
+                            "numberOfSharesHeld": 160000,
+                            "percentageInShareClass": 0.2,
+                            "beneficiallyHeld": "No",
+                            "paid": "Yes",
+                            "document_num": "029536143",
+                            "source": "Illion-ASIC"
+                        },
+                        {
+                            "name": "MJB RUSSELL SUPER PTY LTD ",
+                            "entityType": "Company",
+                            "cn": "",
+                            "address": "unit 103, 133, Goulburn Street,  surry hills, NSW, 2010, AUSTRALIA, AU",
+                            "dateOfBirth": "",
+                            "classCode": "A",
+                            "numberOfSharesHeld": 40000,
+                            "percentageInShareClass": 0.1,
+                            "beneficiallyHeld": "No",
+                            "paid": "Yes",
+                            "document_num": "029536143",
+                            "source": "Illion-ASIC"
+                        },
+                        {
+                            "name": "LAWRENCE HAMSON ",
+                            "entityType": "person",
+                            "cn": "",
+                            "address": "101, South Road,  brighton, VIC, 3186, AUSTRALIA, AU",
+                            "dateOfBirth": "",
+                            "classCode": "A",
+                            "numberOfSharesHeld": 30000,
+                            "percentageInShareClass": 0,
+                            "beneficiallyHeld": "Yes",
+                            "paid": "Yes",
+                            "document_num": "029551281",
+                            "source": "Illion-ASIC"
+                        },
+                        {
+                            "name": "MACPHAIL HOLDINGS PTY LTD ",
+                            "entityType": "Company",
+                            "cn": "",
+                            "address": "\u0027city centre\u0027 level 18, 55, Market Street,  sydney, NSW, 2000, AUSTRALIA, AU",
+                            "dateOfBirth": "",
+                            "classCode": "A",
+                            "numberOfSharesHeld": 200000,
+                            "percentageInShareClass": 0.3,
+                            "beneficiallyHeld": "No",
+                            "paid": "Yes",
+                            "document_num": "029775055",
+                            "source": "Illion-ASIC"
+                        },
+                        {
+                            "name": "J.O.:ADAM SIDDIQUE  and NICOLE TARTAGLIA ",
+                            "entityType": "shareparcel",
+                            "cn": "",
+                            "address": "",
+                            "dateOfBirth": "",
+                            "classCode": "A",
+                            "numberOfSharesHeld": 100000,
+                            "percentageInShareClass": 0.2,
+                            "beneficiallyHeld": "No",
+                            "paid": "Yes",
+                            "document_num": "029749730",
+                            "source": "Illion-ASIC"
+                        },
+                        {
+                            "name": "DAVID ANDREW ELLENS ",
+                            "entityType": "person",
+                            "cn": "",
+                            "address": "10, Ozone Street,  freshwater, NSW, 2096, AUSTRALIA, AU",
+                            "dateOfBirth": "",
+                            "classCode": "A",
+                            "numberOfSharesHeld": 200000,
+                            "percentageInShareClass": 0.3,
+                            "beneficiallyHeld": "Yes",
+                            "paid": "Yes",
+                            "document_num": "029749730",
+                            "source": "Illion-ASIC"
+                        },
+                        {
+                            "name": "GOODNESS CORP PTY LTD ",
+                            "entityType": "Company",
+                            "cn": "",
+                            "address": "12, Wilgra Avenue,  ashburton, VIC, 3147, AUSTRALIA, AU",
+                            "dateOfBirth": "",
+                            "classCode": "A",
+                            "numberOfSharesHeld": 50000,
+                            "percentageInShareClass": 0.1,
+                            "beneficiallyHeld": "No",
+                            "paid": "Yes",
+                            "document_num": "029502690",
+                            "source": "Illion-ASIC"
+                        },
+                        {
+                            "name": "THE SAILS GUY PTY LTD ",
+                            "entityType": "Company",
+                            "cn": "",
+                            "address": "level 15, 31, Market Street,  sydney, NSW, 2000, AUSTRALIA, AU",
+                            "dateOfBirth": "",
+                            "classCode": "A",
+                            "numberOfSharesHeld": 250000,
+                            "percentageInShareClass": 0.4,
+                            "beneficiallyHeld": "No",
+                            "paid": "Yes",
+                            "document_num": "029909199",
+                            "source": "Illion-ASIC"
+                        },
+                        {
+                            "name": "NEIL WALTER WEBB ",
+                            "entityType": "person",
+                            "cn": "",
+                            "address": "unit 479, g, St Kilda Road, melbourne 3004, VIC, AUSTRALIA, AU",
+                            "dateOfBirth": "",
+                            "classCode": "A",
+                            "numberOfSharesHeld": 13334,
+                            "percentageInShareClass": 0,
+                            "beneficiallyHeld": "Yes",
+                            "paid": "Yes",
+                            "document_num": "7E9655585",
+                            "source": "Illion-ASIC"
+                        },
+                        {
+                            "name": "C \u0026 SS HOLDINGS PTY LTD ",
+                            "entityType": "Company",
+                            "cn": "",
+                            "address": "suite 11, 431, Bourke Road,  glen iris, VIC, 3146, AUSTRALIA, AU",
+                            "dateOfBirth": "",
+                            "classCode": "A",
+                            "numberOfSharesHeld": 150000,
+                            "percentageInShareClass": 0.2,
+                            "beneficiallyHeld": "No",
+                            "paid": "Yes",
+                            "document_num": "7EAA07275",
+                            "source": "Illion-ASIC"
+                        },
+                        {
+                            "name": "ARCHER CAPITAL GP5 LIMITED ",
+                            "entityType": "Foreign Entity",
+                            "cn": "",
+                            "address": "fifth floor, esplanade ands, 37, Je1 2tr Channel Isl Je, St Helier",
+                            "dateOfBirth": "",
+                            "classCode": "A",
+                            "numberOfSharesHeld": 77234,
+                            "percentageInShareClass": 0.1,
+                            "beneficiallyHeld": "No",
+                            "paid": "Yes",
+                            "document_num": "7EAA07275",
+                            "source": "Illion-ASIC"
+                        },
+                        {
+                            "name": "ARCHER CAPITAL NOMINEES PTY LTD ",
+                            "entityType": "Company",
+                            "cn": "",
+                            "address": "suite 7, \u0027pier 2 \/ 3\u0027, 13, Hickson Road,  dawes point, NSW, 2000, AUSTRALIA, AU",
+                            "dateOfBirth": "",
+                            "classCode": "A",
+                            "numberOfSharesHeld": 272766,
+                            "percentageInShareClass": 0.4,
+                            "beneficiallyHeld": "No",
+                            "paid": "Yes",
+                            "document_num": "7EAA07275",
+                            "source": "Illion-ASIC"
+                        },
+                        {
+                            "name": "SCACHOLEARY PTY LTD ",
+                            "entityType": "Company",
+                            "cn": "",
+                            "address": "16, Tyrone Street,  ormond, VIC, 3204, AUSTRALIA, AU",
+                            "dateOfBirth": "",
+                            "classCode": "A",
+                            "numberOfSharesHeld": 30000,
+                            "percentageInShareClass": 0,
+                            "beneficiallyHeld": "No",
+                            "paid": "Yes",
+                            "document_num": "029818718",
+                            "source": "Illion-ASIC"
+                        },
+                        {
+                            "name": "J.O.:BENJAMIN ASAF FREUND  and LOLITA LEORA FREUND ",
+                            "entityType": "shareparcel",
+                            "cn": "",
+                            "address": "",
+                            "dateOfBirth": "",
+                            "classCode": "A",
+                            "numberOfSharesHeld": 30000,
+                            "percentageInShareClass": 0,
+                            "beneficiallyHeld": "No",
+                            "paid": "Yes",
+                            "document_num": "7EAD73893",
+                            "source": "Illion-ASIC"
+                        },
+                        {
+                            "name": "J.O.:DARIN JUSTIN MILNER  and MELISSA MILNER ",
+                            "entityType": "shareparcel",
+                            "cn": "",
+                            "address": "",
+                            "dateOfBirth": "",
+                            "classCode": "A",
+                            "numberOfSharesHeld": 150000,
+                            "percentageInShareClass": 0.2,
+                            "beneficiallyHeld": "No",
+                            "paid": "Yes",
+                            "document_num": "7EAW18873",
+                            "source": "Illion-ASIC"
+                        },
+                        {
+                            "name": "TANYA MORGAN ",
+                            "entityType": "person",
+                            "cn": "",
+                            "address": "69, Fewster Road, Hampton, VIC, 3188, AUSTRALIA, AU",
+                            "dateOfBirth": "",
+                            "classCode": "A",
+                            "numberOfSharesHeld": 75000,
+                            "percentageInShareClass": 0.1,
+                            "beneficiallyHeld": "Yes",
+                            "paid": "Yes",
+                            "document_num": "7EAW18873",
+                            "source": "Illion-ASIC"
+                        },
+                        {
+                            "name": "IAN KAPLAN ",
+                            "entityType": "person",
+                            "cn": "",
+                            "address": "51, St Georges Crescent,  heatherton, VIC, 3202, AUSTRALIA, AU",
+                            "dateOfBirth": "",
+                            "classCode": "A",
+                            "numberOfSharesHeld": 150000,
+                            "percentageInShareClass": 0.2,
+                            "beneficiallyHeld": "Yes",
+                            "paid": "Yes",
+                            "document_num": "7EAW18873",
+                            "source": "Illion-ASIC"
+                        },
+                        {
+                            "name": "GRANT PAUL DE LEEUW ",
+                            "entityType": "person",
+                            "cn": "",
+                            "address": "16, Tizard Road, birkenhead, Auckland, NEW ZEALAND, NZ",
+                            "dateOfBirth": "",
+                            "classCode": "A",
+                            "numberOfSharesHeld": 40000,
+                            "percentageInShareClass": 0.1,
+                            "beneficiallyHeld": "Yes",
+                            "paid": "Yes",
+                            "document_num": "7EAW18873",
+                            "source": "Illion-ASIC"
+                        },
+                        {
+                            "name": "JARED SAMUEL MORRIS ",
+                            "entityType": "person",
+                            "cn": "",
+                            "address": "po box 540,  wynnum, QLD, 4178, AUSTRALIA, AU",
+                            "dateOfBirth": "",
+                            "classCode": "A",
+                            "numberOfSharesHeld": 40000,
+                            "percentageInShareClass": 0.1,
+                            "beneficiallyHeld": "Yes",
+                            "paid": "Yes",
+                            "document_num": "7EAW18873",
+                            "source": "Illion-ASIC"
+                        },
+                        {
+                            "name": "M11 PTY LTD ",
+                            "entityType": "Company",
+                            "cn": "",
+                            "address": "unit 24, 100, Barcom Avenue, Darlinghurst, NSW, 2010, AUSTRALIA, AU",
+                            "dateOfBirth": "",
+                            "classCode": "A",
+                            "numberOfSharesHeld": 40000,
+                            "percentageInShareClass": 0.1,
+                            "beneficiallyHeld": "No",
+                            "paid": "Yes",
+                            "document_num": "7EAW18873",
+                            "source": "Illion-ASIC"
+                        },
+                        {
+                            "name": "DAVID SCOGNAMIGLIO ",
+                            "entityType": "person",
+                            "cn": "",
+                            "address": "92, Amalfi Drive,  surfers paradise, QLD, 4217, AUSTRALIA, AU",
+                            "dateOfBirth": "",
+                            "classCode": "A",
+                            "numberOfSharesHeld": 250000,
+                            "percentageInShareClass": 0.4,
+                            "beneficiallyHeld": "Yes",
+                            "paid": "Yes",
+                            "document_num": "7EAY22638",
+                            "source": "Illion-ASIC"
+                        },
+                        {
+                            "name": "TONY MEREDITH ",
+                            "entityType": "person",
+                            "cn": "",
+                            "address": "96, Victoria Street,  balmoral, QLD, 4171, AUSTRALIA, AU",
+                            "dateOfBirth": "",
+                            "classCode": "A",
+                            "numberOfSharesHeld": 25000,
+                            "percentageInShareClass": 0,
+                            "beneficiallyHeld": "Yes",
+                            "paid": "Yes",
+                            "document_num": "7EAY22638",
+                            "source": "Illion-ASIC"
+                        },
+                        {
+                            "name": "RICHARD JAMES ATKINSON ",
+                            "entityType": "person",
+                            "cn": "",
+                            "address": "38, Bellevue Street,  fairlight, NSW, 2094, AUSTRALIA, AU",
+                            "dateOfBirth": "",
+                            "classCode": "A",
+                            "numberOfSharesHeld": 25000,
+                            "percentageInShareClass": 0,
+                            "beneficiallyHeld": "Yes",
+                            "paid": "Yes",
+                            "document_num": "7EAY22638",
+                            "source": "Illion-ASIC"
+                        },
+                        {
+                            "name": "PETER GRIFFITHS ",
+                            "entityType": "person",
+                            "cn": "",
+                            "address": "23, Larne Avenue, Donvale, VIC, 3111, AUSTRALIA, AU",
+                            "dateOfBirth": "",
+                            "classCode": "A",
+                            "numberOfSharesHeld": 25000,
+                            "percentageInShareClass": 0,
+                            "beneficiallyHeld": "No",
+                            "paid": "Yes",
+                            "document_num": "7EAY22638",
+                            "source": "Illion-ASIC"
+                        },
+                        {
+                            "name": "J.O.:BARRETT HASSELDINE  and NICOLE HASSELDINE ",
+                            "entityType": "shareparcel",
+                            "cn": "",
+                            "address": "",
+                            "dateOfBirth": "",
+                            "classCode": "A",
+                            "numberOfSharesHeld": 25000,
+                            "percentageInShareClass": 0,
+                            "beneficiallyHeld": "No",
+                            "paid": "Yes",
+                            "document_num": "7EAY22638",
+                            "source": "Illion-ASIC"
+                        },
+                        {
+                            "name": "THEDIXS PTY LTD ",
+                            "entityType": "Company",
+                            "cn": "",
+                            "address": "suite 1, level 1, 1, Taylor Street,  moorabbin, VIC, 3189, AUSTRALIA, AU",
+                            "dateOfBirth": "",
+                            "classCode": "A",
+                            "numberOfSharesHeld": 225000,
+                            "percentageInShareClass": 0.3,
+                            "beneficiallyHeld": "No",
+                            "paid": "Yes",
+                            "document_num": "7EBA94922",
+                            "source": "Illion-ASIC"
+                        },
+                        {
+                            "name": "VIKANDBOX PTY LTD ",
+                            "entityType": "Company",
+                            "cn": "",
+                            "address": "suite 1, level 1, 1, Taylor Street,  moorabbin, VIC, 3189, AUSTRALIA, AU",
+                            "dateOfBirth": "",
+                            "classCode": "A",
+                            "numberOfSharesHeld": 150000,
+                            "percentageInShareClass": 0.2,
+                            "beneficiallyHeld": "No",
+                            "paid": "Yes",
+                            "document_num": "7EBA94922",
+                            "source": "Illion-ASIC"
+                        },
+                        {
+                            "name": "CHRISTOPHER JOHN WALKER ",
+                            "entityType": "person",
+                            "cn": "",
+                            "address": "438, Como Pde W,  parkdale, VIC, 3195, AUSTRALIA, AU",
+                            "dateOfBirth": "",
+                            "classCode": "A",
+                            "numberOfSharesHeld": 91667,
+                            "percentageInShareClass": 0.1,
+                            "beneficiallyHeld": "Yes",
+                            "paid": "Yes",
+                            "document_num": "7EBA94922",
+                            "source": "Illion-ASIC"
+                        },
+                        {
+                            "name": "IAN SHEPPARD ",
+                            "entityType": "person",
+                            "cn": "",
+                            "address": "3, Gardere Avenue,  curl curl, NSW, 2096, AUSTRALIA, AU",
+                            "dateOfBirth": "",
+                            "classCode": "A",
+                            "numberOfSharesHeld": 40000,
+                            "percentageInShareClass": 0.1,
+                            "beneficiallyHeld": "Yes",
+                            "paid": "Yes",
+                            "document_num": "7EBA94922",
+                            "source": "Illion-ASIC"
+                        },
+                        {
+                            "name": "STEVEN WARREN BROWN ",
+                            "entityType": "person",
+                            "cn": "",
+                            "address": "8, Blanche Avenue,  parkdale, VIC, 3195, AUSTRALIA, AU",
+                            "dateOfBirth": "",
+                            "classCode": "A",
+                            "numberOfSharesHeld": 375000,
+                            "percentageInShareClass": 0.6,
+                            "beneficiallyHeld": "No",
+                            "paid": "Yes",
+                            "document_num": "7EBA94922",
+                            "source": "Illion-ASIC"
+                        },
+                        {
+                            "name": "JANINE KATHARINE TUCKER ",
+                            "entityType": "person",
+                            "cn": "",
+                            "address": "30, Storey Avenue, Research, VIC, 3095, AUSTRALIA, AU",
+                            "dateOfBirth": "",
+                            "classCode": "A",
+                            "numberOfSharesHeld": 150000,
+                            "percentageInShareClass": 0.2,
+                            "beneficiallyHeld": "Yes",
+                            "paid": "Yes",
+                            "document_num": "7EBA94922",
+                            "source": "Illion-ASIC"
+                        },
+                        {
+                            "name": "ARTAY PTY LTD ",
+                            "entityType": "Company",
+                            "cn": "",
+                            "address": "6, Benambra Drive,  templestowe lower, VIC, 3107, AUSTRALIA, AU",
+                            "dateOfBirth": "",
+                            "classCode": "A",
+                            "numberOfSharesHeld": 150000,
+                            "percentageInShareClass": 0.2,
+                            "beneficiallyHeld": "No",
+                            "paid": "Yes",
+                            "document_num": "7EBI16009",
+                            "source": "Illion-ASIC"
+                        },
+                        {
+                            "name": "ACMT1 PTY LTD ",
+                            "entityType": "Company",
+                            "cn": "",
+                            "address": "suite 7, \u0027pier 2 \/ 3\u0027, 13, Hickson Road,  dawes point, NSW, 2000, AUSTRALIA, AU",
+                            "dateOfBirth": "",
+                            "classCode": "A",
+                            "numberOfSharesHeld": 430000,
+                            "percentageInShareClass": 0.7,
+                            "beneficiallyHeld": "No",
+                            "paid": "Yes",
+                            "document_num": "7EBN56765",
+                            "source": "Illion-ASIC"
+                        },
+                        {
+                            "name": "CDS SHAREHOLDER NOMINEES PTY LTD ",
+                            "entityType": "Company",
+                            "cn": "",
+                            "address": "level 3, 31, Alfred Street,  sydney, NSW, 2000, AUSTRALIA, AU",
+                            "dateOfBirth": "",
+                            "classCode": "A",
+                            "numberOfSharesHeld": 3480000,
+                            "percentageInShareClass": 5.3,
+                            "beneficiallyHeld": "No",
+                            "paid": "Yes",
+                            "document_num": "7EBN56765",
+                            "source": "Illion-ASIC"
+                        },
+                        {
+                            "name": "MACQUARIE PRINCIPAL FINANCE PTY LIMITED ",
+                            "entityType": "Company",
+                            "cn": "",
+                            "address": "level 6, 50, Martin Place,  sydney, NSW, 2000, AUSTRALIA, AU",
+                            "dateOfBirth": "",
+                            "classCode": "M",
+                            "numberOfSharesHeld": 11199243,
+                            "percentageInShareClass": 17.1,
+                            "beneficiallyHeld": "Yes",
+                            "paid": "Yes",
+                            "document_num": "7EBE32890",
+                            "source": "Illion-ASIC"
+                        },
+                        {
+                            "name": "WINTEN (NO. 40) PTY LIMITED ",
+                            "entityType": "Company",
+                            "cn": "",
+                            "address": "level 20, 100, Arthur Street,  north sydney, NSW, 2060, AUSTRALIA, AU",
+                            "dateOfBirth": "",
+                            "classCode": "M",
+                            "numberOfSharesHeld": 2989557,
+                            "percentageInShareClass": 4.6,
+                            "beneficiallyHeld": "No",
+                            "paid": "Yes",
+                            "document_num": "7EBE32890",
+                            "source": "Illion-ASIC"
+                        },
+                        {
+                            "name": "ARCHER CAPITAL NOMINEES PTY LTD ",
+                            "entityType": "Company",
+                            "cn": "",
+                            "address": "suite 7, \u0027pier 2 \/ 3\u0027, 13, Hickson Road,  dawes point, NSW, 2000, AUSTRALIA, AU",
+                            "dateOfBirth": "",
+                            "classCode": "ORD",
+                            "numberOfSharesHeld": 15461724,
+                            "percentageInShareClass": 23.6,
+                            "beneficiallyHeld": "No",
+                            "paid": "Yes",
+                            "document_num": "031044389",
+                            "source": "Illion-ASIC"
+                        },
+                        {
+                            "name": "ARCHER CAPITAL VCLP5, LP ",
+                            "entityType": "Company",
+                            "cn": "",
+                            "address": "suite 7, \u0027pier 2 \/ 3\u0027, 13, Hickson Road,  dawes point, NSW, 2000, AUSTRALIA, AU",
+                            "dateOfBirth": "",
+                            "classCode": "ORD",
+                            "numberOfSharesHeld": 26937884,
+                            "percentageInShareClass": 41.2,
+                            "beneficiallyHeld": "No",
+                            "paid": "Yes",
+                            "document_num": "031044389",
+                            "source": "Illion-ASIC"
+                        },
+                        {
+                            "name": "BUTLER HERRON SUPER FUND ",
+                            "entityType": "Company",
+                            "cn": "",
+                            "address": "110, Glenmore Road,  paddington, NSW, 2021, AUSTRALIA, AU",
+                            "dateOfBirth": "",
+                            "classCode": "ORD",
+                            "numberOfSharesHeld": 78259,
+                            "percentageInShareClass": 0.1,
+                            "beneficiallyHeld": "No",
+                            "paid": "Yes",
+                            "document_num": "031044389",
+                            "source": "Illion-ASIC"
+                        }
+                    ],
+                    "partner": []
+                },
+                "officerRoles": [
+                    {
+                        "name": "CLARK BUTLER",
+                        "officerRole": "Director",
+                        "residentialAddress": "110, Glenmore Road,  paddington, NSW, 2021, AUSTRALIA, AU",
+                        "dateOfBirth": "1969-2-26",
+                        "placeOfBirth": "AUCKLAND (NEW ZEALAND)",
+                        "appointedDate": "2015-6-30",
+                        "source": "Illion-ASIC"
+                    },
+                    {
+                        "name": "BENJAMIN FREDERICK WESTCOTT FREWIN",
+                        "officerRole": "Director",
+                        "residentialAddress": "7, Kardinia Road, Mosman, NSW, 2088, AUSTRALIA, AU",
+                        "dateOfBirth": "1975-3-4",
+                        "placeOfBirth": "ADELAIDE (SA)",
+                        "appointedDate": "2015-6-11",
+                        "source": "Illion-ASIC"
+                    },
+                    {
+                        "name": "JULIAN DODMAN",
+                        "officerRole": "Director",
+                        "residentialAddress": "25, Arcadia Road, Glebe, NSW, 2037, AUSTRALIA, AU",
+                        "dateOfBirth": "1971-5-18",
+                        "placeOfBirth": "STONE, STAFFORDSHIRE (UNITED KINGDOM)",
+                        "appointedDate": "2016-3-8",
+                        "source": "Illion-ASIC"
+                    },
+                    {
+                        "name": "JEREMY MARK TASKER",
+                        "officerRole": "Director",
+                        "residentialAddress": "5, Raglan Street, Mosman, NSW, 2088, AUSTRALIA, AU",
+                        "dateOfBirth": "1963-1-15",
+                        "placeOfBirth": "SUTTON COLDFIELD (UNITED KINGDOM)",
+                        "appointedDate": "2020-12-4",
+                        "source": "Illion-ASIC"
+                    }
+                ],
+                "additionalInformation": {
+                    "courtActions": "0",
+                    "enquiries": "3",
+                    "collections": "0",
+                    "directors": "4",
+                    "directorCourtActions": "0",
+                    "directorFailedBusiness": "0",
+                    "tradeReferences": "0"
+                },
+                "generalEnquiries": [
+                    {
+                        "name": "HSBC Bank Australia Limited",
+                        "type": "",
+                        "amountAud": "",
+                        "date": "07 Dec 2021"
+                    },
+                    {
+                        "name": "HSBC Bank Australia Limited",
+                        "type": "",
+                        "amountAud": "",
+                        "date": "27 Oct 2021"
+                    },
+                    {
+                        "name": "REDZED LENDING SOLUTIONS PTY LT",
+                        "type": "",
+                        "amountAud": "",
+                        "date": "22 Oct 2021"
+                    }
+                ],
+                "documentsLodgedWithAsic": [
+                    {
+                        "documentNumber": "7EBO73824",
+                        "dateReceived": "11 Jan 2022",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7EBN56765",
+                        "dateReceived": "24 Nov 2021",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7EBM73249",
+                        "dateReceived": "28 Oct 2021",
+                        "formCode": "388",
+                        "description": "FINANCIAL REPORT",
+                        "detailDescription": [
+                            {
+                                "formCode": "388H",
+                                "description": "FINANCIAL REPORT - LARGE PROPRIETARY COMPANY - NOT DISCLOSIN"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "2EPJ58286",
+                        "dateReceived": "21 Oct 2021",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484E",
+                                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7EBM50696",
+                        "dateReceived": "21 Oct 2021",
+                        "formCode": "492",
+                        "description": "REQUEST FOR CORRECTION",
+                        "detailDescription": [
+                            {
+                                "formCode": "484E",
+                                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7EBI16009",
+                        "dateReceived": "07 Jun 2021",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484O",
+                                "description": "CHANGES TO SHARE STRUCTURE"
+                            },
+                            {
+                                "formCode": "484J",
+                                "description": "NOTIFICATION OF SHARE CANCELLATION - COMPANY BUY-BACK"
+                            },
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "031286999",
+                        "dateReceived": "13 May 2021",
+                        "formCode": "281",
+                        "description": "NOTICE THAT COMPANY INTENDS TO CARRY OUT BUY-BACK",
+                        "detailDescription": [
+                            {
+                                "formCode": "484O",
+                                "description": "CHANGES TO SHARE STRUCTURE"
+                            },
+                            {
+                                "formCode": "484J",
+                                "description": "NOTIFICATION OF SHARE CANCELLATION - COMPANY BUY-BACK"
+                            },
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7EBG76136",
+                        "dateReceived": "22 Apr 2021",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484A2",
+                                "description": "CHANGE MEMBER NAME OR ADDRESS"
+                            },
+                            {
+                                "formCode": "484J",
+                                "description": "NOTIFICATION OF SHARE CANCELLATION - COMPANY BUY-BACK"
+                            },
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7EBF11432",
+                        "dateReceived": "26 Feb 2021",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            },
+                            {
+                                "formCode": "484J",
+                                "description": "NOTIFICATION OF SHARE CANCELLATION - COMPANY BUY-BACK"
+                            },
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7EBF10198",
+                        "dateReceived": "26 Feb 2021",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            },
+                            {
+                                "formCode": "484J",
+                                "description": "NOTIFICATION OF SHARE CANCELLATION - COMPANY BUY-BACK"
+                            },
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7EBF01269",
+                        "dateReceived": "24 Feb 2021",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            },
+                            {
+                                "formCode": "484J",
+                                "description": "NOTIFICATION OF SHARE CANCELLATION - COMPANY BUY-BACK"
+                            },
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7EBF01231",
+                        "dateReceived": "24 Feb 2021",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            },
+                            {
+                                "formCode": "484J",
+                                "description": "NOTIFICATION OF SHARE CANCELLATION - COMPANY BUY-BACK"
+                            },
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7EBF01017",
+                        "dateReceived": "24 Feb 2021",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            },
+                            {
+                                "formCode": "484J",
+                                "description": "NOTIFICATION OF SHARE CANCELLATION - COMPANY BUY-BACK"
+                            },
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7EBF00974",
+                        "dateReceived": "24 Feb 2021",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            },
+                            {
+                                "formCode": "484J",
+                                "description": "NOTIFICATION OF SHARE CANCELLATION - COMPANY BUY-BACK"
+                            },
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7EBE68742",
+                        "dateReceived": "15 Feb 2021",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            },
+                            {
+                                "formCode": "484J",
+                                "description": "NOTIFICATION OF SHARE CANCELLATION - COMPANY BUY-BACK"
+                            },
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7EBE68669",
+                        "dateReceived": "15 Feb 2021",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            },
+                            {
+                                "formCode": "484J",
+                                "description": "NOTIFICATION OF SHARE CANCELLATION - COMPANY BUY-BACK"
+                            },
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7EBE32890",
+                        "dateReceived": "02 Feb 2021",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            },
+                            {
+                                "formCode": "484J",
+                                "description": "NOTIFICATION OF SHARE CANCELLATION - COMPANY BUY-BACK"
+                            },
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7EBD49335",
+                        "dateReceived": "24 Dec 2020",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            },
+                            {
+                                "formCode": "484J",
+                                "description": "NOTIFICATION OF SHARE CANCELLATION - COMPANY BUY-BACK"
+                            },
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7EBD39281",
+                        "dateReceived": "21 Dec 2020",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484E",
+                                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+                            },
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            },
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7EBD27546",
+                        "dateReceived": "17 Dec 2020",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            },
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            },
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7EBD27525",
+                        "dateReceived": "17 Dec 2020",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484E",
+                                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+                            },
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            },
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "031044389",
+                        "dateReceived": "16 Dec 2020",
+                        "formCode": "211",
+                        "description": "RETURN SHOWING DIVISION\/CONVERSION OF SHARES INTO CLASSES",
+                        "detailDescription": [
+                            {
+                                "formCode": "484E",
+                                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+                            },
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            },
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7EBC02246",
+                        "dateReceived": "06 Nov 2020",
+                        "formCode": "388",
+                        "description": "FINANCIAL REPORT",
+                        "detailDescription": [
+                            {
+                                "formCode": "388H",
+                                "description": "FINANCIAL REPORT - LARGE PROPRIETARY COMPANY - NOT DISCLOSIN"
+                            },
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            },
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7EBA94922",
+                        "dateReceived": "30 Sep 2020",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            },
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            },
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7EAY31572",
+                        "dateReceived": "07 Jul 2020",
+                        "formCode": "492",
+                        "description": "REQUEST FOR CORRECTION",
+                        "detailDescription": [
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            },
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            },
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7EAY22638",
+                        "dateReceived": "03 Jul 2020",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            },
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            },
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7EAW18873",
+                        "dateReceived": "05 May 2020",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            },
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            },
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7EAW08046",
+                        "dateReceived": "30 Apr 2020",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484E",
+                                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+                            },
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            },
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7EAV80870",
+                        "dateReceived": "22 Apr 2020",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484E",
+                                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+                            },
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            },
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "029489257",
+                        "dateReceived": "11 Nov 2019",
+                        "formCode": "A104",
+                        "description": "SUPPLEMENTARY PAGES TO IMAGED DOCUMENT",
+                        "detailDescription": [
+                            {
+                                "formCode": "484E",
+                                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+                            },
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            },
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7EAQ82156",
+                        "dateReceived": "30 Oct 2019",
+                        "formCode": "388",
+                        "description": "FINANCIAL REPORT",
+                        "detailDescription": [
+                            {
+                                "formCode": "388H",
+                                "description": "FINANCIAL REPORT - LARGE PROPRIETARY COMPANY - NOT DISCLOSIN"
+                            },
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            },
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7EAP00186",
+                        "dateReceived": "03 Sep 2019",
+                        "formCode": "492",
+                        "description": "REQUEST FOR CORRECTION",
+                        "detailDescription": [
+                            {
+                                "formCode": "388H",
+                                "description": "FINANCIAL REPORT - LARGE PROPRIETARY COMPANY - NOT DISCLOSIN"
+                            },
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            },
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7EAF51401",
+                        "dateReceived": "29 Oct 2018",
+                        "formCode": "388",
+                        "description": "FINANCIAL REPORT",
+                        "detailDescription": [
+                            {
+                                "formCode": "388H",
+                                "description": "FINANCIAL REPORT - LARGE PROPRIETARY COMPANY - NOT DISCLOSIN"
+                            },
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            },
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7EAD73893",
+                        "dateReceived": "04 Sep 2018",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            },
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            },
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "030343747",
+                        "dateReceived": "19 Jul 2018",
+                        "formCode": "902",
+                        "description": "SUPPLEMENTARY DOCUMENT",
+                        "detailDescription": [
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            },
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            },
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7EAA07275",
+                        "dateReceived": "15 May 2018",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            },
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            },
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7E9655585",
+                        "dateReceived": "16 Nov 2017",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484O",
+                                "description": "CHANGES TO SHARE STRUCTURE"
+                            },
+                            {
+                                "formCode": "484J",
+                                "description": "NOTIFICATION OF SHARE CANCELLATION - COMPANY BUY-BACK"
+                            },
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7E9587224",
+                        "dateReceived": "27 Oct 2017",
+                        "formCode": "388",
+                        "description": "FINANCIAL REPORT",
+                        "detailDescription": [
+                            {
+                                "formCode": "388H",
+                                "description": "FINANCIAL REPORT - LARGE PROPRIETARY COMPANY - NOT DISCLOSIN"
+                            },
+                            {
+                                "formCode": "484J",
+                                "description": "NOTIFICATION OF SHARE CANCELLATION - COMPANY BUY-BACK"
+                            },
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "030108637",
+                        "dateReceived": "16 Oct 2017",
+                        "formCode": "280",
+                        "description": "NOTICE OF MEETING AND DOCUMENTS RE BUY-BACK",
+                        "detailDescription": [
+                            {
+                                "formCode": "388H",
+                                "description": "FINANCIAL REPORT - LARGE PROPRIETARY COMPANY - NOT DISCLOSIN"
+                            },
+                            {
+                                "formCode": "484J",
+                                "description": "NOTIFICATION OF SHARE CANCELLATION - COMPANY BUY-BACK"
+                            },
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7E9538653",
+                        "dateReceived": "13 Oct 2017",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484A1",
+                                "description": "CHANGE OFFICEHOLDER NAME OR ADDRESS"
+                            },
+                            {
+                                "formCode": "484J",
+                                "description": "NOTIFICATION OF SHARE CANCELLATION - COMPANY BUY-BACK"
+                            },
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "030056157",
+                        "dateReceived": "13 Jul 2017",
+                        "formCode": "909",
+                        "description": "NOTICE OF ADDRESS OF BRANCH REGISTER",
+                        "detailDescription": [
+                            {
+                                "formCode": "484A1",
+                                "description": "CHANGE OFFICEHOLDER NAME OR ADDRESS"
+                            },
+                            {
+                                "formCode": "484J",
+                                "description": "NOTIFICATION OF SHARE CANCELLATION - COMPANY BUY-BACK"
+                            },
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "029909199",
+                        "dateReceived": "12 Apr 2017",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484J",
+                                "description": "NOTIFICATION OF SHARE CANCELLATION - COMPANY BUY-BACK"
+                            },
+                            {
+                                "formCode": "484O",
+                                "description": "CHANGES TO SHARE STRUCTURE"
+                            },
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "029966556",
+                        "dateReceived": "24 Feb 2017",
+                        "formCode": "280",
+                        "description": "NOTICE OF MEETING AND DOCUMENTS RE BUY-BACK",
+                        "detailDescription": [
+                            {
+                                "formCode": "484J",
+                                "description": "NOTIFICATION OF SHARE CANCELLATION - COMPANY BUY-BACK"
+                            },
+                            {
+                                "formCode": "484O",
+                                "description": "CHANGES TO SHARE STRUCTURE"
+                            },
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "029818718",
+                        "dateReceived": "08 Dec 2016",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484J",
+                                "description": "NOTIFICATION OF SHARE CANCELLATION - COMPANY BUY-BACK"
+                            },
+                            {
+                                "formCode": "484O",
+                                "description": "CHANGES TO SHARE STRUCTURE"
+                            },
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "029648278",
+                        "dateReceived": "02 Nov 2016",
+                        "formCode": "280",
+                        "description": "NOTICE OF MEETING AND DOCUMENTS RE BUY-BACK",
+                        "detailDescription": [
+                            {
+                                "formCode": "484J",
+                                "description": "NOTIFICATION OF SHARE CANCELLATION - COMPANY BUY-BACK"
+                            },
+                            {
+                                "formCode": "484O",
+                                "description": "CHANGES TO SHARE STRUCTURE"
+                            },
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "029749730",
+                        "dateReceived": "02 Nov 2016",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            },
+                            {
+                                "formCode": "484O",
+                                "description": "CHANGES TO SHARE STRUCTURE"
+                            },
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "7E8475642",
+                        "dateReceived": "28 Oct 2016",
+                        "formCode": "388",
+                        "description": "FINANCIAL REPORT",
+                        "detailDescription": [
+                            {
+                                "formCode": "388H",
+                                "description": "FINANCIAL REPORT - LARGE PROPRIETARY COMPANY - NOT DISCLOSIN"
+                            },
+                            {
+                                "formCode": "388E",
+                                "description": "COMPANY - APPOINT\/CHANGE NAME\/ADDRESS OF AUDITOR"
+                            },
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "029775055",
+                        "dateReceived": "04 Oct 2016",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484G",
+                                "description": "NOTIFICATION OF SHARE ISSUE"
+                            },
+                            {
+                                "formCode": "484O",
+                                "description": "CHANGES TO SHARE STRUCTURE"
+                            },
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "029386857",
+                        "dateReceived": "31 Aug 2016",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            },
+                            {
+                                "formCode": "484O",
+                                "description": "CHANGES TO SHARE STRUCTURE"
+                            },
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "1F0551472",
+                        "dateReceived": "08 Jun 2016",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484A1",
+                                "description": "CHANGE OFFICEHOLDER NAME OR ADDRESS"
+                            },
+                            {
+                                "formCode": "484O",
+                                "description": "CHANGES TO SHARE STRUCTURE"
+                            },
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            }
+                        ]
+                    }
+                ],
+                "austrac": [],
+                "fairTrading": [],
+                "trusts": [],
+                "professionalRegisterVerification": []
+            },
+            {
+                "name": "ARCHER CAPITAL GP5 LIMITED",
+                "sources": [
+                    {
+                        "source": "ASIC Connect",
+                        "extractDate": "17\/01\/2022",
+                        "status": "No match"
+                    }
+                ],
+                "entityDetails": {
+                    "legalBusinessName": "ARCHER CAPITAL GP5 LIMITED",
+                    "entityType": "Foreign Entity",
+                    "companyNumber": "",
+                    "companyNumberStatus": "",
+                    "businessNumber": "",
+                    "businessNumberStatus": "",
+                    "arbn": "",
+                    "registeredOffice": "",
+                    "principalPlaceOfBusiness": "",
+                    "mailingAddress": "",
+                    "registeredLocation": "",
+                    "abrAddress": "",
+                    "website": "",
+                    "email": "",
+                    "previousStateOfNumber": "",
+                    "previousStateOfRegistration": "",
+                    "duns": "",
+                    "dateOfEstablishment": "",
+                    "countryOfEstablishment": "Jersey",
+                    "typeOfCompany": "",
+                    "companyClass": "",
+                    "companySubclass": "",
+                    "typeOfNonProfit": "",
+                    "phone": "",
+                    "parentCompany": "CREDIT DATA SOLUTIONS PTY LTD",
+                    "lineOfBusiness": "",
+                    "sicCode": "",
+                    "gstStatus": "",
+                    "abnLastUpdated": "",
+                    "nextReviewDate": "",
+                    "dateDeRegistered": "",
+                    "typeOfTrust": "",
+                    "typeOfDistribution": "",
+                    "legalBusinessNameOnAbr": ""
+                },
+                "formerNames": [],
+                "businessNames": [],
+                "tradingNames": [],
+                "abrHistoricalDetails": {
+                    "entityName": [],
+                    "abnStatus": [],
+                    "entityType": "",
+                    "gst": [],
+                    "mainBusinessLocation": [],
+                    "businessName": [],
+                    "tradingName": []
+                },
+                "primaryCustomerCheckedAsic": [],
+                "ultimateBosCheckedAsic": [],
+                "acncDetails": [],
+                "ownershipStructure": {
+                    "issuedCapital": [],
+                    "shareholders": [],
+                    "partner": []
+                },
+                "officerRoles": [],
+                "additionalInformation": [],
+                "generalEnquiries": [],
+                "documentsLodgedWithAsic": [],
+                "austrac": [],
+                "fairTrading": [],
+                "trusts": [],
+                "professionalRegisterVerification": []
+            }
+        ],
+        "googleSearchScreenshots": [],
+        "googleNewsScreenshots": [],
+        "weblinks": {
+            "tree": "https:\/\/sandbox.simplekyc.com\/autologin\/134?expires=2273198958\u0026path=S-BFUQT1STqFlMNtmRCFVUtM1LpBXYtUWZyR3L-S\u0026signature=b58ff1f3506ce80238bbaf74abc0474d0d5a41ceb15cb5c7dfe58ab033b1481c",
+            "report": "https:\/\/sandbox.simplekyc.com\/autologin\/134?expires=2273198958\u0026path=S-BFUQT1STqFlMNtmRCFVUtM1L0J3bwVmctkGch9SZyVHdjVnc0N3L-S\u0026signature=76db5418f2df73d357c9fdcbe166dd6d259abba6f221f5c0054b2f82076eadfc"
+        },
+        "settingsApplied": {
+            "countryRiskLevel": "Afghanistan (extreme risk), Bosnia and Herzegovina (extreme risk), Korea, Democratic People\u00b4s Republic of (extreme risk), Guyana (extreme risk), Iran (Islamic Republic of) (extreme risk), Iraq (extreme risk), Lao People\u00b4s Democratic Republic (extreme risk), Syrian Arab Republic (extreme risk), Uganda (extreme risk), Vanuatu (extreme risk), Yemen (extreme risk)",
+            "beneficialOwnershipControl": "director, other controller, Ultimate Holding Company",
+            "beneficialOwnershipUltimateControl": {
+                "beneficialOwnershipThreshold": ">= 25%",
+                "ownershipCalculationMethod": "Total Outstanding Shares",
+                "calculateBasedOffIssuedSharesOrAllocatedShares": "100 % = Number of Allocated Shares"
+            },
+            "jointOwnershipSettings": "Duplicated over shareholding entities",
+            "visualTreeAutomaticPullSettings": {
+                "stopAtLessThanTwentyFivePercentDefinedAsBeneficialOwnership": "Yes",
+                "stopIfHitMaximumOfRegistryPulls": "6",
+                "stopIfNonBeneficiallyOwned": "No",
+                "stopIfCompanyIsAShareholderOfANonBeneficiallyOwnedCompany": "Yes"
+            }
+        }
+    }
+}

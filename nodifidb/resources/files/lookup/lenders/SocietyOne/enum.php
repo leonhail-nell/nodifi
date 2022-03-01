@@ -1,6 +1,6 @@
 <?php
 
-// * Plenti Nodifi value => API value
+// * Society One Nodifi value => API value
 
 return [
     'purpose' => [
@@ -34,5 +34,68 @@ return [
         "Renter - Private" => "Renting",
         "Living With Parents" => "Living with Parents",
         "Boarder" => "Boarding"
+    ],
+
+    'income_type' => [
+        'Full-Time' => 'Permanent Full Time',
+        'Part-Time' => 'Permanent Part Time',
+        'Casual' => 'Casual',
+        'Contract' => 'Other',
+        'Self-Employed - Sole-Trader' => 'Self Employed',
+        'Self-Employed - Company' => 'Self Employed',
+        'Self-Employed - Other' => 'Self Employed',
+        'Not Gainfully Employed' => 'Other',
+        'Other Income' => 'Other'
+    ],
+
+    'debt_type' => [
+        'Cards & Credit' => 'Credit Card/Overdraft',
+        'Loan - Asset' => 'Personal loan/Car loan',
+        'Loan - Other' => 'Personal loan/Car loan',
+        'Loan - Real Estate' => 'Mortgage',
+        'Other Liability' => 'Personal loan/Car loan'
+    ],
+
+    // 'asset_type' => [
+    //     'Cash in Bank' => '',
+    //     'Home Contents' => '',
+    //     'Property - Investment' => '',
+    //     'Property - Owner Occupied' => '',
+    //     'Stock & Equipment' => '',
+    //     'Vehicle - Motor' => '',
+    //     'Vehicle - Other' => ''
+    // ],
+
+    'state' => [
+        'New South Wales' => 'NSW',
+        'Queensland' => 'QLD',
+        'Victoria' => 'VIC',
+        'Tasmania' => 'TAS',
+        'Western Australia' => 'WA',
+        'South Australia' => 'SA',
+        'New Zealand' => 'NZ',
+        'Northern Territory' => 'NT',
+        'Australian Capital Territory' => 'ACT',
+    ],
+
+    'frequency' => [
+        'Weekly' => 'Weekly',
+        'Fortnightly' => 'Fortnightly',
+        'Monthly' => 'Monthly',
+        'Annual' => 'Yearly',
+    ],
+
+    'loan_type' => [
+        'Unsecured' => 'Unsecured',
+        'Asset Finance' => 'Secured '
+    ],
+
+    'terms' => [
+        'personal' => [
+            'privacyDisclosureStatement' => 'society-privacy-disclosure-001',
+            'electronicCommunicationConsent' => 'society-privacy-disclosure-001',
+            'creditCheckConsent' => 'society-credit-check-001' 
+        ]
     ]
+
 ];

@@ -2,22 +2,22 @@
 
 namespace Tests\Unit\FAM;
 
-use Tests\TenancyTestCase;
 use App\Http\Helpers\Console;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\Tests\FactoryHelpers;
 use App\Models\Application\Validation;
 use App\Nodifi\ValidationEngine\ValidationEngine;
+use Tests\TenancyTestCase;
 
 class ValidationResourcesRelationshipTest extends TenancyTestCase
 {
     // See other Variables in Parent Class
 
-	/**
+    /**
      * Can be set to refresh / delete
      * null - recreates database. basically cleans it up
      * retain - retains data
-     * delete - deletes tenant and database
+     * delete - deletes tenant and database.
      */
     protected $databaseSetting;
     // Sometimes there's an issue where there are too many db connections,
@@ -29,20 +29,25 @@ class ValidationResourcesRelationshipTest extends TenancyTestCase
     protected $debug = false;
 
     // This runs every for testFunction
-    public function setUp(): void {
+    public function setUp(): void
+    {
         parent::setUp();
     }
 
     // Add any one time initializations here
-    protected function init() {}
+    protected function init()
+    {
+    }
 
-    public function testStart() {
+    public function testStart()
+    {
         $this->start();
     }
 
     // ****** Add your testFunctions here ******************************
 
-    public function testSomething() {
+    public function testSomething()
+    {
         // $this->associateToValidation('applications'); // applications has a relationship but it is not a validatable, so we cant test it via this approach
         $this->associateToValidation('addresses');
         $this->associateToValidation('boxes');
@@ -61,7 +66,8 @@ class ValidationResourcesRelationshipTest extends TenancyTestCase
 
     // ************************************************************
 
-    public function testEnd() {
+    public function testEnd()
+    {
         $this->end();
     }
 
@@ -72,32 +78,31 @@ class ValidationResourcesRelationshipTest extends TenancyTestCase
 
         $record = FactoryHelpers::makeResource($resource);
 
-        while($validation_ctr != 0) {
+        while ($validation_ctr != 0) {
             $this->createValidation($resource, $record);
             $validation_ctr--;
         }
 
-        $validations = Validation::where('validatable_type',$resource);
+        $validations = Validation::where('validatable_type', $resource);
 
         $validationFromRecord = $this->makeOutput($resource, $record);
         $recordFromValidation = $this->makeOutput($resource, $validations->get(), 1);
 
-        Console::info(ucfirst($resource)."-Validation:", $this->debug);
-        Console::log(json_encode($validationFromRecord,JSON_PRETTY_PRINT), $this->debug);
+        Console::info(ucfirst($resource).'-Validation:', $this->debug);
+        Console::log(json_encode($validationFromRecord, JSON_PRETTY_PRINT), $this->debug);
 
-        Console::info("Validation-".ucfirst($resource).":", $this->debug);
-        Console::log(json_encode($recordFromValidation,JSON_PRETTY_PRINT), $this->debug);
+        Console::info('Validation-'.ucfirst($resource).':', $this->debug);
+        Console::log(json_encode($recordFromValidation, JSON_PRETTY_PRINT), $this->debug);
 
         $assertion = (isset($record->validations) && isset($validations->first()->validatable));
 
         $this->assertTrue($assertion);
-
     }
 
     private function createValidation($resource, $record)
     {
         $validationRule = Resources::getRandomRecords('validation-rules', [
-            'resource' => $resource
+            'resource' => $resource,
         ]);
 
         $validation = new Validation();
@@ -106,30 +111,26 @@ class ValidationResourcesRelationshipTest extends TenancyTestCase
         $validation->rule_level = $validationRule->level;
         $validation->passed = 1;
         $validation->status = ValidationEngine::status200();
-        $validation->message = "Validation passed.";
+        $validation->message = 'Validation passed.';
         $validation->validationRule()->associate($validationRule);
         $validation->validatable()->associate($record);
         $validation->save();
-
     }
 
-    private function makeOutput($resource, $record, $is_inverse=false)
+    private function makeOutput($resource, $record, $is_inverse = false)
     {
-        if(!$is_inverse){
-
+        if (! $is_inverse) {
             return [
                 $resource => [
                     'id' => $record->id,
                     'validations' => [
                         'ids'            => $record->validations->pluck('id')->toArray(),
                         'validatable_id' => array_unique($record->validations->pluck('validatable_id')->toArray())[0],
-                        'validatable_type' => array_unique($record->validations->pluck('validatable_type')->toArray())[0]
-                    ]
-                ]
+                        'validatable_type' => array_unique($record->validations->pluck('validatable_type')->toArray())[0],
+                    ],
+                ],
             ];
-
         } else {
-
             return [
                 'validations' => [
                     'id'             => $record[1]->id,
@@ -137,13 +138,12 @@ class ValidationResourcesRelationshipTest extends TenancyTestCase
                     'validatable_type' => $record[1]->validatable_type,
                     'validatable' => [
                             $resource => [
-                                'id' => $record[1]->validatable->id
-                            ]
-                    ]
-                ]
+                                'id' => $record[1]->validatable->id,
+                            ],
+                    ],
+                ],
 
             ];
         }
-
     }
 }

@@ -2,8 +2,7 @@
 
 use App\Http\Helpers\Business\TemplateHelpers;
 
-return function($application)
-{
+return function ($application) {
     $loanCompany = TemplateHelpers::attachLoan($application, '2-2', ['finance_for_business_purposes' => 'Yes']);
     $businessCompany = TemplateHelpers::attachBusiness($application, '5-2');
 

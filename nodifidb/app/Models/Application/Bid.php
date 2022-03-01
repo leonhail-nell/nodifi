@@ -28,7 +28,7 @@ class Bid extends Model
         'file_url',
         'tmd_client_fit',
         'tmd_client_recommendation_reason',
-        'tmd_client_recommendation_reason_other'
+        'tmd_client_recommendation_reason_other',
     ];
 
     /**
@@ -62,7 +62,7 @@ class Bid extends Model
         'tmd_client_recommendation_reason'       => 'string',
         'tmd_client_recommendation_reason_other' => 'string',
         'created_at'                             => 'datetime',
-        'updated_at'                             => 'datetime'
+        'updated_at'                             => 'datetime',
     ];
 
     // foreign key name
@@ -79,7 +79,7 @@ class Bid extends Model
         return [
             'application' => null,
             'bidLenders'  => 'bid-lenders',
-            'validations' => null
+            'validations' => null,
         ];
     }
 
@@ -99,9 +99,8 @@ class Bid extends Model
     }
 
     /**
-     * Return validations attached
+     * Return validations attached.
      */
-
     public function validations()
     {
         return $this->morphMany('\App\Models\Application\Validation', 'validatable');

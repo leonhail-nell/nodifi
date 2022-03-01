@@ -21,7 +21,6 @@ class CommonStrictRulesValidator extends Validator
         $validation = $rule->data['validation'];
 
         if (method_exists($this, $validation)) {
-
             $this->$validation($attributes, $resource);
             $this->message = $this->makeMessage($this->passed, $this->errorMessage);
         } else {
@@ -31,14 +30,21 @@ class CommonStrictRulesValidator extends Validator
 
     private function uniqueSlug($attributes, $resource)
     {
+        if (! isset($attributes['slug'])) {
+            return;
+        }
 
-        if (!isset($attributes['slug'])) return;
+        if ($resource->requestMethodIsUpdate()) {
+            if ($resource->record()->slug === $attributes['slug']) {
+                return; // ignore if payload slug value is same as the existing slug value for the targeted record (it's only replacing itself, it remains unique)
+            }
+        }
 
         $type = $resource->type();
 
-        $activeEmailDoesntExist = Resources::getClass("$type")::where(['slug' => $attributes['slug']])->doesntExist();
+        $slugDoesntExist = Resources::getClass("$type")::where(['slug' => $attributes['slug']])->doesntExist();
 
-        $this->errorMessage = "Slug is already in use.";
-        $this->passed       = $activeEmailDoesntExist;
+        $this->errorMessage = 'Slug is already in use.';
+        $this->passed = $slugDoesntExist;
     }
 }

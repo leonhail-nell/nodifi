@@ -1,11 +1,11 @@
 <?php
 
-use Illuminate\Database\Seeder;
 use Database\Seeds\Tenant\Dev\Loanmarket1\Seeders\ClientSeeder;
 use Database\Seeds\Tenant\Dev\Loanmarket1\Seeders\GroupsTableSeeder;
+use Database\Seeds\Tenant\Dev\Loanmarket1\Seeders\OrganisationsTableSeeder;
 use Database\Seeds\Tenant\Dev\Loanmarket1\Seeders\ThemesTableSeeder;
 use Database\Seeds\Tenant\Dev\Loanmarket1\Seeders\UsersTableSeeder;
-use Database\Seeds\Tenant\Dev\Loanmarket1\Seeders\OrganisationsTableSeeder;
+use Illuminate\Database\Seeder;
 
 class Loanmarket1DatabaseSeeder extends Seeder
 {

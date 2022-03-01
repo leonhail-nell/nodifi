@@ -8,19 +8,23 @@ class Adapter extends BaseAdapter
 {
     protected $resourceType = 'steps';
 
-    protected function blocks() {
+    protected function blocks()
+    {
         return $this->hasMany();
     }
 
-    protected function flow() {
+    protected function flow()
+    {
         return $this->belongsTo();
     }
 
-    protected function layout() {
+    protected function layout()
+    {
         return $this->belongsTo();
     }
 
-    protected function statuses() {
+    protected function statuses()
+    {
         return $this->hasMany();
     }
 }

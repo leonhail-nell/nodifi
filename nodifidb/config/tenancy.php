@@ -3,13 +3,13 @@
 declare(strict_types=1);
 
 return [
-    /**
+    /*
      * Storage drivers are used to store information about your tenants.
      * They hold the Tenant Storage data and keeps track of domains.
      */
     'storage_driver' => 'db',
     'storage_drivers' => [
-        /**
+        /*
          * The majority of applications will want to use this storage driver.
          * The information about tenants is persisted in a relational DB
          * like MySQL or PostgreSQL. The only downside is performance.
@@ -30,7 +30,7 @@ return [
                 // 'plan',
             ],
 
-            /**
+            /*
              * Your central database connection. Set to null to use the default one.
              *
              * Note: It's recommended to create a designated central connection,
@@ -43,7 +43,7 @@ return [
                 'domains' => 'domains',
             ],
 
-            /**
+            /*
              * Here you can enable the Cached Tenant Lookup.
              *
              * You can specify what cache store should be used to cache the tenant resolution.
@@ -53,7 +53,7 @@ return [
             'cache_ttl' => 3600, // seconds
         ],
 
-        /**
+        /*
          * The Redis storage driver is much more performant than the database driver.
          * However, by default, Redis is a not a durable data storage. It works well for ephemeral data
          * like cache, but to hold critical data, it needs to be configured in a way that guarantees
@@ -66,22 +66,22 @@ return [
         ],
     ],
 
-    /**
+    /*
      * Controller namespace used by routes in routes/tenant.php.
      */
     'tenant_route_namespace' => 'App\Http\Controllers',
 
-    /**
+    /*
      * Central domains (hostnames), e.g. domains which host landing pages, sign up pages, etc. - dave added this (initially for use in unit tests) note that exempt_domains is an original setting used by the package (and ATM has the same value (within the array), but this may change, and if so, it wont break our unit tests as they will use the central_domain setting).
      */
     'central_domain' => env('CENTRAL_DOMAIN', 'dat.test'),
-    /**
+    /*
      * Exempt domains (hostnames), e.g. domains which host landing pages, sign up pages, etc.
      */
     'exempt_domains' => [
         env('CENTRAL_DOMAIN', 'dat.test'),
     ],
-    /**
+    /*
      * Tenancy bootstrappers are executed when tenancy is initialized.
      * Their responsibility is making Laravel features tenant-aware.
      *
@@ -95,17 +95,17 @@ return [
         // 'redis' => Stancl\Tenancy\TenancyBootstrappers\RedisTenancyBootstrapper::class, // Note: phpredis is needed
     ],
 
-    /**
+    /*
      * Database tenancy config. Used by DatabaseTenancyBootstrapper.
      */
     'database' => [
-        /**
+        /*
          * The connection that will be used as a template for the dynamically created tenant connection.
          * Set to null to use the default connection.
          */
         'based_on' => 'central',
 
-        /**
+        /*
          * Tenant database names are created like this:
          * prefix + tenant_id + suffix.
          */
@@ -115,7 +115,7 @@ return [
         'separate_by' => 'database', // database or schema (only supported by pgsql)
     ],
 
-    /**
+    /*
      * Redis tenancy config. Used by RedisTenancyBoostrapper.
      *
      * Note: You need phpredis to use Redis tenancy.
@@ -131,7 +131,7 @@ return [
         ],
     ],
 
-    /**
+    /*
      * Cache tenancy config. Used by CacheTenancyBootstrapper.
      *
      * This works for all Cache facade calls, cache() helper
@@ -144,12 +144,12 @@ return [
         'tag_base' => 'tenant', // This tag_base, followed by the tenant_id, will form a tag that will be applied on each cache call.
     ],
 
-    /**
+    /*
      * Filesystem tenancy config. Used by FilesystemTenancyBootstrapper.
      * https://tenancy.samuelstancl.me/docs/v2/filesystem-tenancy/.
      */
     'filesystem' => [
-        /**
+        /*
          * Each disk listed in the 'disks' array will be suffixed by the suffix_base, followed by the tenant_id.
          */
         'suffix_base' => 'tenant',
@@ -159,7 +159,7 @@ return [
             // 's3',
         ],
 
-        /**
+        /*
          * Use this for local disks.
          *
          * See https://tenancy.samuelstancl.me/docs/v2/filesystem-tenancy/
@@ -170,7 +170,7 @@ return [
             'public' => '%storage_path%/app/public/',
         ],
 
-        /**
+        /*
          * Should storage_path() be suffixed.
          *
          * Note: Disabling this will likely break local disk tenancy. Only disable this if you're using an external file storage service like S3.
@@ -181,7 +181,7 @@ return [
          */
         'suffix_storage_path' => true,
 
-        /**
+        /*
          * By default, asset() calls are made multi-tenant too. You can use global_asset() and mix()
          * for global, non-tenant-specific assets. However, you might have some issues when using
          * packages that use asset() calls inside the tenant app. To avoid such issues, you can
@@ -191,7 +191,7 @@ return [
         'asset_helper_tenancy' => true,
     ],
 
-    /**
+    /*
      * TenantDatabaseManagers are classes that handle the creation & deletion of tenant databases.
      */
     'database_managers' => [
@@ -199,7 +199,7 @@ return [
         'mysql' => Stancl\Tenancy\TenantDatabaseManagers\MySQLDatabaseManager::class,
         'pgsql' => Stancl\Tenancy\TenantDatabaseManagers\PostgreSQLDatabaseManager::class,
 
-        /**
+        /*
          * Disable the pgsql manager above, enable the one below, and set the
          * tenancy.database.separate_by config key to 'schema' if you would
          * like to separate tenant DBs by schemas rather than databases.
@@ -207,7 +207,7 @@ return [
         // 'pgsql' => Stancl\Tenancy\TenantDatabaseManagers\PostgreSQLSchemaManager::class, // Separate by schema instead of database
     ],
 
-    /**
+    /*
      * Connections used by TenantDatabaseManagers. This tells, for example, the
      * MySQLDatabaseManager to use the mysql connection to create databases.
      */
@@ -217,7 +217,7 @@ return [
         'pgsql' => 'pgsql',
     ],
 
-    /**
+    /*
      * Features are classes that provide additional functionality
      * not needed for tenancy to be bootstrapped. They are run
      * regardless of whether tenancy has been initialized.
@@ -235,22 +235,22 @@ return [
         // 'paypal_api_key' => 'services.paypal.api_key',
     ],
 
-    /**
+    /*
      * The URL to which users will be redirected when they try to acceess a central route on a tenant domain.
      */
     'home_url' => 'login',
 
-    /**
+    /*
      * Automatically create a database when creating a tenant.
      */
     'create_database' => true,
 
-    /**
+    /*
      * Should tenant databases be created asynchronously in a queued job.
      */
     'queue_database_creation' => false,
 
-    /**
+    /*
      * Should tenant migrations be ran after the tenant's database is created.
      */
     'migrate_after_creation' => false,
@@ -259,7 +259,7 @@ return [
         // '--path' => [], // If you need to customize paths to tenant migrations
     ],
 
-    /**
+    /*
      * Should tenant databases be automatically seeded after they're created & migrated.
      */
     'seed_after_migration' => false, // should the seeder run after automatic migration
@@ -268,24 +268,24 @@ return [
         // '--force' => true,
     ],
 
-    /**
+    /*
      * Automatically delete the tenant's database after the tenant is deleted.
      *
      * This will save space but permanently delete data which you might want to keep.
      */
     'delete_database_after_tenant_deletion' => false,
 
-    /**
+    /*
      * Should tenant databases be deleted asynchronously in a queued job.
      */
     'queue_database_deletion' => false,
 
-    /**
+    /*
      * If you don't supply an id when creating a tenant, this class will be used to generate a random ID.
      */
     'unique_id_generator' => Stancl\Tenancy\UniqueIDGenerators\UUIDGenerator::class,
 
-    /**
+    /*
      * Middleware pushed to the global middleware stack.
      */
     'global_middleware' => [

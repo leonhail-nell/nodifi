@@ -2,21 +2,20 @@
 
 namespace Tests\Unit\Validators;
 
-use Tests\TenancyTestCase;
 use App\Http\Helpers\Console;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\Tests\FactoryHelpers;
-use Illuminate\Http\Resources\Json\Resource;
+use Tests\TenancyTestCase;
 
 class RelatedRequiredByKindsTest extends TenancyTestCase
 {
     // See other Variables in Parent Class
 
-	/**
+    /**
      * Can be set to refresh / delete
      * null - recreates database. basically cleans it up
      * retain - retains data
-     * delete - deletes tenant and database
+     * delete - deletes tenant and database.
      */
     protected $databaseSetting;
     // Sometimes there's an issue where there are too many db connections,
@@ -31,14 +30,18 @@ class RelatedRequiredByKindsTest extends TenancyTestCase
     private $validatorName = 'RelatedRequiredByKinds';
 
     // This runs every for testFunction
-    public function setUp(): void {
+    public function setUp(): void
+    {
         parent::setUp();
     }
 
     // Add any one time initializations here
-    protected function init() {}
+    protected function init()
+    {
+    }
 
-    public function testStart() {
+    public function testStart()
+    {
         $this->start();
     }
 
@@ -53,24 +56,24 @@ class RelatedRequiredByKindsTest extends TenancyTestCase
         $relationship = 'businesses';
         $min = 2;
         $max = 4;
-        $validatableKinds = ["10-14","10-16"];
+        $validatableKinds = ['10-14', '10-16'];
 
-        $rule->id        = 'test-29';
-        $rule->resource  = $resource;
-        $rule->active    = '1';
-        $rule->strict    = '0';
-        $rule->level     = 'record';
-        $rule->value     = 'validator';
-        $rule->name       = 'related_required_by_kinds_unit_test_validator';
+        $rule->id = 'test-29';
+        $rule->resource = $resource;
+        $rule->active = '1';
+        $rule->strict = '0';
+        $rule->level = 'record';
+        $rule->value = 'validator';
+        $rule->name = 'related_required_by_kinds_unit_test_validator';
         //$rule->name      = 'investment_property_owner_occupied_address_required';
         $rule->validator = $this->validatorName;
-        $rule->data      = [
-            "validatable" => ["kinds" =>  $validatableKinds],
-            "related" => [
-                "relationship" => $relationship,
-                "min" => $min,
-                "max" => $max
-            ]
+        $rule->data = [
+            'validatable' => ['kinds' =>  $validatableKinds],
+            'related' => [
+                'relationship' => $relationship,
+                'min' => $min,
+                'max' => $max,
+            ],
         ];
 
         $rule->save();
@@ -79,7 +82,7 @@ class RelatedRequiredByKindsTest extends TenancyTestCase
 
         Console::logTitle($this->validatorName);
 
-        $validatable_kinds_string = implode(",", $validatableKinds);
+        $validatable_kinds_string = implode(',', $validatableKinds);
 
         // Passing scenario
         Console::logScenario("Passing scenario - Has validatable of kinds $validatable_kinds_string with related record count within $min and $max records");
@@ -91,8 +94,7 @@ class RelatedRequiredByKindsTest extends TenancyTestCase
         $passingRecord = FactoryHelpers::makeResource($resource);
         $passingRecord->kind()->associate($kinds::resource('assets', 14))->save();
 
-        for($count = 1; $count <= $min + 1; $count++)
-        {
+        for ($count = 1; $count <= $min + 1; $count++) {
             $relatedRecord = FactoryHelpers::makeResource($relatedResource);
             $passingRecord->$relationship()->save($relatedRecord);
         }
@@ -114,18 +116,18 @@ class RelatedRequiredByKindsTest extends TenancyTestCase
         $passingRecord = FactoryHelpers::makeResource($resource);
         $passingRecord->kind()->associate($kinds::resource('expenses', 18))->save();
 
-/*
+        /*
 
-		// In this test, we're testing that validatables pass unconditionally (if they do not match any kinds in the validatable.kind data)
-		// So to isolate this logic, we want the test to otherwise fail, hence we do not add any related resources.
-		// e.g. even though the validator is expecting min 2 of resources (and this validatable has 0), the validatable is not of the kind that is under validation, so it passes by default.
+                // In this test, we're testing that validatables pass unconditionally (if they do not match any kinds in the validatable.kind data)
+                // So to isolate this logic, we want the test to otherwise fail, hence we do not add any related resources.
+                // e.g. even though the validator is expecting min 2 of resources (and this validatable has 0), the validatable is not of the kind that is under validation, so it passes by default.
 
-        for($count = 1; $count <= $min + 1; $count++)
-        {
-            $relatedRecord = FactoryHelpers::makeResource($relatedResource);
-            $passingRecord->$relationship()->save($relatedRecord);
-        }
-*/
+                for($count = 1; $count <= $min + 1; $count++)
+                {
+                    $relatedRecord = FactoryHelpers::makeResource($relatedResource);
+                    $passingRecord->$relationship()->save($relatedRecord);
+                }
+        */
 
         $result = $validator->validate($passingRecord, $rule);
 
@@ -148,8 +150,7 @@ class RelatedRequiredByKindsTest extends TenancyTestCase
         $failingRecord = FactoryHelpers::makeResource($resource);
         $failingRecord->kind()->associate($kinds::resource('assets', 14))->save();
 
-        for($count = 1; $count <= $min - 1; $count++)
-        {
+        for ($count = 1; $count <= $min - 1; $count++) {
             $relatedRecord = FactoryHelpers::makeResource($relatedResource);
             $failingRecord->$relationship()->save($relatedRecord);
         }
@@ -171,8 +172,7 @@ class RelatedRequiredByKindsTest extends TenancyTestCase
         $failingRecord = FactoryHelpers::makeResource($resource);
         $failingRecord->kind()->associate($kinds::resource('assets', 14))->save();
 
-        for($count = 1; $count <= $max + 1; $count++)
-        {
+        for ($count = 1; $count <= $max + 1; $count++) {
             $relatedRecord = FactoryHelpers::makeResource($relatedResource);
             $failingRecord->$relationship()->save($relatedRecord);
         }
@@ -186,12 +186,12 @@ class RelatedRequiredByKindsTest extends TenancyTestCase
         Console::logResult($output, $result, $expectedResult);
 
         $this->assertEquals($expectedResult, $result);
-
     }
 
     // ************************************************************
 
-    public function testEnd() {
+    public function testEnd()
+    {
         $this->end();
     }
 
@@ -201,21 +201,22 @@ class RelatedRequiredByKindsTest extends TenancyTestCase
             dd('Please set $validatorName in your test!');
         }
 
-        $class = $this->validatorPath . $this->validatorName . 'Validator';
+        $class = $this->validatorPath.$this->validatorName.'Validator';
 
         return new $class();
     }
 
-    private function makeOutput($resource, $record, $relationship) {
+    private function makeOutput($resource, $record, $relationship)
+    {
         return [
             $resource => [
                 'id' => $record->id,
                 'kind_id' => $record->kind()->first()->id,
                 $relationship => [
                     'count' => $record->$relationship()->get()->count(),
-                    'ids' => $record->$relationship()->get()->pluck('id')
-                ]
-            ]
+                    'ids' => $record->$relationship()->get()->pluck('id'),
+                ],
+            ],
         ];
     }
 }

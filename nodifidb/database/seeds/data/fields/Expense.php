@@ -1,6 +1,6 @@
 <?php
 
-return array(
+return [
     'resource' => 'expenses',
     [
         'id'          => '1',
@@ -81,5 +81,15 @@ return array(
         'id'          => '16',
         'active'      => 1,
         'name'        => 'living_other_living_expenses',
-    ]
-);
+    ],
+    [
+        'id'          => '17',
+        'active'      => 1,
+        'name'        => 'lender_now_finance_accommodations_payed_by_partner',
+    ],
+    [
+        'id'          => '18',
+        'active'      => 1,
+        'name'        => 'lender_now_finance_living_expenses_payed_by_partner',
+    ],
+];

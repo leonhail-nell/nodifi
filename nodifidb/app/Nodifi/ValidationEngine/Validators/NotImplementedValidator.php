@@ -2,10 +2,8 @@
 
 namespace App\Nodifi\ValidationEngine\Validators;
 
-use App\Nodifi\ValidationEngine\ValidatorInterface;
-use Illuminate\Support\Facades\Log;
 use App\Models\Application\Validation;
-use Illuminate\Support\Facades\Config;
+use App\Nodifi\ValidationEngine\ValidatorInterface;
 
 /**
  * This validator will be used when the validation engine

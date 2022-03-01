@@ -9,7 +9,7 @@ class Block extends FlexModel
      *
      * @var string
      */
-    protected $table = "{prefix}blocks";
+    protected $table = '{prefix}blocks';
 
     /**
      * The attributes that are mass assignable.
@@ -41,7 +41,8 @@ class Block extends FlexModel
      'relationshipName' => 'relationship-name'
      * ****************************************
      */
-    public function getRelated() {
+    public function getRelated()
+    {
         return [
             'settings'      => null,
             'step'          => null,
@@ -51,23 +52,28 @@ class Block extends FlexModel
         ];
     }
 
-    public function settings() {
+    public function settings()
+    {
         return $this->hasMany("$this->modelPath\Setting");
     }
 
-    public function step() {
+    public function step()
+    {
         return $this->belongsTo("$this->modelPath\Step");
     }
 
-    public function component() {
+    public function component()
+    {
         return $this->belongsTo("$this->modelPath\Component");
     }
 
-    public function space() {
+    public function space()
+    {
         return $this->belongsTo("$this->modelPath\Space");
     }
 
-    public function subscriptions() {
+    public function subscriptions()
+    {
         $customTable = "{$this->prefix()}block_{$this->prefix()}subscription";
 
         return $this->belongsToMany("$this->modelPath\Subscription", $customTable);

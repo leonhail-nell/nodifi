@@ -2,7 +2,6 @@
 
 namespace App\Http\Helpers\JsonApi;
 
-use CloudCreativity\LaravelJsonApi\Http\Requests\ValidatedRequest;
 use CloudCreativity\LaravelJsonApi\Http\Requests\CreateResource;
 use CloudCreativity\LaravelJsonApi\Http\Requests\DeleteResource;
 use CloudCreativity\LaravelJsonApi\Http\Requests\FetchRelated;
@@ -22,7 +21,8 @@ class RequestResource
         $this->data = $body['data'] ?? null;
     }
 
-    public function id() {
+    public function id()
+    {
         return $this->request->getResourceId();
     }
 
@@ -41,11 +41,12 @@ class RequestResource
         $relationships = $this->data['relationships'] ?? [];
 
         $output = [];
-        foreach ($relationships as $relationship => $data)
-        {
+        foreach ($relationships as $relationship => $data) {
             $data = $data['data'];
 
-            if (empty($data)) continue;
+            if (empty($data)) {
+                continue;
+            }
 
             if (is_array(current(array_values($data)))) {
                 foreach ($data as $item) {
@@ -78,19 +79,38 @@ class RequestResource
     {
         if ($this->request instanceof CreateResource) {
             $method = 'create';
-        }
-        else if (   $this->request instanceof FetchResource ||
+        } elseif ($this->request instanceof FetchResource ||
                     $this->request instanceof FetchResources ||
                     $this->request instanceof FetchRelated) {
             $method = 'read';
-        }
-        else if ($this->request instanceof UpdateResource) {
+        } elseif ($this->request instanceof UpdateResource) {
             $method = 'update';
-        }
-        else if ($this->request instanceof DeleteResource) {
+        } elseif ($this->request instanceof DeleteResource) {
             $method = 'delete';
         }
 
         return $method;
+    }
+
+    public function requestMethodIsCreate()
+    {
+        return $this->requestMethod() == "create";
+    }
+    public function requestMethodIsRead()
+    {
+        return $this->requestMethod() == "read";
+    }
+    public function requestMethodIsUpdate()
+    {
+        return $this->requestMethod() == "update";
+    }
+    public function requestMethodIsDelete()
+    {
+        return $this->requestMethod() == "delete";
+    }
+
+    public static function formatRelationshipAlias($alias)
+    {
+        return str_replace('-', '', lcfirst(ucwords($alias, '-')));
     }
 }

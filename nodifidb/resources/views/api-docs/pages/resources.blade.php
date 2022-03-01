@@ -1,4 +1,33 @@
-
+<div id="resources" class="main-section">
+    
+    <h2><a href="#resources"> Resources </a></h2>
+    
+    <ul>
+        <li><b><a href="#resource-relationships"> Resource Relationships </a></b></li>
+        <li><b><a href="#related-resources"> Related Resources </a></b></li>
+        <ul>
+            <li><a href="#related-resources__include"> Include Query </a></li>
+            <li><a href="#related-resources__enpoint"> Related Resource Endpoint</a></li>
+            <li><a href="#relationship-data__excluded"> Excluded Relationship Data </a></li>
+            <li><a href="#relationship-data__filtered"> Filtered Relationship Data </a></li>
+        </ul>
+        <li><b><a href="#relationship-update-strategies"> Relationship Update Strategies </a></b></li>
+        <ul>
+            <li><a href="#relationship-update-strategies__attach"> Attach </a></li>
+            <li><a href="#relationship-update-strategies__detach"> Detach</a></li>
+            <li><a href="#relationship-update-strategies__replace"> Replace </a></li>
+            <li><a href="#relationship-update-strategies__default"> Default </a></li>
+            <li><a href="#relationship-update-strategies__multiple-strategies"> Multiple Strategies </a></li>
+        </ul>
+        {{-- <li><b><a href="#aux-resources"> Auxiliary Resources </a></b></li>
+        <ul>
+            <li><a href="#aux-resource-relationships"> Auxiliary Resource Relationships </a></li>
+        </ul> --}}
+    </ul>
+    
+</div>
+    
+    <br style="margin-bottom: 50px;">
 
 <div class="section">
 
@@ -8,6 +37,7 @@
 
 	<div class="item" id="introduction">
 
+        <a class="anchor" id="resources"></a>
 		<h3 class="item-title">Resources</h3>
 
 		<div class="item-content">
@@ -28,14 +58,15 @@
 
 <hr style="margin-bottom: 50px;">
 
-<div id="resource-relationships" class="section">
+<div class="section">
 
 <!-- 	<h2 class="section-title">Getting Started</h2> -->
 
 	<!-- item -->
 
 	<div class="item" id="introduction">
-
+        
+        <a class="anchor"  id="resource-relationships"></a>
 		<h3 class="item-title">Resource Relationships</h3>
 
 		<div class="item-content">
@@ -66,6 +97,7 @@
 
 				</li>
 				<li>
+            <a class="anchor" id="related-resources__enpoint"></a>
 			<strong>Related Resource Endpoint</strong><br>
 			Any related resource can be targeted directly e.g. <code>applications/99/people</code> will return a document with all of the records that are related to application <code>99</code> via the people relationship, as the primary data. See the <a href="https://jsonapi.org/" target="_blank">json:api</a> specification for more details.
 				</li>
@@ -152,6 +184,7 @@
 			When updating (patching) a resource, a strategy can be nominated to control how each relationship is updated. The 3 strategies are <code>attach</code>, <code>detach</code> or <code>replace</code>. If a strategy is not nominated, the <code>attach</code> strategy will be used by default. This functionality is a deviation from the json:api spec. It has been implemented for pragmatic purposes.
 			</p>
 
+            <a class="anchor" id="relationship-update-strategies__attach"></a>
 			<h4>Attach</h4>
 			<p class="my-4">
 				Adds the payload records to the existing relationship. Does not affect any existing records in the relationship.
@@ -206,7 +239,8 @@
       }
 }
 </code></pre>
-
+            
+            <a class="anchor" id="relationship-update-strategies__detach"></a>
 			<h4>Detach</h4>
 			<p class="my-4">
 				Detaches the payload records from the relationship (if they exist).
@@ -261,7 +295,8 @@
       }
 }
 </code></pre>
-
+            
+            <a class="anchor" id="relationship-update-strategies__replace"></a>
 			<h4>Replace</h4>
 			<p class="my-4">
 				Clears all existing records in the relationship and replaces with the payload record. This can also be used to clear all records by using an empty array for data.
@@ -317,6 +352,7 @@
 }
 </code></pre>
 
+            <a class="anchor" id="relationship-update-strategies__default"></a>
 			<h4>Default</h4>
 			<p class="my-4">
 				When the strategy is not defined, the API will default to the <code>attach</code> strategy.
@@ -369,6 +405,7 @@
 }
 </code></pre>
 
+            <a class="anchor" id="relationship-update-strategies__multiple-strategies"></a>
 			<h4>Multiple Strategies</h4>
 			<p class="my-4">
 				The strategy is respective to the relationship it's defined in. This means different strategies can be used for different relationships in the 1 request.
@@ -452,9 +489,34 @@
 }
 </code></pre>
 
+    {{-- <a class="anchor" id="aux-resources"></a>
+	<h3 class="item-title">Auxiliary Resources</h3>
+    <p>Auxiliary Resources are the supplementary support to <strong>FAM resources</strong>. CRUD operations are also performed on these resources via Get, Post, Patch and Delete methods. Post and Patch methods require a payload to describe the data you wish to write.</p>
+    
+    <p class="mb-3">Auxiliary Resources can be written as <code>aux-*-{FAM resource}</code> where: </p>
+    <ul>
+        <li><code>aux</code> - is the keyword for the auxiliary</li>
+        <li><code>*</code> - it could be any subject name that will extend to its FAM resource. e.g. <code>aux-plenti-people</code>, <code>aux-macquarie-people</code></li>
+        <li><code>{FAM resource}</code> - it could be any of the FAM resources e.g. loans, people, incomes etc.</li>
+    </ul>
+    
+    <a class="anchor"  id="aux-resource-relationships"></a>
+    <h3 class="item-title">Auxiliary Resource Relationships</h3>
+    <strong>An Auxiliary Resource MUST belong to an Application</strong>
+    <p>An aux (Auxiliary) resources MUST be related to an application on its creation. So before you create an aux resource, you will need to have an application.</p>
 
-	</div>
+    <strong>An Auxiliary Resource MUST belong to a FAM Resource</strong>
+    <p>An aux (Auxiliary) resource is a supplementary/extension support to any FAM resources. These resources MUST be related to its FAM resource on their creation e.g aux-*-people relates to people, aux-*-incomes relates to incomes, aux-*-loans relates to loans etc.</p>
+    
+    <p><strong>Note:</strong> Make sure the FAM resource is related to the same application related to aux resource.</p>
+    
+    <h4 class="item-title">More Info on Auxiliary Resources</h3>
+
+     <p>Each resource is documented in detail on its page, found under the <strong>Aux Resources</strong> category in the left sidebar menu.</p> --}}
 
 
+	</div> {{-- end of .item #introduction div --}}
 
-</div>
+</div> {{-- end of .section div --}}
+
+

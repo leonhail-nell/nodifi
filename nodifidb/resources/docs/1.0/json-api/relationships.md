@@ -196,7 +196,9 @@ $api->resource('authors')->relationships(function ($relation) {
 });
 ```
 > {warning}
-> ### The ReadOnly method only applies to the relationship endpoint!
+> ### The API Routes ReadOnly method only applies to the relationship endpoint!
 > The above will only apply the readOnly behaviour to the relationship endpoint e.g. `PATCH /api/v1/authors/123/relationships/articles`
 >
 > Without further validation rules applied manually, the readOnly relationship can still have records related via the payload of a POST/PATCH request on the resource endpoint e.g. `PATCH /api/v1/authors/123`
+> ### ReadOnly Relationship Validator
+> To enforce the the readOnly behavior, you can add the ReadOnlyRelationshipValidator to the resource's validation rules. See the `commitments` resource validation rules for the `committer` relationship for an example.

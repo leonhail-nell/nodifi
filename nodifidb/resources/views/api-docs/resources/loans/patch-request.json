@@ -29,7 +29,10 @@
             "requested-writing-rate": 30.00,
             "customer-discount-rate": 3.00,
             "quoted-results": null,
-            "finance-for-business-purposes": "No"
+            "finance-for-business-purposes": "No",
+            "customer-reason": "PlannedUpgradeOfVehicle",
+            "customer-reason-explanation": "Update reason exp",
+            "customer-paid-method-when-loan-due": "Refinance"
         },
         "relationships": {
             "application": {

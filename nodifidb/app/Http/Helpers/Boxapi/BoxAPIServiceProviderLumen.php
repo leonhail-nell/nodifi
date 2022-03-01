@@ -18,7 +18,7 @@ class BoxAPIServiceProviderLumen extends ServiceProvider
         // merge default config
         $this->mergeConfigFrom(__DIR__.'/config/boxapi.php', 'boxapi');
 
-        $config = array(
+        $config = [
             'client_id'         => $_ENV['BOX_CLIENT_ID'],
             'client_secret'     => $_ENV['BOX_CLIENT_SECRET'],
             'redirect_uri'      => $_ENV['BOX_REDIRECT_URI'],
@@ -28,8 +28,8 @@ class BoxAPIServiceProviderLumen extends ServiceProvider
             'public_key_id'     => $_ENV['BOX_PUBLIC_KEY_ID'],
             'passphrase'        => $_ENV['BOX_PASSPHRASE'],
             'expiration'        => $_ENV['BOX_EXPIRATION'],
-            'private_key_file'  => base_path() . "/" . $_ENV['BOX_PRIVATE_KEY_FILE']
-        );
+            'private_key_file'  => base_path().'/'.$_ENV['BOX_PRIVATE_KEY_FILE'],
+        ];
 
         // create image
         $app['boxappuser'] = $app->share(function ($app) use ($config) {

@@ -2,12 +2,12 @@
 
 namespace App\Models\Application;
 
-use Illuminate\Database\Eloquent\Model;
-use Webpatser\Uuid\Uuid;
-use Illuminate\Support\Collection;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Flex\Step;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
+use Webpatser\Uuid\Uuid;
 
 class Application extends Model
 {
@@ -15,6 +15,7 @@ class Application extends Model
         'meta_data',
         'archived_at',
         'tnf',
+        'hybrid_tnf',
     ];
 
     /**
@@ -25,9 +26,8 @@ class Application extends Model
     protected $keyType = 'bigInteger';
 
     /**
-     *  Setup model event hooks for guid
+     *  Setup model event hooks for guid.
      */
-
     public static function boot()
     {
         parent::boot();
@@ -50,9 +50,10 @@ class Application extends Model
         'source_application_id' => 'integer',
         'meta_data'             => 'string',
         'tnf'                   => 'integer',
+        'hybrid_tnf'            => 'integer',
         'created_at'            => 'datetime',
         'updated_at'            => 'datetime',
-        'archived_at'           => 'datetime'
+        'archived_at'           => 'datetime',
     ];
 
     // default `type`
@@ -69,7 +70,7 @@ class Application extends Model
         'invite'    => 'run.invite',
         'clone'     => 'run.clone',
         'template'  => 'run.template',
-        'convert'  => 'run.convert',
+        'convert'   => 'run.convert',
         'submitted' => 'applications.submitted',
     ];
 
@@ -109,11 +110,9 @@ class Application extends Model
             'quote'          => null,
             'mappingResults' => 'mapping-results',
             'fileNotes'      => 'file-notes',
-            'auxPeople'      => 'aux-people',
-            'auxIncomes'     => 'aux-incomes',
-            'auxLoans'       => 'aux-loans',
             'eventLogs'      => 'event-logs',
-            'lenderSubs'     => 'lender-subs'
+            'commitments'    => null,
+            'lenderSubs'     => 'lender-subs',
         ];
     }
 
@@ -134,10 +133,8 @@ class Application extends Model
     }
 
     /**
-     * Return user attached
+     * Return user attached.
      */
-
-
     public function owner()
     {
         return $this->belongsTo('\App\User', 'owner_user_id', 'id');
@@ -149,117 +146,104 @@ class Application extends Model
     }
 
     /**
-     * Return loan attached
+     * Return loan attached.
      */
-
     public function loan()
     {
         return $this->hasOne('\App\Models\Application\Loan');
     }
 
     /**
-     * Return box attached
+     * Return box attached.
      */
-
     public function box()
     {
         return $this->hasOne('\App\Models\Application\Box');
     }
 
     /**
-     * Return purchases attached
+     * Return purchases attached.
      */
-
     public function purchases()
     {
         return $this->hasMany('\App\Models\Application\Purchase');
     }
 
     /**
-     * Return addresses attached
+     * Return addresses attached.
      */
-
     public function addresses()
     {
         return $this->hasMany('\App\Models\Application\Address');
     }
 
     /**
-     * Return occupancies attached
+     * Return occupancies attached.
      */
-
     public function occupancies()
     {
         return $this->hasMany('\App\Models\Application\Occupancy');
     }
 
     /**
-     * Return people attached
+     * Return people attached.
      */
-
     public function people()
     {
         return $this->hasMany('\App\Models\Application\Person');
     }
 
     /**
-     * Return businesses attached
+     * Return businesses attached.
      */
-
     public function businesses()
     {
         return $this->hasMany('\App\Models\Application\Business');
     }
 
     /**
-     * Return occupancies attached
+     * Return occupancies attached.
      */
-
     public function references()
     {
         return $this->hasMany('\App\Models\Application\Reference');
     }
 
     /**
-     * Return assets attached
+     * Return assets attached.
      */
-
     public function assets()
     {
         return $this->hasMany('\App\Models\Application\Asset');
     }
 
     /**
-     * Return liabilities attached
+     * Return liabilities attached.
      */
-
     public function liabilities()
     {
         return $this->hasMany('\App\Models\Application\Liability');
     }
 
     /**
-     * Return incomes attached
+     * Return incomes attached.
      */
-
     public function incomes()
     {
         return $this->hasMany('\App\Models\Application\Income');
     }
 
     /**
-     * Return expenses attached
+     * Return expenses attached.
      */
-
     public function expenses()
     {
         return $this->hasMany('\App\Models\Application\Expense');
     }
 
     /**
-     * Return validations attached
+     * Return validations attached.
      */
-
     public function validations()
     {
         return $this->hasMany('\App\Models\Application\Validation');
@@ -333,198 +317,156 @@ class Application extends Model
     {
         return $this->hasMany('\App\Models\Application\FileNote');
     }
-    
-    public function auxPeople()
-    {
-        return $this->hasMany('\App\Models\Application\Auxiliary\Plenti\Person');
-    }
-    
-    public function auxLoans()
-    {
-        return $this->hasMany('\App\Models\Application\Auxiliary\Plenti\Loan');
-    }
-
-    public function auxIncomes()
-    {
-        return $this->hasMany('\App\Models\Application\Auxiliary\Plenti\Income');
-    }
 
     public function lenderSubs()
     {
         return $this->hasMany('\App\Models\Application\LenderSub');
     }
 
+    public function commitments()
+    {
+        return $this->hasMany('\App\Models\Application\Commitment');
+    }
+
     /**
-     * Return all members as a Collection (or just those specified in filter)
+     * Return all members as a Collection (or just those specified in filter).
      *
      * usage:
      *
      * $application->members(); // get all members (any type)
      * $application->members(["loans"]); // get loans only
      * $application->members(["people", "businesses"]); get people and businesses only
-     *
      */
-
-    public function members($filter=null) : Collection
+    public function members($filter = null) : Collection
     {
+        if (! $filter) { // include all by default
+            $filter = [
+                        'loans',
+                        'boxes',
+                        'purchase',
+                        'businesses',
+                        'people',
+                        'references',
+                        'addresses',
+                        'occupancies',
+                        'assets',
+                        'liabilities',
+                        'expenses',
+                        'incomes',
+                        ];
+        }
 
+        $members = collect();
 
-		if (!$filter) // include all by default
-		{
-			$filter = [
-						"loans",
-						"boxes",
-						"purchase",
-						"businesses",
-						"people",
-						"references",
-						"addresses",
-						"occupancies",
-						"assets",
-						"liabilities",
-						"expenses",
-						"incomes",
-						];
-		}
+        // loan	(one)
 
+        if (in_array('loans', $filter)) {
+            $loans = $this->loan()->get();
+            foreach ($loans as $attributes) {
+                $members->add($this->formatMember('loans', $attributes));
+            }
+        }
 
-		$members = collect();
+        // businesses (many)
 
-		// loan	(one)
+        if (in_array('businesses', $filter)) {
+            $businesses = $this->businesses()->get();
+            foreach ($businesses as $attributes) {
+                $members->add($this->formatMember('businesses', $attributes));
+            }
+        }
 
-		if (in_array("loans", $filter))
-		{
-			$loans = $this->loan()->get();
-			foreach ($loans as $attributes)
-			{
-				$members->add($this->formatMember("loans", $attributes));
-			}
-		}
+        // people (many)
 
+        if (in_array('people', $filter)) {
+            $people = $this->people()->get();
+            foreach ($people as $attributes) {
+                $members->add($this->formatMember('people', $attributes));
+            }
+        }
 
-		// businesses (many)
+        // references (many)
 
-		if (in_array("businesses", $filter))
-		{
-			$businesses = $this->businesses()->get();
-			foreach ($businesses as $attributes)
-			{
-				$members->add($this->formatMember("businesses", $attributes));
-			}
-		}
+        if (in_array('references', $filter)) {
+            $references = $this->references()->get();
+            foreach ($references as $attributes) {
+                $members->add($this->formatMember('references', $attributes));
+            }
+        }
 
-		// people (many)
+        // box (one)
 
-		if (in_array("people", $filter))
-		{
-			$people = $this->people()->get();
-			foreach ($people as $attributes)
-			{
-				$members->add($this->formatMember("people", $attributes));
-			}
-		}
+        if (in_array('boxes', $filter)) {
+            $boxes = $this->box()->get();
+            foreach ($boxes as $attributes) {
+                $members->add($this->formatMember('boxes', $attributes));
+            }
+        }
 
-		// references (many)
+        // purchases (many)
 
-		if (in_array("references", $filter))
-		{
-			$references = $this->references()->get();
-			foreach ($references as $attributes)
-			{
-				$members->add($this->formatMember("references", $attributes));
-			}
-		}
+        if (in_array('purchases', $filter)) {
+            $purchases = $this->purchases()->get();
+            foreach ($purchases as $attributes) {
+                $members->add($this->formatMember('purchases', $attributes));
+            }
+        }
 
-		// box (one)
+        // occupancies (many)
 
-		if (in_array("boxes", $filter))
-		{
-			$boxes = $this->box()->get();
-			foreach ($boxes as $attributes)
-			{
-				$members->add($this->formatMember("boxes", $attributes));
-			}
-		}
+        if (in_array('occupancies', $filter)) {
+            $occupancies = $this->occupancies()->get();
+            foreach ($occupancies as $attributes) {
+                $members->add($this->formatMember('occupancies', $attributes));
+            }
+        }
 
-		// purchases (many)
+        // addresses (many)
 
-		if (in_array("purchases", $filter))
-		{
-			$purchases = $this->purchases()->get();
-			foreach ($purchases as $attributes)
-			{
-				$members->add($this->formatMember("purchases", $attributes));
-			}
-		}
+        if (in_array('addresses', $filter)) {
+            $addresses = $this->addresses()->get();
+            foreach ($addresses as $attributes) {
+                $members->add($this->formatMember('addresses', $attributes));
+            }
+        }
 
-		// occupancies (many)
+        // assets (many)
 
-		if (in_array("occupancies", $filter))
-		{
-			$occupancies = $this->occupancies()->get();
-			foreach ($occupancies as $attributes)
-			{
-				$members->add($this->formatMember("occupancies", $attributes));
-			}
-		}
+        if (in_array('assets', $filter)) {
+            $assets = $this->assets()->get();
+            foreach ($assets as $attributes) {
+                $members->add($this->formatMember('assets', $attributes));
+            }
+        }
 
-		// addresses (many)
+        // liabilities (many)
 
-		if (in_array("addresses", $filter))
-		{
-			$addresses = $this->addresses()->get();
-			foreach ($addresses as $attributes)
-			{
-				$members->add($this->formatMember("addresses", $attributes));
-			}
-		}
+        if (in_array('liabilities', $filter)) {
+            $liabilities = $this->liabilities()->get();
+            foreach ($liabilities as $attributes) {
+                $members->add($this->formatMember('liabilities', $attributes));
+            }
+        }
 
-		// assets (many)
+        // incomes (many)
 
-		if (in_array("assets", $filter))
-		{
-			$assets = $this->assets()->get();
-			foreach ($assets as $attributes)
-			{
-				$members->add($this->formatMember("assets", $attributes));
-			}
-		}
+        if (in_array('incomes', $filter)) {
+            $incomes = $this->incomes()->get();
+            foreach ($incomes as $attributes) {
+                $members->add($this->formatMember('incomes', $attributes));
+            }
+        }
 
-		// liabilities (many)
+        // expenses (many)
 
-		if (in_array("liabilities", $filter))
-		{
-			$liabilities = $this->liabilities()->get();
-			foreach ($liabilities as $attributes)
-			{
-				$members->add($this->formatMember("liabilities", $attributes));
-			}
-		}
+        if (in_array('expenses', $filter)) {
+            $expenses = $this->expenses()->get();
+            foreach ($expenses as $attributes) {
+                $members->add($this->formatMember('expenses', $attributes));
+            }
+        }
 
-		// incomes (many)
-
-		if (in_array("incomes", $filter))
-		{
-			$incomes = $this->incomes()->get();
-			foreach ($incomes as $attributes)
-			{
-				$members->add($this->formatMember("incomes", $attributes));
-			}
-		}
-
-		// expenses (many)
-
-		if (in_array("expenses", $filter))
-		{
-			$expenses = $this->expenses()->get();
-			foreach ($expenses as $attributes)
-			{
-				$members->add($this->formatMember("expenses", $attributes));
-			}
-		}
-
-	    return $members;
-
+        return $members;
     }
 
     public static function foreignKeyName()
@@ -532,13 +474,13 @@ class Application extends Model
         return Application::FOREIGN_KEY_NAME;
     }
 
-	private function formatMember($type, $attributes) {
-
-		return [
-				"id" => $attributes->id,
-				"type" => $type,
-				"attributes" => $attributes
-				];
+    private function formatMember($type, $attributes)
+    {
+        return [
+                'id' => $attributes->id,
+                'type' => $type,
+                'attributes' => $attributes,
+                ];
     }
 
     // gets the primary application (person) through a person's priority in part
@@ -548,7 +490,7 @@ class Application extends Model
         $people = $this->people()->get();
 
         $primaryApplicant = null;
-        foreach($people as $person) {
+        foreach ($people as $person) {
             if ($person->isPrimaryApplicant()) {
                 $primaryApplicant = $person;
                 break;
@@ -565,7 +507,7 @@ class Application extends Model
         $businesses = $this->businesses()->get();
 
         $primaryBusiness = null;
-        foreach($businesses as $business) {
+        foreach ($businesses as $business) {
             if ($business->isPrimaryBusiness()) {
                 $primaryBusiness = $business;
                 break;
@@ -577,14 +519,14 @@ class Application extends Model
 
     public function primaryApplicantId()
     {
-        return !is_null($this->primaryApplicant()) ? $this->primaryApplicant()->id : (!is_null($this->primaryBusiness()) ? $this->primaryBusiness()->id : null);
+        return ! is_null($this->primaryApplicant()) ? $this->primaryApplicant()->id : (! is_null($this->primaryBusiness()) ? $this->primaryBusiness()->id : null);
     }
 
     public function applicationType()
     {
         if ($this->isConsumer()) {
             return $this->consumerAppType();
-        } else if ($this->isCommercial()) {
+        } elseif ($this->isCommercial()) {
             return $this->commercialAppType();
         }
     }
@@ -592,12 +534,12 @@ class Application extends Model
     public function isCommercial()
     {
         // ! will return false if no loan is present
-        return $this->loan()->exists() ? ($this->loan->finance_for_business_purposes == "Yes" ? true : false) : false;
+        return $this->loan()->exists() ? ($this->loan->finance_for_business_purposes == 'Yes' ? true : false) : false;
     }
 
     public function isConsumer()
     {
-        return !$this->isCommercial();
+        return ! $this->isCommercial();
     }
 
     public function consumerAppType()
@@ -606,29 +548,27 @@ class Application extends Model
         $nonBorrowingSpouseCount = 0;
 
         if ($this->people()->exists()) {
-
             foreach ($this->people()->get() as $person) {
                 if ($person->parentParts()->exists() && $person->parentParts()->first()->kind()->exists()) {
-                    if ($person->parentParts()->first()->kind->id == "3-2") {
+                    if ($person->parentParts()->first()->kind->id == '3-2') {
                         $personApplicantCount++;
                     }
 
-                    if ($person->parentParts()->first()->kind->id == "3-6") {
+                    if ($person->parentParts()->first()->kind->id == '3-6') {
                         $nonBorrowingSpouseCount++;
                     }
                 }
             }
 
             if ($personApplicantCount === 1 && $nonBorrowingSpouseCount === 1) {
-                return "Consumer - Individual - Non Borrowing Spouse";
-            } else if ($personApplicantCount > 1) {
-                return "Consumer - Joint";
-            } else if ($personApplicantCount === 1) {
-                return "Consumer - Individual";
+                return 'Consumer - Individual - Non Borrowing Spouse';
+            } elseif ($personApplicantCount > 1) {
+                return 'Consumer - Joint';
+            } elseif ($personApplicantCount === 1) {
+                return 'Consumer - Individual';
             }
         }
         // ! is consumer but no applicant
-        return null;
     }
 
     public function commercialAppType()
@@ -636,36 +576,36 @@ class Application extends Model
         if ($this->loan()->exists() && $this->loan()->first()->kind()->exists()) {
             switch ($this->loan()->first()->kind->id) {
                 // is commercial loan
-                case "2-2" : return "Commercial - Company";
+                case '2-2': return 'Commercial - Company';
                             break;
-                case "2-3" : return "Commercial - Partnership";
+                case '2-3': return 'Commercial - Partnership';
                             break;
                 // is trust loan
-                case "2-4" :  $trustee = $this->primaryBusiness()->childParts()->first()->child()->first();
-                            if ($trustee->kind->id == "4-2") {
+                case '2-4':  $trustee = $this->primaryBusiness()->childParts()->first()->child()->first();
+                            if ($trustee->kind->id == '4-2') {
                                 // trustee is individual
-                                return "Commercial - Trust - Individual Trustee";
-                            } else if ($trustee->kind->id == "5-2") {
+                                return 'Commercial - Trust - Individual Trustee';
+                            } elseif ($trustee->kind->id == '5-2') {
                                 // trustee is business
-                                return "Commercial - Trust - Company Trustee";
+                                return 'Commercial - Trust - Company Trustee';
                             }
                             break;
                 // is individual loan
-                case "2-5" : return "Commercial - PAYG Chattel Mortgage";
+                case '2-5': return 'Commercial - PAYG Chattel Mortgage';
                             break;
-                case "2-6" : return "Commercial - Sole Trader";
+                case '2-6': return 'Commercial - Sole Trader';
                             break;
             }
         } else {
             // ! is commercial but no loan or kind in loan present
-            return null;
+            return;
         }
     }
 
     public function primaryApplicantType()
     {
-        return !is_null($this->primaryApplicant()) ? ($this->primaryApplicant() instanceof \App\Models\Application\Person ? 'people' : 'businesses') :
-                (!is_null($this->primaryBusiness()) ? 'businesses' : null);
+        return ! is_null($this->primaryApplicant()) ? ($this->primaryApplicant() instanceof \App\Models\Application\Person ? 'people' : 'businesses') :
+                (! is_null($this->primaryBusiness()) ? 'businesses' : null);
     }
 
     public function loanAmount()
@@ -677,7 +617,7 @@ class Application extends Model
                 $total_loan_amount += $purchase->required_loan_amount;
             }
         } else {
-	        $total_loan_amount = $this->loan()->exists() ? $this->loan()->first()->lead_loan_amount : null;
+            $total_loan_amount = $this->loan()->exists() ? $this->loan()->first()->lead_loan_amount : null;
         }
 
         return $total_loan_amount;
@@ -688,27 +628,28 @@ class Application extends Model
         $flowStatus = $this->flowStatuses()->first();
         $flow = $flowStatus->flow;
 
-        $last_step = Step::where('flow_id',$flow->id)->max('index');
+        $last_step = Step::where('flow_id', $flow->id)->max('index');
 
         if ($last_step) {
             return $last_step;
         }
-
     }
 
     // * Definition found here: https://positivegroup.atlassian.net/browse/FLEX1-5871
-    public function isGuest() {
+    public function isGuest()
+    {
         return $this->owner()->doesntExist();
     }
 
-    public function isMine($user = null) {
-
+    public function isMine($user = null)
+    {
         $authUser = null;
 
-        if(!$this->isGuest()){
-            $authUser = !is_null($user) ? $user->id : Auth::user()->id;
-        } 
-        return !$this->isGuest() && $this->owner->id == $authUser;
+        if (! $this->isGuest()) {
+            $authUser = ! is_null($user) ? $user->id : Auth::user()->id;
+        }
+
+        return ! $this->isGuest() && $this->owner->id == $authUser;
     }
 
     public function accessible($action, $user = null)
@@ -718,27 +659,24 @@ class Application extends Model
         // an application is accesible to a user if the application is:
         /**
          * 1) a guest app or
-         * 2) the auth user has permission to access them
+         * 2) the auth user has permission to access them.
          */
-        $authUser = !is_null($user) ? $user : Auth::user();
+        $authUser = ! is_null($user) ? $user : Auth::user();
 
-        if ($authUser)
-        {
+        if ($authUser) {
             if ($authUser->hasPermission($action, $resource, 'all')) {
                 return true;
             }
 
             if ($authUser->hasPermission($action, $resource, 'group')) {
-
                 $appGroup = $this->group()->first();
 
-                if ( $authUser->groups()->where('id', $appGroup->id)->exists() ) {
+                if ($authUser->groups()->where('id', $appGroup->id)->exists()) {
                     return true;
                 }
             }
 
-            if ($authUser->hasPermission($action, $resource, 'own'))
-            {
+            if ($authUser->hasPermission($action, $resource, 'own')) {
                 $ownerAndUsers = array_merge(
                     $this->owner()->pluck('id')->toArray(),
                     $this->users()->pluck('id')->toArray()
@@ -752,8 +690,7 @@ class Application extends Model
             if ($this->isGuest() && $authUser->hasPermission($action, $resource, 'guest')) {
                 return true;
             }
-        }
-        else {
+        } else {
             if ($this->isGuest() && Resources::hasBasePermissions($action, $resource, 'guest')) {
                 return true;
             }
@@ -768,11 +705,11 @@ class Application extends Model
      */
     public function scopeDrafts($query)
     {
-        $noSfLead = function($query) {
+        $noSfLead = function ($query) {
             $query->whereNull('sf_lead');
         };
 
-        $activeUsers = function($query) {
+        $activeUsers = function ($query) {
             $query->where('active', 1);
         };
 
@@ -794,7 +731,7 @@ class Application extends Model
         //     $query->whereHas('group', $groupFilter);
         // };
 
-        /**
+        /*
          * note:
          * * when function - https://laravel.com/docs/6.x/queries#conditional-clauses
          */
@@ -813,13 +750,16 @@ class Application extends Model
 
         if (($guids = getMiddlewareData('StoreKeys', 'keys.guids')) &&
             Resources::hasBasePermissions('read', 'applications', 'guest')) {
-
             $records = $records->merge(self::whereDoesntHave('users')->whereIn('guid', $guids)->get());
         }
 
-        if ( is_null($user) ) return $records;
+        if (is_null($user)) {
+            return $records;
+        }
 
-        if ($user->canRead('all', self::TYPE)) return $records->merge(self::all());
+        if ($user->canRead('all', self::TYPE)) {
+            return $records->merge(self::all());
+        }
 
         $groups = [];
 
@@ -828,21 +768,19 @@ class Application extends Model
         }
 
         if ($groups) {
-
-            $_filterByGroups = function($query) use ($groups) {
+            $_filterByGroups = function ($query) use ($groups) {
                 $query->whereIn('id', $groups);
             };
 
             $records = $records->merge(self::whereHas('group', $_filterByGroups)->get());
         }
 
-        if ($user->canRead('own', self::TYPE))
-        {
-            $records = $records->merge(self::whereHas('owner', function($query) use ($user) {
+        if ($user->canRead('own', self::TYPE)) {
+            $records = $records->merge(self::whereHas('owner', function ($query) use ($user) {
                 $query->where('id', $user->id);
             })->get());
 
-            $records = $records->merge(self::whereHas('users', function($query) use ($user) {
+            $records = $records->merge(self::whereHas('users', function ($query) use ($user) {
                 $query->where('id', $user->id);
             })->get());
         }
@@ -896,15 +834,14 @@ class Application extends Model
     public function getMostRecentFlowStatus()
     {
         $flowStatus = $this->flowstatuses;
+
         return $flowStatus->sortByDesc('created_at')->first();
     }
 
     public function getPrimaryPerson()
     {
-        if ($this->primaryApplicantType() != "businesses") {
-
-           $resource = $this->primaryApplicant();
-
+        if ($this->primaryApplicantType() != 'businesses') {
+            $resource = $this->primaryApplicant();
         } else {
 
             // if Commercial, get related people record (Director)
@@ -913,17 +850,15 @@ class Application extends Model
                 ->whereNotNull('child_partable_id')
                 ->first();
 
-            if (!empty($childPartPeople)) {
-
+            if (! empty($childPartPeople)) {
                 $resource = $this->application->people()
                     ->where('id', $childPartPeople->child_partable_id)
                     ->first();
-           } else {
+            } else {
                 $resource = null;
             }
         }
 
         return $resource;
     }
-
 }
