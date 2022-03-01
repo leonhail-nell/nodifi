@@ -227,11 +227,16 @@ class QuoteController extends NodifiApiController
         $this->checkExistLenders($includedLenders);
 
         foreach ($includedLenders as $key => $lender) {
+            
             if (isset($nv1Lenders[$lender])) {
+                
                 $result['lenders'][$lender] = $nv1Lenders[$lender];
                 unset($includedLenders[$key]);
+                
             } else {
+                
                 if(substr($lender,0,3) == "api"){
+                    
                     $nonProxyLenders = new LenderApiController($lender, $application);
                     $nonProxyLenders = $nonProxyLenders->run();
 
@@ -239,6 +244,7 @@ class QuoteController extends NodifiApiController
                         $result['lenders'] = array_merge($result['lenders'], $nonProxyLenders);
                         unset($includedLenders[$key]);
                     }
+                    
                 }
             }
         }
