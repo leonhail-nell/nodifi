@@ -25,10 +25,10 @@ class CreateUsernameTest extends TenantedTestCase
     public function usernameProvider(): array
     {
         return [
-            ['Michael', 'Dyrynda', 'michael.dyrynda'],
-            ['John Wayne', "O'Sullivan", 'johnwayne.osullivan'],
-            ['D@dgy', 'McDodgef4c3', 'ddgy.mcdodgef4c3'],
-            ['Period.Is', 'Allowed', 'period.is.allowed'],
+            'simple' => ['Michael', 'Dyrynda', 'michael.dyrynda'],
+            'apostrophe' => ['John Wayne', "O'Sullivan", 'johnwayne.osullivan'],
+            'symbols' => ['D@dgy', 'McDodgef4c3', 'ddgy.mcdodgef4c3'],
+            'period' => ['Period.Is', 'Allowed', 'period.is.allowed'],
         ];
     }
 }
