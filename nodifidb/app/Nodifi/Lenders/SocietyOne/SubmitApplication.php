@@ -13,7 +13,7 @@ class SubmitApplication extends BaseApi
 
     private $request;
     private $endpoint = 'submit-application';
-    private $payload;
+
 
     protected function runLender()
     {

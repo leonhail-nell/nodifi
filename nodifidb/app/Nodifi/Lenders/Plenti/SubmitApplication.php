@@ -11,13 +11,10 @@ class SubmitApplication extends BaseApi
 {
     use Plenti;
 
-    const TERM_GROUP_SLUG = 'plenti-asset-submission';
-
     private $endpoint = 'lenderApplication';
 
     private $request;
     private $param = '?version=v2';
-    private $payload;
 
     protected function runLender()
     {
@@ -59,9 +56,7 @@ class SubmitApplication extends BaseApi
         $person = $application->getPrimaryPerson();
 
         // * Terms and Conditions -------------------------------------
-        $terms = LenderHelpers::getTermsPerLender(self::TERM_GROUP_SLUG);
         $commitments = $application->commitments;
-        $commitedTerms = LenderHelpers::getCommitedTermPerLender($commitments, $terms);
 
         //* Quote -------------------------------------
         $quote = $application->quote;
@@ -194,22 +189,24 @@ class SubmitApplication extends BaseApi
                     'vehicleCondition' => $purchase->condition ?? null,
                     'modelYear' => $purchase->year_of_manufacture ?? null,
                 ],
-                'termsAndConditions' => [
-                    'privacyAgreement' => LenderHelpers::getCommitment($commitedTerms, 'plenti-privacy-001'),
-                    'creditReportingAgreement' => LenderHelpers::getCommitment($commitedTerms, 'plenti-credit-reporting-001'),
-                    'creditGuideConfirmation' => LenderHelpers::getCommitment($commitedTerms, 'plenti-credit-guide-001'),
-                ],
                 'borrowerMetaInfo' => [
                     'sourceFromApi' => true,
                 ],
             ],
         ];
 
+        //* Temporary use the personal terms anc conditions for all loan types
+        foreach ($this->enums['terms']['personal'] as $key => $term) {
+
+            $this->payload['Application']['termsAndConditions'][$key] = $this->commit($commitments,$term);
+
+        }
+
         //* Require the following attributes if quoted_balloon is greater than 0
 
         if (!empty($loan->quoted_balloon) && $loan->quoted_balloon > 0) {
             
-            $this->payload['Application']['termsAndConditions']['balloonPaymentConsentConfirmation'] = LenderHelpers::getCommitment($commitedTerms, 'plenti-balloon-001');
+            $this->payload['Application']['termsAndConditions']['balloonPaymentConsentConfirmation'] = $this->commit($commitments,$this->enums['terms']['asset']['balloonPaymentConsentConfirmation']);
 
             $baloonPayment = [
                 'enableBalloonPayment' => ! empty($loan->quoted_balloon) ? true : false,

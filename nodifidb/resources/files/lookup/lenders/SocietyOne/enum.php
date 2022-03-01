@@ -88,6 +88,14 @@ return [
     'loan_type' => [
         'Unsecured' => 'Unsecured',
         'Asset Finance' => 'Secured '
+    ],
+
+    'terms' => [
+        'personal' => [
+            'privacyDisclosureStatement' => 'society-privacy-disclosure-001',
+            'electronicCommunicationConsent' => 'society-privacy-disclosure-001',
+            'creditCheckConsent' => 'society-credit-check-001' 
+        ]
     ]
 
 ];

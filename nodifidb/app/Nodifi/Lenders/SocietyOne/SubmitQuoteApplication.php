@@ -15,14 +15,12 @@ class SubmitQuoteApplication extends BaseApi
 
     private $request;
     private $endpoint = 'get-quote';
-    private $payload;
 
     protected function runLender()
     {
         $this->setPayload();
-
         $this->setRequest();
-
+        
         $response = $this->post($this->request, $this->endpoint);
 
         if (is_array($response)) {
@@ -106,13 +104,13 @@ class SubmitQuoteApplication extends BaseApi
                 'employmentType' => $this->enums['income_type'][$income->employment_job_status],
                 'currentEmploymentTimeYears' => (int) $this->getNumberOfStay($income->start_date, Carbon::now()->format('Y-m-d'), 'y') ?? 0,
                 'currentEmploymentTimeMonths' => (int) $this->getNumberOfStay($income->start_date, Carbon::now()->format('Y-m-d'), 'm') ?? 0,
-            ],
-            'termsAndConditions' => [
-                'privacyDisclosureStatement' => $this->commit($commitments, 'society-privacy-disclosure-001'),
-                'electronicCommunicationConsent' => $this->commit($commitments, 'society-privacy-disclosure-001'),
-                'creditCheckConsent' => $this->commit($commitments, 'society-credit-check-001')
             ]
         ];
+
+        foreach ($this->enums['terms']['personal'] as $key => $term) {
+
+            $this->payload['termsAndConditions'][$key] = $this->commit($commitments,$term);
+        }
 
         if (isset($address['Previous Address'])) {
 
