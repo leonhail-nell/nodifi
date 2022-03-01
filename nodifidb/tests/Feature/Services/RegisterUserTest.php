@@ -61,7 +61,7 @@ class RegisterUserTest extends TenantedTestCase
      * @test
      * @dataProvider invalidCreationUsers
      */
-    public function it_only_registers_users_for_authorised_users($actor)
+    public function it_only_registers_users_for_authorised_requests(string $actor)
     {
         $username = TenantUserHelpers::createUsername('Invalid', 'User');
 
