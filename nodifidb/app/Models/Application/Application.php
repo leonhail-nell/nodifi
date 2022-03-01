@@ -32,7 +32,8 @@ class Application extends Model
     {
         parent::boot();
         self::creating(function ($model) {
-            $model->guid = (string) Str::uuid();
+            // Only generate a guid if one has not already been set
+            $model->guid = blank($model->guid) ? (string) Str::uuid() : $model->guid;
         });
     }
 
