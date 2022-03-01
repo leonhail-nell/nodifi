@@ -2,11 +2,15 @@
 
 namespace App\Http\Controllers\Auth;
 
+use App\Events\Application\Created;
 use App\Http\Controllers\Controller;
+use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Application;
+use App\Nodifi\Services\AppTemplateService;
 use App\User;
 use CloudCreativity\LaravelJsonApi\Auth\AuthorizesRequests;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
@@ -14,6 +18,8 @@ use Illuminate\Validation\Rule;
 class AuthoriseSalesForceCanvas extends Controller
 {
     use AuthorizesRequests;
+
+    protected Application $application;
 
     protected Request $request;
 
@@ -27,6 +33,7 @@ class AuthoriseSalesForceCanvas extends Controller
         $this->ensureContextPresent();
         $this->ensureSignatureValid();
         $this->ensureValidContext();
+        $this->ensureApplicationExists();
         $this->ensureUserCanAccessApplication();
 
         return Redirect::away(
@@ -90,17 +97,32 @@ class AuthoriseSalesForceCanvas extends Controller
         ]);
     }
 
-    private function fetchPersonalAccessToken(): string
+    private function ensureApplicationExists(): bool
     {
-        return $this->user->createToken('SalesForce Canvas')->accessToken;
+        if (! $application = Resources::getModel('applications')::firstWhere('guid', $this->request->input('context.environment.parameters.oppData.guid'))) {
+            $application = Resources::getModel('applications')->create([
+                'guid' => $this->request->input('context.environment.parameters.oppData.guid'),
+            ]);
+
+            AppTemplateService::makeTemplate($application, 'ConsumerIndividual');
+
+            Event::dispatch(new Created($application, []));
+        }
+
+        $this->application = $application;
+
+        return true;
     }
 
     private function ensureUserCanAccessApplication()
     {
-        $this->user = User::firstWhere('username', $this->request->input('context.environment.parameters.nodUserData.nodifiUsername'));
+        $this->user = Resources::getModel('users')::firstWhere('username', $this->request->input('context.environment.parameters.nodUserData.nodifiUsername'));
 
-        abort_unless(Application::firstWhere([
-            'guid' => $this->request->input('context.environment.parameters.oppData.guid'),
-        ])->accessible('update', $this->user), 403);
+        abort_unless($this->application->accessible('update', $this->user), 403);
+    }
+
+    private function fetchPersonalAccessToken(): string
+    {
+        return $this->user->createToken('SalesForce Canvas')->accessToken;
     }
 }

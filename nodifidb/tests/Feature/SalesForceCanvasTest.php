@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\Tests\FactoryHelpers;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Str;
@@ -231,6 +232,40 @@ class SalesForceCanvasTest extends TenantedTestCase
                 'signed_request' => $this->signedContext($payload),
             ]))
             ->assertForbidden();
+    }
+
+    /** @test */
+    public function it_creates_an_application_record_if_a_non_existent_guid_is_provided()
+    {
+        Config::set(['salesforce.canvas.consumer_secret' => 'super-secret']);
+
+        $this->createClient(null, true);
+
+        $payload = [
+            'context' => [
+                'environment' => [
+                    'parameters' => [
+                        'nodUserData' => [
+                            'tenant' => 'some tenant',
+                            'nodifiUsername' => ($user = FactoryHelpers::factory('users')->state('active')->create())->username,
+                            'active' => true,
+                        ],
+                        'oppData' => [
+                            'guid' => ($guid = (string) Str::uuid()),
+                        ],
+                    ],
+                ],
+            ],
+        ];
+
+        $this
+            ->post(route('authorise-salesforce-canvas', [
+                'signed_request' => $this->signedContext($payload),
+            ]))
+            ->assertRedirectContains(getNodifiCloudUrl('/login/salesforce/redirect', ['access_token' => '']));
+
+        $this->assertSame(1, $user->tokens()->count());
+        $this->assertTrue(Resources::getModel('applications')::where('guid', $guid)->exists());
     }
 
     private function signPayload(string $payload)
