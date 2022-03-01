@@ -112,5 +112,35 @@ return [
     'other_loan_current_balance' => ['Novated Lease', 'Other Asset Loan', 'Interest-Free (non-card)', 'Loan as Guarantor', 'Other Loan', 'Pay-Day Loan', 'Unsecured Personal Loan', 'Line of Credit - Secured', 'HECS-HELP', 'Other Liability', 'Outstanding Taxation', 'Line of Credit - Unsecured', 'Overdraft', 'Car Loan'],
 
     'mortgage_current_balance' => ['Mortgage - Investment', 'Mortgage - Owner Occupied'],
+    
+    'access_seeker_authorisation' => [
+        'individual' => 'now-access-001',
+        'joint'      => 'now-access-002'
+    ],
+    
+    'accuracy_acknowledgement' => [
+        'individual' => 'now-accuracy-001',
+        'joint'      => 'now-accuracy-002'
+    ],
+    
+    'privacy_consent_provided' => [
+        'individual' => 'now-privacy-001',
+        'joint'      => 'now-privacy-002'
+    ],
+    
+    'discretionary_expenses_acknowledgement' => [
+        'individual' => 'now-discretionary-expenses-001',
+        'joint'      => 'now-discretionary-expenses-002'
+    ],
+    
+    'electronic_communication_acknowledgement' => [
+        'individual' => 'now-electronic-communication-001',
+        'joint'      => 'now-electronic-communication-002'
+    ],
+    
+    'equifax_ve_acknowledgement' => [
+        'individual' => 'now-equifax-verification-exchange-001',
+        'joint'      => 'now-equifax-verification-exchange-002'
+    ],
 
 ];

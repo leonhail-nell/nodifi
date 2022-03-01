@@ -66,6 +66,14 @@ class TermGroupsBaseData
                 "now-equifax-verification-exchange-002",
             ],
         ],
+        [
+            'slug' => 'society-pl-submission',
+            'description' => 'Used for Society One Personal Loan submission',
+            'terms' => [
+                "society-credit-check-001",
+                "society-privacy-disclosure-001"
+            ],
+        ],
     ];
 
     public static function termGroups()

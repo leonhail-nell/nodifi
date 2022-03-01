@@ -1,30 +1,40 @@
 <?php
 
-namespace App\Nodifi\Lenders\NowFinance\Quote;
+namespace App\Nodifi\Lenders\NowFinance;
 
-use App\Nodifi\Lenders\NowFinance\BaseApi;
+// use App\Nodifi\Lenders\NowFinance\BaseApi;
+use App\Nodifi\Lenders\BaseApi;
+use App\Nodifi\Lenders\Traits\NowFinance as NowFinanceTraits;
+use App\Http\Helpers\Tests\CommonHelpers;
 use Illuminate\Support\Facades\Log;
 
-class Personal extends BaseApi
+class RunQuote extends BaseApi
 {
+    use NowFinanceTraits;
     private $endpoint = 'getCustomerRate';
+    
+    const CONFIG_PATH_WINDOWS = 'resources\files\lookup\lenders\NowFinance';
+    const CONFIG_PATH_LINUX = 'resources/files/lookup/lenders/NowFinance';
 
     protected function runLender()
     {
         $application = $this->data();
-
-        $payload = $this->preparePayload($application);
-        $validate = $this->getValidation($payload);
+        
+        $this->setDefaultQuoteResponse();
+        $this->setPayload();
+        
+        $validationPath = CommonHelpers::isWindows() ? self::CONFIG_PATH_WINDOWS.'\validation.php' : self::CONFIG_PATH_LINUX.'/validation.php';
+        $validate = $this->validate($this->payload,$validationPath);
 
         if (! $validate->fails()) {
-            $this->setRequest($this->endpoint, $payload);
-            $results = $this->post($payload);
+            $this->setRequest();
+            $results = $this->post($this->request, $this->endpoint);
 
             if (! isset($results['code'])) {
                 $this->formatResponse($results, $application);
 
                 if (empty($this->quoteResponse['actual-payment'])) {
-                    Log::debug('Application ID: '.$application->id.' | NowFinance is not quotable. | Payload : '.json_encode($payload));
+                    Log::debug('Application ID: '.$application->id.' | NowFinance is not quotable. | Payload : '.json_encode($this->payload));
 
                     return false;
                 }
@@ -32,7 +42,7 @@ class Personal extends BaseApi
                 $this->quoteResponse['status'] = $results;
             }
         } else {
-            Log::debug('Application ID: '.$application->id.' | NowFinance unable to run: '.$validate->errors()->first().' | Payload : '.json_encode($payload));
+            Log::debug('Application ID: '.$application->id.' | NowFinance unable to run: '.$validate->errors()->first().' | Payload : '.json_encode($this->payload));
 
             return false;
         }
@@ -40,8 +50,9 @@ class Personal extends BaseApi
         return $this->quoteResponse;
     }
 
-    private function preparePayload($application)
+    protected function setPayload()
     {
+        $application = $this->data();
         $loan = $application->loan;
         $person = $application->primaryApplicant();
 
@@ -49,12 +60,26 @@ class Personal extends BaseApi
         $requestedBrokerFee = $loan->requested_broker_fee ?? 0;
         $originationFee = min($requestedBrokerFee, $orginationFeeCriteria);
 
-        return [
+        $this->payload = [
             'score' => $person->comprehensive_credit_score,
             'loan_amount' => $loan->lead_loan_amount,
             'term_in_months' => $loan->quoted_term_months,
             'billing_frequency' => $this->enums['billing_frequency'][$loan->requested_payment_frequency],
             'origination_fee' => $originationFee,
+        ];
+    }
+    
+    protected function setRequest()
+    {
+        $tokenKey = config('services.'.strtolower(str_replace(" ", "-", $this->lenderName)).'.token-key');
+        
+        $this->request = [
+            'headers' => [
+                'Content-Type' => 'application/json',
+                'Accept' => 'application/json',
+                'Authorization' => 'Bearer '.$tokenKey,
+            ],
+            'body' => json_encode($this->payload),
         ];
     }
 
@@ -99,4 +124,5 @@ class Personal extends BaseApi
             }
         }
     }
+    
 }
