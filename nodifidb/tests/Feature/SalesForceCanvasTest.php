@@ -272,6 +272,7 @@ class SalesForceCanvasTest extends TenantedTestCase
         tap(Resources::getModel('applications')->firstWhere('guid', $guid), function (Application $application) use ($user) {
             $this->assertTrue($application->owner->is($user));
             $this->assertTrue($application->users()->where('user_id', $user->id)->exists());
+            $this->assertTrue($application->has('calculation')->exists());
         });
     }
 

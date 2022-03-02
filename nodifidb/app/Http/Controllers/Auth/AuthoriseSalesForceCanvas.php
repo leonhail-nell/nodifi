@@ -6,7 +6,9 @@ use App\Events\Application\Created;
 use App\Http\Controllers\Controller;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Application;
+use App\Nodifi\Service;
 use App\Nodifi\Services\AppTemplateService;
+use App\Nodifi\Services\CalculateService;
 use App\User;
 use CloudCreativity\LaravelJsonApi\Auth\AuthorizesRequests;
 use Illuminate\Http\Request;
@@ -136,6 +138,14 @@ class AuthoriseSalesForceCanvas extends Controller
             Auth::login($this->user);
 
             Event::dispatch(new Created($application, []));
+
+            Service::$routeName = 'calculate';
+
+            (new CalculateService([
+                'data' => [
+                    'application-id' => $application->id,
+                ],
+            ], false))->run();
         }
 
         $this->application = $application;
