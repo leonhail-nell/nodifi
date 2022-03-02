@@ -273,6 +273,9 @@ class SalesForceCanvasTest extends TenantedTestCase
             $this->assertTrue($application->owner->is($user));
             $this->assertTrue($application->users()->where('user_id', $user->id)->exists());
             $this->assertTrue($application->has('calculation')->exists());
+            $this->assertTrue($application->whereHas('loan', function ($query) {
+                $query->where('loan_type', 'Asset Finance');
+            })->exists());
         });
     }
 
