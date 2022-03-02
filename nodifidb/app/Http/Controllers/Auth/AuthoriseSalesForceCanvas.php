@@ -128,11 +128,14 @@ class AuthoriseSalesForceCanvas extends Controller
     private function ensureApplicationExists(): void
     {
         if (! $application = Resources::getModel('applications')::firstWhere('guid', $this->request->input('context.environment.parameters.oppData.guid'))) {
+            /** @var \App\Models\Application\Application $application */
             $application = Resources::getModel('applications')->create([
                 'guid' => $this->request->input('context.environment.parameters.oppData.guid'),
             ]);
 
             AppTemplateService::makeTemplate($application, 'ConsumerIndividual');
+
+            $application->loan->update(['loan_type' => 'Asset Finance']);
 
             // Login the request user, such that they are attached as the application owner
             Auth::login($this->user);
