@@ -313,6 +313,50 @@ class SalesForceCanvasTest extends TenantedTestCase
         })->exists());
     }
 
+    /** @test */
+    public function it_does_not_override_the_opportunity_id_if_it_is_already_set()
+    {
+        Config::set(['salesforce.canvas.consumer_secret' => 'super-secret']);
+
+        $this->createClient(null, true);
+
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')->create();
+        $application->sub()->create([
+            'sf_opportunity' => 'alreadyset',
+        ]);
+
+        $payload = [
+            'context' => [
+                'environment' => [
+                    'parameters' => [
+                        'nodUserData' => [
+                            'tenant' => 'some tenant',
+                            'nodifiUsername' => ($user = FactoryHelpers::factory('users')->state('active')->create())->username,
+                            'active' => true,
+                        ],
+                        'oppData' => [
+                            'guid' => $application->guid,
+                            'oppId' => 'thisistheoppid',
+                        ],
+                    ],
+                ],
+            ],
+        ];
+
+        $this
+            ->post(route('authorise-salesforce-canvas', [
+                'signed_request' => $this->signedContext($payload),
+            ]))
+            ->assertRedirectContains(getNodifiCloudUrl('/login/salesforce/redirect', ['access_token' => '']));
+
+        $this->assertSame(1, $user->tokens()->count());
+        $this->assertTrue(Resources::getModel('applications')::where('guid', $application->guid)->exists());
+        $this->assertTrue(Resources::getModel('applications')::whereHas('sub', function ($query) {
+            $query->where('sf_opportunity', 'alreadyset');
+        })->exists());
+    }
+
     private function signPayload(string $payload)
     {
         return base64_encode(
