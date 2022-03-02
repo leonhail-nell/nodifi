@@ -101,10 +101,13 @@ class MakeLenderClass extends GeneratorCommand
      */
     protected function getStub()
     {
-        $classNamePrefix = substr($this->getNameInput(),0,3);
+        $classNameRun = substr($this->getNameInput(),0,3);
+        $classNameSubmit = substr($this->getNameInput(),0,6);
         
-        if(isset($this->prefixArray[$classNamePrefix])){
-            return  app_path().'/Console/Commands/Stubs/lenders/create-'.$this->prefixArray[$classNamePrefix].'.stub';
+        if(isset($this->prefixArray[$classNameRun])){
+            return  app_path().'/Console/Commands/Stubs/lenders/create-'.$this->prefixArray[$classNameRun].'.stub';
+        } else if (isset($this->prefixArray[$classNameSubmit])) {
+            return  app_path().'/Console/Commands/Stubs/lenders/create-'.$this->prefixArray[$classNameSubmit].'.stub';
         } else {
             throw new InvalidArgumentException("Class name should have prefixes like Run or Submit.");
         }
