@@ -10,6 +10,7 @@ use App\Nodifi\Services\AppTemplateService;
 use App\User;
 use CloudCreativity\LaravelJsonApi\Auth\AuthorizesRequests;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\Support\Str;
@@ -47,11 +48,17 @@ class AuthoriseSalesForceCanvas extends Controller
         );
     }
 
+    /**
+     * @throws \Symfony\Component\HttpKernel\Exception\HttpException
+     */
     private function ensureSecretConfigured(): void
     {
         abort_if(blank(config('salesforce.canvas.consumer_secret')), 500, 'Integration not configured.');
     }
 
+    /**
+     * @throws \Symfony\Component\HttpKernel\Exception\HttpException
+     */
     private function ensureContextPresent(): void
     {
         abort_unless($this->request->filled('signed_request'), 401, 'Invalid request.');
@@ -59,6 +66,9 @@ class AuthoriseSalesForceCanvas extends Controller
         abort_unless(Str::contains($this->request->input('signed_request'), '.'), 400, 'Invalid request.');
     }
 
+    /**
+     * @throws \Symfony\Component\HttpKernel\Exception\HttpException
+     */
     private function ensureSignatureValid(): void
     {
         [$signature, $context] = explode('.', $this->request->input('signed_request'));
@@ -75,6 +85,9 @@ class AuthoriseSalesForceCanvas extends Controller
         $this->request->merge(json_decode(base64_decode($context), true));
     }
 
+    /**
+     * @throws \Illuminate\Validation\ValidationException
+     */
     private function ensureValidContext(): void
     {
         $this->request->validate([
@@ -119,12 +132,13 @@ class AuthoriseSalesForceCanvas extends Controller
 
             AppTemplateService::makeTemplate($application, 'ConsumerIndividual');
 
+            // Login the request user, such that they are attached as the application owner
+            Auth::login($this->user);
+
             Event::dispatch(new Created($application, []));
         }
 
         $this->application = $application;
-
-        return true;
     }
 
     /**
