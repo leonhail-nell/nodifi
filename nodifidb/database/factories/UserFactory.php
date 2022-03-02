@@ -16,6 +16,16 @@ $factory->define(User::class, function (Faker $faker) {
     ];
 });
 
+$factory->afterCreating(User::class, function (User $user) {
+    if (! $user->userSetting) {
+        $user->userSetting()->create();
+    }
+
+    if ($user->roles->isEmpty()) {
+        $user->roles()->sync(['5-1']);
+    }
+});
+
 $factory->state(User::class, 'active', [
     'active' => 1,
 ]);
