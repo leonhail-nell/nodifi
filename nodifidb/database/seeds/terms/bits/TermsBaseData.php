@@ -108,6 +108,11 @@ class TermsBaseData
             'description' => '*single application',
             'content' => 'now/now-equifax-verification-exchange-001.jsonc',
         ],
+        [
+            'slug' => 'now-access-001',
+            'description' => '*single application',
+            'content' => 'now/now-access-001.jsonc',
+        ],
 
         // now - joint
 
@@ -135,6 +140,23 @@ class TermsBaseData
             'slug' => 'now-equifax-verification-exchange-002',
             'description' => '*joint application',
             'content' => 'now/now-equifax-verification-exchange-002.jsonc',
+        ],
+        [
+            'slug' => 'now-access-002',
+            'description' => '*joint application',
+            'content' => 'now/now-access-002.jsonc',
+        ],
+        
+        // society one pl-submission
+        [
+            'slug' => 'society-privacy-disclosure-001',
+            'description' => '',
+            'content' => 'society/society-privacy-disclosure-001.jsonc',
+        ],
+        [
+            'slug' => 'society-credit-check-001',
+            'description' => '',
+            'content' => 'society/society-credit-check-001.jsonc',
         ],
     ];
 

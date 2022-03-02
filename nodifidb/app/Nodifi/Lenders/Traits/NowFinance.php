@@ -346,46 +346,6 @@ trait NowFinance
         return $termCurrentResidential + $termPreviousResidential;
     }
 
-    public function getTermCommitments($params)
-    {
-        list($application,$termGroup,$isJointApp) = $params;
-
-        $terms = LenderHelpers::getTermsPerLender($termGroup);
-        $commitments = $application->commitments;
-        $commitedTerms = LenderHelpers::getCommitedTermPerLender($commitments, $terms);
-        $termSlugSuffix = ($isJointApp) ? '002' : '001';
-
-        if(!empty($commitedTerms)){
-            return [
-                "accuracy_acknowledgement"=> LenderHelpers::getCommitment($commitedTerms, "now-accuracy-".$termSlugSuffix),
-                "privacy_consent_provided"=> LenderHelpers::getCommitment($commitedTerms, "now-privacy-".$termSlugSuffix),
-                "discretionary_expenses_acknowledgement"=> LenderHelpers::getCommitment($commitedTerms, "now-discretionary-expenses-".$termSlugSuffix),
-                "electronic_communication_acknowledgement"=> LenderHelpers::getCommitment($commitedTerms, "now-electronic-communication-".$termSlugSuffix),
-                "equifax_ve_acknowledgement"=> LenderHelpers::getCommitment($commitedTerms, "now-equifax-verification-exchange-".$termSlugSuffix)
-            ];
-        } else {
-            return [
-                "accuracy_acknowledgement"=> false,
-                "privacy_consent_provided"=> false,
-                "discretionary_expenses_acknowledgement"=> false,
-                "electronic_communication_acknowledgement"=> false,
-                "equifax_ve_acknowledgement"=> false
-            ];
-        }
-        
-    }
-
-    public function getTermSlugsPerApplicationType()
-    {
-        return [
-            $termSlugs['accuracy_acknowledgement'][$type],
-            $termSlugs['privacy_consent_provided'][$type],
-            $termSlugs['discretionary_expenses_acknowledgement'][$type],
-            $termSlugs['electronic_communication_acknowledgement'][$type],
-            $termSlugs['equifax_ve_acknowledgement'][$type],
-        ];
-    }
-
     public function getMonthlyPayment($repaymentFrequency, $repaymentAmount)
     {
         if ($repaymentFrequency == 'weekly') {
