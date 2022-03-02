@@ -161,16 +161,26 @@ class AddLender extends Command
     {
         $path = base_path('config')."\\lenders.php";
         
+        $lenderKey = strtolower(str_replace(" ","-",$this->option('name')));
+        $lenderLogo = strtolower($this->getNameInput());
+        $lenderName = $this->option('name');
+        
+        if(strpos($this->files->get($path),$lenderKey) !== false) {
+            $this->error('Lender key already exists!');
+            return false;
+        }
+        
         $loanType = trim($this->option('type'));
         
         $fp = fopen($path,'c');
         fseek($fp, -5, SEEK_END);
-        fwrite($fp,"    'api-$loanType-newlender'  => ['lender-logo-newlender', 'New Lender', 'SubmitApplication'],\r\n];\r\n");
+        fwrite($fp,"    'api-$loanType-$lenderKey'  => ['lender-logo-$lenderLogo', '$lenderName', 'SubmitApplication'],\r\n];\r\n");
         fclose($fp);
         
         $this->info('Lender Config updated successfully.');
         
         Artisan::call('config:clear');
+        
     }
     
     /**
@@ -241,7 +251,7 @@ class AddLender extends Command
      */
     private function getNameInput()
     {
-        return trim($this->option('name'));
+        return str_replace(" ","",$this->option('name'));
     }
     
     /**
