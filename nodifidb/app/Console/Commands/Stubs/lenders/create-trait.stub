@@ -1,0 +1,12 @@
+<?php
+
+namespace App\Nodifi\Lenders\Traits;
+
+use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
+use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
+use App\Http\Helpers\LenderHelpers;
+
+trait DummyTrait
+{
+    // insert your methods here
+}

@@ -1,4 +1,4 @@
-# Adding a New NOD Lender
+# Adding New NOD Lender
 
 <!-- Table of Contents - right sidebar -->
   - [NOD Lenders](#nod-lenders)
@@ -90,6 +90,4 @@ You will need to refresh the cache so that the new config will be set.
 ```bash
 php artisan config:cache
 ```
-
----
 

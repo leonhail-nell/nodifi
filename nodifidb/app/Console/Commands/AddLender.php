@@ -1,0 +1,300 @@
+<?php
+
+namespace App\Console\Commands;
+
+
+use Symfony\Component\Console\Input\InputArgument;
+use Symfony\Component\Console\Exception\InvalidArgumentException;
+use Illuminate\Console\Command;
+use Illuminate\Filesystem\Filesystem;
+use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Artisan;
+
+class AddLender extends Command
+{
+    /**
+     * The name and signature of the console command.
+     *
+     * @var string
+     */
+    protected $signature = 'add:lender {--name= : Lender name} {--type= : Loan type}';
+
+    /**
+     * The console command description.
+     *
+     * @var string
+     */
+    protected $description = 'Create a new lender';
+    
+    /**
+     * The filesystem instance.
+     *
+     * @var \Illuminate\Filesystem\Filesystem
+     */
+    protected $files;
+    
+    /**
+     * The list of loan types.
+     *
+     * @var array
+     */
+    private $loanTypes = ['asset','personal'];
+    
+    /**
+     * Create a new controller creator command instance.
+     *
+     * @param  \Illuminate\Filesystem\Filesystem  $files
+     * @return void
+     */
+    public function __construct(Filesystem $files)
+    {
+        parent::__construct();
+        
+        $this->files = $files;
+    }
+    
+    /**
+     * Execute the console command.
+     *
+     * @return bool|null
+     *
+     * @throws \Illuminate\Contracts\Filesystem\FileNotFoundException
+     */
+    public function handle()
+    {
+        $this->checkArgsOpt();
+        
+        $name = $this->getDefaultNamespace();
+        
+        $this->buildClass('RunQuote',$name);
+        $this->buildClass('SubmitApplication',$name);
+        $this->buildTrait($name);
+        $this->buildEnum($name);
+        $this->appendConfig();
+    }
+    
+    /**
+     * Build the class.
+     *
+     * @param  string  $className
+     * @param  string  $name
+     * @return string
+     *
+     * @throws \Illuminate\Contracts\Filesystem\FileNotFoundException
+     */
+    private function buildClass($className, $name)
+    {
+        
+        $stub = $this->files->get($this->getStub($className));
+        
+        $stub = $this->replaceNamespace($stub,$name)->replaceClass($stub, $className)->replaceTrait($stub);
+        
+        $path = $this->getNamespace($name)."\\".$this->getNameInput()."\\".$className.".php";
+        
+        if(class_exists(str_replace('.php','',$path))){
+            $this->error('Lender '.$className.' Class already exists!');
+            return false;
+        }
+        
+        $this->makeDirectory($path);
+        
+        $this->files->put($path, $stub);
+        $this->info('Lender '.$className.' Class created successfully.');
+    }
+    
+    /**
+     * Build the trait with the given name.
+     *
+     * @param  string  $name
+     * @return string
+     *
+     * @throws \Illuminate\Contracts\Filesystem\FileNotFoundException
+     */
+    private function buildTrait($name)
+    {
+        $stub = $this->files->get($this->getStub());
+        $stub = $this->replaceTrait($stub);
+        $path = $this->getNamespace($name)."\Traits\\".$this->getNameInput().".php";
+        
+        if(trait_exists(str_replace('.php','',$path))){
+            $this->error('Lender Trait already exists!');
+            return false;
+        }
+        
+        $this->makeDirectory($path);
+        
+        $this->files->put($path, $stub);
+        $this->info('Lender Trait created successfully.');
+    }
+    
+    /**
+     * Build the enum with the given name.
+     *
+     * @return string
+     *
+     * @throws \Illuminate\Contracts\Filesystem\FileNotFoundException
+     */
+    private function buildEnum()
+    {
+        $stub = $this->files->get($this->getStub('enum'));
+        $path = base_path('resources\files\lookup\lenders')."\\".$this->getNameInput()."\\enum.php";
+        
+        if(file_exists($path)){
+            $this->error('Lender Enum already exists!');
+            return false;
+        }
+        
+        $this->makeDirectory($path);
+        
+        $this->files->put($path, $stub);
+        $this->info('Lender Enum created successfully.');
+    }
+    
+    /**
+     * Append the lender key in the config/lenders.php.
+     *
+     * @return string
+     *
+     * @throws \Illuminate\Contracts\Filesystem\FileNotFoundException
+     */
+    private function appendConfig()
+    {
+        $path = base_path('config')."\\lenders.php";
+        
+        $loanType = trim($this->option('type'));
+        
+        $fp = fopen($path,'c');
+        fseek($fp, -5, SEEK_END);
+        fwrite($fp,"    'api-$loanType-newlender'  => ['lender-logo-newlender', 'New Lender', 'SubmitApplication'],\r\n];\r\n");
+        fclose($fp);
+        
+        $this->info('Lender Config updated successfully.');
+        
+        Artisan::call('config:clear');
+    }
+    
+    /**
+     * 
+     * Get the stub file for the generator.
+     *
+     * @param  string  $type
+     * @return string
+     */
+    private function getStub($type='trait')
+    {
+        return  app_path().'/Console/Commands/Stubs/lenders/create-'.Str::kebab($type).'.stub';
+    }
+    
+    /**
+     * Replace the namespace for the given stub.
+     *
+     * @param  string  $stub
+     * @param  string  $name
+     * @return $this
+     */
+    protected function replaceNamespace(&$stub, $name)
+    {
+        $stub = str_replace('DummyNamespace', $this->getNamespace($name)."\\".$this->getNameInput(), $stub);
+
+        return $this;
+    }
+    
+    /**
+     * Replace the class name for the given stub.
+     *
+     * @param  string  $stub
+     * @param  string  $className
+     * @return $this
+     */
+    protected function replaceClass(&$stub, $className)
+    {
+        $stub = str_replace('DummyClass', $className, $stub);
+
+        return $this;
+    }
+    
+    /**
+     * Replace the trait name for the given stub.
+     *
+     * @param  string  $stub
+     * @return string
+     */
+    protected function replaceTrait($stub)
+    {
+        return str_replace('DummyTrait', $this->getNameInput(), $stub);
+    }
+
+    /**
+     * Get the default namespace for the class.
+     *
+     * @return string
+     */
+    private function getDefaultNamespace()
+    {
+        return $this->laravel->getNamespace() . 'Nodifi\Lenders\\'.$this->getNameInput();
+    }
+    
+    /**
+     * Get the desired class name from the input.
+     *
+     * @return string
+     */
+    private function getNameInput()
+    {
+        return trim($this->option('name'));
+    }
+    
+    /**
+     * Get the full namespace for a given class, without the class name.
+     *
+     * @param  string  $name
+     * @return string
+     */
+    private function getNamespace($name)
+    {
+        return trim(implode('\\', array_slice(explode('\\', $name), 0, -1)), '\\');
+    }
+    
+    /**
+     * Build the directory for the class if necessary.
+     *
+     * @param  string  $path
+     * @return string
+     */
+    private function makeDirectory($path)
+    {
+        if (! $this->files->isDirectory(dirname($path))) {
+            $this->files->makeDirectory(dirname($path), 0777, true, true);
+        }
+
+        return $path;
+    }
+    
+    /**
+     * Checks the options and arguments.
+     *
+     * @throws \Symfony\Component\Console\Exception\InvalidArgumentException
+     */
+    private function checkArgsOpt()
+    {
+        $command = $this->argument('command');
+        
+        if($command != $this->name){
+            throw new InvalidArgumentException("The command ".$command." does not exist.");
+        }
+        
+        if(empty($this->option('name'))){
+            throw new InvalidArgumentException("Not enough options (missing: --name=).");
+        }
+        
+        if(empty($this->option('type'))){
+            throw new InvalidArgumentException("Not enough options (missing: --type=).");
+        }
+        
+        if(!in_array($this->option('type'),$this->loanTypes)){
+            throw new InvalidArgumentException("Invalid loan type. It must be asset or personal only.");
+        }
+        
+    }
+    
+}

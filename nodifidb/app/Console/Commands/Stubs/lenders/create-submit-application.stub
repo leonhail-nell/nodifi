@@ -1,0 +1,41 @@
+<?php
+
+namespace DummyNamespace;
+
+use App\Http\Helpers\LenderHelpers;
+use App\Models\Application\LenderSub;
+use App\Nodifi\Lenders\BaseApi;
+use App\Nodifi\Lenders\Traits\DummyTrait;
+
+class DummyClass extends BaseApi
+{
+    use DummyTrait;
+    
+    private $endpoint = "put-lender-endpoint-here";
+    
+    protected function runLender()
+    {
+        $application = $this->data();
+        
+        $this->setPayload();
+        $this->setRequest();
+    }
+    
+    protected function setPayload()
+    {
+        $this->payload = [];
+    }
+    
+    protected function setRequest()
+    {
+        $this->request = [
+            'headers' => [
+               'Content-Type' => 'application/json',
+               'Accept' => 'application/json',
+             ],
+             'payload' => [
+                'body' => json_encode($this->payload),
+             ]
+       ];
+    }
+}
