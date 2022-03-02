@@ -41,7 +41,7 @@
                                               "side": "client",
                                               "name": "flexRedirect",
                                               "arguments": {
-                                                  "url": "/{route.group-slug}/flows/{config.flow.parent-flow.slug}/current/{route.application-guid}"
+                                                  "url": "/{route.group-slug}/flows/{config.flow.parent-flow.slug}/1/{route.application-guid}"
                                               }
                                           }
                                       }
@@ -97,7 +97,7 @@
                                             "side": "client",
                                             "name": "flexRedirect",
                                             "arguments": {
-                                                "url": "/{route.group-slug}/flows/{route.flow-slug}/current/{route.application-guid}/people/{this.target.props.person.id}"
+                                                "url": "/{route.group-slug}/flows/{route.flow-slug}/1/{route.application-guid}/people/{this.target.props.person.id}"
                                             }
                                         }
                                     }
@@ -147,7 +147,7 @@
                                                 "side": "client",
                                                 "name": "flexRedirect",
                                                 "arguments": {
-                                                    "url": "/{route.group-slug}/flows/{config.flow.parent-flow.slug}/current/{route.application-guid}"
+                                                    "url": "/{route.group-slug}/flows/{config.flow.parent-flow.slug}/1/{route.application-guid}"
                                                 }
                                             }
                                         }
@@ -207,7 +207,7 @@
                                               "side": "client",
                                               "name": "flexRedirect",
                                               "arguments": {
-                                                  "url": "/{route.group-slug}/flows/{config.flow.parent-flow.slug}/current/{route.application-guid}"
+                                                  "url": "/{route.group-slug}/flows/{config.flow.parent-flow.slug}/1/{route.application-guid}"
                                               }
                                           }
                                       }
@@ -263,7 +263,7 @@
                                             "side": "client",
                                             "name": "flexRedirect",
                                             "arguments": {
-                                                "url": "/{route.group-slug}/flows/{route.flow-slug}/current/{route.application-guid}/people/{this.target.props.person.id}"
+                                                "url": "/{route.group-slug}/flows/{route.flow-slug}/1/{route.application-guid}/people/{this.target.props.person.id}"
                                             }
                                         }
                                     }
@@ -346,7 +346,7 @@
                                               "side": "client",
                                               "name": "flexRedirect",
                                               "arguments": {
-                                                  "url": "/{route.group-slug}/flows/{config.flow.parent-flow.slug}/current/{route.application-guid}"
+                                                  "url": "/{route.group-slug}/flows/{config.flow.parent-flow.slug}/1/{route.application-guid}"
                                               }
                                           }
                                       }
@@ -402,7 +402,7 @@
                                             "side": "client",
                                             "name": "flexRedirect",
                                             "arguments": {
-                                                "url": "/{route.group-slug}/flows/{route.flow-slug}/current/{route.application-guid}/people/{this.target.props.person.id}"
+                                                "url": "/{route.group-slug}/flows/{route.flow-slug}/1/{route.application-guid}/people/{this.target.props.person.id}"
                                             }
                                         }
                                     }
@@ -485,7 +485,7 @@
                                               "side": "client",
                                               "name": "flexRedirect",
                                               "arguments": {
-                                                  "url": "/{route.group-slug}/flows/{config.flow.parent-flow.slug}/current/{route.application-guid}"
+                                                  "url": "/{route.group-slug}/flows/{config.flow.parent-flow.slug}/1/{route.application-guid}"
                                               }
                                           }
                                       }
@@ -541,7 +541,7 @@
                                             "side": "client",
                                             "name": "flexRedirect",
                                             "arguments": {
-                                                "url": "/{route.group-slug}/flows/{route.flow-slug}/current/{route.application-guid}/people/{this.target.props.person.id}"
+                                                "url": "/{route.group-slug}/flows/{route.flow-slug}/1/{route.application-guid}/people/{this.target.props.person.id}"
                                             }
                                         }
                                     }
@@ -624,7 +624,7 @@
                                               "side": "client",
                                               "name": "flexRedirect",
                                               "arguments": {
-                                                  "url": "/{route.group-slug}/flows/{config.flow.parent-flow.slug}/current/{route.application-guid}"
+                                                  "url": "/{route.group-slug}/flows/{config.flow.parent-flow.slug}/1/{route.application-guid}"
                                               }
                                           }
                                       }
@@ -680,7 +680,7 @@
                                             "side": "client",
                                             "name": "flexRedirect",
                                             "arguments": {
-                                                "url": "/{route.group-slug}/flows/{route.flow-slug}/current/{route.application-guid}/people/{this.target.props.person.id}"
+                                                "url": "/{route.group-slug}/flows/{route.flow-slug}/1/{route.application-guid}/people/{this.target.props.person.id}"
                                             }
                                         }
                                     }
@@ -730,7 +730,7 @@
                                                 "side": "client",
                                                 "name": "flexSaveAndRedirect",
                                                 "arguments": {
-                                                  "url": "/{route.group-slug}/flows/{config.flow.parent-flow.slug}/current/{route.application-guid}"
+                                                  "url": "/{route.group-slug}/flows/{config.flow.parent-flow.slug}/2/{route.application-guid}"
                                                 }
                                             }
                                         }
