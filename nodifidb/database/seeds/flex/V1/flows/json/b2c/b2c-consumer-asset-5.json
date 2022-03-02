@@ -145,7 +145,7 @@
                   },
                   {
                     "component": {
-                      "name": "StepIncrementer2"
+                      "name": "StepIncrementer1"
                     },
                     "subscriptions": [
                       "Navable"
@@ -334,7 +334,7 @@
                   },
                   {
                     "component": {
-                      "name": "StepIncrementer2"
+                      "name": "StepIncrementer1"
                     },
                     "subscriptions": [
                       "Navable"
@@ -428,7 +428,7 @@
                   },
                   {
                     "component": {
-                      "name": "StepIncrementer2"
+                      "name": "StepIncrementer1"
                     },
                     "subscriptions": [
                       "Navable"
