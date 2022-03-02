@@ -37,6 +37,8 @@ class AuthoriseSalesForceCanvas extends Controller
         $this->ensureApplicationExists();
         $this->ensureUserCanAccessApplication();
 
+        $this->updateApplication();
+
         return Redirect::away(
             getNodifiCloudUrl().'/login/salesforce/redirect?'.http_build_query([
                 'access_token' => $this->fetchPersonalAccessToken(),
@@ -136,5 +138,12 @@ class AuthoriseSalesForceCanvas extends Controller
     private function fetchPersonalAccessToken(): string
     {
         return $this->user->createToken('SalesForce Canvas')->accessToken;
+    }
+
+    private function updateApplication(): void
+    {
+        $this->application->sub()->whereNull('sf_opportunity')->update([
+            'sf_opportunity' => $this->request->input('context.environment.parameters.oppData.oppId'),
+        ]);
     }
 }

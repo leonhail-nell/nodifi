@@ -252,6 +252,7 @@ class SalesForceCanvasTest extends TenantedTestCase
                         ],
                         'oppData' => [
                             'guid' => ($guid = (string) Str::uuid()),
+                            'oppId' => Str::random(20),
                         ],
                     ],
                 ],
@@ -266,6 +267,43 @@ class SalesForceCanvasTest extends TenantedTestCase
 
         $this->assertSame(1, $user->tokens()->count());
         $this->assertTrue(Resources::getModel('applications')::where('guid', $guid)->exists());
+
+    /** @test */
+    public function it_sets_the_salesforce_opportunity_id_if_present()
+    {
+        Config::set(['salesforce.canvas.consumer_secret' => 'super-secret']);
+
+        $this->createClient(null, true);
+
+        $payload = [
+            'context' => [
+                'environment' => [
+                    'parameters' => [
+                        'nodUserData' => [
+                            'tenant' => 'some tenant',
+                            'nodifiUsername' => ($user = FactoryHelpers::factory('users')->state('active')->create())->username,
+                            'active' => true,
+                        ],
+                        'oppData' => [
+                            'guid' => ($guid = (string) Str::uuid()),
+                            'oppId' => 'thisistheoppid',
+                        ],
+                    ],
+                ],
+            ],
+        ];
+
+        $this
+            ->post(route('authorise-salesforce-canvas', [
+                'signed_request' => $this->signedContext($payload),
+            ]))
+            ->assertRedirectContains(getNodifiCloudUrl('/login/salesforce/redirect', ['access_token' => '']));
+
+        $this->assertSame(1, $user->tokens()->count());
+        $this->assertTrue(Resources::getModel('applications')::where('guid', $guid)->exists());
+        $this->assertTrue(Resources::getModel('applications')::whereHas('sub', function ($query) {
+            $query->where('sf_opportunity', 'thisistheoppid');
+        })->exists());
     }
 
     private function signPayload(string $payload)
