@@ -59,7 +59,7 @@ Ask the FE to add the new NOD lender to the payload of all component that are ca
 ```
 
 > {info}
-> **NOTE:** `lender-key-name` is the lender key you put in Step 1.
+> **NOTE:** `lender-key-name` is the lender key generated in Step 2.
 
 <a name="step-4"></a>
 ### Step 4 - Payload
