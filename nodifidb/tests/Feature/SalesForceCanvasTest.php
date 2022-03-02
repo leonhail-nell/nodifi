@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\Tests\FactoryHelpers;
+use App\Models\Application\Application;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Str;
 use Tests\Concerns\AuthenticatesApiUsers;
