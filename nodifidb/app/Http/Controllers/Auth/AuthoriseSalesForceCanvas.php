@@ -33,6 +33,7 @@ class AuthoriseSalesForceCanvas extends Controller
         $this->ensureContextPresent();
         $this->ensureSignatureValid();
         $this->ensureValidContext();
+        $this->ensureUserExists();
         $this->ensureApplicationExists();
         $this->ensureUserCanAccessApplication();
 
@@ -97,7 +98,17 @@ class AuthoriseSalesForceCanvas extends Controller
         ]);
     }
 
-    private function ensureApplicationExists(): bool
+    /**
+     * @throws \Symfony\Component\HttpKernel\Exception\HttpException
+     */
+    private function ensureUserExists(): void
+    {
+        $this->user = Resources::getModel('users')::firstWhere('username', $this->request->input('context.environment.parameters.nodUserData.nodifiUsername'));
+
+        abort_if(is_null($this->user), 400, 'User does not exist.');
+    }
+
+    private function ensureApplicationExists(): void
     {
         if (! $application = Resources::getModel('applications')::firstWhere('guid', $this->request->input('context.environment.parameters.oppData.guid'))) {
             $application = Resources::getModel('applications')->create([
@@ -114,10 +125,11 @@ class AuthoriseSalesForceCanvas extends Controller
         return true;
     }
 
-    private function ensureUserCanAccessApplication()
+    /**
+     * @throws \Symfony\Component\HttpKernel\Exception\HttpException
+     */
+    private function ensureUserCanAccessApplication(): void
     {
-        $this->user = Resources::getModel('users')::firstWhere('username', $this->request->input('context.environment.parameters.nodUserData.nodifiUsername'));
-
         abort_unless($this->application->accessible('update', $this->user), 403);
     }
 
