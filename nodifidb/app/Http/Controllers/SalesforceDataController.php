@@ -53,6 +53,8 @@ class SalesforceDataController extends Controller
 
         $data = DataHelpers::sanitizeNames($data);
 
+        $data['Lead_Loan_Amount__c'] = $data['Lead_Loan_Amount__c'] ?? 0;
+
         if (isset($data['Introducer__c'])) {
             $condition = [
                 "FirstName      = '".$data['FirstName']."'",
