@@ -3,9 +3,10 @@
 <!-- Table of Contents - right sidebar -->
   - [API Lenders](#nod-lenders)
   - [Mapping](#step-1)
-  - [Create Classes, Trait, Enum and Config](#step-2)
-  - [Payload](#step-3)
-  - [Config Cache](#step-4)
+  - [Services Config and Env](#step-2) 
+  - [Create Classes, Trait, Enum and Config](#step-3)
+  - [Payload](#step-4)
+  - [Config Cache](#step-5)
 
 <a name="nod-lenders"></a>
 
@@ -23,8 +24,60 @@ Map the lender API request payload fields to the this **[sheet](https://docs.goo
 > You may contact the Lender API Developers to seek some assistance regarding their fields, terms and validations.
 
 <a name="step-2"></a>
+### Step 2 - Services Config and Env
 
-### Step 2 - Create Classes, Trait, Enum and Config
+Set the `.env` file and services config located in `config\services.php`.
+
+> {warning}
+> You will get the below information to the Lender API Docs given by the Lender API Developers.
+
+Update these files and it should look like this:
+
+```env
+# New Lender Integration API
+NEWLENDER_MODE=development
+NEWLENDER_URL={insert lender api link}
+NEWLENDER_TOKEN_KEY={random string here}
+```
+
+```php
+<?php
+
+return [
+
+    /*
+    |--------------------------------------------------------------------------
+    | Third Party Services
+    |--------------------------------------------------------------------------
+    |
+    | This file is for storing the credentials for third party services such
+    | as Stripe, Mailgun, SparkPost and others. This file provides a sane
+    | default location for this type of information, allowing packages
+    | to have a conventional place to find your various credentials.
+    |
+    */
+    
+    ...
+
+    /*
+     *
+     * Lenders
+     *
+     */
+
+   'new-lender' => [
+        'mode' => env('NEWLENDER_MODE', 'development'),
+        'url' => env('NEWLENDER_URL'),
+        'token-key' => env('NEWLENDER_TOKEN_KEY'),
+    ],
+];
+```
+
+---
+
+<a name="step-3"></a>
+
+### Step 3 - Create Classes, Trait, Enum and Config
 
 Start building classes, trait, enum mapping and config for the integration using the command below.
 
@@ -328,7 +381,7 @@ return [
 
 ```
 
-<a name="step2-config"></a>
+<a name="step3-config"></a>
 
 
 5. `config\lenders.php` - This config file consists of all available lenders in the platform. This file will be updated and the generated lender will be append to the bottom. See more details **[here](/{{route}}/{{version}}/lenders/new-nod-lender#step-1)**. So in our case it will look like this:
@@ -373,9 +426,9 @@ return [
 
 ```
 
-<a name="step-3"></a>
+<a name="step-4"></a>
 
-### Step 3 - Payload
+### Step 4 - Payload
 
 Ask the FE to add the new NOD lender to the payload of all component that are calling the `run-quote` endpoint. It follows this format:
 
@@ -403,9 +456,9 @@ Ask the FE to add the new NOD lender to the payload of all component that are ca
 ```
 
 > {info}
-> **NOTE:** `lender-key-name` is the lender key generated in config file see **[Step 2](#step2-config)**.
+> **NOTE:** `lender-key-name` is the lender key generated in config file see **[Step 3](#step3-config)**.
 
-<a name="step-4"></a>
+<a name="step-5"></a>
 
 ### Step 4 - Refresh Config Cache
 
