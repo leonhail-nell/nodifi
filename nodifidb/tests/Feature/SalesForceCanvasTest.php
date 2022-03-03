@@ -81,22 +81,12 @@ class SalesForceCanvasTest extends TenantedTestCase
 
         $this->createClient(null, true);
 
-        $payload = [
-            'context' => [
-                'environment' => [
-                    'parameters' => [
-                        'nodifiUserData' => [
-                            'tenant' => 'some tenant',
-                            'nodifiUsername' => ($user = FactoryHelpers::factory('users')->state('active')->create())->username,
-                            'active' => true,
-                        ],
-                        'opportunityData' => [
-                            'Nodifi_Application_GUID__c' => FactoryHelpers::factory('applications')->create()->guid,
-                        ],
-                    ],
-                ],
-            ],
-        ];
+        $payload = $this->payload('salesforce-canvas-context', [
+            'tenant' => 'some tenant',
+            'username' => ($user = FactoryHelpers::factory('users')->state('active')->create())->username,
+            'guid' => FactoryHelpers::factory('applications')->create()->guid,
+            'active' => 'true',
+        ]);
 
         $this
             ->post(route('authorise-salesforce-canvas', [
@@ -112,22 +102,12 @@ class SalesForceCanvasTest extends TenantedTestCase
     {
         Config::set(['salesforce.canvas.consumer_secret' => 'super-secret']);
 
-        $payload = [
-            'context' => [
-                'environment' => [
-                    'parameters' => [
-                        'nodifiUserData' => [
-                            'tenant' => 'some tenant',
-                            'nodifiUsername' => FactoryHelpers::factory('users')->state('inactive')->create()->username,
-                            'active' => true,
-                        ],
-                        'opportunityData' => [
-                            'Nodifi_Application_GUID__c' => FactoryHelpers::factory('applications')->create()->guid,
-                        ],
-                    ],
-                ],
-            ],
-        ];
+        $payload = $this->payload('salesforce-canvas-context', [
+            'tenant' => 'some tenant',
+            'username' => FactoryHelpers::factory('users')->state('inactive')->create()->username,
+            'guid' => FactoryHelpers::factory('applications')->create()->guid,
+            'active' => 'true',
+        ]);
 
         $this
             ->post(route('authorise-salesforce-canvas', [
@@ -141,22 +121,12 @@ class SalesForceCanvasTest extends TenantedTestCase
     {
         Config::set(['salesforce.canvas.consumer_secret' => 'super-secret']);
 
-        $payload = [
-            'context' => [
-                'environment' => [
-                    'parameters' => [
-                        'nodifiUserData' => [
-                            'tenant' => 'some tenant',
-                            'nodifiUsername' => FactoryHelpers::factory('users')->state('active')->create()->username,
-                            'active' => false,
-                        ],
-                        'opportunityData' => [
-                            'Nodifi_Application_GUID__c' => FactoryHelpers::factory('applications')->create()->guid,
-                        ],
-                    ],
-                ],
-            ],
-        ];
+        $payload = $this->payload('salesforce-canvas-context', [
+            'tenant' => 'some tenant',
+            'username' => FactoryHelpers::factory('users')->state('inactive')->create()->username,
+            'guid' => FactoryHelpers::factory('applications')->create()->guid,
+            'active' => 'false',
+        ]);
 
         $this
             ->post(route('authorise-salesforce-canvas', [
@@ -170,22 +140,12 @@ class SalesForceCanvasTest extends TenantedTestCase
     {
         Config::set(['salesforce.canvas.consumer_secret' => 'super-secret']);
 
-        $payload = [
-            'context' => [
-                'environment' => [
-                    'parameters' => [
-                        'nodifiUserData' => [
-                            'tenant' => 'some tenant',
-                            'nodifiUsername' => FactoryHelpers::factory('users')->state('active')->create()->username,
-                            'active' => true,
-                        ],
-                        'opportunityData' => [
-                            'Nodifi_Application_GUID__c' => 'this is not a guid',
-                        ],
-                    ],
-                ],
-            ],
-        ];
+        $payload = $this->payload('salesforce-canvas-context', [
+            'tenant' => 'some tenant',
+            'username' => FactoryHelpers::factory('users')->state('inactive')->create()->username,
+            'guid' => 'this is not a guid',
+            'active' => 'true',
+        ]);
 
         $this
             ->post(route('authorise-salesforce-canvas', [
@@ -211,22 +171,12 @@ class SalesForceCanvasTest extends TenantedTestCase
         $application = FactoryHelpers::factory('applications')->create();
         $application->owner()->associate($owner)->save();
 
-        $payload = [
-            'context' => [
-                'environment' => [
-                    'parameters' => [
-                        'nodifiUserData' => [
-                            'tenant' => 'some tenant',
-                            'nodifiUsername' => $abuser->username,
-                            'active' => true,
-                        ],
-                        'opportunityData' => [
-                            'Nodifi_Application_GUID__c' => $application->guid,
-                        ],
-                    ],
-                ],
-            ],
-        ];
+        $payload = $this->payload('salesforce-canvas-context', [
+            'tenant' => 'some tenant',
+            'username' => $abuser->username,
+            'guid' => $application->guid,
+            'active' => 'true',
+        ]);
 
         $this
             ->post(route('authorise-salesforce-canvas', [
@@ -242,23 +192,13 @@ class SalesForceCanvasTest extends TenantedTestCase
 
         $this->createClient(null, true);
 
-        $payload = [
-            'context' => [
-                'environment' => [
-                    'parameters' => [
-                        'nodifiUserData' => [
-                            'tenant' => 'some tenant',
-                            'nodifiUsername' => ($user = FactoryHelpers::factory('users')->state('active')->create())->username,
-                            'active' => true,
-                        ],
-                        'opportunityData' => [
-                            'Nodifi_Application_GUID__c' => ($guid = (string) Str::uuid()),
-                            'Id' => Str::random(20),
-                        ],
-                    ],
-                ],
-            ],
-        ];
+        $payload = $this->payload('salesforce-canvas-context', [
+            'tenant' => 'some tenant',
+            'username' => ($user = FactoryHelpers::factory('users')->state('active')->create())->username,
+            'guid' => ($guid = (string) Str::uuid()),
+            'opportunityId' => Str::random(20),
+            'active' => 'true',
+        ]);
 
         $this
             ->post(route('authorise-salesforce-canvas', [
@@ -324,23 +264,13 @@ class SalesForceCanvasTest extends TenantedTestCase
 
         $this->createClient(null, true);
 
-        $payload = [
-            'context' => [
-                'environment' => [
-                    'parameters' => [
-                        'nodUserData' => [
-                            'tenant' => 'some tenant',
-                            'nodifiUsername' => ($user = FactoryHelpers::factory('users')->state('active')->create())->username,
-                            'active' => true,
-                        ],
-                        'oppData' => [
-                            'guid' => ($guid = (string) Str::uuid()),
-                            'oppId' => 'thisistheoppid',
-                        ],
-                    ],
-                ],
-            ],
-        ];
+        $payload = $this->payload('salesforce-canvas-context', [
+            'tenant' => 'some tenant',
+            'username' => ($user = FactoryHelpers::factory('users')->state('active')->create())->username,
+            'guid' => ($guid = (string) Str::uuid()),
+            'opportunityId' => 'thisistheoppid',
+            'active' => 'true',
+        ]);
 
         $this
             ->post(route('authorise-salesforce-canvas', [
@@ -368,23 +298,13 @@ class SalesForceCanvasTest extends TenantedTestCase
             'sf_opportunity' => 'alreadyset',
         ]);
 
-        $payload = [
-            'context' => [
-                'environment' => [
-                    'parameters' => [
-                        'nodUserData' => [
-                            'tenant' => 'some tenant',
-                            'nodifiUsername' => ($user = FactoryHelpers::factory('users')->state('active')->create())->username,
-                            'active' => true,
-                        ],
-                        'oppData' => [
-                            'guid' => $application->guid,
-                            'oppId' => 'thisistheoppid',
-                        ],
-                    ],
-                ],
-            ],
-        ];
+        $payload = $this->payload('salesforce-canvas-context', [
+            'tenant' => 'some tenant',
+            'username' => ($user = FactoryHelpers::factory('users')->state('active')->create())->username,
+            'guid' => $application->guid,
+            'opportunityId' => 'thisistheoppid',
+            'active' => 'true',
+        ]);
 
         $this
             ->post(route('authorise-salesforce-canvas', [
