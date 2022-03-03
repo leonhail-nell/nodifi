@@ -67,10 +67,10 @@ class SalesForceCanvasTest extends TenantedTestCase
             ]))
             ->assertSessionHasErrors([
                 'context',
-                'context.environment.parameters.nodUserData',
-                'context.environment.parameters.nodUserData.nodifiUsername',
-                'context.environment.parameters.nodUserData.active',
-                'context.environment.parameters.oppData.guid',
+                'context.environment.parameters.nodifiUserData',
+                'context.environment.parameters.nodifiUserData.nodifiUsername',
+                'context.environment.parameters.nodifiUserData.active',
+                'context.environment.parameters.opportunityData.Nodifi_Application_GUID__c',
             ]);
     }
 
@@ -85,13 +85,13 @@ class SalesForceCanvasTest extends TenantedTestCase
             'context' => [
                 'environment' => [
                     'parameters' => [
-                        'nodUserData' => [
+                        'nodifiUserData' => [
                             'tenant' => 'some tenant',
                             'nodifiUsername' => ($user = FactoryHelpers::factory('users')->state('active')->create())->username,
                             'active' => true,
                         ],
-                        'oppData' => [
-                            'guid' => FactoryHelpers::factory('applications')->create()->guid,
+                        'opportunityData' => [
+                            'Nodifi_Application_GUID__c' => FactoryHelpers::factory('applications')->create()->guid,
                         ],
                     ],
                 ],
@@ -116,13 +116,13 @@ class SalesForceCanvasTest extends TenantedTestCase
             'context' => [
                 'environment' => [
                     'parameters' => [
-                        'nodUserData' => [
+                        'nodifiUserData' => [
                             'tenant' => 'some tenant',
                             'nodifiUsername' => FactoryHelpers::factory('users')->state('inactive')->create()->username,
                             'active' => true,
                         ],
-                        'oppData' => [
-                            'guid' => FactoryHelpers::factory('applications')->create()->guid,
+                        'opportunityData' => [
+                            'Nodifi_Application_GUID__c' => FactoryHelpers::factory('applications')->create()->guid,
                         ],
                     ],
                 ],
@@ -133,7 +133,7 @@ class SalesForceCanvasTest extends TenantedTestCase
             ->post(route('authorise-salesforce-canvas', [
                 'signed_request' => $this->signedContext($payload),
             ]))
-            ->assertSessionHasErrors('context.environment.parameters.nodUserData.nodifiUsername');
+            ->assertSessionHasErrors('context.environment.parameters.nodifiUserData.nodifiUsername');
     }
 
     /** @test */
@@ -145,13 +145,13 @@ class SalesForceCanvasTest extends TenantedTestCase
             'context' => [
                 'environment' => [
                     'parameters' => [
-                        'nodUserData' => [
+                        'nodifiUserData' => [
                             'tenant' => 'some tenant',
                             'nodifiUsername' => FactoryHelpers::factory('users')->state('active')->create()->username,
                             'active' => false,
                         ],
-                        'oppData' => [
-                            'guid' => FactoryHelpers::factory('applications')->create()->guid,
+                        'opportunityData' => [
+                            'Nodifi_Application_GUID__c' => FactoryHelpers::factory('applications')->create()->guid,
                         ],
                     ],
                 ],
@@ -162,7 +162,7 @@ class SalesForceCanvasTest extends TenantedTestCase
             ->post(route('authorise-salesforce-canvas', [
                 'signed_request' => $this->signedContext($payload),
             ]))
-            ->assertSessionHasErrors('context.environment.parameters.nodUserData.active');
+            ->assertSessionHasErrors('context.environment.parameters.nodifiUserData.active');
     }
 
     /** @test */
@@ -174,13 +174,13 @@ class SalesForceCanvasTest extends TenantedTestCase
             'context' => [
                 'environment' => [
                     'parameters' => [
-                        'nodUserData' => [
+                        'nodifiUserData' => [
                             'tenant' => 'some tenant',
                             'nodifiUsername' => FactoryHelpers::factory('users')->state('active')->create()->username,
                             'active' => true,
                         ],
-                        'oppData' => [
-                            'guid' => 'this is not a guid',
+                        'opportunityData' => [
+                            'Nodifi_Application_GUID__c' => 'this is not a guid',
                         ],
                     ],
                 ],
@@ -191,7 +191,7 @@ class SalesForceCanvasTest extends TenantedTestCase
             ->post(route('authorise-salesforce-canvas', [
                 'signed_request' => $this->signedContext($payload),
             ]))
-            ->assertSessionHasErrors('context.environment.parameters.oppData.guid');
+            ->assertSessionHasErrors('context.environment.parameters.opportunityData.Nodifi_Application_GUID__c');
     }
 
     /** @test */
@@ -215,13 +215,13 @@ class SalesForceCanvasTest extends TenantedTestCase
             'context' => [
                 'environment' => [
                     'parameters' => [
-                        'nodUserData' => [
+                        'nodifiUserData' => [
                             'tenant' => 'some tenant',
                             'nodifiUsername' => $abuser->username,
                             'active' => true,
                         ],
-                        'oppData' => [
-                            'guid' => $application->guid,
+                        'opportunityData' => [
+                            'Nodifi_Application_GUID__c' => $application->guid,
                         ],
                     ],
                 ],
@@ -246,14 +246,14 @@ class SalesForceCanvasTest extends TenantedTestCase
             'context' => [
                 'environment' => [
                     'parameters' => [
-                        'nodUserData' => [
+                        'nodifiUserData' => [
                             'tenant' => 'some tenant',
                             'nodifiUsername' => ($user = FactoryHelpers::factory('users')->state('active')->create())->username,
                             'active' => true,
                         ],
-                        'oppData' => [
-                            'guid' => ($guid = (string) Str::uuid()),
-                            'oppId' => Str::random(20),
+                        'opportunityData' => [
+                            'Nodifi_Application_GUID__c' => ($guid = (string) Str::uuid()),
+                            'Id' => Str::random(20),
                         ],
                     ],
                 ],

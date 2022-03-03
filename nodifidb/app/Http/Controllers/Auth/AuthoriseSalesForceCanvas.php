@@ -92,19 +92,19 @@ class AuthoriseSalesForceCanvas extends Controller
             'context' => [
                 'required',
             ],
-            'context.environment.parameters.nodUserData' => [
+            'context.environment.parameters.nodifiUserData' => [
                 'required',
             ],
-            'context.environment.parameters.nodUserData.nodifiUsername' => [
+            'context.environment.parameters.nodifiUserData.nodifiUsername' => [
                 'required',
                 Rule::exists(User::class, 'username')->where('active', 1),
             ],
-            'context.environment.parameters.nodUserData.active' => [
+            'context.environment.parameters.nodifiUserData.active' => [
                 'required',
                 'boolean',
                 'accepted',
             ],
-            'context.environment.parameters.oppData.guid' => [
+            'context.environment.parameters.opportunityData.Nodifi_Application_GUID__c' => [
                 'required',
                 'uuid',
             ],
@@ -116,7 +116,7 @@ class AuthoriseSalesForceCanvas extends Controller
      */
     private function ensureUserExists(): void
     {
-        $this->user = Resources::getModel('users')::firstWhere('username', $this->request->input('context.environment.parameters.nodUserData.nodifiUsername'));
+        $this->user = Resources::getModel('users')::firstWhere('username', $this->request->input('context.environment.parameters.nodifiUserData.nodifiUsername'));
 
         abort_if(is_null($this->user), 400, 'User does not exist.');
 
@@ -126,7 +126,7 @@ class AuthoriseSalesForceCanvas extends Controller
 
     private function ensureApplicationExists(): void
     {
-        $guid = $this->request->input('context.environment.parameters.oppData.guid');
+        $guid = $this->request->input('context.environment.parameters.opportunityData.Nodifi_Application_GUID__c');
 
         if (! $application = Resources::getModel('applications')::firstWhere('guid', $guid)) {
             $application = Resources::getModel('applications')->create([
@@ -138,7 +138,7 @@ class AuthoriseSalesForceCanvas extends Controller
                     'loan_type' => 'Asset Finance',
                 ])
                 ->withSub([
-                    'sf_opportunity' => $this->request->input('context.environment.parameters.oppData.oppId'),
+                    'sf_opportunity' => $this->request->input('context.environment.parameters.opportunityData.Id'),
                 ])
                 ->withApplicant([
                     'first_name' => $this->request->input('context.environment.parameters.opportunityData.Primary_Applicant__r.FirstName'),
