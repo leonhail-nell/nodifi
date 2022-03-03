@@ -34,7 +34,7 @@ abstract class ApplicationInitialiser
 
     public function handle(): void
     {
-        $this->scaffold();
+        $this->initialise();
         $this->calculate();
 
         if (! empty($this->loan)) {
@@ -91,11 +91,17 @@ abstract class ApplicationInitialiser
         return $this;
     }
 
-    protected function scaffold(): void
+    /**
+     * Initialise the application by deferring to the template service.
+     */
+    protected function initialise(): void
     {
         AppTemplateService::makeTemplate($this->application, $this->template());
     }
 
+    /**
+     * Run the calculate service for the application.
+     */
     protected function calculate(): void
     {
         Service::$routeName = 'calculate';
@@ -109,6 +115,12 @@ abstract class ApplicationInitialiser
 
     /**
      * Specify the application template that should be initialised.
+     * By default, we'll use the base name of the current class.
+     *
+     * i.e. the template for App\Initialisers\ConsumerIndividual is ConsumerIndividual.
      */
-    abstract protected function template(): string;
+    protected function template(): string
+    {
+        return class_basename(static::class);
+    }
 }
