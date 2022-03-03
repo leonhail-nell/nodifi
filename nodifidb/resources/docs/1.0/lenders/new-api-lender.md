@@ -430,7 +430,7 @@ return [
 
 ### Step 4 - Payload
 
-Ask the FE to add the new NOD lender to the payload of all component that are calling the `run-quote` endpoint. It follows this format:
+Ask the FE to add the new API lender to the payload of all component that are calling the `run-quote` endpoint. It follows this format:
 
 ```json
 {
