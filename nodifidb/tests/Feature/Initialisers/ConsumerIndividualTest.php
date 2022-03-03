@@ -4,7 +4,7 @@ namespace Tests\Feature\Initialisers;
 
 use App\Http\Helpers\Tests\FactoryHelpers;
 use App\Initialisers\ConsumerIndividual;
-use App\Models\Application\Application;
+use App\Models\Application\Person;
 use Illuminate\Support\Facades\Auth;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\TenantedTestCase;
@@ -19,17 +19,20 @@ class ConsumerIndividualTest extends TenantedTestCase
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->create();
 
-        ConsumerIndividual::make($application)->handle();
+        $application = ConsumerIndividual::make($application)->handle();
 
-        tap($application->fresh(), function (Application $application) {
-            $this->assertNull($application->owner);
-            $this->assertTrue($application->users()->doesntExist());
-            $this->assertSame(1, $application->people()->count());
-            $this->assertTrue($application->primaryApplicant()->exists());
+        $this->assertTrue($application->relationLoaded('calculation'));
+        $this->assertTrue($application->relationLoaded('loan'));
+        $this->assertTrue($application->relationLoaded('sub'));
+        $this->assertTrue($application->relationLoaded('people'));
 
-            $this->assertTrue($application->has('calculation')->exists());
-            $this->assertTrue($application->has('loan')->exists());
-        });
+        $this->assertNull($application->owner);
+        $this->assertTrue($application->users->isEmpty());
+        $this->assertSame(1, $application->people->count());
+        $this->assertTrue($application->primaryApplicant()->exists());
+
+        $this->assertTrue($application->has('calculation')->exists());
+        $this->assertTrue($application->has('loan')->exists());
     }
 
     /** @test */
@@ -44,16 +47,11 @@ class ConsumerIndividualTest extends TenantedTestCase
             'date_of_birth' => '1987-06-03',
         ])->handle();
 
-        $this->assertTrue(
-            $application
-                ->whereHas('people', fn ($query) => $query->where([
-                    'first_name' => 'Michael',
-                    'last_name' => 'Dyrynda',
-                    'date_of_birth' => '1987-06-03',
-                ])->whereHas('parentParts', fn ($query) => $query->where([
-                    'priority' => 1,
-                ])))->exists()
-        );
+        tap($application->primaryApplicant(), function (Person $person) {
+            $this->assertEquals('Michael', $person->first_name);
+            $this->assertEquals('Dyrynda', $person->last_name);
+            $this->assertEquals('1987-06-03', $person->date_of_birth->toDateString());
+        });
     }
 
     /** @test */
@@ -67,12 +65,8 @@ class ConsumerIndividualTest extends TenantedTestCase
             'lead_loan_amount' => 65765,
         ])->handle();
 
-        $this->assertTrue(
-            $application->whereHas('loan', fn ($query) => $query->where([
-                'loan_type' => 'Asset Finance',
-                'lead_loan_amount' => 65765,
-            ]))->exists()
-        );
+        $this->assertEquals('Asset Finance', $application->loan->loan_type);
+        $this->assertEquals(65765, $application->loan->lead_loan_amount);
     }
 
     /** @test */
@@ -85,11 +79,7 @@ class ConsumerIndividualTest extends TenantedTestCase
             'sf_opportunity' => 'the-sf-opportunity',
         ])->handle();
 
-        $this->assertTrue(
-            $application->whereHas('sub', fn ($query) => $query->where([
-                'sf_opportunity' => 'the-sf-opportunity',
-            ]))->exists()
-        );
+        $this->assertEquals('the-sf-opportunity', $application->sub->sf_opportunity);
     }
 
     /** @test */

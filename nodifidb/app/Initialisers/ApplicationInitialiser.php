@@ -32,7 +32,7 @@ abstract class ApplicationInitialiser
         $this->application = $application;
     }
 
-    public function handle(): void
+    public function handle(): Application
     {
         $this->initialise();
         $this->calculate();
@@ -50,6 +50,11 @@ abstract class ApplicationInitialiser
         if (! empty($this->sub)) {
             $this->application->sub()->update($this->sub);
         }
+
+        // Ensure that we load the created relationships to avoid requerying later
+        $this->application->load('loan', 'people', 'sub', 'calculation');
+
+        return $this->application;
     }
 
     /**
