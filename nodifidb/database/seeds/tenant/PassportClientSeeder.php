@@ -2,6 +2,7 @@
 
 namespace Database\Seeds\Tenant;
 
+use App\User;
 use Illuminate\Database\Seeder;
 use Laravel\Passport\ClientRepository;
 use Laravel\Passport\Passport;
@@ -29,11 +30,24 @@ abstract class PassportClientSeeder extends Seeder
         $clients = array_merge(self::DEFAULT_PASSWORD_GRANT_CLIENTS, $this->clients());
 
         foreach ($clients as $name) {
+
+            $personalAccess = false;
+
+            if (is_array($name)) {
+                $personalAccess = $name['personal_access_client'] == 1 ? true : false;
+                $name = $name['name'];
+            }
+
             if (Passport::client()->where('name', $name)->exists()) {
                 continue;
             }
 
-            $clientRepository->createPasswordGrantClient(null, $name, $this->redirect);
+            if ($personalAccess) {
+                $clientRepository->createPersonalAccessClient(null, $name, $this->redirect);
+            }else{
+                $clientRepository->createPasswordGrantClient(null, $name, $this->redirect);
+            }
+
         }
     }
 
