@@ -300,7 +300,7 @@ class SalesForceCanvasTest extends TenantedTestCase
             $this->assertEquals('Marion Road', $occupancy->address->street_name);
             $this->assertEquals('Netley', $occupancy->address->suburb);
             $this->assertEquals('5037', $occupancy->address->postcode);
-            $this->assertEquals('South Australia', $occupancy->address->postcode);
+            $this->assertEquals('South Australia', $occupancy->address->state);
             $this->assertEquals('Australia', $occupancy->address->country);
         });
     }
