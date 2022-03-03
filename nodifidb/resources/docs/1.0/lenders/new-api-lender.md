@@ -18,7 +18,7 @@ API Lenders are the lenders that are using its own API
 
 ### Step 1 - Mapping
 
-Map the lender API request payload fields to the this **[sheet](https://docs.google.com/spreadsheets/d/11OZx9uWwTWzRgnGHHh7SgfgCnrOCvh-cEjfFjZf6TWg/edit#gid=1703111321)** 
+Map the lender API request payload fields to this **[sheet](https://docs.google.com/spreadsheets/d/11OZx9uWwTWzRgnGHHh7SgfgCnrOCvh-cEjfFjZf6TWg/edit#gid=1703111321)** 
 
 > {info}
 > You may contact the Lender API Developers to seek some assistance regarding their fields, terms and validations.
