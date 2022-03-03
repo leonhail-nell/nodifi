@@ -2,18 +2,14 @@
 
 namespace App\Http\Controllers\Auth;
 
-use App\Events\Application\Created;
 use App\Http\Controllers\Controller;
 use App\Http\Helpers\JsonApi\Resources;
+use App\Initialisers\ConsumerIndividual;
 use App\Models\Application\Application;
-use App\Nodifi\Service;
-use App\Nodifi\Services\AppTemplateService;
-use App\Nodifi\Services\CalculateService;
 use App\User;
 use CloudCreativity\LaravelJsonApi\Auth\AuthorizesRequests;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
@@ -127,28 +123,21 @@ class AuthoriseSalesForceCanvas extends Controller
 
     private function ensureApplicationExists(): void
     {
-        if (! $application = Resources::getModel('applications')::firstWhere('guid', $this->request->input('context.environment.parameters.oppData.guid'))) {
-            /** @var \App\Models\Application\Application $application */
+        $guid = $this->request->input('context.environment.parameters.oppData.guid');
+
+        if (! $application = Resources::getModel('applications')::firstWhere('guid', $guid)) {
             $application = Resources::getModel('applications')->create([
-                'guid' => $this->request->input('context.environment.parameters.oppData.guid'),
+                'guid' => $guid,
             ]);
 
-            AppTemplateService::makeTemplate($application, 'ConsumerIndividual');
-
-            $application->loan->update(['loan_type' => 'Asset Finance']);
-
-            // Login the request user, such that they are attached as the application owner
-            Auth::login($this->user);
-
-            Event::dispatch(new Created($application, []));
-
-            Service::$routeName = 'calculate';
-
-            (new CalculateService([
-                'data' => [
-                    'application-id' => $application->id,
-                ],
-            ], false))->run();
+            ConsumerIndividual::make($application)
+                ->withLoan([
+                    'loan_type' => 'Asset Finance',
+                ])
+                ->withSub([
+                    'sf_opportunity' => $this->request->input('context.environment.parameters.oppData.oppId'),
+                ])
+                ->handle();
         }
 
         $this->application = $application;

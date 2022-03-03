@@ -1,0 +1,108 @@
+<?php
+
+namespace Tests\Unit\Initialisers;
+
+use App\Http\Helpers\Tests\FactoryHelpers;
+use App\Initialisers\ConsumerIndividual;
+use App\Models\Application\Application;
+use Illuminate\Support\Facades\Auth;
+use Tests\Concerns\AuthenticatesApiUsers;
+use Tests\TenantedTestCase;
+
+class ConsumerIndividualTest extends TenantedTestCase
+{
+    use AuthenticatesApiUsers;
+
+    /** @test */
+    public function it_can_initialise_a_new_consumer_individual_application()
+    {
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')->create();
+
+        ConsumerIndividual::make($application)->handle();
+
+        tap($application->fresh(), function (Application $application) {
+            $this->assertNull($application->owner);
+            $this->assertTrue($application->users()->doesntExist());
+            $this->assertSame(1, $application->people()->count());
+            $this->assertTrue($application->primaryApplicant()->exists());
+
+            $this->assertTrue($application->has('calculation')->exists());
+            $this->assertTrue($application->has('loan')->exists());
+        });
+    }
+
+    /** @test */
+    public function it_can_specify_primary_applicant_details_when_intialising_an_application()
+    {
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')->create();
+
+        ConsumerIndividual::make($application)->withApplicant([
+            'first_name' => 'Michael',
+            'last_name' => 'Dyrynda',
+            'date_of_birth' => '1987-06-03',
+        ])->handle();
+
+        $this->assertTrue(
+            $application
+                ->whereHas('people', fn ($query) => $query->where([
+                    'first_name' => 'Michael',
+                    'last_name' => 'Dyrynda',
+                    'date_of_birth' => '1987-06-03',
+                ])->whereHas('parentParts', fn ($query) => $query->where([
+                    'priority' => 1,
+                ])))->exists()
+        );
+    }
+
+    /** @test */
+    public function it_can_specify_loan_details_when_initialising_an_application()
+    {
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')->create();
+
+        ConsumerIndividual::make($application)->withLoan([
+            'loan_type' => 'Asset Finance',
+            'lead_loan_amount' => 65765,
+        ])->handle();
+
+        $this->assertTrue(
+            $application->whereHas('loan', fn ($query) => $query->where([
+                'loan_type' => 'Asset Finance',
+                'lead_loan_amount' => 65765,
+            ]))->exists()
+        );
+    }
+
+    /** @test */
+    public function it_can_specify_sub_details_when_initialising_an_application()
+    {
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')->create();
+
+        ConsumerIndividual::make($application)->withSub([
+            'sf_opportunity' => 'the-sf-opportunity',
+        ])->handle();
+
+        $this->assertTrue(
+            $application->whereHas('sub', fn ($query) => $query->where([
+                'sf_opportunity' => 'the-sf-opportunity',
+            ]))->exists()
+        );
+    }
+
+    /** @test */
+    public function it_associates_the_request_user_if_set()
+    {
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')->create();
+
+        Auth::login($user = $this->resolveActor('admin'));
+
+        ConsumerIndividual::make($application)->handle();
+
+        $this->assertTrue($application->owner->is($user));
+        $this->assertTrue($application->users()->where('user_id', $user->id)->exists());
+    }
+}
