@@ -6,6 +6,10 @@ use Illuminate\Database\Eloquent\Model;
 
 class Occupancy extends Model
 {
+    public const OCCUPANCY_CURRENT = 'Current';
+
+    public const OCCUPANCY_PREVIOUS = 'Previous';
+
     protected $fillable = [
         'start_date',
         'end_date',
@@ -90,5 +94,25 @@ class Occupancy extends Model
     public static function foreignKeyName()
     {
         return Occupancy::FOREIGN_KEY_NAME;
+    }
+
+    public function isCurrent(): bool
+    {
+        return $this->occupancy_situation === static::OCCUPANCY_CURRENT;
+    }
+
+    public function isPrevious(): bool
+    {
+        return $this->occupancy_situation === static::OCCUPANCY_PREVIOUS;
+    }
+
+    public function scopeCurrent($query): void
+    {
+        $query->where('occupancy_situation', static::OCCUPANCY_CURRENT);
+    }
+
+    public function scopePrevious($query): void
+    {
+        $query->where('occupancy_situation', static::OCCUPANCY_PREVIOUS);
     }
 }
