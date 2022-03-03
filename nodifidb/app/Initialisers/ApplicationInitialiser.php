@@ -39,13 +39,14 @@ abstract class ApplicationInitialiser
     public function handle(): Application
     {
         $this->initialise();
-        $this->calculate();
 
         $this->beforeCreated();
 
         Event::dispatch(new Created($this->application, []));
 
         $this->afterCreated();
+
+        $this->calculate();
 
         return $this->application;
     }
