@@ -37,19 +37,11 @@ abstract class ApplicationInitialiser
         $this->initialise();
         $this->calculate();
 
-        if (! empty($this->loan)) {
-            $this->application->loan->update($this->loan);
-        }
-
-        if (! empty($this->applicant)) {
-            $this->application->primaryApplicant()->update($this->applicant);
-        }
+        $this->beforeCreated();
 
         Event::dispatch(new Created($this->application, []));
 
-        if (! empty($this->sub)) {
-            $this->application->sub()->update($this->sub);
-        }
+        $this->afterCreated();
 
         return $this->application;
     }
@@ -124,5 +116,29 @@ abstract class ApplicationInitialiser
     protected function template(): string
     {
         return class_basename(static::class);
+    }
+
+    /**
+     * Logic to carry out before the application created event is fired.
+     */
+    protected function beforeCreated(): void
+    {
+        if (! empty($this->loan)) {
+            $this->application->loan->update($this->loan);
+        }
+
+        if (! empty($this->applicant)) {
+            $this->application->people()->primaryApplicant()->update($this->applicant);
+        }
+    }
+
+    /**
+     * Logic to carry out after the application created event is fired.
+     */
+    protected function afterCreated():void
+    {
+        if (! empty($this->sub)) {
+            $this->application->sub()->update($this->sub);
+        }
     }
 }
