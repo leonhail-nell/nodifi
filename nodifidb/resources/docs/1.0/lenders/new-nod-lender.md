@@ -27,8 +27,8 @@ NOD Lenders have two types configuration depending on the **application loan pro
 
 > Prefix: `nod-personal-`
 
-Add the new resource to the model config which can be found in `config\lenders.php`.
-Add it in the return array with the prefix of `nod-asset-` or `nod-personal-`. It follows this format:
+Add the new lender to the lenders config which can be found in `config\lenders.php`.
+Add it inside return array with the prefix of `nod-asset-` or `nod-personal-`. It follows this format:
 
 > {info}
 > lender-key-name => ['lender-logo','Lender Name','ClassName']
@@ -85,9 +85,9 @@ Ask the FE to add the new NOD lender to the payload of all component that are ca
 
 ### Step 3 - Refresh Config Cache
 
-You will need to refresh the cache so that the new config will be set.
+> {warning}
+> You will need to refresh the cache so that the new config will be set.
 
 ```bash
 php artisan config:cache
 ```
-
