@@ -4,6 +4,7 @@ namespace App\Initialisers;
 
 use App\Events\Application\Created;
 use App\Models\Application\Application;
+use App\Models\Application\Occupancy;
 use App\Nodifi\Service;
 use App\Nodifi\Services\AppTemplateService;
 use App\Nodifi\Services\CalculateService;
@@ -15,6 +16,9 @@ abstract class ApplicationInitialiser
 
     /** @var array<string, mixed> */
     protected array $applicant = [];
+
+    /** @var array<string, mixed> */
+    protected array $currentOccupancy = [];
 
     /** @var array<string, mixed> */
     protected array $loan = [];
@@ -86,6 +90,19 @@ abstract class ApplicationInitialiser
     }
 
     /**
+     * Should you need to attach a current occupancy and related address,
+     * you may do so by passing a key/value array of attributes.
+     *
+     * @param  array<string, mixed>  $attributes
+     */
+    public function withCurrentOccupancy(array $attributes = []): self
+    {
+        $this->currentOccupancy = $attributes;
+
+        return $this;
+    }
+
+    /**
      * Initialise the application by deferring to the template service.
      */
     protected function initialise(): void
@@ -139,6 +156,20 @@ abstract class ApplicationInitialiser
     {
         if (! empty($this->sub)) {
             $this->application->sub()->update($this->sub);
+        }
+
+        if (! empty($this->currentOccupancy)) {
+            /** @var \App\Models\Application\Address $address */
+            $address = $this->application->addresses()->create($this->currentOccupancy);
+
+            /** @var \App\Models\Application\Occupancy $occupancy */
+            $occupancy = $this->application->occupancies()->make([
+                'occupancy_situation' => Occupancy::OCCUPANCY_CURRENT,
+            ]);
+
+            $occupancy->address()->associate($address);
+            $occupancy->person()->associate($this->application->primaryApplicant());
+            $occupancy->save();
         }
     }
 }

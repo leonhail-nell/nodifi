@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\Tests\FactoryHelpers;
 use App\Models\Application\Application;
+use App\Models\Application\Occupancy;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Str;
 use Tests\Concerns\AuthenticatesApiUsers;
@@ -254,6 +255,53 @@ class SalesForceCanvasTest extends TenantedTestCase
                         'email' => 'michael.dyrynda@nodifi.com.au',
                     ]))->exists()
             );
+        });
+    }
+
+    /** @test */
+    public function it_sets_the_current_address_if_present()
+    {
+        Config::set(['salesforce.canvas.consumer_secret' => 'super-secret']);
+
+        $this->createClient(null, true);
+
+        $payload = $this->payload('salesforce-canvas-context', [
+            'tenant' => 'some tenant',
+            'username' => FactoryHelpers::factory('users')->state('active')->create()->username,
+            'active' => 'true',
+            'guid' => ($guid = (string) Str::uuid()),
+            'opportunityId' => Str::random(20),
+            'mailingStreet' => 'Marion Road',
+            'mailingCity' => 'Netley',
+            'mailingState' => 'South Australia',
+            'mailingPostalCode' => '5037',
+            'mailingCountry' => 'Australia',
+        ]);
+
+        $this
+            ->post(route('authorise-salesforce-canvas', [
+                'signed_request' => $this->signedContext($payload),
+            ]))
+            ->assertRedirectContains(getNodifiCloudUrl('/login/salesforce/redirect', ['access_token' => '']));
+
+        /** @var \App\Models\Application\Application $application */
+        $application = Resources::getModel('applications')
+            ->with([
+                'occupancies' => function ($query) {
+                    $query->current()->with('address');
+                },
+        ])->firstWhere('guid', $guid);
+
+        $this->assertNotEmpty($application->occupancies);
+
+        tap($application->occupancies->first(), function (Occupancy $occupancy) {
+            $this->assertNotNull($occupancy);
+
+            $this->assertEquals('Marion Road', $occupancy->address->street_name);
+            $this->assertEquals('Netley', $occupancy->address->suburb);
+            $this->assertEquals('5037', $occupancy->address->postcode);
+            $this->assertEquals('South Australia', $occupancy->address->postcode);
+            $this->assertEquals('Australia', $occupancy->address->country);
         });
     }
 

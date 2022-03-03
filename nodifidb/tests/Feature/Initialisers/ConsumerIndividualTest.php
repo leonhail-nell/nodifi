@@ -25,6 +25,7 @@ class ConsumerIndividualTest extends TenantedTestCase
         $this->assertTrue($application->relationLoaded('loan'));
         $this->assertTrue($application->relationLoaded('sub'));
         $this->assertTrue($application->relationLoaded('people'));
+        $this->assertTrue($application->relationLoaded('occupancies'));
 
         $this->assertNull($application->owner);
         $this->assertTrue($application->users->isEmpty());
@@ -80,6 +81,33 @@ class ConsumerIndividualTest extends TenantedTestCase
         ])->handle();
 
         $this->assertEquals('the-sf-opportunity', $application->sub->sf_opportunity);
+    }
+
+    /** @test */
+    public function it_can_specify_current_occupancy_details_when_initialising_an_application()
+    {
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')->create();
+
+        /** @var \App\Models\Application\Application $application */
+        $application = ConsumerIndividual::make($application)->withCurrentOccupancy([
+            'street_name' => 'Marion Road',
+            'suburb' => 'Netley',
+            'state' => 'South Australia',
+            'postcode' => '5037',
+            'country' => 'Australia',
+        ])->handle();
+
+        /** @var \App\Models\Application\Occupancy $occupancy */
+        $occupancy = $application->occupancies->filter->isCurrent()->first();
+
+        $this->assertTrue($application->primaryApplicant()->is($occupancy->person));
+
+        $this->assertEquals('Marion Road', $occupancy->address->street_name);
+        $this->assertEquals('Netley', $occupancy->address->suburb);
+        $this->assertEquals('South Australia', $occupancy->address->state);
+        $this->assertEquals('5037', $occupancy->address->postcode);
+        $this->assertEquals('Australia', $occupancy->address->country);
     }
 
     /** @test */

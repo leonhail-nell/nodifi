@@ -146,6 +146,13 @@ class AuthoriseSalesForceCanvas extends Controller
                     'mobile_phone' => $this->request->input('context.environment.parameters.opportunityData.Primary_Applicant__r.MobilePhone'),
                     'email' => $this->request->input('context.environment.parameters.opportunityData.Primary_Applicant__r.Email'),
                 ])
+                ->withCurrentOccupancy([
+                    'street_name' => $this->request->input('context.environment.parameters.opportunityData.Primary_Applicant__r.MailingStreet'),
+                    'suburb' => $this->request->input('context.environment.parameters.opportunityData.Primary_Applicant__r.MailingCity'),
+                    'state' => $this->request->input('context.environment.parameters.opportunityData.Primary_Applicant__r.MailingState'),
+                    'postcode' => $this->request->input('context.environment.parameters.opportunityData.Primary_Applicant__r.MailingPostalCode'),
+                    'country' => $this->request->input('context.environment.parameters.opportunityData.Primary_Applicant__r.MailingCountry'),
+                ])
                 ->handle();
         }
 
