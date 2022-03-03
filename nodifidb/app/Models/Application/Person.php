@@ -248,4 +248,13 @@ class Person extends Model
 
         return $kind->name == 'Non-Borrowing Spouse';
     }
+
+    public function scopePrimaryApplicant($query)
+    {
+        $query->whereHas('parentParts', function ($query) {
+            $query
+                ->whereHas('kind', fn ($q) => $q->where('name', 'Applicant'))
+                ->where('priority', 1);
+        });
+    }
 }
