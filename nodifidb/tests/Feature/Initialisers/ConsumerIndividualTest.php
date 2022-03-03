@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Unit\Initialisers;
+namespace Tests\Feature\Initialisers;
 
 use App\Http\Helpers\Tests\FactoryHelpers;
 use App\Initialisers\ConsumerIndividual;
