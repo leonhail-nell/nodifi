@@ -140,6 +140,12 @@ class AuthoriseSalesForceCanvas extends Controller
                 ->withSub([
                     'sf_opportunity' => $this->request->input('context.environment.parameters.oppData.oppId'),
                 ])
+                ->withApplicant([
+                    'first_name' => $this->request->input('context.environment.parameters.opportunityData.Primary_Applicant__r.FirstName'),
+                    'last_name' => $this->request->input('context.environment.parameters.opportunityData.Primary_Applicant__r.LastName'),
+                    'mobile_phone' => $this->request->input('context.environment.parameters.opportunityData.Primary_Applicant__r.MobilePhone'),
+                    'email' => $this->request->input('context.environment.parameters.opportunityData.Primary_Applicant__r.Email'),
+                ])
                 ->handle();
         }
 

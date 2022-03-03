@@ -280,6 +280,44 @@ class SalesForceCanvasTest extends TenantedTestCase
     }
 
     /** @test */
+    public function it_sets_the_primary_applicant_details_if_present()
+    {
+        Config::set(['salesforce.canvas.consumer_secret' => 'super-secret']);
+
+        $this->createClient(null, true);
+
+        $payload = $this->payload('salesforce-canvas-context', [
+            'tenant' => 'some tenant',
+            'username' => FactoryHelpers::factory('users')->state('active')->create()->username,
+            'active' => 'true',
+            'guid' => ($guid = (string) Str::uuid()),
+            'opportunityId' => Str::random(20),
+            'firstName' => 'Michael',
+            'lastName' => 'Dyrynda',
+            'mobilePhone' => '0498765432',
+            'email' => 'michael.dyrynda@nodifi.com.au',
+        ]);
+
+        $this
+            ->post(route('authorise-salesforce-canvas', [
+                'signed_request' => $this->signedContext($payload),
+            ]))
+            ->assertRedirectContains(getNodifiCloudUrl('/login/salesforce/redirect', ['access_token' => '']));
+
+        tap(Resources::getModel('applications')->firstWhere('guid', $guid), function (Application $application) {
+            $this->assertTrue(
+                $application
+                    ->whereHas('people', fn ($query) => $query->primaryApplicant()->where([
+                        'first_name' => 'Michael',
+                        'last_name' => 'Dyrynda',
+                        'mobile_phone' => '0498765432',
+                        'email' => 'michael.dyrynda@nodifi.com.au',
+                    ]))->exists()
+            );
+        });
+    }
+
+    /** @test */
     public function it_sets_the_salesforce_opportunity_id_if_present()
     {
         Config::set(['salesforce.canvas.consumer_secret' => 'super-secret']);

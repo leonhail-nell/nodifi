@@ -1,0 +1,23 @@
+{
+  "context": {
+    "environment": {
+      "parameters": {
+        "nodifiUserData": {
+          "tenant": "{tenant}",
+          "nodifiUsername": "{username}",
+          "active": {active}
+        },
+        "opportunityData": {
+          "Nodifi_Application_GUID__c": "{guid}",
+          "Id": "{opportunityId}",
+          "Primary_Applicant__r": {
+            "FirstName": "{firstName}",
+            "LastName": "{lastName}",
+            "MobilePhone": "{mobilePhone}",
+            "Email": "{email}"
+          }
+        }
+      }
+    }
+  }
+}
