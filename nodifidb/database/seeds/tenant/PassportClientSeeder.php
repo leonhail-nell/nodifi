@@ -31,18 +31,13 @@ abstract class PassportClientSeeder extends Seeder
 
         foreach ($clients as $name) {
 
-            $personalAccess = false;
-
-            if (is_array($name)) {
-                $personalAccess = $name['personal_access_client'] == 1 ? true : false;
-                $name = $name['name'];
-            }
+            $name = is_array($name) ? $name['name'] : $name;
 
             if (Passport::client()->where('name', $name)->exists()) {
                 continue;
             }
 
-            if ($personalAccess) {
+            if (isset($name['personal_access_client']) && $name['personal_access_client']) {
                 $clientRepository->createPersonalAccessClient(null, $name, $this->redirect);
             }else{
                 $clientRepository->createPasswordGrantClient(null, $name, $this->redirect);
