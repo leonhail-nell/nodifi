@@ -22,6 +22,7 @@ class Schema extends BaseSchema
             'liabilities'  => [],
             'validations'  => 'exclude',
             'commitments'  => 'exclude',
+            'flowStatus'   => []
         ]);
     }
 }
