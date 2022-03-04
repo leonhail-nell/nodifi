@@ -68,11 +68,10 @@ class SalesForceCanvasTest extends TenantedTestCase
                 'signed_request' => $this->signedContext(['some-secret' => 'context']),
             ]))
             ->assertSessionHasErrors([
-                'context',
-                'context.environment.parameters.nodifiUserData',
-                'context.environment.parameters.nodifiUserData.nodifiUsername',
-                'context.environment.parameters.nodifiUserData.active',
-                'context.environment.parameters.opportunityData.Nodifi_Application_GUID__c',
+                'nodifiUserData',
+                'nodifiUserData.nodifiUsername',
+                'nodifiUserData.active',
+                'opportunityData.Nodifi_Application_GUID__c',
             ]);
     }
 
@@ -121,7 +120,7 @@ class SalesForceCanvasTest extends TenantedTestCase
             ->post(route('authorise-salesforce-canvas', [
                 'signed_request' => $this->signedContext($payload),
             ]))
-            ->assertSessionHasErrors('context.environment.parameters.nodifiUserData.nodifiUsername');
+            ->assertSessionHasErrors('nodifiUserData.nodifiUsername');
     }
 
     /** @test */
@@ -140,7 +139,7 @@ class SalesForceCanvasTest extends TenantedTestCase
             ->post(route('authorise-salesforce-canvas', [
                 'signed_request' => $this->signedContext($payload),
             ]))
-            ->assertSessionHasErrors('context.environment.parameters.nodifiUserData.active');
+            ->assertSessionHasErrors('nodifiUserData.active');
     }
 
     /** @test */
@@ -159,7 +158,7 @@ class SalesForceCanvasTest extends TenantedTestCase
             ->post(route('authorise-salesforce-canvas', [
                 'signed_request' => $this->signedContext($payload),
             ]))
-            ->assertSessionHasErrors('context.environment.parameters.opportunityData.Nodifi_Application_GUID__c');
+            ->assertSessionHasErrors('opportunityData.Nodifi_Application_GUID__c');
     }
 
     /** @test */

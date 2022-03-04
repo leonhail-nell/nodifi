@@ -9,6 +9,7 @@ use App\Nodifi\Initialisers\ConsumerIndividual;
 use App\User;
 use CloudCreativity\LaravelJsonApi\Auth\AuthorizesRequests;
 use Illuminate\Http\Request;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\Support\Str;
@@ -80,7 +81,9 @@ class AuthoriseSalesForceCanvas extends Controller
 
         abort_unless(hash_equals($calculated, $signature) === true, 401);
 
-        $this->request->merge(json_decode(base64_decode($context), true));
+        $this->request->merge(
+            Arr::get(json_decode(base64_decode($context), true), 'context.environment.parameters') ?: []
+        );
     }
 
     /**
@@ -89,22 +92,19 @@ class AuthoriseSalesForceCanvas extends Controller
     private function ensureValidContext(): void
     {
         $this->request->validate([
-            'context' => [
+            'nodifiUserData' => [
                 'required',
             ],
-            'context.environment.parameters.nodifiUserData' => [
-                'required',
-            ],
-            'context.environment.parameters.nodifiUserData.nodifiUsername' => [
+            'nodifiUserData.nodifiUsername' => [
                 'required',
                 Rule::exists(User::class, 'username')->where('active', 1),
             ],
-            'context.environment.parameters.nodifiUserData.active' => [
+            'nodifiUserData.active' => [
                 'required',
                 'boolean',
                 'accepted',
             ],
-            'context.environment.parameters.opportunityData.Nodifi_Application_GUID__c' => [
+            'opportunityData.Nodifi_Application_GUID__c' => [
                 'required',
                 'uuid',
             ],
@@ -116,7 +116,7 @@ class AuthoriseSalesForceCanvas extends Controller
      */
     private function ensureUserExists(): void
     {
-        $this->user = Resources::getModel('users')::firstWhere('username', $this->request->input('context.environment.parameters.nodifiUserData.nodifiUsername'));
+        $this->user = Resources::getModel('users')::firstWhere('username', $this->request->input('nodifiUserData.nodifiUsername'));
 
         abort_if(is_null($this->user), 400, 'User does not exist.');
 
@@ -126,7 +126,7 @@ class AuthoriseSalesForceCanvas extends Controller
 
     private function ensureApplicationExists(): void
     {
-        $guid = $this->request->input('context.environment.parameters.opportunityData.Nodifi_Application_GUID__c');
+        $guid = $this->request->input('opportunityData.Nodifi_Application_GUID__c');
 
         if (! $application = Resources::getModel('applications')::firstWhere('guid', $guid)) {
             $application = Resources::getModel('applications')->create([
@@ -138,20 +138,20 @@ class AuthoriseSalesForceCanvas extends Controller
                     'loan_type' => 'Asset Finance',
                 ])
                 ->withSub([
-                    'sf_opportunity' => $this->request->input('context.environment.parameters.opportunityData.Id'),
+                    'sf_opportunity' => $this->request->input('opportunityData.Id'),
                 ])
                 ->withApplicant([
-                    'first_name' => $this->request->input('context.environment.parameters.opportunityData.Primary_Applicant__r.FirstName'),
-                    'last_name' => $this->request->input('context.environment.parameters.opportunityData.Primary_Applicant__r.LastName'),
-                    'mobile_phone' => $this->request->input('context.environment.parameters.opportunityData.Primary_Applicant__r.MobilePhone'),
-                    'email' => $this->request->input('context.environment.parameters.opportunityData.Primary_Applicant__r.Email'),
+                    'first_name' => $this->request->input('opportunityData.Primary_Applicant__r.FirstName'),
+                    'last_name' => $this->request->input('opportunityData.Primary_Applicant__r.LastName'),
+                    'mobile_phone' => $this->request->input('opportunityData.Primary_Applicant__r.MobilePhone'),
+                    'email' => $this->request->input('opportunityData.Primary_Applicant__r.Email'),
                 ])
                 ->withCurrentOccupancy([
-                    'street_name' => $this->request->input('context.environment.parameters.opportunityData.Primary_Applicant__r.MailingStreet'),
-                    'suburb' => $this->request->input('context.environment.parameters.opportunityData.Primary_Applicant__r.MailingCity'),
-                    'state' => $this->request->input('context.environment.parameters.opportunityData.Primary_Applicant__r.MailingState'),
-                    'postcode' => $this->request->input('context.environment.parameters.opportunityData.Primary_Applicant__r.MailingPostalCode'),
-                    'country' => $this->request->input('context.environment.parameters.opportunityData.Primary_Applicant__r.MailingCountry'),
+                    'street_name' => $this->request->input('opportunityData.Primary_Applicant__r.MailingStreet'),
+                    'suburb' => $this->request->input('opportunityData.Primary_Applicant__r.MailingCity'),
+                    'state' => $this->request->input('opportunityData.Primary_Applicant__r.MailingState'),
+                    'postcode' => $this->request->input('opportunityData.Primary_Applicant__r.MailingPostalCode'),
+                    'country' => $this->request->input('opportunityData.Primary_Applicant__r.MailingCountry'),
                 ])
                 ->handle();
         }
@@ -175,7 +175,7 @@ class AuthoriseSalesForceCanvas extends Controller
     private function updateApplication(): void
     {
         $this->application->sub()->whereNull('sf_opportunity')->update([
-            'sf_opportunity' => $this->request->input('context.environment.parameters.oppData.oppId'),
+            'sf_opportunity' => $this->request->input('opportunityData.Id'),
         ]);
     }
 }
