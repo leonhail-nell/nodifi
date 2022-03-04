@@ -1,8 +1,9 @@
 <?php
 
-namespace App\Initialisers;
+namespace App\Nodifi\Initialisers;
 
 use App\Models\Application\Application;
+use App\Nodifi\Initialisers\ApplicationInitialiser;
 
 class ConsumerIndividual extends ApplicationInitialiser
 {

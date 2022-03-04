@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Initialisers;
+namespace App\Nodifi\Initialisers;
 
 use App\Events\Application\Created;
 use App\Models\Application\Application;

@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Http\Helpers\JsonApi\Resources;
-use App\Initialisers\ConsumerIndividual;
 use App\Models\Application\Application;
+use App\Nodifi\Initialisers\ConsumerIndividual;
 use App\User;
 use CloudCreativity\LaravelJsonApi\Auth\AuthorizesRequests;
 use Illuminate\Http\Request;

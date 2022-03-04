@@ -6,7 +6,7 @@ Given the number of resources that need to exist to establish a baseline, initia
 
 ## Architecture
 
-Initialisers extend from the parent `App\Initialisers\ApplicationInitialiser` class, and should be named after the corresponding application template.
+Initialisers extend from the parent `App\Nodifi\Initialisers\ApplicationInitialiser` class, and should be named after the corresponding application template.
 
 i.e. to initialise an application for a `Consumer - Individual` application, you would create a `ConsumerIndividual` initialiser child class.
 
@@ -16,7 +16,7 @@ The initialiser will automatically resolve the template and create an applicatio
 
 By default, an initialiser will use the class base name as the corresponding template from which to scaffold the service.
 
-That is to say that the `App\Initialisers\ConsumerIndividual` initialiser will scaffold a new application using the `ConsumerIndividual` template.
+That is to say that the `App\Nodifi\Initialisers\ConsumerIndividual` initialiser will scaffold a new application using the `ConsumerIndividual` template.
 
 In scenarios where the class name does not match the template value, you may simply override the `template(): string` method with the custom logic.
 
@@ -89,4 +89,4 @@ By default, this will update the `sub` resource, and create the current `occupan
 
 ### `calculate(): void`
 
-Runs the `CalculateService` service over the given application.
+Runs the `App\Nodifi\Services\CalculateService` service over the given application.

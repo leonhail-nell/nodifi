@@ -3,8 +3,8 @@
 namespace Tests\Feature\Initialisers;
 
 use App\Http\Helpers\Tests\FactoryHelpers;
-use App\Initialisers\ConsumerIndividual;
 use App\Models\Application\Person;
+use App\Nodifi\Initialisers\ConsumerIndividual;
 use Illuminate\Support\Facades\Auth;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\TenantedTestCase;
