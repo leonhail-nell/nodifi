@@ -41,7 +41,7 @@ class AuthoriseSalesForceCanvas extends Controller
         return Redirect::away(
             getNodifiCloudUrl().'/login/salesforce/redirect?'.http_build_query([
                 'access_token' => $this->fetchPersonalAccessToken(),
-                'guid' => $this->request->input('context.environment.parameters.oppData.guid'),
+                'guid' => $this->request->input('context.environment.parameters.opportunityData.Nodifi_Application_GUID__c'),
             ])
         );
     }
