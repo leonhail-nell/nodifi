@@ -6,6 +6,7 @@ use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\Tests\FactoryHelpers;
 use App\Models\Application\Application;
 use App\Models\Application\Occupancy;
+use Illuminate\Foundation\Testing\TestResponse;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Str;
 use Tests\Concerns\AuthenticatesApiUsers;
@@ -85,7 +86,7 @@ class SalesForceCanvasTest extends TenantedTestCase
         $payload = $this->payload('salesforce-canvas-context', [
             'tenant' => 'some tenant',
             'username' => ($user = FactoryHelpers::factory('users')->state('active')->create())->username,
-            'guid' => FactoryHelpers::factory('applications')->create()->guid,
+            'guid' => $guid = (FactoryHelpers::factory('applications')->create())->guid,
             'active' => 'true',
         ]);
 
@@ -93,6 +94,12 @@ class SalesForceCanvasTest extends TenantedTestCase
             ->post(route('authorise-salesforce-canvas', [
                 'signed_request' => $this->signedContext($payload),
             ]))
+            ->tap(function (TestResponse $response) use ($guid) {
+                $queryString = parse_url($response->headers->get('Location'), PHP_URL_QUERY);
+                parse_str($queryString, $query);
+
+                $this->assertEquals($guid, $query['guid']);
+            })
             ->assertRedirectContains(getNodifiCloudUrl('/login/salesforce/redirect', ['access_token' => '']));
 
         $this->assertSame(1, $user->tokens()->count());
