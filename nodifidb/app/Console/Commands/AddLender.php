@@ -119,9 +119,10 @@ class AddLender extends Command
      */
     private function buildTrait($name)
     {
+        $slash = CommonHelpers::isWindows() ? "\\" : "/";
         $stub = $this->files->get($this->getStub());
         $stub = $this->replaceTrait($stub);
-        $path = $this->getNamespace($name)."\Traits\\".$this->getNameInput().".php";
+        $path = $this->getNamespace($name).$slash."Traits".$slash.$this->getNameInput().".php";
         
         if(trait_exists(str_replace('.php','',$path))){
             $this->error('Lender Trait already exists!');
@@ -144,7 +145,9 @@ class AddLender extends Command
     private function buildEnum()
     {
         $stub = $this->files->get($this->getStub('enum'));
-        $path = base_path('resources\files\lookup\lenders')."\\".$this->getNameInput()."\\enum.php";
+        $path = CommonHelpers::isWindows() ? "resources\\files\lookup\lenders\\".$this->getNameInput()."\\enum.php" : "resources/files/lookup/lenders/".$this->getNameInput()."/enum.php";
+        
+        $path = base_path($path);
         
         if(file_exists($path)){
             $this->error('Lender Enum already exists!');
@@ -166,7 +169,8 @@ class AddLender extends Command
      */
     private function appendConfig()
     {
-        $path = base_path('config\lenders.php');
+        $configPath = CommonHelpers::isWindows() ? 'config\lenders.php' : 'config/lenders.php';
+        $path = base_path($configPath);
         
         $lenderKey = strtolower(str_replace(" ","-",$this->option('name')));
         $lenderLogo = strtolower($this->getNameInput());
@@ -199,7 +203,8 @@ class AddLender extends Command
      */
     private function getStub($type='trait')
     {
-        return  app_path('\Console\Commands\Stubs\lenders\create-'.Str::kebab($type).'.stub');
+        $path = CommonHelpers::isWindows() ? 'Console\Commands\Stubs\lenders\create-'.Str::kebab($type).'.stub' : 'Console/Commands/Stubs/lenders/create-'.Str::kebab($type).'.stub';
+        return  app_path($path);
     }
     
     /**
