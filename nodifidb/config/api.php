@@ -492,10 +492,6 @@ return [
                         'url'   => 'service-register-user',
                     ],
                     [
-                        'label' => 'Register User',
-                        'url'   => 'service-register-user',
-                    ],
-                    [
                         'label' => 'Adopt Application',
                         'url'   => 'service-adopt-application',
                     ],

@@ -32,12 +32,17 @@ class RegisterUserService extends Service
     }
 
     /**
-     * @throws \Symfony\Component\HttpKernel\Exception\HttpException
+     *
+     * RegisterUserService Authorisation
+     *
+     * This service is unprotected by authorisation (e.g. guests need to be able to use it to create themselves a user)
+     * This conflicts with the role assignment of 'users' resource CREATE permissions (ATM only admin roles have this permission)
+     * This is because the 'users' resource permission will allow the authorised user to configure users (and user-settings) without restriction (role asignment, user settings (inc b2b) etc)
+     * Where this service restricts the user creation to a fixed configuration (b2c users with registered user role (lowest level access))
+     * Which gives guests the ability to self register, while restricting what their registered users can actually do, once created.
      */
     private function ensureAuthorisedRegistration(): self
     {
-        (new Authorizer)->create('users', static::$request);
-
         return $this;
     }
 
@@ -92,7 +97,7 @@ class RegisterUserService extends Service
             'message' => 'User successfully registered.',
             'data' => [
                 'user-id' => $this->user->id,
-                'username' => $this->user->username,
+                'user-username' => $this->user->username,
             ],
         ];
     }
