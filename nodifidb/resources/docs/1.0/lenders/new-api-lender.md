@@ -430,7 +430,7 @@ return [
 
 ### Step 4 - Payload
 
-Ask the FE to add the new API lender to the payload of all component that are calling the `run-quote` endpoint. It follows this format:
+Add the new lender key in API consumption by following the below format:
 
 ```json
 {
@@ -456,7 +456,7 @@ Ask the FE to add the new API lender to the payload of all component that are ca
 ```
 
 > {info}
-> **NOTE:** `lender-key-name` is the lender key generated in config file see **[Step 3](#step3-config)**.
+> **NOTE:** Since Frontend team is the consumer, they need to update all components that call the run-quote service.
 
 <a name="step-5"></a>
 
