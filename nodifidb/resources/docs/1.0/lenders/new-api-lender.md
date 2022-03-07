@@ -112,8 +112,6 @@ class RunQuote extends BaseApi
     
     protected function runLender()
     {
-        $application = $this->data();
-        
         $this->setDefaultQuoteResponse();
         $this->setPayload();
         $this->setRequest();
@@ -166,9 +164,7 @@ class SubmitApplication extends BaseApi
     private $endpoint = "put-lender-endpoint-here";
     
     protected function runLender()
-    {
-        $application = $this->data();
-        
+    {   
         $this->setPayload();
         $this->setRequest();
     }
@@ -208,8 +204,6 @@ class SubmitApplication extends BaseApi
 
 namespace App\Nodifi\Lenders\Traits;
 
-use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
-use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 use App\Http\Helpers\LenderHelpers;
 
 trait NewLender
@@ -226,8 +220,6 @@ This trait file will have all the methods/calculations that are helpful to all t
 
 namespace App\Nodifi\Lenders\Traits;
 
-use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
-use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 use App\Http\Helpers\LenderHelpers;
 
 trait NewLender
@@ -236,40 +228,13 @@ trait NewLender
     {
         return ProxyHelpers::getCurrentOccupancy($occupancies);
     }
-
-    public function getCurrentIncome($incomes)
-    {
-        return ProxyHelpers::getCurrentIncome($incomes);
-    }
-
-    public function getTimeInEmploymentMonths($incomes)
-    {
-        return ProxyHelpers::getTimeInEmploymentMonths($incomes);
-    }
-
-    public function getTimeInEmploymentYears($incomes)
-    {
-        $months = $this->getTimeInEmploymentMonths($incomes);
-
-        return $months / 12;
-    }
-
-    public function getTermMonthsCurrentResidential($occupancies)
-    {
-        return ProxyHelpers::getTermCurrentResidential($occupancies);
-    }
-
-    public function getTermYearsCurrentResidential($occupancies)
-    {
-        $months = $this->getTermMonthsCurrentResidential($occupancies);
-
-        return $months / 12;
-    }
     
     public function getComparisonRate($termInMonths, $monthlyPayment, $amountFinance, $balloon)
     {
         return round(ProxyHelpers::RATE($termInMonths, $monthlyPayment, $amountFinance, $balloon) * 12 * 100, 2);
     }
+    
+    ...
     
     // and so on..    
 }
@@ -291,7 +256,7 @@ return [
 
 ```
 
-This enum file will be the mapping of the Lender enums vs Nodifi enums. The terms can be also mapped here. Update this enum file to look like something like this:
+This enum file will be the mapping of the Lender enums vs Nodifi enums. Update this enum file similar to the sample code below:
 
 ```php
 <?php
@@ -313,65 +278,10 @@ return [
         'Female' => 'f',
         'Male' => 'm',
     ],
-    'marital_status' => [
-        'Single' => 'single',
-        'Married' => 'married',
-        'DeFacto' => 'de_facto',
-        'Separated' => 'separated',
-        'Divorced' => 'divorced',
-        'Widowed' => 'widowed',
-    ],
-    'income_type' => [
-        'Age Pension' => 'Pension',
-        'Carer Allowance' => 'Benefits',
-        'Child Care Benefit' => 'Benefits',
-        'Defence Service Pension' => 'Pension',
-        'Disability Support Pension' => 'Pension',
-        'Family Allowance' => 'Benefits',
-        'Family Tax Benefit' => 'Benefits',
-        'Newstart' => 'Benefits',
-        'Other Benefits' => 'Benefits',
-        'Parenting Payments' => 'Benefits',
-        'Widows Allowance' => 'Benefits',
-        'Youth Allowance' => 'Benefits',
-        'Child Support' => 'Other',
-        'Dividends' => 'Other',
-        'Other Investment' => 'Other',
-        'Private Pension' => 'Other',
-        'Private Pension' => 'Pension',
-        'Rental Income' => 'Rent',
-        'Superannuation' => 'Other',
-        'Other Income' => 'Other',
-        'Income Protection Payment' => 'Other',
-        'Workers Compensation' => 'Other',
-    ],
+    
+    ...
     
     // terms and conditions
-    'access_seeker_authorisation' => [
-        'individual' => 'now-access-001',
-        'joint'      => 'now-access-002'
-    ],
-    
-    'accuracy_acknowledgement' => [
-        'individual' => 'now-accuracy-001',
-        'joint'      => 'now-accuracy-002'
-    ],
-    
-    'privacy_consent_provided' => [
-        'individual' => 'now-privacy-001',
-        'joint'      => 'now-privacy-002'
-    ],
-    
-    'discretionary_expenses_acknowledgement' => [
-        'individual' => 'now-discretionary-expenses-001',
-        'joint'      => 'now-discretionary-expenses-002'
-    ],
-    
-    'electronic_communication_acknowledgement' => [
-        'individual' => 'now-electronic-communication-001',
-        'joint'      => 'now-electronic-communication-002'
-    ],
-    
     'equifax_ve_acknowledgement' => [
         'individual' => 'now-equifax-verification-exchange-001',
         'joint'      => 'now-equifax-verification-exchange-002'
