@@ -93,7 +93,8 @@ class MakeLenderClass extends GeneratorCommand
             throw new InvalidArgumentException("Missing required argument model name");
         }
         
-        $class = str_replace($this->getNamespace($name).'\\', '', $name);
+        $slash = CommonHelpers::isWindows() ? "\\" : "/";
+        $class = str_replace($this->getNamespace($name).$slash, '', $name);
         
         return str_replace('DummyClass', $class, $stub);
     }
@@ -109,10 +110,18 @@ class MakeLenderClass extends GeneratorCommand
         $classNameRun = substr($this->getNameInput(),0,3);
         $classNameSubmit = substr($this->getNameInput(),0,6);
         
+        $path = CommonHelpers::isWindows() ? 'Console\Commands\Stubs\lenders\create-'.$this->prefixArray[$classNameRun].'.stub' : 'Console/Commands/Stubs/lenders/create-'.$this->prefixArray[$classNameRun].'.stub';
+        
         if(isset($this->prefixArray[$classNameRun])){
-            return  app_path().'/Console/Commands/Stubs/lenders/create-'.$this->prefixArray[$classNameRun].'.stub';
+            
+            $path = CommonHelpers::isWindows() ? 'Console\Commands\Stubs\lenders\create-'.$this->prefixArray[$classNameRun].'.stub' : 'Console/Commands/Stubs/lenders/create-'.$this->prefixArray[$classNameRun].'.stub';
+            return  app_path($path);
+            
         } else if (isset($this->prefixArray[$classNameSubmit])) {
-            return  app_path().'/Console/Commands/Stubs/lenders/create-'.$this->prefixArray[$classNameSubmit].'.stub';
+            
+            $path = CommonHelpers::isWindows() ? 'Console\Commands\Stubs\lenders\create-'.$this->prefixArray[$classNameSubmit].'.stub' : 'Console/Commands/Stubs/lenders/create-'.$this->prefixArray[$classNameSubmit].'.stub';
+            return  app_path($path);
+            
         } else {
             throw new InvalidArgumentException("Class name should have prefixes like Run or Submit.");
         }
