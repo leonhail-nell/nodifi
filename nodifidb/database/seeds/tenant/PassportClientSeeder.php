@@ -23,6 +23,13 @@ abstract class PassportClientSeeder extends Seeder
 
     protected $redirect = 'http://localhost';
 
+    protected ClientRepository $clientRepository;
+
+    public function __construct(ClientRepository $clientRepository)
+    {
+        $this->clientRepository = $clientRepository;
+    }
+
     public function run()
     {
         $clientRepository = new ClientRepository();
@@ -55,4 +62,33 @@ abstract class PassportClientSeeder extends Seeder
 
     // Data that will feed CLIENTS
     abstract protected function clients(): array;
+
+    private function createPasswordGrantClients()
+    {
+        foreach ($this->getClients() as $name) {
+            if (Passport::client()->where('name', $name)->exists()) {
+                continue;
+            }
+
+            $this->clientRepository->createPasswordGrantClient(null, $name, $this->redirect);
+        }
+    }
+
+    private function createPersonalAccessClients()
+    {
+        foreach ($this->getClients() as $name) {
+            $name = "{$name}-pat";
+
+            if (Passport::client()->where('name', $name)->exists()) {
+                continue;
+            }
+
+            $this->clientRepository->createPersonalAccessClient(null, $name, $this->redirect);
+        }
+    }
+
+    private function getClients(): array
+    {
+        return array_merge(self::DEFAULT_PASSWORD_GRANT_CLIENTS, $this->clients());
+    }
 }
