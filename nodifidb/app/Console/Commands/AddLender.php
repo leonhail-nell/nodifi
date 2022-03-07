@@ -10,6 +10,8 @@ use Illuminate\Filesystem\Filesystem;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Artisan;
 
+use App\Http\Helpers\Tests\CommonHelpers;
+
 class AddLender extends Command
 {
     /**
@@ -39,6 +41,9 @@ class AddLender extends Command
      * @var array
      */
     private $loanTypes = ['asset','personal'];
+    
+    const CONFIG_PATH_WINDOWS = 'Nodifi\Lenders\\';
+    const CONFIG_PATH_LINUX = 'Nodifi/Lenders/';
     
     /**
      * Create a new controller creator command instance.
@@ -89,7 +94,9 @@ class AddLender extends Command
         
         $stub = $this->replaceNamespace($stub,$name)->replaceClass($stub, $className)->replaceTrait($stub);
         
-        $path = $this->getNamespace($name)."\\".$this->getNameInput()."\\".$className.".php";
+        $slash = CommonHelpers::isWindows() ? "\\" : "/";
+        
+        $path = $this->getNamespace($name).$slash.$this->getNameInput().$slash.$className.".php";
         
         if(class_exists(str_replace('.php','',$path))){
             $this->error('Lender '.$className.' Class already exists!');
@@ -159,7 +166,7 @@ class AddLender extends Command
      */
     private function appendConfig()
     {
-        $path = base_path('config')."\\lenders.php";
+        $path = base_path('config\lenders.php');
         
         $lenderKey = strtolower(str_replace(" ","-",$this->option('name')));
         $lenderLogo = strtolower($this->getNameInput());
@@ -192,7 +199,7 @@ class AddLender extends Command
      */
     private function getStub($type='trait')
     {
-        return  app_path().'/Console/Commands/Stubs/lenders/create-'.Str::kebab($type).'.stub';
+        return  app_path('\Console\Commands\Stubs\lenders\create-'.Str::kebab($type).'.stub');
     }
     
     /**
@@ -204,7 +211,8 @@ class AddLender extends Command
      */
     protected function replaceNamespace(&$stub, $name)
     {
-        $stub = str_replace('DummyNamespace', $this->getNamespace($name)."\\".$this->getNameInput(), $stub);
+        $slash = CommonHelpers::isWindows() ? "\\" : "/";
+        $stub = str_replace('DummyNamespace', $this->getNamespace($name).$slash.$this->getNameInput(), $stub);
 
         return $this;
     }
@@ -241,7 +249,8 @@ class AddLender extends Command
      */
     private function getDefaultNamespace()
     {
-        return $this->laravel->getNamespace() . 'Nodifi\Lenders\\'.$this->getNameInput();
+        $path = CommonHelpers::isWindows() ? self::CONFIG_PATH_WINDOWS : self::CONFIG_PATH_LINUX;
+        return $this->laravel->getNamespace() . $path . $this->getNameInput();
     }
     
     /**
@@ -262,7 +271,8 @@ class AddLender extends Command
      */
     private function getNamespace($name)
     {
-        return trim(implode('\\', array_slice(explode('\\', $name), 0, -1)), '\\');
+        $slash = CommonHelpers::isWindows() ? "\\" : "/";
+        return trim(implode($slash, array_slice(explode($slash, $name), 0, -1)), $slash);
     }
     
     /**

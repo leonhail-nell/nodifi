@@ -7,6 +7,8 @@ use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Exception\InvalidArgumentException;
 use Illuminate\Support\Facades\Artisan;
 
+use App\Http\Helpers\Tests\CommonHelpers;
+
 class MakeLenderClass extends GeneratorCommand
 {
      /**
@@ -46,6 +48,9 @@ class MakeLenderClass extends GeneratorCommand
         'Run'    => 'run-quote',
         'Submit' => 'submit-application'
     ];
+    
+    const CONFIG_PATH_WINDOWS = '\Nodifi\Lenders';
+    const CONFIG_PATH_LINUX = '/Nodifi/Lenders';
     
     /**
      * Build the class with the given name.
@@ -124,11 +129,14 @@ class MakeLenderClass extends GeneratorCommand
     {
         $this->setLenderName();
         
+        $path = CommonHelpers::isWindows() ? self::CONFIG_PATH_WINDOWS : self::CONFIG_PATH_LINUX;
+        $pathWSlush = CommonHelpers::isWindows() ? self::CONFIG_PATH_WINDOWS."\\" : self::CONFIG_PATH_LINUX."/";
+        
         if($this->lenderName!=null){
-            return $rootNamespace . '\Nodifi\Lenders\\'.$this->lenderName;
+            return $rootNamespace . $pathWSlush . $this->lenderName;
         }
         
-        return $rootNamespace . '\Nodifi\Lenders';
+        return $rootNamespace . $path;
     }
     
     /**

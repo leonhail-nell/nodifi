@@ -21,14 +21,14 @@ NOD Lenders have two types configuration depending on the **application loan pro
 > {info}
 > **Asset Lenders** are shown when the application loan product are `Consumer` or `Commercial`.
 
-> Prefix: `nod-asset-`
+> Prefix: `nod-asset`
 
 > **Personal Lenders** are shown when the application loan product are `Unsecured`.
 
-> Prefix: `nod-personal-`
+> Prefix: `nod-personal`
 
 Add the new lender to the lenders config which can be found in `config\lenders.php`.
-Add it inside return array with the prefix of `nod-asset-` or `nod-personal-`. It follows this format:
+Add it inside return array with the prefix of `nod-asset` or `nod-personal`. It follows this format:
 
 > {info}
 > lender-key-name => ['lender-logo','Lender Name','ClassName']
@@ -53,7 +53,7 @@ return [
 
 ### Step 2 - Payload
 
-Ask the FE to add the new NOD lender to the payload of all component that are calling the `run-quote` endpoint. It follows this format:
+Add the new lender key in API consumption by following the below format:
 
 ```json
 {
@@ -79,7 +79,7 @@ Ask the FE to add the new NOD lender to the payload of all component that are ca
 ```
 
 > {info}
-> **NOTE:** `lender-key-name` is the lender key you put in Step 1.
+> **NOTE:** Since Frontend team is the consumer, they need to update all components that call the run-quote service.
 
 <a name="step-3"></a>
 
