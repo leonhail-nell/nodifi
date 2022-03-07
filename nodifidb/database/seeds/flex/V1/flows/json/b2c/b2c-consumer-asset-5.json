@@ -149,6 +149,13 @@
                     },
                     "subscriptions": [
                       "Navable"
+                    ],
+                    "settings": [
+                      {
+                          "value": 0,
+                          "context": "component",
+                          "name": "showBackButton"
+                      }
                     ]
                   }
                 ]
