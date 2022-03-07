@@ -42,8 +42,8 @@ class AddLender extends Command
      */
     private $loanTypes = ['asset','personal'];
     
-    const CONFIG_PATH_WINDOWS = 'Nodifi\Lenders\\';
-    const CONFIG_PATH_LINUX = 'Nodifi/Lenders/';
+    const CONFIG_PATH_WINDOWS = 'App\Nodifi\Lenders\\';
+    const CONFIG_PATH_LINUX = 'app/Nodifi/Lenders/';
     
     /**
      * Create a new controller creator command instance.
@@ -183,8 +183,10 @@ class AddLender extends Command
         
         $loanType = trim($this->option('type'));
         
+        $seekNumber = CommonHelpers::isWindows() ? 5 : 4;
+        
         $fp = fopen($path,'c');
-        fseek($fp, -5, SEEK_END);
+        fseek($fp, -($seekNumber), SEEK_END);
         fwrite($fp,"    'api-$loanType-$lenderKey'  => ['lender-logo-$lenderLogo', '$lenderName', 'SubmitApplication'],\r\n];\r\n");
         fclose($fp);
         
@@ -216,8 +218,13 @@ class AddLender extends Command
      */
     protected function replaceNamespace(&$stub, $name)
     {
-        $slash = CommonHelpers::isWindows() ? "\\" : "/";
-        $stub = str_replace('DummyNamespace', $this->getNamespace($name).$slash.$this->getNameInput(), $stub);
+        if(CommonHelpers::isWindows()){
+            $namespace = $this->getNamespace($name);
+        } else {
+            $namespace = str_replace(["app","/"],["App","\\"],$this->getNamespace($name));
+        }
+        
+        $stub = str_replace('DummyNamespace', $namespace."\\".$this->getNameInput(), $stub);
 
         return $this;
     }
@@ -255,7 +262,7 @@ class AddLender extends Command
     private function getDefaultNamespace()
     {
         $path = CommonHelpers::isWindows() ? self::CONFIG_PATH_WINDOWS : self::CONFIG_PATH_LINUX;
-        return $this->laravel->getNamespace() . $path . $this->getNameInput();
+        return $path . $this->getNameInput();
     }
     
     /**
