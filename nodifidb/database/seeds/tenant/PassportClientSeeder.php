@@ -2,7 +2,6 @@
 
 namespace Database\Seeds\Tenant;
 
-use App\User;
 use Illuminate\Database\Seeder;
 use Laravel\Passport\ClientRepository;
 use Laravel\Passport\Passport;
@@ -53,40 +52,12 @@ abstract class PassportClientSeeder extends Seeder
 
             if ($personalAccess) {
                 $clientRepository->createPersonalAccessClient(null, $name, $this->redirect);
-            }else{
+            } else {
                 $clientRepository->createPasswordGrantClient(null, $name, $this->redirect);
             }
-
         }
     }
 
     // Data that will feed CLIENTS
     abstract protected function clients(): array;
-
-    private function createPasswordGrantClients(): void
-    {
-        foreach ($this->getClients() as $name) {
-            if (Passport::client()->where('name', $name)->exists()) {
-                continue;
-            }
-
-            $this->clientRepository->createPasswordGrantClient(null, $name, $this->redirect);
-        }
-    }
-
-    private function createPersonalAccessClients(): void
-    {
-        $name = 'salesforce-pat';
-
-        if (Passport::client()->where('name', $name)->exists()) {
-            return;
-        }
-
-        $this->clientRepository->createPersonalAccessClient(null, $name, $this->redirect);
-    }
-
-    private function getClients(): array
-    {
-        return array_merge(self::DEFAULT_PASSWORD_GRANT_CLIENTS, $this->clients());
-    }
 }
