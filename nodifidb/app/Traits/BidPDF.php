@@ -263,10 +263,20 @@ trait BidPDF
         $total = 0;
 
         foreach ($expLiabilities as $expense) {
-            $total += $expense->payment_amount;
+            $total += self::getFrequencyValue($expense->payment_amount, $expense->payment_frequency);
         }
 
         return $total;
+    }
+    
+    private static function getFrequencyValue($paymentAmount,$frequency){
+        $frequencyValue = [
+            'Monthly' => 1,
+            'Fortnightly' => 26,
+            'Weekly' => 52,
+        ];
+
+        return (($paymentAmount * $frequencyValue[$frequency])/12);
     }
 
     public static function getBorrowerSummary($application)
