@@ -1,0 +1,9 @@
+<?php
+
+// * Lender Name Nodifi value => API value
+
+return [
+    
+    // insert your enum mapping here
+
+];

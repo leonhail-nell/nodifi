@@ -6,9 +6,6 @@
  */
 
 return [
-    /*
-     * nod-assset-lender-name
-     */
     'nod-asset-angle'            => ['lender-logo-angle', 'Angle', ''],
     'nod-asset-anz-edge'         => ['lender-logo-anz', 'ANZ Edge', ''],
     'nod-asset-anz-other-wheels' => ['lender-logo-anz', 'ANZ Other Edge', ''],
@@ -27,22 +24,11 @@ return [
     'nod-asset-latitude'         => ['lender-logo-latitude', 'Latitude', ''],
     'nod-asset-wisr-auto'        => ['lender-logo-wisr', 'Wisr Auto', ''],
     'nod-asset-resimac'          => ['lender-logo-resimac', 'Resimac', ''],
-    'nod-asset-morris'          => ['lender-logo-morris', 'Morris', ''],
-
-    /*
-     * nod-personal-lender-name
-     */
+    'nod-asset-morris'           => ['lender-logo-morris', 'Morris', ''],
     'nod-personal-wisr'          => ['lender-logo-wisr', 'Wisr PL', ''],
-
-    /*
-     * api-personal-lender-name
-     */
+    
     'api-personal-society-one'   => ['lender-logo-society','Society One', 'SubmitApplication'],
     'api-personal-plenti'        => ['lender-logo-plenti','Plenti', 'SubmitApplication'], 
     'api-personal-now-finance'   => ['lender-logo-nowfinance','Now Finance', 'SubmitApplication'],
-    
-    /**
-     * api-asset-lender-name
-     */
     'api-asset-plenti'           => ['lender-logo-plenti', 'Plenti', 'SubmitApplication'],
 ];
