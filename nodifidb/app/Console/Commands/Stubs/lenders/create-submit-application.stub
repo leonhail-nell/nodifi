@@ -15,8 +15,6 @@ class DummyClass extends BaseApi
     
     protected function runLender()
     {
-        $application = $this->data();
-        
         $this->setPayload();
         $this->setRequest();
     }

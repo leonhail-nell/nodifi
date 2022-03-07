@@ -14,9 +14,7 @@ class DummyClass extends BaseApi
     private $endpoint = "put-lender-endpoint-here";
     
     protected function runLender()
-    {
-        $application = $this->data();
-        
+    { 
         $this->setDefaultQuoteResponse();
         $this->setPayload();
         $this->setRequest();

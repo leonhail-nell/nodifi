@@ -10,13 +10,13 @@
 
 ## NOD Lenders
 
-NOD Lenders are the lenders that can be controlled by the old NOD site (`plsapp` repo)
+NOD Lenders are the lenders fetched from NV1  (`plsapp` repo)
 
 <a name="step-1"></a>
 
 ### Step 1 - Config
 
-NOD Lenders have two types configuration depending on the **application loan product**
+NOD Lenders have two types of configuration depending on the **application loan product**
 
 > {info}
 > **Asset Lenders** are shown when the application loan product are `Consumer` or `Commercial`.
