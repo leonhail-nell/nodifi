@@ -39,11 +39,6 @@ class AdoptApplicationServiceTest extends TenantedTestCase
     /** @test */
     public function it_disallows_b2b_users_from_adopting_application_services()
     {
-        /** @var \App\User $user */
-        $user = FactoryHelpers::factory('users')->state('active')->create();
-
-        $actor = $this->getGroupAppManager();
-
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->state('ownerless')->create();
 
@@ -52,7 +47,7 @@ class AdoptApplicationServiceTest extends TenantedTestCase
                 'data' => [
                     'application-guid' => $application->guid,
                 ],
-            ], $this->authenticateAs($actor))
+            ], $this->authenticateAs($this->resolveActor('group_app_manager')))
             ->assertJsonFragment([
                 'message' => 'B2B users cannot adopt applications.',
             ])
@@ -77,7 +72,9 @@ class AdoptApplicationServiceTest extends TenantedTestCase
                     'application-guid' => $application->guid,
                 ],
             ], $this->authenticateAs($user))
-            ->assertJsonValidationErrors('application-guid')
+            ->assertJsonFragment([
+                'message' => 'Cannot adopt. Application already has an owner.',
+            ])
             ->assertStatus(422);
 
         tap($application->refresh(), function (Application $application) use ($user, $owner) {
@@ -87,25 +84,15 @@ class AdoptApplicationServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_cannot_adopt_an_application_to_a_user_that_does_not_exist()
+    public function it_requires_a_valid_application_guid()
     {
-        /** @var \App\User $user */
-        $user = FactoryHelpers::factory('users')->state('active')->create();
-
-        /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->state('ownerless')->create();
-
         $this
             ->postJson(route('run-service', 'adopt'), [
                 'data' => [
-                    'application-guid' => $application->guid,
+                    'application-guid' => 'this-is-not-a-guid',
                 ],
-            ], $this->authenticateAs($user))
-            ->assertJsonValidationErrors('user-id')
-            ->assertStatus(422);
-
-        $this->assertTrue($application->owner()->doesntExist());
             ], $this->authenticateAs($this->b2cUser()))
+            ->assertJsonValidationErrors('application-guid');
     }
 
     /** @test */
