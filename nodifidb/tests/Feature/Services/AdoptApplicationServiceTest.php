@@ -16,8 +16,7 @@ class AdoptApplicationServiceTest extends TenantedTestCase
     /** @test */
     public function it_can_adopt_an_ownerless_application()
     {
-        /** @var \App\User $user */
-        $user = FactoryHelpers::factory('users')->state('active')->create();
+        $user = $this->b2cUser();
 
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->state('ownerless')->create();
@@ -65,8 +64,11 @@ class AdoptApplicationServiceTest extends TenantedTestCase
     /** @test */
     public function it_cannot_adopt_an_owned_application()
     {
-        $user = FactoryHelpers::factory('users')->state('active')->create();
+        $user = $this->b2cUser();
+
+        /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->state('owned')->create();
+
         $owner = $application->owner;
 
         $this
@@ -103,6 +105,7 @@ class AdoptApplicationServiceTest extends TenantedTestCase
             ->assertStatus(422);
 
         $this->assertTrue($application->owner()->doesntExist());
+            ], $this->authenticateAs($this->b2cUser()))
     }
 
     /** @test */

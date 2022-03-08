@@ -48,6 +48,7 @@ class AdoptApplicationService extends Service
     }
 
     /**
+     * @throws \Illuminate\Validation\ValidationException
      */
     private function ensureApplicationIsOwnerless(): self
     {
@@ -67,7 +68,7 @@ class AdoptApplicationService extends Service
     {
         abort_unless(static::$request->user(), 403, 'Guest users cannot adopt applications.');
 
-        // with resolving authorisation logic for user and application access for the auth user.
+        // Only B2C users may adopt applications
         abort_if(static::$request->user()->isB2b(), 403, 'B2B users cannot adopt applications.');
 
         return $this;
