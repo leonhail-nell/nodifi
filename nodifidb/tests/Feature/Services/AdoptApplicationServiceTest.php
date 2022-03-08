@@ -26,16 +26,12 @@ class AdoptApplicationServiceTest extends TenantedTestCase
             ->postJson(route('run-service', 'adopt'), [
                 'data' => [
                     'application-guid' => $application->guid,
-                    'user-id' => $user->id,
                 ],
             ], $this->authenticateAs($user))
             ->assertOk()
             ->assertJsonFragment([
-                'data' => [
-                    'user-id' => $user->id,
-                    'application-id' => $application->id,
-                    'application-guid' => $application->guid,
-                ],
+                'application-id' => $application->id,
+                'application-guid' => $application->guid,
             ]);
 
         $this->assertTrue($application->fresh()->owner->is($user));
@@ -56,7 +52,6 @@ class AdoptApplicationServiceTest extends TenantedTestCase
             ->postJson(route('run-service', 'adopt'), [
                 'data' => [
                     'application-guid' => $application->guid,
-                    'user-id' => $user->id,
                 ],
             ], $this->authenticateAs($actor))
             ->assertJsonFragment([
@@ -77,7 +72,6 @@ class AdoptApplicationServiceTest extends TenantedTestCase
         $this
             ->postJson(route('run-service', 'adopt'), [
                 'data' => [
-                    'user-id' => $user->id,
                     'application-guid' => $application->guid,
                 ],
             ], $this->authenticateAs($user))
@@ -102,7 +96,6 @@ class AdoptApplicationServiceTest extends TenantedTestCase
         $this
             ->postJson(route('run-service', 'adopt'), [
                 'data' => [
-                    'user-id' => 'fakeyfakerson',
                     'application-guid' => $application->guid,
                 ],
             ], $this->authenticateAs($user))
@@ -121,22 +114,9 @@ class AdoptApplicationServiceTest extends TenantedTestCase
         $this
             ->postJson(route('run-service', 'adopt'), [
                 'data' => [
-                    'user-id' => 'inaccessibleanyway',
                     'application-guid' => $application->guid,
                 ],
             ], $this->authenticateAsGuest())
             ->assertForbidden();
-    }
-
-    /** @test */
-    public function it_disallows_a_b2b_user_from_allocating_an_application_they_do_not_have_access_to()
-    {
-        $this->markTestIncomplete('B2B authorisation for application adoption is not yet implemented.');
-    }
-
-    /** @test */
-    public function it_disallows_a_b2b_user_from_adopting_an_application_to_a_user_they_do_not_have_access_to()
-    {
-        $this->markTestIncomplete('B2B authorisation for application adoption is not yet implemented.');
     }
 }

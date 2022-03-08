@@ -30,7 +30,7 @@
 					  <tr>
 				         <td><span class="resource-method">Post</span></td>
 				         <td><span class="resource-endpoint"><code>run/adopt</code></span></td>
-				         <td><span class="resource-description">Adopt a guest application, associating it with the given user.</span></td>
+				         <td><span class="resource-description">Adopt a guest application, associating it with the authenticated B2C user.</span></td>
 				         <td><a class="btn btn-tertiary" href="#example-post">Go to Example</a></td>
 				      </tr>
 					</tbody>

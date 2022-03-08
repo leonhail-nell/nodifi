@@ -26,6 +26,7 @@ class AdoptApplicationService extends Service
         $this
             ->ensureB2CUserAdoption()
             ->ensureValidPayload()
+            ->ensureApplicationIsOwnerless()
             ->adoptApplication()
             ->setResponse();
     }
@@ -38,10 +39,8 @@ class AdoptApplicationService extends Service
         Validator::make($this->data('data'), [
             'application-guid' => [
                 'required',
-                Rule::exists(Resources::getClass('applications'), 'guid')->where(function (Builder $query) {
-                    $query->whereNull('owner_user_id');
-                }),
-            ],
+                'uuid',
+                Rule::exists(Resources::getClass('applications'), 'guid'),
             ],
         ])->validate();
 
@@ -50,9 +49,13 @@ class AdoptApplicationService extends Service
 
     /**
      */
+    private function ensureApplicationIsOwnerless(): self
     {
+        $application = Resources::getClass('applications')::where('guid', $this->data('data.application-guid'))->whereNull('owner_user_id')->first();
 
+        abort_if(is_null($application), 422, 'Cannot adopt. Application already has an owner.');
 
+        $this->application = $application;
 
         return $this;
     }
@@ -64,7 +67,6 @@ class AdoptApplicationService extends Service
     {
         abort_unless(static::$request->user(), 403, 'Guest users cannot adopt applications.');
 
-        // NOTE: At the moment we simply deny B2B user access to this service due to complications
         // with resolving authorisation logic for user and application access for the auth user.
         abort_if(static::$request->user()->isB2b(), 403, 'B2B users cannot adopt applications.');
 
