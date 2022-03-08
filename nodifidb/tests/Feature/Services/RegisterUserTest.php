@@ -33,7 +33,7 @@ class RegisterUserTest extends TenantedTestCase
                 'message',
                 'data' => [
                     'user-id',
-                    'username',
+                    'user-username',
                 ],
             ])
             ->assertJsonMissing(['password']);
