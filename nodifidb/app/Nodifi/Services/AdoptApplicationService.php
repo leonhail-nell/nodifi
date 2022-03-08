@@ -24,7 +24,7 @@ class AdoptApplicationService extends Service
     protected function runService(): void
     {
         $this
-            ->ensureB2CUserAdoption()
+            ->ensureB2cUser()
             ->ensureValidPayload()
             ->ensureApplicationIsOwnerless()
             ->adoptApplication()
@@ -64,7 +64,7 @@ class AdoptApplicationService extends Service
     /**
      * @throws \Symfony\Component\HttpKernel\Exception\HttpException
      */
-    private function ensureB2CUserAdoption(): self
+    private function ensureB2cUser(): self
     {
         abort_unless(static::$request->user(), 403, 'Guest users cannot adopt applications.');
 
