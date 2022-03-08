@@ -9,7 +9,10 @@ use Illuminate\Support\Facades\Artisan;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Jobs\CreateBox as BoxJob;
 use App\Models\Flex\Flow;
-use Illuminate\Support\Arr;
+use App\Models\Flex\FlowStatus;
+use App\Models\Flex\StepStatus;
+
+//use Illuminate\Support\Arr;
 
 class InitDataService extends Service
 {
@@ -40,8 +43,8 @@ class InitDataService extends Service
     /**
      * This will process the step initializeation
     *
-    * @param [type] $payload
-    * @return void
+    * @param Array $payload
+    * @return response[]
     */
     private function initProcessInitFlow($payload)
     {
@@ -70,8 +73,14 @@ class InitDataService extends Service
         // run calculate service on app w/ app id
         $this->runCalculate($app->id);
 
-        // run init statuses service on a particular app
-        $this->runInitStatuses($flowSlug, $app, $payload['input']['entity-type'] ?? null, $payload['input']['entity-id'] ?? null);
+        $entityType = $payload['input']['entity-type'] ?? null;
+        $entityId   = $payload['input']['entity-id'] ?? null;
+
+        // check if the flow status and step statuses both exists for this combination of flow and app
+        if (!$this->statusesExist($flowSlug, $app, $entityType, $entityId)) {
+            // run init statuses service on a particular app if the statuses don't exist
+            $this->runInitStatuses($flowSlug, $app, $entityType, $entityId);
+        }
 
         $calculation = $this->attributesToFields($app->calculation()->first(), ['application_id', 'created_at', 'updated_at']);
 
@@ -121,8 +130,8 @@ class InitDataService extends Service
      * This will return box data depending on the application id.
      * It always expects for application applicationId
      *
-     * @param [type] $applicationId
-     * @return void
+     * @param Integer $applicationId
+     * @return response[]
      */
     private function getBox($applicationId)
     {
@@ -134,7 +143,11 @@ class InitDataService extends Service
         $boxInfo = Resources::getClass('boxes')::where(['application_id' => $applicationId])->first();
 
         if (empty($boxInfo)) {
-            dispatch(new BoxJob($applicationId));
+            // get the domain before dispatching the box job as this will return an error if not done beforehand
+            $host = request()->getHost();
+            $tenant = tenancy()->findByDomain($host);
+            $domain = $tenant->domains[0];
+            dispatch(new BoxJob($applicationId, $domain));
             return $result;
         }
 
@@ -147,6 +160,7 @@ class InitDataService extends Service
         data_set($response, 'type', 'boxes');
         data_set($response, 'data.id', $id);
         data_set($response, 'data.attributes', $attributes);
+
         return $response;
     }
 
@@ -154,8 +168,8 @@ class InitDataService extends Service
      * this will prepare the data of application
      * relationships
      *
-     * @param [type] $app
-     * @return void
+     * @param Application $app
+     * @return Array
      */
     private function getApplicationRelationships($app)
     {
@@ -206,8 +220,8 @@ class InitDataService extends Service
 
 
     /**
-     * @param [type] $guid
-     * @return application
+     * @param String $guid
+     * @return Application
      */
     private function getApp($guid)
     {
@@ -216,7 +230,7 @@ class InitDataService extends Service
 
 
     /**
-     * @param [type] $applicationId
+     * @param Integer $applicationId
      * @return void
      */
     private function runCalculate($applicationId)
@@ -226,9 +240,9 @@ class InitDataService extends Service
     }
 
     /**
-     * @param [type] $slug
-     * @return flow
-     * @return app
+     * @param String $slug
+     * @param Application $app
+     * @return flowSlug
      */
     private function getUrlFlowSlug($slug, $app)
     {
@@ -243,7 +257,7 @@ class InitDataService extends Service
 
     /**
      *
-     * @param [type] $flowSlug
+     * @param String $flowSlug
      * @return flow config
      */
     private function getFlowConfig($flowSlug)
@@ -252,8 +266,10 @@ class InitDataService extends Service
     }
 
     /**
-     * @param [type] $flowSlug
-     * @param [type] $app
+     * @param String $flowSlug
+     * @param Application $app
+     * @param String $entityType
+     * @param String|Integer $entityId
      * @return void
      */
     private function runInitStatuses($flowSlug, $app, $entityType = null, $entityId = null)
@@ -266,9 +282,9 @@ class InitDataService extends Service
     /**
      * This will just prepare the data to needed format
      *
-     * @param [type] $resourceData
-     * @param array $exceptFields
-     * @return void
+     * @param Object $resourceData
+     * @param Array $exceptFields
+     * @return Array
      */
     private function attributesToFields($resourceData, $exceptFields = [])
     {
@@ -289,8 +305,8 @@ class InitDataService extends Service
     }
 
     /**
-     * @param [type] $app
-     * @return boolean
+     * @param Application $app
+     * @return Boolean
      */
     private function isAsset($app)
     {
@@ -298,8 +314,8 @@ class InitDataService extends Service
     }
 
     /**
-     * @param [type] $lender
-     * @param [type] $app
+     * @param String $lender
+     * @param Application $app
      * @return termGroupSlug
      */
     private function getTermGroupSlug($lender, $app)
@@ -315,11 +331,57 @@ class InitDataService extends Service
     }
 
     /**
-     * @param [type] $app
+     * @param Application $app
      * @return boolean
      */
     private function isIndividual($app)
     {
         return strpos($app->calculation()->first()->application_type, 'Individual') ? true : false;
+    }
+
+    /**
+     * @param String $flowSlug
+     * @param Application $app
+     * @param String $entityType
+     * @param String|Integer $entityId
+     * @return boolean
+     */
+    private function statusesExist($flowSlug, $app, $entityType = null, $entityId = null)
+    {
+        $flow = $this->getFlow($flowSlug);
+
+        if ($flow) {
+            if ($entityType && $entityId) {
+                $flowStatus = FlowStatus::where([
+                    'flow_id' => $flow->id,
+                    'application_id' => $app->id,
+                    'entity_type' => $entityType,
+                    'entity_id' => $entityId
+                ])->first() ?? null;
+            } else {
+                $flowStatus = FlowStatus::where([
+                    'flow_id' => $flow->id,
+                    'application_id' => $app->id
+                ])->first() ?? null;
+            }
+
+            if ($flowStatus) {
+                if (StepStatus::where('flow_status_id', $flowStatus->id)->first()) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     *
+     * @param String $flowSlug
+     * @return Flow|Null
+     */
+    private function getFlow($flowSlug)
+    {
+        return Flow::where('slug', $flowSlug)->first() ?? null;
     }
 }
