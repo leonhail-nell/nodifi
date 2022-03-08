@@ -71,6 +71,7 @@ class RegisterUserTest extends TenantedTestCase
                     'first-name' => 'Invalid',
                     'last-name' => 'User',
                     'email' => 'invalid.user@nodifi.com.au',
+                    'password' => 'Secret123!',
                 ],
             ], $this->authenticateAs($this->resolveActor($actor)))
             ->assertForbidden();
@@ -95,6 +96,7 @@ class RegisterUserTest extends TenantedTestCase
                 'data' => [
                     'last-name' => 'Prince',
                     'email' => 'prince.nofirstname@purple.com',
+                    'password' => 'Secret123!',
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertJsonValidationErrors('first-name');
@@ -108,6 +110,7 @@ class RegisterUserTest extends TenantedTestCase
                 'data' => [
                     'first-name' => 'Michael',
                     'email' => 'michael@nolastname.com',
+                    'password' => 'Secret123!',
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertJsonValidationErrors('last-name');
@@ -121,6 +124,7 @@ class RegisterUserTest extends TenantedTestCase
                 'data' => [
                     'first-name' => 'Dave',
                     'last-name' => 'Longbottom',
+                    'password' => 'Secret123!',
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertJsonValidationErrors('email');
@@ -135,6 +139,7 @@ class RegisterUserTest extends TenantedTestCase
                     'first-name' => 'Dave',
                     'last-name' => 'Longbottom',
                     'email' => 'dave.longbottom',
+                    'password' => 'Secret123!',
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertJsonValidationErrors('email');
@@ -153,6 +158,7 @@ class RegisterUserTest extends TenantedTestCase
                     'first-name' => 'Dave',
                     'last-name' => 'Longbottom',
                     'email' => 'dave.longbottom@nodifi.com.au',
+                    'password' => 'Secret123!',
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertJsonValidationErrors('email');
