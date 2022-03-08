@@ -2,7 +2,7 @@
 
 namespace App\Nodifi\Services;
 
-use App\Http\Helpers\Tests\CommonHelpers;
+use App\Http\Helpers\CommonHelpers;
 use App\Nodifi\MakeFile\pdf\ApplicationPdf;
 use App\Nodifi\MakeFile\pdf\QuotePdf;
 use App\Nodifi\Service;

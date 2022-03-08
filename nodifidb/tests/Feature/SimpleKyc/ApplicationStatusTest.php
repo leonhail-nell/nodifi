@@ -9,9 +9,8 @@ use App\Nodifi\SimpleKyc\Resources\OperationalStatus;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationStatusResponse;
 use App\Nodifi\SimpleKyc\SimpleKycError;
 use Spatie\Snapshots\MatchesSnapshots;
-use Tests\TestCase;
 
-class ApplicationStatusTest extends TestCase
+class ApplicationStatusTest extends SimpleKycTest
 {
     use MatchesSnapshots;
 

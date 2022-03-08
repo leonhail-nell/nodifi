@@ -6,9 +6,8 @@ use App\Nodifi\SimpleKyc\Contracts\Client;
 use App\Nodifi\SimpleKyc\Resources\Application;
 use BadMethodCallException;
 use Illuminate\Support\Facades\App;
-use Tests\TestCase;
 
-class UpdateApplicationTest extends TestCase
+class UpdateApplicationTest extends SimpleKycTest
 {
     /**
      * @test

@@ -2,7 +2,7 @@
 
 use App\Http\Helpers\Console;
 use App\Http\Helpers\JsonApi\Resources;
-use App\Http\Helpers\Tests\CommonHelpers;
+use App\Http\Helpers\CommonHelpers;
 use App\Models\Application\ValidationRule;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;

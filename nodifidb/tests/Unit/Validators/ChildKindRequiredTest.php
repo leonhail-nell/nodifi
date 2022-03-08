@@ -4,7 +4,7 @@ namespace Tests\Unit\Validators;
 
 use App\Http\Helpers\Console;
 use App\Http\Helpers\DataHelpers;
-use App\Http\Helpers\Tests\FactoryHelpers;
+use Tests\Concerns\FactoryHelpers;
 use App\Models\Application\Kind;
 use Tests\TenancyTestCase;
 
