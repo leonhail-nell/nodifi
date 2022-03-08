@@ -2,9 +2,9 @@
 
 namespace Tests\Feature\Services;
 
-use App\Http\Helpers\Tests\FactoryHelpers;
 use App\Models\Application\Application;
 use Tests\Concerns\AuthenticatesApiUsers;
+use Tests\Concerns\FactoryHelpers;
 use Tests\Concerns\MocksGuzzle;
 use Tests\TenantedTestCase;
 

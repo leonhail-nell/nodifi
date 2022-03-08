@@ -2,10 +2,10 @@
 
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 
-use App\Http\Helpers\Tests\FactoryHelpers;
 use App\User;
 use Faker\Generator as Faker;
 use Illuminate\Support\Facades\Hash;
+use Tests\Concerns\FactoryHelpers;
 
 $factory->define(User::class, function (Faker $faker) {
     return [
