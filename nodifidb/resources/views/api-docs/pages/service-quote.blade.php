@@ -473,94 +473,12 @@
 								</tr>
 							</thead>
 							<tbody>
-								<tr>
-									<td><span class="lender-key"><code>nod-asset-anz-edge</code></span></td>
-									<td><span class="lender-performance-cost">No</span></td>
-								</tr>
-								<tr>
-									<td><span class="lender-key"><code>nod-asset-anz-other-wheels</code></span></td>
-									<td><span class="lender-performance-cost">No</span></td>
-								</tr>
-								<tr>
-									<td><span class="lender-key"><code>nod-asset-macquarie</code></span></td>
-									<td><span class="lender-performance-cost">No</span></td>
-								</tr>
-								<tr>
-									<td><span class="lender-key"><code>nod-asset-pepper</code></span></td>
-									<td><span class="lender-performance-cost">No</span></td>
-								</tr>
-								<tr>
-									<td><span class="lender-key"><code>nod-asset-metro</code></span></td>
-									<td><span class="lender-performance-cost">No</span></td>
-								</tr>
-								<tr>
-									<td><span class="lender-key"><code>nod-asset-capital</code></span></td>
-									<td><span class="lender-performance-cost">No</span></td>
-								</tr>
-								<tr>
-									<td><span class="lender-key"><code>nod-asset-first-mac</code></span></td>
-									<td><span class="lender-performance-cost">No</span></td>
-								</tr>
-								<tr>
-									<td><span class="lender-key"><code>nod-asset-nab</code></span></td>
-									<td><span class="lender-performance-cost">No</span></td>
-								</tr>
-								<tr>
-									<td><span class="lender-key"><code>nod-asset-westpac</code></span></td>
-									<td><span class="lender-performance-cost">No</span></td>
-								</tr>
-								<tr>
-									<td><span class="lender-key"><code>nod-asset-plenti</code></span></td>
-									<td><span class="lender-performance-cost">No</span></td>
-								</tr>
-								<tr>
-									<td><span class="lender-key"><code>nod-asset-pepper-consumer</code></span></td>
-									<td><span class="lender-performance-cost">No</span></td>
-								</tr>
-								<tr>
-									<td><span class="lender-key"><code>nod-asset-liberty</code></span></td>
-									<td><span class="lender-performance-cost">No</span></td>
-								</tr>
-								<tr>
-									<td><span class="lender-key"><code>nod-asset-ammf</code></span></td>
-									<td><span class="lender-performance-cost">No</span></td>
-								</tr>
-								<tr>
-									<td><span class="lender-key"><code>nod-asset-afs</code></span></td>
-									<td><span class="lender-performance-cost">No</span></td>
-								</tr>
-								<tr>
-									<td><span class="lender-key"><code>nod-asset-latitude</code></span></td>
-									<td><span class="lender-performance-cost">No</span></td>
-								</tr>
-								<tr>
-									<td><span class="lender-key"><code>nod-asset-wisr-auto</code></span></td>
-									<td><span class="lender-performance-cost">No</span></td>
-								</tr>
-								<tr>
-									<td><span class="lender-key"><code>nod-asset-resimac</code></span></td>
-									<td><span class="lender-performance-cost">No</span></td>
-								</tr>
-								<tr>
-									<td><span class="lender-key"><code>nod-personal-wisr</code></span></td>
-									<td><span class="lender-performance-cost">No</span></td>
-								</tr>
-								<tr>
-									<td><span class="lender-key"><code>api-personal-society-one</code></span></td>
-									<td><span class="lender-performance-cost">Yes</span></td>
-								</tr>
-								<tr>
-									<td><span class="lender-key"><code>api-personal-plenti</code></span></td>
-									<td><span class="lender-performance-cost">Yes</span></td>
-								</tr>
-								<tr>
-									<td><span class="lender-key"><code>api-personal-now-finance</code></span></td>
-									<td><span class="lender-performance-cost">Yes</span></td>
-								</tr>
-								<tr>
-									<td><span class="lender-key"><code>api-asset-plenti</code></span></td>
-									<td><span class="lender-performance-cost">Yes</span></td>
-								</tr>
+								@foreach ( config('lenders') as $lender => $value )
+									<tr>
+										<td><span class="lender-key"><code>{{ $lender }}</code></span></td>
+										<td><span class="lender-performance-cost">{{ (substr($lender,0,3) == "api") ? "Yes" : "No" }}</span></td>
+									</tr>
+								@endforeach
 							</tbody>
 						</table>
 					</div>

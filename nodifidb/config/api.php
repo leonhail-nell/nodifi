@@ -487,6 +487,10 @@ return [
                         'label' => 'Init Statuses',
                         'url'   => 'service-init-statuses',
                     ],
+                    [
+                        'label' => 'Lender Submit',
+                        'url'   => 'service-lender-submit',
+                    ],
                 ],
             ],
 
