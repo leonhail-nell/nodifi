@@ -201,9 +201,9 @@ class RegisterUserTest extends TenantedTestCase
      * @test
      * @dataProvider invalidPasswordProvider
      */
-    public function it_requires_a_valid_password_to_register_a_user(string $password, string $error = null)
+    public function it_validates_password_complexity_to_register_a_user(string $password, string $error)
     {
-        $response = $this
+        $this
             ->post(route('run-service', 'register-user'), [
                 'data' => [
                     'first-name' => 'Michael',
@@ -211,13 +211,8 @@ class RegisterUserTest extends TenantedTestCase
                     'email' => 'michael.dyrynda@nodifi.com.au',
                     'password' => $password,
                 ],
-            ], $this->authenticateAs($this->resolveActor('admin')));
-
-        if (is_null($error)) {
-            $response->assertCreated();
-        } else {
-            $response->assertJsonValidationErrors(['password' => $error]);
-        }
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertJsonValidationErrors(['password' => $error]);
     }
 
     public function invalidPasswordProvider(): array
@@ -228,7 +223,6 @@ class RegisterUserTest extends TenantedTestCase
             'uppercase' => ['uppercase', 'The password must contain at least one uppercase and one lowercase letter.'],
             'number' => ['Secrets!', 'The password must contain at least one number.'],
             'symbol' => ['Secret123', 'The password must contain at least one symbol.'],
-            'valid' => ['Pas$word1', null],
         ];
     }
 }
