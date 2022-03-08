@@ -3,7 +3,7 @@
 namespace App\Http\Helpers;
 
 use App\Http\Controllers\EmailController;
-use App\Http\Helpers\Tests\CommonHelpers;
+use App\Http\Helpers\CommonHelpers;
 use App\Models\Application\Term;
 
 class LenderHelpers

@@ -16,6 +16,8 @@ class ConfigurationTest extends TestCase
     {
         parent::setUp();
 
+        $this->markTestSkipped('Needs to be migrated to modern testing structure.');
+
         $this->artisan('migrate', ['--path' => 'database/migrations/tenant']);
 
         $this->seed('FlexSeeder');

@@ -4,7 +4,7 @@ namespace Tests\Feature\Fam;
 
 use App\Http\Helpers\Console;
 use App\Http\Helpers\JsonApi\Resources;
-use App\Http\Helpers\Tests\FactoryHelpers;
+use Tests\Concerns\FactoryHelpers;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\URL;
 use Tests\TenancyTestCase;
