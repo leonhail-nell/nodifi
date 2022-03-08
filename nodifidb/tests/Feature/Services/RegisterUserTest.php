@@ -4,9 +4,9 @@ namespace Tests\Feature\Services;
 
 use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\TenantUserHelpers;
-use App\Http\Helpers\Tests\FactoryHelpers;
 use Illuminate\Support\Facades\Auth;
 use Tests\Concerns\AuthenticatesApiUsers;
+use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class RegisterUserTest extends TenantedTestCase
