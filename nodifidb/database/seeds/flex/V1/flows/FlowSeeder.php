@@ -27,7 +27,7 @@ ini_set('max_execution_time', 300); // when seeding all flows for a new tenant, 
 
 use App\Http\Helpers\Console;
 use App\Http\Helpers\DataHelpers;
-use App\Http\Helpers\Tests\CommonHelpers;
+use App\Http\Helpers\CommonHelpers;
 use App\Models\Flex\Block;
 use App\Models\Flex\Component;
 use App\Models\Flex\Flow;

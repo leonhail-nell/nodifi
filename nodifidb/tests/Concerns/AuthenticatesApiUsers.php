@@ -2,6 +2,7 @@
 
 namespace Tests\Concerns;
 
+use App\Http\Helpers\JsonApi\Resources;
 use App\User;
 use Illuminate\Support\Facades\App;
 use Laravel\Passport\Client;
@@ -9,9 +10,13 @@ use Laravel\Passport\ClientRepository;
 
 trait AuthenticatesApiUsers
 {
-    public function resolveActor(string $actor): ?User
+    public function resolveActor(string $actor, bool $testing = true): ?User
     {
-        return User::firstWhere('username', "testing.{$actor}");
+        if ($testing) {
+            $actor = "testing.{$actor}";
+        }
+
+        return Resources::getModel('users')->firstWhere('username', $actor);
     }
 
     /**

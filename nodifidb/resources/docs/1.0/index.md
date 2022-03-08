@@ -17,6 +17,9 @@
     - [Application](/{{route}}/{{version}}/initialisers/application)
 - ## External Services
     - [Simple KYC](/{{route}}/{{version}}/external-services/simple-kyc)
+- ## Lenders
+    - [Adding New NOD Lender](/{{route}}/{{version}}/lenders/new-nod-lender)
+    - [Adding New API Lender](/{{route}}/{{version}}/lenders/new-api-lender)
 - ## Tenants
     - [Database](/{{route}}/{{version}}/tenants/database)
 - ## JSON API

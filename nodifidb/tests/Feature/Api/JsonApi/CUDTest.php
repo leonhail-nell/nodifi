@@ -4,8 +4,8 @@ namespace Tests\Feature\Api\JsonApi;
 
 use App\Http\Helpers\Console;
 use App\Http\Helpers\JsonApi\Resources;
-use App\Http\Helpers\Tests\CommonHelpers;
-use App\Http\Helpers\Tests\FactoryHelpers;
+use App\Http\Helpers\CommonHelpers;
+use Tests\Concerns\FactoryHelpers;
 
 class CUDTest extends TestCase
 {

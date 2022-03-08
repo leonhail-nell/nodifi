@@ -1,0 +1,381 @@
+# Adding New API Lender
+
+<!-- Table of Contents - right sidebar -->
+  - [API Lenders](#nod-lenders)
+  - [Mapping](#step-1)
+  - [Services Config and Env](#step-2) 
+  - [Create Classes, Trait, Enum and Config](#step-3)
+  - [Payload](#step-4)
+  - [Config Cache](#step-5)
+
+<a name="nod-lenders"></a>
+
+## API Lenders
+
+API Lenders are the lenders that are using its own API
+
+<a name="step-1"></a>
+
+### Step 1 - Mapping
+
+Map the lender API request payload fields to this **[sheet](https://docs.google.com/spreadsheets/d/11OZx9uWwTWzRgnGHHh7SgfgCnrOCvh-cEjfFjZf6TWg/edit#gid=1703111321)** 
+
+> {info}
+> You may contact the Lender API Developers to seek some assistance regarding their fields, terms and validations.
+
+<a name="step-2"></a>
+### Step 2 - Services Config and Env
+
+Set the `.env` file and services config located in `config\services.php`.
+
+> {warning}
+> You will get the below information to the Lender API Docs given by the Lender API Developers.
+
+Update these files and it should look like this:
+
+```env
+# New Lender Integration API
+NEWLENDER_MODE=development
+NEWLENDER_URL={insert lender api link}
+NEWLENDER_TOKEN_KEY={random string here}
+```
+
+```php
+<?php
+
+return [
+
+    /*
+    |--------------------------------------------------------------------------
+    | Third Party Services
+    |--------------------------------------------------------------------------
+    |
+    | This file is for storing the credentials for third party services such
+    | as Stripe, Mailgun, SparkPost and others. This file provides a sane
+    | default location for this type of information, allowing packages
+    | to have a conventional place to find your various credentials.
+    |
+    */
+    
+    ...
+
+    /*
+     *
+     * Lenders
+     *
+     */
+
+   'new-lender' => [
+        'mode' => env('NEWLENDER_MODE', 'development'),
+        'url' => env('NEWLENDER_URL'),
+        'token-key' => env('NEWLENDER_TOKEN_KEY'),
+    ],
+];
+```
+
+---
+
+<a name="step-3"></a>
+
+### Step 3 - Create Classes, Trait, Enum and Config
+
+Start building classes, trait, enum mapping and config for the integration using the command below.
+
+```bash
+php artisan add:lender --name="New Lender" --type=personal
+```
+
+> {info}
+> **NOTE:** add:lender {--name= : Lender name} {--type= : Loan type}.
+
+---
+
+This will generate files like these:
+
+1. `App\Nodifi\Lenders\NewLender\RunQuote.php`
+
+```php
+<?php
+
+namespace App\Nodifi\Lenders\NewLender;
+
+use App\Http\Helpers\LenderHelpers;
+use App\Models\Application\LenderSub;
+use App\Nodifi\Lenders\BaseApi;
+use App\Nodifi\Lenders\Traits\NewLender;
+
+class RunQuote extends BaseApi
+{
+    use NewLender;
+    
+    private $endpoint = "put-lender-endpoint-here";
+    
+    protected function runLender()
+    {
+        $this->setDefaultQuoteResponse();
+        $this->setPayload();
+        $this->setRequest();
+    }
+    
+    /**
+     * This method sets the request payload and also the enum mapping will happen inside this method.
+     *
+     */
+    protected function setPayload()
+    {
+        $this->payload = [];
+    }
+    
+    /**
+     * This method sets the headers and encoding the payload into json
+     *
+     */
+    protected function setRequest()
+    {
+        $this->request = [
+            'headers' => [
+               'Content-Type' => 'application/json',
+               'Accept' => 'application/json',
+             ],
+             'payload' => [
+                'body' => json_encode($this->payload),
+             ]
+       ];
+    }
+}
+```
+
+2. `App\Nodifi\Lenders\NewLender\SubmitApplication.php`
+
+```php
+<?php
+
+namespace App\Nodifi\Lenders\NewLender;
+
+use App\Http\Helpers\LenderHelpers;
+use App\Models\Application\LenderSub;
+use App\Nodifi\Lenders\BaseApi;
+use App\Nodifi\Lenders\Traits\NewLender;
+
+class SubmitApplication extends BaseApi
+{
+    use NewLender;
+    
+    private $endpoint = "put-lender-endpoint-here";
+    
+    protected function runLender()
+    {   
+        $this->setPayload();
+        $this->setRequest();
+    }
+    
+    /**
+     * This method sets the request payload and also the enum mapping will happen inside this method.
+     *
+     */
+    protected function setPayload()
+    {
+        $this->payload = [];
+    }
+    
+    /**
+     * This method sets the headers and encoding the payload into json
+     *
+     */
+    protected function setRequest()
+    {
+        $this->request = [
+            'headers' => [
+               'Content-Type' => 'application/json',
+               'Accept' => 'application/json',
+             ],
+             'payload' => [
+                'body' => json_encode($this->payload),
+             ]
+       ];
+    }
+}
+```
+
+3. `App\Nodifi\Lenders\Traits\NewLender.php`
+
+```php
+<?php
+
+namespace App\Nodifi\Lenders\Traits;
+
+use App\Http\Helpers\LenderHelpers;
+
+trait NewLender
+{
+    // insert your methods here
+}
+
+```
+
+This trait file will have all the methods/calculations that are helpful to all the process of the generated Lender. Update this trait file to look like something like this:
+
+```php
+<?php
+
+namespace App\Nodifi\Lenders\Traits;
+
+use App\Http\Helpers\LenderHelpers;
+
+trait NewLender
+{
+    public function getCurrentOccupancy($occupancies)
+    {
+        return ProxyHelpers::getCurrentOccupancy($occupancies);
+    }
+    
+    public function getComparisonRate($termInMonths, $monthlyPayment, $amountFinance, $balloon)
+    {
+        return round(ProxyHelpers::RATE($termInMonths, $monthlyPayment, $amountFinance, $balloon) * 12 * 100, 2);
+    }
+    
+    ...
+    
+    // and so on..    
+}
+
+```
+
+4. `resources\files\lookup\lenders\NewLender\enum.php`
+
+```php
+<?php
+
+// * Lender Name Nodifi value => API value
+
+return [
+    
+    // insert your enum mapping here
+
+];
+
+```
+
+This enum file will be the mapping of the Lender enums vs Nodifi enums. Update this enum file similar to the sample code below:
+
+```php
+<?php
+
+    // * New Lender Nodifi value => API value
+
+return [
+
+    'residential_status' => [
+        'Mortgage - Owner Occupied' => 'mortgaged',
+        'Own Outright' => 'owner',
+        'Employer Provided' => 'other',
+        'Renter - Agent' => 'renting',
+        'Renter - Private' => 'renting',
+        'Living With Parents' => 'boarding_with_parents',
+        'Boarder' => 'boarding_other',
+    ],
+    'gender' => [
+        'Female' => 'f',
+        'Male' => 'm',
+    ],
+    
+    ...
+    
+    // terms and conditions
+    'equifax_ve_acknowledgement' => [
+        'individual' => 'now-equifax-verification-exchange-001',
+        'joint'      => 'now-equifax-verification-exchange-002'
+    ],
+    
+    // and so on..    
+
+```
+
+<a name="step3-config"></a>
+
+
+5. `config\lenders.php` - This config file consists of all available lenders in the platform. This file will be updated and the generated lender will be append to the bottom. See more details **[here](/{{route}}/{{version}}/lenders/new-nod-lender#step-1)**. So in our case it will look like this:
+
+```php
+<?php
+
+/**
+ * lender-key-name => ['lender-logo','Lender Name','ClassName']
+ * NOTE: ClassName is required to all api-* lender keys
+ */
+
+return [
+    'nod-asset-angle'            => ['lender-logo-angle', 'Angle', ''],
+    'nod-asset-anz-edge'         => ['lender-logo-anz', 'ANZ Edge', ''],
+    'nod-asset-anz-other-wheels' => ['lender-logo-anz', 'ANZ Other Edge', ''],
+    'nod-asset-macquarie'        => ['lender-logo-mcquarie', 'Macquarie', ''],
+    'nod-asset-pepper'           => ['lender-logo-pepper', 'Pepper', ''],
+    'nod-asset-metro'            => ['lender-logo-metro', 'Metro', ''],
+    'nod-asset-capital'          => ['lender-logo-capital', 'Capital', ''],
+    'nod-asset-first-mac'        => ['lender-logo-firstmac', 'First Mac', ''],
+    'nod-asset-nab'              => ['lender-logo-nab', 'Nab', 'Asset'],
+    'nod-asset-westpac'          => ['lender-logo-westpac', 'Westpac', ''],
+    'nod-asset-plenti'           => ['lender-logo-plenti', 'Plenti', ''],
+    'nod-asset-pepper-consumer'  => ['lender-logo-pepper', 'Pepper Consumer', ''],
+    'nod-asset-liberty'          => ['lender-logo-liberty', 'Liberty', ''],
+    'nod-asset-ammf'             => ['lender-logo-ammf', 'AMMF', ''],
+    'nod-asset-afs'              => ['lender-logo-afs', 'AFS', ''],
+    'nod-asset-latitude'         => ['lender-logo-latitude', 'Latitude', ''],
+    'nod-asset-wisr-auto'        => ['lender-logo-wisr', 'Wisr Auto', ''],
+    'nod-asset-resimac'          => ['lender-logo-resimac', 'Resimac', ''],
+    'nod-asset-morris'           => ['lender-logo-morris', 'Morris', ''],
+    'nod-personal-wisr'          => ['lender-logo-wisr', 'Wisr PL', ''],
+    
+    'api-personal-society-one'   => ['lender-logo-society','Society One', 'SubmitApplication'],
+    'api-personal-plenti'        => ['lender-logo-plenti','Plenti', 'SubmitApplication'], 
+    'api-personal-now-finance'   => ['lender-logo-nowfinance','Now Finance', 'SubmitApplication'],
+    'api-asset-plenti'           => ['lender-logo-plenti', 'Plenti', 'SubmitApplication'],
+    // generated lender
+    'api-personal-new-lender'  => ['lender-logo-newlender', 'New Lender', 'SubmitApplication'],
+];
+
+```
+
+<a name="step-4"></a>
+
+### Step 4 - Payload
+
+Add the new lender key in API consumption by following the below format:
+
+```json
+{
+    "data": {
+        "type": "resource-name",
+        "id": "resource_id",
+        "attributes": {}
+    },
+    "meta": {
+        "service": {
+            "data": {
+                "lenders": {
+                    ...
+                    "lender-key-name": {
+                        "include": "Yes"
+                    }
+                    ...
+                }
+            }
+        }
+    }
+}
+```
+
+> {info}
+> **NOTE:** Since Frontend team is the consumer, they need to update all components that call the run-quote service.
+
+<a name="step-5"></a>
+
+### Step 4 - Refresh Config Cache
+
+> {warning}
+> You will need to refresh the cache so that the new config will be set.
+
+
+```bash
+php artisan config:cache
+```
