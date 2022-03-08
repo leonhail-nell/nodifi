@@ -67,22 +67,22 @@ class RegisterUserService extends Service
     {
         $data = $this->data('data');
 
-        $this->user = Resources::getModel('users')->create([
+        $this->user = tap(Resources::getModel('users')->create([
             'username' => TenantUserHelpers::createUsername($data['first-name'], $data['last-name']),
             'password' => Hash::make($data['password']),
             'email' => $data['email'],
             'active' => 1,
-        ]);
+        ]), function (User $user) {
+            $user->roles()->sync(['5-1']); // Registered user role
 
-        $this->user->roles()->sync(['5-1']); // Registered user role
+            // Default user settings make this a B2C user
+            $user->userSetting()->create([
+                'bid' => 0,
+                'b2b' => 0,
+            ]);
 
-        // Default user settings make this a B2C user
-        $this->user->userSetting()->create([
-            'bid' => 0,
-            'b2b' => 0,
-        ]);
-
-        $this->user->save();
+            $user->save();
+        });
 
         return $this;
     }
