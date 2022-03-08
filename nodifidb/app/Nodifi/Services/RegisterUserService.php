@@ -12,6 +12,15 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 
+/**
+ * RegisterUserService Authorisation.
+ *
+ * This service is unprotected by authorisation (e.g. guests need to be able to use it to create themselves a user)
+ * This conflicts with the role assignment of 'users' resource CREATE permissions (ATM only admin roles have this permission)
+ * This is because the 'users' resource permission will allow the authorised user to configure users (and user-settings) without restriction (role asignment, user settings (inc b2b) etc)
+ * Where this service restricts the user creation to a fixed configuration (b2c users with registered user role (lowest level access))
+ * Which gives guests the ability to self register, while restricting what their registered users can actually do, once created.
+ */
 class RegisterUserService extends Service
 {
     protected $name = 'register-user';
@@ -24,24 +33,9 @@ class RegisterUserService extends Service
     protected function runService(): void
     {
         $this
-            ->ensureAuthorisedRegistration()
             ->ensureValidPayload()
             ->registerUser()
             ->setResponse();
-    }
-
-    /**
-     * RegisterUserService Authorisation.
-     *
-     * This service is unprotected by authorisation (e.g. guests need to be able to use it to create themselves a user)
-     * This conflicts with the role assignment of 'users' resource CREATE permissions (ATM only admin roles have this permission)
-     * This is because the 'users' resource permission will allow the authorised user to configure users (and user-settings) without restriction (role asignment, user settings (inc b2b) etc)
-     * Where this service restricts the user creation to a fixed configuration (b2c users with registered user role (lowest level access))
-     * Which gives guests the ability to self register, while restricting what their registered users can actually do, once created.
-     */
-    private function ensureAuthorisedRegistration(): self
-    {
-        return $this;
     }
 
     /**
