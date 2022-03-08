@@ -2,7 +2,7 @@
 
 namespace App\Nodifi;
 
-use App\Http\Helpers\Tests\CommonHelpers;
+use App\Http\Helpers\CommonHelpers;
 use Exception;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Artisan;

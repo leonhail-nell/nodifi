@@ -3,7 +3,7 @@
 namespace App\Nodifi\Services;
 
 use App\Http\Controllers\GeneratePDFController;
-use App\Http\Helpers\Tests\CommonHelpers;
+use App\Http\Helpers\CommonHelpers;
 use App\Nodifi\Service;
 
 class GeneratePDFService extends Service

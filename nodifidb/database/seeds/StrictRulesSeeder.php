@@ -2,7 +2,7 @@
 
 use App\Http\Helpers\Console;
 use App\Http\Helpers\JsonApi\Resources;
-use App\Http\Helpers\Tests\CommonHelpers;
+use App\Http\Helpers\CommonHelpers;
 use Illuminate\Database\Seeder;
 
 class StrictRulesSeeder extends Seeder

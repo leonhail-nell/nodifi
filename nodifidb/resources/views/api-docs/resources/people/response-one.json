@@ -31,7 +31,8 @@
             "credit-status": "No Infringements",
             "comprehensive-credit-score": 500,
             "visa": "457",
-            "lender-plenti-residency" : "auPermanentResident"
+            "lender-plenti-residency" : "auPermanentResident",
+            "lender-society-one-visa-status": "Australian Citizen"
         },
         "relationships": {
             "application": {

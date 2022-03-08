@@ -10,9 +10,8 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Date;
 use Spatie\Snapshots\MatchesSnapshots;
-use Tests\TestCase;
 
-class GetApplicationTest extends TestCase
+class GetApplicationTest extends SimpleKycTest
 {
     use MatchesSnapshots;
 

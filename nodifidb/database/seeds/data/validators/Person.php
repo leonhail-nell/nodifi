@@ -1886,4 +1886,28 @@ return [
             'rule' => 'nullable',
         ],
     ],
+    [
+        'id' => '146',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-32', // position_on_card
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '147',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-32', // position_on_card"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'digits:2',
+        ],
+    ],
 ];

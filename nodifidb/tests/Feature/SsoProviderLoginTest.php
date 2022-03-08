@@ -2,7 +2,7 @@
 
 namespace Tests\Feature;
 
-use App\Http\Helpers\Tests\FactoryHelpers;
+use Tests\Concerns\FactoryHelpers;
 use Laravel\Socialite\Facades\Socialite;
 use Mockery as m;
 use Tests\TenantedTestCase;
