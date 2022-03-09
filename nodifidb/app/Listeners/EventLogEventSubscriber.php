@@ -60,8 +60,8 @@ class EventLogEventSubscriber
 
         // Groups
         // temporarilly disabled. We need to fix the foreign key / COD so groups can be deleted
-         $events->listen( \App\Events\Group\Created::class, $logFunction );
-         $events->listen( \App\Events\Group\Updated::class, $logFunction );
-         $events->listen( \App\Events\Group\Deleted::class, $logFunction );
+        $events->listen(\App\Events\Group\Created::class, $logFunction);
+        $events->listen(\App\Events\Group\Updated::class, $logFunction);
+        $events->listen(\App\Events\Group\Deleted::class, $logFunction);
     }
 }
