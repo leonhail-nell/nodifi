@@ -2,8 +2,10 @@
 
 namespace Tests\Feature\Services;
 
+use App\Events\Services\TriggeredService;
 use App\Http\Helpers\JsonApi\Resources;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Event;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
@@ -15,6 +17,8 @@ class RegisterUserTest extends TenantedTestCase
     /** @test */
     public function it_can_register_a_new_user()
     {
+        Event::fake(TriggeredService::class);
+
         $next = Resources::getModel('users')->nextId();
         $username = "hoity.otoity.{$next}";
 
@@ -54,6 +58,10 @@ class RegisterUserTest extends TenantedTestCase
             'username' => $username,
             'password' => 'Secret123!',
         ]));
+
+        Event::assertDispatched(
+            TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.register-user'
+        );
     }
 
     /** @test */

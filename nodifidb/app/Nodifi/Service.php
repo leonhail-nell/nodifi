@@ -2,9 +2,11 @@
 
 namespace App\Nodifi;
 
+use App\Events\Services\TriggeredService;
 use App\Http\Helpers\CommonHelpers;
 use Exception;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Str;
 
 abstract class Service
@@ -204,6 +206,8 @@ abstract class Service
 
         $this->runService();
 
+        $this->serviceTriggered();
+
         return true;
     }
 
@@ -221,4 +225,11 @@ abstract class Service
      * @required in your service implementation. This is where your service logic will be located in.
      */
     abstract protected function runService();
+
+    private function serviceTriggered()
+    {
+        $service = $this->name ?: Str::camel(static::class);
+
+        Event::dispatch(new TriggeredService("run.{$service}"));
+    }
 }

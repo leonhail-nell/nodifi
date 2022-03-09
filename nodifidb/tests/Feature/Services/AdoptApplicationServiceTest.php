@@ -2,7 +2,9 @@
 
 namespace Tests\Feature\Services;
 
+use App\Events\Services\TriggeredService;
 use App\Models\Application\Application;
+use Illuminate\Support\Facades\Event;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\FactoryHelpers;
 use Tests\Concerns\MocksGuzzle;
@@ -16,6 +18,8 @@ class AdoptApplicationServiceTest extends TenantedTestCase
     /** @test */
     public function it_can_adopt_an_ownerless_application()
     {
+        Event::fake(TriggeredService::class);
+
         $user = $this->b2cUser();
 
         /** @var \App\Models\Application\Application $application */
@@ -34,6 +38,10 @@ class AdoptApplicationServiceTest extends TenantedTestCase
             ]);
 
         $this->assertTrue($application->fresh()->owner->is($user));
+
+        Event::assertDispatched(
+            TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.adopt'
+        );
     }
 
     /** @test */
