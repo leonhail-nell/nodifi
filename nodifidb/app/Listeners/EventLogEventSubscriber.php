@@ -2,6 +2,7 @@
 
 namespace App\Listeners;
 
+use App\Events\Application\Adopted as ApplicationAdopted;
 use App\Events\Application\Cloned as ApplicationCloned;
 use App\Events\Application\Converted as ApplicationConvert;
 use App\Events\Application\Created as ApplicationCreated;
@@ -45,6 +46,7 @@ class EventLogEventSubscriber
         $events->listen(FlowStatusCompleted::class, $logFunction);
 
         // Application
+        $events->listen(ApplicationAdopted::class, $logFunction);
         $events->listen(ApplicationCreated::class, $logFunction);
         $events->listen(ApplicationInvitation::class, $logFunction);
         $events->listen(ApplicationCloned::class, $logFunction);

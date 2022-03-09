@@ -37,6 +37,7 @@ class EventLogController extends Controller
             case Application::EVENTS['clone']:
             case Application::EVENTS['template']:
             case Application::EVENTS['convert']:
+            case Application::EVENTS['adopted']:
             case Calculation::createdEvent():
             case Bid::generatedPdfEvent():
 

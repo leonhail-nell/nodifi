@@ -2,11 +2,13 @@
 
 namespace App\Nodifi\Services;
 
+use App\Events\Application\Adopted;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Application;
 use App\Nodifi\Service;
 use App\User;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 
@@ -77,6 +79,8 @@ class AdoptApplicationService extends Service
     private function adoptApplication(): self
     {
         $this->application->owner()->associate(static::$request->user())->save();
+
+        Event::dispatch(new Adopted(static::$request->user(), $this->application));
 
         return $this;
     }

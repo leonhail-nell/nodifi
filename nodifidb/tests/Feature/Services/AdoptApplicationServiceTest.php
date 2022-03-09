@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Services;
 
+use App\Events\Application\Adopted;
 use App\Events\Services\TriggeredService;
 use App\Models\Application\Application;
 use Illuminate\Support\Facades\Event;
@@ -18,7 +19,7 @@ class AdoptApplicationServiceTest extends TenantedTestCase
     /** @test */
     public function it_can_adopt_an_ownerless_application()
     {
-        Event::fake(TriggeredService::class);
+        Event::fake([TriggeredService::class, Adopted::class]);
 
         $user = $this->b2cUser();
 
@@ -42,6 +43,12 @@ class AdoptApplicationServiceTest extends TenantedTestCase
         Event::assertDispatched(
             TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.adopt'
         );
+
+        Event::assertDispatched(Adopted::class, function (Adopted $e) use ($application, $user) {
+            return $e->application->is($application)
+                && $e->user->is($user)
+                && $e->eventName === $application::EVENTS['adopted'];
+        });
     }
 
     /** @test */

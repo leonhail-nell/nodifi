@@ -73,6 +73,7 @@ class Application extends Model
         'template'  => 'run.template',
         'convert'   => 'run.convert',
         'submitted' => 'applications.submitted',
+        'adopted'   => 'applications.adopted',
     ];
 
     /*
