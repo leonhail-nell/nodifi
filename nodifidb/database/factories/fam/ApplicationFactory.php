@@ -29,9 +29,11 @@ $factory->state(Application::class, 'owned', function () {
 });
 
 $factory
-    ->state(Application::class, 'consumer-individual', [
-        'group_id' => Resources::getModel('groups')->first(),
-    ])
+    ->state(Application::class, 'consumer-individual', function () {
+        return [
+            'group_id' => Resources::getModel('groups')->first(),
+        ];
+    })
     ->afterCreatingState(Application::class, 'consumer-individual', function (Application $application, Faker $faker) {
         /** @var \App\Models\Application\Loan $loan */
         $loan = $application->loan()->save(
