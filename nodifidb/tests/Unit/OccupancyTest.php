@@ -2,8 +2,8 @@
 
 namespace Tests\Unit;
 
-use App\Http\Helpers\Tests\FactoryHelpers;
 use Resources;
+use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class OccupancyTest extends TenantedTestCase

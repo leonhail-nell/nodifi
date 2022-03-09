@@ -2,11 +2,11 @@
 
 namespace Tests\Feature\Initialisers;
 
-use App\Http\Helpers\Tests\FactoryHelpers;
 use App\Models\Application\Person;
 use App\Nodifi\Initialisers\ConsumerIndividual;
 use Illuminate\Support\Facades\Auth;
 use Tests\Concerns\AuthenticatesApiUsers;
+use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class ConsumerIndividualTest extends TenantedTestCase

@@ -3,13 +3,13 @@
 namespace Tests\Feature;
 
 use App\Http\Helpers\JsonApi\Resources;
-use App\Http\Helpers\Tests\FactoryHelpers;
 use App\Models\Application\Application;
 use App\Models\Application\Occupancy;
 use Illuminate\Foundation\Testing\TestResponse;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Str;
 use Tests\Concerns\AuthenticatesApiUsers;
+use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class SalesForceCanvasTest extends TenantedTestCase

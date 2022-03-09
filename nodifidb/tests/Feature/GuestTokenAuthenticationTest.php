@@ -3,9 +3,9 @@
 namespace Tests\Feature;
 
 use App\Http\Helpers\JsonApi\Resources;
-use App\Http\Helpers\Tests\FactoryHelpers;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Tests\Concerns\AuthenticatesApiUsers;
+use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class GuestTokenAuthenticationTest extends TenantedTestCase

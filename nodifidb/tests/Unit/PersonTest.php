@@ -3,8 +3,8 @@
 namespace Tests\Unit;
 
 use App\Http\Helpers\JsonApi\Resources;
-use App\Http\Helpers\Tests\FactoryHelpers;
 use App\Models\Application\Person;
+use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class PersonTest extends TenantedTestCase
