@@ -40,9 +40,9 @@ abstract class NodifiApiController extends Controller
         }
     }
 
-    public function run(?Request $request = null)
+    public function run(Request $request)
     {
-        $this->init();
+        $this->init($request);
 
         return $this->handle($request);
     }
