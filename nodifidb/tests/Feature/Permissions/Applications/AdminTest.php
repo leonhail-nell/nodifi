@@ -80,8 +80,8 @@ class AdminTest extends TenantedTestCase
             ->assertOk();
 
         $this->assertTrue(
-            $application->whereHas('people', fn ($q) => $q->where('id', $person->id)
-        )->exists());
+            $application->whereHas('people', fn ($q) => $q->where('id', $person->id))->exists()
+        );
     }
 
     /** @test */
