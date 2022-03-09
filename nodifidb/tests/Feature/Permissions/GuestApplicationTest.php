@@ -152,7 +152,7 @@ class GuestApplicationTest extends TenantedTestCase
     /** @test */
     public function it_allows_a_group_app_manager_to_create_a_guest_application_in_their_own_group()
     {
-        $actor = $this->getGroupAppManager();
+        $actor = $this->resolveActor('group_app_manager');
 
         $this
             ->withResourceType('applications')
@@ -167,7 +167,7 @@ class GuestApplicationTest extends TenantedTestCase
     /** @test */
     public function it_allows_a_group_app_manager_to_read_a_guest_application_in_their_own_group()
     {
-        $actor = $this->getGroupAppManager();
+        $actor = $this->resolveActor('group_app_manager');
 
         $application = FactoryHelpers::factory('applications')->state('guest')->create([
             'group_id' => $actor->groups()->value('id'),
@@ -183,7 +183,7 @@ class GuestApplicationTest extends TenantedTestCase
     /** @test */
     public function it_allows_a_group_app_manager_to_update_a_guest_application_in_their_own_group()
     {
-        $actor = $this->getGroupAppManager();
+        $actor = $this->resolveActor('group_app_manager');
 
         $person = FactoryHelpers::factory('people')->create();
         $application = FactoryHelpers::factory('applications')->state('guest')->create([
@@ -206,7 +206,7 @@ class GuestApplicationTest extends TenantedTestCase
     /** @test */
     public function it_allows_a_group_app_manager_to_delete_a_guest_application_in_their_own_group()
     {
-        $actor = $this->getGroupAppManager();
+        $actor = $this->resolveActor('group_app_manager');
 
         $application = FactoryHelpers::factory('applications')->state('guest')->create([
             'group_id' => $actor->groups()->value('id'),
@@ -225,7 +225,7 @@ class GuestApplicationTest extends TenantedTestCase
     /** @test */
     public function it_disallows_a_group_app_manager_to_create_a_guest_application_in_a_group_they_are_not_in()
     {
-        $actor = $this->getGroupAppManager();
+        $actor = $this->resolveActor('group_app_manager');
         $group = FactoryHelpers::factory('groups')->state('can-own-applications')->create();
 
         $this
@@ -239,7 +239,7 @@ class GuestApplicationTest extends TenantedTestCase
     /** @test */
     public function it_disallows_a_group_app_manager_to_read_a_guest_application_in_a_group_they_are_not_in()
     {
-        $actor = $this->getGroupAppManager();
+        $actor = $this->resolveActor('group_app_manager');
         $application = FactoryHelpers::factory('applications')->create([
             'group_id' => FactoryHelpers::factory('groups')->state('can-own-applications'),
         ]);
@@ -253,7 +253,7 @@ class GuestApplicationTest extends TenantedTestCase
     /** @test */
     public function it_allows_a_group_app_manager_to_read_a_guest_application_in_a_group_they_are_not_in_with_the_guid()
     {
-        $actor = $this->getGroupAppManager();
+        $actor = $this->resolveActor('group_app_manager');
         $application = FactoryHelpers::factory('applications')->create([
             'group_id' => FactoryHelpers::factory('groups')->state('can-own-applications'),
         ]);
@@ -271,7 +271,7 @@ class GuestApplicationTest extends TenantedTestCase
     /** @test */
     public function it_disallows_a_group_app_manager_to_update_a_guest_application_in_a_group_they_are_not_in()
     {
-        $actor = $this->getGroupAppManager();
+        $actor = $this->resolveActor('group_app_manager');
 
         $person = FactoryHelpers::factory('people')->create();
         $application = FactoryHelpers::factory('applications')->create([
@@ -290,7 +290,7 @@ class GuestApplicationTest extends TenantedTestCase
     /** @test */
     public function it_disallows_a_group_app_manager_to_delete_a_guest_application_in_a_group_they_are_not_in()
     {
-        $actor = $this->getGroupAppManager();
+        $actor = $this->resolveActor('group_app_manager');
 
         $application = FactoryHelpers::factory('applications')->create([
             'group_id' => FactoryHelpers::factory('groups'),
@@ -305,7 +305,7 @@ class GuestApplicationTest extends TenantedTestCase
     /** @test */
     public function it_disallows_a_group_app_manager_to_delete_a_guest_application_in_a_group_they_are_not_in_with_the_guid()
     {
-        $actor = $this->getGroupAppManager();
+        $actor = $this->resolveActor('group_app_manager');
 
         $application = FactoryHelpers::factory('applications')->create([
             'group_id' => FactoryHelpers::factory('groups'),
