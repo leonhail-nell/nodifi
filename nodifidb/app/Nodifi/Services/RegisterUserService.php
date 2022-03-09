@@ -2,12 +2,14 @@
 
 namespace App\Nodifi\Services;
 
+use App\Events\User\Registered;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\TenantUserHelpers;
 use App\Nodifi\Service;
 use App\Rules\Password;
 use App\User;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
@@ -77,6 +79,8 @@ class RegisterUserService extends Service
 
             $user->save();
         });
+
+        Event::dispatch(new Registered($this->user));
 
         return $this;
     }
