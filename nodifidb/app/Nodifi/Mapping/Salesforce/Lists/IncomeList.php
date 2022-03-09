@@ -132,7 +132,7 @@ class IncomeList
                 'Bonus_monthly_net__c'                  =>      $attributes['bonus-monthly-net'],
                 'Business_Name__c'                      =>      $attributes['business-name'],
                 'Commission_monthly_net__c'             =>      $attributes['commission-monthly-net'],
-                'Contact_Person_Direct_Mobile_Phone__c' =>      $attributes['contact-person-direct-mobile'],
+                'Contact_Person_Direct_Mobile_Phone__c' =>      $attributes['employment-contact-phone'],
                 'Depreciation__c'                       =>      $attributes['depreciation'],
                 'Employer_Name__c'                      =>      $attributes['employer-name'],
                 'Employment_Contact_Person__c'          =>      $attributes['employment-contact-person'],
