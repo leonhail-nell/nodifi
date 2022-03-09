@@ -2,12 +2,12 @@
 
 namespace Tests\Unit;
 
+use App\Http\Helpers\CommonHelpers;
 use App\Http\Helpers\JsonApi\Resources;
-use App\Http\Helpers\Tests\CommonHelpers;
-use App\Http\Helpers\Tests\FactoryHelpers;
 use App\Models\Application\Part;
 use App\Nodifi\ValidationEngine\ValidationEngine;
 use App\Traits\TestLogging;
+use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class PartKindValidatorTest extends TenantedTestCase

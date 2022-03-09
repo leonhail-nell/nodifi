@@ -3,7 +3,8 @@
 namespace App\Providers;
 
 use App\Http\Controllers\EmailController;
-use App\Http\Helpers\Tests\CommonHelpers;
+use App\Http\Helpers\RouteHelpers;
+use App\Http\Helpers\CommonHelpers;
 use App\Nodifi\SimpleKyc\Contracts\Client;
 use App\Nodifi\SimpleKyc\SimpleKycClient;
 use App\Nodifi\Flex;

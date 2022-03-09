@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Helpers\DataHelpers;
-use App\Http\Helpers\Tests\CommonHelpers;
+use App\Http\Helpers\CommonHelpers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\URL;
 

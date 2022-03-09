@@ -3,7 +3,7 @@
 namespace App\Traits;
 
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
-use App\Http\Helpers\Tests\CommonHelpers;
+use App\Http\Helpers\CommonHelpers;
 use App\Models\Application\Business;
 use App\Models\Application\Person;
 use Schema;

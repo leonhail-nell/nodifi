@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Helpers\Tests;
+namespace App\Http\Helpers;
 
 use App\Http\Helpers\Console;
 use App\Http\Helpers\JsonApi\Resources;

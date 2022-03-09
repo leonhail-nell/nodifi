@@ -3,7 +3,7 @@
 namespace Tests\Feature\Api;
 
 use App\Http\Helpers\JsonApi\Resources;
-use App\Http\Helpers\Tests\FactoryHelpers;
+use Tests\Concerns\FactoryHelpers;
 use Illuminate\Support\Facades\DB;
 use Tests\ApiTestCase;
 
