@@ -133,7 +133,7 @@ In order to maintain consistency with our API resource struture, whilst still le
 ```php
 use App\Http\Helpers\JsonApi\Resources;
 use App\User;
-use Tests\FactoryHelpers;
+use Tests\Concerns\FactoryHelpers;
 
 // This
 FactoryHelpers::factory('users')->create();
