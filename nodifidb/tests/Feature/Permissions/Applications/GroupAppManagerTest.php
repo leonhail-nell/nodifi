@@ -3,6 +3,7 @@
 namespace Tests\Feature\Permissions;
 
 use App\Http\Helpers\JsonApi\Resources;
+use App\User;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\FactoryHelpers;
@@ -13,16 +14,23 @@ class GroupAppManagerTest extends TenantedTestCase
     use AuthenticatesApiUsers;
     use MakesJsonApiRequests;
 
+    protected User $actor;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->actor = $this->resolveActor('group_app_manager');
+    }
+
     /** @test */
     public function can_create_a_guest_application_in_their_own_group()
     {
-        $actor = $this->resolveActor('group_app_manager');
-
         $this
             ->withResourceType('applications')
             ->doCreate($this->payload('create-application', [
-                'group' => $actor->groups->first()->id,
-            ]), [], $this->authenticateAs($actor))
+                'group' => $this->actor->groups->first()->id,
+            ]), [], $this->authenticateAs($this->actor))
             ->assertStatus(201);
 
         $this->assertSame(1, Resources::getModel('applications')->count());
@@ -31,15 +39,13 @@ class GroupAppManagerTest extends TenantedTestCase
     /** @test */
     public function can_read_a_guest_application_in_their_own_group()
     {
-        $actor = $this->resolveActor('group_app_manager');
-
         $application = FactoryHelpers::factory('applications')->state('guest')->create([
-            'group_id' => $actor->groups()->value('id'),
+            'group_id' => $this->actor->groups()->value('id'),
         ]);
 
         $this
             ->withResourceType('applications')
-            ->doRead($application->id, [], $this->authenticateAs($actor))
+            ->doRead($application->id, [], $this->authenticateAs($this->actor))
             ->assertFetchedOne($application)
             ->assertOk();
     }
@@ -47,11 +53,12 @@ class GroupAppManagerTest extends TenantedTestCase
     /** @test */
     public function can_update_a_guest_application_in_their_own_group()
     {
-        $actor = $this->resolveActor('group_app_manager');
-
+        /** @var \App\Models\Application\Person $person */
         $person = FactoryHelpers::factory('people')->create();
+
+        /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->state('guest')->create([
-            'group_id' => $actor->groups()->value('id'),
+            'group_id' => $this->actor->groups()->value('id'),
         ]);
 
         $this
@@ -59,7 +66,7 @@ class GroupAppManagerTest extends TenantedTestCase
             ->doUpdate($this->payload('update-application', [
                 'applicationId' => $application->id,
                 'personId' => $person->id,
-            ]), [], $this->authenticateAs($actor))
+            ]), [], $this->authenticateAs($this->actor))
             ->assertOk();
 
         $this->assertTrue(
@@ -70,15 +77,14 @@ class GroupAppManagerTest extends TenantedTestCase
     /** @test */
     public function can_delete_a_guest_application_in_their_own_group()
     {
-        $actor = $this->resolveActor('group_app_manager');
-
+        /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->state('guest')->create([
-            'group_id' => $actor->groups()->value('id'),
+            'group_id' => $this->actor->groups()->value('id'),
         ]);
 
         $this
             ->withResourceType('applications')
-            ->doDelete($application->id, [], $this->authenticateAs($actor))
+            ->doDelete($application->id, [], $this->authenticateAs($this->actor))
             ->assertNoContent();
 
         $this->assertTrue(
@@ -89,35 +95,35 @@ class GroupAppManagerTest extends TenantedTestCase
     /** @test */
     public function cannot_create_a_guest_application_in_a_group_they_are_not_in()
     {
-        $actor = $this->resolveActor('group_app_manager');
+        /** @var \App\Models\Application\Group $group */
         $group = FactoryHelpers::factory('groups')->state('can-own-applications')->create();
 
         $this
             ->withResourceType('applications')
             ->doCreate($this->payload('create-application', [
                 'group' => $group->id,
-            ]), [], $this->authenticateAs($actor))
+            ]), [], $this->authenticateAs($this->actor))
             ->assertStatus(422);
     }
 
     /** @test */
     public function cannot_read_a_guest_application_in_a_group_they_are_not_in()
     {
-        $actor = $this->resolveActor('group_app_manager');
+        /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->create([
             'group_id' => FactoryHelpers::factory('groups')->state('can-own-applications'),
         ]);
 
         $this
             ->withResourceType('applications')
-            ->doRead($application->id, [], $this->authenticateAs($actor))
+            ->doRead($application->id, [], $this->authenticateAs($this->actor))
             ->assertStatus(400);
     }
 
     /** @test */
     public function can_read_a_guest_application_in_a_group_they_are_not_in_with_the_guid()
     {
-        $actor = $this->resolveActor('group_app_manager');
+        /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->create([
             'group_id' => FactoryHelpers::factory('groups')->state('can-own-applications'),
         ]);
@@ -128,16 +134,17 @@ class GroupAppManagerTest extends TenantedTestCase
                 'key' => [
                     'guid' => $application->guid,
                 ],
-            ], $this->authenticateAs($actor))
+            ], $this->authenticateAs($this->actor))
             ->assertStatus(200);
     }
 
     /** @test */
     public function cannot_update_a_guest_application_in_a_group_they_are_not_in()
     {
-        $actor = $this->resolveActor('group_app_manager');
-
+        /** @var \App\Models\Application\Person $person */
         $person = FactoryHelpers::factory('people')->create();
+
+        /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->create([
             'group_id' => FactoryHelpers::factory('groups'),
         ]);
@@ -147,30 +154,28 @@ class GroupAppManagerTest extends TenantedTestCase
             ->doUpdate($this->payload('update-application', [
                 'applicationId' => $application->id,
                 'personId' => $person->id,
-            ]), [], $this->authenticateAs($actor))
+            ]), [], $this->authenticateAs($this->actor))
             ->assertStatus(400);
     }
 
     /** @test */
     public function cannot_delete_a_guest_application_in_a_group_they_are_not_in()
     {
-        $actor = $this->resolveActor('group_app_manager');
-
+        /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->create([
             'group_id' => FactoryHelpers::factory('groups'),
         ]);
 
         $this
             ->withResourceType('applications')
-            ->doDelete($application->id, [], $this->authenticateAs($actor))
+            ->doDelete($application->id, [], $this->authenticateAs($this->actor))
             ->assertStatus(400);
     }
 
     /** @test */
     public function cannot_delete_a_guest_application_in_a_group_they_are_not_in_with_the_guid()
     {
-        $actor = $this->resolveActor('group_app_manager');
-
+        /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->create([
             'group_id' => FactoryHelpers::factory('groups'),
         ]);
@@ -181,7 +186,7 @@ class GroupAppManagerTest extends TenantedTestCase
                 'key' => [
                     'guid' => $application->guid,
                 ],
-            ], $this->authenticateAs($actor))
+            ], $this->authenticateAs($this->actor))
             ->assertForbidden();
     }
 }
