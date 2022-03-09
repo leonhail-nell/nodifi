@@ -6,6 +6,7 @@ use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
 use Faker\Generator as Faker;
+use Tests\Concerns\FactoryHelpers;
 
 $factory->define(Application::class, function (Faker $faker) {
     return [

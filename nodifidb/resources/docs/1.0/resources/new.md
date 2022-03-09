@@ -249,7 +249,7 @@ Update it to something like this:
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 
 use App\Developer;
-use App\Http\Helpers\Tests\FactoryHelpers as Helper;
+use Tests\Concerns\FactoryHelpers as Helper;
 use Faker\Generator as Faker;
 
 $factory->define(Developer::class, function (Faker $faker) {
