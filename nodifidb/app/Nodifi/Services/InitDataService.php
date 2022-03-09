@@ -17,6 +17,7 @@ use App\Models\Flex\StepStatus;
 class InitDataService extends Service
 {
     protected $name = 'init-data';
+    protected $allowedActions = ['update'];
 
     protected function runService()
     {
@@ -51,12 +52,10 @@ class InitDataService extends Service
         // get application based on guid in the request payload
         $app = $this->getApp($payload['input']['guid']);
 
-        if (empty($app->id)) {
-            return [
-                'type'    => 'init-flow',
-                'output'  => null,
-                'message' => 'Application not found',
-            ];
+        // validate app, returns an error array if app is invalid
+        $isAppInvalid = $this->validateApp($app);
+        if (($isAppInvalid)) {
+            return $isAppInvalid;
         }
 
         // get box info
@@ -383,5 +382,35 @@ class InitDataService extends Service
     private function getFlow($flowSlug)
     {
         return Flow::where('slug', $flowSlug)->first() ?? null;
+    }
+
+    /**
+     * @param Application $app
+     * @return Array|Null
+     */
+    private function validateApp($app)
+    {
+        if (empty($app->id)) {
+            return [
+                'type'    => 'init-flow',
+                'output'  => null,
+                'message' => 'Application not found',
+            ];
+        }
+
+        if (!$this->isAppAccessible($app)) {
+            abort(403, 'Forbidden Access.');
+        }
+
+        return null;
+    }
+
+    /**
+     * @param String $action
+     * @return Boolean
+     */
+    private function isAppAccessible($app)
+    {
+        return $app->accessible($this->allowedActions[0]);
     }
 }
