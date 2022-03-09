@@ -62,7 +62,7 @@ class RegisterUserTest extends TenantedTestCase
         ]));
 
         Event::assertDispatched(
-            TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.register-user'
+            TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.registerUser'
         );
 
         Event::assertDispatched(Registered::class, function (Registered $e) {

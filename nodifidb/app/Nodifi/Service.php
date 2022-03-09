@@ -228,7 +228,7 @@ abstract class Service
 
     private function serviceTriggered()
     {
-        $service = $this->name ?: Str::camel(static::class);
+        $service = Str::camel($this->name);
 
         Event::dispatch(new TriggeredService("run.{$service}"));
     }
