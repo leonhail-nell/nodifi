@@ -2,7 +2,7 @@
 
 namespace App\Nodifi\Lenders\SocietyOne;
 
-use App\Http\Helpers\Tests\CommonHelpers;
+use App\Http\Helpers\CommonHelpers;
 use App\Nodifi\Lenders\BaseApi;
 use Illuminate\Support\Facades\Log;
 use App\Nodifi\Lenders\Traits\SocietyOne;
