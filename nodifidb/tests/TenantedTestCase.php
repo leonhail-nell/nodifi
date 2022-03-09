@@ -11,10 +11,12 @@ use Stancl\Tenancy\Exceptions\TenantDoesNotExistException;
 use Stancl\Tenancy\Tenant;
 use TestingSeeder;
 use Tests\Concerns\AuthenticatesApiUsers;
+use Tests\Concerns\CleansUpTenants;
 
 abstract class TenantedTestCase extends TestCase
 {
     use AuthenticatesApiUsers;
+    use CleansUpTenants;
     use DatabaseMigrations;
 
     /** @var class-string[] */
@@ -127,21 +129,5 @@ abstract class TenantedTestCase extends TestCase
         foreach ($this->seeders() as $seeder) {
             $this->seed($seeder);
         }
-    }
-
-    protected function cleanupTenants(): void
-    {
-        Config::set([
-            'tenancy.delete_database_after_tenant_deletion' => true,
-            'tenancy.queue_database_deletion' => false,
-        ]);
-
-        tenancy()->all()->each(function (Tenant $tenant) {
-            if ($tenant->id === TenantDatabaseState::UNIVERSAL_TENANT_ID) {
-                return;
-            }
-
-            $tenant->delete();
-        });
     }
 }
