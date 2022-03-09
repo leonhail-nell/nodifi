@@ -5,7 +5,7 @@ namespace App\Nodifi\Lenders\NowFinance;
 // use App\Nodifi\Lenders\NowFinance\BaseApi;
 use App\Nodifi\Lenders\BaseApi;
 use App\Nodifi\Lenders\Traits\NowFinance as NowFinanceTraits;
-use App\Http\Helpers\Tests\CommonHelpers;
+use App\Http\Helpers\CommonHelpers;
 use Illuminate\Support\Facades\Log;
 
 class RunQuote extends BaseApi

@@ -10,7 +10,7 @@ use Illuminate\Filesystem\Filesystem;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Artisan;
 
-use App\Http\Helpers\Tests\CommonHelpers;
+use App\Http\Helpers\CommonHelpers;
 
 class AddLender extends Command
 {
