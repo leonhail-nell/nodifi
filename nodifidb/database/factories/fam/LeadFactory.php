@@ -1,0 +1,35 @@
+<?php
+
+/** @var \Illuminate\Database\Eloquent\Factory $factory */
+
+use App\Models\Application\Application;
+use App\Models\Application\Lead;
+use Faker\Generator as Faker;
+
+$factory->define(Lead::class, function (Faker $faker) {
+    return [
+        'application_id' => factory(Application::class),
+        'application_type' => 'Consumer - Individual',
+        'loan_type' => 'Asset Finance',
+        'form' => 'Start Quote',
+        'form_version' => 1,
+        'expanded' => 1,
+        'finance_for_business_purposes' => '',
+        'financials_available' => '',
+        'person_1_first_name' => $faker->firstName(),
+        'person_1_middle_name' => $faker->firstName(),
+        'person_1_last_name' => $faker->lastName,
+        'person_1_email' => $faker->safeEmail,
+        'person_1_mobile' => $faker->e164PhoneNumber,
+        'person_1_address_1_street_number' => '262',
+        'person_1_address_1_street_name' => 'Marion',
+        'person_1_address_1_street_type' => 'Road',
+        'person_1_address_1_suburb' => 'Netley',
+        'person_1_address_1_state' => 'South Australia',
+        'person_1_address_1_postcode' => '5037',
+        'person_1_address_1_country' => 'Australia',
+        'business_1_abn_number' => '19619419028',
+        'business_1_gst_registered' => 'Yes',
+        'purchase_1_purchase_price' => '50000',
+    ];
+});
