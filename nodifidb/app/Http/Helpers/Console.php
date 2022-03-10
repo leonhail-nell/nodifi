@@ -56,7 +56,7 @@ class Console
 
     public static function color($string, $colour, $alwaysOutput = true)
     {
-        if (App::runningInConsole()) {
+        if (App::runningInConsole() && ! App::runningUnitTests()) {
             if ($alwaysOutput || in_array('--debug', $_SERVER['argv'], true)) {
                 $whiteReset = "\033[0m";
 
