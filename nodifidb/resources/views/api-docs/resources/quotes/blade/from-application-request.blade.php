@@ -2,19 +2,26 @@
     "data": {
         "type": "applications",
         "id": "1",
-        "attributes": {},
-        "settings": {
-            "lenders": {
-                "nod-asset-anz-edge": {
-                    "include": "Yes"
-                },
-                "nod-asset-anz-other-wheels": {
-                    "include": "Yes"
+        "attributes": {}
+    },
+    "meta": { 
+        "service": {
+            "data": {
+                "lenders": {
+                    "nod-asset-anz-edge": {
+                        "include": "Yes"
+                    },
+                    "nod-personal-wisr": {
+                        "include": "Yes"
+                    },
+                    "api-personal-society-one": {
+                        "include": "Yes"
+                    },
+                    "api-personal-plenti": {
+                        "include": "Yes"
+                    }
+                    ...
                 }
-                "nod-asset-macquarie": {
-                    "include": "Yes"
-                }
-                ...
             }
         }
     }
