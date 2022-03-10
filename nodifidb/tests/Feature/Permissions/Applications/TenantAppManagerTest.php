@@ -33,7 +33,7 @@ class TenantAppManagerTest extends TenantedTestCase
 
         $this
             ->withResourceType('applications')
-            ->doRead($application->id, [], $this->authenticateAs($this->actor))
+            ->doRead($application->id, [], $this->authenticateAsActor())
             ->assertOk();
     }
 
@@ -53,7 +53,7 @@ class TenantAppManagerTest extends TenantedTestCase
             ->doUpdate($this->payload('update-application', [
                 'applicationId' => $application->id,
                 'personId' => $person->id,
-            ]), [], $this->authenticateAs($this->actor))
+            ]), [], $this->authenticateAsActor())
             ->assertOk();
 
         $this->assertTrue(
@@ -71,7 +71,7 @@ class TenantAppManagerTest extends TenantedTestCase
 
         $this
             ->withResourceType('applications')
-            ->doDelete($application->id, [], $this->authenticateAs($this->actor))
+            ->doDelete($application->id, [], $this->authenticateAsActor())
             ->assertNoContent();
 
         $this->assertTrue(
@@ -89,7 +89,7 @@ class TenantAppManagerTest extends TenantedTestCase
             ->withResourceType('applications')
             ->doCreate($this->payload('create-application', [
                 'group' => $group->id,
-            ]), [], $this->authenticateAs($this->actor))
+            ]), [], $this->authenticateAsActor())
             ->assertStatus(201);
     }
 
@@ -103,7 +103,7 @@ class TenantAppManagerTest extends TenantedTestCase
 
         $this
             ->withResourceType('applications')
-            ->doRead($application->id, [], $this->authenticateAs($this->actor))
+            ->doRead($application->id, [], $this->authenticateAsActor())
             ->assertFetchedOne($application)
             ->assertOk();
     }
@@ -124,7 +124,7 @@ class TenantAppManagerTest extends TenantedTestCase
             ->doUpdate($this->payload('update-application', [
                 'applicationId' => $application->id,
                 'personId' => $person->id,
-            ]), [], $this->authenticateAs($this->actor))
+            ]), [], $this->authenticateAsActor())
             ->assertOk();
 
         $this->assertTrue(
@@ -140,7 +140,7 @@ class TenantAppManagerTest extends TenantedTestCase
 
         $this
             ->withResourceType('applications')
-            ->doDelete($application->id, [], $this->authenticateAs($this->actor))
+            ->doDelete($application->id, [], $this->authenticateAsActor())
             ->assertNoContent();
 
         $this->assertTrue(
@@ -155,7 +155,7 @@ class TenantAppManagerTest extends TenantedTestCase
             ->withResourceType('applications')
             ->doCreate($this->payload('create-application', [
                 'group' => $this->actor->groups->first()->id,
-            ]), [], $this->authenticateAs($this->actor))
+            ]), [], $this->authenticateAsActor())
             ->assertStatus(201);
 
         $this->assertSame(1, Resources::getModel('applications')->count());
@@ -171,7 +171,7 @@ class TenantAppManagerTest extends TenantedTestCase
 
         $this
             ->withResourceType('applications')
-            ->doRead($application->id, [], $this->authenticateAs($this->actor))
+            ->doRead($application->id, [], $this->authenticateAsActor())
             ->assertOk();
     }
 
@@ -191,7 +191,7 @@ class TenantAppManagerTest extends TenantedTestCase
             ->doUpdate($this->payload('update-application', [
                 'applicationId' => $application->id,
                 'personId' => $person->id,
-            ]), [], $this->authenticateAs($this->actor))
+            ]), [], $this->authenticateAsActor())
             ->assertOk();
 
         $this->assertTrue(
@@ -209,7 +209,7 @@ class TenantAppManagerTest extends TenantedTestCase
 
         $this
             ->withResourceType('applications')
-            ->doDelete($application->id, [], $this->authenticateAs($this->actor))
+            ->doDelete($application->id, [], $this->authenticateAsActor())
             ->assertNoContent();
 
         $this->assertTrue(
@@ -227,7 +227,7 @@ class TenantAppManagerTest extends TenantedTestCase
             ->withResourceType('applications')
             ->doCreate($this->payload('create-application', [
                 'group' => $group->id,
-            ]), [], $this->authenticateAs($this->actor))
+            ]), [], $this->authenticateAsActor())
             ->assertStatus(201);
     }
 
@@ -241,7 +241,7 @@ class TenantAppManagerTest extends TenantedTestCase
 
         $this
             ->withResourceType('applications')
-            ->doRead($application->id, [], $this->authenticateAs($this->actor))
+            ->doRead($application->id, [], $this->authenticateAsActor())
             ->assertFetchedOne($application)
             ->assertOk();
     }
@@ -262,7 +262,7 @@ class TenantAppManagerTest extends TenantedTestCase
             ->doUpdate($this->payload('update-application', [
                 'applicationId' => $application->id,
                 'personId' => $person->id,
-            ]), [], $this->authenticateAs($this->actor))
+            ]), [], $this->authenticateAsActor())
             ->assertOk();
 
         $this->assertTrue(
@@ -278,7 +278,7 @@ class TenantAppManagerTest extends TenantedTestCase
 
         $this
             ->withResourceType('applications')
-            ->doDelete($application->id, [], $this->authenticateAs($this->actor))
+            ->doDelete($application->id, [], $this->authenticateAsActor())
             ->assertNoContent();
 
         $this->assertTrue(

@@ -30,7 +30,7 @@ class GroupAppManagerTest extends TenantedTestCase
             ->withResourceType('applications')
             ->doCreate($this->payload('create-application', [
                 'group' => $this->actor->groups->first()->id,
-            ]), [], $this->authenticateAs($this->actor))
+            ]), [], $this->authenticateAsActor())
             ->assertStatus(201);
 
         $this->assertSame(1, Resources::getModel('applications')->count());
@@ -45,7 +45,7 @@ class GroupAppManagerTest extends TenantedTestCase
 
         $this
             ->withResourceType('applications')
-            ->doRead($application->id, [], $this->authenticateAs($this->actor))
+            ->doRead($application->id, [], $this->authenticateAsActor())
             ->assertFetchedOne($application)
             ->assertOk();
     }
@@ -66,7 +66,7 @@ class GroupAppManagerTest extends TenantedTestCase
             ->doUpdate($this->payload('update-application', [
                 'applicationId' => $application->id,
                 'personId' => $person->id,
-            ]), [], $this->authenticateAs($this->actor))
+            ]), [], $this->authenticateAsActor())
             ->assertOk();
 
         $this->assertTrue(
@@ -84,7 +84,7 @@ class GroupAppManagerTest extends TenantedTestCase
 
         $this
             ->withResourceType('applications')
-            ->doDelete($application->id, [], $this->authenticateAs($this->actor))
+            ->doDelete($application->id, [], $this->authenticateAsActor())
             ->assertNoContent();
 
         $this->assertTrue(
@@ -102,7 +102,7 @@ class GroupAppManagerTest extends TenantedTestCase
             ->withResourceType('applications')
             ->doCreate($this->payload('create-application', [
                 'group' => $group->id,
-            ]), [], $this->authenticateAs($this->actor))
+            ]), [], $this->authenticateAsActor())
             ->assertStatus(422);
     }
 
@@ -116,7 +116,7 @@ class GroupAppManagerTest extends TenantedTestCase
 
         $this
             ->withResourceType('applications')
-            ->doRead($application->id, [], $this->authenticateAs($this->actor))
+            ->doRead($application->id, [], $this->authenticateAsActor())
             ->assertStatus(400);
     }
 
@@ -134,7 +134,7 @@ class GroupAppManagerTest extends TenantedTestCase
                 'key' => [
                     'guid' => $application->guid,
                 ],
-            ], $this->authenticateAs($this->actor))
+            ], $this->authenticateAsActor())
             ->assertStatus(200);
     }
 
@@ -154,7 +154,7 @@ class GroupAppManagerTest extends TenantedTestCase
             ->doUpdate($this->payload('update-application', [
                 'applicationId' => $application->id,
                 'personId' => $person->id,
-            ]), [], $this->authenticateAs($this->actor))
+            ]), [], $this->authenticateAsActor())
             ->assertStatus(400);
     }
 
@@ -168,7 +168,7 @@ class GroupAppManagerTest extends TenantedTestCase
 
         $this
             ->withResourceType('applications')
-            ->doDelete($application->id, [], $this->authenticateAs($this->actor))
+            ->doDelete($application->id, [], $this->authenticateAsActor())
             ->assertStatus(400);
     }
 
@@ -186,7 +186,7 @@ class GroupAppManagerTest extends TenantedTestCase
                 'key' => [
                     'guid' => $application->guid,
                 ],
-            ], $this->authenticateAs($this->actor))
+            ], $this->authenticateAsActor())
             ->assertForbidden();
     }
 }
