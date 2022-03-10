@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Feature\Permissions;
+namespace Tests\Feature\Permissions\Applications;
 
 use App\Http\Helpers\JsonApi\Resources;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
