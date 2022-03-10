@@ -1,0 +1,20 @@
+{
+  "type": "addresses",
+  "attributes": {
+    "street_number": "123",
+    "street_name": "Elephant Street",
+    "street_type": "Street",
+    "suburb": "Springfield",
+    "state": "South Australia",
+    "postcode": "1234",
+    "country": "Australia"
+  },
+  "relationships": {
+    "application": {
+      "data": {
+        "type": "applications",
+        "id": "{applicationId}"
+      }
+    }
+  }
+}
