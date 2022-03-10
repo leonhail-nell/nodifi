@@ -4,8 +4,10 @@ namespace Tests\Feature\Permissions\Applications\Fam;
 
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Application;
+use App\Models\Application\BidLender;
 use App\User;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\FactoryHelpers;
@@ -69,20 +71,12 @@ abstract class FamResourceTest extends TenantedTestCase
      */
     public function can_read_a_resource(string $resource, string $relationship)
     {
-        if ($this->hasOverride(static::OPERATION_READ, $relationship)) {
-            $this->useOverride(static::OPERATION_READ, $resource, $relationship);
-
-            return;
-        }
-
-        $resourceInstance = $this->application->{$relationship}()->save(
-            FactoryHelpers::factory($resource)->make()
-        );
+        $related = $this->attachRelationship($resource, $relationship);
 
         $this
             ->withResourceType($resource)
-            ->doRead($resourceInstance->getKey(), [], $this->authenticateAsActor())
-            ->assertFetchedOne($resourceInstance)
+            ->doRead($related->getKey(), [], $this->authenticateAsActor())
+            ->assertFetchedOne($related)
             ->assertOk();
     }
 
@@ -92,18 +86,10 @@ abstract class FamResourceTest extends TenantedTestCase
      */
     public function can_update_a_resource(string $resource, string $relationship)
     {
-        if ($this->hasOverride(static::OPERATION_UPDATE, $relationship)) {
-            $this->useOverride(static::OPERATION_UPDATE, $resource, $relationship);
-
-            return;
-        }
-
-        $resourceInstance = $this->application->{$relationship}()->save(
-            FactoryHelpers::factory($resource)->make()
-        );
+        $related = $this->attachRelationship($resource, $relationship);
 
         $payload = $this->payload("fam/update-{$resource}", [
-            'id' => $resourceInstance->getKey(),
+            'id' => $related->getKey(),
         ]);
 
         if (empty($payload)) {
@@ -116,9 +102,9 @@ abstract class FamResourceTest extends TenantedTestCase
             ->assertOk();
 
         $this->assertTrue(
-            $this->application->whereHas($relationship, function ($query) use ($resourceInstance, $payload) {
+            $this->application->whereHas($relationship, function ($query) use ($related, $payload) {
                 $query->where(array_merge([
-                    'id' => $resourceInstance->getKey(),
+                    'id' => $related->getKey(),
                 ], (array) data_get($payload, 'attributes')));
             })->exists()
         );
@@ -130,19 +116,11 @@ abstract class FamResourceTest extends TenantedTestCase
      */
     public function can_delete_a_resource(string $resource, string $relationship)
     {
-        if ($this->hasOverride(static::OPERATION_DELETE, $relationship)) {
-            $this->useOverride(static::OPERATION_DELETE, $resource, $relationship);
-
-            return;
-        }
-
-        $resourceInstance = $this->application->{$relationship}()->save(
-            FactoryHelpers::factory($resource)->make()
-        );
+        $related = $this->attachRelationship($resource, $relationship);
 
         $this
             ->withResourceType($resource)
-            ->doDelete($resourceInstance->getKey(), [], $this->authenticateAsActor())
+            ->doDelete($related->getKey(), [], $this->authenticateAsActor())
             ->assertStatus(204);
 
         $this->assertTrue(
@@ -169,71 +147,15 @@ abstract class FamResourceTest extends TenantedTestCase
         return $resources;
     }
 
-    protected function readBidLenders(string $resource, string $relationship)
+    protected function attachBidLenders(): BidLender
     {
         /** @var \App\Models\Application\Bid $bid */
         $bid = $this->application->bid()->save(
             FactoryHelpers::factory('bids')->make()
         );
 
-        $bidLender = $bid->{$relationship}()->save(
+        return $bid->bidLenders()->save(
             FactoryHelpers::factory('bid-lenders')->make()
-        );
-
-        $this
-            ->withResourceType($resource)
-            ->doRead($bidLender->getKey(), [], $this->authenticateAsActor())
-            ->assertFetchedOne($bidLender)
-            ->assertOk();
-    }
-
-    protected function updateBidLenders(string $resource, string $relationship)
-    {
-        /** @var \App\Models\Application\Bid $bid */
-        $bid = $this->application->bid()->save(
-            FactoryHelpers::factory('bids')->make()
-        );
-
-        $bidLender = $bid->{$relationship}()->save(
-            FactoryHelpers::factory('bid-lenders')->make()
-        );
-
-        $payload = $this->payload("fam/update-{$resource}", [
-            'id' => $bidLender->getKey(),
-        ]);
-
-        if (empty($payload)) {
-            $this->markTestIncomplete("Ensure that the fam/update-{$resource} resource payload exists");
-        }
-
-        $this
-            ->withResourceType($resource)
-            ->doUpdate($this->payload('fam/update-bid-lenders.json', [
-                'id' => $bidLender->getKey(),
-            ]), [], $this->authenticateAsActor())
-            ->assertFetchedOne($bidLender)
-            ->assertOk();
-    }
-
-    protected function deleteBidLenders(string $resource, string $relationship)
-    {
-        /** @var \App\Models\Application\Bid $bid */
-        $bid = $this->application->bid()->save(
-            FactoryHelpers::factory('bids')->make()
-        );
-
-        /** @var \App\Models\Application\BidLender $bidLender */
-        $bidLender = $bid->{$relationship}()->save(
-            FactoryHelpers::factory('bid-lenders')->make()
-        );
-
-        $this
-            ->withResourceType($resource)
-            ->doDelete($bidLender->getKey(), [], $this->authenticateAsActor())
-            ->assertStatus(204);
-
-        $this->assertTrue(
-            $this->application->bidLenders()->doesntExist()
         );
     }
 
@@ -248,20 +170,16 @@ abstract class FamResourceTest extends TenantedTestCase
         return Str::camel($resource);
     }
 
-    protected function operationMethod(string $operation, string $relationship): string
+    protected function attachRelationship(string $resource, string $relationship): Model
     {
-        return $operation.Str::studly($relationship);
-    }
+        $override = 'attach'.Str::studly($relationship);
 
-    protected function hasOverride(string $operation, string $relationship)
-    {
-        return method_exists($this, $this->operationMethod($operation, $relationship));
-    }
+        if (method_exists($this, $override)) {
+            return $this->{$override}();
+        }
 
-    protected function useOverride(string $operation, string $resource, string $relationship): void
-    {
-        $method = $this->operationMethod($operation, $relationship);
-
-        $this->{$method}($resource, $relationship);
+        return $this->application->{$relationship}()->save(
+            FactoryHelpers::factory($resource)->make()
+        );
     }
 }
