@@ -54,6 +54,8 @@ class AdoptApplicationServiceTest extends TenantedTestCase
     /** @test */
     public function it_disallows_b2b_users_from_adopting_application_services()
     {
+        Event::fake(TriggeredService::class);
+
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->state('ownerless')->create();
 
@@ -69,11 +71,15 @@ class AdoptApplicationServiceTest extends TenantedTestCase
             ->assertForbidden();
 
         $this->assertNull($application->fresh()->owner);
+
+        Event::assertNotDispatched(TriggeredService::class);
     }
 
     /** @test */
     public function it_cannot_adopt_an_owned_application()
     {
+        Event::fake(TriggeredService::class);
+
         $user = $this->b2cUser();
 
         /** @var \App\Models\Application\Application $application */
@@ -96,11 +102,15 @@ class AdoptApplicationServiceTest extends TenantedTestCase
             $this->assertFalse($application->owner->is($user));
             $this->assertTrue($application->owner->is($owner));
         });
+
+        Event::assertNotDispatched(TriggeredService::class);
     }
 
     /** @test */
     public function it_requires_a_valid_application_guid()
     {
+        Event::fake(TriggeredService::class);
+
         $this
             ->postJson(route('run-service', 'adopt'), [
                 'data' => [
@@ -108,11 +118,15 @@ class AdoptApplicationServiceTest extends TenantedTestCase
                 ],
             ], $this->authenticateAs($this->b2cUser()))
             ->assertJsonValidationErrors('application-guid');
+
+        Event::assertNotDispatched(TriggeredService::class);
     }
 
     /** @test */
     public function it_disallows_guest_access_to_adopt_applications()
     {
+        Event::fake(TriggeredService::class);
+
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->state('ownerless')->create();
 
@@ -123,5 +137,7 @@ class AdoptApplicationServiceTest extends TenantedTestCase
                 ],
             ], $this->authenticateAsGuest())
             ->assertForbidden();
+
+        Event::assertNotDispatched(TriggeredService::class);
     }
 }
