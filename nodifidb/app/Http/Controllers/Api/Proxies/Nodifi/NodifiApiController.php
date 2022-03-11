@@ -31,6 +31,11 @@ abstract class NodifiApiController extends Controller
 
     protected $serviceName = null;
 
+    public function __construct(Request $request)
+    {
+        $this->init($request);
+    }
+
     public function handle(?Request $request = null)
     {
         if (! empty($response = $this->nodAPICall())) {
