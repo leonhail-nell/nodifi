@@ -36,7 +36,7 @@ class AbnLookupServiceTest extends TenantedTestCase
             ]);
 
         Event::assertDispatched(TriggeredService::class, function (TriggeredService $event) {
-            return $event->eventName === 'run.abnLookups';
+            return $event->eventName === 'run.abnLookup';
         });
     }
 }

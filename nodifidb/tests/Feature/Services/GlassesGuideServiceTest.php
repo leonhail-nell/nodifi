@@ -46,7 +46,7 @@ class GlassesGuideServiceTest extends TenantedTestCase
             ]);
 
         Event::assertDispatched(TriggeredService::class, function (TriggeredService $event) {
-            return $event->eventName === 'run.glassesGuides';
+            return $event->eventName === 'run.glassesGuide';
         });
     }
 }
