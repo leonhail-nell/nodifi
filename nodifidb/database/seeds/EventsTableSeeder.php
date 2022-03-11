@@ -137,6 +137,10 @@ class EventsTableSeeder extends Seeder
                 'id'   => 25,
                 'name' => 'run.adopt',
             ],
+            [
+                'id' => 26,
+                'name' => $this->resource('applications')::EVENTS['adopted'],
+            ],
         ];
     }
 
