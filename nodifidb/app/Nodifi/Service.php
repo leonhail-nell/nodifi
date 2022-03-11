@@ -71,6 +71,8 @@ abstract class Service
 
     public $responseStatus = 200;
 
+    protected $dispatchEvent = false;
+
     public function __construct($data, $isQueryService = true)
     {
         $this->data = $data;
@@ -226,8 +228,12 @@ abstract class Service
      */
     abstract protected function runService();
 
-    private function serviceTriggered()
+    protected function serviceTriggered(): void
     {
+        if (! $this->dispatchEvent) {
+            return;
+        }
+
         $service = Str::camel($this->name);
 
         Event::dispatch(new TriggeredService("run.{$service}"));

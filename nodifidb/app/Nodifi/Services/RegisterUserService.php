@@ -29,6 +29,8 @@ class RegisterUserService extends Service
 
     protected User $user;
 
+    protected $dispatchEvent = true;
+
     /**
      * @throws \Illuminate\Validation\ValidationException|\Symfony\Component\HttpKernel\Exception\HttpException
      */

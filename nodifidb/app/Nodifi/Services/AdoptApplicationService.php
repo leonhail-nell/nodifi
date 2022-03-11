@@ -20,6 +20,8 @@ class AdoptApplicationService extends Service
 
     protected Application $application;
 
+    protected $dispatchEvent = true;
+
     /**
      * @throws \Illuminate\Validation\ValidationException|\Symfony\Component\HttpKernel\Exception\HttpException
      */
