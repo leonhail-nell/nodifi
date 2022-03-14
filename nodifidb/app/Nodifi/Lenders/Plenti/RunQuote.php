@@ -2,7 +2,7 @@
 
 namespace App\Nodifi\Lenders\Plenti;
 
-use App\Http\Helpers\Tests\CommonHelpers;
+use App\Http\Helpers\CommonHelpers;
 use App\Nodifi\Lenders\BaseApi;
 use App\Nodifi\Lenders\Traits\Plenti;
 use Illuminate\Support\Facades\Log;
