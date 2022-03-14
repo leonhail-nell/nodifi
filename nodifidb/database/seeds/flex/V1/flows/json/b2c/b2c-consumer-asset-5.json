@@ -520,7 +520,7 @@
                 "blocks": [
                   {
                     "component": {
-                      "name": "QuoteResult2"
+                      "name": "QuoteResult3"
                     },
                     "subscriptions": [
                       "Stepable"
