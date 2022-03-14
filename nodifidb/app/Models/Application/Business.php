@@ -85,6 +85,7 @@ class Business extends Model
             'childParts'        => 'child-parts',
             'validations'       => null,
             'commitments'       => null,
+            'flowStatus'      => 'flow-status'
         ];
     }
 
@@ -162,6 +163,11 @@ class Business extends Model
     public function commitments()
     {
         return $this->morphToMany('\App\Models\Application\Commitment', 'commitmentable');
+    }
+
+    public function flowStatus()
+    {
+        return $this->morphOne('\App\Models\Flex\FlowStatus', 'entity');
     }
 
     /**

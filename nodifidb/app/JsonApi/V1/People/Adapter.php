@@ -55,6 +55,11 @@ class Adapter extends FamAdapter
         return $this->hasMany();
     }
 
+    protected function flowStatus()
+    {
+        return $this->hasOne();
+    }
+
     // ! [FLEX1-569]
     // protected function parentBusinesses()
     // {
