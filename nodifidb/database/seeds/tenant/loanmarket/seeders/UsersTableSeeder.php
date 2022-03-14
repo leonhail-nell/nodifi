@@ -224,6 +224,29 @@ class UsersTableSeeder extends UserSeeder
                         'b2b' => 1,
                     ],
                 ],
+
+                // user for loanmarket to give to a 3rd party for testing
+
+                [
+                    'active'			=> '1',
+                    'username' 			=> 'loanmarket.3p.user1',
+                    'email'    			=> 'loanmarket.3p.user1@nodifi.com.au',
+                    'password' 			=> 'QWR1eSd&##-[D}70',
+                    'roles'				=> ['5-1', '2-1'], // tenant-app-manager
+                    'user_settings'		=> [
+                        'bid' => 1,
+                        'b2b' => 1,
+                        "locked_rate" => 0,
+                        "locked_discount" => 0,
+                        "can_submit_app_own" => 1,
+                        "can_submit_app_others" => 1,
+                        "can_select_app_owner_own" => 1,
+                        "can_select_app_owner_others" => 1,
+                        "attach_to_users_on_applications_created" => 0,
+                        "attach_to_users_on_applications_updated" => 0,
+                    ],
+                    'groups'			=> ['1'], // auto incrememnt id, not reliable (confirm after seed)
+                ]
             ];
         }
     }
