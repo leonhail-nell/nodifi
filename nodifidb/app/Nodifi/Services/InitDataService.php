@@ -11,8 +11,6 @@ use App\Jobs\CreateBox as BoxJob;
 use App\Models\Flex\Flow;
 use Illuminate\Support\Arr;
 
-
-
 class InitDataService extends Service
 {
     protected $name = 'init-data';
@@ -29,7 +27,7 @@ class InitDataService extends Service
 
         // lets loop on init data to be procecessed
         $response = [];
-        foreach($data as $input) {
+        foreach ($data as $input) {
             if (strtolower($input['type']) == 'init-flow') {
                 $response['data'][] = $this->initProcessInitFlow($input);
             }
@@ -37,7 +35,6 @@ class InitDataService extends Service
 
         $this->responseStatus = 200;
         $this->responseData = $response;
-
     }
 
     /**
@@ -46,11 +43,12 @@ class InitDataService extends Service
     * @param [type] $payload
     * @return void
     */
-    private function initProcessInitFlow($payload) {
+    private function initProcessInitFlow($payload)
+    {
         // get application based on guid in the request payload
         $app = $this->getApp($payload['input']['guid']);
 
-        if(empty($app->id)) {
+        if (empty($app->id)) {
             return [
                 'type'    => 'init-flow',
                 'output'  => null,
@@ -65,36 +63,36 @@ class InitDataService extends Service
         $flowSlug = $this->getUrlFlowSlug($payload['input']['slug'], $app);
         $flowConfig = $this->getFlowConfig($flowSlug);
         $flow = [
-            'flow-slug' => $flowSlug, 
+            'flow-slug' => $flowSlug,
             'config'    =>  $flowConfig
         ];
 
-         // run calculate service on app w/ app id
-         $this->runCalculate($app->id);
-        
-         // run init statuses service on app w/ app id
-        $this->runInitStatuses($app->id, $flowSlug, $app);
+        // run calculate service on app w/ app id
+        $this->runCalculate($app->id);
 
-        $calculation = $this->attributesToFields($app->calculation()->first(),  ['application_id', 'created_at', 'updated_at']);
+        // run init statuses service on a particular app
+        $this->runInitStatuses($flowSlug, $app, $payload['input']['entity-type'] ?? null, $payload['input']['entity-id'] ?? null);
+
+        $calculation = $this->attributesToFields($app->calculation()->first(), ['application_id', 'created_at', 'updated_at']);
 
         $loan = $this->attributesToFields($app->loan()->first(), ['application_id', 'created_at', 'updated_at']);
 
         // process flow status
         $flowStatusData = $app->flowStatuses()->get();
         $flow_statuses = [];
-        foreach($flowStatusData as $fs) {
+        foreach ($flowStatusData as $fs) {
             $flow_statuses[] = $this->attributesToFields($fs, ['application_id', 'created_at', 'updated_at']);
         }
-        
+
         // process step status
         $stepStatusData = $app->stepStatuses()->get();
         $step_statuses = [];
-        foreach($stepStatusData as $ss) {
+        foreach ($stepStatusData as $ss) {
             $step_statuses[] = $this->attributesToFields($ss, ['application_id', 'created_at', 'updated_at']);
         }
 
         $lenderSelected = $loan['attributes']['quoted_lender_selected'] ?? '';
-        $term_group = $this->getTermGroupSlug($lenderSelected , $app);
+        $term_group = $this->getTermGroupSlug($lenderSelected, $app);
 
         $attr= $this->attributesToFields($app);
         $id = $attr['id'];
@@ -126,7 +124,8 @@ class InitDataService extends Service
      * @param [type] $applicationId
      * @return void
      */
-    private function getBox($applicationId) {
+    private function getBox($applicationId)
+    {
         $result = [
             'folder-status' => 'new',
             'data' => []
@@ -134,13 +133,13 @@ class InitDataService extends Service
         // lets query if box folder exist
         $boxInfo = Resources::getClass('boxes')::where(['application_id' => $applicationId])->first();
 
-        if (empty($boxInfo)) { 
+        if (empty($boxInfo)) {
             dispatch(new BoxJob($applicationId));
             return $result;
-        } 
+        }
 
         $data = $this->attributesToFields($boxInfo);
-        
+
         $id = $data['id'];
         $attributes = $data['attributes'];
 
@@ -158,7 +157,7 @@ class InitDataService extends Service
      * @param [type] $app
      * @return void
      */
-    private function getApplicationRelationships($app) 
+    private function getApplicationRelationships($app)
     {
         $requestUrl = url()->current();
         $excludeResource = [
@@ -168,13 +167,13 @@ class InitDataService extends Service
             'event-logs'
         ];
         $resultData = [];
-        
+
         $relatedResource =  Resources::getRelatedAliases('applications');
-        foreach($relatedResource as $resourceName => $resource) {
+        foreach ($relatedResource as $resourceName => $resource) {
             $data['data'] = [];
 
             if (in_array($resourceName, $excludeResource)) {
-                $url = substr($requestUrl, 0, strpos($requestUrl,'run'));
+                $url = substr($requestUrl, 0, strpos($requestUrl, 'run'));
                 $data['data'][] = [
                     'meta'  => ['data-excluded' => 1],
                     'links' => [
@@ -185,18 +184,18 @@ class InitDataService extends Service
                 $resultData[$resourceName] =   $data;
                 continue;
             }
-              
+
 
             $items = $app->{$resource}()->get();
 
-            foreach($items as $item) {
+            foreach ($items as $item) {
                 $type =  empty($item->type) ? $item->baseRoute : $item->type;
                 $type = empty($type) ? $resourceName : $type;
 
                 $data['data'][] = [
                     'type' => $type,
                     'id'   => $item->id,
-                ];  
+                ];
             }
 
             $resultData[$resourceName] =   $data;
@@ -214,7 +213,7 @@ class InitDataService extends Service
     {
         return Resources::getClass('applications')::guid($guid);
     }
-    
+
 
     /**
      * @param [type] $applicationId
@@ -240,7 +239,7 @@ class InitDataService extends Service
             return $config['flow_group'][$slug]['asset'] ?? $slug;
         }
         return $config['flow_group'][$slug]['default']?? $slug;
-   }
+    }
 
     /**
      *
@@ -253,14 +252,14 @@ class InitDataService extends Service
     }
 
     /**
-     * @param [type] $applicationId
-     * @param [type] $flow
+     * @param [type] $flowSlug
+     * @param [type] $app
      * @return void
      */
-    private function runInitStatuses($applicationId, $flowSlug, $app)
+    private function runInitStatuses($flowSlug, $app, $entityType = null, $entityId = null)
     {
         $initStatuses = new InitStatusesService([]);
-        $initStatuses->setParams( $flowSlug, $app);
+        $initStatuses->setParams($flowSlug, $app, $entityType, $entityId);
         $initStatuses->runService();
     }
 
@@ -271,12 +270,14 @@ class InitDataService extends Service
      * @param array $exceptFields
      * @return void
      */
-    private function attributesToFields($resourceData, $exceptFields = []) {
+    private function attributesToFields($resourceData, $exceptFields = [])
+    {
         $id = $resourceData->id ?? null;
-        $attributes = [];    
-        foreach($resourceData->getAttributes() as $k => $v) {
-            if (in_array($k, $exceptFields) || $k == 'id')
+        $attributes = [];
+        foreach ($resourceData->getAttributes() as $k => $v) {
+            if (in_array($k, $exceptFields) || $k == 'id') {
                 continue;
+            }
 
             $attributes[$k] = $v;
         }
@@ -321,5 +322,4 @@ class InitDataService extends Service
     {
         return strpos($app->calculation()->first()->application_type, 'Individual') ? true : false;
     }
-
 }
