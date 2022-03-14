@@ -18,13 +18,17 @@ class BoxController extends Controller
         return view('box.index');
     }
 
-    public function createFolder($application_id)
+    public function createFolder($application_id, $domain = null)
     {
         $boxAPI = new BoxAppUser();
         $parentFolderId = config('boxapi.folder_id');
-        $host = request()->getHost();
-        $tenant = tenancy()->findByDomain($host);
-        $domain = $tenant->domains[0];
+
+        // check if domain is set (from a job)
+        if (!$domain) {
+            $host = request()->getHost();
+            $tenant = tenancy()->findByDomain($host);
+            $domain = $tenant->domains[0];
+        }
 
         $app = Application::find($application_id);
 

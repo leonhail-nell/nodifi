@@ -14,16 +14,18 @@ class CreateBox implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
-    private $appicationId;
+    private $applicationId;
+    private $domain;
 
     /**
      * Create a new job instance.
      *
      * @return void
      */
-    public function __construct($applicationId)
+    public function __construct($applicationId, $domain)
     {
-        $this->appicationId = $applicationId;
+        $this->applicationId = $applicationId;
+        $this->domain = $domain;
     }
 
     /**
@@ -33,9 +35,10 @@ class CreateBox implements ShouldQueue
      */
     public function handle()
     {
-        $result = [$this->appicationId];
+        $result = [$this->applicationId];
         $box = new BoxController();
-        $result = $box->createFolder($this->appicationId);
-        Log::error('Box Job executed with result: '. json_encode($result));
+        $result = $box->createFolder($this->applicationId, $this->domain);
+        // uncomment next line for debugging purposes
+        // Log::debug('Box Job executed with result: '. json_encode($result));
     }
 }
