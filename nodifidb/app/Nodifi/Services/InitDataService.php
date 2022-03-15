@@ -74,6 +74,17 @@ class InitDataService extends Service
 
         $entityType = $payload['input']['entity-type'] ?? null;
         $entityId   = $payload['input']['entity-id'] ?? null;
+        $entity = [
+            'entity_type' => null,
+            'entity_id'   => null
+        ];
+
+        if (!empty($entityType) && !empty($entityId)) {
+            $entity = [
+                'entity_type' => $entityType,
+                'entity_id'   => $entityId
+            ];
+        }
 
         // check if the flow status and step statuses both exists for this combination of flow and app
         if (!$this->statusesExist($flowSlug, $app, $entityType, $entityId)) {
@@ -86,14 +97,14 @@ class InitDataService extends Service
         $loan = $this->attributesToFields($app->loan()->first(), ['application_id', 'created_at', 'updated_at']);
 
         // process flow status
-        $flowStatusData = $app->flowStatuses()->get();
+        $flowStatusData =  $app->flowStatuses()->where($entity)->get() ;
         $flow_statuses = [];
         foreach ($flowStatusData as $fs) {
             $flow_statuses[] = $this->attributesToFields($fs, ['application_id', 'created_at', 'updated_at']);
         }
 
         // process step status
-        $stepStatusData = $app->stepStatuses()->get();
+        $stepStatusData = $app->stepStatuses()->where(['flow_status_id'=> $flowStatusData[0]->id])->get();
         $step_statuses = [];
         foreach ($stepStatusData as $ss) {
             $step_statuses[] = $this->attributesToFields($ss, ['application_id', 'created_at', 'updated_at']);
@@ -105,7 +116,7 @@ class InitDataService extends Service
         $attr= $this->attributesToFields($app);
         $id = $attr['id'];
         $attributes = $attr['attributes'];
-        $relationships = $this->getApplicationRelationships($app);
+        $relationships = $this->getApplicationRelationships($app, $entity);
 
 
         // lets construct the response
@@ -170,7 +181,7 @@ class InitDataService extends Service
      * @param Application $app
      * @return Array
      */
-    private function getApplicationRelationships($app)
+    private function getApplicationRelationships($app, $entity = [])
     {
         $requestUrl = url()->current();
         $excludeResource = [
@@ -214,6 +225,21 @@ class InitDataService extends Service
             $resultData[$resourceName] =   $data;
         }
 
+        if (!empty($entity)) {
+
+            if (!empty($entity['entity_type']) && !empty($entity['entity_id'])) {
+                $data['data'] = [
+                    'type' => $entity['entity_type'],
+                    'id'   => $entity['entity_id'],
+                ];
+
+            } else {
+                $data['data'] = null;
+            }
+
+            $resultData['entity'] = $data;
+        }
+
         return $resultData;
     }
 
@@ -249,9 +275,9 @@ class InitDataService extends Service
         $config = config('init-data-settings');
 
         if ($this->isAsset($app)) {
-            return $config['flow_group'][$slug]['asset'] ?? $slug;
+            return $config['flow_group'][$slug]['asset'] ?? $config['flow_group'][$slug]['default'] ?? $slug;
         }
-        return $config['flow_group'][$slug]['default']?? $slug;
+        return $config['flow_group'][$slug]['default'] ?? $slug;
     }
 
     /**
