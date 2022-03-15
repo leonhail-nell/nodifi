@@ -9,6 +9,7 @@ use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Log;
+use App\Models\Application\Box;
 
 class CreateBox implements ShouldQueue
 {
@@ -36,8 +37,16 @@ class CreateBox implements ShouldQueue
     public function handle()
     {
         $result = [$this->applicationId];
-        $box = new BoxController();
-        $result = $box->createFolder($this->applicationId, $this->domain);
+        $boxJob = new BoxController();
+        $box = new Box();
+        $result = $boxJob->createFolder($this->applicationId, $this->domain);
+
+        foreach ($result as $key => $value) {
+            $box->{$key} = $value;
+        }
+
+        $box->application_id = $this->applicationId;
+        $box->save();
         // uncomment next line for debugging purposes
         // Log::debug('Box Job executed with result: '. json_encode($result));
     }
