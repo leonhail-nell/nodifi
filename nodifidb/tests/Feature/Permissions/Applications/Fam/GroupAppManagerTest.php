@@ -4,7 +4,7 @@ namespace Tests\Feature\Permissions\Applications\Fam;
 
 use App\User;
 
-class GroupAppManagerTest extends FamResourceTest
+final class GroupAppManagerTest extends GroupAppTest
 {
     public function actor(): User
     {
