@@ -36,7 +36,7 @@ abstract class FamResourceTest extends TenantedTestCase
     {
         parent::setUp();
 
-        $this->actor = $this->actor();
+        $this->actor = tap($this->actor(), fn (User $actor) => $actor->load('groups'));
 
         $this->application = FactoryHelpers::factory('applications')
             ->create([
