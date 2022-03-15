@@ -51,6 +51,10 @@ abstract class FamResourceTest extends TenantedTestCase
      **/
     public function can_create_a_resource(string $resource, string $relationship)
     {
+        if (in_array($resource, ['boxes'])) {
+            $this->markTestSkipped('Creating a `boxes` resource requires external API call.');
+        }
+
         $payload = $this->payload("fam/create-{$resource}", [
             'applicationId' => $this->application->getKey(),
             'addressId' => $this->application->addresses->first()->getKey(),
