@@ -192,7 +192,13 @@ abstract class FamResourceTest extends TenantedTestCase
         );
     }
 
-    private function normaliseAttributes($attributes): array
+    /**
+     * Convert kebab-cased payload attributes to snake-cased database field names.
+     *
+     * @param  array<string, mixed>  $attributes
+     * @return array<string, mixed>
+     */
+    protected function normaliseAttributes($attributes): array
     {
         return collect((array) $attributes)
             ->mapWithKeys(function ($value, $key) {
