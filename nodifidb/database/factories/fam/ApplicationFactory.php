@@ -25,3 +25,11 @@ $factory->state(Application::class, 'owned', function () {
         'owner_user_id' => factory(Resources::getClass('users')),
     ];
 });
+
+$factory
+    ->state(Application::class, 'with-address', [])
+    ->afterCreatingState(Application::class, 'with-address', function (Application $application) {
+        $application->addresses()->save(
+            FactoryHelpers::factory('addresses')->make()
+        );
+    });
