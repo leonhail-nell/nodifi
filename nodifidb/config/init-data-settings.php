@@ -73,13 +73,13 @@ return [
         
         // LENDER SUBMISSION
         'lender-submission-nowfinance' => [
-            'default' => 'lender-submission-now-finance-2',
-            'asset'   => 'lender-submission-now-finance-1'
+            'default' => 'lender-submission-nowfinance-2',
+            'asset'   => 'lender-submission-nowfinance-1'
         ],
          
         'lender-submission-societyone' => [
-            'default' => 'lender-submission-society-one-4',
-            'asset'   => 'lender-submission-society-one-3'
+            'default' => 'lender-submission-societyone-4',
+            'asset'   => 'lender-submission-societyone-3'
         ],
     ],
     
