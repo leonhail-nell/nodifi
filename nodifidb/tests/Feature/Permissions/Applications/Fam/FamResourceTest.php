@@ -134,22 +134,18 @@ abstract class FamResourceTest extends TenantedTestCase
     }
 
     /**
-     * @return non-empty-array<string, string[]>
+     * @return iterable<string, string[]>
      **/
     public function resources(): iterable
     {
-        $resources = [];
-
         foreach (Resources::FAM as $resource) {
             // Resources that are not related to the application
             if (in_array($resource, ['locations'])) {
                 continue;
             }
 
-            $resources[$resource] = [$resource, $this->normaliseResource($resource)];
+            yield $resource => [$resource, $this->normaliseResource($resource)];
         }
-
-        return $resources;
     }
 
     protected function attachBidLenders(Application $application): BidLender
