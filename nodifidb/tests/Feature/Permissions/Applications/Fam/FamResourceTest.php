@@ -38,9 +38,11 @@ abstract class FamResourceTest extends TenantedTestCase
 
         $this->actor = $this->actor();
 
-        $this->application = FactoryHelpers::factory('applications')->create([
-            'owner_user_id' => $this->actor->getKey(),
-        ]);
+        $this->application = FactoryHelpers::factory('applications')
+            ->state('with-address')
+            ->create([
+                'owner_user_id' => $this->actor->getKey(),
+            ]);
     }
 
     /**
@@ -51,6 +53,7 @@ abstract class FamResourceTest extends TenantedTestCase
     {
         $payload = $this->payload("fam/create-{$resource}", [
             'applicationId' => $this->application->getKey(),
+            'addressId' => $this->application->addresses->first()->getKey(),
         ]);
 
         if (empty($payload)) {
