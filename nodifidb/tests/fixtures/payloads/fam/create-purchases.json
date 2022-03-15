@@ -1,0 +1,42 @@
+{
+    "type": "purchases",
+    "attributes": {
+        "purchase-price": "123.45",
+        "cash-deposit": "65.43",
+        "trade-in-amount": "23.32",
+        "trade-in-description": "Not damaged.",
+        "payout-amount": "32.00",
+        "payout-to": "ACC001",
+        "required-loan-amount": "10.00",
+        "description": "A purchase.",
+        "condition": "Used",
+        "year-of-manufacture": "2020",
+        "make": "Car",
+        "model": "Blah",
+        "variant": "Sure",
+        "vin": "2452345",
+        "hin": "35646765",
+        "serial-number": "SN3467875",
+        "engine-number": "EN2034895",
+        "registration-number": "SSS111",
+        "registration-state": "South Australia",
+        "nvic": "3456",
+        "transmission": "Auto",
+        "fuel-type": "Unleaded91",
+        "body-type": "Hatchback",
+        "colour": "Black",
+        "odometer": "69000",
+        "hours": "1000",
+        "vendor-known": "Yes",
+        "vendor-name": "Vendorzzzzz",
+        "vendor-phone": "0899997777"
+    },
+    "relationships": {
+        "application": {
+            "data": {
+                "type": "applications",
+                "id": "{applicationId}"
+            }
+        }
+    }
+}

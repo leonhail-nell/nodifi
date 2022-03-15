@@ -1,0 +1,25 @@
+{
+    "type": "liabilities",
+    "attributes": {
+        "amount-financed": 1728760.92,
+        "amount-owing": 53464.13,
+        "credit-limit": 194089.78,
+        "description-other": "Eos amet consequatur et vero libero qui.",
+        "end-date": "2014-04-10",
+        "financial-institution": "AMP",
+        "interest-rate": 247539773.34,
+        "liability-description": "Laborum votibus necessitatibus.",
+        "loan-account-number": "45025204",
+        "mortgage-structure": "Total Term",
+        "other-institution": "Lilly Torphy",
+        "to-be-paid-out": "Yes"
+    },
+    "relationships": {
+        "application": {
+            "data": {
+                "type": "applications",
+                "id": "{applicationId}"
+            }
+        }
+    }
+}

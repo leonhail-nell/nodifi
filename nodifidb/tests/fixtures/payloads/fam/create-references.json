@@ -1,0 +1,20 @@
+{
+    "type": "references",
+    "attributes": {
+        "name": "Haydn Smith",
+        "business-name": "Haydn's Business",
+        "email": "haydn@business.com",
+        "is-business": "Yes",
+        "phone": "1412 345 678",
+        "date": "2020-01-20",
+        "relationship": "Work Colleague"
+    },
+    "relationships": {
+        "application": {
+            "data": {
+                "type": "applications",
+                "id": "{applicationId}"
+            }
+        }
+    }
+}

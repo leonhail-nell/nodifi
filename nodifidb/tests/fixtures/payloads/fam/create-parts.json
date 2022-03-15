@@ -1,0 +1,14 @@
+{
+    "type": "parts",
+    "attributes": {
+        "priority": 1
+    },
+    "relationships": {
+        "application": {
+            "data": {
+                "type": "applications",
+                "id": "{applicationId}"
+            }
+        }
+    }
+}

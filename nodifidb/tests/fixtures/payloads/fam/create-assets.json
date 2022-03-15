@@ -1,0 +1,15 @@
+{
+    "type": "assets",
+    "attributes": {
+        "asset-description": "My Asset",
+        "asset-value": "12222"
+    },
+    "relationships": {
+        "application": {
+            "data": {
+                "type": "applications",
+                "id": "{applicationId}"
+            }
+        }
+    }
+}
