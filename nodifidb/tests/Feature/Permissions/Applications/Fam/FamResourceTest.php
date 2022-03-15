@@ -154,10 +154,10 @@ abstract class FamResourceTest extends TenantedTestCase
         return $resources;
     }
 
-    protected function attachBidLenders(): BidLender
+    protected function attachBidLenders(Application $application): BidLender
     {
         /** @var \App\Models\Application\Bid $bid */
-        $bid = $this->application->bid()->save(
+        $bid = $application->bid()->save(
             FactoryHelpers::factory('bids')->make()
         );
 
