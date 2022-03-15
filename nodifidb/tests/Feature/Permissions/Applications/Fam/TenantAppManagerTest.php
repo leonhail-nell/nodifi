@@ -4,7 +4,7 @@ namespace Tests\Feature\Permissions\Applications\Fam;
 
 use App\User;
 
-class TenantAppManagerTest extends FamResourceTest
+final class TenantAppManagerTest extends FamResourceTest
 {
     public function actor(): User
     {

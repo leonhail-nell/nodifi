@@ -5,7 +5,7 @@ namespace Tests\Feature\Permissions\Applications\Fam;
 use App\User;
 use Tests\Concerns\FactoryHelpers;
 
-class RegisteredUserTest extends FamResourceTest
+final class RegisteredUserTest extends FamResourceTest
 {
     public function actor(): User
     {
