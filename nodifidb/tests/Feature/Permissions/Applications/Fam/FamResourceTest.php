@@ -177,15 +177,19 @@ abstract class FamResourceTest extends TenantedTestCase
         return Str::camel($resource);
     }
 
-    protected function attachRelationship(string $resource, string $relationship): Model
-    {
+    protected function attachRelationship(
+        string $resource,
+        string $relationship,
+        ?Application $application = null
+    ): Model {
+        $application ??= $this->application;
         $override = 'attach'.Str::studly($relationship);
 
         if (method_exists($this, $override)) {
-            return $this->{$override}();
+            return $this->{$override}($application);
         }
 
-        return $this->application->{$relationship}()->save(
+        return $application->{$relationship}()->save(
             FactoryHelpers::factory($resource)->make()
         );
     }
