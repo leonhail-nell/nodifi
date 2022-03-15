@@ -166,13 +166,11 @@ abstract class FamResourceTest extends TenantedTestCase
 
     protected function normaliseResource(string $resource): string
     {
-        switch (true) {
-            case $resource === 'bids': return 'bid';
-            case $resource === 'boxes': return 'box';
-            case $resource === 'loans': return 'loan';
-        }
-
-        return Str::camel($resource);
+        return Str::camel([
+            'bids' => 'bid',
+            'boxes' => 'box',
+            'loans' => 'loan',
+        ][$resource] ?? $resource);
     }
 
     protected function attachRelationship(
