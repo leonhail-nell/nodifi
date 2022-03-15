@@ -1,0 +1,8 @@
+{
+    "type": "assets",
+    "id": "{id}",
+    "attributes": {
+        "asset-description": "My Asset Description",
+        "financial-institution": "ANZ"
+    }
+}

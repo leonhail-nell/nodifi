@@ -1,0 +1,7 @@
+{
+    "type": "parts",
+    "id": "{id}",
+    "attributes": {
+        "priority": "2"
+    }
+}

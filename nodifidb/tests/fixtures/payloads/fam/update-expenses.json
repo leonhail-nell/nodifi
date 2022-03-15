@@ -1,0 +1,19 @@
+{
+    "type": "expenses",
+    "id": "{id}",
+    "attributes": {
+        "payment-amount": 1111,
+        "payment-frequency": "Weekly",
+        "to-be-paid-out": null,
+        "living-food-and-clothing": null,
+        "living-transport": null,
+        "living-utilities-and-rates": null,
+        "living-lifestyle": null,
+        "living-tv-and-communications": null,
+        "living-child-care-fees": null,
+        "living-family-maintenance": null,
+        "living-insurance": null,
+        "living-education": null,
+        "living-other-living-expenses": null
+    }
+}

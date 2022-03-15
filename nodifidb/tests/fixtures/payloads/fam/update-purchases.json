@@ -1,0 +1,32 @@
+{
+    "type": "purchases",
+    "id": "{id}",
+    "attributes": {
+        "purchase_price": 123.45,
+        "cash_deposit": 65.43,
+        "trade_in_amount": 23.32,
+        "trade_in_description": "Very damaged.",
+        "payout_amount": 32,
+        "payout_to": "ACC001",
+        "required_loan_amount": 10,
+        "description": "A purchase.",
+        "condition": "New",
+        "year_of_manufacture": 2020,
+        "make": "Car",
+        "model": "Blah",
+        "variant": "Sure",
+        "vin": "2452345",
+        "hin": "35646765",
+        "serial_number": "SN3467875",
+        "engine_number": "EN2034895",
+        "registration_number": "SSS111",
+        "registration_state": "WA",
+        "nvic": "3456",
+        "transmission": "Auto",
+        "fuel_type": "Unleaded91",
+        "body_type": "Hatchback",
+        "colour": "Black",
+        "odometer": 69000,
+        "hours": 1000
+    }
+}

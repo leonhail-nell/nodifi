@@ -1,0 +1,12 @@
+{
+    "type": "references",
+    "id": "{id}",
+    "attributes": {
+        "business_name": "Haydn's Business",
+        "email": "haydn@business.com",
+        "is_business": "Yes",
+        "phone": "1412 345 678",
+        "date": "2020-01-20",
+        "relationship": "Work Colleague"
+    }
+}

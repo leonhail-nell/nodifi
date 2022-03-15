@@ -1,0 +1,17 @@
+{
+    "type": "businesses",
+    "id": "{id}",
+    "attributes": {
+        "business-legal-name": "Business Legal31111",
+        "abn-number": "845313211",
+        "acn-number": "26545612",
+        "registered-business-name": "Yes",
+        "nature-of-business": "Nature Business 4",
+        "date-registered-abn": "2008-07-23",
+        "date-registered-gst": "2009-09-26",
+        "gst-registered": "Yes",
+        "deposit-available": "Yes",
+        "last-tax-return-available": "Yes",
+        "cash-flow-forecast-available": "Yes"
+    }
+}

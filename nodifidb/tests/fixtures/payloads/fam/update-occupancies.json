@@ -1,0 +1,9 @@
+{
+    "type": "occupancies",
+    "id": "{id}",
+    "attributes": {
+        "start-date": "2020-01-01",
+        "end-date": "2020-01-31",
+        "residential-situation": "Renter - Agent"
+    }
+}

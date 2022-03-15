@@ -1,0 +1,18 @@
+{
+    "type": "liabilities",
+    "id": "{id}",
+    "attributes": {
+        "amount_financed": 1200.12,
+        "amount_owing": 80,
+        "credit_limit": 123.45,
+        "description_other": "Test Liability Updated",
+        "end_date": "2020-02-02 00:00:00",
+        "financial_institution": "Bank",
+        "interest_rate": 0.25,
+        "liability_description": "This is a liability.",
+        "loan_account_number": "1234 5678",
+        "mortgage_structure": "A Structure",
+        "other_institution": "No",
+        "to_be_paid_out": "Yes"
+    }
+}
