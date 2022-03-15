@@ -110,7 +110,7 @@ abstract class FamResourceTest extends TenantedTestCase
             $this->application->whereHas($relationship, function ($query) use ($related, $payload) {
                 $query->where(array_merge([
                     'id' => $related->getKey(),
-                ], (array) data_get($payload, 'attributes')));
+                ], $this->normaliseAttributes(data_get($payload, 'attributes'))));
             })->exists()
         );
     }
@@ -190,5 +190,14 @@ abstract class FamResourceTest extends TenantedTestCase
         return $application->{$relationship}()->save(
             FactoryHelpers::factory($resource)->make()
         );
+    }
+
+    private function normaliseAttributes($attributes): array
+    {
+        return collect((array) $attributes)
+            ->mapWithKeys(function ($value, $key) {
+                return [str_replace('-', '_', $key) => $value];
+            })
+            ->all();
     }
 }
