@@ -23,3 +23,9 @@ $factory->state(User::class, 'active', [
 $factory->state(User::class, 'inactive', [
     'active' => 0,
 ]);
+
+$factory
+    ->state(User::class, 'registered', [])
+    ->afterCreatingState(User::class, 'registered', function (User $user) {
+        $user->roles()->attach(['5-1']);
+    });
