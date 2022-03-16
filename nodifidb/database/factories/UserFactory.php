@@ -29,3 +29,9 @@ $factory
     ->afterCreatingState(User::class, 'registered', function (User $user) {
         $user->roles()->attach(['5-1']);
     });
+
+$factory
+    ->state(User::class, 'admin', [])
+    ->afterCreatingState(User::class, 'admin', function (User $user) {
+        $user->roles()->attach(['1-1', '5-1']);
+    });
