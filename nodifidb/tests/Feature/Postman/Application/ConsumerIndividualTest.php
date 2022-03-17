@@ -99,7 +99,6 @@ class ConsumerIndividualTest extends TenantedTestCase
                 dump("missing {$method}");
                 continue;
             }
-            dump("running {$method}");
 
             $this->{$method}();
 
