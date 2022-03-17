@@ -1,0 +1,40 @@
+{
+    "type": "purchases",
+    "attributes": {
+        "purchase-price": 55000,
+        "cash-deposit": 10000,
+        "trade-in-amount": 5000,
+        "trade-in-description": "Ford Ranger",
+        "payout-amount": 2000,
+        "payout-to": "Someone",
+        "required-loan-amount": 42000,
+        "description": "Modi blanditiis aut possimus.",
+        "condition": "New",
+        "year-of-manufacture": 2021,
+        "make": "HONDA",
+        "model": "CR-V",
+        "variant": "VTi (2WD) 5 SEATS",
+        "nvic": "07T421",
+        "vendor-known": "No"
+    },
+    "relationships": {
+        "application": {
+            "data": {
+                "type": "applications",
+                "id": "{applicationId}"
+            }
+        },
+        "kind": {
+            "data": {
+                "type": "kinds",
+                "id": "9-2"
+            }
+        },
+        "person": {
+            "data": {
+                "type": "people",
+                "id": "{personId}"
+            }
+        }
+    }
+}

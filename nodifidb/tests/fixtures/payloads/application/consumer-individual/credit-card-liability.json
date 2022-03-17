@@ -1,0 +1,41 @@
+{
+    "type": "liabilities",
+    "attributes": {
+        "amount-owing": 1500,
+        "credit-limit": 15000,
+        "financial-institution": "St. George",
+        "liability-description": "Credit card liability",
+        "other-institution": "ZNA",
+        "to-be-paid-out": "Yes"
+    },
+    "relationships": {
+        "application": {
+            "data": {
+                "type": "applications",
+                "id": "{applicationId}"
+            }
+        },
+        "kind": {
+            "data": {
+                "type": "kinds",
+                "id": "13-3"
+            }
+        },
+        "expenses": {
+            "data": [
+                {
+                    "type": "expenses",
+                    "id": "{expenseId}"
+                }
+            ]
+        },
+        "people": {
+            "data": [
+                {
+                    "type": "people",
+                    "id": "{personId}"
+                }
+            ]
+        }
+    }
+}

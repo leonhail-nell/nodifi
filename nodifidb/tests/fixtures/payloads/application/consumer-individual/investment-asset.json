@@ -1,0 +1,55 @@
+{
+    "type": "assets",
+    "attributes": {
+        "asset-description": "Investment asset",
+        "asset-value": 599000,
+        "being-refinanced": "No",
+        "being-sold-traded": "No"
+    },
+    "relationships": {
+        "application": {
+            "data": {
+                "type": "applications",
+                "id": "{applicationId}"
+            }
+        },
+        "kind": {
+            "data": {
+                "type": "kinds",
+                "id": "10-14"
+            }
+        },
+        "expenses": {
+            "data": [
+                {
+                    "type": "expenses",
+                    "id": "{expenseId}"
+                }
+            ]
+        },
+        "liabilities": {
+            "data": [
+                {
+                    "type": "liabilities",
+                    "id": "{liabilityId}"
+                }
+            ]
+        },
+        "incomes": {
+            "data": [
+                {
+                    "type": "incomes",
+                    "id": "{incomeId}"
+                }
+            ]
+        },
+        "people": {
+            "data": [
+                {
+                    "type": "people",
+                    "id": "{personId}"
+                }
+            ]
+        }
+    }
+}

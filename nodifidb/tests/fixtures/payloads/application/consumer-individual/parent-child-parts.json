@@ -1,0 +1,32 @@
+{
+    "type": "parts",
+    "attributes": {
+        "priority": "1"
+    },
+    "relationships": {
+        "application": {
+            "data": {
+                "type": "applications",
+                "id": "{applicationId}"
+            }
+        },
+        "kind": {
+            "data": {
+                "type": "kinds",
+                "id": "3-2"
+            }
+        },
+        "parent": {
+            "data": {
+                "type": "loans",
+                "id": "{loanId}"
+            }
+        },
+        "child": {
+            "data": {
+                "type": "people",
+                "id": "{personId}"
+            }
+        }
+    }
+}

@@ -1,0 +1,33 @@
+{
+    "type": "expenses",
+    "attributes": {
+        "payment-amount": 2000,
+        "expense-group": "Property Investment",
+        "payment-frequency": "Monthly",
+        "financial-institution": "St. George",
+        "other-institution": "BANGKO",
+        "to-be-paid-out": "Yes"
+    },
+    "relationships": {
+        "application": {
+            "data": {
+                "type": "applications",
+                "id": "{applicationId}"
+            }
+        },
+        "kind": {
+            "data": {
+                "type": "kinds",
+                "id": "11-30"
+            }
+        },
+        "people": {
+            "data": [
+                {
+                    "type": "people",
+                    "id": "{personId}"
+                }
+            ]
+        }
+    }
+}

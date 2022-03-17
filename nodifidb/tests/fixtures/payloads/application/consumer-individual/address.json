@@ -1,0 +1,20 @@
+{
+    "type": "addresses",
+    "attributes": {
+        "street-number": "89",
+        "street-name": "Jarrah",
+        "street-type": "Way",
+        "suburb": "Albion Park Rail",
+        "state": "New South Wales",
+        "postcode": "2527",
+        "country": "Australia"
+    },
+    "relationships": {
+        "application": {
+            "data": {
+                "type": "applications",
+                "id": "{applicationId}"
+            }
+        }
+    }
+}

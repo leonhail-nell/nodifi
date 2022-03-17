@@ -1,0 +1,31 @@
+{
+    "type": "incomes",
+    "attributes": {
+        "income-period": "Monthly",
+        "income-situation": "Secondary",
+        "investment-income": 4000,
+        "additional-notes": "Rental income"
+    },
+    "relationships": {
+        "application": {
+            "data": {
+                "type": "applications",
+                "id": "{applicationId}"
+            }
+        },
+        "kind": {
+            "data": {
+                "type": "kinds",
+                "id": "12-21"
+            }
+        },
+        "people": {
+            "data": [
+                {
+                    "type": "people",
+                    "id": "{personId}"
+                }
+            ]
+        }
+    }
+}

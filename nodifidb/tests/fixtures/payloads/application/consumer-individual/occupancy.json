@@ -1,0 +1,28 @@
+{
+    "type": "occupancies",
+    "attributes": {
+        "start-date": "2016-01-01",
+        "residential-situation": "Renter - Agent",
+        "occupancy-situation": "Current"
+    },
+    "relationships": {
+        "application": {
+            "data": {
+                "type": "applications",
+                "id": "{applicationId}"
+            }
+        },
+        "address": {
+            "data": {
+                "type": "addresses",
+                "id": "{personAddressId}"
+            }
+        },
+        "person": {
+            "data": {
+                "type": "people",
+                "id": "{personId}"
+            }
+        }
+    }
+}

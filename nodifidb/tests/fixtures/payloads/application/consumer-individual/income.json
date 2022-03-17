@@ -1,0 +1,45 @@
+{
+    "type": "incomes",
+    "attributes": {
+        "abn": "1234567890",
+        "additional-notes": "PAYG Income",
+        "bonus-monthly-net": 1000,
+        "commission-monthly-net": 1000,
+        "contact-person-direct-mobile": "61412345678",
+        "employer-name": "Money Matters",
+        "employment-contact-person": "John Smith",
+        "employment-job-status": "Full-Time",
+        "employment-on-probation": "No",
+        "gross-annual-income": 12000,
+        "income-additional-comments": "Plus Super",
+        "income-period": "Weekly",
+        "income-situation": "Current",
+        "job-title": "API Tester",
+        "net-standard-pay": 90000,
+        "overtime-pay-monthly-net": 500,
+        "work-allowance-net-monthly": 500,
+        "start-date": "2016-10-29"
+    },
+    "relationships": {
+        "application": {
+            "data": {
+                "type": "applications",
+                "id": "{applicationId}"
+            }
+        },
+        "kind": {
+            "data": {
+                "type": "kinds",
+                "id": "12-28"
+            }
+        },
+        "people": {
+            "data": [
+                {
+                    "type": "people",
+                    "id": "{personId}"
+                }
+            ]
+        }
+    }
+}

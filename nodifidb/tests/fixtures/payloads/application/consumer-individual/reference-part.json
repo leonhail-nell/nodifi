@@ -1,0 +1,30 @@
+{
+    "type": "parts",
+    "attributes": {},
+    "relationships": {
+        "application": {
+            "data": {
+                "type": "applications",
+                "id": "{applicationId}"
+            }
+        },
+        "kind": {
+            "data": {
+                "type": "kinds",
+                "id": "3-12"
+            }
+        },
+        "parent": {
+            "data": {
+                "type": "loans",
+                "id": "{loanId}"
+            }
+        },
+        "child": {
+            "data": {
+                "type": "references",
+                "id": "{referenceId}"
+            }
+        }
+    }
+}

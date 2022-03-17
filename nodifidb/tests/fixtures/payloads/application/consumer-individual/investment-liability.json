@@ -1,0 +1,45 @@
+{
+    "type": "liabilities",
+    "attributes": {
+        "amount-financed": 499000,
+        "amount-owing": 99000,
+        "end-date": "2031-05-12",
+        "financial-institution": "St. George",
+        "interest-rate": 1,
+        "liability-description": "Mortgage investment liability",
+        "loan-account-number": "12345678",
+        "mortgage-structure": "Variable",
+        "other-institution": "PMA",
+        "to-be-paid-out": "Yes"
+    },
+    "relationships": {
+        "application": {
+            "data": {
+                "type": "applications",
+                "id": "{applicationId}"
+            }
+        },
+        "kind": {
+            "data": {
+                "type": "kinds",
+                "id": "13-20"
+            }
+        },
+        "expenses": {
+            "data": [
+                {
+                    "type": "expenses",
+                    "id": "{expenseId}"
+                }
+            ]
+        },
+        "people": {
+            "data": [
+                {
+                    "type": "people",
+                    "id": "{personId}"
+                }
+            ]
+        }
+    }
+}
