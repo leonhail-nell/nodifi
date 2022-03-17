@@ -110,6 +110,16 @@ class ConsumerIndividualTest extends TenantedTestCase
         $this->validateApplication();
     }
 
+    /**
+     * Override the payload method so we can add the necessary prefix without typing it every time.
+     */
+    public function payload(string $fixture, array $replacements = [])
+    {
+        $fixture = "application/consumer-individual/{$fixture}";
+
+        return parent::payload($fixture, $replacements);
+    }
+
     protected function makeApplication()
     {
         $response = $this
@@ -311,16 +321,6 @@ class ConsumerIndividualTest extends TenantedTestCase
         $this->makeReferencePart($this->makeReference($this->makeAddress()));
         $this->makeReferencePart($this->makeReference($this->makeAddress()));
         $this->makeReferencePart($this->makeReference($this->makeAddress(), 'Landlord - Private'));
-    }
-
-    /**
-     * Override the payload method so we can add the necessary prefix without typing it every time.
-     */
-    public function payload(string $fixture, array $replacements = [])
-    {
-        $fixture = "application/consumer-individual/{$fixture}";
-
-        return parent::payload($fixture, $replacements);
     }
 
     protected function makeReference(int $addressId, string $relationship = 'Friend', bool $business = false): int
