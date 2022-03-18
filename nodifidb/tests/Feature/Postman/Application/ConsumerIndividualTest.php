@@ -14,6 +14,7 @@ use Tests\Feature\Postman\Application\Resources\CreditCard;
 use Tests\Feature\Postman\Application\Resources\Investment;
 use Tests\Feature\Postman\Application\Resources\Loan;
 use Tests\Feature\Postman\Application\Resources\Person;
+use Tests\Feature\Postman\Application\Resources\Savings;
 use Tests\TenantedTestCase;
 
 class ConsumerIndividualTest extends TenantedTestCase
@@ -79,6 +80,7 @@ class ConsumerIndividualTest extends TenantedTestCase
         $this->investment = new Investment;
         $this->loan = new Loan;
         $this->person = new Person;
+        $this->savings = new Savings;
     }
 
     /**
@@ -294,13 +296,14 @@ class ConsumerIndividualTest extends TenantedTestCase
 
     protected function makeSavingsAsset()
     {
-        $this
+        $this->savings->asset->id = (int) $this
             ->withResourceType('assets')
             ->doCreate($this->payload('savings-asset', [
                 'applicationId' => $this->application->id,
                 'personId' => $this->person->id,
             ]), [], $this->authenticateAsActor())
-            ->assertStatus(201);
+            ->assertStatus(201)
+            ->json('data.id');
     }
 
     protected function makeRentExpense()
