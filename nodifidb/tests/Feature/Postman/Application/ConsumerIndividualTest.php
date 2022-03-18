@@ -397,8 +397,6 @@ class ConsumerIndividualTest extends TenantedTestCase
             ->assertOk()
             ->json();
 
-        ray($response);
-
         tap(new AssertApplication($application), function (AssertApplication $application) {
             $application->hasRelatedCount(5, 'addresses');
             $application->hasRelatedCount(2, 'assets');
