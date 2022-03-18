@@ -5,7 +5,6 @@ namespace Tests\Feature\Postman\Application;
 use App\Models\Application\Group;
 use App\User;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
-use Faker\Factory;
 use Faker\Generator;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\FactoryHelpers;
@@ -74,8 +73,6 @@ class ConsumerIndividualTest extends TenantedTestCase
         tap(FactoryHelpers::factory('groups')->state('can-own-applications')->create(), function (Group $group) {
             $group->users()->attach($this->actor);
         });
-
-        $this->faker = Factory::create();
 
         $this->application = new Application;
         $this->creditCard = new CreditCard;
