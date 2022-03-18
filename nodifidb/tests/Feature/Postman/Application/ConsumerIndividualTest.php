@@ -4,12 +4,12 @@ namespace Tests\Feature\Postman\Application;
 
 use App\Models\Application\Group;
 use App\User;
-use CloudCreativity\LaravelJsonApi\Routing\Route;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Faker\Factory;
 use Faker\Generator;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\FactoryHelpers;
+use Tests\Concerns\FlushesJsonApiRequests;
 use Tests\Feature\Postman\Application\Resources\Application;
 use Tests\Feature\Postman\Application\Resources\CreditCard;
 use Tests\Feature\Postman\Application\Resources\Investment;
@@ -21,6 +21,7 @@ class ConsumerIndividualTest extends TenantedTestCase
 {
     use AuthenticatesApiUsers;
     use MakesJsonApiRequests;
+    use FlushesJsonApiRequests;
 
     /**
      * Array of actions that should be carried out, in the order they should be carried out.
@@ -373,16 +374,6 @@ class ConsumerIndividualTest extends TenantedTestCase
         $this->flushRequest();
 
         return $addressId;
-    }
-
-    /**
-     * Because Laravel's test framework is not really intended to be able to make
-     * multiple HTTP requests within a single test case, we need to be able to
-     * flush the request state between each call to our JSON API endpoints.
-     */
-    protected function flushRequest(): void
-    {
-        $this->app->forgetInstance(Route::class);
     }
 
     protected function calculate()
