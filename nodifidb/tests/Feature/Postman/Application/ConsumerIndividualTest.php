@@ -397,6 +397,18 @@ class ConsumerIndividualTest extends TenantedTestCase
             ->assertOk()
             ->json();
 
+        $this
+            ->getJson(route('api:v1:kinds.index', [
+                'page' => [
+                    'size' => 500,
+                    'number' => 1,
+                ],
+            ]), $this->authenticateAsActor())
+            ->assertOk()
+            ->assertJsonFragment([
+                'guid' => $this->application->guid,
+            ]);
+
         tap(new AssertApplication($application), function (AssertApplication $application) {
             $application->hasRelatedCount(5, 'addresses');
             $application->hasRelatedCount(2, 'assets');
