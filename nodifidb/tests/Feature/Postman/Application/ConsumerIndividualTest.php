@@ -25,8 +25,10 @@ class ConsumerIndividualTest extends TenantedTestCase
     use FlushesJsonApiRequests;
 
     /**
-     * Array of actions that should be carried out, in the order they should be carried out.
-     * These actions map to the corresponding make<Action> method.
+     * Actions that ought to be be completed to fulfil this application scenario.
+     * Each action must map to a method in the form of make<Action> and run in
+     * the order that the actions are defined in the array of actions here.
+     *
      * @var string[]
      */
     protected $actions = [
@@ -97,7 +99,6 @@ class ConsumerIndividualTest extends TenantedTestCase
             $method = "make{$action}";
 
             if (! method_exists($this, $method)) {
-                dump("missing {$method}");
                 continue;
             }
 
