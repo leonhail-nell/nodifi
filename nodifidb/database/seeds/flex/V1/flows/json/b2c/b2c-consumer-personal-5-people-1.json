@@ -1,0 +1,762 @@
+{
+    "flow": {
+      "parent-flow": {
+        "slug": "b2c-consumer-personal-5"
+      },
+      "redirect": {
+        "on-complete-flow": "completed-flows/b2c/on-complete/{flow}/{application}",
+        "on-request-completed-flow": "completed-flows/b2c/completed/{flow}/{application}"
+      },
+      "steps": [
+        {
+          "name": "Personal",
+          "icon": "mdi-account",
+          "can-bypass": 0,
+          "layout": {
+            "name": "FullWidth1",
+            "spaces": [
+              {
+                "name": "Header",
+                "blocks": [
+                  {
+                    "component": {
+                      "name": "Header3"
+                    },
+                    "subscriptions": [],
+                    "settings": [
+                        {
+                            "name": "subComponents",
+                            "value":
+                            [
+                                {
+                                  "name": "ReturnToPeopleButton1",
+                                  "label": "Return to People",
+                                  "listeners": [
+                                      {
+                                          "event": {
+                                              "name": "components.click"
+                                          },
+                                          "method":
+                                          {
+                                              "side": "client",
+                                              "name": "flexRedirect",
+                                              "arguments": {
+                                                  "url": "/{route.group-slug}/flows/{config.flow.parent-flow.slug}/1/{route.application-guid}"
+                                              }
+                                          }
+                                      }
+                                  ]
+                              },
+                                {
+                                    "name": "SaveButton1",
+                                    "label": "Save and Exit",
+                                    "listeners": [
+                                        {
+                                            "event": {
+                                                "name": "components.click"
+                                            },
+                                            "method":
+                                            {
+                                                "side": "client",
+                                                "name": "flexSave",
+                                                "arguments": null
+                                            }
+                                        }
+                                    ]
+                                }
+                            ],
+                            "context": "component"
+                        }
+                    ]
+                  },
+                  {
+                    "component": {
+                      "name": "SubNavigation1"
+                    },
+                    "subscriptions": [],
+                    "settings": [
+                        {
+                          "name": "showRecordSelector",
+                          "value": 1,
+                          "context": "component"
+                        },
+                        {
+                            "name": "subComponents",
+                            "value":
+                            [
+                              {
+                                "name": "EditPersonRecordButton",
+                                "label": "Edit",
+                                "listeners": [
+                                    {
+                                        "event": {
+                                            "name": "components.click"
+                                        },
+                                        "method":
+                                        {
+                                            "side": "client",
+                                            "name": "flexRedirect",
+                                            "arguments": {
+                                                "url": "/{route.group-slug}/flows/{route.flow-slug}/1/{route.application-guid}/people/{this.target.props.person.id}"
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                            ],
+                            "context": "component"
+                        }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "Page",
+                "blocks": [
+                  {
+                    "component": {
+                      "name": "ApplicantEditor5"
+                    },
+                    "subscriptions": [
+                      "Stepable"
+                    ],
+                    "settings": []
+                  },
+                  {
+                    "component": {
+                      "name": "StepIncrementer1"
+                    },
+                    "subscriptions": [
+                      "Navable"
+                    ],
+                    "settings": [
+                        {
+                            "name": "subComponents",
+                            "value":
+                            [
+                                {
+                                    "name": "PrevStepButton",
+                                    "label": "Back",
+                                    "listeners": [
+                                        {
+                                            "event": {
+                                                "name": "components.click"
+                                            },
+                                            "method":
+                                            {
+                                                "side": "client",
+                                                "name": "flexRedirect",
+                                                "arguments": {
+                                                    "url": "/{route.group-slug}/flows/{config.flow.parent-flow.slug}/1/{route.application-guid}"
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            ],
+                            "context": "component"
+                        }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "Footer",
+                "blocks": [
+                  {
+                    "component": {
+                      "name": "Footer1"
+                    },
+                    "subscriptions": []
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "Identification",
+          "icon": "mdi-account",
+          "can-bypass": 0,
+          "layout": {
+            "name": "FullWidth1",
+            "spaces": [
+              {
+                "name": "Header",
+                "blocks": [
+                  {
+                    "component": {
+                      "name": "Header3"
+                    },
+                    "subscriptions": [],
+                    "settings": [
+                        {
+                            "name": "subComponents",
+                            "value":
+                            [
+                                {
+                                  "name": "ReturnToPeopleButton1",
+                                  "label": "Return to People",
+                                  "listeners": [
+                                      {
+                                          "event": {
+                                              "name": "components.click"
+                                          },
+                                          "method":
+                                          {
+                                              "side": "client",
+                                              "name": "flexRedirect",
+                                              "arguments": {
+                                                  "url": "/{route.group-slug}/flows/{config.flow.parent-flow.slug}/1/{route.application-guid}"
+                                              }
+                                          }
+                                      }
+                                  ]
+                              },
+                                {
+                                    "name": "SaveButton1",
+                                    "label": "Save and Exit",
+                                    "listeners": [
+                                        {
+                                            "event": {
+                                                "name": "components.click"
+                                            },
+                                            "method":
+                                            {
+                                                "side": "client",
+                                                "name": "flexSave",
+                                                "arguments": null
+                                            }
+                                        }
+                                    ]
+                                }
+                            ],
+                            "context": "component"
+                        }
+                    ]
+                  },
+                  {
+                    "component": {
+                      "name": "SubNavigation1"
+                    },
+                    "subscriptions": [],
+                    "settings": [
+                        {
+                          "name": "showRecordSelector",
+                          "value": 1,
+                          "context": "component"
+                        },
+                        {
+                            "name": "subComponents",
+                            "value":
+                            [
+                              {
+                                "name": "EditPersonRecordButton",
+                                "label": "Edit",
+                                "listeners": [
+                                    {
+                                        "event": {
+                                            "name": "components.click"
+                                        },
+                                        "method":
+                                        {
+                                            "side": "client",
+                                            "name": "flexRedirect",
+                                            "arguments": {
+                                                "url": "/{route.group-slug}/flows/{route.flow-slug}/1/{route.application-guid}/people/{this.target.props.person.id}"
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                            ],
+                            "context": "component"
+                        }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "Page",
+                "blocks": [
+                  {
+                    "component": {
+                      "name": "IdentificationEditor1"
+                    },
+                    "subscriptions": [
+                      "Stepable"
+                    ],
+                    "settings": []
+                  },
+                  {
+                    "component": {
+                      "name": "StepIncrementer1"
+                    },
+                    "subscriptions": [
+                      "Navable"
+                    ],
+                    "settings": []
+                  }
+                ]
+              },
+              {
+                "name": "Footer",
+                "blocks": [
+                  {
+                    "component": {
+                      "name": "Footer1"
+                    },
+                    "subscriptions": []
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "Credit History",
+          "icon": "mdi-account",
+          "can-bypass": 0,
+          "layout": {
+            "name": "FullWidth1",
+            "spaces": [
+              {
+                "name": "Header",
+                "blocks": [
+                  {
+                    "component": {
+                      "name": "Header3"
+                    },
+                    "subscriptions": [],
+                    "settings": [
+                        {
+                            "name": "subComponents",
+                            "value":
+                            [
+                                {
+                                  "name": "ReturnToPeopleButton1",
+                                  "label": "Return to People",
+                                  "listeners": [
+                                      {
+                                          "event": {
+                                              "name": "components.click"
+                                          },
+                                          "method":
+                                          {
+                                              "side": "client",
+                                              "name": "flexRedirect",
+                                              "arguments": {
+                                                  "url": "/{route.group-slug}/flows/{config.flow.parent-flow.slug}/1/{route.application-guid}"
+                                              }
+                                          }
+                                      }
+                                  ]
+                              },
+                                {
+                                    "name": "SaveButton1",
+                                    "label": "Save and Exit",
+                                    "listeners": [
+                                        {
+                                            "event": {
+                                                "name": "components.click"
+                                            },
+                                            "method":
+                                            {
+                                                "side": "client",
+                                                "name": "flexSave",
+                                                "arguments": null
+                                            }
+                                        }
+                                    ]
+                                }
+                            ],
+                            "context": "component"
+                        }
+                    ]
+                  },
+                  {
+                    "component": {
+                      "name": "SubNavigation1"
+                    },
+                    "subscriptions": [],
+                    "settings": [
+                        {
+                          "name": "showRecordSelector",
+                          "value": 1,
+                          "context": "component"
+                        },
+                        {
+                            "name": "subComponents",
+                            "value":
+                            [
+                              {
+                                "name": "EditPersonRecordButton",
+                                "label": "Edit",
+                                "listeners": [
+                                    {
+                                        "event": {
+                                            "name": "components.click"
+                                        },
+                                        "method":
+                                        {
+                                            "side": "client",
+                                            "name": "flexRedirect",
+                                            "arguments": {
+                                                "url": "/{route.group-slug}/flows/{route.flow-slug}/1/{route.application-guid}/people/{this.target.props.person.id}"
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                            ],
+                            "context": "component"
+                        }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "Page",
+                "blocks": [
+                  {
+                    "component": {
+                      "name": "CreditHistoryEditor2"
+                    },
+                    "subscriptions": [
+                      "Stepable"
+                    ],
+                    "settings": []
+                  },
+                  {
+                    "component": {
+                      "name": "StepIncrementer1"
+                    },
+                    "subscriptions": [
+                      "Navable"
+                    ],
+                    "settings": []
+                  }
+                ]
+              },
+              {
+                "name": "Footer",
+                "blocks": [
+                  {
+                    "component": {
+                      "name": "Footer1"
+                    },
+                    "subscriptions": []
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "Address History",
+          "icon": "mdi-account",
+          "can-bypass": 0,
+          "layout": {
+            "name": "FullWidth1",
+            "spaces": [
+              {
+                "name": "Header",
+                "blocks": [
+                  {
+                    "component": {
+                      "name": "Header3"
+                    },
+                    "subscriptions": [],
+                    "settings": [
+                        {
+                            "name": "subComponents",
+                            "value":
+                            [
+                                {
+                                  "name": "ReturnToPeopleButton1",
+                                  "label": "Return to People",
+                                  "listeners": [
+                                      {
+                                          "event": {
+                                              "name": "components.click"
+                                          },
+                                          "method":
+                                          {
+                                              "side": "client",
+                                              "name": "flexRedirect",
+                                              "arguments": {
+                                                  "url": "/{route.group-slug}/flows/{config.flow.parent-flow.slug}/1/{route.application-guid}"
+                                              }
+                                          }
+                                      }
+                                  ]
+                              },
+                                {
+                                    "name": "SaveButton1",
+                                    "label": "Save and Exit",
+                                    "listeners": [
+                                        {
+                                            "event": {
+                                                "name": "components.click"
+                                            },
+                                            "method":
+                                            {
+                                                "side": "client",
+                                                "name": "flexSave",
+                                                "arguments": null
+                                            }
+                                        }
+                                    ]
+                                }
+                            ],
+                            "context": "component"
+                        }
+                    ]
+                  },
+                  {
+                    "component": {
+                      "name": "SubNavigation1"
+                    },
+                    "subscriptions": [],
+                    "settings": [
+                        {
+                          "name": "showRecordSelector",
+                          "value": 1,
+                          "context": "component"
+                        },
+                        {
+                            "name": "subComponents",
+                            "value":
+                            [
+                              {
+                                "name": "EditPersonRecordButton",
+                                "label": "Edit",
+                                "listeners": [
+                                    {
+                                        "event": {
+                                            "name": "components.click"
+                                        },
+                                        "method":
+                                        {
+                                            "side": "client",
+                                            "name": "flexRedirect",
+                                            "arguments": {
+                                                "url": "/{route.group-slug}/flows/{route.flow-slug}/1/{route.application-guid}/people/{this.target.props.person.id}"
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                            ],
+                            "context": "component"
+                        }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "Page",
+                "blocks": [
+                  {
+                    "component": {
+                      "name": "ResidentialHistoryEditor5"
+                    },
+                    "subscriptions": [
+                      "Stepable"
+                    ],
+                    "settings": []
+                  },
+                  {
+                    "component": {
+                      "name": "StepIncrementer1"
+                    },
+                    "subscriptions": [
+                      "Navable"
+                    ],
+                    "settings": []
+                  }
+                ]
+              },
+              {
+                "name": "Footer",
+                "blocks": [
+                  {
+                    "component": {
+                      "name": "Footer1"
+                    },
+                    "subscriptions": []
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "Income",
+          "icon": "mdi-account",
+          "can-bypass": 0,
+          "layout": {
+            "name": "FullWidth1",
+            "spaces": [
+              {
+                "name": "Header",
+                "blocks": [
+                  {
+                    "component": {
+                      "name": "Header3"
+                    },
+                    "subscriptions": [],
+                    "settings": [
+                        {
+                            "name": "subComponents",
+                            "value":
+                            [
+                                {
+                                  "name": "ReturnToPeopleButton1",
+                                  "label": "Return to People",
+                                  "listeners": [
+                                      {
+                                          "event": {
+                                              "name": "components.click"
+                                          },
+                                          "method":
+                                          {
+                                              "side": "client",
+                                              "name": "flexRedirect",
+                                              "arguments": {
+                                                  "url": "/{route.group-slug}/flows/{config.flow.parent-flow.slug}/1/{route.application-guid}"
+                                              }
+                                          }
+                                      }
+                                  ]
+                              },
+                                {
+                                    "name": "SaveButton1",
+                                    "label": "Save and Exit",
+                                    "listeners": [
+                                        {
+                                            "event": {
+                                                "name": "components.click"
+                                            },
+                                            "method":
+                                            {
+                                                "side": "client",
+                                                "name": "flexSave",
+                                                "arguments": null
+                                            }
+                                        }
+                                    ]
+                                }
+                            ],
+                            "context": "component"
+                        }
+                    ]
+                  },
+                  {
+                    "component": {
+                      "name": "SubNavigation1"
+                    },
+                    "subscriptions": [],
+                    "settings": [
+                        {
+                          "name": "showRecordSelector",
+                          "value": 1,
+                          "context": "component"
+                        },
+                        {
+                            "name": "subComponents",
+                            "value":
+                            [
+                              {
+                                "name": "EditPersonRecordButton",
+                                "label": "Edit",
+                                "listeners": [
+                                    {
+                                        "event": {
+                                            "name": "components.click"
+                                        },
+                                        "method":
+                                        {
+                                            "side": "client",
+                                            "name": "flexRedirect",
+                                            "arguments": {
+                                                "url": "/{route.group-slug}/flows/{route.flow-slug}/1/{route.application-guid}/people/{this.target.props.person.id}"
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                            ],
+                            "context": "component"
+                        }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "Page",
+                "blocks": [
+                  {
+                    "component": {
+                      "name": "EmploymentHistoryEditor4"
+                    },
+                    "subscriptions": [
+                      "Stepable"
+                    ],
+                    "settings": []
+                  },
+                  {
+                    "component": {
+                      "name": "StepIncrementer1"
+                    },
+                    "subscriptions": [
+                      "Navable"
+                    ],
+                    "settings": [
+                        {
+                            "name": "subComponents",
+                            "value":
+                            [
+                                {
+                                    "name": "NextStepButton",
+                                    "label": "Next",
+                                    "listeners": [
+                                        {
+                                            "event": {
+                                                "name": "components.click"
+                                            },
+                                            "method":
+                                            {
+                                                "side": "client",
+                                                "name": "flexSaveAndRedirect",
+                                                "arguments": {
+                                                  "url": "/{route.group-slug}/flows/{config.flow.parent-flow.slug}/2/{route.application-guid}"
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            ],
+                            "context": "component"
+                        }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "Footer",
+                "blocks": [
+                  {
+                    "component": {
+                      "name": "Footer1"
+                    },
+                    "subscriptions": []
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }

@@ -90,7 +90,7 @@
                                 "side": "client",
                                 "name": "editEntity",
                                 "arguments": {
-                                  "url": "/{route.group-slug}/flows/b2c-consumer-asset-5-people-1/1/{route.application-guid}/people/{this.target.props.person.id}"
+                                  "url": "/{route.group-slug}/flows/b2c-consumer-personal-5-people-1/1/{route.application-guid}/people/{this.target.props.person.id}"
                                 }
                               }
                             }
@@ -108,7 +108,7 @@
                                 "side": "client",
                                 "name": "flexRedirect",
                                 "arguments": {
-                                  "url": "/{route.group-slug}/flows/b2c-consumer-asset-5-people-1/1/{route.application-guid}/people/{this.target.props.person.id}"
+                                  "url": "/{route.group-slug}/flows/b2c-consumer-personal-5-people-1/1/{route.application-guid}/people/{this.target.props.person.id}"
                                 }
                               }
                             }
@@ -250,7 +250,7 @@
               "side": "client",
               "name": "flexRedirect",
               "arguments": {
-                "url": "/{route.group-slug}/flows/b2c-consumer-asset-5-finances-1/1/{route.application-guid}"
+                "url": "/{route.group-slug}/flows/b2c-consumer-personal-5-finances-1/1/{route.application-guid}"
               }
             }
           }
