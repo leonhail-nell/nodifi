@@ -331,12 +331,7 @@ class ConsumerIndividualTest extends TenantedTestCase
             ->doCreate($this->payload('reference', [
                 'applicationId' => $this->application->id,
                 'addressId' => $addressId,
-                'name' => $this->faker->name,
-                'businessName' => $business ? $this->faker->businessName : '',
-                'email' => $this->faker->safeEmail,
                 'isBusiness' => $business ? 'Yes' : 'No',
-                'phone' => $this->faker->e164PhoneNumber,
-                'date' => $this->faker->date,
                 'relationship' => $relationship,
             ]), [], $this->authenticateAsActor())
             ->assertStatus(201)

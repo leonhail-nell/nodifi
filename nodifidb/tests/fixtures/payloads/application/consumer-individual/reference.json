@@ -1,12 +1,12 @@
 {
     "type": "references",
     "attributes": {
-        "name": "{name}",
-        "business-name": "{businessName}",
-        "email": "{email}",
+        "name": "Test Reference",
+        "business-name": "",
+        "email": "test.user@nodifi.com.au",
         "is-business": "{isBusiness}",
-        "phone": "{phone}",
-        "date": "{date}",
+        "phone": "0498765432",
+        "date": "2022-03-18",
         "relationship": "{relationship}"
     },
     "relationships": {
