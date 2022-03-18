@@ -712,6 +712,18 @@ class BaseData
             'config' => 'b2c/b2c-consumer-personal-5.json',
         ],
 
+        [
+            'slug' => 'b2c-consumer-personal-5-finances-1',
+            'description' => 'B2C full application for consumer asset loans finances sub flow. Demo',
+            'config' => 'b2c/b2c-consumer-personal-5-finances-1.json',
+        ],
+
+        [
+            'slug' => 'b2c-consumer-personal-5-people-1',
+            'description' => 'B2C full application for consumer asset loans finances sub flow. Demo',
+            'config' => 'b2c/b2c-consumer-personal-5-people-1.json',
+        ],
+
         // FLX-7138
         // [
         //     'slug' => 'b2c-consumer-asset-5-person-1',
