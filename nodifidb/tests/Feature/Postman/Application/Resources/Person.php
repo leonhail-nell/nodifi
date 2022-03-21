@@ -6,9 +6,9 @@ class Person
 {
     public int $id;
 
-    public Address $addressId;
+    public Address $address;
 
-    public Income $incomeId;
+    public Income $income;
 
     public function __construct()
     {
