@@ -6,6 +6,8 @@ class Investment
 {
     public int $id;
 
+    public Address $address;
+
     public Asset $asset;
 
     public Expense $expense;
@@ -16,6 +18,7 @@ class Investment
 
     public function __construct()
     {
+        $this->address = new Address;
         $this->asset = new Asset;
         $this->expense = new Expense;
         $this->income = new Income;
