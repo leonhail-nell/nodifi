@@ -6,11 +6,13 @@ use App\Http\Helpers\JsonApi\Resources;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\FactoryHelpers;
+use Tests\Concerns\HasPayloads;
 use Tests\TenantedTestCase;
 
 class GuestTokenAuthenticationTest extends TenantedTestCase
 {
     use AuthenticatesApiUsers;
+    use HasPayloads;
     use MakesJsonApiRequests;
 
     /** @test */

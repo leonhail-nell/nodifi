@@ -5,10 +5,13 @@ namespace Tests\Unit\SimpleKyc;
 use App\Nodifi\SimpleKyc\Exceptions\LoginFailedException;
 use App\Nodifi\SimpleKyc\Exceptions\SimpleKycClientException;
 use App\Nodifi\SimpleKyc\SimpleKycError;
+use Tests\Concerns\HasPayloads;
 use Tests\TestCase;
 
 class ApiErrorTest extends TestCase
 {
+    use HasPayloads;
+
     /**
      * @test
      * @group SimpleKyc-Unit

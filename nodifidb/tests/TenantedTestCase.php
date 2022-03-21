@@ -12,12 +12,14 @@ use Stancl\Tenancy\Tenant;
 use TestingSeeder;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\CleansUpTenants;
+use Tests\Concerns\HasPayloads;
 
 abstract class TenantedTestCase extends TestCase
 {
     use AuthenticatesApiUsers;
     use CleansUpTenants;
     use DatabaseMigrations;
+    use HasPayloads;
 
     /** @var class-string[] */
     protected array $seeders = [];
