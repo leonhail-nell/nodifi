@@ -1,0 +1,36 @@
+{
+    "type": "addresses",
+    "attributes": {
+        "street-number": "35",
+        "street-name": "King William",
+        "street-type": "Road",
+        "suburb": "Unley",
+        "state": "South Australia",
+        "postcode": "5061",
+        "country": "Australia"
+    },
+    "relationships": {
+        "application": {
+            "data": {
+                "type": "applications",
+                "id": "{applicationId}"
+            }
+        },
+        "incomes": {
+            "data": [
+                {
+                    "type": "incomes",
+                    "id": "{incomeId}"
+                }
+            ]
+        },
+        "assets": {
+            "data": [
+                {
+                    "type": "assets",
+                    "id": "{assetId}"
+                }
+            ]
+        }
+    }
+}

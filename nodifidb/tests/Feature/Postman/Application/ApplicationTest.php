@@ -7,6 +7,7 @@ use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\FactoryHelpers;
 use Tests\Concerns\FlushesJsonApiRequests;
+use Tests\Concerns\HasPayloads;
 use Tests\Feature\Postman\Application\Resources\Application;
 use Tests\Feature\Postman\Application\Resources\Loan;
 use Tests\Feature\Postman\Application\Resources\Person;
@@ -15,6 +16,9 @@ use Tests\TenantedTestCase;
 abstract class ApplicationTest extends TenantedTestCase
 {
     use AuthenticatesApiUsers;
+    use HasPayloads {
+        payload as basePayload;
+    }
     use MakesJsonApiRequests;
     use FlushesJsonApiRequests;
 
@@ -28,15 +32,10 @@ abstract class ApplicationTest extends TenantedTestCase
      * Actions that ought to be be completed to fulfil this application scenario.
      * Each action must map to a method in the form of make<Action> and run in
      * the order that the actions are defined in the array of actions here.
-     *
-     * @var string[]
      */
-    abstract public function actions(): array;
+    abstract public function arrange(): void;
 
-    /**
-     * The application type being created, which maps to fixture payloads.
-     */
-    abstract public function type(): string;
+    abstract public function makeApplicant(): void;
 
     abstract public function validateApplication(): void;
 
@@ -56,16 +55,6 @@ abstract class ApplicationTest extends TenantedTestCase
     }
 
     /**
-     * Override the payload method so we can add the necessary prefix without typing it every time.
-     */
-    public function payload(string $fixture, array $replacements = [])
-    {
-        $fixture = "application/{$this->type()}/{$fixture}";
-
-        return parent::payload($fixture, $replacements);
-    }
-
-    /**
      * This test is designed to replace an end to end application process that is
      * otherwise run as a Postman collection. By creating an application test,
      * we ensure that changes don't inadvertently break critical app paths.
@@ -76,134 +65,45 @@ abstract class ApplicationTest extends TenantedTestCase
     {
         $this->scaffoldApplication();
 
-        foreach ($this->actions() as $action) {
-            $this->makeResource($action);
-        }
+        $this->arrange();
 
         $this->calculate();
 
         $this->validateApplication();
     }
 
-    protected function makeResource($action): ?int
+    /**
+     * Make the given application resource.
+     *
+     * When two arguments are passed, we expect the second to be a prepared JSON payload.
+     * When three arguments are passed, we expect the second to be a payload fixture name, and the third an array of replacements.
+     *
+     * The current application ID will be merged with the replacement array.
+     *
+     * @param  string  $resource
+     * @param  string|array<string, mixed>  $fixture
+     * @param  array<string, mixed>  $replacements
+     */
+    public function makeResource(): ?int
     {
-        $method = "make{$action}";
-
-        if (! method_exists($this, $method)) {
-            return null;
+        // When two arguments are passed, the second is a prepared payload
+        if (func_num_args() === 2) {
+            [$resource, $payload] = func_get_args();
         }
-        dump("calling {$action}");
 
-        return tap($this->{$method}(), function () {
-            $this->flushRequest();
-        });
-    }
+        // When three arguments are passed, we need to prepare the payload and merge the application ID.
+        if (func_num_args() == 3) {
+            [$resource, $fixture, $replacements] = func_get_args();
 
-    protected function makeApplication()
-    {
-        $response = $this
-            ->withResourceType('applications')
-            ->doCreate($this->payload('application', [
-                'group' => $this->actor->groups->first()->getKey(),
-            ]), [], $this->authenticateAsActor())
-            ->assertStatus(201);
-
-        $this->application->id = $response->json('data.id');
-        $this->application->guid = $response->json('data.attributes.guid');
-    }
-
-    protected function makeLoan()
-    {
-        $this->loan->id = (int) $this
-            ->withResourceType('loans')
-            ->doCreate($this->payload('loan', [
+            $payload = $this->payload($fixture, array_merge([
                 'applicationId' => $this->application->id,
-            ]), [], $this->authenticateAsActor())
-            ->assertStatus(201)
-            ->json('data.id');
-    }
+            ], $replacements));
+        }
 
-    protected function makePerson()
-    {
-        $this->person->id = (int) $this
-            ->withResourceType('people')
-            ->doCreate($this->payload('people', [
-                'applicationId' => $this->application->id,
-            ]), [], $this->authenticateAsActor())
-            ->assertStatus(201)
-            ->json('data.id');
-    }
-
-    protected function makeParentChildParts()
-    {
-        $this
-            ->withResourceType('parts')
-            ->doCreate($this->payload('parent-child-parts', [
-                'applicationId' => $this->application->id,
-                'personId' => $this->person->id,
-                'loanId' => $this->loan->id,
-            ]), [], $this->authenticateAsActor())
-            ->assertStatus(201);
-    }
-
-    protected function makePersonOccupancy(): int
-    {
         $id = (int) $this
-            ->withResourceType('occupancies')
-            ->doCreate($this->payload('occupancy', [
-                'applicationId' => $this->application->id,
-                'personAddressId' => $this->person->address->id,
-                'personId' => $this->person->id,
-            ]), [], $this->authenticateAsActor())
-            ->assertStatus(201)
-            ->json('data.id');
-
-        $this->flushRequest();
-
-        return $id;
-    }
-
-    protected function makeAddress(): int
-    {
-        $id = (int) $this
-            ->withResourceType('addresses')
-            ->doCreate($this->payload('address', [
-                'applicationId' => $this->application->id,
-            ]), [], $this->authenticateAsActor())
-            ->assertStatus(201)
-            ->json('data.id');
-
-        $this->flushRequest();
-
-        return $id;
-    }
-
-    protected function makePersonAddress()
-    {
-        $this->person->address->id = $this->makeResource('Address');
-    }
-
-    protected function makePersonIncome()
-    {
-        $this
-            ->withResourceType('incomes')
-            ->doCreate($this->payload('income', [
-                'applicationId' => $this->application->id,
-                'personId' => $this->person->id,
-            ]), [], $this->authenticateAsActor())
-            ->assertStatus(201);
-    }
-
-    protected function makeReference(int $addressId, string $relationship = 'Friend', bool $business = false): int
-    {
-        $id = (int) $this
-            ->withResourceType('references')
-            ->doCreate($this->payload('reference', [
-                'applicationId' => $this->application->id,
-                'addressId' => $addressId,
-                'isBusiness' => $business ? 'Yes' : 'No',
-                'relationship' => $relationship,
-            ]), [], $this->authenticateAsActor())
+            ->withoutExceptionHandling()
+            ->withResourceType($resource)
+            ->doCreate($payload, [], $this->authenticateAsActor())
             ->assertStatus(201)
             ->json('data.id');
 
@@ -223,20 +123,19 @@ abstract class ApplicationTest extends TenantedTestCase
             ->assertOk();
     }
 
+    public function payload(string $fixture, array $replacements = [])
+    {
+        $fixture = "application/{$fixture}";
+
+        return $this->basePayload($fixture, $replacements);
+    }
+
     private function scaffoldApplication()
     {
-        $this->makeResource('Application');
+        $this->application->id = $this->makeResource('applications', $this->payload('application', [
+            'group' => $this->actor->groups->first()->getKey(),
+        ]));
 
-        $this->makeResource('Loan');
-
-        $this->makeResource('Person');
-
-        $this->makeResource('PersonAddress');
-
-        $this->makeResource('PersonOccupancy');
-
-        $this->makeResource('PersonIncome');
-
-        $this->makeResource('ParentChildParts');
+        $this->makeApplicant();
     }
 }

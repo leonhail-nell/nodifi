@@ -27,7 +27,7 @@
         "kind": {
             "data": {
                 "type": "kinds",
-                "id": "9-2"
+                "id": "{kindId}"
             }
         },
         "person": {

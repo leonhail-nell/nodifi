@@ -25,7 +25,7 @@
         "kind": {
             "data": {
                 "type": "kinds",
-                "id": "6-4"
+                "id": "{kindId}"
             }
         }
     }

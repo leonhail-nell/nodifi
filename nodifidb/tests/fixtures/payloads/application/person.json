@@ -32,7 +32,7 @@
         "kind": {
             "data": {
                 "type": "kinds",
-                "id": "4-2"
+                "id": "{kindId}"
             }
         }
     }

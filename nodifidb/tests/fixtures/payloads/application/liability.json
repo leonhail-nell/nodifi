@@ -22,7 +22,7 @@
         "kind": {
             "data": {
                 "type": "kinds",
-                "id": "13-20"
+                "id": "{kindId}"
             }
         },
         "expenses": {
