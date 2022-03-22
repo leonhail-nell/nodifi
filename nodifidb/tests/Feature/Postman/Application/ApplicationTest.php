@@ -2,8 +2,10 @@
 
 namespace Tests\Feature\Postman\Application;
 
+use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Group;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
+use Tests\AssertApplication;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\FactoryHelpers;
 use Tests\Concerns\FlushesJsonApiRequests;
@@ -29,15 +31,19 @@ abstract class ApplicationTest extends TenantedTestCase
     protected Person $person;
 
     /**
-     * Actions that ought to be be completed to fulfil this application scenario.
-     * Each action must map to a method in the form of make<Action> and run in
-     * the order that the actions are defined in the array of actions here.
+     * The arrange method is used to setup the application scenario to be tested.
+     * Carry out any requests to the API or use factory methods to prepare the
+     * application to make assertions against, in order to verify behaviour.
      */
     abstract public function arrange(): void;
 
+    /**
+     * Applicants vary depending on application scenerios under test, so you have
+     * flexbility to scaffold the applicant however necessary for the scenario.
+     */
     abstract public function makeApplicant(): void;
 
-    abstract public function validateApplication(): void;
+    abstract public function validateApplication(AssertApplication $application): void;
 
     protected function setUp(): void
     {
@@ -63,20 +69,35 @@ abstract class ApplicationTest extends TenantedTestCase
      */
     public function it_can_create_a_complete_application()
     {
+        // Initialise the application, and set the resource instance on the test case
         $this->scaffoldApplication();
 
+        // Child classes use this method in order to set up the application scenario
         $this->arrange();
 
+        // Calculate values in the application
         $this->calculate();
 
-        $this->validateApplication();
+        // Child classes define this method in order to make assertions against the scenario
+        $this->validateApplication(
+            $this->fetchApplication()
+        );
+    }
+
+    protected function scaffoldApplication()
+    {
+        $this->application->id = $this->makeResource('applications', $this->payload('application', [
+            'group' => $this->actor->groups->first()->getKey(),
+        ]));
+
+        $this->makeApplicant();
     }
 
     /**
      * Make the given application resource.
      *
-     * When two arguments are passed, we expect the second to be a prepared JSON payload.
-     * When three arguments are passed, we expect the second to be a payload fixture name, and the third an array of replacements.
+     * When two arguments are passed, the second must be a prepared JSON payload.
+     * When three arguments are passed, the second must be a payload fixture name, and the third an array of replacements.
      *
      * The current application ID will be merged with the replacement array.
      *
@@ -112,6 +133,24 @@ abstract class ApplicationTest extends TenantedTestCase
         return $id;
     }
 
+    public function fetchApplication(): AssertApplication
+    {
+        $this->application->guid = Resources::getModel('applications')::where('id', $this->application->id)->value('guid');
+
+        return new AssertApplication(
+            $this
+                ->getJson(route('api:v1:applications.read', [
+                    'record' => $this->application->id,
+                    'include' => '*',
+                    'key' => [
+                        'guid' => $this->application->guid,
+                    ],
+                ]), $this->authenticateAsActor())
+                ->assertOk()
+                ->json()
+        );
+    }
+
     protected function calculate()
     {
         $this
@@ -128,14 +167,5 @@ abstract class ApplicationTest extends TenantedTestCase
         $fixture = "application/{$fixture}";
 
         return $this->basePayload($fixture, $replacements);
-    }
-
-    private function scaffoldApplication()
-    {
-        $this->application->id = $this->makeResource('applications', $this->payload('application', [
-            'group' => $this->actor->groups->first()->getKey(),
-        ]));
-
-        $this->makeApplicant();
     }
 }

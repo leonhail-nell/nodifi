@@ -2,7 +2,6 @@
 
 namespace Tests\Feature\Postman\Application;
 
-use App\Http\Helpers\JsonApi\Resources;
 use Tests\AssertApplication;
 use Tests\Feature\Postman\Application\Resources\CreditCard;
 use Tests\Feature\Postman\Application\Resources\Investment;
@@ -193,52 +192,25 @@ class ConsumerIndividualTest extends ApplicationTest
         return $this;
     }
 
-    public function validateApplication(): void
+    public function validateApplication(AssertApplication $application): void
     {
-        $this->application->guid = Resources::getModel('applications')::where('id', $this->application->id)->value('guid');
+        $application->hasRelatedCount(5, 'addresses');
+        $application->hasRelatedCount(2, 'assets');
+        $application->hasRelatedCount(3, 'expenses');
+        $application->hasRelatedCount(2, 'incomes');
+        $application->hasRelatedCount(2, 'liabilities');
+        $application->hasRelatedCount(1, 'occupancies');
+        $application->hasRelatedCount(1, 'people');
+        $application->hasRelatedCount(1, 'purchases');
+        $application->hasRelatedCount(3, 'references');
+        $application->hasRelatedCount(4, 'parts');
 
-        $application = $this
-            ->getJson(route('api:v1:applications.read', [
-                'record' => $this->application->id,
-                'include' => '*',
-                'key' => [
-                    'guid' => $this->application->guid,
-                ],
-            ]), $this->authenticateAsActor())
-            ->assertOk()
-            ->json();
+        $application->relationIs($this->actor->getKey(), 'owner');
+        $application->relationIs($this->loan->id, 'loan');
 
-        $this
-            ->getJson(route('api:v1:kinds.index', [
-                'page' => [
-                    'size' => 500,
-                    'number' => 1,
-                ],
-            ]), $this->authenticateAsActor())
-            ->assertOk()
-            ->assertJsonFragment([
-                'guid' => $this->application->guid,
-            ]);
+        $application->hasRelation('calculation');
 
-        tap(new AssertApplication($application), function (AssertApplication $application) {
-            $application->hasRelatedCount(5, 'addresses');
-            $application->hasRelatedCount(2, 'assets');
-            $application->hasRelatedCount(3, 'expenses');
-            $application->hasRelatedCount(2, 'incomes');
-            $application->hasRelatedCount(2, 'liabilities');
-            $application->hasRelatedCount(1, 'occupancies');
-            $application->hasRelatedCount(1, 'people');
-            $application->hasRelatedCount(1, 'purchases');
-            $application->hasRelatedCount(3, 'references');
-            $application->hasRelatedCount(4, 'parts');
-
-            $application->relationIs($this->actor->getKey(), 'owner');
-            $application->relationIs($this->loan->id, 'loan');
-
-            $application->hasRelation('calculation');
-
-            $application->hasRelationship($this->investment->asset->id, 'assets');
-            $application->hasRelationship($this->savings->asset->id, 'assets');
-        });
+        $application->hasRelationship($this->investment->asset->id, 'assets');
+        $application->hasRelationship($this->savings->asset->id, 'assets');
     }
 }
