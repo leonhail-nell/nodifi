@@ -19,6 +19,11 @@ trait AuthenticatesApiUsers
         return Resources::getModel('users')->firstWhere('username', $actor);
     }
 
+    public function b2cUser(array $attributes = []): ?User
+    {
+        return FactoryHelpers::factory('users')->states('active', 'b2c')->create($attributes);
+    }
+
     /**
      * Convenience method when running tests as a global `$actor`.
      *

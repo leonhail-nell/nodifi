@@ -2,8 +2,11 @@
 
 namespace App\Nodifi;
 
+use App\Events\Services\TriggeredService;
 use App\Http\Helpers\CommonHelpers;
 use Exception;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Str;
 
 abstract class Service
@@ -68,6 +71,8 @@ abstract class Service
 
     public $responseStatus = 200;
 
+    protected $dispatchEvent = false;
+
     public function __construct($data, $isQueryService = true)
     {
         $this->data = $data;
@@ -91,9 +96,9 @@ abstract class Service
     }
 
     // * get your service data through this function
-    protected function data()
+    protected function data(string $key = null)
     {
-        return $this->data;
+        return Arr::get($this->data, $key);
     }
 
     protected function meta()
@@ -107,7 +112,7 @@ abstract class Service
     public function name()
     {
         if (! isset($this->name)) {
-            throw new Exception('Service Name not set in your Service Class.');
+            throw new Exception('Service Name not set in your Service Class ['.class_basename($this).']');
         }
 
         return $this->isQueryService() ? self::PARAM_PREFIX.$this->name : $this->name;
@@ -203,6 +208,8 @@ abstract class Service
 
         $this->runService();
 
+        $this->serviceTriggered();
+
         return true;
     }
 
@@ -220,4 +227,15 @@ abstract class Service
      * @required in your service implementation. This is where your service logic will be located in.
      */
     abstract protected function runService();
+
+    protected function serviceTriggered(): void
+    {
+        if (! $this->dispatchEvent) {
+            return;
+        }
+
+        $service = Str::camel($this->name);
+
+        Event::dispatch(new TriggeredService("run.{$service}"));
+    }
 }

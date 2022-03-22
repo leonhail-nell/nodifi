@@ -16,7 +16,6 @@
 //});
 
 use CloudCreativity\LaravelJsonApi\Facades\JsonApi;
-use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Route;
 
 $requestsPerMinute = config('app.requests_per_minute'); // default
@@ -47,15 +46,14 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
 
         // Proxies
         Route::middleware(['auth.token', 'auth:api', 'nodifi.services'])->group(function () {
-            if (! App::runningInConsole()) {
-                Route::prefix('run')->group(function () {
-                    Route::post('quote', 'Api\Proxies\Nodifi\QuoteController@run');
-                    Route::post('glasses-guide', 'Api\Proxies\Nodifi\GlassesGuideController@run');
-                    Route::post('abn-lookup', 'Api\Proxies\Nodifi\AbnController@run');
+            Route::prefix('run')->group(function () {
+                // These endpoints are proxied through to the Lightning platform API
+                Route::post('quote', 'Api\Proxies\Nodifi\QuoteController@run')->name('run-quote');
+                Route::post('glasses-guide', 'Api\Proxies\Nodifi\GlassesGuideController@run')->name('run-glasses-guide');
+                Route::post('abn-lookup', 'Api\Proxies\Nodifi\AbnController@run')->name('run-abn-lookup');
 
-                    Route::post('{serviceName}', 'Api\NodifiServicesController@run');
-                });
-            }
+                Route::post('{serviceName}', 'Api\NodifiServicesController@run')->name('run-service');
+            });
         });
     });
 
