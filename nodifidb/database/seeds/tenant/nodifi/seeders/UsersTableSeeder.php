@@ -217,6 +217,7 @@ class UsersTableSeeder extends UserSeeder
                         'bid' => 0,
                         'b2b' => 1,
                     ],
+                    'groups'			=> ['1'], // auto incrememnt id, not reliable (confirm after seed)
                 ],
                 [
                     'active'			=> '1',
@@ -228,6 +229,7 @@ class UsersTableSeeder extends UserSeeder
                         'bid' => 0,
                         'b2b' => 1,
                     ],
+                    'groups'			=> ['1'], // auto incrememnt id, not reliable (confirm after seed)
                 ],
                 [
                     'active'			=> '1',
@@ -239,6 +241,7 @@ class UsersTableSeeder extends UserSeeder
                         'bid' => 0,
                         'b2b' => 1,
                     ],
+                    'groups'			=> ['1'], // auto incrememnt id, not reliable (confirm after seed)
                 ],
                 [
                     'active'			=> '1',
@@ -250,6 +253,7 @@ class UsersTableSeeder extends UserSeeder
                         'bid' => 0,
                         'b2b' => 1,
                     ],
+                    'groups'			=> ['1'], // auto incrememnt id, not reliable (confirm after seed)
                 ],
                 [
                     'active'			=> '1',
@@ -261,6 +265,7 @@ class UsersTableSeeder extends UserSeeder
                         'bid' => 0,
                         'b2b' => 1,
                     ],
+                    'groups'			=> ['1'], // auto incrememnt id, not reliable (confirm after seed)
                 ],
                 [
                     'active'			=> '1',
@@ -272,6 +277,7 @@ class UsersTableSeeder extends UserSeeder
                         'bid' => 0,
                         'b2b' => 1,
                     ],
+                    'groups'			=> ['1'], // auto incrememnt id, not reliable (confirm after seed)
                 ],
                 [
                     'active'			=> '1',
@@ -283,6 +289,7 @@ class UsersTableSeeder extends UserSeeder
                         'bid' => 0,
                         'b2b' => 1,
                     ],
+                    'groups'			=> ['1'], // auto incrememnt id, not reliable (confirm after seed)
                 ],
                 [
                     'active'			=> '1',
@@ -294,6 +301,7 @@ class UsersTableSeeder extends UserSeeder
                         'bid' => 0,
                         'b2b' => 1,
                     ],
+                    'groups'			=> ['1'], // auto incrememnt id, not reliable (confirm after seed)
                 ],
                 [
                     'active'			=> '1',
@@ -305,6 +313,7 @@ class UsersTableSeeder extends UserSeeder
                         'bid' => 0,
                         'b2b' => 1,
                     ],
+                    'groups'			=> ['1'], // auto incrememnt id, not reliable (confirm after seed)
                 ],
                 [
                     'active'			=> '1',
@@ -316,6 +325,7 @@ class UsersTableSeeder extends UserSeeder
                         'bid' => 0,
                         'b2b' => 1,
                     ],
+                    'groups'			=> ['1'], // auto incrememnt id, not reliable (confirm after seed)
                 ],
 
                 // test users 11 - 20
