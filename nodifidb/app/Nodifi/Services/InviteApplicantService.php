@@ -96,7 +96,7 @@ class InviteApplicantService extends Service
 
         // add the auto increment id to ensure uniqueness (the user should be inserted directly after this to ensure the increment doesnt shift).
 
-        $latestId = Resources::getClass('users')::latest()->first()->id + 1;
+        $latestId = Resources::getModel('users')->nextId();
 
         return "{$username}.{$latestId}";
     }

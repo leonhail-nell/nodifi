@@ -3,6 +3,7 @@
 namespace App\JsonApi\V1;
 
 use App\Http\Helpers\JsonApi\Resources;
+use App\User;
 use CloudCreativity\LaravelJsonApi\Auth\AbstractAuthorizer;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Auth\AuthenticationException;
@@ -13,7 +14,7 @@ use Illuminate\Support\Facades\Auth;
 class BaseAuthorizer extends AbstractAuthorizer
 {
     protected $resourceType;
-    protected $authUser;
+    protected ?User $authUser;
     protected $forbiddenMessage = 'Forbidden Access';
 
     // * PARENT ATTRIBUTES / HELPERS

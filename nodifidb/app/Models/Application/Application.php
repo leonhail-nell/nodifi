@@ -4,6 +4,7 @@ namespace App\Models\Application;
 
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Flex\Step;
+use App\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
@@ -72,6 +73,7 @@ class Application extends Model
         'template'  => 'run.template',
         'convert'   => 'run.convert',
         'submitted' => 'applications.submitted',
+        'adopted'   => 'applications.adopted',
     ];
 
     /*
@@ -652,42 +654,40 @@ class Application extends Model
         return ! $this->isGuest() && $this->owner->id == $authUser;
     }
 
-    public function accessible($action, $user = null)
+    public function accessible($action, User $user = null)
     {
         $resource = 'applications';
 
         // an application is accesible to a user if the application is:
-        /**
+        /*
          * 1) a guest app or
          * 2) the auth user has permission to access them.
          */
-        $authUser = ! is_null($user) ? $user : Auth::user();
-
-        if ($authUser) {
-            if ($authUser->hasPermission($action, $resource, 'all')) {
+        if ($user ??= Auth::user()) {
+            if ($user->hasPermission($action, $resource, 'all')) {
                 return true;
             }
 
-            if ($authUser->hasPermission($action, $resource, 'group')) {
+            if ($user->hasPermission($action, $resource, 'group')) {
                 $appGroup = $this->group()->first();
 
-                if ($authUser->groups()->where('id', $appGroup->id)->exists()) {
+                if ($user->groups()->where('id', $appGroup->id)->exists()) {
                     return true;
                 }
             }
 
-            if ($authUser->hasPermission($action, $resource, 'own')) {
+            if ($user->hasPermission($action, $resource, 'own')) {
                 $ownerAndUsers = array_merge(
                     $this->owner()->pluck('id')->toArray(),
                     $this->users()->pluck('id')->toArray()
                 );
 
-                if (in_array($authUser->id, $ownerAndUsers)) {
+                if (in_array($user->id, $ownerAndUsers)) {
                     return true;
                 }
             }
 
-            if ($this->isGuest() && $authUser->hasPermission($action, $resource, 'guest')) {
+            if ($this->isGuest() && $user->hasPermission($action, $resource, 'guest')) {
                 return true;
             }
         } else {
@@ -751,7 +751,7 @@ class Application extends Model
      */
     public static function allAccessible($user): Collection
     {
-        $records = collect([]);
+        $records = collect();
 
         if (($guids = getMiddlewareData('StoreKeys', 'keys.guids')) &&
             Resources::hasBasePermissions('read', 'applications', 'guest')) {
