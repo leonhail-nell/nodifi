@@ -49,6 +49,15 @@ abstract class NodifiApiController extends Controller
 
     public function init(Request $request = null)
     {
+        /**
+        * Note:
+        * the calling of this 'init' function has been removed from the __construct method
+        * (and instead put in the run methods e.g. run, runFullApp, runQuoteSetting etc)
+        * in order to avoid it being called on the instantiation of the NodifiApiController class
+        * which breaks the 'php artisan route:list' command
+        * because this init function has a dependency on the proxied NOD (nodifi v1) API
+        */
+
         $request ??= request();
 
         $this->nodifi_api_url = config('dat.nodifi_api_url');
