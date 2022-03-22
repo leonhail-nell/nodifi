@@ -79,7 +79,7 @@ class TestingSeeder extends Seeder
     {
         foreach ([
             ['type' => 'admin', 'roles' => ['1-1', '5-1'], 'settings' => ['bid' => 0, 'b2b' => 1]],
-            ['type' => 'app_manager', 'roles' => ['2-1', '5-1'], 'settings' => ['bid' => 0, 'b2b' => 1]],
+            ['type' => 'tenant_app_manager', 'roles' => ['2-1', '5-1'], 'settings' => ['bid' => 0, 'b2b' => 1]],
             ['type' => 'app_viewer', 'roles' => ['2-2', '5-1'], 'settings' => ['bid' => 0, 'b2b' => 1]],
             ['type' => 'user_manager', 'roles' => ['2-3', '5-1'], 'settings' => ['bid' => 0, 'b2b' => 1]],
             ['type' => 'group_app_manager', 'roles' =>['4-1', '5-1'], 'settings' => ['bid' => 0, 'b2b' => 1]],

@@ -6,7 +6,6 @@ use App\Events\Services\TriggeredService;
 use App\Http\Controllers\Api\LenderApiController;
 use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
 use Illuminate\Http\Request;
-use  Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 
 class QuoteController extends NodifiApiController
@@ -15,26 +14,14 @@ class QuoteController extends NodifiApiController
 
     protected $lendersSelected;
 
-    public function __construct(Request $request = null)
-    {
-        $this->apiRouteNOD = 'quotes/run';
-        parent::__construct($request);
-    }
+    protected $apiRouteNOD = 'quotes/run';
 
-    public function run(Request $request)
-    {
-        // Log::info('Payload: '.json_encode($this->post_params, JSON_PRETTY_PRINT)); // for debug
-        $response = $this->nodAPICall();
-
-        if (! empty($response)) {
-            event(new TriggeredService('run.quote'));
-
-            return $response;
-        }
-    }
+    protected $serviceName = 'quote';
 
     public function runFullApp($application, $meta = [])
     {
+        $this->init();
+
         $NOD_request_payload = [
             'data' => [
                 'type' => 'app-quotes',
@@ -167,6 +154,8 @@ class QuoteController extends NodifiApiController
 
     public function runQuoteSetting($quoteSetting)
     {
+        $this->init();
+
         $result = [
             'data' => [
                 'type' => 'app-quotes',
@@ -227,16 +216,11 @@ class QuoteController extends NodifiApiController
         $this->checkExistLenders($includedLenders);
 
         foreach ($includedLenders as $key => $lender) {
-            
             if (isset($nv1Lenders[$lender])) {
-                
                 $result['lenders'][$lender] = $nv1Lenders[$lender];
                 unset($includedLenders[$key]);
-                
             } else {
-                
-                if(substr($lender,0,3) == "api"){
-                    
+                if (substr($lender, 0, 3) == 'api') {
                     $nonProxyLenders = new LenderApiController($lender, $application);
                     $nonProxyLenders = $nonProxyLenders->run();
 
@@ -244,7 +228,6 @@ class QuoteController extends NodifiApiController
                         $result['lenders'] = array_merge($result['lenders'], $nonProxyLenders);
                         unset($includedLenders[$key]);
                     }
-                    
                 }
             }
         }
