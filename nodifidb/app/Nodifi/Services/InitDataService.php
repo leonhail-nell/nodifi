@@ -63,11 +63,10 @@ class InitDataService extends Service
 
         // get url flow based on flow-slug in the request payload through the init-data-settings config
         $flowSlug = $this->getUrlFlowSlug($payload['input']['slug'], $app);
-        $flowConfig = $this->getFlowConfig($flowSlug);
-        $flow = [
-            'flow-slug' => $flowSlug,
-            'config'    =>  $flowConfig
-        ];
+        $flowData = $this->getFlowConfig($flowSlug);
+        $flow = $this->attributesToFields($flowData, ['config']);
+        $flow['type'] = 'flows';
+        $flow['attributes']['config'] = $flowData->config;
 
         // run calculate service on app w/ app id
         $this->runCalculate($app->id);
@@ -87,7 +86,7 @@ class InitDataService extends Service
         }
 
         // check if the flow status and step statuses both exists for this combination of flow and app
-        if (!$this->statusesExist($flowSlug, $app, $entityType, $entityId)) {
+        if (!$this->statusesExist($flowData, $app, $entityType, $entityId)) {
             // run init statuses service on a particular app if the statuses don't exist
             $this->runInitStatuses($flowSlug, $app, $entityType, $entityId);
         }
@@ -130,7 +129,7 @@ class InitDataService extends Service
         data_set($response, 'output.application.included.flow-statuses', $flow_statuses);
         data_set($response, 'output.application.included.step-statuses', $step_statuses);
         data_set($response, 'output.application.included.box', $box);
-        data_set($response, 'output.flow', $flow);
+        data_set($response, 'output.flow.data', $flow);
         data_set($response, 'output.term-group', $term_group);
 
         return $response;
@@ -287,7 +286,7 @@ class InitDataService extends Service
      */
     private function getFlowConfig($flowSlug)
     {
-        return Flow::where('slug', $flowSlug)->first()->config ?? null;
+        return Flow::where('slug', $flowSlug)->first() ?? null;
     }
 
     /**
@@ -320,7 +319,8 @@ class InitDataService extends Service
                 continue;
             }
 
-            $attributes[$k] = $v;
+            $key = str_replace('_','-', $k);
+            $attributes[$key] = $v;
         }
 
         return [
@@ -371,9 +371,8 @@ class InitDataService extends Service
      * @param String|Integer $entityId
      * @return boolean
      */
-    private function statusesExist($flowSlug, $app, $entityType = null, $entityId = null)
+    private function statusesExist($flow, $app, $entityType = null, $entityId = null)
     {
-        $flow = $this->getFlow($flowSlug);
 
         if ($flow) {
             if ($entityType && $entityId) {
@@ -398,16 +397,6 @@ class InitDataService extends Service
         }
 
         return false;
-    }
-
-    /**
-     *
-     * @param String $flowSlug
-     * @return Flow|Null
-     */
-    private function getFlow($flowSlug)
-    {
-        return Flow::where('slug', $flowSlug)->first() ?? null;
     }
 
     /**
