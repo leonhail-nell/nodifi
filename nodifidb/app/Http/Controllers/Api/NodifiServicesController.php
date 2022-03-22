@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Nodifi\Service;
 use Exception;
 use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
 
 class NodifiServicesController extends Controller
 {
@@ -25,6 +26,8 @@ class NodifiServicesController extends Controller
         'CalculateService',
         'SalesforceAccountProvisionService',
         'LenderSubmitService',
+        'RegisterUserService',
+        'AdoptApplicationService',
     ];
 
     public function run(Request $request, $serviceName)
@@ -41,8 +44,12 @@ class NodifiServicesController extends Controller
             $data = $request->input();
             $service = new $serviceClass($data, false);
 
-            if ($service->run()) {
-                return response()->json($service->responseData, $service->responseStatus);
+            try {
+                if ($service->run()) {
+                    return response()->json($service->responseData, $service->responseStatus);
+                }
+            } catch (ValidationException $e) {
+                return response()->json(['errors' => $e->errors()], 422);
             }
         }
 

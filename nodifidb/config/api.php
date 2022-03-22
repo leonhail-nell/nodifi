@@ -491,6 +491,14 @@ return [
                         'label' => 'Lender Submit',
                         'url'   => 'service-lender-submit',
                     ],
+                    [
+                        'label' => 'Register User',
+                        'url'   => 'service-register-user',
+                    ],
+                    [
+                        'label' => 'Adopt Application',
+                        'url'   => 'service-adopt-application',
+                    ],
                 ],
             ],
 
@@ -517,7 +525,7 @@ return [
             'Assets' => [
                 'financial_institution' => 'financial_institutions',
             ],
-            
+
             'Bids' => [
                 'tmd_client_fit' => 'boolean',
                 'tmd_client_recommendation_reason' => 'tmd_client_recommendation_reasons',

@@ -2,6 +2,7 @@
 
 namespace App\Http\Helpers;
 
+use App\Http\Helpers\JsonApi\Resources;
 use App\User;
 use GuzzleHttp\Client;
 use Illuminate\Support\Facades\Config;
@@ -105,5 +106,19 @@ class TenantUserHelpers
         }
 
         return implode($pass); //turn the array into a string
+    }
+
+    public static function createUsername(string $firstName, string $lastName): string
+    {
+        [$firstName, $lastName] = array_map(function ($name) {
+            // Remove unwanted characters from names and convert to lowercase
+            return strtolower(preg_replace('/[^a-z0-9\.]+/i', '', $name));
+        }, func_get_args());
+
+        return vsprintf('%s.%s.%s', [
+            $firstName,
+            $lastName,
+            Resources::getModel('users')->nextId(),
+        ]);
     }
 }
