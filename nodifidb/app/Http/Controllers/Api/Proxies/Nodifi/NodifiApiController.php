@@ -31,11 +31,6 @@ abstract class NodifiApiController extends Controller
 
     protected $serviceName = null;
 
-    public function __construct(Request $request)
-    {
-        $this->init($request);
-    }
-
     public function handle(?Request $request = null)
     {
         if (! empty($response = $this->nodAPICall())) {
@@ -54,6 +49,8 @@ abstract class NodifiApiController extends Controller
 
     public function init(Request $request = null)
     {
+        $request ??= request();
+
         $this->nodifi_api_url = config('dat.nodifi_api_url');
         $this->lenders = config('lenders');
         $this->token = $this->getAuthToken();
