@@ -632,6 +632,87 @@ class BaseData
             'description' => 'B2B full application for consumer personal bid loans with app owner info in sidebar.',
             'config' => 'b2b/b2b-consumer-personal-bid-5.json',
         ],
+        // FLX-7276 Lender Flow Theme Support
+        /*
+        [
+            'slug' => 'flow-theme-test',
+            'description' => 'B2C full application for consumer asset loans test flow for theme support.',
+            'config' => 'test/flow-theme-test.json',
+        ],
+        [
+            'slug' => 'b2b-consumer-asset-7-lender-now-finance-1',
+            'description' => 'B2B full application for consumer asset loans sub flow 1 for now finance lender w/ theme support.',
+            'config' => 'b2b/b2b-consumer-asset-7-lender-now-finance-1.json',
+        ],
+        [
+            'slug' => 'b2b-consumer-asset-7-lender-now-finance-2',
+            'description' => 'B2B full application for consumer asset loans sub flow 2 for now finance lender w/ theme support.',
+            'config' => 'b2b/b2b-consumer-asset-7-lender-now-finance-2.json',
+        ],
+        [
+            'slug' => 'b2b-consumer-asset-7-lender-plenti-1',
+            'description' => 'B2B full application for consumer asset loans sub flow 1 for plenti lender w/ theme support.',
+            'config' => 'b2b/b2b-consumer-asset-7-lender-plenti-1.json',
+        ],
+        */
+        [
+            'slug' => 'b2b-consumer-asset-7',
+            'description' => 'B2B full application for consumer asset loans parent flow w/ theme support.',
+            'config' => 'b2b/b2b-consumer-asset-7.json',
+        ],
+        [
+            'slug' => 'b2b-consumer-personal-7',
+            'description' => 'B2B full application for consumer personal loans parent flow w/ theme support.',
+            'config' => 'b2b/b2b-consumer-personal-7.json',
+        ],
+        [
+            'slug' => 'lender-submission-plenti-1',
+            'description' => 'Lender submission flows for plenti lender w/ theme support.',
+            'config' => 'common/lender-submission-plenti-1.json',
+        ],
+        [
+            'slug' => 'lender-submission-nowfinance-1',
+            'description' => 'Lender submission flows for nowfinance lender w/ theme support.',
+            'config' => 'common/lender-submission-nowfinance-1.json',
+        ],
+        [
+            'slug' => 'lender-submission-societyone-1',
+            'description' => 'Lender submission flows for societyone lender w/ theme support.',
+            'config' => 'common/lender-submission-societyone-1.json',
+        ],
+
+        // version 5 flows
+        [
+            'slug' => 'b2c-consumer-asset-5',
+            'description' => 'B2C full application for consumer asset loans.',
+            'config' => 'b2c/b2c-consumer-asset-5.json',
+        ],
+        [
+            'slug' => 'b2c-consumer-asset-5-people-1',
+            'description' => 'B2C full application for consumer asset loans people sub flow.',
+            'config' => 'b2c/b2c-consumer-asset-5-people-1.json',
+        ],
+        [
+            'slug' => 'b2c-consumer-asset-5-finances-1',
+            'description' => 'B2C full application for consumer asset loans finances sub flow.',
+            'config' => 'b2c/b2c-consumer-asset-5-finances-1.json',
+        ],
+
+        // test
+
+        [
+            'slug' => 'test-multiple-listeners-in-settings',
+            'description' => 'Test seeder to test support for many events on 1 component (block) settings',
+            'config' => 'test/test-multiple-listeners-in-settings.json',
+        ],
+
+        // FLX-7138
+        // [
+        //     'slug' => 'b2c-consumer-asset-5-person-1',
+        //     'description' => 'B2C full application for consumer asset loans person 1 w/ parent flow.',
+        //     'config' => 'b2c/b2c-consumer-asset-5-person-1.json',
+        //     'parent-flow-id' => '',
+        // ],
     ];
 
     public static function flows()

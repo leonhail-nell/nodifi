@@ -47,6 +47,12 @@ class ThemesTableSeeder extends ThemeSeeder
                 'slug'            => 'online-loans-2021',
                 'organisation_id' => Organisation::slug('onlineloans'),
             ],
+            [
+                'id'              => 6,
+                'name'            => 'Online Loans 2021 C',
+                'slug'            => 'online-loans-2021-c',
+                'organisation_id' => Organisation::slug('onlineloans'),
+            ],
         ];
     }
 }

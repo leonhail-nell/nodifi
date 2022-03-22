@@ -20,7 +20,8 @@ class Schema extends BaseSchema
             'expenses'     => [],
             'occupancies'  => [],
             'validations'  => 'exclude',
-            'commitments' => 'exclude',
+            'commitments'  => 'exclude',
+            'flowStatus'   => []
         ]);
     }
 }

@@ -131,14 +131,22 @@ class EventsTableSeeder extends Seeder
             ],
             [
                 'id'   => 24,
-                'name' => 'run.registerUser',
+                'name' => 'steps.beforeLoad',
             ],
             [
                 'id'   => 25,
+                'name' => 'components.click',
+            ],
+            [
+                'id'   => 26,
                 'name' => 'run.adopt',
             ],
             [
-                'id' => 26,
+                'id'   => 27,
+                'name' => 'run.registerUser',
+            ],
+            [
+                'id' => 28,
                 'name' => $this->resource('applications')::EVENTS['adopted'],
             ],
         ];

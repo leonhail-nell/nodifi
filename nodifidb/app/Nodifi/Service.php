@@ -8,6 +8,7 @@ use Exception;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Artisan;
 
 abstract class Service
 {
@@ -57,7 +58,7 @@ abstract class Service
      * @values = create, read, update, delete, index
      */
     protected $allowedActions = ['create', 'update'];
-    const ACTION_METHODS_ALIAS = [
+    public const ACTION_METHODS_ALIAS = [
         'create' => 'post',
         'read'   => 'get (read)',
         'update' => 'patch',
@@ -73,8 +74,17 @@ abstract class Service
 
     protected $dispatchEvent = false;
 
-    public function __construct($data, $isQueryService = true)
+    /**
+     * $data = default/legacy
+     * $isQueryService = default/legacy
+     * $name = added to set name instead of request payload and run service in other php class
+     */
+    public function __construct($data, $isQueryService = true, $name = null)
     {
+        if (!is_null($name)) {
+            $this->name = $name;
+        }
+
         $this->data = $data;
         $this->isQueryService = $isQueryService;
     }
@@ -82,12 +92,12 @@ abstract class Service
     public static function list()
     {
         $delimeter = CommonHelpers::isWindows() ? '\\' : '/';
-        $path = CommonHelpers::isWindows() ? SELF::SERVICES_CLASS_PATH : SELF::SERVICES_FILE_PATH_LINUX;
+        $path = CommonHelpers::isWindows() ? self::SERVICES_CLASS_PATH : self::SERVICES_FILE_PATH_LINUX;
 
         $classFiles = glob(base_path().$path.'*');
 
         $classes = array_map(function ($file) use ($delimeter) {
-            $class = SELF::SERVICES_CLASS_PATH.Str::before(Str::afterLast($file, $delimeter), '.php');
+            $class = self::SERVICES_CLASS_PATH.Str::before(Str::afterLast($file, $delimeter), '.php');
 
             return new $class([]);
         }, $classFiles);
@@ -151,7 +161,6 @@ abstract class Service
          * *    ...
          * * ]
          */
-
         return $this->queryParams()[$this->name()] ?? null;
     }
 

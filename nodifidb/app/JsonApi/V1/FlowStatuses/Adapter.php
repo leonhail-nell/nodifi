@@ -28,6 +28,11 @@ class Adapter extends FamAdapter
         return $this->hasMany();
     }
 
+    protected function entity()
+    {
+        return $this->belongsTo();
+    }
+
     protected function created($flowStatus)
     {
         if (is_null($flowStatus->highest_step)) {

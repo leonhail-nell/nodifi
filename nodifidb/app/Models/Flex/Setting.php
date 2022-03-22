@@ -44,12 +44,18 @@ class Setting extends FlexModel
     public function getRelated()
     {
         return [
-            'block' => null,
+            'block'         => null,
+            'listeners'     => null,
         ];
     }
 
     public function block()
     {
         return $this->belongsTo("$this->modelPath\Block");
+    }
+
+    public function listeners()
+    {
+        return $this->morphMany("$this->modelPath\Listener", "listenerable");
     }
 }
