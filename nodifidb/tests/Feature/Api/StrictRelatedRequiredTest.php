@@ -2,11 +2,11 @@
 
 namespace Tests\Feature\Api;
 
-use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\CommonHelpers;
-use Tests\Concerns\FactoryHelpers;
+use App\Http\Helpers\JsonApi\Resources;
 use App\Traits\TestLogging;
 use Tests\ApiTestCase;
+use Tests\Concerns\FactoryHelpers;
 
 class StrictRelatedRequiredTest extends ApiTestCase
 {

@@ -4,8 +4,8 @@ namespace Tests\Feature\Api\JsonApi;
 
 use App\Http\Helpers\Console;
 use App\Http\Helpers\JsonApi\Resources;
-use Tests\Concerns\FactoryHelpers;
 use Illuminate\Support\Facades\URL;
+use Tests\Concerns\FactoryHelpers;
 use Tests\TenancyTestCase;
 
 // TODO Apply new ApiTestCase (the one in Tests\) to TestCase and JsonApi Tests

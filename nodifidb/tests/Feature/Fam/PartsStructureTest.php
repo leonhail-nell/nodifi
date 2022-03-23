@@ -4,9 +4,9 @@ namespace Tests\Feature\Fam;
 
 use App\Http\Helpers\Console;
 use App\Http\Helpers\JsonApi\Resources;
-use Tests\Concerns\FactoryHelpers;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\URL;
+use Tests\Concerns\FactoryHelpers;
 use Tests\TenancyTestCase;
 
 class PartsStructureTest extends TenancyTestCase

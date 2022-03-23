@@ -3,9 +3,9 @@
 namespace Tests\Feature\Api;
 
 use App\Http\Helpers\JsonApi\Resources;
-use Tests\Concerns\FactoryHelpers;
 use Illuminate\Support\Facades\DB;
 use Tests\ApiTestCase;
+use Tests\Concerns\FactoryHelpers;
 
 class StrictRulesTest extends ApiTestCase
 {

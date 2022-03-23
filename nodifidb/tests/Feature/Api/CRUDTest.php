@@ -9,10 +9,10 @@ namespace Tests\Feature\Api;
 
 use App\Http\Helpers\Console;
 use App\Http\Helpers\JsonApi\Resources;
-use Tests\Concerns\FactoryHelpers;
 use App\Traits\TestLogging;
 use Illuminate\Support\Str;
 use Tests\ApiTestCase;
+use Tests\Concerns\FactoryHelpers;
 
 class CRUDTest extends ApiTestCase
 {
