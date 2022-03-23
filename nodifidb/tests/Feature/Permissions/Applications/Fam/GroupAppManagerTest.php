@@ -54,4 +54,48 @@ final class GroupAppManagerTest extends GroupAppTest
     {
         parent::can_delete_a_resource(...func_get_args());
     }
+
+    /**
+     * This exists only to be able to run read tests for this actor exclusively.
+     *
+     * @test
+     * @dataProvider resources
+     */
+    public function cannot_read_resources_in_a_group_they_are_not_in(string $resource, string $relationship)
+    {
+        parent::cannot_read_resources_in_a_group_they_are_not_in(...func_get_args());
+    }
+
+    /**
+     * This exists only to be able to run create tests for this actor exclusively.
+     *
+     * @test
+     * @dataProvider resources
+     */
+    public function cannot_create_resources_in_a_group_they_are_not_in(string $resource, string $relationship)
+    {
+        parent::cannot_create_resources_in_a_group_they_are_not_in(...func_get_args());
+    }
+
+    /**
+     * This exists only to be able to run update tests for this actor exclusively.
+     *
+     * @test
+     * @dataProvider resources
+     */
+    public function cannot_update_resources_in_a_group_they_are_not_in(string $resource, string $relationship)
+    {
+        parent::cannot_update_resources_in_a_group_they_are_not_in(...func_get_args());
+    }
+
+    /**
+     * This exists only to be able to run delete tests for this actor exclusively.
+     *
+     * @test
+     * @dataProvider resources
+     */
+    public function cannot_delete_resources_in_a_group_they_are_not_in(string $resource, string $relationship)
+    {
+        parent::cannot_delete_resources_in_a_group_they_are_not_in(...func_get_args());
+    }
 }
