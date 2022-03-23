@@ -111,6 +111,11 @@ abstract class TenantedTestCase extends TestCase
             '--tenants' => [TenantDatabaseState::$tenant->id],
             '--class' => 'DatabaseSeeder',
         ]);
+
+        $this->artisan('tenants:seed', [
+            '--tenants' => [TenantDatabaseState::$tenant->id],
+            '--class' => 'TestingSeeder',
+        ]);
     }
 
     protected function beginTenantDatabaseTransaction(): void
@@ -135,7 +140,7 @@ abstract class TenantedTestCase extends TestCase
     /** @return class-string[] */
     protected function seeders(): array
     {
-        return array_unique(array_merge([TestingSeeder::class], $this->seeders));
+        return array_unique($this->seeders);
     }
 
     protected function runSeeders(): void
