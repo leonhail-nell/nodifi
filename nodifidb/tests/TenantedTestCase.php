@@ -52,6 +52,10 @@ abstract class TenantedTestCase extends TestCase
         // Initialising a universal tenant allows us to always have the same
         // tenant database created in testing to cover most testint cases.
         $this->initUniversalTenant();
+
+        $this->withoutMiddleware([
+            ThrottleRequests::class,
+        ]);
     }
 
     protected function tearDown(): void
