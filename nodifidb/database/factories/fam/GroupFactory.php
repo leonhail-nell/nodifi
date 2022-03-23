@@ -13,10 +13,10 @@ $factory->define(Group::class, function (Faker $faker) {
     ];
 });
 
-$factory->state(Group::class, 'can-own-applications', [
+$factory->state(Group::class, 'can-own-applications', fn () => [
     'can_own_applications' => 1,
 ]);
 
-$factory->state(Group::class, 'cannot-own-applications', [
+$factory->state(Group::class, 'cannot-own-applications', fn () => [
     'can_own_applications' => 0,
 ]);

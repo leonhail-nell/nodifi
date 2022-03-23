@@ -34,7 +34,7 @@ $factory->state(Application::class, 'grouped', function () {
 });
 
 $factory
-    ->state(Application::class, 'with-address', [])
+    ->state(Application::class, 'with-address', fn () => [])
     ->afterCreatingState(Application::class, 'with-address', function (Application $application) {
         $application->addresses()->save(
             FactoryHelpers::factory('addresses')->make()
