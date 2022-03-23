@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\Permissions\Applications\Fam;
 
+use App\Models\Application\Application;
+use App\User;
 use Tests\Concerns\FactoryHelpers;
 
 abstract class GroupAppTest extends FamResourceTest
@@ -10,9 +12,9 @@ abstract class GroupAppTest extends FamResourceTest
     {
         parent::setUp();
 
-        $this->application = FactoryHelpers::factory('applications')->create([
-            'group_id' => $this->actor->groups->first()->id,
-        ]);
+        $this->scaffoldApplication(function (Application $application, User $actor): void {
+            $application->group_id = $actor->groups->first()->id;
+        });
     }
 
     /**

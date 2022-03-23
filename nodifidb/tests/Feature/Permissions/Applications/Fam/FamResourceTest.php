@@ -31,6 +31,9 @@ abstract class FamResourceTest extends TenantedTestCase
 
     protected Application $application;
 
+    /** @var callable[] */
+    protected array $applicationScaffolds = [];
+
     abstract public function actor(): User;
 
     protected function setUp(): void
@@ -46,10 +49,24 @@ abstract class FamResourceTest extends TenantedTestCase
 
             Passport::actingAs($actor);
 
-        $this->application = FactoryHelpers::factory('applications')
-            ->create([
-                'owner_user_id' => $this->actor->getKey(),
+            $this->application = FactoryHelpers::factory('applications')->make([
+                'owner_user_id' => $actor->getKey(),
             ]);
+
+            foreach ($this->applicationScaffolds as $scaffold) {
+                $scaffold($this->application, $actor);
+            }
+
+            $this->application->save();
+        });
+    }
+
+    /**
+     * @param  (callable(\App\Models\Application\Application, \App\User): void) $callback
+     */
+    public function scaffoldApplication(callable $callback): void
+    {
+        $this->applicationScaffolds[] = $callback;
     }
 
     /**
