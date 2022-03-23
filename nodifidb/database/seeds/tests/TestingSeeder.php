@@ -29,7 +29,7 @@ class TestingSeeder extends Seeder
 
     protected function organisation(): self
     {
-        $this->organisation = Organisation::create([
+        $this->organisation = Organisation::firstOrCreate([
             'name' => 'testing',
             'slug' => 'testing',
         ]);
@@ -50,7 +50,7 @@ class TestingSeeder extends Seeder
 
     protected function themes(): self
     {
-        $this->theme = Theme::create([
+        $this->theme = Theme::firstOrCreate([
             'id' => 1,
             'name' => 'Testing',
             'slug' => 'testing',
@@ -62,7 +62,7 @@ class TestingSeeder extends Seeder
 
     protected function groups(): self
     {
-        $this->group = Group::create([
+        $this->group = Group::firstOrCreate([
             'active_theme_id' => $this->theme->id,
             'name' => 'Testing Group',
             'slug' => 'testing-group',
@@ -87,14 +87,15 @@ class TestingSeeder extends Seeder
             ['type' => 'group_user_manager', 'roles' => ['4-3', '5-1'], 'settings' => ['bid' => 0, 'b2b' => 1]],
             ['type' => 'user', 'roles' => ['5-1'], 'settings' => ['bid' => 1, 'b2b' => 1]],
         ] as $configuration) {
-            $user = User::create([
+            $user = User::firstOrCreate([
                 'active' => true,
                 'username' => "testing.{$configuration['type']}",
                 'email' => "testing.{$configuration['type']}@nodifi.com.au",
+            ], [
                 'password' => Hash::make('secret'),
             ]);
 
-            $user->userSetting()->create($configuration['settings']);
+            $user->userSetting()->firstOrCreate($configuration['settings']);
             $user->roles()->sync($configuration['roles']);
             $user->groups()->sync([$this->group->id]);
         }
