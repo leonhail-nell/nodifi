@@ -36,6 +36,10 @@ abstract class FamResourceTest extends TenantedTestCase
     {
         parent::setUp();
 
+        $this->withoutEvents();
+
+        Model::unsetEventDispatcher();
+
         $this->actor = tap($this->actor(), fn (User $actor) => $actor->load('groups'));
 
         $this->application = FactoryHelpers::factory('applications')
