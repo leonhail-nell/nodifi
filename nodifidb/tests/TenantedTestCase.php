@@ -2,14 +2,15 @@
 
 namespace Tests;
 
-use Illuminate\Foundation\Testing\DatabaseMigrations;
+use Illuminate\Database\Connection;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Routing\Middleware\ThrottleRequests;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Config;
 use Stancl\Tenancy\Exceptions\TenantDatabaseAlreadyExistsException;
 use Stancl\Tenancy\Exceptions\TenantDoesNotExistException;
 use Stancl\Tenancy\Tenant;
-use TestingSeeder;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\CleansUpTenants;
 use Tests\Concerns\HasPayloads;
@@ -18,8 +19,8 @@ abstract class TenantedTestCase extends TestCase
 {
     use AuthenticatesApiUsers;
     use CleansUpTenants;
-    use DatabaseMigrations;
     use HasPayloads;
+    use RefreshDatabase;
 
     /** @var class-string[] */
     protected array $seeders = [];
@@ -82,7 +83,7 @@ abstract class TenantedTestCase extends TestCase
             TenantDatabaseState::$initialised = true;
         }
 
-        $this->beginDatabaseTransaction($tenant);
+        $this->beginTenantDatabaseTransaction();
 
         return $tenant;
     }
@@ -106,17 +107,20 @@ abstract class TenantedTestCase extends TestCase
         ]);
     }
 
-    protected function beginDatabaseTransaction(Tenant $tenant): void
+    protected function beginTenantDatabaseTransaction(): void
     {
-        /** @var \Illuminate\Database\DatabaseManager $db */
-        $database = $this->app->make('db');
+        /** @var \Illuminate\Database\DatabaseManager $database */
+        $database = $this->app['db'];
 
-        $database->connection($tenant->getConnectionName())->beginTransaction();
+        $database->connection(TenantDatabaseState::$tenant->getConnectionName())->beginTransaction();
 
         $this->runSeeders();
 
-        $this->beforeApplicationDestroyed(function () use ($database, $tenant) {
-            $database->connection($tenant->getConnectionName())->rollBack();
+        $this->beforeApplicationDestroyed(function () use ($database) {
+            tap($database->connection(TenantDatabaseState::$tenant->getConnectionName()), function (Connection $connection) {
+                $connection->rollBack();
+                $connection->disconnect();
+            });
 
             tenancy()->end();
         });
