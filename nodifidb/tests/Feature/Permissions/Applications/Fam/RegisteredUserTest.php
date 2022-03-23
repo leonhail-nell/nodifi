@@ -29,6 +29,7 @@ final class RegisteredUserTest extends FamResourceTest
     }
 
     /**
+     * This exists only to be able to run read tests for this actor exclusively.
      *
      * @test
      * @dataProvider resources

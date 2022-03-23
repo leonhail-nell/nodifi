@@ -61,7 +61,7 @@ final class GroupAppManagerTest extends GroupAppTest
     }
 
     /**
-     * This exists only to be able to run read tests for this actor exclusively.
+     * This exists only to be able to run delete tests for this actor exclusively.
      *
      * @test
      * @dataProvider resources
