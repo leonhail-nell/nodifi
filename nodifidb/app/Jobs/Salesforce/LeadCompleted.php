@@ -76,12 +76,16 @@ class LeadCompleted implements ShouldQueue
             if (empty($leadSalesforce) && empty($sub->sf_lead)) {
 
                 // * Insert Lead -------------------------------------------------------------------------------------------------------------------
-
-                $sf_object_id = $salesforce->insertSalesforceObj('Lead', $leadDataJSON += $leadData, self::$application->id);
-
+                
+                $sf_object_id = null;
+                
+                if($data['LastName'] != null && $data['FirstName'] != null && $data['MobilePhone'] != null && $data['Email'] != null){
+                    $sf_object_id = $salesforce->insertSalesforceObj('Lead', $leadDataJSON += $leadData, self::$application->id);
+                }
+                
                 // $sf_object_id = "00Q2O000001U2xuUAC";
 
-                if (! is_array($sf_object_id)) {
+                if (! is_array($sf_object_id) && $sf_object_id != null) {
                     Log::info('Created Lead Record. Lead Id: '.$lead->id.', SF Object ID: '.$sf_object_id);
 
                     $sub->application_number = $salesforce->fetchLeadEnquiryNumber($sf_object_id);
