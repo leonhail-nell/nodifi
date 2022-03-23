@@ -58,6 +58,8 @@ abstract class TenantedTestCase extends TestCase
         $this->cleanupTenants();
 
         parent::tearDown();
+
+        gc_collect_cycles();
     }
 
     protected function initUniversalTenant(): Tenant
