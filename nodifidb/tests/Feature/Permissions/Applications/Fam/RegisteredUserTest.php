@@ -88,10 +88,6 @@ final class RegisteredUserTest extends FamResourceTest
             'id' => $related->getKey(),
         ]);
 
-        if (empty($payload)) {
-            $this->markTestIncomplete("Ensure that the fam/update-{$resource} resource payload exists");
-        }
-
         $this
             ->withResourceType($resource)
             ->doUpdate($payload, [], $this->authenticateAsActor())

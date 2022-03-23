@@ -11,6 +11,10 @@ trait HasPayloads
         if (! file_exists($path)) {
             $this->markTestIncomplete("Please check that the `{$fixture}` fixture exists at `{$path}`.");
         }
+
+        $fixture = cache()->rememberForever(sha1($path), fn () => file_get_contents($path));
+
+        return json_decode($fixture, true);
     }
 
     public function payload(string $fixture, array $replacements = [])
@@ -23,7 +27,7 @@ trait HasPayloads
             $this->markTestIncomplete("Please check that the `{$fixture}` payload exists at `{$path}`.");
         }
 
-        $payload = file_get_contents($path);
+        $payload = cache()->rememberForever(sha1($path), fn () => file_get_contents($path));
 
         foreach ($replacements as $key => $value) {
             $payload = str_replace(sprintf('{%s}', $key), $value, $payload);

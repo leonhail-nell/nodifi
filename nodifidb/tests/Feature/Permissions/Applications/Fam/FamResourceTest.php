@@ -58,10 +58,6 @@ abstract class FamResourceTest extends TenantedTestCase
             'applicationId' => $this->application->getKey(),
         ]);
 
-        if (empty($payload)) {
-            $this->markTestIncomplete("Ensure that the fam/create-{$resource} resource payload exists");
-        }
-
         $this
             ->withResourceType($resource)
             ->doCreate($payload, [], $this->authenticateAsActor())
@@ -96,10 +92,6 @@ abstract class FamResourceTest extends TenantedTestCase
         $payload = $this->payload("fam/update-{$resource}", [
             'id' => $related->getKey(),
         ]);
-
-        if (empty($payload)) {
-            $this->markTestIncomplete("Ensure that the fam/update-{$resource} resource payload exists");
-        }
 
         $this
             ->withResourceType($resource)
