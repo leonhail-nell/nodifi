@@ -102,31 +102,40 @@ class FlowCompleted implements ShouldQueue
             if (empty($lead) && empty($this->sub->sf_lead)) {
 
                 // * Insert Lead -------------------------------------------------------------------------------------------------------------------
+                $sf_object_id = null;
 
-                $sf_object_id = $salesforce->insertSalesforceObj('Lead', $leadDataJSON += $leadData, $this->application->id);
-                Log::info('Created Lead Record. Application ID: '.$this->application->id.', SF Object ID: '.$sf_object_id);
+                //* Customer shoud have at least LastName and Mobile or Email
+                if ($leadDataJSON['LastName'] != null && ($leadDataJSON['MobilePhone'] != null || $leadDataJSON['Email'] != null)) {
+
+                    $sf_object_id = $salesforce->insertSalesforceObj('Lead', $leadDataJSON += $leadData, $this->application->id);
+                    Log::info('Created Lead Record. Application ID: '.$this->application->id.', SF Object ID: '.$sf_object_id);
+
+                }
 
                 // $sf_object_id = "00Q2O000001TeSrUAK";
 
-                if ($sf_object_id) {
+                if ($sf_object_id != null) {
+
                     $this->sub->application_number = $salesforce->fetchLeadEnquiryNumber($sf_object_id);
                     $this->sub->sf_lead = $sf_object_id;
                     $this->sub->save();
 
                     Log::info('Updated Sub Record. Subs ID: '.$this->sub->id.', SF Object ID: '.$sf_object_id);
-                }
+                
 
-                if (strpos($this->flow->slug, 'flow-') !== false) {
-                    $fileNoteData = [
+                    if (strpos($this->flow->slug, 'flow-') !== false) {
+                        $fileNoteData = [
                         'Lead__c'          => $sf_object_id,
                         'Body__c'          => "$fileNoteBody",
                         'IsPublic__c'      => true,
                         'PathNotes__c'     => true,
                     ];
 
-                    $sf_file_note_id = $salesforce->insertSalesforceObj('File_Note__c', $fileNoteData, $this->application->id);
-                    Log::info('Created File Note in Salesforce. Application ID: '.$this->application->id.', SF Object ID: '.$sf_file_note_id);
+                        $sf_file_note_id = $salesforce->insertSalesforceObj('File_Note__c', $fileNoteData, $this->application->id);
+                        Log::info('Created File Note in Salesforce. Application ID: '.$this->application->id.', SF Object ID: '.$sf_file_note_id);
+                    }
                 }
+                
             } else {
                 $opportunityID = $salesforce->fetchConvertedOpportunityId($lead);
 
