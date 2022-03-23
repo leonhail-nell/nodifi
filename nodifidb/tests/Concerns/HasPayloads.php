@@ -2,6 +2,8 @@
 
 namespace Tests\Concerns;
 
+use PHPUnit\Framework\Assert;
+
 trait HasPayloads
 {
     public function fixture(string $fixture): array
@@ -9,7 +11,7 @@ trait HasPayloads
         $path = base_path("tests/fixtures/{$fixture}.json");
 
         if (! file_exists($path)) {
-            $this->markTestIncomplete("Please check that the `{$fixture}` fixture exists at `{$path}`.");
+            Assert::markTestIncomplete("Please check that the `{$fixture}` fixture exists at `{$path}`.");
         }
 
         $fixture = cache()->rememberForever(sha1($path), fn () => file_get_contents($path));
@@ -24,7 +26,7 @@ trait HasPayloads
         $path = base_path("tests/fixtures/payloads/{$fixture}.json");
 
         if (! file_exists($path)) {
-            $this->markTestIncomplete("Please check that the `{$fixture}` payload exists at `{$path}`.");
+            Assert::markTestIncomplete("Please check that the `{$fixture}` payload exists at `{$path}`.");
         }
 
         $payload = cache()->rememberForever(sha1($path), fn () => file_get_contents($path));
