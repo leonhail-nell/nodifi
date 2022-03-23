@@ -74,7 +74,7 @@ final class TenantAppManagerTest extends FamResourceTest
 
         $this
             ->withResourceType($resource)
-            ->doRead($related->getKey(), [], $this->authenticateAsActor())
+            ->doRead($related->getKey())
             ->assertOk()
             ->assertFetchedOne($related);
     }
@@ -94,7 +94,7 @@ final class TenantAppManagerTest extends FamResourceTest
 
         $this
             ->withResourceType($resource)
-            ->doCreate($payload, [], $this->authenticateAsActor())
+            ->doCreate($payload)
             ->assertStatus(201);
 
         $this->assertSame(1, $application->{$relationship}()->count());
@@ -117,7 +117,7 @@ final class TenantAppManagerTest extends FamResourceTest
 
         $this
             ->withResourceType($resource)
-            ->doUpdate($payload, [], $this->authenticateAsActor())
+            ->doUpdate($payload)
             ->assertOk();
 
         $this->assertTrue(
@@ -142,7 +142,7 @@ final class TenantAppManagerTest extends FamResourceTest
 
         $this
             ->withResourceType($resource)
-            ->doDelete($related->getKey(), [], $this->authenticateAsActor())
+            ->doDelete($related->getKey())
             ->assertStatus(204);
 
         $this->assertTrue(

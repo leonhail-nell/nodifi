@@ -73,7 +73,7 @@ final class RegisteredUserTest extends FamResourceTest
 
         $this
             ->withResourceType($resource)
-            ->doRead($related->getKey(), [], $this->authenticateAsActor())
+            ->doRead($related->getKey())
             ->assertForbidden();
     }
 
@@ -94,7 +94,7 @@ final class RegisteredUserTest extends FamResourceTest
 
         $this
             ->withResourceType($resource)
-            ->doUpdate($payload, [], $this->authenticateAsActor())
+            ->doUpdate($payload)
             ->assertForbidden();
 
         $this->assertTrue(
@@ -119,7 +119,7 @@ final class RegisteredUserTest extends FamResourceTest
 
         $this
             ->withResourceType($resource)
-            ->doDelete($related->getKey(), [], $this->authenticateAsActor())
+            ->doDelete($related->getKey())
             ->assertForbidden();
 
         $this->assertTrue(

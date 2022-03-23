@@ -28,7 +28,7 @@ abstract class GroupAppTest extends FamResourceTest
 
         $this
             ->withResourceType($resource)
-            ->doRead($related->getKey(), [], $this->authenticateAsActor())
+            ->doRead($related->getKey())
             ->assertForbidden();
     }
 
@@ -47,7 +47,7 @@ abstract class GroupAppTest extends FamResourceTest
 
         $this
             ->withResourceType($resource)
-            ->doCreate($payload, [], $this->authenticateAsActor())
+            ->doCreate($payload)
             ->assertForbidden();
 
         $this->assertTrue(
@@ -72,7 +72,7 @@ abstract class GroupAppTest extends FamResourceTest
 
         $this
             ->withResourceType($resource)
-            ->doUpdate($payload, [], $this->authenticateAsActor())
+            ->doUpdate($payload)
             ->assertForbidden();
 
         $this->assertTrue(
@@ -97,7 +97,7 @@ abstract class GroupAppTest extends FamResourceTest
 
         $this
             ->withResourceType($resource)
-            ->doDelete($related->getKey(), [], $this->authenticateAsActor())
+            ->doDelete($related->getKey())
             ->assertForbidden();
 
         $this->assertTrue(

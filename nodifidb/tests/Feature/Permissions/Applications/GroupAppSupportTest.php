@@ -5,6 +5,7 @@ namespace Tests\Feature\Permissions\Applications;
 use App\Http\Helpers\JsonApi\Resources;
 use App\User;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
+use Laravel\Passport\Passport;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
@@ -23,7 +24,9 @@ class GroupAppSupportTest extends TenantedTestCase
     {
         parent::setUp();
 
-        $this->actor = $this->resolveActor('group_app_support');
+        Passport::actingAs(
+            $this->actor = $this->resolveActor('group_app_support')
+        );
     }
 
     /** @test */
@@ -33,7 +36,7 @@ class GroupAppSupportTest extends TenantedTestCase
             ->withResourceType('applications')
             ->doCreate($this->payload('create-application', [
                 'group' => $this->actor->groups->first()->id,
-            ]), [], $this->authenticateAsActor())
+            ]))
             ->assertStatus(201);
 
         $this->assertSame(1, Resources::getModel('applications')->count());
@@ -48,7 +51,7 @@ class GroupAppSupportTest extends TenantedTestCase
 
         $this
             ->withResourceType('applications')
-            ->doRead($application->id, [], $this->authenticateAsActor())
+            ->doRead($application->id)
             ->assertFetchedOne($application)
             ->assertOk();
     }
@@ -69,7 +72,7 @@ class GroupAppSupportTest extends TenantedTestCase
             ->doUpdate($this->payload('update-application', [
                 'applicationId' => $application->id,
                 'personId' => $person->id,
-            ]), [], $this->authenticateAsActor())
+            ]))
             ->assertOk();
 
         $this->assertTrue(
@@ -87,7 +90,7 @@ class GroupAppSupportTest extends TenantedTestCase
 
         $this
             ->withResourceType('applications')
-            ->doDelete($application->id, [], $this->authenticateAsActor())
+            ->doDelete($application->id)
             ->assertStatus(400);
 
         $this->assertTrue(
@@ -105,7 +108,7 @@ class GroupAppSupportTest extends TenantedTestCase
             ->withResourceType('applications')
             ->doCreate($this->payload('create-application', [
                 'group' => $group->id,
-            ]), [], $this->authenticateAsActor())
+            ]))
             ->assertStatus(422);
     }
 
@@ -119,7 +122,7 @@ class GroupAppSupportTest extends TenantedTestCase
 
         $this
             ->withResourceType('applications')
-            ->doRead($application->id, [], $this->authenticateAsActor())
+            ->doRead($application->id)
             ->assertStatus(400);
     }
 
@@ -137,7 +140,7 @@ class GroupAppSupportTest extends TenantedTestCase
                 'key' => [
                     'guid' => $application->guid,
                 ],
-            ], $this->authenticateAsActor())
+            ])
             ->assertStatus(200);
     }
 
@@ -157,7 +160,7 @@ class GroupAppSupportTest extends TenantedTestCase
             ->doUpdate($this->payload('update-application', [
                 'applicationId' => $application->id,
                 'personId' => $person->id,
-            ]), [], $this->authenticateAsActor())
+            ]))
             ->assertStatus(400);
     }
 
@@ -171,7 +174,7 @@ class GroupAppSupportTest extends TenantedTestCase
 
         $this
             ->withResourceType('applications')
-            ->doDelete($application->id, [], $this->authenticateAsActor())
+            ->doDelete($application->id)
             ->assertStatus(400);
     }
 
@@ -189,7 +192,7 @@ class GroupAppSupportTest extends TenantedTestCase
                 'key' => [
                     'guid' => $application->guid,
                 ],
-            ], $this->authenticateAsActor())
+            ])
             ->assertForbidden();
     }
 }

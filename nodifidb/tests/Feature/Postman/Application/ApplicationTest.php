@@ -5,6 +5,7 @@ namespace Tests\Feature\Postman\Application;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Group;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
+use Laravel\Passport\Passport;
 use Tests\AssertApplication;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\FactoryHelpers;
@@ -49,7 +50,9 @@ abstract class ApplicationTest extends TenantedTestCase
     {
         parent::setUp();
 
-        $this->actor = $this->resolveActor('user');
+        Passport::actingAs(
+            $this->actor = $this->resolveActor('user')
+        );
 
         tap(FactoryHelpers::factory('groups')->state('can-own-applications')->create(), function (Group $group) {
             $group->users()->attach($this->actor);
@@ -122,9 +125,8 @@ abstract class ApplicationTest extends TenantedTestCase
         }
 
         $id = (int) $this
-            ->withoutExceptionHandling()
             ->withResourceType($resource)
-            ->doCreate($payload, [], $this->authenticateAsActor())
+            ->doCreate($payload)
             ->assertStatus(201)
             ->json('data.id');
 
@@ -145,7 +147,7 @@ abstract class ApplicationTest extends TenantedTestCase
                     'key' => [
                         'guid' => $this->application->guid,
                     ],
-                ]), $this->authenticateAsActor())
+                ]))
                 ->assertOk()
                 ->json()
         );
@@ -158,7 +160,7 @@ abstract class ApplicationTest extends TenantedTestCase
                 'data' => [
                     'application-id' => $this->application->id,
                 ],
-            ], $this->authenticateAsActor())
+            ])
             ->assertOk();
     }
 

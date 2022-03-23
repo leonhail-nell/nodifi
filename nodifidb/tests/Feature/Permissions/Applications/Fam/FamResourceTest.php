@@ -9,6 +9,7 @@ use App\User;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
+use Laravel\Passport\Passport;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
@@ -40,7 +41,10 @@ abstract class FamResourceTest extends TenantedTestCase
 
         Model::unsetEventDispatcher();
 
-        $this->actor = tap($this->actor(), fn (User $actor) => $actor->load('groups'));
+        tap($this->actor(), function (User $actor) {
+            $actor->load('groups');
+
+            Passport::actingAs($actor);
 
         $this->application = FactoryHelpers::factory('applications')
             ->create([
@@ -64,7 +68,7 @@ abstract class FamResourceTest extends TenantedTestCase
 
         $this
             ->withResourceType($resource)
-            ->doCreate($payload, [], $this->authenticateAsActor())
+            ->doCreate($payload)
             ->assertStatus(201);
 
         $this->assertSame(1, $this->application->{$relationship}()->count());
@@ -80,7 +84,7 @@ abstract class FamResourceTest extends TenantedTestCase
 
         $this
             ->withResourceType($resource)
-            ->doRead($related->getKey(), [], $this->authenticateAsActor())
+            ->doRead($related->getKey())
             ->assertFetchedOne($related)
             ->assertOk();
     }
@@ -99,7 +103,7 @@ abstract class FamResourceTest extends TenantedTestCase
 
         $this
             ->withResourceType($resource)
-            ->doUpdate($payload, [], $this->authenticateAsActor())
+            ->doUpdate($payload)
             ->assertOk();
 
         $this->assertTrue(
@@ -121,7 +125,7 @@ abstract class FamResourceTest extends TenantedTestCase
 
         $this
             ->withResourceType($resource)
-            ->doDelete($related->getKey(), [], $this->authenticateAsActor())
+            ->doDelete($related->getKey())
             ->assertStatus(204);
 
         $this->assertTrue(

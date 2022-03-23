@@ -5,6 +5,7 @@ namespace Tests\Feature\Permissions\Applications;
 use App\Http\Helpers\JsonApi\Resources;
 use App\User;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
+use Laravel\Passport\Passport;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
@@ -23,7 +24,9 @@ class RegisteredTest extends TenantedTestCase
     {
         parent::setUp();
 
-        $this->actor = $this->resolveActor('user');
+        Passport::actingAs(
+            $this->actor = $this->resolveActor('user')
+        );
     }
 
     /** @test */
@@ -33,7 +36,7 @@ class RegisteredTest extends TenantedTestCase
             ->withResourceType('applications')
             ->doCreate($this->payload('create-application', [
                 'group' => $this->actor->groups->first()->id,
-            ]), [], $this->authenticateAsActor())
+            ]))
             ->assertStatus(201);
 
         $this->assertSame(1, $this->actor->applications()->count());
@@ -51,7 +54,7 @@ class RegisteredTest extends TenantedTestCase
 
         $this
             ->withResourceType('applications')
-            ->doRead($application->id, [], $this->authenticateAsActor())
+            ->doRead($application->id)
             ->assertOk()
             ->assertFetchedOne($application);
     }
@@ -74,7 +77,7 @@ class RegisteredTest extends TenantedTestCase
             ->doUpdate($this->payload('update-application', [
                 'applicationId' => $application->id,
                 'personId' => $person->id,
-            ]), [], $this->authenticateAsActor())
+            ]))
             ->assertOk();
 
         $this->assertTrue(
@@ -94,7 +97,7 @@ class RegisteredTest extends TenantedTestCase
 
         $this
             ->withResourceType('applications')
-            ->doDelete($application->id, [], $this->authenticateAsActor())
+            ->doDelete($application->id)
             ->assertForbidden();
 
         $this->assertTrue(
@@ -110,7 +113,7 @@ class RegisteredTest extends TenantedTestCase
 
         $this
             ->withResourceType('applications')
-            ->doRead($application->id, [], $this->authenticateAsActor())
+            ->doRead($application->id)
             ->assertForbidden();
     }
 
@@ -128,7 +131,7 @@ class RegisteredTest extends TenantedTestCase
             ->doUpdate($this->payload('update-application', [
                 'applicationId' => $application->id,
                 'personId' => $person->id,
-            ]), [], $this->authenticateAsActor())
+            ]))
             ->assertForbidden();
 
         $this->assertTrue(
@@ -144,7 +147,7 @@ class RegisteredTest extends TenantedTestCase
 
         $this
             ->withResourceType('applications')
-            ->doDelete($application->id, [], $this->authenticateAsActor())
+            ->doDelete($application->id)
             ->assertForbidden();
 
         $this->assertTrue(

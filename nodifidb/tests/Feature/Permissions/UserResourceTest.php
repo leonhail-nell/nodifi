@@ -4,6 +4,7 @@ namespace Tests\Feature\Permissions;
 
 use App\Http\Helpers\JsonApi\Resources;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
+use Laravel\Passport\Passport;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\TenantedTestCase;
 
@@ -18,9 +19,11 @@ class UserResourceTest extends TenantedTestCase
      */
     public function it_shows_only_permitted_user_resources(string $actor, array $visible)
     {
+        Passport::actingAs($this->resolveActor($actor));
+
         $this
             ->withResourceType('users')
-            ->doSearch([], $this->authenticateAs($this->resolveActor($actor)))
+            ->doSearch([])
             ->assertStatus(200)
             ->assertFetchedMany(
                 Resources::getModel('users')->whereIn('username', $visible)->pluck('id')
