@@ -15,9 +15,11 @@ $factory->define(Application::class, function (Faker $faker) {
     ];
 });
 
-$factory->state(Application::class, 'ownerless', [
-    'owner_user_id' => null,
-]);
+$factory->state(Application::class, 'guest', function () {
+    return [
+        'owner_user_id' => null,
+    ];
+});
 
 $factory->state(Application::class, 'owned', function () {
     return [
