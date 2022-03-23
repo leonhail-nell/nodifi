@@ -79,7 +79,7 @@ class LeadCompleted implements ShouldQueue
                 
                 $sf_object_id = null;
                 
-                if($data['LastName'] != null && $data['FirstName'] != null && $data['MobilePhone'] != null && $data['Email'] != null){
+                if($data['LastName'] != null && $data['FirstName'] != null && ($data['MobilePhone'] != null || $data['Email'] != null)){
                     $sf_object_id = $salesforce->insertSalesforceObj('Lead', $leadDataJSON += $leadData, self::$application->id);
                 }
                 
