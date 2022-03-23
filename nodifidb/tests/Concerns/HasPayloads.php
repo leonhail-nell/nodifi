@@ -2,17 +2,15 @@
 
 namespace Tests\Concerns;
 
-use RuntimeException;
-
 trait HasPayloads
 {
     public function fixture(string $fixture): array
     {
         $path = base_path("tests/fixtures/{$fixture}.json");
 
-        return file_exists($path)
-            ? json_decode(file_get_contents($path), true)
-            : [];
+        if (! file_exists($path)) {
+            $this->markTestIncomplete("Please check that the `{$fixture}` fixture exists at `{$path}`.");
+        }
     }
 
     public function payload(string $fixture, array $replacements = [])
@@ -22,7 +20,7 @@ trait HasPayloads
         $path = base_path("tests/fixtures/payloads/{$fixture}.json");
 
         if (! file_exists($path)) {
-            throw new RuntimeException("Could not locate payload fixture `{$path}`");
+            $this->markTestIncomplete("Please check that the `{$fixture}` payload exists at `{$path}`.");
         }
 
         $payload = file_get_contents($path);
