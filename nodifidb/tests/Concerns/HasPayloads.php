@@ -14,7 +14,7 @@ trait HasPayloads
             Assert::markTestIncomplete("Please check that the `{$fixture}` fixture exists at `{$path}`.");
         }
 
-        $fixture = cache()->rememberForever(sha1($path), fn () => file_get_contents($path));
+        $fixture = file_get_contents($path);
 
         return json_decode($fixture, true);
     }
@@ -29,7 +29,7 @@ trait HasPayloads
             Assert::markTestIncomplete("Please check that the `{$fixture}` payload exists at `{$path}`.");
         }
 
-        $payload = cache()->rememberForever(sha1($path), fn () => file_get_contents($path));
+        $payload = file_get_contents($path);
 
         foreach ($replacements as $key => $value) {
             $payload = str_replace(sprintf('{%s}', $key), $value, $payload);
