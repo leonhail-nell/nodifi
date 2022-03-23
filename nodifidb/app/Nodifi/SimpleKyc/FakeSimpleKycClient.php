@@ -17,10 +17,13 @@ use BadMethodCallException;
 use DateTime;
 use GuzzleHttp\Psr7\Response;
 use Illuminate\Contracts\Support\MessageBag;
+use Tests\Concerns\HasPayloads;
 use Zttp\ZttpResponse;
 
 class FakeSimpleKycClient implements Client
 {
+    use HasPayloads;
+
     private ZttpResponse $response;
 
     private ?string $fixtureName = null;
@@ -151,18 +154,9 @@ class FakeSimpleKycClient implements Client
     private function respond(string $fixtureName): self
     {
         $this->response = new ZttpResponse(
-            new Response(200, [], $this->fixture($this->fixtureName ?: $fixtureName))
+            new Response(200, [], json_encode($this->fixture($this->fixtureName ?: $fixtureName)))
         );
 
         return $this;
-    }
-
-    private function fixture(string $name): string
-    {
-        $path = base_path("tests/fixtures/{$name}.json");
-
-        if (file_exists($path)) {
-            return file_get_contents($path);
-        }
     }
 }
