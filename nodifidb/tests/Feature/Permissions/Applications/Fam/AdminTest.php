@@ -4,6 +4,11 @@ namespace Tests\Feature\Permissions\Applications\Fam;
 
 use App\User;
 
+/**
+ * @group Permissions
+ * @group FAM
+ * @group FAM-Resource
+ */
 final class AdminTest extends FamResourceTest
 {
     public function actor(): User

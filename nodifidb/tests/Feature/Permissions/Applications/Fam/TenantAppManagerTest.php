@@ -5,6 +5,11 @@ namespace Tests\Feature\Permissions\Applications\Fam;
 use App\User;
 use Tests\Concerns\FactoryHelpers;
 
+/**
+ * @group Permissions
+ * @group FAM
+ * @group FAM-Resource
+ */
 final class TenantAppManagerTest extends FamResourceTest
 {
     public function actor(): User

@@ -9,6 +9,9 @@ use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
+/**
+ * @group Permissions
+ */
 class GroupAppSupportTest extends TenantedTestCase
 {
     use AuthenticatesApiUsers;
