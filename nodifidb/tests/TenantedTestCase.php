@@ -51,7 +51,7 @@ abstract class TenantedTestCase extends TestCase
 
         // Initialising a universal tenant allows us to always have the same
         // tenant database created in testing to cover most testint cases.
-        $this->tenant = $this->initUniversalTenant();
+        $this->initUniversalTenant();
     }
 
     protected function tearDown(): void
@@ -65,44 +65,46 @@ abstract class TenantedTestCase extends TestCase
 
     protected function initUniversalTenant(): Tenant
     {
-        try {
-            $tenant = tenancy()->findById(TenantDatabaseState::UNIVERSAL_TENANT_ID);
-        } catch (TenantDoesNotExistException $e) {
-            $tenant = $this->createTenant([
-                'id' => TenantDatabaseState::UNIVERSAL_TENANT_ID,
-            ]);
+        if (! isset(TenantDatabaseState::$tenant)) {
+            try {
+                TenantDatabaseState::$tenant = tenancy()->findById(TenantDatabaseState::UNIVERSAL_TENANT_ID);
+            } catch (TenantDoesNotExistException $e) {
+                TenantDatabaseState::$tenant = $this->createTenant([
+                    'id' => TenantDatabaseState::UNIVERSAL_TENANT_ID,
+                ]);
+            }
         }
 
-        tenancy()->initialize($tenant);
+        tenancy()->initialize(TenantDatabaseState::$tenant);
 
-        $this->prepareDomain($tenant);
+        $this->prepareDomain();
 
         if (! TenantDatabaseState::$initialised) {
-            $this->prepareTenantDatabase($tenant);
+            $this->prepareTenantDatabase();
 
             TenantDatabaseState::$initialised = true;
         }
 
         $this->beginTenantDatabaseTransaction();
 
-        return $tenant;
+        return TenantDatabaseState::$tenant;
     }
 
-    protected function prepareDomain(Tenant $tenant): void
+    protected function prepareDomain(): void
     {
-        $domain = Arr::first($tenant->domains);
+        $domain = Arr::first(TenantDatabaseState::$tenant->domains);
 
         App::make('url')->forceRootUrl("http://{$domain}");
     }
 
-    protected function prepareTenantDatabase(Tenant $tenant): void
+    protected function prepareTenantDatabase(): void
     {
         $this->artisan('tenants:migrate', [
-            '--tenants' => [$tenant->id],
+            '--tenants' => [TenantDatabaseState::$tenant->id],
         ]);
 
         $this->artisan('tenants:seed', [
-            '--tenants' => [$tenant->id],
+            '--tenants' => [TenantDatabaseState::$tenant->id],
             '--class' => 'DatabaseSeeder',
         ]);
     }
