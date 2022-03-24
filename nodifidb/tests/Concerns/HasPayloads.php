@@ -21,22 +21,14 @@ trait HasPayloads
 
     public function payload(string $fixture, array $replacements = [])
     {
-        $payload = [];
-
         $path = base_path("tests/fixtures/payloads/{$fixture}.json");
 
         if (! file_exists($path)) {
             Assert::markTestIncomplete("Please check that the `{$fixture}` payload exists at `{$path}`.");
         }
 
-        $payload = file_get_contents($path);
-
-        foreach ($replacements as $key => $value) {
-            $payload = str_replace(sprintf('{%s}', $key), $value, $payload);
-        }
-
-        $payload = json_decode($payload);
-
-        return $payload;
+        return json_decode(view([
+            'template' => file_get_contents($path),
+        ], $replacements));
     }
 }
