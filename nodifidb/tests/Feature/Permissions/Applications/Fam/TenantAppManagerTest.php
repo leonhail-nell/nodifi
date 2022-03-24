@@ -85,6 +85,10 @@ final class TenantAppManagerTest extends FamResourceTest
      */
     public function can_create_resources_in_a_group_they_are_not_in(string $resource, string $relationship)
     {
+        if (in_array($resource, ['boxes'])) {
+            $this->markTestSkipped('Creating a `boxes` resource requires external API call.');
+        }
+
         /** @var \App\Models\Application $application */
         $application = FactoryHelpers::factory('applications')->state('owned')->create();
 
