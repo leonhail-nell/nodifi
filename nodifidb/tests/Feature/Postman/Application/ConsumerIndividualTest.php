@@ -29,6 +29,12 @@ class ConsumerIndividualTest extends ApplicationTest
         $this->person->id = $this->makeResource('people', 'person', [
             'kindId' => '4-2',
         ]);
+
+        $this->person->address->id = $this->makeResource('addresses', 'address', []);
+        $this->person->income->id = $this->makeResource('incomes', 'income', [
+            'kindId' => '12-28',
+            'personId' => $this->person->id,
+        ]);
     }
 
     public function arrange(): void
@@ -55,15 +61,8 @@ class ConsumerIndividualTest extends ApplicationTest
             'childId' => $this->person->id,
         ]);
 
-        $this->person->address->id = $this->makeResource('addresses', 'address', []);
-
         $this->makeResource('occupancies', 'occupancy', [
             'addressId' => $this->person->address->id,
-            'personId' => $this->person->id,
-        ]);
-
-        $this->person->income->id = $this->makeResource('incomes', 'income', [
-            'kindId' => '12-28',
             'personId' => $this->person->id,
         ]);
 
