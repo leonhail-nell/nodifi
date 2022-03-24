@@ -10,6 +10,11 @@ use Tests\Feature\Postman\Application\Resources\Investment;
 use Tests\Feature\Postman\Application\Resources\Person;
 use Tests\Feature\Postman\Application\Resources\Savings;
 
+/**
+ * @group Postman
+ * @group Consumer
+ * @group Consumer-Joint
+ */
 class ConsumerJointTest extends ApplicationTest
 {
     protected CreditCard $creditCard;
