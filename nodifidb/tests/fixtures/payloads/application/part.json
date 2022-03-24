@@ -1,8 +1,6 @@
 {
     "type": "parts",
-    "attributes": {
-        "priority": "{priority}"
-    },
+    "attributes": {},
     "relationships": {
         "application": {
             "data": {
