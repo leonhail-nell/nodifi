@@ -5,6 +5,7 @@ namespace Tests\Feature\Postman\Application;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Group;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
+use Illuminate\Support\Collection;
 use Laravel\Passport\Passport;
 use Tests\AssertApplication;
 use Tests\Concerns\AuthenticatesApiUsers;
@@ -25,11 +26,12 @@ abstract class ApplicationTest extends TenantedTestCase
     use MakesJsonApiRequests;
     use FlushesJsonApiRequests;
 
+    /** @var Collection<int, Person> */
+    protected Collection $applicants;
+
     protected Application $application;
 
     protected Loan $loan;
-
-    protected Person $person;
 
     /**
      * The arrange method is used to setup the application scenario to be tested.
@@ -58,9 +60,9 @@ abstract class ApplicationTest extends TenantedTestCase
             $group->users()->attach($this->actor);
         });
 
+        $this->applicants = new Collection;
         $this->application = new Application;
         $this->loan = new Loan;
-        $this->person = new Person;
     }
 
     /**

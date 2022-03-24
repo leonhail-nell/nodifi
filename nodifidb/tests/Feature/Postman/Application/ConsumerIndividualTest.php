@@ -5,6 +5,7 @@ namespace Tests\Feature\Postman\Application;
 use Tests\AssertApplication;
 use Tests\Feature\Postman\Application\Resources\CreditCard;
 use Tests\Feature\Postman\Application\Resources\Investment;
+use Tests\Feature\Postman\Application\Resources\Person;
 use Tests\Feature\Postman\Application\Resources\Savings;
 
 class ConsumerIndividualTest extends ApplicationTest
@@ -26,15 +27,18 @@ class ConsumerIndividualTest extends ApplicationTest
 
     public function makeApplicant(): void
     {
-        $this->person->id = $this->makeResource('people', 'person', [
+        $applicant = new Person;
+        $applicant->id = $this->makeResource('people', 'person', [
             'kindId' => '4-2',
         ]);
 
-        $this->person->address->id = $this->makeResource('addresses', 'address', []);
-        $this->person->incomes->id = $this->makeResource('incomes', 'income', [
+        $applicant->address->id = $this->makeResource('addresses', 'address', []);
+        $applicant->incomes->id = $this->makeResource('incomes', 'income', [
             'kindId' => '12-28',
-            'people' => [$this->person->id],
+            'people' => [$applicant->id],
         ]);
+
+        $this->applicants->push($applicant);
     }
 
     public function arrange(): void
@@ -60,17 +64,17 @@ class ConsumerIndividualTest extends ApplicationTest
             'parentType' => 'loans',
             'parentId' => $this->loan->id,
             'childType' => 'people',
-            'childId' => $this->person->id,
+            'childId' => $this->applicants->first()->id,
         ]);
 
         $this->makeResource('occupancies', 'occupancy', [
-            'addressId' => $this->person->address->id,
-            'personId' => $this->person->id,
+            'addressId' => $this->applicants->first()->address->id,
+            'personId' => $this->applicants->first()->id,
         ]);
 
         $this->makeResource('purchases', 'purchase', [
             'kindId' => '9-2',
-            'personId' => $this->person->id,
+            'personId' => $this->applicants->first()->id,
         ]);
 
         return $this;
@@ -80,18 +84,18 @@ class ConsumerIndividualTest extends ApplicationTest
     {
         $this->investment->expense->id = $this->makeResource('expenses', 'expense', [
             'kindId' => '11-30',
-            'people' => [$this->person->id],
+            'people' => [$this->applicants->first()->id],
         ]);
 
         $this->investment->liability->id = $this->makeResource('liabilities', 'liability', [
             'kindId' => '13-20',
             'expenses' => [$this->investment->expense->id],
-            'people' => [$this->person->id],
+            'people' => [$this->applicants->first()->id],
         ]);
 
         $this->investment->income->id = $this->makeResource('incomes', 'income', [
             'kindId' => '12-21',
-            'people' => [$this->person->id],
+            'people' => [$this->applicants->first()->id],
         ]);
 
         $this->investment->asset->id = $this->makeResource('assets', 'asset', [
@@ -99,7 +103,7 @@ class ConsumerIndividualTest extends ApplicationTest
             'expenses' => [$this->investment->expense->id],
             'liabilities' => [$this->investment->liability->id],
             'incomes' => [$this->investment->income->id],
-            'people' => [$this->person->id],
+            'people' => [$this->applicants->first()->id],
         ]);
 
         $this->investment->address->id = $this->makeResource('addresses', 'address', [
@@ -114,13 +118,13 @@ class ConsumerIndividualTest extends ApplicationTest
     {
         $this->creditCard->expense->id = $this->makeResource('expenses', 'expense', [
             'kindId' => '11-11',
-            'people' => [$this->person->id],
+            'people' => [$this->applicants->first()->id],
         ]);
 
         $this->creditCard->liability->id = $this->makeResource('liabilities', 'liability', [
             'kindId' => '13-3',
             'expenses' => [$this->creditCard->expense->id],
-            'people' => [$this->person->id],
+            'people' => [$this->applicants->first()->id],
         ]);
 
         return $this;
@@ -130,7 +134,7 @@ class ConsumerIndividualTest extends ApplicationTest
     {
         $this->savings->asset->id = $this->makeResource('assets', 'asset', [
             'kindId' => '10-4',
-            'people' => [$this->person->id],
+            'people' => [$this->applicants->first()->id],
         ]);
 
         return $this;
@@ -140,7 +144,7 @@ class ConsumerIndividualTest extends ApplicationTest
     {
         $this->makeResource('expenses', 'expense', [
             'kindId' => '11-8',
-            'people' => [$this->person->id],
+            'people' => [$this->applicants->first()->id],
         ]);
 
         return $this;
