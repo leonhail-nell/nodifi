@@ -3,6 +3,7 @@
 namespace Tests;
 
 use Illuminate\Support\Arr;
+use Illuminate\Support\Collection;
 use PHPUnit\Framework\Assert;
 
 class AssertApplication
@@ -26,6 +27,26 @@ class AssertApplication
                 Arr::get($this->application, "data.relationships.{$relation}.data"),
                 fn ($relationship) => $relationship['id'] == $id
             )
+        );
+    }
+
+    /**
+     * Test whether the application has the corresponding related entities in the given HasMany relationship.
+     *
+     * @throws \PHPUnit\Framework\ExpectationFailedException
+     *
+     * @param  int[]  $related
+     * @param  string  $relation
+     */
+    public function hasRelated(array $related, string $relation)
+    {
+        Assert::assertCount(
+            count($related),
+            Arr::get($this->application, "data.relationships.{$relation}.data"),
+        );
+
+        Assert::assertEmpty(
+            Collection::make(Arr::get($this->application, "data.relationships.{$relation}.data"))->pluck('id')->diff($related)
         );
     }
 

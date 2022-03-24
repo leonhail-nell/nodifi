@@ -195,7 +195,6 @@ class ConsumerIndividualTest extends ApplicationTest
 
         $application->hasRelation('calculation');
 
-        $application->hasRelationship($this->investment->asset->id, 'assets');
-        $application->hasRelationship($this->savings->asset->id, 'assets');
+        $application->hasRelated([$this->investment->asset->id, $this->savings->asset->id], 'assets');
     }
 }
