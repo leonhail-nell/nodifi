@@ -100,7 +100,7 @@ class ConsumerIndividualTest extends ApplicationTest
             'personId' => $this->person->id,
         ]);
 
-        $this->investment->address->id = $this->makeResource('addresses', 'asset-address', [
+        $this->investment->address->id = $this->makeResource('addresses', 'address', [
             'incomeId' => $this->investment->income->id,
             'assetId' => $this->investment->asset->id,
         ]);
@@ -126,7 +126,7 @@ class ConsumerIndividualTest extends ApplicationTest
 
     protected function arrangeSavings(): self
     {
-        $this->savings->asset->id = $this->makeResource('assets', 'asset-savings', [
+        $this->savings->asset->id = $this->makeResource('assets', 'asset', [
             'kindId' => '10-4',
             'personId' => $this->person->id,
         ]);
