@@ -1,6 +1,6 @@
 {
     "type": "references",
-    "id": "{id}",
+    "id": "{{ $id }}",
     "attributes": {
         "business_name": "Haydn's Business",
         "email": "haydn@business.com",

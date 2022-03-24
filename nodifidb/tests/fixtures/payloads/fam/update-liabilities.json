@@ -1,6 +1,6 @@
 {
     "type": "liabilities",
-    "id": "{id}",
+    "id": "{{ $id }}",
     "attributes": {
         "amount_financed": 1200.12,
         "amount_owing": 80,

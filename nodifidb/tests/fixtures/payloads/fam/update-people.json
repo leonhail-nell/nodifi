@@ -1,6 +1,6 @@
 {
     "type": "people",
-    "id": "{id}",
+    "id": "{{ $id }}",
     "attributes": {
         "first-name": "Yeet",
         "last-name": "Yeeter",

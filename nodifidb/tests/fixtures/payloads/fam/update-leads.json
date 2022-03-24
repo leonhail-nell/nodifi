@@ -1,5 +1,5 @@
 {
-    "id": "{id}",
+    "id": "{{ $id }}",
     "type": "leads",
     "attributes": {
         "form": "Start Quote",

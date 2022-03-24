@@ -10,46 +10,58 @@
         "application": {
             "data": {
                 "type": "applications",
-                "id": "{applicationId}"
+                "id": "{{ $applicationId }}"
             }
         },
         "kind": {
             "data": {
                 "type": "kinds",
-                "id": "{kindId}"
+                "id": "{{ $kindId }}"
             }
-        },
-        "expenses": {
-            "data": [
-                {
-                    "type": "expenses",
-                    "id": "{expenseId}"
-                }
-            ]
-        },
-        "liabilities": {
-            "data": [
-                {
-                    "type": "liabilities",
-                    "id": "{liabilityId}"
-                }
-            ]
-        },
-        "incomes": {
-            "data": [
-                {
-                    "type": "incomes",
-                    "id": "{incomeId}"
-                }
-            ]
-        },
-        "people": {
-            "data": [
-                {
-                    "type": "people",
-                    "id": "{personId}"
-                }
-            ]
         }
+        @isset($expenseId)
+            ,
+            "expenses": {
+                "data": [
+                    {
+                        "type": "expenses",
+                        "id": "{{ $expenseId }}"
+                    }
+                ]
+            }
+        @endisset
+        @isset($liabilityId)
+            ,
+            "liabilities": {
+                "data": [
+                    {
+                        "type": "liabilities",
+                        "id": "{{ $liabilityId }}"
+                    }
+                ]
+            }
+        @endisset
+        @isset($incomeId)
+            ,
+            "incomes": {
+                "data": [
+                    {
+                        "type": "incomes",
+                        "id": "{{ $incomeId }}"
+                    }
+                ]
+            }
+        @endisset
+        @isset($personId)
+            ,
+            "people": {
+                "data": [
+                    {
+                        "type": "people",
+                        "id": "{{ $personId }}"
+                    }
+                ]
+            }
+        @endisset
     }
 }

@@ -1,6 +1,6 @@
 {
     "type": "businesses",
-    "id": "{id}",
+    "id": "{{ $id }}",
     "attributes": {
         "business-legal-name": "Business Legal31111",
         "abn-number": "845313211",

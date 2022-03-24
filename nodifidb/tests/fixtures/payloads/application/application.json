@@ -5,7 +5,7 @@
         "group": {
             "data": {
                 "type": "groups",
-                "id": "{group}"
+                "id": "{{ $group }}"
             }
         }
     }

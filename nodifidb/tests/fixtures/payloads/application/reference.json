@@ -7,25 +7,25 @@
         "is-business": "{isBusiness}",
         "phone": "0498765432",
         "date": "2022-03-18",
-        "relationship": "{relationship}"
+        "relationship": "{{ $relationship }}"
     },
     "relationships": {
         "application": {
             "data": {
                 "type": "applications",
-                "id": "{applicationId}"
+                "id": "{{ $applicationId }}"
             }
         },
         "address": {
             "data": {
                 "type": "addresses",
-                "id": "{addressId}"
+                "id": "{{ $addressId }}"
             }
         },
         "kind": {
             "data": {
                 "type": "kinds",
-                "id": "{kindId}"
+                "id": "{{ $kindId }}"
             }
         }
     }

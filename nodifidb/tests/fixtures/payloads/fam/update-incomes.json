@@ -1,6 +1,6 @@
 {
     "type": "incomes",
-    "id": "{id}",
+    "id": "{{ $id }}",
     "attributes": {
         "abn": "1234 5678 90",
         "additional_notes": "Test Income",

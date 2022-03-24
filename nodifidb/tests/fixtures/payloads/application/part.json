@@ -1,29 +1,33 @@
 {
     "type": "parts",
-    "attributes": {},
+    "attributes": {
+        @isset($priority)
+        "priority": "{{ $priority }}"
+        @endisset
+    },
     "relationships": {
         "application": {
             "data": {
                 "type": "applications",
-                "id": "{applicationId}"
+                "id": "{{ $applicationId }}"
             }
         },
         "kind": {
             "data": {
                 "type": "kinds",
-                "id": "{kindId}"
+                "id": "{{ $kindId }}"
             }
         },
         "parent": {
             "data": {
-                "type": "{parentType}",
-                "id": "{parentId}"
+                "type": "{{ $parentType }}",
+                "id": "{{ $parentId }}"
             }
         },
         "child": {
             "data": {
-                "type": "{childType}",
-                "id": "{childId}"
+                "type": "{{ $childType }}",
+                "id": "{{ $childId }}"
             }
         }
     }

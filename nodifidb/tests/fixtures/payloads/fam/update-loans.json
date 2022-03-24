@@ -1,6 +1,6 @@
 {
     "type": "loans",
-    "id": "{id}",
+    "id": "{{ $id }}",
     "attributes": {
         "loan-type": "Asset Finance",
         "lead-purpose": "Car Loan",

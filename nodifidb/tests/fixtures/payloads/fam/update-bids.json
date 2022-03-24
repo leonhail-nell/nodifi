@@ -1,5 +1,5 @@
 {
-    "id": "{id}",
+    "id": "{{ $id }}",
     "type": "bids",
     "attributes": {
         "guid": "9ec54467-5c95-437f-9ba0-39b447813a45",

@@ -13,8 +13,30 @@
         "application": {
             "data": {
                 "type": "applications",
-                "id": "{applicationId}"
+                "id": "{{ $applicationId }}"
             }
         }
+        @isset($incomeId)
+        ,
+        "incomes": {
+            "data": [
+                {
+                    "type": "incomes",
+                    "id": "{{ $incomeId }}"
+                }
+            ]
+        }
+        @endisset
+        @isset($assetId)
+        ,
+        "assets": {
+            "data": [
+                {
+                    "type": "assets",
+                    "id": "{{ $assetId }}"
+                }
+            ]
+        }
+        @endisset
     }
 }

@@ -27,7 +27,7 @@
         "application": {
             "data": {
                 "type": "applications",
-                "id": "{applicationId}"
+                "id": "{{ $applicationId }}"
             }
         }
     }

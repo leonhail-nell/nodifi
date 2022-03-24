@@ -1,12 +1,12 @@
 {
-  "type": "applications",
-  "attributes": {},
-  "relationships": {
-    "group": {
-      "data": {
-        "type": "groups",
-        "id": "{group}"
-      }
+    "type": "applications",
+    "attributes": {},
+    "relationships": {
+        "group": {
+            "data": {
+                "type": "groups",
+                "id": "{{ $group }}"
+            }
+        }
     }
-  }
 }

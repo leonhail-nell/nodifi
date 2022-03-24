@@ -16,20 +16,20 @@
         "application": {
             "data": {
                 "type": "applications",
-                "id": "{applicationId}"
+                "id": "{{ $applicationId }}"
             }
         },
         "kind": {
             "data": {
                 "type": "kinds",
-                "id": "{kindId}"
+                "id": "{{ $kindId }}"
             }
         },
         "expenses": {
             "data": [
                 {
                     "type": "expenses",
-                    "id": "{expenseId}"
+                    "id": "{{ $expenseId }}"
                 }
             ]
         },
@@ -37,7 +37,7 @@
             "data": [
                 {
                     "type": "people",
-                    "id": "{personId}"
+                    "id": "{{ $personId }}"
                 }
             ]
         }

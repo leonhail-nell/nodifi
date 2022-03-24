@@ -1,6 +1,6 @@
 {
     "type": "purchases",
-    "id": "{id}",
+    "id": "{{ $id }}",
     "attributes": {
         "purchase_price": 123.45,
         "cash_deposit": 65.43,

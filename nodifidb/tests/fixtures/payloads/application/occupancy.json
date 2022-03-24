@@ -9,19 +9,19 @@
         "application": {
             "data": {
                 "type": "applications",
-                "id": "{applicationId}"
+                "id": "{{ $applicationId }}"
             }
         },
         "address": {
             "data": {
                 "type": "addresses",
-                "id": "{addressId}"
+                "id": "{{ $addressId }}"
             }
         },
         "person": {
             "data": {
                 "type": "people",
-                "id": "{personId}"
+                "id": "{{ $personId }}"
             }
         }
     }

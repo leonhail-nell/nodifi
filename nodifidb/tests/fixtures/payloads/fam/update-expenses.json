@@ -1,6 +1,6 @@
 {
     "type": "expenses",
-    "id": "{id}",
+    "id": "{{ $id }}",
     "attributes": {
         "payment-amount": 1111,
         "payment-frequency": "Weekly",

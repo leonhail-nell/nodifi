@@ -1,6 +1,6 @@
 {
     "type": "addresses",
-    "id": "{id}",
+    "id": "{{ $id }}",
     "attributes": {
         "state": "New South Wales",
         "country": "Australia"

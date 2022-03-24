@@ -26,13 +26,13 @@
         "application": {
             "data": {
                 "type": "applications",
-                "id": "{applicationId}"
+                "id": "{{ $applicationId }}"
             }
         },
         "kind": {
             "data": {
                 "type": "kinds",
-                "id": "{kindId}"
+                "id": "{{ $kindId }}"
             }
         }
     }
