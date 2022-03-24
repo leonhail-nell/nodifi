@@ -78,7 +78,7 @@ abstract class GroupAppTest extends FamResourceTest
             ->assertForbidden();
 
         $this->assertTrue(
-            $this->application->whereHas($relationship, function ($query) use ($related, $payload) {
+            $application->whereHas($relationship, function ($query) use ($related, $payload) {
                 $query->where(array_merge([
                     'id' => $related->getKey(),
                 ], $this->normaliseAttributes(data_get($payload, 'attributes'))));
