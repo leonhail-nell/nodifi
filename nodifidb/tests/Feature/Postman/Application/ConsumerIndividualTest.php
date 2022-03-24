@@ -50,7 +50,9 @@ class ConsumerIndividualTest extends ApplicationTest
 
     protected function arrangeApplication(): self
     {
-        $this->loan->id = $this->makeResource('loans', 'loan', []);
+        $this->loan->id = $this->makeResource('loans', 'loan', [
+            'kindId' => '2-5',
+        ]);
 
         $this->makeResource('parts', 'part', [
             'priority' => 1,
