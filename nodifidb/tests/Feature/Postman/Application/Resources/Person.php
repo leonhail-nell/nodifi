@@ -2,17 +2,20 @@
 
 namespace Tests\Feature\Postman\Application\Resources;
 
+use Illuminate\Support\Collection;
+
 class Person
 {
     public int $id;
 
     public Address $address;
 
-    public Income $income;
+    /** @var Collection<int, Income> */
+    public Collection $incomes;
 
     public function __construct()
     {
         $this->address = new Address;
-        $this->income = new Income;
+        $this->incomes = collect();
     }
 }
