@@ -19,47 +19,59 @@
                 "id": "{{ $kindId }}"
             }
         }
-        @isset($expenseId)
+        @isset($expenses)
             ,
             "expenses": {
                 "data": [
+                    @foreach ($expenses as $expenseId)
                     {
                         "type": "expenses",
                         "id": "{{ $expenseId }}"
                     }
+                    @unless($loop->last),@endunless
+                    @endforeach
                 ]
             }
         @endisset
-        @isset($liabilityId)
+        @isset($liabilities)
             ,
             "liabilities": {
                 "data": [
+                    @foreach ($liabilities as $liabilityId)
                     {
                         "type": "liabilities",
                         "id": "{{ $liabilityId }}"
                     }
+                    @unless($loop->last),@endunless
+                    @endforeach
                 ]
             }
         @endisset
-        @isset($incomeId)
+        @isset($incomes)
             ,
             "incomes": {
                 "data": [
+                    @foreach ($incomes as $incomeId)
                     {
                         "type": "incomes",
                         "id": "{{ $incomeId }}"
                     }
+                    @unless($loop->last),@endunless
+                    @endforeach
                 ]
             }
         @endisset
-        @isset($personId)
+        @isset($people)
             ,
             "people": {
                 "data": [
+                    @foreach ($people as $personId)
                     {
                         "type": "people",
                         "id": "{{ $personId }}"
                     }
+                    @unless($loop->last),@endunless
+                    @endforeach
                 ]
             }
         @endisset

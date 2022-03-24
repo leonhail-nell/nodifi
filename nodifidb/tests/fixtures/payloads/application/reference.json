@@ -7,7 +7,7 @@
         "is-business": "{isBusiness}",
         "phone": "0498765432",
         "date": "2022-03-18",
-        "relationship": "{{ $relationship }}"
+        "relationship": "{{ $relationship ?? 'Friend' }}"
     },
     "relationships": {
         "application": {

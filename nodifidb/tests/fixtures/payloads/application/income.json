@@ -35,10 +35,13 @@
         },
         "people": {
             "data": [
+                @foreach ($people as $personId)
                 {
                     "type": "people",
                     "id": "{{ $personId }}"
                 }
+                @unless($loop->last),@endunless
+                @endforeach
             ]
         }
     }

@@ -27,18 +27,24 @@
         },
         "expenses": {
             "data": [
+                @foreach ($expenses as $expenseId)
                 {
                     "type": "expenses",
                     "id": "{{ $expenseId }}"
                 }
+                @unless($loop->last),@endunless
+                @endforeach
             ]
         },
         "people": {
             "data": [
+                @foreach ($people as $personId)
                 {
                     "type": "people",
                     "id": "{{ $personId }}"
                 }
+                @unless($loop->last),@endunless
+                @endforeach
             ]
         }
     }
