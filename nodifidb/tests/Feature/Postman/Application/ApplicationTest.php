@@ -137,6 +137,59 @@ abstract class ApplicationTest extends TenantedTestCase
         return $id;
     }
 
+    protected function makePurchase(array $data): int
+    {
+        return $this->makeResource('purchases', 'purchase', $data);
+    }
+
+    protected function makeRole(
+        Applicant $applicant,
+        string $peopleKindId = '4-2',
+        string $partKindId = '3-4',
+        ?string $incomeKindId = '12-26'
+    ): void {
+        if ($incomeKindId) {
+            $incomeId = $this->makeResource('incomes', 'income', [
+                'kindId' => $incomeKindId,
+            ]);
+        }
+
+        $personId = $this->makeResource('people', 'person', array_filter([
+            'kindId' => $peopleKindId,
+            'incomes' => [$incomeId ?? null],
+        ]));
+
+        $this->makeResource('parts', 'part', [
+            'kindId' => $partKindId,
+            'parentType' => 'businesses',
+            'parentId' => $applicant->id(),
+            'childType' => 'people',
+            'childId' => $personId,
+        ]);
+
+        $this->makeResource('occupancies', 'occupancy', [
+            'addressId' => $this->makeResource('addresses', 'address', []),
+            'personId' => $personId,
+        ]);
+    }
+
+    public function makeReference(string $referenceKindId, string $partKindId, string $relationship): void
+    {
+        $referenceId = $this->makeResource('references', 'reference', [
+            'kindId' => $referenceKindId,
+            'addressId' => $this->makeResource('addresses', 'address', []),
+            'relationship' => $relationship,
+        ]);
+
+        $this->makeResource('parts', 'part', [
+            'kindId' => $partKindId,
+            'parentType' => 'loans',
+            'parentId' => $this->loan->id,
+            'childType' => 'references',
+            'childId' => $referenceId,
+        ]);
+    }
+
     public function fetchApplication(): AssertApplication
     {
         $this->application->guid = Resources::getModel('applications')::where('id', $this->application->id)->value('guid');
