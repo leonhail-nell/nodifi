@@ -3,8 +3,9 @@
 namespace Tests\Feature\Postman\Application\Resources;
 
 use Illuminate\Support\Collection;
+use Tests\Feature\Postman\Application\Contracts\Applicant;
 
-class Person
+class Person implements Applicant
 {
     public int $id;
 
@@ -17,5 +18,10 @@ class Person
     {
         $this->address = new Address;
         $this->incomes = collect();
+    }
+
+    public function id(): int
+    {
+        return $this->id;
     }
 }
