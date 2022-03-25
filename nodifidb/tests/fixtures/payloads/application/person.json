@@ -35,5 +35,19 @@
                 "id": "{{ $kindId }}"
             }
         }
+        @isset($incomes)
+        ,
+        "incomes": {
+            "data": [
+                @foreach ($incomes as $incomeId)
+                {
+                    "type": "incomes",
+                    "id": "{{ $incomeId }}"
+                }
+                @unless($loop->last),@endunless
+                @endforeach
+            ]
+        }
+        @endisset
     }
 }
