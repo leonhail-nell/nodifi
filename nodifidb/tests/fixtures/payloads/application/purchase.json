@@ -1,20 +1,20 @@
 {
     "type": "purchases",
     "attributes": {
-        "purchase-price": 55000,
-        "cash-deposit": 10000,
-        "trade-in-amount": 5000,
-        "trade-in-description": "Ford Ranger",
+        "purchase-price": {{ $purchasePrice ?? 55000 }},
+        "cash-deposit": {{ $cashDeposit ?? 10000}},
+        "trade-in-amount": {{ $tradeInAmount ?? 5000 }},
+        "trade-in-description": "{{ $tradeInDescription ?? "Ford Ranger" }}",
         "payout-amount": 2000,
         "payout-to": "Someone",
-        "required-loan-amount": 42000,
+        "required-loan-amount": {{ $requiredLoanAmount ?? 42000}},
         "description": "Modi blanditiis aut possimus.",
         "condition": "New",
-        "year-of-manufacture": 2021,
-        "make": "HONDA",
-        "model": "CR-V",
-        "variant": "VTi (2WD) 5 SEATS",
-        "nvic": "07T421",
+        "year-of-manufacture": "{{ $yearOfManufacture ?? 2021 }}",
+        "make": "{{ $make ?? "HONDA" }}",
+        "model": "{{ $model ?? "CR-V" }}",
+        "variant": "{{ $variant ?? "VTi (2WD) 5 SEATS" }}",
+        "nvic": "{{ $nvic ?? "07T421" }}",
         "vendor-known": "No"
     },
     "relationships": {
@@ -29,12 +29,15 @@
                 "type": "kinds",
                 "id": "{{ $kindId }}"
             }
-        },
+        }
+        @isset($personId)
+        ,
         "person": {
             "data": {
                 "type": "people",
                 "id": "{{ $personId }}"
             }
         }
+        @endisset
     }
 }

@@ -3,7 +3,7 @@
     "attributes": {
         "loan-type": "Asset Finance",
         "lead-purpose": "Car Loan",
-        "lead-loan-amount": 33.12,
+        "lead-loan-amount": {{ $leadLoanAmount ?? 33.12 }},
         "client-ideal-repayment": 40,
         "requested-payment-frequency": "Weekly",
         "quoted-lender-selected": null,
