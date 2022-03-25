@@ -33,6 +33,9 @@ abstract class ApplicationTest extends TenantedTestCase
 
     protected Loan $loan;
 
+    /** @var Collection<int, Purchase> */
+    protected Collection $purchases;
+
     /**
      * The arrange method is used to setup the application scenario to be tested.
      * Carry out any requests to the API or use factory methods to prepare the
