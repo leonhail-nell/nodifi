@@ -1,0 +1,28 @@
+{
+    "type": "incomes",
+    "attributes": {
+        "additional-notes": "Business Income 1",
+        "business-name": "Quantum and Time",
+        "income-situation": "Current",
+        "income-verification-method": "Full Documentation",
+        "depreciation": 200000,
+        "revenue": 1000000,
+        "profit-before-tax-annual": 800000,
+        "net-monthly-amount": 83333.33,
+        "reporting-period": "Previous FY"
+    },
+    "relationships": {
+        "application": {
+            "data": {
+                "type": "applications",
+                "id": "{{ $applicationId }}"
+            }
+        },
+        "kind": {
+            "data": {
+                "type": "kinds",
+                "id": "{{ $kindId }}"
+            }
+        }
+    }
+}
