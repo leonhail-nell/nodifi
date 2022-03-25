@@ -12,9 +12,9 @@ use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\FactoryHelpers;
 use Tests\Concerns\FlushesJsonApiRequests;
 use Tests\Concerns\HasPayloads;
+use Tests\Feature\Postman\Application\Contracts\Applicant;
 use Tests\Feature\Postman\Application\Resources\Application;
 use Tests\Feature\Postman\Application\Resources\Loan;
-use Tests\Feature\Postman\Application\Resources\Person;
 use Tests\TenantedTestCase;
 
 abstract class ApplicationTest extends TenantedTestCase
@@ -26,7 +26,7 @@ abstract class ApplicationTest extends TenantedTestCase
     use MakesJsonApiRequests;
     use FlushesJsonApiRequests;
 
-    /** @var Collection<int, Person> */
+    /** @var Collection<int, Applicant> */
     protected Collection $applicants;
 
     protected Application $application;

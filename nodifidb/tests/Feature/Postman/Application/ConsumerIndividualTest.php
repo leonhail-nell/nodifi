@@ -69,17 +69,17 @@ class ConsumerIndividualTest extends ApplicationTest
             'parentType' => 'loans',
             'parentId' => $this->loan->id,
             'childType' => 'people',
-            'childId' => $this->applicants->first()->id,
+            'childId' => $this->applicants->first()->id(),
         ]);
 
         $this->makeResource('occupancies', 'occupancy', [
             'addressId' => $this->applicants->first()->address->id,
-            'personId' => $this->applicants->first()->id,
+            'personId' => $this->applicants->first()->id(),
         ]);
 
         $this->makeResource('purchases', 'purchase', [
             'kindId' => '9-2',
-            'personId' => $this->applicants->first()->id,
+            'personId' => $this->applicants->first()->id(),
         ]);
 
         return $this;
@@ -89,18 +89,18 @@ class ConsumerIndividualTest extends ApplicationTest
     {
         $this->investment->expense->id = $this->makeResource('expenses', 'expense', [
             'kindId' => '11-30',
-            'people' => [$this->applicants->first()->id],
+            'people' => [$this->applicants->first()->id()],
         ]);
 
         $this->investment->liability->id = $this->makeResource('liabilities', 'liability', [
             'kindId' => '13-20',
             'expenses' => [$this->investment->expense->id],
-            'people' => [$this->applicants->first()->id],
+            'people' => [$this->applicants->first()->id()],
         ]);
 
         $this->investment->income->id = $this->makeResource('incomes', 'income', [
             'kindId' => '12-21',
-            'people' => [$this->applicants->first()->id],
+            'people' => [$this->applicants->first()->id()],
         ]);
 
         $this->investment->asset->id = $this->makeResource('assets', 'asset', [
@@ -108,7 +108,7 @@ class ConsumerIndividualTest extends ApplicationTest
             'expenses' => [$this->investment->expense->id],
             'liabilities' => [$this->investment->liability->id],
             'incomes' => [$this->investment->income->id],
-            'people' => [$this->applicants->first()->id],
+            'people' => [$this->applicants->first()->id()],
         ]);
 
         $this->investment->address->id = $this->makeResource('addresses', 'address', [
@@ -123,13 +123,13 @@ class ConsumerIndividualTest extends ApplicationTest
     {
         $this->creditCard->expense->id = $this->makeResource('expenses', 'expense', [
             'kindId' => '11-11',
-            'people' => [$this->applicants->first()->id],
+            'people' => [$this->applicants->first()->id()],
         ]);
 
         $this->creditCard->liability->id = $this->makeResource('liabilities', 'liability', [
             'kindId' => '13-3',
             'expenses' => [$this->creditCard->expense->id],
-            'people' => [$this->applicants->first()->id],
+            'people' => [$this->applicants->first()->id()],
         ]);
 
         return $this;
@@ -139,7 +139,7 @@ class ConsumerIndividualTest extends ApplicationTest
     {
         $this->savings->asset->id = $this->makeResource('assets', 'asset', [
             'kindId' => '10-4',
-            'people' => [$this->applicants->first()->id],
+            'people' => [$this->applicants->first()->id()],
         ]);
 
         return $this;
@@ -149,7 +149,7 @@ class ConsumerIndividualTest extends ApplicationTest
     {
         $this->makeResource('expenses', 'expense', [
             'kindId' => '11-8',
-            'people' => [$this->applicants->first()->id],
+            'people' => [$this->applicants->first()->id()],
         ]);
 
         return $this;
@@ -162,21 +162,7 @@ class ConsumerIndividualTest extends ApplicationTest
             ['6-5', '3-12', 'Friend'],
             ['6-4', '3-11', 'Landlord - Private'],
         ] as $template) {
-            [$referenceKindId, $partKindId, $relationship] = $template;
-
-            $addressId = $this->makeResource('addresses', 'address', []);
-            $referenceId = $this->makeResource('references', 'reference', [
-                'kindId' => $referenceKindId,
-                'addressId' => $addressId,
-                'relationship' => $relationship,
-            ]);
-            $this->makeResource('parts', 'part', [
-                'kindId' => $partKindId,
-                'parentType' => 'loans',
-                'parentId' => $this->loan->id,
-                'childType' => 'references',
-                'childId' => $referenceId,
-            ]);
+            $this->makeReference(...$template);
         }
 
         return $this;
