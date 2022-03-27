@@ -1,15 +1,14 @@
 {
-    "type": "incomes",
+    "type": "businesses",
     "attributes": {
-        "additional-notes": "Business Income 1",
-        "business-name": "Quantum and Time",
-        "income-situation": "Current",
-        "income-verification-method": "Full Documentation",
-        "depreciation": 200000,
-        "revenue": 1000000,
-        "profit-before-tax-annual": 800000,
-        "net-monthly-amount": 83333.33,
-        "reporting-period": "Previous FY"
+        "business-legal-name": "Quantum and Time Inc.",
+        "abn-number": "12290619",
+        "acn-number": "06191229",
+        "business-phone-number": "0811112229",
+        "registered-business-name": "Quantum & Time",
+        "nature-of-business": "Technological Development",
+        "date-registered-abn": "2010-12-29",
+        "date-registered-gst": "2011-06-19"
     },
     "relationships": {
         "application": {
