@@ -54,7 +54,7 @@ class CommercialCompanyTest extends ApplicationTest
 
         $this->loan->id = $this->makeResource('loans', 'loan', [
             'kindId' => '2-2',
-            'leadLoanAmount' => '26500',
+            'leadLoanAmount' => 26500,
         ]);
 
         $this->makeResource('parts', 'part', [
