@@ -32,7 +32,9 @@
                 "type": "kinds",
                 "id": "{{ $kindId }}"
             }
-        },
+        }
+        @isset($people)
+        ,
         "people": {
             "data": [
                 @foreach ($people as $personId)
@@ -44,5 +46,6 @@
                 @endforeach
             ]
         }
+        @endisset
     }
 }
