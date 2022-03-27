@@ -103,7 +103,7 @@ class CommercialCompanyTest extends ApplicationTest
         $application->hasRelatedCount(7, 'addresses');
         $application->hasRelatedCount(0, 'assets');
         $application->hasRelatedCount(0, 'expenses');
-        $application->hasRelatedCount(5, 'incomes');
+        $application->hasRelatedCount(3, 'incomes');
         $application->hasRelatedCount(0, 'liabilities');
         $application->hasRelatedCount(4, 'occupancies');
         $application->hasRelatedCount(4, 'people');
