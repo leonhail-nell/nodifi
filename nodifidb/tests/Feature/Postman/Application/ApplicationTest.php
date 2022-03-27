@@ -66,6 +66,7 @@ abstract class ApplicationTest extends TenantedTestCase
         $this->applicants = new Collection;
         $this->application = new Application;
         $this->loan = new Loan;
+        $this->purchases = new Collection;
     }
 
     /**
