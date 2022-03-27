@@ -87,12 +87,10 @@ class CommercialCompanyTest extends ApplicationTest
 
     protected function arrangeReferences(): self
     {
-        $applicant = $this->applicants->first();
-
         foreach ([
-            [$applicant, '6-2', '3-9', 'Accountant'],
-            [$applicant, '6-3', '3-10', 'Trade'],
-            [$applicant, '6-3', '3-10', 'Trade'],
+            ['6-2', '3-9', 'Accountant'],
+            ['6-3', '3-10', 'Trade'],
+            ['6-3', '3-10', 'Trade'],
         ] as $template) {
             $this->makeReference(...$template);
         }
