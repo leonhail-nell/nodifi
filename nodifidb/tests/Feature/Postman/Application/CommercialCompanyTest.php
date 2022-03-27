@@ -47,7 +47,7 @@ class CommercialCompanyTest extends ApplicationTest
             $this->purchases->push(tap(new Purchase, function (Purchase $purchase) use ($template) {
                 $purchase->id = $this->makePurchase(array_combine(
                     ['kindId', 'purchasePrice', 'cashDeposit', 'requiredLoanAmount', 'yearOfManufacture', 'make', 'model', 'variant'],
-                    ...$template
+                    $template
                 ));
             }));
         }
