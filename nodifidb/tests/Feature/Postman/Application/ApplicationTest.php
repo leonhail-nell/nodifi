@@ -158,7 +158,7 @@ abstract class ApplicationTest extends TenantedTestCase
 
         $personId = $this->makeResource('people', 'person', array_filter([
             'kindId' => $peopleKindId,
-            'incomes' => [$incomeId ?? null],
+            'incomes' => isset($incomeId) ? [$incomeId] : [],
         ]));
 
         $this->makeResource('parts', 'part', [
