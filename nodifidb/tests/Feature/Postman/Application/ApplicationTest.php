@@ -114,7 +114,7 @@ abstract class ApplicationTest extends TenantedTestCase
      * @param  string|array<string, mixed>  $fixture
      * @param  array<string, mixed>  $replacements
      */
-    public function makeResource(): ?int
+    public function makeResource(): int
     {
         // When two arguments are passed, the second is a prepared payload
         if (func_num_args() === 2) {
@@ -124,12 +124,10 @@ abstract class ApplicationTest extends TenantedTestCase
         // When three arguments are passed, we need to prepare the payload and merge the application ID.
         if (func_num_args() == 3) {
             [$resource, $fixture, $replacements] = func_get_args();
-
             $payload = $this->payload($fixture, array_merge([
                 'applicationId' => $this->application->id,
             ], $replacements));
         }
-
         $id = (int) $this
             ->withResourceType($resource)
             ->doCreate($payload)
