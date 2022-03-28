@@ -2,6 +2,6 @@
     "type": "parts",
     "id": "{{ $id }}",
     "attributes": {
-        "priority": "2"
+        "priority": "9999"
     }
 }
