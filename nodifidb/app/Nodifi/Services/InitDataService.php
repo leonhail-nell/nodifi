@@ -119,7 +119,6 @@ class InitDataService extends Service
             } else{
                 $stepStatusData = $app->stepStatuses()->get();
             }
-            $stepStatusData = $app->stepStatuses()->where(['flow_status_id'=> $flowStatusData[0]->id])->get();
             foreach ($stepStatusData as $ss) {
                 $step_statuses[] = $this->attributesToFields($ss, ['application_id', 'created_at', 'updated_at'], 'step-statuses');
             }
