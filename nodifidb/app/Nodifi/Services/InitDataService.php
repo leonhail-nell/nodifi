@@ -77,16 +77,9 @@ class InitDataService extends Service
         $entityType = $payload['input']['entity-type'] ?? null;
         $entityId   = $payload['input']['entity-id'] ?? null;
         $entity = [
-            'entity_type' => null,
-            'entity_id'   => null
+            'entity_type' =>  $entityType,
+            'entity_id'   => $entityId
         ];
-
-        if (!empty($entityType) && !empty($entityId)) {
-            $entity = [
-                'entity_type' => $entityType,
-                'entity_id'   => strval($entityId)
-            ];
-        }
 
         // check if the flow status and step statuses both exists for this combination of flow and app
         if (!$this->statusesExist($flowData, $app, $entityType, $entityId)) {
