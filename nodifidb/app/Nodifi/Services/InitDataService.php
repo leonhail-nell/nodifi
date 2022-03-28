@@ -11,6 +11,7 @@ use App\Jobs\CreateBox as BoxJob;
 use App\Models\Flex\Flow;
 use App\Models\Flex\FlowStatus;
 use App\Models\Flex\StepStatus;
+use Symfony\Component\Serializer\NameConverter\CamelCaseToSnakeCaseNameConverter;
 
 //use Illuminate\Support\Arr;
 
@@ -58,14 +59,16 @@ class InitDataService extends Service
             return $isAppInvalid;
         }
 
+        // let get the owner
+        $owner = $this->getUserInfo($app);
+
         // get box info
         $box = $this->getBox($app->id);
 
         // get url flow based on flow-slug in the request payload through the init-data-settings config
         $flowSlug = $this->getUrlFlowSlug($payload['input']['slug'], $app);
         $flowData = $this->getFlowConfig($flowSlug);
-        $flow = $this->attributesToFields($flowData, ['config']);
-        $flow['type'] = 'flows';
+        $flow = $this->attributesToFields($flowData, ['config'], 'flows');
         $flow['attributes']['config'] = $flowData->config;
 
         // run calculate service on app w/ app id
@@ -81,7 +84,7 @@ class InitDataService extends Service
         if (!empty($entityType) && !empty($entityId)) {
             $entity = [
                 'entity_type' => $entityType,
-                'entity_id'   => $entityId
+                'entity_id'   => strval($entityId)
             ];
         }
 
@@ -91,31 +94,44 @@ class InitDataService extends Service
             $this->runInitStatuses($flowSlug, $app, $entityType, $entityId);
         }
 
-        $calculation = $this->attributesToFields($app->calculation()->first(), ['application_id', 'created_at', 'updated_at']);
+        $calculation = $this->attributesToFields($app->calculation()->first(), ['application_id', 'created_at', 'updated_at'], 'calculations');
 
-        $loan = $this->attributesToFields($app->loan()->first(), ['application_id', 'created_at', 'updated_at']);
+        $loan = $this->attributesToFields($app->loan()->first(), ['application_id', 'created_at', 'updated_at'], 'loans');
 
         // process flow status
-        $flowStatusData =  $app->flowStatuses()->where($entity)->get() ;
+        if (!empty($entityType) && !empty($entityId)) {
+            $flowStatusData =  $app->flowStatuses()->where($entity)->get() ;
+        } else{
+            $flowStatusData =  $app->flowStatuses()->get() ;
+        }
         $flow_statuses = [];
         foreach ($flowStatusData as $fs) {
-            $flow_statuses[] = $this->attributesToFields($fs, ['application_id', 'created_at', 'updated_at']);
+            $flow_statuses[] = $this->attributesToFields($fs, ['application_id', 'created_at', 'updated_at'] , 'flow-statuses');
         }
 
         // process step status
-        $stepStatusData = $app->stepStatuses()->where(['flow_status_id'=> $flowStatusData[0]->id])->get();
         $step_statuses = [];
-        foreach ($stepStatusData as $ss) {
-            $step_statuses[] = $this->attributesToFields($ss, ['application_id', 'created_at', 'updated_at']);
+        if (count($flowStatusData) < 1) {
+             $step_statuses = 'error: No flow statuses created';
+        } else {
+            if (!empty($entityType) && !empty($entityId)) {
+                $stepStatusData = $app->stepStatuses()->where(['flow_status_id'=> $flowStatusData[0]->id])->get();
+            } else{
+                $stepStatusData = $app->stepStatuses()->get();
+            }
+            $stepStatusData = $app->stepStatuses()->where(['flow_status_id'=> $flowStatusData[0]->id])->get();
+            foreach ($stepStatusData as $ss) {
+                $step_statuses[] = $this->attributesToFields($ss, ['application_id', 'created_at', 'updated_at'], 'step-statuses');
+            }
         }
 
         $lenderSelected = $loan['attributes']['quoted_lender_selected'] ?? '';
         $term_group = $this->getTermGroupSlug($lenderSelected, $app);
 
-        $attr= $this->attributesToFields($app);
-        $id = $attr['id'];
+        $attr= $this->attributesToFields($app, [], 'applications');
+        $id = strval($attr['id']);
         $attributes = $attr['attributes'];
-        $relationships = $this->getApplicationRelationships($app, $entity);
+        $relationships = $this->getApplicationRelationships($app);
 
 
         // lets construct the response
@@ -129,6 +145,7 @@ class InitDataService extends Service
         data_set($response, 'output.application.included.flow-statuses', $flow_statuses);
         data_set($response, 'output.application.included.step-statuses', $step_statuses);
         data_set($response, 'output.application.included.box', $box);
+        data_set($response, 'output.application.included.owner', $owner);
         data_set($response, 'output.flow.data', $flow);
         data_set($response, 'output.term-group', $term_group);
 
@@ -162,7 +179,7 @@ class InitDataService extends Service
 
         $data = $this->attributesToFields($boxInfo);
 
-        $id = $data['id'];
+        $id = strval($data['id']);
         $attributes = $data['attributes'];
 
         $response = [];
@@ -180,23 +197,26 @@ class InitDataService extends Service
      * @param Application $app
      * @return Array
      */
-    private function getApplicationRelationships($app, $entity = [])
+    private function getApplicationRelationships($app)
     {
         $requestUrl = url()->current();
+        $entity = [];
         $excludeResource = [
             'users',
             'validations',
             'mapping-results',
             'event-logs'
         ];
+        $forceToObject = ['loans', 'groups', 'sub', 'users', 'bid'];
         $resultData = [];
 
         $relatedResource =  Resources::getRelatedAliases('applications');
         foreach ($relatedResource as $resourceName => $resource) {
-            $data['data'] = [];
+            $data['data'] = in_array($resourceName, $forceToObject) ? null : [];
 
             if (in_array($resourceName, $excludeResource)) {
                 $url = substr($requestUrl, 0, strpos($requestUrl, 'run'));
+
                 $data['data'][] = [
                     'meta'  => ['data-excluded' => 1],
                     'links' => [
@@ -215,30 +235,32 @@ class InitDataService extends Service
                 $type =  empty($item->type) ? $item->baseRoute : $item->type;
                 $type = empty($type) ? $resourceName : $type;
 
-                $data['data'][] = [
+                $dataTmp = [
                     'type' => $type,
-                    'id'   => $item->id,
+                    'id'   => strval($item->id) ,
                 ];
+
+                if (in_array($type, $forceToObject)) {
+                    $data['data'] = $dataTmp;
+                    continue;
+                }
+
+                // lets get the entity data from flow status
+                if ($type == 'flow-statuses') {
+                    $entity[] = [
+                        'type'           => $item->entity_type,
+                        'id'             => !empty($item->entity_id) ? strval($item->entity_id) :  null,
+                        'flow-status-id' => strval($item->id),
+                    ];
+                }
+                
+                $data['data'][] = $dataTmp;
             }
 
             $resultData[$resourceName] =   $data;
         }
 
-        if (!empty($entity)) {
-
-            if (!empty($entity['entity_type']) && !empty($entity['entity_id'])) {
-                $data['data'] = [
-                    'type' => $entity['entity_type'],
-                    'id'   => $entity['entity_id'],
-                ];
-
-            } else {
-                $data['data'] = null;
-            }
-
-            $resultData['entity'] = $data;
-        }
-
+        $resultData['entity'] = $entity;
         return $resultData;
     }
 
@@ -310,23 +332,63 @@ class InitDataService extends Service
      * @param Array $exceptFields
      * @return Array
      */
-    private function attributesToFields($resourceData, $exceptFields = [])
+    private function attributesToFields($resourceData, $exceptFields = [], $resourceType = '')
     {
         $id = $resourceData->id ?? null;
+        $fieldValueToString = [
+                    'id',
+                    'source_application_id',
+                    'group_id',
+                    'owner_user_id',
+                    'source_application_id',
+                    'entity_id',
+                    'flow_id',
+                    'flow_status_id',
+                    'step_id',
+                ];
+
         $attributes = [];
+    
         foreach ($resourceData->getAttributes() as $k => $v) {
             if (in_array($k, $exceptFields) || $k == 'id') {
                 continue;
             }
 
             $key = str_replace('_','-', $k);
-            $attributes[$key] = $v;
+            $attributes[$key] = in_array($k, $fieldValueToString) && !empty($v) ? strval($v) : $v;
         }
 
-        return [
-            'id' => $id,
+        if (!empty( $resourceType))
+        $attributes['type'] = $resourceType;
+
+
+        //let modify the result if step-status 
+        if ($resourceType == 'step-statuses') {
+            $relationships['flow-status']['data'] = [
+                    'type' => 'flow-statuses',
+                    'id'   => $attributes['flow-status-id']
+            ];
+
+            $relationships['step']['data'] = [
+                'type' => 'steps',
+                'id'   => $attributes['step-id']
+            ];
+
+            unset($attributes['flow-status-id']);
+            unset($attributes['step-id']);
+        }
+
+        $result = [
+            'type' => $resourceType,
+            'id' => strval($id),
             'attributes' => $attributes
         ];
+
+        if ($resourceType == 'step-statuses')
+            $result['relationships'] =  $relationships;
+
+
+        return $result;
     }
 
     /**
@@ -427,5 +489,52 @@ class InitDataService extends Service
     private function isAppAccessible($app)
     {
         return $app->accessible($this->allowedActions[0]);
+    }
+
+    /**
+     * This will get the app owner information
+     */
+    private function getUserInfo($app) {
+        $forceToObject = [];
+        $excludeResources = ['owned-applications', 'applications', 'committed-commitments', 'quote-settings',
+                        'committer-commitments', 'event-logs'];
+        $resultData = [];
+
+        $userObj = Resources::getClass('users')::where(['id' => $app->owner_user_id])->first();
+        $userData = $this->attributesToFields($userObj, ['password'], 'users');
+        
+        // lets get the user setting
+        $setting =  $userObj->userSetting()->first();
+        $uSetting = $this->attributesToFields($setting, ['password'], 'user-setting');
+
+        // lets get the roles
+        $roles = $userObj->roles()->get();
+        $uRole = [];
+        foreach($roles as $role) {
+            $uRole[] = [
+                'type' => $role->type,
+                'id'   => $role->id
+            ];
+        }
+
+
+        // lets get the groups
+        $groups = $userObj->groups()->get();
+        $uGroups = [];
+        foreach($groups as $group) {
+            $uGroups[] = [
+                'type' => $group->type,
+                'id'   => $group->id
+            ];
+        }
+
+        $result = [];
+        data_set($result, 'data', $userData);
+        data_set($result, 'relationships.user-setting', $uSetting);
+        data_set($result, 'relationships.roles', $uRole);
+        data_set($result, 'relationships.groups', $uGroups);
+
+        return $result;
+
     }
 }
