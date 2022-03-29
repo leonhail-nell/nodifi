@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\Proxies\Nodifi;
 use App\Events\Services\TriggeredService;
 use App\Http\Controllers\Api\LenderApiController;
 use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 
 class QuoteController extends NodifiApiController
@@ -19,6 +20,8 @@ class QuoteController extends NodifiApiController
 
     public function runFullApp($application, $meta = [])
     {
+        $this->init();
+
         $NOD_request_payload = [
             'data' => [
                 'type' => 'app-quotes',
@@ -151,6 +154,8 @@ class QuoteController extends NodifiApiController
 
     public function runQuoteSetting($quoteSetting)
     {
+        $this->init();
+
         $result = [
             'data' => [
                 'type' => 'app-quotes',
