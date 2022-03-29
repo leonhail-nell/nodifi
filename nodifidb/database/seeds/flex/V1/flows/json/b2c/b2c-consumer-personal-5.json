@@ -411,23 +411,9 @@
               "blocks": [
                 {
                   "component": {
-                    "name": "QuoteResult6"
+                    "name": "AppSummary1"
                   },
-                  "subscriptions": [
-                    "Stepable"
-                  ],
-                  "settings": [
-                    {
-                      "name": "customerDiscountRate",
-                      "value": 1.0,
-                      "context": "component"
-                    },
-                    {
-                      "name": "originationFee",
-                      "value": 495.00,
-                      "context": "component"
-                    }
-                  ]
+                  "subscriptions": []
                 }
               ]
             },
@@ -511,6 +497,24 @@
                   },
                   "subscriptions": [
                     "Stepable"
+                  ]
+                },
+                {
+                  "component": {
+                    "name": "QuoteResult6"
+                  },
+                  "subscriptions": [],
+                  "settings": [
+                    {
+                      "name": "customerDiscountRate",
+                      "value": 1.0,
+                      "context": "component"
+                    },
+                    {
+                      "name": "originationFee",
+                      "value": 495.00,
+                      "context": "component"
+                    }
                   ]
                 }
               ]
