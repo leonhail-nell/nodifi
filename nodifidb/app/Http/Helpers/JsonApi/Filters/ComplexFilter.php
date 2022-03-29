@@ -159,7 +159,7 @@ class ComplexFilter extends Filter
         $ids = $this->resourceClass::$nullWhere($relationship)->pluck('id')->toArray();
 
         return function ($query) use ($ids) {
-            $query->whereIn('id', $ids);
+            $query->whereIntegerRawIn('id', $ids);
         };
     }
 
@@ -170,7 +170,7 @@ class ComplexFilter extends Filter
                 $this->nullFieldFilter($operator, $field)
             )->pluck('id')->toArray();
 
-            $query->whereIn('id', $ids);
+            $query->whereIntegerRawIn('id', $ids);
         };
     }
 
@@ -184,10 +184,10 @@ class ComplexFilter extends Filter
             $relationshipIds = explode(',', $value);
 
             $ids = $this->resourceClass::whereHas($relationship, function ($query) use ($relationshipIds) {
-                $query->whereIn('id', $relationshipIds);
+                $query->whereIntegerRawIn('id', $relationshipIds);
             })->pluck('id')->toArray();
 
-            $query->whereIn('id', $ids);
+            $query->whereIntegerRawIn('id', $ids);
         };
     }
 
@@ -198,7 +198,7 @@ class ComplexFilter extends Filter
                 $relationship, $this->fieldFilter($field, $operator, $value)
             )->pluck('id')->toArray();
 
-            $query->whereIn('id', $ids);
+            $query->whereIntegerRawIn('id', $ids);
         };
     }
 
