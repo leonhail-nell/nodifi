@@ -2,7 +2,6 @@
 
 namespace Tests\Feature\Permissions\Applications\Fam;
 
-use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Application;
 use App\Models\Application\BidLender;
 use App\User;
@@ -12,12 +11,14 @@ use Illuminate\Support\Str;
 use Laravel\Passport\Passport;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\FactoryHelpers;
+use Tests\Concerns\YieldsResources;
 use Tests\TenantedTestCase;
 
 abstract class FamResourceTest extends TenantedTestCase
 {
     use AuthenticatesApiUsers;
     use MakesJsonApiRequests;
+    use YieldsResources;
 
     public const OPERATION_CREATE = 'create';
 
@@ -150,21 +151,6 @@ abstract class FamResourceTest extends TenantedTestCase
         );
     }
 
-    /**
-     * @return iterable<string, string[]>
-     **/
-    public function resources(): iterable
-    {
-        foreach (Resources::FAM as $resource) {
-            // Resources that are not related to the application
-            if (in_array($resource, ['locations'])) {
-                continue;
-            }
-
-            yield $resource => [$resource, $this->normaliseResource($resource)];
-        }
-    }
-
     protected function attachBidLenders(Application $application): BidLender
     {
         /** @var \App\Models\Application\Bid $bid */
@@ -175,15 +161,6 @@ abstract class FamResourceTest extends TenantedTestCase
         return $bid->bidLenders()->save(
             FactoryHelpers::factory('bid-lenders')->make()
         );
-    }
-
-    protected function normaliseResource(string $resource): string
-    {
-        return Str::camel([
-            'bids' => 'bid',
-            'boxes' => 'box',
-            'loans' => 'loan',
-        ][$resource] ?? $resource);
     }
 
     protected function attachRelationship(
