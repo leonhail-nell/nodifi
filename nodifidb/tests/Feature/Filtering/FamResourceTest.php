@@ -112,26 +112,17 @@ final class FamResourceTest extends TenantedTestCase
 
         $search = $entity->getKey();
 
-        $this
-            ->withResourceType($resource)
-            ->doSearch(['filter' => ["[id>={$search}]"]])
-            ->assertOk()
-            ->assertFetchedMany($entity);
-
-        $search--;
-
-        $this
-            ->withResourceType($resource)
-            ->doSearch(['filter' => ["[id>={$search}]"]])
-            ->assertOk()
-            ->assertFetchedMany($entity);
-
-        // Increment one higher than the original entity ID
-        $search += 2;
+        for ($i = $search - 1; $i <= $entity->getKey(); $i++) {
+            $this
+                ->withResourceType($resource)
+                ->doSearch(['filter' => ["[id>={$i}]"]])
+                ->assertOk()
+                ->assertFetchedMany($entity);
+        }
 
         $this
             ->withResourceType($resource)
-            ->doSearch(['filter' => ["[id>={$search}]"]])
+            ->doSearch(['filter' => ["[id>={$i}]"]])
             ->assertOk()
             ->assertFetchedNone();
     }
@@ -146,26 +137,17 @@ final class FamResourceTest extends TenantedTestCase
 
         $search = $entity->getKey();
 
-        $this
-            ->withResourceType($resource)
-            ->doSearch(['filter' => ["[id<={$search}]"]])
-            ->assertOk()
-            ->assertFetchedMany($entity);
-
-        $search++;
-
-        $this
-            ->withResourceType($resource)
-            ->doSearch(['filter' => ["[id<={$search}]"]])
-            ->assertOk()
-            ->assertFetchedMany($entity);
-
-        // Decrement one lower than the original entity ID
-        $search -= 2;
+        for ($i = $search + 1; $i >= $entity->getKey(); $i--) {
+            $this
+                ->withResourceType($resource)
+                ->doSearch(['filter' => ["[id<={$i}]"]])
+                ->assertOk()
+                ->assertFetchedMany($entity);
+        }
 
         $this
             ->withResourceType($resource)
-            ->doSearch(['filter' => ["[id<={$search}]"]])
+            ->doSearch(['filter' => ["[id<={$i}]"]])
             ->assertOk()
             ->assertFetchedNone();
     }
