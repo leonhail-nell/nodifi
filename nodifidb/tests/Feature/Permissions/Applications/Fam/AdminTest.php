@@ -20,7 +20,7 @@ final class AdminTest extends FamResourceTest
      * This exists only to be able to run create tests for this actor exclusively.
      *
      * @test
-     * @dataProvider resources
+     * @dataProvider famResourceProvider
      **/
     public function can_create_a_resource(string $resource, string $relationship)
     {
@@ -31,7 +31,7 @@ final class AdminTest extends FamResourceTest
      * This exists only to be able to run read tests for this actor exclusively.
      *
      * @test
-     * @dataProvider resources
+     * @dataProvider famResourceProvider
      */
     public function can_read_a_resource(string $resource, string $relationship)
     {
@@ -42,7 +42,7 @@ final class AdminTest extends FamResourceTest
      * This exists only to be able to run update tests for this actor exclusively.
      *
      * @test
-     * @dataProvider resources
+     * @dataProvider famResourceProvider
      */
     public function can_update_a_resource(string $resource, string $relationship)
     {
@@ -53,7 +53,7 @@ final class AdminTest extends FamResourceTest
      * This exists only to be able to run delete tests for this actor exclusively.
      *
      * @test
-     * @dataProvider resources
+     * @dataProvider famResourceProvider
      */
     public function can_delete_a_resource(string $resource, string $relationship)
     {

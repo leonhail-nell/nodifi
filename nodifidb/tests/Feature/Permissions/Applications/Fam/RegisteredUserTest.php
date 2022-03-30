@@ -21,7 +21,7 @@ final class RegisteredUserTest extends FamResourceTest
      * This exists only to be able to run create tests for this actor exclusively.
      *
      * @test
-     * @dataProvider resources
+     * @dataProvider famResourceProvider
      **/
     public function can_create_a_resource(string $resource, string $relationship)
     {
@@ -32,7 +32,7 @@ final class RegisteredUserTest extends FamResourceTest
      * This exists only to be able to run read tests for this actor exclusively.
      *
      * @test
-     * @dataProvider resources
+     * @dataProvider famResourceProvider
      */
     public function can_read_a_resource(string $resource, string $relationship)
     {
@@ -43,7 +43,7 @@ final class RegisteredUserTest extends FamResourceTest
      * This exists only to be able to run update tests for this actor exclusively.
      *
      * @test
-     * @dataProvider resources
+     * @dataProvider famResourceProvider
      */
     public function can_update_a_resource(string $resource, string $relationship)
     {
@@ -54,7 +54,7 @@ final class RegisteredUserTest extends FamResourceTest
      * This exists only to be able to run delete tests for this actor exclusively.
      *
      * @test
-     * @dataProvider resources
+     * @dataProvider famResourceProvider
      */
     public function can_delete_a_resource(string $resource, string $relationship)
     {
@@ -63,7 +63,7 @@ final class RegisteredUserTest extends FamResourceTest
 
     /**
      * @test
-     * @dataProvider resources
+     * @dataProvider famResourceProvider
      */
     public function cannot_read_another_users_resource(string $resource, string $relationship)
     {
@@ -80,7 +80,7 @@ final class RegisteredUserTest extends FamResourceTest
 
     /**
      * @test
-     * @dataProvider resources
+     * @dataProvider famResourceProvider
      */
     public function cannot_update_another_users_resources(string $resource, string $relationship)
     {
@@ -109,7 +109,7 @@ final class RegisteredUserTest extends FamResourceTest
 
     /**
      * @test
-     * @dataProvider resources
+     * @dataProvider famResourceProvider
      */
     public function cannot_delete_another_users_resources(string $resource, string $relationship)
     {

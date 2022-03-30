@@ -10,7 +10,7 @@ trait YieldsResources
     /**
      * @return iterable<string, string[]>
      **/
-    public function resources(): iterable
+    public function famResourceProvider(): iterable
     {
         foreach (Resources::FAM as $resource) {
             // Resources that are not related to the application

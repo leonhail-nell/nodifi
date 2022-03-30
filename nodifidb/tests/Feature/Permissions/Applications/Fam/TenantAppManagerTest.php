@@ -21,7 +21,7 @@ final class TenantAppManagerTest extends FamResourceTest
      * This exists only to be able to run create tests for this actor exclusively.
      *
      * @test
-     * @dataProvider resources
+     * @dataProvider famResourceProvider
      **/
     public function can_create_a_resource(string $resource, string $relationship)
     {
@@ -32,7 +32,7 @@ final class TenantAppManagerTest extends FamResourceTest
      * This exists only to be able to run read tests for this actor exclusively.
      *
      * @test
-     * @dataProvider resources
+     * @dataProvider famResourceProvider
      */
     public function can_read_a_resource(string $resource, string $relationship)
     {
@@ -43,7 +43,7 @@ final class TenantAppManagerTest extends FamResourceTest
      * This exists only to be able to run update tests for this actor exclusively.
      *
      * @test
-     * @dataProvider resources
+     * @dataProvider famResourceProvider
      */
     public function can_update_a_resource(string $resource, string $relationship)
     {
@@ -54,7 +54,7 @@ final class TenantAppManagerTest extends FamResourceTest
      * This exists only to be able to run delete tests for this actor exclusively.
      *
      * @test
-     * @dataProvider resources
+     * @dataProvider famResourceProvider
      */
     public function can_delete_a_resource(string $resource, string $relationship)
     {
@@ -63,7 +63,7 @@ final class TenantAppManagerTest extends FamResourceTest
 
     /**
      * @test
-     * @dataProvider resources
+     * @dataProvider famResourceProvider
      */
     public function can_read_resources_in_a_group_they_are_not_in(string $resource, string $relationship)
     {
@@ -81,7 +81,7 @@ final class TenantAppManagerTest extends FamResourceTest
 
     /**
      * @test
-     * @dataProvider resources
+     * @dataProvider famResourceProvider
      */
     public function can_create_resources_in_a_group_they_are_not_in(string $resource, string $relationship)
     {
@@ -106,7 +106,7 @@ final class TenantAppManagerTest extends FamResourceTest
 
     /**
      * @test
-     * @dataProvider resources
+     * @dataProvider famResourceProvider
      */
     public function can_update_resources_in_a_group_they_are_not_in(string $resource, string $relationship)
     {
@@ -135,7 +135,7 @@ final class TenantAppManagerTest extends FamResourceTest
 
     /**
      * @test
-     * @dataProvider resources
+     * @dataProvider famResourceProvider
      */
     public function can_delete_resources_in_a_group_they_are_not_in(string $resource, string $relationship)
     {
