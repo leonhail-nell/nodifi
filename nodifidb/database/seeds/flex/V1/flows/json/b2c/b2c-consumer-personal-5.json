@@ -413,7 +413,7 @@
                   "component": {
                     "name": "AppSummary1"
                   },
-                  "subscriptions": []
+                  "subscriptions": ["Stepable"]
                 }
               ]
             },
@@ -493,17 +493,9 @@
               "blocks": [
                 {
                   "component": {
-                    "name": "CallToAction2"
-                  },
-                  "subscriptions": [
-                    "Stepable"
-                  ]
-                },
-                {
-                  "component": {
                     "name": "QuoteResult6"
                   },
-                  "subscriptions": [],
+                  "subscriptions": ["Stepable"],
                   "settings": [
                     {
                       "name": "customerDiscountRate",
