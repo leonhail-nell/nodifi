@@ -8,6 +8,10 @@ use Tests\Concerns\FactoryHelpers;
 use Tests\Concerns\YieldsResources;
 use Tests\TenantedTestCase;
 
+/**
+ * @group Filtering
+ * @group FAM
+ */
 final class FamResourceTest extends TenantedTestCase
 {
     use MakesJsonApiRequests;

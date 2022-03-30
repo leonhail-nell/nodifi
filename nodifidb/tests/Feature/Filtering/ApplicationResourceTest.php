@@ -8,6 +8,10 @@ use Laravel\Passport\Passport;
 use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
+/**
+ * @group Filtering
+ * @group Application
+ */
 class ApplicationResourceTest extends TenantedTestCase
 {
     use MakesJsonApiRequests;
