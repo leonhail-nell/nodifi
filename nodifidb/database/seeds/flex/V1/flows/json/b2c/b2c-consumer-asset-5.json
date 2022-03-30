@@ -523,6 +523,14 @@
                       "name": "AppSummary1"
                     },
                     "subscriptions": ["Stepable"]
+                  },
+                  {
+                    "component": {
+                      "name": "StepIncrementer1"
+                    },
+                    "subscriptions": [
+                      "Navable"
+                    ]
                   }
                 ]
               },
