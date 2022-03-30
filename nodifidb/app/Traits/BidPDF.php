@@ -268,13 +268,18 @@ trait BidPDF
 
         return $total;
     }
-    
-    private static function getFrequencyValue($paymentAmount,$frequency){
+
+    private static function getFrequencyValue($paymentAmount, $frequency)
+    {
         $frequencyValue = [
-            'Monthly' => 1,
+            'Annual' => 1,
             'Fortnightly' => 26,
             'Weekly' => 52,
         ];
+
+        if ($frequency === 'Monthly') {
+            return $paymentAmount;
+        }
 
         return (($paymentAmount * $frequencyValue[$frequency])/12);
     }
