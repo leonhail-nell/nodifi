@@ -30,6 +30,13 @@ abstract class TestCase extends BaseTestCase
         });
     }
 
+    protected function tearDown(): void
+    {
+        parent::tearDown();
+
+        gc_collect_cycles();
+    }
+
     public function centralUser(): User
     {
         return tap(FactoryHelpers::factory('users')->make(), function (User $user): void {
