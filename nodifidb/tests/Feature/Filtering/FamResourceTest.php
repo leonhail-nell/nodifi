@@ -29,7 +29,6 @@ final class FamResourceTest extends TenantedTestCase
         $entity = FactoryHelpers::factory($resource)->create();
 
         $this
-            ->withoutExceptionHandling()
             ->withResourceType($resource)
             ->doSearch(['filter' => ["[id={$entity->getKey()}]"]])
             ->assertOk()
