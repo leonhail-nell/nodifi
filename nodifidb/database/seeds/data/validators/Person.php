@@ -1907,7 +1907,7 @@ return [
         'field_id' => '4-32', // position_on_card"
         'validator' => 'Laravel',
         'data' => [
-            'rule' => 'digits:2',
+            'rule' => 'digits_between:1,2',
         ],
     ],
 ];
