@@ -96,7 +96,7 @@
 				         <td><span class="filter-example-description">Filters for assets that belong to application id 88 or 99. Note that <code>application</code> is the name of the relationship on the <code>assets</code> resource, as opposed to being the related resource name <code>applications</code></span></td>
 				      </tr>
 					  <tr>
-				         <td><span class="filter-example-request"><code>application?filter[]=[users.username=mike123]</code></span></td>
+				         <td><span class="filter-example-request"><code>applications?filter[]=[users.username=mike123]</code></span></td>
 				         <td><span class="filter-example-description">Filters for applications that belong to a user with username <code>mike123</code>.
 				      </tr>
 					  <tr>
