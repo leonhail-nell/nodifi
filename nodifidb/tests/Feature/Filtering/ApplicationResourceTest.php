@@ -6,6 +6,7 @@ use App\Models\Application\Application;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
 use Tests\Concerns\FactoryHelpers;
+use Tests\Concerns\FiltersJsonApiRequests;
 use Tests\TenantedTestCase;
 
 /**
@@ -15,6 +16,7 @@ use Tests\TenantedTestCase;
 class ApplicationResourceTest extends TenantedTestCase
 {
     use MakesJsonApiRequests;
+    use FiltersJsonApiRequests;
 
     protected Application $resource;
 
@@ -32,7 +34,7 @@ class ApplicationResourceTest extends TenantedTestCase
     {
         $this
             ->withResourceType('applications')
-            ->doSearch(['filter' => ["[id={$this->resource->getKey()}]"]])
+            ->searchWithFilter("[id={$this->resource->getKey()}]")
             ->assertOk()
             ->assertFetchedMany($this->resource);
     }
@@ -42,7 +44,7 @@ class ApplicationResourceTest extends TenantedTestCase
     {
         $this
             ->withResourceType('applications')
-            ->doSearch(['filter' => ["[id!={$this->resource->getKey()}]"]])
+            ->searchWithFilter("[id!={$this->resource->getKey()}]")
             ->assertOk()
             ->assertFetchedNone();
     }
@@ -55,7 +57,7 @@ class ApplicationResourceTest extends TenantedTestCase
 
         $this
             ->withResourceType('applications')
-            ->doSearch(['filter' => ["[id>{$search}]"]])
+            ->searchWithFilter("[id>{$search}]")
             ->assertOk()
             ->assertFetchedMany($this->resource);
 
@@ -63,7 +65,7 @@ class ApplicationResourceTest extends TenantedTestCase
 
         $this
             ->withResourceType('applications')
-            ->doSearch(['filter' => ["[id>{$search}]"]])
+            ->searchWithFilter("[id>{$search}]")
             ->assertOk()
             ->assertFetchedNone();
     }
@@ -76,7 +78,7 @@ class ApplicationResourceTest extends TenantedTestCase
 
         $this
             ->withResourceType('applications')
-            ->doSearch(['filter' => ["[id<{$search}]"]])
+            ->searchWithFilter("[id<{$search}]")
             ->assertOk()
             ->assertFetchedMany($this->resource);
 
@@ -84,7 +86,7 @@ class ApplicationResourceTest extends TenantedTestCase
 
         $this
             ->withResourceType('applications')
-            ->doSearch(['filter' => ["[id<{$search}]"]])
+            ->searchWithFilter("[id<{$search}]")
             ->assertOk()
             ->assertFetchedNone();
     }
@@ -97,14 +99,14 @@ class ApplicationResourceTest extends TenantedTestCase
         for ($i = $search - 1; $i <= $this->resource->getKey(); $i++) {
             $this
                 ->withResourceType('applications')
-                ->doSearch(['filter' => ["[id>={$i}]"]])
+                ->searchWithFilter("[id>={$i}]")
                 ->assertOk()
                 ->assertFetchedMany($this->resource);
         }
 
         $this
             ->withResourceType('applications')
-            ->doSearch(['filter' => ["[id>={$i}]"]])
+            ->searchWithFilter("[id>={$i}]")
             ->assertOk()
             ->assertFetchedNone();
     }
@@ -117,14 +119,14 @@ class ApplicationResourceTest extends TenantedTestCase
         for ($i = $search + 1; $i >= $this->resource->getKey(); $i--) {
             $this
                 ->withResourceType('applications')
-                ->doSearch(['filter' => ["[id<={$i}]"]])
+                ->searchWithFilter("[id<={$i}]")
                 ->assertOk()
                 ->assertFetchedMany($this->resource);
         }
 
         $this
             ->withResourceType('applications')
-            ->doSearch(['filter' => ["[id<={$i}]"]])
+            ->searchWithFilter("[id<={$i}]")
             ->assertOk()
             ->assertFetchedNone();
     }
@@ -136,7 +138,7 @@ class ApplicationResourceTest extends TenantedTestCase
 
         $this
             ->withResourceType('applications')
-            ->doSearch(['filter' => ["[id~{$search}]"]])
+            ->searchWithFilter("[id~{$search}]")
             ->assertOk()
             ->assertFetchedMany($this->resource);
     }
@@ -148,13 +150,13 @@ class ApplicationResourceTest extends TenantedTestCase
 
         $this
             ->withResourceType('applications')
-            ->doSearch(['filter' => ["[id!~{$search}]"]])
+            ->searchWithFilter("[id!~{$search}]")
             ->assertOk()
             ->assertFetchedNone();
 
         $this
             ->withResourceType('applications')
-            ->doSearch(['filter' => ['[id!~NODIFI]']])
+            ->searchWithFilter('[id!~NODIFI]')
             ->assertOk()
             ->assertFetchedMany($this->resource);
     }
@@ -166,7 +168,7 @@ class ApplicationResourceTest extends TenantedTestCase
 
         $this
             ->withResourceType('applications')
-            ->doSearch(['filter' => ["[id={$this->resource->getKey()},guid={$application->guid}]"]])
+            ->searchWithFilter("[id={$this->resource->getKey()},guid={$application->guid}]")
             ->assertOk()
             ->assertFetchedMany([$this->resource, $application]);
     }
@@ -176,7 +178,7 @@ class ApplicationResourceTest extends TenantedTestCase
     {
         $this
             ->withResourceType('applications')
-            ->doSearch(['filter' => ["[id={$this->resource->getKey()};guid={$this->resource->guid}]"]])
+            ->searchWithFilter("[id={$this->resource->getKey()};guid={$this->resource->guid}]")
             ->assertOk()
             ->assertFetchedMany($this->resource);
     }
@@ -188,7 +190,7 @@ class ApplicationResourceTest extends TenantedTestCase
 
         $this
             ->withResourceType('applications')
-            ->doSearch(['filter' => ["[id={$this->resource->getKey()};guid={$this->resource->guid}],[id={$application->getKey()};guid={$application->guid}]"]])
+            ->searchWithFilter("[id={$this->resource->getKey()};guid={$this->resource->guid}],[id={$application->getKey()};guid={$application->guid}]")
             ->assertOk()
             ->assertFetchedMany([$this->resource, $application]);
     }
