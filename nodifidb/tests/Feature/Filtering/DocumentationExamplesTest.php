@@ -12,6 +12,7 @@ use Tests\TenantedTestCase;
 /**
  * @group Filtering
  * @group Documentation
+ * @see http://<tenant>.<central_domain>/api/docs/v1/filtering
  */
 class DocumentationExamplesTest extends TenantedTestCase
 {
@@ -25,7 +26,11 @@ class DocumentationExamplesTest extends TenantedTestCase
         Passport::actingAs($this->resolveActor('admin'));
     }
 
-    /** @test */
+    /**
+     * Filters applications by guid.
+     *
+     * @test
+     */
     public function can_filter_applications_by_guid()
     {
         $application = FactoryHelpers::factory('applications')->create();
@@ -37,7 +42,11 @@ class DocumentationExamplesTest extends TenantedTestCase
             ->assertFetchedMany($application);
     }
 
-    /** @test */
+    /**
+     * Filters for people named John Smith.
+     *
+     * @test
+     */
     public function can_filter_for_people_named_john_smith()
     {
         $person = FactoryHelpers::factory('people')->create([
@@ -58,7 +67,11 @@ class DocumentationExamplesTest extends TenantedTestCase
             ->assertFetchedNone();
     }
 
-    /** @test */
+    /**
+     * Filters for loans with a $55,000 loan amount.
+     *
+     * @test
+     */
     public function can_filter_for_loans_with_given_loan_amount()
     {
         $loan = FactoryHelpers::factory('loans')->create([
@@ -78,7 +91,11 @@ class DocumentationExamplesTest extends TenantedTestCase
             ->assertFetchedNone();
     }
 
-    /** @test */
+    /**
+     * Filters for applications that are related to users $id.
+     *
+     * @test
+     */
     public function can_filter_for_applications_related_to_user()
     {
         $application = tap(FactoryHelpers::factory('applications')->create(), function (Application $application) {
@@ -102,7 +119,12 @@ class DocumentationExamplesTest extends TenantedTestCase
             ->assertFetchedNone();
     }
 
-    /** @test */
+    /**
+     * Filters for applications whose owner is the user's $id. Note that owner is the name of the
+     * relationship on the applications resource, as opposed to being the related resource, users.
+     *
+     * @test
+     */
     public function can_filter_for_an_application_by_owner()
     {
         /** @var \App\Models\Application\Application $application */
@@ -125,7 +147,12 @@ class DocumentationExamplesTest extends TenantedTestCase
             ->assertFetchedNone();
     }
 
-    /** @test */
+    /**
+     * Filters for assets that belong to application by given $id values. Note that application is the name
+     * of the relationship on the assets resource, as opposed to being the related resource, applications.
+     *
+     * @test
+     */
     public function can_filter_for_assets_belonging_to_an_application()
     {
         $assets = FactoryHelpers::factory('assets')->times(2)->create([
@@ -151,7 +178,11 @@ class DocumentationExamplesTest extends TenantedTestCase
             ->assertFetchedNone();
     }
 
-    /** @test */
+    /**
+     * Filters for applications that belong to a user with the given username.
+     *
+     * @test
+     */
     public function can_filter_applications_by_username()
     {
         /** @var \App\Models\Application\Application $application */
