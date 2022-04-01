@@ -128,8 +128,8 @@
 				         <td><span class="filter-example-description">Filters for occupancies that have a start date <strong>later than</strong> 2020-01-01</span></td>
 				      </tr>
 					  <tr>
-				         <td><span class="filter-example-request"><code>occupancies?filter[]=[start-date>2020-02-29;end-date=null;occupancy-situation!=Renting]</code></span></td>
-				         <td><span class="filter-example-description">Filters for occupancies that have a start date <strong>later than</strong> 2020-02-29 <strong>AND</strong> without an end date <strong>AND</strong> occupancy situation that <strong>IS NOT</strong> Renting</span></td>
+				         <td><span class="filter-example-request"><code>occupancies?filter[]=[start-date>2020-02-29;end-date=null;residential-category!=Renting]</code></span></td>
+				         <td><span class="filter-example-description">Filters for occupancies that have a start date <strong>later than</strong> 2020-02-29 <strong>AND</strong> without an end date <strong>AND</strong> residential category that <strong>IS NOT</strong> Renting</span></td>
 				      </tr>
 					  <tr>
 				         <td><span class="filter-example-request"><code>users?filter[]=[email~gmail]</code></span></td>
