@@ -4,6 +4,7 @@
 
 use App\Models\Application\Asset;
 use Faker\Generator as Faker;
+use Tests\Concerns\FactoryHelpers;
 
 $factory->define(Asset::class, function (Faker $faker) {
     return [
@@ -21,5 +22,11 @@ $factory->define(Asset::class, function (Faker $faker) {
         'model'                 => $faker->year(),
         'other_institution'     => $faker->name,
         'year_of_manufacture'   => $faker->year(),
+    ];
+});
+
+$factory->state(Asset::class, 'with-application', function (Faker $faker) {
+    return [
+        'application_id' => FactoryHelpers::factory('applications'),
     ];
 });
