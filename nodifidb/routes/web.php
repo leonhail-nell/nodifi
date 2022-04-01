@@ -28,6 +28,10 @@ Route::middleware(['auth'])->group(function () {
     // Route::get('/box/{folder_id}/{token}', 'Test\BoxTestController@index');
 
     //Route::get('/box/{folder_id}/{token}', 'TenantAdminController@index');
+
+    Route::get('/phpinfo', function () {
+        return dd(phpinfo());
+    });
 });
 
 Route::get('/box/{folder}/{token}', 'BoxController@index');
