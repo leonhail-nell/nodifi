@@ -4,6 +4,7 @@
 
 use App\Models\Application\Occupancy;
 use Faker\Generator as Faker;
+use Illuminate\Support\Facades\Date;
 
 $factory->define(Occupancy::class, function (Faker $faker) {
     return [
@@ -12,5 +13,35 @@ $factory->define(Occupancy::class, function (Faker $faker) {
         'residential_situation' => $faker->sentence(),
         'occupancy_situation' => $faker->randomElement(['Current', 'Previous']),
         'estimated_term_in_months' => mt_rand(1, 12),
+    ];
+});
+
+$factory->state(Occupancy::class, 'owner-occupied', function (Faker $faker) {
+    return [
+        'residential_situation' => 'Mortgage - Owner Occupied',
+        'residential_category' => 'Owner Occupied',
+    ];
+});
+
+$factory->state(Occupancy::class, 'renting-agent', function (Faker $faker) {
+    return [
+        'residential_situation' => 'Renter - Agent',
+        'residential_category' => 'Renting',
+    ];
+});
+
+$factory->state(Occupancy::class, 'current', function (Faker $faker) {
+    return [
+        'start_date' => Date::now()->subDays(30),
+        'end_date' => null,
+        'occupancy_situation' => 'Current',
+    ];
+});
+
+$factory->state(Occupancy::class, 'previous', function (Faker $faker) {
+    return [
+        'start_date' => Date::now()->subDays(30),
+        'end_date' => Date::now()->subDay(),
+        'occupancy_situation' => 'Previous',
     ];
 });
