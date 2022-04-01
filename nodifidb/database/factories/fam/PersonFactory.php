@@ -36,3 +36,15 @@ $factory->define(Person::class, function (Faker $faker) {
         'visa'                             => $faker->ean8,
     ];
 });
+
+$factory->state(Person::class, 'unsure-credit', function (Faker $faker) {
+    return [
+        'credit_status' => 'Unsure',
+    ];
+});
+
+$factory->state(Person::class, 'paid-infringements', function (Faker $faker) {
+    return [
+        'credit_status' => 'Paid Infringements',
+    ];
+});
