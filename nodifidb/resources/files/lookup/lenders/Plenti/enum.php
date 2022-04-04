@@ -106,7 +106,7 @@ return [
         'Other' => 'Other',
         'Solar Energy' => 'SolarBattery',
         'Tax Debt' => 'DebtConsolidation',
-        'Travel Vehicle' => 'Car',
+        'Travel' => 'Car',
         'Repairs' => 'Repairs',
         'Wedding' => 'Wedding'
     ],

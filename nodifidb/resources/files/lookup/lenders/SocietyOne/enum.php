@@ -14,7 +14,7 @@ return [
         'Other' => 'Other purposes',
         'Solar Energy' => 'Other purposes',
         'Tax Debt' => 'Pay off credit cards or loans',
-        'Travel Vehicle' => 'Holiday',
+        'Travel' => 'Holiday',
         'Repairs' => 'Home improvement',
         'Wedding' => 'Wedding'
     ],
