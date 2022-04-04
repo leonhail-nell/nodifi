@@ -178,6 +178,17 @@
           "name": "Finances",
           "icon": "mdi-home",
           "can-bypass": 0,
+          "states" : {
+            "enabled": {
+              "methods" : [
+                {
+                  "side": "server",
+                  "name": "allPreviousStepsAreValid",
+                  "arguments": null
+                }
+              ]
+            }
+          },
           "layout": {
             "name": "FullWidth1",
             "spaces": [
@@ -272,6 +283,17 @@
           "name": "Purchases",
           "icon": "mdi-handshake",
           "can-bypass": 0,
+          "states" : {
+            "enabled": {
+              "methods" : [
+                {
+                  "side": "server",
+                  "name": "allPreviousStepsAreValid",
+                  "arguments": null
+                }
+              ]
+            }
+          },
           "layout": {
             "name": "FullWidth1",
             "spaces": [ {
@@ -366,6 +388,17 @@
           "name": "References",
           "icon": "mdi-file-document-edit-outline",
           "can-bypass": 0,
+          "states" : {
+            "enabled": {
+              "methods" : [
+                {
+                  "side": "server",
+                  "name": "allPreviousStepsAreValid",
+                  "arguments": null
+                }
+              ]
+            }
+          },
           "layout": {
             "name": "FullWidth1",
             "spaces": [{
@@ -460,6 +493,17 @@
           "name": "Summary",
           "icon": "mdi-account",
           "can-bypass": 0,
+          "states" : {
+            "enabled": {
+              "methods" : [
+                {
+                  "side": "server",
+                  "name": "allPreviousStepsAreValid",
+                  "arguments": null
+                }
+              ]
+            }
+          },
           "layout": {
             "name": "FullWidth1",
             "spaces": [{
@@ -551,6 +595,17 @@
           "name": "Estimate",
           "icon": "mdi-comment-quote-outline",
           "can-bypass": 0,
+          "states" : {
+            "enabled": {
+              "methods" : [
+                {
+                  "side": "server",
+                  "name": "allPreviousStepsAreValid",
+                  "arguments": null
+                }
+              ]
+            }
+          },
           "layout": {
             "name": "FullWidth1",
             "spaces": [{
