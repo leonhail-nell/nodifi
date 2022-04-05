@@ -88,7 +88,7 @@ class AppServiceProvider extends ServiceProvider
                 $data = $this->getDataForQueueFailing($event);
                 $data['error'] = '';
             } catch (\Exception $e) {
-                $data['error'] = $e->getMessage();
+                $data['error'] = $event->exception->getMessage();
             }
 
             // send out an alert email

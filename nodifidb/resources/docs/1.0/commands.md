@@ -10,7 +10,7 @@ php artisan list
 In addition, we have added the following commands:
 
 ----
-#### Deleting Tenants
+### Deleting Tenants
 
 1. Delete a tenant:
 ```bash
@@ -21,6 +21,50 @@ php artisan tenants:delete --tenants={tenant_id}
 ```bash
 php artisan tenants:delete --tenants={tenant_id} --database
 ```
+
+----
+### Importing and Exporting Tenant Databases
+
+1. Export a tenant database:
+```bash
+php artisan tenants:database-export --tenants={tenant_id}
+```
+
+2. List tenant databases available for import:
+```bash
+php artisan tenants:database-import --tenants={tenant_id} --list
+```
+This will output a list of previously exported databases:
+```bash
++-------------------------------------------------------------------+
+| Source list                                                       |
++-------------------------------------------------------------------+
+| 2022_01_11_165105_dat_tenant_8f433f36-30ec-49cb-8f68-3b031698445f |
+| 2022_01_11_165146_dat_tenant_8f433f36-30ec-49cb-8f68-3b031698445f |
+| 2022_01_11_165430_dat_tenant_8f433f36-30ec-49cb-8f68-3b031698445f |
++-------------------------------------------------------------------+
+```
+When you use `tenants:database-export`, the exported database is added to this list.
+
+3. Import a tenant database:
+```bash
+php artisan tenants:database-import --tenants={tenant_id} --source={source}
+```
+The `--source` paramater is the name of an export in the source list e.g. the command run with actual values would look something like this:
+```bash
+php artisan tenants:database-import --tenants=8f433f36-30ec-49cb-8f68-3b031698445f --source=2022_01_11_165105_dat_tenant_8f433f36-30ec-49cb-8f68-3b031698445f
+```
+The `--source` paramater is optional. If ommitted, the most recent source will be imported.
+
+
+> {info}
+> **KNOWN BUG**
+
+> Sometimes you may run this command and get an error message like this:
+> ```bash
+> Database dat_tenant_8f433f36-30ec-49cb-8f68-3b031698445f does not exist
+> ```
+> If this happens, re-run the command. If the database does infact exist, the second time you run the command will be successful.
 
 ----------
 
