@@ -47,3 +47,7 @@ $factory->define(Income::class, function (Faker $faker) {
         'work_allowance_net_monthly'        => $faker->randomFloat(),
     ];
 });
+
+$factory->state(Income::class, 'consumer-individual', [
+    'kind_id' => '12-28',
+]);

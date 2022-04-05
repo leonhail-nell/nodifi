@@ -2,7 +2,6 @@
 
 namespace Database\Seeds\Tenant;
 
-use App\User;
 use Illuminate\Database\Seeder;
 use Laravel\Passport\ClientRepository;
 use Laravel\Passport\Passport;
@@ -19,9 +18,20 @@ abstract class PassportClientSeeder extends Seeder
         'salesforce',
         'process-pga-shared-com-au',
         'postman',
+        [
+            'name' => 'salesforce-pat',
+            'personal_access_client' => 1
+        ]
     ];
 
     protected $redirect = 'http://localhost';
+
+    protected ClientRepository $clientRepository;
+
+    public function __construct(ClientRepository $clientRepository)
+    {
+        $this->clientRepository = $clientRepository;
+    }
 
     public function run()
     {
@@ -30,13 +40,13 @@ abstract class PassportClientSeeder extends Seeder
         $clients = array_merge(self::DEFAULT_PASSWORD_GRANT_CLIENTS, $this->clients());
 
         foreach ($clients as $name) {
-
             $personalAccess = false;
 
             if (is_array($name)) {
-
                 $personalAccess = ($name['personal_access_client'] ?? 0) == 1;
-                if ( !array_key_exists('name', $name) ) dd('Error. Unable to run the ClientSeeder. Attribute name is required.');
+                if (!array_key_exists('name', $name)) {
+                    dd('Error. Unable to run the ClientSeeder. Attribute name is required.');
+                }
                 $name = $name['name'];
             }
 
@@ -46,10 +56,9 @@ abstract class PassportClientSeeder extends Seeder
 
             if ($personalAccess) {
                 $clientRepository->createPersonalAccessClient(null, $name, $this->redirect);
-            }else{
+            } else {
                 $clientRepository->createPasswordGrantClient(null, $name, $this->redirect);
             }
-
         }
     }
 

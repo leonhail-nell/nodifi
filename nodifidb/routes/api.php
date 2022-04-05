@@ -16,6 +16,7 @@
 //});
 
 use CloudCreativity\LaravelJsonApi\Facades\JsonApi;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Route;
 
 $requestsPerMinute = config('app.requests_per_minute'); // default

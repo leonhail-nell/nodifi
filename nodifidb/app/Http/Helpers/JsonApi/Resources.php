@@ -2,8 +2,8 @@
 
 namespace App\Http\Helpers\JsonApi;
 
-use App\Http\Helpers\Console;
 use App\Http\Helpers\CommonHelpers;
+use App\Http\Helpers\Console;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 

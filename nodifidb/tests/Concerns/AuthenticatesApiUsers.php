@@ -73,12 +73,17 @@ trait AuthenticatesApiUsers
      * Create a new client credentials OAuth Client.
      *
      * @param  \App\User|null  $user  When supplied, returns a password grant client, else return a client credentials client.
+     * @param  bool  $personal  Whether or not to create a personal access client.
      * @return \Laravel\Passport\Client
      */
-    public function createClient(?User $user = null): Client
+    public function createClient(?User $user = null, bool $personal = false): Client
     {
+        if ($personal) {
+            return App::make(ClientRepository::class)->createPersonalAccessClient($user ? $user->id : null, 'Personal Access Client', '');
+        }
+
         if ($user) {
-            return App::make(ClientRepository::class)->createPasswordGrantClient($user->id, 'Testing', '');
+            return App::make(ClientRepository::class)->createPasswordGrantClient($user->id, 'Password grant client', '');
         }
 
         return App::make(ClientRepository::class)->create(null, 'Client credentials', '');
