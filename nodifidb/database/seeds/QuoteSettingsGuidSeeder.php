@@ -2,7 +2,7 @@
 
 use App\Models\Application\QuoteSetting;
 use Illuminate\Database\Seeder;
-use Webpatser\Uuid\Uuid;
+use Illuminate\Support\Str;
 
 class QuoteSettingsGuidSeeder extends Seeder
 {
@@ -24,10 +24,9 @@ class QuoteSettingsGuidSeeder extends Seeder
     public static function setGuid($qsArr)
     {
         foreach ($qsArr as $qs) {
-            $qs->guid = (string) Uuid::generate(4);
+            $qs->guid = (string) Str::uuid();
 
             $qs->save();
         }
-
     }
 }

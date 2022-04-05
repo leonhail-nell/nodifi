@@ -3,11 +3,10 @@
 namespace App\Providers;
 
 use App\Http\Controllers\EmailController;
-use App\Http\Helpers\RouteHelpers;
 use App\Http\Helpers\CommonHelpers;
+use App\Nodifi\Flex;
 use App\Nodifi\SimpleKyc\Contracts\Client;
 use App\Nodifi\SimpleKyc\SimpleKycClient;
-use App\Nodifi\Flex;
 use CloudCreativity\LaravelJsonApi\LaravelJsonApi;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Foundation\Application;
@@ -23,8 +22,8 @@ use Stancl\Tenancy\Middleware\PreventAccessFromTenantDomains;
 
 class AppServiceProvider extends ServiceProvider
 {
-    const MODEL_PATH_WINDOWS = 'App\Models\Models.php';
-    const MODEL_PATH_LINUX = 'app/Models/models.php';
+    public const MODEL_PATH_WINDOWS = 'App\Models\Models.php';
+    public const MODEL_PATH_LINUX = 'app/Models/models.php';
 
     /**
      * Register any application services.
@@ -48,7 +47,7 @@ class AppServiceProvider extends ServiceProvider
             );
         });
 
-        $this->app->singleton('nodifi.flex', fn () => new Flex);
+        $this->app->singleton('nodifi.flex', fn () => new Flex());
     }
 
     /**
@@ -88,7 +87,7 @@ class AppServiceProvider extends ServiceProvider
                 $data = $this->getDataForQueueFailing($event);
                 $data['error'] = '';
             } catch (\Exception $e) {
-                $data['error'] = $e->getMessage();
+                $data['error'] = $event->exception->getMessage();
             }
 
             // send out an alert email

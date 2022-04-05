@@ -30,6 +30,8 @@ Route::middleware('universal')->group(function () {
 
     Route::get('login/{provider}', 'Auth\ProviderLoginController@redirectToProvider')->name('sso-login');
     Route::get('login/{provider}/callback', 'Auth\ProviderLoginController@handleProviderCallback')->name('sso-callback');
+
+    Route::post('salesforce/authorise', 'Auth\AuthoriseSalesForceCanvas')->name('authorise-salesforce-canvas');
 });
 
 Route::middleware('auth')->group(function () {

@@ -38,3 +38,21 @@ $factory->define(Loan::class, function (Faker $faker) {
         'finance_for_business_purposes'    => $faker->randomElement(config('values.boolean')),
     ];
 });
+
+$factory->state(Loan::class, 'consumer-individual', [
+    'kind_id' => '2-5',
+    'lead_loan_amount' => 42000,
+    'loan_type' => 'Asset Finance',
+    'requested_payment_frequency' => 'Monthly',
+    'quoted_lender_selected' => 'First Mac',
+    'quoted_term_months' => '36',
+    'quoted_payment_terms' => 'In Arrears',
+    'quoted_balloon' => 1,
+    'submission_comments' => 'Factory consumer application',
+    'sale_type' => 'Dealer',
+    'bank_bsb_number' => 123456,
+    'bank_account_name' => 'FactoryBank',
+    'bank_account_number' => 7890123,
+    'budgeted_payment_amount' => 29000,
+    'finance_for_business_purposes' => 'No',
+]);
