@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Regression\FLEX6477;
 
+use App\Http\Helpers\JsonApi\Resources;
 use App\User;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use FLEX1_6477Seeder;
@@ -43,24 +44,47 @@ abstract class BaseTest extends TenantedTestCase
 
     abstract public function it_returns_correct_application_group_options();
 
-    abstract public function it_can_initiate_an_application_flow_for_a_single_applicant_consumer_asset(
-        string $username,
-        array $groupOptions,
-        array $validGroups,
-        ?int $owningGroup
-    );
+    /**
+     * Must return an iterator in the form of username, groupId, successStatus.
+     *
+     * i.e. yield ['username', 1, true];
+     */
+    abstract public function userProvider(): iterable;
 
-    public function userProvider(): array
+    /**
+     * @test
+     * @dataProvider userProvider
+     */
+    public function it_can_initiate_an_application_flow_for_a_single_applicant_consumer_asset(string $username, int $owningGroup, bool $validGroupOwner)
     {
-        // username, groups that should be returned, groups that may own applications, group to be used for app owner, whether or not the user can
-        return [
-            'u1_sf_tam1' => ['u1_sf_tam1', [1, 2, 3, 4, 5, 6, 7], [1, 2, 3], 4],
-            'u2_sf_gam1' => ['u2_sf_gam1', [1, 2, 3, 4, 5, 6, 7], [1, 2, 3], 4],
-            'u3_sf_gam2' => ['u3_sf_gam2', [3, 4, 5, 6], [3], 4],
-            'u4_sf_introducer1' => ['u4_sf_introducer1', [2, 5, 6, 7], [2], 5],
-            'u5_sf_introducer_support' => ['u5_sf_introducer_support', [2, 6], [2], 6],
-            'u6_sf_support' => ['u6_sf_support', [], [], null],
-            'u7_sf_introducer2' => ['u7_sf_introducer2', [2, 4, 5], [2], 4],
-        ];
+        $owner = Resources::getModel('users')->firstWhere('username', $username);
+        $group = Resources::getModel('groups')->firstWhere('name', $this->groupName($owningGroup));
+
+        $applicationId = $this
+            ->postJsonApi(route('api:v1:applications.create'), [
+                'run-template' => 'consumer-individual',
+            ], (array) $this->payload('template/consumer-individual-application', [
+                'groupId' => $group->getKey(),
+                'ownerId' => $owner->getKey(),
+            ]))
+            ->assertStatus($validGroupOwner ? 201 : 422)
+            ->json('data.id');
+
+        if ($validGroupOwner) {
+            $this->assertNotNull($applicationId);
+
+            /** @var \App\Models\Application\Application $application */
+            $application = Resources::getModel('applications')->with('owner', 'group', 'loan', 'parts', 'sub')->find($applicationId);
+
+            $this->assertTrue($application->owner->is($owner));
+            $this->assertTrue($application->group->is($group));
+            $this->assertNotNull($application->sub);
+            $this->assertNotEmpty($application->parts);
+            $this->assertTrue($application->parts->contains('kind_id', '3-2'));
+
+            // Consumer individual
+            $this->assertEquals('2-5', $application->loan->kind_id);
+            $this->assertEquals('No', $application->loan->finance_for_business_purposes);
+        }
     }
 }

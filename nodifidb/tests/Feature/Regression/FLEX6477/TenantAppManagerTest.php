@@ -3,7 +3,6 @@
 namespace Tests\Feature\Regression\FLEX6477;
 
 use App\User;
-use Resources;
 
 /**
  * @group Regression
@@ -49,60 +48,63 @@ final class TenantAppManagerTest extends BaseTest
             ->assertJsonFragment(['name' => 'g7', 'can-own-applications' => 1]);
     }
 
-    /**
-     * @test
-     * @dataProvider userProvider
-     */
-    public function it_can_initiate_an_application_flow_for_a_single_applicant_consumer_asset(
-        string $username,
-        array $groupOptions,
-        array $validGroups,
-        ?int $owningGroup
-    ) {
-        if (is_null($owningGroup)) {
-            $this->markTestSkipped("User with username `{$username}` cannot select their own app owner.");
-        }
+    public function userProvider(): iterable
+    {
+        // username, group to be used for app owner, whether or not the request succeeds
+        yield 'u1_sf_tam1, group 1' => ['u1_sf_tam1', 1, false];
+        yield 'u1_sf_tam1, group 2' => ['u1_sf_tam1', 2, false];
+        yield 'u1_sf_tam1, group 3' => ['u1_sf_tam1', 3, false];
+        yield 'u1_sf_tam1, group 4' => ['u1_sf_tam1', 4, true];
+        yield 'u1_sf_tam1, group 5' => ['u1_sf_tam1', 6, true];
+        yield 'u1_sf_tam1, group 6' => ['u1_sf_tam1', 5, true];
+        yield 'u1_sf_tam1, group 7' => ['u1_sf_tam1', 7, true];
 
-        $owner = Resources::getModel('users')->firstWhere('username', $username);
-        $group = Resources::getModel('groups')->firstWhere('name', $this->groupName($owningGroup));
+        yield 'u2_sf_gam1, group 1' => ['u2_sf_gam1', 1, false];
+        yield 'u2_sf_gam1, group 2' => ['u2_sf_gam1', 2, false];
+        yield 'u2_sf_gam1, group 3' => ['u2_sf_gam1', 3, false];
+        yield 'u2_sf_gam1, group 4' => ['u2_sf_gam1', 4, true];
+        yield 'u2_sf_gam1, group 5' => ['u2_sf_gam1', 5, true];
+        yield 'u2_sf_gam1, group 6' => ['u2_sf_gam1', 6, true];
+        yield 'u2_sf_gam1, group 7' => ['u2_sf_gam1', 7, true];
 
-        $applicationId = $this
-            ->postJsonApi(route('api:v1:applications.create'), [
-                'run-template' => 'consumer-individual',
-            ], [
-                'data' => [
-                    'type' => 'applications',
-                    'attributes' => [
-                        'finance-for-business-purposes' => 'No',
-                    ],
-                    'relationships' => [
-                        'group' => [
-                            'data' => [
-                                'type' => 'groups',
-                                'id' => "{$group->getKey()}",
-                            ],
-                        ],
-                        'owner' => [
-                            'data' => [
-                                'type' => 'users',
-                                'id' => "{$owner->getKey()}",
-                            ],
-                        ],
-                    ],
-                ],
-            ])
-            ->assertStatus(201)
-            ->json('data.id');
+        yield 'u3_sf_gam2, group 1' => ['u3_sf_gam2', 1, false];
+        yield 'u3_sf_gam2, group 2' => ['u3_sf_gam2', 2, false];
+        yield 'u3_sf_gam2, group 3' => ['u3_sf_gam2', 3, false];
+        yield 'u3_sf_gam2, group 4' => ['u3_sf_gam2', 4, true];
+        yield 'u3_sf_gam2, group 5' => ['u3_sf_gam2', 5, true];
+        yield 'u3_sf_gam2, group 6' => ['u3_sf_gam2', 6, true];
+        yield 'u3_sf_gam2, group 7' => ['u3_sf_gam2', 7, true];
 
-        /** @var \App\Models\Application\Application $application */
-        $application = Resources::getModel('applications')->with('owner', 'group', 'loan', 'parts', 'sub')->find($applicationId);
+        yield 'u4_sf_introducer1, group 1' => ['u4_sf_introducer1', 1, false];
+        yield 'u4_sf_introducer1, group 2' => ['u4_sf_introducer1', 2, false];
+        yield 'u4_sf_introducer1, group 3' => ['u4_sf_introducer1', 3, false];
+        yield 'u4_sf_introducer1, group 4' => ['u4_sf_introducer1', 4, true];
+        yield 'u4_sf_introducer1, group 5' => ['u4_sf_introducer1', 5, true];
+        yield 'u4_sf_introducer1, group 6' => ['u4_sf_introducer1', 6, true];
+        yield 'u4_sf_introducer1, group 7' => ['u4_sf_introducer1', 7, true];
 
-        $this->assertTrue($application->owner->is($owner));
-        $this->assertTrue($application->group->is($group));
-        $this->assertNotNull($application->sub);
+        yield 'u5_sf_introducer_support, group 1' => ['u5_sf_introducer_support', 1, false];
+        yield 'u5_sf_introducer_support, group 2' => ['u5_sf_introducer_support', 2, false];
+        yield 'u5_sf_introducer_support, group 3' => ['u5_sf_introducer_support', 3, false];
+        yield 'u5_sf_introducer_support, group 4' => ['u5_sf_introducer_support', 4, true];
+        yield 'u5_sf_introducer_support, group 5' => ['u5_sf_introducer_support', 5, true];
+        yield 'u5_sf_introducer_support, group 6' => ['u5_sf_introducer_support', 6, true];
+        yield 'u5_sf_introducer_support, group 7' => ['u5_sf_introducer_support', 7, true];
 
-        // Consumer individual
-        $this->assertEquals('2-5', $application->loan->kind_id);
-        $this->assertEquals('No', $application->loan->finance_for_business_purposes);
+        yield 'u6_sf_support, group 1' => ['u6_sf_support', 1, false];
+        yield 'u6_sf_support, group 2' => ['u6_sf_support', 2, false];
+        yield 'u6_sf_support, group 3' => ['u6_sf_support', 3, false];
+        yield 'u6_sf_support, group 4' => ['u6_sf_support', 4, true];
+        yield 'u6_sf_support, group 5' => ['u6_sf_support', 5, true];
+        yield 'u6_sf_support, group 6' => ['u6_sf_support', 6, true];
+        yield 'u6_sf_support, group 7' => ['u6_sf_support', 7, true];
+
+        yield 'u7_sf_introducer2, group 1' => ['u7_sf_introducer2', 1, false];
+        yield 'u7_sf_introducer2, group 2' => ['u7_sf_introducer2', 2, false];
+        yield 'u7_sf_introducer2, group 3' => ['u7_sf_introducer2', 3, false];
+        yield 'u7_sf_introducer2, group 4' => ['u7_sf_introducer2', 4, true];
+        yield 'u7_sf_introducer2, group 5' => ['u7_sf_introducer2', 5, true];
+        yield 'u7_sf_introducer2, group 6' => ['u7_sf_introducer2', 6, true];
+        yield 'u7_sf_introducer2, group 7' => ['u7_sf_introducer2', 7, true];
     }
 }
