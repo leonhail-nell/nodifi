@@ -246,7 +246,43 @@ class UsersTableSeeder extends UserSeeder
                         "attach_to_users_on_applications_updated" => 0,
                     ],
                     'groups'			=> ['1'], // auto incrememnt id, not reliable (confirm after seed)
-                ]
+                ],
+
+                // codecheck
+
+                [
+                    'active'			=> '1',
+                    'username' 			=> 'codecheck.user1',
+                    'email'    			=> 'codecheck.user1@nodifi.com.au',
+                    'password' 			=> 'W5n5A3L?s!F0',
+                    'roles'				=> ['5-1', '2-1'], // tenant app manager
+                    'user_settings'		=> [
+                        'bid' => 0,
+                        'b2b' => 1,
+                        'can_submit_app_own' => 1,
+                        'can_submit_app_others' => 1,
+                        'can_select_app_owner_own' => 1,
+                        'can_select_app_owner_others' => 1,
+                    ],
+                    'groups'			=> ['1'], // auto incrememnt id, not reliable (confirm after seed)
+                ],
+
+                [
+                    'active'			=> '1',
+                    'username' 			=> 'codecheck.user2',
+                    'email'    			=> 'codecheck.user2@nodifi.com.au',
+                    'password' 			=> 'wCIW$6{3~SNQ',
+                    'roles'				=> ['5-1'], // user
+                    'user_settings'		=> [
+                        'bid' => 0,
+                        'b2b' => 1,
+                        'can_submit_app_own' => 1,
+                        'can_submit_app_others' => 1,
+                        'can_select_app_owner_own' => 1,
+                        'can_select_app_owner_others' => 1,
+                    ],
+                    'groups'			=> ['1'], // auto incrememnt id, not reliable (confirm after seed)
+                ],
             ];
         }
     }
