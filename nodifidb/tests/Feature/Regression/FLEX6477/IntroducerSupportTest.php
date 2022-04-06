@@ -48,6 +48,17 @@ final class IntroducerSupportTest extends BaseTest
             ->assertJsonFragment(['name' => 'g7', 'can-own-applications' => 1]);
     }
 
+    /**
+     * This exists only to be able to run create tests for this actor exclusively.
+     *
+     * @test
+     * @dataProvider userProvider
+     */
+    public function it_can_initiate_an_application_flow_for_a_single_applicant_consumer_asset(string $username, int $owningGroup, bool $validGroupOwner)
+    {
+        parent::it_can_initiate_an_application_flow_for_a_single_applicant_consumer_asset(...func_get_args());
+    }
+
     public function userProvider(): iterable
     {
         // username, group to be used for app owner, whether or not the request succeeds
