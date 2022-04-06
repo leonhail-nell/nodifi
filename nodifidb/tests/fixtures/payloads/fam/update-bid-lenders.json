@@ -1,0 +1,7 @@
+{
+    "type": "bid-lenders",
+    "id": "{{ $id }}",
+    "attributes": {
+        "lender-name": "Testy Test"
+    }
+}

@@ -12,6 +12,7 @@ use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 use Laravel\Passport\Passport;
+use Resources;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\FactoryHelpers;
 use Tests\Concerns\YieldsResources;
@@ -83,6 +84,12 @@ abstract class FamResourceTest extends TenantedTestCase
             App::bind(BoxAppUser::class, FakeBoxAppUser::class);
         }
 
+        if ($resource === 'bid-lenders') {
+            $this->canCreateBidLender();
+
+            return;
+        }
+
         $payload = $this->payload("fam/create-{$resource}", [
             'applicationId' => $this->application->getKey(),
         ]);
@@ -131,13 +138,19 @@ abstract class FamResourceTest extends TenantedTestCase
             ->doUpdate($payload)
             ->assertOk();
 
-        $this->assertTrue(
-            $this->application->whereHas($relationship, function ($query) use ($related, $payload) {
-                $query->where(array_merge([
-                    'id' => $related->getKey(),
-                ], $this->normaliseAttributes(data_get($payload, 'attributes'))));
-            })->exists()
-        );
+        if ($resource === 'bid-lenders') {
+            Resources::getModel('bid-lenders')
+                ->where($this->normaliseAttributes(data_get($payload, 'attributes')))
+                ->exists();
+        } else {
+            $this->assertTrue(
+                $this->application->whereHas($relationship, function ($query) use ($related, $payload) {
+                    $query->where(array_merge([
+                        'id' => $related->getKey(),
+                    ], $this->normaliseAttributes(data_get($payload, 'attributes'))));
+                })->exists()
+            );
+        }
     }
 
     /**
@@ -200,5 +213,70 @@ abstract class FamResourceTest extends TenantedTestCase
                 return [str_replace('-', '_', $key) => $value];
             })
             ->all();
+    }
+
+    protected function canCreateBidLender(?Application $application = null)
+    {
+        $application ??= $this->application;
+
+        $bid = $application->bid()->save(
+            FactoryHelpers::factory('bids')->make()
+        );
+
+        $payload = $this->payload('fam/create-bid-lenders', [
+            'applicationId' => $application->getKey(),
+            'bidId' => $bid->getKey(),
+        ]);
+
+        $this
+            ->withResourceType('bid-lenders')
+            ->doCreate($payload)
+            ->assertStatus(201);
+
+        $this->assertSame(1, $application->bidLenders()->count());
+    }
+
+    protected function cannotCreateBidLender(?Application $application = null)
+    {
+        $application ??= $this->application;
+
+        $bid = $application->bid()->save(
+            FactoryHelpers::factory('bids')->make()
+        );
+
+        $payload = $this->payload('fam/create-bid-lenders', [
+            'bidId' => $bid->getKey(),
+        ]);
+
+        $this
+            ->withResourceType('bid-lenders')
+            ->doCreate($payload)
+            ->assertForbidden();
+
+        $this->assertTrue(
+            $application->has('bidLenders')->doesntExist()
+        );
+    }
+
+    protected function cannotUpdateBidLender(?Application $application = null)
+    {
+        $application ??= $this->application;
+
+        $bid = $application->bid()->save(
+            FactoryHelpers::factory('bids')->make()
+        );
+
+        $payload = $this->payload('fam/update-bid-lenders', [
+            'id' => $bid->getKey(),
+        ]);
+
+        $this
+            ->withResourceType('bid-lenders')
+            ->doCreate($payload)
+            ->assertForbidden();
+
+        $this->assertTrue(
+            $application->bidLenders()->where($this->normaliseAttributes(data_get($payload, 'attributes')))->doesntExist()
+        );
     }
 }

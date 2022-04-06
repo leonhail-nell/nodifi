@@ -92,8 +92,14 @@ final class TenantAppManagerTest extends FamResourceTest
             App::bind(BoxAppUser::class, FakeBoxAppUser::class);
         }
 
-        /** @var \App\Models\Application $application */
+        /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->state('owned')->create();
+
+        if ($resource === 'bid-lenders') {
+            $this->canCreateBidLender($application);
+
+            return;
+        }
 
         $payload = $this->payload("fam/create-{$resource}", [
             'applicationId' => $application->getKey(),
@@ -121,6 +127,12 @@ final class TenantAppManagerTest extends FamResourceTest
         $application = FactoryHelpers::factory('applications')->state('owned')->create();
 
         $related = $this->attachRelationship($resource, $relationship, $application);
+
+        if ($resource === 'bid-lenders') {
+            $this->cannotUpdateBidLender($application);
+
+            return;
+        }
 
         $payload = $this->payload("fam/update-{$resource}", [
             'id' => $related->getKey(),

@@ -40,8 +40,14 @@ abstract class GroupAppTest extends FamResourceTest
      */
     public function cannot_create_resources_in_a_group_they_are_not_in(string $resource, string $relationship)
     {
-        /** @var \App\Models\Application $application */
+        /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->state('owned')->create();
+
+        if ($resource === 'bid-lenders') {
+            $this->cannotCreateBidLender($application);
+
+            return;
+        }
 
         $payload = $this->payload("fam/create-{$resource}", [
             'applicationId' => $application->getKey(),
@@ -67,6 +73,12 @@ abstract class GroupAppTest extends FamResourceTest
         $application = FactoryHelpers::factory('applications')->state('owned')->create();
 
         $related = $this->attachRelationship($resource, $relationship, $application);
+
+        if ($resource === 'bid-lenders') {
+            $this->cannotUpdateBidLender($application);
+
+            return;
+        }
 
         $payload = $this->payload("fam/update-{$resource}", [
             'id' => $related->getKey(),

@@ -89,6 +89,12 @@ final class RegisteredUserTest extends FamResourceTest
 
         $related = $this->attachRelationship($resource, $relationship, $application);
 
+        if ($resource === 'bid-lenders') {
+            $this->cannotUpdateBidLender($application);
+
+            return;
+        }
+
         $payload = $this->payload("fam/update-{$resource}", [
             'id' => $related->getKey(),
         ]);
