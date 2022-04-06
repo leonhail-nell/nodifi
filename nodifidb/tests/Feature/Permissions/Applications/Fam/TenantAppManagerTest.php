@@ -2,6 +2,9 @@
 
 namespace Tests\Feature\Permissions\Applications\Fam;
 
+use App;
+use App\Http\Helpers\Boxapi\BoxAppUser;
+use App\Http\Helpers\Boxapi\FakeBoxAppUser;
 use App\User;
 use Tests\Concerns\FactoryHelpers;
 
@@ -86,7 +89,7 @@ final class TenantAppManagerTest extends FamResourceTest
     public function can_create_resources_in_a_group_they_are_not_in(string $resource, string $relationship)
     {
         if (in_array($resource, ['boxes'])) {
-            $this->markTestSkipped('Creating a `boxes` resource requires external API call.');
+            App::bind(BoxAppUser::class, FakeBoxAppUser::class);
         }
 
         /** @var \App\Models\Application $application */
@@ -110,6 +113,10 @@ final class TenantAppManagerTest extends FamResourceTest
      */
     public function can_update_resources_in_a_group_they_are_not_in(string $resource, string $relationship)
     {
+        if ($resource === 'boxes') {
+            App::bind(BoxAppUser::class, FakeBoxAppUser::class);
+        }
+
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->state('owned')->create();
 

@@ -2,6 +2,9 @@
 
 namespace Tests\Feature\Permissions\Applications\Fam;
 
+use App;
+use App\Http\Helpers\Boxapi\BoxAppUser;
+use App\Http\Helpers\Boxapi\FakeBoxAppUser;
 use App\Models\Application\Application;
 use App\Models\Application\BidLender;
 use App\User;
@@ -77,7 +80,7 @@ abstract class FamResourceTest extends TenantedTestCase
     public function can_create_a_resource(string $resource, string $relationship)
     {
         if (in_array($resource, ['boxes'])) {
-            $this->markTestSkipped('Creating a `boxes` resource requires external API call.');
+            App::bind(BoxAppUser::class, FakeBoxAppUser::class);
         }
 
         $payload = $this->payload("fam/create-{$resource}", [
@@ -113,6 +116,10 @@ abstract class FamResourceTest extends TenantedTestCase
      */
     public function can_update_a_resource(string $resource, string $relationship)
     {
+        if ($resource === 'boxes') {
+            App::bind(BoxAppUser::class, FakeBoxAppUser::class);
+        }
+
         $related = $this->attachRelationship($resource, $relationship);
 
         $payload = $this->payload("fam/update-{$resource}", [

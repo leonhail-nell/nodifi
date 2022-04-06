@@ -1,0 +1,7 @@
+{
+    "type": "boxes",
+    "id": "{{ $id }}",
+    "attributes": {
+        "folder": "9999999"
+    }
+}
