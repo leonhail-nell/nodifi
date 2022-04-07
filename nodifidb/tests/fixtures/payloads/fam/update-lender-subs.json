@@ -1,0 +1,7 @@
+{
+    "type": "lender-subs",
+    "id": "{{ $id }}",
+    "attributes": {
+        "name": "Changed name"
+    }
+}

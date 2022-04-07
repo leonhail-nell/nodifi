@@ -1,0 +1,15 @@
+{
+    "type": "lender-subs",
+    "attributes": {
+        "name": "{{ $name ?? 'Test Lender Sub' }}",
+        "external-reference": "{{ $externalReference ?? uniqid() }}"
+    },
+    "relationships": {
+        "application": {
+            "data": {
+                "type": "applications",
+                "id": "{{ $applicationId }}"
+            }
+        }
+    }
+}
