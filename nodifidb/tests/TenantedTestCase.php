@@ -53,6 +53,7 @@ abstract class TenantedTestCase extends TestCase
         // tenant database created in testing to cover most testint cases.
         $this->initUniversalTenant();
 
+        // Don't use the ThrottleRequests middleware, as we will otherwise hit limits. Repeatedly.
         $this->withoutMiddleware([
             ThrottleRequests::class,
         ]);
