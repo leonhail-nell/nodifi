@@ -78,8 +78,6 @@ class SendEmailTest extends TestCase
         });
 
         Mail::assertSent(SendMail::class, function (SendMail $mail) {
-            dd($mail->cc, $mail->bcc, $mail->to);
-
             return $mail->data->active_theme === 'WIP'
                 && $mail->data->subject === 'This is the subject'
                 && $mail->data->body === 'This is the body'
