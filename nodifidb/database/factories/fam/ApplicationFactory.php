@@ -36,6 +36,15 @@ $factory->state(Application::class, 'grouped', function () {
 });
 
 $factory
+    ->state(Application::class, 'draft', fn () => [
+        'archived_at' => null,
+    ])
+    ->afterCreatingState(Application::class, 'draft', function (Application $application) {
+        $application->sub()->create();
+        $application->users()->attach($application->owner_user_id);
+    });
+
+$factory
     ->state(Application::class, 'with-address', fn () => [])
     ->afterCreatingState(Application::class, 'with-address', function (Application $application) {
         $application->addresses()->save(
