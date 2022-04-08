@@ -4,6 +4,7 @@ namespace Tests\Feature\Filtering;
 
 use App\User;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
+use Illuminate\Database\Eloquent\FactoryBuilder;
 use Laravel\Passport\Passport;
 use Tests\Concerns\FactoryHelpers;
 use Tests\Concerns\FiltersJsonApiRequests;
@@ -23,21 +24,34 @@ class MyAppsTest extends TenantedTestCase
         Passport::actingAs($this->actor = $this->resolveActor('admin'));
     }
 
-    /** @test */
-    public function it_returns_draft_applications()
+    /**
+     * @test
+     * @dataProvider filterProvider
+     */
+    public function it_returns_my_applications(array $states, string $filter)
     {
-        $application = FactoryHelpers::factory('applications')->states('draft', 'with-loan')->create([
+        $application = tap(FactoryHelpers::factory('applications'), function (FactoryBuilder $builder) use ($states) {
+            if (! empty($states)) {
+                $builder->states(...$states);
+            }
+        })->create([
             'owner_user_id' => $this->actor->id,
         ]);
 
         $this
             ->withResourceType('users')
-            ->doReadRelated(
-                $this->actor,
-                'applications',
-                ['filter' => ['[archived-at=null;sub.sf-lead=null;loan!=null;owner.active=1]']]
-            )
+            ->doReadRelated($this->actor, 'applications', ['filter' => [$filter]])
             ->willSeeType('applications')
             ->assertFetchedMany($application);
+    }
+
+    public function filterProvider(): iterable
+    {
+        yield 'drafts' => [['draft', 'with-loan'], '[archived-at=null;sub.sf-lead=null;loan!=null;owner.active=1]'];
+        yield 'submitted' => [[], '[archived-at=null;sub.sf-lead!=null;sub.status!=Closed;sub.status!=Closed - Lost;sub.status!=Closed - Won;sub.stage!=Won;sub.stage!=Lost;owner.active=1]'];
+        yield 'settled' => [[], '[[sub.sf-opportunity!=null;sub.status=Closed;sub.stage=Won],sub.status=Closed - Won;archived-at=null;owner.active=1]'];
+        yield 'lost' => [[], '[[sub.sf-lead!=null;sub.status=Closed;sub.stage=Lost],sub.status=Closed - Lost;archived-at=null;owner.active=1]'];
+        yield 'archive' => [[], '[archived-at!=null;owner.active=1]'];
+        yield 'scenario' => [[], '[archived-at=null;sub.sf-scenario!=null;loan=null;owner.active=1]'];
     }
 }
