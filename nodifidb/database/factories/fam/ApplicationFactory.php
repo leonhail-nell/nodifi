@@ -53,6 +53,12 @@ $factory
     });
 
 $factory
+    ->state(Application::class, 'with-loan', fn () => [])
+    ->afterCreatingState(Application::class, 'with-loan', function (Application $application) {
+        $application->loan()->create();
+    });
+
+$factory
     ->state(Application::class, 'consumer-individual', function () {
         return [
             'group_id' => Resources::getModel('groups')->first(),
