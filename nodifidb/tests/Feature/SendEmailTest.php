@@ -275,12 +275,6 @@ class SendEmailTest extends TenantedTestCase
                 && $mail->data->body['tenant'] === 'nodifi';
         });
     }
-
-    public function emailDataProvider(): iterable
-    {
-        yield 'getregisteredUserEmailBody' => ['getregisteredUserEmailBody'];
-        yield 'getsubmittedAppEmailBody' => ['getsubmittedAppEmailBody'];
-    }
 }
 
 class EmailSender
