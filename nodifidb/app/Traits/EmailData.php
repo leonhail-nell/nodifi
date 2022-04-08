@@ -96,7 +96,7 @@ trait EmailData
 
     public function getInviteApplicantEmailBody($data)
     {
-        $urlRedirect = $data->urlRedirect;
+        $urlRedirect = $data->urlRedirect ?? null;
         $guid = $data->application->guid;
         $user = $data->user;
 
