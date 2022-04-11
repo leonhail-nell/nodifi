@@ -21,6 +21,10 @@ $factory->state(Application::class, 'ownerless', [
     'owner_user_id' => null,
 ]);
 
+$factory->state(Application::class, 'ungrouped', [
+    'group_id' => null,
+]);
+
 $factory->state(Application::class, 'owned', function () {
     return [
         'owner_user_id' => FactoryHelpers::factory('users'),

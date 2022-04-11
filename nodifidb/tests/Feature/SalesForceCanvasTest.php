@@ -216,8 +216,9 @@ class SalesForceCanvasTest extends TenantedTestCase
         $this->assertSame(1, $user->tokens()->count());
         $this->assertTrue(Resources::getModel('applications')::where('guid', $guid)->exists());
 
-        tap(Resources::getModel('applications')->firstWhere('guid', $guid), function (Application $application) use ($user) {
+        tap(Resources::getModel('applications')->with('owner', 'group')->firstWhere('guid', $guid), function (Application $application) use ($user) {
             $this->assertTrue($application->owner->is($user));
+            $this->assertTrue($application->group->is($user->groups->first()));
             $this->assertTrue($application->users()->where('user_id', $user->id)->exists());
             $this->assertTrue($application->has('calculation')->exists());
             $this->assertTrue($application->whereHas('loan', function ($query) {

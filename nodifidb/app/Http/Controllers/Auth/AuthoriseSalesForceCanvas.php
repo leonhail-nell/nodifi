@@ -116,7 +116,8 @@ class AuthoriseSalesForceCanvas extends Controller
      */
     private function ensureUserExists(): void
     {
-        $this->user = Resources::getModel('users')::firstWhere('username', $this->request->input('nodifiUserData.nodifiUsername'));
+        $this->user = Resources::getModel('users')::with('groups')
+            ->firstWhere('username', $this->request->input('nodifiUserData.nodifiUsername'));
 
         abort_if(is_null($this->user), 400, 'User does not exist.');
 
@@ -134,6 +135,7 @@ class AuthoriseSalesForceCanvas extends Controller
             ]);
 
             ConsumerIndividual::make($application)
+                ->withGroup($this->user->groups->first())
                 ->withLoan([
                     'loan_type' => 'Asset Finance',
                 ])
