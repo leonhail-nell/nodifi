@@ -781,7 +781,7 @@ class UsersTableSeeder extends UserSeeder
                     'groups'			=> ['5'], // auto incrememnt id, not reliable (confirm after seed)
                 ],
 
-                // dealercell
+                // dealercell 1 (have added dealercell.user2 further down this seeder)
 
                 [
                     'active'			=> '1',
@@ -844,6 +844,20 @@ class UsersTableSeeder extends UserSeeder
                         'can_select_app_owner_others' => 1,
                     ],
                     'groups'			=> ['1'], // auto incrememnt id, not reliable (confirm after seed)
+                ],
+
+                // dealercell 2
+
+                [
+                    'active'			=> '1',
+                    'username' 			=> 'dealercell.user2',
+                    'email'    			=> 'dealercell.user2@nodifi.com.au',
+                    'password' 			=> 'xx%1=2*nk,:Wii$r',
+                    'roles'				=> ['5-1', '4-1'], // group app manager
+                    'user_settings'		=> [
+                        'bid' => 0,
+                        'b2b' => 1,
+                    ],
                 ],
             ];
         }
