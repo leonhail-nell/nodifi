@@ -3,7 +3,6 @@
 namespace App\Nodifi\Services;
 
 use App\Events\Application\Invited;
-use App\Http\Helpers\DataHelpers;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\TenantUserHelpers;
 use App\Nodifi\Service;
@@ -74,18 +73,11 @@ class InviteApplicantService extends Service
 
     private function getUser($email, $firstName, $lastName)
     {
-        $user = Resources::getClass('users')::where('email', $email)->where('active', 1);
-
-        if ($user->exists()) {
-            $user = $user->first();
-        } else {
-            $user = Resources::getClass('users')::create([
-                'username' => TenantUserHelpers::createUsername($firstName, $lastName),
-                'email' => $email,
-                'active' => 1,
-            ]);
-        }
-
-        return $user;
+        return Resources::getClass('users')::firstOrCreate([
+            'email' => $email,
+            'active' => 1,
+        ], [
+            'username' => TenantUserHelpers::createUsername($firstName, $lastName),
+        ]);
     }
 }
