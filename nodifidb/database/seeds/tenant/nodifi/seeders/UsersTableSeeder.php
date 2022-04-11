@@ -44,6 +44,9 @@ class UsersTableSeeder extends UserSeeder
                 ],
             ];
         } else {
+            $groupIds = $this->getIdsForGroupDependencies([
+                'dealercell'
+            ]);
 
             /**
              * note:
@@ -781,7 +784,7 @@ class UsersTableSeeder extends UserSeeder
                     'groups'			=> ['5'], // auto incrememnt id, not reliable (confirm after seed)
                 ],
 
-                // dealercell
+                // dealercell 1 (have added dealercell.user2 further down this seeder)
 
                 [
                     'active'			=> '1',
@@ -793,6 +796,7 @@ class UsersTableSeeder extends UserSeeder
                         'bid' => 0,
                         'b2b' => 1,
                     ],
+                    'groups'			=> $groupIds['dealercell'],
                 ],
 
                 // gcfg-test (Genesis Chain Financial Group Test)
@@ -845,6 +849,40 @@ class UsersTableSeeder extends UserSeeder
                     ],
                     'groups'			=> ['1'], // auto incrememnt id, not reliable (confirm after seed)
                 ],
+
+                // dealercell 2
+
+                [
+                    'active'			=> '1',
+                    'username' 			=> 'dealercell.user2',
+                    'email'    			=> 'dealercell.user2@nodifi.com.au',
+                    'password' 			=> 'xx%1=2*nk,:Wii$r',
+                    'roles'				=> ['5-1', '4-1'], // group app manager
+                    'user_settings'		=> [
+                        'bid' => 0,
+                        'b2b' => 1,
+                    ],
+                    'groups'			=> $groupIds['dealercell'],
+                    
+                ],
+
+                // dealercell 3
+
+                [
+                    'active'			=> '1',
+                    'username' 			=> 'dealercell.user3',
+                    'email'    			=> 'dealercell.user3@nodifi.com.au',
+                    'password' 			=> 'Bg84vYir6=GN-AVv',
+                    'roles'				=> ['5-1'], // user
+                    'user_settings'		=> [
+                        'bid' => 0,
+                        'b2b' => 1,
+                    ],
+                    'groups'			=> $groupIds['dealercell'],
+                    
+                ],
+
+                // test
             ];
         }
     }
