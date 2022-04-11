@@ -7,6 +7,7 @@ use App\Models\Application\Group;
 use App\Nodifi\Service;
 use App\Nodifi\Services\CalculateService;
 use Faker\Generator as Faker;
+use Illuminate\Support\Facades\Date;
 use Tests\Concerns\FactoryHelpers;
 
 $factory->define(Application::class, function (Faker $faker) {
@@ -41,6 +42,50 @@ $factory
     ])
     ->afterCreatingState(Application::class, 'draft', function (Application $application) {
         $application->sub()->create();
+        $application->users()->attach($application->owner_user_id);
+    });
+
+$factory
+    ->state(Application::class, 'submitted', fn () => [
+        'archived_at' => null,
+    ])
+    ->afterCreatingState(Application::class, 'submitted', function (Application $application) {
+        $application->sub()->save(FactoryHelpers::factory('subs')->state('submitted')->make());
+        $application->users()->attach($application->owner_user_id);
+    });
+
+$factory
+    ->state(Application::class, 'settled', fn () => [
+        'archived_at' => null,
+    ])
+    ->afterCreatingState(Application::class, 'settled', function (Application $application) {
+        $application->sub()->save(FactoryHelpers::factory('subs')->state('settled')->make());
+        $application->users()->attach($application->owner_user_id);
+    });
+
+$factory
+    ->state(Application::class, 'lost', fn () => [
+        'archived_at' => null,
+    ])
+    ->afterCreatingState(Application::class, 'lost', function (Application $application) {
+        $application->sub()->save(FactoryHelpers::factory('subs')->state('lost')->make());
+        $application->users()->attach($application->owner_user_id);
+    });
+
+$factory
+    ->state(Application::class, 'archived', fn () => [
+        'archived_at' => Date::now(),
+    ])
+    ->afterCreatingState(Application::class, 'archived', function (Application $application) {
+        $application->users()->attach($application->owner_user_id);
+    });
+
+$factory
+    ->state(Application::class, 'scenario', fn () => [
+        'archived_at' => null,
+    ])
+    ->afterCreatingState(Application::class, 'scenario', function (Application $application) {
+        $application->sub()->save(FactoryHelpers::factory('subs')->state('scenario')->make());
         $application->users()->attach($application->owner_user_id);
     });
 

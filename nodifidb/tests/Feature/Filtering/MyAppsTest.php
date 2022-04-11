@@ -48,10 +48,10 @@ class MyAppsTest extends TenantedTestCase
     public function filterProvider(): iterable
     {
         yield 'drafts' => [['draft', 'with-loan'], '[archived-at=null;sub.sf-lead=null;loan!=null;owner.active=1]'];
-        yield 'submitted' => [[], '[archived-at=null;sub.sf-lead!=null;sub.status!=Closed;sub.status!=Closed - Lost;sub.status!=Closed - Won;sub.stage!=Won;sub.stage!=Lost;owner.active=1]'];
-        yield 'settled' => [[], '[[sub.sf-opportunity!=null;sub.status=Closed;sub.stage=Won],sub.status=Closed - Won;archived-at=null;owner.active=1]'];
-        yield 'lost' => [[], '[[sub.sf-lead!=null;sub.status=Closed;sub.stage=Lost],sub.status=Closed - Lost;archived-at=null;owner.active=1]'];
-        yield 'archive' => [[], '[archived-at!=null;owner.active=1]'];
-        yield 'scenario' => [[], '[archived-at=null;sub.sf-scenario!=null;loan=null;owner.active=1]'];
+        yield 'submitted' => [['submitted'], '[archived-at=null;sub.sf-lead!=null;sub.status!=Closed;sub.status!=Closed - Lost;sub.status!=Closed - Won;sub.stage!=Won;sub.stage!=Lost;owner.active=1]'];
+        yield 'settled' => [['settled'], '[[sub.sf-opportunity!=null;sub.status=Closed;sub.stage=Won],sub.status=Closed - Won;archived-at=null;owner.active=1]'];
+        yield 'lost' => [['lost'], '[[sub.sf-lead!=null;sub.status=Closed;sub.stage=Lost],sub.status=Closed - Lost;archived-at=null;owner.active=1]'];
+        yield 'archive' => [['archived'], '[archived-at!=null;owner.active=1]'];
+        yield 'scenario' => [['scenario'], '[archived-at=null;sub.sf-scenario!=null;loan=null;owner.active=1]'];
     }
 }
