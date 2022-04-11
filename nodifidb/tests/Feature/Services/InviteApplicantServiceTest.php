@@ -4,7 +4,9 @@ namespace Tests\Feature\Services;
 
 use App\Events\Application\Invited;
 use App\Events\Services\TriggeredService;
+use App\Models\Mail\SendMail;
 use Event;
+use Illuminate\Support\Facades\Mail;
 use Resources;
 use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
@@ -288,5 +290,34 @@ class InviteApplicantServiceTest extends TenantedTestCase
 
         Event::assertNotDispatched(TriggeredService::class);
         Event::assertNotDispatched(Invited::class);
+    }
+
+    /** @test */
+    public function it_sends_the_applicant_invitation_email()
+    {
+        Mail::fake();
+
+        $application = FactoryHelpers::factory('applications')->state('guest')->create();
+
+        $this
+            ->postJson(route('run-service', 'invite'), [
+                'data' => [
+                    'application' => $application->getKey(),
+                    'email' => 'michael.dyrynda@nodifi.test',
+                    'first-name' => 'Michael',
+                    'last-name' => 'Dyrynda',
+                ],
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertOk()
+            ->assertJsonFragment([
+                'email' => 'michael.dyrynda@nodifi.test',
+                'application' => $application->getKey(),
+            ]);
+
+        Mail::assertSent(SendMail::class, function (SendMail $mail) {
+            return $mail->hasTo('michael.dyrynda@nodifi.test')
+                && $mail->hasBcc(config('mail.bcc.web_support.address'))
+                && $mail->data->template === 'emails/templates/users/applicant/invite-to-edit';
+        });
     }
 }
