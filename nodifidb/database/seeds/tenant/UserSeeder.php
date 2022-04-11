@@ -4,6 +4,7 @@ namespace Database\Seeds\Tenant;
 
 use App\User;
 use Illuminate\Database\Seeder;
+use App\Models\Application\Group;
 
 class UserSeeder extends Seeder
 {
@@ -20,6 +21,39 @@ class UserSeeder extends Seeder
     protected function data(): array
     {
         return [];
+    }
+    /**
+     *
+     * getIdsForGroupDependencies
+     *
+     * returns an assosiative array of slugs and ids, e.g.
+     * [
+     *      ["group-a"] => 12,
+     *      ["group-b"] => 145,
+     *      ["group-c"] => 22,
+     * ],
+     * matching the slugs passed in 'slugs' argument array e.g.
+     *
+     * ["group-a","group-b","group-c"]
+     *
+     * if groups are not found for all slugs, it will dump an error message
+     *
+     */
+    protected function getIdsForGroupDependencies(array $slugs): array
+    {
+        $groupIds = [];
+
+        foreach ($slugs as $slug) {
+            $groupId = Group::where('slug', $slug)->pluck('id')->first();
+
+            if (is_null($groupId)) {
+                throw new \ErrorException("Error. Group dependency '$slug' not found");
+            }
+
+            $groupIds[$slug] = $groupId;
+        }
+        
+        return $groupIds;
     }
 
     private function insert(array $userData): void

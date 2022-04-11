@@ -44,6 +44,9 @@ class UsersTableSeeder extends UserSeeder
                 ],
             ];
         } else {
+            $groupIds = $this->getIdsForGroupDependencies([
+                'dealercell'
+            ]);
 
             /**
              * note:
@@ -793,6 +796,7 @@ class UsersTableSeeder extends UserSeeder
                         'bid' => 0,
                         'b2b' => 1,
                     ],
+                    'groups'			=> $groupIds['dealercell'],
                 ],
 
                 // gcfg-test (Genesis Chain Financial Group Test)
@@ -858,6 +862,8 @@ class UsersTableSeeder extends UserSeeder
                         'bid' => 0,
                         'b2b' => 1,
                     ],
+                    'groups'			=> $groupIds['dealercell'],
+                    
                 ],
             ];
         }
