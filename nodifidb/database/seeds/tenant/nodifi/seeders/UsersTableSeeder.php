@@ -44,8 +44,25 @@ class UsersTableSeeder extends UserSeeder
                 ],
             ];
         } else {
+
+            /**
+             *
+             * Groups
+             *
+             * Get the group ids via gorup slug, so we can relate users to those groups e.g.
+             * to relate a user to the 'nodifi' group:
+             *
+             * [
+             *     // ...
+             *    'groups'	=> $groupIds['nodifi'],
+             * ]
+             *
+             * If the group slugs passed to getIdsForGroupDependencies are not found, an error will be thrown
+             */
+
             $groupIds = $this->getIdsForGroupDependencies([
-                'dealercell'
+                'nodifi',
+                'dealercell',
             ]);
 
             /**
@@ -220,7 +237,7 @@ class UsersTableSeeder extends UserSeeder
                         'bid' => 0,
                         'b2b' => 1,
                     ],
-                    'groups'			=> ['1'], // auto incrememnt id, not reliable (confirm after seed)
+                    'groups'			=> $groupIds['nodifi'],
                 ],
                 [
                     'active'			=> '1',
@@ -232,7 +249,7 @@ class UsersTableSeeder extends UserSeeder
                         'bid' => 0,
                         'b2b' => 1,
                     ],
-                    'groups'			=> ['1'], // auto incrememnt id, not reliable (confirm after seed)
+                    'groups'			=> $groupIds['nodifi'],
                 ],
                 [
                     'active'			=> '1',
@@ -244,7 +261,7 @@ class UsersTableSeeder extends UserSeeder
                         'bid' => 0,
                         'b2b' => 1,
                     ],
-                    'groups'			=> ['1'], // auto incrememnt id, not reliable (confirm after seed)
+                    'groups'			=> $groupIds['nodifi'],
                 ],
                 [
                     'active'			=> '1',
@@ -256,7 +273,7 @@ class UsersTableSeeder extends UserSeeder
                         'bid' => 0,
                         'b2b' => 1,
                     ],
-                    'groups'			=> ['1'], // auto incrememnt id, not reliable (confirm after seed)
+                    'groups'			=> $groupIds['nodifi'],
                 ],
                 [
                     'active'			=> '1',
@@ -268,7 +285,7 @@ class UsersTableSeeder extends UserSeeder
                         'bid' => 0,
                         'b2b' => 1,
                     ],
-                    'groups'			=> ['1'], // auto incrememnt id, not reliable (confirm after seed)
+                    'groups'			=> $groupIds['nodifi'],
                 ],
                 [
                     'active'			=> '1',
@@ -280,7 +297,7 @@ class UsersTableSeeder extends UserSeeder
                         'bid' => 0,
                         'b2b' => 1,
                     ],
-                    'groups'			=> ['1'], // auto incrememnt id, not reliable (confirm after seed)
+                    'groups'			=> $groupIds['nodifi'],
                 ],
                 [
                     'active'			=> '1',
@@ -292,7 +309,7 @@ class UsersTableSeeder extends UserSeeder
                         'bid' => 0,
                         'b2b' => 1,
                     ],
-                    'groups'			=> ['1'], // auto incrememnt id, not reliable (confirm after seed)
+                    'groups'			=> $groupIds['nodifi'],
                 ],
                 [
                     'active'			=> '1',
@@ -304,7 +321,7 @@ class UsersTableSeeder extends UserSeeder
                         'bid' => 0,
                         'b2b' => 1,
                     ],
-                    'groups'			=> ['1'], // auto incrememnt id, not reliable (confirm after seed)
+                    'groups'			=> $groupIds['nodifi'],
                 ],
                 [
                     'active'			=> '1',
@@ -316,7 +333,7 @@ class UsersTableSeeder extends UserSeeder
                         'bid' => 0,
                         'b2b' => 1,
                     ],
-                    'groups'			=> ['1'], // auto incrememnt id, not reliable (confirm after seed)
+                    'groups'			=> $groupIds['nodifi'],
                 ],
                 [
                     'active'			=> '1',
@@ -328,7 +345,7 @@ class UsersTableSeeder extends UserSeeder
                         'bid' => 0,
                         'b2b' => 1,
                     ],
-                    'groups'			=> ['1'], // auto incrememnt id, not reliable (confirm after seed)
+                    'groups'			=> $groupIds['nodifi'],
                 ],
 
                 // test users 11 - 20
@@ -343,6 +360,7 @@ class UsersTableSeeder extends UserSeeder
                         'bid' => 1, // bid user (chris requested this)
                         'b2b' => 1,
                     ],
+                    'groups'			=> $groupIds['nodifi'],
                 ],
                 [
                     'active'			=> '1',
@@ -354,6 +372,7 @@ class UsersTableSeeder extends UserSeeder
                         'bid' => 0,
                         'b2b' => 1,
                     ],
+                    'groups'			=> $groupIds['nodifi'],
                 ],
                 [
                     'active'			=> '1',
@@ -365,6 +384,7 @@ class UsersTableSeeder extends UserSeeder
                         'bid' => 0,
                         'b2b' => 1,
                     ],
+                    'groups'			=> $groupIds['nodifi'],
                 ],
                 [
                     'active'			=> '1',
@@ -376,6 +396,7 @@ class UsersTableSeeder extends UserSeeder
                         'bid' => 0,
                         'b2b' => 1,
                     ],
+                    'groups'			=> $groupIds['nodifi'],
                 ],
                 [
                     'active'			=> '1',
@@ -387,6 +408,7 @@ class UsersTableSeeder extends UserSeeder
                         'bid' => 0,
                         'b2b' => 1,
                     ],
+                    'groups'			=> $groupIds['nodifi'],
                 ],
                 [
                     'active'			=> '1',
@@ -398,6 +420,7 @@ class UsersTableSeeder extends UserSeeder
                         'bid' => 0,
                         'b2b' => 1,
                     ],
+                    'groups'			=> $groupIds['nodifi'],
                 ],
                 [
                     'active'			=> '1',
@@ -409,6 +432,7 @@ class UsersTableSeeder extends UserSeeder
                         'bid' => 0,
                         'b2b' => 1,
                     ],
+                    'groups'			=> $groupIds['nodifi'],
                 ],
                 [
                     'active'			=> '1',
@@ -420,6 +444,7 @@ class UsersTableSeeder extends UserSeeder
                         'bid' => 0,
                         'b2b' => 1,
                     ],
+                    'groups'			=> $groupIds['nodifi'],
                 ],
                 [
                     'active'			=> '1',
@@ -431,6 +456,7 @@ class UsersTableSeeder extends UserSeeder
                         'bid' => 0,
                         'b2b' => 1,
                     ],
+                    'groups'			=> $groupIds['nodifi'],
                 ],
                 [
                     'active'			=> '1',
@@ -442,6 +468,7 @@ class UsersTableSeeder extends UserSeeder
                         'bid' => 0,
                         'b2b' => 1,
                     ],
+                    'groups'			=> $groupIds['nodifi'],
                 ],
 
                 // test users 21 - 30
@@ -456,6 +483,7 @@ class UsersTableSeeder extends UserSeeder
                         'bid' => 1,
                         'b2b' => 1,
                     ],
+                    'groups'			=> $groupIds['nodifi'],
                 ],
                 [
                     'active'			=> '1',
@@ -467,6 +495,7 @@ class UsersTableSeeder extends UserSeeder
                         'bid' => 1,
                         'b2b' => 1,
                     ],
+                    'groups'			=> $groupIds['nodifi'],
                 ],
                 [
                     'active'			=> '1',
@@ -478,6 +507,7 @@ class UsersTableSeeder extends UserSeeder
                         'bid' => 1,
                         'b2b' => 1,
                     ],
+                    'groups'			=> $groupIds['nodifi'],
                 ],
                 [
                     'active'			=> '1',
@@ -489,6 +519,7 @@ class UsersTableSeeder extends UserSeeder
                         'bid' => 1,
                         'b2b' => 1,
                     ],
+                    'groups'			=> $groupIds['nodifi'],
                 ],
                 [
                     'active'			=> '1',
@@ -500,6 +531,7 @@ class UsersTableSeeder extends UserSeeder
                         'bid' => 1,
                         'b2b' => 1,
                     ],
+                    'groups'			=> $groupIds['nodifi'],
                 ],
                 [
                     'active'			=> '1',
@@ -511,6 +543,7 @@ class UsersTableSeeder extends UserSeeder
                         'bid' => 1,
                         'b2b' => 1,
                     ],
+                    'groups'			=> $groupIds['nodifi'],
                 ],
                 [
                     'active'			=> '1',
@@ -522,6 +555,7 @@ class UsersTableSeeder extends UserSeeder
                         'bid' => 1,
                         'b2b' => 1,
                     ],
+                    'groups'			=> $groupIds['nodifi'],
                 ],
                 [
                     'active'			=> '1',
@@ -533,6 +567,7 @@ class UsersTableSeeder extends UserSeeder
                         'bid' => 1,
                         'b2b' => 1,
                     ],
+                    'groups'			=> $groupIds['nodifi'],
                 ],
                 [
                     'active'			=> '1',
@@ -544,6 +579,7 @@ class UsersTableSeeder extends UserSeeder
                         'bid' => 1,
                         'b2b' => 1,
                     ],
+                    'groups'			=> $groupIds['nodifi'],
                 ],
                 [
                     'active'			=> '1',
@@ -555,6 +591,7 @@ class UsersTableSeeder extends UserSeeder
                         'bid' => 1,
                         'b2b' => 1,
                     ],
+                    'groups'			=> $groupIds['nodifi'],
                 ],
 
                 // test users 31 - 35
@@ -569,6 +606,7 @@ class UsersTableSeeder extends UserSeeder
                         'bid' => 0,
                         'b2b' => 0,
                     ],
+                    'groups'			=> $groupIds['nodifi'],
                 ],
                 [
                     'active'			=> '1',
@@ -580,6 +618,7 @@ class UsersTableSeeder extends UserSeeder
                         'bid' => 0,
                         'b2b' => 0,
                     ],
+                    'groups'			=> $groupIds['nodifi'],
                 ],
                 [
                     'active'			=> '1',
@@ -591,6 +630,7 @@ class UsersTableSeeder extends UserSeeder
                         'bid' => 0,
                         'b2b' => 0,
                     ],
+                    'groups'			=> $groupIds['nodifi'],
                 ],
                 [
                     'active'			=> '1',
@@ -602,6 +642,7 @@ class UsersTableSeeder extends UserSeeder
                         'bid' => 0,
                         'b2b' => 0,
                     ],
+                    'groups'			=> $groupIds['nodifi'],
                 ],
                 [
                     'active'			=> '1',
@@ -613,6 +654,7 @@ class UsersTableSeeder extends UserSeeder
                         'bid' => 0,
                         'b2b' => 0,
                     ],
+                    'groups'			=> $groupIds['nodifi'],
                 ],
 
                 // users 36 - 38
@@ -627,6 +669,7 @@ class UsersTableSeeder extends UserSeeder
                         'bid' => 0,
                         'b2b' => 1,
                     ],
+                    'groups'			=> $groupIds['nodifi'],
                 ],
                 [
                     'active'			=> '1',

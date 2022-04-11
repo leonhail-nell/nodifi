@@ -17,6 +17,11 @@ class GroupsTableSeeder extends GroupSeeder
                 'themes'             => [1, 2, 3],
                 'organisation_id'    => Organisation::slug('loanmarket'),
             ],
+            [
+                'name'                    => 'Nodifi',
+                'slug'                    => 'nodifi',
+                'themes'                  => [1, 2, 3],
+            ],
         ];
     }
 }
