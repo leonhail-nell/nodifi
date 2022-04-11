@@ -4,7 +4,6 @@ namespace Tests\Feature\Filtering;
 
 use App\User;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
-use Illuminate\Database\Eloquent\FactoryBuilder;
 use Laravel\Passport\Passport;
 use Tests\Concerns\FactoryHelpers;
 use Tests\Concerns\FiltersJsonApiRequests;
@@ -30,13 +29,20 @@ class MyAppsTest extends TenantedTestCase
      */
     public function it_returns_my_applications(array $states, string $filter)
     {
-        $application = tap(FactoryHelpers::factory('applications'), function (FactoryBuilder $builder) use ($states) {
-            if (! empty($states)) {
-                $builder->states(...$states);
-            }
-        })->create([
+        $application = FactoryHelpers::factory('applications')->states($states)->create([
             'owner_user_id' => $this->actor->id,
         ]);
+
+        // Each filter should return only the dataset under test.
+        // Create an application for the remaining datasets so
+        // that we can verify that the behaviour is correct.
+        collect($this->filterProvider())
+            ->reject(fn ($value, $key) => $key === $this->dataName())
+            ->each(function ($dataset) {
+                FactoryHelpers::factory('applications')->states($dataset[0])->create([
+                    'owner_user_id' => $this->actor->id,
+                ]);
+            });
 
         $this
             ->withResourceType('users')
@@ -45,13 +51,15 @@ class MyAppsTest extends TenantedTestCase
             ->assertFetchedMany($application);
     }
 
-    public function filterProvider(): iterable
+    public function filterProvider(): array
     {
-        yield 'drafts' => [['draft', 'with-loan'], '[archived-at=null;sub.sf-lead=null;loan!=null;owner.active=1]'];
-        yield 'submitted' => [['submitted'], '[archived-at=null;sub.sf-lead!=null;sub.status!=Closed;sub.status!=Closed - Lost;sub.status!=Closed - Won;sub.stage!=Won;sub.stage!=Lost;owner.active=1]'];
-        yield 'settled' => [['settled'], '[[sub.sf-opportunity!=null;sub.status=Closed;sub.stage=Won],sub.status=Closed - Won;archived-at=null;owner.active=1]'];
-        yield 'lost' => [['lost'], '[[sub.sf-lead!=null;sub.status=Closed;sub.stage=Lost],sub.status=Closed - Lost;archived-at=null;owner.active=1]'];
-        yield 'archive' => [['archived'], '[archived-at!=null;owner.active=1]'];
-        yield 'scenario' => [['scenario'], '[archived-at=null;sub.sf-scenario!=null;loan=null;owner.active=1]'];
+        return [
+            'drafts' => [['draft', 'with-loan'], '[archived-at=null;sub.sf-lead=null;loan!=null;owner.active=1]'],
+            'submitted' => [['submitted'], '[archived-at=null;sub.sf-lead!=null;sub.status!=Closed;sub.status!=Closed - Lost;sub.status!=Closed - Won;sub.stage!=Won;sub.stage!=Lost;owner.active=1]'],
+            'settled' => [['settled'], '[[sub.sf-opportunity!=null;sub.status=Closed;sub.stage=Won],sub.status=Closed - Won;archived-at=null;owner.active=1]'],
+            'lost' => [['lost'], '[[sub.sf-lead!=null;sub.status=Closed;sub.stage=Lost],sub.status=Closed - Lost;archived-at=null;owner.active=1]'],
+            'archive' => [['archived'], '[archived-at!=null;owner.active=1]'],
+            'scenario' => [['scenario'], '[archived-at=null;sub.sf-scenario!=null;loan=null;owner.active=1]'],
+        ];
     }
 }
