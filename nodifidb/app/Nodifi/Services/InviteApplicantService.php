@@ -5,6 +5,7 @@ namespace App\Nodifi\Services;
 use App\Events\Application\Invited;
 use App\Http\Helpers\DataHelpers;
 use App\Http\Helpers\JsonApi\Resources;
+use App\Http\Helpers\TenantUserHelpers;
 use App\Nodifi\Service;
 
 // applications. query service
@@ -79,30 +80,12 @@ class InviteApplicantService extends Service
             $user = $user->first();
         } else {
             $user = Resources::getClass('users')::create([
-                'username' => $this->createUsername($firstName, $lastName),
+                'username' => TenantUserHelpers::createUsername($firstName, $lastName),
                 'email' => $email,
                 'active' => 1,
             ]);
         }
 
         return $user;
-    }
-
-    private function createUsername($firstName, $lastName)
-    {
-        $defaultUsername = DataHelpers::readableRandomString(); // default to random string...
-
-        $username = ($firstName && $lastName) ? $this->sanitize("$firstName.$lastName") : $defaultUsername;
-
-        // add the auto increment id to ensure uniqueness (the user should be inserted directly after this to ensure the increment doesnt shift).
-
-        $latestId = Resources::getModel('users')->nextId();
-
-        return "{$username}.{$latestId}";
-    }
-
-    private function sanitize($username)
-    {
-        return preg_replace('/[^\da-z.]/i', '', $username);
     }
 }
