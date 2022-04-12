@@ -109,6 +109,7 @@ class AppCloneService extends Service
     private function clone()
     {
         $this->clone = $this->app->replicate();
+        $this->clone->guid = (string) Str::uuid();
         $this->clone->clone = 1;
         $this->clone->source_application_id = $this->app->id;
         $this->clone->save();
