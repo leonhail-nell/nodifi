@@ -314,10 +314,9 @@ class InviteApplicantServiceTest extends TenantedTestCase
                 'application' => $application->getKey(),
             ]);
 
-        Mail::assertSent(SendMail::class, function (SendMail $mail) {
-            return $mail->hasTo('michael.dyrynda@nodifi.test')
-                && $mail->hasBcc(config('mail.bcc.web_support.address'))
-                && $mail->data->template === 'emails/templates/users/applicant/invite-to-edit';
-        });
+        Mail::assertSent(
+            SendMail::class,
+            fn (SendMail $mail) => $mail->hasTo('michael.dyrynda@nodifi.test')
+        );
     }
 }
