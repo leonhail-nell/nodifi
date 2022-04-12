@@ -11,7 +11,7 @@ class GroupsTableSeeder extends GroupSeeder
     {
         return [
             [
-                'active_theme_id'    => 5,
+                'active_theme_id'    => 7,
                 'name'               => 'Leads',
                 'slug'               => 'leads',
                 'themes'             => [1, 2, 3, 4, 5, 6],
