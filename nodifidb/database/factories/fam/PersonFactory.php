@@ -37,7 +37,7 @@ $factory->define(Person::class, function (Faker $faker) {
     ];
 });
 
-$factory->state(Person::class, 'consumer-individual', [
+$factory->state(Person::class, 'consumer-individual', fn () => [
     'kind_id' => '4-2',
     'first_name' => 'Jane',
     'last_name' => 'Smith',

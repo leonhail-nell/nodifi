@@ -48,7 +48,7 @@ $factory->define(Income::class, function (Faker $faker) {
     ];
 });
 
-$factory->state(Income::class, 'consumer-individual', [
+$factory->state(Income::class, 'consumer-individual', fn () => [
     'kind_id' => '12-28',
     'income_situation' => 'Current',
 ]);
