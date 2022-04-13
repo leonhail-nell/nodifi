@@ -1,0 +1,28 @@
+{
+    "rateRequest": {
+        "rateRequestId": "574dd455-f915-4a16-990d-439fae8bacf0",
+        "createdAt": "2022-04-13T05:50:29.442Z",
+        "amount": 15000,
+        "term": 5,
+        "repaymentFrequency": "Fortnightly",
+        "brokerServiceFee": 300
+    },
+    "rateEstimates": [
+        {
+            "rateEstimteId": "7fad3994-bdf6-4c0b-b33d-69f93fdc061d",
+            "loanType": "Unsecured",
+            "repaymentAmount": 219.91,
+            "interestRate": 11.99,
+            "totalLoanAmount": 16100,
+            "establishmentFee": 0
+        },
+        {
+            "rateEstimteId": "7fad3994-bdf6-4c0b-b33d-69f93fdc061d",
+            "loanType": "Secured",
+            "repaymentAmount": 219.91,
+            "interestRate": 11.99,
+            "totalLoanAmount": 16100,
+            "establishmentFee": 0
+        }
+    ]
+}

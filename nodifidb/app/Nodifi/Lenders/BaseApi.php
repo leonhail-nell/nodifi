@@ -6,6 +6,7 @@ use App\Http\Controllers\EmailController;
 use App\Http\Helpers\LenderHelpers;
 use App\Models\Application\LenderSub;
 use GuzzleHttp\Client;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 use Str;
@@ -78,7 +79,7 @@ abstract class BaseApi
 
     protected function post($request, $endpoint)
     {
-        $client = new Client();
+        $client = App::make(Client::class);
         $url = $this->url.'/'.$endpoint;
 
         // * email sent to chris

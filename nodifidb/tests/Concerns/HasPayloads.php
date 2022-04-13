@@ -6,7 +6,7 @@ use PHPUnit\Framework\Assert;
 
 trait HasPayloads
 {
-    public function fixture(string $fixture): array
+    public function fixture(string $fixture, bool $asArray = true)
     {
         $path = base_path("tests/fixtures/{$fixture}.json");
 
@@ -16,7 +16,7 @@ trait HasPayloads
 
         $fixture = file_get_contents($path);
 
-        return json_decode($fixture, true);
+        return $asArray ? json_decode($fixture, true) : $fixture;
     }
 
     public function payload(string $fixture, array $replacements = [])
