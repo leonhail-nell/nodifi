@@ -135,7 +135,7 @@ $factory
 
         /** @var \App\Models\Application\Occupancy $occupancy */
         $occupancy = $application->occupancies()->save(
-            FactoryHelpers::factory('occupancies')->make()
+            FactoryHelpers::factory('occupancies')->state('current')->make()
         );
 
         $occupancy->address()->associate($address);

@@ -35,6 +35,7 @@ $factory->state(Occupancy::class, 'current', function (Faker $faker) {
         'start_date' => Date::now()->subDays(30),
         'end_date' => null,
         'occupancy_situation' => 'Current',
+        'residential_situation' => 'Mortgage - Owner Occupied',
     ];
 });
 

@@ -13,4 +13,5 @@ $factory->define(Part::class, function (Faker $faker) {
 
 $factory->state(Part::class, 'consumer-individual', [
     'kind_id' => '3-2',
+    'priority' => 1,
 ]);
