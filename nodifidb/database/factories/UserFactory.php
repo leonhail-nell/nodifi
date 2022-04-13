@@ -4,6 +4,7 @@
 
 use App\User;
 use Faker\Generator as Faker;
+use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Hash;
 use Tests\Concerns\FactoryHelpers;
 
@@ -11,7 +12,7 @@ $factory->define(User::class, function (Faker $faker) {
     return [
         'username' => $faker->unique()->userName.strval(mt_rand(1, 1000)),
         'email' => $faker->email,
-        'email_verified_at' => $faker->dateTime(),
+        'email_verified_at' => Date::now(),
         'password' => Hash::make('secret'),
         'remember_token' => 'yes',
     ];
