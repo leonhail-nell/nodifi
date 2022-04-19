@@ -41,7 +41,7 @@ $factory->define(Loan::class, function (Faker $faker) {
 
 $factory->state(Loan::class, 'consumer-individual', fn () => [
     'kind_id' => '2-5',
-    'lead_loan_amount' => 42000,
+    'lead_loan_amount' => 32000,
     'loan_type' => 'Asset Finance',
     'requested_payment_frequency' => 'Monthly',
     'quoted_lender_selected' => 'First Mac',
