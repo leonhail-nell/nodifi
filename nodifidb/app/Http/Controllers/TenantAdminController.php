@@ -3,11 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Models\Flex\Flow;
+use App\Nodifi\Facades\Flex;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Redirect;
 use Laravel\Passport\Passport;
-use Stancl\Tenancy\Tenant;
 
 class TenantAdminController extends Controller
 {
@@ -20,8 +20,6 @@ class TenantAdminController extends Controller
     {
         $tenants = tenancy()->all();
 
-        //dd($tenants);
-
         return view('tenant-admin', compact('tenants'));
     }
 
@@ -32,12 +30,11 @@ class TenantAdminController extends Controller
      */
     public function add(Request $request)
     {
-        Tenant::new()
-            ->withDomains([$request->input('tenant_name').'.'.$_SERVER['SERVER_NAME']])
-            //->withData(['plan' => 'free'])
-            ->save();
+        $tenantName = str_replace($request->getHost(), '', $request->input('tenant_name'));
+        $tenantName = rtrim($tenantName, '.');
+        $tenantName .= ".{$request->getHost()}";
 
-        //tenant()->create($request->input('tenant_name'));
+        tenancy()->create($tenantName);
 
         return Redirect::action('TenantAdminController@index');
     }
@@ -164,21 +161,22 @@ class TenantAdminController extends Controller
      */
     public function delete(Request $request)
     {
-        if (config('app.env') === 'production') {
-            echo 'Production environment detected. Delete request denied. This function is disabled on production to prevent data loss resulting from user error. If you really do want to delete this tenant, do it via CLI.';
-            die();
-        } else {
-            $uuid = $request->input('tenant_uuid');
+        abort_if(
+            Flex::isInProduction(),
+            403,
+            'Production environment detected. Delete request denied. This function is disabled on production to prevent data loss resulting from user error. If you really do want to delete this tenant, do it via CLI.'
+        );
 
-            Artisan::call('tenants:delete', [
-                '--tenants' => $uuid, // note: this custom command takes just 1 tenant id (string) not an array like the tenant commands from the package
-                '--database' => true,
-                '--no-interaction' => true,
-                '--force' => true, // note: will not run in production env since the feature will be hidden from the admin dashboard
-            ]);
+        $uuid = $request->input('tenant_uuid');
 
-            return Redirect::action('TenantAdminController@index');
-        }
+        Artisan::call('tenants:delete', [
+            '--tenants' => $uuid, // note: this custom command takes just 1 tenant id (string) not an array like the tenant commands from the package
+            '--database' => true,
+            '--no-interaction' => true,
+            '--force' => true, // note: will not run in production env since the feature will be hidden from the admin dashboard
+        ]);
+
+        return Redirect::action('TenantAdminController@index');
     }
 
     protected function goSetupFlex($uuid)
@@ -216,22 +214,21 @@ class TenantAdminController extends Controller
 
     private function refreshAndSeed($id)
     {
+        abort_if(
+            Flex::isInProduction(),
+            403,
+            'Production environment detected. Refresh request denied. This function is disabled on production to prevent data loss resulting from user error. If you really do want to refresh this tenant, do it via CLI.'
+        );
+
         // migrate refresh
+        Artisan::call('tenants:migrate-fresh', [
+            '--tenants' => [$id],
+        ]);
 
-        if (config('app.env') === 'production') {
-            echo 'Production environment detected. Refresh request denied. This function is disabled on production to prevent data loss resulting from user error. If you really do want to refresh this tenant, do it via CLI.';
-            die();
-        } else {
-            Artisan::call('tenants:migrate-fresh', [
-                '--tenants' => [$id],
-            ]);
+        // seed
+        $this->seedTenant($id);
 
-            // seed
-
-            $this->seedTenant($id);
-
-            $this->goSetupFlex($id);
-        }
+        $this->goSetupFlex($id);
     }
 
     private function seedTenant($id)

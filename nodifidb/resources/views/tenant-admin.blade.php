@@ -168,16 +168,16 @@
 	                    <th>UUID</th>
 	                    <th colspan="4">Safe Actions</th>
 	
-	                    @if (config('app.env') != 'production')
+	                    @unless(Flex::isInProduction())
 	                      <th> <!-- spacer --> </th>
 	                      <th colspan="2">Irreversible Actions</th>
-	                    @endif
+	                    @endunless
 	                  </thead>
 	                  <tbody>
 	
 	                    @foreach($tenants as $tenant)
 	                    <tr>
-	                      <td><a href="//{{ $tenant->domains[0] }}" target="_blank"><?php echo str_replace('.'.$_SERVER['SERVER_NAME'], '', $tenant->domains[0]) ?></a></td>
+	                      <td><a href="//{{ $tenant->domains[0] }}" target="_blank"><?php echo str_replace('.'.Request::getHost(), '', $tenant->domains[0]) ?></a></td>
 	                      <td>{{ $tenant->data['id'] }}</td>
 	                      <td>
 	                        <form action="{{ url('tenant-admin/migrate') }}" method="POST">
@@ -210,7 +210,7 @@
 	                      <td style="width:60px;">
 	                      </td>
 	
-	                      @if (config('app.env') != 'production')
+	                      @unless(Flex::isInProduction())
 	                        <td>
 	                          <form action="{{ url('tenant-admin/refresh') }}" method="POST">
 	                            @csrf
@@ -225,7 +225,7 @@
 	                            <button type="submit" class="btn btn-danger">Delete</button>
 	                          </form>
 	                        </td>
-	                      @endif
+	                      @endunless
 	                    </tr>
 	                    @endforeach
 	
@@ -236,7 +236,7 @@
 	
 	                <form action="{{ url('tenant-admin/add') }}" method="POST">
 	                  @csrf
-	                  <input type="text" name="tenant_name" />&nbsp;&nbsp;.<?php echo $_SERVER['SERVER_NAME'] ?>&nbsp;&nbsp;&nbsp;
+	                  <input type="text" name="tenant_name" />&nbsp;&nbsp;.{{ Request::getHost() }}&nbsp;&nbsp;&nbsp;
 	                  <button type="submit" class="btn btn-primary" >Add Tenant</button>
 	                </form>
 	
@@ -249,29 +249,30 @@
 		                <tr>
 			                <td>Migrate</td>
 			                <td>Runs migrate on tenant (won't delete any existing data).</td>
-			            </td>
+		                </tr>
 		                <tr>
 			                <td>Seed</td>
 			                <td>Runs default database seeder on tenant (including the local user seeder).</td>
-			            </td>
+		                </tr>
 		                <tr>
 			                <td>Flex</td>
 			                <td>Seeds the base tables for Flex. Seeds the first flow and generates the config for this flow.</td>
-			            </td>
+		                </tr>
 		                <tr>
 			                <td>Quotable</td>
 			                <td>Runs seeder that creates and populates 2 new applications with enough attached resources to produce a quote.</td>
-			            </td>
-		                <tr>
-			                <td>Refresh</td>
-			                <td>Drops all tables for tenant then runs all of the above commands (except for Quotable). <span class="warning">WARNING:</span> this will delete all of your tenants data.</td>
-			            </td>
-		                <tr>
-			                <td>Delete</td>
-			                <td>Deletes tenant and tenant database. <span class="warning">WARNING:</span> this is irreversable.</td>
-			            </td>
+		                </tr>
+		                @unless(Flex::isInProduction())
+		                  <tr>
+			                  <td>Refresh</td>
+			                  <td>Drops all tables for tenant then runs all of the above commands (except for Quotable). <span class="warning">WARNING:</span> this will delete all of your tenants data.</td>
+		                  </tr>
+		                  <tr>
+			                  <td>Delete</td>
+			                  <td>Deletes tenant and tenant database. <span class="warning">WARNING:</span> this is irreversable.</td>
+		                  </tr>
+		                @endunless
 	                </table>
-	
 	
 	            </div>
 	        </div>

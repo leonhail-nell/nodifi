@@ -8,11 +8,12 @@ use App\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
-use Webpatser\Uuid\Uuid;
+use Illuminate\Support\Str;
 
 class Application extends Model
 {
     protected $fillable = [
+        'guid',
         'meta_data',
         'archived_at',
         'tnf',
@@ -33,7 +34,8 @@ class Application extends Model
     {
         parent::boot();
         self::creating(function ($model) {
-            $model->guid = (string) Uuid::generate(4);
+            // Only generate a guid if one has not already been set
+            $model->guid = blank($model->guid) ? (string) Str::uuid() : $model->guid;
         });
     }
 

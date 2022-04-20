@@ -4,6 +4,8 @@ namespace App\Providers;
 
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
 use Illuminate\Support\Facades\Event;
+use SocialiteProviders\Manager\SocialiteWasCalled;
+use SocialiteProviders\Okta\OktaExtendSocialite;
 
 class EventServiceProvider extends ServiceProvider
 {
@@ -16,9 +18,9 @@ class EventServiceProvider extends ServiceProvider
         'Laravel\Passport\Events\AccessTokenCreated' => [
             'App\Listeners\UserLoggedIn',
         ],
-        \SocialiteProviders\Manager\SocialiteWasCalled::class => [
+        SocialiteWasCalled::class => [
             // add your listeners (aka providers) here
-            \SocialiteProviders\Okta\OktaExtendSocialite::class.'@handle',
+            OktaExtendSocialite::class.'@handle',
         ],
     ];
 

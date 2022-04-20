@@ -632,6 +632,7 @@ return [
         'Asset Finance',
         'Property Finance',
         'Unsecured',
+        'Novated Lease',
     ],
     'forms' => [
         'Start Quote',
@@ -641,6 +642,7 @@ return [
         'Tick n Flick',
         'Scenario',
         'Price My Car',
+        'Dealercell',
     ],
     'loan_products' => [
         'Consumer Asset',
@@ -843,7 +845,7 @@ return [
                 'Professional (Social / Welfare)',
                 'Professional (Other Degree_Qualified)',
                 'Protective Services (Police, Fire, Defence)',
-                'Sales / Hospitality Worker', 
+                'Sales / Hospitality Worker',
                 'Sports / Personal Service Worker',
                 'Technician',
                 'Tradesperson',

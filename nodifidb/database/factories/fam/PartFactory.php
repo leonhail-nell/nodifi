@@ -10,3 +10,7 @@ $factory->define(Part::class, function (Faker $faker) {
         'priority' => mt_rand(0, 4),
     ];
 });
+
+$factory->state(Part::class, 'consumer-individual', [
+    'kind_id' => '3-2',
+]);

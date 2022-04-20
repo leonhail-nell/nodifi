@@ -17,9 +17,23 @@ $factory->define(User::class, function (Faker $faker) {
     ];
 });
 
+$factory->afterCreating(User::class, function (User $user) {
+    if (! $user->userSetting) {
+        $user->userSetting()->create();
+    }
+
+    if ($user->roles->isEmpty()) {
+        $user->roles()->sync(['5-1']);
+    }
+});
+
 $factory->state(User::class, 'active', ['active' => 1]);
 
 $factory->state(User::class, 'inactive', ['active' => 0]);
+
+$factory
+    ->state(User::class, 'registered', [])
+    ->afterCreatingState(User::class, 'registered', fn (User $user) => $user->roles()->sync(['5-1']));
 
 $factory
     ->state(User::class, 'b2b', [])

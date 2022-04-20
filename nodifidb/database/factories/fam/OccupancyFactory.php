@@ -14,3 +14,11 @@ $factory->define(Occupancy::class, function (Faker $faker) {
         'estimated_term_in_months' => mt_rand(1, 12),
     ];
 });
+
+$factory->state(Occupancy::class, 'current', [
+    'occupancy_situation' => 'Current',
+]);
+
+$factory->state(Occupancy::class, 'previous', [
+    'occupancy_situation' => 'Previous',
+]);

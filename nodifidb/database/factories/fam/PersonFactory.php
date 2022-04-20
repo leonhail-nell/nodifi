@@ -36,3 +36,28 @@ $factory->define(Person::class, function (Faker $faker) {
         'visa'                             => $faker->ean8,
     ];
 });
+
+$factory->state(Person::class, 'consumer-individual', [
+    'kind_id' => '4-2',
+    'first_name' => 'Jane',
+    'last_name' => 'Smith',
+    'date_of_birth' => '1990_05_05',
+    'marital_status' => 'Single',
+    'number_of_dependants' => '0',
+    'mobile_phone' => '0413688492',
+    'other_phone' => '0413688492',
+    'email' => 'johnsmith@emailaddress.com',
+    'primary_country_of_citizenship' => 'Australia',
+    'secondary_country_of_citizenship' => 'Australia',
+    'previous_bankrupt' => 'No',
+    'medicare_number' => '1234567890',
+    'drivers_licence_number' => 'C1001',
+    'drivers_licence_state' => 'Tasmania',
+    'drivers_licence_card_number' => '3',
+    'drivers_licence_expiry' => '2027_05_01',
+    'passport_number' => 'PT89172346',
+    'passport_expiry' => '2022_02_15',
+    'gender' => 'Male',
+    'credit_status' => 'No Infringements',
+    'comprehensive_credit_score' => '999',
+]);
