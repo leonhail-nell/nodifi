@@ -8,6 +8,15 @@ use Tests\Concerns\FactoryHelpers;
 use Tests\Concerns\MocksGuzzle;
 use Tests\TenantedTestCase;
 
+/**
+ * This test mocks known-good responses from lenders with whom we have an API
+ * integration to ensure we're correctly processing their response data in
+ * order to create corresponding quote records against our application.
+ *
+ * @link https://uat-partner-api.societyone.com.au/api-docs/index.html#/Broker/getRateEstimate Society One docs - getRateEstimate
+ * @link https://documenter.getpostman.com/view/13117721/Tz5iB21u#73d24239-e973-4fea-bcaf-f7f6284c5999 Now Finance docs - getCustomerRate
+ * @link https://api.ratesetter.com.au/integrationguide/personalLoan#/paths/~1FinanceQuote~1application~1quote/post Plenti docs - FinanceQuote/application/quote
+ */
 class LenderQuoteTest extends TenantedTestCase
 {
     use MocksGuzzle;
@@ -67,7 +76,7 @@ class LenderQuoteTest extends TenantedTestCase
             ->assertOk();
     }
 
-    public function lenderProvider()
+    public function lenderProvider(): iterable
     {
         yield 'Society One' => ['api-personal-society-one', 'society-one-response-consumer-individual', [
             'base-rate' => 0,
@@ -89,6 +98,17 @@ class LenderQuoteTest extends TenantedTestCase
             'broker-fee' => '1650.00',
             'naf' => '33650.00',
             'account-fee' => 0,
+        ]];
+
+        yield 'Plenti' => ['api-personal-plenti', 'plenti-response-consumer-individual', [
+            'base-rate' => 11.99,
+            'customer-rate' => 11.99,
+            'term-in-months' => 36,
+            'monthly-payment' => 917.33,
+            'bank-fees' => 700,
+            'broker-fee' => 0,
+            'naf' => 32000,
+            'account-fee' => 9,
         ]];
     }
 
