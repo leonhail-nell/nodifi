@@ -4,8 +4,8 @@ namespace App\Nodifi\Lenders\SocietyOne;
 
 use App\Http\Helpers\CommonHelpers;
 use App\Nodifi\Lenders\BaseApi;
-use Illuminate\Support\Facades\Log;
 use App\Nodifi\Lenders\Traits\SocietyOne;
+use Illuminate\Support\Facades\Log;
 
 class RunQuote extends BaseApi
 {
@@ -62,7 +62,6 @@ class RunQuote extends BaseApi
             'body' => json_encode($this->payload),
         ];
     }
-
 
     protected function setPayload()
     {

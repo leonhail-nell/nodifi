@@ -12,7 +12,7 @@ class RunQuote extends BaseApi
     use Plenti;
 
     private $endpoint = 'FinanceQuote/application/quote';
-   
+
     const CONFIG_PATH_WINDOWS = 'resources\files\lookup\lenders\Plenti';
     const CONFIG_PATH_LINUX = 'resources/files/lookup/lenders/Plenti';
 
@@ -54,7 +54,7 @@ class RunQuote extends BaseApi
     {
         $this->request = [
             'headers' => ['Content-Type' => 'application/json',
-                        'partnerId' => config('services.plenti.partner-personal-id')],
+                        'partnerId' => config('services.plenti.partner-personal-id'), ],
             'body' => json_encode($this->payload),
         ];
     }
@@ -68,8 +68,8 @@ class RunQuote extends BaseApi
         $income = $this->getCurrentIncome($person->incomes()->get());
         $termInMonthsEmployment = $this->getTimeInEmploymentMonths($person->incomes()->get());
         $termInYearsEmployment = $this->getTimeInEmploymentYears($person->incomes()->get());
-        $originationFee = $this->getOriginationFee($loan->lead_loan_amount,$loan->requested_broker_fee);
-        
+        $originationFee = $this->getOriginationFee($loan->lead_loan_amount, $loan->requested_broker_fee);
+
         $this->payload = [
             'experience' => 'Standard',
             'applicant' => [
@@ -90,7 +90,7 @@ class RunQuote extends BaseApi
                 'ownershipStatus'=> $this->enums['ownership_status'][$occupancy->residential_situation],
             ],
             'extraFields'=> [
-                'brokerage' => $originationFee
+                'brokerage' => $originationFee,
             ],
             'platform'=> 'Retail',
         ];

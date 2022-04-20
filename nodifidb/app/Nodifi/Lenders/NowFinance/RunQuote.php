@@ -3,28 +3,28 @@
 namespace App\Nodifi\Lenders\NowFinance;
 
 // use App\Nodifi\Lenders\NowFinance\BaseApi;
+use App\Http\Helpers\CommonHelpers;
 use App\Nodifi\Lenders\BaseApi;
 use App\Nodifi\Lenders\Traits\NowFinance as NowFinanceTraits;
-use App\Http\Helpers\CommonHelpers;
 use Illuminate\Support\Facades\Log;
 
 class RunQuote extends BaseApi
 {
     use NowFinanceTraits;
     private $endpoint = 'getCustomerRate';
-    
+
     const CONFIG_PATH_WINDOWS = 'resources\files\lookup\lenders\NowFinance';
     const CONFIG_PATH_LINUX = 'resources/files/lookup/lenders/NowFinance';
 
     protected function runLender()
     {
         $application = $this->data();
-        
+
         $this->setDefaultQuoteResponse();
         $this->setPayload();
-        
+
         $validationPath = CommonHelpers::isWindows() ? self::CONFIG_PATH_WINDOWS.'\validation.php' : self::CONFIG_PATH_LINUX.'/validation.php';
-        $validate = $this->validate($this->payload,$validationPath);
+        $validate = $this->validate($this->payload, $validationPath);
 
         if (! $validate->fails()) {
             $this->setRequest();
@@ -68,11 +68,11 @@ class RunQuote extends BaseApi
             'origination_fee' => $originationFee,
         ];
     }
-    
+
     protected function setRequest()
     {
-        $tokenKey = config('services.'.strtolower(str_replace(" ", "-", $this->lenderName)).'.token-key');
-        
+        $tokenKey = config('services.'.strtolower(str_replace(' ', '-', $this->lenderName)).'.token-key');
+
         $this->request = [
             'headers' => [
                 'Content-Type' => 'application/json',
