@@ -122,21 +122,22 @@ class RunQuote extends BaseApi
 
         $comparisonRate = $this->getComparisonRate($termInMonths, $monthlyPayment, $amountFinance, 0);
 
-        $this->quoteResponse['quotable'] = 'Yes';
-
-        $this->quoteResponse['actual-payment'] = [
-            'base-rate' => 0,
-            'customer-rate' => $rateEstimates['interestRate'],
-            'term-in-months' => ($response['rateRequest']['term'] * 12),
-            'monthly-payment' => $rateEstimates['repaymentAmount'],
-            'commission-inc-gst' => 0,
-            'bank-fees' => $rateEstimates['establishmentFee'],
-            'broker-fee' => $response['rateRequest']['brokerServiceFee'],
-            'naf' => $rateEstimates['totalLoanAmount'],
-            'balloon' => 0,
-            'account-fee' => 0,
-            'comparison-rate' => $comparisonRate,
-        ];
+        $this->quoteResponse = array_merge($this->quoteResponse, [
+            'quotable' => 'Yes',
+            'actual-payment' => [
+                'base-rate' => 0,
+                'customer-rate' => $rateEstimates['interestRate'],
+                'term-in-months' => ($response['rateRequest']['term'] * 12),
+                'monthly-payment' => $rateEstimates['repaymentAmount'],
+                'commission-inc-gst' => 0,
+                'bank-fees' => $rateEstimates['establishmentFee'],
+                'broker-fee' => $response['rateRequest']['brokerServiceFee'],
+                'naf' => $rateEstimates['totalLoanAmount'],
+                'balloon' => 0,
+                'account-fee' => 0,
+                'comparison-rate' => $comparisonRate,
+            ],
+        ]);
     }
 
     private function getUnsecuredFromResponse($rateEstimates)

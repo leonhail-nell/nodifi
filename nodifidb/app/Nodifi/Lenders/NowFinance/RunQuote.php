@@ -96,24 +96,26 @@ class RunQuote extends BaseApi
         $amountFinance = $response['data']['total_amount_inc_fees'];
         $originationFee = (isset($response['data']['origination_fee'])) ? $response['data']['origination_fee'] : $response['origination_fee'];
 
-        $this->quoteResponse['quotable'] = 'Yes';
-
-        $this->quoteResponse['actual-payment'] = [
-            'base-rate' => 0,
-            'customer-rate' => $response['data']['interest_rate'],
-            'term-in-months' => $termInMonths,
-            'monthly-payment' => $monthlyPayment,
-            'commission-inc-gst' => 0,
-            'bank-fees' => 0,
-            'broker-fee' => (isset($response['data']['origination_fee'])) ? $response['data']['origination_fee'] : $response['origination_fee'],
-            'naf' => $amountFinance,
-            'balloon' => 0,
-            'account-fee' => 0,
-            'comparison-rate' => $response['data']['comparison_rate'],
-        ];
-
-        $this->quoteResponse['variables']['monthly-account-fee'] = $response['data']['debit_fee'];
-        $this->quoteResponse['variables']['setup-risk-fee'] = $response['data']['application_fee'];
+        $this->quoteResponse = array_merge($this->quoteResponse, [
+            'quotable' => 'Yes',
+            'actual-payment' => [
+                'base-rate' => 0,
+                'customer-rate' => $response['data']['interest_rate'],
+                'term-in-months' => $termInMonths,
+                'monthly-payment' => $monthlyPayment,
+                'commission-inc-gst' => 0,
+                'bank-fees' => 0,
+                'broker-fee' => $originationFee,
+                'naf' => $amountFinance,
+                'balloon' => 0,
+                'account-fee' => 0,
+                'comparison-rate' => $response['data']['comparison_rate'],
+            ],
+            'variables' => [
+                'monthly-account-fee' => $response['data']['debit_fee'],
+                'setup-risk-fee' => $response['data']['application_fee'],
+            ],
+        ]);
     }
 
     private function getUnsecuredFromResponse($rateEstimates)
@@ -124,5 +126,4 @@ class RunQuote extends BaseApi
             }
         }
     }
-    
 }
