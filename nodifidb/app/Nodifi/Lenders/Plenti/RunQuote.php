@@ -105,21 +105,19 @@ class RunQuote extends BaseApi
         }
 
         $loanTerm = $this->application->loan->quoted_term_months;
-        $productQuotes = $response['productQuotes'];
 
-        foreach ($productQuotes as $productQuote) {
-            if ($productQuote['term'] == $loanTerm) {
-                $termInMonths = $productQuote['term'];
-                $monthlyPayment = $productQuote['repayment'];
-                $amountFinance = $productQuote['loanAmount'];
+        if ($productQuote = collect($response['productQuotes'] ?? [])->firstWhere('term', $loanTerm)) {
+            $termInMonths = $productQuote['term'];
+            $monthlyPayment = $productQuote['repayment'];
+            $amountFinance = $productQuote['loanAmount'];
 
-                $comparison_rate = $this->getComparisonRate($termInMonths, $monthlyPayment, $amountFinance, 0);
-                
-                list($bankFees,$monthlyAccountFee,$commissionIncGst, $riskFee, $originationFee) = $this->getUpfrontRepaymentFees($productQuote, $amountFinance);
+            $comparison_rate = $this->getComparisonRate($termInMonths, $monthlyPayment, $amountFinance, 0);
 
-                $this->quoteResponse['quotable'] = 'Yes';
+            [$bankFees, $monthlyAccountFee, $commissionIncGst, $riskFee, $originationFee] = $this->getUpfrontRepaymentFees($productQuote, $amountFinance);
 
-                $this->quoteResponse['actual-payment'] = [
+            $this->quoteResponse = array_merge($this->quoteResponse, [
+                'quotable' => 'Yes',
+                'actual-payment' => [
                     'base-rate' => $productQuote['financierRate'],
                     'customer-rate' => $productQuote['annualRate'],
                     'term-in-months' => $termInMonths,
@@ -131,14 +129,13 @@ class RunQuote extends BaseApi
                     'balloon' => 0,
                     'account-fee' => $monthlyAccountFee,
                     'comparison-rate' => $comparison_rate,
-                ];
-                
-                $this->quoteResponse['variables'] = [
+                ],
+                'variables' => [
                     'ppsr' => 0,
                     'monthly-account-fee' => $monthlyAccountFee,
                     'setup-risk-fee' => $riskFee,
-                ];
-            }
+                ],
+            ]);
         }
     }
 }
