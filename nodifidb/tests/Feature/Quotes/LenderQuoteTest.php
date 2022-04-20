@@ -66,11 +66,15 @@ class LenderQuoteTest extends TenantedTestCase
                 // we need to manually decode it, then assert against the returned dataset.
                 $json = data_get(
                     json_decode($response->json('included.0.attributes.results')),
-                    "lenders.{$lender}.actual-payment"
+                    "lenders.{$lender}"
                 );
 
+                $this->assertSame('Yes', data_get($json, 'quotable'));
+
+                $actualPayment = data_get($json, 'actual-payment');
+
                 foreach ($assertions as $key => $value) {
-                    $this->assertSame($value, data_get($json, $key));
+                    $this->assertSame($value, data_get($actualPayment, $key));
                 }
             })
             ->assertOk();
