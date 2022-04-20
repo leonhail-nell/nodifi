@@ -104,6 +104,28 @@ $factory
     });
 
 $factory
+    ->state(Application::class, 'where-is-barney', fn () => [
+        'archived_at' => null,
+    ])
+    ->afterCreatingState(Application::class, 'where-is-barney', function (Application $application) {
+        $application->sub()->create();
+        $application->leads()->save(FactoryHelpers::factory('leads')->make([
+            'name' => 'Barney Rubble',
+            'person_1_first_name' => 'Barney',
+            'person_1_last_name' => 'Barneyson',
+        ]));
+        $application->businesses()->save(FactoryHelpers::factory('businesses')->make([
+            'business_legal_name' => 'Barnacle Barney and Sons',
+            'registered_business_name' => 'Barney Barnacle Pty Ltd',
+        ]));
+        $application->people()->save(FactoryHelpers::factory('people')->make([
+            'first_name' => 'Barney',
+            'last_name' => 'Stinson',
+        ]));
+        $application->users()->attach($application->owner_user_id);
+    });
+
+$factory
     ->state(Application::class, 'consumer-individual', function () {
         return [
             'group_id' => Resources::getModel('groups')->first(),
