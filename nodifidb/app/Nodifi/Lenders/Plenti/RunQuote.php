@@ -111,7 +111,7 @@ class RunQuote extends BaseApi
             $monthlyPayment = $productQuote['repayment'];
             $amountFinance = $productQuote['loanAmount'];
 
-            $comparison_rate = $this->getComparisonRate($termInMonths, $monthlyPayment, $amountFinance, 0);
+            $comparisonRate = $this->getComparisonRate($termInMonths, $monthlyPayment, $amountFinance, 0);
 
             [$bankFees, $monthlyAccountFee, $commissionIncGst, $riskFee, $originationFee] = $this->getUpfrontRepaymentFees($productQuote, $amountFinance);
 
@@ -128,7 +128,7 @@ class RunQuote extends BaseApi
                     'naf' => $amountFinance,
                     'balloon' => 0,
                     'account-fee' => $monthlyAccountFee,
-                    'comparison-rate' => $comparison_rate,
+                    'comparison-rate' => $comparisonRate,
                 ],
                 'variables' => [
                     'ppsr' => 0,
