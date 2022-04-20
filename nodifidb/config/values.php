@@ -632,6 +632,7 @@ return [
         'Asset Finance',
         'Property Finance',
         'Unsecured',
+        'Novated Lease',
     ],
     'forms' => [
         'Start Quote',
