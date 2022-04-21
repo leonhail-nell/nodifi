@@ -350,7 +350,7 @@ class InviteApplicantServiceTest extends TenantedTestCase
                         'email' => $user->email,
                         'token' => $token,
                         'password' => 'secret',
-                        'password_confirmation' => 'secret',
+                        'password-confirmation' => 'secret',
                     ],
                 ],
             ], $this->authenticateAsGuest())
@@ -387,7 +387,7 @@ class InviteApplicantServiceTest extends TenantedTestCase
                         'email' => $user->email,
                         'token' => $token,
                         'password' => 'secret',
-                        'password_confirmation' => 'not-secret',
+                        'password-confirmation' => 'not-secret',
                     ],
                 ],
             ], $this->authenticateAsGuest())
@@ -417,7 +417,15 @@ class InviteApplicantServiceTest extends TenantedTestCase
                         'email' => $user->email,
                         'token' => 'not-the-actual-token',
                         'password' => 'secret',
-                        'password_confirmation' => 'secret',
+                        'password-confirmation' => 'secret',
+                    ],
+                ],
+            ], $this->authenticateAsGuest())
+            ->assertStatus(400);
+
+        $this->assertSame($user->password, $user->fresh()->password);
+    }
+
     /** @test */
     public function it_requires_a_password_reset_token()
     {
@@ -517,7 +525,7 @@ class InviteApplicantServiceTest extends TenantedTestCase
                             'email' => $user->email,
                             'token' => $token,
                             'password' => 'secret',
-                            'password_confirmation' => 'secret',
+                            'password-confirmation' => 'secret',
                         ],
                     ],
                 ], $this->authenticateAsGuest())
