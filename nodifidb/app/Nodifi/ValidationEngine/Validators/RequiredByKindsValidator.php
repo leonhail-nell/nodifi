@@ -37,18 +37,20 @@ class RequiredByKindsValidator extends Validator implements ValidatorInterface
         $allKinds = array_merge($kindsRequired, $kindsOptional);
 
         // Get all types for this rule, then check if the resource has one of those types.
-        $kinds = Kind::whereIn('id', $allKinds)->get();
-        $resourceKind = false;
-        foreach ($kinds as $kind) {
-            if ($kind->id === $resource->kind_id) {
-                $resourceKind = $kind;
-                break;
-            }
-        }
+        //$kinds = Kind::whereIn('id', $allKinds)->get();
+        $resourceKind = $this->kinds->firstWhere('id', $resource->kind_id);
+        /*
+         *foreach ($kinds as $kind) {
+         *    if ($kind->id === $resource->kind_id) {
+         *        $resourceKind = $kind;
+         *        break;
+         *    }
+         *}
+         */
 
-        Log::debug($validation_rule->field()->first()->name);
+        Log::debug($field = $validation_rule->field->name);
         $this->message = 'Validation passed.';
-        $field = $validation_rule->field()->first()->name;
+
         // If the resource has the kind, check to see if the field is set.
         if ($resourceKind) {
             if (in_array($resourceKind->id, $kindsRequired)) {

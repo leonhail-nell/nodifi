@@ -41,7 +41,8 @@ class RelatedKindsRequiredByKindsValidator extends RelatedRequiredByKindsValidat
 
     protected function getRelatedKindsNames()
     {
-        $kinds = Kind::whereIn('id', $this->data['related']['kinds'])->pluck('name')->toArray();
+        $kinds = $this->kinds->where('id', $this->data['related']['kinds'])->pluck('name')->toArray();
+        //$kinds = Kind::whereIn('id', $this->data['related']['kinds'])->pluck('name')->toArray();
 
         $wrappedKinds = array_map(function ($kind) {
             return "'".$kind."'";
