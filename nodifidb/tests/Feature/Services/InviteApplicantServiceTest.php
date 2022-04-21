@@ -418,12 +418,72 @@ class InviteApplicantServiceTest extends TenantedTestCase
                         'token' => 'not-the-actual-token',
                         'password' => 'secret',
                         'password_confirmation' => 'secret',
+    /** @test */
+    public function it_requires_a_password_reset_token()
+    {
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')->states('guest', 'consumer-individual')->create();
+
+        /** @var \App\User $user */
+        $user = $application->users()->save(
+            FactoryHelpers::factory('users')->state('active')->create()
+        );
+
+        Password::broker()->getRepository()->create($user);
+
+        $this
+            ->postJson('api/v1/password/reset', [
+                'data' => [
+                    'attributes' => [
+                        'email' => $user->email,
+                        'password' => 'secret',
+                        'password-confirmation' => 'secret',
                     ],
                 ],
             ], $this->authenticateAsGuest())
             ->assertStatus(400);
 
         $this->assertSame($user->password, $user->fresh()->password);
+    }
+
+    /**
+     * @test
+     * @dataProvider resetTokenProvider
+     */
+    public function it_requires_a_non_empty_password_reset_token(?string $token)
+    {
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')->states('guest', 'consumer-individual')->create();
+
+        /** @var \App\User $user */
+        $user = $application->users()->save(
+            FactoryHelpers::factory('users')->state('active')->create()
+        );
+
+        Password::broker()->getRepository()->create($user);
+
+        $this
+            ->postJson('api/v1/password/reset', [
+                'data' => [
+                    'attributes' => [
+                        'email' => $user->email,
+                        'token' => $token,
+                        'password' => 'secret',
+                        'password-confirmation' => 'secret',
+                    ],
+                ],
+            ], $this->authenticateAsGuest())
+            ->assertStatus(400);
+
+        $this->assertSame($user->password, $user->fresh()->password);
+    }
+
+    public function resetTokenProvider(): iterable
+    {
+        yield 'Empty string' => [''];
+        yield 'Null' => [null];
+        yield 'Just a space' => [' '];
+        yield 'Multiple spaces' => ['    '];
     }
 
     /** @test */

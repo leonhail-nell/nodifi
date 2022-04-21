@@ -72,10 +72,6 @@ class ResetPasswordController extends Controller
             'password' => 'required|confirmed|min:6',
         ];
 
-        if (! isset($input['token'])) {
-            $input['token'] = $this->generatePasswordResetToken($input['email']);
-        }
-
         $validator = Validator::make($input, $rules);
 
         if ($validator->fails()) {
