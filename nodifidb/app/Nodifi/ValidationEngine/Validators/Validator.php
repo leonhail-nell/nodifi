@@ -11,12 +11,6 @@ abstract class Validator implements ValidatorInterface
 {
     protected $message = '';
     protected $passed = true;
-    protected $kinds;
-
-    public function __construct($kinds = null)
-    {
-        $this->kinds = $kinds ?: collect();
-    }
 
     public function message(): string
     {

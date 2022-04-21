@@ -2,84 +2,211 @@
 
 namespace Tests\Unit\FAM;
 
-use App\Models\Application\Address;
+use App\Http\Helpers\Console;
 use App\Models\Application\Application;
-use App\Models\Application\Asset;
-use App\Models\Application\Box;
-use App\Models\Application\Business;
-use App\Models\Application\Expense;
-use App\Models\Application\Income;
 use App\Models\Application\Kind;
-use App\Models\Application\Liability;
-use App\Models\Application\Loan;
-use App\Models\Application\Occupancy;
-use App\Models\Application\Part;
-use App\Models\Application\Person;
-use App\Models\Application\Purchase;
-use App\Models\Application\Reference;
 use App\Models\Application\Validation;
 use App\Nodifi\ValidationEngine\ValidationEngine;
-use Resources;
 use Tests\Concerns\FactoryHelpers;
-use Tests\TenantedTestCase;
+use Tests\TenancyTestCase;
 
-class ValidationOKTest extends TenantedTestCase
+class ValidationOKTest extends TenancyTestCase
 {
-    protected Application $application;
-
-    protected function setUp(): void
-    {
-        parent::setUp();
-
-        $this->application = FactoryHelpers::factory('applications')->create();
-    }
+    // See other Variables in Parent Class
 
     /**
-     * @test
-     * @dataProvider resourceProvider
-     *
-     * @param string $resourceName
-     * @param class-string $resourceClass
+     * Can be set to refresh / delete
+     * null - recreates database. basically cleans it up
+     * retain - retains data
+     * delete - deletes tenant and database.
      */
-    public function it_validates_the_resource(string $resourceName, string $resourceClass)
+    protected $databaseSetting;
+    // Sometimes there's an issue where there are too many db connections,
+    // Set this to true if you encouter it.
+    protected $persistentConnection = false;
+    // Add other seeders to be run on tenant here
+    protected $seeders = ['DatabaseSeeder'];
+
+    protected $debug = false;
+
+    protected $resources = [
+
+        [
+          'name' => 'addresses',
+          'model' => 'Address',
+          'app_relationship' => 'addresses',
+        ],
+        [
+          'name' => 'assets',
+          'model' => 'Asset',
+          'app_relationship' => 'assets',
+        ],
+        [
+          'name' => 'boxes',
+          'model' => 'Box',
+          'app_relationship' => 'box',
+        ],
+        [
+          'name' => 'businesses',
+          'model' => 'Business',
+          'app_relationship' => 'businesses',
+        ],
+        [
+          'name' => 'expenses',
+          'model' => 'Expense',
+          'app_relationship' => 'expenses',
+        ],
+        [
+          'name' => 'incomes',
+          'model' => 'Income',
+          'app_relationship' => 'incomes',
+        ],
+        [
+          'name' => 'liabilities',
+          'model' => 'Liability',
+          'app_relationship' => 'liabilities',
+        ],
+        [
+          'name' => 'loans',
+          'model' => 'Loan',
+          'app_relationship' => 'loan',
+        ],
+        [
+          'name' => 'occupancies',
+          'model' => 'Occupancy',
+          'app_relationship' => 'occupancies',
+        ],
+        [
+          'name' => 'parts',
+          'model' => 'Part',
+          'app_relationship' => 'parts',
+        ],
+        [
+          'name' => 'people',
+          'model' => 'Person',
+          'app_relationship' => 'people',
+        ],
+        [
+          'name' => 'purchases',
+          'model' => 'Purchase',
+          'app_relationship' => 'purchases',
+        ],
+        [
+          'name' => 'references',
+          'model' => 'Reference',
+          'app_relationship' => 'references',
+        ],
+    ];
+
+    // This runs every for testFunction
+    public function setUp(): void
     {
-        if ($kinds = Kind::where('resource', $resourceName)->get()) {
-            $kinds->each(function () use ($resourceClass, $resourceName) {
-                $resource = new $resourceClass();
-                $resource->kind()->associate(Resources::getRandomRecords('kinds', [
+        parent::setUp();
+    }
+
+    // Add any one time initializations here
+    protected function init()
+    {
+    }
+
+    public function testStart()
+    {
+        $this->start();
+    }
+
+    // ****** Add your testFunctions here ******************************
+
+    public function testValidations()
+    {
+        $app = new Application();
+        $app->group()->associate(FactoryHelpers::makeResource('groups'))->save();
+
+        foreach ($this->resources as $resourceConfig) {
+            $result = self::runResourceValidations($app, $resourceConfig, $this->debug);
+            $this->assertTrue($result);
+        }
+
+        if ($this->databaseSetting == 'retain') {
+            Console::h1('Check validations table in database for full output', $this->debug);
+        } else {
+            Console::h1('For full output, set $databaseSetting to "retain" in test class, then check validations table in database after running test.', $this->debug);
+        }
+    }
+
+    // ************************************************************
+
+    public function testEnd()
+    {
+        $this->end();
+    }
+
+    public static function runResourceValidations($app, $resourceConfig, $debug)
+    {
+        $resourceName = $resourceConfig['name'];
+        $resourceClass = $resourceConfig['model'];
+        $appRelationship = $resourceConfig['app_relationship'];
+
+        Console::h1($resourceClass.' Validations', $debug);
+
+        $fullClassPath = 'App\\Models\\Application\\'.$resourceClass;
+
+        $kinds = Kind::where('resource', $resourceName)->get();
+
+        if (count($kinds)) {
+            Console::log('Running validation for '.$resourceClass.' kinds:', $debug);
+
+            Console::log('--------------------', $debug);
+            Console::log("id \t name", $debug);
+            Console::log("-- \t ----", $debug);
+
+            foreach ($kinds as $kind) {
+                Console::log($kind->id." \t ".$kind->name, $debug);
+
+                $resource = new $fullClassPath();
+                $resource->kind()->associate(FactoryHelpers::getRandomRecords('kinds', [
                     ['resource', $resourceName],
                     ['parent_kind_id', '<>', null],
                 ]));
 
-                $resource->application()->associate($this->application)->save();
-            });
+                $resource->application()->associate($app)->save();
+            }
+
+            Console::log('--------------------', $debug);
         } else {
-            $resource = new $resourceClass();
-            $resource->application()->associate($this->application)->save();
+            Console::log("Running validation (no kinds exist for $resourceName)", $debug);
+            $resource = new $fullClassPath();
+            $resource->application()->associate($app)->save();
         }
 
-        ValidationEngine::validateResource($this->application, $resourceName);
+        ValidationEngine::validateResource($app, $resourceName);
 
-        $this->assertTrue(Validation::where([
-            'rule_resource' => $resourceName,
-            ['status', '!=', ValidationEngine::status200()],
-        ])->doesntExist());
+        // log and assert
+
+        $validationErrors = self::getValidations($resourceName);
+        self::logResult($validationErrors, $debug);
+
+        return ! $validationErrors;
     }
 
-    public function resourceProvider(): iterable
+    public static function getValidations($resourceName)
     {
-        yield 'Address' => ['addresses', Address::class, 'addresses'];
-        yield 'Asset' => ['assets', Asset::class, 'assets'];
-        yield 'Box' => ['boxes', Box::class, 'box'];
-        yield 'Business' => ['businesses', Business::class, 'businesses'];
-        yield 'Expense' => ['expenses', Expense::class, 'expenses'];
-        yield 'Income' => ['incomes', Income::class, 'incomes'];
-        yield 'Liability' => ['liabilities', Liability::class, 'liabilities'];
-        yield 'Loan' => ['loans', Loan::class, 'loan'];
-        yield 'Occupancy' => ['occupancies', Occupancy::class, 'occupancies'];
-        yield 'Part' => ['parts', Part::class, 'parts'];
-        yield 'People' => ['people', Person::class, 'people'];
-        yield 'Purchase' => ['purchases', Purchase::class, 'purchases'];
-        yield 'Reference' => ['references', Reference::class, 'references'];
+        return Validation::where('rule_resource', $resourceName)->where('status', '!=', ValidationEngine::status200())->get()->toArray();
+    }
+
+    public static function logResult($validationErrors, $debug)
+    {
+        Console::warning('Expected Result: No Validation Errors Found.', $debug);
+
+        if ($validationErrors) {
+            Console::alert('Actual Result: Validation Errors Found.', $debug);
+            Console::log('Validations with Errors:');
+            Console::log(json_encode($validationErrors, JSON_PRETTY_PRINT), $debug);
+            Console::alert('Unit Test Result: Fail', $debug);
+        } else {
+            Console::success('Actual Result: No Validation Errors Found.', $debug);
+            Console::success('Unit Test Result: Pass', $debug);
+        }
+
+        return $validationErrors;
     }
 }
