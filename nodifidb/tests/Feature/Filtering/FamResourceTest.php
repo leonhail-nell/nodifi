@@ -162,13 +162,11 @@ final class FamResourceTest extends TenantedTestCase
      */
     public function it_locates_a_resource_like_a_given_id(string $resource)
     {
-        $entity = FactoryHelpers::factory($resource)->create();
-
-        $search = substr((string) $entity->getKey(), 0, -1);
+        $entity = FactoryHelpers::factory($resource)->create(['id' => '123']);
 
         $this
             ->withResourceType($resource)
-            ->doSearch(['filter' => ["[id~{$search}]"]])
+            ->doSearch(['filter' => ['[id~12]']])
             ->assertOk()
             ->assertFetchedMany($entity);
     }
@@ -179,13 +177,11 @@ final class FamResourceTest extends TenantedTestCase
      */
     public function it_locates_a_resource_not_like_a_given_id(string $resource)
     {
-        $entity = FactoryHelpers::factory($resource)->create();
-
-        $search = substr((string) $entity->getKey(), 0, -1);
+        $entity = FactoryHelpers::factory($resource)->create(['id' => '123']);
 
         $this
             ->withResourceType($resource)
-            ->doSearch(['filter' => ["[id!~{$search}]"]])
+            ->doSearch(['filter' => ['[id!~12]']])
             ->assertOk()
             ->assertFetchedNone();
 
