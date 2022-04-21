@@ -136,10 +136,10 @@ trait BidPDF
     private static function getSumLivingExpensesData($expenses)
     {
         $data = [];
-        $excluded_field = ['id', 'created_at', 'updated_at', 'application_id', 'address_id', 'kind_id', 'expense_group', 'payment_amount', 'payment_frequency', 'financial_institution', 'other_institution', 'to_be_paid_out', 'pivot', 'expenseable_id', 'expense_id', 'expenseable_type'];
+        $living_expenses_fields = ['living_food_and_clothing', 'living_transport', 'living_utilities_and_rates', 'living_lifestyle', 'living_tv_and_communications', 'living_child_care_fees', 'living_family_maintenance', 'living_insurance', 'living_education', 'living_other_living_expenses'];
 
-        array_walk_recursive($expenses, function ($item, $key) use (&$data, &$excluded_field) {
-            if (! in_array($key, $excluded_field)) {
+        array_walk_recursive($expenses, function ($item, $key) use (&$data, &$living_expenses_fields) {
+            if (in_array($key, $living_expenses_fields)) {
                 $key = Helpers::sanitizeKeys($key, true);
                 $data[$key] = isset($data[$key]) ? $item + $data[$key] : $item;
             }
@@ -218,7 +218,7 @@ trait BidPDF
             $liabilities = $person->liabilities()->get();
 
             foreach ($liabilities as $liability) {
-                if (Helpers::isNotShared($liability, $return_data[$applicantName])) {
+                if (Helpers::isNotShared($liability, $return_data[$primaryPerson])) {
                     $monthly_expenses = self::getSumMonthlyTotalExpense($liability);
 
                     $data = [
