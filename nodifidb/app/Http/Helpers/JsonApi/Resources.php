@@ -195,11 +195,11 @@ class Resources
 
     public static function getRandomRecords($resource, $filter = [], $count = 1, $min = 1)
     {
-        $resourceClass = self::getClass($resource);
+        $resourceClass = self::getClass($resource)::query()->when($filter, fn ($q) => $q->where($filter));
 
-        $randomIds = CommonHelpers::randomize($resourceClass::pluck('id')->toArray(), $count, null, $min);
+        $randomIds = CommonHelpers::randomize($resourceClass->pluck('id')->toArray(), $count, null, $min);
 
-        $records = $resourceClass::whereIn('id', $randomIds)->get()->all();
+        $records = $resourceClass->whereIn('id', $randomIds)->get()->all();
 
         return $count == 1 ? array_pop($records) : $records;
     }
