@@ -8,11 +8,12 @@ use App\Traits\EmailData;
 use App\User;
 use Illuminate\Foundation\Auth\SendsPasswordResetEmails;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 
 class ForgotPasswordController extends Controller
 {
@@ -41,63 +42,92 @@ class ForgotPasswordController extends Controller
 
     public function forgotPassword(Request $request)
     {
-        $data = $request->input()['data'];
+        $input = $request->input('data.attributes', []);
 
-        $input = $data['attributes'];
+        $validator = Validator::make($input, [
+            'email' => [
+                'required',
+                'email',
+                Rule::exists(User::class)->where('active', 1),
+            ],
+            'reset-url' => [
+                'sometimes',
+                'url',
+                function ($attribute, $value, $fail) {
+                    $host = parse_url($value, PHP_URL_HOST);
 
-        $rules = [
-            'email' => 'required|email',
-        ];
-        $validator = Validator::make($input, $rules);
+                    if (! Str::is($host, getNodifiCloudDomain())) {
+                        $fail("The specified {$attribute} is invalid");
+                    }
+                },
+            ],
+        ]);
 
         if ($validator->fails()) {
-            $jsonData = ['status'=>'error', 'message' => $validator->errors()->first()];
-            $code = 400;
-        } else {
-            $user = User::where('email', $input['email'])
-                          ->where('active', 1)
-                          ->first();
-
-            if (! empty($user)) {
-                $url = $input['reset-url'] ? $input['reset-url'] : null;
-
-                $resetPwdData = [
-                    'token' => $this->generatePasswordResetToken($user),
-                    'user' => $user,
-                    'url' => $url,
-                ];
-
-                $emailData = [
-                    'to' => $user->email,
-                    'subject' => 'Nodifi Password Setup',
-                    'body' =>  $this->getForgotPasswordUserEmailBody((object) $resetPwdData),
-                    'template' => 'emails/templates/bits/forgot-password',
-                ];
-
-                $email = new EmailController((object) $emailData);
-                $email->sendMail();
-
-                $jsonData = ['status'=>'success', 'message' => 'We have emailed your password reset link.'];
-                $code = 200;
-            } else {
-                $jsonData = ['status'=>'error', 'message' => 'The email does not exist in the platform.'];
-                $code = 400;
-            }
+            return response()->json([
+                'status' => 'error',
+                'message' => $validator->errors()->first(),
+            ], 400);
         }
 
-        return response()->json($jsonData, $code);
+        $user = User::firstWhere([
+            'email' => $input['email'],
+            'active' => 1,
+        ]);
+
+        $this->sendResetEmail($user, $input);
+
+        return response()->json([
+            ['status'=>'success', 'message' => 'We have emailed your password reset link.'],
+            200,
+        ]);
     }
 
     private function generatePasswordResetToken($user)
     {
-        $token = Str::random(255);
-        $hashed_token = Hash::make($token);
-        DB::table('password_resets')->where('email', $user->email)
-                                    ->delete(); //delete any previous reset request
-        $pw_reset = DB::table('password_resets')->insert(
-                ['email' => $user->email, 'token' => $hashed_token, 'created_at' => new \DateTime()]
-        );
+        return tap(Str::random(255), function ($token) use ($user) {
+            DB::table('password_resets')->updateOrInsert([
+                'email' => $user->email,
+            ], [
+                'token' => Hash::make($token),
+                'created_at' => Date::now(),
+            ]);
+        });
+    }
 
-        return $token;
+    private function generateTokenUrl(array $input, string $token): ?string
+    {
+        if (blank($url = data_get($input, 'reset-url'))) {
+            return null;
+        }
+
+        $parsed = parse_url($url);
+        $query = tap([], fn (&$q) => parse_str($parsed['query'] ?? '', $q));
+
+        return vsprintf('%s://%s/%s?%s', [
+            $parsed['scheme'],
+            $parsed['host'],
+            trim($parsed['path'] ?? '', '/'),
+            http_build_query(array_merge($query, [
+                'token' => $token,
+            ])),
+        ]);
+    }
+
+    private function sendResetEmail($user, $input): void
+    {
+        $token = $this->generatePasswordResetToken($user);
+        $url = $this->generateTokenUrl($input, $token);
+
+        (new EmailController((object) [
+            'to' => $user->email,
+            'subject' => 'Nodifi Password Setup',
+            'body' =>  $this->getForgotPasswordUserEmailBody((object) [
+                'token' => $token,
+                'user' => $user,
+                'url' => $url,
+            ]),
+            'template' => 'emails/templates/bits/forgot-password',
+        ]))->sendMail();
     }
 }
