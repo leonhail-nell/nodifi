@@ -133,7 +133,7 @@ class ResetPasswordController extends Controller
         $hashed_token = Hash::make($token);
         DB::table('password_resets')->where('email', $email)->delete(); //delete any previous reset request
         $pw_reset = DB::table('password_resets')->insert(
-                ['email' => $email, 'token' => $hashed_token, 'created_at' => new \DateTime()]
+            ['email' => $email, 'token' => $hashed_token, 'created_at' => new \DateTime()]
         );
 
         return $token;
