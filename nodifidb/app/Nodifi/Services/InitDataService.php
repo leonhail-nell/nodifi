@@ -286,7 +286,7 @@ class InitDataService extends Service
      */
     private function getUrlFlowSlug($slug, $app)
     {
-        Artisan::call('config:clear');
+        // Artisan::call('config:clear');  //its not needed, it will rely on deployment process
         $config = config('init-data-settings');
 
         if ($this->isAsset($app)) {
@@ -401,7 +401,7 @@ class InitDataService extends Service
      */
     private function getTermGroupSlug($lender, $app)
     {
-        Artisan::call('config:clear');
+         // Artisan::call('config:clear');  //its not needed, it will rely on deployment process
         $config = config('init-data-settings');
 
         if ($this->isIndividual($app)) {
