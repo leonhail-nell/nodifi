@@ -3,17 +3,12 @@
 namespace Tests\Unit\FAM;
 
 use App\Models\Application\Kind;
-use KindsTableSeeder;
 use Resources;
 use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class RelationshipsTest extends TenantedTestCase
 {
-    protected array $seeders = [
-        KindsTableSeeder::class,
-    ];
-
     /**
      * @test
      * @dataProvider relationshipProvider
