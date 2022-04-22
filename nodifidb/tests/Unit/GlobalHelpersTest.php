@@ -54,4 +54,14 @@ class GlobalHelpersTest extends TenantedTestCase
         $this->assertSame('https://nodifi.nodifidata.test/something?testing=', getNodifiCloudUrl('/something', ['testing' => '']));
         $this->assertSame('https://nodifi.nodifidata.test/something?testing=something', getNodifiCloudUrl('something', ['testing' => 'something']));
     }
+
+    /** @test */
+    public function it_identifies_the_nodifi_cloud_domain()
+    {
+        config([
+            'app.nodifi_cloud_domain' => 'nodificloud.test',
+        ]);
+
+        $this->assertSame('nodifi.nodificloud.test', getNodifiCloudDomain());
+    }
 }
