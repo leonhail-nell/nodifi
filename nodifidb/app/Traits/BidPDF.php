@@ -135,11 +135,11 @@ trait BidPDF
 
     private static function getSumLivingExpensesData($expenses)
     {
+        
         $data = [];
-        $living_expenses_fields = ['living_food_and_clothing', 'living_transport', 'living_utilities_and_rates', 'living_lifestyle', 'living_tv_and_communications', 'living_child_care_fees', 'living_family_maintenance', 'living_insurance', 'living_education', 'living_other_living_expenses'];
 
-        array_walk_recursive($expenses, function ($item, $key) use (&$data, &$living_expenses_fields) {
-            if (in_array($key, $living_expenses_fields)) {
+        array_walk_recursive($expenses, function ($item, $key) use (&$data) {
+            if (substr($key,0,6) == "living") {
                 $key = Helpers::sanitizeKeys($key, true);
                 $data[$key] = isset($data[$key]) ? $item + $data[$key] : $item;
             }
