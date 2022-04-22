@@ -74,12 +74,11 @@ if (! function_exists('getNodifiCloudUrl')) {
     function getNodifiCloudUrl(string $path = null, array $queryParams = [])
     {
         $protocol = config('app.nodifi_cloud_protocol');
-        $subDomain = getCurrentTenantSubDomain();
-        $domain = config('app.nodifi_cloud_domain');
+        $cloudDomain = getNodifiCloudDomain();
         $path = ltrim($path, '/');
 
         // We trim trailing characters in the event we have no path, no query params, or neither.
-        return rtrim("{$protocol}://{$subDomain}.{$domain}/{$path}?".http_build_query($queryParams), '?/');
+        return rtrim("{$protocol}://{$cloudDomain}/{$path}?".http_build_query($queryParams), '?/');
     }
 }
 
@@ -91,5 +90,15 @@ if (! function_exists('getNodifiDataUrl')) {
         $domain = config('tenancy.central_domain');
 
         return "$protocol://$subDomain.$domain";
+    }
+}
+
+if (! function_exists('getNodifiCloudDomain')) {
+    function getNodifiCloudDomain(): string
+    {
+        return vsprintf('%s.%s', [
+            getCurrentTenantSubDomain(),
+            config('app.nodifi_cloud_domain'),
+        ]);
     }
 }
