@@ -7,6 +7,7 @@ use App\Events\Services\TriggeredService;
 use App\Models\Mail\SendMail;
 use Event;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Str;
 use Resources;
 use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
@@ -17,6 +18,8 @@ class InviteApplicantServiceTest extends TenantedTestCase
     public function it_can_invite_an_applicant_to_an_application()
     {
         Event::fake([TriggeredService::class, Invited::class]);
+
+        config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
 
         $application = FactoryHelpers::factory('applications')->state('guest')->create();
 
@@ -29,6 +32,7 @@ class InviteApplicantServiceTest extends TenantedTestCase
                     'email' => 'michael.dyrynda@nodifi.test',
                     'first-name' => 'Michael',
                     'last-name' => 'Dyrynda',
+                    'redirect-url' => 'http://nodifi.nodificloud.test/some/path?with=parameters',
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()
@@ -222,7 +226,7 @@ class InviteApplicantServiceTest extends TenantedTestCase
                 'application' => $application->getKey(),
             ]);
 
-        $this->assertSame($application->users()->where('email', 'michael.dyrynda@nodifi.test')->exists());
+        $this->assertTrue($application->users()->where('email', 'michael.dyrynda@nodifi.test')->exists());
         $this->assertEquals(++$userCount, Resources::getModel('users')->count());
 
         Event::assertNotDispatched(
@@ -321,10 +325,10 @@ class InviteApplicantServiceTest extends TenantedTestCase
     {
         Mail::fake();
 
+        /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->state('guest')->create();
 
         $this
-            ->withoutExceptionHandling()
             ->postJson(route('run-service', 'invite'), [
                 'data' => [
                     'application' => $application->getKey(),
@@ -339,10 +343,67 @@ class InviteApplicantServiceTest extends TenantedTestCase
                 'application' => $application->getKey(),
             ]);
 
-        Mail::assertSent(
-            SendMail::class,
-            fn (SendMail $mail) => $mail->hasTo('michael.dyrynda@nodifi.test')
-        );
+        Mail::assertSent(SendMail::class, function (SendMail $mail) {
+            return $mail->hasTo('michael.dyrynda@nodifi.test')
+                && is_null(data_get($mail, 'data.body.url'));
+        });
+
+        $this->assertTrue($application->users()->where('email', 'michael.dyrynda@nodifi.test')->exists());
+    }
+
+    /** @test */
+    public function it_disallows_poisoning_of_the_redirect_url()
+    {
+        Mail::fake();
+
+        config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
+
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')->state('guest')->create();
+
+        $this
+            ->postJson(route('run-service', 'invite'), [
+                'data' => [
+                    'application' => $application->getKey(),
+                    'email' => 'michael.dyrynda@nodifi.test',
+                    'first-name' => 'Michael',
+                    'last-name' => 'Dyrynda',
+                    'redirect-url' => 'https://another-tenant.nodifi.test',
+                ],
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertStatus(400);
+
+        Mail::assertNotSent(SendMail::class, fn (SendMail $mail) => $mail->hasTo('michael.dyrynda@nodifi.test'));
+
+        $this->assertTrue($application->users()->where('email', 'michael.dyrynda@nodifi.test')->doesntExist());
+    }
+
+    /** @test */
+    public function it_allows_a_valid_redirect_url()
+    {
+        Mail::fake();
+
+        config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
+
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')->state('guest')->create();
+
+        $this
+            ->postJson(route('run-service', 'invite'), [
+                'data' => [
+                    'application' => $application->getKey(),
+                    'email' => 'michael.dyrynda@nodifi.test',
+                    'first-name' => 'Michael',
+                    'last-name' => 'Dyrynda',
+                    'redirect-url' => 'https://nodifi.nodificloud.test/some/path',
+                ],
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertOk();
+
+        Mail::assertSent(SendMail::class, function (SendMail $mail) use ($application) {
+            return $mail->hasTo('michael.dyrynda@nodifi.test')
+                && Str::startsWith(data_get($mail, 'data.body.url'), "https://nodifi.nodificloud.test/some/path?app={$application->guid}&token=");
+        });
 
         $this->assertTrue($application->users()->where('email', 'michael.dyrynda@nodifi.test')->exists());
     }
