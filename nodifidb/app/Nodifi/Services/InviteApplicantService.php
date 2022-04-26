@@ -6,17 +6,16 @@ use App\Events\Application\Invited;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\TenantUserHelpers;
 use App\Nodifi\Service;
+use Illuminate\Support\Facades\Validator;
 
 // applications. query service
 class InviteApplicantService extends Service
 {
-    const REQUIRED_DATA = ['application', 'email'];
-
     protected $name = 'invite';
 
     protected function runService()
     {
-        [$application, $email, $urlRedirect, $firstName, $lastName] = $this->parseData($this->data());
+        $this->validate();
 
         $application = Resources::getClass('applications')::find($application);
 
@@ -47,27 +46,15 @@ class InviteApplicantService extends Service
         ];
     }
 
-    private function parseData($data)
+    private function validate()
     {
-        $data = $data['data'];
+        $validator = Validator::make($this->data('data'), [
+            'application' => ['required'],
+            'email' => ['required', 'email'],
+        ]);
 
-        $this->validateData($data);
-
-        return [
-            $data['application'],
-            $data['email'],
-            $data['redirect-url'] ?? null,
-            $data['first-name'] ?? null,
-            $data['last-name'] ?? null,
-        ];
-    }
-
-    private function validateData($data)
-    {
-        foreach (self::REQUIRED_DATA as $requiredKey) {
-            if (! array_key_exists($requiredKey, $data)) {
-                abort(400, "Application Invite Failed. Missing Required Data: $requiredKey");
-            }
+        if ($validator->fails()) {
+            abort(400, "Application Invite Failed. {$validator->errors()->first()}");
         }
     }
 
