@@ -2,9 +2,9 @@
 
 namespace App\Http\Requests\Api\Auth;
 
+use App\Rules\NodifiCloudDomain;
 use App\User;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
 class ForgotPasswordRequest extends FormRequest
@@ -28,13 +28,7 @@ class ForgotPasswordRequest extends FormRequest
             'data.attributes.reset-url' => [
                 'sometimes',
                 'url',
-                function ($attribute, $value, $fail) {
-                    $host = parse_url($value, PHP_URL_HOST);
-
-                    if (! Str::is($host, getNodifiCloudDomain())) {
-                        $fail("The specified {$attribute} is invalid");
-                    }
-                },
+                new NodifiCloudDomain,
             ],
         ];
     }
