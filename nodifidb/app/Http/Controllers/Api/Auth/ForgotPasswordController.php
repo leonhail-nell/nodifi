@@ -84,7 +84,7 @@ class ForgotPasswordController extends Controller
         ]);
     }
 
-    private function generatePasswordResetToken($user)
+    private function generatePasswordResetToken($user): string
     {
         return tap(Str::random(255), function ($token) use ($user) {
             DB::table('password_resets')->updateOrInsert([
