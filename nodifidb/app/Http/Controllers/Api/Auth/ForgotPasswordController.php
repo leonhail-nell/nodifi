@@ -112,7 +112,6 @@ class ForgotPasswordController extends Controller
     private function sendResetEmail($user, $input): void
     {
         $token = $this->generatePasswordResetToken($user);
-        $url = $this->generateTokenUrl($input, $token);
 
         (new EmailController((object) [
             'to' => $user->email,
@@ -120,7 +119,7 @@ class ForgotPasswordController extends Controller
             'body' =>  $this->getForgotPasswordUserEmailBody((object) [
                 'token' => $token,
                 'user' => $user,
-                'url' => $url,
+                'url' => $this->generateTokenUrl($input, $token),
             ]),
             'template' => 'emails/templates/bits/forgot-password',
         ]))->sendMail();
