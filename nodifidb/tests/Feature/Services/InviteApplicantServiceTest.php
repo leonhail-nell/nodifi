@@ -293,6 +293,27 @@ class InviteApplicantServiceTest extends TenantedTestCase
 
         Event::assertNotDispatched(TriggeredService::class);
         Event::assertNotDispatched(Invited::class);
+
+    /** @test */
+    public function it_requires_a_valid_application()
+    {
+        Event::fake([TriggeredService::class, Invited::class]);
+
+        $application = FactoryHelpers::factory('applications')->state('owned')->create();
+
+        $this
+            ->postJson(route('run-service', 'invite'), [
+                'data' => [
+                    'application' => 'willnotexist',
+                    'email' => 'michael.dyrynda@nodifi.test',
+                ],
+            ], $this->authenticateAs($this->resolveActor('user')))
+            ->assertStatus(400);
+
+        Event::assertNotDispatched(TriggeredService::class);
+        Event::assertNotDispatched(Invited::class);
+
+        $this->assertTrue($application->users()->where('email', 'michael.dyrynda@nodifi.test')->doesntExist());
     }
 
     /** @test */
