@@ -1,5 +1,6 @@
 <?php
 
+use GuzzleHttp\Psr7\Utils;
 use Illuminate\Support\Arr;
 
 /*
@@ -100,5 +101,20 @@ if (! function_exists('getNodifiCloudDomain')) {
             getCurrentTenantSubDomain(),
             config('app.nodifi_cloud_domain'),
         ]);
+    }
+}
+
+if (! function_exists('getTokenisedUrl')) {
+    function getTokenisedUrl(?string $url, string $token): ?string
+    {
+        if (blank($url)) {
+            return null;
+        }
+
+        $queryParams = tap([], fn (&$query) => parse_str(parse_url($url, PHP_URL_QUERY), $query));
+
+        return Utils::uriFor($url)->withQuery(http_build_query(array_merge($queryParams, [
+            'token' => $token,
+        ])))->__toString();
     }
 }
