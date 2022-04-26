@@ -8,6 +8,7 @@ use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\TenantUserHelpers;
 use App\Models\Application\Application;
 use App\Nodifi\Service;
+use App\Rules\NodifiCloudDomain;
 use App\User;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
@@ -56,6 +57,10 @@ class InviteApplicantService extends Service
                 Rule::exists(Application::class, 'id'),
             ],
             'email' => ['required', 'email'],
+            'redirect-url' => [
+                'sometimes',
+                new NodifiCloudDomain,
+            ],
         ]);
 
         if ($validator->fails()) {

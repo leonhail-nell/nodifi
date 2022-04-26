@@ -50,22 +50,19 @@ class EmailEventSubscriber implements ShouldQueue
         $to = config('mail.to.override.on') ? config('mail.to.override.address') : $user->email;
         $body = $this->getInviteApplicantEmailBody($event);
 
-        $emailData = [
+        (new EmailController((object) [
             'to'       => $to,
             'bcc'      => config('mail.bcc.web_support.address'),
             'subject'  => "Welcome to $tenant",
             'body'     =>  $body,
             'template' => 'emails/templates/users/applicant/invite-to-edit',
-        ];
-
-        $email = new EmailController((object) $emailData);
-        $email->sendMail();
+        ]))->sendMail();
 
         Log::info('LISTEN sendUsersApplicantInviteToEditEmail', [
             "sent to: $to",
             "user: {$event->user->username}",
             "email: {$event->user->email}",
-            "url: {$body['urlRedirect']}",
+            "url: {$body['url']}",
         ]);
     }
 

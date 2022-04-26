@@ -102,20 +102,18 @@ trait EmailData
 
         $token = Password::broker()->getRepository()->create($user);
 
-        $urlRedirect = empty($urlRedirect) ? null : "$urlRedirect?app=$guid&token=$token";
+        $urlRedirect = empty($urlRedirect) ? null : getTokenisedUrl("{$urlRedirect}?app={$guid}", $token);
 
-        $data = [
-            'token'             => $token,
-            'guid'              => $guid,
-            'urlRedirect'       => $urlRedirect,
-            'tenant'            => getCurrentTenant(),
+        return [
+            'token' => $token,
+            'guid' => $guid,
+            'url' => $urlRedirect,
+            'tenant' => getCurrentTenant(),
             'applicant-details' => [
-                'email'    =>  $user->email,
-                'username' =>  $user->username,
+                'email' => $user->email,
+                'username' => $user->username,
             ],
         ];
-
-        return $data;
     }
 
     public function getFlowCompletedByApplicantBody($application, $applicant, $applicantPerson)
