@@ -2,7 +2,7 @@
 
 namespace App\Traits;
 
-use App\Http\Helpers\TenantUserHelpers;
+use Illuminate\Support\Facades\Password;
 
 trait EmailData
 {
@@ -100,7 +100,7 @@ trait EmailData
         $guid = $data->application->guid;
         $user = $data->user;
 
-        $token = TenantUserHelpers::generatePasswordResetToken($user->email);
+        $token = Password::broker()->getRepository()->create($user);
 
         $urlRedirect = empty($urlRedirect) ? null : "$urlRedirect?app=$guid&token=$token";
 
