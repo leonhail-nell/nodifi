@@ -225,7 +225,7 @@ class InviteApplicantServiceTest extends TenantedTestCase
                 'application' => $application->getKey(),
             ]);
 
-        $this->assertTrue($application->users()->where('email', 'michael.dyrynda@nodifi.test')->exists());
+        $this->assertSame($application->users()->where('email', 'michael.dyrynda@nodifi.test')->exists());
         $this->assertEquals(++$userCount, Resources::getModel('users')->count());
 
         Event::assertNotDispatched(
@@ -294,6 +294,9 @@ class InviteApplicantServiceTest extends TenantedTestCase
         Event::assertNotDispatched(TriggeredService::class);
         Event::assertNotDispatched(Invited::class);
 
+        $this->assertTrue($application->users()->where('email', 'michael.dyrynda@nodifi.test')->doesntExist());
+    }
+
     /** @test */
     public function it_requires_a_valid_application()
     {
@@ -324,6 +327,7 @@ class InviteApplicantServiceTest extends TenantedTestCase
         $application = FactoryHelpers::factory('applications')->state('guest')->create();
 
         $this
+            ->withoutExceptionHandling()
             ->postJson(route('run-service', 'invite'), [
                 'data' => [
                     'application' => $application->getKey(),
@@ -342,6 +346,8 @@ class InviteApplicantServiceTest extends TenantedTestCase
             SendMail::class,
             fn (SendMail $mail) => $mail->hasTo('michael.dyrynda@nodifi.test')
         );
+
+        $this->assertTrue($application->users()->where('email', 'michael.dyrynda@nodifi.test')->exists());
     }
 
     /** @test */
