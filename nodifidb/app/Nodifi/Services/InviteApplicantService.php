@@ -5,7 +5,9 @@ namespace App\Nodifi\Services;
 use App\Events\Application\Invited;
 use App\Http\Helpers\DataHelpers;
 use App\Http\Helpers\JsonApi\Resources;
+use App\Http\Helpers\TenantUserHelpers;
 use App\Nodifi\Service;
+use App\User;
 use Illuminate\Support\Facades\Validator;
 
 // applications. query service
@@ -17,7 +19,7 @@ class InviteApplicantService extends Service
     {
         $this->validate();
 
-        $application = Resources::getClass('applications')::find($application);
+        $application = Resources::getClass('applications')::find($this->data('data.application'));
 
         if (! $application->accessible('update')) {
             $this->responseStatus = 403;
@@ -28,13 +30,11 @@ class InviteApplicantService extends Service
             return;
         }
 
-        $user = $this->getUser($email, $firstName, $lastName);
+        $application->users()->save(
+            $user = $this->getUser()
+        );
 
-        if (is_null($application->users()->find($user))) {
-            $application->users()->save($user);
-        }
-
-        event(new Invited($user, $application, $urlRedirect));
+        event(new Invited($user, $application, $this->data('data.redirect-url')));
 
         $this->responseData = [
             'message' => 'Successfully invited user to application.',
@@ -58,38 +58,16 @@ class InviteApplicantService extends Service
         }
     }
 
-    private function getUser($email, $firstName, $lastName)
+    private function getUser(): User
     {
-        $user = Resources::getClass('users')::where('email', $email)->where('active', 1);
-
-        if ($user->exists()) {
-            $user = $user->first();
-        } else {
-            $user = Resources::getClass('users')::create([
-                'username' => $this->createUsername($firstName, $lastName),
-                'email' => $email,
-                'active' => 1,
-            ]);
-        }
-
-        return $user;
-    }
-
-    private function createUsername($firstName, $lastName)
-    {
-        $defaultUsername = DataHelpers::readableRandomString(); // default to random string...
-
-        $username = ($firstName && $lastName) ? $this->sanitize("$firstName.$lastName") : $defaultUsername;
-
-        // add the auto increment id to ensure uniqueness (the user should be inserted directly after this to ensure the increment doesnt shift).
-
-        $latestId = Resources::getModel('users')->nextId();
-
-        return "{$username}.{$latestId}";
-    }
-
-    private function sanitize($username)
-    {
-        return preg_replace('/[^\da-z.]/i', '', $username);
+        return Resources::getClass('users')::firstOrCreate([
+            'email' => $this->data('data.email'),
+            'active' => 1,
+        ], [
+            'username' => TenantUserHelpers::createUsername(
+                $this->data('data.first-name'),
+                $this->data('data.last-name')
+            ),
+        ]);
     }
 }
