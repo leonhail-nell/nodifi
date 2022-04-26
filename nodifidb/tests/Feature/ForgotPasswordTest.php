@@ -220,6 +220,8 @@ class ForgotPasswordTest extends TenantedTestCase
         /** @var \App\User $user */
         $user = FactoryHelpers::factory('users')->state('active')->create();
 
+        config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
+
         $this
             ->postJson('api/v1/password/forgot-password', [
                 'data' => [
@@ -230,5 +232,16 @@ class ForgotPasswordTest extends TenantedTestCase
                 ],
             ], $this->authenticateAsGuest())
             ->assertStatus(400);
+
+        $this
+            ->postJson('api/v1/password/forgot-password', [
+                'data' => [
+                    'attributes' => [
+                        'email' => $user->email,
+                        'reset-url' => 'https://nodifi.nodificloud.test',
+                    ],
+                ],
+            ], $this->authenticateAsGuest())
+            ->assertOk();
     }
 }
