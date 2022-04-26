@@ -6,7 +6,6 @@ use App\Models\Mail\SendMail;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
-use Illuminate\Support\Str;
 use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
@@ -35,6 +34,7 @@ class ForgotPasswordTest extends TenantedTestCase
             ], $this->authenticateAsGuest())
             ->assertOk();
 
+        // Ensures that the existing password reset record was updated, not that a second was added
         $this->assertSame(1, DB::table('password_resets')->where([
             'email' => $user->email,
         ])->count());
@@ -45,8 +45,7 @@ class ForgotPasswordTest extends TenantedTestCase
             return $mail->hasTo($user->email)
                 && Hash::check(data_get($mail->data, 'body.token'), $token)
                 && data_get($mail, 'data.body.user-details.username') === $user->username
-                && data_get($mail, 'data.body.user-details.email') === $user->email
-                && Str::startsWith(data_get($mail, 'data.body.reset-url'), 'https://nodifi.nodificloud.test?token');
+                && data_get($mail, 'data.body.user-details.email') === $user->email;
         });
     }
 
@@ -77,8 +76,7 @@ class ForgotPasswordTest extends TenantedTestCase
             return $mail->hasTo($user->email)
                 && Hash::check(data_get($mail->data, 'body.token'), $token)
                 && data_get($mail, 'data.body.user-details.username') === $user->username
-                && data_get($mail, 'data.body.user-details.email') === $user->email
-                && Str::startsWith(data_get($mail, 'data.body.reset-url'), 'https://nodifi.nodificloud.test/some/delicious/path?token');
+                && data_get($mail, 'data.body.user-details.email') === $user->email;
         });
     }
 
@@ -111,8 +109,7 @@ class ForgotPasswordTest extends TenantedTestCase
             return $mail->hasTo($user->email)
                 && Hash::check(data_get($mail->data, 'body.token'), $token)
                 && data_get($mail, 'data.body.user-details.username') === $user->username
-                && data_get($mail, 'data.body.user-details.email') === $user->email
-                && Str::startsWith(data_get($mail, 'data.body.reset-url'), 'https://nodifi.nodificloud.test/?with-a=query-parameter&token=');
+                && data_get($mail, 'data.body.user-details.email') === $user->email;
         });
     }
 
@@ -145,8 +142,7 @@ class ForgotPasswordTest extends TenantedTestCase
             return $mail->hasTo($user->email)
                 && Hash::check(data_get($mail->data, 'body.token'), $token)
                 && data_get($mail, 'data.body.user-details.username') === $user->username
-                && data_get($mail, 'data.body.user-details.email') === $user->email
-                && Str::startsWith(data_get($mail, 'data.body.reset-url'), 'https://nodifi.nodificloud.test/some/delicious/path/?with-a=query-parameter&token=');
+                && data_get($mail, 'data.body.user-details.email') === $user->email;
         });
     }
 
