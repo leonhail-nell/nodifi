@@ -41,9 +41,10 @@ class ResetPasswordController extends Controller
         $email = $request->input('email');
         $username = $request->input('username');
 
-        $user = User::where('email', $email)
-                      ->where('username', $username)
-                      ->first();
+        $user = User::firstWhere([
+            'email' => $email,
+            'username' => $username,
+        ]);
 
         return [
             'token' => $token,
