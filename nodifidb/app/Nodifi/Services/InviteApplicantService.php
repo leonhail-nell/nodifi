@@ -6,9 +6,11 @@ use App\Events\Application\Invited;
 use App\Http\Helpers\DataHelpers;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\TenantUserHelpers;
+use App\Models\Application\Application;
 use App\Nodifi\Service;
 use App\User;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rule;
 
 // applications. query service
 class InviteApplicantService extends Service
@@ -49,7 +51,10 @@ class InviteApplicantService extends Service
     private function validate()
     {
         $validator = Validator::make($this->data('data'), [
-            'application' => ['required'],
+            'application' => [
+                'required',
+                Rule::exists(Application::class, 'id'),
+            ],
             'email' => ['required', 'email'],
         ]);
 
