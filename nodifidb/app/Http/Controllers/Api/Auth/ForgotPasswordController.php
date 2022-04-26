@@ -4,12 +4,12 @@ namespace App\Http\Controllers\Api\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\EmailController;
-use App\Http\Helpers\TenantUserHelpers;
 use App\Http\Requests\Api\Auth\ForgotPasswordRequest;
 use App\Traits\EmailData;
 use App\User;
 use GuzzleHttp\Psr7\Utils;
 use Illuminate\Foundation\Auth\SendsPasswordResetEmails;
+use Illuminate\Support\Facades\Password;
 
 class ForgotPasswordController extends Controller
 {
@@ -56,7 +56,7 @@ class ForgotPasswordController extends Controller
             'active' => 1,
         ]);
 
-        $token = TenantUserHelpers::generatePasswordResetToken($user->email);
+        $token = Password::broker()->getRepository()->create($user);
 
         (new EmailController((object) [
             'to' => $user->email,
