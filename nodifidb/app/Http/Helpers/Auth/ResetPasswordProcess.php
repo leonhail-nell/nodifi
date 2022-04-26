@@ -44,9 +44,10 @@ class ResetPasswordProcess extends Password
      */
     protected function validateReset(array $credentials)
     {
-        $user = User::where('email', $credentials['email'])
-                     ->where('active', 1)
-                     ->first();
+        $user = User::firstWhere([
+            'email' => $credentials['email'],
+            'active' => 1,
+        ]);
 
         if (is_null($user)) {
             return Password::INVALID_USER;
