@@ -2,18 +2,21 @@
 
 namespace App\Exceptions;
 
-use App\Http\Helpers\Response\Format\JsonApi\Response;
 use App\Http\Helpers\SalesforceApi\SalesforceException;
 use CloudCreativity\LaravelJsonApi\Exceptions\HandlesErrors;
 // Json-Api
 use Exception;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Arr;
+use Illuminate\Validation\ValidationException;
 // Salesforce
 use Neomerx\JsonApi\Exceptions\JsonApiException;
 
 class Handler extends ExceptionHandler
 {
     use HandlesErrors;
+
     /**
      * A list of the exception types that are not reported.
      *
@@ -59,6 +62,10 @@ class Handler extends ExceptionHandler
             }
         }
 
+        if ($exception instanceof ValidationException && $request->wantsJson()) {
+            return $this->renderJsonValidationException($exception);
+        }
+
         return parent::render($request, $exception);
     }
 
@@ -71,5 +78,13 @@ class Handler extends ExceptionHandler
         }
 
         return parent::prepareException($e);
+    }
+
+    private function renderJsonValidationException(ValidationException $exception): JsonResponse
+    {
+        return response()->json([
+            'status' => 'error',
+            'message' => Arr::first($exception->errors()),
+        ], 400);
     }
 }
