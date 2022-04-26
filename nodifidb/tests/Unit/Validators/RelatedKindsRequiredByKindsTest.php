@@ -5,49 +5,15 @@ namespace Tests\Unit\Validators;
 use App\Http\Helpers\Console;
 use App\Http\Helpers\JsonApi\Resources;
 use Tests\Concerns\FactoryHelpers;
-use Tests\TenancyTestCase;
+use Tests\TenantedTestCase;
 
-class RelatedKindsRequiredByKindsTest extends TenancyTestCase
+class RelatedKindsRequiredByKindsTest extends TenantedTestCase
 {
-    // See other Variables in Parent Class
-
-    /**
-     * Can be set to refresh / delete
-     * null - recreates database. basically cleans it up
-     * retain - retains data
-     * delete - deletes tenant and database.
-     */
-    protected $databaseSetting;
-    // Sometimes there's an issue where there are too many db connections,
-    // Set this to true if you encouter it.
-    protected $persistentConnection = false;
-    // Add other seeders to be run on tenant here
-    protected $seeders = ['KindsTableSeeder' /* 'FieldsTableSeeder', 'ValidationRulesTableSeeder' */];
-
-    protected $debug = false;
-
     private $validatorPath = '\\App\\Nodifi\\ValidationEngine\\Validators\\';
     private $validatorName = 'RelatedKindsRequiredByKinds';
 
-    // This runs every for testFunction
-    public function setUp(): void
-    {
-        parent::setUp();
-    }
-
-    // Add any one time initializations here
-    protected function init()
-    {
-    }
-
-    public function testStart()
-    {
-        $this->start();
-    }
-
-    // ****** Add your testFunctions here ******************************
-
-    public function testValidator()
+    /** @test */
+    public function it_validates_related_kinds_required_by_kinds()
     {
         $rule = Resources::getModel('validation-rules');
 
@@ -174,13 +140,6 @@ class RelatedKindsRequiredByKindsTest extends TenancyTestCase
         Console::logResult($output, $result, $expectedResult);
 
         $this->assertEquals($expectedResult, $result);
-    }
-
-    // ************************************************************
-
-    public function testEnd()
-    {
-        $this->end();
     }
 
     private function getValidatorClass()
