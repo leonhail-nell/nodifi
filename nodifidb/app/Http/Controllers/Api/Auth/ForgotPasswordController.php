@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Controllers\EmailController;
 use App\Traits\EmailData;
 use App\User;
+use GuzzleHttp\Psr7\Utils;
 use Illuminate\Foundation\Auth\SendsPasswordResetEmails;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Date;
@@ -101,17 +102,11 @@ class ForgotPasswordController extends Controller
             return null;
         }
 
-        $parsed = parse_url($url);
-        $query = tap([], fn (&$q) => parse_str($parsed['query'] ?? '', $q));
+        $queryParams = tap([], fn (&$query) => parse_str(parse_url($url, PHP_URL_QUERY), $query));
 
-        return vsprintf('%s://%s/%s?%s', [
-            $parsed['scheme'],
-            $parsed['host'],
-            trim($parsed['path'] ?? '', '/'),
-            http_build_query(array_merge($query, [
-                'token' => $token,
-            ])),
-        ]);
+        return Utils::uriFor($url)->withQuery(http_build_query(array_merge($queryParams, [
+            'token' => $token,
+        ])))->__toString();
     }
 
     private function sendResetEmail($user, $input): void
