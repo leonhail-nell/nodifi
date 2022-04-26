@@ -15,7 +15,7 @@
 		    <p><b>Name: </b> {{ $body['user-details']['username'] }} </p>
 		    <p><b>Email: </b> {{ $body['user-details']['email'] }} </p>
 
-		    @if(!isset($body['reset-url']))
+		    @if(!isset($body['url']))
 
 		    	<p><b>Reset Token: </b> {{ $body['token'] }} </p>
 
