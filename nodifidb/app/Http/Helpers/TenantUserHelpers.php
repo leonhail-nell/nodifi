@@ -6,6 +6,8 @@ use App\Http\Helpers\JsonApi\Resources;
 use App\User;
 use GuzzleHttp\Client;
 use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Facades\Date;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 
 class TenantUserHelpers
@@ -120,5 +122,17 @@ class TenantUserHelpers
             $lastName,
             Resources::getModel('users')->nextId(),
         ]);
+    }
+
+    public static function generatePasswordResetToken(string $email): string
+    {
+        return tap(Str::random(255), function (string $token) use ($email): void {
+            DB::table('password_resets')->updateOrInsert([
+                'email' => $email,
+            ], [
+                'token' => Hash::make($token),
+                'created_at' => Date::now(),
+            ]);
+        });
     }
 }

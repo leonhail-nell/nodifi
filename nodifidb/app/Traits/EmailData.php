@@ -2,7 +2,7 @@
 
 namespace App\Traits;
 
-use App\Http\Controllers\Api\Auth\ResetPasswordController;
+use App\Http\Helpers\TenantUserHelpers;
 
 trait EmailData
 {
@@ -100,8 +100,7 @@ trait EmailData
         $guid = $data->application->guid;
         $user = $data->user;
 
-        $reset = new ResetPasswordController();
-        $token = $reset->generatePasswordResetToken($user->email);
+        $token = TenantUserHelpers::generatePasswordResetToken($user->email);
 
         $urlRedirect = empty($urlRedirect) ? null : "$urlRedirect?app=$guid&token=$token";
 

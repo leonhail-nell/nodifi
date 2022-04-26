@@ -8,11 +8,9 @@ use App\Http\Helpers\DataHelpers;
 use App\User;
 use Illuminate\Foundation\Auth\ResetsPasswords;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Facades\Validator;
-use Illuminate\Support\Str;
 
 class ResetPasswordController extends Controller
 {
@@ -125,17 +123,5 @@ class ResetPasswordController extends Controller
         }
 
         return [$jsonData, $code];
-    }
-
-    public function generatePasswordResetToken($email)
-    {
-        $token = Str::random(255);
-        $hashed_token = Hash::make($token);
-        DB::table('password_resets')->where('email', $email)->delete(); //delete any previous reset request
-        $pw_reset = DB::table('password_resets')->insert(
-            ['email' => $email, 'token' => $hashed_token, 'created_at' => new \DateTime()]
-        );
-
-        return $token;
     }
 }
