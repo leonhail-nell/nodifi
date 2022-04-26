@@ -6,6 +6,7 @@ use App\Events\Application\Invited;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\TenantUserHelpers;
 use App\Nodifi\Service;
+use App\User;
 use Illuminate\Support\Facades\Validator;
 
 // applications. query service
@@ -17,7 +18,7 @@ class InviteApplicantService extends Service
     {
         $this->validate();
 
-        $application = Resources::getClass('applications')::find($application);
+        $application = Resources::getClass('applications')::find($this->data('data.application'));
 
         if (! $application->accessible('update')) {
             $this->responseStatus = 403;
@@ -28,13 +29,11 @@ class InviteApplicantService extends Service
             return;
         }
 
-        $user = $this->getUser($email, $firstName, $lastName);
+        $application->users()->save(
+            $user = $this->getUser()
+        );
 
-        if (is_null($application->users()->find($user))) {
-            $application->users()->save($user);
-        }
-
-        event(new Invited($user, $application, $urlRedirect));
+        event(new Invited($user, $application, $this->data('data.redirect-url')));
 
         $this->responseData = [
             'message' => 'Successfully invited user to application.',
@@ -58,13 +57,16 @@ class InviteApplicantService extends Service
         }
     }
 
-    private function getUser($email, $firstName, $lastName)
+    private function getUser(): User
     {
         return Resources::getClass('users')::firstOrCreate([
-            'email' => $email,
+            'email' => $this->data('data.email'),
             'active' => 1,
         ], [
-            'username' => TenantUserHelpers::createUsername($firstName, $lastName),
+            'username' => TenantUserHelpers::createUsername(
+                $this->data('data.first-name'),
+                $this->data('data.last-name')
+            ),
         ]);
     }
 }
