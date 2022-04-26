@@ -14,7 +14,7 @@
 </p>
 <div class="links">
 
-	@if(!isset($body['urlRedirect']))
+	@if(!isset($body['url']))
 
 		<p><b>App GUID: </b> {{ $body['guid'] }} </p>
 		<p><b>Reset Token: </b> {{ $body['token'] }} </p>
@@ -23,7 +23,7 @@
 		<p>Please click the button below to get started. The link will expire in 48 hours.</p>
 
 		<div class="btn-wrapper btn-wrapper-primary">
-			<a href={{ $body['urlRedirect'] }}>
+			<a href={{ $body['url'] }}>
 				Go to My Application
 			</a>
 		</div>
