@@ -48,6 +48,29 @@ class ResetPasswordTest extends TenantedTestCase
     }
 
     /** @test */
+    public function an_applicant_must_provide_their_password()
+    {
+        /** @var \App\User $user */
+        $user = FactoryHelpers::factory('users')->state('active')->create();
+
+        $this
+            ->postJson('api/v1/password/reset', [
+                'data' => [
+                    'attributes' => [
+                        'email' => $user->email,
+                        'token' => 'some-token',
+                    ],
+                ],
+            ], $this->authenticateAsGuest())
+            ->assertStatus(400);
+
+        // Ensure that the reset token is removed on successful reset
+        $this->assertDatabaseMissing('password_resets', [
+            'email' => $user->email,
+        ]);
+    }
+
+    /** @test */
     public function an_applicant_must_confirm_their_password()
     {
         /** @var \Illuminate\Auth\Passwords\TokenRepositoryInterface $repository */
@@ -227,5 +250,74 @@ class ResetPasswordTest extends TenantedTestCase
 
         // ...such that attempting the password reset passes
         $test(200);
+    }
+
+    /** @test */
+    public function it_requires_an_active_user_to_reset_password()
+    {
+        /** @var \App\User $user */
+        $user = FactoryHelpers::factory('users')->state('inactive')->create();
+
+        $this
+            ->postJson('api/v1/password/reset', [
+                'data' => [
+                    'attributes' => [
+                        'email' => $user->email,
+                        'token' => 'irrelevant',
+                        'password' => 'secret',
+                        'password-confirmation' => 'secret',
+                    ],
+                ],
+            ], $this->authenticateAsGuest())
+            ->assertStatus(400);
+
+        // Ensure that the reset token is removed on successful reset
+        $this->assertDatabaseMissing('password_resets', [
+            'email' => $user->email,
+        ]);
+    }
+
+    /** @test */
+    public function it_requires_a_user_that_exists()
+    {
+        $this
+            ->postJson('api/v1/password/reset', [
+                'data' => [
+                    'attributes' => [
+                        'email' => 'notevenhere@domain.com',
+                        'token' => 'irrelevant',
+                        'password' => 'secret',
+                        'password-confirmation' => 'secret',
+                    ],
+                ],
+            ], $this->authenticateAsGuest())
+            ->assertStatus(400);
+
+        // Ensure that the reset token is removed on successful reset
+        $this->assertDatabaseMissing('password_resets', [
+            'email' => 'notevenhere@domain.com',
+        ]);
+    }
+
+    /** @test */
+    public function it_requires_a_valid_email_address()
+    {
+        $this
+            ->postJson('api/v1/password/reset', [
+                'data' => [
+                    'attributes' => [
+                        'email' => 'not-an-email',
+                        'token' => 'irrelevant',
+                        'password' => 'secret',
+                        'password-confirmation' => 'secret',
+                    ],
+                ],
+            ], $this->authenticateAsGuest())
+            ->assertStatus(400);
+
+        // Ensure that the reset token is removed on successful reset
+        $this->assertDatabaseMissing('password_resets', [
+            'email' => 'not-an-email',
+        ]);
     }
 }
