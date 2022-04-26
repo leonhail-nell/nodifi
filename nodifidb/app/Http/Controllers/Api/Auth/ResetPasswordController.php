@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Helpers\Auth\ResetPasswordProcess;
 use App\Http\Helpers\DataHelpers;
 use App\User;
+use Exception;
 use Illuminate\Foundation\Auth\ResetsPasswords;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -53,37 +54,31 @@ class ResetPasswordController extends Controller
     public function resetPassword(Request $request)
     {
         $data = DataHelpers::sanitiseConfirmPasswordPayload($request->input());
-        $input = $data['data']['attributes'];
-        $rules = [
-            'token' => 'required',
-            'email' => 'required|email',
-            'password' => 'required|confirmed|min:6',
-        ];
+        $input = data_get($data, 'data.attributes');
 
-        $validator = Validator::make($input, $rules);
+        Validator::make($input, [
+            'token' => ['required'],
+            'email' => ['required', 'email'],
+            'password' => ['required', 'confirmed', 'min:6'],
+        ])->validate();
 
-        if ($validator->fails()) {
-            $jsonData = ['status'=>'error', 'message' => $validator->errors()->first()];
-            $code = 400;
-        } else {
-            try {
-                $process = new ResetPasswordProcess;
+        try {
+            $process = new ResetPasswordProcess;
 
-                $response = $process->reset($input, function ($user, $password) {
-                    $user->password = Hash::make($password);
-                    $user->save();
-                });
+            $response = $process->reset($input, function ($user, $password) {
+                $user->password = Hash::make($password);
+                $user->save();
+            });
 
-                [$jsonData, $code] = $this->getPasswordResponse($response);
-            } catch (\Exception $ex) {
-                if (isset($ex->errorInfo[2])) {
-                    $msg = $ex->errorInfo[2];
-                } else {
-                    $msg = $ex->getMessage();
-                }
-                $jsonData = ['status'=>'error', 'message' => $msg];
-                $code = 400;
+            [$jsonData, $code] = $this->getPasswordResponse($response);
+        } catch (Exception $ex) {
+            if (isset($ex->errorInfo[2])) {
+                $msg = $ex->errorInfo[2];
+            } else {
+                $msg = $ex->getMessage();
             }
+            $jsonData = ['status'=>'error', 'message' => $msg];
+            $code = 400;
         }
 
         return response()->json($jsonData, $code);
