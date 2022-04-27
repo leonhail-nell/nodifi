@@ -1,5 +1,7 @@
 <?php
 
+use App\Models\Application\Application;
+use App\Models\Flex\Flow;
 use Illuminate\Database\Seeder;
 use Tests\Concerns\FactoryHelpers;
 
@@ -7,10 +9,10 @@ class FlowStepStatusSeeder extends Seeder
 {
     public function run()
     {
-        $application = new App\Models\Application\Application();
+        $application = new Application;
         $application->group()->associate(FactoryHelpers::makeResource('groups'))->save();
 
-        $flow = App\Models\Flex\Flow::find(1);
+        $flow = Flow::firstWhere('slug', 'phpunit-test-1');
         $flow_status = new App\Models\Flex\FlowStatus();
 
         $flow_status->application()->associate($application);
