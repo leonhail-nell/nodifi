@@ -46,6 +46,25 @@ class UsersTableSeeder extends UserSeeder
             ];
         } else {
 
+            /**
+             *
+             * Groups
+             *
+             * Get the group ids via gorup slug, so we can relate users to those groups e.g.
+             * to relate a user to the 'nodifi' group:
+             *
+             * [
+             *     // ...
+             *    'groups'	=> $groupIds['nodifi'],
+             * ]
+             *
+             * If the group slugs passed to getIdsForGroupDependencies are not found, an error will be thrown
+             */
+
+            $groupIds = $this->getIdsForGroupDependencies([
+                'medezi',
+            ]);
+
             /*
              * note:
              * * Please ALWAYS ADD 'registered' role (5-1) to a new user.
@@ -200,6 +219,26 @@ class UsersTableSeeder extends UserSeeder
                         'b2b' => 1,
                     ],
                 ],
+
+                // internal (nodifi staff test users)
+
+                [
+                    'active'			=> '1',
+                    'username' 			=> 'hailey.pham.user1',
+                    'email'    			=> 'hailey.pham@nodifi.com.au',
+                    'password' 			=> 'm8>fLSyxZLU}X|B5',
+                    'roles'				=> ['5-1', '2-1'], // tenant app manager
+                    'user_settings'		=> [
+                        'bid' => 0,
+                        'b2b' => 1,
+                        'can_submit_app_own' => 1,
+                        'can_submit_app_others' => 1,
+                        'can_select_app_owner_own' => 1,
+                        'can_select_app_owner_others' => 1,
+                    ],
+                    'groups'			=> $groupIds['medezi'],
+                ],
+
             ];
         }
     }

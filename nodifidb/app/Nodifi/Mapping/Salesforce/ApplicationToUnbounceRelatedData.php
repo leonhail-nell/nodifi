@@ -77,7 +77,7 @@ class ApplicationToUnbounceRelatedData extends ApplicationData
 
                 case 'incomeList':
                     $income_list = $lists->getList($role_list);
-                    array_push($finalJSONList, ["$className" => array_values(DataHelpers::removeItemByKeyFromArray('relationships', $income_list))]);
+                    $listData = array_values(DataHelpers::removeItemByKeyFromArray('relationships', $income_list));
                     break;
 
                 default:
