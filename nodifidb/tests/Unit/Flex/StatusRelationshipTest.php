@@ -2,117 +2,69 @@
 
 namespace Tests\Unit\Flex;
 
-use App\Http\Helpers\Console;
 use App\Models\Application\Application;
 use FlexSeeder;
 use FlowSeeder as Fl1T1Seeder;
 use FlowStepStatusSeeder;
-use Illuminate\Foundation\Testing\RefreshDatabase;
-use Tests\TestCase;
+use Tests\TenantedTestCase;
 
-class StatusRelationshipTest extends TestCase
+class StatusRelationshipTest extends TenantedTestCase
 {
-    use RefreshDatabase;
+    /** @var class-string[] */
+    protected array $seeders = [
+        FlexSeeder::class,
+        Fl1T1Seeder::class,
+        FlowStepStatusSeeder::class,
+    ];
 
-    private static $application;
-    private static $flow;
-    private static $flowStatuses;
-    private static $step;
-    private static $stepStatuses;
+    private $application;
 
     public function setUp(): void
     {
         parent::setUp();
 
-        $this->markTestSkipped('Needs to be migrated to modern testing structure.');
-
-        $this->artisan('migrate', ['--path' => 'database/migrations/tenant']);
-        $this->seed(FlexSeeder::class);
-        $this->seed(Fl1T1Seeder::class);
-        $this->seed(FlowStepStatusSeeder::class);
-
-        self::$application = Application::find(1);
+        $this->application = Application::latest()->first();
     }
 
     public function testApplication()
     {
-        self::$flowStatuses = self::$application->flowStatuses()->get();
-        self::$stepStatuses = self::$application->stepStatuses()->get();
-
-        Console::assertion('Application flowStatuses()', self::$flowStatuses->isNotEmpty(), false);
-        Console::assertion('Application stepStatuses()', self::$stepStatuses->isNotEmpty(), false);
-
-        $this->assertTrue(self::$flowStatuses->isNotEmpty() && self::$stepStatuses->isNotEmpty());
+        $this->assertNotEmpty($this->application->flowStatuses()->get());
+        $this->assertNotEmpty($this->application->stepStatuses()->get());
     }
 
     public function testFlowStatus()
     {
-        if (self::$flowStatuses->isEmpty() && self::$flowStatuses->isEmpty()) {
-            $this->assertTrue(false);
-        }
+        $flowStatuses = $this->application->flowStatuses()->get();
+        $flowStatus = $flowStatuses->first();
 
-        $flowStatus = self::$flowStatuses->first();
-        self::$flow = $flowStatus->flow()->get();
-
-        $application = $flowStatus->application()->get();
-        $stepStatus = $flowStatus->stepStatuses()->get();
-
-        Console::assertion('FlowStatus flow()', self::$flow->isNotEmpty(), false);
-        Console::assertion('FlowStatus application()', $application->isNotEmpty(), false);
-        Console::assertion('FlowStatus stepStatuses()', $stepStatus->isNotEmpty(), false);
-
-        $this->assertTrue(self::$flow->isNotEmpty() && $application->isNotEmpty() && $stepStatus->isNotEmpty());
+        $this->assertNotEmpty($flowStatus->flow()->get());
+        $this->assertTrue($this->application->is($flowStatus->application()->first()));
+        $this->assertNotEmpty($flowStatus->stepStatuses()->get());
     }
 
     public function testFlow()
     {
-        if (self::$flow->isEmpty()) {
-            $this->assertTrue(false);
-        }
+        $flowStatuses = $this->application->flowStatuses()->get();
 
-        $flow = self::$flow->first();
-        $statuses = $flow->statuses()->get();
-        $stepStatuses = $flow->stepStatuses()->get();
+        $flowStatus = $flowStatuses->first();
+        $flow = $flowStatus->flow()->get()->first();
 
-        Console::assertion('Flow statuses()', $statuses->isNotEmpty(), false);
-        Console::assertion('Flow stepStatuses()', $stepStatuses->isNotEmpty(), false);
-
-        $this->assertTrue($statuses->isNotEmpty() && $stepStatuses->isNotEmpty());
+        $this->assertNotEmpty($flow->statuses()->get());
+        $this->assertNotEmpty($flow->stepStatuses()->get());
     }
 
     public function testStepStatus()
     {
-        if (self::$stepStatuses->isEmpty() && self::$stepStatuses->isEmpty()) {
-            $this->assertTrue(false);
-        }
+        $stepStatus = $this->application->stepStatuses()->first();
 
-        $stepStatus = self::$stepStatuses->first();
-
-        $flowStatus = $stepStatus->flowStatus()->get();
-        self::$step = $stepStatus->step()->get();
-        // ! see note on model
-        // $flow = $stepStatus->flow()->get();
-        // $application = $stepStatus->application()->get();
-
-        Console::assertion('StepStatus flowStatus()', $flowStatus->isNotEmpty(), false);
-        Console::assertion('StepStatus step()', self::$step->isNotEmpty(), false);
-        // Console::assertion("StepStatus flow()", $flow->isNotEmpty(), false);
-        // Console::assertion("StepStatus application()", $application->isNotEmpty(), false);
-
-        $this->assertTrue($flowStatus->isNotEmpty() && self::$step->isNotEmpty());
-        // && $flow->isNotEmpty() && $application->isNotEmpty()
+        $this->assertNotEmpty($stepStatus->flowStatus()->get());
+        $this->assertNotEmpty($stepStatus->step()->get());
     }
 
     public function testStep()
     {
-        if (self::$step->isEmpty()) {
-            $this->assertTrue(false);
-        }
+        $stepStatus = $this->application->stepStatuses()->first();
 
-        $statuses = self::$step->first()->statuses()->get();
-
-        Console::assertion('Step statuses()', $statuses->isNotEmpty(), false);
-
-        $this->assertTrue($statuses->isNotEmpty());
+        $this->assertNotEmpty($stepStatus->step()->first()->statuses()->get());
     }
 }
