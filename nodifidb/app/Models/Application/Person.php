@@ -121,7 +121,7 @@ class Person extends Model
             'kind'             => null,
             'parentParts'      => 'parent-parts',
             'commitments'      => null,
-            'flowStatus'      => 'flow-status'
+            'flowStatuses'     => 'flow-statuses'
         ];
     }
 
@@ -225,9 +225,9 @@ class Person extends Model
         return $this->morphToMany('\App\Models\Application\Commitment', 'commitmentable');
     }
 
-    public function flowStatus()
+    public function flowStatuses()
     {
-        return $this->morphOne('\App\Models\Flex\FlowStatus', 'entity');
+        return $this->morphMany('\App\Models\Flex\FlowStatus', 'entity');
     }
 
     public static function foreignKeyName()

@@ -31,6 +31,10 @@ class FlowStatus extends FlexModel
         'updated_at'               => 'datetime',
     ];
 
+    public static $excludeFromSchemaAttributes = [
+        'entity_type',
+    ];
+
     protected const FOREIGN_KEY_NAME = 'flow_status_id';
 
     public static function foreignKeyName()

@@ -11,7 +11,6 @@ class Schema extends BaseSchema
 
     public function getRelationships($resource, $isPrimary, array $includeRelationships)
     {
-        dd(Validation::find($resource->id)->validatable);
         return $this->formatRelationships($resource, [
             'application'     => [],
             'validation-rule' => [],
