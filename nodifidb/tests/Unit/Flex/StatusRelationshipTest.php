@@ -3,27 +3,38 @@
 namespace Tests\Unit\Flex;
 
 use App\Models\Application\Application;
-use FlexSeeder;
-use FlowSeeder as Fl1T1Seeder;
-use FlowStepStatusSeeder;
+use App\Models\Flex\Flow;
+use App\Models\Flex\FlowStatus;
+use App\Models\Flex\StepStatus;
+use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class StatusRelationshipTest extends TenantedTestCase
 {
-    /** @var class-string[] */
-    protected array $seeders = [
-        FlexSeeder::class,
-        Fl1T1Seeder::class,
-        FlowStepStatusSeeder::class,
-    ];
-
     private $application;
 
     public function setUp(): void
     {
         parent::setUp();
 
-        $this->application = Application::latest()->first();
+        $this->application = new Application;
+        $this->application->group()->associate(FactoryHelpers::makeResource('groups'))->save();
+
+        $flow = Flow::firstWhere('slug', 'phpunit-test-1');
+
+        $flow_status = new FlowStatus;
+        $flow_status->application()->associate($this->application);
+        $flow_status->flow()->associate($flow);
+        $flow_status->current_step = 1;
+        $flow_status->save();
+
+        $step = $flow->steps()->first();
+
+        $step_status = new StepStatus();
+        $step_status->flowStatus()->associate($flow_status);
+        $step_status->step()->associate($step);
+        $step_status->value = 'dirty';
+        $step_status->save();
     }
 
     public function testApplication()
