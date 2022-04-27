@@ -14,6 +14,6 @@ class NodifiCloudDomain implements Rule
 
     public function message()
     {
-        return 'The :attribute is not a valid Nodifi Cloud Domain.';
+        return 'The :attribute is not a valid Nodifi Cloud domain for the '.getCurrentTenantSubDomain().' tenant.';
     }
 }

@@ -23,7 +23,8 @@ class ForgotPasswordController extends Controller
     |
     */
 
-    use EmailData, SendsPasswordResetEmails;
+    use EmailData;
+    use SendsPasswordResetEmails;
 
     public function forgotPassword(ForgotPasswordRequest $request)
     {
