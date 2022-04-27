@@ -66,7 +66,7 @@ trait EmailData
         $data = [
             'user-details' => $user_details,
             'token' => $data->token,
-            'reset-url' => $data->url,
+            'url' => $data->url,
             'tenant' => getCurrentTenant(),
         ];
 
