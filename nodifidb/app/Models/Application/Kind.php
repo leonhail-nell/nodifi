@@ -144,9 +144,9 @@ class Kind extends Model
         $prefix = Resources::getReferencePrefix($name);
         $id = "$prefix-".strval($id);
 
-        return SELF::where([
+        return static::firstWhere([
             'id' => $id,
             'resource' => $name,
-        ])->first();
+        ]);
     }
 }
