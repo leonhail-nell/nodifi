@@ -2,180 +2,115 @@
 
 namespace Tests\Unit\Validators;
 
-use App\Http\Helpers\Console;
 use App\Http\Helpers\JsonApi\Resources;
+use App\Models\Application\Asset;
+use App\Models\Application\Kind;
+use App\Models\Application\ValidationRule;
+use App\Nodifi\ValidationEngine\ValidatorInterface;
+use App\Nodifi\ValidationEngine\Validators\RelatedKindsRequiredByKindsValidator;
 use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class RelatedKindsRequiredByKindsTest extends TenantedTestCase
 {
-    private $validatorPath = '\\App\\Nodifi\\ValidationEngine\\Validators\\';
-    private $validatorName = 'RelatedKindsRequiredByKinds';
+    private ValidatorInterface $validator;
 
-    /** @test */
-    public function it_validates_related_kinds_required_by_kinds()
+    private ValidationRule $rule;
+
+    private Kind $kinds;
+
+    /** @param string[] */
+    private array $validatable = ['10-3', '10-4', '10-5', '10-8', '10-9', '10-10', '10-11'];
+
+    /** @param string[] */
+    private array $relatedKinds = ['12-3', '12-4', '12-5', '12-6', '12-7', '12-8'];
+
+    /** @param string[] */
+    private array $wrongRelatedKinds = ['1-2', '2-2', '3-2', '4-2', '5-2', '6-2'];
+
+    protected function setUp(): void
     {
-        $rule = Resources::getModel('validation-rules');
+        parent::setUp();
 
-        $resource = 'assets';
-        $relatedResource = 'incomes';
-        $relationship = 'incomes';
-        $validatableKinds = ['10-3', '10-4', '10-5', '10-8', '10-9', '10-10', '10-11'];
-        $relatedKinds = ['12-3', '12-4', '12-5', '12-6', '12-7', '12-8'];
-        $wrongRelatedKinds = ['1-2', '2-2', '3-2', '4-2', '5-2', '6-2'];
-        $min = 2;
-        $max = 4;
+        $this->validator = new RelatedKindsRequiredByKindsValidator;
 
-        $rule->id = 'test-29';
-        $rule->resource = $resource;
-        $rule->active = '1';
-        $rule->strict = '0';
-        $rule->level = 'record';
-        $rule->value = 'validator';
-        $rule->name = 'related_kinds_required_by_kinds_unit_test';
-        $rule->validator = $this->validatorName;
-        $rule->data = [
-            'validatable' => ['kinds' => $validatableKinds],
-            'related' => [
-                'relationship' => $relationship,
-                'min' => $min,
-                'max' => $max,
-                'kinds' => $relatedKinds,
-            ],
-        ];
+        $this->kinds = Resources::getModel('kinds');
 
-        $rule->save();
-
-        $validator = $this->getValidatorClass();
-        $kinds = Resources::getClass('kinds');
-
-        Console::logTitle($this->validatorName);
-
-        // Passing scenario
-        $expectedResult = true;
-
-        $validatableKindsStr = json_encode($validatableKinds);
-        $relatedKindsStr = json_encode($relatedKinds);
-
-        // Scenario 1 -------------------------------------------------------
-
-        Console::logScenario("Passing scenario: \n".
-            "1) The Asset Record has a kind $validatableKindsStr that has incomes records with kinds $relatedKindsStr\n".
-            "2) The number of these incomes records related to the Asset record is within the min: $min and max: $max range"
-        );
-
-        $passingRecord = FactoryHelpers::makeResource($resource);
-        $passingRecord->kind()->associate($kinds::resource('assets', 3))->save();
-
-        for ($count = 1; $count < $max; $count++) {
-            $kind_id = $relatedKinds[$count - 1];
-            $relatedRecord = FactoryHelpers::makeResource($relatedResource);
-            $relatedRecord->kind()->associate($kinds::find($kind_id))->save();
-            $passingRecord->$relationship()->save($relatedRecord);
-        }
-
-        $output = $this->makeOutput($resource, $passingRecord, $relationship, $relatedKinds);
-
-        $result = $validator->validate($passingRecord, $rule);
-
-        Console::logRule($resource, $rule);
-        Console::logResult($output, $result, $expectedResult);
-
-        $this->assertEquals($expectedResult, $result);
-
-        // Failing scenario
-        $expectedResult = false;
-
-        // Scenario 1 -------------------------------------------------------
-
-        Console::logScenario("Failing scenario: \n".
-            "1) The Asset Record has a kind $validatableKindsStr that has incomes records with kinds $relatedKindsStr\n".
-            "2) The number of these incomes records related to the Asset record is BELOW the min: $min (out of range) ".
-            'although the total number of connected incomes records is within range.'
-        );
-
-        $failingRecord = FactoryHelpers::makeResource($resource);
-        $failingRecord->kind()->associate($kinds::resource('assets', 4))->save();
-
-        for ($count = 1; $count < $max; $count++) {
-            $kind_id = ($count < $min) ? $relatedKinds[$count - 1] : $wrongRelatedKinds[$count - 1];
-
-            $relatedRecord = FactoryHelpers::makeResource($relatedResource);
-            $relatedRecord->kind()->associate($kinds::find($kind_id))->save();
-            $failingRecord->$relationship()->save($relatedRecord);
-        }
-
-        $output = $this->makeOutput($resource, $failingRecord, $relationship, $relatedKinds);
-
-        $result = $validator->validate($failingRecord, $rule);
-
-        Console::logRule($resource, $rule);
-        Console::logResult($output, $result, $expectedResult);
-
-        $this->assertEquals($expectedResult, $result);
-
-        // Scenario 2 -------------------------------------------------------
-
-        Console::logScenario("Failing scenario: \n".
-            "1) The Asset Record has a kind $validatableKindsStr that has incomes records with kinds $relatedKindsStr\n".
-            "2) The number of these incomes records related to the Asset record is ABOVE the max: $max (out of range)"
-        );
-
-        $failingRecord = FactoryHelpers::makeResource($resource);
-        $failingRecord->kind()->associate($kinds::resource('assets', 5))->save();
-
-        for ($count = 1; $count <= $max + 1; $count++) {
-            $kind_id = $relatedKinds[$count - 1];
-
-            $relatedRecord = FactoryHelpers::makeResource($relatedResource);
-            $relatedRecord->kind()->associate($kinds::find($kind_id))->save();
-            $failingRecord->$relationship()->save($relatedRecord);
-        }
-
-        $output = $this->makeOutput($resource, $failingRecord, $relationship, $relatedKinds);
-
-        $result = $validator->validate($failingRecord, $rule);
-
-        Console::logRule($resource, $rule);
-        Console::logResult($output, $result, $expectedResult);
-
-        $this->assertEquals($expectedResult, $result);
-    }
-
-    private function getValidatorClass()
-    {
-        if (is_null($this->validatorName)) {
-            dd('Please set $validatorName in your test!');
-        }
-
-        $class = $this->validatorPath.$this->validatorName.'Validator';
-
-        return new $class();
-    }
-
-    private function makeOutput($resource, $record, $relationship, $relatedKinds)
-    {
-        $relationshipRecords = $record->$relationship()->get();
-        $totalRelatinoshipCount = $relationshipRecords->count();
-        $rightRelationshipsCount = $relationshipRecords->whereIn('kind_id', $relatedKinds)->count();
-
-        $relationshipsData = array_map(function ($record) {
-            return [
-                'id' => $record['id'],
-                'kind_id' => $record['kind_id'],
-            ];
-        }, $relationshipRecords->toArray());
-
-        return [
-            $resource => [
-                'id' => $record->id,
-                'kind_id' => $record->kind()->first()->id,
-                $relationship => [
-                    'total_count' => $totalRelatinoshipCount,
-                    'related_kinds_count' => $rightRelationshipsCount,
-                    'data' => $relationshipsData,
+        $this->rule = tap(Resources::getModel('validation-rules')->forceFill([
+            'id' => 'test-29',
+            'resource' => 'assets',
+            'active' => '1',
+            'strict' => '0',
+            'level' => 'record',
+            'value' => 'validator',
+            'name' => 'related_kinds_required_by_kinds_unit_test',
+            'validator' => class_basename($this->validator),
+            'data' => [
+                'validatable' => ['kinds' => $this->validatable],
+                'related' => [
+                    'relationship' => 'incomes',
+                    'min' => 2,
+                    'max' => 4,
+                    'kinds' => $this->relatedKinds,
                 ],
             ],
-        ];
+        ]))->save();
+    }
+
+    /** @test */
+    public function it_has_valid_related_records_within_the_bound_range()
+    {
+        /** @var \App\Models\Application\Asset $asset */
+        $asset = tap(FactoryHelpers::factory('assets')->create(), function (Asset $asset) {
+            $asset->kind()->associate($this->kinds::resource('assets', 3))->save();
+        });
+
+        collect($this->relatedKinds)->reverse()->take(4)->each(function ($kind_id) use ($asset) {
+            $asset->incomes()->save(
+                FactoryHelpers::factory('incomes')->make(['kind_id' => $kind_id])
+            );
+        });
+
+        $this->assertTrue($this->validator->validate($asset, $this->rule));
+    }
+
+    /** @test */
+    public function it_has_valid_related_records_below_the_minimum_required()
+    {
+        /** @var \App\Models\Application\Asset $asset */
+        $asset = tap(FactoryHelpers::factory('assets')->create(), function (Asset $asset) {
+            $asset->kind()->associate($this->kinds::resource('assets', 4))->save();
+        });
+
+        // Combine two valid, with two invalid kinds, in order to satisfy the minimum related records condition.
+        collect($this->relatedKinds)
+            ->reverse()
+            ->take(2)
+            ->combine(collect($this->wrongRelatedKinds)->reverse()->take(2))
+            ->each(function ($kind_id) use ($asset) {
+                $asset->incomes()->save(
+                    FactoryHelpers::factory('incomes')->make(['kind_id' => $kind_id])
+                );
+            });
+
+        $this->assertFalse($this->validator->validate($asset, $this->rule));
+    }
+
+    /** @test */
+    public function it_has_valid_related_kinds_above_the_maximum_allowed()
+    {
+        /** @var \App\Models\Application\Asset $asset */
+        $asset = tap(FactoryHelpers::factory('assets')->create(), function (Asset $asset) {
+            $asset->kind()->associate($this->kinds::resource('assets', 5))->save();
+        });
+
+        // Use 5 related records to satisfy the maximum related records condition.
+        collect($this->relatedKinds)->reverse()->take(5)->each(function ($kind_id) use ($asset) {
+            $asset->incomes()->save(
+                FactoryHelpers::factory('incomes')->make(['kind_id' => $kind_id])
+            );
+        });
+
+        $this->assertFalse($this->validator->validate($asset, $this->rule));
     }
 }
