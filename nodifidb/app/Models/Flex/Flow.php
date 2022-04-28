@@ -197,13 +197,19 @@ class Flow extends FlexModel
                         ];
 
                         $subscriptions = $block->subscriptions()->get();
-
                         foreach ($subscriptions as $subscription) {
                             $block_config['subscriptions'][] = $subscription->name;
                         }
 
-                        $settings = $block->settings()->get();
 
+                        $blockListeners = $block->listeners()->get();
+                        foreach($blockListeners as $blockListener) {
+                            $listenerConfig =  SELF::constructListenerConfig($block, $blockListener->id);
+                            $block_config['listeners'][] = $listenerConfig;
+                        }
+
+
+                        $settings = $block->settings()->get();
                         foreach ($settings as $setting) {
                             // default value
                             $settingValue =  $setting->value;

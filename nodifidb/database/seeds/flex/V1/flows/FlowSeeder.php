@@ -200,7 +200,7 @@ class FlowSeeder extends Seeder
                         $block->step()->associate($step);
                         $block->space()->associate($space);
                         $block->save();
-
+                        
                         // flow.steps.layout.spaces.blocks.component
 
                         $component = Component::where('name', $blockData['component']['name'])->firstOr(function () use ($data, $blockData) {
@@ -223,6 +223,10 @@ class FlowSeeder extends Seeder
                             }
                         }
 
+                        // flow.steps.layout.spaces.blocks.listeners
+                        if (!empty($blockData['listeners'])) {
+                            $this->processListenersEventsData($blockData, $flow, $block->id, 'blocks', 'listener');
+                        }
                         // flow.steps.layout.spaces.blocks.settings
 
                         if (isset($blockData['settings'])) {

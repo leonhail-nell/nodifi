@@ -67,7 +67,7 @@ class InitDataService extends Service
         // get box info
         $box = $this->getBox($app->id);
 
-        // get url flow based on flow-slug in the request payload through the init-data-settings config
+        // get url flow based on flow-slug in the request payload through the ini-dat config
         $flowSlug = $this->getUrlFlowSlug($payload['input']['slug'], $app);
         $flowData = $this->getFlowConfig($flowSlug);
         $flow = $this->attributesToFields($flowData, ['config'], 'flows');
@@ -128,18 +128,15 @@ class InitDataService extends Service
         $relationships = $this->getApplicationRelationships($app);
 
 
+        $included = [$loan, $calculation, $flow_statuses, $step_statuses, $owner];
+
         // lets construct the response
         $response = [];
         data_set($response, 'type', 'init-flow');
         data_set($response, 'output.application.data.id', $id);
         data_set($response, 'output.application.data.attributes', $attributes);
         data_set($response, 'output.application.data.relationships', $relationships);
-        data_set($response, 'output.application.included.loan', $loan);
-        data_set($response, 'output.application.included.calculation', $calculation);
-        data_set($response, 'output.application.included.flow-statuses', $flow_statuses);
-        data_set($response, 'output.application.included.step-statuses', $step_statuses);
-        data_set($response, 'output.application.included.box', $box);
-        data_set($response, 'output.application.included.owner', $owner);
+        data_set($response, 'output.application.included', $included);
         data_set($response, 'output.flow.data', $flow);
         data_set($response, 'output.term-group', $term_group);
 
@@ -287,7 +284,7 @@ class InitDataService extends Service
     private function getUrlFlowSlug($slug, $app)
     {
         // Artisan::call('config:clear');  //its not needed, it will rely on deployment process
-        $config = config('init-data-settings');
+        $config = config('nodifi-api-service-init-data');
 
         if ($this->isAsset($app)) {
             return $config['flow_group'][$slug]['asset'] ?? $config['flow_group'][$slug]['default'] ?? $slug;
@@ -402,7 +399,7 @@ class InitDataService extends Service
     private function getTermGroupSlug($lender, $app)
     {
          // Artisan::call('config:clear');  //its not needed, it will rely on deployment process
-        $config = config('init-data-settings');
+        $config = config('nodifi-api-service-init-data');
 
         if ($this->isIndividual($app)) {
             return $config['term_group'][$lender]['individual'] ?? $config['term_group'][$lender]['default'] ?? null;
