@@ -23,8 +23,6 @@
  *
  */
 
-ini_set('max_execution_time', 300); // when seeding all flows for a new tenant, this can take a while
-
 use App\Http\Helpers\CommonHelpers;
 use App\Http\Helpers\Console;
 use App\Http\Helpers\DataHelpers;
