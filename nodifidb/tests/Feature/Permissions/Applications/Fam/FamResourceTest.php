@@ -24,16 +24,6 @@ abstract class FamResourceTest extends TenantedTestCase
     use MakesJsonApiRequests;
     use YieldsResources;
 
-    public const OPERATION_CREATE = 'create';
-
-    public const OPERATION_READ = 'read';
-
-    public const OPERATION_UPDATE = 'update';
-
-    public const OPERATION_DELETE = 'delete';
-
-    protected User $actor;
-
     protected Application $application;
 
     /** @var callable[] */
