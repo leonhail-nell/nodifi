@@ -17,6 +17,18 @@ You will first need a copy of `phpunit.xml`.
 cp phpunit.example.xml phpunit.xml
 ```
 
+> {info}
+> **Important**
+>
+> You'll notice in the `phpunit.example.xml` file that the `DB_DATABASE` and the `CENTRAL_DB_DATABASE` values are both set to the central database:
+
+> ```bash
+> <server name="DB_DATABASE" value="test_dat_central"/>
+> <server name="CENTRAL_DB_DATABASE" value="test_dat_central"/>
+> ```
+>This is contradictory to the standard application `.env` which is configured wiuth unique databses for each. However this is deliberate for the test configuration. It's a necessary workaround, so Laravel's `RefreshDatabase` trait (used in the base test classes) will work in combination with the tenancy package (the tenancy package requires a `--database=central` flag to be added to any database commands that are run on central, the `RefreshDatabase` trait doesn't apply this flag, so the workaround is to make the default database `DB_DATABASE` the central database).
+
+
 **Note**: The call to `Artisan::call('config:clear')` has been removed from the base test case's `setUp(): void` method, as the test environment is bootstrapped on each test run.
 
 The `config:cache` command should not be run during local development. See [Configuration Caching](https://laravel.com/docs/6.x/configuration#configuration-caching).
