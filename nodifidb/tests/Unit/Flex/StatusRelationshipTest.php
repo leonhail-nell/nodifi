@@ -22,13 +22,15 @@ class StatusRelationshipTest extends TenantedTestCase
         $this->application = Application::latest()->first();
     }
 
-    public function testApplication()
+    /** @test */
+    public function it_loads_flow_and_step_statuses_through_the_application()
     {
         $this->assertNotEmpty($this->application->flowStatuses()->get());
         $this->assertNotEmpty($this->application->stepStatuses()->get());
     }
 
-    public function testFlowStatus()
+    /** @test */
+    public function it_loads_the_flow_through_the_application_and_in_reverse()
     {
         $flowStatuses = $this->application->flowStatuses()->get();
         $flowStatus = $flowStatuses->first();
@@ -38,7 +40,8 @@ class StatusRelationshipTest extends TenantedTestCase
         $this->assertNotEmpty($flowStatus->stepStatuses()->get());
     }
 
-    public function testFlow()
+    /** @test */
+    public function it_loads_the_statuses_from_the_flow_via_the_application()
     {
         $flowStatuses = $this->application->flowStatuses()->get();
 
@@ -49,7 +52,8 @@ class StatusRelationshipTest extends TenantedTestCase
         $this->assertNotEmpty($flow->stepStatuses()->get());
     }
 
-    public function testStepStatus()
+    /** @test */
+    public function it_loads_flow_status_and_step_from_the_step_status()
     {
         $stepStatus = $this->application->stepStatuses()->first();
 
@@ -57,7 +61,8 @@ class StatusRelationshipTest extends TenantedTestCase
         $this->assertNotEmpty($stepStatus->step()->get());
     }
 
-    public function testStep()
+    /** @test */
+    public function it_loads_step_status_through_the_step_in_reverse()
     {
         $stepStatus = $this->application->stepStatuses()->first();
 
