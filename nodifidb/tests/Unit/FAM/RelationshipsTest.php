@@ -13,7 +13,7 @@ class RelationshipsTest extends TenantedTestCase
      * @test
      * @dataProvider relationshipProvider
      */
-    public function it_correctly_relates_assets_and_kinds(string $relationship, string $kindId)
+    public function it_correctly_relates_resources_and_kinds(string $relationship, string $kindId)
     {
         /** @var \Illuminate\Database\Eloquent\Model $related */
         $related = FactoryHelpers::factory($relationship)->make();
@@ -41,7 +41,8 @@ class RelationshipsTest extends TenantedTestCase
         yield 'References' => ['references', '6-2'];
     }
 
-    public function testParentChildrenKind()
+    /** @test */
+    public function it_correctly_resolves_parent_and_child_relationships()
     {
         /** @var \App\Models\Application\Kind $kind */
         $kind = FactoryHelpers::factory('kinds')->create([
