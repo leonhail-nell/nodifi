@@ -36,9 +36,6 @@ class ValidationResourcesRelationshipTest extends TenantedTestCase
 
         $validations = Validation::where('validatable_type', str_replace('-', '_', $resource));
 
-        $this->makeOutput($resource, $record);
-        $this->makeOutput($resource, $validations->get(), 1);
-
         $this->assertNotEmpty($record->validations);
         $this->assertNotNull($validations->first()->validatable);
     }
@@ -60,34 +57,5 @@ class ValidationResourcesRelationshipTest extends TenantedTestCase
             'validatable_type' => $record->getMorphClass(),
             'validatable_id' => $record->getKey(),
         ]);
-    }
-
-    private function makeOutput($resource, $record, $is_inverse = false)
-    {
-        if (! $is_inverse) {
-            return [
-                $resource => [
-                    'id' => $record->id,
-                    'validations' => [
-                        'ids' => $record->validations->pluck('id')->toArray(),
-                        'validatable_id' => array_unique($record->validations->pluck('validatable_id')->toArray())[0],
-                        'validatable_type' => array_unique($record->validations->pluck('validatable_type')->toArray())[0],
-                    ],
-                ],
-            ];
-        }
-
-        return [
-            'validations' => [
-                'id' => $record->first()->id,
-                'validatable_id' => $record->first()->validatable_id,
-                'validatable_type' => $record->first()->validatable_type,
-                'validatable' => [
-                    $resource => [
-                        'id' => $record->first()->validatable->id,
-                    ],
-                ],
-            ],
-        ];
     }
 }
