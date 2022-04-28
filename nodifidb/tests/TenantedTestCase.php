@@ -49,9 +49,13 @@ abstract class TenantedTestCase extends TestCase
             'tenancy.database.prefix' => 'test_dat_',
         ]);
 
+        $this->beforeInitialisingUniversalTenant();
+
         // Initialising a universal tenant allows us to always have the same
         // tenant database created in testing to cover most testint cases.
         $this->initUniversalTenant();
+
+        $this->afterInitialisingUniversalTenant();
 
         // Don't use the ThrottleRequests middleware, as we will otherwise hit limits. Repeatedly.
         $this->withoutMiddleware([
@@ -147,5 +151,23 @@ abstract class TenantedTestCase extends TestCase
         foreach ($this->seeders() as $seeder) {
             $this->seed($seeder);
         }
+    }
+
+    /**
+     * Perform any actions before initialising the universal tenant.
+     * These actions are carried out against the central database.
+     */
+    protected function beforeInitialisingUniversalTenant(): void
+    {
+        // ...
+    }
+
+    /**
+     * Perform any actions after initialising the universal tenant.
+     * These actions run in a transaction on the tenant database.
+     */
+    protected function afterInitialisingUniversalTenant(): void
+    {
+        // ...
     }
 }
