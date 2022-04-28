@@ -152,7 +152,7 @@ class SendEmailTest extends TenantedTestCase
             return $mail->hasTo($user->email)
                 && $mail->data->subject === 'Password Setup'
                 && $mail->data->body['token'] === 'reset-token'
-                && $mail->data->body['reset-url'] === 'https://resetpasswo.rd'
+                && $mail->data->body['url'] === 'https://resetpasswo.rd'
                 && $mail->data->body['tenant'] === 'Nodifi'
                 && $mail->data->body['user-details']['username'] === $user->username
                 && $mail->data->body['user-details']['email'] === $user->email;
