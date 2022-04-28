@@ -32,8 +32,6 @@ class ChildKindRequiredTest extends TenantedTestCase
 
             $kind_id = ($kind_id == $id) ? $kind_id : null;
 
-            $this->makeOutput($record, $recordKind, $kind_id);
-
             $expectedResult = $recordKind->children()->get()->isEmpty();
             $expectedMessage = $this->getExpectedMessage('assets', $expectedResult, $recordKind);
 
@@ -42,36 +40,6 @@ class ChildKindRequiredTest extends TenantedTestCase
             $this->assertSame($expectedResult, $validator->validate($record, null));
             $this->assertSame($expectedMessage, $validator->message());
         }
-    }
-
-    private function makeOutput($record, $kind, $kind_id = null)
-    {
-        $children_ids = $kind->children()->pluck('id');
-
-        if ($kind_id != null) {
-            return [
-                $record->type => [
-                    'id' => $record->id,
-                    'kind_id' => $record->kind_id,
-                    'kind' => [
-                        'id' => $kind->id,
-                        'name' => $kind->name,
-                        'children_ids' => $children_ids,
-                    ],
-                ],
-            ];
-        }
-
-        return [
-            $record->type => [
-                'id' => $record->id,
-                'kind' => [
-                    'id' => $kind->id,
-                    'name' => $kind->name,
-                    'children_ids' => $children_ids,
-                ],
-            ],
-        ];
     }
 
     private function getKindsHierarchy($parent)
