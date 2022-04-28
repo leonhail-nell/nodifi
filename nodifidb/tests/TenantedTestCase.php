@@ -2,7 +2,6 @@
 
 namespace Tests;
 
-use Illuminate\Database\Connection;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Routing\Middleware\ThrottleRequests;
 use Illuminate\Support\Arr;
@@ -123,18 +122,24 @@ abstract class TenantedTestCase extends TestCase
 
     protected function beginTenantDatabaseTransaction(): void
     {
-        /** @var \Illuminate\Database\DatabaseManager $database */
-        $database = $this->app['db'];
+        /** @var \Illuminate\Database\Connection $connection */
+        $connection = $this->app['db']->connection(TenantDatabaseState::$tenant->getConnectionName());
 
-        $database->connection(TenantDatabaseState::$tenant->getConnectionName())->beginTransaction();
+        $dispatcher = $connection->getEventDispatcher();
+
+        $connection->unsetEventDispatcher();
+        $connection->beginTransaction();
+        $connection->setEventDispatcher($dispatcher);
 
         $this->runSeeders();
 
-        $this->beforeApplicationDestroyed(function () use ($database) {
-            tap($database->connection(TenantDatabaseState::$tenant->getConnectionName()), function (Connection $connection) {
-                $connection->rollBack();
-                $connection->disconnect();
-            });
+        $this->beforeApplicationDestroyed(function () use ($connection) {
+            $dispatcher = $connection->getEventDispatcher();
+
+            $connection->unsetEventDispatcher();
+            $connection->rollBack();
+            $connection->setEventDispatcher($dispatcher);
+            $connection->disconnect();
 
             tenancy()->end();
         });
