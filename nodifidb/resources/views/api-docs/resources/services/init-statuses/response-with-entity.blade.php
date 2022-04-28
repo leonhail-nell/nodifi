@@ -60,7 +60,6 @@
             "type": "flow-statuses",
             "id": "1",
             "attributes": {
-                "entity-type": "people",
                 "current-step": 1,
                 "highest-step": null,
                 "completed": 0,
