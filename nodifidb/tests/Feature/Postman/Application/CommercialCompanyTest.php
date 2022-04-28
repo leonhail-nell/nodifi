@@ -1,9 +1,8 @@
 <?php
 
-namespace Tests\Featuer\Postman\Application;
+namespace Tests\Feature\Postman\Application;
 
 use Tests\AssertApplication;
-use Tests\Feature\Postman\Application\ApplicationTest;
 use Tests\Feature\Postman\Application\Resources\Business;
 use Tests\Feature\Postman\Application\Resources\Purchase;
 
