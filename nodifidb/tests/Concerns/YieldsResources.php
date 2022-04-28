@@ -22,6 +22,16 @@ trait YieldsResources
         }
     }
 
+    /**
+     * @return iterable<string, string[]>
+     */
+    public function flexResourceProvider(): iterable
+    {
+        foreach (Resources::FLEX as $resource) {
+            yield $resource => [$resource];
+        }
+    }
+
     protected function normaliseResource(string $resource): string
     {
         return Str::camel([
