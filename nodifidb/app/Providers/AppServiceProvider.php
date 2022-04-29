@@ -96,28 +96,23 @@ class AppServiceProvider extends ServiceProvider
             $tenant = explode('.', tenant()->domains[0])[0];
             $env = ucfirst(config('app.env'));
 
-            if ($env == 'Production') {
-                $to = config('mail.to.web_dev_support.address');
-            } else {
-                $to = config('mail.bcc.web_support.address');
+            if ($env == 'Production' || $env == 'Dev'){
+
+                $emailData = [
+                    'to' => config('mail.to.web_dev_support.address'),
+                    // 'cc' => $cc,
+                    'subject' => $env.' - Queue Failing',
+                    'body' =>  [
+                        'job_id' => $job_id,
+                        'tenant' => $tenant,
+                        'data'   => $data,
+                    ],
+                    'template' => 'emails.templates.bits.queue-failing',
+                ];
+
+                $email = new EmailController((object) $emailData);
+                $email->sendMail();
             }
-
-            // $cc = config('mail.bcc.web_support.address');
-
-            $emailData = [
-                'to' => $to,
-                // 'cc' => $cc,
-                'subject' => $env.' - Queue Failing',
-                'body' =>  [
-                    'job_id' => $job_id,
-                    'tenant' => $tenant,
-                    'data'   => $data,
-                ],
-                'template' => 'emails.templates.bits.queue-failing',
-            ];
-
-            $email = new EmailController((object) $emailData);
-            $email->sendMail();
         });
 
         // Shows an HTML 404 page, rather than the tenancy package's textual
