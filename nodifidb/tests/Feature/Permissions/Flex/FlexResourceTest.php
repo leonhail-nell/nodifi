@@ -33,6 +33,21 @@ abstract class FlexResourceTest extends TenantedTestCase
      * @test
      * @dataProvider flexResourceProvider
      */
+    public function can_list_a_resource(string $resourceType)
+    {
+        $resource = FactoryHelpers::factory($resourceType)->create();
+
+        $this
+            ->withResourceType($resourceType)
+            ->doSearch([])
+            ->assertOk()
+            ->assertFetchedMany($resource);
+    }
+
+    /**
+     * @test
+     * @dataProvider flexResourceProvider
+     */
     public function can_read_a_resource(string $resourceType)
     {
         $resource = FactoryHelpers::factory($resourceType)->create();
