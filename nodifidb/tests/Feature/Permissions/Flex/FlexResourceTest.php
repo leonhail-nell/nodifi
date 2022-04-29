@@ -38,7 +38,7 @@ abstract class FlexResourceTest extends TenantedTestCase
         $resource = FactoryHelpers::factory($resourceType)->create();
 
         $this
-            ->withResourceType($resource)
+            ->withResourceType($resourceType)
             ->doRead($resource->getKey())
             ->assertOk()
             ->assertFetchedOne($resource);
