@@ -56,7 +56,7 @@ class AdminTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_read_a_guest_application()
+    public function can_read_a_guest_application()
     {
         /** @var \App\Models\Application $application */
         $application = FactoryHelpers::factory('applications')->state('guest')->create();
@@ -108,8 +108,11 @@ class AdminTest extends TenantedTestCase
             ->assertOk();
 
         $this->assertTrue(
-            $application->whereHas('people', fn ($q) => $q->where('id', $person->id)
-        )->exists());
+            $application->whereHas(
+                'people',
+                fn ($q) => $q->where('id', $person->id)
+            )->exists()
+        );
     }
 
     /** @test */

@@ -12,7 +12,11 @@ Below are links for the primary dependencies for this project.
 [Docs](https://tenancyforlaravel.com/docs/v2/getting-started/) | [Github](https://github.com/stancl/tenancy)
 
 ### Laravel JSON API 1.x
-[Docs for latest (not this version)](https://laravel-json-api.readthedocs.io/en/latest/) | [Docs and Github (1.x)](https://github.com/cloudcreativity/laravel-json-api/tree/1.x)
+[Docs for latest (not this version)](https://laravel-json-api.readthedocs.io/en/latest/)
+
+[Docs and Github (1.x)](https://github.com/cloudcreativity/laravel-json-api/tree/1.x)
+
+[Testing Docs (not this version)](https://laraveljsonapi.io/docs/1.0/testing/) found linked on the [Development Branch (not this version)](https://github.com/cloudcreativity/laravel-json-api/tree/develop)
 
 ### JSON API
 [Specification](https://jsonapi.org/)
