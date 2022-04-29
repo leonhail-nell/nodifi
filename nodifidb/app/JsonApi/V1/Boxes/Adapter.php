@@ -15,6 +15,10 @@ class Adapter extends FamAdapter
     {
         parent::created($box);
 
+        if (! config('boxapi.enabled')) {
+            return;
+        }
+
         $boxProcess = new BoxController();
         $boxData = $boxProcess->createFolder($box->application_id);
 
