@@ -102,5 +102,5 @@ return [
     |
     */
     
-    'enabled'           => env('BOX_ENABLED')
+    'enabled'           => env('BOX_ENABLED',1)
 ];
