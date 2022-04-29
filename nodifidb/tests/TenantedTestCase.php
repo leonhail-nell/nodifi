@@ -111,8 +111,6 @@ abstract class TenantedTestCase extends TestCase
 
         foreach ([
             'DatabaseSeeder',
-            'FlexSeeder',
-            'FlowSeeder',
             'TestingSeeder',
         ] as $seeder) {
             $this->artisan('tenants:seed', [
