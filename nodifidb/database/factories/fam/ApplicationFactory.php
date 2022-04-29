@@ -90,10 +90,58 @@ $factory
     });
 
 $factory
-    ->state(Application::class, 'with-address', fn () => [])
-    ->afterCreatingState(Application::class, 'with-address', function (Application $application) {
+    ->state(Application::class, 'with-addresses', fn () => [])
+    ->afterCreatingState(Application::class, 'with-addresses', function (Application $application) {
         $application->addresses()->save(
             FactoryHelpers::factory('addresses')->make()
+        );
+    });
+
+$factory
+    ->state(Application::class, 'with-assets', fn () => [])
+    ->afterCreatingState(Application::class, 'with-assets', function (Application $application) {
+        $application->assets()->save(
+            FactoryHelpers::factory('assets')->make()
+        );
+    });
+
+$factory
+    ->state(Application::class, 'with-box', fn () => [])
+    ->afterCreatingState(Application::class, 'with-box', function (Application $application) {
+        $application->box()->save(
+            FactoryHelpers::factory('boxes')->make()
+        );
+    });
+
+$factory
+    ->state(Application::class, 'with-businesses', fn () => [])
+    ->afterCreatingState(Application::class, 'with-businesses', function (Application $application) {
+        $application->businesses()->save(
+            FactoryHelpers::factory('businesses')->make()
+        );
+    });
+
+$factory
+    ->state(Application::class, 'with-expenses', fn () => [])
+    ->afterCreatingState(Application::class, 'with-expenses', function (Application $application) {
+        $application->expenses()->save(
+            FactoryHelpers::factory('expenses')->make()
+        );
+    });
+
+$factory
+    ->state(Application::class, 'with-incomes', fn () => [])
+    ->afterCreatingState(Application::class, 'with-incomes', function (Application $application) {
+        $application->incomes()->save(
+            FactoryHelpers::factory('incomes')->make()
+        );
+    });
+
+$factory
+    ->state(Application::class, 'with-liabilities', fn () => [])
+    ->afterCreatingState(Application::class, 'with-liabilities', function (Application $application) {
+        $application->liabilities()->save(
+            FactoryHelpers::factory('liabilities')->make()
         );
     });
 
@@ -101,6 +149,80 @@ $factory
     ->state(Application::class, 'with-loan', fn () => [])
     ->afterCreatingState(Application::class, 'with-loan', function (Application $application) {
         $application->loan()->create();
+    });
+
+$factory
+    ->state(Application::class, 'with-occupancies', fn () => [])
+    ->afterCreatingState(Application::class, 'with-occupancies', function (Application $application) {
+        $application->occupancies()->save(
+            FactoryHelpers::factory('occupancies')->make()
+        );
+    });
+
+$factory
+    ->state(Application::class, 'with-parts', fn () => [])
+    ->afterCreatingState(Application::class, 'with-parts', function (Application $application) {
+        $application->parts()->save(
+            FactoryHelpers::factory('parts')->make()
+        );
+    });
+
+$factory
+    ->state(Application::class, 'with-people', fn () => [])
+    ->afterCreatingState(Application::class, 'with-people', function (Application $application) {
+        $application->people()->save(
+            FactoryHelpers::factory('people')->make()
+        );
+    });
+
+$factory
+    ->state(Application::class, 'with-purchases', fn () => [])
+    ->afterCreatingState(Application::class, 'with-purchases', function (Application $application) {
+        $application->purchases()->save(
+            FactoryHelpers::factory('purchases')->make()
+        );
+    });
+
+$factory
+    ->state(Application::class, 'with-references', fn () => [])
+    ->afterCreatingState(Application::class, 'with-references', function (Application $application) {
+        $application->references()->save(
+            FactoryHelpers::factory('references')->make()
+        );
+    });
+
+$factory
+    ->state(Application::class, 'with-bid', fn () => [])
+    ->afterCreatingState(Application::class, 'with-bid', function (Application $application) {
+        $application->bid()->save(
+            FactoryHelpers::factory('bids')->make()
+        );
+    });
+
+$factory
+    ->state(Application::class, 'with-bidLenders', fn () => [])
+    ->afterCreatingState(Application::class, 'with-bidLenders', function (Application $application) {
+        $application->bid()->save(
+            FactoryHelpers::factory('bids')->make()
+        )->bidLenders()->save(
+            FactoryHelpers::factory('bid-lenders')->make()
+        );
+    });
+
+$factory
+    ->state(Application::class, 'with-leads', fn () => [])
+    ->afterCreatingState(Application::class, 'with-leads', function (Application $application) {
+        $application->leads()->save(
+            FactoryHelpers::factory('leads')->make()
+        );
+    });
+
+$factory
+    ->state(Application::class, 'with-lenderSubs', fn () => [])
+    ->afterCreatingState(Application::class, 'with-lenderSubs', function (Application $application) {
+        $application->lenderSubs()->save(
+            FactoryHelpers::factory('lender-subs')->make()
+        );
     });
 
 $factory
