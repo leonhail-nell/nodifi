@@ -92,5 +92,15 @@ return [
     'public_key_id'     => env('BOX_PUBLIC_KEY_ID'),
     'private_key_file'  => base_path().'/box_private_key.pem',
     'passphrase'        => env('BOX_PASSPHRASE'),
-
+    
+    /*
+    |--------------------------------------------------------------------------
+    | Box Enabled
+    |--------------------------------------------------------------------------
+    |
+    | Set box enabled
+    |
+    */
+    
+    'enabled'           => env('BOX_ENABLED')
 ];
