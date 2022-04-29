@@ -14,24 +14,25 @@ class Adapter extends FamAdapter
     {
         parent::created($box);
         
-        if(config('boxapi.enabled')){
-            $boxProcess = new BoxController();
-            $boxData = $boxProcess->createFolder($box->application_id);
+        if(!config('boxapi.enabled')) return;
 
-            foreach ($boxData as $key => $value) {
-                $box->{$key} = $value;
-            }
+        $boxProcess = new BoxController();
+        $boxData = $boxProcess->createFolder($box->application_id);
 
-            $box->save();
+        foreach ($boxData as $key => $value) {
+            $box->{$key} = $value;
         }
-        
+
+        $box->save();
+    
     }
 
     protected function updated($box)
     {
         parent::updated($box);
 
-        if(config('boxapi.enabled')){
+        if(!config('boxapi.enabled')) return;
+
             $boxAPI = new BoxAppUser();
 
             $refresh_token = $boxAPI->get_token();
@@ -45,7 +46,6 @@ class Adapter extends FamAdapter
             $box->b2c_iframe_url = $b2c_iframe_url;
 
             $box->save();
-        }
         
     }
 
