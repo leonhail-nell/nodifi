@@ -21,7 +21,9 @@ class EmailController extends Controller
     {
         $data = $this->data;
 
-        if (! empty($data)) {
+        Log::info('Mail Enabled => ', [config('mail.enabled')]);
+
+        if (! empty($data) && config('mail.enabled') == true) {
             if (isset($data->bcc)) {
                 Mail::to($data->to)
                   ->bcc($data->bcc)
