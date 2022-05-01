@@ -6,6 +6,7 @@ use App\Nodifi\Service;
 use App\Nodifi\Services\CalculateService;
 use App\Nodifi\Services\InitStatusesService;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Str;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Jobs\CreateBox as BoxJob;
 use App\Models\Flex\Flow;
@@ -61,11 +62,12 @@ class InitDataService extends Service
 
         // let get the owner
         $owner = null;
-        if (!empty($app->owner_user_id))
+        if (!empty($app->owner_user_id)) {
             $owner = $this->getUserInfo($app);
+        }
 
         // get box info
-        $box = $this->getBox($app->id);
+        $this->getBox($app->id);
 
         // get url flow based on flow-slug in the request payload through the ini-dat config
         $flowSlug = $this->getUrlFlowSlug($payload['input']['slug'], $app);
@@ -91,27 +93,35 @@ class InitDataService extends Service
 
         $calculation = $this->attributesToFields($app->calculation()->first(), ['application_id', 'created_at', 'updated_at'], 'calculations');
 
-        $loan = $this->attributesToFields($app->loan()->first(), ['application_id', 'created_at', 'updated_at'], 'loans');
+        // get the included loan
+        $loan_resource = $app->loan()->first();
+        $loan = $this->attributesToFields($loan_resource, ['application_id', 'created_at', 'updated_at'], 'loans');
+        $loan['relationships'] = $this->getLoanRelationships($loan_resource);
+
+        // get the included user setting
+        $user = Resources::getClass('users')::where(['id' => $app->owner_user_id])->first();
+        $user_setting = $user->userSetting()->first();
+        $user_setting = $this->attributesToFields($user_setting, [], 'user-setting');
 
         // process flow status
         if (!empty($entityType) && !empty($entityId)) {
             $flowStatusData =  $app->flowStatuses()->where($entity)->get() ;
-        } else{
+        } else {
             $flowStatusData =  $app->flowStatuses()->get() ;
         }
         $flow_statuses = [];
         foreach ($flowStatusData as $fs) {
-            $flow_statuses[] = $this->attributesToFields($fs, ['application_id', 'created_at', 'updated_at'] , 'flow-statuses');
+            $flow_statuses[] = $this->attributesToFields($fs, ['application_id', 'created_at', 'updated_at'], 'flow-statuses');
         }
 
         // process step status
         $step_statuses = [];
         if (count($flowStatusData) < 1) {
-             $step_statuses = 'error: No flow statuses created';
+            $step_statuses = 'error: No flow statuses created';
         } else {
             if (!empty($entityType) && !empty($entityId)) {
                 $stepStatusData = $app->stepStatuses()->where(['flow_status_id'=> $flowStatusData[0]->id])->get();
-            } else{
+            } else {
                 $stepStatusData = $app->stepStatuses()->get();
             }
             foreach ($stepStatusData as $ss) {
@@ -127,8 +137,8 @@ class InitDataService extends Service
         $attributes = $attr['attributes'];
         $relationships = $this->getApplicationRelationships($app);
 
-
-        $included = [$loan, $calculation, $flow_statuses, $step_statuses, $owner];
+        $included = [$loan, $calculation, $flow_statuses, $step_statuses, $owner, $user_setting];
+        $included = $this->formatIncludedArr($included);
 
         // lets construct the response
         $response = [];
@@ -141,6 +151,81 @@ class InitDataService extends Service
         data_set($response, 'output.term-group', $term_group);
 
         return $response;
+    }
+
+    /**
+     * This will get the relationships of the loan resource
+     *
+     * @param loanResource
+     * @return loanRelArr[]
+     */
+    private function getLoanRelationships($loanResource)
+    {
+        $loanRelationships = Resources::getRelatedAliases('loans');
+        foreach ($loanRelationships as $loanRelationship) {
+            if ($loanResource->{$loanRelationship}()->doesntExist()) {
+                continue;
+            }
+
+            if ($loanRelationship === Str::plural($loanRelationship)) {
+                $data = [[
+                    'type' => $this->getRelationshipType(get_class($loanResource->{$loanRelationship}()->first())),
+                    'id' => $loanResource->{$loanRelationship}()->first()->id
+                ]];
+            } else {
+                $data = [
+                    'type' => $this->getRelationshipType(get_class($loanResource->{$loanRelationship}()->first())),
+                    'id' => $loanResource->{$loanRelationship}()->first()->id
+                ];
+            }
+
+            $loanRelArr[] = [
+                "$loanRelationship" => [
+                    'data' => $data,
+                ]
+            ];
+        }
+
+        return $loanRelArr;
+    }
+
+    private function getRelationshipType($relationshipClass)
+    {
+        $_getModelConfigByClass = function ($model) use ($relationshipClass) {
+            return $model['class'] == $relationshipClass;
+        };
+
+        $resource = array_keys(array_filter(config('models.tenants'), $_getModelConfigByClass));
+        $resource = array_pop($resource);
+
+        return $resource;
+    }
+
+    /**
+     * This will format the included data array in the response
+     *
+     * @param inc_data_arr[]
+     * @return inc_data_arr[]
+     */
+    private function formatIncludedArr($inc_data_arr)
+    {
+        $updated_inc_arr = [];
+
+        foreach ($inc_data_arr as $key => $inc_val_arr) {
+            if (isset($inc_val_arr[0])) { // is an array within an array
+                foreach ($inc_val_arr as $inc_val) {
+                    $inc_data_arr[] = $inc_val;
+                }
+                unset($inc_data_arr[$key]); // remove arrays within an array
+            }
+        }
+
+        foreach ($inc_data_arr as $inc_data) { // copy to a new clean array to remove numberic keys
+            $updated_inc_arr[] = $inc_data;
+        }
+
+
+        return $updated_inc_arr;
     }
 
     /**
@@ -244,7 +329,7 @@ class InitDataService extends Service
                         'flow-status-id' => strval($item->id),
                     ];
                 }
-                
+
                 $data['data'][] = $dataTmp;
             }
 
@@ -339,21 +424,23 @@ class InitDataService extends Service
                 ];
 
         $attributes = [];
-    
+
         foreach ($resourceData->getAttributes() as $k => $v) {
             if (in_array($k, $exceptFields) || $k == 'id') {
                 continue;
             }
 
-            $key = str_replace('_','-', $k);
+            $key = str_replace('_', '-', $k);
             $attributes[$key] = in_array($k, $fieldValueToString) && !empty($v) ? strval($v) : $v;
         }
 
-        if (!empty( $resourceType))
-        $attributes['type'] = $resourceType;
+        // Note : Why do we need this?
+        // if (!empty($resourceType)) {
+        //     $attributes['type'] = $resourceType;
+        // }
 
 
-        //let modify the result if step-status 
+        //let modify the result if step-status
         if ($resourceType == 'step-statuses') {
             $relationships['flow-status']['data'] = [
                     'type' => 'flow-statuses',
@@ -375,8 +462,9 @@ class InitDataService extends Service
             'attributes' => $attributes
         ];
 
-        if ($resourceType == 'step-statuses')
+        if ($resourceType == 'step-statuses') {
             $result['relationships'] =  $relationships;
+        }
 
 
         return $result;
@@ -398,7 +486,7 @@ class InitDataService extends Service
      */
     private function getTermGroupSlug($lender, $app)
     {
-         // Artisan::call('config:clear');  //its not needed, it will rely on deployment process
+        // Artisan::call('config:clear');  //its not needed, it will rely on deployment process
         $config = config('nodifi-api-service-init-data');
 
         if ($this->isIndividual($app)) {
@@ -426,7 +514,6 @@ class InitDataService extends Service
      */
     private function statusesExist($flow, $app, $entityType = null, $entityId = null)
     {
-
         if ($flow) {
             if ($entityType && $entityId) {
                 $flowStatus = FlowStatus::where([
@@ -485,24 +572,30 @@ class InitDataService extends Service
     /**
      * This will get the app owner information
      */
-    private function getUserInfo($app) {
+    private function getUserInfo($app)
+    {
         $forceToObject = [];
         $excludeResources = ['owned-applications', 'applications', 'committed-commitments', 'quote-settings',
                         'committer-commitments', 'event-logs'];
         $resultData = [];
 
         $userObj = Resources::getClass('users')::where(['id' => $app->owner_user_id])->first();
- 
+
         $userData = $this->attributesToFields($userObj, ['password'], 'users');
-        
+
         // lets get the user setting
         $setting =  $userObj->userSetting()->first();
-        $uSetting = $this->attributesToFields($setting, ['password'], 'user-setting');
+        $uSettingRel = [
+            'data' => [
+                'type' => $this->getRelationshipType(get_class($setting)),
+                'id'   => $setting->id
+            ]
+        ];
 
         // lets get the roles
         $roles = $userObj->roles()->get();
         $uRole = [];
-        foreach($roles as $role) {
+        foreach ($roles as $role) {
             $uRole[] = [
                 'type' => $role->type,
                 'id'   => $role->id
@@ -513,7 +606,7 @@ class InitDataService extends Service
         // lets get the groups
         $groups = $userObj->groups()->get();
         $uGroups = [];
-        foreach($groups as $group) {
+        foreach ($groups as $group) {
             $uGroups[] = [
                 'type' => $group->type,
                 'id'   => $group->id
@@ -521,11 +614,10 @@ class InitDataService extends Service
         }
 
         data_set($result, 'data', $userData);
-        data_set($result, 'relationships.user-setting', $uSetting);
+        data_set($result, 'relationships.user-setting', $uSettingRel);
         data_set($result, 'relationships.roles', $uRole);
         data_set($result, 'relationships.groups', $uGroups);
 
         return $result;
-
     }
 }
