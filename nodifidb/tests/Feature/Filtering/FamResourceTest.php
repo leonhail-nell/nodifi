@@ -5,6 +5,7 @@ namespace Tests\Feature\Filtering;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
 use Tests\Concerns\FactoryHelpers;
+use Tests\Concerns\FiltersJsonApiRequests;
 use Tests\Concerns\YieldsResources;
 use Tests\TenantedTestCase;
 
@@ -14,6 +15,7 @@ use Tests\TenantedTestCase;
  */
 final class FamResourceTest extends TenantedTestCase
 {
+    use FiltersJsonApiRequests;
     use MakesJsonApiRequests;
     use YieldsResources;
 
@@ -34,7 +36,7 @@ final class FamResourceTest extends TenantedTestCase
 
         $this
             ->withResourceType($resource)
-            ->doSearch(['filter' => ["[id={$entity->getKey()}]"]])
+            ->searchWithFilter("[id={$entity->getKey()}]")
             ->assertFetchedMany($entity);
     }
 
@@ -48,7 +50,7 @@ final class FamResourceTest extends TenantedTestCase
 
         $this
             ->withResourceType($resource)
-            ->doSearch(['filter' => ["[id!={$entity->getKey()}]"]])
+            ->searchWithFilter("[id!={$entity->getKey()}]")
             ->assertOk()
             ->assertFetchedNone();
     }
@@ -65,7 +67,7 @@ final class FamResourceTest extends TenantedTestCase
 
         $this
             ->withResourceType($resource)
-            ->doSearch(['filter' => ["[id>{$search}]"]])
+            ->searchWithFilter("[id>{$search}]")
             ->assertFetchedNone();
 
         // Decrement the ID so the application isn't found
@@ -73,7 +75,7 @@ final class FamResourceTest extends TenantedTestCase
 
         $this
             ->withResourceType($resource)
-            ->doSearch(['filter' => ["[id>{$search}]"]])
+            ->searchWithFilter("[id>{$search}]")
             ->assertFetchedMany($entity);
     }
 
@@ -89,7 +91,7 @@ final class FamResourceTest extends TenantedTestCase
 
         $this
             ->withResourceType($resource)
-            ->doSearch(['filter' => ["[id<{$search}]"]])
+            ->searchWithFilter("[id<{$search}]")
             ->assertFetchedNone();
 
         // Increment the ID so the application is found
@@ -97,7 +99,7 @@ final class FamResourceTest extends TenantedTestCase
 
         $this
             ->withResourceType($resource)
-            ->doSearch(['filter' => ["[id<{$search}]"]])
+            ->searchWithFilter("[id<{$search}]")
             ->assertFetchedMany($entity);
     }
 
@@ -114,13 +116,13 @@ final class FamResourceTest extends TenantedTestCase
         for ($i = $search - 1; $i <= $entity->getKey(); $i++) {
             $this
                 ->withResourceType($resource)
-                ->doSearch(['filter' => ["[id>={$i}]"]])
+                ->searchWithFilter("[id>={$i}]")
                 ->assertFetchedMany($entity);
         }
 
         $this
             ->withResourceType($resource)
-            ->doSearch(['filter' => ["[id>={$i}]"]])
+            ->searchWithFilter("[id>={$i}]")
             ->assertFetchedNone();
     }
 
@@ -137,13 +139,13 @@ final class FamResourceTest extends TenantedTestCase
         for ($i = $search + 1; $i >= $entity->getKey(); $i--) {
             $this
                 ->withResourceType($resource)
-                ->doSearch(['filter' => ["[id<={$i}]"]])
+                ->searchWithFilter("[id<={$i}]")
                 ->assertFetchedMany($entity);
         }
 
         $this
             ->withResourceType($resource)
-            ->doSearch(['filter' => ["[id<={$i}]"]])
+            ->searchWithFilter("[id<={$i}]")
             ->assertFetchedNone();
     }
 
@@ -157,7 +159,7 @@ final class FamResourceTest extends TenantedTestCase
 
         $this
             ->withResourceType($resource)
-            ->doSearch(['filter' => ['[id~12]']])
+            ->searchWithFilter('[id~12]')
             ->assertFetchedMany($entity);
     }
 
@@ -171,12 +173,12 @@ final class FamResourceTest extends TenantedTestCase
 
         $this
             ->withResourceType($resource)
-            ->doSearch(['filter' => ['[id!~12]']])
+            ->searchWithFilter('[id!~12]')
             ->assertFetchedNone();
 
         $this
             ->withResourceType($resource)
-            ->doSearch(['filter' => ['[id!~NODIFI]']])
+            ->searchWithFilter('[id!~NODIFI]')
             ->assertFetchedMany($entity);
     }
 }
