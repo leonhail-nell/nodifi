@@ -113,6 +113,7 @@ class InitDataService extends Service
         } else {
             $flowStatusData =  $app->flowStatuses()->get() ;
         }
+
         $flow_statuses = [];
         foreach ($flowStatusData as $fs) {
             $flow_statuses[] = $this->attributesToFields($fs, ['application_id', 'created_at', 'updated_at'], 'flow-statuses');
@@ -444,13 +445,22 @@ class InitDataService extends Service
             $attributes[$key] = in_array($k, $fieldValueToString) && !empty($v) ? strval($v) : $v;
         }
 
-        // Note : Why do we need this?
+        // Note : Do we need this?
         // if (!empty($resourceType)) {
         //     $attributes['type'] = $resourceType;
         // }
 
+        //lets modify the result if flow status
+        if ($resourceType == 'flow-statuses') {
+            $relationships['entity']['data'] = [
+                    'type' => 'entity',
+                    'id'   => $attributes['entity-id']
+            ];
 
-        //let modify the result if step-status
+            unset($attributes['entity-id']);
+        }
+
+        //lets modify the result if step-status
         if ($resourceType == 'step-statuses') {
             $relationships['flow-status']['data'] = [
                     'type' => 'flow-statuses',
@@ -472,10 +482,9 @@ class InitDataService extends Service
             'attributes' => $attributes
         ];
 
-        if ($resourceType == 'step-statuses') {
+        if (in_array($resourceType, ['step-statuses', 'flow-statuses'])) {
             $result['relationships'] =  $relationships;
         }
-
 
         return $result;
     }
