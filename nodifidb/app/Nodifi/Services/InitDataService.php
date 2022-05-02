@@ -332,22 +332,12 @@ class InitDataService extends Service
                     continue;
                 }
 
-                // lets get the entity data from flow status
-                if ($type == 'flow-statuses') {
-                    $entity[] = [
-                        'type'           => $item->entity_type,
-                        'id'             => !empty($item->entity_id) ? strval($item->entity_id) :  null,
-                        'flow-status-id' => strval($item->id),
-                    ];
-                }
-
                 $data['data'][] = $dataTmp;
             }
 
             $resultData[$resourceName] =   $data;
         }
 
-        $resultData['entity'] = $entity;
         return $resultData;
     }
 
