@@ -56,6 +56,19 @@ class GroupAppManagerTest extends TenantedTestCase
     }
 
     /** @test */
+    public function can_read_another_users_application_in_their_own_group()
+    {
+        $application = FactoryHelpers::factory('applications')->state('owned')->create([
+            'group_id' => $this->actor->groups()->value('id'),
+        ]);
+
+        $this
+            ->withResourceType('applications')
+            ->doRead($application->id)
+            ->assertFetchedOne($application);
+    }
+
+    /** @test */
     public function can_update_a_guest_application_in_their_own_group()
     {
         /** @var \App\Models\Application\Person $person */
@@ -63,6 +76,30 @@ class GroupAppManagerTest extends TenantedTestCase
 
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->state('guest')->create([
+            'group_id' => $this->actor->groups()->value('id'),
+        ]);
+
+        $this
+            ->withResourceType('applications')
+            ->doUpdate($this->payload('update-application', [
+                'applicationId' => $application->id,
+                'personId' => $person->id,
+            ]))
+            ->assertOk();
+
+        $this->assertTrue(
+            $application->whereHas('people', fn ($q) => $q->where('id', $person->id))->exists()
+        );
+    }
+
+    /** @test */
+    public function can_update_another_users_application_in_their_own_group()
+    {
+        /** @var \App\Models\Application\Person $person */
+        $person = FactoryHelpers::factory('people')->create();
+
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')->state('owned')->create([
             'group_id' => $this->actor->groups()->value('id'),
         ]);
 
@@ -98,6 +135,24 @@ class GroupAppManagerTest extends TenantedTestCase
     }
 
     /** @test */
+    public function can_delete_another_users_application_in_their_own_group()
+    {
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')->state('owned')->create([
+            'group_id' => $this->actor->groups()->value('id'),
+        ]);
+
+        $this
+            ->withResourceType('applications')
+            ->doDelete($application->id)
+            ->assertNoContent();
+
+        $this->assertTrue(
+            Resources::getModel('applications')->where('id', $application->id)->doesntExist()
+        );
+    }
+
+    /** @test */
     public function cannot_create_a_guest_application_in_a_group_they_are_not_in()
     {
         /** @var \App\Models\Application\Group $group */
@@ -107,6 +162,24 @@ class GroupAppManagerTest extends TenantedTestCase
             ->withResourceType('applications')
             ->doCreate($this->payload('create-application', [
                 'group' => $group->id,
+            ]))
+            ->assertStatus(422);
+    }
+
+    /** @test */
+    public function cannot_create_another_users_application_in_a_group_they_are_not_in()
+    {
+        /** @var \App\Models\Application\Group $group */
+        $group = FactoryHelpers::factory('groups')->state('can-own-applications')->create();
+
+        /** @var \App\User $user */
+        $user = FactoryHelpers::factory('users')->state('active')->create();
+
+        $this
+            ->withResourceType('applications')
+            ->doCreate($this->payload('create-application', [
+                'group' => $group->id,
+                'owner' => $user->id,
             ]))
             ->assertStatus(422);
     }
@@ -126,6 +199,20 @@ class GroupAppManagerTest extends TenantedTestCase
     }
 
     /** @test */
+    public function cannot_read_another_users_application_in_a_group_they_are_not_in()
+    {
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')->state('owned')->create([
+            'group_id' => FactoryHelpers::factory('groups')->state('can-own-applications'),
+        ]);
+
+        $this
+            ->withResourceType('applications')
+            ->doRead($application->id)
+            ->assertForbidden();
+    }
+
+    /** @test */
     public function can_read_a_guest_application_in_a_group_they_are_not_in_with_the_guid()
     {
         /** @var \App\Models\Application\Application $application */
@@ -141,6 +228,24 @@ class GroupAppManagerTest extends TenantedTestCase
                 ],
             ])
             ->assertStatus(200);
+    }
+
+    /** @test */
+    public function cannot_read_another_users_application_in_a_group_they_are_not_in_with_the_guid()
+    {
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')->state('owned')->create([
+            'group_id' => FactoryHelpers::factory('groups')->state('can-own-applications'),
+        ]);
+
+        $this
+            ->withResourceType('applications')
+            ->doRead($application->id, [
+                'key' => [
+                    'guid' => $application->guid,
+                ],
+            ])
+            ->assertForbidden();
     }
 
     /** @test */
@@ -164,6 +269,26 @@ class GroupAppManagerTest extends TenantedTestCase
     }
 
     /** @test */
+    public function cannot_update_another_users_application_in_a_group_they_are_not_in()
+    {
+        /** @var \App\Models\Application\Person $person */
+        $person = FactoryHelpers::factory('people')->create();
+
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')->state('owned')->create([
+            'group_id' => FactoryHelpers::factory('groups'),
+        ]);
+
+        $this
+            ->withResourceType('applications')
+            ->doUpdate($this->payload('update-application', [
+                'applicationId' => $application->id,
+                'personId' => $person->id,
+            ]))
+            ->assertForbidden();
+    }
+
+    /** @test */
     public function cannot_delete_a_guest_application_in_a_group_they_are_not_in()
     {
         /** @var \App\Models\Application\Application $application */
@@ -178,10 +303,42 @@ class GroupAppManagerTest extends TenantedTestCase
     }
 
     /** @test */
+    public function cannot_delete_another_users_application_in_a_group_they_are_not_in()
+    {
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')->state('owned')->create([
+            'group_id' => FactoryHelpers::factory('groups'),
+        ]);
+
+        $this
+            ->withResourceType('applications')
+            ->doDelete($application->id)
+            ->assertForbidden();
+    }
+
+    /** @test */
     public function cannot_delete_a_guest_application_in_a_group_they_are_not_in_with_the_guid()
     {
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->create([
+            'group_id' => FactoryHelpers::factory('groups'),
+        ]);
+
+        $this
+            ->withResourceType('applications')
+            ->doDelete($application->id, [
+                'key' => [
+                    'guid' => $application->guid,
+                ],
+            ])
+            ->assertForbidden();
+    }
+
+    /** @test */
+    public function cannot_delete_another_users_application_in_a_group_they_are_not_in_with_the_guid()
+    {
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')->state('owned')->create([
             'group_id' => FactoryHelpers::factory('groups'),
         ]);
 
