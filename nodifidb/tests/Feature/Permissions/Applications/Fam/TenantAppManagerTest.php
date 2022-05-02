@@ -133,14 +133,12 @@ final class TenantAppManagerTest extends FamResourceTest
             return;
         }
 
-        $attributes = $this->payload("fam/update-{$resource}", [
-            'id' => $related->getKey(),
-            'attributes' => ($attributes = FactoryHelpers::apiFactory($resource))->toArray(),
-        ]);
-
         $this
             ->withResourceType($resource)
-            ->doUpdate($attributes)
+            ->doUpdate($this->payload("fam/update-{$resource}", [
+                'id' => $related->getKey(),
+                'attributes' => ($attributes = FactoryHelpers::apiFactory($resource))->toArray(),
+            ]))
             ->assertOk();
 
         $this->assertTrue(
