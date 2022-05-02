@@ -133,20 +133,21 @@ final class TenantAppManagerTest extends FamResourceTest
             return;
         }
 
-        $payload = $this->payload("fam/update-{$resource}", [
+        $attributes = $this->payload("fam/update-{$resource}", [
             'id' => $related->getKey(),
+            'attributes' => ($attributes = FactoryHelpers::apiFactory($resource))->toArray(),
         ]);
 
         $this
             ->withResourceType($resource)
-            ->doUpdate($payload)
+            ->doUpdate($attributes)
             ->assertOk();
 
         $this->assertTrue(
-            $this->application->whereHas($relationship, function ($query) use ($related, $payload) {
+            $this->application->whereHas($relationship, function ($query) use ($related, $attributes) {
                 $query->where(array_merge([
                     'id' => $related->getKey(),
-                ], $this->normaliseAttributes(data_get($payload, 'attributes'))));
+                ], $this->normaliseAttributes($attributes)->toArray()));
             })->exists()
         );
     }

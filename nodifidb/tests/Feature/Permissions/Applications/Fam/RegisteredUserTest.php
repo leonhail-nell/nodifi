@@ -97,6 +97,7 @@ final class RegisteredUserTest extends FamResourceTest
 
         $payload = $this->payload("fam/update-{$resource}", [
             'id' => $related->getKey(),
+            'attributes' => ($attributes = FactoryHelpers::apiFactory($resource))->toArray(),
         ]);
 
         $this
@@ -105,10 +106,10 @@ final class RegisteredUserTest extends FamResourceTest
             ->assertForbidden();
 
         $this->assertTrue(
-            $application->whereHas($relationship, function ($query) use ($related, $payload) {
+            $application->whereHas($relationship, function ($query) use ($related, $attributes) {
                 $query->where(array_merge([
                     'id' => $related->getKey(),
-                ], $this->normaliseAttributes(data_get($payload, 'attributes'))));
+                ], $this->normaliseAttributes($attributes)->toArray()));
             })->doesntExist()
         );
     }

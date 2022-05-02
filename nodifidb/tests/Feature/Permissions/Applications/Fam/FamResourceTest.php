@@ -10,6 +10,7 @@ use App\Models\Application\BidLender;
 use App\User;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 use Laravel\Passport\Passport;
 use Resources;
@@ -81,6 +82,7 @@ abstract class FamResourceTest extends TenantedTestCase
         }
 
         $payload = $this->payload("fam/create-{$resource}", [
+            'attributes' => ($attributes = FactoryHelpers::apiFactory($resource))->toArray(),
             'applicationId' => $this->application->getKey(),
         ]);
 
@@ -90,6 +92,17 @@ abstract class FamResourceTest extends TenantedTestCase
             ->assertStatus(201);
 
         $this->assertSame(1, $this->application->{$relationship}()->count());
+
+        // Box resources have values set from the creation of the external resource
+        if ($resource === 'boxes') {
+            $this->assertTrue(Resources::getModel($resource)->exists());
+            $this->assertSame(1, Resources::getModel($resource)->count());
+        } else {
+            $this->assertDatabaseHas(
+                Resources::getModel($resource)->getTable(),
+                $this->normaliseAttributes($attributes)->toArray()
+            );
+        }
     }
 
     /**
@@ -120,6 +133,7 @@ abstract class FamResourceTest extends TenantedTestCase
 
         $payload = $this->payload("fam/update-{$resource}", [
             'id' => $related->getKey(),
+            'attributes' => ($attributes = FactoryHelpers::apiFactory($resource))->toArray(),
         ]);
 
         $this
@@ -129,16 +143,13 @@ abstract class FamResourceTest extends TenantedTestCase
 
         if ($resource === 'bid-lenders') {
             Resources::getModel('bid-lenders')
-                ->where($this->normaliseAttributes(data_get($payload, 'attributes')))
+                ->where($this->normaliseAttributes($attributes)->toArray())
                 ->exists();
         } else {
-            $this->assertTrue(
-                $this->application->whereHas($relationship, function ($query) use ($related, $payload) {
-                    $query->where(array_merge([
-                        'id' => $related->getKey(),
-                    ], $this->normaliseAttributes(data_get($payload, 'attributes'))));
-                })->exists()
-            );
+            $this->assertDatabaseHas(Resources::getModel($resource)->getTable(), array_merge([
+                'id' => $related->getKey(),
+                'application_id' => $this->application->getKey(),
+            ], $this->normaliseAttributes($attributes)->toArray()));
         }
     }
 
@@ -191,17 +202,12 @@ abstract class FamResourceTest extends TenantedTestCase
 
     /**
      * Convert kebab-cased payload attributes to snake-cased database field names.
-     *
-     * @param  array<string, mixed>  $attributes
-     * @return array<string, mixed>
      */
-    protected function normaliseAttributes($attributes): array
+    protected function normaliseAttributes(Collection $attributes): Collection
     {
-        return collect((array) $attributes)
-            ->mapWithKeys(function ($value, $key) {
-                return [str_replace('-', '_', $key) => $value];
-            })
-            ->all();
+        return $attributes->mapWithKeys(fn ($value, $key) => [
+            str_replace('-', '_', $key) => $value,
+        ]);
     }
 
     protected function canCreateBidLender(?Application $application = null)
@@ -257,6 +263,7 @@ abstract class FamResourceTest extends TenantedTestCase
 
         $payload = $this->payload('fam/update-bid-lenders', [
             'id' => $bid->getKey(),
+            'attributes' => ($attributes = FactoryHelpers::apiFactory('bid-lenders'))->toArray(),
         ]);
 
         $this
@@ -265,7 +272,7 @@ abstract class FamResourceTest extends TenantedTestCase
             ->assertForbidden();
 
         $this->assertTrue(
-            $application->bidLenders()->where($this->normaliseAttributes(data_get($payload, 'attributes')))->doesntExist()
+            $application->bidLenders()->where($this->normaliseAttributes($attributes)->toArray())->doesntExist()
         );
     }
 }
