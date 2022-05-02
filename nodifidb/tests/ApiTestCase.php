@@ -3,9 +3,9 @@
 namespace Tests;
 
 use App\Http\Helpers\JsonApi\Resources;
-use Tests\Concerns\FactoryHelpers;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Str;
+use Tests\Concerns\FactoryHelpers;
 
 abstract class ApiTestCase extends TenancyTestCase
 {

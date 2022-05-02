@@ -1,156 +1,138 @@
 <?php
 
-/**
- * * THIS WAS ONLY USED TO GENERATED API REQUEST AND RESPONSE PAYLOAD (POST/PATCH) FOR THE API DOCS
- * * Maybe modified to an actual test in the future.
- */
-
 namespace Tests\Feature\Api;
 
-use App\Http\Helpers\Console;
+use App\Http\Helpers\Boxapi\BoxAppUser;
+use App\Http\Helpers\Boxapi\FakeBoxAppUser;
 use App\Http\Helpers\JsonApi\Resources;
-use App\Traits\TestLogging;
-use Illuminate\Support\Str;
-use Tests\ApiTestCase;
+use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
+use Illuminate\Support\Facades\App;
+use Laravel\Passport\Passport;
 use Tests\Concerns\FactoryHelpers;
+use Tests\Concerns\FiltersJsonApiRequests;
+use Tests\Concerns\FlushesJsonApiRequests;
+use Tests\Concerns\YieldsResources;
+use Tests\TenantedTestCase;
 
-class CRUDTest extends ApiTestCase
+class CRUDTest extends TenantedTestCase
 {
-    use TestLogging;
+    use FiltersJsonApiRequests;
+    use FlushesJsonApiRequests;
+    use MakesJsonApiRequests;
+    use YieldsResources;
 
-    // See other Variables in Parent Class
+    protected string $resource;
+
+    protected int $id;
 
     /**
-     * Can be set to refresh / delete
-     * null - recreates database. basically cleans it up
-     * retain - retains data
-     * delete - deletes tenant and database.
+     * @test
+     * @dataProvider famResourceProvider
      */
-    protected $databaseSetting = null;
-    // Sometimes there's an issue where there are too many db connections,
-    // Set this to true if you encouter it.
-    protected $persistentConnection = false;
-    // Add other seeders to be run on tenant here
-    protected $seeders = [];
-
-    private $resource;
-    private $relationships = null;
-
-    // This runs every for testFunction
-    public function setUp(): void
+    public function testScenario(string $resource)
     {
-        parent::setUp();
-    }
+        $this->withoutEvents();
 
-    // Add any one time initializations here
-    protected function init()
-    {
-    }
-
-    public function testStart()
-    {
-        $this->start();
-    }
-
-    // ****** Add your testFunctions here ******************************
-
-    public function testScenario()
-    {
-        $resources = ['expenses']; // * Change this to the FAM resource
-        $this->description('Generates request body and response body');
-
-        foreach ($resources as $resource) {
-            $this->resource = $resource;
-            // ! DO NOT CHANGE ORDER
-            $this->requestAndAssert('post');
-            $this->requestAndAssert('patch');
-            // $this->requestAndAssert('get');
-            // $this->requestAndAssert('get-all');
-            // $this->requestAndAssert('delete');
-
-            $this->relationships = null;
-        }
-    }
-
-    // ************************************************************
-
-    public function testEnd()
-    {
-        $this->end();
-    }
-
-    private function requestAndAssert($httpMethod)
-    {
-        $this->httpMethod = $httpMethod;
-
-        $this->scenario("[$httpMethod] $this->resource");
-
-        switch ($httpMethod) {
-            case 'post':
-                $response = $this->postRequest($this->resource);
-                $content = json_decode($response->content());
-                $this->id = isset($content->data) ? $content->data->id : null;
-            break;
-            case 'patch':
-                $response = $this->patchRequest($this->resource, $this->id);
-            break;
-            case 'get':
-                $record = FactoryHelpers::makeResource($this->resource);
-                $response = $this->getRequest($this->resource, $record->id);
-            break;
-            case 'get-all':
-                $response = $this->getRequest($this->resource);
-            break;
-            case 'delete':
-                $response = $this->patchRequest($this->resource, $this->id);
-            break;
-
-            default:
-                Console::alert("http method: $httpMethod not supported."); die();
-                break;
+        if (in_array($resource, ['boxes'])) {
+            App::bind(BoxAppUser::class, FakeBoxAppUser::class);
         }
 
-        $content = json_decode($response->content());
+        Passport::actingAs($this->resolveActor('admin'));
 
-        $assertion = ! isset($content->exception);
-        $expect = 'Successful request.';
-        $actual = $assertion ? $expect : 'Unsuccessful. Has exception.';
+        $this->resource = $resource;
 
-        $this->result($assertion);
-        $this->expected($expect);
-        $this->actual($actual);
+        $this->createResource();
+        $this->updateResource();
+        $this->getResource();
+        $this->searchResource();
+        $this->deleteResource();
+    }
 
-        $this->debug([
-            'endpoint'     => $this->endpoint(),
-            'request_body' => json_encode($this->body),
-            'response_body'=> $content->message ?? str_replace('\/', '/', json_encode($content)),
+    protected function createResource(): void
+    {
+        $application = FactoryHelpers::factory('applications')->create();
+
+        $replacements = [
+            'attributes' => ($attributes = FactoryHelpers::apiFactory($this->resource, [
+                'application_id' => $application->getKey(),
+            ]))->toArray(),
+            'applicationId' => $application->getKey(),
+        ];
+
+        if ($this->resource === 'bid-lenders') {
+            $replacements['bidId'] = FactoryHelpers::factory('bids')->create()->getKey();
+        }
+
+        $this->id = $this
+            ->withResourceType($this->resource)
+            ->doCreate($this->payload("fam/create-{$this->resource}", $replacements))
+            ->assertStatus(201)
+            ->json('data.id');
+
+        if (in_array($this->resource, ['boxes'])) {
+            $this->assertTrue(Resources::getModel($this->resource)->exists());
+        } else {
+            $this->assertDatabaseHas(
+                Resources::getModel($this->resource)->getTable(),
+                $attributes->mapWithKeys(fn ($value, $key) => [str_replace('-', '_', $key) => $value])->toArray()
+            );
+        }
+
+        $this->flushRequest();
+    }
+
+    protected function updateResource(): void
+    {
+        $this
+            ->withResourceType($this->resource)
+            ->doUpdate($this->payload("fam/update-{$this->resource}", [
+                'attributes' => ($attributes = FactoryHelpers::apiFactory($this->resource))->toArray(),
+                'id' => $this->id,
+            ]))
+            ->assertOk();
+
+        $this->assertDatabaseHas(
+            Resources::getModel($this->resource)->getTable(),
+            $attributes
+                ->mapWithKeys(fn ($value, $key) => [str_replace('-', '_', $key) => $value])
+                ->merge(['id' => $this->id])
+                ->toArray()
+        );
+
+        $this->flushRequest();
+    }
+
+    protected function getResource(): void
+    {
+        $this
+            ->withResourceType($this->resource)
+            ->doRead($this->id)
+            ->assertFetchedOne(['id' => (string) $this->id]);
+
+        $this->flushRequest();
+    }
+
+    protected function searchResource(): void
+    {
+        $this
+            ->withResourceType($this->resource)
+            ->searchWithFilter("[id={$this->id}]")
+            ->assertFetchedMany(['id' => (string) $this->id]);
+
+        $this->flushRequest();
+    }
+
+    protected function deleteResource(): void
+    {
+        $this
+            ->withResourceType($this->resource)
+            ->doDelete($this->id)
+            ->assertNoContent();
+
+        $this->assertDatabaseMissing(Resources::getModel($this->resource)->getTable(), [
+            'id' => $this->id,
         ]);
 
-        $this->log();
-
-        $this->assertTrue($assertion);
-    }
-
-    protected function modifyRequestBody(&$body)
-    {
-        if (! in_array($this->httpMethod, ['post', 'patch'])) {
-            return;
-        }
-
-        $relatedBlacklist = ['box', 'field', 'flow-status', 'flow', 'role', 'step-status', 'theme', 'validation', 'validation-rule'];
-        $pluralized = array_map(function ($item) {
-            return Str::plural($item);
-        }, $relatedBlacklist);
-
-        $relatedBlacklist = array_merge($relatedBlacklist, $pluralized);
-
-        $related = Resources::getRelated($this->resource);
-        $related = array_filter($related, function ($value, $key) use ($relatedBlacklist) {
-            return ! in_array($value, $relatedBlacklist) && ! in_array($key, $relatedBlacklist);
-        }, ARRAY_FILTER_USE_BOTH);
-
-        $this->relationships = $this->relationships ?? $this->generateRelationships($this->resource, $related);
-
-        $body['data']['relationships'] = $this->relationships;
+        $this->flushRequest();
     }
 }
