@@ -60,13 +60,15 @@ class InitDataService extends Service
             return $isAppInvalid;
         }
 
-        // let get the owner
+        // lets get the owner
         $owner = null;
         if (!empty($app->owner_user_id)) {
-            $owner = $this->getUserInfo($app);
+            $userRel = $this->getUserInfo($app);
 
-            // get the included user setting
+            // get the included owner and user setting
             $user = Resources::getClass('users')::where(['id' => $app->owner_user_id])->first();
+            $owner = $this->attributesToFields($user, ['password'], 'users');
+            $owner['relationships'] = $userRel;
             $user_setting = $user->userSetting()->first();
             $user_setting = $this->attributesToFields($user_setting, [], 'user-setting');
         } else {
@@ -589,8 +591,6 @@ class InitDataService extends Service
 
         $userObj = Resources::getClass('users')::where(['id' => $app->owner_user_id])->first();
 
-        $userData = $this->attributesToFields($userObj, ['password'], 'users');
-
         // lets get the user setting
         $setting =  $userObj->userSetting()->first();
         $uSettingRel = [
@@ -621,7 +621,6 @@ class InitDataService extends Service
             ];
         }
 
-        data_set($result, 'data', $userData);
         data_set($result, 'relationships.user-setting', $uSettingRel);
         data_set($result, 'relationships.roles', $uRole);
         data_set($result, 'relationships.groups', $uGroups);
