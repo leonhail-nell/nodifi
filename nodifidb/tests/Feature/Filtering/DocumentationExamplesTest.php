@@ -39,7 +39,6 @@ class DocumentationExamplesTest extends TenantedTestCase
         $this
             ->withResourceType('applications')
             ->searchWithFilter("[guid={$application->guid}]")
-            ->assertOk()
             ->assertFetchedMany($application);
     }
 
@@ -58,13 +57,11 @@ class DocumentationExamplesTest extends TenantedTestCase
         $this
             ->withResourceType('people')
             ->searchWithFilter('[first-name=John;last-name=Smith]')
-            ->assertOk()
             ->assertFetchedMany($person);
 
         $this
             ->withResourceType('people')
             ->searchWithFilter('[first-name=Michael;last-name=Dyrynda]')
-            ->assertOk()
             ->assertFetchedNone();
     }
 
@@ -82,13 +79,11 @@ class DocumentationExamplesTest extends TenantedTestCase
         $this
             ->withResourceType('loans')
             ->searchWithFilter('[lead-loan-amount=55000]')
-            ->assertOk()
             ->assertFetchedMany($loan);
 
         $this
             ->withResourceType('loans')
             ->searchWithFilter('[lead-loan-amount=55001]')
-            ->assertOk()
             ->assertFetchedNone();
     }
 
@@ -108,7 +103,6 @@ class DocumentationExamplesTest extends TenantedTestCase
         $this
             ->withResourceType('applications')
             ->searchWithFilter("[users={$search}]")
-            ->assertOk()
             ->assertFetchedMany($application);
 
         $search--;
@@ -116,7 +110,6 @@ class DocumentationExamplesTest extends TenantedTestCase
         $this
             ->withResourceType('applications')
             ->searchWithFilter("[users={$search}]")
-            ->assertOk()
             ->assertFetchedNone();
     }
 
@@ -136,7 +129,6 @@ class DocumentationExamplesTest extends TenantedTestCase
         $this
             ->withResourceType('applications')
             ->searchWithFilter("[owner={$search}]")
-            ->assertOk()
             ->assertFetchedMany($application);
 
         $search--;
@@ -144,7 +136,6 @@ class DocumentationExamplesTest extends TenantedTestCase
         $this
             ->withResourceType('applications')
             ->searchWithFilter("[owner={$search}]")
-            ->assertOk()
             ->assertFetchedNone();
     }
 
@@ -166,7 +157,6 @@ class DocumentationExamplesTest extends TenantedTestCase
         $this
             ->withResourceType('assets')
             ->searchWithFilter("[{$filter}]")
-            ->assertOk()
             ->assertFetchedMany($assets);
 
         $applications = array_map(fn ($id) => $id -= 2, $applications);
@@ -175,7 +165,6 @@ class DocumentationExamplesTest extends TenantedTestCase
         $this
             ->withResourceType('assets')
             ->searchWithFilter("[{$filter}]")
-            ->assertOk()
             ->assertFetchedNone();
     }
 
@@ -195,13 +184,11 @@ class DocumentationExamplesTest extends TenantedTestCase
         $this
             ->withResourceType('applications')
             ->searchWithFilter('[users.username=bob.dole.1234]')
-            ->assertOk()
             ->assertFetchedMany($application);
 
         $this
             ->withResourceType('applications')
             ->searchWithFilter('[users.username=not.real]')
-            ->assertOk()
             ->assertFetchedNone();
     }
 
@@ -219,13 +206,11 @@ class DocumentationExamplesTest extends TenantedTestCase
         $this
             ->withResourceType('assets')
             ->searchWithFilter('[asset-value=null]')
-            ->assertOk()
             ->assertFetchedMany($asset);
 
         $this
             ->withResourceType('assets')
             ->searchWithFilter('[asset-value!=null]')
-            ->assertOk()
             ->assertFetchedNone();
     }
 
@@ -243,13 +228,11 @@ class DocumentationExamplesTest extends TenantedTestCase
         $this
             ->withResourceType('assets')
             ->searchWithFilter('[asset-value!=null]')
-            ->assertOk()
             ->assertFetchedMany($asset);
 
         $this
             ->withResourceType('assets')
             ->searchWithFilter('[asset-value=null]')
-            ->assertOk()
             ->assertFetchedNone();
     }
 
@@ -269,13 +252,11 @@ class DocumentationExamplesTest extends TenantedTestCase
         $this
             ->withResourceType('assets')
             ->searchWithFilter('[asset-value=5000,asset-value=6500,asset-value=8000]')
-            ->assertOk()
             ->assertFetchedMany($assets);
 
         $this
             ->withResourceType('assets')
             ->searchWithFilter('[asset-value=4000,asset-value=5500,asset-value=9000]')
-            ->assertOk()
             ->assertFetchedNone();
     }
 
@@ -295,13 +276,11 @@ class DocumentationExamplesTest extends TenantedTestCase
         $this
             ->withResourceType('assets')
             ->searchWithFilter('[asset-value>5000]')
-            ->assertOk()
             ->assertFetchedMany($assets);
 
         $this
             ->withResourceType('assets')
             ->searchWithFilter('[asset-value>5003]')
-            ->assertOk()
             ->assertFetchedNone();
     }
 
@@ -321,19 +300,16 @@ class DocumentationExamplesTest extends TenantedTestCase
         $this
             ->withResourceType('assets')
             ->searchWithFilter('[asset-value<=8000]')
-            ->assertOk()
             ->assertFetchedMany($assets);
 
         $this
             ->withResourceType('assets')
             ->searchWithFilter('[asset-value<=6000]')
-            ->assertOk()
             ->assertFetchedMany($assets->first());
 
         $this
             ->withResourceType('assets')
             ->searchWithFilter('[asset-value<=5999]')
-            ->assertOk()
             ->assertFetchedNone();
     }
 
@@ -358,13 +334,11 @@ class DocumentationExamplesTest extends TenantedTestCase
         $this
             ->withResourceType('assets')
             ->searchWithFilter('[asset-value>5000;asset-value<=8000]')
-            ->assertOk()
             ->assertFetchedMany($found);
 
         $this
             ->withResourceType('assets')
             ->searchWithFilter('[asset-value>0;asset-value<=5000]')
-            ->assertOk()
             ->assertFetchedMany($missing->first());
     }
 
@@ -386,13 +360,11 @@ class DocumentationExamplesTest extends TenantedTestCase
         $this
             ->withResourceType('occupancies')
             ->searchWithFilter('[start-date>2020-01-01]')
-            ->assertOk()
             ->assertFetchedMany($occupancies);
 
         $this
             ->withResourceType('occupancies')
             ->searchWithFilter('[start-date>2019-12-31]')
-            ->assertOk()
             ->assertFetchedMany($occupancies->push($missing));
     }
 
@@ -428,7 +400,6 @@ class DocumentationExamplesTest extends TenantedTestCase
         $this
             ->withResourceType('occupancies')
             ->searchWithFilter('[start-date>2020-02-29;end-date=null;residential-category!=Renting]')
-            ->assertOk()
             ->assertFetchedMany($occupancies);
     }
 
@@ -450,19 +421,16 @@ class DocumentationExamplesTest extends TenantedTestCase
         $this
             ->withResourceType('users')
             ->searchWithFilter('[email~gmail]')
-            ->assertOk()
             ->assertFetchedMany($gmail);
 
         $this
             ->withResourceType('users')
             ->searchWithFilter('[email~positive]')
-            ->assertOk()
             ->assertFetchedMany($positive);
 
         $this
             ->withResourceType('users')
             ->searchWithFilter('[email~dyrynda]')
-            ->assertOk()
             ->assertFetchedMany(collect([$positive, $gmail]));
     }
 
@@ -490,7 +458,6 @@ class DocumentationExamplesTest extends TenantedTestCase
         $this
             ->withResourceType('people')
             ->searchWithFilter('[credit-status~Infringements;first-name~John]')
-            ->assertOk()
             ->assertFetchedMany($infringements);
     }
 
@@ -520,7 +487,6 @@ class DocumentationExamplesTest extends TenantedTestCase
         $this
             ->withResourceType('applications')
             ->searchWithFilter("[assets=null,assets={$firstAssetId},assets={$secondAssetId}]")
-            ->assertOk()
             ->assertFetchedMany(collect([$firstApplication, $secondApplication, $thirdApplication]));
     }
 
@@ -564,7 +530,6 @@ class DocumentationExamplesTest extends TenantedTestCase
         $this
             ->withResourceType('assets')
             ->searchWithFilter('[[asset-value>5000;asset-value<=8000],[financial-institution=AdelaideBank;asset-value!=null]]')
-            ->assertOk()
             ->assertFetchedMany($assets);
     }
 
@@ -611,7 +576,6 @@ class DocumentationExamplesTest extends TenantedTestCase
         $this
             ->withResourceType('applications')
             ->searchWithFilter('[[assets.asset-value>5000;assets.asset-value<=8000],[assets.financial-institution=AdelaideBank;assets.asset-value!=null]]')
-            ->assertOk()
             ->assertFetchedMany($applications);
     }
 }

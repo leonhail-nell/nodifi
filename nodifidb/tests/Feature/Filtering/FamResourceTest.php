@@ -35,7 +35,6 @@ final class FamResourceTest extends TenantedTestCase
         $this
             ->withResourceType($resource)
             ->doSearch(['filter' => ["[id={$entity->getKey()}]"]])
-            ->assertOk()
             ->assertFetchedMany($entity);
     }
 
@@ -67,7 +66,6 @@ final class FamResourceTest extends TenantedTestCase
         $this
             ->withResourceType($resource)
             ->doSearch(['filter' => ["[id>{$search}]"]])
-            ->assertOk()
             ->assertFetchedNone();
 
         // Decrement the ID so the application isn't found
@@ -76,7 +74,6 @@ final class FamResourceTest extends TenantedTestCase
         $this
             ->withResourceType($resource)
             ->doSearch(['filter' => ["[id>{$search}]"]])
-            ->assertOk()
             ->assertFetchedMany($entity);
     }
 
@@ -93,7 +90,6 @@ final class FamResourceTest extends TenantedTestCase
         $this
             ->withResourceType($resource)
             ->doSearch(['filter' => ["[id<{$search}]"]])
-            ->assertOk()
             ->assertFetchedNone();
 
         // Increment the ID so the application is found
@@ -102,7 +98,6 @@ final class FamResourceTest extends TenantedTestCase
         $this
             ->withResourceType($resource)
             ->doSearch(['filter' => ["[id<{$search}]"]])
-            ->assertOk()
             ->assertFetchedMany($entity);
     }
 
@@ -120,14 +115,12 @@ final class FamResourceTest extends TenantedTestCase
             $this
                 ->withResourceType($resource)
                 ->doSearch(['filter' => ["[id>={$i}]"]])
-                ->assertOk()
                 ->assertFetchedMany($entity);
         }
 
         $this
             ->withResourceType($resource)
             ->doSearch(['filter' => ["[id>={$i}]"]])
-            ->assertOk()
             ->assertFetchedNone();
     }
 
@@ -145,14 +138,12 @@ final class FamResourceTest extends TenantedTestCase
             $this
                 ->withResourceType($resource)
                 ->doSearch(['filter' => ["[id<={$i}]"]])
-                ->assertOk()
                 ->assertFetchedMany($entity);
         }
 
         $this
             ->withResourceType($resource)
             ->doSearch(['filter' => ["[id<={$i}]"]])
-            ->assertOk()
             ->assertFetchedNone();
     }
 
@@ -167,7 +158,6 @@ final class FamResourceTest extends TenantedTestCase
         $this
             ->withResourceType($resource)
             ->doSearch(['filter' => ['[id~12]']])
-            ->assertOk()
             ->assertFetchedMany($entity);
     }
 
@@ -182,13 +172,11 @@ final class FamResourceTest extends TenantedTestCase
         $this
             ->withResourceType($resource)
             ->doSearch(['filter' => ['[id!~12]']])
-            ->assertOk()
             ->assertFetchedNone();
 
         $this
             ->withResourceType($resource)
             ->doSearch(['filter' => ['[id!~NODIFI]']])
-            ->assertOk()
             ->assertFetchedMany($entity);
     }
 }

@@ -78,7 +78,6 @@ final class TenantAppManagerTest extends FamResourceTest
         $this
             ->withResourceType($resource)
             ->doRead($related->getKey())
-            ->assertOk()
             ->assertFetchedOne($related);
     }
 

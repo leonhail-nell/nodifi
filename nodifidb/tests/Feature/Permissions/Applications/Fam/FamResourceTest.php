@@ -103,8 +103,7 @@ abstract class FamResourceTest extends TenantedTestCase
         $this
             ->withResourceType($resource)
             ->doRead($related->getKey())
-            ->assertFetchedOne($related)
-            ->assertOk();
+            ->assertFetchedOne($related);
     }
 
     /**

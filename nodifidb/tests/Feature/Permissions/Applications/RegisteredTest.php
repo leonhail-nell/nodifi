@@ -55,7 +55,6 @@ class RegisteredTest extends TenantedTestCase
         $this
             ->withResourceType('applications')
             ->doRead($application->id)
-            ->assertOk()
             ->assertFetchedOne($application);
     }
 

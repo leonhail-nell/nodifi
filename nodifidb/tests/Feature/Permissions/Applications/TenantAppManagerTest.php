@@ -110,8 +110,7 @@ class TenantAppManagerTest extends TenantedTestCase
         $this
             ->withResourceType('applications')
             ->doRead($application->id)
-            ->assertFetchedOne($application)
-            ->assertOk();
+            ->assertFetchedOne($application);
     }
 
     /** @test */
@@ -248,8 +247,7 @@ class TenantAppManagerTest extends TenantedTestCase
         $this
             ->withResourceType('applications')
             ->doRead($application->id)
-            ->assertFetchedOne($application)
-            ->assertOk();
+            ->assertFetchedOne($application);
     }
 
     /** @test */

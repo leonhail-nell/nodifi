@@ -51,8 +51,7 @@ class AdminTest extends TenantedTestCase
         $this
             ->withResourceType('applications')
             ->doRead($application->id)
-            ->assertFetchedOne($application)
-            ->assertOk();
+            ->assertFetchedOne($application);
     }
 
     /** @test */
@@ -64,8 +63,7 @@ class AdminTest extends TenantedTestCase
         $this
             ->withResourceType('applications')
             ->doRead($application->id)
-            ->assertFetchedOne($application)
-            ->assertOk();
+            ->assertFetchedOne($application);
     }
 
     /** @test */

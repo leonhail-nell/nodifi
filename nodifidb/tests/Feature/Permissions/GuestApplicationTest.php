@@ -40,8 +40,7 @@ class GuestApplicationTest extends TenantedTestCase
                     'guid' => $application->guid,
                 ],
             ], $this->authenticateAsGuest())
-            ->assertFetchedOne($application)
-            ->assertOk();
+            ->assertFetchedOne($application);
     }
 
     /** @test */
@@ -176,8 +175,7 @@ class GuestApplicationTest extends TenantedTestCase
         $this
             ->withResourceType('applications')
             ->doRead($application->id, [], $this->authenticateAs($actor))
-            ->assertFetchedOne($application)
-            ->assertOk();
+            ->assertFetchedOne($application);
     }
 
     /** @test */

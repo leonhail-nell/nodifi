@@ -38,7 +38,6 @@ class GuestTokenAuthenticationTest extends TenantedTestCase
                     'guid' => $application->guid,
                 ],
             ], $this->authenticateAsGuest())
-            ->assertOk()
             ->assertFetchedOne($application);
     }
 

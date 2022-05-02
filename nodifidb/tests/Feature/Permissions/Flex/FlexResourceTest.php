@@ -40,7 +40,6 @@ abstract class FlexResourceTest extends TenantedTestCase
         $this
             ->withResourceType($resourceType)
             ->doSearch([])
-            ->assertOk()
             ->assertFetchedMany($resource);
     }
 
@@ -55,7 +54,6 @@ abstract class FlexResourceTest extends TenantedTestCase
         $this
             ->withResourceType($resourceType)
             ->doRead($resource->getKey())
-            ->assertOk()
             ->assertFetchedOne($resource);
     }
 }
