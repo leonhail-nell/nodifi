@@ -10,10 +10,10 @@ $factory->define(BidLender::class, function (Faker $faker) {
     return [
         'bid_id' => factory(Bid::class),
         'lender_type' => 'Primary',
-        'lender_name' => 'Plenti',
+        'lender_name' => $faker->randomElement(['Plenti', 'Macquari', 'Pepper', 'Westpac']),
         'lender_logo_class' => 'lender-logo-plenti',
-        'loan_term' => 60,
-        'balloon_amount' => 0,
+        'loan_term' => $faker->randomElement([12, 24, 36, 48, 60, 72, 84]),
+        'balloon_amount' => $faker->numberBetween(600, 900),
         'rate_range_from' => 5.45,
         'rate_range_to' => 7.45,
         'payment_range_from' => 604.16,

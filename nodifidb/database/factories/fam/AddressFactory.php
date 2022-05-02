@@ -7,10 +7,10 @@ use Faker\Generator as Faker;
 
 $factory->define(Address::class, function (Faker $faker) {
     return [
-        'street_number' => $faker->randomDigit,
-        'street_name' => $faker->streetName,
-        'street_type' => $faker->streetSuffix,
-        'suburb' => $faker->city,
+        'street_number' => $faker->randomDigit(),
+        'street_name' => $faker->streetName(),
+        'street_type' => $faker->streetSuffix(),
+        'suburb' => $faker->randomElement(['Norwood', 'Edwardstown', 'Netley']),
         'state' => 'South Australia',
         'postcode' => '5000',
         'country' => 'Australia',

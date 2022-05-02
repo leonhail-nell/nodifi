@@ -17,7 +17,7 @@ $factory->define(Bid::class, function (Faker $faker) {
         'alternative_summary' => 'Liberty was not selected as the primary lender due to my experience and conversation with Plenti and their willingness to refinance consumer loans which most consumer lenders do not do.',
         'client_lender_preference' => 'Plenti',
         'why_this_lender' => 'This is for a refinance and not all lenders refinance a vehicle for consumer finance.',
-        'client_budgeted_monthly_repayment' => 600,
+        'client_budgeted_monthly_repayment' => $faker->randomNumber(6),
         'client_additional_payments' => 'They would like to',
         'client_settlement' => 'As soon as possible',
         'customer_priorities_ratings' => '[Low Early Payout Fees,Lowest Repayments,Fast Settlement,Loan Flexibility,Maximum Pre-Approval Limit]',

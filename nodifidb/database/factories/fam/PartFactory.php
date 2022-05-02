@@ -7,7 +7,8 @@ use Faker\Generator as Faker;
 
 $factory->define(Part::class, function (Faker $faker) {
     return [
-        'priority' => mt_rand(0, 4),
+        'priority' => $faker->randomDigit(),
+        'kind_id' => $faker->randomElement(['10-1', '11-3', '1-4', '4-4', '5-2', '6-3', '9-9', '2-7']),
     ];
 });
 
