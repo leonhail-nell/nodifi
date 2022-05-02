@@ -139,7 +139,13 @@ class InitDataService extends Service
         $attributes = $attr['attributes'];
         $relationships = $this->getApplicationRelationships($app);
 
-        $included = [$loan, $calculation, $flow_statuses, $step_statuses, $owner, $user_setting];
+        $included = [];
+        $included_list =  [$owner, $user_setting, $loan, $calculation, $flow_statuses, $step_statuses];
+        foreach ($included_list as $included_resources) {
+            if (!blank($included_resources)) {
+                array_push($included, $included_resources);
+            }
+        }
         $included = $this->formatIncludedArr($included);
 
         // lets construct the response
