@@ -64,6 +64,13 @@ class InitDataService extends Service
         $owner = null;
         if (!empty($app->owner_user_id)) {
             $owner = $this->getUserInfo($app);
+
+            // get the included user setting
+            $user = Resources::getClass('users')::where(['id' => $app->owner_user_id])->first();
+            $user_setting = $user->userSetting()->first();
+            $user_setting = $this->attributesToFields($user_setting, [], 'user-setting');
+        } else {
+            $user_setting = null;
         }
 
         // get box info
@@ -97,11 +104,6 @@ class InitDataService extends Service
         $loan_resource = $app->loan()->first();
         $loan = $this->attributesToFields($loan_resource, ['application_id', 'created_at', 'updated_at'], 'loans');
         $loan['relationships'] = $this->getLoanRelationships($loan_resource);
-
-        // get the included user setting
-        $user = Resources::getClass('users')::where(['id' => $app->owner_user_id])->first();
-        $user_setting = $user->userSetting()->first();
-        $user_setting = $this->attributesToFields($user_setting, [], 'user-setting');
 
         // process flow status
         if (!empty($entityType) && !empty($entityId)) {
