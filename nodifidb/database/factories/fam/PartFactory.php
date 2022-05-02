@@ -7,7 +7,7 @@ use Faker\Generator as Faker;
 
 $factory->define(Part::class, function (Faker $faker) {
     return [
-        'priority' => $faker->randomDigit(),
+        'priority' => $faker->numberBetween(0, 32767), // Column is smallint
         'kind_id' => $faker->randomElement(['10-1', '11-3', '1-4', '4-4', '5-2', '6-3', '9-9', '2-7']),
     ];
 });
