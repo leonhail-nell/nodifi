@@ -26,7 +26,7 @@ $factory->define(Bid::class, function (Faker $faker) {
         'referral_fee_estimate' => 0.00,
         'client_found_asset' => 0,
         'asset_preference_type' => 'Mitsubishi Trito',
-        'file_url' => '',
+        'file_url' => null,
         'tmd_client_fit' => 'No',
         'tmd_client_recommendation_reason' => 'Other',
         'tmd_client_recommendation_reason_other' => 'Safe and Reliable',

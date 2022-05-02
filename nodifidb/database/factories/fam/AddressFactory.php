@@ -11,8 +11,8 @@ $factory->define(Address::class, function (Faker $faker) {
         'street_name' => $faker->streetName,
         'street_type' => $faker->streetSuffix,
         'suburb' => $faker->city,
-        'state' => $faker->state,
-        'postcode' => $faker->postcode,
-        'country' => $faker->country,
+        'state' => 'South Australia',
+        'postcode' => '5000',
+        'country' => 'Australia',
     ];
 });

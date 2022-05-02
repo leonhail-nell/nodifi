@@ -17,7 +17,7 @@ $factory->define(Asset::class, function (Faker $faker) {
         'being_sold_traded'     => $faker->randomElement(['yes', 'no']),
         'covered_by_insurance'  => $faker->randomElement(['yes', 'no']),
         'description_other'     => $faker->text(100),
-        'financial_institution' => $faker->name,
+        'financial_institution' => 'Westpac',
         'make'                  => $faker->monthName,
         'model'                 => $faker->year(),
         'other_institution'     => $faker->name,

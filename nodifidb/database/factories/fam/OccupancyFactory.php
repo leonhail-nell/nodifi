@@ -10,7 +10,7 @@ $factory->define(Occupancy::class, function (Faker $faker) {
     return [
         'start_date' => $faker->date(),
         'end_date' => $faker->date(),
-        'residential_situation' => $faker->sentence(),
+        'residential_situation' => 'Mortgage - Owner Occupied',
         'occupancy_situation' => $faker->randomElement(['Current', 'Previous']),
         'estimated_term_in_months' => mt_rand(1, 12),
     ];

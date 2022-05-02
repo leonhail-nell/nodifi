@@ -7,10 +7,11 @@ use Faker\Generator as Faker;
 
 $factory->define(Loan::class, function (Faker $faker) {
     return [
-        'lead_purpose'                     => $faker->word,
+        'lead_purpose'                     => 'Car Loan',
+        'loan_type'                        => 'Asset Finance',
         'lead_loan_amount'                 => $faker->randomFloat(),
         'client_ideal_repayment'           => $faker->randomFloat(),
-        'requested_payment_frequency'      => $faker->word,
+        'requested_payment_frequency'      => 'Weekly',
         'quoted_lender_selected'           => $faker->word,
         'quoted_term_months'               => $faker->randomDigit,
         'quoted_monthly_payments'          => $faker->randomFloat(),
@@ -24,7 +25,7 @@ $factory->define(Loan::class, function (Faker $faker) {
         'quoted_broker_fee'                => $faker->randomFloat(),
         'quoted_account_fee'               => $faker->randomFloat(),
         'submission_comments'              => $faker->sentence(),
-        'sale_type'                        => $faker->name,
+        'sale_type'                        => 'Dealer',
         'sum_purchase_price'               => $faker->randomFloat(),
         'bank_bsb_number'                  => $faker->word,
         'bank_account_name'                => $faker->word,
