@@ -4,6 +4,7 @@ namespace Tests\Concerns;
 
 use App\Http\Helpers\JsonApi\Resources;
 use Illuminate\Database\Eloquent\FactoryBuilder;
+use Illuminate\Support\Collection;
 
 class FactoryHelpers
 {
@@ -49,5 +50,15 @@ class FactoryHelpers
     public static function factory($name): FactoryBuilder
     {
         return factory(Resources::getClass($name));
+    }
+
+    /**
+     * Returns a collection of attributes that may be passed directly to a JSON API endpoint.
+     */
+    public static function apiFactory(string $resource, array $data = []): Collection
+    {
+        return collect(static::factory($resource)->make($data))
+            ->reject(fn ($value, $key) => str_contains($key, '_id') || in_array($key, Resources::getRelated($resource)))
+            ->mapWithKeys(fn ($value, $key) => [str_replace('_', '-', $key) => $value]);
     }
 }
