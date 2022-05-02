@@ -1,6 +1,7 @@
 {
     "type": "liabilities",
     "id": "{{ $id }}",
+    @unless (isset($attributes))
     "attributes": {
         "amount_financed": 1200.12,
         "amount_owing": 80,
@@ -15,4 +16,7 @@
         "other_institution": "No",
         "to_be_paid_out": "Yes"
     }
+    @else
+    "attributes": @json($attributes)
+    @endif
 }

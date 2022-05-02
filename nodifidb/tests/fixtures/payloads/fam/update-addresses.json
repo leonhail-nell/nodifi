@@ -1,8 +1,12 @@
 {
     "type": "addresses",
     "id": "{{ $id }}",
+    @unless (isset($attributes))
     "attributes": {
         "state": "New South Wales",
         "country": "Australia"
     }
+    @else
+    "attributes": @json($attributes)
+    @endif
 }

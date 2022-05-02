@@ -1,5 +1,6 @@
 {
     "type": "businesses",
+    @unless (isset($attributes))
     "attributes": {
         "business-legal-name": "Business Name",
         "abn-number": "845313211",
@@ -14,6 +15,9 @@
         "last-tax-return-available": "Yes",
         "cash-flow-forecast-available": "Yes"
     },
+    @else
+    "attributes": @json($attributes),
+    @endunless
     "relationships": {
         "application": {
             "data": {

@@ -1,6 +1,7 @@
 {
     "type": "loans",
     "id": "{{ $id }}",
+    @unless (isset($attributes))
     "attributes": {
         "loan-type": "Asset Finance",
         "lead-purpose": "Car Loan",
@@ -22,4 +23,7 @@
         "sale-type": "Dealer",
         "sum-purchase-price": 45.98
     }
+    @else
+    "attributes": @json($attributes)
+    @endif
 }

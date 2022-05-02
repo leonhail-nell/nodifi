@@ -1,5 +1,6 @@
 {
     "type": "bid-lenders",
+    @unless (isset($attributes))
     "attributes": {
         "lender-type": "Primary",
         "lender-name": "Plenti",
@@ -29,6 +30,9 @@
         "total-commission": 3479.0,
         "monthly-payment": 6579.0
     },
+    @else
+    "attributes": @json($attributes),
+    @endunless
     "relationships": {
         "bid": {
             "data": {

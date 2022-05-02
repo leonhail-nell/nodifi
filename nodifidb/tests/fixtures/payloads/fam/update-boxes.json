@@ -1,7 +1,11 @@
 {
     "type": "boxes",
     "id": "{{ $id }}",
+    @unless (isset($attributes))
     "attributes": {
         "folder": "9999999"
     }
+    @else
+    "attributes": @json($attributes)
+    @endif
 }

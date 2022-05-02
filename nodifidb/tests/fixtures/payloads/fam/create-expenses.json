@@ -1,5 +1,6 @@
 {
     "type": "expenses",
+    @unless (isset($attributes))
     "attributes": {
         "lead-expense-type": "Loan Payment",
         "expense-group": "Property Investment",
@@ -20,6 +21,9 @@
         "living-education": null,
         "living-other-living-expenses": null
     },
+    @else
+    "attributes": @json($attributes),
+    @endunless
     "relationships": {
         "application": {
             "data": {

@@ -1,5 +1,6 @@
 {
     "type": "loans",
+    @unless (isset($attributes))
     "attributes": {
         "loan-type": "Asset Finance",
         "lead-purpose": "Car Loan",
@@ -27,6 +28,9 @@
         "personal-loan-reason": "Debt Consolidation",
         "finance-for-business-purposes": "No"
     },
+    @else
+    "attributes": @json($attributes),
+    @endunless
     "relationships": {
         "application": {
             "data": {

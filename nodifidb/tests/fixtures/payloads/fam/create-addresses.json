@@ -1,5 +1,6 @@
 {
     "type": "addresses",
+    @unless (isset($attributes))
     "attributes": {
         "street_number": "123",
         "street_name": "Elephant Street",
@@ -9,6 +10,9 @@
         "postcode": "1234",
         "country": "Australia"
     },
+    @else
+    "attributes": @json($attributes),
+    @endunless
     "relationships": {
         "application": {
             "data": {

@@ -1,6 +1,7 @@
 {
     "type": "incomes",
     "id": "{{ $id }}",
+    @unless (isset($attributes))
     "attributes": {
         "abn": "1234 5678 90",
         "additional_notes": "Test Income",
@@ -35,4 +36,7 @@
         "self_employed_gst_registered": "Yes",
         "work_allowance_net_monthly": 123.45
     }
+    @else
+    "attributes": @json($attributes)
+    @endif
 }

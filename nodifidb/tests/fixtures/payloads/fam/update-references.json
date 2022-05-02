@@ -1,6 +1,7 @@
 {
     "type": "references",
     "id": "{{ $id }}",
+    @unless (isset($attributes))
     "attributes": {
         "business_name": "Haydn's Business",
         "email": "haydn@business.com",
@@ -9,4 +10,7 @@
         "date": "2020-01-20",
         "relationship": "Work Colleague"
     }
+    @else
+    "attributes": @json($attributes)
+    @endunless
 }

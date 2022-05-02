@@ -1,6 +1,7 @@
 {
     "type": "purchases",
     "id": "{{ $id }}",
+    @unless (isset($attributes))
     "attributes": {
         "purchase_price": 123.45,
         "cash_deposit": 65.43,
@@ -29,4 +30,7 @@
         "odometer": 69000,
         "hours": 1000
     }
+    @else
+    "attributes": @json($attributes)
+    @endunless
 }

@@ -1,5 +1,6 @@
 {
     "type": "occupancies",
+    @unless (isset($attributes))
     "attributes": {
         "start-date": "2020-01-01",
         "end-date": "2020-01-31",
@@ -7,6 +8,9 @@
         "occupancy-situation": "Previous",
         "situation": "In Arrears"
     },
+    @else
+    "attributes": @json($attributes),
+    @endunless
     "relationships": {
         "application": {
             "data": {

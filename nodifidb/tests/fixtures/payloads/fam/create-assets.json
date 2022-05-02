@@ -1,9 +1,13 @@
 {
     "type": "assets",
+    @unless (isset($attributes))
     "attributes": {
         "asset-description": "My Asset",
         "asset-value": "12222"
     },
+    @else
+    "attributes": @json($attributes),
+    @endunless
     "relationships": {
         "application": {
             "data": {

@@ -1,5 +1,6 @@
 {
     "type": "incomes",
+    @unless (isset($attributes))
     "attributes": {
         "abn": "1234 5678 90",
         "additional-notes": "Test Income 2",
@@ -35,6 +36,9 @@
         "self-employed-gst-registered": "Yes",
         "work-allowance-net-monthly": "123.45"
     },
+    @else
+    "attributes": @json($attributes),
+    @endunless
     "relationships": {
         "application": {
             "data": {

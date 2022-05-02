@@ -1,6 +1,7 @@
 {
     "type": "expenses",
     "id": "{{ $id }}",
+    @unless (isset($attributes))
     "attributes": {
         "payment-amount": 1111,
         "payment-frequency": "Weekly",
@@ -16,4 +17,7 @@
         "living-education": null,
         "living-other-living-expenses": null
     }
+    @else
+    "attributes": @json($attributes)
+    @endif
 }

@@ -1,8 +1,12 @@
 {
     "type": "parts",
+    @unless (isset($attributes))
     "attributes": {
         "priority": 1
     },
+    @else
+    "attributes": @json($attributes),
+    @endunless
     "relationships": {
         "application": {
             "data": {

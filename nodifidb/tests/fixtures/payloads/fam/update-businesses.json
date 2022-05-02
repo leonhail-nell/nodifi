@@ -1,6 +1,7 @@
 {
     "type": "businesses",
     "id": "{{ $id }}",
+    @unless (isset($attributes))
     "attributes": {
         "business-legal-name": "Business Legal31111",
         "abn-number": "845313211",
@@ -14,4 +15,7 @@
         "last-tax-return-available": "Yes",
         "cash-flow-forecast-available": "Yes"
     }
+    @else
+    "attributes": @json($attributes)
+    @endif
 }

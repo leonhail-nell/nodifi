@@ -1,5 +1,6 @@
 {
     "type": "purchases",
+    @unless (isset($attributes))
     "attributes": {
         "purchase-price": "123.45",
         "cash-deposit": "65.43",
@@ -31,6 +32,9 @@
         "vendor-name": "Vendorzzzzz",
         "vendor-phone": "0899997777"
     },
+    @else
+    "attributes": @json($attributes),
+    @endunless
     "relationships": {
         "application": {
             "data": {

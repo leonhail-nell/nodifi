@@ -1,9 +1,13 @@
 {
     "type": "lender-subs",
+    @unless (isset($attributes))
     "attributes": {
         "name": "{{ $name ?? 'Test Lender Sub' }}",
         "external-reference": "{{ $externalReference ?? uniqid() }}"
     },
+    @else
+    "attributes": @json($attributes),
+    @endunless
     "relationships": {
         "application": {
             "data": {

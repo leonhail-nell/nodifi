@@ -1,5 +1,6 @@
 {
     "type": "liabilities",
+    @unless (isset($attributes))
     "attributes": {
         "amount-financed": 1728760.92,
         "amount-owing": 53464.13,
@@ -14,6 +15,9 @@
         "other-institution": "Lilly Torphy",
         "to-be-paid-out": "Yes"
     },
+    @else
+    "attributes": @json($attributes),
+    @endunless
     "relationships": {
         "application": {
             "data": {

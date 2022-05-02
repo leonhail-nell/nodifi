@@ -1,10 +1,14 @@
 {
     "type": "boxes",
+    @unless (isset($attributes))
     "attributes": {
         "folder_id": "new",
         "created_at": "2020-05-27 01:44:33",
         "updated_at": "2020-05-27 01:44:33"
     },
+    @else
+    "attributes": @json($attributes),
+    @endunless
     "relationships": {
         "application": {
             "data": {

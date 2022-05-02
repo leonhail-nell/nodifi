@@ -1,5 +1,6 @@
 {
     "type": "people",
+    @unless (isset($attributes))
     "attributes": {
         "first-name": "John",
         "last-name": "Smith",
@@ -28,6 +29,9 @@
         "gender": "Male",
         "credit-status": "No Infringements"
     },
+    @else
+    "attributes": @json($attributes),
+    @endunless
     "relationships": {
         "application": {
             "data": {

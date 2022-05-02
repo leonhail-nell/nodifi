@@ -1,6 +1,7 @@
 {
     "type": "people",
     "id": "{{ $id }}",
+    @unless (isset($attributes))
     "attributes": {
         "first-name": "Yeet",
         "last-name": "Yeeter",
@@ -27,4 +28,7 @@
         "passport-expiry": "2022-02-15",
         "credit-status": "No Infringements"
     }
+    @else
+    "attributes": @json($attributes)
+    @endif
 }

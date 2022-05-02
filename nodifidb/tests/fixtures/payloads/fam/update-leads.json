@@ -1,6 +1,7 @@
 {
     "id": "{{ $id }}",
     "type": "leads",
+    @unless (isset($attributes))
     "attributes": {
         "form": "Start Quote",
         "form-version": 1,
@@ -13,4 +14,7 @@
         "person-1-other-phone": "0400111222",
         "notes": "Sample Notes."
     }
+    @else
+    "attributes": @json($attributes)
+    @endunless
 }

@@ -1,5 +1,6 @@
 {
     "type": "bids",
+    @unless (isset($attributes))
     "attributes": {
         "guid": "9ec54467-5c95-437f-9ba0-39b447813a45",
         "recommendation-cost": "The overall upfront cost of $750 for an application and $9 monthly account keeping fee falls in line with most other consumer loan lenders. However, they do not charge the applicant.",
@@ -23,6 +24,9 @@
         "tmd-client-recommendation-reason": "Client Best Interest",
         "tmd-client-recommendation-reason-other": "Safe and Reliable"
     },
+    @else
+    "attributes": @json($attributes),
+    @endunless
     "relationships": {
         "application": {
             "data": {
