@@ -15,9 +15,9 @@ $factory->define(Business::class, function (Faker $faker) {
         'nature_of_business'           => $faker->name,
         'date_registered_abn'          => $faker->date(),
         'date_registered_gst'          => $faker->date(),
-        'gst_registered'               => $faker->randomElement(['yes', 'no']),
-        'deposit_available'            => $faker->randomElement(['yes', 'no']),
-        'last_tax_return_available'    => $faker->randomElement(['yes', 'no']),
-        'cash_flow_forecast_available' => $faker->randomElement(['yes', 'no']),
+        'gst_registered'               => $faker->randomElement(config('values.boolean')),
+        'deposit_available'            => $faker->randomElement(config('values.boolean')),
+        'last_tax_return_available'    => $faker->randomElement(config('values.boolean')),
+        'cash_flow_forecast_available' => $faker->randomElement(config('values.boolean')),
     ];
 });

@@ -40,7 +40,7 @@ $factory->define(Income::class, function (Faker $faker) {
         'same_industry'                     => $faker->randomElement(config('values.boolean')),
         'self_employed_date_registered_abn' => $faker->date(),
         'self_employed_date_registered_gst' => $faker->date(),
-        'self_employed_gst_registered'      => $faker->randomElement(['yes', 'no']),
+        'self_employed_gst_registered'      => $faker->randomElement(config('values.boolean')),
         'start_date'                        => $faker->date(),
         'estimated_term_in_months'          => mt_rand(1, 12),
         'estimated_gap_before_in_weeks'     => mt_rand(10, 40),
