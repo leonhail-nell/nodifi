@@ -4,6 +4,7 @@
 
 use App\Models\Application\Liability;
 use Faker\Generator as Faker;
+use Tests\Concerns\FactoryHelpers;
 
 $factory->define(Liability::class, function (Faker $faker) {
     return [
@@ -21,6 +22,10 @@ $factory->define(Liability::class, function (Faker $faker) {
         'to_be_paid_out'        => $faker->randomElement(config('values.boolean')),
     ];
 });
+
+$factory->state(Liability::class, 'with-application', fn () => [
+    'application_id' => FactoryHelpers::factory('applications'),
+]);
 
 $factory
     ->state(Liability::class, 'null', [])

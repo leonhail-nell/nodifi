@@ -5,6 +5,7 @@
 use App\Models\Application\Application;
 use App\Models\Application\Lead;
 use Faker\Generator as Faker;
+use Tests\Concerns\FactoryHelpers;
 
 $factory->define(Lead::class, function (Faker $faker) {
     return [
@@ -33,6 +34,10 @@ $factory->define(Lead::class, function (Faker $faker) {
         'purchase_1_purchase_price' => '50000',
     ];
 });
+
+$factory->state(Lead::class, 'with-application', fn () => [
+    'application_id' => FactoryHelpers::factory('applications'),
+]);
 
 $factory
     ->state(Lead::class, 'null', [])

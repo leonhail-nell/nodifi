@@ -15,6 +15,8 @@ $factory->define(Location::class, function (Faker $faker) {
     ];
 });
 
+$factory->state(Location::class, 'with-application', []);
+
 $factory
     ->state(Location::class, 'null', [])
     ->afterMakingState(Location::class, 'null', function (Location $location) {

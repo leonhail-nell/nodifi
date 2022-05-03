@@ -39,6 +39,8 @@ $factory->define(BidLender::class, function (Faker $faker) {
     ];
 });
 
+$factory->state(BidLender::class, 'with-application', []);
+
 $factory
     ->state(BidLender::class, 'null', [])
     ->afterMakingState(BidLender::class, 'null', function (BidLender $bidLender) {

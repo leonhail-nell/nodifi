@@ -5,6 +5,7 @@
 use App\Models\Application\Occupancy;
 use Faker\Generator as Faker;
 use Illuminate\Support\Facades\Date;
+use Tests\Concerns\FactoryHelpers;
 
 $factory->define(Occupancy::class, function (Faker $faker) {
     return [
@@ -46,6 +47,10 @@ $factory->state(Occupancy::class, 'previous', function (Faker $faker) {
         'occupancy_situation' => 'Previous',
     ];
 });
+
+$factory->state(Occupancy::class, 'with-application', fn () => [
+    'application_id' => FactoryHelpers::factory('applications'),
+]);
 
 $factory
     ->state(Occupancy::class, 'null', [])

@@ -4,6 +4,7 @@
 
 use App\Models\Application\Loan;
 use Faker\Generator as Faker;
+use Tests\Concerns\FactoryHelpers;
 
 $factory->define(Loan::class, function (Faker $faker) {
     return [
@@ -57,6 +58,10 @@ $factory->state(Loan::class, 'consumer-individual', fn () => [
     'budgeted_payment_amount' => 29000,
     'finance_for_business_purposes' => 'No',
     'personal_loan_reason' => 'Motor or Leisure Vehicle',
+]);
+
+$factory->state(Loan::class, 'with-application', fn () => [
+    'application_id' => FactoryHelpers::factory('applications'),
 ]);
 
 $factory

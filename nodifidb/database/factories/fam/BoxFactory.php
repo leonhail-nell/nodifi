@@ -4,6 +4,7 @@
 
 use App\Models\Application\Box;
 use Faker\Generator as Faker;
+use Tests\Concerns\FactoryHelpers;
 
 $factory->define(Box::class, function (Faker $faker) {
     return [
@@ -11,6 +12,10 @@ $factory->define(Box::class, function (Faker $faker) {
         'b2c_folder' => $faker->randomDigit(),
     ];
 });
+
+$factory->state(Box::class, 'with-application', fn () => [
+    'application_id' => FactoryHelpers::factory('applications'),
+]);
 
 $factory
     ->state(Box::class, 'null', [])

@@ -5,6 +5,7 @@
 use App\Models\Application\Application;
 use App\Models\Application\Bid;
 use Faker\Generator as Faker;
+use Tests\Concerns\FactoryHelpers;
 
 $factory->define(Bid::class, function (Faker $faker) {
     return [
@@ -32,6 +33,10 @@ $factory->define(Bid::class, function (Faker $faker) {
         'tmd_client_recommendation_reason_other' => 'Safe and Reliable',
     ];
 });
+
+$factory->state(Bid::class, 'with-application', fn () => [
+    'application_id' => FactoryHelpers::factory('applications'),
+]);
 
 $factory
     ->state(Bid::class, 'null', [])

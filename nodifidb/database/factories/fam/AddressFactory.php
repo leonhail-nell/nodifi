@@ -4,6 +4,7 @@
 
 use App\Models\Application\Address;
 use Faker\Generator as Faker;
+use Tests\Concerns\FactoryHelpers;
 
 $factory->define(Address::class, function (Faker $faker) {
     return [
@@ -16,6 +17,10 @@ $factory->define(Address::class, function (Faker $faker) {
         'country' => 'Australia',
     ];
 });
+
+$factory->state(Address::class, 'with-application', fn () => [
+    'application_id' => FactoryHelpers::factory('applications'),
+]);
 
 $factory
     ->state(Address::class, 'null', [])

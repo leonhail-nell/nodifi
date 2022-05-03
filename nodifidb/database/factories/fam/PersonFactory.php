@@ -4,6 +4,7 @@
 
 use App\Models\Application\Person;
 use Faker\Generator as Faker;
+use Tests\Concerns\FactoryHelpers;
 
 $factory->define(Person::class, function (Faker $faker) {
     return [
@@ -73,6 +74,10 @@ $factory->state(Person::class, 'paid-infringements', function (Faker $faker) {
         'credit_status' => 'Paid Infringements',
     ];
 });
+
+$factory->state(Person::class, 'with-application', fn () => [
+    'application_id' => FactoryHelpers::factory('applications'),
+]);
 
 $factory
     ->state(Person::class, 'null', [])

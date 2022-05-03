@@ -6,6 +6,7 @@ use App\Models\Application\Application;
 use App\Models\Application\LenderSub;
 use Faker\Generator as Faker;
 use Illuminate\Support\Str;
+use Tests\Concerns\FactoryHelpers;
 
 $factory->define(LenderSub::class, function (Faker $faker) {
     return [
@@ -14,6 +15,10 @@ $factory->define(LenderSub::class, function (Faker $faker) {
         'external_reference' => Str::random(20),
     ];
 });
+
+$factory->state(LenderSub::class, 'with-application', fn () => [
+    'application_id' => FactoryHelpers::factory('applications'),
+]);
 
 $factory
     ->state(LenderSub::class, 'null', [])

@@ -4,6 +4,7 @@
 
 use App\Models\Application\Part;
 use Faker\Generator as Faker;
+use Tests\Concerns\FactoryHelpers;
 
 $factory->define(Part::class, function (Faker $faker) {
     return [
@@ -15,6 +16,10 @@ $factory->define(Part::class, function (Faker $faker) {
 $factory->state(Part::class, 'consumer-individual', fn () => [
     'kind_id' => '3-2',
     'priority' => 1,
+]);
+
+$factory->state(Part::class, 'with-application', fn () => [
+    'application_id' => FactoryHelpers::factory('applications'),
 ]);
 
 $factory

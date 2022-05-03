@@ -4,6 +4,7 @@
 
 use App\Models\Application\Business;
 use Faker\Generator as Faker;
+use Tests\Concerns\FactoryHelpers;
 
 $factory->define(Business::class, function (Faker $faker) {
     return [
@@ -21,6 +22,10 @@ $factory->define(Business::class, function (Faker $faker) {
         'cash_flow_forecast_available' => $faker->randomElement(config('values.boolean')),
     ];
 });
+
+$factory->state(Business::class, 'with-application', fn () => [
+    'application_id' => FactoryHelpers::factory('applications'),
+]);
 
 $factory
     ->state(Business::class, 'null', [])

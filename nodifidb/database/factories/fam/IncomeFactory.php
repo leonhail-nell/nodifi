@@ -4,6 +4,7 @@
 
 use App\Models\Application\Income;
 use Faker\Generator as Faker;
+use Tests\Concerns\FactoryHelpers;
 
 $factory->define(Income::class, function (Faker $faker) {
     return [
@@ -47,6 +48,10 @@ $factory->define(Income::class, function (Faker $faker) {
         'work_allowance_net_monthly'        => $faker->randomFloat(),
     ];
 });
+
+$factory->state(Income::class, 'with-application', fn () => [
+    'application_id' => FactoryHelpers::factory('applications'),
+]);
 
 $factory->state(Income::class, 'consumer-individual', fn () => [
     'kind_id' => '12-28',
