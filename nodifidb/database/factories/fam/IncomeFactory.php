@@ -52,3 +52,11 @@ $factory->state(Income::class, 'consumer-individual', fn () => [
     'kind_id' => '12-28',
     'income_situation' => 'Current',
 ]);
+
+$factory
+    ->state(Income::class, 'null', [])
+    ->afterMakingState(Income::class, 'null', function (Income $income) {
+        foreach (array_keys($income->getAttributes()) as $attribute) {
+            $income->setAttribute($attribute, null);
+        }
+    });

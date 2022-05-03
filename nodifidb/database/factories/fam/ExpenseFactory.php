@@ -25,3 +25,11 @@ $factory->define(Expense::class, function (Faker $faker) {
         'living_other_living_expenses' => $faker->randomFloat(),
     ];
 });
+
+$factory
+    ->state(Expense::class, 'null', [])
+    ->afterMakingState(Expense::class, 'null', function (Expense $expense) {
+        foreach (array_keys($expense->getAttributes()) as $attribute) {
+            $expense->setAttribute($attribute, null);
+        }
+    });

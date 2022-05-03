@@ -16,3 +16,11 @@ $factory->state(Part::class, 'consumer-individual', fn () => [
     'kind_id' => '3-2',
     'priority' => 1,
 ]);
+
+$factory
+    ->state(Part::class, 'null', [])
+    ->afterMakingState(Part::class, 'null', function (Part $part) {
+        foreach (array_keys($part->getAttributes()) as $attribute) {
+            $part->setAttribute($attribute, null);
+        }
+    });

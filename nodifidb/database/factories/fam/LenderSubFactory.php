@@ -14,3 +14,11 @@ $factory->define(LenderSub::class, function (Faker $faker) {
         'external_reference' => Str::random(20),
     ];
 });
+
+$factory
+    ->state(LenderSub::class, 'null', [])
+    ->afterMakingState(LenderSub::class, 'null', function (LenderSub $lenderSub) {
+        foreach (array_keys($lenderSub->getAttributes()) as $attribute) {
+            $lenderSub->setAttribute($attribute, null);
+        }
+    });

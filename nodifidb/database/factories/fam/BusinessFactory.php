@@ -21,3 +21,11 @@ $factory->define(Business::class, function (Faker $faker) {
         'cash_flow_forecast_available' => $faker->randomElement(config('values.boolean')),
     ];
 });
+
+$factory
+    ->state(Business::class, 'null', [])
+    ->afterMakingState(Business::class, 'null', function (Business $business) {
+        foreach (array_keys($business->getAttributes()) as $attribute) {
+            $business->setAttribute($attribute, null);
+        }
+    });

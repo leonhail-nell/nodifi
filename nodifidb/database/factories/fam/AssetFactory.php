@@ -30,3 +30,11 @@ $factory->state(Asset::class, 'with-application', function (Faker $faker) {
         'application_id' => FactoryHelpers::factory('applications'),
     ];
 });
+
+$factory
+    ->state(Asset::class, 'null', [])
+    ->afterMakingState(Asset::class, 'null', function (Asset $asset) {
+        foreach (array_keys($asset->getAttributes()) as $attribute) {
+            $asset->setAttribute($attribute, null);
+        }
+    });

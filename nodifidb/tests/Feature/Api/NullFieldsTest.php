@@ -2,113 +2,113 @@
 
 namespace Tests\Feature\Api;
 
-use App\Http\Helpers\CommonHelpers;
-use App\Http\Helpers\Console;
-use App\Traits\TestLogging;
-use Tests\ApiTestCase;
+use App\Http\Helpers\Boxapi\BoxAppUser;
+use App\Http\Helpers\Boxapi\FakeBoxAppUser;
+use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\App;
+use Laravel\Passport\Passport;
+use Resources;
 use Tests\Concerns\FactoryHelpers;
+use Tests\Concerns\YieldsResources;
+use Tests\TenantedTestCase;
 
-class NullFieldsTest extends ApiTestCase
+class NullFieldsTest extends TenantedTestCase
 {
-    use TestLogging;
+    use YieldsResources;
+    use MakesJsonApiRequests;
 
-    // See other Variables in Parent Class
-
-    /**
-     * Can be set to refresh / delete
-     * null - recreates database. basically cleans it up
-     * retain - retains data
-     * delete - deletes tenant and database.
-     */
-    protected $databaseSetting = null;
-    // Sometimes there's an issue where there are too many db connections,
-    // Set this to true if you encouter it.
-    protected $persistentConnection = false;
-    // Add other seeders to be run on tenant here
-    protected $seeders = [];
-
-    // This runs every for testFunction
-    public function setUp(): void
+    protected function setUp(): void
     {
         parent::setUp();
+
+        $this->withoutEvents();
+
+        Passport::actingAs($this->resolveActor('admin'));
     }
 
-    // Add any one time initializations here
-    protected function init()
+    /**
+     * @test
+     * @dataProvider famResourceProvider
+     */
+    public function can_create_a_resource_with_all_fields_set_to_null(string $resource)
     {
-    }
+        if (in_array($resource, ['boxes'])) {
+            App::bind(BoxAppUser::class, FakeBoxAppUser::class);
+        }
 
-    public function testStart()
-    {
-        $this->start();
-    }
+        if ($resource === 'bid-lenders') {
+            $attributes = $this->createBidLender($resource);
+        } else {
+            $this
+                ->withResourceType($resource)
+                ->doCreate($this->payload("fam/create-{$resource}", [
+                    'attributes' => ($attributes = FactoryHelpers::apiFactory($resource, [], ['null']))->toArray(),
+                    'applicationId' => FactoryHelpers::factory('applications')->create()->getKey(),
+                ]))
+                ->assertStatus(201);
+        }
 
-    // ****** Add your testFunctions here ******************************
-
-    public function testScenario()
-    {
-        $resources = ['addresses', 'assets', 'businesses', 'expenses', 'incomes', 'liabilities', 'people', 'purchases', 'references'];
-        $this->description('Running POST/PATCH Requests with null fields in attributes.');
-
-        foreach ($resources as $resource) {
-            $this->requestAndAssert($resource, 'post');
-
-            $this->requestAndAssert($resource, 'patch');
+        // Box resources are created with attributes returned from an external source
+        if (! in_array($resource, ['boxes'])) {
+            $this->assertDatabaseHas(
+                Resources::getModel($resource)->getTable(),
+                FactoryHelpers::normalise($attributes)->toArray()
+            );
         }
     }
 
-    // ************************************************************
-
-    public function testEnd()
+    /**
+     * @test
+     * @dataProvider famResourceProvider
+     */
+    public function can_update_a_resource_with_all_fields_set_to_null(string $resourceType)
     {
-        $this->end();
-    }
-
-    private function requestAndAssert($resource, $httpMethod)
-    {
-        $this->scenario("[$httpMethod] $resource");
-
-        switch ($httpMethod) {
-            case 'post':
-                $response = $this->postRequest($resource);
-            break;
-            case 'patch':
-                $record = FactoryHelpers::makeResource($resource);
-                $response = $this->patchRequest($resource, $record->id);
-            break;
-
-            default:
-                Console::alert("http method: $httpMethod not supported."); die();
-                break;
+        if (in_array($resourceType, ['boxes'])) {
+            App::bind(BoxAppUser::class, FakeBoxAppUser::class);
         }
 
-        $content = json_decode($response->content());
+        $resource = FactoryHelpers::factory($resourceType)->state('with-application')->create();
+        $attributes = collect($resource->getAttributes())
+            ->reject(fn ($value, $key) => str_contains($key, '_id') || in_array($key, Resources::getRelated($resourceType)))
+            ->except('id', 'created_at', 'updated_at');
 
-        $assertion = ! isset($content->exception);
-        $expect = 'Successful request.';
-        $actual = $assertion ? $expect : 'Unsuccessful. Has exception.';
+        $this
+            ->withResourceType($resourceType)
+            ->doUpdate($this->payload("fam/update-{$resourceType}", [
+                'id' => $resource->getKey(),
+                'attributes' => FactoryHelpers::normalise(($attributes = $attributes->map(fn () => null)), false)->toArray(),
+            ]))
+            ->assertOk();
 
-        $this->result($assertion);
-        $this->expected($expect);
-        $this->actual($actual);
-
-        $this->debug([
-            'endpoint'      => $this->endpoint(),
-            'request_body'  => $this->body,
-            'content'       => CommonHelpers::limitStrLen(json_encode($content, JSON_PRETTY_PRINT)),
-            'exception'     => $content->exception ?? 'none',
-            'error_message' => $content->message ?? 'none',
-        ]);
-
-        $this->log();
-
-        $this->assertTrue($assertion);
+        // Box resources are created with attributes returned from an external source
+        if (! in_array($resourceType, ['boxes'])) {
+            $this->assertDatabaseHas(
+                Resources::getModel($resourceType)->getTable(),
+                FactoryHelpers::normalise($attributes)->toArray()
+            );
+        }
     }
 
-    protected function modifyRequestBody(&$body)
+    protected function createBidLender(string $resource): Collection
     {
-        foreach ($body['data']['attributes'] as $field => $value) {
-            $body['data']['attributes'][$field] = null;
-        }
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')->create();
+
+        /** @var \App\Models\Application\Bid $application */
+        $bid = $application->bid()->save(
+            FactoryHelpers::factory('bids')->make()
+        );
+
+        $this
+            ->withResourceType($resource)
+            ->doCreate($this->payload('fam/create-bid-lenders', [
+                'applicationId' => $application->getKey(),
+                'bidId' => $bid->getKey(),
+                'attributes' => ($attributes = FactoryHelpers::apiFactory($resource, [], ['null']))->toArray(),
+            ]))
+            ->assertStatus(201);
+
+        return $attributes;
     }
 }

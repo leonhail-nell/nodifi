@@ -58,3 +58,11 @@ $factory->state(Loan::class, 'consumer-individual', fn () => [
     'finance_for_business_purposes' => 'No',
     'personal_loan_reason' => 'Motor or Leisure Vehicle',
 ]);
+
+$factory
+    ->state(Loan::class, 'null', [])
+    ->afterMakingState(Loan::class, 'null', function (Loan $loan) {
+        foreach (array_keys($loan->getAttributes()) as $attribute) {
+            $loan->setAttribute($attribute, null);
+        }
+    });

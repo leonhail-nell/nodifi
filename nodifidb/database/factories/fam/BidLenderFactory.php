@@ -38,3 +38,11 @@ $factory->define(BidLender::class, function (Faker $faker) {
         'monthly_payment' => 6579.00,
     ];
 });
+
+$factory
+    ->state(BidLender::class, 'null', [])
+    ->afterMakingState(BidLender::class, 'null', function (BidLender $bidLender) {
+        foreach (array_keys($bidLender->getAttributes()) as $attribute) {
+            $bidLender->setAttribute($attribute, null);
+        }
+    });

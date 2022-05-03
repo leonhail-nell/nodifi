@@ -21,3 +21,11 @@ $factory->define(Liability::class, function (Faker $faker) {
         'to_be_paid_out'        => $faker->randomElement(config('values.boolean')),
     ];
 });
+
+$factory
+    ->state(Liability::class, 'null', [])
+    ->afterMakingState(Liability::class, 'null', function (Liability $liability) {
+        foreach (array_keys($liability->getAttributes()) as $attribute) {
+            $liability->setAttribute($attribute, null);
+        }
+    });

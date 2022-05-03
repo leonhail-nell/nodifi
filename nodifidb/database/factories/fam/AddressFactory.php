@@ -16,3 +16,11 @@ $factory->define(Address::class, function (Faker $faker) {
         'country' => 'Australia',
     ];
 });
+
+$factory
+    ->state(Address::class, 'null', [])
+    ->afterMakingState(Address::class, 'null', function (Address $address) {
+        foreach (array_keys($address->getAttributes()) as $attribute) {
+            $address->setAttribute($attribute, null);
+        }
+    });

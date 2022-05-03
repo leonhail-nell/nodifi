@@ -14,3 +14,11 @@ $factory->define(Location::class, function (Faker $faker) {
         'country' => $faker->country,
     ];
 });
+
+$factory
+    ->state(Location::class, 'null', [])
+    ->afterMakingState(Location::class, 'null', function (Location $location) {
+        foreach (array_keys($location->getAttributes()) as $attribute) {
+            $location->setAttribute($attribute, null);
+        }
+    });

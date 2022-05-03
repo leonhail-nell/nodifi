@@ -73,3 +73,11 @@ $factory->state(Person::class, 'paid-infringements', function (Faker $faker) {
         'credit_status' => 'Paid Infringements',
     ];
 });
+
+$factory
+    ->state(Person::class, 'null', [])
+    ->afterMakingState(Person::class, 'null', function (Person $person) {
+        foreach (array_keys($person->getAttributes()) as $attribute) {
+            $person->setAttribute($attribute, null);
+        }
+    });

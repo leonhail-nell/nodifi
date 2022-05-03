@@ -46,3 +46,11 @@ $factory->state(Occupancy::class, 'previous', function (Faker $faker) {
         'occupancy_situation' => 'Previous',
     ];
 });
+
+$factory
+    ->state(Occupancy::class, 'null', [])
+    ->afterMakingState(Occupancy::class, 'null', function (Occupancy $occupancy) {
+        foreach (array_keys($occupancy->getAttributes()) as $attribute) {
+            $occupancy->setAttribute($attribute, null);
+        }
+    });

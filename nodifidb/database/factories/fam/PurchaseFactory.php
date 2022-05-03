@@ -59,3 +59,11 @@ $factory->state(Purchase::class, 'consumer-individual', function (Faker $faker) 
         'vendor_known' => 'No',
     ];
 });
+
+$factory
+    ->state(Purchase::class, 'null', [])
+    ->afterMakingState(Purchase::class, 'null', function (Purchase $purchase) {
+        foreach (array_keys($purchase->getAttributes()) as $attribute) {
+            $purchase->setAttribute($attribute, null);
+        }
+    });

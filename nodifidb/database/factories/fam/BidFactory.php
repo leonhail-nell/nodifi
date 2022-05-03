@@ -32,3 +32,11 @@ $factory->define(Bid::class, function (Faker $faker) {
         'tmd_client_recommendation_reason_other' => 'Safe and Reliable',
     ];
 });
+
+$factory
+    ->state(Bid::class, 'null', [])
+    ->afterMakingState(Bid::class, 'null', function (Bid $bid) {
+        foreach (array_keys($bid->getAttributes()) as $attribute) {
+            $bid->setAttribute($attribute, null);
+        }
+    });

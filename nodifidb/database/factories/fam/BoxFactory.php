@@ -11,3 +11,11 @@ $factory->define(Box::class, function (Faker $faker) {
         'b2c_folder' => $faker->randomDigit(),
     ];
 });
+
+$factory
+    ->state(Box::class, 'null', [])
+    ->afterMakingState(Box::class, 'null', function (Box $box) {
+        foreach (array_keys($box->getAttributes()) as $attribute) {
+            $box->setAttribute($attribute, null);
+        }
+    });

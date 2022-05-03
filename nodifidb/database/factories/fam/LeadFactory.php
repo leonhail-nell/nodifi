@@ -33,3 +33,11 @@ $factory->define(Lead::class, function (Faker $faker) {
         'purchase_1_purchase_price' => '50000',
     ];
 });
+
+$factory
+    ->state(Lead::class, 'null', [])
+    ->afterMakingState(Lead::class, 'null', function (Lead $lead) {
+        foreach (array_keys($lead->getAttributes()) as $attribute) {
+            $lead->setAttribute($attribute, null);
+        }
+    });
