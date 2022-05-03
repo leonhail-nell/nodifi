@@ -220,6 +220,7 @@ abstract class FamResourceTest extends TenantedTestCase
         $payload = $this->payload('fam/create-bid-lenders', [
             'applicationId' => $application->getKey(),
             'bidId' => $bid->getKey(),
+            'attributes' => ($attributes = FactoryHelpers::apiFactory('bid-lenders'))->toArray(),
         ]);
 
         $this

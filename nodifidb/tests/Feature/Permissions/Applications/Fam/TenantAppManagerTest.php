@@ -102,6 +102,7 @@ final class TenantAppManagerTest extends FamResourceTest
 
         $payload = $this->payload("fam/create-{$resource}", [
             'applicationId' => $application->getKey(),
+            'attributes' => ($attributes = FactoryHelpers::apiFactory($resource))->toArray(),
         ]);
 
         $this

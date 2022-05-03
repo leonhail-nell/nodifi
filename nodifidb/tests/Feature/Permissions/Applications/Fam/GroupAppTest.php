@@ -49,13 +49,12 @@ abstract class GroupAppTest extends FamResourceTest
             return;
         }
 
-        $payload = $this->payload("fam/create-{$resource}", [
-            'applicationId' => $application->getKey(),
-        ]);
-
         $this
             ->withResourceType($resource)
-            ->doCreate($payload)
+            ->doCreate($this->payload("fam/create-{$resource}", [
+                'applicationId' => $application->getKey(),
+                'attributes' => ($attributes = FactoryHelpers::apiFactory($resource))->toArray(),
+            ]))
             ->assertForbidden();
 
         $this->assertTrue(
