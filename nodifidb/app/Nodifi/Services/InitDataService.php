@@ -116,7 +116,7 @@ class InitDataService extends Service
 
         $flow_statuses = [];
         foreach ($flowStatusData as $fs) {
-            $flow_statuses[] = $this->attributesToFields($fs, ['application_id', 'created_at', 'updated_at'], 'flow-statuses');
+            $flow_statuses[] = $this->attributesToFields($fs, ['application_id', 'entity_type', 'created_at', 'updated_at'], 'flow-statuses');
         }
 
         // process step status
@@ -442,11 +442,17 @@ class InitDataService extends Service
 
         //lets modify the result if flow status
         if ($resourceType == 'flow-statuses') {
-            $relationships['entity']['data'] = [
-                    'type' => 'entity',
-                    'id'   => $attributes['entity-id']
+            $relationships['flow']['data'] = [
+                    'type' => 'flow',
+                    'id'   => $attributes['flow-id']
             ];
 
+            $relationships['entity']['data'] = [
+                'type' => $resourceData->entity_type,
+                'id'   => $attributes['entity-id']
+            ];
+
+            unset($attributes['flow-id']);
             unset($attributes['entity-id']);
         }
 
