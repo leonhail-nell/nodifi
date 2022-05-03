@@ -3,160 +3,141 @@
 namespace Tests\Feature\Api;
 
 use App\Http\Helpers\CommonHelpers;
-use App\Http\Helpers\JsonApi\Resources;
-use App\Traits\TestLogging;
-use Tests\ApiTestCase;
+use App\User;
+use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
+use Laravel\Passport\Passport;
 use Tests\Concerns\FactoryHelpers;
+use Tests\Concerns\YieldsResources;
+use Tests\TenantedTestCase;
 
-class StrictRelatedRequiredTest extends ApiTestCase
+class StrictRelatedRequiredTest extends TenantedTestCase
 {
-    use TestLogging;
+    use YieldsResources;
+    use MakesJsonApiRequests;
 
-    // See other Variables in Parent Class
+    public function actor(): User
+    {
+        return $this->resolveActor('admin');
+    }
 
-    /**
-     * Can be set to refresh / delete
-     * null - recreates database. basically cleans it up
-     * retain - retains data
-     * delete - deletes tenant and database.
-     */
-    protected $databaseSetting;
-    // Sometimes there's an issue where there are too many db connections,
-    // Set this to true if you encouter it.
-    protected $persistentConnection = false;
-    // Add other seeders to be run on tenant here
-    protected $seeders = [/* 'FieldsTableSeeder', 'ValidationRulesTableSeeder' */];
-
-    private $validatorName = 'RelatedRequired';
-
-    private $httpMethod = '';
-    private $scenarioType = '';
-
-    // This runs every for testFunction
-    public function setUp(): void
+    protected function setUp(): void
     {
         parent::setUp();
+
+        Passport::actingAs($this->actor());
     }
 
-    // Add any one time initializations here
-    protected function init()
+    protected function createValidationRule(string $resource): void
     {
-    }
-
-    public function testStart()
-    {
-        $this->start();
-    }
-
-    // ****** Add your testFunctions here ******************************
-
-    public function testValidator()
-    {
-        CommonHelpers::truncateTable('validation-rules');
-
-        $rule = Resources::getModel('validation-rules');
-
-        $resource = 'applications';
-        $relationship = 'loan';
-        $min = 1;
-        $max = 1;
-
-        $rule->id = 'test-29';
-        $rule->active = 1;
-        $rule->resource = $resource;
-        $rule->strict = '1';
-        $rule->level = 'record';
-        $rule->value = 'validator';
-        $rule->name = 'strict_related_required_unit_test';
-        $rule->validator = $this->validatorName;
-        $rule->data = [
-            'related' => [
-                'relationship' => $relationship,
-                'min' => $min,
-                'max' => $max,
+        FactoryHelpers::factory('validation-rules')->create([
+            'id' => 'test-29',
+            'active' => 1,
+            'resource' => 'applications',
+            'strict' => '1',
+            'level' => 'record',
+            'value' => 'validator',
+            'name' => 'strict_related_required_unit_test',
+            'validator' => 'RelatedRequired',
+            'data' => [
+                'related' => [
+                    'relationship' => $resource,
+                    'min' => 1,
+                    'max' => 1,
+                ],
             ],
-        ];
-
-        $rule->save();
-
-        $this->description("Tests a strict validator that's a non laravel rule. Rule: \n".json_encode($rule->toArray(), JSON_PRETTY_PRINT));
-
-        // * FAILING
-
-        $this->scenario('[POST] Application request with no loan relationship in body');
-
-        $this->httpMethod = 'post';
-        $this->scenarioType = 'failing';
-
-        $response = $this->postRequest($resource);
-        $content = json_decode($response->content());
-
-        $assertion = isset($content->exception);
-
-        $assertion = isset($content->exception);
-        $expects = 'Response to have an exception and with the validator error message';
-        $actual = $assertion ? $expects : 'There is something wrong. Check debug.';
-
-        $this->result($assertion);
-        $this->expected($expects);
-        $this->actual($actual);
-
-        $this->debug([
-            'endpoint' => $this->endpoint(),
-            'request_body' => $this->body,
-            'exception' => $content->exception ?? 'none',
-            'message' => $content->message ?? 'none',
-            'content' => CommonHelpers::limitStrLen(json_encode($content, JSON_PRETTY_PRINT)),
         ]);
+    }
 
-        $this->log();
+    /**
+     * @test
+     * @dataProvider famResourceProvider
+     */
+    public function it_requires_one_and_only_one_related_resource(string $resource)
+    {
+        $this->createValidationRule($resource);
 
-        $this->assertTrue($assertion);
+        $this
+            ->withResourceType('applications')
+            ->doCreate($this->payload('create-application', [
+                'group' => FactoryHelpers::factory('groups')->state('can-own-applications')->create()->getKey(),
+            ]))
+            ->assertStatus(422)
+            ->assertJsonFragment([
+                'message' => "Applications must have at least 1 and no more than 1 {$resource}(s)",
+            ]);
+    }
 
-        // -------------------------------------------------------------------------------
+    // -------------------------------------------------------------------------------
 
-        $this->scenario('[PATCH] Application request with more than 1 loan relationships in body');
+    /**
+     * @test
+     * @dataProvider famResourceProvider
+     */
+    public function it_disallows_more_than_one_when_one_and_only_one_are_required(string $resource)
+    {
+        $this->createValidationRule($resource);
 
-        $this->httpMethod = 'patch';
-        $this->scenarioType = 'failing';
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')->state('owned')->create();
 
-        $application = FactoryHelpers::makeResource('applications');
+        $related = FactoryHelpers::factory($resource)->times(2)->create();
 
-        $response = $this->patchRequest($resource, $application->id);
-        $content = json_decode($response->content());
+        $this
+            ->withResourceType('applications')
+            ->doUpdate($this->payload('update-application', [
+                'applicationId' => $application->getKey(),
+                'relationships' => [
+                    $resource => [
+                        'data' => $related->map(fn ($record) => [
+                            'type' => $resource,
+                            'id' => (string) $record->getKey(),
+                        ])->toArray(),
+                    ],
+                ],
+            ]))
+            ->assertStatus(422)
+            ->assertJsonFragment([
+                'message' => "Applications must have at least 1 and no more than 1 {$resource}(s)",
+            ]);
+    }
 
-        $assertion = isset($content->exception);
-        $expects = 'Response to have an exception and with the validator error message';
-        $actual = $assertion ? $expects : 'There is something wrong. Check debug.';
+    /**
+     * We do not allow modifiying relationships via the applications resource.
+     *
+     * @test
+     * @dataProvider famResourceProvider
+     */
+    public function it_cannot_delete_a_required_related_resource(string $resource)
+    {
+        if (in_array($resource, ['bids', 'boxes', 'loans', 'lender-subs'])) {
+            $this->markTestSkipped("Resource `{$resource}` is not accessible via `applications`.");
+        }
 
-        $this->result($assertion);
-        $this->expected($expects);
-        $this->actual($actual);
+        if ($resource === 'bid-lenders') {
+            /** @var \App\Models\Application\BidLender $related */
+            $related = FactoryHelpers::factory('bid-lenders')->create([
+                'bid_id' => FactoryHelpers::factory('bids')->create([
+                    'application_id' => ($application = FactoryHelpers::factory('applications')->create())->id,
+                ])->id,
+            ]);
+        } else {
+            $related = FactoryHelpers::factory($resource)->state('with-application')->create();
+            $application = $related->application;
+        }
 
-        $this->debug([
-            'endpoint' => $this->endpoint(),
-            'request_body' => $this->body,
-            'exception' => $content->exception ?? 'none',
-            'message' => $content->message ?? 'none',
-            'content' => CommonHelpers::limitStrLen(json_encode($content, JSON_PRETTY_PRINT)),
-        ]);
+        $this
+            ->withResourceType('applications')
+            ->doRemoveFromRelationship($application->getKey(), $resource, [
+                $resource => [
+                    [
+                        'type' => $resource,
+                        'id' => (string) $related->getKey(),
+                    ],
+                ],
+            ])
+            ->assertForbidden();
 
-        $this->log();
-
-        $this->assertTrue($assertion);
-
-        // ----------------------------------------------------------------------------------
-
-        /*
-         * NOTE: you can only delete relationships from a resource using the following url format:
-         *
-         * * api/v1/{resource}/{record}/relationships/{related}
-         *
-         * NOTE: src - https://laravel-json-api.readthedocs.io/en/latest/features/http-clients/#remove-from-relationship
-         *
-         * * which automatically doesn't provide access to POST/DELETE methods if the relationship is HasOne
-         * * e.g. Application HasOne Loan
-         *         */
+        return;
 
         $this->scenario('[DELETE] Loan relationship from application endpoint');
 
@@ -251,13 +232,6 @@ class StrictRelatedRequiredTest extends ApiTestCase
         $this->log();
 
         $this->assertTrue($assertion);
-    }
-
-    // ************************************************************
-
-    public function testEnd()
-    {
-        $this->end();
     }
 
     protected function modifyRequestBody(&$body)
