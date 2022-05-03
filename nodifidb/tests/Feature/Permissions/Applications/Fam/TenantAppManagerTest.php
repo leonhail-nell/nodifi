@@ -116,7 +116,7 @@ final class TenantAppManagerTest extends FamResourceTest
         } else {
             $this->assertDatabaseHas(
                 Resources::getModel($resource)->getTable(),
-                $this->normaliseAttributes($attributes)->toArray()
+                FactoryHelpers::normalise($attributes)->toArray()
             );
         }
     }
@@ -154,7 +154,7 @@ final class TenantAppManagerTest extends FamResourceTest
             $this->application->whereHas($relationship, function ($query) use ($related, $attributes) {
                 $query->where(array_merge([
                     'id' => $related->getKey(),
-                ], $this->normaliseAttributes($attributes)->toArray()));
+                ], FactoryHelpers::normalise($attributes)->toArray()));
             })->exists()
         );
     }

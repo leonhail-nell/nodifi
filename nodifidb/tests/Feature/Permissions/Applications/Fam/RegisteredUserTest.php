@@ -109,7 +109,7 @@ final class RegisteredUserTest extends FamResourceTest
             $application->whereHas($relationship, function ($query) use ($related, $attributes) {
                 $query->where(array_merge([
                     'id' => $related->getKey(),
-                ], $this->normaliseAttributes($attributes)->toArray()));
+                ], FactoryHelpers::normalise($attributes)->toArray()));
             })->doesntExist()
         );
     }
@@ -131,7 +131,7 @@ final class RegisteredUserTest extends FamResourceTest
             ->assertForbidden();
 
         $this->assertTrue(
-            $application->has($relationship)->doesntExist()
+            $application->has($relationship)->exists()
         );
     }
 }

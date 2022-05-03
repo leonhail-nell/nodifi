@@ -61,4 +61,14 @@ class FactoryHelpers
             ->reject(fn ($value, $key) => str_contains($key, '_id') || in_array($key, Resources::getRelated($resource)))
             ->mapWithKeys(fn ($value, $key) => [str_replace('_', '-', $key) => $value]);
     }
+
+    public static function normalise(Collection $attributes, bool $database = true): Collection
+    {
+        return $attributes
+            ->when(
+                $database,
+                fn ($attributes) => $attributes->mapWithKeys(fn ($value, $key) => [str_replace('-', '_', $key) => $value]),
+                fn ($attributes) => $attributes->mapWithKeys(fn ($value, $key) => [str_replace('_', '-', $key) => $value])
+            );
+    }
 }

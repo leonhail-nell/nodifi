@@ -59,7 +59,7 @@ abstract class GroupAppTest extends FamResourceTest
 
         $this->assertTrue(
             $application
-                ->whereHas($relationship, fn ($q) => $q->where($this->normaliseAttributes($attributes)->toArray()))
+                ->whereHas($relationship, fn ($q) => $q->where(FactoryHelpers::normalise($attributes)->toArray()))
                 ->doesntExist()
         );
     }
@@ -95,7 +95,7 @@ abstract class GroupAppTest extends FamResourceTest
             $application->whereHas($relationship, function ($query) use ($related, $attributes) {
                 $query->where(array_merge([
                     'id' => $related->getKey(),
-                ], $this->normaliseAttributes($attributes)->toArray()));
+                ], FactoryHelpers::normalise($attributes)->toArray()));
             })->doesntExist()
         );
     }

@@ -10,7 +10,6 @@ use App\Models\Application\BidLender;
 use App\User;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 use Laravel\Passport\Passport;
 use Resources;
@@ -99,7 +98,7 @@ abstract class FamResourceTest extends TenantedTestCase
         } else {
             $this->assertDatabaseHas(
                 Resources::getModel($resource)->getTable(),
-                $this->normaliseAttributes($attributes)->toArray()
+                FactoryHelpers::normalise($attributes)->toArray()
             );
         }
     }
@@ -142,13 +141,13 @@ abstract class FamResourceTest extends TenantedTestCase
 
         if ($resource === 'bid-lenders') {
             Resources::getModel('bid-lenders')
-                ->where($this->normaliseAttributes($attributes)->toArray())
+                ->where(FactoryHelpers::normalise($attributes)->toArray())
                 ->exists();
         } else {
             $this->assertDatabaseHas(Resources::getModel($resource)->getTable(), array_merge([
                 'id' => $related->getKey(),
                 'application_id' => $this->application->getKey(),
-            ], $this->normaliseAttributes($attributes)->toArray()));
+            ], FactoryHelpers::normalise($attributes)->toArray()));
         }
     }
 
@@ -199,16 +198,6 @@ abstract class FamResourceTest extends TenantedTestCase
         );
     }
 
-    /**
-     * Convert kebab-cased payload attributes to snake-cased database field names.
-     */
-    protected function normaliseAttributes(Collection $attributes): Collection
-    {
-        return $attributes->mapWithKeys(fn ($value, $key) => [
-            str_replace('-', '_', $key) => $value,
-        ]);
-    }
-
     protected function canCreateBidLender(?Application $application = null)
     {
         $application ??= $this->application;
@@ -231,7 +220,7 @@ abstract class FamResourceTest extends TenantedTestCase
         $this->assertSame(1, $application->bidLenders()->count());
         $this->assertTrue(
             $application
-                ->whereHas('bidLenders', fn ($q) => $q->where($this->normaliseAttributes($attributes)->toArray()))
+                ->whereHas('bidLenders', fn ($q) => $q->where(FactoryHelpers::normalise($attributes)->toArray()))
                 ->exists()
         );
     }
@@ -278,7 +267,7 @@ abstract class FamResourceTest extends TenantedTestCase
 
         $this->assertTrue(
             $application
-                ->whereHas('bidLenders', fn ($q) => $q->where($this->normaliseAttributes($attributes)->toArray()))
+                ->whereHas('bidLenders', fn ($q) => $q->where(FactoryHelpers::normalise($attributes)->toArray()))
                 ->doesntExist()
         );
     }
