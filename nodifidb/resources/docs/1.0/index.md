@@ -25,3 +25,5 @@
 - ## JSON API
     - [Resources](/{{route}}/{{version}}/json-api/resources)
     - [Relationships](/{{route}}/{{version}}/json-api/relationships)
+- ## Server
+    - [Digital Pacific](/{{route}}/{{version}}/server/digital-pacific)

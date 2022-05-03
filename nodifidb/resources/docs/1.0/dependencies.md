@@ -5,6 +5,9 @@
 
 Below are links for the primary dependencies for this project. 
 
+### Server
+[Digital Pacific](/{{route}}/{{version}}/server/digital-pacific)
+
 ### Laravel 6.x
 [Docs](https://laravel.com/docs/6.x) | [Github](https://github.com/laravel/laravel)
 
