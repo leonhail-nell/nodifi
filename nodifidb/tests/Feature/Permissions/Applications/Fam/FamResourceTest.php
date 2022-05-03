@@ -80,14 +80,12 @@ abstract class FamResourceTest extends TenantedTestCase
             return;
         }
 
-        $payload = $this->payload("fam/create-{$resource}", [
-            'attributes' => ($attributes = FactoryHelpers::apiFactory($resource))->toArray(),
-            'applicationId' => $this->application->getKey(),
-        ]);
-
         $this
             ->withResourceType($resource)
-            ->doCreate($payload)
+            ->doCreate($this->payload("fam/create-{$resource}", [
+                'attributes' => ($attributes = FactoryHelpers::apiFactory($resource))->toArray(),
+                'applicationId' => $this->application->getKey(),
+            ]))
             ->assertStatus(201);
 
         $this->assertSame(1, $this->application->{$relationship}()->count());
