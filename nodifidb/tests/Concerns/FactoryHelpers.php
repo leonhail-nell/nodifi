@@ -55,9 +55,9 @@ class FactoryHelpers
     /**
      * Returns a collection of attributes that may be passed directly to a JSON API endpoint.
      */
-    public static function apiFactory(string $resource, array $data = []): Collection
+    public static function apiFactory(string $resource, array $data = [], array $states = []): Collection
     {
-        return collect(static::factory($resource)->make($data))
+        return collect(static::factory($resource)->states($states)->make($data))
             ->reject(fn ($value, $key) => str_contains($key, '_id') || in_array($key, Resources::getRelated($resource)))
             ->mapWithKeys(fn ($value, $key) => [str_replace('_', '-', $key) => $value]);
     }
