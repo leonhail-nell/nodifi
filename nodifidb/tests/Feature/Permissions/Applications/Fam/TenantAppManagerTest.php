@@ -6,6 +6,7 @@ use App;
 use App\Http\Helpers\Boxapi\BoxAppUser;
 use App\Http\Helpers\Boxapi\FakeBoxAppUser;
 use App\User;
+use Resources;
 use Tests\Concerns\FactoryHelpers;
 
 /**
@@ -110,7 +111,14 @@ final class TenantAppManagerTest extends FamResourceTest
             ->doCreate($payload)
             ->assertStatus(201);
 
-        $this->assertSame(1, $application->{$relationship}()->count());
+        if ($resource === 'boxes') {
+            $this->assertSame(1, $application->{$relationship}()->count());
+        } else {
+            $this->assertDatabaseHas(
+                Resources::getModel($resource)->getTable(),
+                $this->normaliseAttributes($attributes)->toArray()
+            );
+        }
     }
 
     /**
