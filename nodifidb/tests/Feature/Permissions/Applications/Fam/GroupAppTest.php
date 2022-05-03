@@ -59,7 +59,9 @@ abstract class GroupAppTest extends FamResourceTest
             ->assertForbidden();
 
         $this->assertTrue(
-            $application->has($relationship)->doesntExist()
+            $application
+                ->whereHas($relationship, fn ($q) => $q->where($this->normaliseAttributes($attributes)->toArray()))
+                ->doesntExist()
         );
     }
 

@@ -131,7 +131,7 @@ final class RegisteredUserTest extends FamResourceTest
             ->assertForbidden();
 
         $this->assertTrue(
-            $application->{$relationship}()->exists()
+            $application->has($relationship)->doesntExist()
         );
     }
 }

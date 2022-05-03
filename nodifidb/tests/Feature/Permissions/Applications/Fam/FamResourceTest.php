@@ -95,7 +95,6 @@ abstract class FamResourceTest extends TenantedTestCase
 
         // Box resources have values set from the creation of the external resource
         if ($resource === 'boxes') {
-            $this->assertTrue(Resources::getModel($resource)->exists());
             $this->assertSame(1, Resources::getModel($resource)->count());
         } else {
             $this->assertDatabaseHas(
@@ -167,7 +166,7 @@ abstract class FamResourceTest extends TenantedTestCase
             ->assertStatus(204);
 
         $this->assertTrue(
-            $this->application->{$relationship}()->doesntExist()
+            $this->application->has($relationship)->doesntExist()
         );
     }
 
@@ -229,6 +228,11 @@ abstract class FamResourceTest extends TenantedTestCase
             ->assertStatus(201);
 
         $this->assertSame(1, $application->bidLenders()->count());
+        $this->assertTrue(
+            $application
+                ->whereHas('bidLenders', fn ($q) => $q->where($this->normaliseAttributes($attributes)->toArray()))
+                ->exists()
+        );
     }
 
     protected function cannotCreateBidLender(?Application $application = null)
@@ -272,7 +276,9 @@ abstract class FamResourceTest extends TenantedTestCase
             ->assertForbidden();
 
         $this->assertTrue(
-            $application->bidLenders()->where($this->normaliseAttributes($attributes)->toArray())->doesntExist()
+            $application
+                ->whereHas('bidLenders', fn ($q) => $q->where($this->normaliseAttributes($attributes)->toArray()))
+                ->doesntExist()
         );
     }
 }
