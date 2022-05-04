@@ -19,12 +19,6 @@ class Resources
         'leads', 'lender-subs',
     ];
 
-    const FAM_RELATED = [
-        'addresses', 'assets', 'businesses', 'expenses',
-        'incomes', 'liabilities', 'occupancies', 'parts',
-        'people', 'purchases', 'references', 'bid-lenders', 'leads',
-    ];
-
     const FAM_SYSTEM = [
         'subs', 'user-settings', 'mapping-results',
     ];

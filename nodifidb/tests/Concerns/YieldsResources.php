@@ -27,7 +27,11 @@ trait YieldsResources
      */
     public function famRelatedResourceProvider(): iterable
     {
-        foreach (Resources::FAM_RELATED as $resource) {
+        foreach (Resources::FAM as $resource) {
+            if (in_array($resource, ['boxes', 'loans', 'locations', 'bids', 'lender-subs'])) {
+                continue;
+            }
+
             yield $resource => [$resource, $this->normaliseResource($resource)];
         }
     }
