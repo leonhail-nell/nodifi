@@ -182,12 +182,8 @@
 			<a class="anchor" id="relationship-modification"></a>
 			<h3>Modifying relationships</h3>
 			<p>
-				This API deviates from the <a href="https://jsonapi.org/format/#crud-updating-relationships" target="_blank">JSON:API v1.0 specification</a> when updating relationships.<br><br>
-				The following applies, irrespective of the authenticated user's authorisation level, for all requests to a URL from a to-one or to-many <a href="https://jsonapi.org/format/#document-resource-object-relationships" target="_blank">relationship link</a> i.e. <code>/api/v1/applications/{application}/relationships/assets</code>.
-				<ul>
-					<li>A <code>403 Forbidden</code> response will be returned for all <code>POST</code> requests.</li>
-					<li>A <code>403 Forbidden</code> response will be returned for all <code>DELETE</code> requests.</li>
-				</ul>
+				This API deviates from the <a href="https://jsonapi.org/format/#crud-updating-relationships" target="_blank">JSON:API v1.0 specification</a> when modifying relationships.<br><br>
+				A <code>403 Forbidden</code> response will be returned, irrespective of the authenticated user's authorisation level, for all <code>POST</code>, <code>PATCH</code>, and <code>DELETE</code> requests to a URL from a to-one or to-many <a href="https://jsonapi.org/format/#document-resource-object-relationships" target="_blank">relationship link</a> i.e. <code>/api/v1/applications/{application}/relationships/assets</code>.
 			</p>
 
 			<a class="anchor" id="relationship-update-strategies"></a>
