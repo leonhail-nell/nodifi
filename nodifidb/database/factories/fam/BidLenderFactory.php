@@ -5,6 +5,7 @@
 use App\Models\Application\Bid;
 use App\Models\Application\BidLender;
 use Faker\Generator as Faker;
+use Tests\Concerns\FactoryHelpers;
 
 $factory->define(BidLender::class, function (Faker $faker) {
     return [
@@ -39,7 +40,13 @@ $factory->define(BidLender::class, function (Faker $faker) {
     ];
 });
 
-$factory->state(BidLender::class, 'with-application', []);
+$factory
+    ->state(BidLender::class, 'with-application', [])
+    ->afterMakingState(BidLender::class, 'with-application', fn () => [
+        'bid_id' => FactoryHelpers::factory('bids')->make([
+            'application_id' => FactoryHelpers::factory('applications'),
+        ]),
+    ]);
 
 $factory
     ->state(BidLender::class, 'null', [])
