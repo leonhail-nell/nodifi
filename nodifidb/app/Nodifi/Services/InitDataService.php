@@ -60,8 +60,9 @@ class InitDataService extends Service
             return $isAppInvalid;
         }
 
-        // lets get the owner
+        // lets get the owner and user setting
         $owner = null;
+        $user_setting = null;
         if (!empty($app->owner_user_id)) {
             $userRel = $this->getUserInfo($app);
 
@@ -71,10 +72,8 @@ class InitDataService extends Service
             $owner['relationships'] = $userRel;
             $user_setting = $user->userSetting()->first();
             $user_setting = $this->attributesToFields($user_setting, [], 'user-setting');
-        } else {
-            $user_setting = null;
         }
-
+        
         // get box info
         $this->getBox($app->id);
 
