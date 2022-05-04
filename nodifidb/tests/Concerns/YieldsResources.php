@@ -39,6 +39,20 @@ trait YieldsResources
     /**
      * @return iterable<string, string[]>
      */
+    public function validatableFamResourceProvider(): iterable
+    {
+        foreach (Resources::FAM as $resource) {
+            if (in_array($resource, ['boxes', 'parts', 'locations', 'leads', 'lender-subs'])) {
+                continue;
+            }
+
+            yield $resource => [$resource, $this->normaliseResource($resource)];
+        }
+    }
+
+    /**
+     * @return iterable<string, string[]>
+     */
     public function flexResourceProvider(): iterable
     {
         foreach (Resources::FLEX as $resource) {

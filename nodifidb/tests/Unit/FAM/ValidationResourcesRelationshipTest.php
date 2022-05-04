@@ -15,18 +15,9 @@ class ValidationResourcesRelationshipTest extends TenantedTestCase
 
     /**
      * @test
-     * @dataProvider famResourceProvider
+     * @dataProvider validatableFamResourceProvider
      */
     public function it_validates_resource_relationships(string $resource)
-    {
-        if (in_array($resource, ['boxes', 'leads', 'parts', 'lender-subs'])) {
-            $this->markTestSkipped("{$resource} does not have validations");
-        }
-
-        $this->associateToValidation($resource);
-    }
-
-    private function associateToValidation($resource)
     {
         $record = FactoryHelpers::factory($resource)->create();
 
