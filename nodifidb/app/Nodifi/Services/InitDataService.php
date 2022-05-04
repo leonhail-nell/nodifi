@@ -73,7 +73,7 @@ class InitDataService extends Service
             $user_setting = $user->userSetting()->first();
             $user_setting = $this->attributesToFields($user_setting, [], 'user-setting');
         }
-        
+
         // get box info
         $this->getBox($app->id);
 
@@ -434,10 +434,6 @@ class InitDataService extends Service
             $attributes[$key] = in_array($k, $fieldValueToString) && !empty($v) ? strval($v) : $v;
         }
 
-        // Note : Do we need this?
-        // if (!empty($resourceType)) {
-        //     $attributes['type'] = $resourceType;
-        // }
 
         //lets modify the result if flow status
         if ($resourceType == 'flow-statuses') {
