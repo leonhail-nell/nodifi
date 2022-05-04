@@ -81,13 +81,10 @@ class NullFieldsTest extends TenantedTestCase
 
     protected function createBidLender(string $resource): Collection
     {
-        /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->create();
-
         /** @var \App\Models\Application\Bid $application */
-        $bid = $application->bid()->save(
-            FactoryHelpers::factory('bids')->make()
-        );
+        $bid = FactoryHelpers::factory('bids')->state('with-application')->create();
+
+        $application = $bid->application;
 
         $this
             ->withResourceType($resource)
