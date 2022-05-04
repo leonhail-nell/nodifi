@@ -18,6 +18,7 @@
             <li><a href="#relationship-update-strategies__replace"> Replace </a></li>
             <li><a href="#relationship-update-strategies__default"> Default </a></li>
             <li><a href="#relationship-update-strategies__multiple-strategies"> Multiple Strategies </a></li>
+						<li><a href="#relationship-deleting"> Deleting relationships </a></li>
         </ul>
         {{-- <li><b><a href="#aux-resources"> Auxiliary Resources </a></b></li>
         <ul>
@@ -488,6 +489,13 @@
     }
 }
 </code></pre>
+
+<a class="anchor" id="relationship-deleting"></a>
+<h4>Deleting relationships</h4>
+<p>
+	Per the <a href="https://jsonapi.org/format/#crud-updating-to-many-relationships">JSON API v1.0 specification (7.3.2)</a>, this API does not support <code>DELETE</code> requests made to relationship links.<br><br>
+	Any <code>DELETE</code> requests toward these links will receive a <code>403 Forbidden</code> response, irrespective of the authenticated user's authorisation level or role.
+</p>
 
     {{-- <a class="anchor" id="aux-resources"></a>
 	<h3 class="item-title">Auxiliary Resources</h3>
