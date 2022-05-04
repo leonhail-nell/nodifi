@@ -2,9 +2,6 @@
 
 namespace Tests\Feature\Permissions\Applications\Fam;
 
-use App;
-use App\Http\Helpers\Boxapi\BoxAppUser;
-use App\Http\Helpers\Boxapi\FakeBoxAppUser;
 use App\Models\Application\Application;
 use App\Models\Application\BidLender;
 use App\User;
@@ -70,10 +67,6 @@ abstract class FamResourceTest extends TenantedTestCase
      **/
     public function can_create_a_resource(string $resource, string $relationship)
     {
-        if (in_array($resource, ['boxes'])) {
-            App::bind(BoxAppUser::class, FakeBoxAppUser::class);
-        }
-
         if ($resource === 'bid-lenders') {
             $this->canCreateBidLender();
 
@@ -121,10 +114,6 @@ abstract class FamResourceTest extends TenantedTestCase
      */
     public function can_update_a_resource(string $resource, string $relationship)
     {
-        if ($resource === 'boxes') {
-            App::bind(BoxAppUser::class, FakeBoxAppUser::class);
-        }
-
         $related = $this->attachRelationship($resource, $relationship);
 
         $payload = $this->payload("fam/update-{$resource}", [

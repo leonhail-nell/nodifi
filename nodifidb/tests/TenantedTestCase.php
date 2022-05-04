@@ -2,6 +2,8 @@
 
 namespace Tests;
 
+use App\Http\Helpers\Boxapi\BoxAppUser;
+use App\Http\Helpers\Boxapi\FakeBoxAppUser;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Routing\Middleware\ThrottleRequests;
 use Illuminate\Support\Arr;
@@ -47,6 +49,8 @@ abstract class TenantedTestCase extends TestCase
         Config::set([
             'tenancy.database.prefix' => 'test_dat_',
         ]);
+
+        App::bind(BoxAppUser::class, FakeBoxAppUser::class);
 
         $this->beforeInitialisingUniversalTenant();
 

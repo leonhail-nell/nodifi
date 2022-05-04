@@ -2,11 +2,8 @@
 
 namespace Tests\Feature\Api;
 
-use App\Http\Helpers\Boxapi\BoxAppUser;
-use App\Http\Helpers\Boxapi\FakeBoxAppUser;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\App;
 use Laravel\Passport\Passport;
 use Resources;
 use Tests\Concerns\FactoryHelpers;
@@ -33,10 +30,6 @@ class NullFieldsTest extends TenantedTestCase
      */
     public function can_create_a_resource_with_all_fields_set_to_null(string $resource)
     {
-        if (in_array($resource, ['boxes'])) {
-            App::bind(BoxAppUser::class, FakeBoxAppUser::class);
-        }
-
         if ($resource === 'bid-lenders') {
             $attributes = $this->createBidLender($resource);
         } else {
@@ -64,10 +57,6 @@ class NullFieldsTest extends TenantedTestCase
      */
     public function can_update_a_resource_with_all_fields_set_to_null(string $resourceType)
     {
-        if (in_array($resourceType, ['boxes'])) {
-            App::bind(BoxAppUser::class, FakeBoxAppUser::class);
-        }
-
         $resource = FactoryHelpers::factory($resourceType)->state('with-application')->create();
         $attributes = collect($resource->getAttributes())
             ->reject(fn ($value, $key) => str_contains($key, '_id') || in_array($key, Resources::getRelated($resourceType)))
