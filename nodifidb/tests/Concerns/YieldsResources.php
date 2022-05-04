@@ -25,6 +25,16 @@ trait YieldsResources
     /**
      * @return iterable<string, string[]>
      */
+    public function famRelatedResourceProvider(): iterable
+    {
+        foreach (Resources::FAM_RELATED as $resource) {
+            yield $resource => [$resource, $this->normaliseResource($resource)];
+        }
+    }
+
+    /**
+     * @return iterable<string, string[]>
+     */
     public function flexResourceProvider(): iterable
     {
         foreach (Resources::FLEX as $resource) {

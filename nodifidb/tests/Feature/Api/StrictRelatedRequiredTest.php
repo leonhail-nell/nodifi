@@ -105,7 +105,7 @@ class StrictRelatedRequiredTest extends TenantedTestCase
      * We do not allow modifiying relationships via the applications resource.
      *
      * @test
-     * @dataProvider famResourceProvider
+     * @dataProvider famRelatedResourceProvider
      */
     public function it_cannot_delete_a_required_related_resource(string $resource)
     {
