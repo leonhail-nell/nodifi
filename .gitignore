@@ -3,6 +3,8 @@
 !.gitignore
 !/nodifidb/
 !/public_html/
+/nodifidb/coverage
+/nodifidb/clover.xml
 *.code-workspace
 .idea/
 .DS_Store
