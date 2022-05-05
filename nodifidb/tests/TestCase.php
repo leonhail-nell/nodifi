@@ -2,7 +2,7 @@
 
 namespace Tests;
 
-use App\Nodifi\Facades\Flex;
+use App\Nodifi\Facades\NodifiData;
 use App\User;
 use Illuminate\Foundation\Testing\Assert;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
@@ -56,6 +56,6 @@ abstract class TestCase extends BaseTestCase
 
     public function simulateProduction(): void
     {
-        Flex::shouldReceive('isInProduction')->andReturn(true);
+        NodifiData::shouldReceive('isInProduction')->andReturn(true);
     }
 }

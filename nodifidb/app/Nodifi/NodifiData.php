@@ -4,7 +4,7 @@ namespace App\Nodifi;
 
 use Illuminate\Support\Facades\App;
 
-class Flex
+class NodifiData
 {
     public function isInProduction(): bool
     {

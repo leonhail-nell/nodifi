@@ -4,10 +4,10 @@ namespace App\Nodifi\Facades;
 
 use Illuminate\Support\Facades\Facade;
 
-class Flex extends Facade
+class NodifiData extends Facade
 {
     protected static function getFacadeAccessor()
     {
-        return 'nodifi.flex';
+        return 'nodifi.data';
     }
 }
