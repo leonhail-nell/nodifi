@@ -38,9 +38,4 @@
         <server name="TENANT_DATABASE_PREFIX" value="test_dat_"/>
         <server name="TESTING_SHOULD_TRUNCATE_FLEX" value="false"/>
     </php>
-
-    <logging>
-        <log type="coverage-html" target="coverage" lowUpperBound="50" highLowerBound="90" />
-        <log type="coverage-clover" target="clover.xml" />
-    </logging>
 </phpunit>
