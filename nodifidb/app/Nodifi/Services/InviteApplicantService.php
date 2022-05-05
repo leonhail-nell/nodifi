@@ -36,6 +36,10 @@ class InviteApplicantService extends Service
         $application->users()->save(
             $user = $this->getUser()
         );
+        
+        if(blank($application->owner)){
+            $application->owner()->associate($user)->save();
+        }
 
         event(new Invited($user, $application, $this->data('data.redirect-url')));
 
