@@ -20,46 +20,7 @@
                     "name": "Header3"
                   },
                   "subscriptions": [],
-                  "settings": [
-                    {
-                      "name": "subComponents",
-                      "value": [
-                        {
-                          "name": "InviteApplicantButton1",
-                          "label": "Invite Applicant",
-                          "listeners": [
-                            {
-                              "event": {
-                                "name": "components.click"
-                              },
-                              "method": {
-                                "side": "client",
-                                "name": "flexInviteApplicant",
-                                "arguments": null
-                              }
-                            }
-                          ]
-                        },
-                        {
-                          "name": "SaveButton1",
-                          "label": "Save and Exit",
-                          "listeners": [
-                            {
-                              "event": {
-                                "name": "components.click"
-                              },
-                              "method": {
-                                "side": "client",
-                                "name": "flexSave",
-                                "arguments": null
-                              }
-                            }
-                          ]
-                        }
-                      ],
-                      "context": "component"
-                    }
-                  ]
+                  "settings": []
                 }
               ]
             },
@@ -73,65 +34,19 @@
                   "subscriptions": [
                     "Stepable"
                   ],
-                  "settings": [
+                  "settings": [],
+                  "listeners": [
                     {
-                      "name": "subComponents",
-                      "value": [
-                        {
-                          "name": "Button1",
-                          "label": null,
-                          "icon": "mdi-pencil",
-                          "listeners": [
-                            {
-                              "event": {
-                                "name": "components.click"
-                              },
-                              "method": {
-                                "side": "client",
-                                "name": "editEntity",
-                                "arguments": {
-                                  "url": "/{route.group-slug}/flows/b2c-consumer-personal-5-people-1/1/{route.application-guid}/people/{this.target.props.person.id}"
-                                }
-                              }
-                            }
-                          ]
-                        },
-                        {
-                          "name": "EditPersonRecordButton1",
-                          "label": "Edit",
-                          "listeners": [
-                            {
-                              "event": {
-                                "name": "components.click"
-                              },
-                              "method": {
-                                "side": "client",
-                                "name": "flexRedirect",
-                                "arguments": {
-                                  "url": "/{route.group-slug}/flows/b2c-consumer-personal-5-people-1/1/{route.application-guid}/people/{this.target.props.person.id}"
-                                }
-                              }
-                            }
-                          ]
-                        },
-                        {
-                          "name": "DeletePersonRecordButton1",
-                          "label": "Delete",
-                          "listeners": [
-                            {
-                              "event": {
-                                "name": "components.click"
-                              },
-                              "method": {
-                                "side": "client",
-                                "name": "flexDelete",
-                                "arguments": null
-                              }
-                            }
-                          ]
+                      "event": {
+                        "name": "components.click"
+                      },
+                      "method": {
+                        "side": "client",
+                        "name": "flexRedirect",
+                        "arguments": {
+                          "url": "/{route.group-slug}/flows/b2c-consumer-personal-5-people-1/1/{route.application-guid}/people/{this.target.props.person.id}"
                         }
-                      ],
-                      "context": "component"
+                      }
                     }
                   ]
                 },
@@ -192,46 +107,7 @@
                     "name": "Header3"
                   },
                   "subscriptions": [],
-                  "settings": [
-                    {
-                      "name": "subComponents",
-                      "value": [
-                        {
-                          "name": "InviteApplicantButton1",
-                          "label": "Invite Applicant",
-                          "listeners": [
-                            {
-                              "event": {
-                                "name": "components.click"
-                              },
-                              "method": {
-                                "side": "client",
-                                "name": "flexInviteApplicant",
-                                "arguments": null
-                              }
-                            }
-                          ]
-                        },
-                        {
-                          "name": "SaveButton1",
-                          "label": "Save and Exit",
-                          "listeners": [
-                            {
-                              "event": {
-                                "name": "components.click"
-                              },
-                              "method": {
-                                "side": "client",
-                                "name": "flexSave",
-                                "arguments": null
-                              }
-                            }
-                          ]
-                        }
-                      ],
-                      "context": "component"
-                    }
-                  ]
+                  "settings": []
                 }
               ]
             },
@@ -293,46 +169,7 @@
                     "name": "Header3"
                   },
                   "subscriptions": [],
-                  "settings": [
-                    {
-                      "name": "subComponents",
-                      "value": [
-                        {
-                          "name": "InviteApplicantButton1",
-                          "label": "Invite Applicant",
-                          "listeners": [
-                            {
-                              "event": {
-                                "name": "components.click"
-                              },
-                              "method": {
-                                "side": "client",
-                                "name": "flexInviteApplicant",
-                                "arguments": null
-                              }
-                            }
-                          ]
-                        },
-                        {
-                          "name": "SaveButton1",
-                          "label": "Save and Exit",
-                          "listeners": [
-                            {
-                              "event": {
-                                "name": "components.click"
-                              },
-                              "method": {
-                                "side": "client",
-                                "name": "flexSave",
-                                "arguments": null
-                              }
-                            }
-                          ]
-                        }
-                      ],
-                      "context": "component"
-                    }
-                  ]
+                  "settings": []
                 }
               ]
             },
@@ -397,45 +234,7 @@
                     "name": "Header3"
                   },
                   "subscriptions": [],
-                  "settings": [
-                    {
-                      "name": "subComponents",
-                      "value": [
-                        {
-                          "name": "InviteApplicantButton1",
-                          "label": "Invite Applicant",
-                          "listeners": [
-                            {
-                              "event": {
-                                "name": "components.click"
-                              },
-                              "method": {
-                                "side": "client",
-                                "name": "flexInviteApplicant",
-                                "arguments": null
-                              }
-                            }
-                          ]
-                        },
-                        {
-                          "name": "SaveButton1",
-                          "label": "Save and Exit",
-                          "listeners": [
-                            {
-                              "event": {
-                                "name": "components.click"
-                              },
-                              "method": {
-                                "side": "client",
-                                "name": "flexSaveApplication",
-                                "arguments": null
-                              }
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ]
+                  "settings": []
                 }
               ]
             },
@@ -498,45 +297,7 @@
                     "name": "Header3"
                   },
                   "subscriptions": [],
-                  "settings": [
-                    {
-                      "name": "subComponents",
-                      "value": [
-                        {
-                          "name": "InviteApplicantButton1",
-                          "label": "Invite Applicant",
-                          "listeners": [
-                            {
-                              "event": {
-                                "name": "components.click"
-                              },
-                              "method": {
-                                "side": "client",
-                                "name": "flexInviteApplicant",
-                                "arguments": null
-                              }
-                            }
-                          ]
-                        },
-                        {
-                          "name": "SaveButton1",
-                          "label": "Save and Exit",
-                          "listeners": [
-                            {
-                              "event": {
-                                "name": "components.click"
-                              },
-                              "method": {
-                                "side": "client",
-                                "name": "flexSaveApplication",
-                                "arguments": null
-                              }
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ]
+                  "settings": []
                 }
               ]
             },
