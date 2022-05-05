@@ -20,7 +20,30 @@
                     "name": "Header3"
                   },
                   "subscriptions": [],
-                  "settings": []
+                  "settings": [
+                    {
+                      "name": "subComponents",
+                      "value": [
+                        {
+                          "name": "SaveButton1",
+                          "label": "Save and Exit",
+                          "listeners": [
+                            {
+                              "event": {
+                                "name": "components.click"
+                              },
+                              "method": {
+                                "side": "client",
+                                "name": "flexSave",
+                                "arguments": null
+                              }
+                            }
+                          ]
+                        }
+                      ],
+                      "context": "component"
+                    }
+                  ]
                 }
               ]
             },
@@ -37,18 +60,19 @@
                   "settings": [],
                   "listeners": [
                     {
-                      "event": {
-                        "name": "components.click"
-                      },
-                      "method": {
-                        "side": "client",
-                        "name": "flexRedirect",
-                        "arguments": {
-                          "url": "/{route.group-slug}/flows/b2c-consumer-personal-5-people-1/1/{route.application-guid}/people/{this.target.props.person.id}"
+                        "event": {
+                          "name": "components.click"
+                        },
+                        "method":
+                        {
+                            "side": "client",
+                            "name": "flexRedirect",
+                            "arguments": {
+                                "url": "/{route.group-slug}/flows/b2c-consumer-asset-5-people-1/1/{route.application-guid}/people/{this.target.props.person.id}"
+                            }
                         }
-                      }
                     }
-                  ]
+                ]
                 },
                 {
                   "component": {
@@ -107,7 +131,30 @@
                     "name": "Header3"
                   },
                   "subscriptions": [],
-                  "settings": []
+                  "settings": [
+                    {
+                      "name": "subComponents",
+                      "value": [
+                        {
+                          "name": "SaveButton1",
+                          "label": "Save and Exit",
+                          "listeners": [
+                            {
+                              "event": {
+                                "name": "components.click"
+                              },
+                              "method": {
+                                "side": "client",
+                                "name": "flexSave",
+                                "arguments": null
+                              }
+                            }
+                          ]
+                        }
+                      ],
+                      "context": "component"
+                    }
+                  ]
                 }
               ]
             },
@@ -169,7 +216,30 @@
                     "name": "Header3"
                   },
                   "subscriptions": [],
-                  "settings": []
+                  "settings": [
+                    {
+                      "name": "subComponents",
+                      "value": [
+                        {
+                          "name": "SaveButton1",
+                          "label": "Save and Exit",
+                          "listeners": [
+                            {
+                              "event": {
+                                "name": "components.click"
+                              },
+                              "method": {
+                                "side": "client",
+                                "name": "flexSave",
+                                "arguments": null
+                              }
+                            }
+                          ]
+                        }
+                      ],
+                      "context": "component"
+                    }
+                  ]
                 }
               ]
             },
@@ -234,7 +304,29 @@
                     "name": "Header3"
                   },
                   "subscriptions": [],
-                  "settings": []
+                  "settings": [
+                    {
+                      "name": "subComponents",
+                      "value": [
+                        {
+                          "name": "SaveButton1",
+                          "label": "Save and Exit",
+                          "listeners": [
+                            {
+                              "event": {
+                                "name": "components.click"
+                              },
+                              "method": {
+                                "side": "client",
+                                "name": "flexSaveApplication",
+                                "arguments": null
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
                 }
               ]
             },
@@ -297,7 +389,29 @@
                     "name": "Header3"
                   },
                   "subscriptions": [],
-                  "settings": []
+                  "settings": [
+                    {
+                      "name": "subComponents",
+                      "value": [
+                        {
+                          "name": "SaveButton1",
+                          "label": "Save and Exit",
+                          "listeners": [
+                            {
+                              "event": {
+                                "name": "components.click"
+                              },
+                              "method": {
+                                "side": "client",
+                                "name": "flexSaveApplication",
+                                "arguments": null
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
                 }
               ]
             },
