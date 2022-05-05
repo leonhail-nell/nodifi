@@ -5,8 +5,10 @@
         {
             "type": "init-flow",
             "input": {
-                "guid": "bdfa42bf-6b96-46bd-9339-cc4b81a26537",
+                "guid": "ff96b980-ce12-46cf-b74a-a49c477f539a",
                 "slug": "b2b-consumer-asset"
+                "entity-type": "people",
+                "entity-id": 1
             }
         }
     ]
