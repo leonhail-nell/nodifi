@@ -1,0 +1,44 @@
+<?php
+
+namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
+
+use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Contact;
+use App\Nodifi\Lixi\Resources\PersonName;
+use App\Nodifi\Lixi\Resources\Privacy;
+use Spatie\DataTransferObject\FlexibleDataTransferObject;
+
+class PersonApplicant extends FlexibleDataTransferObject
+{
+    public string $uniqueID;
+
+    public int $sequenceNumber;
+
+    public ?string $x_Household;
+
+    public string $applicantType;
+
+    public string $dateOfBirth;
+
+    public ?string $directorOfNonBorrowingCompany;
+
+    public ?string $localTaxResident;
+
+    public string $maritalStatus;
+
+    public ?string $residencyStatus;
+
+    public Contact $contact;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment[] */
+    public $employment;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\NonBorrowingCompany[]|null */
+    public $nonBorrowingCompany;
+
+    public PersonName $personName;
+
+    public ?Privacy $privacy;
+
+    /** @var \App\Nodifi\Lixi\Resources\ProofOfIdentity[]|null */
+    public $proofOfIdentity;
+}

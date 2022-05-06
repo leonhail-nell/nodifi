@@ -1,0 +1,35 @@
+<?php
+
+namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
+
+use App\Nodifi\Lixi\Resources\Package\Term;
+use Spatie\DataTransferObject\FlexibleDataTransferObject;
+
+class LoanDetails extends FlexibleDataTransferObject
+{
+    public int $sequenceNumber;
+
+    public string $originatorReferenceID;
+
+    public string $productName;
+
+    public string $estimatedSettlementDate;
+
+    public ?float $amountRequested;
+
+    public ?float $balloonRepaymentAmount;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\DiscountMargin[]|null */
+    public $discountMargin;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\LendingPurpose[]|null */
+    public $lendingPurpose;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\ProposedRepayment|null */
+    public $proposedRepayment;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\RateComposition[]|null */
+    public $rateComposition;
+
+    public Term $term;
+}

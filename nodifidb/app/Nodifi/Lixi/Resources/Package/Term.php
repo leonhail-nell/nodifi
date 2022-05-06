@@ -1,0 +1,20 @@
+<?php
+
+namespace App\Nodifi\Lixi\Resources\Package;
+
+use Spatie\DataTransferObject\FlexibleDataTransferObject;
+
+class Term extends FlexibleDataTransferObject
+{
+    public ?int $totalTermDuration;
+
+    public ?string $totalTermType;
+
+    public ?string $totalTermUnits;
+
+    public ?float $GSTOnTermCharges;
+
+    public ?string $GSTOnTermChargesCapitalised;
+
+    public ?float $termChargesAmount;
+}

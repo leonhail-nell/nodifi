@@ -1,0 +1,702 @@
+{
+    "Package": {
+        "@ProductionData": "No",
+        "Attachment": [
+            {
+                "@MediaType": "image/jpg",
+                "@SequenceNumber": 1,
+                "Content": [
+                    {
+                        "@SequenceNumber": 1,
+                        "@Type": "Certificate of Identity"
+                    }
+                ],
+                "InlineAttachment": {
+                    "$": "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"
+                }
+            }
+        ],
+        "Content": {
+            "Application": {
+                "@ProductionData": "No",
+                "Address": [
+                    {
+                        "@AustralianPostCode": "4305",
+                        "@AustralianState": "QLD",
+                        "@Country": "AU",
+                        "@Suburb": "Ipswich",
+                        "@Type": "Standard",
+                        "@UniqueID": "ADD001-IPSWICH",
+                        "Standard": {
+                            "@StreetName": "Boundary",
+                            "@StreetNumber": "18",
+                            "@StreetType": "Street"
+                        }
+                    },
+                    {
+                        "@AustralianPostCode": "2028",
+                        "@AustralianState": "QLD",
+                        "@Country": "AU",
+                        "@Suburb": "Double Bay",
+                        "@Type": "Standard",
+                        "@UniqueID": "ADD002-DOUBLEBAY",
+                        "Standard": {
+                            "@StreetName": "Ocean",
+                            "@StreetNumber": "100",
+                            "@StreetType": "Avenue"
+                        }
+                    }
+                ],
+                "BusinessChannel": {
+                    "RelationshipManager": [
+                        {
+                            "@SequenceNumber": 1,
+                            "Contact": {
+                                "EmailAddress": [
+                                    {
+                                        "@Email": "james@lixibrokerage.com",
+                                        "@SequenceNumber": 1
+                                    }
+                                ],
+                                "Mobile": {
+                                    "@AustralianDialingCode": "04",
+                                    "@Number": "05863214"
+                                },
+                                "OfficePhone": {
+                                    "@AustralianDialingCode": "02",
+                                    "@Number": "93655824"
+                                }
+                            },
+                            "PersonName": {
+                                "@FirstName": "James",
+                                "@Surname": "Smith"
+                            }
+                        }
+                    ]
+                },
+                "CompanyFinancials": [
+                    {
+                        "@UniqueID": "CF1234",
+                        "ProfitAndLoss": {
+                            "@LeaseExpenses": 2500.0,
+                            "@NonCashBenefits": 83000.0,
+                            "@NonRecurringExpenses": 680000.0,
+                            "@NonRecurringIncome": 1543000.0,
+                            "@OperatingExpenses": 2000.0
+                        }
+                    }
+                ],
+                "CustomerTransactionAnalysis": [
+                    {
+                        "@UniqueID": "x123456",
+                        "CategorySet": [
+                            {
+                                "@SequenceNumber": 1,
+                                "AggregatedTransactions": [
+                                    {
+                                        "@Amount": 1500.0,
+                                        "@AmountOnMonthlyBasis": 4500.0,
+                                        "@Category": "Groceries",
+                                        "@SequenceNumber": 1,
+                                        "@Type": "Debit",
+                                        "@UniqueID": "AGTXN-0001"
+                                    }
+                                ]
+                            }
+                        ],
+                        "Transaction": [
+                            {
+                                "@Amount": 500.0,
+                                "@Category": "Groceries",
+                                "@Date": "2020-03-10",
+                                "@Description": "Weekly groceries bought from Coles.",
+                                "@SequenceNumber": 1,
+                                "@Type": "Debit",
+                                "@UniqueID": "TXN-0001"
+                            },
+                            {
+                                "@Amount": 500.0,
+                                "@Category": "Groceries",
+                                "@Date": "2020-03-20",
+                                "@Description": "Weekly groceries bought from Woolworths.",
+                                "@SequenceNumber": 2,
+                                "@Type": "Debit",
+                                "@UniqueID": "TXN-0002"
+                            },
+                            {
+                                "@Amount": 500.0,
+                                "@Category": "Groceries",
+                                "@Date": "2020-03-30",
+                                "@Description": "Weekly groceries bought from ALDI.",
+                                "@SequenceNumber": 3,
+                                "@Type": "Debit",
+                                "@UniqueID": "TXN-0003"
+                            }
+                        ]
+                    }
+                ],
+                "Declarations": {
+                    "BrokerDeclarations": {
+                        "@CanManageLoanRepayment": "Yes",
+                        "@CreditGuideProvided": "Yes"
+                    }
+                },
+                "DepositAccountDetails": [
+                    {
+                        "@ProductCode": "CDA-001",
+                        "@ProductName": "Cash Deposit Account",
+                        "@ProposedAnnualInterestRate": 0.02,
+                        "@SequenceNumber": 1,
+                        "@StatementCycle": "Yearly",
+                        "@Type": "Standard",
+                        "FeaturesSelected": [
+                            {
+                                "@ChequeBook": "No",
+                                "@CreditCard": "Yes",
+                                "@DebitCard": "No",
+                                "@DepositBook": "No",
+                                "@EFTPOSCard": "No",
+                                "@SequenceNumber": 1,
+                                "@StatementEmailDelivery": "Yes",
+                                "@StatementPaperDelivery": "Yes",
+                                "@x_Applicant": "PA001-ASHBARTY",
+                                "ExtraFeature": [
+                                    {
+                                        "@Description": "The minimum balance is $1,000AUD",
+                                        "@Name": "Minimum/maximum balance",
+                                        "@SequenceNumber": 1,
+                                        "@UniqueID": "CDA-EXTRA-FE-001"
+                                    },
+                                    {
+                                        "@Description": "Automatically rounded up to the nearest set dollar amount and the remainder sent to savings",
+                                        "@Name": "Round-ups and savings buckets",
+                                        "@SequenceNumber": 2,
+                                        "@UniqueID": "CDA-EXTRA-FE-002"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "Household": [
+                    {
+                        "@NumberOfDependants": 0,
+                        "@SequenceNumber": 1,
+                        "@UniqueID": "HOUSEHOLD-001",
+                        "ExpenseDetails": {
+                            "LivingExpense": [
+                                {
+                                    "@Amount": 125.0,
+                                    "@Category": "Telephone, internet, pay TV and media streaming subscriptions",
+                                    "@Description": "Mobile phone bill",
+                                    "@Frequency": "Monthly",
+                                    "@SequenceNumber": 1
+                                }
+                            ]
+                        }
+                    }
+                ],
+                "Liability": [
+                    {
+                        "@AnnualInterestRate": 5.5,
+                        "@FastRefinance": "Yes",
+                        "@OriginalAmount": 20000.0,
+                        "@OriginalLoanPurpose": "Personal",
+                        "@OutstandingBalance": 18000.0,
+                        "@SequenceNumber": 1,
+                        "@Type": "Personal Loan",
+                        "PercentOwned": {
+                            "@Proportions": "Specified",
+                            "Owner": [
+                                {
+                                    "@Percent": 100.0,
+                                    "@SequenceNumber": 1,
+                                    "@x_Party": "PA001-ASHBARTY"
+                                }
+                            ]
+                        },
+                        "Repayment": [
+                            {
+                                "@RepaymentAmount": 450.0,
+                                "@RepaymentFrequency": "Monthly",
+                                "@SequenceNumber": 1
+                            }
+                        ]
+                    }
+                ],
+                "LoanDetails": [
+                    {
+                        "@AmountRequested": 5500000.0,
+                        "@AmountToBeFinanced": 75000.0,
+                        "@Funder": "Loanworks",
+                        "@LenderDDORequirementsSatisfied": "Yes",
+                        "@LoanType": "Credit Card",
+                        "@LoyaltyProgramNumber": "126548663",
+                        "@ProductSubCategory": "Rewards Credit Card",
+                        "@SequenceNumber": 1,
+                        "@TaxDeductible": "No",
+                        "AccountNumber": {
+                            "@AccountName": "Ashleigh Barty",
+                            "@AccountNumber": "789654890",
+                            "@BSB": "066789",
+                            "@FinancialInstitution": "Police Bank Ltd"
+                        },
+                        "Borrowers": {
+                            "@Proportions": "Specified",
+                            "Owner": [
+                                {
+                                    "@Percent": 100.0,
+                                    "@SequenceNumber": 1,
+                                    "@x_Party": "PA001-ASHBARTY"
+                                }
+                            ]
+                        },
+                        "ProposedRepayment": {
+                            "RegularRepayment": [
+                                {
+                                    "@Amount": 12000.0,
+                                    "@Frequency": "Fortnightly",
+                                    "@SequenceNumber": 1
+                                }
+                            ]
+                        },
+                        "Security": [
+                            {
+                                "@SequenceNumber": 1,
+                                "@x_Security": "REA001-DOUBLEBAY"
+                            }
+                        ],
+                        "Term": {
+                            "@LoanReviewDate": "2020-08-23",
+                            "@TotalTermDuration": 25,
+                            "@TotalTermUnits": "Years",
+                            "LoanReviewPeriod": {
+                                "@Length": 36,
+                                "@Units": "Months"
+                            }
+                        }
+                    }
+                ],
+                "NonRealEstateAsset": [
+                    {
+                        "@AssetReferenceNumber": "522658",
+                        "@SequenceNumber": 1,
+                        "@Transaction": "Owns",
+                        "@Type": "Financial Asset",
+                        "@UniqueID": "NREA-001",
+                        "EstimatedValue": {
+                            "@EstimateBasis": "Applicant Estimate",
+                            "@Value": 4000000.0
+                        },
+                        "PercentOwned": {
+                            "@Proportions": "Specified",
+                            "Owner": [
+                                {
+                                    "@Percent": 100.0,
+                                    "@SequenceNumber": 1,
+                                    "@x_Party": "PA001-ASHBARTY"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "@SequenceNumber": 2,
+                        "@Transaction": "Owns",
+                        "@Type": "IT and AV Equipment",
+                        "@UniqueID": "NREA-002",
+                        "EstimatedValue": {
+                            "@EstimateBasis": "Applicant Estimate",
+                            "@Value": 4000000.0
+                        },
+                        "ITAndAVEquipment": {
+                            "@Condition": "New",
+                            "@Type": "Gaming",
+                            "@Year": "2019",
+                            "ExtraFeature": [
+                                {
+                                    "@Name": "Mouse",
+                                    "@SequenceNumber": 1,
+                                    "@Specification": "MX Master 3 - Wireless gaming mouse",
+                                    "@UniqueID": "ITAV-0001"
+                                }
+                            ]
+                        },
+                        "PercentOwned": {
+                            "@Proportions": "Specified",
+                            "Owner": [
+                                {
+                                    "@Percent": 100.0,
+                                    "@SequenceNumber": 1,
+                                    "@x_Party": "PA001-ASHBARTY"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "@SequenceNumber": 3,
+                        "@Type": "Financial Asset",
+                        "@x_CustomerTransactionAnalysis": "x123456",
+                        "FinancialAsset": {
+                            "AccountNumber": {
+                                "@AccountName": "Ashleigh Barty",
+                                "@AccountNumber": "123456789",
+                                "@BSB": "600101",
+                                "@FinancialInstitution": "ANZ Bank"
+                            }
+                        }
+                    }
+                ],
+                "Overview": {
+                    "@LinkedApplication": "Yes",
+                    "@x_Solicitor": "RELATEDCOMPANY-003",
+                    "LinkedApplicationDetails": [
+                        {
+                            "@BrokerApplicationReferenceNumber": "BARN0012",
+                            "@SequenceNumber": 1
+                        }
+                    ],
+                    "PricingDetails": {
+                        "@FinancialInstitution": "Bank of Queensland"
+                    }
+                },
+                "PersonApplicant": [
+                    {
+                        "@ApplicantType": "Borrower",
+                        "@CRMReferenceNumber": "222333",
+                        "@Citizenship": "AU",
+                        "@CountryOfBirth": "AU",
+                        "@DateOfBirth": "1996-04-24",
+                        "@DateOfCitizenship": "1996-04-24",
+                        "@FirstHomeBuyer": "Yes",
+                        "@Gender": "Non-binary",
+                        "@LOSReferenceNumber": "777888",
+                        "@MaritalStatus": "Single",
+                        "@PrimaryApplicant": "Yes",
+                        "@SequenceNumber": 1,
+                        "@UniqueID": "PA001-ASHBARTY",
+                        "@YearsInCurrentProfession": 20.0,
+                        "@x_Household": "HOUSEHOLD-001",
+                        "Contact": {
+                            "CurrentAddress": {
+                                "@HousingStatus": "With Parents",
+                                "@StartDate": "1996-04-24",
+                                "@x_ResidentialAddress": "ADD001-IPSWICH"
+                            },
+                            "EmailAddress": [
+                                {
+                                    "@Email": "ashbarty@tennisaustralia.com.au",
+                                    "@SequenceNumber": 1
+                                }
+                            ],
+                            "HomePhone": {
+                                "@AustralianDialingCode": "07",
+                                "@Number": "98765432"
+                            },
+                            "Mobile": {
+                                "@AustralianDialingCode": "04",
+                                "@Number": "11223344"
+                            }
+                        },
+                        "Employment": [
+                            {
+                                "@SequenceNumber": 1,
+                                "PAYG": {
+                                    "ATOIncomeStatement": [
+                                        {
+                                            "@EndDate": "2021-06-30",
+                                            "@GrossIncome": 150000.0,
+                                            "@SequenceNumber": 1,
+                                            "@StartDate": "2020-07-01"
+                                        },
+                                        {
+                                            "@EndDate": "2021-11-04",
+                                            "@GrossIncome": 250000.0,
+                                            "@SequenceNumber": 2,
+                                            "@StartDate": "2021-07-01"
+                                        }
+                                    ]
+                                },
+                                "SelfEmployed": {
+                                    "@ANZSCOOccupationCode": "452499",
+                                    "@Basis": "Full Time",
+                                    "@IncomeDocumentationType": "ATO Income Statement",
+                                    "@Occupation": "Tennis Player",
+                                    "@x_Employer": "RELATEDCOMPANY-001",
+                                    "FinancialAnalysis": {
+                                        "CompanyFinancials": [
+                                            {
+                                                "@SequenceNumber": 1,
+                                                "@x_CompanyFinancials": "CF1234"
+                                            }
+                                        ]
+                                    }
+                                }
+                            }
+                        ],
+                        "IdentityCheck": [
+                            {
+                                "@Method": "In Person",
+                                "@SequenceNumber": 1
+                            }
+                        ],
+                        "IndependentAdvice": [
+                            {
+                                "@SequenceNumber": 1,
+                                "@x_Advisor": "RELATEDCOMPANY-002"
+                            }
+                        ],
+                        "MaritalStatusDetails": {
+                            "@SpouseEarnsIncome": "No"
+                        },
+                        "PersonName": {
+                            "@FirstName": "Ashleigh",
+                            "@NameTitle": "Mx",
+                            "@Surname": "Barty"
+                        },
+                        "Privacy": {
+                            "@ShareCreditContractWithGuarantors": "No"
+                        },
+                        "ProofOfIdentity": [
+                            {
+                                "@DocumentNumber": "3256985685232214",
+                                "@DocumentType": "Credit Card",
+                                "@ExpiryMonth": "05",
+                                "@ExpiryYear": "2022",
+                                "@SequenceNumber": 1
+                            }
+                        ],
+                        "PropertySoldToRecoverDebt": {
+                            "@Acknowledgement": "Yes",
+                            "@Details": "The mortgage had to sell the applicant property due to non payment of the installments."
+                        },
+                        "SeekingAdditionalFinanceForSecurityPurchase": {
+                            "@Acknowledgement": "Yes",
+                            "@Details": "In 2015, the applicant had to seek extra funds to complete the purchase of a security property."
+                        },
+                        "ShareholderOrOfficerOfACompanyInDifficulties": {
+                            "@Acknowledgement": "Yes",
+                            "@Details": "The applicant has been a shareholder for 2 years."
+                        },
+                        "SubmittedPreviousApplicationToThisLender": {
+                            "@Acknowledgement": "Yes"
+                        },
+                        "SubmittedSimilarApplicationToOtherLenders": {
+                            "@Acknowledgement": "Yes",
+                            "@Details": "In 2015, the applicant had submitted a similar loan application."
+                        },
+                        "TaxDeclarationDetails": {
+                            "@AlreadyProvided": "Yes",
+                            "@ExemptionCategory": "Parenting Payment Single",
+                            "@SelfCertificationDeclaration": "Yes",
+                            "@TaxFileNumber": 98765432,
+                            "@Undeclared": "No"
+                        },
+                        "UnsatisfiedJudgmentInCourt": {
+                            "@Acknowledgement": "Yes",
+                            "@Details": "In 2017, the applicant has had an unsatisfied judgement in the court."
+                        }
+                    }
+                ],
+                "RealEstateAsset": [
+                    {
+                        "@Occupancy": "Owner Primary",
+                        "@PrimaryPurpose": "Owner Occupied",
+                        "@SequenceNumber": 1,
+                        "@Transaction": "Purchasing",
+                        "@UniqueID": "REA001-DOUBLEBAY",
+                        "@x_Address": "ADD002-DOUBLEBAY",
+                        "Encumbrance": [
+                            {
+                                "@RegistrationDate": "2002-03-23",
+                                "@SequenceNumber": 1,
+                                "@x_Title": "RTITLE-0001"
+                            }
+                        ],
+                        "EstimatedValue": {
+                            "@EstimateBasis": "Applicant Estimate",
+                            "@EstimateMethodology": "Current Market Value",
+                            "@Value": 9500000.0
+                        },
+                        "PropertyFeatures": [
+                            {
+                                "@BuiltYear": "2016",
+                                "@SequenceNumber": 1
+                            }
+                        ],
+                        "Title": [
+                            {
+                                "@DuplicateTitleIssued": "No",
+                                "@PlanType": "Building Unit Plan",
+                                "@SequenceNumber": 1,
+                                "@UniqueID": "RTITLE-0001",
+                                "@Unit": "3"
+                            }
+                        ]
+                    }
+                ],
+                "RelatedCompany": [
+                    {
+                        "@ABN": "61495806780",
+                        "@BusinessName": "Ash Barty Sole Trading",
+                        "@BusinessStructure": "Sole Trader",
+                        "@CRMReferenceNumber": "998876",
+                        "@LOSReferenceNumber": "777886",
+                        "@UniqueID": "RELATEDCOMPANY-001"
+                    },
+                    {
+                        "@ABN": "61655805890",
+                        "@AFSLNumber": "23657854",
+                        "@BusinessName": "Exclusive Solicitors",
+                        "@BusinessStructure": "Company",
+                        "@CRMReferenceNumber": "976576",
+                        "@LOSReferenceNumber": "707686",
+                        "@UniqueID": "RELATEDCOMPANY-002"
+                    },
+                    {
+                        "@ABN": "78542136890",
+                        "@AFSLNumber": "66325874",
+                        "@BusinessName": "Mortgaging Solicitors",
+                        "@BusinessStructure": "Company",
+                        "@CRMReferenceNumber": "785276",
+                        "@LOSReferenceNumber": "708852",
+                        "@UniqueID": "RELATEDCOMPANY-003"
+                    }
+                ],
+                "RelatedPerson": [
+                    {
+                        "@CRMReferenceNumber": "554322",
+                        "@LOSReferenceNumber": "776853",
+                        "@UniqueID": "RP-005",
+                        "Employment": {
+                            "@ANZSCOOccupationCode": "111111",
+                            "@Occupation": "Chief Executive or Managing Director"
+                        }
+                    }
+                ],
+                "SalesChannel": {
+                    "Commission": [
+                        {
+                            "@SequenceNumber": 1,
+                            "@Trail": 1.2
+                        }
+                    ],
+                    "Company": {
+                        "@CRMReferenceNumber": "987456",
+                        "@OtherIdentifier": "546339",
+                        "Contact": {
+                            "ContactPerson": {
+                                "@Email": "AJospeh@saleschannel.com.au",
+                                "@FirstName": "Anthony",
+                                "@NameTitle": "Mr",
+                                "@Role": "Auditor",
+                                "@Surname": "Joseph",
+                                "@x_ContactPerson": "RP-005"
+                            }
+                        }
+                    },
+                    "LoanWriter": {
+                        "@FirstName": "Chris",
+                        "@NameTitle": "Mr",
+                        "@Surname": "Morris",
+                        "Contact": {
+                            "@Email": "chris@abcorg.com.au"
+                        },
+                        "DelegatedRecipient": [
+                            {
+                                "@Email": "admin@abcorg.com.au",
+                                "@SequenceNumber": 1
+                            },
+                            {
+                                "@Email": "bcadmin@abcorg.com.au",
+                                "@SequenceNumber": 2
+                            }
+                        ]
+                    }
+                },
+                "Summary": {
+                    "Fee": [
+                        {
+                            "@SequenceNumber": 1,
+                            "@WillNotBeRefundedConsent": "Yes"
+                        }
+                    ]
+                }
+            },
+            "NeedsAnalysis": {
+                "@ClientMandate": "Yes",
+                "ClientMandateDetails": {
+                    "@LVRTarget": 2.5,
+                    "InterestRateRange": {
+                        "@HigherInterestRate": 3.0,
+                        "@LowerInterestRate": 1.75
+                    }
+                },
+                "Interview": {
+                    "@Details": "The client specified the finance mandate details in detail on a video conference.",
+                    "@InterpreterLanguage": "Spanish",
+                    "@InterpreterRecommended": "Yes",
+                    "@IsFaceToFace": "No",
+                    "@VisualOrHearingImpairment": "No"
+                },
+                "RetirementDetails": {
+                    "Applicant": [
+                        {
+                            "@Name": "Susan Smith",
+                            "@SequenceNumber": 1,
+                            "@UniqueID": "RD-001"
+                        }
+                    ]
+                }
+            },
+            "RealEstateValuation": [
+                {
+                    "@SequenceNumber": 1,
+                    "@TotalValuedAmount": 9500000.0,
+                    "@UniqueID": "VALUATION-001",
+                    "@ValuationType": "Contract of Sale",
+                    "@ValuedDate": "2020-02-15",
+                    "@ValuerAssignedID": "22365874",
+                    "@x_Asset": "REA001-DOUBLEBAY"
+                }
+            ]
+        },
+        "Instructions": {
+            "ApplicationInstructions": {
+                "Update": {
+                    "Event": [
+                        {
+                            "@DateTime": "2020-03-23T08:46:40",
+                            "@Details": "Requesting Information Regarding the Security",
+                            "@Name": "Additional Information Has Been Requested",
+                            "@SequenceNumber": 1
+                        },
+                        {
+                            "@DateTime": "2020-09-23T08:46:40",
+                            "@Details": "Requesting Information Regarding the Security Reminder",
+                            "@Name": "Additional Information Follow Up",
+                            "@SequenceNumber": 2
+                        }
+                    ]
+                }
+            }
+        },
+        "Publisher": {
+            "@LIXICode": "LIXIBRKR",
+            "Software": {
+                "@Description": "LIXI Message Tutorial UI",
+                "@Environment": "Test",
+                "@LIXICode": "LIXILIXI"
+            }
+        },
+        "Recipient": [
+            {
+                "@LIXICode": "LIXIBANK",
+                "@SequenceNumber": 1
+            }
+        ],
+        "SchemaVersion": {
+            "@LIXITransactionType": "CAL",
+            "@LIXIVersion": "2.6.48"
+        }
+    }
+}
