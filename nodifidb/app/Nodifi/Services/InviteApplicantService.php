@@ -29,14 +29,13 @@ class InviteApplicantService extends Service
             $this->responseData = [
                 'message' => 'Forbidden Access. You cannot invite user to this application. You do not own nor have access to this application.',
             ];
-
             return;
         }
 
         $application->users()->save(
             $user = $this->getUser()
         );
-
+    
         event(new Invited($user, $application, $this->data('data.redirect-url')));
 
         $this->responseData = [
@@ -51,6 +50,8 @@ class InviteApplicantService extends Service
 
     private function validate()
     {
+        $template = config('nodifi-api-service-invite.templates');
+
         $validator = Validator::make($this->data('data'), [
             'application' => [
                 'required',
@@ -60,6 +61,16 @@ class InviteApplicantService extends Service
             'redirect-url' => [
                 'sometimes',
                 new NodifiCloudDomain,
+            ],
+            'email-template' => [
+              'present',
+              'required_if:sms-template,null',
+              'rule' => 'in:'. DataHelpers::implodeConfigValues($template, 'email'),
+            ],
+            'sms-template' => [
+              'present',
+              'required_if:email-template,null',
+              'rule' => 'in:'. DataHelpers::implodeConfigValues($template, 'sms'),
             ],
         ]);
 
