@@ -47,7 +47,6 @@ class EventServiceProvider extends ServiceProvider
         'App\Listeners\UserEventSubscriber',
         'App\Listeners\SalesforceEventSubscriber',
         'App\Listeners\SalesforceEventSubscriberNonQueue',
-        // 'App\Listeners\EmailEventSubscriber',
         'App\Listeners\FlowEventSubscriber',
         'App\Listeners\EventLogEventSubscriber',
         'App\Listeners\ApplicationEventSubscriber',
