@@ -10,6 +10,7 @@ use App\Models\Application\Application;
 use App\Nodifi\Service;
 use App\Rules\NodifiCloudDomain;
 use App\User;
+use App\Jobs\SendInviteToEditEmail;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 
@@ -22,39 +23,42 @@ class InviteApplicantService extends Service
     {
         $this->validate();
 
-        $application = Resources::getClass('applications')::find($this->data('data.application'));
+        $this->application = Resources::getClass('applications')::find($this->data('data.application'));
 
-        if (! $application->accessible('update')) {
-            $this->responseStatus = 403;
-            $this->responseData = [
-                'message' => 'Forbidden Access. You cannot invite user to this application. You do not own nor have access to this application.',
-            ];
+        // if (! $application->accessible('update')) {
+        //     $this->responseStatus = 403;
+        //     $this->responseData = [
+        //         'message' => 'Forbidden Access. You cannot invite user to this application. You do not own nor have access to this application.',
+        //     ];
+        //     return;
+        // }
 
-            return;
-        }
-
-        $application->users()->save(
-            $user = $this->getUser()
+        $this->application->users()->save(
+            $this->user = $this->getUser()
         );
         
-        if(blank($application->owner)){
-            $application->owner()->associate($user)->save();
-        }
-
-        event(new Invited($user, $application, $this->data('data.redirect-url')));
+        $this->setGuestAppOwner();
+    
+        $this->dipatchEmailInvite();
+        
+        $this->dispatchSMSInvite();
+        
+        event(new Invited($this->user, $this->application, $this->data('data.redirect-url')));
 
         $this->responseData = [
             'message' => 'Successfully invited user to application.',
             'data' => [
-                'user' => $user->id,
-                'email' => $user->email,
-                'application' => $application->id,
+                'user' => $this->user->id,
+                'email' => $this->user->email,
+                'application' => $this->application->id,
             ],
         ];
     }
 
     private function validate()
     {
+        $template = config('nodifi-api-service-invite.templates');
+
         $validator = Validator::make($this->data('data'), [
             'application' => [
                 'required',
@@ -64,6 +68,16 @@ class InviteApplicantService extends Service
             'redirect-url' => [
                 'sometimes',
                 new NodifiCloudDomain,
+            ],
+            'email-template' => [
+              'present',
+              'required_if:sms-template,null',
+              'rule' => 'in:'. DataHelpers::implodeConfigValues($template, 'email'),
+            ],
+            'sms-template' => [
+              'present',
+              'required_if:email-template,null',
+              'rule' => 'in:'. DataHelpers::implodeConfigValues($template, 'sms'),
             ],
         ]);
 
@@ -83,5 +97,31 @@ class InviteApplicantService extends Service
                 $this->data('data.last-name')
             ),
         ]);
+    }
+
+    private function dipatchEmailInvite() : void
+    {
+       if (blank($this->data('data.email-template'))) return;
+
+        dispatch(new SendInviteToEditEmail([
+            'user'          => $this->user, 
+            'application'   => $this->application, 
+            'urlRedirect'   => $this->data('data.redirect-url'),
+            'template'      => $this->data('data.email-template')
+        ]));
+
+    }
+
+    private function dispatchSMSInvite() : void
+    {
+        if (blank($this->data('data.sms-template'))) return;
+        // send sms
+    }
+
+    private function setGuestAppOwner() : void
+    {
+        if(blank($this->application->owner)){
+            $this->application->owner()->associate($this->user)->save();
+        }
     }
 }
