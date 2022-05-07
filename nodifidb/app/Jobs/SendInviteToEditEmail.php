@@ -9,6 +9,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
+use Illuminate\Support\Facades\Log;
 
 class SendInviteToEditEmail implements ShouldQueue
 {
@@ -16,16 +17,16 @@ class SendInviteToEditEmail implements ShouldQueue
     
     use EmailData;
 
-    private $data;
+    protected $inviteData;
 
     /**
      * Create a new job instance.
      *
      * @return void
      */
-    public function __construct($data)
+    public function __construct($inviteData)
     {
-        $this->data = $data;
+        $this->inviteData = $inviteData;
     }
 
     /**
@@ -35,10 +36,10 @@ class SendInviteToEditEmail implements ShouldQueue
      */
     public function handle()
     {
-        $user = $this->data['user'];
+        $user = $this->inviteData['user'];
         $tenant = ucwords(getCurrentTenant());
         $to = config('mail.to.override.on') ? config('mail.to.override.address') : $user->email;
-        $body = $this->getInviteApplicantEmailBody($this->data);
+        $body = $this->getInviteApplicantEmailBody($this->inviteData);
 
         (new EmailController((object) [
             'to'       => $to,
