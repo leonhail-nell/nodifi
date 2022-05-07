@@ -49,7 +49,7 @@ class SendInviteToEditEmail implements ShouldQueue
             'template' => 'emails/templates/users/applicant/invite-to-edit',
         ]))->sendMail();
 
-        Log::info('LISTEN sendUsersApplicantInviteToEditEmail', [
+        Log::info('JOB SendInviteToEditEmail', [
             "sent to: $to",
             "user: {$user->username}",
             "email: {$user->email}",
