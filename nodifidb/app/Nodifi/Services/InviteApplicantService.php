@@ -23,34 +23,32 @@ class InviteApplicantService extends Service
     {
         $this->validate();
 
-        $application = Resources::getClass('applications')::find($this->data('data.application'));
+        $this->application = Resources::getClass('applications')::find($this->data('data.application'));
 
-        if (! $application->accessible('update')) {
-            $this->responseStatus = 403;
-            $this->responseData = [
-                'message' => 'Forbidden Access. You cannot invite user to this application. You do not own nor have access to this application.',
-            ];
-            return;
-        }
+        // if (! $application->accessible('update')) {
+        //     $this->responseStatus = 403;
+        //     $this->responseData = [
+        //         'message' => 'Forbidden Access. You cannot invite user to this application. You do not own nor have access to this application.',
+        //     ];
+        //     return;
+        // }
 
-        $application->users()->save(
-            $user = $this->getUser()
+        $this->application->users()->save(
+            $this->user = $this->getUser()
         );
     
-        dispatch(new SendInviteToEditEmail([
-            'user'          => $user, 
-            'application'   => $application, 
-            'urlRedirect'   => $this->data('data.redirect-url')
-        ]));
+        $this->dipatchEmailInvite();
         
-        event(new Invited($user, $application, $this->data('data.redirect-url')));
+        $this->dispatchSMSInvite();
+        
+        event(new Invited($this->user, $this->application, $this->data('data.redirect-url')));
 
         $this->responseData = [
             'message' => 'Successfully invited user to application.',
             'data' => [
-                'user' => $user->id,
-                'email' => $user->email,
-                'application' => $application->id,
+                'user' => $this->user->id,
+                'email' => $this->user->email,
+                'application' => $this->application->id,
             ],
         ];
     }
@@ -97,5 +95,24 @@ class InviteApplicantService extends Service
                 $this->data('data.last-name')
             ),
         ]);
+    }
+
+    private function dipatchEmailInvite() : void
+    {
+       if (blank($this->data('data.email-template'))) return;
+
+        dispatch(new SendInviteToEditEmail([
+            'user'          => $this->user, 
+            'application'   => $this->application, 
+            'urlRedirect'   => $this->data('data.redirect-url'),
+            'template'      => $this->data('data.email-template')
+        ]));
+
+    }
+
+    private function dispatchSMSInvite() : void
+    {
+        if (blank($this->data('data.sms-template'))) return;
+        // send sms
     }
 }

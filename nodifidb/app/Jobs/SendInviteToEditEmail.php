@@ -40,13 +40,14 @@ class SendInviteToEditEmail implements ShouldQueue
         $tenant = ucwords(getCurrentTenant());
         $to = config('mail.to.override.on') ? config('mail.to.override.address') : $user->email;
         $body = $this->getInviteApplicantEmailBody($this->inviteData);
+        $template = $this->getTemplate(config('nodifi-api-service-invite.templates'), $this->inviteData['template']);
 
         (new EmailController((object) [
             'to'       => $to,
             'bcc'      => config('mail.bcc.web_support.address'),
             'subject'  => "Welcome to $tenant",
             'body'     =>  $body,
-            'template' => 'emails/templates/users/applicant/invite-to-edit',
+            'template' =>  $template,
         ]))->sendMail();
 
         Log::info('JOB SendInviteToEditEmail', [
@@ -55,5 +56,15 @@ class SendInviteToEditEmail implements ShouldQueue
             "email: {$user->email}",
             "url: {$body['url']}",
         ]);
+    }
+
+    private function getTemplate($arr, $template)
+    {
+        return array_map(function($x) use($template)
+        {  
+            if($x['type'] == 'email' && $x['slug'] == $template) return $x['path']; 
+
+        }, $arr);
+
     }
 }
