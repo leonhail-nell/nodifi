@@ -13,7 +13,7 @@ class FlowEventSubscriber
 {
     use EmailData;
     
-    public function sendUsersStaffFlowCompletedByApplicantEmail($event)
+    public function sendFlowCompletedEmail($event)
     {
         $flowStatus = $event->flowStatus;
         $flow = $flowStatus->flow;
@@ -54,15 +54,9 @@ class FlowEventSubscriber
             }
             
             Log::info('Listen sendUsersStaffFlowCompletedByApplicantEmail', [
-                "sent to: ".json_encode($recipients),
+                "sent to: ".json_encode($recipients), "application : " . $application->id
             ]);
         }
-        
-        Log::info('Listen sendUsersStaffFlowCompletedByApplicantEmail', [
-            "user: {$user->username}",
-            "application: {$application->id}",
-            "flowStatus: {$flowStatus->id}",
-        ]);
     }
 
     /**
@@ -74,7 +68,7 @@ class FlowEventSubscriber
     {
         $events->listen(
             FlowCompleted::class,
-            self::class.'@sendUsersStaffFlowCompletedByApplicantEmail'
+            self::class.'@sendFlowCompletedEmail'
         );
     }
 }
