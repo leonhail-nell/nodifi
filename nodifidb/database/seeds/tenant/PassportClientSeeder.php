@@ -21,7 +21,8 @@ abstract class PassportClientSeeder extends Seeder
         [
             'name' => 'salesforce-pat',
             'personal_access_client' => 1
-        ]
+        ],
+        'forms-nodifi'
     ];
 
     protected $redirect = 'http://localhost';
