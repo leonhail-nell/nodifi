@@ -10,6 +10,7 @@ use App\Models\Application\Application;
 use App\Nodifi\Service;
 use App\Rules\NodifiCloudDomain;
 use App\User;
+use App\Jobs\SendInviteToEditEmail;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 
@@ -36,6 +37,12 @@ class InviteApplicantService extends Service
             $user = $this->getUser()
         );
     
+        dispatch(new SendInviteToEditEmail([
+            'user'          => $user, 
+            'application'   => $application, 
+            'urlRedirect'   => $this->data('data.redirect-url')
+        ]));
+        
         event(new Invited($user, $application, $this->data('data.redirect-url')));
 
         $this->responseData = [
