@@ -27,15 +27,15 @@ class InviteApplicantService extends Service
     {
         $this->validate();
 
-        $this->application = Resources::getClass('applications')::find($this->data('data.application'));
+        $application = Resources::getClass('applications')::where('guid',$this->data('data.application'))->first();
 
-        // if (! $application->accessible('update')) {
-        //     $this->responseStatus = 403;
-        //     $this->responseData = [
-        //         'message' => 'Forbidden Access. You cannot invite user to this application. You do not own nor have access to this application.',
-        //     ];
-        //     return;
-        // }
+        if (! $application->accessible('update')) {
+            $this->responseStatus = 403;
+            $this->responseData = [
+                'message' => 'Forbidden Access. You cannot invite user to this application. You do not own nor have access to this application.',
+            ];
+            return;
+        }
 
         $this->application->users()->save(
             $this->user = $this->getUser()
@@ -75,7 +75,7 @@ class InviteApplicantService extends Service
         $validator = Validator::make($this->data('data'), [
             'application' => [
                 'required',
-                Rule::exists(Application::class, 'id'),
+                Rule::exists(Application::class, 'guid'),
             ],
             'email' => ['required', 'email'],
             'redirect-url' => [
