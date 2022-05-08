@@ -23,15 +23,6 @@ class InviteApplicantService extends Service
         $this->validate();
 
         $application = Resources::getClass('applications')::where('guid',$this->data('data.application'))->first();
-        
-        if (empty($application)) {
-            $this->responseStatus = 404;
-            $this->responseData = [
-                'message' => 'Not Found. Application does not exist.',
-            ];
-
-            return;
-        }
 
         if (! $application->accessible('update')) {
             $this->responseStatus = 403;
@@ -63,6 +54,7 @@ class InviteApplicantService extends Service
         $validator = Validator::make($this->data('data'), [
             'application' => [
                 'required',
+                Rule::exists(Application::class, 'guid'),
             ],
             'email' => ['required', 'email'],
             'redirect-url' => [
