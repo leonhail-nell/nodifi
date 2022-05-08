@@ -11,12 +11,16 @@ use App\Nodifi\Service;
 use App\Rules\NodifiCloudDomain;
 use App\User;
 use App\Jobs\SendInviteToEditEmail;
+use App\Jobs\SendInviteToEditSMS;
+use App\Traits\EmailData;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 
 // applications. query service
 class InviteApplicantService extends Service
 {
+    use EmailData;
+    
     protected $name = 'invite';
 
     protected function runService()
@@ -36,8 +40,17 @@ class InviteApplicantService extends Service
         $this->application->users()->save(
             $this->user = $this->getUser()
         );
-        
+
         $this->setGuestAppOwner();
+        
+        $this->emailData = [
+            'user'          => $this->user, 
+            'application'   => $this->application, 
+            'urlRedirect'   => $this->data('data.redirect-url'),
+            'template'      => $this->data('data.email-template')
+        ];
+
+        $this->emailData['body'] = $this->getInviteApplicantEmailBody($this->emailData);
     
         $this->dipatchEmailInvite();
         
@@ -72,11 +85,13 @@ class InviteApplicantService extends Service
             'email-template' => [
               'present',
               'required_if:sms-template,null',
+              'nullable',
               'rule' => 'in:'. DataHelpers::implodeConfigValues($template, 'email'),
             ],
             'sms-template' => [
               'present',
               'required_if:email-template,null',
+              'nullable',
               'rule' => 'in:'. DataHelpers::implodeConfigValues($template, 'sms'),
             ],
         ]);
@@ -99,23 +114,26 @@ class InviteApplicantService extends Service
         ]);
     }
 
-    private function dipatchEmailInvite() : void
+    private function dipatchEmailInvite()
     {
-       if (blank($this->data('data.email-template'))) return;
-
-        dispatch(new SendInviteToEditEmail([
-            'user'          => $this->user, 
-            'application'   => $this->application, 
-            'urlRedirect'   => $this->data('data.redirect-url'),
-            'template'      => $this->data('data.email-template')
-        ]));
+       
+        if (blank($this->data('data.email-template'))) return;
+        dispatch(new SendInviteToEditEmail($this->emailData));
 
     }
 
     private function dispatchSMSInvite() : void
     {
         if (blank($this->data('data.sms-template'))) return;
-        // send sms
+
+        dispatch(new SendInviteToEditSMS([
+            'firstName' => $this->data('data.first-name'),
+            'mobile' => '0484371494', // temporary hardcoded, will ask Dave if we will require this
+            'url' => $this->emailData['body']['url'] ?? null,
+            'template' => $this->data('data.sms-template'),
+            'sender' => $this->application->group->name
+        ]));
+
     }
 
     private function setGuestAppOwner() : void

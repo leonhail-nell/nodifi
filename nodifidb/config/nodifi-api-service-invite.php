@@ -19,7 +19,7 @@ return [
         [
             'type' => 'sms',
             'slug' => 'tenant-default',
-            'text' => "Hi {firstName},\nPlease click the link below to start your application.\n{link}\nRegards,\n{sender}"
+            'text' => "Hi {firstName},\nPlease click the link below to start your application.\n{url}\nRegards,\n{sender}"
         ]
     ]
 ];
