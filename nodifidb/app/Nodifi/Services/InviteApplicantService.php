@@ -27,9 +27,9 @@ class InviteApplicantService extends Service
     {
         $this->validate();
 
-        $application = Resources::getClass('applications')::where('guid',$this->data('data.application'))->first();
+        $this->application = Resources::getClass('applications')::where('guid',$this->data('data.application'))->first();
 
-        if (! $application->accessible('update')) {
+        if (! $this->application->accessible('update')) {
             $this->responseStatus = 403;
             $this->responseData = [
                 'message' => 'Forbidden Access. You cannot invite user to this application. You do not own nor have access to this application.',
