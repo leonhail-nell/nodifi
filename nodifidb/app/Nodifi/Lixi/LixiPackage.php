@@ -62,6 +62,7 @@ class LixiPackage
             'ABN',
             'BSB',
             'GST',
+            'IT',
         ];
     }
 }

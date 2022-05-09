@@ -2,8 +2,8 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
+use App\Nodifi\Lixi\Resources\Contact;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\Business;
-use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\Contact;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\ExistingCustomer;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
@@ -15,7 +15,7 @@ class CompanyApplicant extends FlexibleDataTransferObject
 
     public string $ABN;
 
-    public string $allowDirectMarketing;
+    public ?string $allowDirectMarketing;
 
     public ?string $businessName;
 

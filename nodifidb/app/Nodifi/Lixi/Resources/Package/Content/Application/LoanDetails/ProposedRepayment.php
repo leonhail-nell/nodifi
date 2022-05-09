@@ -7,17 +7,17 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class ProposedRepayment extends FlexibleDataTransferObject
 {
-    public string $method;
+    public ?string $method;
 
-    public string $paymentTiming;
+    public ?string $paymentTiming;
 
-    public float $perDiemPaymentAmount;
+    public ?float $perDiemPaymentAmount;
 
-    public string $perDiemPaymentDate;
+    public ?string $perDiemPaymentDate;
 
-    public float $perDiemPaymentGSTAmount;
+    public ?float $perDiemPaymentGSTAmount;
 
-    public string $regular;
+    public ?string $regular;
 
-    public StructuredPayments $structuredPayments;
+    public ?StructuredPayments $structuredPayments;
 }

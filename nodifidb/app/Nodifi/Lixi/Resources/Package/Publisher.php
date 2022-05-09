@@ -9,6 +9,8 @@ class Publisher extends FlexibleDataTransferObject
 {
     public string $LIXICode;
 
+    public ?string $companyName;
+
     public ?string $publishedDateTime;
 
     public Software $software;

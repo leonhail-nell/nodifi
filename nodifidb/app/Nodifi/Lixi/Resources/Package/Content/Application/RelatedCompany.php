@@ -9,6 +9,12 @@ class RelatedCompany extends FlexibleDataTransferObject
 {
     public string $uniqueID;
 
+    public ?string $ABN;
+
+    public ?string $businessNameSameAsCompanyName;
+
+    public ?string $businessStructure;
+
     public ?string $companyName;
 
     public ?Contact $contact;

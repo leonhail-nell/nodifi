@@ -7,4 +7,10 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 class EstimatedValue extends FlexibleDataTransferObject
 {
     public ?float $value;
+
+    public ?float $balloonRVAmount;
+
+    public ?string $balloonRVInputPattern;
+
+    public ?string $estimateBasis;
 }

@@ -2,6 +2,8 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content;
 
+use App\Nodifi\Lixi\Resources\Package\Content\Application\SalesChannel;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\Summary;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class Application extends FlexibleDataTransferObject
@@ -11,38 +13,51 @@ class Application extends FlexibleDataTransferObject
     public string $productionData;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Address[] */
-    public array $address;
+    public ?array $address;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Household[]|null */
-    public $household;
+    public ?array $household;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Liability[]|null */
-    public $liability;
+    public ?array $liability;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset[] */
-    public $nonRealEstateAsset;
+    public ?array $nonRealEstateAsset;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\OtherIncome[]|null */
-    public $otherIncome;
+    public ?array $otherIncome;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant[]|null */
-    public $personApplicant;
+    public ?array $personApplicant;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant[]|null */
-    public $companyApplicant;
+    public ?array $companyApplicant;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\LendingGuarantee[]|null */
-    public $lendingGuarantee;
+    public ?array $lendingGuarantee;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails[] */
     public array $loanDetails;
 
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\MasterAgreement[] */
-    public array $masterAgreement;
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\MasterAgreement[]|null */
+    public ?array $masterAgreement;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset[]|null */
     public $realEstateAsset;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedCompany[] */
     public array $relatedCompany;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedPerson[]|null */
+    public ?array $relatedPerson;
+
+    public ?SalesChannel $salesChannel;
+
+    public ?Summary $summary;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\TrustApplicant[]|null */
+    public ?array $trustApplicant;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\VendorTaxInvoice[]|null */
+    public ?array $vendorTaxInvoice;
 }

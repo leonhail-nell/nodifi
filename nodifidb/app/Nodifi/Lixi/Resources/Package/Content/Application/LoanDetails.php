@@ -9,11 +9,11 @@ class LoanDetails extends FlexibleDataTransferObject
 {
     public int $sequenceNumber;
 
-    public string $originatorReferenceID;
+    public ?string $originatorReferenceID;
 
-    public string $productName;
+    public ?string $productName;
 
-    public string $estimatedSettlementDate;
+    public ?string $estimatedSettlementDate;
 
     public ?float $amountRequested;
 

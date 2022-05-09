@@ -8,5 +8,7 @@ class Software extends FlexibleDataTransferObject
 {
     public string $LIXICode;
 
+    public ?string $description;
+
     public ?string $name;
 }

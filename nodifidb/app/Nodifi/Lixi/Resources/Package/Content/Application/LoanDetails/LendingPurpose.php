@@ -8,5 +8,5 @@ class LendingPurpose extends FlexibleDataTransferObject
 {
     public int $sequenceNumber;
 
-    public string $description;
+    public ?string $description;
 }
