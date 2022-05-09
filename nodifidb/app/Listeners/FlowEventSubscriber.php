@@ -13,7 +13,7 @@ class FlowEventSubscriber
 {
     use EmailData;
     
-    public function sendFlowCompletedEmail($event)
+    public function sendFlowCompletedByApplicantEmail($event)
     {
         $flowStatus = $event->flowStatus;
         $flow = $flowStatus->flow;
@@ -68,7 +68,7 @@ class FlowEventSubscriber
     {
         $events->listen(
             FlowCompleted::class,
-            self::class.'@sendFlowCompletedEmail'
+            self::class.'@sendFlowCompletedByApplicantEmail'
         );
     }
 }
