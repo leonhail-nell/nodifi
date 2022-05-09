@@ -9,6 +9,16 @@ In an effort to provide a more robust framework for testing, and code quality as
 
 Tests may be run using the `composer test` script. Additional arguments, for example, to run an individual test class may be passed directly i.e. `composer test tests/Unit/GlobalHelpersTest.php`
 
+The `composer test` script runs some composer configuration then runs phpunit. 
+
+```bash
+"test": [
+    "Composer\\Config::disableProcessTimeout",
+    "vendor/bin/phpunit"
+],
+```
+You can pass `phpunit` options through the `composer test` command using the double dash. For example, to see the titles of each tests in the output as they run, you can add phpunit's `--testdox` option e.g. `composer test -- tests/Unit/GlobalHelpersTest.php --testdox`
+
 ### Configuration
 
 You will first need a copy of `phpunit.xml`.
