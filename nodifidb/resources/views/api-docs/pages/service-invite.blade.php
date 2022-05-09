@@ -11,8 +11,7 @@
 			<p>The service provides a way for an app user to invite an additional user (existing or new) to edit his application. </p>
 			<p>This is a <code>route service</code> which means this runs in a separate request i.e. <code>POST run/invite</code>.</p>
 
-			<h4 class="pb-5" id="list-email-templates">List of Email Templates</h4>
-			
+			<h4 id="list-email-templates">List of Email Templates</h4>
 			<div class="table-responsive mb-5">
 			    <table class="table table-striped table-sm">
 				   	<thead>
@@ -24,14 +23,13 @@
 				   	<tbody>
 					  <tr>
 				         <td><span class="resource-endpoint"><code>tenant-default</code></span></td>
-				         <td><span class="resource-description">This will be the <code>email-template</code> field in the payload request.</span></td>
+				         <td><span class="resource-description">Default template used for Invite To Application service.</span></td>
 				      </tr>
 					</tbody>
 			    </table>
 			</div>
 			 
-			<h4 class="pb-5" id="list-email-templates">List of SMS Templates</h4>
-			
+			<h4 id="list-email-templates">List of SMS Templates</h4>
 			<div class="table-responsive mb-5">
 				 <table class="table table-striped table-sm">
 						<thead>
@@ -43,7 +41,7 @@
 						<tbody>
 					   <tr>
 						  <td><span class="resource-endpoint"><code>tenant-default</code></span></td>
-						  <td><span class="resource-description">This will be the <code>sms-template</code> field in the payload request.</span></td>
+						  <td><span class="resource-description">Default template used for Invite To Application service.</span></td>
 					   </tr>
 					 </tbody>
 				 </table>
@@ -83,7 +81,7 @@
 	
 					<pre>
 						<code>
-	@include('api-docs.resources.services.invite-to-app')
+@include('api-docs.resources.services.invite-to-app')
 						</code>
 					</pre>
 	
