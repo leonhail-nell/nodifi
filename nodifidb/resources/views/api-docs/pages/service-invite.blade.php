@@ -85,7 +85,7 @@
 				<ul>
 					<li><code>email-template</code> can be null if the <code>sms-template</code> have value.</li>
 					<li><code>sms-template</code> can be null if the <code>email-template</code> have value.</li>
-					<li><code>email-template</code> and <code>sms-template</code> CANNOT BE BOTH NULL.</li>
+					<li><code>email-template</code> and <code>sms-template</code> cannot be both null.</li>
 				</ul>
 
 		</div>
