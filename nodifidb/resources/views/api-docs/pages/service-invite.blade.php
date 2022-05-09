@@ -77,7 +77,7 @@
 			 <h4>Example</h4>
 			 
 			 <div class="example" id="example-post">
-				<h6><span class="example-method">Post</span> <code>run/abn-lookup</code></span></h6>
+				<h6><span class="example-method">Post</span> <code>run/invite</code></span></h6>
 				<p>
 					<h5>Request body:</h5>
 	
