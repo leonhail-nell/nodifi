@@ -9,4 +9,6 @@ class Director extends FlexibleDataTransferObject
     public int $sequenceNumber;
 
     public string $x_Director;
+
+    public string $appointmentDate;
 }

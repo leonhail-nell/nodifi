@@ -16,9 +16,13 @@ class Contact extends FlexibleDataTransferObject
 
     public ?string $x_PrincipalTradingAddress;
 
+    public ?string $x_RegisteredAddress;
+
     public ?string $email;
 
     public ?string $webAddress;
+
+    public ?string $preferredContact;
 
     public ?ContactPerson $contactPerson;
 

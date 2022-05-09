@@ -13,6 +13,8 @@ class Income extends FlexibleDataTransferObject
 
     public ?string $grossSalaryFrequency;
 
+    public ?string $startDate;
+
     public ?string $endDate;
 
     public ?string $incomeGreaterThanPreviousYear;
@@ -24,8 +26,6 @@ class Income extends FlexibleDataTransferObject
     public ?string $proofCode;
 
     public ?string $proofSighted;
-
-    public ?string $startDate;
 
     public ?string $taxOfficeAssessments;
 

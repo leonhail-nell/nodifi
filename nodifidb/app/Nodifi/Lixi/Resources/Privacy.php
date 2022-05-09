@@ -7,4 +7,8 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 class Privacy extends FlexibleDataTransferObject
 {
     public ?string $allowCreditCheck;
+
+    public ?string $creditAuthoritySigned;
+
+    public ?string $privacyActConsentSigned;
 }

@@ -6,7 +6,27 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class Addback extends FlexibleDataTransferObject
 {
+    public ?float $allowances;
+
+    public ?float $amortisationOfGoodwill;
+
     public float $bonus;
 
-    public float $salary;
+    public ?float $carExpense;
+
+    public ?float $carryForwardLosses;
+
+    public ?float $depreciation;
+
+    public ?float $interest;
+
+    public ?float $lease;
+
+    public ?float $salary;
+
+    public ?float $nonCashBenefits;
+
+    public ?float $nonRecurringExpenses;
+
+    public ?float $paymentToDirector;
 }

@@ -7,9 +7,13 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class Household extends FlexibleDataTransferObject
 {
+    public int $sequenceNumber;
+
     public string $uniqueID;
 
-    public int $sequenceNumber;
+    public ?int $numberOfAdults;
+
+    public ?int $numberOfDependants;
 
     public ExpenseDetails $expenseDetails;
 }

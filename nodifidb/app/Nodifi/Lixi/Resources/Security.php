@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Nodifi\Lixi\Resources\Package\Content\Application\MasterAgreement;
+namespace App\Nodifi\Lixi\Resources;
 
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
 

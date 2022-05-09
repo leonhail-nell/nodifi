@@ -30,6 +30,6 @@ class MasterAgreement extends FlexibleDataTransferObject
 
     public string $type;
 
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\MasterAgreement\Security[] */
-    public $security;
+    /** @var \App\Nodifi\Lixi\Resources\Security[] */
+    public ?array $security;
 }

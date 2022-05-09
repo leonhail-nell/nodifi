@@ -63,6 +63,8 @@ class LixiPackage
             'BSB',
             'GST',
             'IT',
+            'OECD',
+            'GICS',
         ];
     }
 }

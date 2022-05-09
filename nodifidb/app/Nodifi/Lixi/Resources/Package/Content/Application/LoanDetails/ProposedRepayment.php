@@ -20,4 +20,7 @@ class ProposedRepayment extends FlexibleDataTransferObject
     public ?string $regular;
 
     public ?StructuredPayments $structuredPayments;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\ProposedRepayment\RegularyRepayment[]|null */
+    public ?array $regularRepayment;
 }

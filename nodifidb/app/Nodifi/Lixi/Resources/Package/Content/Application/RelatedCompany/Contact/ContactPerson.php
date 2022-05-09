@@ -7,4 +7,6 @@ use App\Nodifi\Lixi\Resources\PersonName;
 class ContactPerson extends PersonName
 {
     public ?string $x_ContactPerson;
+
+    public ?string $role;
 }

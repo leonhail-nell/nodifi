@@ -17,4 +17,8 @@ class Term extends FlexibleDataTransferObject
     public ?string $GSTOnTermChargesCapitalised;
 
     public ?float $termChargesAmount;
+
+    public ?int $duration;
+
+    public ?string $units;
 }
