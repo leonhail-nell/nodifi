@@ -11,6 +11,45 @@
 			<p>The service provides a way for an app user to invite an additional user (existing or new) to edit his application. </p>
 			<p>This is a <code>route service</code> which means this runs in a separate request i.e. <code>POST run/invite</code>.</p>
 
+			<h4 class="pb-5" id="list-email-templates">List of Email Templates</h4>
+			
+			<div class="table-responsive mb-5">
+			    <table class="table table-striped table-sm">
+				   	<thead>
+				      <tr>
+				         <th>Slug</th>
+				         <th>Description</th>
+				      </tr>
+				   	</thead>
+				   	<tbody>
+					  <tr>
+				         <td><span class="resource-endpoint"><code>tenant-default</code></span></td>
+				         <td><span class="resource-description">This will be the <code>email-template</code> field in the payload request.</span></td>
+				      </tr>
+					</tbody>
+			    </table>
+			</div>
+			 
+			<h4 class="pb-5" id="list-email-templates">List of SMS Templates</h4>
+			
+			<div class="table-responsive mb-5">
+				 <table class="table table-striped table-sm">
+						<thead>
+					   <tr>
+						  <th>Slug</th>
+						  <th>Description</th>
+					   </tr>
+						</thead>
+						<tbody>
+					   <tr>
+						  <td><span class="resource-endpoint"><code>tenant-default</code></span></td>
+						  <td><span class="resource-description">This will be the <code>sms-template</code> field in the payload request.</span></td>
+					   </tr>
+					 </tbody>
+				 </table>
+			 </div>
+			
+			
 			<h4 id="request">Sample request</h4>
 
 			<div class="table-responsive mb-5">
@@ -43,11 +82,11 @@
 
 				<b>Notes:</b>
 
-				<p>
-					<code>application</code> and <code>email</code> are required data, the rest are optional.
-				</p>
-
-			</p>
+				<ul>
+					<li><code>email-template</code> can be null if the <code>sms-template</code> have value.</li>
+					<li><code>sms-template</code> can be null if the <code>email-template</code> have value.</li>
+					<li><code>email-template</code> and <code>sms-template</code> CANNOT BE BOTH NULL.</li>
+				</ul>
 
 		</div>
 
