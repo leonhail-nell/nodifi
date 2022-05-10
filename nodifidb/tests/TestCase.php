@@ -19,7 +19,11 @@ abstract class TestCase extends BaseTestCase
     {
         parent::setUp();
 
-        if (! app()->environment('testing') || config('database.connections.central.database') === 'dat_central') {
+        if (
+        ! app()->environment('testing')
+        || config('database.connections.central.database') === 'dat_central' // local env (not testing env)
+        || config('database.connections.central.database') === 'nodifidata_central' // prod env
+        ) {
             throw new \Exception("FATAL ERROR: Testing can only be run on 'testing' environment. This must be configured correctly through .env.testing or phpunit.xml. DO NOT change your .env APP_ENV to 'testing'. THIS MAY RESULT IN YOUR DATABASES BEING WIPED. DO NOT ever put a phpunit.xml file on production. Tests must never be run on production.");
         }
 
