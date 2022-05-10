@@ -44,7 +44,6 @@ class SendInviteToEditEmail implements ShouldQueue
 
         (new EmailController((object) [
             'to'       => $to,
-            'bcc'      => config('mail.bcc.web_support.address'),
             'subject'  => "Welcome to $tenant",
             'body'     =>  $this->inviteData['body'],
             'template' =>  $template,
