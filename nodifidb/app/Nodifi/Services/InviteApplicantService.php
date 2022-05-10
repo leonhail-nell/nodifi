@@ -94,6 +94,9 @@ class InviteApplicantService extends Service
               'nullable',
               'rule' => 'in:'. DataHelpers::implodeConfigValues($template, 'sms'),
             ],
+            'first-name' => ['required'],
+            'last-name' => ['required'],
+            'mobile-phone' => ['required_with:sms-template']
         ]);
 
         if ($validator->fails()) {
@@ -128,7 +131,7 @@ class InviteApplicantService extends Service
 
         dispatch(new SendInviteToEditSMS([
             'firstName' => $this->data('data.first-name'),
-            'mobile' => '0484371494', // temporary hardcoded, will ask Dave if we will require this
+            'mobile' => $this->data('data.mobile-phone'),
             'url' => $this->emailData['body']['url'] ?? null,
             'template' => $this->data('data.sms-template'),
             'sender' => $this->application->group->name
