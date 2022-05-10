@@ -18,11 +18,11 @@ abstract class TestCase extends BaseTestCase
     protected function setUp(): void
     {
         parent::setUp();
-        
-        if (env('APP_ENV') !== 'testing') {
+
+        if (! app()->environment('testing') || config('database.connections.central.database') === 'dat_central') {
             throw new \Exception("FATAL ERROR: Testing can only be run on 'testing' environment. This must be configured correctly through .env.testing or phpunit.xml. DO NOT change your .env APP_ENV to 'testing'. THIS MAY RESULT IN YOUR DATABASES BEING WIPED. DO NOT ever put a phpunit.xml file on production. Tests must never be run on production.");
         }
-        
+
         // This was added in Laravel 8.65.0, so can be removed later.
         TestResponse::macro('assertRedirectContains', function ($uri) {
             Assert::assertTrue($this->isRedirect());
