@@ -13,4 +13,6 @@ class EstimatedValue extends FlexibleDataTransferObject
     public ?string $balloonRVInputPattern;
 
     public ?string $estimateBasis;
+
+    public ?string $estimateMethodology;
 }

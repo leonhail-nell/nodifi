@@ -2,7 +2,7 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
-use App\Nodifi\Lixi\Resources\Package\Content\Application\Liability\AccountNumber;
+use App\Nodifi\Lixi\Resources\AccountNumber;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Liability\PercentOwned;
 use App\Nodifi\Lixi\Resources\Package\Term;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;

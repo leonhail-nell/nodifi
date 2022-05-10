@@ -29,4 +29,6 @@ class Addback extends FlexibleDataTransferObject
     public ?float $nonRecurringExpenses;
 
     public ?float $paymentToDirector;
+
+    public ?float $distributionFromPartnership;
 }

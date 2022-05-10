@@ -13,4 +13,6 @@ class MotorVehicle extends FlexibleDataTransferObject
     public ?string $model;
 
     public ?string $year;
+
+    public ?string $registrationNumber;
 }

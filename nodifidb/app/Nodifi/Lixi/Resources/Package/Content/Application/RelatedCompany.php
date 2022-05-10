@@ -11,6 +11,8 @@ class RelatedCompany extends FlexibleDataTransferObject
 
     public ?string $ABN;
 
+    public ?string $businessName;
+
     public ?string $businessNameSameAsCompanyName;
 
     public ?string $businessStructure;
@@ -18,4 +20,6 @@ class RelatedCompany extends FlexibleDataTransferObject
     public ?string $companyName;
 
     public ?Contact $contact;
+
+    public ?string $trusteeType;
 }

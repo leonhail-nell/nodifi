@@ -2,12 +2,10 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\Liability;
 
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
+use App\Nodifi\Lixi\Resources\Repayment as BaseRepayment;
 
-class Repayment extends FlexibleDataTransferObject
+class Repayment extends BaseRepayment
 {
-    public int $sequenceNumber;
-
     public ?string $principalPayment;
 
     public float $repaymentAmount;

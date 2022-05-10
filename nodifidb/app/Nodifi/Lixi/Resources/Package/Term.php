@@ -21,4 +21,7 @@ class Term extends FlexibleDataTransferObject
     public ?int $duration;
 
     public ?string $units;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\Term\DistinctLoanPeriod[]|null */
+    public ?array $distinctLoanPeriod;
 }

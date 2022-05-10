@@ -13,5 +13,5 @@ class Contact extends BaseContact
     public ?PreviousAddress $previousAddress;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Contact\EmailAddress[]|null */
-    public $emailAddress;
+    public ?array $emailAddress;
 }

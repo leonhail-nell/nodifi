@@ -55,16 +55,18 @@ class LixiPackage
     protected function safeKeyPrefixes(): array
     {
         return [
-            'LIXI',
-            'PAYG',
-            'x_',
-            'POBox',
             'ABN',
+            'ANZ',
+            'AUD',
             'BSB',
+            'GICS',
             'GST',
             'IT',
+            'LIXI',
             'OECD',
-            'GICS',
+            'PAYG',
+            'POBox',
+            'x_',
         ];
     }
 }

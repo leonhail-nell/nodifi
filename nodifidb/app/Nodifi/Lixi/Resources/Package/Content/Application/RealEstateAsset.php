@@ -3,13 +3,21 @@
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
 use App\Nodifi\Lixi\Resources\EstimatedValue;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\Liability\PercentOwned;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\Residential;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class RealEstateAsset extends FlexibleDataTransferObject
 {
     public int $sequenceNumber;
 
+    public ?string $uniqueID;
+
+    public ?string $x_Address;
+
     public ?string $primaryPurpose;
+
+    public ?string $primaryUsage;
 
     public string $transaction;
 
@@ -17,4 +25,8 @@ class RealEstateAsset extends FlexibleDataTransferObject
 
     /** @var \App\Nodifi\Lixi\Resources\RentalIncome[]|null */
     public $rentalIncome;
+
+    public ?PercentOwned $percentOwned;
+
+    public ?Residential $residential;
 }

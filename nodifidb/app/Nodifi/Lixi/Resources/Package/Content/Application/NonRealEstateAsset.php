@@ -3,6 +3,7 @@
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
 use App\Nodifi\Lixi\Resources\EstimatedValue;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\Liability\PercentOwned;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\ContractDetails;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\FinancialAsset;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\ITAndAVEquipment;
@@ -36,4 +37,6 @@ class NonRealEstateAsset extends FlexibleDataTransferObject
     public ?FinancialAsset $financialAsset;
 
     public ?OtherAsset $otherAsset;
+
+    public ?PercentOwned $percentOwned;
 }

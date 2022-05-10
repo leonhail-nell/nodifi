@@ -9,13 +9,23 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class PersonApplicant extends FlexibleDataTransferObject
 {
-    public string $uniqueID;
-
     public int $sequenceNumber;
+
+    public string $uniqueID;
 
     public ?string $x_Household;
 
     public string $applicantType;
+
+    public ?string $citizenship;
+
+    public ?string $countryOfBirth;
+
+    public ?string $firstHomeBuyer;
+
+    public ?string $gender;
+
+    public ?string $primaryApplicant;
 
     public string $dateOfBirth;
 

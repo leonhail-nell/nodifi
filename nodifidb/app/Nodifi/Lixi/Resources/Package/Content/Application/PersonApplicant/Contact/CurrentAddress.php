@@ -9,4 +9,6 @@ class CurrentAddress extends FlexibleDataTransferObject
     public string $housingStatus;
 
     public ?string $x_ResidentialAddress;
+
+    public ?string $startDate;
 }
