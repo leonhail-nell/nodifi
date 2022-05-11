@@ -24,6 +24,10 @@ if (env('APP_ENV') != 'production') {
         '*.2nodificloud.com',
         '*.3nodificloud.com',
         '*.dev-nodifi.com.au',
+        'medezi.1nodificloud.com',
+        'medezi.2nodificloud.com',
+        'medezi.3nodificloud.com',
+        'medezi.dev-nodifi.com.au',
     ]);
 }
 
