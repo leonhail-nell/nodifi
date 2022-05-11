@@ -1,0 +1,35 @@
+{
+    "type": "expenses",
+    @unless (isset($attributes))
+    "attributes": {
+        "lead-expense-type": "Loan Payment",
+        "expense-group": "Property Investment",
+        "payment-amount": 1000,
+        "payment-frequency": null,
+        "financial-institution": null,
+        "other-institution": null,
+        "to-be-paid-out": null,
+        "address-id": null,
+        "living-food-and-clothing": null,
+        "living-transport": null,
+        "living-utilities-and-rates": null,
+        "living-lifestyle": null,
+        "living-tv-and-communications": "12.23",
+        "living-child-care-fees": null,
+        "living-family-maintenance": null,
+        "living-insurance": null,
+        "living-education": null,
+        "living-other-living-expenses": null
+    },
+    @else
+    "attributes": @json($attributes),
+    @endunless
+    "relationships": {
+        "application": {
+            "data": {
+                "type": "applications",
+                "id": "{{ $applicationId }}"
+            }
+        }
+    }
+}

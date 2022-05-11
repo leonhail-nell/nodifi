@@ -1,0 +1,36 @@
+{
+    "type": "expenses",
+    "attributes": {
+        "payment-amount": 2000,
+        "expense-group": "Property Investment",
+        "payment-frequency": "Monthly",
+        "financial-institution": "St. George",
+        "other-institution": "BANGKO",
+        "to-be-paid-out": "Yes"
+    },
+    "relationships": {
+        "application": {
+            "data": {
+                "type": "applications",
+                "id": "{{ $applicationId }}"
+            }
+        },
+        "kind": {
+            "data": {
+                "type": "kinds",
+                "id": "{{ $kindId }}"
+            }
+        },
+        "people": {
+            "data": [
+                @foreach ($people as $personId)
+                {
+                    "type": "people",
+                    "id": "{{ $personId }}"
+                }
+                @unless($loop->last),@endunless
+                @endforeach
+            ]
+        }
+    }
+}

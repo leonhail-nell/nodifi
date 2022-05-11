@@ -1,0 +1,48 @@
+{
+    "type": "leads",
+    @unless (isset($attributes))
+    "attributes": {
+        "application-type": "Consumer - Individual",
+        "loan-type": "Asset Finance",
+        "form": null,
+        "form-version": 1,
+        "finance-for-business-purposes": "No",
+        "person-1-first-name": "Juan",
+        "person-1-middle-name": "Miguel",
+        "person-1-last-name": "Luna",
+        "person-1-email": "juanmiguellunasample@example.com",
+        "person-1-mobile": "0400111222",
+        "person-1-other-phone": "0400111222",
+        "person-1-address-1-street-number": "962a",
+        "person-1-address-1-street-name": "South",
+        "person-1-address-1-street-type": "Road",
+        "person-1-address-1-suburb": "Edwardstown",
+        "person-1-address-1-state": "South Australia",
+        "person-1-address-1-postcode": "5039",
+        "person-1-address-1-country": "Australia",
+        "business-1-abn-number": "1111",
+        "business-1-gst-registered": "Yes",
+        "purchase-1-purchase-price": 29000,
+        "purchase-1-nvic": "2222",
+        "purchase-1-year-of-manufacture": "2021",
+        "purchase-1-make": "Holden",
+        "purchase-1-model": "Commodore",
+        "purchase-1-variant": "SS",
+        "notes": "Sample Notes.",
+        "name": "Some Name",
+        "description": "Description.",
+        "strengths": "Strengths.",
+        "concerns": "Concerns."
+    },
+    @else
+    "attributes": @json($attributes),
+    @endunless
+    "relationships": {
+        "application": {
+            "data": {
+                "type": "applications",
+                "id": "{{ $applicationId }}"
+            }
+        }
+    }
+}

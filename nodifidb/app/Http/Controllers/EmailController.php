@@ -19,21 +19,16 @@ class EmailController extends Controller
 
     public function sendMail()
     {
-        $data = $this->data;
-
-        if (! empty($data)) {
-            if (isset($data->bcc)) {
-                Mail::to($data->to)
-                  ->bcc($data->bcc)
-                  ->send(new SendMail($data));
-            } else {
-                Mail::to($data->to)->send(new SendMail($data));
-            }
+        if (! empty($this->data)) {
+            Mail::to($this->data->to)
+                ->cc($this->data->cc ?? [])
+                ->bcc($this->data->bcc ?? [])
+                ->send(new SendMail($this->data));
         }
 
         // check for failures
         if (count(Mail::failures()) > 0) {
-            Log::info('sendMail Error.', ['data: => '.[$data]]);
+            Log::info('sendMail Error.', ['data: => '.[$this->data]]);
         }
     }
 }

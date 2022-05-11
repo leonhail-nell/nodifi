@@ -1,0 +1,181 @@
+<?php
+
+namespace Tests\Feature\Filtering;
+
+use App\Models\Application\Application;
+use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
+use Laravel\Passport\Passport;
+use Tests\Concerns\FactoryHelpers;
+use Tests\Concerns\FiltersJsonApiRequests;
+use Tests\TenantedTestCase;
+
+/**
+ * @group Filtering
+ * @group Application
+ */
+class ApplicationResourceTest extends TenantedTestCase
+{
+    use MakesJsonApiRequests;
+    use FiltersJsonApiRequests;
+
+    protected Application $resource;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        Passport::actingAs($this->resolveActor('admin'));
+
+        $this->resource = FactoryHelpers::factory('applications')->create();
+    }
+
+    /** @test */
+    public function it_locates_a_specific_application()
+    {
+        $this
+            ->withResourceType('applications')
+            ->searchWithFilter("[id={$this->resource->getKey()}]")
+            ->assertFetchedMany($this->resource);
+    }
+
+    /** @test */
+    public function it_does_not_locate_a_specific_application()
+    {
+        $this
+            ->withResourceType('applications')
+            ->searchWithFilter("[id!={$this->resource->getKey()}]")
+            ->assertFetchedNone();
+    }
+
+    /** @test */
+    public function it_locates_an_application_greater_than_a_given_id()
+    {
+        $search = $this->resource->getKey();
+        $search--;
+
+        $this
+            ->withResourceType('applications')
+            ->searchWithFilter("[id>{$search}]")
+            ->assertFetchedMany($this->resource);
+
+        $search++;
+
+        $this
+            ->withResourceType('applications')
+            ->searchWithFilter("[id>{$search}]")
+            ->assertFetchedNone();
+    }
+
+    /** @test */
+    public function it_locates_an_application_less_than_a_given_id()
+    {
+        $search = $this->resource->getKey();
+        $search++;
+
+        $this
+            ->withResourceType('applications')
+            ->searchWithFilter("[id<{$search}]")
+            ->assertFetchedMany($this->resource);
+
+        $search--;
+
+        $this
+            ->withResourceType('applications')
+            ->searchWithFilter("[id<{$search}]")
+            ->assertFetchedNone();
+    }
+
+    /** @test */
+    public function it_locates_an_application_greater_than_or_equal_to_a_given_id()
+    {
+        $search = $this->resource->getKey();
+
+        for ($i = $search - 1; $i <= $this->resource->getKey(); $i++) {
+            $this
+                ->withResourceType('applications')
+                ->searchWithFilter("[id>={$i}]")
+                ->assertFetchedMany($this->resource);
+        }
+
+        $this
+            ->withResourceType('applications')
+            ->searchWithFilter("[id>={$i}]")
+            ->assertFetchedNone();
+    }
+
+    /** @test */
+    public function it_locates_an_application_less_than_or_equal_to_a_given_id()
+    {
+        $search = $this->resource->getKey();
+
+        for ($i = $search + 1; $i >= $this->resource->getKey(); $i--) {
+            $this
+                ->withResourceType('applications')
+                ->searchWithFilter("[id<={$i}]")
+                ->assertFetchedMany($this->resource);
+        }
+
+        $this
+            ->withResourceType('applications')
+            ->searchWithFilter("[id<={$i}]")
+            ->assertFetchedNone();
+    }
+
+    /** @test */
+    public function it_locates_an_application_like_a_given_id()
+    {
+        $search = substr((string) $this->resource->getKey(), 0, -1);
+
+        $this
+            ->withResourceType('applications')
+            ->searchWithFilter("[id~{$search}]")
+            ->assertFetchedMany($this->resource);
+    }
+
+    /** @test */
+    public function it_locates_an_application_not_like_a_given_id()
+    {
+        $search = substr((string) $this->resource->getKey(), 0, -1);
+
+        $this
+            ->withResourceType('applications')
+            ->searchWithFilter("[id!~{$search}]")
+            ->assertFetchedNone();
+
+        $this
+            ->withResourceType('applications')
+            ->searchWithFilter('[id!~NODIFI]')
+            ->assertFetchedMany($this->resource);
+    }
+
+    /** @test */
+    public function it_locates_an_application_using_a_logical_or()
+    {
+        $application = FactoryHelpers::factory('applications')->create();
+
+        $this
+            ->withResourceType('applications')
+            ->searchWithFilter("[id={$this->resource->getKey()},guid={$application->guid}]")
+            ->assertFetchedMany([$this->resource, $application]);
+    }
+
+    /** @test */
+    public function it_locates_an_application_using_a_logical_and()
+    {
+        $this
+            ->withResourceType('applications')
+            ->searchWithFilter("[id={$this->resource->getKey()};guid={$this->resource->guid}]")
+            ->assertFetchedMany($this->resource);
+    }
+
+    /** @test */
+    public function it_locates_an_application_using_combined_logical_conditions()
+    {
+        $application = FactoryHelpers::factory('applications')->create();
+
+        $this
+            ->withResourceType('applications')
+            ->searchWithFilter("[id={$this->resource->getKey()};guid={$this->resource->guid}],[id={$application->getKey()};guid={$application->guid}]")
+            ->assertFetchedMany([$this->resource, $application]);
+    }
+}

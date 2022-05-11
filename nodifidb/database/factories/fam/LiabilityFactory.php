@@ -4,6 +4,7 @@
 
 use App\Models\Application\Liability;
 use Faker\Generator as Faker;
+use Tests\Concerns\FactoryHelpers;
 
 $factory->define(Liability::class, function (Faker $faker) {
     return [
@@ -18,6 +19,18 @@ $factory->define(Liability::class, function (Faker $faker) {
         'loan_account_number'   => $faker->ean8,
         'mortgage_structure'    => $faker->randomElement(config('values.mortgage_structures')),
         'other_institution'     => $faker->name,
-        'to_be_paid_out'        => $faker->randomElement(['yes', 'no']),
+        'to_be_paid_out'        => $faker->randomElement(config('values.boolean')),
     ];
 });
+
+$factory->state(Liability::class, 'with-application', fn () => [
+    'application_id' => FactoryHelpers::factory('applications'),
+]);
+
+$factory
+    ->state(Liability::class, 'null', [])
+    ->afterMakingState(Liability::class, 'null', function (Liability $liability) {
+        foreach (array_keys($liability->getAttributes()) as $attribute) {
+            $liability->setAttribute($attribute, null);
+        }
+    });

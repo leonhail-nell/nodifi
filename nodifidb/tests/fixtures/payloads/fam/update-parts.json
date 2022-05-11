@@ -1,0 +1,11 @@
+{
+    "type": "parts",
+    "id": "{{ $id }}",
+    @unless (isset($attributes))
+    "attributes": {
+        "priority": "9999"
+    }
+    @else
+    "attributes": @json($attributes)
+    @endif
+}

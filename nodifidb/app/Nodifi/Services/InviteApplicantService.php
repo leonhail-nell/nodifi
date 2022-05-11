@@ -3,7 +3,6 @@
 namespace App\Nodifi\Services;
 
 use App\Events\Application\Invited;
-use App\Http\Helpers\DataHelpers;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\TenantUserHelpers;
 use App\Models\Application\Application;

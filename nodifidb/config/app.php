@@ -265,7 +265,7 @@ return [
         // Helpers
         'CommonHelper' =>  App\Http\Helpers\JsonApi\CommonHelper::class,
         'Resources' =>  App\Http\Helpers\JsonApi\Resources::class,
-        'Flex' => App\Nodifi\Facades\Flex::class,
+        'NodifiData' => App\Nodifi\Facades\NodifiData::class,
     ],
 
 ];

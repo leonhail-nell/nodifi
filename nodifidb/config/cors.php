@@ -28,6 +28,7 @@ if (env('APP_ENV') != 'production') {
         'medezi.2nodificloud.com',
         'medezi.3nodificloud.com',
         'medezi.dev-nodifi.com.au',
+        ...explode(',', env('NC_ALLOWED_ORIGINS')),
     ]);
 }
 

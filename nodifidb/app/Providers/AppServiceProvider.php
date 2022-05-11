@@ -3,11 +3,10 @@
 namespace App\Providers;
 
 use App\Http\Controllers\EmailController;
-use App\Http\Helpers\RouteHelpers;
 use App\Http\Helpers\CommonHelpers;
+use App\Nodifi\NodifiData;
 use App\Nodifi\SimpleKyc\Contracts\Client;
 use App\Nodifi\SimpleKyc\SimpleKycClient;
-use App\Nodifi\Flex;
 use CloudCreativity\LaravelJsonApi\LaravelJsonApi;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Foundation\Application;
@@ -17,7 +16,6 @@ use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Passport\Passport;
-use Mail;
 use Queue;
 use Stancl\Tenancy\Middleware\PreventAccessFromTenantDomains;
 
@@ -48,7 +46,7 @@ class AppServiceProvider extends ServiceProvider
             );
         });
 
-        $this->app->singleton('nodifi.flex', fn () => new Flex());
+        $this->app->singleton('nodifi.data', fn () => new NodifiData());
     }
 
     /**
@@ -96,8 +94,7 @@ class AppServiceProvider extends ServiceProvider
             $tenant = explode('.', tenant()->domains[0])[0];
             $env = ucfirst(config('app.env'));
 
-            if ($env == 'Production' || $env == 'Dev'){
-
+            if ($env == 'Production' || $env == 'Dev') {
                 $emailData = [
                     'to' => config('mail.to.web_dev_support.address'),
                     // 'cc' => $cc,

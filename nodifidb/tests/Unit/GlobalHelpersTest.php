@@ -64,4 +64,58 @@ class GlobalHelpersTest extends TenantedTestCase
 
         $this->assertSame('nodifi.nodificloud.test', getNodifiCloudDomain());
     }
+
+    /** @test */
+    public function it_generates_a_token_url()
+    {
+        config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
+
+        $this->assertSame(
+            'https://nodifi.nodificloud.test?token=the-token',
+            getTokenisedUrl('https://nodifi.nodificloud.test', 'the-token')
+        );
+    }
+
+    /** @test */
+    public function it_generates_a_token_url_with_a_path()
+    {
+        config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
+
+        $this->assertSame(
+            'https://nodifi.nodificloud.test/some/delicious/path?token=the-token',
+            getTokenisedUrl('https://nodifi.nodificloud.test/some/delicious/path', 'the-token')
+        );
+    }
+
+    /** @test */
+    public function it_generates_a_token_url_with_a_query_string()
+    {
+        config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
+
+        $this->assertSame(
+            'https://nodifi.nodificloud.test/?some=parameter&token=the-token',
+            getTokenisedUrl('https://nodifi.nodificloud.test/?some=parameter', 'the-token')
+        );
+
+        $this->assertSame(
+            'https://nodifi.nodificloud.test?some=parameter&token=the-token',
+            getTokenisedUrl('https://nodifi.nodificloud.test?some=parameter', 'the-token')
+        );
+    }
+
+    /** @test */
+    public function it_generates_a_token_url_with_a_path_and_query_string()
+    {
+        config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
+
+        $this->assertSame(
+            'https://nodifi.nodificloud.test/some/delicious/path?some=parameter&token=the-token',
+            getTokenisedUrl('https://nodifi.nodificloud.test/some/delicious/path?some=parameter', 'the-token')
+        );
+
+        $this->assertSame(
+            'https://nodifi.nodificloud.test/some/delicious/path/?some=parameter&token=the-token',
+            getTokenisedUrl('https://nodifi.nodificloud.test/some/delicious/path/?some=parameter', 'the-token')
+        );
+    }
 }

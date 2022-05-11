@@ -2,9 +2,9 @@
 
 namespace Tests\Feature;
 
-use Tests\Concerns\FactoryHelpers;
 use Laravel\Socialite\Facades\Socialite;
 use Mockery as m;
+use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class SsoProviderLoginTest extends TenantedTestCase

@@ -7,6 +7,7 @@ use App\User;
 use GuzzleHttp\Client;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 
 class TenantUserHelpers
 {
@@ -108,8 +109,14 @@ class TenantUserHelpers
         return implode($pass); //turn the array into a string
     }
 
-    public static function createUsername(string $firstName, string $lastName): string
+    public static function createUsername(?string $firstName = null, ?string $lastName = null): string
     {
+        $nextId = Resources::getModel('users')->nextId();
+
+        if (blank($firstName) || blank($lastName)) {
+            return sprintf('%s.%d', Str::random(6), $nextId);
+        }
+
         [$firstName, $lastName] = array_map(function ($name) {
             // Remove unwanted characters from names and convert to lowercase
             return strtolower(preg_replace('/[^a-z0-9\.]+/i', '', $name));
