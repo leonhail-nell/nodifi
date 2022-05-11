@@ -11,43 +11,94 @@
 			<p>The service provides a way for an app user to invite an additional user (existing or new) to edit his application. </p>
 			<p>This is a <code>route service</code> which means this runs in a separate request i.e. <code>POST run/invite</code>.</p>
 
-			<h4 id="request">Sample request</h4>
-
+			<h4 id="list-email-templates">List of Email Templates</h4>
 			<div class="table-responsive mb-5">
-				<table class="table table-striped table-sm">
+			    <table class="table table-striped table-sm">
+				   	<thead>
+				      <tr>
+				         <th>Slug</th>
+				         <th>Description</th>
+				      </tr>
+				   	</thead>
+				   	<tbody>
+					  <tr>
+				         <td><span class="resource-endpoint"><code>tenant-default</code></span></td>
+				         <td><span class="resource-description">Default template used for Invite To Application service.</span></td>
+				      </tr>
+					</tbody>
+			    </table>
+			</div>
+			 
+			<h4 id="list-email-templates">List of SMS Templates</h4>
+			<div class="table-responsive mb-5">
+				 <table class="table table-striped table-sm">
+						<thead>
+					   <tr>
+						  <th>Slug</th>
+						  <th>Description</th>
+					   </tr>
+						</thead>
+						<tbody>
+					   <tr>
+						  <td><span class="resource-endpoint"><code>tenant-default</code></span></td>
+						  <td><span class="resource-description">Default template used for Invite To Application service.</span></td>
+					   </tr>
+					 </tbody>
+				 </table>
+			 </div>
+			 
+			 @include('api-docs.bits.resource-headers', ['data' => $data])
+			 
+			 <h4 id="resource-request">Requests</h4>
+
+			 <div class="table-responsive mb-5">
+				 <table class="table table-striped table-sm">
 					<thead>
-						<tr>
-							<th>Method</th>
-							<th>Endpoint</th>
-							<th></th>
-						</tr>
+					   <tr>
+						  <th>Method</th>
+						  <th>Endpoint</th>
+						  <th>Description</th>
+						  <th></th>
+					   </tr>
 					</thead>
 					<tbody>
-						<tr>
-							<td><span class="method">Post</span></td>
-							<td><span class="endpoint"><code>run/invite</code></span></td>
-						</tr>
+					   <tr>
+						  <td><span class="resource-method">Post</span></td>
+						  <td><span class="resource-endpoint"><code>run/invite</code></span></td>
+						  <td><span class="resource-description">Sends an email/sms to the additional applicant to edit an existing application.</span></td>
+						  <td><a class="btn btn-tertiary" href="#example-post">Go To Example</a></td>
+					   </tr>
 					</tbody>
-				</table>
-			</div>
-
-			<p>
-
-				<h5>Request body:</h5>
-
-				<pre>
-					<code>
-@include('api-docs.resources.services.invite-to-app')
-					</code>
-				</pre>
-
-				<b>Notes:</b>
-
+				 </table>
+			 </div>
+			
+			 <h4>Example</h4>
+			 
+			 <div class="example" id="example-post">
+				<h6><span class="example-method">Post</span> <code>run/invite</code></span></h6>
 				<p>
-					<code>application</code> and <code>email</code> are required data, the rest are optional.
+					<h5>Request body:</h5>
+	
+					<pre>
+						<code>
+@include('api-docs.resources.services.invite-to-app')
+						</code>
+					</pre>
+	
+					<b>Notes:</b>
+	
+					<ul>
+						<li><code>email-template</code> can be null if the <code>sms-template</code> have value.</li>
+						<li><code>sms-template</code> can be null if the <code>email-template</code> have value.</li>
+						<li><code>email-template</code> and <code>sms-template</code> cannot be both null.</li>
+					</ul>
 				</p>
+				
+				
+				</div>
 
-			</p>
+
+			
 
 		</div>
 

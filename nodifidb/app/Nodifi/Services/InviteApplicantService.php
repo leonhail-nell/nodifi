@@ -9,57 +9,93 @@ use App\Models\Application\Application;
 use App\Nodifi\Service;
 use App\Rules\NodifiCloudDomain;
 use App\User;
+use App\Jobs\SendInviteToEditEmail;
+use App\Jobs\SendInviteToEditSMS;
+use App\Traits\EmailData;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 
 // applications. query service
 class InviteApplicantService extends Service
 {
+    use EmailData;
+    
     protected $name = 'invite';
 
     protected function runService()
     {
         $this->validate();
 
-        $application = Resources::getClass('applications')::find($this->data('data.application'));
+        $this->application = Resources::getClass('applications')::where('guid',$this->data('data.application'))->first();
 
-        if (! $application->accessible('update')) {
+        if (! $this->application->accessible('update')) {
             $this->responseStatus = 403;
             $this->responseData = [
                 'message' => 'Forbidden Access. You cannot invite user to this application. You do not own nor have access to this application.',
             ];
-
             return;
         }
 
-        $application->users()->save(
-            $user = $this->getUser()
+        $this->application->users()->save(
+            $this->user = $this->getUser()
         );
 
-        event(new Invited($user, $application, $this->data('data.redirect-url')));
+        $this->setGuestAppOwner();
+        
+        $this->emailData = [
+            'user'          => $this->user, 
+            'application'   => $this->application, 
+            'urlRedirect'   => $this->data('data.redirect-url'),
+            'template'      => $this->data('data.email-template')
+        ];
+
+        $this->emailData['body'] = $this->getInviteApplicantEmailBody($this->emailData);
+    
+        $this->dipatchEmailInvite();
+        
+        $this->dispatchSMSInvite();
+        
+        event(new Invited($this->user, $this->application, $this->data('data.redirect-url')));
 
         $this->responseData = [
             'message' => 'Successfully invited user to application.',
             'data' => [
-                'user' => $user->id,
-                'email' => $user->email,
-                'application' => $application->id,
+                'user' => $this->user->id,
+                'email' => $this->user->email,
+                'application' => $this->application->id,
             ],
         ];
     }
 
     private function validate()
     {
+        $template = config('nodifi-api-service-invite.templates');
+
         $validator = Validator::make($this->data('data'), [
             'application' => [
                 'required',
-                Rule::exists(Application::class, 'id'),
+                Rule::exists(Application::class, 'guid'),
             ],
             'email' => ['required', 'email'],
             'redirect-url' => [
                 'sometimes',
                 new NodifiCloudDomain,
             ],
+            'email-template' => [
+              'present',
+              'required_if:sms-template,null',
+              'nullable',
+              'rule' => 'in:'. DataHelpers::implodeConfigValues($template, 'email'),
+            ],
+            'sms-template' => [
+              'present',
+              'required_if:email-template,null',
+              'nullable',
+              'rule' => 'in:'. DataHelpers::implodeConfigValues($template, 'sms'),
+            ],
+            'first-name' => ['required'],
+            'last-name' => ['required'],
+            'mobile-phone' => ['required_with:sms-template']
         ]);
 
         if ($validator->fails()) {
@@ -78,5 +114,34 @@ class InviteApplicantService extends Service
                 $this->data('data.last-name')
             ),
         ]);
+    }
+
+    private function dipatchEmailInvite()
+    {
+       
+        if (blank($this->data('data.email-template'))) return;
+        dispatch(new SendInviteToEditEmail($this->emailData));
+
+    }
+
+    private function dispatchSMSInvite() : void
+    {
+        if (blank($this->data('data.sms-template'))) return;
+
+        dispatch(new SendInviteToEditSMS([
+            'firstName' => $this->data('data.first-name'),
+            'mobile' => $this->data('data.mobile-phone'),
+            'url' => $this->emailData['body']['url'] ?? null,
+            'template' => $this->data('data.sms-template'),
+            'sender' => $this->application->group->name
+        ]));
+
+    }
+
+    private function setGuestAppOwner() : void
+    {
+        if(blank($this->application->owner)){
+            $this->application->owner()->associate($this->user)->save();
+        }
     }
 }
