@@ -10,5 +10,5 @@ class Director extends FlexibleDataTransferObject
 
     public string $x_Director;
 
-    public string $appointmentDate;
+    public ?string $appointmentDate;
 }

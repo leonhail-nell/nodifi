@@ -14,10 +14,10 @@ class SelfEmployed extends FlexibleDataTransferObject
 
     public string $occupation;
 
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\SelfEmployed\BusinessIncome[] */
-    public array $businessIncome;
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\SelfEmployed\BusinessIncome[]|null */
+    public ?array $businessIncome;
 
-    public BusinessIncomePrevious $businessIncomePrevious;
+    public ?BusinessIncomePrevious $businessIncomePrevious;
 
-    public BusinessIncomeRecent $businessIncomeRecent;
+    public ?BusinessIncomeRecent $businessIncomeRecent;
 }

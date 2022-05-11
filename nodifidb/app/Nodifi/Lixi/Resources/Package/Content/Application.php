@@ -45,8 +45,8 @@ class Application extends FlexibleDataTransferObject
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset[]|null */
     public $realEstateAsset;
 
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedCompany[] */
-    public array $relatedCompany;
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedCompany[]|null */
+    public ?array $relatedCompany;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedPerson[]|null */
     public ?array $relatedPerson;

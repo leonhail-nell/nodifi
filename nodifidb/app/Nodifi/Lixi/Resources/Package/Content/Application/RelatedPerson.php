@@ -10,6 +10,8 @@ class RelatedPerson extends FlexibleDataTransferObject
 {
     public string $uniqueID;
 
+    public ?string $dateOfBirth;
+
     public ?Contact $contact;
 
     public ?PersonName $personName;

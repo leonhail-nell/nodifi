@@ -8,7 +8,7 @@ class RegularyRepayment extends FlexibleDataTransferObject
 {
     public int $sequenceNumber;
 
-    public string $uniqueID;
+    public ?string $uniqueID;
 
     public float $amount;
 

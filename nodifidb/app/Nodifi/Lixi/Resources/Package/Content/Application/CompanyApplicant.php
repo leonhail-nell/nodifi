@@ -39,7 +39,7 @@ class CompanyApplicant extends FlexibleDataTransferObject
 
     public ?string $GSTRegisteredDate;
 
-    public string $governmentOrganisation;
+    public ?string $governmentOrganisation;
 
     public ?string $isExistingCustomer;
 
@@ -70,7 +70,7 @@ class CompanyApplicant extends FlexibleDataTransferObject
 
     public Contact $contact;
 
-    public DeclaredIncome $declaredIncome;
+    public ?DeclaredIncome $declaredIncome;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\Director[]|null */
     public $director;

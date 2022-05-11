@@ -7,5 +7,5 @@ use App\Nodifi\Lixi\Resources\Asset;
 
 class FinancialAsset extends Asset
 {
-    public AccountNumber $accountNumber;
+    public ?AccountNumber $accountNumber;
 }
