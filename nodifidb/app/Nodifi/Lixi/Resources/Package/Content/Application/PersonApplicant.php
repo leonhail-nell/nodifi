@@ -3,6 +3,8 @@
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Contact;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\SubmittedPreviousApplicationToThisLender;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\SubmittedSimilarApplicationToOtherLenders;
 use App\Nodifi\Lixi\Resources\PersonName;
 use App\Nodifi\Lixi\Resources\Privacy;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
@@ -51,4 +53,18 @@ class PersonApplicant extends FlexibleDataTransferObject
 
     /** @var \App\Nodifi\Lixi\Resources\ProofOfIdentity[]|null */
     public $proofOfIdentity;
+
+    public ?string $aboriginalOrTorresStraitIslander;
+
+    public ?string $hasAdditionalCitizenship;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\AdditionalCitizenship[]|null */
+    public ?array $additionalCitizenship;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\AdditionalForeignResidency[]|null */
+    public ?array $additionalForeignResidency;
+
+    public ?SubmittedPreviousApplicationToThisLender $submittedPreviousApplicationToThisLender;
+
+    public ?SubmittedSimilarApplicationToOtherLenders $submittedSimilarApplicationToOtherLenders;
 }

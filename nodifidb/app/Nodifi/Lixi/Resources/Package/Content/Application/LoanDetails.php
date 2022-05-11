@@ -4,6 +4,7 @@ namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
 use App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\Borrowers;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\LoanPurpose;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\ProposedRepayment;
 use App\Nodifi\Lixi\Resources\Package\Term;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
@@ -26,18 +27,17 @@ class LoanDetails extends FlexibleDataTransferObject
     public ?float $balloonRepaymentAmount;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\DiscountMargin[]|null */
-    public $discountMargin;
+    public ?array $discountMargin;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\LendingPurpose[]|null */
-    public $lendingPurpose;
+    public ?array $lendingPurpose;
 
     public ?LoanPurpose $loanPurpose;
 
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\ProposedRepayment|null */
-    public $proposedRepayment;
+    public ?ProposedRepayment $proposedRepayment;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\RateComposition[]|null */
-    public $rateComposition;
+    public ?array $rateComposition;
 
     public Term $term;
 

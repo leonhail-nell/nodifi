@@ -15,6 +15,8 @@ class RealEstateAsset extends FlexibleDataTransferObject
 
     public ?string $x_Address;
 
+    public ?string $occupancy;
+
     public ?string $primaryPurpose;
 
     public ?string $primaryUsage;
