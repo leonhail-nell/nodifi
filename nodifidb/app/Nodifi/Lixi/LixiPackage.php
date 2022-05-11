@@ -26,6 +26,18 @@ class LixiPackage
         return $this->package->content->application;
     }
 
+    /**
+     * @return \App\Nodifi\Lixi\Resources\Package\Attachment[]
+     */
+    public function attachments(): array
+    {
+        if (! $attachments = data_get($this->package, 'attachment')) {
+            return [];
+        }
+
+        return $attachments;
+    }
+
     protected function normalise(array $payload): array
     {
         $result = [];
@@ -37,6 +49,10 @@ class LixiPackage
 
             if (Str::startsWith($key, '@')) {
                 $key = Str::after($key, '@');
+            }
+
+            if ($key === '$') {
+                $key = 'path';
             }
 
             if (! Str::startsWith($key, $this->safeKeyPrefixes())) {

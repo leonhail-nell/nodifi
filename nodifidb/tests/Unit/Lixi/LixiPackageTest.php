@@ -4,6 +4,7 @@ namespace Tests\Unit\Lixi;
 
 use App\Nodifi\Lixi\LixiPackage;
 use App\Nodifi\Lixi\Resources\Package;
+use App\Nodifi\Lixi\Resources\Package\Attachment;
 use App\Nodifi\Lixi\Resources\Package\Content;
 use App\Nodifi\Lixi\Resources\Package\Content\Application;
 use Tests\Concerns\HasPayloads;
@@ -31,6 +32,10 @@ class LixiPackageTest extends TestCase
         $this->assertInstanceOf(Content::class, $package->package->content);
         $this->assertInstanceOf(Application::class, $package->package->content->application);
         $this->assertInstanceOf(Application::class, $package->application());
+
+        if (! empty($package->attachments())) {
+            $this->assertContainsOnlyInstancesOf(Attachment::class, $package->attachments());
+        }
     }
 
     public function lixiPackageProvider(): iterable

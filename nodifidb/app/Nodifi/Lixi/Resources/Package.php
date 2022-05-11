@@ -12,6 +12,9 @@ class Package extends FlexibleDataTransferObject
 {
     public string $productionData;
 
+    /** @var \App\Nodifi\Lixi\Resources\Package\Attachment[]|null */
+    public ?array $attachment;
+
     public Content $content;
 
     public Instructions $instructions;
