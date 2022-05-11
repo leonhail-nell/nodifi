@@ -11,4 +11,6 @@ class Privacy extends FlexibleDataTransferObject
     public ?string $creditAuthoritySigned;
 
     public ?string $privacyActConsentSigned;
+
+    public ?string $shareCreditContractWithGuarantors;
 }

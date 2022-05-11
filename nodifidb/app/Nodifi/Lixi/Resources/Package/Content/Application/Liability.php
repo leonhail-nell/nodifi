@@ -13,6 +13,8 @@ class Liability extends FlexibleDataTransferObject
 
     public ?float $annualInterestRate;
 
+    public ?string $fastRefinance;
+
     public ?string $closingOnSettlement;
 
     public ?float $originalAmount;

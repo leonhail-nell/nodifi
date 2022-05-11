@@ -8,6 +8,8 @@ abstract class Equipment extends FlexibleDataTransferObject
 {
     public string $type;
 
+    public ?string $condition;
+
     public ?int $quantity;
 
     public ?string $serialNumber;

@@ -15,4 +15,6 @@ abstract class Expense extends FlexibleDataTransferObject
     public string $category;
 
     public string $frequency;
+
+    public ?string $description;
 }

@@ -8,7 +8,11 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class Employment extends FlexibleDataTransferObject
 {
-    public int $sequenceNumber;
+    public ?int $sequenceNumber;
+
+    public ?string $ANZSCOOccupationCode;
+
+    public ?string $occupation;
 
     public ?PAYG $PAYG;
 

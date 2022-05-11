@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
+use App\Nodifi\Lixi\Resources\AccountNumber;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\Borrowers;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\LoanPurpose;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\ProposedRepayment;
@@ -20,9 +21,17 @@ class LoanDetails extends FlexibleDataTransferObject
 
     public ?string $productName;
 
+    public ?string $productSubCategory;
+
     public ?string $estimatedSettlementDate;
 
     public ?float $amountRequested;
+
+    public ?float $amountToBeFinanced;
+
+    public ?string $funder;
+
+    public ?string $lenderDDORequirementsSatisfied;
 
     public ?float $balloonRepaymentAmount;
 
@@ -45,4 +54,8 @@ class LoanDetails extends FlexibleDataTransferObject
 
     /** @var \App\Nodifi\Lixi\Resources\Security[]|null */
     public ?array $security;
+
+    public ?string $loyaltyProgramNumber;
+
+    public ?AccountNumber $accountNumber;
 }

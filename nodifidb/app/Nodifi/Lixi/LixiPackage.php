@@ -72,13 +72,18 @@ class LixiPackage
     {
         return [
             'ABN',
+            'AFSL',
             'ANZ',
+            'ATO',
             'AUD',
             'BSB',
+            'CRM',
+            'EFTPOS',
             'GICS',
             'GST',
             'IT',
             'LIXI',
+            'LOS',
             'OECD',
             'PAYG',
             'POBox',

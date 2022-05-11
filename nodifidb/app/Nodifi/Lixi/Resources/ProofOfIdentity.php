@@ -13,4 +13,8 @@ class ProofOfIdentity extends FlexibleDataTransferObject
     public string $documentNumber;
 
     public string $documentType;
+
+    public ?string $expiryMonth;
+
+    public ?string $expiryYear;
 }

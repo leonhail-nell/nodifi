@@ -2,6 +2,9 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content;
 
+use App\Nodifi\Lixi\Resources\Package\Content\Application\BusinessChannel;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\Declarations;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\Overview;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\SalesChannel;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Summary;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
@@ -15,6 +18,19 @@ class Application extends FlexibleDataTransferObject
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Address[] */
     public ?array $address;
 
+    public ?BusinessChannel $businessChannel;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyFinancials[]|null */
+    public ?array $companyFinancials;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\CustomerTransactionAnalysis[]|null */
+    public ?array $customerTransactionAnalysis;
+
+    public ?Declarations $declarations;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\DepositAccountDetails[]|null */
+    public ?array $depositAccountDetails;
+
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Household[]|null */
     public ?array $household;
 
@@ -23,6 +39,8 @@ class Application extends FlexibleDataTransferObject
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset[] */
     public ?array $nonRealEstateAsset;
+
+    public ?Overview $overview;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\OtherIncome[]|null */
     public ?array $otherIncome;

@@ -15,4 +15,7 @@ class PAYG extends FlexibleDataTransferObject
     public ?Duration $duration;
 
     public ?Income $income;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\PAYG\ATOIncomeStatement[]|null */
+    public ?array $ATOIncomeStatement;
 }

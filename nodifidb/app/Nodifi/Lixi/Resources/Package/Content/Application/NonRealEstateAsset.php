@@ -20,6 +20,10 @@ class NonRealEstateAsset extends FlexibleDataTransferObject
 
     public ?string $x_VendorTaxInvoice;
 
+    public ?string $x_CustomerTransactionAnalysis;
+
+    public ?string $assetReferenceNumber;
+
     public ?string $transaction;
 
     public ?string $type;

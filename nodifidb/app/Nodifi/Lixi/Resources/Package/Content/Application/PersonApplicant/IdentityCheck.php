@@ -4,9 +4,9 @@ namespace App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant;
 
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class SubmittedPreviousApplicationToThisLender extends FlexibleDataTransferObject
+class IdentityCheck extends FlexibleDataTransferObject
 {
-    public string $acknowledgement;
+    public int $sequenceNumber;
 
-    public ?string $details;
+    public string $method;
 }

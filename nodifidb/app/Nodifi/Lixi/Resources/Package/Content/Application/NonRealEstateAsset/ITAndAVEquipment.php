@@ -18,6 +18,6 @@ class ITAndAVEquipment extends Equipment
 
     public ?string $year;
 
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\ITAndAVEquipment\ExtraFeature[]|null */
+    /** @var \App\Nodifi\Lixi\Resources\ExtraFeature[]|null */
     public ?array $extraFeature;
 }

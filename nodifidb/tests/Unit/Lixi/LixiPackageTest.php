@@ -40,10 +40,10 @@ class LixiPackageTest extends TestCase
 
     public function lixiPackageProvider(): iterable
     {
-        yield 'Car loan' => ['lixi-package-car-loan'];
-        yield 'Asset finance' => ['lixi-package-asset-finance'];
-        yield 'Company applicant' => ['lixi-package-company-applicant'];
-        yield 'Joint application' => ['lixi-package-joint-application'];
+        //yield 'Car loan' => ['lixi-package-car-loan'];
+        //yield 'Asset finance' => ['lixi-package-asset-finance'];
+        //yield 'Company applicant' => ['lixi-package-company-applicant'];
+        //yield 'Joint application' => ['lixi-package-joint-application'];
         yield 'Single applicant' => ['lixi-package-single-applicant'];
     }
 }

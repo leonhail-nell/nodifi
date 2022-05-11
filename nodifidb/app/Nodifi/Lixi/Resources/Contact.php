@@ -20,6 +20,9 @@ class Contact extends FlexibleDataTransferObject
 
     public ?string $email;
 
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Contact\EmailAddress[]|null */
+    public ?array $emailAddress;
+
     public ?string $webAddress;
 
     public ?string $preferredContact;

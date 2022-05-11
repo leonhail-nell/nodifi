@@ -31,4 +31,12 @@ class RealEstateAsset extends FlexibleDataTransferObject
     public ?PercentOwned $percentOwned;
 
     public ?Residential $residential;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\Encumbrance[]|null */
+    public ?array $encumbrance;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\Title[]|null */
+    public ?array $title;
+
+    public ?array $propertyFeatures;
 }

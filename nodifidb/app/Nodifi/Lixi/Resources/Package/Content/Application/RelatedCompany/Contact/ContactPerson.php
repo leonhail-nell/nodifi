@@ -9,4 +9,6 @@ class ContactPerson extends PersonName
     public ?string $x_ContactPerson;
 
     public ?string $role;
+
+    public ?string $email;
 }

@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Lixi\Resources\Package;
 
+use App\Nodifi\Lixi\Resources\Duration;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class Term extends FlexibleDataTransferObject
@@ -24,4 +25,8 @@ class Term extends FlexibleDataTransferObject
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\Term\DistinctLoanPeriod[]|null */
     public ?array $distinctLoanPeriod;
+
+    public ?string $loanReviewDate;
+
+    public ?Duration $loanReviewPeriod;
 }
