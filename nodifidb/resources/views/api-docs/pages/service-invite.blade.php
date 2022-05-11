@@ -53,22 +53,22 @@
 
 			 <div class="table-responsive mb-5">
 				 <table class="table table-striped table-sm">
-						<thead>
+					<thead>
 					   <tr>
 						  <th>Method</th>
 						  <th>Endpoint</th>
 						  <th>Description</th>
 						  <th></th>
 					   </tr>
-						</thead>
-						<tbody>
+					</thead>
+					<tbody>
 					   <tr>
 						  <td><span class="resource-method">Post</span></td>
 						  <td><span class="resource-endpoint"><code>run/invite</code></span></td>
 						  <td><span class="resource-description">Sends an email/sms to the additional applicant to edit an existing application.</span></td>
 						  <td><a class="btn btn-tertiary" href="#example-post">Go To Example</a></td>
 					   </tr>
-					 </tbody>
+					</tbody>
 				 </table>
 			 </div>
 			
