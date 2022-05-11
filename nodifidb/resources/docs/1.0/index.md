@@ -6,7 +6,7 @@
     - [Console Commands](/{{route}}/{{version}}/commands)
     - [Validation Engine](/{{route}}/{{version}}/validation_engine)
     - [Postman](/{{route}}/{{version}}/postman)
-    - [Deployments](/{{route}}/{{version}}/aaa)
+    - [Deployments](/{{route}}/{{version}}/deployments)
 - ## Resources
     - [New Resource Setup](/{{route}}/{{version}}/resources/new)
     - [Reference Resources](/{{route}}/{{version}}/resources/reference)
