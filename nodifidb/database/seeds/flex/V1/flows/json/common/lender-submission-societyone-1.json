@@ -94,11 +94,16 @@
                                             "name": "label",
                                             "value": "Back to Indicative Quote"
                                         },
-                                        {
-                                            "context": "component",
-                                            "name": "onClick",
-                                            "value": "backToIndicativeQuote"
-                                        }
+										{
+											"context": "component",
+											"name": "onClick",
+											"value": "flexRedirect"
+										},
+										{
+											"context": "component",
+											"name": "url",
+											"value": "/{route.group-slug}/flows/b2b-consumer-personal-7/last/{route.application-guid}"
+										}
 									]
 								},
 								{
@@ -219,7 +224,12 @@
 									{
 										"context": "component",
 										"name": "onClick",
-										"value": "backToIndicativeQuote"
+										"value": "flexRedirect"
+									},
+									{
+										"context": "component",
+										"name": "url",
+										"value": "/{route.group-slug}/flows/b2b-consumer-personal-7/last/{route.application-guid}"
 									}
 								]
 							},
@@ -340,7 +350,12 @@
 									{
 										"context": "component",
 										"name": "onClick",
-										"value": "backToIndicativeQuote"
+										"value": "flexRedirect"
+									},
+									{
+										"context": "component",
+										"name": "url",
+										"value": "/{route.group-slug}/flows/b2b-consumer-personal-7/last/{route.application-guid}"
 									}
 								]
 							},
@@ -461,7 +476,12 @@
 									{
 										"context": "component",
 										"name": "onClick",
-										"value": "backToIndicativeQuote"
+										"value": "flexRedirect"
+									},
+									{
+										"context": "component",
+										"name": "url",
+										"value": "/{route.group-slug}/flows/b2b-consumer-personal-7/last/{route.application-guid}"
 									}
 								]
 							},
