@@ -6,5 +6,5 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 abstract class Asset extends FlexibleDataTransferObject
 {
-    public ?string $type;
+    public ?string $description;
 }

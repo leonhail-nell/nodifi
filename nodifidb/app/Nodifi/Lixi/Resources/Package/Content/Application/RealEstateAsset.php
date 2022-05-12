@@ -9,7 +9,7 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class RealEstateAsset extends FlexibleDataTransferObject
 {
-    public int $sequenceNumber;
+    public ?int $sequenceNumber;
 
     public ?string $uniqueID;
 

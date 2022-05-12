@@ -2,25 +2,30 @@
 
 namespace App\Nodifi\Lixi\Resources;
 
+use App\Nodifi\Lixi\Concerns\ParsesDates;
+use App\Nodifi\Lixi\Concerns\Sequenced;
+use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
+use DateTimeImmutable;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class Payment extends FlexibleDataTransferObject
 {
-    public int $sequenceNumber;
+    use ParsesDates;
+    use Sequenced;
+    use UniquelyIdentified;
 
-    public string $uniqueID;
+    public ?float $amount;
 
-    public string $date;
+    public ?DateTimeImmutable $date;
 
-    public float $amount;
+    public ?float $GSTAmount;
 
-    public float $GSTAmount;
+    public ?float $stampDutyAmount;
 
-    public ?float $GSTRebateAmount;
-
-    public ?string $GSTRebateAmountReplacingPayment;
-
-    public ?string $GSTOnTermChargesIncluded;
-
-    public float $stampDutyAmount;
+    public function __construct(array $parameters = [])
+    {
+        parent::__construct(array_merge($parameters, [
+            'date' => $this->parseDate(data_get($parameters, 'date')),
+        ]));
+    }
 }

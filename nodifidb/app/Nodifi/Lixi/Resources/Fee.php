@@ -27,4 +27,6 @@ class Fee extends FlexibleDataTransferObject
     public ?string $startDate;
 
     public ?string $type;
+
+    public string $willNotBeRefundedConsent;
 }

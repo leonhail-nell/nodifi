@@ -6,5 +6,5 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class ImportExport extends FlexibleDataTransferObject
 {
-    public string $isInvolved;
+    public ?string $isInvolved;
 }

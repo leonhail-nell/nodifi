@@ -2,6 +2,10 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
+use App\Nodifi\Enum\Polar;
+use App\Nodifi\Lixi\Enum\AddressType;
+use App\Nodifi\Lixi\Enum\DataSource;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\Address\DXBox;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Address\NonStandard;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Address\POBox;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Address\Standard;
@@ -11,19 +15,76 @@ class Address extends FlexibleDataTransferObject
 {
     public string $uniqueID;
 
-    public string $type;
-
-    public string $suburb;
+    public string $australianPostCode;
 
     public string $australianState;
 
-    public string $australianPostCode;
+    public ?string $city;
 
     public string $country;
 
-    public ?Standard $standard;
+    public ?DataSource $dataSource;
+
+    public ?string $GNAF_ID;
+
+    public ?string $LGAName;
+
+    public ?float $latitude;
+
+    public ?float $longitude;
+
+    public ?string $overseasPostCode;
+
+    public ?string $overseasSate;
+
+    public string $suburb;
+
+    public ?Polar $TBAAddress;
+
+    public ?AddressType $type;
+
+    public ?DXBox $DXBox;
 
     public ?NonStandard $nonStandard;
 
     public ?POBox $POBox;
+
+    public ?Standard $standard;
+
+    public function __construct(array $parameters = [])
+    {
+        parent::__construct(array_merge($parameters, [
+            'dataSource' => DataSource::tryFrom(data_get($parameters, 'dataSource')),
+            'TBAAddress' => Polar::tryFrom(data_get($parameters, 'TBAAddress')),
+            'type' => AddressType::tryFrom(data_get($parameters, 'type')),
+        ]));
+    }
+
+    public function formatted(): string
+    {
+        $result = '';
+
+        if ($this->type) {
+            if ($this->type->isStandard() && ! is_null($this->standard)) {
+                $result .= $this->standard->formatted();
+            } elseif ($this->type->isNonStandard() && ! is_null($this->nonStandard)) {
+                $result .= $this->nonStandard->formatted();
+            } elseif ($this->type->isPoBoxOrBag() && ! is_null($this->POBox)) {
+                $result .= $this->POBox->formatted();
+            } elseif ($this->type->isDxBox() && ! is_null($this->DXBox)) {
+                $result .= $this->DXBox->formatted();
+            }
+        }
+
+        if (! $this->type || ! $this->type->isNonStandard()) {
+            $result .= vsprintf(' %s %s %s %s', [
+                $this->suburb,
+                $this->australianState,
+                $this->australianPostCode,
+                $this->country,
+            ]);
+        }
+
+        return trim($result);
+    }
 }

@@ -9,4 +9,9 @@ class NonStandard extends FlexibleDataTransferObject
     public ?string $line1;
 
     public ?string $line2;
+
+    public function formatted(): string
+    {
+        return trim($line1.PHP_EOL.$line2);
+    }
 }

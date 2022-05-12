@@ -8,5 +8,5 @@ class DeclaredIncome extends Income
 {
     public float $incomeAmount;
 
-    public float $netIncomeAmount;
+    public ?float $netIncomeAmount;
 }

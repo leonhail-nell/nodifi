@@ -2,11 +2,12 @@
 
 namespace App\Nodifi\Lixi\Resources\Package;
 
+use App\Nodifi\Lixi\Concerns\Sequenced;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class Recipient extends FlexibleDataTransferObject
 {
-    public int $sequenceNumber;
+    use Sequenced;
 
-    public string $LIXICode;
+    public ?string $LIXICode;
 }

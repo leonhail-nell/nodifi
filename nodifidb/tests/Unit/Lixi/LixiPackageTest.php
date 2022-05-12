@@ -36,14 +36,22 @@ class LixiPackageTest extends TestCase
         if (! empty($package->attachments())) {
             $this->assertContainsOnlyInstancesOf(Attachment::class, $package->attachments());
         }
+
+        /*
+         *if (! empty($package->application()->address)) {
+         *    foreach ($package->application()->address as $address) {
+         *        dump($address->formatted());
+         *    }
+         *}
+         */
     }
 
     public function lixiPackageProvider(): iterable
     {
-        //yield 'Car loan' => ['lixi-package-car-loan'];
-        //yield 'Asset finance' => ['lixi-package-asset-finance'];
-        //yield 'Company applicant' => ['lixi-package-company-applicant'];
-        //yield 'Joint application' => ['lixi-package-joint-application'];
-        yield 'Single applicant' => ['lixi-package-single-applicant'];
+        yield '2521439' => ['lixi-package-mycrm-2521439'];
+        //yield '2521440' => ['lixi-package-mycrm-2521440'];
+        //yield '2521447' => ['lixi-package-mycrm-2521447'];
+        //yield '2521456' => ['lixi-package-mycrm-2521456'];
+        //yield '2521457' => ['lixi-package-mycrm-2521457'];
     }
 }

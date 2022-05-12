@@ -13,5 +13,5 @@ class Publisher extends FlexibleDataTransferObject
 
     public ?string $publishedDateTime;
 
-    public Software $software;
+    public ?Software $software;
 }

@@ -2,11 +2,12 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\Income;
 
+use App\Nodifi\Lixi\Concerns\Sequenced;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class BusinessActivityStatement extends FlexibleDataTransferObject
 {
-    public int $sequenceNumber;
+    use Sequenced;
 
     public int $quarter;
 

@@ -52,7 +52,7 @@ class LixiPackage
             }
 
             if ($key === '$') {
-                $key = 'path';
+                $key = 'text';
             }
 
             if (! Str::startsWith($key, $this->safeKeyPrefixes())) {
@@ -72,21 +72,32 @@ class LixiPackage
     {
         return [
             'ABN',
+            'ABS',
+            'ACN',
             'AFSL',
             'ANZ',
             'ATO',
             'AUD',
             'BSB',
             'CRM',
+            'DX',
             'EFTPOS',
             'GICS',
+            'GNAF',
             'GST',
             'IT',
+            'LGA',
             'LIXI',
+            'LMI',
             'LOS',
+            'LVR',
+            'NCCP',
             'OECD',
             'PAYG',
             'POBox',
+            'RBA',
+            'SMSF',
+            'TBA',
             'x_',
         ];
     }

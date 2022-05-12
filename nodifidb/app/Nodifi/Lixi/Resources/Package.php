@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Lixi\Resources;
 
+use App\Nodifi\Enum\Polar;
 use App\Nodifi\Lixi\Resources\Package\Content;
 use App\Nodifi\Lixi\Resources\Package\Instructions;
 use App\Nodifi\Lixi\Resources\Package\Publisher;
@@ -10,7 +11,7 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class Package extends FlexibleDataTransferObject
 {
-    public string $productionData;
+    public Polar $productionData;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Attachment[]|null */
     public ?array $attachment;
@@ -25,4 +26,11 @@ class Package extends FlexibleDataTransferObject
     public $recipient;
 
     public SchemaVersion $schemaVersion;
+
+    public function __construct(array $parameters = [])
+    {
+        parent::__construct(array_merge($parameters, [
+            'productionData' => Polar::tryFrom(data_get($parameters, 'productionData')),
+        ]));
+    }
 }

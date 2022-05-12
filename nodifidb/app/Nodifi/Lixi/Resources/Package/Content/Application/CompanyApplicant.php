@@ -2,87 +2,78 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
-use App\Nodifi\Lixi\Resources\Contact;
+use App\Nodifi\Enum\Polar;
+use App\Nodifi\Lixi\Concerns\ParsesDates;
+use App\Nodifi\Lixi\Concerns\Sequenced;
+use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
+use App\Nodifi\Lixi\Enum\ApplicantType;
+use App\Nodifi\Lixi\Enum\TypeOfIncorporation;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\Business;
-use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\DeclaredIncome;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\Contact;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\ExistingCustomer;
-use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\IncomeRecent;
-use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\IncomeYearToDate;
-use App\Nodifi\Lixi\Resources\Privacy;
+use DateTimeImmutable;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class CompanyApplicant extends FlexibleDataTransferObject
 {
-    public int $sequenceNumber;
+    use ParsesDates;
+    use Sequenced;
+    use UniquelyIdentified;
 
-    public string $uniqueID;
+    public ?string $x_Solicitor;
 
     public string $ABN;
 
-    public ?string $ABNVerified;
+    public ?string $ACN;
 
-    public ?string $applicantType;
-
-    public ?string $allowDirectMarketing;
+    public ?ApplicantType $applicantType;
 
     public ?string $businessName;
 
-    public string $businessNameSameAsCompanyName;
+    public ?string $companyName;
 
-    public string $businessStructure;
+    public ?DateTimeImmutable $dateRegistered;
 
-    public string $companyName;
+    public ?Polar $governmentOrganisation;
 
-    public ?string $creditStatus;
+    public ?Polar $localAgentOfForeignCompany;
 
-    public ?string $dateRegistered;
+    public ?int $numberOfCreditHistoryIssues;
 
-    public ?string $GSTRegisteredDate;
+    public Polar $primaryApplicant;
 
-    public ?string $governmentOrganisation;
+    public ?TypeOfIncorporation $typeOfIncorporation;
 
-    public ?string $isExistingCustomer;
+    public ?Business $business;
 
-    public ?int $numberOfDirectors;
+    public ?Contact $contact;
 
-    public ?int $numberOfShareholders;
+    public ?ExistingCustomer $existingCustomer;
 
-    public ?string $OECDCRSStatus;
-
-    public string $primaryApplicant;
-
-    public string $publicAuthority;
-
-    public ?string $reasonForObtainingLoan;
-
-    public ?string $registeredForGst;
-
-    public ?string $registeredInCountry;
-
-    public ?string $tradingMoreThanTwoYears;
-
-    public ?string $typeOfIncorporation;
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\AntiMoneyLaundering[]|null */
+    public ?array $antiMoneyLaundering;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\AuthorisedSignatory[]|null */
     public ?array $authorisedSignatory;
 
-    public Business $business;
-
-    public Contact $contact;
-
-    public ?DeclaredIncome $declaredIncome;
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\CreditHistory[]|null */
+    public ?array $creditHistory;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\Director[]|null */
-    public $director;
+    public ?array $director;
 
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\Income[]|null */
-    public ?array $income;
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\Partner[]|null */
+    public ?array $partner;
 
-    public ?IncomeRecent $incomeRecent;
-
-    public ?IncomeYearToDate $incomeYearToDate;
-
-    public ?Privacy $privacy;
-
-    public ?ExistingCustomer $existingCustomer;
+    public function __construct(array $parameters = [])
+    {
+        parent::__construct(array_merge($parameters, [
+            'applicantType' => ApplicantType::tryFrom(data_get($parameters, 'applicantType')),
+            'dateRegistered' => $this->parseDate(data_get($parameters, 'dateRegistered')),
+            'governmentOrganisation' => Polar::tryFrom(data_get($parameters, 'governmentOrganisation')),
+            'localAgentOfForeignCompany' => Polar::tryFrom(data_get($parameters, 'localAgentOfForeignCompany')),
+            'primaryApplicant' => Polar::tryFrom(data_get($parameters, 'primaryApplicant')),
+            'typeOfIncorporation' => TypeOfIncorporation::tryFrom(data_get($parameters, 'typeOfIncorporation')),
+        ]));
+    }
 }

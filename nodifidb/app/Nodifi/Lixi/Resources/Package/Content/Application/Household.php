@@ -2,18 +2,14 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
-use App\Nodifi\Lixi\Resources\Package\Content\Application\Household\ExpenseDetails;
+use App\Nodifi\Lixi\Concerns\Sequenced;
+use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class Household extends FlexibleDataTransferObject
 {
-    public int $sequenceNumber;
-
-    public string $uniqueID;
-
-    public ?int $numberOfAdults;
+    use Sequenced;
+    use UniquelyIdentified;
 
     public ?int $numberOfDependants;
-
-    public ExpenseDetails $expenseDetails;
 }

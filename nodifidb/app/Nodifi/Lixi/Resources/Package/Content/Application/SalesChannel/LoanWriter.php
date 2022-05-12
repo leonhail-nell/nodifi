@@ -15,6 +15,6 @@ class LoanWriter extends FlexibleDataTransferObject
 
     public Contact $contact;
 
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Contact\EmailAddress[] */
-    public array $delegatedRecipient;
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Contact\EmailAddress[]|null */
+    public ?array $delegatedRecipient;
 }

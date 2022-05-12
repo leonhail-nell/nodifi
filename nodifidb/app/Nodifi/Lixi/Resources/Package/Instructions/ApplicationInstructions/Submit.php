@@ -10,5 +10,5 @@ class Submit extends FlexibleDataTransferObject
 
     public string $isAccountVariation;
 
-    public string $isResubmission;
+    public ?string $isResubmission;
 }

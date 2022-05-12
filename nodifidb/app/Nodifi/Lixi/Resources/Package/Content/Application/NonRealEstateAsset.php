@@ -2,45 +2,67 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
+use App\Nodifi\Lixi\Concerns\Sequenced;
+use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
+use App\Nodifi\Lixi\Enum\FinancialTransactionType;
+use App\Nodifi\Lixi\Enum\NonRealEstateAssetType;
 use App\Nodifi\Lixi\Resources\EstimatedValue;
-use App\Nodifi\Lixi\Resources\Package\Content\Application\Liability\PercentOwned;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\AgriculturalAsset;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\Aircraft;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\CleaningEquipment;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\ContractDetails;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\EarthMovingMiningAndConstruction;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\FinancialAsset;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\HospitalityAndLeisure;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\Insurance;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\ITAndAVEquipment;
-use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\MotorVehicle;
-use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\OfficeEquipment;
-use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\OtherAsset;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\MaterialsHandlingAndLifting;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\MedicalEquipment;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\MobileComputing;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class NonRealEstateAsset extends FlexibleDataTransferObject
 {
-    public int $sequenceNumber;
-
-    public ?string $uniqueID;
-
-    public ?string $x_VendorTaxInvoice;
-
-    public ?string $x_CustomerTransactionAnalysis;
+    use Sequenced;
+    use UniquelyIdentified;
 
     public ?string $assetReferenceNumber;
 
-    public ?string $transaction;
+    public ?FinancialTransactionType $financialTransactionType;
 
-    public ?string $type;
+    public ?NonRealEstateAssetType $type;
+
+    public ?AgriculturalAsset $agriculturalAsset;
+
+    public ?Aircraft $aircraft;
+
+    public ?CleaningEquipment $cleaningEquipment;
 
     public ?ContractDetails $contractDetails;
 
+    public ?EarthMovingMiningAndConstruction $earthMovingMiningAndConstruction;
+
     public ?EstimatedValue $estimatedValue;
-
-    public ?ITAndAVEquipment $ITAndAVEquipment;
-
-    public ?OfficeEquipment $officeEquipment;
-
-    public ?MotorVehicle $motorVehicle;
 
     public ?FinancialAsset $financialAsset;
 
-    public ?OtherAsset $otherAsset;
+    public ?HospitalityAndLeisure $hospitalityAndLeisure;
 
-    public ?PercentOwned $percentOwned;
+    public ?ITAndAVEquipment $ITAndAVEquipment;
+
+    public ?Insurance $insurance;
+
+    public ?MaterialsHandlingAndLifting $materialsHandlingAndLifting;
+
+    public ?MedicalEquipment $medicalEquipment;
+
+    public ?MobileComputing $mobileComputing;
+
+    public function __construct(array $parameters = [])
+    {
+        parent::__construct(array_merge($parameters, [
+            'financialTransactionType' => FinancialTransactionType::tryFrom(data_get($parameters, 'financialTransactionType')),
+            'type' => NonRealEstateAssetType::tryFrom(data_get($parameters, 'type')),
+        ]));
+    }
 }

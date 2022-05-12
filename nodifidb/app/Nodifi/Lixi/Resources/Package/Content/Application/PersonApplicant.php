@@ -2,7 +2,10 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
+use App\Nodifi\Enum\Polar;
 use App\Nodifi\Lixi\Resources\Acknowledgement;
+use App\Nodifi\Lixi\Concerns\Sequenced;
+use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Contact;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\MaritalStatusDetails;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\TaxDeclarationDetails;
@@ -12,9 +15,8 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class PersonApplicant extends FlexibleDataTransferObject
 {
-    public int $sequenceNumber;
-
-    public string $uniqueID;
+    use Sequenced;
+    use UniquelyIdentified;
 
     public ?string $x_Household;
 
@@ -28,15 +30,19 @@ class PersonApplicant extends FlexibleDataTransferObject
 
     public ?string $countryOfBirth;
 
-    public string $dateOfBirth;
+    public ?string $dateOfBirth;
 
     public ?string $dateOfCitizenship;
 
-    public ?string $firstHomeBuyer;
+    public ?Polar $firstHomeBuyer;
 
     public ?string $gender;
 
-    public ?string $primaryApplicant;
+    public ?Polar $hasPreviousName;
+
+    public ?Polar $isExistingCustomer;
+
+    public ?Polar $primaryApplicant;
 
     public ?string $directorOfNonBorrowingCompany;
 
@@ -45,6 +51,8 @@ class PersonApplicant extends FlexibleDataTransferObject
     public string $maritalStatus;
 
     public ?string $residencyStatus;
+
+    public ?Polar $understandApplication;
 
     public ?string $aboriginalOrTorresStraitIslander;
 
@@ -74,8 +82,8 @@ class PersonApplicant extends FlexibleDataTransferObject
 
     public ?TaxDeclarationDetails $taxDeclarationDetails;
 
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment[] */
-    public array $employment;
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment[]|null */
+    public ?array $employment;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\NonBorrowingCompany[]|null */
     public ?array $nonBorrowingCompany;
@@ -94,4 +102,15 @@ class PersonApplicant extends FlexibleDataTransferObject
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\IndependentAdvice[]|null */
     public ?array $independentAdvice;
+
+    public function __construct(array $parameters = [])
+    {
+        parent::__construct(array_merge($parameters, [
+            'firstHomeBuyer' => Polar::tryFrom(data_get($parameters, 'firstHomeBuyer')),
+            'hasPreviousName' => Polar::tryFrom(data_get($parameters, 'hasPreviousName')),
+            'isExistingCustomer' => Polar::tryFrom(data_get($parameters, 'isExistingCustomer')),
+            'primaryApplicant' => Polar::tryFrom(data_get($parameters, 'primaryApplicant')),
+            'understandApplication' => Polar::tryFrom(data_get($parameters, 'understandApplication')),
+        ]));
+    }
 }

@@ -2,37 +2,31 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
+use App\Nodifi\Lixi\Concerns\Sequenced;
+use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
+use App\Nodifi\Lixi\Enum\ClearingFromThisLoan;
+use App\Nodifi\Lixi\Enum\LMICover;
 use App\Nodifi\Lixi\Resources\AccountNumber;
-use App\Nodifi\Lixi\Resources\Package\Content\Application\Liability\PercentOwned;
-use App\Nodifi\Lixi\Resources\Package\Term;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class Liability extends FlexibleDataTransferObject
 {
-    public int $sequenceNumber;
+    use Sequenced;
+    use UniquelyIdentified;
 
-    public ?float $annualInterestRate;
+    public ?ClearingFromThisLoan $clearingFromThisLoan;
 
-    public ?string $fastRefinance;
+    public ?float $clearingFromThisLoanAmount;
 
-    public ?string $closingOnSettlement;
-
-    public ?float $originalAmount;
-
-    public ?string $originalLoanPurpose;
-
-    public ?string $clearingFromThisLoan;
-
-    public float $outstandingBalance;
-
-    public string $type;
+    public ?LMICover $lmiCover;
 
     public ?AccountNumber $accountNumber;
 
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Liability\Repayment[] */
-    public array $repayment;
-
-    public ?PercentOwned $percentOwned;
-
-    public ?Term $remainingTerm;
+    public function __construct(array $parameters = [])
+    {
+        parent::__construct(array_merge($parameters, [
+            'clearingFromThisLoan' => ClearingFromThisLoan::tryFrom(data_get($parameters, 'clearingFromThisLoan')),
+            'LMICover' => LMICover::tryFrom(data_get($parameters, 'LMICover')),
+        ]));
+    }
 }

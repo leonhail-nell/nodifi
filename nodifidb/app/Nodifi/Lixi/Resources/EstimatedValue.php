@@ -2,17 +2,28 @@
 
 namespace App\Nodifi\Lixi\Resources;
 
+use App\Nodifi\Lixi\Concerns\ParsesDates;
+use App\Nodifi\Lixi\Enum\EstimateBasis;
+use DateTimeImmutable;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class EstimatedValue extends FlexibleDataTransferObject
 {
-    public ?float $value;
+    use ParsesDates;
 
     public ?float $balloonRVAmount;
 
-    public ?string $balloonRVInputPattern;
+    public ?EstimateBasis $estimateBasis;
 
-    public ?string $estimateBasis;
+    public ?float $value;
 
-    public ?string $estimateMethodology;
+    public ?DateTimeImmutable $valuedDate;
+
+    public function __construct(array $parameters = [])
+    {
+        parent::__construct(array_merge($parameters, [
+            'estimateBasis' => EstimateBasis::tryFrom(data_get($parameters, 'estimateBasis')),
+            'valuedDate' => $this->parseDate(data_get($parameters, 'valuedDate')),
+        ]));
+    }
 }

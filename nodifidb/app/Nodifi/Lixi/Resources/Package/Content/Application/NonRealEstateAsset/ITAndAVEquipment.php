@@ -2,22 +2,16 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset;
 
-class ITAndAVEquipment extends Equipment
+use App\Nodifi\Lixi\Enum\ITAndAVEquipmentType;
+
+class ITAndAVEquipment extends Asset
 {
-    public ?string $excessUsageCalculationMethod;
+    public ?ITAndAVEquipmentType $type;
 
-    public ?int $includedUsage;
-
-    public ?string $make;
-
-    public ?string $model;
-
-    public ?int $usageAtStart;
-
-    public ?string $usageUnitOfMeasurement;
-
-    public ?string $year;
-
-    /** @var \App\Nodifi\Lixi\Resources\ExtraFeature[]|null */
-    public ?array $extraFeature;
+    public function __construct(array $parameters = [])
+    {
+        parent::__construct(array_merge($parameters, [
+            'type' => ITAndAVEquipmentType::tryFrom(data_get($parameters, 'type')),
+        ]));
+    }
 }

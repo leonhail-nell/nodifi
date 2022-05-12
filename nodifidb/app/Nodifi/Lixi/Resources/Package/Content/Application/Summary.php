@@ -6,6 +6,6 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class Summary extends FlexibleDataTransferObject
 {
-    /** @var \App\Nodifi\Lixi\Resources\Fee[] */
-    public $fee;
+    /** @var \App\Nodifi\Lixi\Resources\Fee[]|null */
+    public ?array $fee;
 }

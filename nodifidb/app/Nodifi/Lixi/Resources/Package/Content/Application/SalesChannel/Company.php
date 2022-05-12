@@ -17,5 +17,5 @@ class Company extends FlexibleDataTransferObject
 
     public ?string $companyName;
 
-    public Contact $contact;
+    public ?Contact $contact;
 }

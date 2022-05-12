@@ -2,13 +2,17 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedCompany\Contact;
 
-use App\Nodifi\Lixi\Resources\PersonName;
+use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class ContactPerson extends PersonName
+class ContactPerson extends FlexibleDataTransferObject
 {
     public ?string $x_ContactPerson;
 
+    public ?string $firstName;
+
+    public ?string $nameTitle;
+
     public ?string $role;
 
-    public ?string $email;
+    public ?string $surname;
 }

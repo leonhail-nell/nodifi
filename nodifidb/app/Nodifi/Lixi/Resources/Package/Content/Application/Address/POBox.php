@@ -6,9 +6,14 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class POBox extends FlexibleDataTransferObject
 {
-    public string $exchange;
+    public ?string $exchange;
 
-    public string $type;
+    public ?string $number;
 
-    public string $number;
+    public ?string $type;
+
+    public function formatted(): string
+    {
+        return trim("{$type} {$number} {$exchange}");
+    }
 }

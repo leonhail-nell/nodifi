@@ -2,15 +2,45 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\ProposedRepayment;
 
+use App\Nodifi\Enum\Polar;
+use App\Nodifi\Lixi\Concerns\ParsesDates;
+use App\Nodifi\Lixi\Concerns\Sequenced;
+use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
+use App\Nodifi\Lixi\Enum\Frequency;
+use DateTimeImmutable;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class RegularyRepayment extends FlexibleDataTransferObject
 {
-    public int $sequenceNumber;
+    use ParsesDates;
+    use Sequenced;
+    use UniquelyIdentified;
 
-    public ?string $uniqueID;
+    public ?float $amount;
 
-    public float $amount;
+    public ?string $dayOfMonth;
 
-    public string $frequency;
+    public ?Polar $endOfPeriod;
+
+    public ?DateTimeImmutable $firstRepaymentDate;
+
+    public ?Frequency $frequency;
+
+    public ?int $frequencyInterval;
+
+    public ?DateTimeImmutable $lastRepaymentDate;
+
+    public ?float $minimumAmount;
+
+    public ?int $totalRepayments;
+
+    public function __construct(array $parameters = [])
+    {
+        parent::__construct(array_merge($parameters, [
+            'endOfPeriod' => Polar::tryFrom(data_get($parameters, 'endOfPeriod')),
+            'firstRepaymentDate' => $this->parseDate(data_get($parameters, 'firstRepaymentDate')),
+            'frequency' => Frequency::tryFrom(data_get($parameters, 'frequency')),
+            'lastRepaymentDate' => $this->parseDate(data_get($parameters, 'lastRepaymentDate')),
+        ]));
+    }
 }

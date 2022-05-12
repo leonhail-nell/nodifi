@@ -2,31 +2,38 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\Term;
 
+use App\Nodifi\Lixi\Concerns\ParsesDates;
+use App\Nodifi\Lixi\Concerns\Sequenced;
+use App\Nodifi\Lixi\Enum\InterestType;
+use App\Nodifi\Lixi\Enum\PaymentType;
 use App\Nodifi\Lixi\Resources\Duration;
+use DateTimeImmutable;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class DistinctLoanPeriod extends FlexibleDataTransferObject
 {
-    public int $sequenceNumber;
+    use ParsesDates;
+    use Sequenced;
 
-    public string $startDate;
+    public ?string $x_RateComposition;
 
-    public string $endDate;
+    public ?DateTimeImmutable $endDate;
 
-    public string $interestType;
+    public ?InterestType $interestType;
 
-    public string $paymentType;
+    public ?PaymentType $paymentType;
 
-    public float $totalFeesAmount;
+    public ?DateTimeImmutable $startDate;
 
-    public float $totalInterestAmount;
+    public ?Duration $duration;
 
-    public int $totalRepayments;
-
-    public float $totalRepaymentsAmount;
-
-    public Duration $duration;
-
-    /** @var \App\Nodifi\Lixi\Resources\Repayment[] */
-    public array $repayment;
+    public function __construct(array $parameters = [])
+    {
+        parent::__construct(array_merge($parameters, [
+            'endDate' => $this->parseDate(data_get($parameters, 'endDate')),
+            'interestType' => InterestType::tryFrom(data_get($parameters, 'interestType')),
+            'paymentType' => PaymentType::tryFrom(data_get($parameters, 'paymentType')),
+            'startDate' => $this->parseDate(data_get($parameters, 'startDate')),
+        ]));
+    }
 }

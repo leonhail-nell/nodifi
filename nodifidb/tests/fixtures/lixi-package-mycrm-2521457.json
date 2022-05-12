@@ -1,0 +1,1044 @@
+{
+    "Package": {
+        "@ProductionData": "No",
+        "Content": {
+            "Application": {
+                "@UniqueID": "LoanScenario-2521456-",
+                "Address": [
+                    {
+                        "@AustralianPostCode": "5037",
+                        "@AustralianState": "SA",
+                        "@City": "Netley",
+                        "@Country": "AU",
+                        "@Latitude": -34.947408700,
+                        "@Longitude": 138.552336600,
+                        "@Suburb": "Netley",
+                        "@Type": "Standard",
+                        "@UniqueID": "Address_3726633",
+                        "Standard": {
+                            "@StreetName": "Marion",
+                            "@StreetNumber": "262",
+                            "@StreetType": "Road",
+                            "@Unit": ""
+                        }
+                    },
+                    {
+                        "@AustralianPostCode": "5000",
+                        "@AustralianState": "SA",
+                        "@City": "Adelaide",
+                        "@Country": "AU",
+                        "@Latitude": -34.922255800,
+                        "@Longitude": 138.596577700,
+                        "@Suburb": "",
+                        "@Type": "Standard",
+                        "@UniqueID": "Address_6460346",
+                        "Standard": {
+                            "@StreetNumber": "123",
+                            "@Unit": ""
+                        }
+                    },
+                    {
+                        "@AustralianPostCode": "5039",
+                        "@AustralianState": "SA",
+                        "@City": "EDWARDSTOWN",
+                        "@Country": "AU",
+                        "@Latitude": -34.978390400,
+                        "@Longitude": 138.573179500,
+                        "@Suburb": "EDWARDSTOWN",
+                        "@Type": "Standard",
+                        "@UniqueID": "Address_3247730",
+                        "Standard": {
+                            "@StreetName": "SOUTH",
+                            "@StreetNumber": "962",
+                            "@StreetType": "Road"
+                        }
+                    }
+                ],
+                "Household": [
+                    {
+                        "@NumberOfAdults": 1,
+                        "@NumberOfDependants": 0,
+                        "@UniqueID": "Family_4337465",
+                        "ExpenseDetails": {}
+                    }
+                ],
+                "Insurance": [
+                    {
+                        "@Description": "",
+                        "@InsuranceType": "Life Insurance",
+                        "@InsuredAmount": 4000.00,
+                        "@OtherInsurerName": "",
+                        "@UniqueID": "Insurance_7846755",
+                        "InsuredParty": [
+                            {
+                                "@x_InsuredParty": "Family_5163105"
+                            }
+                        ]
+                    }
+                ],
+                "Liability": [
+                    {
+                        "@AnnualInterestRate": 0.00,
+                        "@ClearingFromThisLoan": "No",
+                        "@ClearingFromThisLoanAmount": 2000.00,
+                        "@CreditCardType": "Visa",
+                        "@CreditLimit": 5000.00,
+                        "@HasArrears": "No",
+                        "@Type": "Credit Card",
+                        "@UniqueID": "FinancialLiability_29453484",
+                        "AccountNumber": {},
+                        "ContinuingRepayment": [
+                            {
+                                "@LoanPaymentScheduleType": "Even Total Payments",
+                                "@PaymentType": "Principal and Interest",
+                                "@TaxDeductible": "No"
+                            }
+                        ],
+                        "OriginalTerm": {
+                            "@PaymentType": "Principal and Interest",
+                            "@PaymentTypeUnits": "Years",
+                            "@TotalTermDuration": 0
+                        },
+                        "PercentOwned": {
+                            "@Proportions": "Specified",
+                            "Owner": [
+                                {
+                                    "@Percent": 100.00,
+                                    "@x_Party": "Family_5163105"
+                                }
+                            ]
+                        },
+                        "Repayment": [
+                            {
+                                "@LoanPaymentScheduleType": "Even Total Payments",
+                                "@PaymentType": "Principal and Interest",
+                                "@Regular": "Yes",
+                                "@RepaymentAmount": 360.00,
+                                "@RepaymentFrequency": "Monthly",
+                                "@TaxDeductible": "No"
+                            }
+                        ],
+                        "Security": [
+                            {
+                                "@Priority": "Registered Security"
+                            }
+                        ]
+                    },
+                    {
+                        "@AnnualInterestRate": 0.00,
+                        "@ClearingFromThisLoan": "No",
+                        "@ClearingFromThisLoanAmount": 6000.00,
+                        "@CreditLimit": 10000.00,
+                        "@Description": "Charge Card",
+                        "@HasArrears": "No",
+                        "@Type": "Other",
+                        "@UniqueID": "FinancialLiability_29453488",
+                        "AccountNumber": {},
+                        "ContinuingRepayment": [
+                            {
+                                "@LoanPaymentScheduleType": "Even Total Payments",
+                                "@PaymentType": "Principal and Interest",
+                                "@TaxDeductible": "No"
+                            }
+                        ],
+                        "OriginalTerm": {
+                            "@PaymentType": "Principal and Interest",
+                            "@PaymentTypeUnits": "Years",
+                            "@TotalTermDuration": 0
+                        },
+                        "PercentOwned": {
+                            "@Proportions": "Specified",
+                            "Owner": [
+                                {
+                                    "@Percent": 100.00,
+                                    "@x_Party": "Family_5163105"
+                                }
+                            ]
+                        },
+                        "Repayment": [
+                            {
+                                "@LoanPaymentScheduleType": "Even Total Payments",
+                                "@PaymentType": "Principal and Interest",
+                                "@Regular": "Yes",
+                                "@RepaymentAmount": 600.00,
+                                "@RepaymentFrequency": "Monthly",
+                                "@TaxDeductible": "No"
+                            }
+                        ],
+                        "Security": [
+                            {
+                                "@Priority": "Registered Security"
+                            }
+                        ]
+                    },
+                    {
+                        "@AnnualInterestRate": 0.00,
+                        "@ClearingFromThisLoan": "No",
+                        "@ClearingFromThisLoanAmount": 500.00,
+                        "@CreditLimit": 2000.00,
+                        "@HasArrears": "No",
+                        "@Type": "Store Card",
+                        "@UniqueID": "FinancialLiability_29453486",
+                        "AccountNumber": {},
+                        "ContinuingRepayment": [
+                            {
+                                "@LoanPaymentScheduleType": "Even Total Payments",
+                                "@PaymentType": "Principal and Interest",
+                                "@TaxDeductible": "No"
+                            }
+                        ],
+                        "OriginalTerm": {
+                            "@PaymentType": "Principal and Interest",
+                            "@PaymentTypeUnits": "Years",
+                            "@TotalTermDuration": 0
+                        },
+                        "PercentOwned": {
+                            "@Proportions": "Specified",
+                            "Owner": [
+                                {
+                                    "@Percent": 100.00,
+                                    "@x_Party": "Family_5163105"
+                                }
+                            ]
+                        },
+                        "Repayment": [
+                            {
+                                "@LoanPaymentScheduleType": "Even Total Payments",
+                                "@PaymentType": "Principal and Interest",
+                                "@Regular": "Yes",
+                                "@RepaymentAmount": 120.00,
+                                "@RepaymentFrequency": "Monthly",
+                                "@TaxDeductible": "No"
+                            }
+                        ],
+                        "Security": [
+                            {
+                                "@Priority": "Registered Security"
+                            }
+                        ]
+                    },
+                    {
+                        "@AnnualInterestRate": 0.00,
+                        "@ClearingFromThisLoan": "No",
+                        "@ClearingFromThisLoanAmount": 25000.00,
+                        "@CreditLimit": 25000.00,
+                        "@HasArrears": "No",
+                        "@Type": "Car Loan",
+                        "@UniqueID": "FinancialLiability_29453497",
+                        "AccountNumber": {
+                            "@FinancialInstitution": "Other",
+                            "@OtherFIName": "Metro Finance"
+                        },
+                        "ContinuingRepayment": [
+                            {
+                                "@LoanPaymentScheduleType": "Even Total Payments",
+                                "@PaymentType": "Principal and Interest",
+                                "@TaxDeductible": "No"
+                            }
+                        ],
+                        "OriginalTerm": {
+                            "@PaymentType": "Principal and Interest",
+                            "@PaymentTypeUnits": "Years",
+                            "@TotalTermDuration": 0
+                        },
+                        "PercentOwned": {
+                            "@Proportions": "Specified",
+                            "Owner": [
+                                {
+                                    "@Percent": 100.00,
+                                    "@x_Party": "Family_5163105"
+                                }
+                            ]
+                        },
+                        "Repayment": [
+                            {
+                                "@LoanPaymentScheduleType": "Even Total Payments",
+                                "@PaymentType": "Principal and Interest",
+                                "@Regular": "Yes",
+                                "@RepaymentAmount": 550.00,
+                                "@RepaymentFrequency": "Monthly",
+                                "@TaxDeductible": "No"
+                            }
+                        ],
+                        "Security": [
+                            {
+                                "@Priority": "Registered Security"
+                            }
+                        ]
+                    },
+                    {
+                        "@AnnualInterestRate": 0.00,
+                        "@ClearingFromThisLoan": "No",
+                        "@ClearingFromThisLoanAmount": 3000.00,
+                        "@CreditLimit": 3000.00,
+                        "@HasArrears": "No",
+                        "@Type": "Personal Loan",
+                        "@UniqueID": "FinancialLiability_29453499",
+                        "AccountNumber": {
+                            "@FinancialInstitution": "Other",
+                            "@OtherFIName": "Pepper Money"
+                        },
+                        "ContinuingRepayment": [
+                            {
+                                "@LoanPaymentScheduleType": "Even Total Payments",
+                                "@PaymentType": "Principal and Interest",
+                                "@TaxDeductible": "No"
+                            }
+                        ],
+                        "OriginalTerm": {
+                            "@PaymentType": "Principal and Interest",
+                            "@PaymentTypeUnits": "Years",
+                            "@TotalTermDuration": 0
+                        },
+                        "PercentOwned": {
+                            "@Proportions": "Specified",
+                            "Owner": [
+                                {
+                                    "@Percent": 100.00,
+                                    "@x_Party": "Family_5163105"
+                                }
+                            ]
+                        },
+                        "Repayment": [
+                            {
+                                "@LoanPaymentScheduleType": "Even Total Payments",
+                                "@PaymentType": "Principal and Interest",
+                                "@Regular": "Yes",
+                                "@RepaymentAmount": 100.00,
+                                "@RepaymentFrequency": "Monthly",
+                                "@TaxDeductible": "No"
+                            }
+                        ],
+                        "Security": [
+                            {
+                                "@Priority": "Registered Security"
+                            }
+                        ]
+                    },
+                    {
+                        "@AnnualInterestRate": 0.00,
+                        "@ClearingFromThisLoan": "No",
+                        "@ClearingFromThisLoanAmount": 500.00,
+                        "@CreditLimit": 500.00,
+                        "@Description": "Buy Now Pay Later",
+                        "@HasArrears": "No",
+                        "@Type": "Other",
+                        "@UniqueID": "FinancialLiability_29453495",
+                        "AccountNumber": {},
+                        "ContinuingRepayment": [
+                            {
+                                "@LoanPaymentScheduleType": "Even Total Payments",
+                                "@PaymentType": "Principal and Interest",
+                                "@TaxDeductible": "No"
+                            }
+                        ],
+                        "OriginalTerm": {
+                            "@PaymentType": "Principal and Interest",
+                            "@PaymentTypeUnits": "Years",
+                            "@TotalTermDuration": 0
+                        },
+                        "PercentOwned": {
+                            "@Proportions": "Specified",
+                            "Owner": [
+                                {
+                                    "@Percent": 100.00,
+                                    "@x_Party": "Family_5163105"
+                                }
+                            ]
+                        },
+                        "Repayment": [
+                            {
+                                "@LoanPaymentScheduleType": "Even Total Payments",
+                                "@PaymentType": "Principal and Interest",
+                                "@Regular": "Yes",
+                                "@RepaymentAmount": 125.00,
+                                "@RepaymentFrequency": "Monthly",
+                                "@TaxDeductible": "No"
+                            }
+                        ],
+                        "Security": [
+                            {
+                                "@Priority": "Registered Security"
+                            }
+                        ]
+                    },
+                    {
+                        "@AnnualInterestRate": 0.00,
+                        "@ClearingFromThisLoan": "No",
+                        "@ClearingFromThisLoanAmount": 10.00,
+                        "@CreditLimit": 10.00,
+                        "@Description": "Court Ruled Other Debt",
+                        "@HasArrears": "No",
+                        "@Type": "Other",
+                        "@UniqueID": "FinancialLiability_29453491",
+                        "AccountNumber": {},
+                        "ContinuingRepayment": [
+                            {
+                                "@LoanPaymentScheduleType": "Even Total Payments",
+                                "@PaymentType": "Principal and Interest",
+                                "@TaxDeductible": "No"
+                            }
+                        ],
+                        "OriginalTerm": {
+                            "@PaymentType": "Principal and Interest",
+                            "@PaymentTypeUnits": "Years",
+                            "@TotalTermDuration": 0
+                        },
+                        "PercentOwned": {
+                            "@Proportions": "Specified",
+                            "Owner": [
+                                {
+                                    "@Percent": 100.00,
+                                    "@x_Party": "Family_5163105"
+                                }
+                            ]
+                        },
+                        "Repayment": [
+                            {
+                                "@LoanPaymentScheduleType": "Even Total Payments",
+                                "@PaymentType": "Principal and Interest",
+                                "@Regular": "Yes",
+                                "@RepaymentAmount": 2.00,
+                                "@RepaymentFrequency": "Monthly",
+                                "@TaxDeductible": "No"
+                            }
+                        ],
+                        "Security": [
+                            {
+                                "@Priority": "Registered Security"
+                            }
+                        ]
+                    },
+                    {
+                        "@AnnualInterestRate": 5.50,
+                        "@ClearingFromThisLoan": "No",
+                        "@ClearingFromThisLoanAmount": 20000.00,
+                        "@CreditLimit": 40000.00,
+                        "@HasArrears": "No",
+                        "@Type": "Line of Credit",
+                        "@UniqueID": "FinancialLiability_29453493",
+                        "AccountNumber": {},
+                        "ContinuingRepayment": [
+                            {
+                                "@LoanPaymentScheduleType": "Even Total Payments",
+                                "@PaymentType": "Principal and Interest",
+                                "@TaxDeductible": "No"
+                            }
+                        ],
+                        "OriginalTerm": {
+                            "@PaymentType": "Principal and Interest",
+                            "@PaymentTypeUnits": "Years",
+                            "@TotalTermDuration": 0
+                        },
+                        "PercentOwned": {
+                            "@Proportions": "Specified",
+                            "Owner": [
+                                {
+                                    "@Percent": 100.00,
+                                    "@x_Party": "Family_5163105"
+                                }
+                            ]
+                        },
+                        "Repayment": [
+                            {
+                                "@LoanPaymentScheduleType": "Even Total Payments",
+                                "@PaymentType": "Principal and Interest",
+                                "@Regular": "Yes",
+                                "@RepaymentAmount": 400.00,
+                                "@RepaymentFrequency": "Monthly",
+                                "@TaxDeductible": "No"
+                            }
+                        ],
+                        "Security": [
+                            {
+                                "@Priority": "Registered Security"
+                            }
+                        ]
+                    },
+                    {
+                        "@AnnualInterestRate": 0.00,
+                        "@ClearingFromThisLoan": "No",
+                        "@ClearingFromThisLoanAmount": 50000.00,
+                        "@CreditLimit": 50000.00,
+                        "@Description": "Student Loan",
+                        "@HasArrears": "No",
+                        "@Type": "Other",
+                        "@UniqueID": "FinancialLiability_29453490",
+                        "AccountNumber": {},
+                        "ContinuingRepayment": [
+                            {
+                                "@LoanPaymentScheduleType": "Even Total Payments",
+                                "@PaymentType": "Principal and Interest",
+                                "@TaxDeductible": "No"
+                            }
+                        ],
+                        "OriginalTerm": {
+                            "@PaymentType": "Principal and Interest",
+                            "@PaymentTypeUnits": "Years",
+                            "@TotalTermDuration": 0
+                        },
+                        "PercentOwned": {
+                            "@Proportions": "Specified",
+                            "Owner": [
+                                {
+                                    "@Percent": 100.00,
+                                    "@x_Party": "Family_5163105"
+                                }
+                            ]
+                        },
+                        "Repayment": [
+                            {
+                                "@LoanPaymentScheduleType": "Even Total Payments",
+                                "@PaymentType": "Principal and Interest",
+                                "@Regular": "Yes",
+                                "@RepaymentAmount": 0.00,
+                                "@RepaymentFrequency": "Weekly",
+                                "@TaxDeductible": "No"
+                            }
+                        ],
+                        "Security": [
+                            {
+                                "@Priority": "Registered Security"
+                            }
+                        ]
+                    }
+                ],
+                "NonRealEstateAsset": [
+                    {
+                        "@ToBeSold": "No",
+                        "@ToBeUsedAsSecurity": "No",
+                        "@Type": "Financial Asset",
+                        "@UniqueID": "FinancialInfo_7846749",
+                        "EstimatedValue": {
+                            "@EstimateBasis": "Applicant Estimate",
+                            "@Value": 10000.00
+                        },
+                        "FinancialAsset": {
+                            "@Description": "",
+                            "@Type": "Cash",
+                            "AccountNumber": {
+                                "@FinancialInstitution": "Other",
+                                "@OtherFIName": ""
+                            }
+                        },
+                        "PercentOwned": {
+                            "@Proportions": "Specified",
+                            "Owner": [
+                                {
+                                    "@Percent": 100.00,
+                                    "@x_Party": "Family_5163105"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "@ToBeSold": "No",
+                        "@ToBeUsedAsSecurity": "No",
+                        "@Type": "Financial Asset",
+                        "@UniqueID": "FinancialInfo_7846752",
+                        "EstimatedValue": {
+                            "@EstimateBasis": "Applicant Estimate",
+                            "@Value": 5000.00
+                        },
+                        "FinancialAsset": {
+                            "@Description": "",
+                            "@Type": "Cash",
+                            "AccountNumber": {
+                                "@FinancialInstitution": "Other",
+                                "@OtherFIName": ""
+                            }
+                        },
+                        "PercentOwned": {
+                            "@Proportions": "Specified",
+                            "Owner": [
+                                {
+                                    "@Percent": 100.00,
+                                    "@x_Party": "Family_5163105"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "@ToBeSold": "No",
+                        "@ToBeUsedAsSecurity": "No",
+                        "@Type": "Financial Asset",
+                        "@UniqueID": "FinancialInfo_7846751",
+                        "EstimatedValue": {
+                            "@EstimateBasis": "Applicant Estimate",
+                            "@Value": 25000.00
+                        },
+                        "FinancialAsset": {
+                            "@Description": "",
+                            "@Type": "Savings Account",
+                            "AccountNumber": {
+                                "@FinancialInstitution": "Other",
+                                "@OtherFIName": ""
+                            }
+                        },
+                        "PercentOwned": {
+                            "@Proportions": "Specified",
+                            "Owner": [
+                                {
+                                    "@Percent": 100.00,
+                                    "@x_Party": "Family_5163105"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "@ToBeSold": "No",
+                        "@ToBeUsedAsSecurity": "No",
+                        "@Type": "Financial Asset",
+                        "@UniqueID": "FinancialInfo_7846750",
+                        "EstimatedValue": {
+                            "@EstimateBasis": "Applicant Estimate",
+                            "@Value": 15000.00
+                        },
+                        "FinancialAsset": {
+                            "@Description": "",
+                            "@Type": "Transaction Account",
+                            "AccountNumber": {
+                                "@FinancialInstitution": "Other",
+                                "@OtherFIName": ""
+                            }
+                        },
+                        "PercentOwned": {
+                            "@Proportions": "Specified",
+                            "Owner": [
+                                {
+                                    "@Percent": 100.00,
+                                    "@x_Party": "Family_5163105"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "@ToBeSold": "No",
+                        "@ToBeUsedAsSecurity": "No",
+                        "@Type": "Other",
+                        "@UniqueID": "FinancialInfo_7846757",
+                        "EstimatedValue": {
+                            "@EstimateBasis": "Applicant Estimate",
+                            "@Value": 150.00
+                        },
+                        "OtherAsset": {
+                            "@Description": "Vaccum",
+                            "@Type": "Other"
+                        },
+                        "PercentOwned": {
+                            "@Proportions": "Specified",
+                            "Owner": [
+                                {
+                                    "@Percent": 100.00,
+                                    "@x_Party": "Family_5163105"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "@ToBeSold": "No",
+                        "@ToBeUsedAsSecurity": "No",
+                        "@Type": "Tools of Trade",
+                        "@UniqueID": "FinancialInfo_7846756",
+                        "EstimatedValue": {
+                            "@EstimateBasis": "Applicant Estimate",
+                            "@Value": 15.00
+                        },
+                        "PercentOwned": {
+                            "@Proportions": "Specified",
+                            "Owner": [
+                                {
+                                    "@Percent": 100.00,
+                                    "@x_Party": "Family_5163105"
+                                }
+                            ]
+                        },
+                        "ToolsOfTrade": {
+                            "@Description": "Broom",
+                            "@Type": "Other"
+                        }
+                    },
+                    {
+                        "@ToBeSold": "No",
+                        "@ToBeUsedAsSecurity": "No",
+                        "@Type": "Other",
+                        "@UniqueID": "FinancialInfo_7846758",
+                        "EstimatedValue": {
+                            "@EstimateBasis": "Applicant Estimate",
+                            "@Value": 12000.00
+                        },
+                        "OtherAsset": {
+                            "@Description": "",
+                            "@Type": "Good Will of Business"
+                        },
+                        "PercentOwned": {
+                            "@Proportions": "Specified",
+                            "Owner": [
+                                {
+                                    "@Percent": 100.00,
+                                    "@x_Party": "Family_5163105"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "@ToBeSold": "No",
+                        "@ToBeUsedAsSecurity": "No",
+                        "@Type": "Other",
+                        "@UniqueID": "FinancialInfo_7846753",
+                        "EstimatedValue": {
+                            "@EstimateBasis": "Applicant Estimate",
+                            "@Value": 60000.00
+                        },
+                        "OtherAsset": {
+                            "@Description": "",
+                            "@Type": "Other"
+                        },
+                        "PercentOwned": {
+                            "@Proportions": "Specified",
+                            "Owner": [
+                                {
+                                    "@Percent": 100.00,
+                                    "@x_Party": "Family_5163105"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "@ToBeSold": "No",
+                        "@ToBeUsedAsSecurity": "No",
+                        "@Type": "Other",
+                        "@UniqueID": "FinancialInfo_7846754",
+                        "EstimatedValue": {
+                            "@EstimateBasis": "Applicant Estimate",
+                            "@Value": 250000.00
+                        },
+                        "OtherAsset": {
+                            "@Description": "",
+                            "@Type": "Other"
+                        },
+                        "PercentOwned": {
+                            "@Proportions": "Specified",
+                            "Owner": [
+                                {
+                                    "@Percent": 100.00,
+                                    "@x_Party": "Family_5163105"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "@ToBeSold": "No",
+                        "@ToBeUsedAsSecurity": "No",
+                        "@Type": "Other",
+                        "@UniqueID": "FinancialInfo_7846755",
+                        "EstimatedValue": {
+                            "@EstimateBasis": "Applicant Estimate",
+                            "@Value": 4000.00
+                        },
+                        "Insurance": [
+                            {
+                                "@x_Insurance": "Insurance_7846755"
+                            }
+                        ],
+                        "OtherAsset": {
+                            "@Description": "",
+                            "@Type": "Other"
+                        },
+                        "PercentOwned": {
+                            "@Proportions": "Specified",
+                            "Owner": [
+                                {
+                                    "@Percent": 100.00,
+                                    "@x_Party": "Family_5163105"
+                                }
+                            ]
+                        }
+                    }
+                ],
+                "OtherIncome": [
+                    {
+                        "@Amount": 20000.00,
+                        "@Description": "",
+                        "@Frequency": "Yearly",
+                        "@IsTaxable": "Yes",
+                        "@NetAmountFrequency": "Yearly",
+                        "@Type": "Other Income",
+                        "@UniqueID": "FinancialInfo_3074425",
+                        "PercentOwned": {
+                            "@Proportions": "Specified",
+                            "Owner": [
+                                {
+                                    "@Percent": 100.00,
+                                    "@x_Party": "Family_5163105"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "@Amount": 15.00,
+                        "@Description": "",
+                        "@Frequency": "Yearly",
+                        "@IsTaxable": "Yes",
+                        "@NetAmountFrequency": "Yearly",
+                        "@Type": "Interest Income",
+                        "@UniqueID": "FinancialInfo_3074426",
+                        "PercentOwned": {
+                            "@Proportions": "Specified",
+                            "Owner": [
+                                {
+                                    "@Percent": 100.00,
+                                    "@x_Party": "Family_5163105"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "@Amount": 15000.00,
+                        "@Description": "",
+                        "@Frequency": "Yearly",
+                        "@IsTaxable": "Yes",
+                        "@NetAmountFrequency": "Yearly",
+                        "@Type": "Dividends",
+                        "@UniqueID": "FinancialInfo_3074427",
+                        "PercentOwned": {
+                            "@Proportions": "Specified",
+                            "Owner": [
+                                {
+                                    "@Percent": 100.00,
+                                    "@x_Party": "Family_5163105"
+                                }
+                            ]
+                        }
+                    }
+                ],
+                "Overview": {
+                    "@ApplicationType": "Loan",
+                    "@BrokerApplicationReferenceNumber": "2521456",
+                    "@IsBridgingFinance": "No"
+                },
+                "PersonApplicant": [
+                    {
+                        "@ApplicantType": "Borrower",
+                        "@DateOfBirth": "2001-11-11",
+                        "@FirstHomeBuyer": "No",
+                        "@Gender": "Male",
+                        "@HasPreviousName": "No",
+                        "@IsExistingCustomer": "No",
+                        "@MaritalStatus": "Single",
+                        "@PrimaryApplicant": "Yes",
+                        "@ResidencyStatus": "Non Resident",
+                        "@UnderstandApplication": "Yes",
+                        "@UniqueID": "Family_5163105",
+                        "@x_Household": "Family_4337465",
+                        "@YearsInCurrentProfession": 9.0,
+                        "Contact": {
+                            "@PreferredContact": "Mobile",
+                            "CurrentAddress": {
+                                "@HousingStatus": "Renting",
+                                "@StartDate": "2012-04-01",
+                                "@x_MailingAddress": "Address_3726633",
+                                "@x_ResidentialAddress": "Address_3726633",
+                                "Duration": {
+                                    "@Length": 121,
+                                    "@Units": "Months"
+                                }
+                            },
+                            "EmailAddress": [
+                                {
+                                    "@Email": "sam.witha.plan@nodifi.com.au",
+                                    "@EmailType": "Home"
+                                }
+                            ],
+                            "Mobile": {
+                                "@AustralianDialingCode": "02",
+                                "@CountryCode": "61",
+                                "@Number": "0419845874"
+                            }
+                        },
+                        "Employment": [
+                            {
+                                "PAYG": {
+                                    "@Basis": "Full Time",
+                                    "@CompanyCar": "Yes",
+                                    "@Occupation": "Head of Sweeping",
+                                    "@OnProbation": "No",
+                                    "@PositionTitle": "Head of Sweeping",
+                                    "@StartDate": "2013-05-04",
+                                    "@Status": "Primary",
+                                    "@UniqueID": "Employment_2948158",
+                                    "@x_Employer": "EmployerCompany_2948158",
+                                    "Duration": {
+                                        "@Length": 108,
+                                        "@Units": "Months"
+                                    },
+                                    "Income": {
+                                        "@BonusAmount": 2500.00,
+                                        "@BonusFrequency": "Yearly",
+                                        "@CarAllowanceAmount": 2000.00,
+                                        "@CarAllowanceFrequency": "Yearly",
+                                        "@CommissionAmount": 5000.00,
+                                        "@CommissionFrequency": "Yearly",
+                                        "@GrossRegularOvertimeAmount": 500.00,
+                                        "@GrossRegularOvertimeAmountConditionOfEmployment": "No",
+                                        "@GrossRegularOvertimeFrequency": "Weekly",
+                                        "@GrossSalaryAmount": 500.00,
+                                        "@GrossSalaryFrequency": "Weekly",
+                                        "@WorkAllowanceAmountConditionOfEmployment": "No"
+                                    }
+                                }
+                            }
+                        ],
+                        "PersonName": {
+                            "@FirstName": "Sam",
+                            "@KnownAs": "Sam",
+                            "@MiddleNames": "Witha",
+                            "@NameTitle": "Mr",
+                            "@Surname": "Plan"
+                        },
+                        "Privacy": {
+                            "@AllowApplicationStatusUpdates": "Yes",
+                            "@AllowCreditBureauIdentityCheck": "Yes",
+                            "@AllowCreditCheck": "No",
+                            "@AllowElectronicIdentityCheck": "Yes",
+                            "@PrivacyActConsentSigned": "Yes"
+                        },
+                        "ResponsibleLending": {
+                            "@AnticipatedChanges": "No"
+                        }
+                    }
+                ],
+                "RelatedCompany": [
+                    {
+                        "@BusinessName": "",
+                        "@CompanyName": "",
+                        "@UniqueID": "EmployerCompany_2948158",
+                        "Contact": {
+                            "@x_Address": "Address_6460346",
+                            "OfficePhone": {
+                                "@Number": "61419845874"
+                            }
+                        }
+                    }
+                ],
+                "RelatedPerson": [
+                    {
+                        "@UniqueID": "EmployerContact_2948158",
+                        "Contact": {
+                            "@x_Address": "Address_6460346",
+                            "Mobile": {
+                                "@Number": "61419845874"
+                            }
+                        },
+                        "PersonName": {}
+                    }
+                ],
+                "SalesChannel": {
+                    "@Type": "Mortgage Broker",
+                    "Aggregator": {
+                        "@ABN": "67632405504",
+                        "@UniqueID": "Aggregator_2",
+                        "Contact": {
+                            "OfficePhone": {
+                                "@Number": "1800 763 486 (free call)"
+                            }
+                        }
+                    },
+                    "Company": {
+                        "@ABN": "19619419028",
+                        "@CompanyName": "Nodifi Pty Ltd",
+                        "@LicenceNumber": ""
+                    },
+                    "LoanWriter": {
+                        "@FirstName": "Chris",
+                        "@NameTitle": "Mr",
+                        "@Surname": "Sims",
+                        "@UniqueID": "Family_4337445",
+                        "Contact": {
+                            "@Email": "chris.sims@nodifi.com.au",
+                            "@x_Address": "Address_3247730",
+                            "Fax": {},
+                            "Mobile": {
+                                "@Number": "0419812851"
+                            },
+                            "OfficePhone": {}
+                        }
+                    }
+                },
+                "Summary": {
+                    "LoanToValuationRatio": {}
+                }
+            },
+            "NeedsAnalysis": {
+                "Preferences": {
+                    "@ConflictExists": "No",
+                    "FundsAccessTypeDetails": {
+                        "OffsetAccount": {
+                            "@Importance": "Not Important",
+                            "@RisksExplained": "No"
+                        },
+                        "Redraw": {
+                            "@Importance": "Not Important",
+                            "@RisksExplained": "No"
+                        }
+                    },
+                    "InterestRateTypeDetails": {
+                        "FixedAndVariableRate": {
+                            "@Importance": "Not Important",
+                            "@RisksExplained": "No"
+                        },
+                        "FixedRate": {
+                            "@Importance": "Not Important",
+                            "@RisksExplained": "No"
+                        },
+                        "VariableRate": {
+                            "@Importance": "Not Important",
+                            "@RisksExplained": "No"
+                        }
+                    },
+                    "RepaymentTypeDetails": {
+                        "InterestInAdvance": {
+                            "@Importance": "Not Important",
+                            "@RisksExplained": "No"
+                        },
+                        "InterestOnly": {
+                            "@Importance": "Not Important",
+                            "@RisksExplained": "No"
+                        },
+                        "LineOfCredit": {
+                            "@Importance": "Not Important",
+                            "@RisksExplained": "No"
+                        },
+                        "PrincipalAndInterest": {
+                            "@Importance": "Not Important",
+                            "@RisksExplained": "No"
+                        }
+                    }
+                },
+                "RetirementDetails": {
+                    "Applicant": [
+                        {
+                            "@x_Applicant": "Family_5163105"
+                        }
+                    ]
+                }
+            }
+        },
+        "Instructions": {
+            "ApplicationInstructions": {
+                "Submit": {
+                    "@AssessmentType": "Full",
+                    "@IsAccountVariation": "No"
+                }
+            }
+        },
+        "Publisher": {
+            "@LIXICode": "LMKLO1"
+        },
+        "Recipient": [
+            {}
+        ],
+        "SchemaVersion": {
+            "@LIXITransactionType": "CAL",
+            "@LIXIVersion": "2.6.35"
+        }

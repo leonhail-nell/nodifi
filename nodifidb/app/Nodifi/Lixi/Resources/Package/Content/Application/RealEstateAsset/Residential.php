@@ -6,7 +6,7 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class Residential extends FlexibleDataTransferObject
 {
-    public string $displayHome;
+    public ?string $displayHome;
 
     public string $type;
 }
