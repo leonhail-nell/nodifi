@@ -39,6 +39,8 @@ class SendInviteToEditSMS implements ShouldQueue
         
         $messageArr = $this->explodeString($message);
 
+        $firstName = ''; // define this because name is not required
+
         foreach ($data as $key => $value) {
 
             //define the variables
@@ -55,7 +57,7 @@ class SendInviteToEditSMS implements ShouldQueue
         //remove all the curly braces
         $message = preg_replace('/[{}]/', '', $message);
        
-        if (!blank($mobile) && !blank($firstName)) {
+        if (!blank($mobile)) {
 
             $smsClass = new SendSMS([
                 'sms_text'      =>  $message,

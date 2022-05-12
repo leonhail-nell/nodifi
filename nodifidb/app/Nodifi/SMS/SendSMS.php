@@ -20,6 +20,9 @@ class SendSMS
     public function __construct($params)
     {
         $this->params = $params;
+
+        //format the mobile number
+        $this->params['mobile_number'] = preg_replace('/[^\d]+/', '', $this->params['mobile_number']);
     }
 
     public function send()
@@ -54,6 +57,7 @@ class SendSMS
         // ];
 
         if ($response->status == 'submitted') {
+
             return [
                 'status' => 200,
                 'data' => [

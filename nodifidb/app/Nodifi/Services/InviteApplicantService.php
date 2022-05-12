@@ -3,6 +3,7 @@
 namespace App\Nodifi\Services;
 
 use App\Events\Application\Invited;
+use App\Http\Helpers\DataHelpers;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\TenantUserHelpers;
 use App\Models\Application\Application;
@@ -11,6 +12,7 @@ use App\Rules\NodifiCloudDomain;
 use App\User;
 use App\Jobs\SendInviteToEditEmail;
 use App\Jobs\SendInviteToEditSMS;
+use App\Rules\MobilePhone;
 use App\Traits\EmailData;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
@@ -93,9 +95,7 @@ class InviteApplicantService extends Service
               'nullable',
               'rule' => 'in:'. DataHelpers::implodeConfigValues($template, 'sms'),
             ],
-            'first-name' => ['required'],
-            'last-name' => ['required'],
-            'mobile-phone' => ['required_with:sms-template']
+            'mobile-phone' => ['required_with:sms-template', new MobilePhone]
         ]);
 
         if ($validator->fails()) {
