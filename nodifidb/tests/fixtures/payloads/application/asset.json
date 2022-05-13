@@ -1,0 +1,79 @@
+{
+    "type": "assets",
+    "attributes": {
+        "asset-description": "Investment asset",
+        "asset-value": 599000,
+        "being-refinanced": "No",
+        "being-sold-traded": "No"
+    },
+    "relationships": {
+        "application": {
+            "data": {
+                "type": "applications",
+                "id": "{{ $applicationId }}"
+            }
+        },
+        "kind": {
+            "data": {
+                "type": "kinds",
+                "id": "{{ $kindId }}"
+            }
+        }
+        @isset($expenses)
+            ,
+            "expenses": {
+                "data": [
+                    @foreach ($expenses as $expenseId)
+                    {
+                        "type": "expenses",
+                        "id": "{{ $expenseId }}"
+                    }
+                    @unless($loop->last),@endunless
+                    @endforeach
+                ]
+            }
+        @endisset
+        @isset($liabilities)
+            ,
+            "liabilities": {
+                "data": [
+                    @foreach ($liabilities as $liabilityId)
+                    {
+                        "type": "liabilities",
+                        "id": "{{ $liabilityId }}"
+                    }
+                    @unless($loop->last),@endunless
+                    @endforeach
+                ]
+            }
+        @endisset
+        @isset($incomes)
+            ,
+            "incomes": {
+                "data": [
+                    @foreach ($incomes as $incomeId)
+                    {
+                        "type": "incomes",
+                        "id": "{{ $incomeId }}"
+                    }
+                    @unless($loop->last),@endunless
+                    @endforeach
+                ]
+            }
+        @endisset
+        @isset($people)
+            ,
+            "people": {
+                "data": [
+                    @foreach ($people as $personId)
+                    {
+                        "type": "people",
+                        "id": "{{ $personId }}"
+                    }
+                    @unless($loop->last),@endunless
+                    @endforeach
+                ]
+            }
+        @endisset
+    }
+}

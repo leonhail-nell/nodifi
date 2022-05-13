@@ -2,22 +2,26 @@
 
 namespace Tests;
 
-use Illuminate\Foundation\Testing\DatabaseMigrations;
+use App\Http\Helpers\Boxapi\BoxAppUser;
+use App\Http\Helpers\Boxapi\FakeBoxAppUser;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Routing\Middleware\ThrottleRequests;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Config;
 use Stancl\Tenancy\Exceptions\TenantDatabaseAlreadyExistsException;
 use Stancl\Tenancy\Exceptions\TenantDoesNotExistException;
 use Stancl\Tenancy\Tenant;
-use TestingSeeder;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\CleansUpTenants;
+use Tests\Concerns\HasPayloads;
 
 abstract class TenantedTestCase extends TestCase
 {
     use AuthenticatesApiUsers;
     use CleansUpTenants;
-    use DatabaseMigrations;
+    use HasPayloads;
+    use RefreshDatabase;
 
     /** @var class-string[] */
     protected array $seeders = [];
@@ -46,9 +50,20 @@ abstract class TenantedTestCase extends TestCase
             'tenancy.database.prefix' => 'test_dat_',
         ]);
 
+        App::bind(BoxAppUser::class, FakeBoxAppUser::class);
+
+        $this->beforeInitialisingUniversalTenant();
+
         // Initialising a universal tenant allows us to always have the same
         // tenant database created in testing to cover most testint cases.
-        $this->tenant = $this->initUniversalTenant();
+        $this->initUniversalTenant();
+
+        $this->afterInitialisingUniversalTenant();
+
+        // Don't use the ThrottleRequests middleware, as we will otherwise hit limits. Repeatedly.
+        $this->withoutMiddleware([
+            ThrottleRequests::class,
+        ]);
     }
 
     protected function tearDown(): void
@@ -60,59 +75,75 @@ abstract class TenantedTestCase extends TestCase
 
     protected function initUniversalTenant(): Tenant
     {
-        try {
-            $tenant = tenancy()->findById(TenantDatabaseState::UNIVERSAL_TENANT_ID);
-        } catch (TenantDoesNotExistException $e) {
-            $tenant = $this->createTenant([
-                'id' => TenantDatabaseState::UNIVERSAL_TENANT_ID,
-            ]);
+        if (! isset(TenantDatabaseState::$tenant)) {
+            try {
+                TenantDatabaseState::$tenant = tenancy()->findById(TenantDatabaseState::UNIVERSAL_TENANT_ID);
+            } catch (TenantDoesNotExistException $e) {
+                TenantDatabaseState::$tenant = $this->createTenant([
+                    'id' => TenantDatabaseState::UNIVERSAL_TENANT_ID,
+                ]);
+            }
         }
 
-        tenancy()->initialize($tenant);
+        tenancy()->initialize(TenantDatabaseState::$tenant);
 
-        $this->prepareDomain($tenant);
+        $this->prepareDomain();
 
         if (! TenantDatabaseState::$initialised) {
-            $this->prepareTenantDatabase($tenant);
+            $this->prepareTenantDatabase();
 
             TenantDatabaseState::$initialised = true;
         }
 
-        $this->beginDatabaseTransaction($tenant);
+        $this->beginTenantDatabaseTransaction();
 
-        return $tenant;
+        return TenantDatabaseState::$tenant;
     }
 
-    protected function prepareDomain(Tenant $tenant): void
+    protected function prepareDomain(): void
     {
-        $domain = Arr::first($tenant->domains);
+        $domain = Arr::first(TenantDatabaseState::$tenant->domains);
 
         App::make('url')->forceRootUrl("http://{$domain}");
     }
 
-    protected function prepareTenantDatabase(Tenant $tenant): void
+    protected function prepareTenantDatabase(): void
     {
         $this->artisan('tenants:migrate', [
-            '--tenants' => [$tenant->id],
+            '--tenants' => [TenantDatabaseState::$tenant->id],
         ]);
 
-        $this->artisan('tenants:seed', [
-            '--tenants' => [$tenant->id],
-            '--class' => 'DatabaseSeeder',
-        ]);
+        foreach ([
+            'DatabaseSeeder',
+            'TestingSeeder',
+        ] as $seeder) {
+            $this->artisan('tenants:seed', [
+                '--tenants' => [TenantDatabaseState::$tenant->id],
+                '--class' => $seeder,
+            ]);
+        }
     }
 
-    protected function beginDatabaseTransaction(Tenant $tenant): void
+    protected function beginTenantDatabaseTransaction(): void
     {
-        /** @var \Illuminate\Database\DatabaseManager $db */
-        $database = $this->app->make('db');
+        /** @var \Illuminate\Database\Connection $connection */
+        $connection = $this->app['db']->connection(TenantDatabaseState::$tenant->getConnectionName());
 
-        $database->connection($tenant->getConnectionName())->beginTransaction();
+        $dispatcher = $connection->getEventDispatcher();
+
+        $connection->unsetEventDispatcher();
+        $connection->beginTransaction();
+        $connection->setEventDispatcher($dispatcher);
 
         $this->runSeeders();
 
-        $this->beforeApplicationDestroyed(function () use ($database, $tenant) {
-            $database->connection($tenant->getConnectionName())->rollBack();
+        $this->beforeApplicationDestroyed(function () use ($connection) {
+            $dispatcher = $connection->getEventDispatcher();
+
+            $connection->unsetEventDispatcher();
+            $connection->rollBack();
+            $connection->setEventDispatcher($dispatcher);
+            $connection->disconnect();
 
             tenancy()->end();
         });
@@ -121,7 +152,7 @@ abstract class TenantedTestCase extends TestCase
     /** @return class-string[] */
     protected function seeders(): array
     {
-        return array_unique(array_merge([TestingSeeder::class], $this->seeders));
+        return array_unique($this->seeders);
     }
 
     protected function runSeeders(): void
@@ -129,5 +160,23 @@ abstract class TenantedTestCase extends TestCase
         foreach ($this->seeders() as $seeder) {
             $this->seed($seeder);
         }
+    }
+
+    /**
+     * Perform any actions before initialising the universal tenant.
+     * These actions are carried out against the central database.
+     */
+    protected function beforeInitialisingUniversalTenant(): void
+    {
+        // ...
+    }
+
+    /**
+     * Perform any actions after initialising the universal tenant.
+     * These actions run in a transaction on the tenant database.
+     */
+    protected function afterInitialisingUniversalTenant(): void
+    {
+        // ...
     }
 }

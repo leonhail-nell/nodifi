@@ -37,15 +37,13 @@ class FLEX1_6477Seeder extends Seeder
     private function createGroups()
     {
         $groups = Resources::getClass('groups');
-        $bp = $this->batchPrefix;
-
         $_addSlug = function ($group) {
             $group->slug = $group->id + 100000;
             $group->save();
         };
 
         $this->groups['g1'] = $groups::updateOrCreate([
-            'name' => "$bp-g1",
+            'name' => 'g1',
             'group_type' => 'Business Group',
         ], [
             'can_own_applications' => 0,
@@ -53,7 +51,7 @@ class FLEX1_6477Seeder extends Seeder
         $_addSlug($this->groups['g1']);
 
         $this->groups['g2'] = $groups::updateOrCreate([
-            'name' => "$bp-g2",
+            'name' => 'g2',
             'group_type' => 'Organisation',
         ], [
             'can_own_applications' => 0,
@@ -61,7 +59,7 @@ class FLEX1_6477Seeder extends Seeder
         $_addSlug($this->groups['g2']);
 
         $this->groups['g3'] = $groups::updateOrCreate([
-            'name' => "$bp-g3",
+            'name' => 'g3',
             'group_type' => 'Business Group',
         ], [
             'can_own_applications' => 0,
@@ -70,7 +68,7 @@ class FLEX1_6477Seeder extends Seeder
 
         for ($idx = 4; $idx <= 7; $idx++) {
             $this->groups["g$idx"] = $groups::updateOrCreate([
-                'name' => "$bp-g$idx",
+                'name' => "g$idx",
                 'group_type' => 'Site',
             ], [
                 'can_own_applications' => 1,
@@ -81,19 +79,17 @@ class FLEX1_6477Seeder extends Seeder
 
     private function createUsers()
     {
-        $bp = $this->batchPrefix;
+        $this->users['u1'] = $this->makeTenantAppManagerUser('u1_sf_tam1');
 
-        $this->users['u1'] = $this->makeTenantAppManagerUser("$bp-u1_sf_tam1");
+        $this->users['u2'] = $this->makeGroupAppManagerUser('u2_sf_gam1');
+        $this->users['u3'] = $this->makeGroupAppManagerUser('u3_sf_gam2');
 
-        $this->users['u2'] = $this->makeGroupAppManagerUser("$bp-u2_sf_gam1");
-        $this->users['u3'] = $this->makeGroupAppManagerUser("$bp-u3_sf_gam2");
+        $this->users['u4'] = $this->makeIntroducerUser('u4_sf_introducer1');
+        $this->users['u7'] = $this->makeIntroducerUser('u7_sf_introducer2');
 
-        $this->users['u4'] = $this->makeIntroducerUser("$bp-u4_sf_introducer1");
-        $this->users['u7'] = $this->makeIntroducerUser("$bp-u7_sf_introducer2");
+        $this->users['u6'] = $this->makeSupportUser('u6_sf_support');
 
-        $this->users['u6'] = $this->makeSupportUser("$bp-u6_sf_support");
-
-        $this->users['u5'] = $this->makeIntroducerSupportUser("$bp-u5_sf_introducer_support");
+        $this->users['u5'] = $this->makeIntroducerSupportUser('u5_sf_introducer_support');
     }
 
     private function addGroupsToUsers()

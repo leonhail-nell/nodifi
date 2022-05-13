@@ -8,10 +8,6 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 */
 
-Route::get('/api', function () {
-    return view('welcome');
-});
-
 // test routes
 
 Route::group(['prefix' => 'test'], function () {

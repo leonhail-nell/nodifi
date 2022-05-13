@@ -1,0 +1,32 @@
+{
+    "type": "references",
+    "attributes": {
+        "name": "Test Reference",
+        "business-name": "",
+        "email": "test.user@nodifi.com.au",
+        "is-business": "{isBusiness}",
+        "phone": "0498765432",
+        "date": "2022-03-18",
+        "relationship": "{{ $relationship ?? 'Friend' }}"
+    },
+    "relationships": {
+        "application": {
+            "data": {
+                "type": "applications",
+                "id": "{{ $applicationId }}"
+            }
+        },
+        "address": {
+            "data": {
+                "type": "addresses",
+                "id": "{{ $addressId }}"
+            }
+        },
+        "kind": {
+            "data": {
+                "type": "kinds",
+                "id": "{{ $kindId }}"
+            }
+        }
+    }
+}

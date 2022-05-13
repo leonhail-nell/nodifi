@@ -8,6 +8,8 @@ class Field extends Model
 {
     public $incrementing = false;
 
+    protected $keyType = 'string';
+
     //No mass assignment.
     protected $fillable = [
         'resource',

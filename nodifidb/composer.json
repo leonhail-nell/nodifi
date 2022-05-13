@@ -32,13 +32,14 @@
         "barryvdh/laravel-ide-helper": "^2.8",
         "beyondcode/laravel-dump-server": "^1.0",
         "cloudcreativity/json-api-testing": "^1.2|^2.0",
+        "fakerphp/faker": "^1.19",
         "filp/whoops": "^2.0",
-        "fzaninotto/faker": "^1.4",
         "matt-allan/laravel-code-style": "^0.4.0",
         "mockery/mockery": "^1.0",
         "nunomaduro/collision": "^3.0",
         "phpunit/phpunit": "^8.5",
-        "spatie/phpunit-snapshot-assertions": "^4.2"
+        "spatie/phpunit-snapshot-assertions": "^4.2",
+        "wpb/string-blade-compiler": "^6.0"
     },
     "config": {
         "optimize-autoloader": true,
@@ -85,7 +86,10 @@
         ],
         "check-style": "php-cs-fixer fix --dry-run --diff",
         "fix-style": "php-cs-fixer fix",
-        "test": "vendor/bin/phpunit",
+        "test": [
+            "Composer\\Config::disableProcessTimeout",
+            "vendor/bin/phpunit"
+        ],
         "helpers": [
             "@php artisan ide-helper:generate",
             "@php artisan ide-helper:models -N"

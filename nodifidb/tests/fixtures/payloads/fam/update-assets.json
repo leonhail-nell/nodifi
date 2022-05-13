@@ -1,0 +1,12 @@
+{
+    "type": "assets",
+    "id": "{{ $id }}",
+    @unless (isset($attributes))
+    "attributes": {
+        "asset-description": "My Asset Description",
+        "financial-institution": "ANZ"
+    }
+    @else
+    "attributes": @json($attributes)
+    @endif
+}

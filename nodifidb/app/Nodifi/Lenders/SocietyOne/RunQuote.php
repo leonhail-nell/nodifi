@@ -4,8 +4,8 @@ namespace App\Nodifi\Lenders\SocietyOne;
 
 use App\Http\Helpers\CommonHelpers;
 use App\Nodifi\Lenders\BaseApi;
-use Illuminate\Support\Facades\Log;
 use App\Nodifi\Lenders\Traits\SocietyOne;
+use Illuminate\Support\Facades\Log;
 
 class RunQuote extends BaseApi
 {
@@ -62,7 +62,6 @@ class RunQuote extends BaseApi
             'body' => json_encode($this->payload),
         ];
     }
-
 
     protected function setPayload()
     {
@@ -122,21 +121,22 @@ class RunQuote extends BaseApi
 
         $comparisonRate = $this->getComparisonRate($termInMonths, $monthlyPayment, $amountFinance, 0);
 
-        $this->quoteResponse['quotable'] = 'Yes';
-
-        $this->quoteResponse['actual-payment'] = [
-            'base-rate' => 0,
-            'customer-rate' => $rateEstimates['interestRate'],
-            'term-in-months' => ($response['rateRequest']['term'] * 12),
-            'monthly-payment' => $rateEstimates['repaymentAmount'],
-            'commission-inc-gst' => 0,
-            'bank-fees' => $rateEstimates['establishmentFee'],
-            'broker-fee' => $response['rateRequest']['brokerServiceFee'],
-            'naf' => $rateEstimates['totalLoanAmount'],
-            'balloon' => 0,
-            'account-fee' => 0,
-            'comparison-rate' => $comparisonRate,
-        ];
+        $this->quoteResponse = array_merge($this->quoteResponse, [
+            'quotable' => 'Yes',
+            'actual-payment' => [
+                'base-rate' => 0,
+                'customer-rate' => $rateEstimates['interestRate'],
+                'term-in-months' => ($response['rateRequest']['term'] * 12),
+                'monthly-payment' => $rateEstimates['repaymentAmount'],
+                'commission-inc-gst' => 0,
+                'bank-fees' => $rateEstimates['establishmentFee'],
+                'broker-fee' => $response['rateRequest']['brokerServiceFee'],
+                'naf' => $rateEstimates['totalLoanAmount'],
+                'balloon' => 0,
+                'account-fee' => 0,
+                'comparison-rate' => $comparisonRate,
+            ],
+        ]);
     }
 
     private function getUnsecuredFromResponse($rateEstimates)

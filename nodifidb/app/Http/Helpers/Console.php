@@ -2,6 +2,8 @@
 
 namespace App\Http\Helpers;
 
+use Illuminate\Support\Facades\App;
+
 class Console
 {
     /*
@@ -54,7 +56,7 @@ class Console
 
     public static function color($string, $colour, $alwaysOutput = true)
     {
-        if (Console::runningInConsole()) {
+        if (App::runningInConsole() && ! App::runningUnitTests()) {
             if ($alwaysOutput || in_array('--debug', $_SERVER['argv'], true)) {
                 $whiteReset = "\033[0m";
 
@@ -75,19 +77,6 @@ class Console
         Console::log('--------------------------------------------------------------------------------', $alwaysOutput);
         Console::info($string, $alwaysOutput);
         Console::log('--------------------------------------------------------------------------------', $alwaysOutput);
-    }
-
-    /*
-     *
-     * runningInConsole
-     *
-     * This is to check if the process running was executed via console.
-     * E.g. If not, then it may have been initiited via the browser.
-     *
-     */
-    public static function runningInConsole()
-    {
-        return strpos(php_sapi_name(), 'cli') !== false;
     }
 
     /**
