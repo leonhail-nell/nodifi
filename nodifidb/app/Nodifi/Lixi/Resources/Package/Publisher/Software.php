@@ -2,13 +2,22 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Publisher;
 
+use App\Nodifi\Lixi\Concerns\Sequenced;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class Software extends FlexibleDataTransferObject
 {
-    public string $LIXICode;
+    use Sequenced;
 
     public ?string $description;
 
+    public ?string $environment;
+
+    public string $LIXICode;
+
     public ?string $name;
+
+    public ?string $technicalEmail;
+
+    public ?string $version;
 }
