@@ -3,7 +3,10 @@
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
 use App\Nodifi\Enum\Polar;
+use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\Enum\AddressType;
+use App\Nodifi\Lixi\Enum\AUState;
+use App\Nodifi\Lixi\Enum\CountryCode;
 use App\Nodifi\Lixi\Enum\DataSource;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Address\DXBox;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Address\NonStandard;
@@ -13,15 +16,15 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class Address extends FlexibleDataTransferObject
 {
-    public string $uniqueID;
+    use UniquelyIdentified;
 
-    public string $australianPostCode;
+    public ?string $australianPostCode;
 
-    public string $australianState;
+    public ?AUState $australianState;
 
     public ?string $city;
 
-    public string $country;
+    public ?CountryCode $country;
 
     public ?DataSource $dataSource;
 
@@ -37,7 +40,7 @@ class Address extends FlexibleDataTransferObject
 
     public ?string $overseasSate;
 
-    public string $suburb;
+    public ?string $suburb;
 
     public ?Polar $TBAAddress;
 
@@ -54,6 +57,8 @@ class Address extends FlexibleDataTransferObject
     public function __construct(array $parameters = [])
     {
         parent::__construct(array_merge($parameters, [
+            'australianState' => AUState::tryFrom(data_get($parameters, 'australianState')),
+            'country' => CountryCode::tryFrom(data_get($parameters, 'country')),
             'dataSource' => DataSource::tryFrom(data_get($parameters, 'dataSource')),
             'TBAAddress' => Polar::tryFrom(data_get($parameters, 'TBAAddress')),
             'type' => AddressType::tryFrom(data_get($parameters, 'type')),

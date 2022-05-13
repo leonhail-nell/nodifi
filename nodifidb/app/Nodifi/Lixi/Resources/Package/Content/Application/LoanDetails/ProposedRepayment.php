@@ -15,7 +15,7 @@ class ProposedRepayment extends FlexibleDataTransferObject
 {
     use ParsesDates;
 
-    public DateTimeImmutable $anniversaryDate;
+    public ?DateTimeImmutable $anniversaryDate;
 
     public ?string $description;
 
@@ -49,4 +49,5 @@ class ProposedRepayment extends FlexibleDataTransferObject
             'perDiemPaymentDate' => $this->parseDate(data_get($parameters, 'perDiemPaymentDate')),
             'regular' => Polar::tryFrom(data_get($parameters, 'regular')),
         ]));
+    }
 }

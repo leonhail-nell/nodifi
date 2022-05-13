@@ -2,6 +2,8 @@
 
 namespace App\Nodifi\Lixi\Enum;
 
+use Spatie\Enum\Enum;
+
 /**
  * @method static self bank()
  * @method static self buildingSociety()
@@ -9,6 +11,7 @@ namespace App\Nodifi\Lixi\Enum;
  * @method static self mortgageManager()
  * @method static self mutualBank()
  * @method static self nonBankLender()
+ *
  * @method static self isBank(int|string $value = null)
  * @method static self isBuildingSociety(int|string $value = null)
  * @method static self isCreditUnion(int|string $value = null)
@@ -16,7 +19,7 @@ namespace App\Nodifi\Lixi\Enum;
  * @method static self isMutualBank(int|string $value = null)
  * @method static self isNonBankLender(int|string $value = null)
  */
-class BusinessChannelType
+class BusinessChannelType extends Enum
 {
     protected static function values(): array
     {

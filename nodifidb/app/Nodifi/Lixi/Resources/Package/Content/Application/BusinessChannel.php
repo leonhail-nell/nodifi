@@ -2,8 +2,8 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
-use App\Nodifi\Lixi\Enum\BusinessChannelType;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
+use App\Nodifi\Lixi\Enum\BusinessChannelType;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\BusinessChannel\CreditAssessor;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\BusinessChannel\CreditManager;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
@@ -30,16 +30,16 @@ class BusinessChannel extends FlexibleDataTransferObject
     public ?array $panelSolicitor;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\BusinessChannel\RelationshipManager[]|null */
-    public array $relationshipManager;
+    public ?array $relationshipManager;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\BusinessChannel\SalesConsultant[]|null */
-    public array $salesConsultant;
+    public ?array $salesConsultant;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\BusinessChannel\SettlementSupportManager[]|null */
-    public array $settlementSupportManager;
+    public ?array $settlementSupportManager;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\BusinessChannel\SettlementSupportOfficer[]|null */
-    public array $settlementSupportOfficer;
+    public ?array $settlementSupportOfficer;
 
     public function __construct(array $parameters = [])
     {

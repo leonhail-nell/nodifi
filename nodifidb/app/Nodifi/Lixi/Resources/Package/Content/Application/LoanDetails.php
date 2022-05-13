@@ -125,4 +125,11 @@ class LoanDetails extends FlexibleDataTransferObject
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\DiscountMargin[]|null */
     public ?array $discountMargin;
+
+    public function __construct(array $parameters = [])
+    {
+        parent::__construct(array_merge($parameters, [
+            'loanType' => LoanType::tryFrom(data_get($parameters, 'loanType')),
+        ]));
+    }
 }

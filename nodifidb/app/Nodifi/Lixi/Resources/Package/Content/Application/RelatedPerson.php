@@ -4,7 +4,6 @@ namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
-use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedCompany\Contact;
 use App\Nodifi\Lixi\Resources\PersonName;
 use DateTimeImmutable;
@@ -26,4 +25,5 @@ class RelatedPerson extends FlexibleDataTransferObject
         parent::__construct(array_merge($parameters, [
             'dateOfBirth' => $this->parseDate(data_get($parameters, 'dateOfBirth')),
         ]));
+    }
 }

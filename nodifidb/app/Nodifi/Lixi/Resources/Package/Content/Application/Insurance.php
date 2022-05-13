@@ -37,4 +37,11 @@ class Insurance extends FlexibleDataTransferObject
     public ?array $associatedLoanAccount;
 
     public ?Premium $premium;
+
+    public function __construct(array $parameters = [])
+    {
+        parent::__construct(array_merge($parameters, [
+            'insuranceType' => InsuranceType::tryFrom(data_get($parameters, 'insuranceType')),
+        ]));
+    }
 }

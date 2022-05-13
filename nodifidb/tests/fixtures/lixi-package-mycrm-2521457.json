@@ -10,8 +10,8 @@
                         "@AustralianState": "SA",
                         "@City": "Netley",
                         "@Country": "AU",
-                        "@Latitude": -34.947408700,
-                        "@Longitude": 138.552336600,
+                        "@Latitude": -34.9474087,
+                        "@Longitude": 138.5523366,
                         "@Suburb": "Netley",
                         "@Type": "Standard",
                         "@UniqueID": "Address_3726633",
@@ -27,8 +27,8 @@
                         "@AustralianState": "SA",
                         "@City": "Adelaide",
                         "@Country": "AU",
-                        "@Latitude": -34.922255800,
-                        "@Longitude": 138.596577700,
+                        "@Latitude": -34.9222558,
+                        "@Longitude": 138.5965777,
                         "@Suburb": "",
                         "@Type": "Standard",
                         "@UniqueID": "Address_6460346",
@@ -42,8 +42,8 @@
                         "@AustralianState": "SA",
                         "@City": "EDWARDSTOWN",
                         "@Country": "AU",
-                        "@Latitude": -34.978390400,
-                        "@Longitude": 138.573179500,
+                        "@Latitude": -34.9783904,
+                        "@Longitude": 138.5731795,
                         "@Suburb": "EDWARDSTOWN",
                         "@Type": "Standard",
                         "@UniqueID": "Address_3247730",
@@ -66,7 +66,7 @@
                     {
                         "@Description": "",
                         "@InsuranceType": "Life Insurance",
-                        "@InsuredAmount": 4000.00,
+                        "@InsuredAmount": 4000.0,
                         "@OtherInsurerName": "",
                         "@UniqueID": "Insurance_7846755",
                         "InsuredParty": [
@@ -78,11 +78,11 @@
                 ],
                 "Liability": [
                     {
-                        "@AnnualInterestRate": 0.00,
+                        "@AnnualInterestRate": 0.0,
                         "@ClearingFromThisLoan": "No",
-                        "@ClearingFromThisLoanAmount": 2000.00,
+                        "@ClearingFromThisLoanAmount": 2000.0,
                         "@CreditCardType": "Visa",
-                        "@CreditLimit": 5000.00,
+                        "@CreditLimit": 5000.0,
                         "@HasArrears": "No",
                         "@Type": "Credit Card",
                         "@UniqueID": "FinancialLiability_29453484",
@@ -103,7 +103,7 @@
                             "@Proportions": "Specified",
                             "Owner": [
                                 {
-                                    "@Percent": 100.00,
+                                    "@Percent": 100.0,
                                     "@x_Party": "Family_5163105"
                                 }
                             ]
@@ -113,7 +113,7 @@
                                 "@LoanPaymentScheduleType": "Even Total Payments",
                                 "@PaymentType": "Principal and Interest",
                                 "@Regular": "Yes",
-                                "@RepaymentAmount": 360.00,
+                                "@RepaymentAmount": 360.0,
                                 "@RepaymentFrequency": "Monthly",
                                 "@TaxDeductible": "No"
                             }
@@ -125,10 +125,10 @@
                         ]
                     },
                     {
-                        "@AnnualInterestRate": 0.00,
+                        "@AnnualInterestRate": 0.0,
                         "@ClearingFromThisLoan": "No",
-                        "@ClearingFromThisLoanAmount": 6000.00,
-                        "@CreditLimit": 10000.00,
+                        "@ClearingFromThisLoanAmount": 6000.0,
+                        "@CreditLimit": 10000.0,
                         "@Description": "Charge Card",
                         "@HasArrears": "No",
                         "@Type": "Other",
@@ -150,7 +150,7 @@
                             "@Proportions": "Specified",
                             "Owner": [
                                 {
-                                    "@Percent": 100.00,
+                                    "@Percent": 100.0,
                                     "@x_Party": "Family_5163105"
                                 }
                             ]
@@ -160,7 +160,7 @@
                                 "@LoanPaymentScheduleType": "Even Total Payments",
                                 "@PaymentType": "Principal and Interest",
                                 "@Regular": "Yes",
-                                "@RepaymentAmount": 600.00,
+                                "@RepaymentAmount": 600.0,
                                 "@RepaymentFrequency": "Monthly",
                                 "@TaxDeductible": "No"
                             }
@@ -172,10 +172,10 @@
                         ]
                     },
                     {
-                        "@AnnualInterestRate": 0.00,
+                        "@AnnualInterestRate": 0.0,
                         "@ClearingFromThisLoan": "No",
-                        "@ClearingFromThisLoanAmount": 500.00,
-                        "@CreditLimit": 2000.00,
+                        "@ClearingFromThisLoanAmount": 500.0,
+                        "@CreditLimit": 2000.0,
                         "@HasArrears": "No",
                         "@Type": "Store Card",
                         "@UniqueID": "FinancialLiability_29453486",
@@ -196,7 +196,7 @@
                             "@Proportions": "Specified",
                             "Owner": [
                                 {
-                                    "@Percent": 100.00,
+                                    "@Percent": 100.0,
                                     "@x_Party": "Family_5163105"
                                 }
                             ]
@@ -206,7 +206,7 @@
                                 "@LoanPaymentScheduleType": "Even Total Payments",
                                 "@PaymentType": "Principal and Interest",
                                 "@Regular": "Yes",
-                                "@RepaymentAmount": 120.00,
+                                "@RepaymentAmount": 120.0,
                                 "@RepaymentFrequency": "Monthly",
                                 "@TaxDeductible": "No"
                             }
@@ -218,10 +218,10 @@
                         ]
                     },
                     {
-                        "@AnnualInterestRate": 0.00,
+                        "@AnnualInterestRate": 0.0,
                         "@ClearingFromThisLoan": "No",
-                        "@ClearingFromThisLoanAmount": 25000.00,
-                        "@CreditLimit": 25000.00,
+                        "@ClearingFromThisLoanAmount": 25000.0,
+                        "@CreditLimit": 25000.0,
                         "@HasArrears": "No",
                         "@Type": "Car Loan",
                         "@UniqueID": "FinancialLiability_29453497",
@@ -245,7 +245,7 @@
                             "@Proportions": "Specified",
                             "Owner": [
                                 {
-                                    "@Percent": 100.00,
+                                    "@Percent": 100.0,
                                     "@x_Party": "Family_5163105"
                                 }
                             ]
@@ -255,7 +255,7 @@
                                 "@LoanPaymentScheduleType": "Even Total Payments",
                                 "@PaymentType": "Principal and Interest",
                                 "@Regular": "Yes",
-                                "@RepaymentAmount": 550.00,
+                                "@RepaymentAmount": 550.0,
                                 "@RepaymentFrequency": "Monthly",
                                 "@TaxDeductible": "No"
                             }
@@ -267,10 +267,10 @@
                         ]
                     },
                     {
-                        "@AnnualInterestRate": 0.00,
+                        "@AnnualInterestRate": 0.0,
                         "@ClearingFromThisLoan": "No",
-                        "@ClearingFromThisLoanAmount": 3000.00,
-                        "@CreditLimit": 3000.00,
+                        "@ClearingFromThisLoanAmount": 3000.0,
+                        "@CreditLimit": 3000.0,
                         "@HasArrears": "No",
                         "@Type": "Personal Loan",
                         "@UniqueID": "FinancialLiability_29453499",
@@ -294,7 +294,7 @@
                             "@Proportions": "Specified",
                             "Owner": [
                                 {
-                                    "@Percent": 100.00,
+                                    "@Percent": 100.0,
                                     "@x_Party": "Family_5163105"
                                 }
                             ]
@@ -304,7 +304,7 @@
                                 "@LoanPaymentScheduleType": "Even Total Payments",
                                 "@PaymentType": "Principal and Interest",
                                 "@Regular": "Yes",
-                                "@RepaymentAmount": 100.00,
+                                "@RepaymentAmount": 100.0,
                                 "@RepaymentFrequency": "Monthly",
                                 "@TaxDeductible": "No"
                             }
@@ -316,10 +316,10 @@
                         ]
                     },
                     {
-                        "@AnnualInterestRate": 0.00,
+                        "@AnnualInterestRate": 0.0,
                         "@ClearingFromThisLoan": "No",
-                        "@ClearingFromThisLoanAmount": 500.00,
-                        "@CreditLimit": 500.00,
+                        "@ClearingFromThisLoanAmount": 500.0,
+                        "@CreditLimit": 500.0,
                         "@Description": "Buy Now Pay Later",
                         "@HasArrears": "No",
                         "@Type": "Other",
@@ -341,7 +341,7 @@
                             "@Proportions": "Specified",
                             "Owner": [
                                 {
-                                    "@Percent": 100.00,
+                                    "@Percent": 100.0,
                                     "@x_Party": "Family_5163105"
                                 }
                             ]
@@ -351,7 +351,7 @@
                                 "@LoanPaymentScheduleType": "Even Total Payments",
                                 "@PaymentType": "Principal and Interest",
                                 "@Regular": "Yes",
-                                "@RepaymentAmount": 125.00,
+                                "@RepaymentAmount": 125.0,
                                 "@RepaymentFrequency": "Monthly",
                                 "@TaxDeductible": "No"
                             }
@@ -363,10 +363,10 @@
                         ]
                     },
                     {
-                        "@AnnualInterestRate": 0.00,
+                        "@AnnualInterestRate": 0.0,
                         "@ClearingFromThisLoan": "No",
-                        "@ClearingFromThisLoanAmount": 10.00,
-                        "@CreditLimit": 10.00,
+                        "@ClearingFromThisLoanAmount": 10.0,
+                        "@CreditLimit": 10.0,
                         "@Description": "Court Ruled Other Debt",
                         "@HasArrears": "No",
                         "@Type": "Other",
@@ -388,7 +388,7 @@
                             "@Proportions": "Specified",
                             "Owner": [
                                 {
-                                    "@Percent": 100.00,
+                                    "@Percent": 100.0,
                                     "@x_Party": "Family_5163105"
                                 }
                             ]
@@ -398,7 +398,7 @@
                                 "@LoanPaymentScheduleType": "Even Total Payments",
                                 "@PaymentType": "Principal and Interest",
                                 "@Regular": "Yes",
-                                "@RepaymentAmount": 2.00,
+                                "@RepaymentAmount": 2.0,
                                 "@RepaymentFrequency": "Monthly",
                                 "@TaxDeductible": "No"
                             }
@@ -410,10 +410,10 @@
                         ]
                     },
                     {
-                        "@AnnualInterestRate": 5.50,
+                        "@AnnualInterestRate": 5.5,
                         "@ClearingFromThisLoan": "No",
-                        "@ClearingFromThisLoanAmount": 20000.00,
-                        "@CreditLimit": 40000.00,
+                        "@ClearingFromThisLoanAmount": 20000.0,
+                        "@CreditLimit": 40000.0,
                         "@HasArrears": "No",
                         "@Type": "Line of Credit",
                         "@UniqueID": "FinancialLiability_29453493",
@@ -434,7 +434,7 @@
                             "@Proportions": "Specified",
                             "Owner": [
                                 {
-                                    "@Percent": 100.00,
+                                    "@Percent": 100.0,
                                     "@x_Party": "Family_5163105"
                                 }
                             ]
@@ -444,7 +444,7 @@
                                 "@LoanPaymentScheduleType": "Even Total Payments",
                                 "@PaymentType": "Principal and Interest",
                                 "@Regular": "Yes",
-                                "@RepaymentAmount": 400.00,
+                                "@RepaymentAmount": 400.0,
                                 "@RepaymentFrequency": "Monthly",
                                 "@TaxDeductible": "No"
                             }
@@ -456,10 +456,10 @@
                         ]
                     },
                     {
-                        "@AnnualInterestRate": 0.00,
+                        "@AnnualInterestRate": 0.0,
                         "@ClearingFromThisLoan": "No",
-                        "@ClearingFromThisLoanAmount": 50000.00,
-                        "@CreditLimit": 50000.00,
+                        "@ClearingFromThisLoanAmount": 50000.0,
+                        "@CreditLimit": 50000.0,
                         "@Description": "Student Loan",
                         "@HasArrears": "No",
                         "@Type": "Other",
@@ -481,7 +481,7 @@
                             "@Proportions": "Specified",
                             "Owner": [
                                 {
-                                    "@Percent": 100.00,
+                                    "@Percent": 100.0,
                                     "@x_Party": "Family_5163105"
                                 }
                             ]
@@ -491,7 +491,7 @@
                                 "@LoanPaymentScheduleType": "Even Total Payments",
                                 "@PaymentType": "Principal and Interest",
                                 "@Regular": "Yes",
-                                "@RepaymentAmount": 0.00,
+                                "@RepaymentAmount": 0.0,
                                 "@RepaymentFrequency": "Weekly",
                                 "@TaxDeductible": "No"
                             }
@@ -511,7 +511,7 @@
                         "@UniqueID": "FinancialInfo_7846749",
                         "EstimatedValue": {
                             "@EstimateBasis": "Applicant Estimate",
-                            "@Value": 10000.00
+                            "@Value": 10000.0
                         },
                         "FinancialAsset": {
                             "@Description": "",
@@ -525,7 +525,7 @@
                             "@Proportions": "Specified",
                             "Owner": [
                                 {
-                                    "@Percent": 100.00,
+                                    "@Percent": 100.0,
                                     "@x_Party": "Family_5163105"
                                 }
                             ]
@@ -538,7 +538,7 @@
                         "@UniqueID": "FinancialInfo_7846752",
                         "EstimatedValue": {
                             "@EstimateBasis": "Applicant Estimate",
-                            "@Value": 5000.00
+                            "@Value": 5000.0
                         },
                         "FinancialAsset": {
                             "@Description": "",
@@ -552,7 +552,7 @@
                             "@Proportions": "Specified",
                             "Owner": [
                                 {
-                                    "@Percent": 100.00,
+                                    "@Percent": 100.0,
                                     "@x_Party": "Family_5163105"
                                 }
                             ]
@@ -565,7 +565,7 @@
                         "@UniqueID": "FinancialInfo_7846751",
                         "EstimatedValue": {
                             "@EstimateBasis": "Applicant Estimate",
-                            "@Value": 25000.00
+                            "@Value": 25000.0
                         },
                         "FinancialAsset": {
                             "@Description": "",
@@ -579,7 +579,7 @@
                             "@Proportions": "Specified",
                             "Owner": [
                                 {
-                                    "@Percent": 100.00,
+                                    "@Percent": 100.0,
                                     "@x_Party": "Family_5163105"
                                 }
                             ]
@@ -592,7 +592,7 @@
                         "@UniqueID": "FinancialInfo_7846750",
                         "EstimatedValue": {
                             "@EstimateBasis": "Applicant Estimate",
-                            "@Value": 15000.00
+                            "@Value": 15000.0
                         },
                         "FinancialAsset": {
                             "@Description": "",
@@ -606,7 +606,7 @@
                             "@Proportions": "Specified",
                             "Owner": [
                                 {
-                                    "@Percent": 100.00,
+                                    "@Percent": 100.0,
                                     "@x_Party": "Family_5163105"
                                 }
                             ]
@@ -619,7 +619,7 @@
                         "@UniqueID": "FinancialInfo_7846757",
                         "EstimatedValue": {
                             "@EstimateBasis": "Applicant Estimate",
-                            "@Value": 150.00
+                            "@Value": 150.0
                         },
                         "OtherAsset": {
                             "@Description": "Vaccum",
@@ -629,7 +629,7 @@
                             "@Proportions": "Specified",
                             "Owner": [
                                 {
-                                    "@Percent": 100.00,
+                                    "@Percent": 100.0,
                                     "@x_Party": "Family_5163105"
                                 }
                             ]
@@ -642,13 +642,13 @@
                         "@UniqueID": "FinancialInfo_7846756",
                         "EstimatedValue": {
                             "@EstimateBasis": "Applicant Estimate",
-                            "@Value": 15.00
+                            "@Value": 15.0
                         },
                         "PercentOwned": {
                             "@Proportions": "Specified",
                             "Owner": [
                                 {
-                                    "@Percent": 100.00,
+                                    "@Percent": 100.0,
                                     "@x_Party": "Family_5163105"
                                 }
                             ]
@@ -665,7 +665,7 @@
                         "@UniqueID": "FinancialInfo_7846758",
                         "EstimatedValue": {
                             "@EstimateBasis": "Applicant Estimate",
-                            "@Value": 12000.00
+                            "@Value": 12000.0
                         },
                         "OtherAsset": {
                             "@Description": "",
@@ -675,7 +675,7 @@
                             "@Proportions": "Specified",
                             "Owner": [
                                 {
-                                    "@Percent": 100.00,
+                                    "@Percent": 100.0,
                                     "@x_Party": "Family_5163105"
                                 }
                             ]
@@ -688,7 +688,7 @@
                         "@UniqueID": "FinancialInfo_7846753",
                         "EstimatedValue": {
                             "@EstimateBasis": "Applicant Estimate",
-                            "@Value": 60000.00
+                            "@Value": 60000.0
                         },
                         "OtherAsset": {
                             "@Description": "",
@@ -698,7 +698,7 @@
                             "@Proportions": "Specified",
                             "Owner": [
                                 {
-                                    "@Percent": 100.00,
+                                    "@Percent": 100.0,
                                     "@x_Party": "Family_5163105"
                                 }
                             ]
@@ -711,7 +711,7 @@
                         "@UniqueID": "FinancialInfo_7846754",
                         "EstimatedValue": {
                             "@EstimateBasis": "Applicant Estimate",
-                            "@Value": 250000.00
+                            "@Value": 250000.0
                         },
                         "OtherAsset": {
                             "@Description": "",
@@ -721,7 +721,7 @@
                             "@Proportions": "Specified",
                             "Owner": [
                                 {
-                                    "@Percent": 100.00,
+                                    "@Percent": 100.0,
                                     "@x_Party": "Family_5163105"
                                 }
                             ]
@@ -734,7 +734,7 @@
                         "@UniqueID": "FinancialInfo_7846755",
                         "EstimatedValue": {
                             "@EstimateBasis": "Applicant Estimate",
-                            "@Value": 4000.00
+                            "@Value": 4000.0
                         },
                         "Insurance": [
                             {
@@ -749,7 +749,7 @@
                             "@Proportions": "Specified",
                             "Owner": [
                                 {
-                                    "@Percent": 100.00,
+                                    "@Percent": 100.0,
                                     "@x_Party": "Family_5163105"
                                 }
                             ]
@@ -758,7 +758,7 @@
                 ],
                 "OtherIncome": [
                     {
-                        "@Amount": 20000.00,
+                        "@Amount": 20000.0,
                         "@Description": "",
                         "@Frequency": "Yearly",
                         "@IsTaxable": "Yes",
@@ -769,14 +769,14 @@
                             "@Proportions": "Specified",
                             "Owner": [
                                 {
-                                    "@Percent": 100.00,
+                                    "@Percent": 100.0,
                                     "@x_Party": "Family_5163105"
                                 }
                             ]
                         }
                     },
                     {
-                        "@Amount": 15.00,
+                        "@Amount": 15.0,
                         "@Description": "",
                         "@Frequency": "Yearly",
                         "@IsTaxable": "Yes",
@@ -787,14 +787,14 @@
                             "@Proportions": "Specified",
                             "Owner": [
                                 {
-                                    "@Percent": 100.00,
+                                    "@Percent": 100.0,
                                     "@x_Party": "Family_5163105"
                                 }
                             ]
                         }
                     },
                     {
-                        "@Amount": 15000.00,
+                        "@Amount": 15000.0,
                         "@Description": "",
                         "@Frequency": "Yearly",
                         "@IsTaxable": "Yes",
@@ -805,7 +805,7 @@
                             "@Proportions": "Specified",
                             "Owner": [
                                 {
-                                    "@Percent": 100.00,
+                                    "@Percent": 100.0,
                                     "@x_Party": "Family_5163105"
                                 }
                             ]
@@ -873,16 +873,16 @@
                                         "@Units": "Months"
                                     },
                                     "Income": {
-                                        "@BonusAmount": 2500.00,
+                                        "@BonusAmount": 2500.0,
                                         "@BonusFrequency": "Yearly",
-                                        "@CarAllowanceAmount": 2000.00,
+                                        "@CarAllowanceAmount": 2000.0,
                                         "@CarAllowanceFrequency": "Yearly",
-                                        "@CommissionAmount": 5000.00,
+                                        "@CommissionAmount": 5000.0,
                                         "@CommissionFrequency": "Yearly",
-                                        "@GrossRegularOvertimeAmount": 500.00,
+                                        "@GrossRegularOvertimeAmount": 500.0,
                                         "@GrossRegularOvertimeAmountConditionOfEmployment": "No",
                                         "@GrossRegularOvertimeFrequency": "Weekly",
-                                        "@GrossSalaryAmount": 500.00,
+                                        "@GrossSalaryAmount": 500.0,
                                         "@GrossSalaryFrequency": "Weekly",
                                         "@WorkAllowanceAmountConditionOfEmployment": "No"
                                     }
@@ -1035,10 +1035,10 @@
         "Publisher": {
             "@LIXICode": "LMKLO1"
         },
-        "Recipient": [
-            {}
-        ],
+        "Recipient": [{}],
         "SchemaVersion": {
             "@LIXITransactionType": "CAL",
             "@LIXIVersion": "2.6.35"
         }
+    }
+}

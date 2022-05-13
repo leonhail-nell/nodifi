@@ -26,6 +26,7 @@ class ProofOfIdentity extends FlexibleDataTransferObject
     public function __construct(array $parameters = [])
     {
         parent::__construct(array_merge($parameters, [
+            'countryOfIssue' => CountryCode::tryFrom(data_get($parameters, 'countryOfIssue')),
             'documentType' => DocumentType::tryFrom(data_get($parameters, 'documentType')),
         ]));
     }

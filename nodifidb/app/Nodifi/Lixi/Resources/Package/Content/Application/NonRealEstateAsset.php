@@ -14,7 +14,6 @@ use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\Ear
 use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\EstimatedValue;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\FinancialAsset;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\HospitalityAndLeisure;
-use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\Insurance;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\ITAndAVEquipment;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\MaterialsHandlingAndLifting;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\MedicalEquipment;
@@ -58,7 +57,8 @@ class NonRealEstateAsset extends FlexibleDataTransferObject
 
     public ?ITAndAVEquipment $ITAndAVEquipment;
 
-    public ?Insurance $insurance;
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\Insurance[]|null */
+    public ?array $insurance;
 
     public ?MaterialsHandlingAndLifting $materialsHandlingAndLifting;
 

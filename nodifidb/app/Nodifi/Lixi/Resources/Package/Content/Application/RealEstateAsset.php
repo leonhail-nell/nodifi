@@ -9,7 +9,7 @@ use App\Nodifi\Lixi\Enum\Holding;
 use App\Nodifi\Lixi\Enum\Occupancy;
 use App\Nodifi\Lixi\Enum\PrimaryPurpose\RealEstateAssetPurpose;
 use App\Nodifi\Lixi\Enum\PrimaryUsage;
-use App\Nodifi\Lixi\Enum\RealEstateStatus;
+use App\Nodifi\Lixi\Enum\RealEstateAssetStatus;
 use App\Nodifi\Lixi\Enum\Remoteness;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\Commercial;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\EstimatedValue;
@@ -43,7 +43,7 @@ class RealEstateAsset extends FlexibleDataTransferObject
 
     public ?Remoteness $remoteness;
 
-    public ?RealEstateStatus $status;
+    public ?RealEstateAssetStatus $status;
 
     public ?Commercial $commercial;
 
@@ -81,6 +81,7 @@ class RealEstateAsset extends FlexibleDataTransferObject
             'primaryPurpose' => RealEstateAssetPurpose::tryFrom(data_get($parameters, 'primaryPurpose')),
             'primaryUsage' => PrimaryUsage::tryFrom(data_get($parameters, 'primaryUsage')),
             'remoteness' => Remoteness::tryFrom(data_get($parameters, 'remoteness')),
+            'status' => RealEstateAssetStatus::tryFrom(data_get($parameters, 'status')),
         ]));
     }
 }

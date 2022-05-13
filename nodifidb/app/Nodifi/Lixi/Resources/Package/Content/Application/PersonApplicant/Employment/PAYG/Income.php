@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\PAYG;
 
+use App\Nodifi\Lixi\Enum\FrequencyShortList;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class Income extends FlexibleDataTransferObject

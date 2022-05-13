@@ -18,13 +18,13 @@ class Standard extends FlexibleDataTransferObject
 
     public ?string $lotSection;
 
-    public string $streetName;
+    public ?string $streetName;
 
-    public string $streetNumber;
+    public ?string $streetNumber;
 
     public ?StreetSuffix $streetSuffix;
 
-    public StreetType $streetType;
+    public ?StreetType $streetType;
 
     public ?string $toStreetNumber;
 
