@@ -8,11 +8,5 @@ class ContactPerson extends FlexibleDataTransferObject
 {
     public ?string $x_ContactPerson;
 
-    public ?string $firstName;
-
-    public ?string $nameTitle;
-
     public ?string $role;
-
-    public ?string $surname;
 }

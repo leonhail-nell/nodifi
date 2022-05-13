@@ -1,0 +1,18 @@
+<?php
+
+namespace App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset;
+
+use App\Nodifi\Lixi\Enum\EstimateBasis\RealEstateAsset;
+use App\Nodifi\Lixi\Resources\EstimatedValue as BaseEstimatedValue;
+
+class EstimatedValue extends BaseEstimatedValue
+{
+    public ?RealEstateAsset $estimateBasis;
+
+    public function __construct(array $parameters = [])
+    {
+        parent::__construct(array_merge($parameters, [
+            'estimateBasis' => RealEstateAsset::tryFrom(data_get($parameters, 'estimateBasis')),
+        ]));
+    }
+}

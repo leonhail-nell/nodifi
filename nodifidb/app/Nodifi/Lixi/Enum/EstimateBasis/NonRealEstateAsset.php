@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Nodifi\Lixi\Enum;
+namespace App\Nodifi\Lixi\Enum\EstimateBasis;
 
 use Spatie\Enum\Enum;
 
@@ -15,7 +15,7 @@ use Spatie\Enum\Enum;
  * @method static self isContractofSale(int|string $value = null)
  * @method static self isPriceGuide(int|string $value = null)
  */
-class EstimateBasis extends Enum
+class NonRealEstateAsset extends Enum
 {
     protected static function values(): array
     {
