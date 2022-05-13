@@ -3,8 +3,8 @@
 namespace App\Nodifi\Lixi\Resources;
 
 use App\Nodifi\Enum\Polar;
-use App\Nodifi\Lixi\Enum\Frequency;
 use App\Nodifi\Lixi\Concerns\Sequenced;
+use App\Nodifi\Lixi\Enum\Frequency;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class RentalIncome extends FlexibleDataTransferObject

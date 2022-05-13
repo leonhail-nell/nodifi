@@ -16,4 +16,11 @@ class GeneralSecurityAgreement extends FlexibleDataTransferObject
     public ?GeneralSecurityAgreementType $type;
 
     public ?Duration $duration;
+
+    public function __construct(array $parameters = [])
+    {
+        parent::__construct(array_merge($parameters, [
+            'type' => GeneralSecurityAgreementType::tryFrom(data_get($parameters, 'type')),
+        ]));
+    }
 }

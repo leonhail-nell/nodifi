@@ -6,6 +6,7 @@ use App\Nodifi\Enum\Polar;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\Enum\EmploymentStatus;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\NotEmployed\Income;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class NotEmployed extends FlexibleDataTransferObject

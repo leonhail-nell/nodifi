@@ -15,4 +15,11 @@ class Commission extends FlexibleDataTransferObject
     public ?float $trail;
 
     public ?float $upfrontPayment;
+
+    public function __construct(array $parameters = [])
+    {
+        parent::__construct(array_merge($parameters, [
+            'beneficiary' => CommissionBeneficiary::tryFrom(data_get($parameters, 'beneficiary')),
+        ]));
+    }
 }

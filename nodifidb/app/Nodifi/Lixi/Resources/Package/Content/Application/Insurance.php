@@ -43,6 +43,7 @@ class Insurance extends FlexibleDataTransferObject
         parent::__construct(array_merge($parameters, [
             'insuredFrequency' => FrequencyFull::tryFrom(data_get($parameters, 'insuredFrequency')),
             'insuranceType' => InsuranceType::tryFrom(data_get($parameters, 'insuranceType')),
+            'insurer' => Insurer::tryFrom(data_get($parameters, 'insurer')),
         ]));
     }
 }

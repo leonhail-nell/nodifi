@@ -129,7 +129,11 @@ class LoanDetails extends FlexibleDataTransferObject
     public function __construct(array $parameters = [])
     {
         parent::__construct(array_merge($parameters, [
+            'docType' => DocType::tryFrom(data_get($parameters, 'docType')),
             'loanType' => LoanType::tryFrom(data_get($parameters, 'loanType')),
+            'grade' => Grade::tryFrom(data_get($parameters, 'grade')),
+            'interestChargeFrequency' => InterestChargeFrequency::tryFrom(data_get($parameters, 'interestChargeFrequency')),
+            'LMICover' => LMICover::tryFrom(data_get($parameters, 'LMICover')),
         ]));
     }
 }

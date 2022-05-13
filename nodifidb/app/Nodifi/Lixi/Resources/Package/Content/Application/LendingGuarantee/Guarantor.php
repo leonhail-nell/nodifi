@@ -16,4 +16,12 @@ class Guarantor extends FlexibleDataTransferObject
     public ?GuarantorAccessType $accessType;
 
     public ?PreferredCorrespondence $preferreredCorrespondence;
+
+    public function __construct(array $parameters = [])
+    {
+        parent::__construct(array_merge($parameters, [
+            'accessType' => GuarantorAccessType::tryFrom(data_get($parameters, 'accessType')),
+            'preferreredCorrespondence' => PreferredCorrespondence::tryFrom(data_get($parameters, 'preferreredCorrespondence')),
+        ]));
+    }
 }

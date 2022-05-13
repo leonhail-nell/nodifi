@@ -17,4 +17,11 @@ class Security extends FlexibleDataTransferObject
     public ?float $allocatedAmount;
 
     public ?SecurityPriority $priority;
+
+    public function __construct(array $parameters = [])
+    {
+        parent::__construct(array_merge($parameters, [
+            'priority' => SecurityPriority::tryFrom(data_get($parameters, 'priority')),
+        ]));
+    }
 }

@@ -11,4 +11,11 @@ class AntiMoneyLaundering extends FlexibleDataTransferObject
     use Sequenced;
 
     public ?RiskRating $riskRating;
+
+    public function __construct(array $parameters = [])
+    {
+        parent::__construct(array_merge($parameters, [
+            'riskRating' => RiskRating::tryFrom(data_get($parameters, 'riskRating')),
+        ]));
+    }
 }

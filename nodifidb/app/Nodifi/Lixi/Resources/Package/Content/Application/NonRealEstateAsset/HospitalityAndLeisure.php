@@ -11,7 +11,7 @@ class HospitalityAndLeisure extends Asset
     public function __construct(array $parameters = [])
     {
         parent::__construct(array_merge($parameters, [
-            'type' => HospitalityAndLeisure::tryFrom(data_get($parameters, 'type')),
+            'type' => HospitalityAndLeisureType::tryFrom(data_get($parameters, 'type')),
         ]));
     }
 }

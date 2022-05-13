@@ -2,11 +2,9 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant;
 
-use App\Nodifi\Lixi\Resources\Income;
+use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class DeclaredIncome extends Income
+class DeclaredIncome extends FlexibleDataTransferObject
 {
-    public float $incomeAmount;
-
-    public ?float $netIncomeAmount;
+    public ?float $incomeAmount;
 }

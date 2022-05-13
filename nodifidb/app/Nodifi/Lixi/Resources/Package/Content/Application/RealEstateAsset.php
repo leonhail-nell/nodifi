@@ -70,7 +70,6 @@ class RealEstateAsset extends FlexibleDataTransferObject
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\Title[]|null */
     public ?array $title;
 
-    // ---------------------------------------------------
     public function __construct(array $parameters = [])
     {
         parent::__construct(array_merge($parameters, [
