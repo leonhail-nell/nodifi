@@ -13,9 +13,9 @@ use Spatie\Enum\Enum;
  * @method static self other()
  * @method static self peripherals()
  * @method static self photography()
- * @method static self pointofSaleSystem()
+ * @method static self pointOfSaleSystem()
  * @method static self portableAudio()
- * @method static self securityHardwareandAppliances()
+ * @method static self securityHardwareAndAppliances()
  * @method static self serverComputing()
  * @method static self software()
  * @method static self storageInfrastructure()
@@ -23,23 +23,23 @@ use Spatie\Enum\Enum;
  * @method static self television()
  * @method static self video()
  *
- * @method static self isAudioVisual(int|string $value = null)
- * @method static self isClientComputing(int|string $value = null)
- * @method static self isGaming(int|string $value = null)
- * @method static self isHiFi(int|string $value = null)
- * @method static self isNetworkInfrastructure(int|string $value = null)
- * @method static self isOther(int|string $value = null)
- * @method static self isPeripherals(int|string $value = null)
- * @method static self isPhotography(int|string $value = null)
- * @method static self isPointofSaleSystem(int|string $value = null)
- * @method static self isPortableAudio(int|string $value = null)
- * @method static self isSecurityHardwareandAppliances(int|string $value = null)
- * @method static self isServerComputing(int|string $value = null)
- * @method static self isSoftware(int|string $value = null)
- * @method static self isStorageInfrastructure(int|string $value = null)
- * @method static self isSurveillanceEquipment(int|string $value = null)
- * @method static self isTelevision(int|string $value = null)
- * @method static self isVideo(int|string $value = null)
+ * @method static bool isAudioVisual(int|string $value = null)
+ * @method static bool isClientComputing(int|string $value = null)
+ * @method static bool isGaming(int|string $value = null)
+ * @method static bool isHiFi(int|string $value = null)
+ * @method static bool isNetworkInfrastructure(int|string $value = null)
+ * @method static bool isOther(int|string $value = null)
+ * @method static bool isPeripherals(int|string $value = null)
+ * @method static bool isPhotography(int|string $value = null)
+ * @method static bool isPointOfSaleSystem(int|string $value = null)
+ * @method static bool isPortableAudio(int|string $value = null)
+ * @method static bool isSecurityHardwareAndAppliances(int|string $value = null)
+ * @method static bool isServerComputing(int|string $value = null)
+ * @method static bool isSoftware(int|string $value = null)
+ * @method static bool isStorageInfrastructure(int|string $value = null)
+ * @method static bool isSurveillanceEquipment(int|string $value = null)
+ * @method static bool isTelevision(int|string $value = null)
+ * @method static bool isVideo(int|string $value = null)
  */
 class ITAndAVEquipmentType extends Enum
 {
@@ -54,9 +54,9 @@ class ITAndAVEquipmentType extends Enum
             'other' => 'Other',
             'peripherals' => 'Peripherals',
             'photography' => 'Photography',
-            'pointofSaleSystem' => 'Point of Sale System',
+            'pointOfSaleSystem' => 'Point of Sale System',
             'portableAudio' => 'Portable Audio',
-            'securityHardwareandAppliances' => 'Security Hardware and Appliances',
+            'securityHardwareAndAppliances' => 'Security Hardware and Appliances',
             'serverComputing' => 'Server Computing',
             'software' => 'Software',
             'storageInfrastructure' => 'Storage Infrastructure',

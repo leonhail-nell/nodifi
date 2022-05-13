@@ -5,7 +5,7 @@ namespace App\Nodifi\Lixi\Enum;
 use Spatie\Enum\Enum;
 
 /**
- * @method static self blockofUnitsorFlats()
+ * @method static self blockOfUnitsOrFlats()
  * @method static self factory()
  * @method static self multipleDwellingDevelopment()
  * @method static self nonSpecialisedCommercial()
@@ -18,25 +18,25 @@ use Spatie\Enum\Enum;
  * @method static self vacantLand()
  * @method static self warehouse()
  *
- * @method static self isBlockofUnitsorFlats(int|string $value = null)
- * @method static self isFactory(int|string $value = null)
- * @method static self isMultipleDwellingDevelopment(int|string $value = null)
- * @method static self isNonSpecialisedCommercial(int|string $value = null)
- * @method static self isOffices(int|string $value = null)
- * @method static self isOther(int|string $value = null)
- * @method static self isProfessionalChambers(int|string $value = null)
- * @method static self isResidentialCommercial(int|string $value = null)
- * @method static self isRetail(int|string $value = null)
- * @method static self isRetirementVillage(int|string $value = null)
- * @method static self isVacantLand(int|string $value = null)
- * @method static self isWarehouse(int|string $value = null)
+ * @method static bool isBlockOfUnitsOrFlats(int|string $value = null)
+ * @method static bool isFactory(int|string $value = null)
+ * @method static bool isMultipleDwellingDevelopment(int|string $value = null)
+ * @method static bool isNonSpecialisedCommercial(int|string $value = null)
+ * @method static bool isOffices(int|string $value = null)
+ * @method static bool isOther(int|string $value = null)
+ * @method static bool isProfessionalChambers(int|string $value = null)
+ * @method static bool isResidentialCommercial(int|string $value = null)
+ * @method static bool isRetail(int|string $value = null)
+ * @method static bool isRetirementVillage(int|string $value = null)
+ * @method static bool isVacantLand(int|string $value = null)
+ * @method static bool isWarehouse(int|string $value = null)
  */
 class CommercialType extends Enum
 {
     protected static function values(): array
     {
         return [
-            'blockofUnitsorFlats' => 'Block of Units or Flats',
+            'blockOfUnitsOrFlats' => 'Block of Units or Flats',
             'factory' => 'Factory',
             'multipleDwellingDevelopment' => 'Multiple Dwelling Development',
             'nonSpecialisedCommercial' => 'Non Specialised Commercial',

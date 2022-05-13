@@ -7,13 +7,13 @@ use Spatie\Enum\Enum;
 /**
  * @method static self established()
  * @method static self newBuilding()
- * @method static self offthePlan()
+ * @method static self offThePlan()
  * @method static self vacantLand()
  *
- * @method static self isEstablished(int|string $value = null)
- * @method static self isNewBuilding(int|string $value = null)
- * @method static self isOffthePlan(int|string $value = null)
- * @method static self isVacantLand(int|string $value = null)
+ * @method static bool isEstablished(int|string $value = null)
+ * @method static bool isNewBuilding(int|string $value = null)
+ * @method static bool isOffThePlan(int|string $value = null)
+ * @method static bool isVacantLand(int|string $value = null)
  */
 class RealEstateAssetStatus extends Enum
 {
@@ -22,7 +22,7 @@ class RealEstateAssetStatus extends Enum
         return [
             'established' => 'Established',
             'newBuilding' => 'New Building',
-            'offthePlan' => 'Off the Plan',
+            'offThePlan' => 'Off the Plan',
             'vacantLand' => 'Vacant Land',
         ];
     }

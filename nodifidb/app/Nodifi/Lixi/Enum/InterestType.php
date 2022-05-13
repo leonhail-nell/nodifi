@@ -8,8 +8,8 @@ use Spatie\Enum\Enum;
  * @method static self fixedRate()
  * @method static self variable()
  *
- * @method static self isFixedRate(int|string $value = null)
- * @method static self isVariable(int|string $value = null)
+ * @method static bool isFixedRate(int|string $value = null)
+ * @method static bool isVariable(int|string $value = null)
  */
 class InterestType extends Enum
 {

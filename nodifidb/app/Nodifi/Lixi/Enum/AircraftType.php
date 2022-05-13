@@ -13,13 +13,13 @@ use Spatie\Enum\Enum;
  * @method static self other()
  * @method static self ultraLight()
  *
- * @method static self isEngine(int|string $value = null)
- * @method static self isFixedWingCylinder(int|string $value = null)
- * @method static self isFixedWingJet(int|string $value = null)
- * @method static self isFixedWingTurboProp(int|string $value = null)
- * @method static self isHelicopter(int|string $value = null)
- * @method static self isOther(int|string $value = null)
- * @method static self isUltraLight(int|string $value = null)
+ * @method static bool isEngine(int|string $value = null)
+ * @method static bool isFixedWingCylinder(int|string $value = null)
+ * @method static bool isFixedWingJet(int|string $value = null)
+ * @method static bool isFixedWingTurboProp(int|string $value = null)
+ * @method static bool isHelicopter(int|string $value = null)
+ * @method static bool isOther(int|string $value = null)
+ * @method static bool isUltraLight(int|string $value = null)
  */
 class AircraftType extends Enum
 {

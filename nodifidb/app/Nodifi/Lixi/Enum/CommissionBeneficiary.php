@@ -9,9 +9,9 @@ use Spatie\Enum\Enum;
  * @method static self originator()
  * @method static self other()
  *
- * @method static self isAggregator(int|string $value = null)
- * @method static self isOriginator(int|string $value = null)
- * @method static self isOther(int|string $value = null)
+ * @method static bool isAggregator(int|string $value = null)
+ * @method static bool isOriginator(int|string $value = null)
+ * @method static bool isOther(int|string $value = null)
  */
 class CommissionBeneficiary extends Enum
 {

@@ -11,11 +11,11 @@ use Spatie\Enum\Enum;
  * @method static self months()
  * @method static self years()
  *
- * @method static self isDays(int|string $value = null)
- * @method static self isHours(int|string $value = null)
- * @method static self isKm(int|string $value = null)
- * @method static self isMonths(int|string $value = null)
- * @method static self isYears(int|string $value = null)
+ * @method static bool isDays(int|string $value = null)
+ * @method static bool isHours(int|string $value = null)
+ * @method static bool isKm(int|string $value = null)
+ * @method static bool isMonths(int|string $value = null)
+ * @method static bool isYears(int|string $value = null)
  */
 class UsageUnitOfMeasurement extends Enum
 {

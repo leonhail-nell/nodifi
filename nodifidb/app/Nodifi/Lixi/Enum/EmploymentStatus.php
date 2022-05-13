@@ -9,9 +9,9 @@ use Spatie\Enum\Enum;
  * @method static self primary()
  * @method static self secondary()
  *
- * @method static self isPrevious(int|string $value = null)
- * @method static self isPrimary(int|string $value = null)
- * @method static self isSecondary(int|string $value = null)
+ * @method static bool isPrevious(int|string $value = null)
+ * @method static bool isPrimary(int|string $value = null)
+ * @method static bool isSecondary(int|string $value = null)
  */
 class EmploymentStatus extends Enum
 {

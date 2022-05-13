@@ -12,12 +12,12 @@ use Spatie\Enum\Enum;
  * @method static self toolsLaserBeam()
  * @method static self toolsGeneral()
  *
- * @method static self isCamera(int|string $value = null)
- * @method static self isOther(int|string $value = null)
- * @method static self isPowerTools(int|string $value = null)
- * @method static self isSurveyingEquipment(int|string $value = null)
- * @method static self isToolsLaserBeam(int|string $value = null)
- * @method static self isToolsGeneral(int|string $value = null)
+ * @method static bool isCamera(int|string $value = null)
+ * @method static bool isOther(int|string $value = null)
+ * @method static bool isPowerTools(int|string $value = null)
+ * @method static bool isSurveyingEquipment(int|string $value = null)
+ * @method static bool isToolsLaserBeam(int|string $value = null)
+ * @method static bool isToolsGeneral(int|string $value = null)
  */
 class ToolsOfTradeType extends Enum
 {
@@ -28,7 +28,7 @@ class ToolsOfTradeType extends Enum
             'other' => 'Other',
             'powerTools' => 'Power Tools',
             'surveyingEquipment' => 'Surveying Equipment',
-            'tools-LaserBeam' => 'Tools - Laser Beam',
+            'toolsLaserBeam' => 'Tools - Laser Beam',
             'toolsGeneral' => 'Tools General',
         ];
     }

@@ -10,12 +10,12 @@ use Spatie\Enum\Enum;
  * @method static self settled()
  * @method static self withdrawn()
  *
- * @method static self isCancelled(int|string $value = null)
- * @method static self isDischarged(int|string $value = null)
- * @method static self isSettled(int|string $value = null)
- * @method static self isWithdrawn(int|string $value = null)
+ * @method static bool isCancelled(int|string $value = null)
+ * @method static bool isDischarged(int|string $value = null)
+ * @method static bool isSettled(int|string $value = null)
+ * @method static bool isWithdrawn(int|string $value = null)
  */
-class EventNameAccountCreationInstruction extends Enum
+class EventNameAccountCreationInstructions extends Enum
 {
     protected static function values(): array
     {

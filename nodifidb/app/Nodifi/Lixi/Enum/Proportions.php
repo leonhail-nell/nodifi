@@ -9,9 +9,9 @@ use Spatie\Enum\Enum;
  * @method static self notSpecified()
  * @method static self specified()
  *
- * @method static self isEqual(int|string $value = null)
- * @method static self isNotSpecified(int|string $value = null)
- * @method static self isSpecified(int|string $value = null)
+ * @method static bool isEqual(int|string $value = null)
+ * @method static bool isNotSpecified(int|string $value = null)
+ * @method static bool isSpecified(int|string $value = null)
  */
 class Proportions extends Enum
 {

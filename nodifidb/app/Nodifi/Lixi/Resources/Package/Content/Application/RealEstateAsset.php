@@ -7,7 +7,7 @@ use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\Enum\Holding;
 use App\Nodifi\Lixi\Enum\Occupancy;
-use App\Nodifi\Lixi\Enum\PrimaryPurpose\RealEstateAssetPurpose;
+use App\Nodifi\Lixi\Enum\PrimaryPurposeRealEstateAsset;
 use App\Nodifi\Lixi\Enum\PrimaryUsage;
 use App\Nodifi\Lixi\Enum\RealEstateAssetStatus;
 use App\Nodifi\Lixi\Enum\Remoteness;
@@ -35,7 +35,7 @@ class RealEstateAsset extends FlexibleDataTransferObject
 
     public ?int $populationSize;
 
-    public ?RealEstateAssetPurpose $primaryPurpose;
+    public ?PrimaryPurposeRealEstateAsset $primaryPurpose;
 
     public ?PrimaryUsage $primaryUsage;
 
@@ -78,7 +78,7 @@ class RealEstateAsset extends FlexibleDataTransferObject
             'holding' => Holding::tryFrom(data_get($parameters, 'holding')),
             'innerCity' => Polar::tryFrom(data_get($parameters, 'innerCity')),
             'occupancy' => Occupancy::tryFrom(data_get($parameters, 'occupancy')),
-            'primaryPurpose' => RealEstateAssetPurpose::tryFrom(data_get($parameters, 'primaryPurpose')),
+            'primaryPurpose' => PrimaryPurposeRealEstateAsset::tryFrom(data_get($parameters, 'primaryPurpose')),
             'primaryUsage' => PrimaryUsage::tryFrom(data_get($parameters, 'primaryUsage')),
             'remoteness' => Remoteness::tryFrom(data_get($parameters, 'remoteness')),
             'status' => RealEstateAssetStatus::tryFrom(data_get($parameters, 'status')),

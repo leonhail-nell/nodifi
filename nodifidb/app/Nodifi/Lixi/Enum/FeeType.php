@@ -19,18 +19,18 @@ use Spatie\Enum\Enum;
  * @method static self extendedWarrantyInsurance()
  * @method static self guaranteeAssetProtectionInsurance()
  * @method static self inspectionFee()
+ * @method static self LMI()
  * @method static self landTitlesOfficeFinalSearchFee()
  * @method static self landTitlesOfficeSearchFee()
  * @method static self legalFee()
- * @method static self lMI()
  * @method static self loanFee()
  * @method static self mortgageRegistration()
  * @method static self motorVehicleInsurance()
  * @method static self other()
+ * @method static self PPSRFee()
  * @method static self packageFee()
- * @method static self pPSRFee()
  * @method static self rateLockFee()
- * @method static self re-documentationFee()
+ * @method static self reDocumentationFee()
  * @method static self reducedEquityFee()
  * @method static self riskFee()
  * @method static self rolloverFee()
@@ -38,62 +38,62 @@ use Spatie\Enum\Enum;
  * @method static self securityReleaseFee()
  * @method static self servicePlan()
  * @method static self settlementFee()
- * @method static self stampDutyonMortgage()
- * @method static self stampDutyonTransferofProperty()
+ * @method static self stampDutyOnMortgage()
+ * @method static self stampDutyOnTransferOfProperty()
  * @method static self substituteSecurityFee()
  * @method static self switchFee()
  * @method static self thirdPartyDocumentProductionFee()
  * @method static self titleTransferFee()
- * @method static self tyreandRimInsurance()
+ * @method static self tyreAndRimInsurance()
  * @method static self unusedFacilityFee()
  * @method static self valuationFee()
- * @method static self withdrawalofCaveatFee()
- * @method static self withdrawalofWritFee()
+ * @method static self withdrawalOfCaveatFee()
+ * @method static self withdrawalOfWritFee()
  *
- * @method static self isAcceptanceFee(int|string $value = null)
- * @method static self isAdditionalSecurityFee(int|string $value = null)
- * @method static self isAnnualFee(int|string $value = null)
- * @method static self isApplicationFee(int|string $value = null)
- * @method static self isBrokerageFee(int|string $value = null)
- * @method static self isCashBenefitInsurance(int|string $value = null)
- * @method static self isConstructionProgressInspectionFee(int|string $value = null)
- * @method static self isConsumerCreditInsurance(int|string $value = null)
- * @method static self isDocumentationFee(int|string $value = null)
- * @method static self isEarlyRepaymentAdminFee(int|string $value = null)
- * @method static self isEstablishmentFee(int|string $value = null)
- * @method static self isExtendedWarrantyInsurance(int|string $value = null)
- * @method static self isGuaranteeAssetProtectionInsurance(int|string $value = null)
- * @method static self isInspectionFee(int|string $value = null)
- * @method static self isLandTitlesOfficeFinalSearchFee(int|string $value = null)
- * @method static self isLandTitlesOfficeSearchFee(int|string $value = null)
- * @method static self isLegalFee(int|string $value = null)
- * @method static self isLMI(int|string $value = null)
- * @method static self isLoanFee(int|string $value = null)
- * @method static self isMortgageRegistration(int|string $value = null)
- * @method static self isMotorVehicleInsurance(int|string $value = null)
- * @method static self isOther(int|string $value = null)
- * @method static self isPackageFee(int|string $value = null)
- * @method static self isPPSRFee(int|string $value = null)
- * @method static self isRateLockFee(int|string $value = null)
- * @method static self isRe-documentationFee(int|string $value = null)
- * @method static self isReducedEquityFee(int|string $value = null)
- * @method static self isRiskFee(int|string $value = null)
- * @method static self isRolloverFee(int|string $value = null)
- * @method static self isSecurityGuaranteeFee(int|string $value = null)
- * @method static self isSecurityReleaseFee(int|string $value = null)
- * @method static self isServicePlan(int|string $value = null)
- * @method static self isSettlementFee(int|string $value = null)
- * @method static self isStampDutyonMortgage(int|string $value = null)
- * @method static self isStampDutyonTransferofProperty(int|string $value = null)
- * @method static self isSubstituteSecurityFee(int|string $value = null)
- * @method static self isSwitchFee(int|string $value = null)
- * @method static self isThirdPartyDocumentProductionFee(int|string $value = null)
- * @method static self isTitleTransferFee(int|string $value = null)
- * @method static self isTyreandRimInsurance(int|string $value = null)
- * @method static self isUnusedFacilityFee(int|string $value = null)
- * @method static self isValuationFee(int|string $value = null)
- * @method static self isWithdrawalofCaveatFee(int|string $value = null)
- * @method static self isWithdrawalofWritFee(int|string $value = null)
+ * @method static bool isAcceptanceFee(int|string $value = null)
+ * @method static bool isAdditionalSecurityFee(int|string $value = null)
+ * @method static bool isAnnualFee(int|string $value = null)
+ * @method static bool isApplicationFee(int|string $value = null)
+ * @method static bool isBrokerageFee(int|string $value = null)
+ * @method static bool isCashBenefitInsurance(int|string $value = null)
+ * @method static bool isConstructionProgressInspectionFee(int|string $value = null)
+ * @method static bool isConsumerCreditInsurance(int|string $value = null)
+ * @method static bool isDocumentationFee(int|string $value = null)
+ * @method static bool isEarlyRepaymentAdminFee(int|string $value = null)
+ * @method static bool isEstablishmentFee(int|string $value = null)
+ * @method static bool isExtendedWarrantyInsurance(int|string $value = null)
+ * @method static bool isGuaranteeAssetProtectionInsurance(int|string $value = null)
+ * @method static bool isInspectionFee(int|string $value = null)
+ * @method static bool isLMI(int|string $value = null)
+ * @method static bool isLandTitlesOfficeFinalSearchFee(int|string $value = null)
+ * @method static bool isLandTitlesOfficeSearchFee(int|string $value = null)
+ * @method static bool isLegalFee(int|string $value = null)
+ * @method static bool isLoanFee(int|string $value = null)
+ * @method static bool isMortgageRegistration(int|string $value = null)
+ * @method static bool isMotorVehicleInsurance(int|string $value = null)
+ * @method static bool isOther(int|string $value = null)
+ * @method static bool isPPSRFee(int|string $value = null)
+ * @method static bool isPackageFee(int|string $value = null)
+ * @method static bool isRateLockFee(int|string $value = null)
+ * @method static bool isReDocumentationFee(int|string $value = null)
+ * @method static bool isReducedEquityFee(int|string $value = null)
+ * @method static bool isRiskFee(int|string $value = null)
+ * @method static bool isRolloverFee(int|string $value = null)
+ * @method static bool isSecurityGuaranteeFee(int|string $value = null)
+ * @method static bool isSecurityReleaseFee(int|string $value = null)
+ * @method static bool isServicePlan(int|string $value = null)
+ * @method static bool isSettlementFee(int|string $value = null)
+ * @method static bool isStampDutyOnMortgage(int|string $value = null)
+ * @method static bool isStampDutyOnTransferOfProperty(int|string $value = null)
+ * @method static bool isSubstituteSecurityFee(int|string $value = null)
+ * @method static bool isSwitchFee(int|string $value = null)
+ * @method static bool isThirdPartyDocumentProductionFee(int|string $value = null)
+ * @method static bool isTitleTransferFee(int|string $value = null)
+ * @method static bool isTyreAndRimInsurance(int|string $value = null)
+ * @method static bool isUnusedFacilityFee(int|string $value = null)
+ * @method static bool isValuationFee(int|string $value = null)
+ * @method static bool isWithdrawalOfCaveatFee(int|string $value = null)
+ * @method static bool isWithdrawalOfWritFee(int|string $value = null)
  */
 class FeeType extends Enum
 {
@@ -117,15 +117,13 @@ class FeeType extends Enum
             'landTitlesOfficeFinalSearchFee' => 'Land Titles Office Final Search Fee',
             'landTitlesOfficeSearchFee' => 'Land Titles Office Search Fee',
             'legalFee' => 'Legal Fee',
-            'lMI' => 'LMI',
             'loanFee' => 'Loan Fee',
             'mortgageRegistration' => 'Mortgage Registration',
             'motorVehicleInsurance' => 'Motor Vehicle Insurance',
             'other' => 'Other',
             'packageFee' => 'Package Fee',
-            'pPSRFee' => 'PPSR Fee',
             'rateLockFee' => 'Rate Lock Fee',
-            're-documentationFee' => 'Re-documentation Fee',
+            'reDocumentationFee' => 'Re-documentation Fee',
             'reducedEquityFee' => 'Reduced Equity Fee',
             'riskFee' => 'Risk Fee',
             'rolloverFee' => 'Rollover Fee',
@@ -133,17 +131,17 @@ class FeeType extends Enum
             'securityReleaseFee' => 'Security Release Fee',
             'servicePlan' => 'Service Plan',
             'settlementFee' => 'Settlement Fee',
-            'stampDutyonMortgage' => 'Stamp Duty on Mortgage',
-            'stampDutyonTransferofProperty' => 'Stamp Duty on Transfer of Property',
+            'stampDutyOnMortgage' => 'Stamp Duty on Mortgage',
+            'stampDutyOnTransferOfProperty' => 'Stamp Duty on Transfer of Property',
             'substituteSecurityFee' => 'Substitute Security Fee',
             'switchFee' => 'Switch Fee',
             'thirdPartyDocumentProductionFee' => 'Third Party Document Production Fee',
             'titleTransferFee' => 'Title Transfer Fee',
-            'tyreandRimInsurance' => 'Tyre and Rim Insurance',
+            'tyreAndRimInsurance' => 'Tyre and Rim Insurance',
             'unusedFacilityFee' => 'Unused Facility Fee',
             'valuationFee' => 'Valuation Fee',
-            'withdrawalofCaveatFee' => 'Withdrawal of Caveat Fee',
-            'withdrawalofWritFee' => 'Withdrawal of Writ Fee',
+            'withdrawalOfCaveatFee' => 'Withdrawal of Caveat Fee',
+            'withdrawalOfWritFee' => 'Withdrawal of Writ Fee',
         ];
     }
 }

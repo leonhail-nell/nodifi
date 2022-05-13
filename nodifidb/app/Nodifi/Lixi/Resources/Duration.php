@@ -2,19 +2,19 @@
 
 namespace App\Nodifi\Lixi\Resources;
 
-use App\Nodifi\Lixi\Enum\DurationUnit;
+use App\Nodifi\Lixi\Enum\DurationUnits;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class Duration extends FlexibleDataTransferObject
 {
     public int $length;
 
-    public ?DurationUnit $units;
+    public ?DurationUnits $units;
 
     public function __construct(array $parameters = [])
     {
         parent::__construct(array_merge($parameters, [
-            'units' => DurationUnit::tryFrom(data_get($parameters, 'units')),
+            'units' => DurationUnits::tryFrom(data_get($parameters, 'units')),
         ]));
     }
 }

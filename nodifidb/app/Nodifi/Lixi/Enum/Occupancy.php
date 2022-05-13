@@ -9,9 +9,9 @@ use Spatie\Enum\Enum;
  * @method static self ownerPrimary()
  * @method static self ownerSecondary()
  *
- * @method static self isNonOwner(int|string $value = null)
- * @method static self isOwnerPrimary(int|string $value = null)
- * @method static self isOwnerSecondary(int|string $value = null)
+ * @method static bool isNonOwner(int|string $value = null)
+ * @method static bool isOwnerPrimary(int|string $value = null)
+ * @method static bool isOwnerSecondary(int|string $value = null)
  */
 class Occupancy extends Enum
 {

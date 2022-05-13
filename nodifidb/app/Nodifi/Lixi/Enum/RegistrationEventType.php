@@ -9,9 +9,9 @@ use Spatie\Enum\Enum;
  * @method static self creation()
  * @method static self discharge()
  *
- * @method static self isAmendment(int|string $value = null)
- * @method static self isCreation(int|string $value = null)
- * @method static self isDischarge(int|string $value = null)
+ * @method static bool isAmendment(int|string $value = null)
+ * @method static bool isCreation(int|string $value = null)
+ * @method static bool isDischarge(int|string $value = null)
  */
 class RegistrationEventType extends Enum
 {

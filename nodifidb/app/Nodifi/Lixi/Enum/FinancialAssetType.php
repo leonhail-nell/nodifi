@@ -12,22 +12,22 @@ use Spatie\Enum\Enum;
  * @method static self pensionAccount()
  * @method static self receivables()
  * @method static self savingsAccount()
- * @method static self sharesandDebentures()
+ * @method static self sharesAndDebentures()
  * @method static self superannuation()
  * @method static self termDeposit()
  * @method static self transactionAccount()
  *
- * @method static self isCash(int|string $value = null)
- * @method static self isInvestment(int|string $value = null)
- * @method static self isManagedFunds(int|string $value = null)
- * @method static self isOther(int|string $value = null)
- * @method static self isPensionAccount(int|string $value = null)
- * @method static self isReceivables(int|string $value = null)
- * @method static self isSavingsAccount(int|string $value = null)
- * @method static self isSharesandDebentures(int|string $value = null)
- * @method static self isSuperannuation(int|string $value = null)
- * @method static self isTermDeposit(int|string $value = null)
- * @method static self isTransactionAccount(int|string $value = null)
+ * @method static bool isCash(int|string $value = null)
+ * @method static bool isInvestment(int|string $value = null)
+ * @method static bool isManagedFunds(int|string $value = null)
+ * @method static bool isOther(int|string $value = null)
+ * @method static bool isPensionAccount(int|string $value = null)
+ * @method static bool isReceivables(int|string $value = null)
+ * @method static bool isSavingsAccount(int|string $value = null)
+ * @method static bool isSharesAndDebentures(int|string $value = null)
+ * @method static bool isSuperannuation(int|string $value = null)
+ * @method static bool isTermDeposit(int|string $value = null)
+ * @method static bool isTransactionAccount(int|string $value = null)
  */
 class FinancialAssetType extends Enum
 {
@@ -41,7 +41,7 @@ class FinancialAssetType extends Enum
             'pensionAccount' => 'Pension Account',
             'receivables' => 'Receivables',
             'savingsAccount' => 'Savings Account',
-            'sharesandDebentures' => 'Shares and Debentures',
+            'sharesAndDebentures' => 'Shares and Debentures',
             'superannuation' => 'Superannuation',
             'termDeposit' => 'Term Deposit',
             'transactionAccount' => 'Transaction Account',

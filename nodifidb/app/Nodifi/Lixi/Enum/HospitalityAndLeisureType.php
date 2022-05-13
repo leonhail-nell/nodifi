@@ -15,15 +15,15 @@ use Spatie\Enum\Enum;
  * @method static self salon()
  * @method static self spa()
  *
- * @method static self isAirConditioning(int|string $value = null)
- * @method static self isCooking(int|string $value = null)
- * @method static self isGaming(int|string $value = null)
- * @method static self isGarden(int|string $value = null)
- * @method static self isKitchen(int|string $value = null)
- * @method static self isOther(int|string $value = null)
- * @method static self isRefrigeration(int|string $value = null)
- * @method static self isSalon(int|string $value = null)
- * @method static self isSpa(int|string $value = null)
+ * @method static bool isAirConditioning(int|string $value = null)
+ * @method static bool isCooking(int|string $value = null)
+ * @method static bool isGaming(int|string $value = null)
+ * @method static bool isGarden(int|string $value = null)
+ * @method static bool isKitchen(int|string $value = null)
+ * @method static bool isOther(int|string $value = null)
+ * @method static bool isRefrigeration(int|string $value = null)
+ * @method static bool isSalon(int|string $value = null)
+ * @method static bool isSpa(int|string $value = null)
  */
 class HospitalityAndLeisureType extends Enum
 {

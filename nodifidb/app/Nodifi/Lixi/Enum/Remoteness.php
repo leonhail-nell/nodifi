@@ -11,11 +11,11 @@ use Spatie\Enum\Enum;
  * @method static self remote()
  * @method static self veryRemote()
  *
- * @method static self isInnerRegional(int|string $value = null)
- * @method static self isMajorCities(int|string $value = null)
- * @method static self isOuterRegional(int|string $value = null)
- * @method static self isRemote(int|string $value = null)
- * @method static self isVeryRemote(int|string $value = null)
+ * @method static bool isInnerRegional(int|string $value = null)
+ * @method static bool isMajorCities(int|string $value = null)
+ * @method static bool isOuterRegional(int|string $value = null)
+ * @method static bool isRemote(int|string $value = null)
+ * @method static bool isVeryRemote(int|string $value = null)
  */
 class Remoteness extends Enum
 {

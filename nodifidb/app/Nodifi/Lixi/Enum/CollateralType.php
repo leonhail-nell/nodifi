@@ -8,8 +8,8 @@ use Spatie\Enum\Enum;
  * @method static self commercial()
  * @method static self consumer()
  *
- * @method static self isCommercial(int|string $value = null)
- * @method static self isConsumer(int|string $value = null)
+ * @method static bool isCommercial(int|string $value = null)
+ * @method static bool isConsumer(int|string $value = null)
  */
 class CollateralType extends Enum
 {

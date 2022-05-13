@@ -17,7 +17,7 @@ use Spatie\Enum\Enum;
  *
  * @method static bool isDaily(int|string $value = null)
  * @method static bool isFortnightly(int|string $value = null)
- * @method static bool isHalfhyearly(int|string $value = null)
+ * @method static bool isHalfYearly(int|string $value = null)
  * @method static bool isMonthly(int|string $value = null)
  * @method static bool isOneOff(int|string $value = null)
  * @method static bool isQuarterly(int|string $value = null)
@@ -25,7 +25,7 @@ use Spatie\Enum\Enum;
  * @method static bool isWeekly(int|string $value = null)
  * @method static bool isYearly(int|string $value = null)
  */
-class Frequency extends Enum
+class FrequencyFull extends Enum
 {
     protected static function values(): array
     {

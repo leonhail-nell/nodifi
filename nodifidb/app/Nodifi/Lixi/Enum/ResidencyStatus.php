@@ -6,12 +6,12 @@ use Spatie\Enum\Enum;
 
 /**
  * @method static self nonResident()
- * @method static self permanentlyinAustralia()
- * @method static self temporarilyinAustralia()
+ * @method static self permanentlyInAustralia()
+ * @method static self temporarilyInAustralia()
  *
- * @method static self isNonResident(int|string $value = null)
- * @method static self isPermanentlyinAustralia(int|string $value = null)
- * @method static self isTemporarilyinAustralia(int|string $value = null)
+ * @method static bool isNonResident(int|string $value = null)
+ * @method static bool isPermanentlyInAustralia(int|string $value = null)
+ * @method static bool isTemporarilyInAustralia(int|string $value = null)
  */
 class ResidencyStatus extends Enum
 {
@@ -19,8 +19,8 @@ class ResidencyStatus extends Enum
     {
         return [
             'nonResident' => 'Non Resident',
-            'permanentlyinAustralia' => 'Permanently in Australia',
-            'temporarilyinAustralia' => 'Temporarily in Australia',
+            'permanentlyInAustralia' => 'Permanently in Australia',
+            'temporarilyInAustralia' => 'Temporarily in Australia',
         ];
     }
 }

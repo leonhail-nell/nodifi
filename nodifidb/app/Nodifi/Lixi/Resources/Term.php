@@ -5,7 +5,7 @@ namespace App\Nodifi\Lixi\Resources;
 use App\Nodifi\Enum\Polar;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Enum\InterestType;
-use App\Nodifi\Lixi\Enum\LoanTermUnit;
+use App\Nodifi\Lixi\Enum\LoanTermUnits;
 use App\Nodifi\Lixi\Enum\PaymentType;
 use App\Nodifi\Lixi\Enum\TotalTermType;
 use DateTimeImmutable;
@@ -19,7 +19,7 @@ class Term extends FlexibleDataTransferObject
 
     public ?int $interestTypeDuration;
 
-    public ?LoanTermUnit $interestTypeUnits;
+    public ?LoanTermUnits $interestTypeUnits;
 
     public ?DateTimeImmutable $loanReviewDate;
 
@@ -29,7 +29,7 @@ class Term extends FlexibleDataTransferObject
 
     public ?int $paymentTypeDuration;
 
-    public ?LoanTermUnit $paymentTypeUnits;
+    public ?LoanTermUnits $paymentTypeUnits;
 
     public ?int $totalRepayments;
 
@@ -37,7 +37,7 @@ class Term extends FlexibleDataTransferObject
 
     public ?TotalTermType $totalTermType;
 
-    public ?LoanTermUnit $totalTermUnits;
+    public ?LoanTermUnits $totalTermUnits;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\Term\DistinctLoanPeriod[]|null */
     public ?array $distinctLoanPeriod;
@@ -48,13 +48,13 @@ class Term extends FlexibleDataTransferObject
     {
         parent::__construct(array_merge($parameters, [
             'interestType' => InterestType::tryFrom(data_get($parameters, 'interestType')),
-            'interestTypeUnits' => LoanTermUnit::tryFrom(data_get($parameters, 'interestTypeUnits')),
+            'interestTypeUnits' => LoanTermUnits::tryFrom(data_get($parameters, 'interestTypeUnits')),
             'loanReviewDatey' => $this->parseDate(data_get($parameters, 'loanReviewDate')),
             'ongoingTerm' => Polar::tryFrom(data_get($parameters, 'ongoingTerm')),
             'paymentType' => PaymentType::tryFrom(data_get($parameters, 'paymentType')),
-            'paymentTypeUnits' => LoanTermUnit::tryFrom(data_get($parameters, 'paymentTypeUnits')),
+            'paymentTypeUnits' => LoanTermUnits::tryFrom(data_get($parameters, 'paymentTypeUnits')),
             'totalTermType' => TotalTermType::tryFrom(data_get($parameters, 'totalTermType')),
-            'totalTermUnits' => LoanTermUnit::tryFrom(data_get($parameters, 'totalTermUnits')),
+            'totalTermUnits' => LoanTermUnits::tryFrom(data_get($parameters, 'totalTermUnits')),
         ]));
     }
 }

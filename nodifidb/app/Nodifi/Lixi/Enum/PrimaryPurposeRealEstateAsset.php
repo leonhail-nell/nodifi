@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Nodifi\Lixi\Enum\PrimaryPurpose;
+namespace App\Nodifi\Lixi\Enum;
 
 use Spatie\Enum\Enum;
 
@@ -9,11 +9,11 @@ use Spatie\Enum\Enum;
  * @method static self investment()
  * @method static self ownerOccupied()
  *
- * @method static self isBusiness(int|string $value = null)
- * @method static self isInvestment(int|string $value = null)
- * @method static self isOwnerOccupied(int|string $value = null)
+ * @method static bool isBusiness(int|string $value = null)
+ * @method static bool isInvestment(int|string $value = null)
+ * @method static bool isOwnerOccupied(int|string $value = null)
  */
-class RealEstateAssetPurpose extends Enum
+class PrimaryPurposeRealEstateAsset extends Enum
 {
     protected static function values(): array
     {

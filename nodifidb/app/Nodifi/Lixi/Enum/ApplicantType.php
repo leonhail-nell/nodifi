@@ -8,9 +8,10 @@ use Spatie\Enum\Enum;
  * @method static self borrower()
  * @method static self borrowerAndGuarantor()
  * @method static self guarantor()
- * @method static self isBorrower(int|string $value = null)
- * @method static self isBorrowerAndGuarantor(int|string $value = null)
- * @method static self isGuarantor(int|string $value = null)
+ *
+ * @method static bool isBorrower(int|string $value = null)
+ * @method static bool isBorrowerAndGuarantor(int|string $value = null)
+ * @method static bool isGuarantor(int|string $value = null)
  */
 class ApplicantType extends Enum
 {

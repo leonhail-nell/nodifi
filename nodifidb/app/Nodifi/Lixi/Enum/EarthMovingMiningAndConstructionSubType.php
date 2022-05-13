@@ -7,19 +7,19 @@ use Spatie\Enum\Enum;
 /**
  * @method static self crusher()
  * @method static self directionalDrill()
- * @method static self drillandBlastRig()
+ * @method static self drillAndBlastRig()
  * @method static self screen()
  * @method static self skidSteerLoader()
  * @method static self trackedLoader()
  * @method static self wheeledLoader()
  *
- * @method static self isCrusher(int|string $value = null)
- * @method static self isDirectionalDrill(int|string $value = null)
- * @method static self isDrillandBlastRig(int|string $value = null)
- * @method static self isScreen(int|string $value = null)
- * @method static self isSkidSteerLoader(int|string $value = null)
- * @method static self isTrackedLoader(int|string $value = null)
- * @method static self isWheeledLoader(int|string $value = null)
+ * @method static bool isCrusher(int|string $value = null)
+ * @method static bool isDirectionalDrill(int|string $value = null)
+ * @method static bool isDrillAndBlastRig(int|string $value = null)
+ * @method static bool isScreen(int|string $value = null)
+ * @method static bool isSkidSteerLoader(int|string $value = null)
+ * @method static bool isTrackedLoader(int|string $value = null)
+ * @method static bool isWheeledLoader(int|string $value = null)
  */
 class EarthMovingMiningAndConstructionSubType extends Enum
 {
@@ -28,7 +28,7 @@ class EarthMovingMiningAndConstructionSubType extends Enum
         return [
             'crusher' => 'Crusher',
             'directionalDrill' => 'Directional Drill',
-            'drillandBlastRig' => 'Drill and Blast Rig',
+            'drillAndBlastRig' => 'Drill and Blast Rig',
             'screen' => 'Screen',
             'skidSteerLoader' => 'Skid-Steer Loader',
             'trackedLoader' => 'Tracked Loader',

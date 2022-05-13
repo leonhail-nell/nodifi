@@ -9,9 +9,9 @@ use Spatie\Enum\Enum;
  * @method static self perLoan()
  * @method static self perMonth()
  *
- * @method static self isPerAnnum(int|string $value = null)
- * @method static self isPerLoan(int|string $value = null)
- * @method static self isPerMonth(int|string $value = null)
+ * @method static bool isPerAnnum(int|string $value = null)
+ * @method static bool isPerLoan(int|string $value = null)
+ * @method static bool isPerMonth(int|string $value = null)
  */
 class ExcessUsageCalculationMethod extends Enum
 {

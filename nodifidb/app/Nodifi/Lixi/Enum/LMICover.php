@@ -9,9 +9,9 @@ use Spatie\Enum\Enum;
  * @method static self none()
  * @method static self partial()
  *
- * @method static self isFull(int|string $value = null)
- * @method static self isNone(int|string $value = null)
- * @method static self isPartial(int|string $value = null)
+ * @method static bool isFull(int|string $value = null)
+ * @method static bool isNone(int|string $value = null)
+ * @method static bool isPartial(int|string $value = null)
  */
 class LMICover extends Enum
 {

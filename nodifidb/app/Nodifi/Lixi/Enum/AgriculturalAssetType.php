@@ -6,40 +6,40 @@ use Spatie\Enum\Enum;
 
 /**
  * @method static self allTerrainVehicle()
- * @method static self cropsgHay()
+ * @method static self cropsHay()
  * @method static self fencing()
- * @method static self fertilisergSlurry()
- * r @method static self gPSgLaserLevelling()
- * @method static self handlinggStorage()
- * @method static self harvestergHeader()
+ * @method static self fertiliserSlurry()
+ * @method static self GPSLaserLevelling()
+ * @method static self handlingStorage()
+ * @method static self harvesterHeader()
  * @method static self irrigation()
  * @method static self livestock()
  * @method static self other()
- * @method static self seedinggPlanting()
+ * @method static self seedingPlanting()
  * @method static self sprayer()
  * @method static self storage()
  * @method static self tillageEquipment()
  * @method static self tractorTracked()
  * @method static self tractorWheeled()
- * @method static self tractorFrontAttachment()
+ * @method static self tractorFrontAttachments()
  *
- * @method static self isAllTerrainVehicle(int|string $value = null)
- * @method static self isCropsgHay(int|string $value = null)
- * @method static self isFencing(int|string $value = null)
- * @method static self isFertilisergSlurry(int|string $value = null)
- * r @method static self isGPSgLaserLevelling(int|string $value = null)
- * @method static self isHandlinggStorage(int|string $value = null)
- * @method static self isHarvestergHeader(int|string $value = null)
- * @method static self isIrrigation(int|string $value = null)
- * @method static self isLivestock(int|string $value = null)
- * @method static self isOther(int|string $value = null)
- * @method static self isSeedinggPlanting(int|string $value = null)
- * @method static self isSprayer(int|string $value = null)
- * @method static self isStorage(int|string $value = null)
- * @method static self isTillageEquipment(int|string $value = null)
- * @method static self isTractorTracked(int|string $value = null)
- * @method static self isTractorWheeled(int|string $value = null)
- * @method static self isTractorFrontAttachment(int|string $value = null)
+ * @method static bool isAllTerrainVehicle(int|string $value = null)
+ * @method static bool isCropsHay(int|string $value = null)
+ * @method static bool isFencing(int|string $value = null)
+ * @method static bool isFertiliserSlurry(int|string $value = null)
+ * @method static bool isGPSLaserLevelling(int|string $value = null)
+ * @method static bool isHandlingStorage(int|string $value = null)
+ * @method static bool isHarvesterHeader(int|string $value = null)
+ * @method static bool isIrrigation(int|string $value = null)
+ * @method static bool isLivestock(int|string $value = null)
+ * @method static bool isOther(int|string $value = null)
+ * @method static bool isSeedingPlanting(int|string $value = null)
+ * @method static bool isSprayer(int|string $value = null)
+ * @method static bool isStorage(int|string $value = null)
+ * @method static bool isTillageEquipment(int|string $value = null)
+ * @method static bool isTractorTracked(int|string $value = null)
+ * @method static bool isTractorWheeled(int|string $value = null)
+ * @method static bool isTractorFrontAttachments(int|string $value = null)
  */
 class AgriculturalAssetType extends Enum
 {
@@ -50,7 +50,6 @@ class AgriculturalAssetType extends Enum
             'cropsHay' => 'Crops / Hay',
             'fencing' => 'Fencing',
             'fertiliserSlurry' => 'Fertiliser / Slurry',
-            'gPSLaserLevelling' => 'GPS / Laser / Levelling',
             'handlingStorage' => 'Handling / Storage',
             'harvesterHeader' => 'Harvester / Header',
             'irrigation' => 'Irrigation',

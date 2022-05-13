@@ -16,16 +16,16 @@ use Spatie\Enum\Enum;
  * @method static self other()
  * @method static self staffPay()
  *
- * @method static self isAustraliaPost(int|string $value = null)
- * @method static self isBpay(int|string $value = null)
- * @method static self isCreditCard(int|string $value = null)
- * @method static self isDirectDebitExistingAccount(int|string $value = null)
- * @method static self isDirectDebitNewAccount(int|string $value = null)
- * @method static self isDirectSalaryCredit(int|string $value = null)
- * @method static self isFundsTransfer(int|string $value = null)
- * @method static self isLenderBranch(int|string $value = null)
- * @method static self isOther(int|string $value = null)
- * @method static self isStaffPay(int|string $value = null)
+ * @method static bool isAustraliaPost(int|string $value = null)
+ * @method static bool isBpay(int|string $value = null)
+ * @method static bool isCreditCard(int|string $value = null)
+ * @method static bool isDirectDebitExistingAccount(int|string $value = null)
+ * @method static bool isDirectDebitNewAccount(int|string $value = null)
+ * @method static bool isDirectSalaryCredit(int|string $value = null)
+ * @method static bool isFundsTransfer(int|string $value = null)
+ * @method static bool isLenderBranch(int|string $value = null)
+ * @method static bool isOther(int|string $value = null)
+ * @method static bool isStaffPay(int|string $value = null)
  */
 class ProposedRepaymentMethod extends Enum
 {

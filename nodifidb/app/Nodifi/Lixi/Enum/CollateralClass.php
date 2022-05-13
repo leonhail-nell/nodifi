@@ -10,15 +10,15 @@ use Spatie\Enum\Enum;
  * @method static self aircraft()
  * @method static self aircraftEngine()
  * @method static self airframe()
- * @method static self allPresentandAfterAcquiredPropertyWithException()
- * @method static self allPresentandAfterAcquiredPropertyWithoutException()
+ * @method static self allPresentAndAfterAcquiredPropertyWithException()
+ * @method static self allPresentAndAfterAcquiredPropertyWithoutException()
  * @method static self chattelPaper()
  * @method static self circuitLayout()
  * @method static self copyright()
  * @method static self crops()
  * @method static self currency()
  * @method static self design()
- * @method static self documentofTitle()
+ * @method static self documentOfTitle()
  * @method static self generalIntangible()
  * @method static self helicopter()
  * @method static self intellectualProperty()
@@ -36,36 +36,36 @@ use Spatie\Enum\Enum;
  * @method static self unsupported()
  * @method static self watercraft()
  *
- * @method static self isAccount(int|string $value = null)
- * @method static self isAgriculture(int|string $value = null)
- * @method static self isAircraft(int|string $value = null)
- * @method static self isAircraftEngine(int|string $value = null)
- * @method static self isAirframe(int|string $value = null)
- * @method static self isAllPresentandAfterAcquiredPropertyWithException(int|string $value = null)
- * @method static self isAllPresentandAfterAcquiredPropertyWithoutException(int|string $value = null)
- * @method static self isChattelPaper(int|string $value = null)
- * @method static self isCircuitLayout(int|string $value = null)
- * @method static self isCopyright(int|string $value = null)
- * @method static self isCrops(int|string $value = null)
- * @method static self isCurrency(int|string $value = null)
- * @method static self isDesign(int|string $value = null)
- * @method static self isDocumentofTitle(int|string $value = null)
- * @method static self isGeneralIntangible(int|string $value = null)
- * @method static self isHelicopter(int|string $value = null)
- * @method static self isIntellectualProperty(int|string $value = null)
- * @method static self isIntermediateSecurity(int|string $value = null)
- * @method static self isInvestmentInstrument(int|string $value = null)
- * @method static self isLivestock(int|string $value = null)
- * @method static self isMotorVehicle(int|string $value = null)
- * @method static self isNegotiableInstrument(int|string $value = null)
- * @method static self isOtherGoods(int|string $value = null)
- * @method static self isPatent(int|string $value = null)
- * @method static self isPlantBreedersRight(int|string $value = null)
- * @method static self isSmallAircraft(int|string $value = null)
- * @method static self isTradeMark(int|string $value = null)
- * @method static self isUnknown(int|string $value = null)
- * @method static self isUnsupported(int|string $value = null)
- * @method static self isWatercraft(int|string $value = null)
+ * @method static bool isAccount(int|string $value = null)
+ * @method static bool isAgriculture(int|string $value = null)
+ * @method static bool isAircraft(int|string $value = null)
+ * @method static bool isAircraftEngine(int|string $value = null)
+ * @method static bool isAirframe(int|string $value = null)
+ * @method static bool isAllPresentAndAfterAcquiredPropertyWithException(int|string $value = null)
+ * @method static bool isAllPresentAndAfterAcquiredPropertyWithoutException(int|string $value = null)
+ * @method static bool isChattelPaper(int|string $value = null)
+ * @method static bool isCircuitLayout(int|string $value = null)
+ * @method static bool isCopyright(int|string $value = null)
+ * @method static bool isCrops(int|string $value = null)
+ * @method static bool isCurrency(int|string $value = null)
+ * @method static bool isDesign(int|string $value = null)
+ * @method static bool isDocumentOfTitle(int|string $value = null)
+ * @method static bool isGeneralIntangible(int|string $value = null)
+ * @method static bool isHelicopter(int|string $value = null)
+ * @method static bool isIntellectualProperty(int|string $value = null)
+ * @method static bool isIntermediateSecurity(int|string $value = null)
+ * @method static bool isInvestmentInstrument(int|string $value = null)
+ * @method static bool isLivestock(int|string $value = null)
+ * @method static bool isMotorVehicle(int|string $value = null)
+ * @method static bool isNegotiableInstrument(int|string $value = null)
+ * @method static bool isOtherGoods(int|string $value = null)
+ * @method static bool isPatent(int|string $value = null)
+ * @method static bool isPlantBreedersRight(int|string $value = null)
+ * @method static bool isSmallAircraft(int|string $value = null)
+ * @method static bool isTradeMark(int|string $value = null)
+ * @method static bool isUnknown(int|string $value = null)
+ * @method static bool isUnsupported(int|string $value = null)
+ * @method static bool isWatercraft(int|string $value = null)
  */
 class CollateralClass extends Enum
 {
@@ -77,15 +77,15 @@ class CollateralClass extends Enum
             'aircraft' => 'Aircraft',
             'aircraftEngine' => 'Aircraft Engine',
             'airframe' => 'Airframe',
-            'allPresentandAfterAcquiredPropertyWithException' => 'All Present and After Acquired Property With Exception',
-            'allPresentandAfterAcquiredPropertyWithoutException' => 'All Present and After Acquired Property Without Exception',
+            'allPresentAndAfterAcquiredPropertyWithException' => 'All Present and After Acquired Property With Exception',
+            'allPresentAndAfterAcquiredPropertyWithoutException' => 'All Present and After Acquired Property Without Exception',
             'chattelPaper' => 'Chattel Paper',
             'circuitLayout' => 'Circuit Layout',
             'copyright' => 'Copyright',
             'crops' => 'Crops',
             'currency' => 'Currency',
             'design' => 'Design',
-            'documentofTitle' => 'Document of Title',
+            'documentOfTitle' => 'Document of Title',
             'generalIntangible' => 'General Intangible',
             'helicopter' => 'Helicopter',
             'intellectualProperty' => 'Intellectual Property',

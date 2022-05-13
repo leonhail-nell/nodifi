@@ -10,9 +10,9 @@ use Spatie\Enum\Enum;
  * @method static self ground()
  * @method static self level()
  * @method static self lowerGroundFloor()
- * @method static self lowerLevel
+ * @method static self lowerLevel()
  * @method static self mezzanine()
- * @method static self observationDeck
+ * @method static self observationDeck()
  * @method static self parking()
  * @method static self penthouse()
  * @method static self platform()
@@ -42,7 +42,7 @@ class LevelType extends Enum
     protected static function values(): array
     {
         return [
-            'basemenet' => 'Basement',
+            'basement' => 'Basement',
             'floor' => 'Floor',
             'ground' => 'Ground',
             'level' => 'Level',

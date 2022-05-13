@@ -8,8 +8,8 @@ use Spatie\Enum\Enum;
  * @method static self regulated()
  * @method static self unregulated()
  *
- * @method static self isRegulated(int|string $value = null)
- * @method static self isUnregulated(int|string $value = null)
+ * @method static bool isRegulated(int|string $value = null)
+ * @method static bool isUnregulated(int|string $value = null)
  */
 class NCCPStatus extends Enum
 {

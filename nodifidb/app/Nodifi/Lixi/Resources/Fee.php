@@ -6,7 +6,7 @@ use App\Nodifi\Enum\Polar;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Enum\FeeType;
-use App\Nodifi\Lixi\Enum\Frequency;
+use App\Nodifi\Lixi\Enum\FrequencyFull;
 use DateTimeImmutable;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
@@ -27,7 +27,7 @@ class Fee extends FlexibleDataTransferObject
 
     public ?string $feeCode;
 
-    public ?Frequency $frequency;
+    public ?FrequencyFull $frequency;
 
     public ?float $GSTAmount;
 
@@ -45,7 +45,7 @@ class Fee extends FlexibleDataTransferObject
     {
         parent::__construct(array_merge($parameters, [
             'capitaliseFee' => Polar::tryFrom(data_get($parameters, 'capitaliseFee')),
-            'frequency' => Frequency::tryFrom(data_get($parameters, 'frequency')),
+            'frequency' => FrequencyFull::tryFrom(data_get($parameters, 'frequency')),
             'paid' => Polar::tryFrom(data_get($parameters, 'paid')),
             'startDate' => $this->parseDate(data_get($parameters, 'startDate')),
             'type' => FeeType::tryFrom(data_get($parameters, 'type')),

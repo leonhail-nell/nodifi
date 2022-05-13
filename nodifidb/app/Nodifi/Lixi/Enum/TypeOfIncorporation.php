@@ -7,12 +7,13 @@ use Spatie\Enum\Enum;
 /**
  * @method static self inc()
  * @method static self ltd()
- * @method static self nl()
+ * @method static self NL()
  * @method static self ptyLtd()
- * @method static self isInc(int|string $value = null)
- * @method static self isLtd(int|string $value = null)
- * @method static self isNl(int|string $value = null)
- * @method static self isPtyLtd(int|string $value = null)
+ *
+ * @method static bool isInc(int|string $value = null)
+ * @method static bool isLtd(int|string $value = null)
+ * @method static bool isNL(int|string $value = null)
+ * @method static bool isPtyLtd(int|string $value = null)
  */
 class TypeOfIncorporation extends Enum
 {
@@ -21,8 +22,7 @@ class TypeOfIncorporation extends Enum
         return [
             'inc' => 'Inc',
             'ltd' => 'Ltd',
-            'nl' => 'NL',
-            'pty' => 'Pty Ltd',
+            'ptyLtd' => 'Pty Ltd',
         ];
     }
 }

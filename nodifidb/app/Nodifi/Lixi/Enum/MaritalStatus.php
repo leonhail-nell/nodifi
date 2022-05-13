@@ -13,13 +13,13 @@ use Spatie\Enum\Enum;
  * @method static self unknown()
  * @method static self widowed()
  *
- * @method static self isDeFacto(int|string $value = null)
- * @method static self isDivorced(int|string $value = null)
- * @method static self isMarried(int|string $value = null)
- * @method static self isSeparated(int|string $value = null)
- * @method static self isSingle(int|string $value = null)
- * @method static self isUnknown(int|string $value = null)
- * @method static self isWidowed(int|string $value = null)
+ * @method static bool isDeFacto(int|string $value = null)
+ * @method static bool isDivorced(int|string $value = null)
+ * @method static bool isMarried(int|string $value = null)
+ * @method static bool isSeparated(int|string $value = null)
+ * @method static bool isSingle(int|string $value = null)
+ * @method static bool isUnknown(int|string $value = null)
+ * @method static bool isWidowed(int|string $value = null)
  */
 class MaritalStatus extends Enum
 {

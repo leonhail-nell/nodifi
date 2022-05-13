@@ -5,37 +5,24 @@ namespace App\Nodifi\Lixi\Enum;
 use Spatie\Enum\Enum;
 
 /**
- * @method static self act()
- * @method static self nsw()
- * @method static self nt()
- * @method static self qld()
- * @method static self sa()
- * @method static self tas()
- * @method static self vic()
- * @method static self wa()
+ * @method static self ACT()
+ * @method static self NSW()
+ * @method static self NT()
+ * @method static self QLD()
+ * @method static self SA()
+ * @method static self TAS()
+ * @method static self VIC()
+ * @method static self WA()
  *
- * @method static self isAct(int|string $value = null)
- * @method static self isNsw(int|string $value = null)
- * @method static self isNt(int|string $value = null)
- * @method static self isQld(int|string $value = null)
- * @method static self isSa(int|string $value = null)
- * @method static self isTas(int|string $value = null)
- * @method static self isVic(int|string $value = null)
- * @method static self isWa(int|string $value = null)
+ * @method static bool isACT(int|string $value = null)
+ * @method static bool isNSW(int|string $value = null)
+ * @method static bool isNT(int|string $value = null)
+ * @method static bool isQLD(int|string $value = null)
+ * @method static bool isSA(int|string $value = null)
+ * @method static bool isTAS(int|string $value = null)
+ * @method static bool isVIC(int|string $value = null)
+ * @method static bool isWA(int|string $value = null)
  */
 class AUState extends Enum
 {
-    protected static function values(): array
-    {
-        return [
-            'act' => 'ACT',
-            'nsw' => 'NSW',
-            'nt' => 'NT',
-            'qld' => 'QLD',
-            'sa' => 'SA',
-            'tas' => 'TAS',
-            'vic' => 'VIC',
-            'wa' => 'WA',
-        ];
-    }
 }

@@ -47,4 +47,28 @@ use Spatie\Enum\Enum;
  */
 class StreetSuffix extends Enum
 {
+    protected static function values(): array
+    {
+        return [
+            'central' => 'Central',
+            'deviation' => 'Deviation',
+            'east' => 'East',
+            'extension' => 'Extension',
+            'inner' => 'Inner',
+            'lower' => 'Lower',
+            'mall' => 'Mall',
+            'north' => 'North',
+            'northEast' => 'North East',
+            'northWest' => 'North West',
+            'off' => 'Off',
+            'on' => 'On',
+            'outer' => 'Outer',
+            'overpass' => 'Overpass',
+            'south' => 'South',
+            'southEast' => 'South East',
+            'southWest' => 'South West',
+            'upper' => 'Upper',
+            'west' => 'West',
+        ];
+    }
 }

@@ -2,7 +2,7 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
-use App\Nodifi\Lixi\Enum\Frequency;
+use App\Nodifi\Lixi\Enum\FrequencyFull;
 use App\Nodifi\Lixi\Enum\InsuranceType;
 use App\Nodifi\Lixi\Enum\Insurer;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Insurance\Premium;
@@ -23,7 +23,7 @@ class Insurance extends FlexibleDataTransferObject
 
     public ?float $insuredAmount;
 
-    public ?Frequency $insuredFrequency;
+    public ?FrequencyFull $insuredFrequency;
 
     public ?Insurer $insurer;
 
@@ -41,6 +41,7 @@ class Insurance extends FlexibleDataTransferObject
     public function __construct(array $parameters = [])
     {
         parent::__construct(array_merge($parameters, [
+            'insuredFrequency' => FrequencyFull::tryFrom(data_get($parameters, 'insuredFrequency')),
             'insuranceType' => InsuranceType::tryFrom(data_get($parameters, 'insuranceType')),
         ]));
     }

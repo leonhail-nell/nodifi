@@ -8,8 +8,8 @@ use Spatie\Enum\Enum;
  * @method static self nearPrime()
  * @method static self prime()
  *
- * @method static self isNearPrime(int|string $value = null)
- * @method static self isPrime(int|string $value = null)
+ * @method static bool isNearPrime(int|string $value = null)
+ * @method static bool isPrime(int|string $value = null)
  */
 class Grade extends Enum
 {

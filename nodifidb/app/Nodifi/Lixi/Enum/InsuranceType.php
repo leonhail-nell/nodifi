@@ -15,38 +15,39 @@ use Spatie\Enum\Enum;
  * @method static self homeContentsInsurance()
  * @method static self incomeProtection()
  * @method static self involuntaryUnemployment()
+ * @method static self LMI()
  * @method static self landOnly()
  * @method static self lifeInsurance()
- * @method static self lmi()
  * @method static self other()
  * @method static self professionalIndemnity()
  * @method static self publicLiability()
  * @method static self theft()
  * @method static self thirdParty()
- * @method static self thirdPartyFireandTheft()
+ * @method static self thirdPartyFireAndTheft()
  * @method static self titleInsurance()
  * @method static self trauma()
- * @method static self isBodyCorporate(int|string $value = null)
- * @method static self isBuildingInsurance(int|string $value = null)
- * @method static self isBuildingReplacement(int|string $value = null)
- * @method static self isComprehensive(int|string $value = null)
- * @method static self isConsumerCreditInsurance(int|string $value = null)
- * @method static self isDisablement(int|string $value = null)
- * @method static self isFire(int|string $value = null)
- * @method static self isHomeContentsInsurance(int|string $value = null)
- * @method static self isIncomeProtection(int|string $value = null)
- * @method static self isInvoluntaryUnemployment(int|string $value = null)
- * @method static self isLandOnly(int|string $value = null)
- * @method static self isLifeInsurance(int|string $value = null)
- * @method static self isLMI(int|string $value = null)
- * @method static self isOther(int|string $value = null)
- * @method static self isProfessionalIndemnity(int|string $value = null)
- * @method static self isPublicLiability(int|string $value = null)
- * @method static self isTheft(int|string $value = null)
- * @method static self isThirdParty(int|string $value = null)
- * @method static self isThirdPartyFireandTheft(int|string $value = null)
- * @method static self isTitleInsurance(int|string $value = null)
- * @method static self isTrauma(int|string $value = null)
+ *
+ * @method static bool isBodyCorporate(int|string $value = null)
+ * @method static bool isBuildingInsurance(int|string $value = null)
+ * @method static bool isBuildingReplacement(int|string $value = null)
+ * @method static bool isComprehensive(int|string $value = null)
+ * @method static bool isConsumerCreditInsurance(int|string $value = null)
+ * @method static bool isDisablement(int|string $value = null)
+ * @method static bool isFire(int|string $value = null)
+ * @method static bool isHomeContentsInsurance(int|string $value = null)
+ * @method static bool isIncomeProtection(int|string $value = null)
+ * @method static bool isInvoluntaryUnemployment(int|string $value = null)
+ * @method static bool isLMI(int|string $value = null)
+ * @method static bool isLandOnly(int|string $value = null)
+ * @method static bool isLifeInsurance(int|string $value = null)
+ * @method static bool isOther(int|string $value = null)
+ * @method static bool isProfessionalIndemnity(int|string $value = null)
+ * @method static bool isPublicLiability(int|string $value = null)
+ * @method static bool isTheft(int|string $value = null)
+ * @method static bool isThirdParty(int|string $value = null)
+ * @method static bool isThirdPartyFireAndTheft(int|string $value = null)
+ * @method static bool isTitleInsurance(int|string $value = null)
+ * @method static bool isTrauma(int|string $value = null)
  */
 class InsuranceType extends Enum
 {
@@ -65,13 +66,12 @@ class InsuranceType extends Enum
             'involuntaryUnemployment' => 'Involuntary Unemployment',
             'landOnly' => 'Land Only',
             'lifeInsurance' => 'Life Insurance',
-            'lmi' => 'LMI',
             'other' => 'Other',
             'professionalIndemnity' => 'Professional Indemnity',
             'publicLiability' => 'Public Liability',
             'theft' => 'Theft',
             'thirdParty' => 'Third Party',
-            'thirdPartyFireandTheft' => 'Third Party Fire and Theft',
+            'thirdPartyFireAndTheft' => 'Third Party Fire and Theft',
             'titleInsurance' => 'Title Insurance',
             'trauma' => 'Trauma',
         ];

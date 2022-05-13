@@ -13,13 +13,13 @@ use Spatie\Enum\Enum;
  * @method static self purchaseOther()
  * @method static self refinance()
  *
- * @method static self isConstruction(int|string $value = null)
- * @method static self isFurtherAdvance(int|string $value = null)
- * @method static self isOther(int|string $value = null)
- * @method static self isPurchaseExistingDwelling(int|string $value = null)
- * @method static self isPurchaseNewDwelling(int|string $value = null)
- * @method static self isPurchaseOther(int|string $value = null)
- * @method static self isRefinance(int|string $value = null)
+ * @method static bool isConstruction(int|string $value = null)
+ * @method static bool isFurtherAdvance(int|string $value = null)
+ * @method static bool isOther(int|string $value = null)
+ * @method static bool isPurchaseExistingDwelling(int|string $value = null)
+ * @method static bool isPurchaseNewDwelling(int|string $value = null)
+ * @method static bool isPurchaseOther(int|string $value = null)
+ * @method static bool isRefinance(int|string $value = null)
  */
 class RBALendingPurpose extends Enum
 {

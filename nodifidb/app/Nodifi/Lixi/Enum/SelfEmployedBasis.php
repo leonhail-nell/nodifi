@@ -11,11 +11,11 @@ use Spatie\Enum\Enum;
  * @method static self partTime()
  * @method static self temporary()
  *
- * @method static self isCasual(int|string $value = null)
- * @method static self isContract(int|string $value = null)
- * @method static self isFullTime(int|string $value = null)
- * @method static self isPartTime(int|string $value = null)
- * @method static self isTemporary(int|string $value = null)
+ * @method static bool isCasual(int|string $value = null)
+ * @method static bool isContract(int|string $value = null)
+ * @method static bool isFullTime(int|string $value = null)
+ * @method static bool isPartTime(int|string $value = null)
+ * @method static bool isTemporary(int|string $value = null)
  */
 class SelfEmployedBasis extends Enum
 {

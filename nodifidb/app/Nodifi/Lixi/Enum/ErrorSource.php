@@ -12,24 +12,21 @@ use Spatie\Enum\Enum;
  * @method static self XSD()
  * @method static self XSLT()
  *
- * @method static self isdTD(int|string $value = null)
- * @method static self isParser(int|string $value = null)
- * @method static self isProprietary(int|string $value = null)
- * @method static self isSchematron(int|string $value = null)
- * @method static self isxSD(int|string $value = null)
- * @method static self isxSLT(int|string $value = null)
+ * @method static bool isDTD(int|string $value = null)
+ * @method static bool isParser(int|string $value = null)
+ * @method static bool isProprietary(int|string $value = null)
+ * @method static bool isSchematron(int|string $value = null)
+ * @method static bool isXSD(int|string $value = null)
+ * @method static bool isXSLT(int|string $value = null)
  */
 class ErrorSource extends Enum
 {
     protected static function values(): array
     {
         return [
-            'DTD' => 'DTD',
             'parser' => 'Parser',
             'proprietary' => 'Proprietary',
             'schematron' => 'Schematron',
-            'XSD' => 'XSD',
-            'XSLT' => 'XSLT',
         ];
     }
 }

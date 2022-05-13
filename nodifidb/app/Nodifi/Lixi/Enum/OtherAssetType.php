@@ -6,18 +6,18 @@ use Spatie\Enum\Enum;
 
 /**
  * @method static self artWorks()
- * @method static self goodWillofBusiness()
+ * @method static self goodWillOfBusiness()
  * @method static self homeContents()
  * @method static self intellectualProperty()
  * @method static self other()
- * @method static self stockandInventory()
+ * @method static self stockAndInventory()
  *
- * @method static self isArtWorks(int|string $value = null)
- * @method static self isGoodWillofBusiness(int|string $value = null)
- * @method static self isHomeContents(int|string $value = null)
- * @method static self isIntellectualProperty(int|string $value = null)
- * @method static self isOther(int|string $value = null)
- * @method static self isStockandInventory(int|string $value = null)
+ * @method static bool isArtWorks(int|string $value = null)
+ * @method static bool isGoodWillOfBusiness(int|string $value = null)
+ * @method static bool isHomeContents(int|string $value = null)
+ * @method static bool isIntellectualProperty(int|string $value = null)
+ * @method static bool isOther(int|string $value = null)
+ * @method static bool isStockAndInventory(int|string $value = null)
  */
 class OtherAssetType extends Enum
 {
@@ -25,11 +25,11 @@ class OtherAssetType extends Enum
     {
         return [
             'artWorks' => 'Art Works',
-            'goodWillofBusiness' => 'Good Will of Business',
+            'goodWillOfBusiness' => 'Good Will of Business',
             'homeContents' => 'Home Contents',
             'intellectualProperty' => 'Intellectual Property',
             'other' => 'Other',
-            'stockandInventory' => 'Stock and Inventory',
+            'stockAndInventory' => 'Stock and Inventory',
         ];
     }
 }

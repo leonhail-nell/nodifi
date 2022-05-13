@@ -5,7 +5,7 @@ namespace App\Nodifi\Lixi\Enum;
 use Spatie\Enum\Enum;
 
 /**
- * @method static self arboristandLandscapingEquipment()
+ * @method static self arboristAndLandscapingEquipment()
  * @method static self butchersPlant()
  * @method static self cleaning()
  * @method static self compressors()
@@ -13,10 +13,10 @@ use Spatie\Enum\Enum;
  * @method static self engineeringMachine()
  * @method static self fitout()
  * @method static self generator()
- * @method static self heatingandCooling()
+ * @method static self heatingAndCooling()
  * @method static self hotWaterPlant()
  * @method static self lightingPlant()
- * @method static self manufacturingandMachining()
+ * @method static self manufacturingAndMachining()
  * @method static self other()
  * @method static self photoProcessPlant()
  * @method static self powerMeteringEquipment()
@@ -27,34 +27,34 @@ use Spatie\Enum\Enum;
  * @method static self solarRooftopPV()
  * @method static self woodWorkingPlant()
  *
- * @method static self isArboristandLandscapingEquipment(int|string $value = null)
- * @method static self isButchersPlant(int|string $value = null)
- * @method static self isCleaning(int|string $value = null)
- * @method static self isCompressors(int|string $value = null)
- * @method static self isEngine(int|string $value = null)
- * @method static self isEngineeringMachine(int|string $value = null)
- * @method static self isFitout(int|string $value = null)
- * @method static self isGenerator(int|string $value = null)
- * @method static self isHeatingandCooling(int|string $value = null)
- * @method static self isHotWaterPlant(int|string $value = null)
- * @method static self isLightingPlant(int|string $value = null)
- * @method static self isManufacturingandMachining(int|string $value = null)
- * @method static self isOther(int|string $value = null)
- * @method static self isPhotoProcessPlant(int|string $value = null)
- * @method static self isPowerMeteringEquipment(int|string $value = null)
- * @method static self isPrintingPress(int|string $value = null)
- * @method static self isPump(int|string $value = null)
- * @method static self isSewingMachine(int|string $value = null)
- * @method static self isSolarDCInverters(int|string $value = null)
- * @method static self isSolarRooftopPV(int|string $value = null)
- * @method static self isWoodWorkingPlant(int|string $value = null)
+ * @method static bool isArboristAndLandscapingEquipment(int|string $value = null)
+ * @method static bool isButchersPlant(int|string $value = null)
+ * @method static bool isCleaning(int|string $value = null)
+ * @method static bool isCompressors(int|string $value = null)
+ * @method static bool isEngine(int|string $value = null)
+ * @method static bool isEngineeringMachine(int|string $value = null)
+ * @method static bool isFitout(int|string $value = null)
+ * @method static bool isGenerator(int|string $value = null)
+ * @method static bool isHeatingAndCooling(int|string $value = null)
+ * @method static bool isHotWaterPlant(int|string $value = null)
+ * @method static bool isLightingPlant(int|string $value = null)
+ * @method static bool isManufacturingAndMachining(int|string $value = null)
+ * @method static bool isOther(int|string $value = null)
+ * @method static bool isPhotoProcessPlant(int|string $value = null)
+ * @method static bool isPowerMeteringEquipment(int|string $value = null)
+ * @method static bool isPrintingPress(int|string $value = null)
+ * @method static bool isPump(int|string $value = null)
+ * @method static bool isSewingMachine(int|string $value = null)
+ * @method static bool isSolarDCInverters(int|string $value = null)
+ * @method static bool isSolarRooftopPV(int|string $value = null)
+ * @method static bool isWoodWorkingPlant(int|string $value = null)
  */
 class PlantEquipmentAndIndustrialType extends Enum
 {
     protected static function values(): array
     {
         return [
-            'arboristandLandscapingEquipment' => 'Arborist and Landscaping Equipment',
+            'arboristAndLandscapingEquipment' => 'Arborist and Landscaping Equipment',
             'butchersPlant' => 'Butchers Plant',
             'cleaning' => 'Cleaning',
             'compressors' => 'Compressors',
@@ -62,10 +62,10 @@ class PlantEquipmentAndIndustrialType extends Enum
             'engineeringMachine' => 'Engineering Machine',
             'fitout' => 'Fitout',
             'generator' => 'Generator',
-            'heatingandCooling' => 'Heating and Cooling',
+            'heatingAndCooling' => 'Heating and Cooling',
             'hotWaterPlant' => 'Hot Water Plant',
             'lightingPlant' => 'Lighting Plant',
-            'manufacturingandMachining' => 'Manufacturing and Machining',
+            'manufacturingAndMachining' => 'Manufacturing and Machining',
             'other' => 'Other',
             'photoProcessPlant' => 'Photo Process Plant',
             'powerMeteringEquipment' => 'Power Metering Equipment',

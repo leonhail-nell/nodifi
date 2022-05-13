@@ -14,14 +14,14 @@ use Spatie\Enum\Enum;
  * @method static self storage()
  * @method static self telescopicHandler()
  *
- * @method static self isCrane(int|string $value = null)
- * @method static self isForklift(int|string $value = null)
- * @method static self isJackLifting(int|string $value = null)
- * @method static self isLiftElevator(int|string $value = null)
- * @method static self isOther(int|string $value = null)
- * @method static self isScissorLift(int|string $value = null)
- * @method static self isStorage(int|string $value = null)
- * @method static self isTelescopicHandler(int|string $value = null)
+ * @method static bool isCrane(int|string $value = null)
+ * @method static bool isForklift(int|string $value = null)
+ * @method static bool isJackLifting(int|string $value = null)
+ * @method static bool isLiftElevator(int|string $value = null)
+ * @method static bool isOther(int|string $value = null)
+ * @method static bool isScissorLift(int|string $value = null)
+ * @method static bool isStorage(int|string $value = null)
+ * @method static bool isTelescopicHandler(int|string $value = null)
  */
 class MaterialsHandlingAndLiftingType extends Enum
 {

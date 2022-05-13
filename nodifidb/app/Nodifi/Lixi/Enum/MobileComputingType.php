@@ -11,11 +11,11 @@ use Spatie\Enum\Enum;
  * @method static self tablet()
  * @method static self wearableDevice()
  *
- * @method static self isLaptop(int|string $value = null)
- * @method static self isOther(int|string $value = null)
- * @method static self isSmartPhone(int|string $value = null)
- * @method static self isTablet(int|string $value = null)
- * @method static self isWearableDevice(int|string $value = null)
+ * @method static bool isLaptop(int|string $value = null)
+ * @method static bool isOther(int|string $value = null)
+ * @method static bool isSmartPhone(int|string $value = null)
+ * @method static bool isTablet(int|string $value = null)
+ * @method static bool isWearableDevice(int|string $value = null)
  */
 class MobileComputingType extends Enum
 {

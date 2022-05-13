@@ -9,9 +9,9 @@ use Spatie\Enum\Enum;
  * @method static self informationOnlyAccess()
  * @method static self noAccess()
  *
- * @method static self isFullAccess(int|string $value = null)
- * @method static self isInformationOnlyAccess(int|string $value = null)
- * @method static self isNoAccess(int|string $value = null)
+ * @method static bool isFullAccess(int|string $value = null)
+ * @method static bool isInformationOnlyAccess(int|string $value = null)
+ * @method static bool isNoAccess(int|string $value = null)
  */
 class AccessType extends Enum
 {

@@ -9,13 +9,13 @@ use Spatie\Enum\Enum;
  * @method static self manufacturer()
  * @method static self other()
  * @method static self privateSale()
- * @method static self recognisedSupplie()
+ * @method static self recognisedSupplier()
  *
- * @method static self isLicensedDealer(int|string $value = null)
- * @method static self isManufacturer(int|string $value = null)
- * @method static self isOther(int|string $value = null)
- * @method static self isPrivateSale(int|string $value = null)
- * @method static self isRecognisedSupplie(int|string $value = null)
+ * @method static bool isLicensedDealer(int|string $value = null)
+ * @method static bool isManufacturer(int|string $value = null)
+ * @method static bool isOther(int|string $value = null)
+ * @method static bool isPrivateSale(int|string $value = null)
+ * @method static bool isRecognisedSupplier(int|string $value = null)
  */
 class SupplierType extends Enum
 {

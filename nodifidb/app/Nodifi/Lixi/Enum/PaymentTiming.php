@@ -8,8 +8,8 @@ use Spatie\Enum\Enum;
  * @method static self inAdvance()
  * @method static self inArrears()
  *
- * @method static self isInAdvance(int|string $value = null)
- * @method static self isInArrears(int|string $value = null)
+ * @method static bool isInAdvance(int|string $value = null)
+ * @method static bool isInArrears(int|string $value = null)
  */
 class PaymentTiming extends Enum
 {

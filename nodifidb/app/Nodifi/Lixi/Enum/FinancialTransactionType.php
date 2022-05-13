@@ -8,12 +8,12 @@ use Spatie\Enum\Enum;
  * @method static self leaseback()
  * @method static self refinance()
  * @method static self rollover()
- * @method static self saleandHire()
+ * @method static self saleAndHire()
  *
- * @method static self isLeaseback(int|string $value = null)
- * @method static self isRefinance(int|string $value = null)
- * @method static self isRollover(int|string $value = null)
- * @method static self isSaleandHire(int|string $value = null)
+ * @method static bool isLeaseback(int|string $value = null)
+ * @method static bool isRefinance(int|string $value = null)
+ * @method static bool isRollover(int|string $value = null)
+ * @method static bool isSaleAndHire(int|string $value = null)
  */
 class FinancialTransactionType extends Enum
 {
@@ -23,7 +23,7 @@ class FinancialTransactionType extends Enum
             'leaseback' => 'Leaseback',
             'refinance' => 'Refinance',
             'rollover' => 'Rollover',
-            'saleandHire' => 'Sale and Hire',
+            'saleAndHire' => 'Sale and Hire',
         ];
     }
 }

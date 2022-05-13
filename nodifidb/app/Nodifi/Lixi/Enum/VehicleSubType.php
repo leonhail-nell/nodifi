@@ -10,14 +10,14 @@ use Spatie\Enum\Enum;
  * @method static self cableTrailer()
  * @method static self dogTrailer()
  * @method static self flatTopTrailer()
- * @method static self lightTruckUnder4andaHalfTonsGVM()
+ * @method static self lightTruckUnder4AndAHalfTonsGVM()
  * @method static self lowLoaderTrailer()
  * @method static self passenger()
  * @method static self plantTrailer()
  * @method static self primeMover()
  * @method static self refrigeratedTrailer()
+ * @method static self SUV()
  * @method static self skelTrailer()
- * @method static self sUV()
  * @method static self tautlinerTrailer()
  * @method static self tipperTruck()
  * @method static self trailerMountedCrane()
@@ -28,28 +28,28 @@ use Spatie\Enum\Enum;
  * @method static self vacuumTruck()
  * @method static self waterTruck()
  *
- * @method static self isBeaverTailTruck(int|string $value = null)
- * @method static self isCabChassisTruck(int|string $value = null)
- * @method static self isCableTrailer(int|string $value = null)
- * @method static self isDogTrailer(int|string $value = null)
- * @method static self isFlatTopTrailer(int|string $value = null)
- * @method static self isLightTruckUnder4andaHalfTonsGVM(int|string $value = null)
- * @method static self isLowLoaderTrailer(int|string $value = null)
- * @method static self isPassenger(int|string $value = null)
- * @method static self isPlantTrailer(int|string $value = null)
- * @method static self isPrimeMover(int|string $value = null)
- * @method static self isRefrigeratedTrailer(int|string $value = null)
- * @method static self isSkelTrailer(int|string $value = null)
- * @method static self isSUV(int|string $value = null)
- * @method static self isTautlinerTrailer(int|string $value = null)
- * @method static self isTipperTruck(int|string $value = null)
- * @method static self isTrailerMountedCrane(int|string $value = null)
- * @method static self isTrailerMountedVacuumUnit(int|string $value = null)
- * @method static self isTraybackTruck(int|string $value = null)
- * @method static self isTruckMountedCrane(int|string $value = null)
- * @method static self isUtility(int|string $value = null)
- * @method static self isVacuumTruck(int|string $value = null)
- * @method static self isWaterTruck(int|string $value = null)
+ * @method static bool isBeaverTailTruck(int|string $value = null)
+ * @method static bool isCabChassisTruck(int|string $value = null)
+ * @method static bool isCableTrailer(int|string $value = null)
+ * @method static bool isDogTrailer(int|string $value = null)
+ * @method static bool isFlatTopTrailer(int|string $value = null)
+ * @method static bool isLightTruckUnder4AndAHalfTonsGVM(int|string $value = null)
+ * @method static bool isLowLoaderTrailer(int|string $value = null)
+ * @method static bool isPassenger(int|string $value = null)
+ * @method static bool isPlantTrailer(int|string $value = null)
+ * @method static bool isPrimeMover(int|string $value = null)
+ * @method static bool isRefrigeratedTrailer(int|string $value = null)
+ * @method static bool isSUV(int|string $value = null)
+ * @method static bool isSkelTrailer(int|string $value = null)
+ * @method static bool isTautlinerTrailer(int|string $value = null)
+ * @method static bool isTipperTruck(int|string $value = null)
+ * @method static bool isTrailerMountedCrane(int|string $value = null)
+ * @method static bool isTrailerMountedVacuumUnit(int|string $value = null)
+ * @method static bool isTraybackTruck(int|string $value = null)
+ * @method static bool isTruckMountedCrane(int|string $value = null)
+ * @method static bool isUtility(int|string $value = null)
+ * @method static bool isVacuumTruck(int|string $value = null)
+ * @method static bool isWaterTruck(int|string $value = null)
  */
 class VehicleSubType extends Enum
 {
@@ -61,14 +61,13 @@ class VehicleSubType extends Enum
             'cableTrailer' => 'Cable Trailer',
             'dogTrailer' => 'Dog Trailer',
             'flatTopTrailer' => 'Flat Top Trailer',
-            'lightTruckUnder4andaHalfTonsGVM' => 'Light Truck Under 4 and a Half Tons GVM',
+            'lightTruckUnder4AndAHalfTonsGVM' => 'Light Truck Under 4 and a Half Tons GVM',
             'lowLoaderTrailer' => 'Low Loader Trailer',
             'passenger' => 'Passenger',
             'plantTrailer' => 'Plant Trailer',
             'primeMover' => 'Prime Mover',
             'refrigeratedTrailer' => 'Refrigerated Trailer',
             'skelTrailer' => 'Skel Trailer',
-            'sUV' => 'SUV',
             'tautlinerTrailer' => 'Tautliner Trailer',
             'tipperTruck' => 'Tipper Truck',
             'trailerMountedCrane' => 'Trailer-Mounted Crane',

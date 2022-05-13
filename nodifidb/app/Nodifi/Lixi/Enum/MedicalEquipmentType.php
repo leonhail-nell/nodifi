@@ -11,11 +11,11 @@ use Spatie\Enum\Enum;
  * @method static self other()
  * @method static self therapySystems()
  *
- * @method static self isDiagnosticEquipment(int|string $value = null)
- * @method static self isImagingEquipment(int|string $value = null)
- * @method static self isLaboratoryEquipment(int|string $value = null)
- * @method static self isOther(int|string $value = null)
- * @method static self isTherapySystems(int|string $value = null)
+ * @method static bool isDiagnosticEquipment(int|string $value = null)
+ * @method static bool isImagingEquipment(int|string $value = null)
+ * @method static bool isLaboratoryEquipment(int|string $value = null)
+ * @method static bool isOther(int|string $value = null)
+ * @method static bool isTherapySystems(int|string $value = null)
  */
 class MedicalEquipmentType extends Enum
 {

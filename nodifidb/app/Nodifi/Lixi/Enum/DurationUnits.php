@@ -5,17 +5,17 @@ namespace App\Nodifi\Lixi\Enum;
 use Spatie\Enum\Enum;
 
 /**
- * @method static self isDays(int|string $value = null)
+ * @method static self days()
  * @method static self months()
  * @method static self weeks()
  * @method static self years()
  *
- * @method static self isDays(int|string $value = null)
- * @method static self isMonths(int|string $value = null)
- * @method static self isWeeks(int|string $value = null)
- * @method static self isYears(int|string $value = null)
+ * @method static bool isDays(int|string $value = null)
+ * @method static bool isMonths(int|string $value = null)
+ * @method static bool isWeeks(int|string $value = null)
+ * @method static bool isYears(int|string $value = null)
  */
-class LoanTermUnit extends Enum
+class DurationUnits extends Enum
 {
     protected static function values(): array
     {

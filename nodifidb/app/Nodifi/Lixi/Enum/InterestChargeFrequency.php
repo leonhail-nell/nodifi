@@ -14,14 +14,14 @@ use Spatie\Enum\Enum;
  * @method static self weekly()
  * @method static self yearly()
  *
- * @method static self isDaily(int|string $value = null)
- * @method static self isEveryTwoMonths(int|string $value = null)
- * @method static self isFortnightly(int|string $value = null)
- * @method static self isHalfYearly(int|string $value = null)
- * @method static self isMonthly(int|string $value = null)
- * @method static self isQuarterly(int|string $value = null)
- * @method static self isWeekly(int|string $value = null)
- * @method static self isYearly(int|string $value = null)
+ * @method static bool isDaily(int|string $value = null)
+ * @method static bool isEveryTwoMonths(int|string $value = null)
+ * @method static bool isFortnightly(int|string $value = null)
+ * @method static bool isHalfYearly(int|string $value = null)
+ * @method static bool isMonthly(int|string $value = null)
+ * @method static bool isQuarterly(int|string $value = null)
+ * @method static bool isWeekly(int|string $value = null)
+ * @method static bool isYearly(int|string $value = null)
  */
 class InterestChargeFrequency extends Enum
 {

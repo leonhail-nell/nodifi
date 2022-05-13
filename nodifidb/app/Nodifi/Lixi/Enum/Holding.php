@@ -8,16 +8,16 @@ use Spatie\Enum\Enum;
  * @method static self companyShare()
  * @method static self jointTenants()
  * @method static self sole()
- * @method static self tennantCommoninEqualShares()
- * @method static self tennantCommoninSharesof()
+ * @method static self tennantCommonInEqualShares()
+ * @method static self tennantCommonInSharesOf()
  * @method static self timeShare()
  *
- * @method static self isCompanyShare(int|string $value = null)
- * @method static self isJointTenants(int|string $value = null)
- * @method static self isSole(int|string $value = null)
- * @method static self isTennantCommoninEqualShares(int|string $value = null)
- * @method static self isTennantCommoninSharesof(int|string $value = null)
- * @method static self isTimeShare(int|string $value = null)
+ * @method static bool isCompanyShare(int|string $value = null)
+ * @method static bool isJointTenants(int|string $value = null)
+ * @method static bool isSole(int|string $value = null)
+ * @method static bool isTennantCommonInEqualShares(int|string $value = null)
+ * @method static bool isTennantCommonInSharesOf(int|string $value = null)
+ * @method static bool isTimeShare(int|string $value = null)
  */
 class Holding extends Enum
 {
@@ -27,8 +27,8 @@ class Holding extends Enum
             'companyShare' => 'Company Share',
             'jointTenants' => 'Joint Tenants',
             'sole' => 'Sole',
-            'tennantCommoninEqualShares' => 'Tennant Common in Equal Shares',
-            'tennantCommoninSharesof' => 'Tennant Common in Shares of',
+            'tennantCommonInEqualShares' => 'Tennant Common in Equal Shares',
+            'tennantCommonInSharesOf' => 'Tennant Common in Shares of',
             'timeShare' => 'Time Share',
         ];
     }

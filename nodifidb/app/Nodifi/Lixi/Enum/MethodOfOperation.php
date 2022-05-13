@@ -12,12 +12,12 @@ use Spatie\Enum\Enum;
  * @method static self anyTwoDirectors()
  * @method static self anyTwoSignatories()
  *
- * @method static self isAllSignatories(int|string $value = null)
- * @method static self isAnyDirectorJointlyWithSecretary(int|string $value = null)
- * @method static self isAnyOneDirector(int|string $value = null)
- * @method static self isAnyOneSignatory(int|string $value = null)
- * @method static self isAnyTwoDirectors(int|string $value = null)
- * @method static self isAnyTwoSignatories(int|string $value = null)
+ * @method static bool isAllSignatories(int|string $value = null)
+ * @method static bool isAnyDirectorJointlyWithSecretary(int|string $value = null)
+ * @method static bool isAnyOneDirector(int|string $value = null)
+ * @method static bool isAnyOneSignatory(int|string $value = null)
+ * @method static bool isAnyTwoDirectors(int|string $value = null)
+ * @method static bool isAnyTwoSignatories(int|string $value = null)
  */
 class MethodOfOperation extends Enum
 {

@@ -12,12 +12,12 @@ use Spatie\Enum\Enum;
  * @method static self mutualBank()
  * @method static self nonBankLender()
  *
- * @method static self isBank(int|string $value = null)
- * @method static self isBuildingSociety(int|string $value = null)
- * @method static self isCreditUnion(int|string $value = null)
- * @method static self isMortgageManager(int|string $value = null)
- * @method static self isMutualBank(int|string $value = null)
- * @method static self isNonBankLender(int|string $value = null)
+ * @method static bool isBank(int|string $value = null)
+ * @method static bool isBuildingSociety(int|string $value = null)
+ * @method static bool isCreditUnion(int|string $value = null)
+ * @method static bool isMortgageManager(int|string $value = null)
+ * @method static bool isMutualBank(int|string $value = null)
+ * @method static bool isNonBankLender(int|string $value = null)
  */
 class BusinessChannelType extends Enum
 {
@@ -25,11 +25,11 @@ class BusinessChannelType extends Enum
     {
         return [
             'bank' => 'Bank',
-            'building' => 'Building Society',
-            'credit' => 'Credit Union',
-            'mortgage' => 'Mortgage Manager',
-            'mutual' => 'Mutual Bank',
-            'non' => 'Non Bank Lender',
+            'buildingSociety' => 'Building Society',
+            'creditUnion' => 'Credit Union',
+            'mortgageManager' => 'Mortgage Manager',
+            'mutualBank' => 'Mutual Bank',
+            'nonBankLender' => 'Non Bank Lender',
         ];
     }
 }

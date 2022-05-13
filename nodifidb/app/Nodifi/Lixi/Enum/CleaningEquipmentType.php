@@ -8,14 +8,14 @@ use Spatie\Enum\Enum;
  * @method static self dryCleaning()
  * @method static self other()
  * @method static self vacuumEquipment()
- * @method static self washersandDryers()
+ * @method static self washersAndDryers()
  * @method static self wasteBins()
  *
- * @method static self isDryCleaning(int|string $value = null)
- * @method static self isOther(int|string $value = null)
- * @method static self isVacuumEquipment(int|string $value = null)
- * @method static self isWashersandDryers(int|string $value = null)
- * @method static self isWasteBins(int|string $value = null)
+ * @method static bool isDryCleaning(int|string $value = null)
+ * @method static bool isOther(int|string $value = null)
+ * @method static bool isVacuumEquipment(int|string $value = null)
+ * @method static bool isWashersAndDryers(int|string $value = null)
+ * @method static bool isWasteBins(int|string $value = null)
  */
 class CleaningEquipmentType extends Enum
 {
@@ -25,7 +25,7 @@ class CleaningEquipmentType extends Enum
             'dryCleaning' => 'Dry Cleaning',
             'other' => 'Other',
             'vacuumEquipment' => 'Vacuum Equipment',
-            'washersandDryers' => 'Washers and Dryers',
+            'washersAndDryers' => 'Washers and Dryers',
             'wasteBins' => 'Waste Bins',
         ];
     }

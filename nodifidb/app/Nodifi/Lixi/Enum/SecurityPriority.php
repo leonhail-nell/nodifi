@@ -7,17 +7,17 @@ use Spatie\Enum\Enum;
 /**
  * @method static self firstMortgage()
  * @method static self registeredSecurity()
- * @method static self secondafterDSH()
  * @method static self secondMortgage()
+ * @method static self secondAfterDSH()
  * @method static self thirdMortgage()
  * @method static self unregisteredMortgage()
  *
- * @method static self isFirstMortgage(int|string $value = null)
- * @method static self isRegisteredSecurity(int|string $value = null)
- * @method static self isSecondafterDSH(int|string $value = null)
- * @method static self isSecondMortgage(int|string $value = null)
- * @method static self isThirdMortgage(int|string $value = null)
- * @method static self isUnregisteredMortgage(int|string $value = null)
+ * @method static bool isFirstMortgage(int|string $value = null)
+ * @method static bool isRegisteredSecurity(int|string $value = null)
+ * @method static bool isSecondMortgage(int|string $value = null)
+ * @method static bool isSecondAfterDSH(int|string $value = null)
+ * @method static bool isThirdMortgage(int|string $value = null)
+ * @method static bool isUnregisteredMortgage(int|string $value = null)
  */
 class SecurityPriority extends Enum
 {
@@ -26,8 +26,8 @@ class SecurityPriority extends Enum
         return [
             'firstMortgage' => 'First Mortgage',
             'registeredSecurity' => 'Registered Security',
-            'secondafterDSH' => 'Second after DSH',
             'secondMortgage' => 'Second Mortgage',
+            'secondAfterDSH' => 'Second after DSH',
             'thirdMortgage' => 'Third Mortgage',
             'unregisteredMortgage' => 'Unregistered Mortgage',
         ];

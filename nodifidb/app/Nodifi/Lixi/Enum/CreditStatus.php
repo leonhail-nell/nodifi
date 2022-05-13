@@ -9,9 +9,9 @@ use Spatie\Enum\Enum;
  * @method static self unknown()
  * @method static self warning()
  *
- * @method static self isClean(int|string $value = null)
- * @method static self isUnknown(int|string $value = null)
- * @method static self isWarning(int|string $value = null)
+ * @method static bool isClean(int|string $value = null)
+ * @method static bool isUnknown(int|string $value = null)
+ * @method static bool isWarning(int|string $value = null)
  */
 class CreditStatus extends Enum
 {

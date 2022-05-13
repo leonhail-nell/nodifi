@@ -14,8 +14,8 @@ use Spatie\Enum\Enum;
  * @method static self financeLease()
  * @method static self invoiceFinancingLoan()
  * @method static self lease()
- * @method static self lineofCredit()
- * @method static self lineofCreditHomeLoan()
+ * @method static self lineOfCredit()
+ * @method static self lineOfCreditHomeLoan()
  * @method static self marginLoan()
  * @method static self mortgageLoan()
  * @method static self novatedLease()
@@ -27,27 +27,27 @@ use Spatie\Enum\Enum;
  * @method static self termLoan()
  * @method static self tradeFinanceLoan()
  *
- * @method static self isAmortisingHomeLoan(int|string $value = null)
- * @method static self isBridgingFinance(int|string $value = null)
- * @method static self isChattelMortgage(int|string $value = null)
- * @method static self isCommercialBill(int|string $value = null)
- * @method static self isCommercialHirePurchase(int|string $value = null)
- * @method static self isCreditCard(int|string $value = null)
- * @method static self isFinanceLease(int|string $value = null)
- * @method static self isInvoiceFinancingLoan(int|string $value = null)
- * @method static self isLease(int|string $value = null)
- * @method static self isLineofCredit(int|string $value = null)
- * @method static self isLineofCreditHomeLoan(int|string $value = null)
- * @method static self isMarginLoan(int|string $value = null)
- * @method static self isMortgageLoan(int|string $value = null)
- * @method static self isNovatedLease(int|string $value = null)
- * @method static self isOperatingLease(int|string $value = null)
- * @method static self isOtherLoan(int|string $value = null)
- * @method static self isOverdraft(int|string $value = null)
- * @method static self isPersonalLoan(int|string $value = null)
- * @method static self isReverseMortgage(int|string $value = null)
- * @method static self isTermLoan(int|string $value = null)
- * @method static self isTradeFinanceLoan(int|string $value = null)
+ * @method static bool isAmortisingHomeLoan(int|string $value = null)
+ * @method static bool isBridgingFinance(int|string $value = null)
+ * @method static bool isChattelMortgage(int|string $value = null)
+ * @method static bool isCommercialBill(int|string $value = null)
+ * @method static bool isCommercialHirePurchase(int|string $value = null)
+ * @method static bool isCreditCard(int|string $value = null)
+ * @method static bool isFinanceLease(int|string $value = null)
+ * @method static bool isInvoiceFinancingLoan(int|string $value = null)
+ * @method static bool isLease(int|string $value = null)
+ * @method static bool isLineOfCredit(int|string $value = null)
+ * @method static bool isLineOfCreditHomeLoan(int|string $value = null)
+ * @method static bool isMarginLoan(int|string $value = null)
+ * @method static bool isMortgageLoan(int|string $value = null)
+ * @method static bool isNovatedLease(int|string $value = null)
+ * @method static bool isOperatingLease(int|string $value = null)
+ * @method static bool isOtherLoan(int|string $value = null)
+ * @method static bool isOverdraft(int|string $value = null)
+ * @method static bool isPersonalLoan(int|string $value = null)
+ * @method static bool isReverseMortgage(int|string $value = null)
+ * @method static bool isTermLoan(int|string $value = null)
+ * @method static bool isTradeFinanceLoan(int|string $value = null)
  */
 class LoanType extends Enum
 {
@@ -63,8 +63,8 @@ class LoanType extends Enum
             'financeLease' => 'Finance Lease',
             'invoiceFinancingLoan' => 'Invoice Financing Loan',
             'lease' => 'Lease',
-            'lineofCredit' => 'Line of Credit',
-            'lineofCreditHomeLoan' => 'Line of Credit Home Loan',
+            'lineOfCredit' => 'Line of Credit',
+            'lineOfCreditHomeLoan' => 'Line of Credit Home Loan',
             'marginLoan' => 'Margin Loan',
             'mortgageLoan' => 'Mortgage Loan',
             'novatedLease' => 'Novated Lease',

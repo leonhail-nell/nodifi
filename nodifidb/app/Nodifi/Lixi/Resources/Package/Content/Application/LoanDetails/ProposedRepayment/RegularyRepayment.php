@@ -6,7 +6,7 @@ use App\Nodifi\Enum\Polar;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
-use App\Nodifi\Lixi\Enum\Frequency;
+use App\Nodifi\Lixi\Enum\FrequencyFull;
 use DateTimeImmutable;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
@@ -24,7 +24,7 @@ class RegularyRepayment extends FlexibleDataTransferObject
 
     public ?DateTimeImmutable $firstRepaymentDate;
 
-    public ?Frequency $frequency;
+    public ?FrequencyFull $frequency;
 
     public ?int $frequencyInterval;
 
@@ -39,7 +39,7 @@ class RegularyRepayment extends FlexibleDataTransferObject
         parent::__construct(array_merge($parameters, [
             'endOfPeriod' => Polar::tryFrom(data_get($parameters, 'endOfPeriod')),
             'firstRepaymentDate' => $this->parseDate(data_get($parameters, 'firstRepaymentDate')),
-            'frequency' => Frequency::tryFrom(data_get($parameters, 'frequency')),
+            'frequency' => FrequencyFull::tryFrom(data_get($parameters, 'frequency')),
             'lastRepaymentDate' => $this->parseDate(data_get($parameters, 'lastRepaymentDate')),
         ]));
     }

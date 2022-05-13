@@ -7,8 +7,9 @@ use Spatie\Enum\Enum;
 /**
  * @method static self generalPartner()
  * @method static self limitedPartner()
- * @method static self isGeneralPartner(int|string $value = null)
- * @method static self isLimitedPartner(int|string $value = null)
+ *
+ * @method static bool isGeneralPartner(int|string $value = null)
+ * @method static bool isLimitedPartner(int|string $value = null)
  */
 class PartnerType extends Enum
 {

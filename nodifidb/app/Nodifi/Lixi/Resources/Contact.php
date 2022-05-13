@@ -2,7 +2,6 @@
 
 namespace App\Nodifi\Lixi\Resources;
 
-use App\Nodifi\Lixi\Enum\InstantMessageApplication;
 use App\Nodifi\Lixi\Enum\PreferredContact;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
@@ -27,7 +26,6 @@ class Contact extends FlexibleDataTransferObject
     {
         parent::__construct(array_merge($parameters, [
             'preferredContact' => PreferredContact::tryFrom(data_get($parameters, 'preferredContact')),
-            'instantMessageApplication' => InstantMessageApplication::tryFrom(data_get($parameters, 'instantMessageApplication')),
         ]));
     }
 }

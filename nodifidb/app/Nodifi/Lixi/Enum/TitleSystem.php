@@ -11,11 +11,11 @@ use Spatie\Enum\Enum;
  * @method static self torrens()
  * @method static self unregistered()
  *
- * @method static self isCompany(int|string $value = null)
- * @method static self isOldLaw(int|string $value = null)
- * @method static self isQualified(int|string $value = null)
- * @method static self isTorrens(int|string $value = null)
- * @method static self isUnregistered(int|string $value = null)
+ * @method static bool isCompany(int|string $value = null)
+ * @method static bool isOldLaw(int|string $value = null)
+ * @method static bool isQualified(int|string $value = null)
+ * @method static bool isTorrens(int|string $value = null)
+ * @method static bool isUnregistered(int|string $value = null)
  */
 class TitleSystem extends Enum
 {

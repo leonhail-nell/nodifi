@@ -7,7 +7,7 @@ use Spatie\Enum\Enum;
 /**
  * @method static self bicycle()
  * @method static self bodies()
- * @method static self busCoachorSpecialPurpose()
+ * @method static self busCoachOrSpecialPurpose()
  * @method static self car()
  * @method static self caravan()
  * @method static self lightCommercial()
@@ -19,19 +19,19 @@ use Spatie\Enum\Enum;
  * @method static self truck()
  * @method static self watercraft()
  *
- * @method static self isBicycle(int|string $value = null)
- * @method static self isBodies(int|string $value = null)
- * @method static self isBusCoachorSpecialPurpose(int|string $value = null)
- * @method static self isCar(int|string $value = null)
- * @method static self isCaravan(int|string $value = null)
- * @method static self isLightCommercial(int|string $value = null)
- * @method static self isLocomotive(int|string $value = null)
- * @method static self isMotorcycle(int|string $value = null)
- * @method static self isOther(int|string $value = null)
- * @method static self isRailCars(int|string $value = null)
- * @method static self isTrailer(int|string $value = null)
- * @method static self isTruck(int|string $value = null)
- * @method static self isWatercraft(int|string $value = null)
+ * @method static bool isBicycle(int|string $value = null)
+ * @method static bool isBodies(int|string $value = null)
+ * @method static bool isBusCoachOrSpecialPurpose(int|string $value = null)
+ * @method static bool isCar(int|string $value = null)
+ * @method static bool isCaravan(int|string $value = null)
+ * @method static bool isLightCommercial(int|string $value = null)
+ * @method static bool isLocomotive(int|string $value = null)
+ * @method static bool isMotorcycle(int|string $value = null)
+ * @method static bool isOther(int|string $value = null)
+ * @method static bool isRailCars(int|string $value = null)
+ * @method static bool isTrailer(int|string $value = null)
+ * @method static bool isTruck(int|string $value = null)
+ * @method static bool isWatercraft(int|string $value = null)
  */
 class VehicleType extends Enum
 {
@@ -40,7 +40,7 @@ class VehicleType extends Enum
         return [
             'bicycle' => 'Bicycle',
             'bodies' => 'Bodies',
-            'busCoachorSpecialPurpose' => 'Bus Coach or Special Purpose',
+            'busCoachOrSpecialPurpose' => 'Bus Coach or Special Purpose',
             'car' => 'Car',
             'caravan' => 'Caravan',
             'lightCommercial' => 'Light Commercial',

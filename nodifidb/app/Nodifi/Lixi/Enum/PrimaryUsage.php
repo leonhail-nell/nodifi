@@ -10,10 +10,10 @@ use Spatie\Enum\Enum;
  * @method static self residential()
  * @method static self rural()
  *
- * @method static self isCommercial(int|string $value = null)
- * @method static self isIndustrial(int|string $value = null)
- * @method static self isResidential(int|string $value = null)
- * @method static self isRural(int|string $value = null)
+ * @method static bool isCommercial(int|string $value = null)
+ * @method static bool isIndustrial(int|string $value = null)
+ * @method static bool isResidential(int|string $value = null)
+ * @method static bool isRural(int|string $value = null)
  */
 class PrimaryUsage extends Enum
 {

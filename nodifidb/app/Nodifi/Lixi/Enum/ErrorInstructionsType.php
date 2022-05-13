@@ -9,9 +9,9 @@ use Spatie\Enum\Enum;
  * @method static self information()
  * @method static self systemError()
  *
- * @method static self isDataError(int|string $value = null)
- * @method static self isInformation(int|string $value = null)
- * @method static self isSystemError(int|string $value = null)
+ * @method static bool isDataError(int|string $value = null)
+ * @method static bool isInformation(int|string $value = null)
+ * @method static bool isSystemError(int|string $value = null)
  */
 class ErrorInstructionsType extends Enum
 {
