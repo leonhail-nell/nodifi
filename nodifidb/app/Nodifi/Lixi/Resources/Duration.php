@@ -10,4 +10,11 @@ class Duration extends FlexibleDataTransferObject
     public int $length;
 
     public ?DurationUnit $units;
+
+    public function __construct(array $parameters = [])
+    {
+        parent::__construct(array_merge($parameters, [
+            'units' => DurationUnit::tryFrom(data_get($parameters, 'units')),
+        ]));
+    }
 }

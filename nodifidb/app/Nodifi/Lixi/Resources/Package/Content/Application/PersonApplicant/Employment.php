@@ -2,17 +2,17 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant;
 
-use App\Nodifi\Lixi\Resources\PAYG;
-use App\Nodifi\Lixi\Resources\SelfEmployed;
+use App\Nodifi\Lixi\Concerns\Sequenced;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\NotEmployed;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\PAYG;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\SelfEmployed;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class Employment extends FlexibleDataTransferObject
 {
-    public ?int $sequenceNumber;
+    use Sequenced;
 
-    public ?string $ANZSCOOccupationCode;
-
-    public ?string $occupation;
+    public ?NotEmployed $notEmployed;
 
     public ?PAYG $PAYG;
 

@@ -8,6 +8,8 @@ use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Contac
 
 class Contact extends BaseContact
 {
+    public ?PreferredContact $preferredContact;
+
     public ?CurrentAddress $currentAddress;
 
     public ?PreviousAddress $previousAddress;

@@ -50,7 +50,7 @@ class CompanyApplicant extends FlexibleDataTransferObject
 
     public ?ExistingCustomer $existingCustomer;
 
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\AntiMoneyLaundering[]|null */
+    /** @var \App\Nodifi\Lixi\Resources\AntiMoneyLaundering[]|null */
     public ?array $antiMoneyLaundering;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\AuthorisedSignatory[]|null */

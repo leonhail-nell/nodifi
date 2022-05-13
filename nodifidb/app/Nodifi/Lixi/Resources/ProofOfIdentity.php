@@ -2,19 +2,31 @@
 
 namespace App\Nodifi\Lixi\Resources;
 
+use App\Nodifi\Lixi\Concerns\Sequenced;
+use App\Nodifi\Lixi\Enum\AUState;
+use App\Nodifi\Lixi\Enum\CountryCode;
+use App\Nodifi\Lixi\Enum\DocumentType;
+use App\Nodifi\Lixi\Resources\ProofOfIdentity\MedicareCard;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class ProofOfIdentity extends FlexibleDataTransferObject
 {
-    public int $sequenceNumber;
+    use Sequenced;
 
-    public ?string $cardNumber;
+    public ?AUState $australianStateOfIssue;
 
-    public string $documentNumber;
+    public ?CountryCode $countryOfIssue;
 
-    public string $documentType;
+    public ?string $documentNumber;
 
-    public ?string $expiryMonth;
+    public ?DocumentType $documentType;
 
-    public ?string $expiryYear;
+    public ?MedicareCard $medicareCard;
+
+    public function __construct(array $parameters = [])
+    {
+        parent::__construct(array_merge($parameters, [
+            'documentType' => DocumentType::tryFrom(data_get($parameters, 'documentType')),
+        ]));
+    }
 }

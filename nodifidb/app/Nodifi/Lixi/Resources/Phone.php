@@ -4,7 +4,7 @@ namespace App\Nodifi\Lixi\Resources;
 
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-abstract class Phone extends FlexibleDataTransferObject
+class Phone extends FlexibleDataTransferObject
 {
     public ?string $australianDialingCode;
 

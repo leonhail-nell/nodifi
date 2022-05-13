@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant;
+namespace App\Nodifi\Lixi\Resources;
 
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Enum\RiskRating;

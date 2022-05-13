@@ -2,36 +2,32 @@
 
 namespace App\Nodifi\Lixi\Resources;
 
-use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Contact\HomePhone;
-use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Contact\Mobile;
-use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Contact\WorkPhone;
-use App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedCompany\Contact\ContactPerson;
+use App\Nodifi\Lixi\Enum\InstantMessageApplication;
+use App\Nodifi\Lixi\Enum\PreferredContact;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class Contact extends FlexibleDataTransferObject
 {
-    public ?string $x_MailingAddress;
+    public ?PreferredContact $preferredContact;
 
-    public ?string $x_RegisteredAddress;
+    public ?CurrentAddress $currentAddress;
 
-    public ?string $email;
-
-    public ?ContactPerson $contactPerson;
-
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Contact\EmailAddress[]|null */
+    /** @var \App\Nodifi\Lixi\Resources\EmailAddress[]|null */
     public ?array $emailAddress;
 
-    public ?string $webAddress;
+    public ?Phone $homePhone;
 
-    public ?string $preferredContact;
+    public ?InstantMessageApplication $instantMessageApplication;
 
-    public ?OfficePhone $officePhone;
+    public ?Phone $mobile;
 
-    public ?OfficeFax $officeFax;
+    public ?Phone $workPhone;
 
-    public ?WorkPhone $workPhone;
-
-    public ?Mobile $mobile;
-
-    public ?HomePhone $homePhone;
+    public function __construct(array $parameters = [])
+    {
+        parent::__construct(array_merge($parameters, [
+            'preferredContact' => PreferredContact::tryFrom(data_get($parameters, 'preferredContact')),
+            'instantMessageApplication' => InstantMessageApplication::tryFrom(data_get($parameters, 'instantMessageApplication')),
+        ]));
+    }
 }

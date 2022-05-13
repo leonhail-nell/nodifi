@@ -94,6 +94,7 @@ class LixiPackage
             'NCCP',
             'OECD',
             'PAYG',
+            'POA',
             'POBox',
             'PPSR',
             'RBA',
