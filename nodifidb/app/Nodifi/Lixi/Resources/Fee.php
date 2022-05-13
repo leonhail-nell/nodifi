@@ -2,31 +2,53 @@
 
 namespace App\Nodifi\Lixi\Resources;
 
+use App\Nodifi\Enum\Polar;
+use App\Nodifi\Lixi\Concerns\ParsesDates;
+use App\Nodifi\Lixi\Concerns\Sequenced;
+use App\Nodifi\Lixi\Enum\FeeType;
+use App\Nodifi\Lixi\Enum\Frequency;
+use DateTimeImmutable;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class Fee extends FlexibleDataTransferObject
 {
-    public int $sequenceNumber;
+    use ParsesDates;
+    use Sequenced;
 
-    public ?string $uniqueID;
+    public ?string $x_FinancialProduct;
+
+    public ?string $x_Security;
 
     public ?float $amount;
 
-    public ?string $capitaliseFee;
+    public ?Polar $capitaliseFee;
 
     public ?string $description;
 
+    public ?string $feeCode;
+
+    public ?Frequency $frequency;
+
     public ?float $GSTAmount;
 
-    public ?float $ITCAmount;
+    public ?Polar $paid;
 
-    public ?string $isDisclosed;
+    public ?float $stampDutyAmount;
 
-    public ?int $numberOfRepeats;
+    public ?DateTimeImmutable $startDate;
 
-    public ?string $startDate;
+    public ?FeeType $type;
 
-    public ?string $type;
+    public ?Percentage $percentage;
 
-    public string $willNotBeRefundedConsent;
+    public function __construct(array $parameters = [])
+    {
+        parent::__construct(array_merge($parameters, [
+            'capitaliseFee' => Polar::tryFrom(data_get($parameters, 'capitaliseFee')),
+            'frequency' => Frequency::tryFrom(data_get($parameters, 'frequency')),
+            'paid' => Polar::tryFrom(data_get($parameters, 'paid')),
+            'startDate' => $this->parseDate(data_get($parameters, 'startDate')),
+            'type' => FeeType::tryFrom(data_get($parameters, 'type')),
+        ]));
+    }
 }
