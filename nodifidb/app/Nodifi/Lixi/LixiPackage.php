@@ -103,6 +103,7 @@ class LixiPackage
             'RBA',
             'SMSF',
             'TBA',
+            'XPath',
             'x_',
         ];
     }
