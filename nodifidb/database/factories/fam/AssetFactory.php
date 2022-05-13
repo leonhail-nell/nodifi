@@ -4,6 +4,7 @@
 
 use App\Models\Application\Asset;
 use Faker\Generator as Faker;
+use Tests\Concerns\FactoryHelpers;
 
 $factory->define(Asset::class, function (Faker $faker) {
     return [
@@ -12,14 +13,28 @@ $factory->define(Asset::class, function (Faker $faker) {
         'bank_account_name'     => $faker->name,
         'bank_account_number'   => $faker->bankAccountNumber,
         'bsb_number'            => $faker->bankAccountNumber,
-        'being_refinanced'      => $faker->randomElement(['yes', 'no']),
-        'being_sold_traded'     => $faker->randomElement(['yes', 'no']),
-        'covered_by_insurance'  => $faker->randomElement(['yes', 'no']),
+        'being_refinanced'      => $faker->randomElement(config('values.boolean')),
+        'being_sold_traded'     => $faker->randomElement(config('values.boolean')),
+        'covered_by_insurance'  => $faker->randomElement(config('values.boolean')),
         'description_other'     => $faker->text(100),
-        'financial_institution' => $faker->name,
+        'financial_institution' => 'Westpac',
         'make'                  => $faker->monthName,
         'model'                 => $faker->year(),
         'other_institution'     => $faker->name,
         'year_of_manufacture'   => $faker->year(),
     ];
 });
+
+$factory->state(Asset::class, 'with-application', function (Faker $faker) {
+    return [
+        'application_id' => FactoryHelpers::factory('applications'),
+    ];
+});
+
+$factory
+    ->state(Asset::class, 'null', [])
+    ->afterMakingState(Asset::class, 'null', function (Asset $asset) {
+        foreach (array_keys($asset->getAttributes()) as $attribute) {
+            $asset->setAttribute($attribute, null);
+        }
+    });

@@ -25,6 +25,16 @@ trait AuthenticatesApiUsers
     }
 
     /**
+     * Convenience method when running tests as a global `$actor`.
+     *
+     * Set a `protected User $actor` property on the consuming class.
+     */
+    public function authenticateAsActor(): array
+    {
+        return $this->authenticateAs($this->actor);
+    }
+
+    /**
      * Generate a guest access token and return relevant authorisation header.
      *
      * @param  \Laravel\Passport\Client  $client  If no client provided, a new one will be created

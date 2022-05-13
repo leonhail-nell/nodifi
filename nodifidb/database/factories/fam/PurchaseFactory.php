@@ -4,6 +4,7 @@
 
 use App\Models\Application\Purchase;
 use Faker\Generator as Faker;
+use Tests\Concerns\FactoryHelpers;
 
 $factory->define(Purchase::class, function (Faker $faker) {
     return [
@@ -59,3 +60,15 @@ $factory->state(Purchase::class, 'consumer-individual', function (Faker $faker) 
         'vendor_known' => 'No',
     ];
 });
+
+$factory->state(Purchase::class, 'with-application', fn () => [
+    'application_id' => FactoryHelpers::factory('applications'),
+]);
+
+$factory
+    ->state(Purchase::class, 'null', [])
+    ->afterMakingState(Purchase::class, 'null', function (Purchase $purchase) {
+        foreach (array_keys($purchase->getAttributes()) as $attribute) {
+            $purchase->setAttribute($attribute, null);
+        }
+    });

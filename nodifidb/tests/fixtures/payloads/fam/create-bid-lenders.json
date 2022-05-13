@@ -1,0 +1,44 @@
+{
+    "type": "bid-lenders",
+    @unless (isset($attributes))
+    "attributes": {
+        "lender-type": "Primary",
+        "lender-name": "Plenti",
+        "lender-logo-class": "lender-logo-plenti",
+        "loan-term": "60",
+        "balloon-amount": 0.0,
+        "rate-range-from": 5.45,
+        "rate-range-to": 7.45,
+        "payment-range-from": 604.16,
+        "payment-range-to": 633.32,
+        "required-loan-amount": 30000.0,
+        "loan-fees-amount": 1149.0,
+        "total-loan-amount": 31149.0,
+        "total-cost-range-from": 36249.81,
+        "total-cost-range-to": 37999.33,
+        "brokerage-commission-from": 0.0,
+        "brokerage-commission-to": 1478.34,
+        "origination-fee": 650.0,
+        "establishment-fee": 499.0,
+        "risk-fee": 499.0,
+        "ppsr-fee": 0.0,
+        "monthly-account-fee": 9.9,
+        "payment-terms": "In Arrears",
+        "base-rate": 9.5,
+        "customer-rate": 9.5,
+        "brokerage-commission": 7890.0,
+        "total-commission": 3479.0,
+        "monthly-payment": 6579.0
+    },
+    @else
+    "attributes": @json($attributes),
+    @endunless
+    "relationships": {
+        "bid": {
+            "data": {
+                "type": "bids",
+                "id": "{{ $bidId }}"
+            }
+        }
+    }
+}

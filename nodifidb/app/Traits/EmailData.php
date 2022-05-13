@@ -2,7 +2,7 @@
 
 namespace App\Traits;
 
-use App\Http\Controllers\Api\Auth\ResetPasswordController;
+use Illuminate\Support\Facades\Password;
 
 trait EmailData
 {
@@ -66,7 +66,7 @@ trait EmailData
         $data = [
             'user-details' => $user_details,
             'token' => $data->token,
-            'reset-url' => $data->url,
+            'url' => $data->url,
             'tenant' => getCurrentTenant(),
         ];
 
@@ -96,27 +96,24 @@ trait EmailData
 
     public function getInviteApplicantEmailBody($data)
     {
-        $urlRedirect = $data->urlRedirect;
+        $urlRedirect = $data->urlRedirect ?? null;
         $guid = $data->application->guid;
         $user = $data->user;
 
-        $reset = new ResetPasswordController();
-        $token = $reset->generatePasswordResetToken($user->email);
+        $token = Password::broker()->getRepository()->create($user);
 
-        $urlRedirect = empty($urlRedirect) ? null : "$urlRedirect?app=$guid&token=$token";
+        $urlRedirect = empty($urlRedirect) ? null : getTokenisedUrl("{$urlRedirect}?app={$guid}", $token);
 
-        $data = [
-            'token'             => $token,
-            'guid'              => $guid,
-            'urlRedirect'       => $urlRedirect,
-            'tenant'            => getCurrentTenant(),
+        return [
+            'token' => $token,
+            'guid' => $guid,
+            'url' => $urlRedirect,
+            'tenant' => getCurrentTenant(),
             'applicant-details' => [
-                'email'    =>  $user->email,
-                'username' =>  $user->username,
+                'email' => $user->email,
+                'username' => $user->username,
             ],
         ];
-
-        return $data;
     }
 
     public function getFlowCompletedByApplicantBody($application, $applicant, $applicantPerson)

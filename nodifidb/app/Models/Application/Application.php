@@ -491,7 +491,7 @@ class Application extends Model
 
     public function primaryApplicant()
     {
-        $people = $this->people()->get();
+        $people = $this->people()->with('parentParts.kind')->get();
 
         $primaryApplicant = null;
         foreach ($people as $person) {

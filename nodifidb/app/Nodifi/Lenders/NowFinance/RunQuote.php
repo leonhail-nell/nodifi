@@ -3,28 +3,28 @@
 namespace App\Nodifi\Lenders\NowFinance;
 
 // use App\Nodifi\Lenders\NowFinance\BaseApi;
+use App\Http\Helpers\CommonHelpers;
 use App\Nodifi\Lenders\BaseApi;
 use App\Nodifi\Lenders\Traits\NowFinance as NowFinanceTraits;
-use App\Http\Helpers\CommonHelpers;
 use Illuminate\Support\Facades\Log;
 
 class RunQuote extends BaseApi
 {
     use NowFinanceTraits;
     private $endpoint = 'getCustomerRate';
-    
+
     const CONFIG_PATH_WINDOWS = 'resources\files\lookup\lenders\NowFinance';
     const CONFIG_PATH_LINUX = 'resources/files/lookup/lenders/NowFinance';
 
     protected function runLender()
     {
         $application = $this->data();
-        
+
         $this->setDefaultQuoteResponse();
         $this->setPayload();
-        
+
         $validationPath = CommonHelpers::isWindows() ? self::CONFIG_PATH_WINDOWS.'\validation.php' : self::CONFIG_PATH_LINUX.'/validation.php';
-        $validate = $this->validate($this->payload,$validationPath);
+        $validate = $this->validate($this->payload, $validationPath);
 
         if (! $validate->fails()) {
             $this->setRequest();
@@ -68,11 +68,11 @@ class RunQuote extends BaseApi
             'origination_fee' => $originationFee,
         ];
     }
-    
+
     protected function setRequest()
     {
-        $tokenKey = config('services.'.strtolower(str_replace(" ", "-", $this->lenderName)).'.token-key');
-        
+        $tokenKey = config('services.'.strtolower(str_replace(' ', '-', $this->lenderName)).'.token-key');
+
         $this->request = [
             'headers' => [
                 'Content-Type' => 'application/json',
@@ -96,24 +96,26 @@ class RunQuote extends BaseApi
         $amountFinance = $response['data']['total_amount_inc_fees'];
         $originationFee = (isset($response['data']['origination_fee'])) ? $response['data']['origination_fee'] : $response['origination_fee'];
 
-        $this->quoteResponse['quotable'] = 'Yes';
-
-        $this->quoteResponse['actual-payment'] = [
-            'base-rate' => 0,
-            'customer-rate' => $response['data']['interest_rate'],
-            'term-in-months' => $termInMonths,
-            'monthly-payment' => $monthlyPayment,
-            'commission-inc-gst' => 0,
-            'bank-fees' => 0,
-            'broker-fee' => (isset($response['data']['origination_fee'])) ? $response['data']['origination_fee'] : $response['origination_fee'],
-            'naf' => $amountFinance,
-            'balloon' => 0,
-            'account-fee' => 0,
-            'comparison-rate' => $response['data']['comparison_rate'],
-        ];
-
-        $this->quoteResponse['variables']['monthly-account-fee'] = $response['data']['debit_fee'];
-        $this->quoteResponse['variables']['setup-risk-fee'] = $response['data']['application_fee'];
+        $this->quoteResponse = array_merge($this->quoteResponse, [
+            'quotable' => 'Yes',
+            'actual-payment' => [
+                'base-rate' => 0,
+                'customer-rate' => $response['data']['interest_rate'],
+                'term-in-months' => $termInMonths,
+                'monthly-payment' => $monthlyPayment,
+                'commission-inc-gst' => 0,
+                'bank-fees' => 0,
+                'broker-fee' => $originationFee,
+                'naf' => $amountFinance,
+                'balloon' => 0,
+                'account-fee' => 0,
+                'comparison-rate' => $response['data']['comparison_rate'],
+            ],
+            'variables' => [
+                'monthly-account-fee' => $response['data']['debit_fee'],
+                'setup-risk-fee' => $response['data']['application_fee'],
+            ],
+        ]);
     }
 
     private function getUnsecuredFromResponse($rateEstimates)
@@ -124,5 +126,4 @@ class RunQuote extends BaseApi
             }
         }
     }
-    
 }

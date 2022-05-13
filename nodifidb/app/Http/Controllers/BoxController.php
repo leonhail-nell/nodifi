@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App;
 use App\Http\Helpers\Boxapi\BoxAppUser;
 use App\Http\Helpers\BoxHelpers;
 use App\Models\Application\Application;
@@ -20,7 +21,7 @@ class BoxController extends Controller
 
     public function createFolder($application_id, $domain = null)
     {
-        $boxAPI = new BoxAppUser();
+        $boxAPI = App::make(BoxAppUser::class);
         $parentFolderId = config('boxapi.folder_id');
 
         // check if domain is set (from a job)
