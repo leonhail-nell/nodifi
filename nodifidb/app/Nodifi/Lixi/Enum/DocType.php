@@ -2,6 +2,8 @@
 
 namespace App\Nodifi\Lixi\Enum;
 
+use Spatie\Enum\Enum;
+
 /**
  * @method static self altDoc()
  * @method static self fullDoc()
@@ -13,7 +15,7 @@ namespace App\Nodifi\Lixi\Enum;
  * @method static self isLoDoc(int|string $value = null)
  * @method static self isNoDoc(int|string $value = null)
  */
-class DocType
+class DocType extends Enum
 {
     protected static function values(): array
     {

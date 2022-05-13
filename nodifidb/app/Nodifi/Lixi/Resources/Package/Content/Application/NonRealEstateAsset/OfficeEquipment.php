@@ -2,7 +2,16 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset;
 
-class OfficeEquipment extends Equipment
+use App\Nodifi\Lixi\Enum\OfficeEquipmentType;
+
+class OfficeEquipment extends Asset
 {
-    public string $description;
+    public ?OfficeEquipmentType $type;
+
+    public function __construct(array $parameters = [])
+    {
+        parent::__construct(array_merge($parameters, [
+            'type' => OfficeEquipmentType::tryFrom(data_get($parameters, 'type')),
+        ]));
+    }
 }

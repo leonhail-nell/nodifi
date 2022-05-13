@@ -3,7 +3,7 @@
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
 use App\Nodifi\Lixi\Resources\EstimatedValue;
-use App\Nodifi\Lixi\Resources\Package\Content\Application\Liability\PercentOwned;
+use App\Nodifi\Lixi\Resources\PercentOwned;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\Residential;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
 

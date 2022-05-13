@@ -20,7 +20,7 @@ use App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\PortfolioF
 use App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\ProposedRepayment;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\SalaryPackager;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\StatementInstructions;
-use App\Nodifi\Lixi\Resources\Package\Term;
+use App\Nodifi\Lixi\Resources\Term;
 use DateTimeImmutable;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
@@ -111,19 +111,11 @@ class LoanDetails extends FlexibleDataTransferObject
 
     public ?StatementInstructions $statementInstructions;
 
-    public Term $term;
-
-    public ?string $originatorReferenceID;
-
-    public ?string $loanType;
+    public ?Term $term;
 
     public ?string $taxDeductible;
 
-    public ?string $productName;
-
     public ?string $productSubCategory;
-
-    public ?string $estimatedSettlementDate;
 
     public ?float $amountToBeFinanced;
 
@@ -133,10 +125,4 @@ class LoanDetails extends FlexibleDataTransferObject
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\DiscountMargin[]|null */
     public ?array $discountMargin;
-
-    public ?Borrowers $borrowers;
-
-    public ?string $loyaltyProgramNumber;
-
-    public ?AccountNumber $accountNumber;
 }

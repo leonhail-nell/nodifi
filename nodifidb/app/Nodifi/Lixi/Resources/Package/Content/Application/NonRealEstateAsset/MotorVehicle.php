@@ -2,17 +2,24 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset;
 
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
+use App\Nodifi\Lixi\Enum\VehicleSubType;
+use App\Nodifi\Lixi\Enum\VehicleType;
 
-class MotorVehicle extends FlexibleDataTransferObject
+class MotorVehicle extends Vehicle
 {
-    public ?string $condition;
+    public ?string $body;
 
-    public ?string $make;
+    public ?string $colour;
 
-    public ?string $model;
+    public ?VehicleSubType $subtype;
 
-    public ?string $year;
+    public ?VehicleType $type;
 
-    public ?string $registrationNumber;
+    public function __construct(array $parameters = [])
+    {
+        parent::__construct(array_merge($parameters, [
+            'subtype' => VehicleSubType::tryFrom(data_get($parameters, 'subtype')),
+            'type' => VehicleType::tryFrom(data_get($parameters, 'type')),
+        ]));
+    }
 }

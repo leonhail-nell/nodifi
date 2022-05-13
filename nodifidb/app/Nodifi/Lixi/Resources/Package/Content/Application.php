@@ -19,11 +19,6 @@ class Application extends FlexibleDataTransferObject
 
     public ?BusinessChannel $businessChannel;
 
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset[] */
-    public ?array $nonRealEstateAsset;
-
-    public ?Overview $overview;
-
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\OtherIncome[]|null */
     public ?array $otherIncome;
 
@@ -53,6 +48,11 @@ class Application extends FlexibleDataTransferObject
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails[]|null */
     public ?array $loanDetails;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset[] */
+    public ?array $nonRealEstateAsset;
+
+    public ?Overview $overview;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\MasterAgreement[]|null */
     public ?array $masterAgreement;

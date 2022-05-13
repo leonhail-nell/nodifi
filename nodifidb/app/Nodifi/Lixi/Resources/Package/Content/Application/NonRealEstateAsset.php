@@ -19,6 +19,14 @@ use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\ITA
 use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\MaterialsHandlingAndLifting;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\MedicalEquipment;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\MobileComputing;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\MotorVehicle;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\OfficeEquipment;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\OtherAsset;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\PlantEquipmentAndIndustrial;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\PPSR;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\ToolsOfTrade;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\Watercraft;
+use App\Nodifi\Lixi\Resources\PercentOwned;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class NonRealEstateAsset extends FlexibleDataTransferObject
@@ -57,6 +65,22 @@ class NonRealEstateAsset extends FlexibleDataTransferObject
     public ?MedicalEquipment $medicalEquipment;
 
     public ?MobileComputing $mobileComputing;
+
+    public ?MotorVehicle $motorVehicle;
+
+    public ?OfficeEquipment $officeEquipment;
+
+    public ?OtherAsset $otherAsset;
+
+    public ?PPSR $PPSR;
+
+    public ?PercentOwned $percentOwned;
+
+    public ?PlantEquipmentAndIndustrial $plantEquipmentAndIndustrial;
+
+    public ?ToolsOfTrade $toolsOfTrade;
+
+    public ?Watercraft $watercraft;
 
     public function __construct(array $parameters = [])
     {

@@ -95,6 +95,7 @@ class LixiPackage
             'OECD',
             'PAYG',
             'POBox',
+            'PPSR',
             'RBA',
             'SMSF',
             'TBA',
