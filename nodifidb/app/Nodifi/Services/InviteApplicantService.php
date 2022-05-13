@@ -43,7 +43,7 @@ class InviteApplicantService extends Service
         );
 
         $this->setGuestAppOwner();
-        
+
         $this->emailData = [
             'user'          => $this->user, 
             'application'   => $this->application, 
@@ -72,13 +72,17 @@ class InviteApplicantService extends Service
     private function validate()
     {
         $template = config('nodifi-api-service-invite.templates');
-
+        
         $validator = Validator::make($this->data('data'), [
             'application' => [
                 'required',
                 Rule::exists(Application::class, 'guid'),
             ],
-            'email' => ['required', 'email'],
+            'email' => [
+                'required', 
+                'email', 
+                'required_with:email-template'
+            ],
             'redirect-url' => [
                 'sometimes',
                 new NodifiCloudDomain,
@@ -95,7 +99,11 @@ class InviteApplicantService extends Service
               'nullable',
               'rule' => 'in:'. DataHelpers::implodeConfigValues($template, 'sms'),
             ],
-            'mobile-phone' => ['required_with:sms-template', new MobilePhone]
+            'mobile-phone' => [
+              'nullable',
+              'required_with:sms-template', 
+               new MobilePhone
+            ]
         ]);
 
         if ($validator->fails()) {

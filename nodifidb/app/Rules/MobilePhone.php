@@ -24,7 +24,6 @@ class MobilePhone implements Rule
      */
     public function passes($attribute, $value)
     {
-        //not a string
         if (! is_string($value)) {
             return;
         }
@@ -57,11 +56,11 @@ class MobilePhone implements Rule
     public function message()
     {
         if (! isset($this->error)) {
-            return 'The provided password is invalid.';
+            return 'The provided mobile phone is invalid.';
         }
 
         $map = [
-            self::TOO_SHORT => "The password must be at least {$this->length} characters.",
+            self::TOO_SHORT => "The mobile phone must be at least {$this->length} characters.",
             self::STARTS_WITH => 'The mobile phone must starts with 04.',
         ];
 

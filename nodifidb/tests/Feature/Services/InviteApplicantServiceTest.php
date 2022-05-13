@@ -5,8 +5,10 @@ namespace Tests\Feature\Services;
 use App\Events\Application\Invited;
 use App\Events\Services\TriggeredService;
 use App\Models\Mail\SendMail;
+use App\Rules\MobilePhone;
 use Event;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use Resources;
 use Tests\Concerns\FactoryHelpers;
@@ -28,10 +30,12 @@ class InviteApplicantServiceTest extends TenantedTestCase
         $this
             ->postJson(route('run-service', 'invite'), [
                 'data' => [
-                    'application' => $application->getKey(),
+                    'application' => $application->guid,
                     'email' => 'michael.dyrynda@nodifi.test',
                     'first-name' => 'Michael',
                     'last-name' => 'Dyrynda',
+                    'email-template' => 'tenant-default',
+                    'sms-template' => null,
                     'redirect-url' => 'http://nodifi.nodificloud.test/some/path?with=parameters',
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
@@ -66,9 +70,11 @@ class InviteApplicantServiceTest extends TenantedTestCase
         $this
             ->postJson(route('run-service', 'invite'), [
                 'data' => [
-                    'application' => $application->getKey(),
+                    'application' => $application->guid,
                     'email' => 'michael.dyrynda@nodifi.test',
                     'last-name' => 'Dyrynda',
+                    'email-template' => 'tenant-default',
+                    'sms-template' => null
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()
@@ -102,9 +108,11 @@ class InviteApplicantServiceTest extends TenantedTestCase
         $this
             ->postJson(route('run-service', 'invite'), [
                 'data' => [
-                    'application' => $application->getKey(),
+                    'application' => $application->guid,
                     'email' => 'michael.dyrynda@nodifi.test',
                     'first-name' => 'Michael',
+                    'email-template' => 'tenant-default',
+                    'sms-template' => null
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()
@@ -138,8 +146,10 @@ class InviteApplicantServiceTest extends TenantedTestCase
         $this
             ->postJson(route('run-service', 'invite'), [
                 'data' => [
-                    'application' => $application->getKey(),
+                    'application' => $application->guid,
                     'email' => 'michael.dyrynda@nodifi.test',
+                    'email-template' => 'tenant-default',
+                    'sms-template' => null
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()
@@ -177,8 +187,10 @@ class InviteApplicantServiceTest extends TenantedTestCase
         $this
             ->postJson(route('run-service', 'invite'), [
                 'data' => [
-                    'application' => $application->getKey(),
+                    'application' => $application->guid,
                     'email' => 'michael.dyrynda@nodifi.test',
+                    'email-template' => 'tenant-default',
+                    'sms-template' => null
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()
@@ -216,8 +228,10 @@ class InviteApplicantServiceTest extends TenantedTestCase
         $this
             ->postJson(route('run-service', 'invite'), [
                 'data' => [
-                    'application' => $application->getKey(),
+                    'application' => $application->guid,
                     'email' => 'michael.dyrynda@nodifi.test',
+                    'email-template' => 'tenant-default',
+                    'sms-template' => null
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()
@@ -251,6 +265,8 @@ class InviteApplicantServiceTest extends TenantedTestCase
             ->postJson(route('run-service', 'invite'), [
                 'data' => [
                     'email' => 'michael.dyrynda@nodifi.test',
+                    'email-template' => 'tenant-default',
+                    'sms-template' => null
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertStatus(400);
@@ -258,7 +274,6 @@ class InviteApplicantServiceTest extends TenantedTestCase
         Event::assertNotDispatched(TriggeredService::class);
         Event::assertNotDispatched(Invited::class);
     }
-
     /** @test */
     public function it_requires_an_email_to_send_an_invite()
     {
@@ -268,6 +283,8 @@ class InviteApplicantServiceTest extends TenantedTestCase
             ->postJson(route('run-service', 'invite'), [
                 'data' => [
                     'application' => 'irrelevant',
+                    'email-template' => 'tenant-default',
+                    'sms-template' => null
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertStatus(400);
@@ -286,8 +303,10 @@ class InviteApplicantServiceTest extends TenantedTestCase
         $this
             ->postJson(route('run-service', 'invite'), [
                 'data' => [
-                    'application' => $application->getKey(),
+                    'application' => $application->guid,
                     'email' => 'michael.dyrynda@nodifi.test',
+                    'email-template' => 'tenant-default',
+                    'sms-template' => null
                 ],
             ], $this->authenticateAs($this->resolveActor('user')))
             ->assertForbidden();
@@ -310,6 +329,8 @@ class InviteApplicantServiceTest extends TenantedTestCase
                 'data' => [
                     'application' => 'willnotexist',
                     'email' => 'michael.dyrynda@nodifi.test',
+                    'email-template' => 'tenant-default',
+                    'sms-template' => null
                 ],
             ], $this->authenticateAs($this->resolveActor('user')))
             ->assertStatus(400);
@@ -331,10 +352,12 @@ class InviteApplicantServiceTest extends TenantedTestCase
         $this
             ->postJson(route('run-service', 'invite'), [
                 'data' => [
-                    'application' => $application->getKey(),
+                    'application' => $application->guid,
                     'email' => 'michael.dyrynda@nodifi.test',
                     'first-name' => 'Michael',
                     'last-name' => 'Dyrynda',
+                    'email-template' => 'tenant-default',
+                    'sms-template' => null
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()
@@ -364,11 +387,13 @@ class InviteApplicantServiceTest extends TenantedTestCase
         $this
             ->postJson(route('run-service', 'invite'), [
                 'data' => [
-                    'application' => $application->getKey(),
+                    'application' => $application->guid,
                     'email' => 'michael.dyrynda@nodifi.test',
                     'first-name' => 'Michael',
                     'last-name' => 'Dyrynda',
-                    'redirect-url' => 'https://another-tenant.nodifi.test',
+                    'email-template' => 'tenant-default',
+                    'sms-template' => null,
+                    'redirect-url' => 'https://another-tenant.nodifi.test'
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertStatus(400);
@@ -391,10 +416,12 @@ class InviteApplicantServiceTest extends TenantedTestCase
         $this
             ->postJson(route('run-service', 'invite'), [
                 'data' => [
-                    'application' => $application->getKey(),
+                    'application' => $application->guid,
                     'email' => 'michael.dyrynda@nodifi.test',
                     'first-name' => 'Michael',
                     'last-name' => 'Dyrynda',
+                    'email-template' => 'tenant-default',
+                    'sms-template' => null,
                     'redirect-url' => 'https://nodifi.nodificloud.test/some/path',
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
@@ -406,5 +433,216 @@ class InviteApplicantServiceTest extends TenantedTestCase
         });
 
         $this->assertTrue($application->users()->where('email', 'michael.dyrynda@nodifi.test')->exists());
+    }
+
+    /** @test */
+    public function it_requires_sms_and_email_template_defined()
+    {
+        Event::fake([TriggeredService::class, Invited::class]);
+
+        $application = FactoryHelpers::factory('applications')->state('guest')->create();
+
+        $this
+            ->postJson(route('run-service', 'invite'), [
+                'data' => [
+                    'application' => $application->guid,
+                    'email' => 'joy.tapar@nodifi.test',
+                ],
+            ], $this->authenticateAsGuest() )
+            ->assertStatus(400);
+
+        Event::assertNotDispatched(TriggeredService::class);
+        Event::assertNotDispatched(Invited::class);
+    }
+
+    /** @test */
+    public function it_requires_mobile_phone_if_sms_template_has_value()
+    {
+        Event::fake([TriggeredService::class, Invited::class]);
+
+        $application = FactoryHelpers::factory('applications')->state('guest')->create();
+
+        $this
+            ->postJson(route('run-service', 'invite'), [
+                'data' => [
+                    'application' => $application->guid,
+                    'email' => 'joy.tapar@nodifi.test',
+                    'email-template' => 'tenant-default',
+                    'sms-template' => 'tenant-default'
+                ],
+            ], $this->authenticateAsGuest() )
+            ->assertStatus(400);
+
+        Event::assertNotDispatched(TriggeredService::class);
+        Event::assertNotDispatched(Invited::class);
+    }
+
+    /** @test */
+    public function it_requires_email_if_email_template_has_value()
+    {
+        Event::fake([TriggeredService::class, Invited::class]);
+
+        $application = FactoryHelpers::factory('applications')->state('guest')->create();
+
+        $this
+            ->postJson(route('run-service', 'invite'), [
+                'data' => [
+                    'application' => $application->guid,
+                    'email-template' => 'tenant-default'
+                ],
+            ], $this->authenticateAsGuest() )
+            ->assertStatus(400);
+
+        Event::assertNotDispatched(TriggeredService::class);
+        Event::assertNotDispatched(Invited::class);
+    }
+
+    /** @test */
+    public function it_requires_either_sms_or_email_are_defined()
+    {
+        Event::fake([TriggeredService::class, Invited::class]);
+
+        $application = FactoryHelpers::factory('applications')->state('guest')->create();
+
+        $this
+            ->postJson(route('run-service', 'invite'), [
+                'data' => [
+                    'application' => $application->guid,
+                    'email-template' => 'tenant-default',
+                    'sms-template' => null
+                ],
+            ], $this->authenticateAsGuest() )
+            ->assertStatus(400);
+
+        Event::assertNotDispatched(TriggeredService::class);
+        Event::assertNotDispatched(Invited::class);
+    }
+
+    /** @test */
+    public function it_set_the_invitee_as_owner_of_application()
+    {
+        Mail::fake();
+
+        config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
+
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')->state('guest')->create();
+
+        $this
+            ->postJson(route('run-service', 'invite'), [
+                'data' => [
+                    'application' => $application->guid,
+                    'email' => 'joy.tapar@nodifi.test',
+                    'first-name' => 'Joy',
+                    'last-name' => 'Tapar',
+                    'email-template' => 'tenant-default',
+                    'sms-template' => null,
+                    "redirect-url" => "https://nodifi.nodificloud.test/some/path"
+                ],
+            ], $this->authenticateAsGuest() )
+            ->assertOk();
+        
+        //Refresh the application to get the owner
+        $application = Resources::getModel('applications')->where('guid', $application->guid)->first();
+
+        Mail::assertSent(SendMail::class, function (SendMail $mail) use ($application) {
+            return $mail->hasTo('joy.tapar@nodifi.test')
+                && Str::startsWith(data_get($mail, 'data.body.url'), "https://nodifi.nodificloud.test/some/path?app={$application->guid}&token=");
+        });
+
+        $this->assertTrue($application->owner()->where('email', 'joy.tapar@nodifi.test')->exists());
+    }
+
+    /** @test */
+    public function it_disallows_invitee_as_application_owner_in_owned_application()
+    {
+        Mail::fake();
+
+        config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
+
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')->state('guest')->create();
+        $next = Resources::getModel('users')->nextId();
+        $username = "dev.pgatest.{$next}";
+
+        $this
+            ->post(route('run-service', 'register-user'), [
+                'data' => [
+                    'first-name' => 'Dev',
+                    'last-name' => "Pgatest",
+                    'email' => 'dev.pgatest@nodifi.test',
+                    'password' => 'Secret123!',
+                ],
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertCreated()
+            ->assertJsonStructure([
+                'message',
+                'data' => [
+                    'user-id',
+                    'user-username',
+                ],
+            ])
+            ->assertJsonMissing(['password']);
+
+        /** @var \App\User $user */
+        $user = Resources::getModel('users')
+            ->with('groups', 'roles', 'userSetting')
+            ->firstWhere('username', $username);
+
+        //set the owner of the application
+        $application->owner()->associate($user)->save();
+
+        $this
+            ->postJson(route('run-service', 'invite'), [
+                'data' => [
+                    'application' => $application->guid,
+                    'email' => 'joy.tapar@nodifi.test',
+                    'first-name' => 'Joy',
+                    'last-name' => 'Tapar',
+                    'email-template' => 'tenant-default',
+                    'sms-template' => null,
+                    "redirect-url" => "https://nodifi.nodificloud.test/some/path"
+                ],
+            ], $this->authenticateAsGuest() )
+            ->assertOk();
+        
+        //Refresh the application to get the owner
+        $application = Resources::getModel('applications')->where('guid', $application->guid)->first();
+
+        Mail::assertSent(SendMail::class, function (SendMail $mail) use ($application) {
+            return $mail->hasTo('joy.tapar@nodifi.test')
+                && Str::startsWith(data_get($mail, 'data.body.url'), "https://nodifi.nodificloud.test/some/path?app={$application->guid}&token=");
+        });
+
+        $this->assertTrue($application->owner()->where('email', $user->email)->exists());
+    }
+
+
+     /**
+     * @test
+     * @dataProvider mobilePhoneProvider
+     */
+    public function it_requires_a_valid_mobile_phone(?string $mobile, bool $passes)
+    {
+        //Note: I haven't added the sending of sms as it will cost us credit in sms magic
+
+        $this->assertSame(
+            $passes,
+            Validator::make(['mobile-phone' => $mobile], ['mobile-phone' => new MobilePhone])->passes()
+        );
+
+    }
+
+    public function mobilePhoneProvider() : array
+    {
+        return [ 
+            'Too short' => ['048437149', false],
+            'Too Long' => ['0484371495353', false],
+            'Not starts with 04' => ['058437149', false],
+            'Has space' => ['04 843 71 494', true],
+            'Has dash' => ['04-843-71-494', true],
+            'Not a string' => [null, false],
+            'Valid' => ['0484371494', true],
+        ];
     }
 }
