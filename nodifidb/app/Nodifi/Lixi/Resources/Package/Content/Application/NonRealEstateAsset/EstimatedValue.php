@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset;
+namespace App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset;
 
 use App\Nodifi\Lixi\Enum\EstimateBasis\NonRealEstateAsset;
 use App\Nodifi\Lixi\Resources\EstimatedValue as BaseEstimatedValue;

@@ -7,7 +7,6 @@ use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\Enum\Holding;
 use App\Nodifi\Lixi\Enum\Occupancy;
-use App\Nodifi\Lixi\Enum\PrimaryPurpose;
 use App\Nodifi\Lixi\Enum\PrimaryPurpose\RealEstateAssetPurpose;
 use App\Nodifi\Lixi\Enum\PrimaryUsage;
 use App\Nodifi\Lixi\Enum\RealEstateStatus;
@@ -36,7 +35,7 @@ class RealEstateAsset extends FlexibleDataTransferObject
 
     public ?int $populationSize;
 
-    public ?PrimaryPurpose $primaryPurpose;
+    public ?RealEstateAssetPurpose $primaryPurpose;
 
     public ?PrimaryUsage $primaryUsage;
 

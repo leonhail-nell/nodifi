@@ -3,6 +3,7 @@
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedCompany;
 
 use App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedCompany\Contact\ContactPerson;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedCompany\Contact\TradingAddress;
 use App\Nodifi\Lixi\Resources\Phone;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
@@ -23,4 +24,6 @@ class Contact extends FlexibleDataTransferObject
     public ?Phone $officeMobile;
 
     public ?Phone $officePhone;
+
+    public ?TradingAddress $tradingAddress;
 }
