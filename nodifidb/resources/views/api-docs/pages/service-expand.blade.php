@@ -146,6 +146,11 @@
 							<td><code>application.purchases[0].variant</code></td>
 							<td>Conditionally have a value if <code>leads.purchase-1-variant</code> field is available and valid.</td>
 						</tr>
+						<tr>
+							<td><code>purchase-1-kind</code></td>
+							<td><code>application.purchases[0].kind_id</code></td>
+							<td>Conditionally have a value if <code>leads.purchase-1-kind</code> field is available and valid.</td>
+						</tr>
 					</tbody>
 				</table>
 			</div>
@@ -295,6 +300,11 @@
 							<td><code>application.purchases[0].variant</code></td>
 							<td>Conditionally have a value if <code>leads.purchase-1-variant</code> field is available and valid.</td>
 						</tr>
+						<tr>
+							<td><code>purchase-1-kind</code></td>
+							<td><code>application.purchases[0].kind_id</code></td>
+							<td>Conditionally have a value if <code>leads.purchase-1-kind</code> field is available and valid.</td>
+						</tr>
 					</tbody>
 				</table>
 			</div>
@@ -421,6 +431,11 @@
 							<td><code>purchase-1-variant</code></td>
 							<td><code>application.purchases[0].variant</code></td>
 							<td>Conditionally have a value if <code>leads.purchase-1-variant</code> field is available and valid.</td>
+						</tr>
+						<tr>
+							<td><code>purchase-1-kind</code></td>
+							<td><code>application.purchases[0].kind_id</code></td>
+							<td>Conditionally have a value if <code>leads.purchase-1-kind</code> field is available and valid.</td>
 						</tr>
 					</tbody>
 				</table>
@@ -552,6 +567,11 @@
 							<td><code>purchase-1-variant</code></td>
 							<td><code>application.purchases[0].variant</code></td>
 							<td>Conditionally have a value if <code>leads.purchase-1-variant</code> field is available and valid.</td>
+						</tr>
+						<tr>
+							<td><code>purchase-1-kind</code></td>
+							<td><code>application.purchases[0].kind_id</code></td>
+							<td>Conditionally have a value if <code>leads.purchase-1-kind</code> field is available and valid.</td>
 						</tr>
 					</tbody>
 				</table>
@@ -688,6 +708,11 @@
 							<td><code>purchase-1-variant</code></td>
 							<td><code>application.purchases[0].variant</code></td>
 							<td>Conditionally have a value if <code>leads.purchase-1-variant</code> field is available and valid.</td>
+						</tr>
+						<tr>
+							<td><code>purchase-1-kind</code></td>
+							<td><code>application.purchases[0].kind_id</code></td>
+							<td>Conditionally have a value if <code>leads.purchase-1-kind</code> field is available and valid.</td>
 						</tr>
 					</tbody>
 				</table>
@@ -830,6 +855,11 @@
 							<td><code>application.purchases[0].variant</code></td>
 							<td>Conditionally have a value if <code>leads.purchase-1-variant</code> field is available and valid.</td>
 						</tr>
+						<tr>
+							<td><code>purchase-1-kind</code></td>
+							<td><code>application.purchases[0].kind_id</code></td>
+							<td>Conditionally have a value if <code>leads.purchase-1-kind</code> field is available and valid.</td>
+						</tr>
 					</tbody>
 				</table>
 			</div>
@@ -966,6 +996,11 @@
 							<td><code>application.purchases[0].variant</code></td>
 							<td>Conditionally have a value if <code>leads.purchase-1-variant</code> field is available and valid.</td>
 						</tr>
+						<tr>
+							<td><code>purchase-1-kind</code></td>
+							<td><code>application.purchases[0].kind_id</code></td>
+							<td>Conditionally have a value if <code>leads.purchase-1-kind</code> field is available and valid.</td>
+						</tr>
 					</tbody>
 				</table>
 			</div>
@@ -1092,6 +1127,11 @@
 							<td><code>application.purchases[0].variant</code></td>
 							<td>Conditionally have a value if <code>leads.purchase-1-variant</code> field is available and valid.</td>
 						</tr>
+						<tr>
+							<td><code>purchase-1-kind</code></td>
+							<td><code>application.purchases[0].kind_id</code></td>
+							<td>Conditionally have a value if <code>leads.purchase-1-kind</code> field is available and valid.</td>
+						</tr>
 					</tbody>
 				</table>
 			</div>
@@ -1217,6 +1257,11 @@
 							<td><code>purchase-1-variant</code></td>
 							<td><code>application.purchases[0].variant</code></td>
 							<td>Conditionally have a value if <code>leads.purchase-1-variant</code> field is available and valid.</td>
+						</tr>
+						<tr>
+							<td><code>purchase-1-kind</code></td>
+							<td><code>application.purchases[0].kind_id</code></td>
+							<td>Conditionally have a value if <code>leads.purchase-1-kind</code> field is available and valid.</td>
 						</tr>
 					</tbody>
 				</table>
