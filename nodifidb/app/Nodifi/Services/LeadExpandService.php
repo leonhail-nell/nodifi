@@ -178,7 +178,7 @@ class LeadExpandService extends Service
 
         // * Conditionally Create Occupancy/Address ------------------------------------------------------------
 
-        $isComplete = $this->countAvailableFields(self::LEAD_ADDRESS_FIELDS, $lead) == count(self::LEAD_ADDRESS_FIELDS);
+        $isComplete = $this->checkAvailableFields(self::LEAD_ADDRESS_FIELDS, $lead);
 
         if ($isComplete) {
             $address = $application->addresses()->make();
@@ -197,7 +197,7 @@ class LeadExpandService extends Service
         }
         
         // * Conditionally Create Purchase ------------------------------------------------------------
-        $haveValues = ($this->countAvailableFields(self::LEAD_PURCHASE_FIELDS, $lead) != 0 || !empty($lead->purchase_1_kind));
+        $haveValues = ($this->checkAvailableFields(self::LEAD_PURCHASE_FIELDS, $lead) || !empty($lead->purchase_1_kind));
         
         if ($haveValues) {
             $kind = Resources::getClass('kinds')::find($lead->purchase_1_kind);
@@ -205,6 +205,7 @@ class LeadExpandService extends Service
             foreach (self::LEAD_PURCHASE_FIELDS as $leadField => $field) {
                 $purchase->$field = $lead->$leadField;
             }
+            
             
             $purchase->kind()->associate($kind);
             $purchase->save();
@@ -248,11 +249,11 @@ class LeadExpandService extends Service
         $resource->save();
     }
     
-    private function countAvailableFields($attributes, $lead)
+    private function checkAvailableFields($attributes, $lead)
     {
         return count(array_filter(array_keys($attributes), function ($field) use ($lead) {
             return ! is_null($lead->$field);
-        }));
+        })) == count(self::LEAD_ADDRESS_FIELDS);
     }
 
     /**

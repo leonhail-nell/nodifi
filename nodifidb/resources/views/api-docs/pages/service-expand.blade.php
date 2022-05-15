@@ -119,37 +119,37 @@
 						<tr>
 							<td><code>purchase-1-purchase-price</code></td>
 							<td><code>application.purchases[0].purchase-price</code></td>
-							<td>Conditionally have a value if <code>leads.purchase-1-purchase-price</code> field is available and valid.</td>
+							<td>Required if <code>leads.purchase-1-*</code> field is available.</td>
 						</tr>
 						<tr>
 							<td><code>purchase-1-nvic</code></td>
 							<td><code>application.purchases[0].nvic</code></td>
-							<td>Conditionally have a value if <code>leads.purchase-1-nvic</code> field is available and valid.</td>
+							<td>Required if <code>leads.purchase-1-*</code> field is available.</td>
 						</tr>
 						<tr>
 							<td><code>purchase-1-year-of-manufacture</code></td>
 							<td><code>application.purchases[0].year-of-manufacture</code></td>
-							<td>Conditionally have a value if <code>leads.purchase-1-year-of-manufacture</code> field is available and valid.</td>
+							<td>Required if <code>leads.purchase-1-*</code> field is available.</td>
 						</tr>
 						<tr>
 							<td><code>purchase-1-make</code></td>
 							<td><code>application.purchases[0].make</code></td>
-							<td>Conditionally have a value if <code>leads.purchase-1-make</code> field is available and valid.</td>
+							<td>Required if <code>leads.purchase-1-*</code> field is available.</td>
 						</tr>
 						<tr>
 							<td><code>purchase-1-model</code></td>
 							<td><code>application.purchases[0].model</code></td>
-							<td>Conditionally have a value if <code>leads.purchase-1-model</code> field is available and valid.</td>
+							<td>Required if <code>leads.purchase-1-*</code> field is available.</td>
 						</tr>
 						<tr>
 							<td><code>purchase-1-variant</code></td>
 							<td><code>application.purchases[0].variant</code></td>
-							<td>Conditionally have a value if <code>leads.purchase-1-variant</code> field is available and valid.</td>
+							<td>Required if <code>leads.purchase-1-*</code> field is available.</td>
 						</tr>
 						<tr>
 							<td><code>purchase-1-kind</code></td>
 							<td><code>application.purchases[0].kind_id</code></td>
-							<td>Conditionally have a value if <code>leads.purchase-1-kind</code> field is available and valid.</td>
+							<td>Required if <code>leads.purchase-1-*</code> field is available.</td>
 						</tr>
 					</tbody>
 				</table>
@@ -273,37 +273,37 @@
 						<tr>
 							<td><code>purchase-1-purchase-price</code></td>
 							<td><code>application.purchases[0].purchase-price</code></td>
-							<td>Conditionally have a value if <code>leads.purchase-1-purchase-price</code> field is available and valid.</td>
+							<td>Required if <code>leads.purchase-1-*</code> field is available.</td>
 						</tr>
 						<tr>
 							<td><code>purchase-1-nvic</code></td>
 							<td><code>application.purchases[0].nvic</code></td>
-							<td>Conditionally have a value if <code>leads.purchase-1-nvic</code> field is available and valid.</td>
+							<td>Required if <code>leads.purchase-1-*</code> field is available.</td>
 						</tr>
 						<tr>
 							<td><code>purchase-1-year-of-manufacture</code></td>
 							<td><code>application.purchases[0].year-of-manufacture</code></td>
-							<td>Conditionally have a value if <code>leads.purchase-1-year-of-manufacture</code> field is available and valid.</td>
+							<td>Required if <code>leads.purchase-1-*</code> field is available.</td>
 						</tr>
 						<tr>
 							<td><code>purchase-1-make</code></td>
 							<td><code>application.purchases[0].make</code></td>
-							<td>Conditionally have a value if <code>leads.purchase-1-make</code> field is available and valid.</td>
+							<td>Required if <code>leads.purchase-1-*</code> field is available.</td>
 						</tr>
 						<tr>
 							<td><code>purchase-1-model</code></td>
 							<td><code>application.purchases[0].model</code></td>
-							<td>Conditionally have a value if <code>leads.purchase-1-model</code> field is available and valid.</td>
+							<td>Required if <code>leads.purchase-1-*</code> field is available.</td>
 						</tr>
 						<tr>
 							<td><code>purchase-1-variant</code></td>
 							<td><code>application.purchases[0].variant</code></td>
-							<td>Conditionally have a value if <code>leads.purchase-1-variant</code> field is available and valid.</td>
+							<td>Required if <code>leads.purchase-1-*</code> field is available.</td>
 						</tr>
 						<tr>
 							<td><code>purchase-1-kind</code></td>
 							<td><code>application.purchases[0].kind_id</code></td>
-							<td>Conditionally have a value if <code>leads.purchase-1-kind</code> field is available and valid.</td>
+							<td>Required if <code>leads.purchase-1-*</code> field is available.</td>
 						</tr>
 					</tbody>
 				</table>
@@ -405,37 +405,37 @@
 						<tr>
 							<td><code>purchase-1-purchase-price</code></td>
 							<td><code>application.purchases[0].purchase-price</code></td>
-							<td>Conditionally have a value if <code>leads.purchase-1-purchase-price</code> field is available and valid.</td>
+							<td>Required if <code>leads.purchase-1-*</code> field is available.</td>
 						</tr>
 						<tr>
 							<td><code>purchase-1-nvic</code></td>
 							<td><code>application.purchases[0].nvic</code></td>
-							<td>Conditionally have a value if <code>leads.purchase-1-nvic</code> field is available and valid.</td>
+							<td>Required if <code>leads.purchase-1-*</code> field is available.</td>
 						</tr>
 						<tr>
 							<td><code>purchase-1-year-of-manufacture</code></td>
 							<td><code>application.purchases[0].year-of-manufacture</code></td>
-							<td>Conditionally have a value if <code>leads.purchase-1-year-of-manufacture</code> field is available and valid.</td>
+							<td>Required if <code>leads.purchase-1-*</code> field is available.</td>
 						</tr>
 						<tr>
 							<td><code>purchase-1-make</code></td>
 							<td><code>application.purchases[0].make</code></td>
-							<td>Conditionally have a value if <code>leads.purchase-1-make</code> field is available and valid.</td>
+							<td>Required if <code>leads.purchase-1-*</code> field is available.</td>
 						</tr>
 						<tr>
 							<td><code>purchase-1-model</code></td>
 							<td><code>application.purchases[0].model</code></td>
-							<td>Conditionally have a value if <code>leads.purchase-1-model</code> field is available and valid.</td>
+							<td>Required if <code>leads.purchase-1-*</code> field is available.</td>
 						</tr>
 						<tr>
 							<td><code>purchase-1-variant</code></td>
 							<td><code>application.purchases[0].variant</code></td>
-							<td>Conditionally have a value if <code>leads.purchase-1-variant</code> field is available and valid.</td>
+							<td>Required if <code>leads.purchase-1-*</code> field is available.</td>
 						</tr>
 						<tr>
 							<td><code>purchase-1-kind</code></td>
 							<td><code>application.purchases[0].kind_id</code></td>
-							<td>Conditionally have a value if <code>leads.purchase-1-kind</code> field is available and valid.</td>
+							<td>Required if <code>leads.purchase-1-*</code> field is available.</td>
 						</tr>
 					</tbody>
 				</table>
@@ -541,37 +541,37 @@
 						<tr>
 							<td><code>purchase-1-purchase-price</code></td>
 							<td><code>application.purchases[0].purchase-price</code></td>
-							<td>Conditionally have a value if <code>leads.purchase-1-purchase-price</code> field is available and valid.</td>
+							<td>Required if <code>leads.purchase-1-*</code> field is available.</td>
 						</tr>
 						<tr>
 							<td><code>purchase-1-nvic</code></td>
 							<td><code>application.purchases[0].nvic</code></td>
-							<td>Conditionally have a value if <code>leads.purchase-1-nvic</code> field is available and valid.</td>
+							<td>Required if <code>leads.purchase-1-*</code> field is available.</td>
 						</tr>
 						<tr>
 							<td><code>purchase-1-year-of-manufacture</code></td>
 							<td><code>application.purchases[0].year-of-manufacture</code></td>
-							<td>Conditionally have a value if <code>leads.purchase-1-year-of-manufacture</code> field is available and valid.</td>
+							<td>Required if <code>leads.purchase-1-*</code> field is available.</td>
 						</tr>
 						<tr>
 							<td><code>purchase-1-make</code></td>
 							<td><code>application.purchases[0].make</code></td>
-							<td>Conditionally have a value if <code>leads.purchase-1-make</code> field is available and valid.</td>
+							<td>Required if <code>leads.purchase-1-*</code> field is available.</td>
 						</tr>
 						<tr>
 							<td><code>purchase-1-model</code></td>
 							<td><code>application.purchases[0].model</code></td>
-							<td>Conditionally have a value if <code>leads.purchase-1-model</code> field is available and valid.</td>
+							<td>Required if <code>leads.purchase-1-*</code> field is available.</td>
 						</tr>
 						<tr>
 							<td><code>purchase-1-variant</code></td>
 							<td><code>application.purchases[0].variant</code></td>
-							<td>Conditionally have a value if <code>leads.purchase-1-variant</code> field is available and valid.</td>
+							<td>Required if <code>leads.purchase-1-*</code> field is available.</td>
 						</tr>
 						<tr>
 							<td><code>purchase-1-kind</code></td>
 							<td><code>application.purchases[0].kind_id</code></td>
-							<td>Conditionally have a value if <code>leads.purchase-1-kind</code> field is available and valid.</td>
+							<td>Required if <code>leads.purchase-1-*</code> field is available.</td>
 						</tr>
 					</tbody>
 				</table>
@@ -682,37 +682,37 @@
 						<tr>
 							<td><code>purchase-1-purchase-price</code></td>
 							<td><code>application.purchases[0].purchase-price</code></td>
-							<td>Conditionally have a value if <code>leads.purchase-1-purchase-price</code> field is available and valid.</td>
+							<td>Required if <code>leads.purchase-1-*</code> field is available.</td>
 						</tr>
 						<tr>
 							<td><code>purchase-1-nvic</code></td>
 							<td><code>application.purchases[0].nvic</code></td>
-							<td>Conditionally have a value if <code>leads.purchase-1-nvic</code> field is available and valid.</td>
+							<td>Required if <code>leads.purchase-1-*</code> field is available.</td>
 						</tr>
 						<tr>
 							<td><code>purchase-1-year-of-manufacture</code></td>
 							<td><code>application.purchases[0].year-of-manufacture</code></td>
-							<td>Conditionally have a value if <code>leads.purchase-1-year-of-manufacture</code> field is available and valid.</td>
+							<td>Required if <code>leads.purchase-1-*</code> field is available.</td>
 						</tr>
 						<tr>
 							<td><code>purchase-1-make</code></td>
 							<td><code>application.purchases[0].make</code></td>
-							<td>Conditionally have a value if <code>leads.purchase-1-make</code> field is available and valid.</td>
+							<td>Required if <code>leads.purchase-1-*</code> field is available.</td>
 						</tr>
 						<tr>
 							<td><code>purchase-1-model</code></td>
 							<td><code>application.purchases[0].model</code></td>
-							<td>Conditionally have a value if <code>leads.purchase-1-model</code> field is available and valid.</td>
+							<td>Required if <code>leads.purchase-1-*</code> field is available.</td>
 						</tr>
 						<tr>
 							<td><code>purchase-1-variant</code></td>
 							<td><code>application.purchases[0].variant</code></td>
-							<td>Conditionally have a value if <code>leads.purchase-1-variant</code> field is available and valid.</td>
+							<td>Required if <code>leads.purchase-1-*</code> field is available.</td>
 						</tr>
 						<tr>
 							<td><code>purchase-1-kind</code></td>
 							<td><code>application.purchases[0].kind_id</code></td>
-							<td>Conditionally have a value if <code>leads.purchase-1-kind</code> field is available and valid.</td>
+							<td>Required if <code>leads.purchase-1-*</code> field is available.</td>
 						</tr>
 					</tbody>
 				</table>
@@ -828,37 +828,37 @@
 						<tr>
 							<td><code>purchase-1-purchase-price</code></td>
 							<td><code>application.purchases[0].purchase-price</code></td>
-							<td>Conditionally have a value if <code>leads.purchase-1-purchase-price</code> field is available and valid.</td>
+							<td>Required if <code>leads.purchase-1-*</code> field is available.</td>
 						</tr>
 						<tr>
 							<td><code>purchase-1-nvic</code></td>
 							<td><code>application.purchases[0].nvic</code></td>
-							<td>Conditionally have a value if <code>leads.purchase-1-nvic</code> field is available and valid.</td>
+							<td>Required if <code>leads.purchase-1-*</code> field is available.</td>
 						</tr>
 						<tr>
 							<td><code>purchase-1-year-of-manufacture</code></td>
 							<td><code>application.purchases[0].year-of-manufacture</code></td>
-							<td>Conditionally have a value if <code>leads.purchase-1-year-of-manufacture</code> field is available and valid.</td>
+							<td>Required if <code>leads.purchase-1-*</code> field is available.</td>
 						</tr>
 						<tr>
 							<td><code>purchase-1-make</code></td>
 							<td><code>application.purchases[0].make</code></td>
-							<td>Conditionally have a value if <code>leads.purchase-1-make</code> field is available and valid.</td>
+							<td>Required if <code>leads.purchase-1-*</code> field is available.</td>
 						</tr>
 						<tr>
 							<td><code>purchase-1-model</code></td>
 							<td><code>application.purchases[0].model</code></td>
-							<td>Conditionally have a value if <code>leads.purchase-1-model</code> field is available and valid.</td>
+							<td>Required if <code>leads.purchase-1-*</code> field is available.</td>
 						</tr>
 						<tr>
 							<td><code>purchase-1-variant</code></td>
 							<td><code>application.purchases[0].variant</code></td>
-							<td>Conditionally have a value if <code>leads.purchase-1-variant</code> field is available and valid.</td>
+							<td>Required if <code>leads.purchase-1-*</code> field is available.</td>
 						</tr>
 						<tr>
 							<td><code>purchase-1-kind</code></td>
 							<td><code>application.purchases[0].kind_id</code></td>
-							<td>Conditionally have a value if <code>leads.purchase-1-kind</code> field is available and valid.</td>
+							<td>Required if <code>leads.purchase-1-*</code> field is available.</td>
 						</tr>
 					</tbody>
 				</table>
@@ -969,37 +969,37 @@
 						<tr>
 							<td><code>purchase-1-purchase-price</code></td>
 							<td><code>application.purchases[0].purchase-price</code></td>
-							<td>Conditionally have a value if <code>leads.purchase-1-purchase-price</code> field is available and valid.</td>
+							<td>Required if <code>leads.purchase-1-*</code> field is available.</td>
 						</tr>
 						<tr>
 							<td><code>purchase-1-nvic</code></td>
 							<td><code>application.purchases[0].nvic</code></td>
-							<td>Conditionally have a value if <code>leads.purchase-1-nvic</code> field is available and valid.</td>
+							<td>Required if <code>leads.purchase-1-*</code> field is available.</td>
 						</tr>
 						<tr>
 							<td><code>purchase-1-year-of-manufacture</code></td>
 							<td><code>application.purchases[0].year-of-manufacture</code></td>
-							<td>Conditionally have a value if <code>leads.purchase-1-year-of-manufacture</code> field is available and valid.</td>
+							<td>Required if <code>leads.purchase-1-*</code> field is available.</td>
 						</tr>
 						<tr>
 							<td><code>purchase-1-make</code></td>
 							<td><code>application.purchases[0].make</code></td>
-							<td>Conditionally have a value if <code>leads.purchase-1-make</code> field is available and valid.</td>
+							<td>Required if <code>leads.purchase-1-*</code> field is available.</td>
 						</tr>
 						<tr>
 							<td><code>purchase-1-model</code></td>
 							<td><code>application.purchases[0].model</code></td>
-							<td>Conditionally have a value if <code>leads.purchase-1-model</code> field is available and valid.</td>
+							<td>Required if <code>leads.purchase-1-*</code> field is available.</td>
 						</tr>
 						<tr>
 							<td><code>purchase-1-variant</code></td>
 							<td><code>application.purchases[0].variant</code></td>
-							<td>Conditionally have a value if <code>leads.purchase-1-variant</code> field is available and valid.</td>
+							<td>Required if <code>leads.purchase-1-*</code> field is available.</td>
 						</tr>
 						<tr>
 							<td><code>purchase-1-kind</code></td>
 							<td><code>application.purchases[0].kind_id</code></td>
-							<td>Conditionally have a value if <code>leads.purchase-1-kind</code> field is available and valid.</td>
+							<td>Required if <code>leads.purchase-1-*</code> field is available.</td>
 						</tr>
 					</tbody>
 				</table>
@@ -1100,37 +1100,37 @@
 						<tr>
 							<td><code>purchase-1-purchase-price</code></td>
 							<td><code>application.purchases[0].purchase-price</code></td>
-							<td>Conditionally have a value if <code>leads.purchase-1-purchase-price</code> field is available and valid.</td>
+							<td>Required if <code>leads.purchase-1-*</code> field is available.</td>
 						</tr>
 						<tr>
 							<td><code>purchase-1-nvic</code></td>
 							<td><code>application.purchases[0].nvic</code></td>
-							<td>Conditionally have a value if <code>leads.purchase-1-nvic</code> field is available and valid.</td>
+							<td>Required if <code>leads.purchase-1-*</code> field is available.</td>
 						</tr>
 						<tr>
 							<td><code>purchase-1-year-of-manufacture</code></td>
 							<td><code>application.purchases[0].year-of-manufacture</code></td>
-							<td>Conditionally have a value if <code>leads.purchase-1-year-of-manufacture</code> field is available and valid.</td>
+							<td>Required if <code>leads.purchase-1-*</code> field is available.</td>
 						</tr>
 						<tr>
 							<td><code>purchase-1-make</code></td>
 							<td><code>application.purchases[0].make</code></td>
-							<td>Conditionally have a value if <code>leads.purchase-1-make</code> field is available and valid.</td>
+							<td>Required if <code>leads.purchase-1-*</code> field is available.</td>
 						</tr>
 						<tr>
 							<td><code>purchase-1-model</code></td>
 							<td><code>application.purchases[0].model</code></td>
-							<td>Conditionally have a value if <code>leads.purchase-1-model</code> field is available and valid.</td>
+							<td>Required if <code>leads.purchase-1-*</code> field is available.</td>
 						</tr>
 						<tr>
 							<td><code>purchase-1-variant</code></td>
 							<td><code>application.purchases[0].variant</code></td>
-							<td>Conditionally have a value if <code>leads.purchase-1-variant</code> field is available and valid.</td>
+							<td>Required if <code>leads.purchase-1-*</code> field is available.</td>
 						</tr>
 						<tr>
 							<td><code>purchase-1-kind</code></td>
 							<td><code>application.purchases[0].kind_id</code></td>
-							<td>Conditionally have a value if <code>leads.purchase-1-kind</code> field is available and valid.</td>
+							<td>Required if <code>leads.purchase-1-*</code> field is available.</td>
 						</tr>
 					</tbody>
 				</table>
@@ -1231,37 +1231,37 @@
 						<tr>
 							<td><code>purchase-1-purchase-price</code></td>
 							<td><code>application.purchases[0].purchase-price</code></td>
-							<td>Conditionally have a value if <code>leads.purchase-1-purchase-price</code> field is available and valid.</td>
+							<td>Required if <code>leads.purchase-1-*</code> field is available.</td>
 						</tr>
 						<tr>
 							<td><code>purchase-1-nvic</code></td>
 							<td><code>application.purchases[0].nvic</code></td>
-							<td>Conditionally have a value if <code>leads.purchase-1-nvic</code> field is available and valid.</td>
+							<td>Required if <code>leads.purchase-1-*</code> field is available.</td>
 						</tr>
 						<tr>
 							<td><code>purchase-1-year-of-manufacture</code></td>
 							<td><code>application.purchases[0].year-of-manufacture</code></td>
-							<td>Conditionally have a value if <code>leads.purchase-1-year-of-manufacture</code> field is available and valid.</td>
+							<td>Required if <code>leads.purchase-1-*</code> field is available.</td>
 						</tr>
 						<tr>
 							<td><code>purchase-1-make</code></td>
 							<td><code>application.purchases[0].make</code></td>
-							<td>Conditionally have a value if <code>leads.purchase-1-make</code> field is available and valid.</td>
+							<td>Required if <code>leads.purchase-1-*</code> field is available.</td>
 						</tr>
 						<tr>
 							<td><code>purchase-1-model</code></td>
 							<td><code>application.purchases[0].model</code></td>
-							<td>Conditionally have a value if <code>leads.purchase-1-model</code> field is available and valid.</td>
+							<td>Required if <code>leads.purchase-1-*</code> field is available.</td>
 						</tr>
 						<tr>
 							<td><code>purchase-1-variant</code></td>
 							<td><code>application.purchases[0].variant</code></td>
-							<td>Conditionally have a value if <code>leads.purchase-1-variant</code> field is available and valid.</td>
+							<td>Required if <code>leads.purchase-1-*</code> field is available.</td>
 						</tr>
 						<tr>
 							<td><code>purchase-1-kind</code></td>
 							<td><code>application.purchases[0].kind_id</code></td>
-							<td>Conditionally have a value if <code>leads.purchase-1-kind</code> field is available and valid.</td>
+							<td>Required if <code>leads.purchase-1-*</code> field is available.</td>
 						</tr>
 					</tbody>
 				</table>
