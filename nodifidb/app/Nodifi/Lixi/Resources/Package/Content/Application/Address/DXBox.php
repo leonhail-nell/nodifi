@@ -14,6 +14,6 @@ class DXBox extends FlexibleDataTransferObject
 
     public function formatted(): string
     {
-        return trim("{$provider} {$number} {$exchange}");
+        return trim("{$this->provider} {$this->number} {$this->exchange}");
     }
 }

@@ -14,6 +14,6 @@ class POBox extends FlexibleDataTransferObject
 
     public function formatted(): string
     {
-        return trim("{$type} {$number} {$exchange}");
+        return trim("{$this->type} {$this->number} {$this->exchange}");
     }
 }
