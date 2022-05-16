@@ -8,6 +8,7 @@ use App\Nodifi\Lixi\Enum\AddressType;
 use App\Nodifi\Lixi\Enum\AUState;
 use App\Nodifi\Lixi\Enum\CountryCode;
 use App\Nodifi\Lixi\Enum\DataSource;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\Address\DeliveryPoint;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Address\DXBox;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Address\NonStandard;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Address\POBox;
@@ -47,6 +48,8 @@ class Address extends FlexibleDataTransferObject
     public ?AddressType $type;
 
     public ?DXBox $DXBox;
+
+    public ?DeliveryPoint $deliveryPoint;
 
     public ?NonStandard $nonStandard;
 
