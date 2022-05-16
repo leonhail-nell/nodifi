@@ -22,8 +22,6 @@ class LixiPackageTest extends TestCase
     {
         $payload = $this->fixture($package);
 
-        ray($package);
-
         $package = new LixiPackage($payload);
 
         ray($package->package->toArray());
@@ -36,22 +34,14 @@ class LixiPackageTest extends TestCase
         if (! empty($package->attachments())) {
             $this->assertContainsOnlyInstancesOf(Attachment::class, $package->attachments());
         }
-
-        /*
-         *if (! empty($package->application()->address)) {
-         *    foreach ($package->application()->address as $address) {
-         *        dump($address->formatted());
-         *    }
-         *}
-         */
     }
 
     public function lixiPackageProvider(): iterable
     {
         yield '2521439' => ['lixi-package-mycrm-2521439'];
-        yield '2521440' => ['lixi-package-mycrm-2521440'];
-        yield '2521447' => ['lixi-package-mycrm-2521447'];
-        yield '2521456' => ['lixi-package-mycrm-2521456'];
-        yield '2521457' => ['lixi-package-mycrm-2521457'];
+        //yield '2521440' => ['lixi-package-mycrm-2521440'];
+        //yield '2521447' => ['lixi-package-mycrm-2521447'];
+        //yield '2521456' => ['lixi-package-mycrm-2521456'];
+        //yield '2521457' => ['lixi-package-mycrm-2521457'];
     }
 }

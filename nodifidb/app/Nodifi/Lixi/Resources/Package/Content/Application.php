@@ -17,13 +17,13 @@ class Application extends FlexibleDataTransferObject
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Address[]|null */
     public ?array $address;
 
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant[]|null */
+    public ?array $companyApplicant;
+
     public ?BusinessChannel $businessChannel;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant[]|null */
     public ?array $personApplicant;
-
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant[]|null */
-    public ?array $companyApplicant;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\DetailedComment[]|null */
     public ?array $detailedComment;

@@ -95,6 +95,7 @@ class LixiPackage
             'LVR',
             'NCCP',
             'NSR',
+            'NZ',
             'OECD',
             'PAYG',
             'POA',
@@ -103,6 +104,7 @@ class LixiPackage
             'RBA',
             'SMSF',
             'TBA',
+            'TIN',
             'XPath',
             'x_',
         ];
