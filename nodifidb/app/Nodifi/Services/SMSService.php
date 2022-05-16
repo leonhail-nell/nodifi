@@ -5,8 +5,8 @@ namespace App\Nodifi\Services;
 use App\Events\Services\TriggeredService;
 use App\Models\Application\Application;
 use App\Models\Application\Lead;
+use App\Nodifi\Facades\SmsSender;
 use App\Nodifi\Service;
-use App\Nodifi\SMS\SendSMS;
 
 class SMSService extends Service
 {
@@ -40,8 +40,7 @@ class SMSService extends Service
             'sender_id'     =>  self::SENDER,
         ];
 
-        $smsClass = new SendSMS($this->params);
-        $response = $smsClass->send();
+        $response = SmsSender::send($this->params);
 
         $this->responseData = $response['data'];
         $this->responseStatus = $response['status'];
