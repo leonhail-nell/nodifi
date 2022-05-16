@@ -32,10 +32,6 @@ class Income extends FlexibleDataTransferObject
 
     public ?Polar $taxOfficeAssessments;
 
-    public ?float $incomeAmount;
-
-    public ?float $netIncomeAmount;
-
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\Income\BusinessActivityStatement[]|null */
     public ?array $businessActivityStatement;
 

@@ -19,6 +19,7 @@ use App\Nodifi\Lixi\Enum\TypeOfIncorporation;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\Business;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\Contact;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\ExistingCustomer;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\ForeignTaxAssociation;
 use DateTimeImmutable;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
@@ -88,8 +89,6 @@ class CompanyApplicant extends FlexibleDataTransferObject
 
     public ?ExemptStatus $exemptStatus;
 
-    public ?ForeignTaxAssociation $foreignTaxAssociation;
-
     public ?DateTimeImmutable $GSTRegisteredDate;
 
     public ?Polar $governmentOrganisation;
@@ -152,6 +151,11 @@ class CompanyApplicant extends FlexibleDataTransferObject
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\FinancialAnalysis[]|null */
     public ?array $financialAnalysis;
+
+    public ?ForeignTaxAssociation $foreignTaxAssociation;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\Income[]|null */
+    public ?array $income;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\Partner[]|null */
     public ?array $partner;
