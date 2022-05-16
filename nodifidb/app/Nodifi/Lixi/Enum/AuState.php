@@ -23,6 +23,6 @@ use Spatie\Enum\Enum;
  * @method static bool isVIC(int|string $value = null)
  * @method static bool isWA(int|string $value = null)
  */
-class AUState extends Enum
+class AuState extends Enum
 {
 }

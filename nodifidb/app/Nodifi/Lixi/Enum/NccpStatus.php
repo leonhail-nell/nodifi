@@ -11,7 +11,7 @@ use Spatie\Enum\Enum;
  * @method static bool isRegulated(int|string $value = null)
  * @method static bool isUnregulated(int|string $value = null)
  */
-class NCCPStatus extends Enum
+class NccpStatus extends Enum
 {
     protected static function values(): array
     {

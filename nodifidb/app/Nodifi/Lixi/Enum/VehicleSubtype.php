@@ -51,7 +51,7 @@ use Spatie\Enum\Enum;
  * @method static bool isVacuumTruck(int|string $value = null)
  * @method static bool isWaterTruck(int|string $value = null)
  */
-class VehicleSubType extends Enum
+class VehicleSubtype extends Enum
 {
     protected static function values(): array
     {

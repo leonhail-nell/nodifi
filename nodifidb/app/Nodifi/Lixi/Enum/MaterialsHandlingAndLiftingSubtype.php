@@ -23,7 +23,7 @@ use Spatie\Enum\Enum;
  * @method static bool isTelescopicCrane(int|string $value = null)
  * @method static bool isTowerCrane(int|string $value = null)
  */
-class MaterialsHandlingAndLiftingSubType extends Enum
+class MaterialsHandlingAndLiftingSubtype extends Enum
 {
     protected static function values(): array
     {

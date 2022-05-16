@@ -21,7 +21,7 @@ use Spatie\Enum\Enum;
  * @method static bool isPurchaseOther(int|string $value = null)
  * @method static bool isRefinance(int|string $value = null)
  */
-class RBALendingPurpose extends Enum
+class RbaLendingPurpose extends Enum
 {
     protected static function values(): array
     {

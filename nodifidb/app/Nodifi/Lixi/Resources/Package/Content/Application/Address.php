@@ -5,7 +5,7 @@ namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 use App\Nodifi\Enum\Polar;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\Enum\AddressType;
-use App\Nodifi\Lixi\Enum\AUState;
+use App\Nodifi\Lixi\Enum\AuState;
 use App\Nodifi\Lixi\Enum\CountryCode;
 use App\Nodifi\Lixi\Enum\DataSource;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Address\DeliveryPoint;
@@ -21,7 +21,7 @@ class Address extends FlexibleDataTransferObject
 
     public ?string $australianPostCode;
 
-    public ?AUState $australianState;
+    public ?AuState $australianState;
 
     public ?string $city;
 
@@ -60,7 +60,7 @@ class Address extends FlexibleDataTransferObject
     public function __construct(array $parameters = [])
     {
         parent::__construct(array_merge($parameters, [
-            'australianState' => AUState::tryFrom(data_get($parameters, 'australianState')),
+            'australianState' => AuState::tryFrom(data_get($parameters, 'australianState')),
             'country' => CountryCode::tryFrom(data_get($parameters, 'country')),
             'dataSource' => DataSource::tryFrom(data_get($parameters, 'dataSource')),
             'TBAAddress' => Polar::tryFrom(data_get($parameters, 'TBAAddress')),

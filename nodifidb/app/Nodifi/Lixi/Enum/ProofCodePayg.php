@@ -17,7 +17,7 @@ use Spatie\Enum\Enum;
  * @method static bool isPayslip(int|string $value = null)
  * @method static bool isTaxReturn(int|string $value = null)
  */
-class ProofCodePAYG extends Enum
+class ProofCodePayg extends Enum
 {
     protected static function values(): array
     {

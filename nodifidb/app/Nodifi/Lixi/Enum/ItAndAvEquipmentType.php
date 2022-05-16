@@ -41,7 +41,7 @@ use Spatie\Enum\Enum;
  * @method static bool isTelevision(int|string $value = null)
  * @method static bool isVideo(int|string $value = null)
  */
-class ITAndAVEquipmentType extends Enum
+class ItAndAvEquipmentType extends Enum
 {
     protected static function values(): array
     {

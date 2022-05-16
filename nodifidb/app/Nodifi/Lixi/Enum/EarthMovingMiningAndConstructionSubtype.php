@@ -21,7 +21,7 @@ use Spatie\Enum\Enum;
  * @method static bool isTrackedLoader(int|string $value = null)
  * @method static bool isWheeledLoader(int|string $value = null)
  */
-class EarthMovingMiningAndConstructionSubType extends Enum
+class EarthMovingMiningAndConstructionSubtype extends Enum
 {
     protected static function values(): array
     {

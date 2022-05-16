@@ -2,16 +2,16 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset;
 
-use App\Nodifi\Lixi\Enum\ITAndAVEquipmentType;
+use App\Nodifi\Lixi\Enum\ItAndAvEquipmentType;
 
-class ITAndAVEquipment extends Asset
+class ItAndAvEquipment extends Asset
 {
-    public ?ITAndAVEquipmentType $type;
+    public ?ItAndAvEquipmentType $type;
 
     public function __construct(array $parameters = [])
     {
         parent::__construct(array_merge($parameters, [
-            'type' => ITAndAVEquipmentType::tryFrom(data_get($parameters, 'type')),
+            'type' => ItAndAvEquipmentType::tryFrom(data_get($parameters, 'type')),
         ]));
     }
 }

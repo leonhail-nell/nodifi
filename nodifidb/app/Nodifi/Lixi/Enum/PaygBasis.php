@@ -21,7 +21,7 @@ use Spatie\Enum\Enum;
  * @method static bool isSeasonal(int|string $value = null)
  * @method static bool isTemporary(int|string $value = null)
  */
-class PAYGBasis extends Enum
+class PaygBasis extends Enum
 {
     protected static function values(): array
     {
