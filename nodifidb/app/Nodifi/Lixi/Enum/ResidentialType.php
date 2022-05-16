@@ -8,6 +8,7 @@ use Spatie\Enum\Enum;
  * @method static self agedCareUnit()
  * @method static self apartmentUnitFlat()
  * @method static self bedsitterBachelor()
+ * @method static self blockOfUnitsOrFlats()
  * @method static self companyTitleUnit()
  * @method static self convertedCommercialProperty()
  * @method static self convertedIndustrialProperty()
@@ -25,6 +26,7 @@ use Spatie\Enum\Enum;
  * @method static self luxuryOther()
  * @method static self mediumDensityApartment()
  * @method static self multiDwelling()
+ * @method static self other()
  * @method static self propertyDevelopment()
  * @method static self relocatableHome()
  * @method static self resortUnit()
@@ -42,6 +44,7 @@ use Spatie\Enum\Enum;
  * @method static bool isAgedCareUnit(int|string $value = null)
  * @method static bool isApartmentUnitFlat(int|string $value = null)
  * @method static bool isBedsitterBachelor(int|string $value = null)
+ * @method static bool isBlockOfUnitsOrFlats(int|string $value = null)
  * @method static bool isCompanyTitleUnit(int|string $value = null)
  * @method static bool isConvertedCommercialProperty(int|string $value = null)
  * @method static bool isConvertedIndustrialProperty(int|string $value = null)
@@ -59,6 +62,7 @@ use Spatie\Enum\Enum;
  * @method static bool isLuxuryOther(int|string $value = null)
  * @method static bool isMediumDensityApartment(int|string $value = null)
  * @method static bool isMultiDwelling(int|string $value = null)
+ * @method static bool isOther(int|string $value = null)
  * @method static bool isPropertyDevelopment(int|string $value = null)
  * @method static bool isRelocatableHome(int|string $value = null)
  * @method static bool isResortUnit(int|string $value = null)
@@ -81,6 +85,7 @@ class ResidentialType extends Enum
             'agedCareUnit' => 'Aged Care Unit',
             'apartmentUnitFlat' => 'Apartment Unit Flat',
             'bedsitterBachelor' => 'Bedsitter Bachelor',
+            'blockOfUnitsOrFlats' => 'Block of Units or Flats',
             'companyTitleUnit' => 'Company Title Unit',
             'convertedCommercialProperty' => 'Converted Commercial Property',
             'convertedIndustrialProperty' => 'Converted Industrial Property',
@@ -98,6 +103,7 @@ class ResidentialType extends Enum
             'luxuryOther' => 'Luxury Other',
             'mediumDensityApartment' => 'Medium Density Apartment',
             'multiDwelling' => 'Multi Dwelling',
+            'other' => 'Other',
             'propertyDevelopment' => 'Property Development',
             'relocatableHome' => 'Relocatable Home',
             'resortUnit' => 'Resort Unit',

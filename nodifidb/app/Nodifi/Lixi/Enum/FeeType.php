@@ -23,6 +23,7 @@ use Spatie\Enum\Enum;
  * @method static self landTitlesOfficeFinalSearchFee()
  * @method static self landTitlesOfficeSearchFee()
  * @method static self legalFee()
+ * @method static self lineFee()
  * @method static self loanFee()
  * @method static self mortgageRegistration()
  * @method static self motorVehicleInsurance()
@@ -30,7 +31,7 @@ use Spatie\Enum\Enum;
  * @method static self PPSRFee()
  * @method static self packageFee()
  * @method static self rateLockFee()
- * @method static self reDocumentationFee()
+ * @method static self redocumentationFee()
  * @method static self reducedEquityFee()
  * @method static self riskFee()
  * @method static self rolloverFee()
@@ -68,6 +69,7 @@ use Spatie\Enum\Enum;
  * @method static bool isLandTitlesOfficeFinalSearchFee(int|string $value = null)
  * @method static bool isLandTitlesOfficeSearchFee(int|string $value = null)
  * @method static bool isLegalFee(int|string $value = null)
+ * @method static bool isLineFee(int|string $value = null)
  * @method static bool isLoanFee(int|string $value = null)
  * @method static bool isMortgageRegistration(int|string $value = null)
  * @method static bool isMotorVehicleInsurance(int|string $value = null)
@@ -75,7 +77,7 @@ use Spatie\Enum\Enum;
  * @method static bool isPPSRFee(int|string $value = null)
  * @method static bool isPackageFee(int|string $value = null)
  * @method static bool isRateLockFee(int|string $value = null)
- * @method static bool isReDocumentationFee(int|string $value = null)
+ * @method static bool isRedocumentationFee(int|string $value = null)
  * @method static bool isReducedEquityFee(int|string $value = null)
  * @method static bool isRiskFee(int|string $value = null)
  * @method static bool isRolloverFee(int|string $value = null)
@@ -117,6 +119,7 @@ class FeeType extends Enum
             'landTitlesOfficeFinalSearchFee' => 'Land Titles Office Final Search Fee',
             'landTitlesOfficeSearchFee' => 'Land Titles Office Search Fee',
             'legalFee' => 'Legal Fee',
+            'lineFee' => 'Line Fee',
             'loanFee' => 'Loan Fee',
             'mortgageRegistration' => 'Mortgage Registration',
             'motorVehicleInsurance' => 'Motor Vehicle Insurance',

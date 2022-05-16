@@ -26,6 +26,7 @@ use Spatie\Enum\Enum;
  * @method static self adelaideBank()
  * @method static self advantedge()
  * @method static self afterpay()
+ * @method static self alexBank()
  * @method static self allianz()
  * @method static self allstateHomeLoans()
  * @method static self americanExpress()
@@ -83,6 +84,7 @@ use Spatie\Enum\Enum;
  * @method static self brightenHomeLoans()
  * @method static self brokenHillCommunityCreditUnion()
  * @method static self buildingSocietyMP()
+ * @method static self buyersChoiceHomeLoanAdvisoryServicePtyLtd()
  * @method static self buyersEdge()
  * @method static self CBA()
  * @method static self CBFC()
@@ -100,6 +102,7 @@ use Spatie\Enum\Enum;
  * @method static self cashDoctors()
  * @method static self catholicChurch()
  * @method static self catholicSuper()
+ * @method static self centrepointAllianceLendingPtyLtd()
  * @method static self certegy()
  * @method static self challengeBank()
  * @method static self chaseManhattanBank()
@@ -142,7 +145,7 @@ use Spatie\Enum\Enum;
  * @method static self delphiBank()
  * @method static self deutscheBank()
  * @method static self dinersClub()
- * @method static self dnisterUkrainianCreditCoOperative()
+ * @method static self dnisterUkrainianCreditCooperative()
  * @method static self EECU()
  * @method static self EISS()
  * @method static self ELCOMCreditUnion()
@@ -161,6 +164,7 @@ use Spatie\Enum\Enum;
  * @method static self fireBrigadesCreditUnion()
  * @method static self fireServiceCreditUnion()
  * @method static self firstChoiceCreditUnion()
+ * @method static self firstFederalPtyLtd()
  * @method static self firstNationalBankOfChicago()
  * @method static self firstPermanentHomeLoans()
  * @method static self firstProvincialBuildingSociety()
@@ -195,6 +199,7 @@ use Spatie\Enum\Enum;
  * @method static self HESTA()
  * @method static self HSBC()
  * @method static self hanoverConsumerFinance()
+ * @method static self hejazIslamicCreditSolutionsPtyLtd()
  * @method static self heritage()
  * @method static self homeBuildingSociety()
  * @method static self homeloansLtd()
@@ -290,7 +295,7 @@ use Spatie\Enum\Enum;
  * @method static self partPay()
  * @method static self paydayCentral()
  * @method static self pensionersInsurance()
- * @method static self people&#039;sChoiceCreditUnion()
+ * @method static self peoplesChoiceCreditUnion()
  * @method static self pepper()
  * @method static self perpetualLimited()
  * @method static self perpetualTrustee()
@@ -414,6 +419,7 @@ use Spatie\Enum\Enum;
  * @method static bool isAdelaideBank(int|string $value = null)
  * @method static bool isAdvantedge(int|string $value = null)
  * @method static bool isAfterpay(int|string $value = null)
+ * @method static bool isAlexBank(int|string $value = null)
  * @method static bool isAllianz(int|string $value = null)
  * @method static bool isAllstateHomeLoans(int|string $value = null)
  * @method static bool isAmericanExpress(int|string $value = null)
@@ -471,6 +477,7 @@ use Spatie\Enum\Enum;
  * @method static bool isBrightenHomeLoans(int|string $value = null)
  * @method static bool isBrokenHillCommunityCreditUnion(int|string $value = null)
  * @method static bool isBuildingSocietyMP(int|string $value = null)
+ * @method static bool isBuyersChoiceHomeLoanAdvisoryServicePtyLtd(int|string $value = null)
  * @method static bool isBuyersEdge(int|string $value = null)
  * @method static bool isCBA(int|string $value = null)
  * @method static bool isCBFC(int|string $value = null)
@@ -488,6 +495,7 @@ use Spatie\Enum\Enum;
  * @method static bool isCashDoctors(int|string $value = null)
  * @method static bool isCatholicChurch(int|string $value = null)
  * @method static bool isCatholicSuper(int|string $value = null)
+ * @method static bool isCentrepointAllianceLendingPtyLtd(int|string $value = null)
  * @method static bool isCertegy(int|string $value = null)
  * @method static bool isChallengeBank(int|string $value = null)
  * @method static bool isChaseManhattanBank(int|string $value = null)
@@ -530,7 +538,7 @@ use Spatie\Enum\Enum;
  * @method static bool isDelphiBank(int|string $value = null)
  * @method static bool isDeutscheBank(int|string $value = null)
  * @method static bool isDinersClub(int|string $value = null)
- * @method static bool isDnisterUkrainianCreditCoOperative(int|string $value = null)
+ * @method static bool isDnisterUkrainianCreditCooperative(int|string $value = null)
  * @method static bool isEECU(int|string $value = null)
  * @method static bool isEISS(int|string $value = null)
  * @method static bool isELCOMCreditUnion(int|string $value = null)
@@ -549,6 +557,7 @@ use Spatie\Enum\Enum;
  * @method static bool isFireBrigadesCreditUnion(int|string $value = null)
  * @method static bool isFireServiceCreditUnion(int|string $value = null)
  * @method static bool isFirstChoiceCreditUnion(int|string $value = null)
+ * @method static bool isFirstFederalPtyLtd(int|string $value = null)
  * @method static bool isFirstNationalBankOfChicago(int|string $value = null)
  * @method static bool isFirstPermanentHomeLoans(int|string $value = null)
  * @method static bool isFirstProvincialBuildingSociety(int|string $value = null)
@@ -583,6 +592,7 @@ use Spatie\Enum\Enum;
  * @method static bool isHESTA(int|string $value = null)
  * @method static bool isHSBC(int|string $value = null)
  * @method static bool isHanoverConsumerFinance(int|string $value = null)
+ * @method static bool isHejazIslamicCreditSolutionsPtyLtd(int|string $value = null)
  * @method static bool isHeritage(int|string $value = null)
  * @method static bool isHomeBuildingSociety(int|string $value = null)
  * @method static bool isHomeloansLtd(int|string $value = null)
@@ -678,7 +688,7 @@ use Spatie\Enum\Enum;
  * @method static bool isPartPay(int|string $value = null)
  * @method static bool isPaydayCentral(int|string $value = null)
  * @method static bool isPensionersInsurance(int|string $value = null)
- * @method static bool isPeople&#039;sChoiceCreditUnion(int|string $value = null)
+ * @method static bool isPeoplesChoiceCreditUnion(int|string $value = null)
  * @method static bool isPepper(int|string $value = null)
  * @method static bool isPerpetualLimited(int|string $value = null)
  * @method static bool isPerpetualTrustee(int|string $value = null)
@@ -789,6 +799,7 @@ class FinancialInstitution extends Enum
             'adelaideBank' => 'Adelaide Bank',
             'advantedge' => 'Advantedge',
             'afterpay' => 'Afterpay',
+            'alexBank' => 'Alex Bank',
             'allianz' => 'Allianz',
             'allstateHomeLoans' => 'Allstate Home Loans',
             'americanExpress' => 'American Express',
@@ -841,6 +852,7 @@ class FinancialInstitution extends Enum
             'brightenHomeLoans' => 'Brighten Home Loans',
             'brokenHillCommunityCreditUnion' => 'Broken Hill Community Credit Union',
             'buildingSocietyMP' => 'Building Society MP',
+            'buyersChoiceHomeLoanAdvisoryServicePtyLtd' => "Buyer's Choice Home Loan Advisory Service Pty Ltd",
             'buyersEdge' => 'Buyers Edge',
             'capitalFinance' => 'Capital Finance',
             'capricorniaCreditUnion' => 'Capricornia Credit Union',
@@ -848,6 +860,7 @@ class FinancialInstitution extends Enum
             'cashDoctors' => 'Cash Doctors',
             'catholicChurch' => 'Catholic Church',
             'catholicSuper' => 'Catholic Super',
+            'centrepointAllianceLendingPtyLtd' => 'Centrepoint Alliance Lending Pty Ltd',
             'certegy' => 'Certegy',
             'challengeBank' => 'Challenge Bank',
             'chaseManhattanBank' => 'Chase Manhattan Bank',
@@ -903,6 +916,7 @@ class FinancialInstitution extends Enum
             'fireBrigadesCreditUnion' => 'Fire Brigades Credit Union',
             'fireServiceCreditUnion' => 'Fire Service Credit Union',
             'firstChoiceCreditUnion' => 'First Choice Credit Union',
+            'firstFederalPtyLtd' => 'First Federal Pty Ltd',
             'firstNationalBankOfChicago' => 'First National Bank of Chicago',
             'firstPermanentHomeLoans' => 'First Permanent Home Loans',
             'firstProvincialBuildingSociety' => 'First Provincial Building Society',
@@ -923,6 +937,7 @@ class FinancialInstitution extends Enum
             'greaterBuildingSociety' => 'Greater Building Society',
             'guild' => 'Guild',
             'hanoverConsumerFinance' => 'Hanover Consumer Finance',
+            'hejazIslamicCreditSolutionsPtyLtd' => 'Hejaz Islamic Credit Solutions Pty Ltd',
             'heritage' => 'Heritage',
             'homeBuildingSociety' => 'Home Building Society',
             'homeloansLtd' => 'Homeloans Ltd',
@@ -990,7 +1005,7 @@ class FinancialInstitution extends Enum
             'partPay' => 'PartPay',
             'paydayCentral' => 'Payday Central',
             'pensionersInsurance' => 'Pensioners Insurance',
-            'people&#039;sChoiceCreditUnion' => 'People&#039;s Choice Credit Union',
+            'peoplesChoiceCreditUnion' => "People's Choice Credit Union",
             'pepper' => 'Pepper',
             'perpetualLimited' => 'Perpetual Limited',
             'perpetualTrustee' => 'Perpetual Trustee',

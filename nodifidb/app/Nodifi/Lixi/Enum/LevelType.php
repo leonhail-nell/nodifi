@@ -18,7 +18,7 @@ use Spatie\Enum\Enum;
  * @method static self platform()
  * @method static self podium()
  * @method static self rooftop()
- * @method static self subBasement()
+ * @method static self subbasement()
  * @method static self upperGroundFloor()
  *
  * @method static bool isBasement(int|string $value = null)
@@ -34,7 +34,7 @@ use Spatie\Enum\Enum;
  * @method static bool isPlatform(int|string $value = null)
  * @method static bool isPodium(int|string $value = null)
  * @method static bool isRooftop(int|string $value = null)
- * @method static bool isSubBasement(int|string $value = null)
+ * @method static bool isSubbasement(int|string $value = null)
  * @method static bool isUpperGroundFloor(int|string $value = null)
  */
 class LevelType extends Enum

@@ -15,9 +15,11 @@ use Spatie\Enum\Enum;
  * @method static self bankStatement()
  * @method static self centrelinkOrSocialSecurityCard()
  * @method static self creditCard()
+ * @method static self declarationOfIdentity()
  * @method static self deedPoll()
  * @method static self departmentOfVeteransAffairsCard()
  * @method static self descentCertificate()
+ * @method static self divorceOrder()
  * @method static self electoralRollAcknowledgement()
  * @method static self electricityBill()
  * @method static self foreignBirthCertificate()
@@ -25,6 +27,7 @@ use Spatie\Enum\Enum;
  * @method static self governmentBenefitsNotice()
  * @method static self healthCareCard()
  * @method static self immiCard()
+ * @method static self internationalDriversLicence()
  * @method static self internationalPassport()
  * @method static self internetServiceProviderBill()
  * @method static self landlinePhoneBill()
@@ -43,6 +46,7 @@ use Spatie\Enum\Enum;
  * @method static self taxAssessment()
  * @method static self tertiaryEducationInstitutionPhotoIdentityCard()
  * @method static self verificationOfIdentityDocument()
+ * @method static self visa()
  * @method static self waterUtilityBill()
  *
  * @method static bool isAustralianBirthCertificate(int|string $value = null)
@@ -55,9 +59,11 @@ use Spatie\Enum\Enum;
  * @method static bool isBankStatement(int|string $value = null)
  * @method static bool isCentrelinkOrSocialSecurityCard(int|string $value = null)
  * @method static bool isCreditCard(int|string $value = null)
+ * @method static bool isDeclarationOfIdentity(int|string $value = null)
  * @method static bool isDeedPoll(int|string $value = null)
  * @method static bool isDepartmentOfVeteransAffairsCard(int|string $value = null)
  * @method static bool isDescentCertificate(int|string $value = null)
+ * @method static bool isDivorceOrder(int|string $value = null)
  * @method static bool isElectoralRollAcknowledgement(int|string $value = null)
  * @method static bool isElectricityBill(int|string $value = null)
  * @method static bool isForeignBirthCertificate(int|string $value = null)
@@ -65,6 +71,7 @@ use Spatie\Enum\Enum;
  * @method static bool isGovernmentBenefitsNotice(int|string $value = null)
  * @method static bool isHealthCareCard(int|string $value = null)
  * @method static bool isImmiCard(int|string $value = null)
+ * @method static bool isInternationalDriversLicence(int|string $value = null)
  * @method static bool isInternationalPassport(int|string $value = null)
  * @method static bool isInternetServiceProviderBill(int|string $value = null)
  * @method static bool isLandlinePhoneBill(int|string $value = null)
@@ -83,6 +90,7 @@ use Spatie\Enum\Enum;
  * @method static bool isTaxAssessment(int|string $value = null)
  * @method static bool isTertiaryEducationInstitutionPhotoIdentityCard(int|string $value = null)
  * @method static bool isVerificationOfIdentityDocument(int|string $value = null)
+ * @method static bool isVisa(int|string $value = null)
  * @method static bool isWaterUtilityBill(int|string $value = null)
  */
 class DocumentType extends Enum
@@ -100,9 +108,11 @@ class DocumentType extends Enum
             'bankStatement' => 'Bank Statement',
             'centrelinkOrSocialSecurityCard' => 'Centrelink or Social Security Card',
             'creditCard' => 'Credit Card',
+            'declarationOfIdentity' => 'Declaration of Identity',
             'deedPoll' => 'Deed Poll',
             'departmentOfVeteransAffairsCard' => 'Department of Veterans Affairs Card',
             'descentCertificate' => 'Descent Certificate',
+            'divorceOrder' => 'Divorce Order',
             'electoralRollAcknowledgement' => 'Electoral Roll Acknowledgement',
             'electricityBill' => 'Electricity Bill',
             'foreignBirthCertificate' => 'Foreign Birth Certificate',
@@ -110,6 +120,7 @@ class DocumentType extends Enum
             'governmentBenefitsNotice' => 'Government Benefits Notice',
             'healthCareCard' => 'Health Care Card',
             'immiCard' => 'ImmiCard',
+            'internationalDriversLicence' => 'International Drivers Licence',
             'internationalPassport' => 'International Passport',
             'internetServiceProviderBill' => 'Internet Service Provider Bill',
             'landlinePhoneBill' => 'Landline Phone Bill',
@@ -128,6 +139,7 @@ class DocumentType extends Enum
             'taxAssessment' => 'Tax Assessment',
             'tertiaryEducationInstitutionPhotoIdentityCard' => 'Tertiary Education Institution Photo Identity Card',
             'verificationOfIdentityDocument' => 'Verification of Identity Document',
+            'visa' => 'Visa',
             'waterUtilityBill' => 'Water Utility Bill',
         ];
     }

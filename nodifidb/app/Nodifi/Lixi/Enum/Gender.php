@@ -7,12 +7,12 @@ use Spatie\Enum\Enum;
 /**
  * @method static self female()
  * @method static self male()
- * @method static self nonBinary()
+ * @method static self nonbinary()
  * @method static self undisclosed()
  *
  * @method static bool isFemale(int|string $value = null)
  * @method static bool isMale(int|string $value = null)
- * @method static bool isNonBinary(int|string $value = null)
+ * @method static bool isNonbinary(int|string $value = null)
  * @method static bool isUndisclosed(int|string $value = null)
  */
 class Gender extends Enum

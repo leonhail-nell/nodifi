@@ -16,6 +16,7 @@ use Spatie\Enum\Enum;
  * @method static self superannuation()
  * @method static self termDeposit()
  * @method static self transactionAccount()
+ * @method static self trustBeneficialInterest()
  *
  * @method static bool isCash(int|string $value = null)
  * @method static bool isInvestment(int|string $value = null)
@@ -28,6 +29,7 @@ use Spatie\Enum\Enum;
  * @method static bool isSuperannuation(int|string $value = null)
  * @method static bool isTermDeposit(int|string $value = null)
  * @method static bool isTransactionAccount(int|string $value = null)
+ * @method static bool isTrustBeneficialInterest(int|string $value = null)
  */
 class FinancialAssetType extends Enum
 {
@@ -45,6 +47,7 @@ class FinancialAssetType extends Enum
             'superannuation' => 'Superannuation',
             'termDeposit' => 'Term Deposit',
             'transactionAccount' => 'Transaction Account',
+            'trustBeneficialInterest' => 'Trust Beneficial Interest',
         ];
     }
 }
