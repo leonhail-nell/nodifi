@@ -51,9 +51,6 @@ class Application extends FlexibleDataTransferObject
 
     public ?Overview $overview;
 
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\MasterAgreement[]|null */
-    public ?array $masterAgreement;
-
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset[]|null */
     public $realEstateAsset;
 
@@ -69,7 +66,4 @@ class Application extends FlexibleDataTransferObject
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\TrustApplicant[]|null */
     public ?array $trustApplicant;
-
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\VendorTaxInvoice[]|null */
-    public ?array $vendorTaxInvoice;
 }
