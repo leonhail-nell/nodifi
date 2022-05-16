@@ -2,7 +2,7 @@
 
 namespace App\Jobs;
 
-use App\Nodifi\SMS\SendSMS;
+use App\Nodifi\Facades\SmsSender;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -56,19 +56,15 @@ class SendInviteToEditSMS implements ShouldQueue
 
         //remove all the curly braces
         $message = preg_replace('/[{}]/', '', $message);
-       
-        if (!blank($mobile)) {
 
-            $smsClass = new SendSMS([
+        if (! blank($mobile)) {
+            return SmsSender::send([
                 'sms_text'      =>  $message,
                 'mobile_number' =>  $mobile,
-                'sender_id'     =>  $sender
+                'sender_id'     =>  $sender,
             ]);
-            return $smsClass->send();
-
         }
     }
-       
 
     private function getTemplate($arr, $template)
     {

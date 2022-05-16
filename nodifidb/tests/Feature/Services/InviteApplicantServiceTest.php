@@ -5,6 +5,7 @@ namespace Tests\Feature\Services;
 use App\Events\Application\Invited;
 use App\Events\Services\TriggeredService;
 use App\Models\Mail\SendMail;
+use App\Nodifi\Facades\SmsSender;
 use App\Rules\MobilePhone;
 use Event;
 use Illuminate\Support\Facades\Mail;
@@ -617,8 +618,35 @@ class InviteApplicantServiceTest extends TenantedTestCase
         $this->assertTrue($application->owner()->where('email', $user->email)->exists());
     }
 
+    /** @test */
+    public function it_sends_an_sms_to_invite_an_applicant()
+    {
+        SmsSender::fake();
+        Event::fake([TriggeredService::class, Invited::class]);
 
-     /**
+        $application = FactoryHelpers::factory('applications')->state('guest')->create();
+
+        $this
+            ->postJson(route('run-service', 'invite'), [
+                'data' => [
+                    'application' => $application->guid,
+                    'email' => 'joy.tapar@nodifi.test',
+                    'email-template' => 'tenant-default',
+                    'sms-template' => 'tenant-default',
+                    'mobile-phone' => '0498 765 432',
+                ],
+            ], $this->authenticateAsGuest())
+            ->assertStatus(200);
+
+        //Event::assertDispatched(TriggeredService::class);
+        //Event::assertDispatched(Invited::class);
+
+        SmsSender::assertSent([
+            'mobile_number' => '0498765432',
+        ]);
+    }
+
+    /**
      * @test
      * @dataProvider mobilePhoneProvider
      */
@@ -635,7 +663,7 @@ class InviteApplicantServiceTest extends TenantedTestCase
 
     public function mobilePhoneProvider() : array
     {
-        return [ 
+        return [
             'Too short' => ['048437149', false],
             'Too Long' => ['0484371495353', false],
             'Not starts with 04' => ['058437149', false],

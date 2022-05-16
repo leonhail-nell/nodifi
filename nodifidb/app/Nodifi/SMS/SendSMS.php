@@ -17,17 +17,11 @@ class SendSMS
         'sender_id',
     ];
 
-    public function __construct($params)
+    public function send(array $params)
     {
         $this->params = $params;
 
-        //format the mobile number
         $this->params['mobile_number'] = preg_replace('/[^\d]+/', '', $this->params['mobile_number']);
-    }
-
-    public function send()
-    {
-        //* send sms magic
 
         $this->validateRequest();
 
@@ -57,7 +51,6 @@ class SendSMS
         // ];
 
         if ($response->status == 'submitted') {
-
             return [
                 'status' => 200,
                 'data' => [

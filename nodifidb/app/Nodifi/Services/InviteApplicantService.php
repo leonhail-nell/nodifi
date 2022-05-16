@@ -14,6 +14,7 @@ use App\Jobs\SendInviteToEditEmail;
 use App\Jobs\SendInviteToEditSMS;
 use App\Rules\MobilePhone;
 use App\Traits\EmailData;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 
@@ -139,9 +140,9 @@ class InviteApplicantService extends Service
         dispatch(new SendInviteToEditSMS([
             'firstName' => $this->data('data.first-name'),
             'mobile' => $this->data('data.mobile-phone'),
-            'url' => $this->emailData['body']['url'] ?? null,
+            'url' => Arr::get($this->emailData, 'body.url'),
             'template' => $this->data('data.sms-template'),
-            'sender' => $this->application->group->name
+            'sender' => $this->application->group->name,
         ]));
 
     }
