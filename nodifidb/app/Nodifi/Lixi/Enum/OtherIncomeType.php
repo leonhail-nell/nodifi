@@ -1,0 +1,62 @@
+<?php
+
+namespace App\Nodifi\Lixi\Enum;
+
+use Spatie\Enum\Enum;
+
+/**
+ * @method static self annuities()
+ * @method static self childMaintenance()
+ * @method static self dividends()
+ * @method static self foreignSourced()
+ * @method static self governmentBenefits()
+ * @method static self interestIncome()
+ * @method static self managedInvestment()
+ * @method static self otherIncome()
+ * @method static self privatePension()
+ * @method static self salarySacrificeContribution()
+ * @method static self superConcessionalContribution()
+ * @method static self superExcessConcessionalContribution()
+ * @method static self superNonConcessionalContribution()
+ * @method static self superannuation()
+ * @method static self workersCompensation()
+ *
+ * @method static bool isAnnuities(int|string $value = null)
+ * @method static bool isChildMaintenance(int|string $value = null)
+ * @method static bool isDividends(int|string $value = null)
+ * @method static bool isForeignSourced(int|string $value = null)
+ * @method static bool isGovernmentBenefits(int|string $value = null)
+ * @method static bool isInterestIncome(int|string $value = null)
+ * @method static bool isManagedInvestment(int|string $value = null)
+ * @method static bool isOtherIncome(int|string $value = null)
+ * @method static bool isPrivatePension(int|string $value = null)
+ * @method static bool isSalarySacrificeContribution(int|string $value = null)
+ * @method static bool isSuperConcessionalContribution(int|string $value = null)
+ * @method static bool isSuperExcessConcessionalContribution(int|string $value = null)
+ * @method static bool isSuperNonConcessionalContribution(int|string $value = null)
+ * @method static bool isSuperannuation(int|string $value = null)
+ * @method static bool isWorkersCompensation(int|string $value = null)
+ */
+class OtherIncomeType extends Enum
+{
+    protected static function values(): array
+    {
+        return [
+            'annuities' => 'Annuities',
+            'childMaintenance' => 'Child Maintenance',
+            'dividends' => 'Dividends',
+            'foreignSourced' => 'Foreign Sourced',
+            'governmentBenefits' => 'Government Benefits',
+            'interestIncome' => 'Interest Income',
+            'managedInvestment' => 'Managed Investment',
+            'otherIncome' => 'Other Income',
+            'privatePension' => 'Private Pension',
+            'salarySacrificeContribution' => 'Salary Sacrifice Contribution',
+            'superConcessionalContribution' => 'Super Concessional Contribution',
+            'superExcessConcessionalContribution' => 'Super Excess Concessional Contribution',
+            'superNonConcessionalContribution' => 'Super Non Concessional Contribution',
+            'superannuation' => 'Superannuation',
+            'workersCompensation' => 'Workers Compensation',
+        ];
+    }
+}

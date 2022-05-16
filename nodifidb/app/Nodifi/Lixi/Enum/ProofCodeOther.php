@@ -1,0 +1,26 @@
+<?php
+
+namespace App\Nodifi\Lixi\Enum;
+
+use Spatie\Enum\Enum;
+
+/**
+ * @method static self letterFromAppropriateBody()
+ * @method static self letterFromGovernment()
+ * @method static self taxReturn()
+ *
+ * @method static bool isLetterFromAppropriateBody(int|string $value = null)
+ * @method static bool isLetterFromGovernment(int|string $value = null)
+ * @method static bool isTaxReturn(int|string $value = null)
+ */
+class ProofCodeOther extends Enum
+{
+    protected static function values(): array
+    {
+        return [
+            'letterFromAppropriateBody' => 'Letter from Appropriate Body',
+            'letterFromGovernment' => 'Letter from Government',
+            'taxReturn' => 'Tax Return',
+        ];
+    }
+}
