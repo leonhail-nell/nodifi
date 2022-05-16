@@ -206,7 +206,6 @@ class LeadExpandService extends Service
                 $purchase->$field = $lead->$leadField;
             }
             
-            
             $purchase->kind()->associate($kind);
             $purchase->save();
         }
@@ -253,7 +252,7 @@ class LeadExpandService extends Service
     {
         return count(array_filter(array_keys($attributes), function ($field) use ($lead) {
             return ! is_null($lead->$field);
-        })) == count(self::LEAD_ADDRESS_FIELDS);
+        })) == count($attributes);
     }
 
     /**
