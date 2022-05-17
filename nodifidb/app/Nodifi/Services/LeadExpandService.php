@@ -197,10 +197,14 @@ class LeadExpandService extends Service
         }
         
         // * Conditionally Create Purchase ------------------------------------------------------------
-        $haveValues = ($this->checkAvailableFields(self::LEAD_PURCHASE_FIELDS, $lead) || !empty($lead->purchase_1_kind));
+        $kind = Resources::getClass('kinds')::firstWhere([
+                                                'id' => $lead->purchase_1_kind,
+                                                'resource' => "purchases",
+                                            ]);
+        
+        $haveValues = ($this->checkAvailableFields(self::LEAD_PURCHASE_FIELDS, $lead) && !empty($kind));
         
         if ($haveValues) {
-            $kind = Resources::getClass('kinds')::find($lead->purchase_1_kind);
             $purchase = $application->purchases()->make();
             foreach (self::LEAD_PURCHASE_FIELDS as $leadField => $field) {
                 $purchase->$field = $lead->$leadField;
