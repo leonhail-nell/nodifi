@@ -25,4 +25,17 @@ use App\Nodifi\Lixi\Enum;
  */
 class AuState extends Enum
 {
+    public function toNodifi(): ?string
+    {
+        return [
+            'ACT' => 'Australian Capital Territory',
+            'NSW' => 'New South Wales',
+            'NT' => 'Northern Territory',
+            'QLD' => 'Queensland',
+            'SA' => 'South Australia',
+            'TAS' => 'South Australia',
+            'VIC' => 'Victoria',
+            'WA' => 'Western Australia',
+        ][$this->label] ?? $this->value;
+    }
 }

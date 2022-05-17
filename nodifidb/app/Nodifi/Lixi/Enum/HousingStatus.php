@@ -25,6 +25,19 @@ use App\Nodifi\Lixi\Enum;
  */
 class HousingStatus extends Enum
 {
+    public function toNodifi(): ?string
+    {
+        return [
+            'boarding' => 'Boarder',
+            'caravan' => 'Boarder',
+            'other' => 'Renter - Private',
+            'ownHome' => 'Own Outright',
+            'ownHomeMortgage' => 'Mortgate - Owner Occupied',
+            'renting' => 'Renter - Private',
+            'withParents' => 'Living With Parents',
+        ][$this->label] ?? $this->value;
+    }
+
     protected static function values(): array
     {
         return [
