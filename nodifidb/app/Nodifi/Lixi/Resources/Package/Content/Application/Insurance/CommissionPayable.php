@@ -1,0 +1,14 @@
+<?php
+
+namespace App\Nodifi\Lixi\Resources\Package\Content\Application\Insurance;
+
+use Spatie\DataTransferObject\FlexibleDataTransferObject;
+
+class CommissionPayable extends FlexibleDataTransferObject
+{
+    public ?string $x_Payer;
+
+    public ?float $amount;
+
+    public ?float $percentage;
+}

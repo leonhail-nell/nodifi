@@ -11,11 +11,11 @@ class PropertyExpense extends FlexibleDataTransferObject
 {
     use Sequenced;
 
-    public ?float $amount;
+    public ?FrequencyFull $frequency;
 
     public ?PropertyExpenseCategory $category;
 
-    public ?FrequencyFull $frequency;
+    public ?float $amount;
 
     public function __construct(array $parameters = [])
     {

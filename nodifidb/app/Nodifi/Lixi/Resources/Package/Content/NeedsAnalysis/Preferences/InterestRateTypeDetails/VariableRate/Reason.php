@@ -1,0 +1,26 @@
+<?php
+
+namespace App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis\Preferences\InterestRateTypeDetails\VariableRate;
+
+use App\Nodifi\Lixi\Enum\YesNo;
+use Spatie\DataTransferObject\FlexibleDataTransferObject;
+
+class Reason extends FlexibleDataTransferObject
+{
+    public ?YesNo $flexibility;
+
+    public ?YesNo $other;
+
+    public ?YesNo $potentialRateDecreases;
+
+    public ?string $description;
+
+    public function __construct(array $parameters = [])
+    {
+        parent::__construct(array_merge($parameters, [
+            'flexibility' => YesNo::tryFrom(data_get($parameters, 'flexibility')),
+            'other' => YesNo::tryFrom(data_get($parameters, 'other')),
+            'potentialRateDecreases' => YesNo::tryFrom(data_get($parameters, 'potentialRateDecreases')),
+        ]));
+    }
+}

@@ -2,17 +2,34 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset;
 
+use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Enum\EstimateBasisRealEstateAsset;
-use App\Nodifi\Lixi\Resources\EstimatedValue as BaseEstimatedValue;
+use App\Nodifi\Lixi\Enum\EstimateMethodology;
+use DateTimeImmutable;
+use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class EstimatedValue extends BaseEstimatedValue
+class EstimatedValue extends FlexibleDataTransferObject
 {
+    use ParsesDates;
+
+    public ?string $x_Valuer;
+
+    public ?DateTimeImmutable $valuedDate;
+
     public ?EstimateBasisRealEstateAsset $estimateBasis;
+
+    public ?EstimateMethodology $estimateMethodology;
+
+    public ?float $estimatedCGTLiability;
+
+    public ?float $value;
 
     public function __construct(array $parameters = [])
     {
         parent::__construct(array_merge($parameters, [
             'estimateBasis' => EstimateBasisRealEstateAsset::tryFrom(data_get($parameters, 'estimateBasis')),
+            'estimateMethodology' => EstimateMethodology::tryFrom(data_get($parameters, 'estimateMethodology')),
+            'valuedDate' => $this->parseDate(data_get($parameters, 'valuedDate')),
         ]));
     }
 }

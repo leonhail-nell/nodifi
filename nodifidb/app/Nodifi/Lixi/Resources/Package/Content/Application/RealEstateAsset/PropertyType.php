@@ -7,4 +7,8 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 class PropertyType extends FlexibleDataTransferObject
 {
     public ?string $categoryTypeName;
+
+    public ?string $propertyTypeCode;
+
+    public ?string $propertyTypeName;
 }

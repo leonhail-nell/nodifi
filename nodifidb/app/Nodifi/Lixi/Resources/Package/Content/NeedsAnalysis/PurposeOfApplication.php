@@ -1,0 +1,25 @@
+<?php
+
+namespace App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis;
+
+use App\Nodifi\Lixi\Concerns\Sequenced;
+use App\Nodifi\Lixi\Enum\PurposeOfApplication;
+use Spatie\DataTransferObject\FlexibleDataTransferObject;
+
+class PurposeOfApplication extends FlexibleDataTransferObject
+{
+    use Sequenced;
+
+    public ?PurposeOfApplication $purpose;
+
+    public ?float $amount;
+
+    public ?string $description;
+
+    public function __construct(array $parameters = [])
+    {
+        parent::__construct(array_merge($parameters, [
+            'purpose' => PurposeOfApplication::tryFrom(data_get($parameters, 'purpose')),
+        ]));
+    }
+}

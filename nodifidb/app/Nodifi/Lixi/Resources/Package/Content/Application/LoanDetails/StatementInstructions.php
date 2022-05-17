@@ -2,10 +2,10 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails;
 
-use App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\StatementInstructions\NameOnStatement;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class StatementInstructions extends FlexibleDataTransferObject
 {
-    public ?NameOnStatement $nameOnStatement;
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\StatementInstructions\NameOnStatement[]|null */
+    public ?array $nameOnStatement;
 }

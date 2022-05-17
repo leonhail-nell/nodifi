@@ -2,19 +2,67 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails;
 
-use App\Nodifi\Enum\Polar;
+use App\Nodifi\Lixi\Enum\YesNo;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class FeaturesSelected extends FlexibleDataTransferObject
 {
-    public ?Polar $offset;
+    public ?YesNo $chequeBook;
+
+    public ?YesNo $creditCard;
+
+    public ?YesNo $debitCard;
+
+    public ?YesNo $depositAccountRequested;
+
+    public ?YesNo $depositBook;
+
+    public ?YesNo $holidayLeave;
+
+    public ?YesNo $offset;
+
+    public ?YesNo $parentalLeave;
+
+    public ?YesNo $partialOffset;
+
+    public ?YesNo $portability;
+
+    public ?YesNo $progressiveDraw;
+
+    public ?YesNo $rateLock;
+
+    public ?YesNo $redraw;
+
+    public ?YesNo $splitLoan;
 
     public ?float $offsetPercentage;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\FeaturesSelected\DepositAccount[]|null */
+    public ?array $depositAccount;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\FeaturesSelected\ExtraFeature[]|null */
+    public ?array $extraFeature;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\FeaturesSelected\OffsetAccount[]|null */
+    public ?array $offsetAccount;
 
     public function __construct(array $parameters = [])
     {
         parent::__construct(array_merge($parameters, [
-            'offset' => Polar::tryFrom(data_get($parameters, 'offset')),
+            'chequeBook' => YesNo::tryFrom(data_get($parameters, 'chequeBook')),
+            'creditCard' => YesNo::tryFrom(data_get($parameters, 'creditCard')),
+            'debitCard' => YesNo::tryFrom(data_get($parameters, 'debitCard')),
+            'depositAccountRequested' => YesNo::tryFrom(data_get($parameters, 'depositAccountRequested')),
+            'depositBook' => YesNo::tryFrom(data_get($parameters, 'depositBook')),
+            'holidayLeave' => YesNo::tryFrom(data_get($parameters, 'holidayLeave')),
+            'offset' => YesNo::tryFrom(data_get($parameters, 'offset')),
+            'parentalLeave' => YesNo::tryFrom(data_get($parameters, 'parentalLeave')),
+            'partialOffset' => YesNo::tryFrom(data_get($parameters, 'partialOffset')),
+            'portability' => YesNo::tryFrom(data_get($parameters, 'portability')),
+            'progressiveDraw' => YesNo::tryFrom(data_get($parameters, 'progressiveDraw')),
+            'rateLock' => YesNo::tryFrom(data_get($parameters, 'rateLock')),
+            'redraw' => YesNo::tryFrom(data_get($parameters, 'redraw')),
+            'splitLoan' => YesNo::tryFrom(data_get($parameters, 'splitLoan')),
         ]));
     }
 }

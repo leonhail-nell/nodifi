@@ -2,10 +2,42 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\Household\ExpenseDetails;
 
-use App\Nodifi\Lixi\Resources\Expense;
-use App\Nodifi\Lixi\Resources\Package\Content\Application\Household\ExpenseDetails\LivingExpense\PercentResponsible;
+use App\Nodifi\Lixi\Concerns\ParsesDates;
+use App\Nodifi\Lixi\Concerns\Sequenced;
+use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
+use App\Nodifi\Lixi\Enum\FrequencyFull;
+use App\Nodifi\Lixi\Enum\LivingExpenseCategory;
+use App\Nodifi\Lixi\Resources\Types\PercentOwned;
+use DateTimeImmutable;
+use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class LivingExpense extends Expense
+class LivingExpense extends FlexibleDataTransferObject
 {
-    public ?PercentResponsible $percentResponsible;
+    use ParsesDates;
+    use Sequenced;
+    use UniquelyIdentified;
+
+    public ?DateTimeImmutable $endDate;
+
+    public ?DateTimeImmutable $startDate;
+
+    public ?FrequencyFull $frequency;
+
+    public ?LivingExpenseCategory $category;
+
+    public ?PercentOwned $percentResponsible;
+
+    public ?float $amount;
+
+    public ?string $description;
+
+    public function __construct(array $parameters = [])
+    {
+        parent::__construct(array_merge($parameters, [
+            'category' => LivingExpenseCategory::tryFrom(data_get($parameters, 'category')),
+            'endDate' => $this->parseDate(data_get($parameters, 'endDate')),
+            'frequency' => FrequencyFull::tryFrom(data_get($parameters, 'frequency')),
+            'startDate' => $this->parseDate(data_get($parameters, 'startDate')),
+        ]));
+    }
 }

@@ -2,20 +2,70 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset;
 
-use App\Nodifi\Lixi\Enum\MaterialsHandlingAndLiftingSubType;
+use App\Nodifi\Lixi\Enum\Condition;
+use App\Nodifi\Lixi\Enum\ExcessUsageCalculationMethod;
+use App\Nodifi\Lixi\Enum\GoodToBeUsedLocation;
+use App\Nodifi\Lixi\Enum\MaterialsHandlingAndLiftingSubtype;
 use App\Nodifi\Lixi\Enum\MaterialsHandlingAndLiftingType;
+use App\Nodifi\Lixi\Enum\UsageUnitOfMeasurement;
+use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class MaterialsHandlingAndLifting extends Asset
+class MaterialsHandlingAndLifting extends FlexibleDataTransferObject
 {
-    public ?MaterialsHandlingAndLiftingSubType $subtype;
+    public ?string $x_GoodToBeUsedAddress;
+
+    public ?Condition $condition;
+
+    public ?ExcessUsageCalculationMethod $excessUsageCalculationMethod;
+
+    public ?GoodToBeUsedLocation $goodToBeUsedLocation;
+
+    public ?MaterialsHandlingAndLiftingSubtype $subtype;
 
     public ?MaterialsHandlingAndLiftingType $type;
+
+    public ?UsageUnitOfMeasurement $usageUnitOfMeasurement;
+
+    public ?float $effectiveLife;
+
+    public ?int $age;
+
+    public ?int $includedUsage;
+
+    public ?int $quantity;
+
+    public ?int $usageAtStart;
+
+    public ?string $additionalIDType;
+
+    public ?string $additionalIDValue;
+
+    public ?string $conditionDescription;
+
+    public ?string $description;
+
+    public ?string $make;
+
+    public ?string $model;
+
+    public ?string $otherInformation;
+
+    public ?string $serialNumber;
+
+    public ?string $year;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\MaterialsHandlingAndLifting\ExtraFeature[]|null */
+    public ?array $extraFeature;
 
     public function __construct(array $parameters = [])
     {
         parent::__construct(array_merge($parameters, [
-            'subtype' => MaterialsHandlingAndLiftingSubType::tryFrom(data_get($parameters, 'subtype')),
+            'condition' => Condition::tryFrom(data_get($parameters, 'condition')),
+            'excessUsageCalculationMethod' => ExcessUsageCalculationMethod::tryFrom(data_get($parameters, 'excessUsageCalculationMethod')),
+            'goodToBeUsedLocation' => GoodToBeUsedLocation::tryFrom(data_get($parameters, 'goodToBeUsedLocation')),
+            'subtype' => MaterialsHandlingAndLiftingSubtype::tryFrom(data_get($parameters, 'subtype')),
             'type' => MaterialsHandlingAndLiftingType::tryFrom(data_get($parameters, 'type')),
+            'usageUnitOfMeasurement' => UsageUnitOfMeasurement::tryFrom(data_get($parameters, 'usageUnitOfMeasurement')),
         ]));
     }
 }

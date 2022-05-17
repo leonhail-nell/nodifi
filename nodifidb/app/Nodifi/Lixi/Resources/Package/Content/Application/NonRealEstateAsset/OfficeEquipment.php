@@ -2,16 +2,66 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset;
 
+use App\Nodifi\Lixi\Enum\Condition;
+use App\Nodifi\Lixi\Enum\ExcessUsageCalculationMethod;
+use App\Nodifi\Lixi\Enum\GoodToBeUsedLocation;
 use App\Nodifi\Lixi\Enum\OfficeEquipmentType;
+use App\Nodifi\Lixi\Enum\UsageUnitOfMeasurement;
+use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class OfficeEquipment extends Asset
+class OfficeEquipment extends FlexibleDataTransferObject
 {
+    public ?string $x_GoodToBeUsedAddress;
+
+    public ?Condition $condition;
+
+    public ?ExcessUsageCalculationMethod $excessUsageCalculationMethod;
+
+    public ?GoodToBeUsedLocation $goodToBeUsedLocation;
+
     public ?OfficeEquipmentType $type;
+
+    public ?UsageUnitOfMeasurement $usageUnitOfMeasurement;
+
+    public ?float $effectiveLife;
+
+    public ?int $age;
+
+    public ?int $includedUsage;
+
+    public ?int $quantity;
+
+    public ?int $usageAtStart;
+
+    public ?string $additionalIDType;
+
+    public ?string $additionalIDValue;
+
+    public ?string $conditionDescription;
+
+    public ?string $description;
+
+    public ?string $make;
+
+    public ?string $model;
+
+    public ?string $otherInformation;
+
+    public ?string $serialNumber;
+
+    public ?string $year;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\OfficeEquipment\ExtraFeature[]|null */
+    public ?array $extraFeature;
 
     public function __construct(array $parameters = [])
     {
         parent::__construct(array_merge($parameters, [
+            'condition' => Condition::tryFrom(data_get($parameters, 'condition')),
+            'excessUsageCalculationMethod' => ExcessUsageCalculationMethod::tryFrom(data_get($parameters, 'excessUsageCalculationMethod')),
+            'goodToBeUsedLocation' => GoodToBeUsedLocation::tryFrom(data_get($parameters, 'goodToBeUsedLocation')),
             'type' => OfficeEquipmentType::tryFrom(data_get($parameters, 'type')),
+            'usageUnitOfMeasurement' => UsageUnitOfMeasurement::tryFrom(data_get($parameters, 'usageUnitOfMeasurement')),
         ]));
     }
 }

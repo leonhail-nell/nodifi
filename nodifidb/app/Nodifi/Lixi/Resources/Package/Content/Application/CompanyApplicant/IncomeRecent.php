@@ -2,11 +2,46 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant;
 
-use App\Nodifi\Lixi\Resources\Income as BaseIncome;
+use App\Nodifi\Lixi\Concerns\ParsesDates;
+use App\Nodifi\Lixi\Enum\ProofCodeCompany;
+use App\Nodifi\Lixi\Enum\YesNo;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\IncomeRecent\Addback;
+use DateTimeImmutable;
+use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class IncomeRecent extends BaseIncome
+class IncomeRecent extends FlexibleDataTransferObject
 {
-    public float $companyProfitAfterTax;
+    use ParsesDates;
 
-    public float $companyProfitBeforeTax;
+    public ?string $x_Accountant;
+
+    public ?Addback $addback;
+
+    public ?DateTimeImmutable $endDate;
+
+    public ?DateTimeImmutable $startDate;
+
+    public ?ProofCodeCompany $proofCode;
+
+    public ?YesNo $incomeGreaterThanPreviousYear;
+
+    public ?YesNo $proofSighted;
+
+    public ?YesNo $taxOfficeAssessments;
+
+    public ?float $companyProfitAfterTax;
+
+    public ?float $companyProfitBeforeTax;
+
+    public function __construct(array $parameters = [])
+    {
+        parent::__construct(array_merge($parameters, [
+            'endDate' => $this->parseDate(data_get($parameters, 'endDate')),
+            'incomeGreaterThanPreviousYear' => YesNo::tryFrom(data_get($parameters, 'incomeGreaterThanPreviousYear')),
+            'proofCode' => ProofCodeCompany::tryFrom(data_get($parameters, 'proofCode')),
+            'proofSighted' => YesNo::tryFrom(data_get($parameters, 'proofSighted')),
+            'startDate' => $this->parseDate(data_get($parameters, 'startDate')),
+            'taxOfficeAssessments' => YesNo::tryFrom(data_get($parameters, 'taxOfficeAssessments')),
+        ]));
+    }
 }

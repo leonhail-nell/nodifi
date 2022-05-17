@@ -1,0 +1,35 @@
+<?php
+
+namespace App\Nodifi\Lixi\Resources\Package\Content\Application\TrustApplicant\IncomeYearToDate;
+
+use Spatie\DataTransferObject\FlexibleDataTransferObject;
+
+class Addback extends FlexibleDataTransferObject
+{
+    public ?float $allowances;
+
+    public ?float $amortisationOfGoodwill;
+
+    public ?float $bonus;
+
+    public ?float $carryForwardLosses;
+
+    public ?float $depreciation;
+
+    public ?float $interest;
+
+    public ?float $lease;
+
+    public ?float $nonCashBenefits;
+
+    public ?float $nonRecurringExpenses;
+
+    public ?float $paymentToTrustee;
+
+    public ?float $salary;
+
+    public ?float $superannuationExcess;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\TrustApplicant\IncomeYearToDate\Addback\OtherAddback[]|null */
+    public ?array $otherAddback;
+}

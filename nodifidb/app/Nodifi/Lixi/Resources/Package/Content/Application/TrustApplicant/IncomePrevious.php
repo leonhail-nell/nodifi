@@ -1,0 +1,40 @@
+<?php
+
+namespace App\Nodifi\Lixi\Resources\Package\Content\Application\TrustApplicant;
+
+use App\Nodifi\Lixi\Concerns\ParsesDates;
+use App\Nodifi\Lixi\Enum\YesNo;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\TrustApplicant\IncomePrevious\Addback;
+use DateTimeImmutable;
+use Spatie\DataTransferObject\FlexibleDataTransferObject;
+
+class IncomePrevious extends FlexibleDataTransferObject
+{
+    use ParsesDates;
+
+    public ?string $x_Accountant;
+
+    public ?Addback $addback;
+
+    public ?DateTimeImmutable $endDate;
+
+    public ?DateTimeImmutable $startDate;
+
+    public ?YesNo $incomeGreaterThanPreviousYear;
+
+    public ?YesNo $taxOfficeAssessments;
+
+    public ?float $profitAfterTax;
+
+    public ?float $profitBeforeTax;
+
+    public function __construct(array $parameters = [])
+    {
+        parent::__construct(array_merge($parameters, [
+            'endDate' => $this->parseDate(data_get($parameters, 'endDate')),
+            'incomeGreaterThanPreviousYear' => YesNo::tryFrom(data_get($parameters, 'incomeGreaterThanPreviousYear')),
+            'startDate' => $this->parseDate(data_get($parameters, 'startDate')),
+            'taxOfficeAssessments' => YesNo::tryFrom(data_get($parameters, 'taxOfficeAssessments')),
+        ]));
+    }
+}

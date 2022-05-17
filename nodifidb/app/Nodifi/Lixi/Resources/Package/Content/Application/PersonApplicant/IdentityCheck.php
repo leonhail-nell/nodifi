@@ -2,11 +2,39 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant;
 
+use App\Nodifi\Lixi\Concerns\ParsesDates;
+use App\Nodifi\Lixi\Concerns\Sequenced;
+use App\Nodifi\Lixi\Enum\IdentityCheckMethod;
+use App\Nodifi\Lixi\Enum\YesNo;
+use DateTimeImmutable;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class IdentityCheck extends FlexibleDataTransferObject
 {
-    public int $sequenceNumber;
+    use ParsesDates;
+    use Sequenced;
 
-    public string $method;
+    public ?DateTimeImmutable $date;
+
+    public ?IdentityCheckMethod $method;
+
+    public ?YesNo $politicallyExposedPerson;
+
+    public ?YesNo $sanctionedPerson;
+
+    public ?string $dataSource;
+
+    public ?string $referenceNumber;
+
+    public ?string $result;
+
+    public function __construct(array $parameters = [])
+    {
+        parent::__construct(array_merge($parameters, [
+            'date' => $this->parseDate(data_get($parameters, 'date')),
+            'method' => IdentityCheckMethod::tryFrom(data_get($parameters, 'method')),
+            'politicallyExposedPerson' => YesNo::tryFrom(data_get($parameters, 'politicallyExposedPerson')),
+            'sanctionedPerson' => YesNo::tryFrom(data_get($parameters, 'sanctionedPerson')),
+        ]));
+    }
 }

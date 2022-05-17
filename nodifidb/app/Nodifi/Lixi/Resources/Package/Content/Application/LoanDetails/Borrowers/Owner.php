@@ -2,23 +2,26 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\Borrowers;
 
-use App\Nodifi\Lixi\Enum\AccessType;
-use App\Nodifi\Lixi\Enum\PreferredCorrespondence;
-use App\Nodifi\Lixi\Resources\Owner as BaseOwner;
+use App\Nodifi\Lixi\Concerns\Sequenced;
+use App\Nodifi\Lixi\Enum\YesNo;
+use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class Owner extends BaseOwner
+class Owner extends FlexibleDataTransferObject
 {
-    public ?AccessType $accessType;
+    use Sequenced;
 
-    public ?PreferredCorrespondence $preferredCorrespondence;
+    public ?string $x_Party;
+
+    public ?YesNo $primaryBorrower;
+
+    public ?float $percent;
 
     public ?string $relationshipTypeCode;
 
     public function __construct(array $parameters = [])
     {
         parent::__construct(array_merge($parameters, [
-            'accessType' => AccessType::tryFrom(data_get($parameters, 'accessType')),
-            'preferredCorrespondence' => PreferredCorrespondence::tryFrom(data_get($parameters, 'preferredCorrespondence')),
+            'primaryBorrower' => YesNo::tryFrom(data_get($parameters, 'primaryBorrower')),
         ]));
     }
 }

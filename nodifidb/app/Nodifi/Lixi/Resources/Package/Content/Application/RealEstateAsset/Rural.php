@@ -1,0 +1,26 @@
+<?php
+
+namespace App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset;
+
+use App\Nodifi\Lixi\Enum\RuralType;
+use App\Nodifi\Lixi\Enum\RuralUsage;
+use Spatie\DataTransferObject\FlexibleDataTransferObject;
+
+class Rural extends FlexibleDataTransferObject
+{
+    public ?RuralType $type;
+
+    public ?RuralUsage $usage;
+
+    public ?int $numberOfBuildings;
+
+    public ?string $otherRuralDetails;
+
+    public function __construct(array $parameters = [])
+    {
+        parent::__construct(array_merge($parameters, [
+            'type' => RuralType::tryFrom(data_get($parameters, 'type')),
+            'usage' => RuralUsage::tryFrom(data_get($parameters, 'usage')),
+        ]));
+    }
+}

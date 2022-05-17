@@ -6,5 +6,5 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class InlineAttachment extends FlexibleDataTransferObject
 {
-    public ?string $path;
+    public ?string $text;
 }

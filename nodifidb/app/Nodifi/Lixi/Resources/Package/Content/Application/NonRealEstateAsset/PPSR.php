@@ -2,9 +2,9 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset;
 
-use App\Nodifi\Enum\Polar;
 use App\Nodifi\Lixi\Enum\CollateralClass;
 use App\Nodifi\Lixi\Enum\CollateralType;
+use App\Nodifi\Lixi\Enum\YesNo;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class PPSR extends FlexibleDataTransferObject
@@ -13,17 +13,33 @@ class PPSR extends FlexibleDataTransferObject
 
     public ?CollateralType $collateralType;
 
-    public ?Polar $PPSRegistrable;
+    public ?YesNo $PMSI;
 
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealestateAsset\Registration[]|null */
+    public ?YesNo $PPSRegistrable;
+
+    public ?YesNo $proceedsToBeClaimed;
+
+    public ?YesNo $subjectToControl;
+
+    public ?YesNo $subordinateRegistration;
+
+    public ?string $descriptionOfProceeds;
+
+    public ?string $subordinateToNumber;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\PPSR\Registration[]|null */
     public ?array $registration;
 
     public function __construct(array $parameters = [])
     {
         parent::__construct(array_merge($parameters, [
+            'PMSI' => YesNo::tryFrom(data_get($parameters, 'PMSI')),
+            'PPSRegistrable' => YesNo::tryFrom(data_get($parameters, 'PPSRegistrable')),
             'collateralClass' => CollateralClass::tryFrom(data_get($parameters, 'collateralClass')),
             'collateralType' => CollateralType::tryFrom(data_get($parameters, 'collateralType')),
-            'PPSRegistrable' => Polar::tryFrom(data_get($parameters, 'PPSRegistrable')),
+            'proceedsToBeClaimed' => YesNo::tryFrom(data_get($parameters, 'proceedsToBeClaimed')),
+            'subjectToControl' => YesNo::tryFrom(data_get($parameters, 'subjectToControl')),
+            'subordinateRegistration' => YesNo::tryFrom(data_get($parameters, 'subordinateRegistration')),
         ]));
     }
 }

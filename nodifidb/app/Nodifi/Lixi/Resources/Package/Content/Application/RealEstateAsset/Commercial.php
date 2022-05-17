@@ -7,11 +7,9 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class Commercial extends FlexibleDataTransferObject
 {
-    public ?float $averageUnitValue;
-
-    public ?int $numberOfUnits;
-
     public ?CommercialType $type;
+
+    public ?string $otherCommercialDetails;
 
     public function __construct(array $parameters = [])
     {

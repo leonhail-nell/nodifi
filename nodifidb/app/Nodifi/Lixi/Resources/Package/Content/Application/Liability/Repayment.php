@@ -2,23 +2,55 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\Liability;
 
-use App\Nodifi\Enum\Polar;
-use App\Nodifi\Lixi\Resources\Repayment as BaseRepayment;
+use App\Nodifi\Lixi\Concerns\Sequenced;
+use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
+use App\Nodifi\Lixi\Enum\LoanPaymentScheduleType;
+use App\Nodifi\Lixi\Enum\PaymentTiming;
+use App\Nodifi\Lixi\Enum\PaymentType;
+use App\Nodifi\Lixi\Enum\RepaymentFrequency;
+use App\Nodifi\Lixi\Enum\YesNo;
+use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class Repayment extends BaseRepayment
+class Repayment extends FlexibleDataTransferObject
 {
-    public ?string $principalPayment;
+    use Sequenced;
+    use UniquelyIdentified;
 
-    public float $repaymentAmount;
+    public ?LoanPaymentScheduleType $loanPaymentScheduleType;
 
-    public string $repaymentFrequency;
+    public ?PaymentTiming $paymentTiming;
 
-    public ?Polar $regular;
+    public ?PaymentType $paymentType;
+
+    public ?RepaymentFrequency $repaymentFrequency;
+
+    public ?YesNo $interestPayment;
+
+    public ?YesNo $principalPayment;
+
+    public ?YesNo $regular;
+
+    public ?YesNo $taxDeductible;
+
+    public ?float $capitalisedInterestAmount;
+
+    public ?float $minimumAmount;
+
+    public ?float $repaymentAmount;
+
+    public ?int $remainingRepayments;
 
     public function __construct(array $parameters = [])
     {
         parent::__construct(array_merge($parameters, [
-            'regular' => Polar::tryFrom(data_get($parameters, 'regular')),
+            'interestPayment' => YesNo::tryFrom(data_get($parameters, 'interestPayment')),
+            'loanPaymentScheduleType' => LoanPaymentScheduleType::tryFrom(data_get($parameters, 'loanPaymentScheduleType')),
+            'paymentTiming' => PaymentTiming::tryFrom(data_get($parameters, 'paymentTiming')),
+            'paymentType' => PaymentType::tryFrom(data_get($parameters, 'paymentType')),
+            'principalPayment' => YesNo::tryFrom(data_get($parameters, 'principalPayment')),
+            'regular' => YesNo::tryFrom(data_get($parameters, 'regular')),
+            'repaymentFrequency' => RepaymentFrequency::tryFrom(data_get($parameters, 'repaymentFrequency')),
+            'taxDeductible' => YesNo::tryFrom(data_get($parameters, 'taxDeductible')),
         ]));
     }
 }

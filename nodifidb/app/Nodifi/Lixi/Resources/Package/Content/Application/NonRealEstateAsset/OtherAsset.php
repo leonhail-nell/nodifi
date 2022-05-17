@@ -3,11 +3,16 @@
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset;
 
 use App\Nodifi\Lixi\Enum\OtherAssetType;
-use App\Nodifi\Lixi\Resources\Asset;
+use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class OtherAsset extends Asset
+class OtherAsset extends FlexibleDataTransferObject
 {
     public ?OtherAssetType $type;
+
+    public ?string $description;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\OtherAsset\ExtraFeature[]|null */
+    public ?array $extraFeature;
 
     public function __construct(array $parameters = [])
     {

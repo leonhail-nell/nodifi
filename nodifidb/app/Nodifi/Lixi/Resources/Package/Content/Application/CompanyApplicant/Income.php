@@ -2,10 +2,11 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant;
 
-use App\Nodifi\Enum\Polar;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Enum\ProofCodeCompany;
+use App\Nodifi\Lixi\Enum\YesNo;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\Income\Addback;
 use DateTimeImmutable;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
@@ -16,21 +17,23 @@ class Income extends FlexibleDataTransferObject
 
     public ?string $x_Accountant;
 
-    public ?float $companyProfitAfterTax;
-
-    public ?float $companyProfitBeforeTax;
+    public ?Addback $addback;
 
     public ?DateTimeImmutable $endDate;
 
-    public ?Polar $incomeGreaterThanPreviousYear;
+    public ?DateTimeImmutable $startDate;
 
     public ?ProofCodeCompany $proofCode;
 
-    public ?Polar $proofSighted;
+    public ?YesNo $incomeGreaterThanPreviousYear;
 
-    public ?DateTimeImmutable $startDate;
+    public ?YesNo $proofSighted;
 
-    public ?Polar $taxOfficeAssessments;
+    public ?YesNo $taxOfficeAssessments;
+
+    public ?float $companyProfitAfterTax;
+
+    public ?float $companyProfitBeforeTax;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\Income\BusinessActivityStatement[]|null */
     public ?array $businessActivityStatement;
@@ -42,11 +45,11 @@ class Income extends FlexibleDataTransferObject
     {
         parent::__construct(array_merge($parameters, [
             'endDate' => $this->parseDate(data_get($parameters, 'endDate')),
-            'incomeGreaterThanPreviousYear' => Polar::tryFrom(data_get($parameters, 'incomeGreaterThanPreviousYear')),
+            'incomeGreaterThanPreviousYear' => YesNo::tryFrom(data_get($parameters, 'incomeGreaterThanPreviousYear')),
             'proofCode' => ProofCodeCompany::tryFrom(data_get($parameters, 'proofCode')),
-            'proofSighted' => Polar::tryFrom(data_get($parameters, 'proofSighted')),
+            'proofSighted' => YesNo::tryFrom(data_get($parameters, 'proofSighted')),
             'startDate' => $this->parseDate(data_get($parameters, 'startDate')),
-            'taxOfficeAssessments' => Polar::tryFrom(data_get($parameters, 'taxOfficeAssessments')),
+            'taxOfficeAssessments' => YesNo::tryFrom(data_get($parameters, 'taxOfficeAssessments')),
         ]));
     }
 }

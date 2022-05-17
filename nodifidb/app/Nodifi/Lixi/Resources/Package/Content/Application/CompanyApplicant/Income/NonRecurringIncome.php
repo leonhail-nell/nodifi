@@ -10,11 +10,11 @@ class NonRecurringIncome extends FlexibleDataTransferObject
 {
     use Sequenced;
 
+    public ?NonRecurringIncomeType $type;
+
     public ?float $amount;
 
     public ?string $description;
-
-    public ?NonRecurringIncomeType $type;
 
     public function __construct(array $parameters = [])
     {

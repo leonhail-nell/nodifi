@@ -2,7 +2,6 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
-use App\Nodifi\Enum\Polar;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
@@ -16,10 +15,21 @@ use App\Nodifi\Lixi\Enum\CreditStatus;
 use App\Nodifi\Lixi\Enum\ExemptStatus;
 use App\Nodifi\Lixi\Enum\OecdCRSStatus;
 use App\Nodifi\Lixi\Enum\TypeOfIncorporation;
+use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\Business;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\Contact;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\DeclaredIncome;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\ExistingCustomer;
-use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\ForeignTaxAssociation;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\FinancialAnalysis;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\IncomePrevious;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\IncomePrior;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\IncomeRecent;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\IncomeYearToDate;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\Privacy;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\RelatedLegalEntities;
+use App\Nodifi\Lixi\Resources\Types\ForeignTaxAssociation;
+use App\Nodifi\Lixi\Resources\Types\ResponsibleLending;
+use App\Nodifi\Lixi\Resources\Types\TaxDeclarationDetails;
 use DateTimeImmutable;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
@@ -29,79 +39,97 @@ class CompanyApplicant extends FlexibleDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
-    // References
     public ?string $x_Accountant;
-
-    public ?string $x_Solicitor;
 
     public ?string $x_SoleTrader;
 
+    public ?string $x_Solicitor;
+
     public ?string $x_TradeReference;
 
-    // Direct child attributes
-    public string $ABN;
+    public ?AbnStatus $ABNStatus;
+
+    public ?AcnStatus $ACNStatus;
+
+    public ?ApplicantType $applicantType;
+
+    public ?AuState $registeredInState;
+
+    public ?Business $business;
+
+    public ?BusinessStructureExcludingTrust $businessStructure;
+
+    public ?Contact $contact;
+
+    public ?CountryCode $registeredInCountry;
+
+    public ?CreditStatus $creditStatus;
 
     public ?DateTimeImmutable $ABNActiveFrom;
 
     public ?DateTimeImmutable $ABNLookupDate;
 
-    public ?AbnStatus $ABNStatus;
-
-    public ?Polar $ABNVerified;
-
-    public ?string $ACN;
-
     public ?DateTimeImmutable $ACNActiveFrom;
 
     public ?DateTimeImmutable $ACNLookupDate;
 
-    public ?AcnStatus $ACNStatus;
-
-    public ?string $ARBN;
-
-    public ?string $ARSN;
-
-    public ?Polar $allowDirectMarketing;
-
-    public ?Polar $allowThirdPartyDisclosure;
-
-    public ?ApplicantType $applicantType;
-
-    public ?string $businessName;
-
-    public ?Polar $businessNameSameAsCompanyName;
-
-    public ?BusinessStructureExcludingTrust $businessStructure;
-
-    public ?string $CRMReferenceNumber;
-
-    public ?string $companyName;
-
-    public ?CreditStatus $creditStatus;
-
-    public ?string $customerTypeCode;
-
-    public ?string $customerTypeDescription;
+    public ?DateTimeImmutable $GSTRegisteredDate;
 
     public ?DateTimeImmutable $dateRegistered;
 
-    public ?string $exchangeListedOn;
+    public ?DeclaredIncome $declaredIncome;
 
     public ?ExemptStatus $exemptStatus;
 
-    public ?DateTimeImmutable $GSTRegisteredDate;
+    public ?ExistingCustomer $existingCustomer;
 
-    public ?Polar $governmentOrganisation;
+    public ?FinancialAnalysis $financialAnalysis;
 
-    public ?Polar $isExistingCustomer;
+    public ?ForeignTaxAssociation $foreignTaxAssociation;
 
-    public ?Polar $isHoldingCompany;
+    public ?IncomePrevious $incomePrevious;
 
-    public ?string $LOSReferenceNumber;
+    public ?IncomePrior $incomePrior;
 
-    public ?string $licenceNumber;
+    public ?IncomeRecent $incomeRecent;
 
-    public ?Polar $localAgentOfForeignCompany;
+    public ?IncomeYearToDate $incomeYearToDate;
+
+    public ?OecdCRSStatus $OECDCRSStatus;
+
+    public ?Privacy $privacy;
+
+    public ?RelatedLegalEntities $relatedLegalEntities;
+
+    public ?ResponsibleLending $responsibleLending;
+
+    public ?TaxDeclarationDetails $taxDeclarationDetails;
+
+    public ?TypeOfIncorporation $typeOfIncorporation;
+
+    public ?YesNo $ABNVerified;
+
+    public ?YesNo $allowDirectMarketing;
+
+    public ?YesNo $allowThirdPartyDisclosure;
+
+    public ?YesNo $businessNameSameAsCompanyName;
+
+    public ?YesNo $governmentOrganisation;
+
+    public ?YesNo $isExistingCustomer;
+
+    public ?YesNo $isHoldingCompany;
+
+    public ?YesNo $localAgentOfForeignCompany;
+
+    public ?YesNo $primaryApplicant;
+
+    public ?YesNo $publicAuthority;
+
+    public ?YesNo $registeredForGST;
+
+    public ?YesNo $tradingMoreThanTwoYears;
 
     public ?int $numberOfDirectors;
 
@@ -109,50 +137,43 @@ class CompanyApplicant extends FlexibleDataTransferObject
 
     public ?int $numberOfShareholders;
 
-    public ?OecdCRSStatus $OECDCRSStatus;
+    public ?string $ABN;
 
-    public ?Polar $primaryApplicant;
+    public ?string $ACN;
 
-    public ?Polar $publicAuthority;
+    public ?string $ARBN;
+
+    public ?string $ARSN;
+
+    public ?string $CRMReferenceNumber;
+
+    public ?string $LOSReferenceNumber;
+
+    public ?string $businessName;
+
+    public ?string $companyName;
+
+    public ?string $customerTypeCode;
+
+    public ?string $customerTypeDescription;
+
+    public ?string $exchangeListedOn;
+
+    public ?string $licenceNumber;
 
     public ?string $reasonForObtainingLoan;
 
-    public ?Polar $registeredForGST;
-
-    public ?CountryCode $registeredInCountry;
-
-    public ?AuState $registeredInState;
-
-    public ?Polar $tradingMoreThanTwoYears;
-
-    public ?TypeOfIncorporation $typeOfIncorporation;
-
-    // Direct child elements
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\AuthorisedSignatory[]|null */
     public ?array $authorisedSignatory;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\BeneficialOwner[]|null */
     public ?array $beneficialOwner;
 
-    public ?Business $business;
-
-    public ?Contact $contact;
-
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\CreditHistory[]|null */
     public ?array $creditHistory;
 
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\DeclaredIncome[]|null */
-    public ?array $declaredIncome;
-
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\Director[]|null */
     public ?array $director;
-
-    public ?ExistingCustomer $existingCustomer;
-
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\FinancialAnalysis[]|null */
-    public ?array $financialAnalysis;
-
-    public ?ForeignTaxAssociation $foreignTaxAssociation;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\Income[]|null */
     public ?array $income;
@@ -160,36 +181,42 @@ class CompanyApplicant extends FlexibleDataTransferObject
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\Partner[]|null */
     public ?array $partner;
 
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\Shareholder[]|null */
+    public ?array $shareholder;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\SourceOfWealth[]|null */
+    public ?array $sourceOfWealth;
+
     public function __construct(array $parameters = [])
     {
         parent::__construct(array_merge($parameters, [
             'ABNActiveFrom' => $this->parseDate(data_get($parameters, 'ABNActiveFrom')),
             'ABNLookupDate' => $this->parseDate(data_get($parameters, 'ABNLookupDate')),
             'ABNStatus' => AbnStatus::tryFrom(data_get($parameters, 'ABNStatus')),
-            'ABNVerified' => Polar::tryFrom(data_get($parameters, 'ABNVerified')),
+            'ABNVerified' => YesNo::tryFrom(data_get($parameters, 'ABNVerified')),
+            'ACNActiveFrom' => $this->parseDate(data_get($parameters, 'ACNActiveFrom')),
             'ACNLookupDate' => $this->parseDate(data_get($parameters, 'ACNLookupDate')),
             'ACNStatus' => AcnStatus::tryFrom(data_get($parameters, 'ACNStatus')),
-            'allowDirectMarketing' => Polar::tryFrom(data_get($parameters, 'allowDirectMarketing')),
-            'allowThirdPartyDisclosure' => Polar::tryFrom(data_get($parameters, 'allowThirdPartyDisclosure')),
+            'GSTRegisteredDate' => $this->parseDate(data_get($parameters, 'GSTRegisteredDate')),
+            'OECDCRSStatus' => OecdCRSStatus::tryFrom(data_get($parameters, 'OECDCRSStatus')),
+            'allowDirectMarketing' => YesNo::tryFrom(data_get($parameters, 'allowDirectMarketing')),
+            'allowThirdPartyDisclosure' => YesNo::tryFrom(data_get($parameters, 'allowThirdPartyDisclosure')),
             'applicantType' => ApplicantType::tryFrom(data_get($parameters, 'applicantType')),
-            'businessNameSameAsCompanyName' => Polar::tryFrom(data_get($parameters, 'businessNameSameAsCompanyName')),
+            'businessNameSameAsCompanyName' => YesNo::tryFrom(data_get($parameters, 'businessNameSameAsCompanyName')),
             'businessStructure' => BusinessStructureExcludingTrust::tryFrom(data_get($parameters, 'businessStructure')),
             'creditStatus' => CreditStatus::tryFrom(data_get($parameters, 'creditStatus')),
             'dateRegistered' => $this->parseDate(data_get($parameters, 'dateRegistered')),
             'exemptStatus' => ExemptStatus::tryFrom(data_get($parameters, 'exemptStatus')),
-            'GSTRegisteredDate' => $this->parseDate(data_get($parameters, 'GSTRegisteredDate')),
-            'governmentOrganisation' => Polar::tryFrom(data_get($parameters, 'governmentOrganisation')),
-            'isExistingCustomer' => Polar::tryFrom(data_get($parameters, 'isExistingCustomer')),
-            'isHoldingCompany' => Polar::tryFrom(data_get($parameters, 'isHoldingCompany')),
-            'localAgentOfForeignCompany' => Polar::tryFrom(data_get($parameters, 'localAgentOfForeignCompany')),
-            'NZBNVerified' => Polar::tryFrom(data_get($parameters, 'NZBNVerified')),
-            'OECDCRSStatus' => OecdCRSStatus::tryFrom(data_get($parameters, 'OECDCRSStatus')),
-            'primaryApplicant' => Polar::tryFrom(data_get($parameters, 'primaryApplicant')),
-            'publicAuthority' => Polar::tryFrom(data_get($parameters, 'publicAuthority')),
-            'registeredForGST' => Polar::tryFrom(data_get($parameters, 'registeredForGST')),
+            'governmentOrganisation' => YesNo::tryFrom(data_get($parameters, 'governmentOrganisation')),
+            'isExistingCustomer' => YesNo::tryFrom(data_get($parameters, 'isExistingCustomer')),
+            'isHoldingCompany' => YesNo::tryFrom(data_get($parameters, 'isHoldingCompany')),
+            'localAgentOfForeignCompany' => YesNo::tryFrom(data_get($parameters, 'localAgentOfForeignCompany')),
+            'primaryApplicant' => YesNo::tryFrom(data_get($parameters, 'primaryApplicant')),
+            'publicAuthority' => YesNo::tryFrom(data_get($parameters, 'publicAuthority')),
+            'registeredForGST' => YesNo::tryFrom(data_get($parameters, 'registeredForGST')),
             'registeredInCountry' => CountryCode::tryFrom(data_get($parameters, 'registeredInCountry')),
             'registeredInState' => AuState::tryFrom(data_get($parameters, 'registeredInState')),
-            'tradingMoreThanTwoYears' => Polar::tryFrom(data_get($parameters, 'tradingMoreThanTwoYears')),
+            'tradingMoreThanTwoYears' => YesNo::tryFrom(data_get($parameters, 'tradingMoreThanTwoYears')),
             'typeOfIncorporation' => TypeOfIncorporation::tryFrom(data_get($parameters, 'typeOfIncorporation')),
         ]));
     }

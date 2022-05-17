@@ -9,7 +9,15 @@ class Package extends FlexibleDataTransferObject
 {
     use Sequenced;
 
+    public ?string $category;
+
     public ?string $code;
 
+    public ?string $memberID;
+
     public ?string $name;
+
+    public ?string $optionCode;
+
+    public ?string $organisation;
 }

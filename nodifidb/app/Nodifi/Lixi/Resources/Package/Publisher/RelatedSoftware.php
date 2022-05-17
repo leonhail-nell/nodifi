@@ -9,11 +9,11 @@ class RelatedSoftware extends FlexibleDataTransferObject
 {
     use Sequenced;
 
+    public ?string $LIXICode;
+
     public ?string $description;
 
     public ?string $environment;
-
-    public string $LIXICode;
 
     public ?string $name;
 

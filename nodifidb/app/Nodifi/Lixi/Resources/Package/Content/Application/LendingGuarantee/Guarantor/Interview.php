@@ -1,0 +1,30 @@
+<?php
+
+namespace App\Nodifi\Lixi\Resources\Package\Content\Application\LendingGuarantee\Guarantor;
+
+use App\Nodifi\Lixi\Concerns\ParsesDates;
+use App\Nodifi\Lixi\Enum\YesNo;
+use DateTimeImmutable;
+use Spatie\DataTransferObject\FlexibleDataTransferObject;
+
+class Interview extends FlexibleDataTransferObject
+{
+    use ParsesDates;
+
+    public ?DateTimeImmutable $date;
+
+    public ?YesNo $isFaceToFace;
+
+    public ?YesNo $isOnlyPersonPresent;
+
+    public ?string $details;
+
+    public function __construct(array $parameters = [])
+    {
+        parent::__construct(array_merge($parameters, [
+            'date' => $this->parseDate(data_get($parameters, 'date')),
+            'isFaceToFace' => YesNo::tryFrom(data_get($parameters, 'isFaceToFace')),
+            'isOnlyPersonPresent' => YesNo::tryFrom(data_get($parameters, 'isOnlyPersonPresent')),
+        ]));
+    }
+}

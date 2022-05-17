@@ -10,9 +10,7 @@ class Addback extends FlexibleDataTransferObject
 
     public ?float $amortisationOfGoodwill;
 
-    public float $bonus;
-
-    public ?float $carExpense;
+    public ?float $bonus;
 
     public ?float $carryForwardLosses;
 
@@ -22,13 +20,16 @@ class Addback extends FlexibleDataTransferObject
 
     public ?float $lease;
 
-    public ?float $salary;
-
     public ?float $nonCashBenefits;
 
     public ?float $nonRecurringExpenses;
 
-    public ?float $paymentToDirector;
+    public ?float $paymentToTrustee;
 
-    public ?float $distributionFromPartnership;
+    public ?float $salary;
+
+    public ?float $superannuationExcess;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\TrustApplicant\Income\Addback\OtherAddback[]|null */
+    public ?array $otherAddback;
 }

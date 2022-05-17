@@ -4,9 +4,10 @@ namespace App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\Term
 
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
+use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\Enum\InterestType;
 use App\Nodifi\Lixi\Enum\PaymentType;
-use App\Nodifi\Lixi\Resources\Duration;
+use App\Nodifi\Lixi\Resources\Types\Duration;
 use DateTimeImmutable;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
@@ -14,18 +15,30 @@ class DistinctLoanPeriod extends FlexibleDataTransferObject
 {
     use ParsesDates;
     use Sequenced;
+    use UniquelyIdentified;
 
     public ?string $x_RateComposition;
 
     public ?DateTimeImmutable $endDate;
 
+    public ?DateTimeImmutable $startDate;
+
+    public ?Duration $duration;
+
     public ?InterestType $interestType;
 
     public ?PaymentType $paymentType;
 
-    public ?DateTimeImmutable $startDate;
+    public ?float $totalFeesAmount;
 
-    public ?Duration $duration;
+    public ?float $totalInterestAmount;
+
+    public ?float $totalRepaymentsAmount;
+
+    public ?int $totalRepayments;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\Term\DistinctLoanPeriod\Repayment[]|null */
+    public ?array $repayment;
 
     public function __construct(array $parameters = [])
     {

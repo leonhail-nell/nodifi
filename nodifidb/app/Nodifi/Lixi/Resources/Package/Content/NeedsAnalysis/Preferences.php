@@ -1,0 +1,52 @@
+<?php
+
+namespace App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis;
+
+use App\Nodifi\Lixi\Enum\FundsAccessType;
+use App\Nodifi\Lixi\Enum\InterestRateType;
+use App\Nodifi\Lixi\Enum\PaymentType;
+use App\Nodifi\Lixi\Enum\YesNo;
+use App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis\Preferences\FundsAccessTypeDetails;
+use App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis\Preferences\InterestRateTypeDetails;
+use App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis\Preferences\RepaymentTypeDetails;
+use Spatie\DataTransferObject\FlexibleDataTransferObject;
+
+class Preferences extends FlexibleDataTransferObject
+{
+    public ?FundsAccessType $fundsAccessType;
+
+    public ?FundsAccessTypeDetails $fundsAccessTypeDetails;
+
+    public ?InterestRateType $interestRateType;
+
+    public ?InterestRateTypeDetails $interestRateTypeDetails;
+
+    public ?PaymentType $repaymentType;
+
+    public ?RepaymentTypeDetails $repaymentTypeDetails;
+
+    public ?YesNo $conflictExists;
+
+    public ?YesNo $preferredLenders;
+
+    public ?string $conflictDescription;
+
+    public ?string $otherPreferences;
+
+    public ?string $preferredLendersDetails;
+
+    public ?string $prioritiesAndReasons;
+
+    public ?string $summary;
+
+    public function __construct(array $parameters = [])
+    {
+        parent::__construct(array_merge($parameters, [
+            'conflictExists' => YesNo::tryFrom(data_get($parameters, 'conflictExists')),
+            'fundsAccessType' => FundsAccessType::tryFrom(data_get($parameters, 'fundsAccessType')),
+            'interestRateType' => InterestRateType::tryFrom(data_get($parameters, 'interestRateType')),
+            'preferredLenders' => YesNo::tryFrom(data_get($parameters, 'preferredLenders')),
+            'repaymentType' => PaymentType::tryFrom(data_get($parameters, 'repaymentType')),
+        ]));
+    }
+}

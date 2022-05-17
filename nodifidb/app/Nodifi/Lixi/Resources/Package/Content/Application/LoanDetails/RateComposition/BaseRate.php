@@ -6,9 +6,9 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class BaseRate extends FlexibleDataTransferObject
 {
+    public ?float $rate;
+
     public ?string $code;
 
     public ?string $name;
-
-    public ?float $rate;
 }

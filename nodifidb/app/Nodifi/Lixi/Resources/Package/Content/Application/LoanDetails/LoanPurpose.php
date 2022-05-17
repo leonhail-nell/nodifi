@@ -3,24 +3,32 @@
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails;
 
 use App\Nodifi\Lixi\Enum\NccpStatus;
+use App\Nodifi\Lixi\Enum\Occupancy;
 use App\Nodifi\Lixi\Enum\PrimaryPurposeLoanPurpose;
 use App\Nodifi\Lixi\Enum\RbaLendingPurpose;
+use App\Nodifi\Lixi\Enum\YesNo;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class LoanPurpose extends FlexibleDataTransferObject
 {
     public ?NccpStatus $NCCPStatus;
 
+    public ?Occupancy $occupancy;
+
     public ?PrimaryPurposeLoanPurpose $primaryPurpose;
 
     public ?RbaLendingPurpose $RBALendingPurpose;
+
+    public ?YesNo $ownerBuilderApplication;
 
     public function __construct(array $parameters = [])
     {
         parent::__construct(array_merge($parameters, [
             'NCCPStatus' => NccpStatus::tryFrom(data_get($parameters, 'NCCPStatus')),
-            'primaryPurpose' =>  PrimaryPurposeLoanPurpose::tryFrom(data_get($parameters, 'primaryPurpose')),
             'RBALendingPurpose' => RbaLendingPurpose::tryFrom(data_get($parameters, 'RBALendingPurpose')),
+            'occupancy' => Occupancy::tryFrom(data_get($parameters, 'occupancy')),
+            'ownerBuilderApplication' => YesNo::tryFrom(data_get($parameters, 'ownerBuilderApplication')),
+            'primaryPurpose' => PrimaryPurposeLoanPurpose::tryFrom(data_get($parameters, 'primaryPurpose')),
         ]));
     }
 }

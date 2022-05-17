@@ -2,46 +2,53 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
-use App\Nodifi\Lixi\Enum\FrequencyFull;
+use App\Nodifi\Lixi\Concerns\ParsesDates;
+use App\Nodifi\Lixi\Concerns\Sequenced;
+use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\Enum\InsuranceType;
 use App\Nodifi\Lixi\Enum\Insurer;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\Insurance\CommissionPayable;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Insurance\Premium;
 use DateTimeImmutable;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class Insurance extends FlexibleDataTransferObject
 {
-    public ?string $description;
+    use ParsesDates;
+    use Sequenced;
+    use UniquelyIdentified;
+
+    public ?CommissionPayable $commissionPayable;
 
     public ?DateTimeImmutable $effectiveDate;
 
     public ?DateTimeImmutable $expiryDate;
 
-    public ?float $fixedPremiumAmount;
-
     public ?InsuranceType $insuranceType;
+
+    public ?Insurer $insurer;
+
+    public ?Premium $premium;
 
     public ?float $insuredAmount;
 
-    public ?FrequencyFull $insuredFrequency;
-
-    public ?Insurer $insurer;
+    public ?string $description;
 
     public ?string $otherInsurerName;
 
     public ?string $policyNumber;
 
-    public ?float $thresholdLvr;
-
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Insurance\AssociatedLoanAccount[]|null */
     public ?array $associatedLoanAccount;
 
-    public ?Premium $premium;
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Insurance\InsuredParty[]|null */
+    public ?array $insuredParty;
 
     public function __construct(array $parameters = [])
     {
         parent::__construct(array_merge($parameters, [
-            'insuredFrequency' => FrequencyFull::tryFrom(data_get($parameters, 'insuredFrequency')),
+            'effectiveDate' => $this->parseDate(data_get($parameters, 'effectiveDate')),
+            'expiryDate' => $this->parseDate(data_get($parameters, 'expiryDate')),
             'insuranceType' => InsuranceType::tryFrom(data_get($parameters, 'insuranceType')),
             'insurer' => Insurer::tryFrom(data_get($parameters, 'insurer')),
         ]));

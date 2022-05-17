@@ -1,0 +1,42 @@
+<?php
+
+namespace App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails;
+
+use App\Nodifi\Lixi\Concerns\Sequenced;
+use App\Nodifi\Lixi\Enum\CommissionStructure;
+use App\Nodifi\Lixi\Enum\YesNo;
+use Spatie\DataTransferObject\FlexibleDataTransferObject;
+
+class Commission extends FlexibleDataTransferObject
+{
+    use Sequenced;
+
+    public ?CommissionStructure $commissionStructure;
+
+    public ?YesNo $commissionPaid;
+
+    public ?YesNo $thirdPartyReferee;
+
+    public ?float $GSTAmount;
+
+    public ?float $ITCAmount;
+
+    public ?float $commissionAmount;
+
+    public ?float $trail;
+
+    public ?float $upfrontPayment;
+
+    public ?string $otherCommissionStructureDescription;
+
+    public ?string $promotionCode;
+
+    public function __construct(array $parameters = [])
+    {
+        parent::__construct(array_merge($parameters, [
+            'commissionPaid' => YesNo::tryFrom(data_get($parameters, 'commissionPaid')),
+            'commissionStructure' => CommissionStructure::tryFrom(data_get($parameters, 'commissionStructure')),
+            'thirdPartyReferee' => YesNo::tryFrom(data_get($parameters, 'thirdPartyReferee')),
+        ]));
+    }
+}

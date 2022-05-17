@@ -1,0 +1,32 @@
+<?php
+
+namespace App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis\Preferences\RepaymentTypeDetails\PrincipalAndInterest;
+
+use App\Nodifi\Lixi\Enum\YesNo;
+use Spatie\DataTransferObject\FlexibleDataTransferObject;
+
+class Reason extends FlexibleDataTransferObject
+{
+    public ?YesNo $buildUpEquityFromTheStart;
+
+    public ?YesNo $higherLendingLimit;
+
+    public ?YesNo $lowerDepositRequired;
+
+    public ?YesNo $minimiseInterestPaidOverLifeOfLoan;
+
+    public ?YesNo $other;
+
+    public ?string $description;
+
+    public function __construct(array $parameters = [])
+    {
+        parent::__construct(array_merge($parameters, [
+            'buildUpEquityFromTheStart' => YesNo::tryFrom(data_get($parameters, 'buildUpEquityFromTheStart')),
+            'higherLendingLimit' => YesNo::tryFrom(data_get($parameters, 'higherLendingLimit')),
+            'lowerDepositRequired' => YesNo::tryFrom(data_get($parameters, 'lowerDepositRequired')),
+            'minimiseInterestPaidOverLifeOfLoan' => YesNo::tryFrom(data_get($parameters, 'minimiseInterestPaidOverLifeOfLoan')),
+            'other' => YesNo::tryFrom(data_get($parameters, 'other')),
+        ]));
+    }
+}

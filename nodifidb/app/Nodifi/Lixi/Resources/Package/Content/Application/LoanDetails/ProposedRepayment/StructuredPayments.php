@@ -9,8 +9,8 @@ class StructuredPayments extends FlexibleDataTransferObject
 {
     public ?FrequencyFull $baseFrequency;
 
-    /** @var \App\Nodifi\Lixi\Resources\Payment[] */
-    public $payment;
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\ProposedRepayment\StructuredPayments\Payment[]|null */
+    public ?array $payment;
 
     public function __construct(array $parameters = [])
     {

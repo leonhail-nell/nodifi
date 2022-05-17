@@ -6,6 +6,8 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class Introducer extends FlexibleDataTransferObject
 {
+    public ?string $CRMReferenceNumber;
+
     public ?string $companyName;
 
     public ?string $contactName;

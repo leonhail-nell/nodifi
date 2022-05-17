@@ -2,38 +2,54 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment;
 
-use App\Nodifi\Enum\Polar;
+use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\Enum\EmploymentStatus;
+use App\Nodifi\Lixi\Enum\IncomeStatusOnOrBeforeSettlement;
+use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\NotEmployed\Income;
+use App\Nodifi\Lixi\Resources\Types\Duration;
+use DateTimeImmutable;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class NotEmployed extends FlexibleDataTransferObject
 {
+    use ParsesDates;
     use Sequenced;
     use UniquelyIdentified;
 
-    public ?Polar $homeDuties;
+    public ?DateTimeImmutable $endDate;
 
-    public ?Polar $onBenefits;
+    public ?DateTimeImmutable $startDate;
 
-    public ?Polar $retired;
+    public ?Duration $duration;
 
-    public ?EmploymentStatus $employmentStatus;
-
-    public ?Polar $student;
+    public ?EmploymentStatus $status;
 
     public ?Income $income;
+
+    public ?IncomeStatusOnOrBeforeSettlement $incomeStatusOnOrBeforeSettlement;
+
+    public ?YesNo $homeDuties;
+
+    public ?YesNo $onBenefits;
+
+    public ?YesNo $retired;
+
+    public ?YesNo $student;
 
     public function __construct(array $parameters = [])
     {
         parent::__construct(array_merge($parameters, [
-            'homeDuties' => Polar::tryFrom(data_get($parameters, 'homeDuties')),
-            'onBenefits' => Polar::tryFrom(data_get($parameters, 'onBenefits')),
-            'retired' => Polar::tryFrom(data_get($parameters, 'retired')),
-            'employmentStatus' => EmploymentStatus::tryFrom(data_get($parameters, 'employmentStatus')),
-            'student' => Polar::tryFrom(data_get($parameters, 'student')),
+            'endDate' => $this->parseDate(data_get($parameters, 'endDate')),
+            'homeDuties' => YesNo::tryFrom(data_get($parameters, 'homeDuties')),
+            'incomeStatusOnOrBeforeSettlement' => IncomeStatusOnOrBeforeSettlement::tryFrom(data_get($parameters, 'incomeStatusOnOrBeforeSettlement')),
+            'onBenefits' => YesNo::tryFrom(data_get($parameters, 'onBenefits')),
+            'retired' => YesNo::tryFrom(data_get($parameters, 'retired')),
+            'startDate' => $this->parseDate(data_get($parameters, 'startDate')),
+            'status' => EmploymentStatus::tryFrom(data_get($parameters, 'status')),
+            'student' => YesNo::tryFrom(data_get($parameters, 'student')),
         ]));
     }
 }

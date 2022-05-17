@@ -2,12 +2,24 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\TrustApplicant;
 
+use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
+use DateTimeImmutable;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class Trustee extends FlexibleDataTransferObject
 {
+    use ParsesDates;
     use Sequenced;
 
-    public string $x_Trustee;
+    public ?string $x_Trustee;
+
+    public ?DateTimeImmutable $appointmentDate;
+
+    public function __construct(array $parameters = [])
+    {
+        parent::__construct(array_merge($parameters, [
+            'appointmentDate' => $this->parseDate(data_get($parameters, 'appointmentDate')),
+        ]));
+    }
 }
