@@ -8,13 +8,16 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Log;
 
 class SendInviteToEditSMS implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
-    protected $inviteData;
+    public $inviteData;
+
+    const DEFAULT_TEMPLATE_PATH = 'sms/templates/tenant-default';
 
     /**
      * Create a new job instance.
@@ -33,53 +36,24 @@ class SendInviteToEditSMS implements ShouldQueue
      */
     public function handle()
     {
-        $data = $this->inviteData;
+        if (! blank($this->inviteData['mobile'])) {
 
-        $message = $this->getTemplate(config('nodifi-api-service-invite.templates'), $this->inviteData['template']);
-        
-        $messageArr = $this->explodeString($message);
-
-        $firstName = ''; // define this because name is not required
-
-        foreach ($data as $key => $value) {
-
-            //define the variables
-            ${$key} = $value;
-
-            //check if variable exist in the text template then replace it with actual value
-            if (in_array($key, $messageArr))
-            {
-                $message = str_replace("{$key}", ${"$key"}, $message);
-            }       
-   
-        }
-
-        //remove all the curly braces
-        $message = preg_replace('/[{}]/', '', $message);
-
-        if (! blank($mobile)) {
             return SmsSender::send([
-                'sms_text'      =>  $message,
-                'mobile_number' =>  $mobile,
-                'sender_id'     =>  $sender,
+                'sms_text'      =>  view($this->template(), $this->inviteData)->render(),
+                'mobile_number' =>  $this->inviteData['mobile'],
+                'sender_id'     =>  $this->inviteData['sender']
             ]);
         }
     }
 
-    private function getTemplate($arr, $template)
+    private function template(string $template = 'tenant-default') : string
     {
-        foreach ($arr as $value) {
+        $result = Arr::first(config('nodifi-api-service-invite.templates') , function ($value) use($template) 
+        {
+            return $value['slug'] == $template && $value['type'] == 'sms';
 
-            if ($value['slug'] == $template && $value['type'] == 'sms') {
-                return $value['text'];
-            }
-        }
+        });
 
-    }
-
-    private function explodeString($text)
-    {
-        $text = preg_replace("/[^a-zA-Z 0-9]+/", " ", $text);
-        return explode(" ", $text);
+        return $result['path'] ?? self::DEFAULT_TEMPLATE_PATH;
     }
 }
