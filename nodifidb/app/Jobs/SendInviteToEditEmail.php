@@ -20,7 +20,7 @@ class SendInviteToEditEmail implements ShouldQueue
 
     protected $inviteData;
 
-    const DEFAULT_TEMPLATE_PATH = 'emails/templates/users/applicant/invite-to-edit';
+    const DEFAULT_TEMPLATE_PATH = 'emails.templates.users.applicant.invite-to-edit';
 
     /**
      * Create a new job instance.
