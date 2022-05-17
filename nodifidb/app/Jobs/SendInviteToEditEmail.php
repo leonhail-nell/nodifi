@@ -9,6 +9,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Log;
 
 class SendInviteToEditEmail implements ShouldQueue
@@ -18,6 +19,8 @@ class SendInviteToEditEmail implements ShouldQueue
     use EmailData;
 
     protected $inviteData;
+
+    const DEFAULT_TEMPLATE_PATH = 'emails/templates/users/applicant/invite-to-edit';
 
     /**
      * Create a new job instance.
@@ -35,35 +38,35 @@ class SendInviteToEditEmail implements ShouldQueue
      * @return void
      */
     public function handle()
-    {
-        $user = $this->inviteData['user'];
-        $tenant = ucwords(getCurrentTenant());
-        $to = config('mail.to.override.on') ? config('mail.to.override.address') : $user->email;
-        $body = $this->inviteData['body'];
-        $template = $this->getTemplate(config('nodifi-api-service-invite.templates'), $this->inviteData['template']);
-
+    {  
         (new EmailController((object) [
-            'to'       => $to,
-            'subject'  => "Welcome to $tenant",
+            'to'       => $this->recipient($this->inviteData['user']->email),
+            'subject'  => "Welcome to ". ucwords(getCurrentTenant()),
             'body'     =>  $this->inviteData['body'],
-            'template' =>  $template,
+            'template' =>  $this->template()
         ]))->sendMail();
 
         Log::info('JOB SendInviteToEditEmail', [
-            "sent to: $to",
-            "user: {$user->username}",
-            "email: {$user->email}",
-            "url: {$body['url']}",
+            'recipient' => $this->recipient($this->inviteData['user']->email),
+            'user' => $this->inviteData['user']->username,
+            'email' => $this->inviteData['user']->email,
+            'url' => $this->inviteData['body']['url'] ?? null
         ]);
     }
 
-    private function getTemplate($arr, $template)
+    private function template(string $template = 'tenant-default') : string
     {
-        foreach ($arr as $value) {
+        $result = Arr::first(config('nodifi-api-service-invite.templates'), function ($value) use($template) 
+        {
+            return $value['slug'] == $template && $value['type'] == 'email';
 
-            if ($value['slug'] == $template && $value['type'] == 'email') {
-                return $value['path'];
-            }
-        }
+        });
+
+        return $result['path'] ?? self::DEFAULT_TEMPLATE_PATH;
+    }
+
+    private function recipient(string $email) : string
+    {
+        return config('mail.to.override.on') ? config('mail.to.override.address') : $email;
     }
 }

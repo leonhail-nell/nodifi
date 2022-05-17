@@ -631,19 +631,90 @@ class InviteApplicantServiceTest extends TenantedTestCase
                 'data' => [
                     'application' => $application->guid,
                     'email' => 'joy.tapar@nodifi.test',
-                    'email-template' => 'tenant-default',
+                    'email-template' => null,
                     'sms-template' => 'tenant-default',
-                    'mobile-phone' => '0498 765 432',
+                    'mobile-phone' => '0484371494',
                 ],
             ], $this->authenticateAsGuest())
             ->assertStatus(200);
 
-        //Event::assertDispatched(TriggeredService::class);
-        //Event::assertDispatched(Invited::class);
+        Event::assertNotDispatched(
+            TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.invite'
+        );
+
+        Event::assertDispatched(Invited::class, function (Invited $e) use ($application) {
+            return $e->application->is($application)
+                && $e->user->is(Resources::getModel('users')->firstWhere('email', 'joy.tapar@nodifi.test'));
+        });
 
         SmsSender::assertSent([
-            'mobile_number' => '0498765432',
+            'mobile_number' => '0484371494',
         ]);
+    }
+
+    /** @test */
+    public function it_sends_sms_once_to_invite_an_applicant()
+    {
+        SmsSender::fake();
+        Event::fake([TriggeredService::class, Invited::class]);
+
+        $application = FactoryHelpers::factory('applications')->state('guest')->create();
+
+        $this
+            ->postJson(route('run-service', 'invite'), [
+                'data' => [
+                    'application' => $application->guid,
+                    'email' => 'joy.tapar@nodifi.test',
+                    'email-template' => null,
+                    'sms-template' => 'tenant-default',
+                    'mobile-phone' => '0484371494',
+                ],
+            ], $this->authenticateAsGuest())
+            ->assertStatus(200);
+
+        Event::assertNotDispatched(
+            TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.invite'
+        );
+
+        Event::assertDispatched(Invited::class, function (Invited $e) use ($application) {
+            return $e->application->is($application)
+                && $e->user->is(Resources::getModel('users')->firstWhere('email', 'joy.tapar@nodifi.test'));
+        });
+        
+        SmsSender::assertSentTimes([
+            'mobile_number' => '0484371494'
+        ]);
+    }
+
+    /** @test */
+    public function it_disallows_sending_sms_without_mobile_phone()
+    {
+        SmsSender::fake();
+        Event::fake([TriggeredService::class, Invited::class]);
+
+        $application = FactoryHelpers::factory('applications')->state('guest')->create();
+
+        $this
+            ->postJson(route('run-service', 'invite'), [
+                'data' => [
+                    'application' => $application->guid,
+                    'email' => 'joy.tapar@nodifi.test',
+                    'email-template' => 'tenant-default',
+                    'sms-template' => null
+                ],
+            ], $this->authenticateAsGuest())
+            ->assertStatus(200);
+
+        Event::assertNotDispatched(
+            TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.invite'
+        );
+
+        Event::assertDispatched(Invited::class, function (Invited $e) use ($application) {
+            return $e->application->is($application)
+                && $e->user->is(Resources::getModel('users')->firstWhere('email', 'joy.tapar@nodifi.test'));
+        });
+        
+        SmsSender::assertNothingSent([]);
     }
 
     /**
@@ -652,7 +723,6 @@ class InviteApplicantServiceTest extends TenantedTestCase
      */
     public function it_requires_a_valid_mobile_phone(?string $mobile, bool $passes)
     {
-        //Note: I haven't added the sending of sms as it will cost us credit in sms magic
 
         $this->assertSame(
             $passes,

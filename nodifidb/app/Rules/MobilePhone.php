@@ -24,15 +24,11 @@ class MobilePhone implements Rule
      */
     public function passes($attribute, $value)
     {
-        if (! is_string($value)) {
-            return;
-        }
-
         //Format the value
         $value = preg_replace('/[^\d]+/', '', $value);
 
         // too short or too long
-        if (Str::length($value) < $this->length) {
+        if (Str::length($value) !== $this->length) {
             $this->error = self::TOO_SHORT;
 
             return false;
@@ -49,21 +45,15 @@ class MobilePhone implements Rule
     }
 
     /**
-     * Get the validation error message.
+     * Get the validation error message
      *
      * @return string
      */
     public function message()
     {
-        if (! isset($this->error)) {
-            return 'The provided mobile phone is invalid.';
-        }
-
-        $map = [
-            self::TOO_SHORT => "The mobile phone must be at least {$this->length} characters.",
-            self::STARTS_WITH => 'The mobile phone must starts with 04.',
-        ];
-
-        return $map[$this->error];
+        return [
+            self::TOO_SHORT => "The :attribute must be {$this->length} characters.",
+            self::STARTS_WITH => 'The :attribute must start with 04.',
+        ][$this->error] ?? 'The provided :attribute is invalid.';
     }
 }

@@ -24,6 +24,6 @@ class Invited
         $this->urlRedirect = $urlRedirect;
         $this->eventName = $application::EVENTS['invite'];
 
-        Log::info('EVENT applicant invited to edit', ['application' => $application, 'invitee' => $user, 'host' => Auth::user() ?? null]);
+        Log::info('EVENT applicant invited to edit', ['application' => $application, 'invitee' => $user, 'host' => Auth::id()]);
     }
 }
