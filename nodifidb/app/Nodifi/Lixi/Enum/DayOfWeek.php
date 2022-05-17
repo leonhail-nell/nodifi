@@ -2,7 +2,7 @@
 
 namespace App\Nodifi\Lixi\Enum;
 
-use Spatie\Enum\Enum;
+use App\Nodifi\Lixi\Enum;
 
 /**
  * @method static self friday()
