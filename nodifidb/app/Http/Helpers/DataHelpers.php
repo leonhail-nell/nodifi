@@ -348,15 +348,4 @@ class DataHelpers
             ));
         }
     }
-
-    public static function implodeConfigValues($arr, $match, $key = 'type', $returnValue = 'slug')
-    {
-        $arr = array_map(function($x) use($key, $match, $returnValue)
-        {  
-            if($x[$key] == $match) return $x[$returnValue]; 
-
-        }, $arr);
-
-        return rtrim(implode(',',$arr), ',');
-    }
 }
