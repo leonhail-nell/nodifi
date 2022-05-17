@@ -56,13 +56,9 @@ class SendInviteToEditEmail implements ShouldQueue
 
     private function template(string $template = 'tenant-default') : string
     {
-        $result = Arr::first(config('nodifi-api-service-invite.templates'), function ($value) use($template) 
-        {
+        return Arr::first(config('nodifi-api-service-invite.templates'), function ($value) use ($template) {
             return $value['slug'] == $template && $value['type'] == 'email';
-
-        });
-
-        return $result['path'] ?? self::DEFAULT_TEMPLATE_PATH;
+        })['path'] ?? self::DEFAULT_TEMPLATE_PATH;
     }
 
     private function recipient(string $email) : string
