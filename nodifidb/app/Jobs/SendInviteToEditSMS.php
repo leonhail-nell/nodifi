@@ -39,20 +39,21 @@ class SendInviteToEditSMS implements ShouldQueue
      */
     public function handle()
     {
-        if (! blank($this->inviteData['mobile']) && !blank($this->inviteData['url']) ) {
-
-            SmsSender::send([
-                'sms_text' => __($this->template(), $this->inviteData),
-                'mobile_number' => $this->inviteData['mobile'],
-                'sender_id' => $this->inviteData['sender'],
-            ]);
-
-            Log::info('JOB SendInviteToEditSMS', [
-                'message'        =>  __($this->template(), Arr::except($this->inviteData, 'url')),
-                'mobile'         =>  $this->inviteData['mobile'],
-                'sender'         =>  $this->inviteData['sender'],
-            ]);
+        if (blank($this->inviteData['mobile']) || blank($this->inviteData['url'])) {
+            return;
         }
+
+        SmsSender::send([
+            'sms_text' => __($this->template(), $this->inviteData),
+            'mobile_number' => $this->inviteData['mobile'],
+            'sender_id' => $this->inviteData['sender'],
+        ]);
+
+        Log::info('JOB SendInviteToEditSMS', [
+            'message'        =>  __($this->template(), Arr::except($this->inviteData, 'url')),
+            'mobile'         =>  $this->inviteData['mobile'],
+            'sender'         =>  $this->inviteData['sender'],
+        ]);
     }
 
     private function template(string $template = 'tenant-default'): string
