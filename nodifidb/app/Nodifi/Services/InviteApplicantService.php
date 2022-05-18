@@ -46,14 +46,7 @@ class InviteApplicantService extends Service
 
         $this->setGuestAppOwner($user);
 
-        $data = [
-            'user'          => $user,
-            'application'   => $this->application,
-            'urlRedirect'   => $this->data('data.redirect-url'),
-            'template'      => $this->data('data.email-template'),
-        ];
-
-        $data['body'] = $this->getInviteApplicantEmailBody($data);
+        $data = $this->mixData($user);
 
         $this->dipatchEmailInvite($data);
 
@@ -140,10 +133,10 @@ class InviteApplicantService extends Service
         }
 
         dispatch(new SendInviteToEditSMS([
-            'firstName' => $this->data('data.first-name'),
-            'mobile' => $this->data('data.mobile-phone'),
+            'firstName' => Arr::get($data, 'data.first-name'),
+            'mobile' =>  Arr::get($data, 'data.mobile-phone'),
             'url' => Arr::get($data, 'body.url'),
-            'template' => $this->data('data.sms-template'),
+            'template' => Arr::get($data,'data.sms-template'),
             'sender' => $this->application->group->name,
         ]));
     }
@@ -161,5 +154,20 @@ class InviteApplicantService extends Service
             ->where('type', $type)
             ->pluck('slug')
             ->implode(',');
+    }
+
+    private function mixData($user)
+    {
+        $data = [
+            'user'          => $user,
+            'application'   => $this->application,
+            'urlRedirect'   => $this->data('data.redirect-url'),
+            'template'      => $this->data('data.email-template'),
+        ];
+
+        $data['body'] = $this->getInviteApplicantEmailBody($data);
+
+        return array_merge($data, $this->data());
+
     }
 }
