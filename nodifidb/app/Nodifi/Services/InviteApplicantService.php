@@ -3,7 +3,6 @@
 namespace App\Nodifi\Services;
 
 use App\Events\Application\Invited;
-use App\Http\Helpers\DataHelpers;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\TenantUserHelpers;
 use App\Jobs\SendInviteToEditEmail;
@@ -136,7 +135,7 @@ class InviteApplicantService extends Service
             'firstName' => Arr::get($data, 'data.first-name'),
             'mobile' =>  Arr::get($data, 'data.mobile-phone'),
             'url' => Arr::get($data, 'body.url'),
-            'template' => Arr::get($data,'data.sms-template'),
+            'template' => Arr::get($data, 'data.sms-template'),
             'sender' => $this->application->group->name,
         ]));
     }
@@ -168,6 +167,5 @@ class InviteApplicantService extends Service
         $data['body'] = $this->getInviteApplicantEmailBody($data);
 
         return array_merge($data, $this->data());
-
     }
 }
