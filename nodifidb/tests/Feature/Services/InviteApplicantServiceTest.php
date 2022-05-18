@@ -4,6 +4,7 @@ namespace Tests\Feature\Services;
 
 use App\Events\Application\Invited;
 use App\Events\Services\TriggeredService;
+use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Mail\SendMail;
 use App\Nodifi\Facades\SmsSender;
 use App\Rules\MobilePhone;
@@ -11,7 +12,6 @@ use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
-use Resources;
 use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
