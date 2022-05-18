@@ -718,6 +718,6 @@ class InviteApplicantServiceTest extends TenantedTestCase
                 && $e->user->is(Resources::getModel('users')->firstWhere('email', 'joy.tapar@nodifi.test'));
         });
 
-        SmsSender::assertNothingSent([]);
+        SmsSender::assertNothingSent();
     }
 }
