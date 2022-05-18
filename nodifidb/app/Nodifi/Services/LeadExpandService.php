@@ -178,7 +178,7 @@ class LeadExpandService extends Service
 
         // * Conditionally Create Occupancy/Address ------------------------------------------------------------
 
-        if ($this->hasLeadAddressFields(self::LEAD_ADDRESS_FIELDS, $lead)) {
+        if ($this->hasLeadAddressFields($lead)) {
             $address = $application->addresses()->make();
             foreach (self::LEAD_ADDRESS_FIELDS as $leadField => $field) {
                 $address->$field = $lead->$leadField;
@@ -196,7 +196,7 @@ class LeadExpandService extends Service
         
         // * Conditionally Create Purchase ------------------------------------------------------------
         
-        if ($this->hasLeadPurchaseFields(self::LEAD_PURCHASE_FIELDS, $lead)) {
+        if ($this->hasLeadPurchaseFields($lead)) {
             $purchase = $application->purchases()->make();
             foreach (self::LEAD_PURCHASE_FIELDS as $leadField => $field) {
                 $purchase->$field = $lead->$leadField;
@@ -244,21 +244,21 @@ class LeadExpandService extends Service
         $resource->save();
     }
     
-    private function hasLeadAddressFields($attributes, $lead)
+    private function hasLeadAddressFields($lead)
     {
-        return count(array_filter(array_keys($attributes), function ($field) use ($lead) {
+        return count(array_filter(array_keys(self::LEAD_ADDRESS_FIELDS), function ($field) use ($lead) {
             return ! is_null($lead->$field);
-        })) == count($attributes);
+        })) == count(self::LEAD_ADDRESS_FIELDS);
     }
     
-    private function hasLeadPurchaseFields($attributes, $lead)
+    private function hasLeadPurchaseFields($lead)
     {
         $kind = Resources::getClass('kinds')::firstWhere([
             'id' => $lead->purchase_1_kind,
             'resource' => "purchases",
         ]);
         
-        return count(array_filter(array_keys($attributes), function ($field) use ($lead) {
+        return count(array_filter(array_keys(self::LEAD_PURCHASE_FIELDS), function ($field) use ($lead) {
             return ! is_null($lead->$field);
         })) > 0 && !empty($kind);
     }
