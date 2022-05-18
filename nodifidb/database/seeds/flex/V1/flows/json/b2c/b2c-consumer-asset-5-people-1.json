@@ -66,6 +66,11 @@
                                 }
                             ],
                             "context": "component"
+                        },
+                        {
+                          "name": "flexLogoTheme",
+                          "value": "light",
+                          "context": "component"
                         }
                     ]
                   },
@@ -232,6 +237,11 @@
                                 }
                             ],
                             "context": "component"
+                        },
+                        {
+                          "name": "flexLogoTheme",
+                          "value": "light",
+                          "context": "component"
                         }
                     ]
                   },
@@ -371,6 +381,11 @@
                                 }
                             ],
                             "context": "component"
+                        },
+                        {
+                          "name": "flexLogoTheme",
+                          "value": "light",
+                          "context": "component"
                         }
                     ]
                   },
@@ -510,6 +525,11 @@
                                 }
                             ],
                             "context": "component"
+                        },
+                        {
+                          "name": "flexLogoTheme",
+                          "value": "light",
+                          "context": "component"
                         }
                     ]
                   },
@@ -649,6 +669,11 @@
                                 }
                             ],
                             "context": "component"
+                        },
+                        {
+                          "name": "flexLogoTheme",
+                          "value": "light",
+                          "context": "component"
                         }
                     ]
                   },
@@ -730,7 +755,7 @@
                                                 "side": "client",
                                                 "name": "flexSaveAndRedirect",
                                                 "arguments": {
-                                                  "url": "/{route.group-slug}/flows/{config.flow.parent-flow.slug}/2/{route.application-guid}"
+                                                  "url": "/{route.group-slug}/flows/{config.flow.parent-flow.slug}/1/{route.application-guid}"
                                                 }
                                             }
                                         }
