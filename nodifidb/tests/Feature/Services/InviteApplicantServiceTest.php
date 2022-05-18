@@ -683,10 +683,10 @@ class InviteApplicantServiceTest extends TenantedTestCase
             return $e->application->is($application)
                 && $e->user->is(Resources::getModel('users')->firstWhere('email', 'joy.tapar@nodifi.test'));
         });
-        
+
         SmsSender::assertSentTimes([
-            'mobile_number' => '0484371494'
-        ]);
+            'mobile_number' => '0484371494',
+        ], 1);
     }
 
     /** @test */
