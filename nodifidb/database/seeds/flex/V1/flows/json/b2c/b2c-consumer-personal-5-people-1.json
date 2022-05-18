@@ -66,6 +66,11 @@
                                 }
                             ],
                             "context": "component"
+                        },
+                        {
+                          "name": "flexLogoTheme",
+                          "value": "light",
+                          "context": "component"
                         }
                     ]
                   },
@@ -232,6 +237,11 @@
                                 }
                             ],
                             "context": "component"
+                        },
+                        {
+                          "name": "flexLogoTheme",
+                          "value": "light",
+                          "context": "component"
                         }
                     ]
                   },
@@ -371,6 +381,11 @@
                                 }
                             ],
                             "context": "component"
+                        },
+                        {
+                          "name": "flexLogoTheme",
+                          "value": "light",
+                          "context": "component"
                         }
                     ]
                   },
@@ -510,6 +525,11 @@
                                 }
                             ],
                             "context": "component"
+                        },
+                        {
+                          "name": "flexLogoTheme",
+                          "value": "light",
+                          "context": "component"
                         }
                     ]
                   },
@@ -649,6 +669,11 @@
                                 }
                             ],
                             "context": "component"
+                        },
+                        {
+                          "name": "flexLogoTheme",
+                          "value": "light",
+                          "context": "component"
                         }
                     ]
                   },

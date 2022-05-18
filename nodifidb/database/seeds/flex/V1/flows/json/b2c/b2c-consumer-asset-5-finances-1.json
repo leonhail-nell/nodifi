@@ -71,6 +71,11 @@
                                 }
                             ],
                             "context": "component"
+                        },
+                        {
+                          "name": "flexLogoTheme",
+                          "value": "light",
+                          "context": "component"
                         }
                     ]
                   },
@@ -216,6 +221,11 @@
                                 }
                             ],
                             "context": "component"
+                        },
+                        {
+                          "name": "flexLogoTheme",
+                          "value": "light",
+                          "context": "component"
                         }
                     ]
                   },
@@ -334,6 +344,11 @@
                                 }
                             ],
                             "context": "component"
+                        },
+                        {
+                          "name": "flexLogoTheme",
+                          "value": "light",
+                          "context": "component"
                         }
                     ]
                   },
@@ -387,7 +402,7 @@
                                             "method":
                                             {
                                                 "side": "client",
-                                                "name": "flexSaveAndRedirect",
+                                                "name": "flexSaveAndRedirectAndUpdateParentStepStatus",
                                                 "arguments": {
                                                     "url": "/{route.group-slug}/flows/{config.flow.parent-flow.slug}/3/{route.application-guid}"
                                                 }
