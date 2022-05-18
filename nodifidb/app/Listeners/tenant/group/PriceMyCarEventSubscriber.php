@@ -51,9 +51,9 @@ class PriceMyCarEventSubscriber implements ShouldQueue
 
         if (! empty($name) && empty(! $mobile)) {
             return SmsSender::send([
-                'sms_text'      =>  "Hi {$name},\nThank you for requesting a finance quote. One of the team members from Online Loans Team will be in touch with you shortly to discuss.",
-                'mobile_number' =>  $mobile,
-                'sender_id'     =>  self::SENDER,
+                'sms_text' => __('sms.online_loans.price_my_car_quote', ['name' => $name]),
+                'mobile_number' => $mobile,
+                'sender_id' => self::SENDER,
             ]);
         }
     }
