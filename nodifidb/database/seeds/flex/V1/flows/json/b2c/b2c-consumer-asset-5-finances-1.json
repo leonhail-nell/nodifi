@@ -404,7 +404,8 @@
                                                 "side": "client",
                                                 "name": "flexSaveAndRedirectAndUpdateParentStepStatus",
                                                 "arguments": {
-                                                    "url": "/{route.group-slug}/flows/{config.flow.parent-flow.slug}/3/{route.application-guid}"
+                                                    "url": "/{route.group-slug}/flows/{config.flow.parent-flow.slug}/3/{route.application-guid}",
+                                                    "parent-step": 2
                                                 }
                                             }
                                         }
