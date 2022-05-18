@@ -7,7 +7,7 @@ use App\Events\Services\TriggeredService;
 use App\Models\Mail\SendMail;
 use App\Nodifi\Facades\SmsSender;
 use App\Rules\MobilePhone;
-use Event;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
