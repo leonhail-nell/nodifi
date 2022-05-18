@@ -649,6 +649,11 @@ class InviteApplicantServiceTest extends TenantedTestCase
 
         SmsSender::assertSent([
             'mobile_number' => '0484371494',
+            'sms_text' => __('sms.nodifi.invite_applicant', [
+                'firstName' => '',
+                'url' => '',
+                'sender' => $application->group->name,
+            ]),
         ]);
     }
 

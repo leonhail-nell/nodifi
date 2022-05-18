@@ -19,7 +19,7 @@ return [
         [
             'type' => 'sms',
             'slug' => 'tenant-default',
-            'path' => 'sms.templates.tenant-default',
+            'path' => 'sms.nodifi.invite_applicant',
         ],
     ],
 ];
