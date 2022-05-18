@@ -355,9 +355,11 @@
                             "@NameTitle": "Miss",
                             "@Surname": "Fudge"
                         },
-                        "PreviousName": {
-                            "@Surname": "Brownie"
-                        },
+                        "PreviousName": [
+                            {
+                                "@Surname": "Brownie"
+                            }
+                        ],
                         "Privacy": {
                             "@AllowApplicationStatusUpdates": "Yes",
                             "@AllowCreditBureauIdentityCheck": "Yes",
