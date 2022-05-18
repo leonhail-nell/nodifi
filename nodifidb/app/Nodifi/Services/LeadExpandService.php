@@ -178,9 +178,7 @@ class LeadExpandService extends Service
 
         // * Conditionally Create Occupancy/Address ------------------------------------------------------------
 
-        $isComplete = $this->hasLeadAddressFields(self::LEAD_ADDRESS_FIELDS, $lead);
-
-        if ($isComplete) {
+        if ($this->hasLeadAddressFields(self::LEAD_ADDRESS_FIELDS, $lead)) {
             $address = $application->addresses()->make();
             foreach (self::LEAD_ADDRESS_FIELDS as $leadField => $field) {
                 $address->$field = $lead->$leadField;
@@ -198,9 +196,7 @@ class LeadExpandService extends Service
         
         // * Conditionally Create Purchase ------------------------------------------------------------
         
-        $haveValues = $this->hasLeadPurchaseFields(self::LEAD_PURCHASE_FIELDS, $lead);
-        
-        if ($haveValues) {
+        if ($this->hasLeadPurchaseFields(self::LEAD_PURCHASE_FIELDS, $lead)) {
             $purchase = $application->purchases()->make();
             foreach (self::LEAD_PURCHASE_FIELDS as $leadField => $field) {
                 $purchase->$field = $lead->$leadField;
