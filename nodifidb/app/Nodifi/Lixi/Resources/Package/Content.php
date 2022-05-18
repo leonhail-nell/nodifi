@@ -8,7 +8,7 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class Content extends FlexibleDataTransferObject
 {
-    public ?Application $application;
+    public Application $application;
 
     public ?NeedsAnalysis $needsAnalysis;
 
