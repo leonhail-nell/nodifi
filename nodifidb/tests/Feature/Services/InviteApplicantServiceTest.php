@@ -518,7 +518,7 @@ class InviteApplicantServiceTest extends TenantedTestCase
         Event::assertNotDispatched(Invited::class);
     }
 
-    /** @test */
+     /** @test */
     public function it_set_the_invitee_as_owner_of_application()
     {
         Mail::fake();
@@ -623,6 +623,8 @@ class InviteApplicantServiceTest extends TenantedTestCase
         SmsSender::fake();
         Event::fake([TriggeredService::class, Invited::class]);
 
+        config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
+
         $application = FactoryHelpers::factory('applications')->state('guest')->create();
 
         $this
@@ -633,6 +635,7 @@ class InviteApplicantServiceTest extends TenantedTestCase
                     'email-template' => null,
                     'sms-template' => 'tenant-default',
                     'mobile-phone' => '0484371494',
+                    'redirect-url' => 'https://nodifi.nodificloud.test/some/path',
                 ],
             ], $this->authenticateAsGuest())
             ->assertStatus(200);
@@ -647,17 +650,12 @@ class InviteApplicantServiceTest extends TenantedTestCase
         });
 
         SmsSender::assertSent([
-            'mobile_number' => '0484371494',
-            'sms_text' => __('sms.nodifi.invite_applicant', [
-                'firstName' => '',
-                'url' => '',
-                'sender' => $application->group->name,
-            ]),
+            'mobile_number' => '0484371494'
         ]);
     }
 
     /** @test */
-    public function it_sends_sms_once_to_invite_an_applicant()
+    public function it_disallows_sending_sms_without_redirect_url()
     {
         SmsSender::fake();
         Event::fake([TriggeredService::class, Invited::class]);
@@ -671,7 +669,7 @@ class InviteApplicantServiceTest extends TenantedTestCase
                     'email' => 'joy.tapar@nodifi.test',
                     'email-template' => null,
                     'sms-template' => 'tenant-default',
-                    'mobile-phone' => '0484371494',
+                    'mobile-phone' => '0484371494'
                 ],
             ], $this->authenticateAsGuest())
             ->assertStatus(200);
@@ -717,5 +715,34 @@ class InviteApplicantServiceTest extends TenantedTestCase
         });
 
         SmsSender::assertNothingSent();
+    }
+
+    /** @test */
+    public function it_allows_a_valid_body_url_to_send_sms()
+    {
+        SmsSender::fake();
+
+        config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
+
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')->state('guest')->create();
+
+        $this
+            ->postJson(route('run-service', 'invite'), [
+                'data' => [
+                    'application' => $application->guid,
+                    'email' => 'joy.tapar@nodifi.test',
+                    'email-template' => null,
+                    'sms-template' => 'tenant-default',
+                    'mobile-phone' => '0484371494',
+                    'redirect-url' => 'https://nodifi.nodificloud.test/some/path',
+                ],
+            ], $this->authenticateAsGuest())
+            ->assertStatus(200);
+
+        SmsSender::assertSent(function ($sms) use($application) {
+            return $sms['mobile_number'] == '0484371494'
+            && Str::contains($sms['sms_text'], "https://nodifi.nodificloud.test/some/path?app={$application->guid}&token=");
+        });
     }
 }
