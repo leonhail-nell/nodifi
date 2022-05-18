@@ -17,6 +17,9 @@ class OtherCommitment extends FlexibleDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
+    /** @var float|int|null */
+    public $amount;
+
     public ?DateTimeImmutable $endDate;
 
     public ?DateTimeImmutable $startDate;
@@ -26,8 +29,6 @@ class OtherCommitment extends FlexibleDataTransferObject
     public ?OtherCommitmentCategory $category;
 
     public ?PercentOwned $percentResponsible;
-
-    public ?float $amount;
 
     public ?string $description;
 

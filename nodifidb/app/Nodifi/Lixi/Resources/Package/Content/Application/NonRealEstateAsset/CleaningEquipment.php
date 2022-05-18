@@ -13,6 +13,9 @@ class CleaningEquipment extends FlexibleDataTransferObject
 {
     public ?string $x_GoodToBeUsedAddress;
 
+    /** @var float|int|null */
+    public $effectiveLife;
+
     public ?CleaningEquipmentType $type;
 
     public ?Condition $condition;
@@ -22,8 +25,6 @@ class CleaningEquipment extends FlexibleDataTransferObject
     public ?GoodToBeUsedLocation $goodToBeUsedLocation;
 
     public ?UsageUnitOfMeasurement $usageUnitOfMeasurement;
-
-    public ?float $effectiveLife;
 
     public ?int $age;
 

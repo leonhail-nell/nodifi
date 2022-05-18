@@ -19,6 +19,27 @@ class ServiceabilityResults extends FlexibleDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
+    /** @var float|int|null */
+    public $DSR;
+
+    /** @var float|int|null */
+    public $DTI;
+
+    /** @var float|int|null */
+    public $LTI;
+
+    /** @var float|int|null */
+    public $MRIM;
+
+    /** @var float|int|null */
+    public $NSR;
+
+    /** @var float|int|null */
+    public $maximumLoanAmount;
+
+    /** @var float|int|null */
+    public $maximumRepaymentAmount;
+
     public ?NetDisposableIncome $netDisposableIncome;
 
     public ?RepaymentFrequency $maximumRepaymentFrequency;
@@ -34,20 +55,6 @@ class ServiceabilityResults extends FlexibleDataTransferObject
     public ?TotalUserStatedLivingExpenses $totalUserStatedLivingExpenses;
 
     public ?YesNo $serviceable;
-
-    public ?float $DSR;
-
-    public ?float $DTI;
-
-    public ?float $LTI;
-
-    public ?float $MRIM;
-
-    public ?float $NSR;
-
-    public ?float $maximumLoanAmount;
-
-    public ?float $maximumRepaymentAmount;
 
     public ?string $groupIdentifier;
 

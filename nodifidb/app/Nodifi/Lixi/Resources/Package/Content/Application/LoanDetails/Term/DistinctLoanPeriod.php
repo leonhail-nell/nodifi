@@ -19,6 +19,15 @@ class DistinctLoanPeriod extends FlexibleDataTransferObject
 
     public ?string $x_RateComposition;
 
+    /** @var float|int|null */
+    public $totalFeesAmount;
+
+    /** @var float|int|null */
+    public $totalInterestAmount;
+
+    /** @var float|int|null */
+    public $totalRepaymentsAmount;
+
     public ?DateTimeImmutable $endDate;
 
     public ?DateTimeImmutable $startDate;
@@ -28,12 +37,6 @@ class DistinctLoanPeriod extends FlexibleDataTransferObject
     public ?InterestType $interestType;
 
     public ?PaymentType $paymentType;
-
-    public ?float $totalFeesAmount;
-
-    public ?float $totalInterestAmount;
-
-    public ?float $totalRepaymentsAmount;
 
     public ?int $totalRepayments;
 

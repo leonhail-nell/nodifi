@@ -18,6 +18,12 @@ class MotorVehicle extends FlexibleDataTransferObject
 
     public ?string $x_GoodToBeUsedAddress;
 
+    /** @var float|int|null */
+    public $effectiveLife;
+
+    /** @var float|int|null */
+    public $engineCapacity;
+
     public ?AuState $registeredInState;
 
     public ?Condition $condition;
@@ -31,10 +37,6 @@ class MotorVehicle extends FlexibleDataTransferObject
     public ?VehicleSubtype $subtype;
 
     public ?VehicleType $type;
-
-    public ?float $effectiveLife;
-
-    public ?float $engineCapacity;
 
     public ?int $age;
 

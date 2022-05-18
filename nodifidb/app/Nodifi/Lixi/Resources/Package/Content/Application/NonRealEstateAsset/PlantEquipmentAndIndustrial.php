@@ -13,6 +13,9 @@ class PlantEquipmentAndIndustrial extends FlexibleDataTransferObject
 {
     public ?string $x_GoodToBeUsedAddress;
 
+    /** @var float|int|null */
+    public $effectiveLife;
+
     public ?Condition $condition;
 
     public ?ExcessUsageCalculationMethod $excessUsageCalculationMethod;
@@ -22,8 +25,6 @@ class PlantEquipmentAndIndustrial extends FlexibleDataTransferObject
     public ?PlantEquipmentAndIndustrialType $type;
 
     public ?UsageUnitOfMeasurement $usageUnitOfMeasurement;
-
-    public ?float $effectiveLife;
 
     public ?int $age;
 

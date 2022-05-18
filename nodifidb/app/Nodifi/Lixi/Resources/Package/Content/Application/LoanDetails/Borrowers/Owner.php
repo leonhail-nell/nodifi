@@ -12,9 +12,10 @@ class Owner extends FlexibleDataTransferObject
 
     public ?string $x_Party;
 
-    public ?YesNo $primaryBorrower;
+    /** @var float|int|null */
+    public $percent;
 
-    public ?float $percent;
+    public ?YesNo $primaryBorrower;
 
     public ?string $relationshipTypeCode;
 

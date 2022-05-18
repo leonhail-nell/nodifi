@@ -11,5 +11,6 @@ class Shareholder extends FlexibleDataTransferObject
 
     public ?string $x_Shareholder;
 
-    public ?float $percentOwned;
+    /** @var float|int|null */
+    public $percentOwned;
 }

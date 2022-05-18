@@ -7,9 +7,10 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class Arrears extends FlexibleDataTransferObject
 {
-    public ?YesNo $toBePaidOut;
+    /** @var float|int|null */
+    public $amount;
 
-    public ?float $amount;
+    public ?YesNo $toBePaidOut;
 
     public ?int $numberOfMissedPayments;
 

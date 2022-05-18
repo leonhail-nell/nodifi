@@ -14,15 +14,17 @@ class EstimatedValue extends FlexibleDataTransferObject
 
     public ?string $x_Valuer;
 
+    /** @var float|int|null */
+    public $estimatedCGTLiability;
+
+    /** @var float|int|null */
+    public $value;
+
     public ?DateTimeImmutable $valuedDate;
 
     public ?EstimateBasisRealEstateAsset $estimateBasis;
 
     public ?EstimateMethodology $estimateMethodology;
-
-    public ?float $estimatedCGTLiability;
-
-    public ?float $value;
 
     public function __construct(array $parameters = [])
     {

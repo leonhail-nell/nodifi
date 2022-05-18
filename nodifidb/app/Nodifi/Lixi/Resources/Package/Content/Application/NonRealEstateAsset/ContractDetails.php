@@ -14,6 +14,54 @@ class ContractDetails extends FlexibleDataTransferObject
 
     public ?string $x_Vendor;
 
+    /** @var float|int|null */
+    public $GSTAmount;
+
+    /** @var float|int|null */
+    public $contractPriceAmount;
+
+    /** @var float|int|null */
+    public $depositAmount;
+
+    /** @var float|int|null */
+    public $depositPaid;
+
+    /** @var float|int|null */
+    public $inputTaxCredit;
+
+    /** @var float|int|null */
+    public $insurancePremium;
+
+    /** @var float|int|null */
+    public $luxuryCarTax;
+
+    /** @var float|int|null */
+    public $netTradeIn;
+
+    /** @var float|int|null */
+    public $nonClaimableGST;
+
+    /** @var float|int|null */
+    public $onRoadCosts;
+
+    /** @var float|int|null */
+    public $otherCost;
+
+    /** @var float|int|null */
+    public $registrationCost;
+
+    /** @var float|int|null */
+    public $stampDuty;
+
+    /** @var float|int|null */
+    public $totalCost;
+
+    /** @var float|int|null */
+    public $tradeInAmount;
+
+    /** @var float|int|null */
+    public $tradeInExistingFinance;
+
     public ?DateTimeImmutable $contractDate;
 
     public ?DateTimeImmutable $estimatedSettlementDate;
@@ -23,38 +71,6 @@ class ContractDetails extends FlexibleDataTransferObject
     public ?YesNo $GSTInclusive;
 
     public ?YesNo $GSTOverwritten;
-
-    public ?float $GSTAmount;
-
-    public ?float $contractPriceAmount;
-
-    public ?float $depositAmount;
-
-    public ?float $depositPaid;
-
-    public ?float $inputTaxCredit;
-
-    public ?float $insurancePremium;
-
-    public ?float $luxuryCarTax;
-
-    public ?float $netTradeIn;
-
-    public ?float $nonClaimableGST;
-
-    public ?float $onRoadCosts;
-
-    public ?float $otherCost;
-
-    public ?float $registrationCost;
-
-    public ?float $stampDuty;
-
-    public ?float $totalCost;
-
-    public ?float $tradeInAmount;
-
-    public ?float $tradeInExistingFinance;
 
     public function __construct(array $parameters = [])
     {

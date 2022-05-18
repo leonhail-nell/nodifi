@@ -14,9 +14,10 @@ class Settlement extends FlexibleDataTransferObject
 
     public ?string $x_SettlementBookingAddress;
 
-    public ?DateTimeImmutable $settlementBookingDateTime;
+    /** @var float|int|null */
+    public $payoutFigure;
 
-    public ?float $payoutFigure;
+    public ?DateTimeImmutable $settlementBookingDateTime;
 
     public ?string $settlementReferenceNumber;
 

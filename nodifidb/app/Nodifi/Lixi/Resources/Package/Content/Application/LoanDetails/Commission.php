@@ -11,21 +11,26 @@ class Commission extends FlexibleDataTransferObject
 {
     use Sequenced;
 
+    /** @var float|int|null */
+    public $GSTAmount;
+
+    /** @var float|int|null */
+    public $ITCAmount;
+
+    /** @var float|int|null */
+    public $commissionAmount;
+
+    /** @var float|int|null */
+    public $trail;
+
+    /** @var float|int|null */
+    public $upfrontPayment;
+
     public ?CommissionStructure $commissionStructure;
 
     public ?YesNo $commissionPaid;
 
     public ?YesNo $thirdPartyReferee;
-
-    public ?float $GSTAmount;
-
-    public ?float $ITCAmount;
-
-    public ?float $commissionAmount;
-
-    public ?float $trail;
-
-    public ?float $upfrontPayment;
 
     public ?string $otherCommissionStructureDescription;
 

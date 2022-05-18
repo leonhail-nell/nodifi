@@ -15,21 +15,26 @@ class Payment extends FlexibleDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
+    /** @var float|int|null */
+    public $GSTAmount;
+
+    /** @var float|int|null */
+    public $GSTRebateAmount;
+
+    /** @var float|int|null */
+    public $amount;
+
+    /** @var float|int|null */
+    public $capitalisedInterestAmount;
+
+    /** @var float|int|null */
+    public $stampDutyAmount;
+
     public ?DateTimeImmutable $date;
 
     public ?YesNo $GSTOnTermChargesIncluded;
 
     public ?YesNo $GSTRebateAmountReplacingPayment;
-
-    public ?float $GSTAmount;
-
-    public ?float $GSTRebateAmount;
-
-    public ?float $amount;
-
-    public ?float $capitalisedInterestAmount;
-
-    public ?float $stampDutyAmount;
 
     public function __construct(array $parameters = [])
     {

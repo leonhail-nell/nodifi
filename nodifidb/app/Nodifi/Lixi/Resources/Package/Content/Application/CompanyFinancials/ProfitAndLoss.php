@@ -6,37 +6,54 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class ProfitAndLoss extends FlexibleDataTransferObject
 {
-    public ?float $EBIT;
+    /** @var float|int|null */
+    public $EBIT;
 
-    public ?float $EBITDA;
+    /** @var float|int|null */
+    public $EBITDA;
 
-    public ?float $amortisationExpense;
+    /** @var float|int|null */
+    public $amortisationExpense;
 
-    public ?float $costOfGoodsSold;
+    /** @var float|int|null */
+    public $costOfGoodsSold;
 
-    public ?float $depreciationExpense;
+    /** @var float|int|null */
+    public $depreciationExpense;
 
-    public ?float $grossProfit;
+    /** @var float|int|null */
+    public $grossProfit;
 
-    public ?float $incomeTax;
+    /** @var float|int|null */
+    public $incomeTax;
 
-    public ?float $interestExpense;
+    /** @var float|int|null */
+    public $interestExpense;
 
-    public ?float $leaseExpenses;
+    /** @var float|int|null */
+    public $leaseExpenses;
 
-    public ?float $netProfitBeforeTax;
+    /** @var float|int|null */
+    public $netProfitBeforeTax;
 
-    public ?float $nonCashBenefits;
+    /** @var float|int|null */
+    public $nonCashBenefits;
 
-    public ?float $nonRecurringExpenses;
+    /** @var float|int|null */
+    public $nonRecurringExpenses;
 
-    public ?float $nonRecurringIncome;
+    /** @var float|int|null */
+    public $nonRecurringIncome;
 
-    public ?float $operatingExpenses;
+    /** @var float|int|null */
+    public $operatingExpenses;
 
-    public ?float $paymentsToDirectors;
+    /** @var float|int|null */
+    public $paymentsToDirectors;
 
-    public ?float $sales;
+    /** @var float|int|null */
+    public $sales;
 
-    public ?float $totalExpenses;
+    /** @var float|int|null */
+    public $totalExpenses;
 }

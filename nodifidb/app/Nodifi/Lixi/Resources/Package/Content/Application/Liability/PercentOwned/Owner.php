@@ -12,9 +12,10 @@ class Owner extends FlexibleDataTransferObject
 
     public ?string $x_Party;
 
-    public ?ApplicantType $ownerType;
+    /** @var float|int|null */
+    public $percent;
 
-    public ?float $percent;
+    public ?ApplicantType $ownerType;
 
     public function __construct(array $parameters = [])
     {

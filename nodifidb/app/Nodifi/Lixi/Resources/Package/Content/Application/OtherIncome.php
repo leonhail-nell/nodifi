@@ -26,6 +26,18 @@ class OtherIncome extends FlexibleDataTransferObject
 
     public ?string $x_Asset;
 
+    /** @var float|int|null */
+    public $GSTAmount;
+
+    /** @var float|int|null */
+    public $amount;
+
+    /** @var float|int|null */
+    public $netAmount;
+
+    /** @var float|int|null */
+    public $previousYearAmount;
+
     public ?CountryCode $country;
 
     public ?CurrencyCode $primaryForeignCurrency;
@@ -55,14 +67,6 @@ class OtherIncome extends FlexibleDataTransferObject
     public ?YesNo $proofSighted;
 
     public ?YesNo $taxed;
-
-    public ?float $GSTAmount;
-
-    public ?float $amount;
-
-    public ?float $netAmount;
-
-    public ?float $previousYearAmount;
 
     public ?int $numberOfRepeats;
 

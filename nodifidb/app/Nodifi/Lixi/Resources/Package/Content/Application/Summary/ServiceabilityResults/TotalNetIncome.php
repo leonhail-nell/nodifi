@@ -7,9 +7,10 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class TotalNetIncome extends FlexibleDataTransferObject
 {
-    public ?FrequencyShort $frequency;
+    /** @var float|int|null */
+    public $amount;
 
-    public ?float $amount;
+    public ?FrequencyShort $frequency;
 
     public function __construct(array $parameters = [])
     {

@@ -6,7 +6,9 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class DeclaredIncome extends FlexibleDataTransferObject
 {
-    public ?float $incomeAmount;
+    /** @var float|int|null */
+    public $incomeAmount;
 
-    public ?float $netIncomeAmount;
+    /** @var float|int|null */
+    public $netIncomeAmount;
 }

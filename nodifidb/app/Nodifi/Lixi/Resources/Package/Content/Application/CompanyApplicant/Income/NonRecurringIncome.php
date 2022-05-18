@@ -10,9 +10,10 @@ class NonRecurringIncome extends FlexibleDataTransferObject
 {
     use Sequenced;
 
-    public ?NonRecurringIncomeType $type;
+    /** @var float|int|null */
+    public $amount;
 
-    public ?float $amount;
+    public ?NonRecurringIncomeType $type;
 
     public ?string $description;
 

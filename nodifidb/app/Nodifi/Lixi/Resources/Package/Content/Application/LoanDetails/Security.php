@@ -15,11 +15,12 @@ class Security extends FlexibleDataTransferObject
 
     public ?string $x_Security;
 
+    /** @var float|int|null */
+    public $allocatedAmount;
+
     public ?SecurityAgreement $securityAgreement;
 
     public ?SecurityPriority $priority;
-
-    public ?float $allocatedAmount;
 
     public function __construct(array $parameters = [])
     {

@@ -12,11 +12,12 @@ class ATOIncomeStatement extends FlexibleDataTransferObject
     use ParsesDates;
     use Sequenced;
 
+    /** @var float|int|null */
+    public $grossIncome;
+
     public ?DateTimeImmutable $endDate;
 
     public ?DateTimeImmutable $startDate;
-
-    public ?float $grossIncome;
 
     public function __construct(array $parameters = [])
     {

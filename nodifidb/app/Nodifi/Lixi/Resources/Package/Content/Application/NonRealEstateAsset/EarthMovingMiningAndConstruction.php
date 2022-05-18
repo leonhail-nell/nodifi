@@ -14,6 +14,9 @@ class EarthMovingMiningAndConstruction extends FlexibleDataTransferObject
 {
     public ?string $x_GoodToBeUsedAddress;
 
+    /** @var float|int|null */
+    public $effectiveLife;
+
     public ?Condition $condition;
 
     public ?EarthMovingMiningAndConstructionSubtype $subtype;
@@ -25,8 +28,6 @@ class EarthMovingMiningAndConstruction extends FlexibleDataTransferObject
     public ?GoodToBeUsedLocation $goodToBeUsedLocation;
 
     public ?UsageUnitOfMeasurement $usageUnitOfMeasurement;
-
-    public ?float $effectiveLife;
 
     public ?int $age;
 

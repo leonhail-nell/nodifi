@@ -16,6 +16,9 @@ class Aircraft extends FlexibleDataTransferObject
 
     public ?string $x_GoodToBeUsedAddress;
 
+    /** @var float|int|null */
+    public $effectiveLife;
+
     public ?AircraftType $type;
 
     public ?Condition $condition;
@@ -25,8 +28,6 @@ class Aircraft extends FlexibleDataTransferObject
     public ?ExcessUsageCalculationMethod $excessUsageCalculationMethod;
 
     public ?UsageUnitOfMeasurement $usageUnitOfMeasurement;
-
-    public ?float $effectiveLife;
 
     public ?int $age;
 

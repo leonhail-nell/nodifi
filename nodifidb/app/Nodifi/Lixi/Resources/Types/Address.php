@@ -21,6 +21,12 @@ class Address extends FlexibleDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
+    /** @var float|int|null */
+    public $latitude;
+
+    /** @var float|int|null */
+    public $longitude;
+
     public ?AddressType $type;
 
     public ?AuState $australianState;
@@ -40,10 +46,6 @@ class Address extends FlexibleDataTransferObject
     public ?Standard $standard;
 
     public ?YesNo $TBAAddress;
-
-    public ?float $latitude;
-
-    public ?float $longitude;
 
     public ?string $GNAF_ID;
 

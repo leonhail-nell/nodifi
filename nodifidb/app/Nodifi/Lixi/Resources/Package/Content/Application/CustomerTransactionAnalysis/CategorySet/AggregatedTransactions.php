@@ -13,13 +13,15 @@ class AggregatedTransactions extends FlexibleDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
+    /** @var float|int|null */
+    public $amount;
+
+    /** @var float|int|null */
+    public $amountOnMonthlyBasis;
+
     public ?AggregatedTransactionsCategoryType $category;
 
     public ?TransactionType $type;
-
-    public ?float $amount;
-
-    public ?float $amountOnMonthlyBasis;
 
     public ?string $otherCategory;
 

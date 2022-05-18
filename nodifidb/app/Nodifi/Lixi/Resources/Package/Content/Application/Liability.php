@@ -35,6 +35,63 @@ class Liability extends FlexibleDataTransferObject
 
     public ?string $x_CustomerTransactionAnalysis;
 
+    /** @var float|int|null */
+    public $LVR;
+
+    /** @var float|int|null */
+    public $accelerationPercentage;
+
+    /** @var float|int|null */
+    public $annualInterestRate;
+
+    /** @var float|int|null */
+    public $availableForRedrawAmount;
+
+    /** @var float|int|null */
+    public $balloonRepaymentAmount;
+
+    /** @var float|int|null */
+    public $clearingFromOtherSourceAmount;
+
+    /** @var float|int|null */
+    public $clearingFromThisLoanAmount;
+
+    /** @var float|int|null */
+    public $creditLimit;
+
+    /** @var float|int|null */
+    public $inAdvanceAmount;
+
+    /** @var float|int|null */
+    public $minimumRepaymentRate;
+
+    /** @var float|int|null */
+    public $negativelyGearedPercentage;
+
+    /** @var float|int|null */
+    public $newLimit;
+
+    /** @var float|int|null */
+    public $nonCapitalisedInterest;
+
+    /** @var float|int|null */
+    public $originalAmount;
+
+    /** @var float|int|null */
+    public $outstandingBalance;
+
+    /** @var float|int|null */
+    public $refinanceAmount;
+
+    /** @var float|int|null */
+    public $refinanceCosts;
+
+    /** @var float|int|null */
+    public $revertInterestRate;
+
+    /** @var float|int|null */
+    public $undrawnAmount;
+
     public ?AmountInForeignCurrency $originalAmountRequestedInForeignCurrency;
 
     public ?Arrears $arrears;
@@ -114,44 +171,6 @@ class Liability extends FlexibleDataTransferObject
     public ?YesNo $verified;
 
     public ?YesNo $writtenOff;
-
-    public ?float $LVR;
-
-    public ?float $accelerationPercentage;
-
-    public ?float $annualInterestRate;
-
-    public ?float $availableForRedrawAmount;
-
-    public ?float $balloonRepaymentAmount;
-
-    public ?float $clearingFromOtherSourceAmount;
-
-    public ?float $clearingFromThisLoanAmount;
-
-    public ?float $creditLimit;
-
-    public ?float $inAdvanceAmount;
-
-    public ?float $minimumRepaymentRate;
-
-    public ?float $negativelyGearedPercentage;
-
-    public ?float $newLimit;
-
-    public ?float $nonCapitalisedInterest;
-
-    public ?float $originalAmount;
-
-    public ?float $outstandingBalance;
-
-    public ?float $refinanceAmount;
-
-    public ?float $refinanceCosts;
-
-    public ?float $revertInterestRate;
-
-    public ?float $undrawnAmount;
 
     public ?string $creditRiskGrade;
 

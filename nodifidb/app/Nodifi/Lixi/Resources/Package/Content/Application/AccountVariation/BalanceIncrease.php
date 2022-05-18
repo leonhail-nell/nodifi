@@ -10,11 +10,13 @@ class BalanceIncrease extends FlexibleDataTransferObject
 {
     use ParsesDates;
 
+    /** @var float|int|null */
+    public $increaseAmount;
+
+    /** @var float|int|null */
+    public $newBalance;
+
     public ?DateTimeImmutable $actionDate;
-
-    public ?float $increaseAmount;
-
-    public ?float $newBalance;
 
     public function __construct(array $parameters = [])
     {

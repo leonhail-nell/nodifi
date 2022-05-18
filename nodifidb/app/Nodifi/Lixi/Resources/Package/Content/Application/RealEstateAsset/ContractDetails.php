@@ -13,6 +13,27 @@ class ContractDetails extends FlexibleDataTransferObject
 
     public ?string $x_Vendor;
 
+    /** @var float|int|null */
+    public $contractPriceAmount;
+
+    /** @var float|int|null */
+    public $depositAmount;
+
+    /** @var float|int|null */
+    public $depositPaid;
+
+    /** @var float|int|null */
+    public $depositPaidConstruction;
+
+    /** @var float|int|null */
+    public $depositPaidLand;
+
+    /** @var float|int|null */
+    public $depositPercentageRequested;
+
+    /** @var float|int|null */
+    public $transferOfLandAmount;
+
     public ?DateTimeImmutable $contractDate;
 
     public ?DateTimeImmutable $estimatedSettlementDate;
@@ -24,20 +45,6 @@ class ContractDetails extends FlexibleDataTransferObject
     public ?YesNo $earlyReleaseOfDepositAuthorityRequested;
 
     public ?YesNo $licencedRealEstateAgentContract;
-
-    public ?float $contractPriceAmount;
-
-    public ?float $depositAmount;
-
-    public ?float $depositPaid;
-
-    public ?float $depositPaidConstruction;
-
-    public ?float $depositPaidLand;
-
-    public ?float $depositPercentageRequested;
-
-    public ?float $transferOfLandAmount;
 
     public function __construct(array $parameters = [])
     {

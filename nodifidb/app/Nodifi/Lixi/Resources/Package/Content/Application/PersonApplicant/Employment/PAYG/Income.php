@@ -9,6 +9,54 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class Income extends FlexibleDataTransferObject
 {
+    /** @var float|int|null */
+    public $bonusAmount;
+
+    /** @var float|int|null */
+    public $carAllowanceAmount;
+
+    /** @var float|int|null */
+    public $commissionAmount;
+
+    /** @var float|int|null */
+    public $grossRegularOvertimeAmount;
+
+    /** @var float|int|null */
+    public $grossSalaryAmount;
+
+    /** @var float|int|null */
+    public $netBonusAmount;
+
+    /** @var float|int|null */
+    public $netCarAllowanceAmount;
+
+    /** @var float|int|null */
+    public $netCommissionAmount;
+
+    /** @var float|int|null */
+    public $netRegularOvertimeAmount;
+
+    /** @var float|int|null */
+    public $netSalaryAmount;
+
+    /** @var float|int|null */
+    public $netWorkAllowanceAmount;
+
+    /** @var float|int|null */
+    public $netWorkersCompensationAmount;
+
+    /** @var float|int|null */
+    public $otherFringeBenefitAmount;
+
+    /** @var float|int|null */
+    public $permanentAllowanceAmount;
+
+    /** @var float|int|null */
+    public $workAllowanceAmount;
+
+    /** @var float|int|null */
+    public $workersCompensationAmount;
+
     public ?FrequencyShort $bonusFrequency;
 
     public ?FrequencyShort $carAllowanceFrequency;
@@ -48,38 +96,6 @@ class Income extends FlexibleDataTransferObject
     public ?YesNo $proofSighted;
 
     public ?YesNo $workAllowanceAmountConditionOfEmployment;
-
-    public ?float $bonusAmount;
-
-    public ?float $carAllowanceAmount;
-
-    public ?float $commissionAmount;
-
-    public ?float $grossRegularOvertimeAmount;
-
-    public ?float $grossSalaryAmount;
-
-    public ?float $netBonusAmount;
-
-    public ?float $netCarAllowanceAmount;
-
-    public ?float $netCommissionAmount;
-
-    public ?float $netRegularOvertimeAmount;
-
-    public ?float $netSalaryAmount;
-
-    public ?float $netWorkAllowanceAmount;
-
-    public ?float $netWorkersCompensationAmount;
-
-    public ?float $otherFringeBenefitAmount;
-
-    public ?float $permanentAllowanceAmount;
-
-    public ?float $workAllowanceAmount;
-
-    public ?float $workersCompensationAmount;
 
     public function __construct(array $parameters = [])
     {

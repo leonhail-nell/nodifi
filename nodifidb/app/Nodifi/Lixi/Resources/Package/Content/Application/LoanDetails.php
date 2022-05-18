@@ -35,6 +35,33 @@ class LoanDetails extends FlexibleDataTransferObject
 
     public ?string $x_MasterAgreement;
 
+    /** @var float|int|null */
+    public $LVR;
+
+    /** @var float|int|null */
+    public $accelerationPercentage;
+
+    /** @var float|int|null */
+    public $amountRequested;
+
+    /** @var float|int|null */
+    public $amountRequestedInclusive;
+
+    /** @var float|int|null */
+    public $amountToBeFinanced;
+
+    /** @var float|int|null */
+    public $balloonRepaymentAmount;
+
+    /** @var float|int|null */
+    public $minimumRepaymentRate;
+
+    /** @var float|int|null */
+    public $proposedAnnualInterestRate;
+
+    /** @var float|int|null */
+    public $revertInterestRate;
+
     public ?AmountInForeignCurrency $amountRequestedInForeignCurrency;
 
     public ?AuthorityToOperate $authorityToOperate;
@@ -100,24 +127,6 @@ class LoanDetails extends FlexibleDataTransferObject
     public ?YesNo $secured;
 
     public ?YesNo $taxDeductible;
-
-    public ?float $LVR;
-
-    public ?float $accelerationPercentage;
-
-    public ?float $amountRequested;
-
-    public ?float $amountRequestedInclusive;
-
-    public ?float $amountToBeFinanced;
-
-    public ?float $balloonRepaymentAmount;
-
-    public ?float $minimumRepaymentRate;
-
-    public ?float $proposedAnnualInterestRate;
-
-    public ?float $revertInterestRate;
 
     public ?string $loyaltyProgramNumber;
 

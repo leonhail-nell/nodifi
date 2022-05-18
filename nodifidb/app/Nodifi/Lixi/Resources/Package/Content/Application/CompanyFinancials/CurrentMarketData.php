@@ -6,9 +6,12 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class CurrentMarketData extends FlexibleDataTransferObject
 {
-    public ?float $valueOfCommonEquity;
+    /** @var float|int|null */
+    public $valueOfCommonEquity;
 
-    public ?float $valueOfMinorityInterests;
+    /** @var float|int|null */
+    public $valueOfMinorityInterests;
 
-    public ?float $valueOfPreferredEquity;
+    /** @var float|int|null */
+    public $valueOfPreferredEquity;
 }

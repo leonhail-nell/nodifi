@@ -20,6 +20,9 @@ class NeedsAnalysis extends FlexibleDataTransferObject
 {
     use UniquelyIdentified;
 
+    /** @var float|int|null */
+    public $loanAmountSought;
+
     public ?BenefitToApplicants $benefitToApplicants;
 
     public ?ClientMandateDetails $clientMandateDetails;
@@ -41,8 +44,6 @@ class NeedsAnalysis extends FlexibleDataTransferObject
     public ?RetirementDetails $retirementDetails;
 
     public ?YesNo $clientMandate;
-
-    public ?float $loanAmountSought;
 
     public ?string $loanTermSoughtDescription;
 

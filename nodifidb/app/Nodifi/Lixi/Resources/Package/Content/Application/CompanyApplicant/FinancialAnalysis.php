@@ -7,9 +7,10 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class FinancialAnalysis extends FlexibleDataTransferObject
 {
-    public ?YesNo $completeFinancialAnalysis;
+    /** @var float|int|null */
+    public $annualPaymentOnCommitments;
 
-    public ?float $annualPaymentOnCommitments;
+    public ?YesNo $completeFinancialAnalysis;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\FinancialAnalysis\CompanyFinancials[]|null */
     public ?array $companyFinancials;

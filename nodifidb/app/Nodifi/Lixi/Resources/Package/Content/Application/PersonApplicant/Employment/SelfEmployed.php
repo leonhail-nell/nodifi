@@ -32,6 +32,9 @@ class SelfEmployed extends FlexibleDataTransferObject
 
     public ?string $x_Employer;
 
+    /** @var float|int|null */
+    public $averageHoursPerWeek;
+
     public ?AbsOccupationCode $occupationCode;
 
     public ?AnzscoOccupationCode $ANZSCOOccupationCode;
@@ -63,8 +66,6 @@ class SelfEmployed extends FlexibleDataTransferObject
     public ?IncomeStatusOnOrBeforeSettlement $incomeStatusOnOrBeforeSettlement;
 
     public ?SelfEmployedBasis $basis;
-
-    public ?float $averageHoursPerWeek;
 
     public ?string $occupation;
 

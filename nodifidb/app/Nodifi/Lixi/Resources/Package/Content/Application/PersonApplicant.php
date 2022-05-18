@@ -49,6 +49,12 @@ class PersonApplicant extends FlexibleDataTransferObject
 
     public ?string $x_Solicitor;
 
+    /** @var float|int|null */
+    public $monthsInCurrentProfession;
+
+    /** @var float|int|null */
+    public $yearsInCurrentProfession;
+
     public ?ApplicantType $applicantType;
 
     public ?Contact $contact;
@@ -168,10 +174,6 @@ class PersonApplicant extends FlexibleDataTransferObject
     public ?YesNo $underDuress;
 
     public ?YesNo $understandApplication;
-
-    public ?float $monthsInCurrentProfession;
-
-    public ?float $yearsInCurrentProfession;
 
     public ?string $CRMReferenceNumber;
 

@@ -8,13 +8,15 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class ReduceLimit extends FlexibleDataTransferObject
 {
+    /** @var float|int|null */
+    public $limitReduction;
+
+    /** @var float|int|null */
+    public $newLimit;
+
     public ?AmountInForeignCurrency $newLimitRequestedInForeignCurrency;
 
     public ?YesNo $isNewLimitRequestedInForeignCurrency;
-
-    public ?float $limitReduction;
-
-    public ?float $newLimit;
 
     public function __construct(array $parameters = [])
     {

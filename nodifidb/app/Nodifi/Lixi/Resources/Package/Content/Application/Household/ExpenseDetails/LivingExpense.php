@@ -17,6 +17,9 @@ class LivingExpense extends FlexibleDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
+    /** @var float|int|null */
+    public $amount;
+
     public ?DateTimeImmutable $endDate;
 
     public ?DateTimeImmutable $startDate;
@@ -26,8 +29,6 @@ class LivingExpense extends FlexibleDataTransferObject
     public ?LivingExpenseCategory $category;
 
     public ?PercentOwned $percentResponsible;
-
-    public ?float $amount;
 
     public ?string $description;
 

@@ -20,6 +20,9 @@ class OtherExpense extends FlexibleDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
+    /** @var float|int|null */
+    public $amount;
+
     public ?Arrears $arrears;
 
     public ?DateTimeImmutable $endDate;
@@ -35,8 +38,6 @@ class OtherExpense extends FlexibleDataTransferObject
     public ?PercentOwned $percentOwned;
 
     public ?YesNo $hasArrears;
-
-    public ?float $amount;
 
     public ?string $description;
 

@@ -16,13 +16,14 @@ class Transaction extends FlexibleDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
+    /** @var float|int|null */
+    public $amount;
+
     public ?AggregatedTransactionsCategoryType $category;
 
     public ?DateTimeImmutable $date;
 
     public ?TransactionType $type;
-
-    public ?float $amount;
 
     public ?string $description;
 

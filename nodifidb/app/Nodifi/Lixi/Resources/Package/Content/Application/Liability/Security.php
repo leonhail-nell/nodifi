@@ -16,6 +16,9 @@ class Security extends FlexibleDataTransferObject
 
     public ?string $x_Security;
 
+    /** @var float|int|null */
+    public $priorityAmount;
+
     public ?SecurityAgreement $securityAgreement;
 
     public ?SecurityPriority $priority;
@@ -23,8 +26,6 @@ class Security extends FlexibleDataTransferObject
     public ?YesNo $requiresOriginalMortgageDocument;
 
     public ?YesNo $signedDocumentsRequired;
-
-    public ?float $priorityAmount;
 
     public ?string $mortgageNumber;
 

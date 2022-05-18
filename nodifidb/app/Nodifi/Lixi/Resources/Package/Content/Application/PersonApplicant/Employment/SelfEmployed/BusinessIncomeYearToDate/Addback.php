@@ -6,29 +6,41 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class Addback extends FlexibleDataTransferObject
 {
-    public ?float $allowances;
+    /** @var float|int|null */
+    public $allowances;
 
-    public ?float $amortisationOfGoodwill;
+    /** @var float|int|null */
+    public $amortisationOfGoodwill;
 
-    public ?float $bonus;
+    /** @var float|int|null */
+    public $bonus;
 
-    public ?float $carExpense;
+    /** @var float|int|null */
+    public $carExpense;
 
-    public ?float $carryForwardLosses;
+    /** @var float|int|null */
+    public $carryForwardLosses;
 
-    public ?float $depreciation;
+    /** @var float|int|null */
+    public $depreciation;
 
-    public ?float $interest;
+    /** @var float|int|null */
+    public $interest;
 
-    public ?float $lease;
+    /** @var float|int|null */
+    public $lease;
 
-    public ?float $nonCashBenefits;
+    /** @var float|int|null */
+    public $nonCashBenefits;
 
-    public ?float $nonRecurringExpenses;
+    /** @var float|int|null */
+    public $nonRecurringExpenses;
 
-    public ?float $salary;
+    /** @var float|int|null */
+    public $salary;
 
-    public ?float $superannuationExcess;
+    /** @var float|int|null */
+    public $superannuationExcess;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\SelfEmployed\BusinessIncomeYearToDate\Addback\OtherAddback[]|null */
     public ?array $otherAddback;

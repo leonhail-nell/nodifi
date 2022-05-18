@@ -8,11 +8,12 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class PricingDetails extends FlexibleDataTransferObject
 {
+    /** @var float|int|null */
+    public $financialInstitutionDiscount;
+
     public ?DiscountReason $discountReason;
 
     public ?FinancialInstitution $financialInstitution;
-
-    public ?float $financialInstitutionDiscount;
 
     public ?string $description;
 

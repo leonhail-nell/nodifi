@@ -10,9 +10,10 @@ class SourceOfWealth extends FlexibleDataTransferObject
 {
     use Sequenced;
 
-    public ?SourceOfFundsType $type;
+    /** @var float|int|null */
+    public $percentage;
 
-    public ?float $percentage;
+    public ?SourceOfFundsType $type;
 
     public ?string $detail;
 

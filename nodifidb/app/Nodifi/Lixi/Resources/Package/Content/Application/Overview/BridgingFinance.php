@@ -7,15 +7,19 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class BridgingFinance extends FlexibleDataTransferObject
 {
+    /** @var float|int|null */
+    public $capitalisedInterestAmount;
+
+    /** @var float|int|null */
+    public $endDebt;
+
+    /** @var float|int|null */
+    public $estimatedSellingCosts;
+
+    /** @var float|int|null */
+    public $peakDebt;
+
     public ?YesNo $capitaliseInterest;
-
-    public ?float $capitalisedInterestAmount;
-
-    public ?float $endDebt;
-
-    public ?float $estimatedSellingCosts;
-
-    public ?float $peakDebt;
 
     public ?int $bridgingTerm;
 

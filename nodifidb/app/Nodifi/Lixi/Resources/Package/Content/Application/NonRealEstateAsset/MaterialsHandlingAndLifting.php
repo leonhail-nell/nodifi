@@ -14,6 +14,9 @@ class MaterialsHandlingAndLifting extends FlexibleDataTransferObject
 {
     public ?string $x_GoodToBeUsedAddress;
 
+    /** @var float|int|null */
+    public $effectiveLife;
+
     public ?Condition $condition;
 
     public ?ExcessUsageCalculationMethod $excessUsageCalculationMethod;
@@ -25,8 +28,6 @@ class MaterialsHandlingAndLifting extends FlexibleDataTransferObject
     public ?MaterialsHandlingAndLiftingType $type;
 
     public ?UsageUnitOfMeasurement $usageUnitOfMeasurement;
-
-    public ?float $effectiveLife;
 
     public ?int $age;
 

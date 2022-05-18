@@ -10,9 +10,10 @@ class PurposeOfApplication extends FlexibleDataTransferObject
 {
     use Sequenced;
 
-    public ?PurposeOfApplication $purpose;
+    /** @var float|int|null */
+    public $amount;
 
-    public ?float $amount;
+    public ?PurposeOfApplication $purpose;
 
     public ?string $description;
 

@@ -6,7 +6,9 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class InterestRateRange extends FlexibleDataTransferObject
 {
-    public ?float $higherInterestRate;
+    /** @var float|int|null */
+    public $higherInterestRate;
 
-    public ?float $lowerInterestRate;
+    /** @var float|int|null */
+    public $lowerInterestRate;
 }

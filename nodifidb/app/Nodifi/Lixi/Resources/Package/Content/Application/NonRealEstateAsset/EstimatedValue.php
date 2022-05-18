@@ -9,23 +9,29 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class EstimatedValue extends FlexibleDataTransferObject
 {
+    /** @var float|int|null */
+    public $balloonRVAmount;
+
+    /** @var float|int|null */
+    public $balloonRVPercent;
+
+    /** @var float|int|null */
+    public $estimatedCGTLiability;
+
+    /** @var float|int|null */
+    public $minimumResidualValue;
+
+    /** @var float|int|null */
+    public $taxDepreciationRate;
+
+    /** @var float|int|null */
+    public $value;
+
     public ?BalloonRVInputPattern $balloonRVInputPattern;
 
     public ?EstimateBasisNonRealEstateAsset $estimateBasis;
 
     public ?TaxDepreciationMethod $taxDepreciationMethod;
-
-    public ?float $balloonRVAmount;
-
-    public ?float $balloonRVPercent;
-
-    public ?float $estimatedCGTLiability;
-
-    public ?float $minimumResidualValue;
-
-    public ?float $taxDepreciationRate;
-
-    public ?float $value;
 
     public function __construct(array $parameters = [])
     {

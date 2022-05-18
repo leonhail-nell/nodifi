@@ -17,6 +17,12 @@ class MasterAgreement extends FlexibleDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
+    /** @var float|int|null */
+    public $approvedLimit;
+
+    /** @var float|int|null */
+    public $masterFacilityLimit;
+
     public ?DateTimeImmutable $dateOfExecution;
 
     public ?DateTimeImmutable $endDate;
@@ -26,10 +32,6 @@ class MasterAgreement extends FlexibleDataTransferObject
     public ?MasterAgreementType $type;
 
     public ?PercentOwned $percentOwned;
-
-    public ?float $approvedLimit;
-
-    public ?float $masterFacilityLimit;
 
     public ?string $description;
 

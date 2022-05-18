@@ -17,11 +17,12 @@ class ContributionFunds extends FlexibleDataTransferObject
 
     public ?string $x_FundsHeldInAccount;
 
+    /** @var float|int|null */
+    public $amount;
+
     public ?ContributionFundsType $type;
 
     public ?YesNo $loan;
-
-    public ?float $amount;
 
     public ?string $description;
 

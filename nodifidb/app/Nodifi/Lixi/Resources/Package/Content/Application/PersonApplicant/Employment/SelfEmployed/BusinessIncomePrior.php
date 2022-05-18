@@ -15,6 +15,12 @@ class BusinessIncomePrior extends FlexibleDataTransferObject
 
     public ?string $x_Accountant;
 
+    /** @var float|int|null */
+    public $profitAfterTax;
+
+    /** @var float|int|null */
+    public $profitBeforeTax;
+
     public ?Addback $addback;
 
     public ?DateTimeImmutable $endDate;
@@ -28,10 +34,6 @@ class BusinessIncomePrior extends FlexibleDataTransferObject
     public ?YesNo $incomeGreaterThanPreviousYear;
 
     public ?YesNo $taxOfficeAssessments;
-
-    public ?float $profitAfterTax;
-
-    public ?float $profitBeforeTax;
 
     public function __construct(array $parameters = [])
     {

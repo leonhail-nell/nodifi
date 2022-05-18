@@ -42,6 +42,9 @@ class NonRealEstateAsset extends FlexibleDataTransferObject
 
     public ?string $x_VendorTaxInvoice;
 
+    /** @var float|int|null */
+    public $amountToBeReduced;
+
     public ?AgriculturalAsset $agriculturalAsset;
 
     public ?Aircraft $aircraft;
@@ -109,8 +112,6 @@ class NonRealEstateAsset extends FlexibleDataTransferObject
     public ?YesNo $toBeUsedAsSecurity;
 
     public ?YesNo $verified;
-
-    public ?float $amountToBeReduced;
 
     public ?string $assetReferenceNumber;
 

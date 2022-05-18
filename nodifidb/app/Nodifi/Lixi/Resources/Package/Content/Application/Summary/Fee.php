@@ -32,6 +32,15 @@ class Fee extends FlexibleDataTransferObject
 
     public ?string $x_Security;
 
+    /** @var float|int|null */
+    public $GSTAmount;
+
+    /** @var float|int|null */
+    public $ITCAmount;
+
+    /** @var float|int|null */
+    public $amount;
+
     public ?CreditCard $creditCard;
 
     public ?DateTimeImmutable $startDate;
@@ -63,12 +72,6 @@ class Fee extends FlexibleDataTransferObject
     public ?YesNo $paid;
 
     public ?YesNo $willNotBeRefundedConsent;
-
-    public ?float $GSTAmount;
-
-    public ?float $ITCAmount;
-
-    public ?float $amount;
 
     public ?int $numberOfRepeats;
 

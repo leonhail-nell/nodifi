@@ -7,7 +7,8 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class ClientMandateDetails extends FlexibleDataTransferObject
 {
-    public ?InterestRateRange $interestRateRange;
+    /** @var float|int|null */
+    public $LVRTarget;
 
-    public ?float $LVRTarget;
+    public ?InterestRateRange $interestRateRange;
 }

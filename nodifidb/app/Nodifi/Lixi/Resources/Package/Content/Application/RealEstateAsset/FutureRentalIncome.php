@@ -15,15 +15,17 @@ class FutureRentalIncome extends FlexibleDataTransferObject
 
     public ?string $x_Owner;
 
+    /** @var float|int|null */
+    public $grossRentalAmount;
+
+    /** @var float|int|null */
+    public $netRentalAmount;
+
     public ?DateTimeImmutable $startDate;
 
     public ?FrequencyFull $grossRentalFrequency;
 
     public ?FrequencyFull $netRentalFrequency;
-
-    public ?float $grossRentalAmount;
-
-    public ?float $netRentalAmount;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\FutureRentalIncome\PropertyPart[]|null */
     public ?array $propertyPart;

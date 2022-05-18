@@ -6,19 +6,27 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class Assets extends FlexibleDataTransferObject
 {
-    public ?float $cash;
+    /** @var float|int|null */
+    public $cash;
 
-    public ?float $cashAndCashEquivalents;
+    /** @var float|int|null */
+    public $cashAndCashEquivalents;
 
-    public ?float $intangibles;
+    /** @var float|int|null */
+    public $intangibles;
 
-    public ?float $inventory;
+    /** @var float|int|null */
+    public $inventory;
 
-    public ?float $tangibleAssets;
+    /** @var float|int|null */
+    public $tangibleAssets;
 
-    public ?float $totalAssets;
+    /** @var float|int|null */
+    public $totalAssets;
 
-    public ?float $totalCurrentAssets;
+    /** @var float|int|null */
+    public $totalCurrentAssets;
 
-    public ?float $tradeDebtors;
+    /** @var float|int|null */
+    public $tradeDebtors;
 }

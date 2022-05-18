@@ -8,15 +8,17 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class Commission extends FlexibleDataTransferObject
 {
+    /** @var float|int|null */
+    public $commissionAmount;
+
+    /** @var float|int|null */
+    public $trail;
+
     public ?CommissionStructure $commissionStructure;
 
     public ?YesNo $commissionPaid;
 
     public ?YesNo $thirdPartyReferee;
-
-    public ?float $commissionAmount;
-
-    public ?float $trail;
 
     public ?string $otherCommissionStructureDescription;
 

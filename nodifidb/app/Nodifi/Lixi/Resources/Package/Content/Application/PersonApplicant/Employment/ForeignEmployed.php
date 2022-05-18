@@ -24,6 +24,9 @@ class ForeignEmployed extends FlexibleDataTransferObject
 
     public ?string $x_Employer;
 
+    /** @var float|int|null */
+    public $averageHoursPerWeek;
+
     public ?DateTimeImmutable $endDate;
 
     public ?DateTimeImmutable $probationDateEnds;
@@ -49,8 +52,6 @@ class ForeignEmployed extends FlexibleDataTransferObject
     public ?YesNo $companyCar;
 
     public ?YesNo $onProbation;
-
-    public ?float $averageHoursPerWeek;
 
     public ?string $GICSCode;
 

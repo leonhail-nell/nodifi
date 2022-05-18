@@ -11,7 +11,8 @@ class ConstructionStage extends FlexibleDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
-    public ?float $stageAmount;
+    /** @var float|int|null */
+    public $stageAmount;
 
     public ?string $stageDescription;
 }

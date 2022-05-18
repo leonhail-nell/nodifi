@@ -26,6 +26,9 @@ class PAYG extends FlexibleDataTransferObject
 
     public ?string $x_Employer;
 
+    /** @var float|int|null */
+    public $averageHoursPerWeek;
+
     public ?AbsOccupationCode $occupationCode;
 
     public ?AnzscoOccupationCode $ANZSCOOccupationCode;
@@ -57,8 +60,6 @@ class PAYG extends FlexibleDataTransferObject
     public ?YesNo $companyCar;
 
     public ?YesNo $onProbation;
-
-    public ?float $averageHoursPerWeek;
 
     public ?string $GICSCode;
 

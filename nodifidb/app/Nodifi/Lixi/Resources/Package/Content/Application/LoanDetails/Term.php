@@ -16,6 +16,21 @@ class Term extends FlexibleDataTransferObject
 {
     use ParsesDates;
 
+    /** @var float|int|null */
+    public $GSTOnTermCharges;
+
+    /** @var float|int|null */
+    public $termChargesAmount;
+
+    /** @var float|int|null */
+    public $totalFeesAmount;
+
+    /** @var float|int|null */
+    public $totalInterestAmount;
+
+    /** @var float|int|null */
+    public $totalRepaymentsAmount;
+
     public ?DateTimeImmutable $loanReviewDate;
 
     public ?Duration $loanReviewPeriod;
@@ -35,16 +50,6 @@ class Term extends FlexibleDataTransferObject
     public ?TotalTermType $totalTermType;
 
     public ?YesNo $GSTOnTermChargesCapitalised;
-
-    public ?float $GSTOnTermCharges;
-
-    public ?float $termChargesAmount;
-
-    public ?float $totalFeesAmount;
-
-    public ?float $totalInterestAmount;
-
-    public ?float $totalRepaymentsAmount;
 
     public ?int $interestTypeDuration;
 

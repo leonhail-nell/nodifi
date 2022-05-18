@@ -7,9 +7,10 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class CloseAccount extends FlexibleDataTransferObject
 {
-    public ?YesNo $destroyCard;
+    /** @var float|int|null */
+    public $payoutAmount;
 
-    public ?float $payoutAmount;
+    public ?YesNo $destroyCard;
 
     public function __construct(array $parameters = [])
     {

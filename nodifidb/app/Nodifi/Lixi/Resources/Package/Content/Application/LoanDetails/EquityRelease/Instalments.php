@@ -8,13 +8,15 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class Instalments extends FlexibleDataTransferObject
 {
+    /** @var float|int|null */
+    public $amountPerInstalment;
+
+    /** @var float|int|null */
+    public $indexRate;
+
     public ?InstalmentsFrequency $frequency;
 
     public ?YesNo $indexed;
-
-    public ?float $amountPerInstalment;
-
-    public ?float $indexRate;
 
     public ?int $numberOfInstalments;
 

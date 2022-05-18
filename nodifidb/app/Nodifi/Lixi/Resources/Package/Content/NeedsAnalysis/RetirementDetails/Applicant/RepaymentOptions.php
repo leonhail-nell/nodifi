@@ -15,6 +15,9 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class RepaymentOptions extends FlexibleDataTransferObject
 {
+    /** @var float|int|null */
+    public $totalLiability;
+
     public ?CoApplicantIncomeDetails $coApplicantIncomeDetails;
 
     public ?DownsizingHomeDetails $downsizingHomeDetails;
@@ -56,8 +59,6 @@ class RepaymentOptions extends FlexibleDataTransferObject
     public ?YesNo $superannuationLumpSumFollowingRetirement;
 
     public ?YesNo $workPastStatutoryRetirementAge;
-
-    public ?float $totalLiability;
 
     public ?string $allRepaymentStrategiesConsideredDescription;
 

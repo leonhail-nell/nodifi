@@ -13,6 +13,12 @@ class BusinessIncomeYearToDate extends FlexibleDataTransferObject
 {
     use ParsesDates;
 
+    /** @var float|int|null */
+    public $profitAfterTax;
+
+    /** @var float|int|null */
+    public $profitBeforeTax;
+
     public ?Addback $addback;
 
     public ?DateTimeImmutable $endDate;
@@ -22,10 +28,6 @@ class BusinessIncomeYearToDate extends FlexibleDataTransferObject
     public ?ForeignSourcedIncome $foreignSourcedIncome;
 
     public ?YesNo $hasForeignSourcedIncome;
-
-    public ?float $profitAfterTax;
-
-    public ?float $profitBeforeTax;
 
     public function __construct(array $parameters = [])
     {

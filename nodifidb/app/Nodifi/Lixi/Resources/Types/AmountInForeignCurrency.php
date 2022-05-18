@@ -11,13 +11,15 @@ class AmountInForeignCurrency extends FlexibleDataTransferObject
 {
     use ParsesDates;
 
+    /** @var float|int|null */
+    public $amount;
+
+    /** @var float|int|null */
+    public $exchangeRate;
+
     public ?CurrencyCode $currencyCode;
 
     public ?DateTimeImmutable $exchangeDateTime;
-
-    public ?float $amount;
-
-    public ?float $exchangeRate;
 
     public function __construct(array $parameters = [])
     {

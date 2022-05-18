@@ -10,11 +10,13 @@ class DiscountMargin extends FlexibleDataTransferObject
 {
     use Sequenced;
 
+    /** @var float|int|null */
+    public $discountRate;
+
+    /** @var float|int|null */
+    public $discountedAmount;
+
     public ?DurationUnits $durationUnits;
-
-    public ?float $discountRate;
-
-    public ?float $discountedAmount;
 
     public ?int $duration;
 

@@ -10,6 +10,9 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class EquityRelease extends FlexibleDataTransferObject
 {
+    /** @var float|int|null */
+    public $protectedEquityPercentage;
+
     public ?AccommodationBond $accommodationBond;
 
     public ?Amount $amount;
@@ -17,8 +20,6 @@ class EquityRelease extends FlexibleDataTransferObject
     public ?Instalments $instalments;
 
     public ?YesNo $protectedEquity;
-
-    public ?float $protectedEquityPercentage;
 
     public function __construct(array $parameters = [])
     {

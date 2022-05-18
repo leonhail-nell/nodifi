@@ -12,9 +12,10 @@ class Partner extends FlexibleDataTransferObject
 
     public ?string $x_Partner;
 
-    public ?PartnerType $partnerType;
+    /** @var float|int|null */
+    public $percentOwned;
 
-    public ?float $percentOwned;
+    public ?PartnerType $partnerType;
 
     public function __construct(array $parameters = [])
     {

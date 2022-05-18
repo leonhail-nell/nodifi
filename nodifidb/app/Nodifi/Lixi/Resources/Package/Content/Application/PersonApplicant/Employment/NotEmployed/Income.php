@@ -9,6 +9,36 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class Income extends FlexibleDataTransferObject
 {
+    /** @var float|int|null */
+    public $governmentBenefitsAmount;
+
+    /** @var float|int|null */
+    public $netGovernmentBenefitsAmount;
+
+    /** @var float|int|null */
+    public $netNewstartAllowanceAmount;
+
+    /** @var float|int|null */
+    public $netOtherIncomeAmount;
+
+    /** @var float|int|null */
+    public $netPrivatePensionAmount;
+
+    /** @var float|int|null */
+    public $netSuperannuationAmount;
+
+    /** @var float|int|null */
+    public $newstartAllowanceAmount;
+
+    /** @var float|int|null */
+    public $otherIncomeAmount;
+
+    /** @var float|int|null */
+    public $privatePensionAmount;
+
+    /** @var float|int|null */
+    public $superannuationAmount;
+
     public ?FrequencyShort $governmentBenefitsFrequency;
 
     public ?FrequencyShort $netGovernmentBenefitsFrequency;
@@ -34,26 +64,6 @@ class Income extends FlexibleDataTransferObject
     public ?YesNo $SMSF;
 
     public ?YesNo $proofSighted;
-
-    public ?float $governmentBenefitsAmount;
-
-    public ?float $netGovernmentBenefitsAmount;
-
-    public ?float $netNewstartAllowanceAmount;
-
-    public ?float $netOtherIncomeAmount;
-
-    public ?float $netPrivatePensionAmount;
-
-    public ?float $netSuperannuationAmount;
-
-    public ?float $newstartAllowanceAmount;
-
-    public ?float $otherIncomeAmount;
-
-    public ?float $privatePensionAmount;
-
-    public ?float $superannuationAmount;
 
     public ?string $otherIncomeDescription;
 

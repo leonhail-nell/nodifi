@@ -17,6 +17,12 @@ class Income extends FlexibleDataTransferObject
 
     public ?string $x_Accountant;
 
+    /** @var float|int|null */
+    public $companyProfitAfterTax;
+
+    /** @var float|int|null */
+    public $companyProfitBeforeTax;
+
     public ?Addback $addback;
 
     public ?DateTimeImmutable $endDate;
@@ -30,10 +36,6 @@ class Income extends FlexibleDataTransferObject
     public ?YesNo $proofSighted;
 
     public ?YesNo $taxOfficeAssessments;
-
-    public ?float $companyProfitAfterTax;
-
-    public ?float $companyProfitBeforeTax;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\Income\BusinessActivityStatement[]|null */
     public ?array $businessActivityStatement;

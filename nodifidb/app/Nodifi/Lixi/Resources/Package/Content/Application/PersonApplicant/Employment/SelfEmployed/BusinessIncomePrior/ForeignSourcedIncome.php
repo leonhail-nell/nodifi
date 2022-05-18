@@ -7,9 +7,10 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class ForeignSourcedIncome extends FlexibleDataTransferObject
 {
-    public ?CurrencyCode $primaryForeignCurrency;
+    /** @var float|int|null */
+    public $AUDAmount;
 
-    public ?float $AUDAmount;
+    public ?CurrencyCode $primaryForeignCurrency;
 
     public function __construct(array $parameters = [])
     {

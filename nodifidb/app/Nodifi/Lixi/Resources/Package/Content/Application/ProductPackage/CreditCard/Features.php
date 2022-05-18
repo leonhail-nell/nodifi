@@ -9,9 +9,10 @@ class Features extends FlexibleDataTransferObject
 {
     public ?string $x_PrimaryCardholder;
 
-    public ?YesNo $cardUpgrade;
+    /** @var float|int|null */
+    public $limit;
 
-    public ?float $limit;
+    public ?YesNo $cardUpgrade;
 
     public ?string $loyaltyProgramNumber;
 

@@ -10,11 +10,13 @@ class ReduceBalance extends FlexibleDataTransferObject
 {
     use ParsesDates;
 
+    /** @var float|int|null */
+    public $newBalance;
+
+    /** @var float|int|null */
+    public $reductionAmount;
+
     public ?DateTimeImmutable $actionDate;
-
-    public ?float $newBalance;
-
-    public ?float $reductionAmount;
 
     public function __construct(array $parameters = [])
     {

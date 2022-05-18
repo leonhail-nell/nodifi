@@ -13,6 +13,9 @@ class LendingGuarantee extends FlexibleDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
+    /** @var float|int|null */
+    public $limit;
+
     public ?LendingGuaranteeType $type;
 
     public ?YesNo $crossGuarantee;
@@ -20,8 +23,6 @@ class LendingGuarantee extends FlexibleDataTransferObject
     public ?YesNo $limited;
 
     public ?YesNo $limitedToFacilityAmount;
-
-    public ?float $limit;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\LendingGuarantee\AssociatedLoanAccount[]|null */
     public ?array $associatedLoanAccount;

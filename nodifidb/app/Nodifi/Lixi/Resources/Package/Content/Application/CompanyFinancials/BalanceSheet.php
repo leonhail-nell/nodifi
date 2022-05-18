@@ -8,17 +8,22 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class BalanceSheet extends FlexibleDataTransferObject
 {
+    /** @var float|int|null */
+    public $equity;
+
+    /** @var float|int|null */
+    public $netAssets;
+
+    /** @var float|int|null */
+    public $paidUpCapital;
+
+    /** @var float|int|null */
+    public $retainedEarnings;
+
+    /** @var float|int|null */
+    public $shareholderFunds;
+
     public ?Assets $assets;
 
     public ?Liabilities $liabilities;
-
-    public ?float $equity;
-
-    public ?float $netAssets;
-
-    public ?float $paidUpCapital;
-
-    public ?float $retainedEarnings;
-
-    public ?float $shareholderFunds;
 }

@@ -19,6 +19,9 @@ class Encumbrance extends FlexibleDataTransferObject
 
     public ?string $x_Title;
 
+    /** @var float|int|null */
+    public $priorityAmount;
+
     public ?DateTimeImmutable $registrationDate;
 
     public ?RealEstateAssetEncumbrance $encumbranceType;
@@ -26,8 +29,6 @@ class Encumbrance extends FlexibleDataTransferObject
     public ?SecurityPriority $priority;
 
     public ?YesNo $toBeDischarged;
-
-    public ?float $priorityAmount;
 
     public ?string $description;
 

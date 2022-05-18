@@ -15,6 +15,9 @@ class LendingPurpose extends FlexibleDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
+    /** @var float|int|null */
+    public $purposeAmount;
+
     public ?AbsLendingPurposeCode $ABSLendingPurposeCode;
 
     public ?PercentOwned $percentBenefit;
@@ -26,8 +29,6 @@ class LendingPurpose extends FlexibleDataTransferObject
     public ?YesNo $payoutQuoteObtained;
 
     public ?YesNo $securityForMarginLoan;
-
-    public ?float $purposeAmount;
 
     public ?string $ABSLendingPurpose;
 

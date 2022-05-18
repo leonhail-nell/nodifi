@@ -13,33 +13,45 @@ class RateComposition extends FlexibleDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
+    /** @var float|int|null */
+    public $customerRiskMargin;
+
+    /** @var float|int|null */
+    public $introducerMargin;
+
+    /** @var float|int|null */
+    public $introductoryMargin;
+
+    /** @var float|int|null */
+    public $netCustomerRiskMargin;
+
+    /** @var float|int|null */
+    public $originatorMargin;
+
+    /** @var float|int|null */
+    public $paymentTypeMargin;
+
+    /** @var float|int|null */
+    public $productMargin;
+
+    /** @var float|int|null */
+    public $subsidyBaseAmount;
+
+    /** @var float|int|null */
+    public $subsidyBasePercent;
+
+    /** @var float|int|null */
+    public $subsidyRateSacrifice;
+
+    /** @var float|int|null */
+    public $termPremium;
+
+    /** @var float|int|null */
+    public $totalInterestRate;
+
     public ?BaseRate $baseRate;
 
     public ?YesNo $disclosedToCustomer;
-
-    public ?float $customerRiskMargin;
-
-    public ?float $introducerMargin;
-
-    public ?float $introductoryMargin;
-
-    public ?float $netCustomerRiskMargin;
-
-    public ?float $originatorMargin;
-
-    public ?float $paymentTypeMargin;
-
-    public ?float $productMargin;
-
-    public ?float $subsidyBaseAmount;
-
-    public ?float $subsidyBasePercent;
-
-    public ?float $subsidyRateSacrifice;
-
-    public ?float $termPremium;
-
-    public ?float $totalInterestRate;
 
     public ?string $pricingConstruct;
 

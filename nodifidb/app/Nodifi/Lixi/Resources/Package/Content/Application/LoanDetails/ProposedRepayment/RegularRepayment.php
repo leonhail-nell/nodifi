@@ -19,6 +19,21 @@ class RegularRepayment extends FlexibleDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
+    /** @var float|int|null */
+    public $GSTAmount;
+
+    /** @var float|int|null */
+    public $amount;
+
+    /** @var float|int|null */
+    public $capitalisedInterestAmount;
+
+    /** @var float|int|null */
+    public $minimumAmount;
+
+    /** @var float|int|null */
+    public $stampDutyAmount;
+
     public ?DateTimeImmutable $firstRepaymentDate;
 
     public ?DateTimeImmutable $lastRepaymentDate;
@@ -36,16 +51,6 @@ class RegularRepayment extends FlexibleDataTransferObject
     public ?YesNo $interestPayment;
 
     public ?YesNo $principalPayment;
-
-    public ?float $GSTAmount;
-
-    public ?float $amount;
-
-    public ?float $capitalisedInterestAmount;
-
-    public ?float $minimumAmount;
-
-    public ?float $stampDutyAmount;
 
     public ?int $frequencyInterval;
 

@@ -9,9 +9,11 @@ class LoanToValuationRatio extends FlexibleDataTransferObject
 {
     use UniquelyIdentified;
 
-    public ?float $applicationLVR;
+    /** @var float|int|null */
+    public $applicationLVR;
 
-    public ?float $peakDebtLVR;
+    /** @var float|int|null */
+    public $peakDebtLVR;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Summary\LoanToValuationRatio\ContributingValuation[]|null */
     public ?array $contributingValuation;

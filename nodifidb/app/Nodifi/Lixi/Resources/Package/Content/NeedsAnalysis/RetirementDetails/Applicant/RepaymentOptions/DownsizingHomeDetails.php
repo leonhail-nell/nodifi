@@ -6,17 +6,23 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class DownsizingHomeDetails extends FlexibleDataTransferObject
 {
-    public ?float $acceptableAssetTotalValue;
+    /** @var float|int|null */
+    public $acceptableAssetTotalValue;
 
-    public ?float $assetsToEquityShortfallRatio;
+    /** @var float|int|null */
+    public $assetsToEquityShortfallRatio;
 
-    public ?float $availableEquity;
+    /** @var float|int|null */
+    public $availableEquity;
 
-    public ?float $downsizeToPropertyValue;
+    /** @var float|int|null */
+    public $downsizeToPropertyValue;
 
-    public ?float $equityShortfallAmount;
+    /** @var float|int|null */
+    public $equityShortfallAmount;
 
-    public ?float $propertyToSellTotalValue;
+    /** @var float|int|null */
+    public $propertyToSellTotalValue;
 
     public ?string $description;
 

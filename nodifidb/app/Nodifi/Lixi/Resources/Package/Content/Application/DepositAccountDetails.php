@@ -17,6 +17,12 @@ class DepositAccountDetails extends FlexibleDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
+    /** @var float|int|null */
+    public $initialDepositAmount;
+
+    /** @var float|int|null */
+    public $proposedAnnualInterestRate;
+
     public ?Commission $commission;
 
     public ?DepositAccountType $type;
@@ -28,10 +34,6 @@ class DepositAccountDetails extends FlexibleDataTransferObject
     public ?PercentOwned $accountOwners;
 
     public ?StatementCycle $statementCycle;
-
-    public ?float $initialDepositAmount;
-
-    public ?float $proposedAnnualInterestRate;
 
     public ?string $accountName;
 

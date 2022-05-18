@@ -9,7 +9,8 @@ class OtherAddback extends FlexibleDataTransferObject
 {
     use Sequenced;
 
-    public ?float $amount;
+    /** @var float|int|null */
+    public $amount;
 
     public ?string $description;
 }

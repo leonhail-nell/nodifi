@@ -19,6 +19,15 @@ class RentalIncome extends FlexibleDataTransferObject
 
     public ?string $x_Owner;
 
+    /** @var float|int|null */
+    public $confidencePercentage;
+
+    /** @var float|int|null */
+    public $netRentalAmount;
+
+    /** @var float|int|null */
+    public $rentalAmount;
+
     public ?DateTimeImmutable $endDate;
 
     public ?DateTimeImmutable $startDate;
@@ -36,12 +45,6 @@ class RentalIncome extends FlexibleDataTransferObject
     public ?YesNo $evidenceOfTenancy;
 
     public ?YesNo $shortTermRentalAccommodation;
-
-    public ?float $confidencePercentage;
-
-    public ?float $netRentalAmount;
-
-    public ?float $rentalAmount;
 
     public ?string $shortTermRentalDescription;
 

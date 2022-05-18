@@ -13,13 +13,15 @@ class PropertyFeatures extends FlexibleDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
+    /** @var float|int|null */
+    public $floorArea;
+
+    /** @var float|int|null */
+    public $landArea;
+
     public ?LandAreaUnits $landAreaUnits;
 
     public ?PoolType $poolType;
-
-    public ?float $floorArea;
-
-    public ?float $landArea;
 
     public ?int $numberOfBathrooms;
 

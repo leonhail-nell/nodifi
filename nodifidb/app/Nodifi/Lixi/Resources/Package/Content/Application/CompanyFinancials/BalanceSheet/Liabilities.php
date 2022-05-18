@@ -6,11 +6,15 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class Liabilities extends FlexibleDataTransferObject
 {
-    public ?float $debtAtNominalValue;
+    /** @var float|int|null */
+    public $debtAtNominalValue;
 
-    public ?float $totalCurrentLiabilities;
+    /** @var float|int|null */
+    public $totalCurrentLiabilities;
 
-    public ?float $totalLiabilities;
+    /** @var float|int|null */
+    public $totalLiabilities;
 
-    public ?float $tradeCreditors;
+    /** @var float|int|null */
+    public $tradeCreditors;
 }

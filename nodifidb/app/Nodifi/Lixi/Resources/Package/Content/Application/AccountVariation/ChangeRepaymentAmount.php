@@ -6,5 +6,6 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class ChangeRepaymentAmount extends FlexibleDataTransferObject
 {
-    public ?float $repaymentAmount;
+    /** @var float|int|null */
+    public $repaymentAmount;
 }

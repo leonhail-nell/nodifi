@@ -22,6 +22,9 @@ class FundsDisbursement extends FlexibleDataTransferObject
 
     public ?string $x_Address;
 
+    /** @var float|int|null */
+    public $amount;
+
     public ?BillerDetails $billerDetails;
 
     public ?DateTimeImmutable $disbursementDate;
@@ -31,8 +34,6 @@ class FundsDisbursement extends FlexibleDataTransferObject
     public ?PersonName $personName;
 
     public ?SurplusFundsDisbursementMethod $method;
-
-    public ?float $amount;
 
     public ?string $companyName;
 

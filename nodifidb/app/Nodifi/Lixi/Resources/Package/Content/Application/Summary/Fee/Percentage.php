@@ -7,9 +7,10 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class Percentage extends FlexibleDataTransferObject
 {
-    public ?CalculationBasis $calculationBasis;
+    /** @var float|int|null */
+    public $rate;
 
-    public ?float $rate;
+    public ?CalculationBasis $calculationBasis;
 
     public function __construct(array $parameters = [])
     {

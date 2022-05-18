@@ -12,15 +12,17 @@ class LimitIncrease extends FlexibleDataTransferObject
 {
     use ParsesDates;
 
+    /** @var float|int|null */
+    public $increaseAmount;
+
+    /** @var float|int|null */
+    public $newLimit;
+
     public ?AmountInForeignCurrency $newLimitRequestedInForeignCurrency;
 
     public ?DateTimeImmutable $actionDate;
 
     public ?YesNo $isNewLimitRequestedInForeignCurrency;
-
-    public ?float $increaseAmount;
-
-    public ?float $newLimit;
 
     public function __construct(array $parameters = [])
     {

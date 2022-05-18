@@ -7,13 +7,14 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class Overdraft extends FlexibleDataTransferObject
 {
+    /** @var float|int|null */
+    public $limit;
+
     public ?YesNo $considerLowerOverdraftLimitIfNotEligible;
 
     public ?YesNo $isOverdraftUsedForTemporaryExpenses;
 
     public ?YesNo $overdraftRequested;
-
-    public ?float $limit;
 
     public ?string $optionCode;
 

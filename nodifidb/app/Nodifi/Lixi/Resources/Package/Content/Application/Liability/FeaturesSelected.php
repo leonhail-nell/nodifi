@@ -7,6 +7,9 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class FeaturesSelected extends FlexibleDataTransferObject
 {
+    /** @var float|int|null */
+    public $offsetPercentage;
+
     public ?YesNo $chequeBook;
 
     public ?YesNo $creditCard;
@@ -32,8 +35,6 @@ class FeaturesSelected extends FlexibleDataTransferObject
     public ?YesNo $redraw;
 
     public ?YesNo $splitLoan;
-
-    public ?float $offsetPercentage;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Liability\FeaturesSelected\ExtraFeature[]|null */
     public ?array $extraFeature;

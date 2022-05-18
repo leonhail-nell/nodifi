@@ -18,6 +18,9 @@ class Insurance extends FlexibleDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
+    /** @var float|int|null */
+    public $insuredAmount;
+
     public ?CommissionPayable $commissionPayable;
 
     public ?DateTimeImmutable $effectiveDate;
@@ -29,8 +32,6 @@ class Insurance extends FlexibleDataTransferObject
     public ?Insurer $insurer;
 
     public ?Premium $premium;
-
-    public ?float $insuredAmount;
 
     public ?string $description;
 

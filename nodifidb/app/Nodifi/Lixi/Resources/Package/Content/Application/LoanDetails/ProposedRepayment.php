@@ -18,6 +18,15 @@ class ProposedRepayment extends FlexibleDataTransferObject
 
     public ?string $x_Account;
 
+    /** @var float|int|null */
+    public $perDiemPaymentAmount;
+
+    /** @var float|int|null */
+    public $perDiemPaymentGSTAmount;
+
+    /** @var float|int|null */
+    public $perDiemPaymentStampDutyAmount;
+
     public ?CreditCard $creditCard;
 
     public ?DateTimeImmutable $anniversaryDate;
@@ -33,12 +42,6 @@ class ProposedRepayment extends FlexibleDataTransferObject
     public ?StructuredPayments $structuredPayments;
 
     public ?YesNo $regular;
-
-    public ?float $perDiemPaymentAmount;
-
-    public ?float $perDiemPaymentGSTAmount;
-
-    public ?float $perDiemPaymentStampDutyAmount;
 
     public ?string $description;
 

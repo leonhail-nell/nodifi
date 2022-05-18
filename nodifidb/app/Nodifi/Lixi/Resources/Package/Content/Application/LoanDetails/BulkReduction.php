@@ -10,9 +10,10 @@ class BulkReduction extends FlexibleDataTransferObject
 {
     use ParsesDates;
 
-    public ?DateTimeImmutable $estimatedDate;
+    /** @var float|int|null */
+    public $amount;
 
-    public ?float $amount;
+    public ?DateTimeImmutable $estimatedDate;
 
     public function __construct(array $parameters = [])
     {

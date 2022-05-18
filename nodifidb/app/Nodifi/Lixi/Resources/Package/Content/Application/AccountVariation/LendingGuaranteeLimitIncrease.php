@@ -6,7 +6,9 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class LendingGuaranteeLimitIncrease extends FlexibleDataTransferObject
 {
-    public ?float $increaseAmount;
+    /** @var float|int|null */
+    public $increaseAmount;
 
-    public ?float $newLimit;
+    /** @var float|int|null */
+    public $newLimit;
 }

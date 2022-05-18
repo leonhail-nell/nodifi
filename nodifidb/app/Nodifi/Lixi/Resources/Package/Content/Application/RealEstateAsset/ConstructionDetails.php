@@ -21,6 +21,27 @@ class ConstructionDetails extends FlexibleDataTransferObject
 
     public ?string $x_Builder;
 
+    /** @var float|int|null */
+    public $buildPriceAmount;
+
+    /** @var float|int|null */
+    public $estimatedProjectProfit;
+
+    /** @var float|int|null */
+    public $initialAmount;
+
+    /** @var float|int|null */
+    public $landValue;
+
+    /** @var float|int|null */
+    public $outOfContractItemsCost;
+
+    /** @var float|int|null */
+    public $preSalesAmount;
+
+    /** @var float|int|null */
+    public $totalAmount;
+
     public ?BuilderLicence $builderLicence;
 
     public ?BuilderType $builderType;
@@ -62,20 +83,6 @@ class ConstructionDetails extends FlexibleDataTransferObject
     public ?YesNo $signedContract;
 
     public ?YesNo $tenPercentOfLendingAsCash;
-
-    public ?float $buildPriceAmount;
-
-    public ?float $estimatedProjectProfit;
-
-    public ?float $initialAmount;
-
-    public ?float $landValue;
-
-    public ?float $outOfContractItemsCost;
-
-    public ?float $preSalesAmount;
-
-    public ?float $totalAmount;
 
     public ?string $constructionWorksCommencedDetails;
 

@@ -8,7 +8,9 @@ class CommissionPayable extends FlexibleDataTransferObject
 {
     public ?string $x_Payer;
 
-    public ?float $amount;
+    /** @var float|int|null */
+    public $amount;
 
-    public ?float $percentage;
+    /** @var float|int|null */
+    public $percentage;
 }

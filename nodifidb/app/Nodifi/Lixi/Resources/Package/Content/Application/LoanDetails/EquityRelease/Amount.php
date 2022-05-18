@@ -7,15 +7,19 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class Amount extends FlexibleDataTransferObject
 {
+    /** @var float|int|null */
+    public $calculateAsPercentage;
+
+    /** @var float|int|null */
+    public $cashReserve;
+
+    /** @var float|int|null */
+    public $instalmentsAmount;
+
+    /** @var float|int|null */
+    public $lumpSum;
+
     public ?VaryOnValuation $varyOnValuation;
-
-    public ?float $calculateAsPercentage;
-
-    public ?float $cashReserve;
-
-    public ?float $instalmentsAmount;
-
-    public ?float $lumpSum;
 
     public function __construct(array $parameters = [])
     {

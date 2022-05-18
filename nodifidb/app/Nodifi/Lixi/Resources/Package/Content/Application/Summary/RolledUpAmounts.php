@@ -6,7 +6,9 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class RolledUpAmounts extends FlexibleDataTransferObject
 {
-    public ?float $totalCreditLimitAmount;
+    /** @var float|int|null */
+    public $totalCreditLimitAmount;
 
-    public ?float $totalSecurityAmount;
+    /** @var float|int|null */
+    public $totalSecurityAmount;
 }

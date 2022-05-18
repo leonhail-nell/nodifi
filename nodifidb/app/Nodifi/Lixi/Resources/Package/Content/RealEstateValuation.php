@@ -19,11 +19,12 @@ class RealEstateValuation extends FlexibleDataTransferObject
 
     public ?string $x_Valuer;
 
+    /** @var float|int|null */
+    public $totalValuedAmount;
+
     public ?DateTimeImmutable $valuedDate;
 
     public ?RealEstateValuationType $valuationType;
-
-    public ?float $totalValuedAmount;
 
     public ?string $valuerAssignedID;
 

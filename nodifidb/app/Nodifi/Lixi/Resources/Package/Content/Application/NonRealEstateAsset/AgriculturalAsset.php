@@ -19,6 +19,12 @@ class AgriculturalAsset extends FlexibleDataTransferObject
 
     public ?string $x_GoodToBeUsedAddress;
 
+    /** @var float|int|null */
+    public $cropArea;
+
+    /** @var float|int|null */
+    public $effectiveLife;
+
     public ?AgriculturalAssetType $type;
 
     public ?AuState $registeredInState;
@@ -34,10 +40,6 @@ class AgriculturalAsset extends FlexibleDataTransferObject
     public ?LandAreaUnits $cropAreaUnits;
 
     public ?UsageUnitOfMeasurement $usageUnitOfMeasurement;
-
-    public ?float $cropArea;
-
-    public ?float $effectiveLife;
 
     public ?int $age;
 
