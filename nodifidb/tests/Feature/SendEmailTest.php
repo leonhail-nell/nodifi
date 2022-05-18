@@ -93,11 +93,14 @@ class SendEmailTest extends TenantedTestCase
         (new EmailController($data))->sendMail();
 
         Mail::assertSent(SendMail::class, function (SendMail $mail) {
+            $protocol = config('app.nodifi_cloud_protocol');
+            $domain = config('app.nodifi_cloud_domain');
+           
             return $mail->hasTo('michael.dyrynda@nodifi.com.au')
                 && $mail->data->template === 'emails/templates/users/welcome'
                 && $mail->data->subject === 'Welcome!'
                 && $mail->data->body['tenant'] === 'Nodifi'
-                && $mail->data->body['url'] === 'https://nodifi.1nodifi.cloud';
+                && $mail->data->body['url'] === $protocol . '://nodifi.' . $domain;
         });
     }
 
