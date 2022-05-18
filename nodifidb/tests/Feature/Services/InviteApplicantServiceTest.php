@@ -7,7 +7,7 @@ use App\Events\Services\TriggeredService;
 use App\Models\Mail\SendMail;
 use App\Nodifi\Facades\SmsSender;
 use App\Rules\MobilePhone;
-use Event;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
@@ -649,6 +649,11 @@ class InviteApplicantServiceTest extends TenantedTestCase
 
         SmsSender::assertSent([
             'mobile_number' => '0484371494',
+            'sms_text' => __('sms.nodifi.invite_applicant', [
+                'firstName' => '',
+                'url' => '',
+                'sender' => $application->group->name,
+            ]),
         ]);
     }
 
@@ -715,32 +720,5 @@ class InviteApplicantServiceTest extends TenantedTestCase
         });
         
         SmsSender::assertNothingSent([]);
-    }
-
-    /**
-     * @test
-     * @dataProvider mobilePhoneProvider
-     */
-    public function it_requires_a_valid_mobile_phone(?string $mobile, bool $passes)
-    {
-
-        $this->assertSame(
-            $passes,
-            Validator::make(['mobile-phone' => $mobile], ['mobile-phone' => new MobilePhone])->passes()
-        );
-
-    }
-
-    public function mobilePhoneProvider() : array
-    {
-        return [
-            'Too short' => ['048437149', false],
-            'Too Long' => ['0484371495353', false],
-            'Not starts with 04' => ['058437149', false],
-            'Has space' => ['04 843 71 494', true],
-            'Has dash' => ['04-843-71-494', true],
-            'Not a string' => [null, false],
-            'Valid' => ['0484371494', true],
-        ];
     }
 }

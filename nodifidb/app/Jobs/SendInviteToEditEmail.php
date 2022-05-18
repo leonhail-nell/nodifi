@@ -20,7 +20,7 @@ class SendInviteToEditEmail implements ShouldQueue
 
     protected $inviteData;
 
-    const DEFAULT_TEMPLATE_PATH = 'emails/templates/users/applicant/invite-to-edit';
+    const DEFAULT_TEMPLATE_PATH = 'emails.templates.users.applicant.invite-to-edit';
 
     /**
      * Create a new job instance.
@@ -56,13 +56,9 @@ class SendInviteToEditEmail implements ShouldQueue
 
     private function template(string $template = 'tenant-default') : string
     {
-        $result = Arr::first(config('nodifi-api-service-invite.templates'), function ($value) use($template) 
-        {
+        return Arr::first(config('nodifi-api-service-invite.templates'), function ($value) use ($template) {
             return $value['slug'] == $template && $value['type'] == 'email';
-
-        });
-
-        return $result['path'] ?? self::DEFAULT_TEMPLATE_PATH;
+        })['path'] ?? self::DEFAULT_TEMPLATE_PATH;
     }
 
     private function recipient(string $email) : string

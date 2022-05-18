@@ -14,12 +14,12 @@ return [
         [
             'type' => 'email',
             'slug' => 'tenant-default',
-            'path' => 'emails/templates/users/applicant/invite-to-edit',
+            'path' => 'emails.templates.users.applicant.invite-to-edit',
         ],
         [
             'type' => 'sms',
             'slug' => 'tenant-default',
-            'path' => 'sms/templates/tenant-default'
-        ]
-    ]
+            'path' => 'sms.nodifi.invite_applicant',
+        ],
+    ],
 ];
