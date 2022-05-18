@@ -245,10 +245,8 @@ class LeadExpandService extends Service
     }
     
     private function hasLeadAddressFields($lead)
-    {
-        return count(array_filter(array_keys(self::LEAD_ADDRESS_FIELDS), function ($field) use ($lead) {
-            return ! is_null($lead->$field);
-        })) == count(self::LEAD_ADDRESS_FIELDS);
+    {   
+        return $this->checkAvailableFields(self::LEAD_PURCHASE_FIELDS, $lead) == count(self::LEAD_ADDRESS_FIELDS);
     }
     
     private function hasLeadPurchaseFields($lead)
@@ -258,9 +256,14 @@ class LeadExpandService extends Service
             'resource' => "purchases",
         ]);
         
-        return count(array_filter(array_keys(self::LEAD_PURCHASE_FIELDS), function ($field) use ($lead) {
+        return $this->checkAvailableFields(self::LEAD_PURCHASE_FIELDS, $lead) > 0 && !empty($kind);
+    }
+    
+    private function checkAvailableFields($attributes, $lead)
+    {
+        return count(array_filter(array_keys($attributes), function ($field) use ($lead) {
             return ! is_null($lead->$field);
-        })) > 0 && !empty($kind);
+        }));
     }
 
     /**
