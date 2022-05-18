@@ -14,22 +14,22 @@ class Summary extends FlexibleDataTransferObject
 {
     use ParsesDates;
 
-    public ?DateTimeImmutable $feesDisclosureDate;
-
-    public ?DocumentationInstructions $documentationInstructions;
-
-    public ?LoanToValuationRatio $loanToValuationRatio;
-
-    public ?RolledUpAmounts $rolledUpAmounts;
-
     public ?YesNo $accountsPreventedFromOverdraw;
 
     public ?YesNo $allPartiesAgreeToElectronicSignature;
 
-    public ?YesNo $holdsAConcessionCard;
+    public ?DocumentationInstructions $documentationInstructions;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Summary\Fee[]|null */
     public ?array $fee;
+
+    public ?DateTimeImmutable $feesDisclosureDate;
+
+    public ?YesNo $holdsAConcessionCard;
+
+    public ?LoanToValuationRatio $loanToValuationRatio;
+
+    public ?RolledUpAmounts $rolledUpAmounts;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Summary\ServiceabilityResults[]|null */
     public ?array $serviceabilityResults;

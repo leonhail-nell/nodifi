@@ -21,45 +21,29 @@ class RelatedCompany extends FlexibleDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
-    public ?AbnStatus $ABNStatus;
-
-    public ?AcnStatus $ACNStatus;
-
-    public ?BusinessStructureFull $businessStructure;
-
-    public ?Contact $contact;
-
-    public ?CountryCode $registeredInCountry;
+    public ?string $ABN;
 
     public ?DateTimeImmutable $ABNActiveFrom;
 
     public ?DateTimeImmutable $ABNLookupDate;
 
+    public ?AbnStatus $ABNStatus;
+
+    public ?YesNo $ABNVerified;
+
+    public ?string $ACN;
+
     public ?DateTimeImmutable $ACNActiveFrom;
 
     public ?DateTimeImmutable $ACNLookupDate;
 
-    public ?DateTimeImmutable $GSTRegisteredDate;
-
-    public ?DateTimeImmutable $dateRegistered;
-
-    public ?TrusteeType $trusteeType;
-
-    public ?YesNo $ABNVerified;
-
-    public ?YesNo $businessNameSameAsCompanyName;
-
-    public ?YesNo $registeredForGST;
-
-    public ?int $numberOfPartners;
-
-    public ?string $ABN;
-
-    public ?string $ACN;
+    public ?AcnStatus $ACNStatus;
 
     public ?string $AFSLNumber;
 
     public ?string $CRMReferenceNumber;
+
+    public ?DateTimeImmutable $GSTRegisteredDate;
 
     public ?string $LOSReferenceNumber;
 
@@ -67,10 +51,26 @@ class RelatedCompany extends FlexibleDataTransferObject
 
     public ?string $businessName;
 
+    public ?YesNo $businessNameSameAsCompanyName;
+
+    public ?BusinessStructureFull $businessStructure;
+
     public ?string $companyName;
+
+    public ?Contact $contact;
+
+    public ?DateTimeImmutable $dateRegistered;
+
+    public ?int $numberOfPartners;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedCompany\Partner[]|null */
     public ?array $partner;
+
+    public ?YesNo $registeredForGST;
+
+    public ?CountryCode $registeredInCountry;
+
+    public ?TrusteeType $trusteeType;
 
     public function __construct(array $parameters = [])
     {

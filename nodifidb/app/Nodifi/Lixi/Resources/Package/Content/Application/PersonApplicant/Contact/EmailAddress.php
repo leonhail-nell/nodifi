@@ -12,9 +12,9 @@ class EmailAddress extends FlexibleDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
-    public ?ContactEmailType $emailType;
-
     public ?string $email;
+
+    public ?ContactEmailType $emailType;
 
     public function __construct(array $parameters = [])
     {

@@ -7,9 +7,9 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class RemainingTerm extends FlexibleDataTransferObject
 {
-    public ?LoanTermUnits $units;
-
     public ?int $duration;
+
+    public ?LoanTermUnits $units;
 
     public function __construct(array $parameters = [])
     {

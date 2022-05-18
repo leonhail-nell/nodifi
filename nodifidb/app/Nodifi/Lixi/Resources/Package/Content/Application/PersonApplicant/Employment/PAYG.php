@@ -24,48 +24,35 @@ class PAYG extends FlexibleDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
-    public ?string $x_Employer;
-
-    /** @var float|int|null */
-    public $averageHoursPerWeek;
-
-    public ?AbsOccupationCode $occupationCode;
-
     public ?AnzscoOccupationCode $ANZSCOOccupationCode;
 
-    public ?DateTimeImmutable $endDate;
-
-    public ?DateTimeImmutable $probationDateEnds;
-
-    public ?DateTimeImmutable $probationDateStarts;
-
-    public ?DateTimeImmutable $startDate;
-
-    public ?Duration $duration;
-
-    public ?EmployerType $employerType;
-
-    public ?EmploymentStatus $status;
-
-    public ?Income $income;
-
-    public ?IncomeStatusOnOrBeforeSettlement $incomeStatusOnOrBeforeSettlement;
-
-    public ?PaygBasis $basis;
-
-    public ?RelatedEmployer $relatedEmployer;
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\PAYG\ATOIncomeStatement[]|null */
+    public ?array $ATOIncomeStatement;
 
     public ?YesNo $FIFODIDO;
-
-    public ?YesNo $companyCar;
-
-    public ?YesNo $onProbation;
 
     public ?string $GICSCode;
 
     public ?string $australianBIC;
 
+    /** @var float|int|null */
+    public $averageHoursPerWeek;
+
+    public ?PaygBasis $basis;
+
+    public ?YesNo $companyCar;
+
     public ?string $customIndustryCode;
+
+    public ?Duration $duration;
+
+    public ?EmployerType $employerType;
+
+    public ?DateTimeImmutable $endDate;
+
+    public ?Income $income;
+
+    public ?IncomeStatusOnOrBeforeSettlement $incomeStatusOnOrBeforeSettlement;
 
     public ?string $industry;
 
@@ -75,10 +62,23 @@ class PAYG extends FlexibleDataTransferObject
 
     public ?string $occupation;
 
+    public ?AbsOccupationCode $occupationCode;
+
+    public ?YesNo $onProbation;
+
     public ?string $positionTitle;
 
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\PAYG\ATOIncomeStatement[]|null */
-    public ?array $ATOIncomeStatement;
+    public ?DateTimeImmutable $probationDateEnds;
+
+    public ?DateTimeImmutable $probationDateStarts;
+
+    public ?RelatedEmployer $relatedEmployer;
+
+    public ?DateTimeImmutable $startDate;
+
+    public ?EmploymentStatus $status;
+
+    public ?string $x_Employer;
 
     public function __construct(array $parameters = [])
     {

@@ -16,10 +16,25 @@ class ProposedRepayment extends FlexibleDataTransferObject
 {
     use ParsesDates;
 
-    public ?string $x_Account;
+    public ?DateTimeImmutable $anniversaryDate;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\ProposedRepayment\Authoriser[]|null */
+    public ?array $authoriser;
+
+    public ?CreditCard $creditCard;
+
+    public ?string $description;
+
+    public ?FinancialAccount $fromAccount;
+
+    public ?ProposedRepaymentMethod $method;
+
+    public ?PaymentTiming $paymentTiming;
 
     /** @var float|int|null */
     public $perDiemPaymentAmount;
+
+    public ?DateTimeImmutable $perDiemPaymentDate;
 
     /** @var float|int|null */
     public $perDiemPaymentGSTAmount;
@@ -27,29 +42,14 @@ class ProposedRepayment extends FlexibleDataTransferObject
     /** @var float|int|null */
     public $perDiemPaymentStampDutyAmount;
 
-    public ?CreditCard $creditCard;
-
-    public ?DateTimeImmutable $anniversaryDate;
-
-    public ?DateTimeImmutable $perDiemPaymentDate;
-
-    public ?FinancialAccount $fromAccount;
-
-    public ?PaymentTiming $paymentTiming;
-
-    public ?ProposedRepaymentMethod $method;
-
-    public ?StructuredPayments $structuredPayments;
-
     public ?YesNo $regular;
-
-    public ?string $description;
-
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\ProposedRepayment\Authoriser[]|null */
-    public ?array $authoriser;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\ProposedRepayment\RegularRepayment[]|null */
     public ?array $regularRepayment;
+
+    public ?StructuredPayments $structuredPayments;
+
+    public ?string $x_Account;
 
     public function __construct(array $parameters = [])
     {

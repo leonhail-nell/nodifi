@@ -11,11 +11,11 @@ class MaritalStatusDetails extends FlexibleDataTransferObject
 {
     use ParsesDates;
 
-    public ?string $x_Spouse;
-
     public ?DateTimeImmutable $maritalStatusChangeDate;
 
     public ?YesNo $spouseEarnsIncome;
+
+    public ?string $x_Spouse;
 
     public function __construct(array $parameters = [])
     {

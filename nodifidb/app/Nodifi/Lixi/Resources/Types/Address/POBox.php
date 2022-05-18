@@ -7,11 +7,11 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class POBox extends FlexibleDataTransferObject
 {
-    public ?PoBoxType $type;
-
     public ?string $exchange;
 
     public ?string $number;
+
+    public ?PoBoxType $type;
 
     public function __construct(array $parameters = [])
     {

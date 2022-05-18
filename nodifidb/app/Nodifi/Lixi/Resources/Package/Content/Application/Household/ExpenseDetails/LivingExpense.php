@@ -20,17 +20,17 @@ class LivingExpense extends FlexibleDataTransferObject
     /** @var float|int|null */
     public $amount;
 
-    public ?DateTimeImmutable $endDate;
+    public ?LivingExpenseCategory $category;
 
-    public ?DateTimeImmutable $startDate;
+    public ?string $description;
+
+    public ?DateTimeImmutable $endDate;
 
     public ?FrequencyFull $frequency;
 
-    public ?LivingExpenseCategory $category;
-
     public ?PercentOwned $percentResponsible;
 
-    public ?string $description;
+    public ?DateTimeImmutable $startDate;
 
     public function __construct(array $parameters = [])
     {

@@ -6,9 +6,9 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class BillerDetails extends FlexibleDataTransferObject
 {
-    public ?string $CRN;
-
     public ?string $billerCode;
 
     public ?string $billerName;
+
+    public ?string $CRN;
 }

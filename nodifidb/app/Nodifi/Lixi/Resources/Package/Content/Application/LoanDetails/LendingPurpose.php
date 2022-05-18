@@ -15,26 +15,26 @@ class LendingPurpose extends FlexibleDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
-    /** @var float|int|null */
-    public $purposeAmount;
+    public ?string $ABSLendingPurpose;
 
     public ?AbsLendingPurposeCode $ABSLendingPurposeCode;
 
-    public ?PercentOwned $percentBenefit;
-
-    public ?PrincipalRefinancingReason $refinancingReason;
+    public ?string $description;
 
     public ?YesNo $includesRefinancing;
 
+    public ?string $lenderCode;
+
     public ?YesNo $payoutQuoteObtained;
 
+    public ?PercentOwned $percentBenefit;
+
+    /** @var float|int|null */
+    public $purposeAmount;
+
+    public ?PrincipalRefinancingReason $refinancingReason;
+
     public ?YesNo $securityForMarginLoan;
-
-    public ?string $ABSLendingPurpose;
-
-    public ?string $description;
-
-    public ?string $lenderCode;
 
     public function __construct(array $parameters = [])
     {

@@ -20,39 +20,39 @@ class NeedsAnalysis extends FlexibleDataTransferObject
 {
     use UniquelyIdentified;
 
-    /** @var float|int|null */
-    public $loanAmountSought;
-
     public ?BenefitToApplicants $benefitToApplicants;
+
+    public ?YesNo $clientMandate;
 
     public ?ClientMandateDetails $clientMandateDetails;
 
     public ?CoApplicantInterview $coApplicantInterview;
 
-    public ?Duration $loanTermSought;
-
     public ?FutureCircumstances $futureCircumstances;
 
     public ?Interview $interview;
+
+    /** @var float|int|null */
+    public $loanAmountSought;
+
+    public ?Duration $loanTermSought;
+
+    public ?string $loanTermSoughtDescription;
 
     public ?Preferences $preferences;
 
     public ?PrimaryPurposeLoanPurpose $primaryApplicationPurpose;
 
-    public ?RefinancingAndConsolidation $refinancingAndConsolidation;
-
-    public ?RetirementDetails $retirementDetails;
-
-    public ?YesNo $clientMandate;
-
-    public ?string $loanTermSoughtDescription;
-
     public ?string $productSelection;
-
-    public ?string $purposeSummary;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis\PurposeOfApplication[]|null */
     public ?array $purposeOfApplication;
+
+    public ?string $purposeSummary;
+
+    public ?RefinancingAndConsolidation $refinancingAndConsolidation;
+
+    public ?RetirementDetails $retirementDetails;
 
     public function __construct(array $parameters = [])
     {

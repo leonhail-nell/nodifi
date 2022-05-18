@@ -12,24 +12,24 @@ class ToolsOfTrade extends FlexibleDataTransferObject
 {
     public ?Condition $condition;
 
+    public ?string $description;
+
     public ?ExcessUsageCalculationMethod $excessUsageCalculationMethod;
 
-    public ?ToolsOfTradeType $type;
-
-    public ?UsageUnitOfMeasurement $usageUnitOfMeasurement;
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\ToolsOfTrade\ExtraFeature[]|null */
+    public ?array $extraFeature;
 
     public ?int $includedUsage;
-
-    public ?int $usageAtStart;
-
-    public ?string $description;
 
     public ?string $make;
 
     public ?string $model;
 
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\ToolsOfTrade\ExtraFeature[]|null */
-    public ?array $extraFeature;
+    public ?ToolsOfTradeType $type;
+
+    public ?int $usageAtStart;
+
+    public ?UsageUnitOfMeasurement $usageUnitOfMeasurement;
 
     public function __construct(array $parameters = [])
     {

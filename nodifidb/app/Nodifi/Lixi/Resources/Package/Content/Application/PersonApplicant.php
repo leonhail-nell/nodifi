@@ -41,85 +41,9 @@ class PersonApplicant extends FlexibleDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
-    public ?string $x_Accountant;
+    public ?string $CRMReferenceNumber;
 
-    public ?string $x_Household;
-
-    public ?string $x_PersonalReference;
-
-    public ?string $x_Solicitor;
-
-    /** @var float|int|null */
-    public $monthsInCurrentProfession;
-
-    /** @var float|int|null */
-    public $yearsInCurrentProfession;
-
-    public ?ApplicantType $applicantType;
-
-    public ?Contact $contact;
-
-    public ?CountryCode $citizenship;
-
-    public ?CountryCode $countryOfBirth;
-
-    public ?CountryCode $principalForeignResidence;
-
-    public ?CreditStatus $creditStatus;
-
-    public ?DateTimeImmutable $dateOfBirth;
-
-    public ?DateTimeImmutable $dateOfCitizenship;
-
-    public ?DateTimeImmutable $immigrationDate;
-
-    public ?DateTimeImmutable $permanentResidencyDate;
-
-    public ?DateTimeImmutable $temporaryVisaExpiryDate;
-
-    public ?DocumentationInstructions $documentationInstructions;
-
-    public ?ExistingCustomer $existingCustomer;
-
-    public ?ForeignTaxAssociation $foreignTaxAssociation;
-
-    public ?Gender $gender;
-
-    public ?KinRelationship $relationshipToPrimaryApplicant;
-
-    public ?MaritalStatus $maritalStatus;
-
-    public ?MaritalStatusDetails $maritalStatusDetails;
-
-    public ?NextOfKin $nextOfKin;
-
-    public ?NominatedBorrower $nominatedBorrower;
-
-    public ?PersonName $personName;
-
-    public ?PowerOfAttorney $powerOfAttorney;
-
-    public ?Privacy $privacy;
-
-    public ?PropertySoldToRecoverDebt $propertySoldToRecoverDebt;
-
-    public ?ResidencyStatus $residencyStatus;
-
-    public ?ResponsibleLending $responsibleLending;
-
-    public ?SeekingAdditionalFinanceForSecurityPurchase $seekingAdditionalFinanceForSecurityPurchase;
-
-    public ?ShareholderOrOfficerOfACompanyInDifficulties $shareholderOrOfficerOfACompanyInDifficulties;
-
-    public ?SubmittedPreviousApplicationToThisLender $submittedPreviousApplicationToThisLender;
-
-    public ?SubmittedSimilarApplicationToOtherLenders $submittedSimilarApplicationToOtherLenders;
-
-    public ?TaxDeclarationDetails $taxDeclarationDetails;
-
-    public ?UnsatisfiedJudgmentInCourt $unsatisfiedJudgmentInCourt;
-
-    public ?Will $will;
+    public ?string $LOSReferenceNumber;
 
     public ?YesNo $POAGranted;
 
@@ -127,17 +51,61 @@ class PersonApplicant extends FlexibleDataTransferObject
 
     public ?YesNo $accountsPreventedFromOverdraw;
 
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\AdditionalCitizenship[]|null */
+    public ?array $additionalCitizenship;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\AdditionalForeignResidency[]|null */
+    public ?array $additionalForeignResidency;
+
+    public ?ApplicantType $applicantType;
+
+    public ?CountryCode $citizenship;
+
     public ?YesNo $companyDirector;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\ConcessionCard[]|null */
+    public ?array $concessionCard;
+
+    public ?Contact $contact;
+
+    public ?CountryCode $countryOfBirth;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\CreditHistory[]|null */
+    public ?array $creditHistory;
+
+    public ?CreditStatus $creditStatus;
+
+    public ?string $customerTypeCode;
+
+    public ?string $customerTypeDescription;
+
+    public ?DateTimeImmutable $dateOfBirth;
+
+    public ?DateTimeImmutable $dateOfCitizenship;
 
     public ?YesNo $directorOfNonBorrowingCompany;
 
     public ?YesNo $discussedWithBeneficiaries;
 
+    public ?DocumentationInstructions $documentationInstructions;
+
     public ?YesNo $eligibleForFHOG;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment[]|null */
+    public ?array $employment;
+
+    public ?ExistingCustomer $existingCustomer;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\FinancialSituationCheck[]|null */
+    public ?array $financialSituationCheck;
 
     public ?YesNo $firstHomeBuyer;
 
     public ?YesNo $firstPropertyBuyer;
+
+    public ?ForeignTaxAssociation $foreignTaxAssociation;
+
+    public ?Gender $gender;
 
     public ?YesNo $hasAWill;
 
@@ -149,11 +117,22 @@ class PersonApplicant extends FlexibleDataTransferObject
 
     public ?YesNo $hasPreviousName;
 
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\IdentityCheck[]|null */
+    public ?array $identityCheck;
+
     public ?YesNo $immigrant;
+
+    public ?DateTimeImmutable $immigrationDate;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\IndependentAdvice[]|null */
+    public ?array $independentAdvice;
 
     public ?YesNo $independentFinancialAdvice;
 
     public ?YesNo $independentLegalAdvice;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Insurance[]|null */
+    public ?array $insurance;
 
     public ?YesNo $isExistingCustomer;
 
@@ -167,69 +146,90 @@ class PersonApplicant extends FlexibleDataTransferObject
 
     public ?YesNo $localTaxResident;
 
-    public ?YesNo $onBehalfOfUnincorporatedAssociation;
+    public ?MaritalStatus $maritalStatus;
 
-    public ?YesNo $primaryApplicant;
+    public ?MaritalStatusDetails $maritalStatusDetails;
 
-    public ?YesNo $underDuress;
-
-    public ?YesNo $understandApplication;
-
-    public ?string $CRMReferenceNumber;
-
-    public ?string $LOSReferenceNumber;
-
-    public ?string $customerTypeCode;
-
-    public ?string $customerTypeDescription;
+    /** @var float|int|null */
+    public $monthsInCurrentProfession;
 
     public ?string $mothersMaidenName;
 
-    public ?string $placeOfBirth;
+    public ?NextOfKin $nextOfKin;
 
-    public ?string $visaSubclassCode;
-
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\AdditionalCitizenship[]|null */
-    public ?array $additionalCitizenship;
-
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\AdditionalForeignResidency[]|null */
-    public ?array $additionalForeignResidency;
-
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\ConcessionCard[]|null */
-    public ?array $concessionCard;
-
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\CreditHistory[]|null */
-    public ?array $creditHistory;
-
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment[]|null */
-    public ?array $employment;
-
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\FinancialSituationCheck[]|null */
-    public ?array $financialSituationCheck;
-
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\IdentityCheck[]|null */
-    public ?array $identityCheck;
-
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\IndependentAdvice[]|null */
-    public ?array $independentAdvice;
-
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Insurance[]|null */
-    public ?array $insurance;
+    public ?NominatedBorrower $nominatedBorrower;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\NonBorrowingCompany[]|null */
     public ?array $nonBorrowingCompany;
 
+    public ?YesNo $onBehalfOfUnincorporatedAssociation;
+
+    public ?DateTimeImmutable $permanentResidencyDate;
+
+    public ?PersonName $personName;
+
+    public ?string $placeOfBirth;
+
+    public ?PowerOfAttorney $powerOfAttorney;
+
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\PreviousName[]|null */
     public ?array $previousName;
 
+    public ?YesNo $primaryApplicant;
+
+    public ?CountryCode $principalForeignResidence;
+
+    public ?Privacy $privacy;
+
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\ProofOfIdentity[]|null */
     public ?array $proofOfIdentity;
+
+    public ?PropertySoldToRecoverDebt $propertySoldToRecoverDebt;
+
+    public ?KinRelationship $relationshipToPrimaryApplicant;
+
+    public ?ResidencyStatus $residencyStatus;
+
+    public ?ResponsibleLending $responsibleLending;
+
+    public ?SeekingAdditionalFinanceForSecurityPurchase $seekingAdditionalFinanceForSecurityPurchase;
+
+    public ?ShareholderOrOfficerOfACompanyInDifficulties $shareholderOrOfficerOfACompanyInDifficulties;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\SourceOfFunds[]|null */
     public ?array $sourceOfFunds;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\SourceOfWealth[]|null */
     public ?array $sourceOfWealth;
+
+    public ?SubmittedPreviousApplicationToThisLender $submittedPreviousApplicationToThisLender;
+
+    public ?SubmittedSimilarApplicationToOtherLenders $submittedSimilarApplicationToOtherLenders;
+
+    public ?TaxDeclarationDetails $taxDeclarationDetails;
+
+    public ?DateTimeImmutable $temporaryVisaExpiryDate;
+
+    public ?YesNo $underDuress;
+
+    public ?YesNo $understandApplication;
+
+    public ?UnsatisfiedJudgmentInCourt $unsatisfiedJudgmentInCourt;
+
+    public ?string $visaSubclassCode;
+
+    public ?Will $will;
+
+    /** @var float|int|null */
+    public $yearsInCurrentProfession;
+
+    public ?string $x_Accountant;
+
+    public ?string $x_Household;
+
+    public ?string $x_PersonalReference;
+
+    public ?string $x_Solicitor;
 
     public function __construct(array $parameters = [])
     {

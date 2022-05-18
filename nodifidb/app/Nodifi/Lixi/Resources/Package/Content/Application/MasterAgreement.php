@@ -17,25 +17,24 @@ class MasterAgreement extends FlexibleDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\MasterAgreement\AccountToIncorporate[]|null */
+    public ?array $accountToIncorporate;
+
     /** @var float|int|null */
     public $approvedLimit;
+
+    public ?DateTimeImmutable $dateOfExecution;
+
+    public ?string $description;
+
+    public ?DateTimeImmutable $endDate;
+
+    public ?string $lenderAgreementNumber;
 
     /** @var float|int|null */
     public $masterFacilityLimit;
 
-    public ?DateTimeImmutable $dateOfExecution;
-
-    public ?DateTimeImmutable $endDate;
-
-    public ?MasterAgreementStatus $status;
-
-    public ?MasterAgreementType $type;
-
     public ?PercentOwned $percentOwned;
-
-    public ?string $description;
-
-    public ?string $lenderAgreementNumber;
 
     public ?string $productCode;
 
@@ -43,11 +42,12 @@ class MasterAgreement extends FlexibleDataTransferObject
 
     public ?string $purpose;
 
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\MasterAgreement\AccountToIncorporate[]|null */
-    public ?array $accountToIncorporate;
-
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\MasterAgreement\Security[]|null */
     public ?array $security;
+
+    public ?MasterAgreementStatus $status;
+
+    public ?MasterAgreementType $type;
 
     public function __construct(array $parameters = [])
     {

@@ -7,9 +7,9 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class Result extends FlexibleDataTransferObject
 {
-    public ?YesNo $referForManualCheck;
-
     public ?string $manualCheckDetails;
+
+    public ?YesNo $referForManualCheck;
 
     public function __construct(array $parameters = [])
     {

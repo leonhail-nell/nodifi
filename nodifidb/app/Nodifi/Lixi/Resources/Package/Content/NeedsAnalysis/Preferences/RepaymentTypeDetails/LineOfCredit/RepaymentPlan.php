@@ -9,6 +9,8 @@ class RepaymentPlan extends FlexibleDataTransferObject
 {
     public ?YesNo $coApplicantIncome;
 
+    public ?string $description;
+
     public ?YesNo $downsizing;
 
     public ?YesNo $incomeFromOtherInvestments;
@@ -20,8 +22,6 @@ class RepaymentPlan extends FlexibleDataTransferObject
     public ?YesNo $saleOfAssets;
 
     public ?YesNo $savings;
-
-    public ?string $description;
 
     public function __construct(array $parameters = [])
     {

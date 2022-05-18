@@ -10,9 +10,9 @@ class Arrears extends FlexibleDataTransferObject
     /** @var float|int|null */
     public $amount;
 
-    public ?YesNo $toBePaidOut;
-
     public ?int $numberOfMissedPayments;
+
+    public ?YesNo $toBePaidOut;
 
     public function __construct(array $parameters = [])
     {

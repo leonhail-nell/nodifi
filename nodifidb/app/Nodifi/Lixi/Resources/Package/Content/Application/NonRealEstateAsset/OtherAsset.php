@@ -7,12 +7,12 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class OtherAsset extends FlexibleDataTransferObject
 {
-    public ?OtherAssetType $type;
-
     public ?string $description;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\OtherAsset\ExtraFeature[]|null */
     public ?array $extraFeature;
+
+    public ?OtherAssetType $type;
 
     public function __construct(array $parameters = [])
     {

@@ -12,10 +12,14 @@ class ContractDetails extends FlexibleDataTransferObject
 {
     use ParsesDates;
 
-    public ?string $x_Vendor;
-
     /** @var float|int|null */
     public $GSTAmount;
+
+    public ?YesNo $GSTInclusive;
+
+    public ?YesNo $GSTOverwritten;
+
+    public ?DateTimeImmutable $contractDate;
 
     /** @var float|int|null */
     public $contractPriceAmount;
@@ -25,6 +29,8 @@ class ContractDetails extends FlexibleDataTransferObject
 
     /** @var float|int|null */
     public $depositPaid;
+
+    public ?DateTimeImmutable $estimatedSettlementDate;
 
     /** @var float|int|null */
     public $inputTaxCredit;
@@ -53,6 +59,8 @@ class ContractDetails extends FlexibleDataTransferObject
     /** @var float|int|null */
     public $stampDuty;
 
+    public ?SupplierType $supplierType;
+
     /** @var float|int|null */
     public $totalCost;
 
@@ -62,15 +70,7 @@ class ContractDetails extends FlexibleDataTransferObject
     /** @var float|int|null */
     public $tradeInExistingFinance;
 
-    public ?DateTimeImmutable $contractDate;
-
-    public ?DateTimeImmutable $estimatedSettlementDate;
-
-    public ?SupplierType $supplierType;
-
-    public ?YesNo $GSTInclusive;
-
-    public ?YesNo $GSTOverwritten;
+    public ?string $x_Vendor;
 
     public function __construct(array $parameters = [])
     {

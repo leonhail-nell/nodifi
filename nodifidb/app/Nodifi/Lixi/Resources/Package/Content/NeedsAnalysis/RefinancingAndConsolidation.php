@@ -8,7 +8,7 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class RefinancingAndConsolidation extends FlexibleDataTransferObject
 {
-    public ?RefinancingReason $refinancingReason;
+    public ?string $detailsOfCreditCardPlan;
 
     public ?YesNo $explainedIncreaseInterestRisk;
 
@@ -16,7 +16,7 @@ class RefinancingAndConsolidation extends FlexibleDataTransferObject
 
     public ?YesNo $planToCloseOrReduceCreditCard;
 
-    public ?string $detailsOfCreditCardPlan;
+    public ?RefinancingReason $refinancingReason;
 
     public function __construct(array $parameters = [])
     {

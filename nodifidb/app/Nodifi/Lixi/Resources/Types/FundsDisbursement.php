@@ -25,17 +25,17 @@ class FundsDisbursement extends FlexibleDataTransferObject
     /** @var float|int|null */
     public $amount;
 
-    public ?BillerDetails $billerDetails;
+    public ?string $companyName;
 
     public ?DateTimeImmutable $disbursementDate;
 
-    public ?FinancialAccount $accountNumber;
-
-    public ?PersonName $personName;
-
     public ?SurplusFundsDisbursementMethod $method;
 
-    public ?string $companyName;
+    public ?FinancialAccount $accountNumber;
+
+    public ?BillerDetails $billerDetails;
+
+    public ?PersonName $personName;
 
     public function __construct(array $parameters = [])
     {

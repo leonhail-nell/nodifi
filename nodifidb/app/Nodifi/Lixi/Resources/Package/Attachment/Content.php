@@ -10,9 +10,9 @@ class Content extends FlexibleDataTransferObject
 {
     use Sequenced;
 
-    public ?AttachmentType $type;
-
     public ?string $description;
+
+    public ?AttachmentType $type;
 
     public function __construct(array $parameters = [])
     {

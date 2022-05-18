@@ -14,19 +14,19 @@ class IdentityCheck extends FlexibleDataTransferObject
     use ParsesDates;
     use Sequenced;
 
+    public ?string $dataSource;
+
     public ?DateTimeImmutable $date;
 
     public ?IdentityCheckMethod $method;
 
     public ?YesNo $politicallyExposedPerson;
 
-    public ?YesNo $sanctionedPerson;
-
-    public ?string $dataSource;
-
     public ?string $referenceNumber;
 
     public ?string $result;
+
+    public ?YesNo $sanctionedPerson;
 
     public function __construct(array $parameters = [])
     {

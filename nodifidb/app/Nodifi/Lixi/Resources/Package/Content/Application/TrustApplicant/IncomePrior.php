@@ -12,7 +12,11 @@ class IncomePrior extends FlexibleDataTransferObject
 {
     use ParsesDates;
 
-    public ?string $x_Accountant;
+    public ?Addback $addback;
+
+    public ?DateTimeImmutable $endDate;
+
+    public ?YesNo $incomeGreaterThanPreviousYear;
 
     /** @var float|int|null */
     public $profitAfterTax;
@@ -20,15 +24,11 @@ class IncomePrior extends FlexibleDataTransferObject
     /** @var float|int|null */
     public $profitBeforeTax;
 
-    public ?Addback $addback;
-
-    public ?DateTimeImmutable $endDate;
-
     public ?DateTimeImmutable $startDate;
 
-    public ?YesNo $incomeGreaterThanPreviousYear;
-
     public ?YesNo $taxOfficeAssessments;
+
+    public ?string $x_Accountant;
 
     public function __construct(array $parameters = [])
     {

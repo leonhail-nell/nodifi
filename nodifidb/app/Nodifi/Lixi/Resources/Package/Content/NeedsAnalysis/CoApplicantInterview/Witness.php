@@ -10,11 +10,11 @@ class Witness extends FlexibleDataTransferObject
 {
     use Sequenced;
 
-    public ?string $x_Witness;
-
     public ?AnzscoOccupationCode $ANZSCOOccupationCode;
 
     public ?string $occupation;
+
+    public ?string $x_Witness;
 
     public function __construct(array $parameters = [])
     {

@@ -11,13 +11,13 @@ class RegisteredProprietor extends FlexibleDataTransferObject
 {
     use Sequenced;
 
-    public ?string $x_RegisteredProprietor;
-
-    public ?ReasonForDifferentName $reasonForDifferentName;
-
     public ?YesNo $changeNameFormRequired;
 
     public ?string $name;
+
+    public ?ReasonForDifferentName $reasonForDifferentName;
+
+    public ?string $x_RegisteredProprietor;
 
     public function __construct(array $parameters = [])
     {

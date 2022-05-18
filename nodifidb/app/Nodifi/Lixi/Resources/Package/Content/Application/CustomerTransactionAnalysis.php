@@ -15,18 +15,18 @@ class CustomerTransactionAnalysis extends FlexibleDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
-    public ?DateTimeImmutable $endDate;
-
-    public ?DateTimeImmutable $startDate;
-
-    public ?Result $result;
-
     public ?string $analysisID;
-
-    public ?string $dataAggregator;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\CustomerTransactionAnalysis\CategorySet[]|null */
     public ?array $categorySet;
+
+    public ?string $dataAggregator;
+
+    public ?DateTimeImmutable $endDate;
+
+    public ?Result $result;
+
+    public ?DateTimeImmutable $startDate;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\CustomerTransactionAnalysis\Transaction[]|null */
     public ?array $transaction;

@@ -13,6 +13,8 @@ class Reason extends FlexibleDataTransferObject
 
     public ?YesNo $createFundsForInvestmentPurposes;
 
+    public ?string $description;
+
     public ?YesNo $maximiseCashFlow;
 
     public ?YesNo $minimiseCashFlowImpactDuringConstruction;
@@ -30,8 +32,6 @@ class Reason extends FlexibleDataTransferObject
     public ?YesNo $taxationOrAccountingReasons;
 
     public ?YesNo $variableAndUnpredictableIncome;
-
-    public ?string $description;
 
     public function __construct(array $parameters = [])
     {

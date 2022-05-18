@@ -11,19 +11,19 @@ class FinancialAccount extends FlexibleDataTransferObject
 {
     use Sequenced;
 
-    public ?BranchDomicile $branchDomicile;
-
-    public ?FinancialInstitution $financialInstitution;
-
-    public ?string $BSB;
-
     public ?string $accountName;
 
     public ?string $accountNumber;
 
     public ?string $accountTypeName;
 
+    public ?string $BSB;
+
+    public ?FinancialInstitution $financialInstitution;
+
     public ?string $otherFIName;
+
+    public ?BranchDomicile $branchDomicile;
 
     public function __construct(array $parameters = [])
     {

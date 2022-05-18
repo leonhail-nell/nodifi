@@ -10,11 +10,11 @@ class Recipient extends FlexibleDataTransferObject
 {
     use Sequenced;
 
-    public ?Software $software;
-
     public ?string $LIXICode;
 
     public ?string $description;
 
     public ?string $routingCode;
+
+    public ?Software $software;
 }

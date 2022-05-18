@@ -7,6 +7,8 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class Reason extends FlexibleDataTransferObject
 {
+    public ?string $description;
+
     public ?YesNo $flexibility;
 
     public ?YesNo $limitingRateIncreaseRisk;
@@ -14,8 +16,6 @@ class Reason extends FlexibleDataTransferObject
     public ?YesNo $makeBudgetingEasier;
 
     public ?YesNo $other;
-
-    public ?string $description;
 
     public function __construct(array $parameters = [])
     {

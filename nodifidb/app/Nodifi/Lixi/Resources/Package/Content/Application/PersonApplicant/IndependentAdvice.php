@@ -13,13 +13,13 @@ class IndependentAdvice extends FlexibleDataTransferObject
     use ParsesDates;
     use Sequenced;
 
-    public ?string $x_Address;
-
-    public ?string $x_Advisor;
-
     public ?DateTimeImmutable $date;
 
     public ?IndependentAdviceTypeRequired $type;
+
+    public ?string $x_Address;
+
+    public ?string $x_Advisor;
 
     public function __construct(array $parameters = [])
     {

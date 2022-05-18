@@ -6,11 +6,11 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class CommissionPayable extends FlexibleDataTransferObject
 {
-    public ?string $x_Payer;
-
     /** @var float|int|null */
     public $amount;
 
     /** @var float|int|null */
     public $percentage;
+
+    public ?string $x_Payer;
 }

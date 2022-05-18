@@ -13,14 +13,6 @@ class BusinessChannel extends FlexibleDataTransferObject
 {
     use UniquelyIdentified;
 
-    public ?BusinessChannelType $type;
-
-    public ?Contact $contact;
-
-    public ?LicenceType $licenceType;
-
-    public ?PanelSolicitor $panelSolicitor;
-
     public ?string $ABN;
 
     public ?string $ACN;
@@ -29,14 +21,22 @@ class BusinessChannel extends FlexibleDataTransferObject
 
     public ?string $companyName;
 
+    public ?Contact $contact;
+
     public ?string $lenderID;
 
     public ?string $licenceNumber;
 
+    public ?LicenceType $licenceType;
+
     public ?string $otherIdentifier;
+
+    public ?PanelSolicitor $panelSolicitor;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\BusinessChannel\RelationshipManager[]|null */
     public ?array $relationshipManager;
+
+    public ?BusinessChannelType $type;
 
     public function __construct(array $parameters = [])
     {

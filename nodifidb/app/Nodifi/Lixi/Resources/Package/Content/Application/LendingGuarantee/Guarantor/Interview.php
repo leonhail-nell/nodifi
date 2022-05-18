@@ -13,11 +13,11 @@ class Interview extends FlexibleDataTransferObject
 
     public ?DateTimeImmutable $date;
 
+    public ?string $details;
+
     public ?YesNo $isFaceToFace;
 
     public ?YesNo $isOnlyPersonPresent;
-
-    public ?string $details;
 
     public function __construct(array $parameters = [])
     {

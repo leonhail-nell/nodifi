@@ -11,10 +11,10 @@ class Instalments extends FlexibleDataTransferObject
     /** @var float|int|null */
     public $amountPerInstalment;
 
+    public ?InstalmentsFrequency $frequency;
+
     /** @var float|int|null */
     public $indexRate;
-
-    public ?InstalmentsFrequency $frequency;
 
     public ?YesNo $indexed;
 

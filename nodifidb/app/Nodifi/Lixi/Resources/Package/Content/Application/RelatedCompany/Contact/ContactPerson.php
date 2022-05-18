@@ -7,15 +7,15 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class ContactPerson extends FlexibleDataTransferObject
 {
-    public ?string $x_ContactPerson;
+    public ?string $firstName;
 
     public ?NameTitle $nameTitle;
-
-    public ?string $firstName;
 
     public ?string $role;
 
     public ?string $surname;
+
+    public ?string $x_ContactPerson;
 
     public function __construct(array $parameters = [])
     {

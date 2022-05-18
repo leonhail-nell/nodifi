@@ -10,9 +10,9 @@ class LendingPurpose extends FlexibleDataTransferObject
 {
     use Sequenced;
 
-    public ?AbsLendingPurposeCode $ABSLendingPurposeCode;
-
     public ?string $ABSLendingPurpose;
+
+    public ?AbsLendingPurposeCode $ABSLendingPurposeCode;
 
     public ?string $description;
 

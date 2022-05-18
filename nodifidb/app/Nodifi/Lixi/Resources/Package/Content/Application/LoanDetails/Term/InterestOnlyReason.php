@@ -12,9 +12,9 @@ class InterestOnlyReason extends FlexibleDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
-    public ?InterestOnlyReason $reason;
-
     public ?string $description;
+
+    public ?InterestOnlyReason $reason;
 
     public function __construct(array $parameters = [])
     {

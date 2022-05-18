@@ -9,9 +9,9 @@ class Applicant extends FlexibleDataTransferObject
 {
     use Sequenced;
 
-    public ?string $x_Applicant;
-
     public ?string $name;
 
     public ?string $number;
+
+    public ?string $x_Applicant;
 }

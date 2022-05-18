@@ -7,9 +7,9 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class BranchSign extends FlexibleDataTransferObject
 {
-    public ?Contact $contact;
-
     public ?string $BSB;
+
+    public ?Contact $contact;
 
     public ?string $internalName;
 

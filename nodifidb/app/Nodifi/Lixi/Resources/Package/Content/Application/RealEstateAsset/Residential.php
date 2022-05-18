@@ -8,15 +8,15 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class Residential extends FlexibleDataTransferObject
 {
-    public ?ResidentialType $type;
-
     public ?YesNo $displayHome;
+
+    public ?string $otherResidentialDetails;
+
+    public ?ResidentialType $type;
 
     public ?YesNo $willOwn25PercentOfComplex;
 
     public ?YesNo $willOwn3UnitsInComplex;
-
-    public ?string $otherResidentialDetails;
 
     public function __construct(array $parameters = [])
     {

@@ -19,6 +19,10 @@ class RelatedPerson extends FlexibleDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
+    public ?string $CRMReferenceNumber;
+
+    public ?string $LOSReferenceNumber;
+
     public ?Contact $contact;
 
     public ?DateTimeImmutable $dateOfBirth;
@@ -30,10 +34,6 @@ class RelatedPerson extends FlexibleDataTransferObject
     public ?PersonName $personName;
 
     public ?TaxDeclarationDetails $taxDeclarationDetails;
-
-    public ?string $CRMReferenceNumber;
-
-    public ?string $LOSReferenceNumber;
 
     public function __construct(array $parameters = [])
     {

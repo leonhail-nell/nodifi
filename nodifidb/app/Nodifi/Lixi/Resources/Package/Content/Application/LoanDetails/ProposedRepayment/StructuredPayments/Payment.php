@@ -18,8 +18,12 @@ class Payment extends FlexibleDataTransferObject
     /** @var float|int|null */
     public $GSTAmount;
 
+    public ?YesNo $GSTOnTermChargesIncluded;
+
     /** @var float|int|null */
     public $GSTRebateAmount;
+
+    public ?YesNo $GSTRebateAmountReplacingPayment;
 
     /** @var float|int|null */
     public $amount;
@@ -27,14 +31,10 @@ class Payment extends FlexibleDataTransferObject
     /** @var float|int|null */
     public $capitalisedInterestAmount;
 
-    /** @var float|int|null */
-    public $stampDutyAmount;
-
     public ?DateTimeImmutable $date;
 
-    public ?YesNo $GSTOnTermChargesIncluded;
-
-    public ?YesNo $GSTRebateAmountReplacingPayment;
+    /** @var float|int|null */
+    public $stampDutyAmount;
 
     public function __construct(array $parameters = [])
     {

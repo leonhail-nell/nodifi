@@ -12,8 +12,12 @@ class EstimatedValue extends FlexibleDataTransferObject
     /** @var float|int|null */
     public $balloonRVAmount;
 
+    public ?BalloonRVInputPattern $balloonRVInputPattern;
+
     /** @var float|int|null */
     public $balloonRVPercent;
+
+    public ?EstimateBasisNonRealEstateAsset $estimateBasis;
 
     /** @var float|int|null */
     public $estimatedCGTLiability;
@@ -21,17 +25,13 @@ class EstimatedValue extends FlexibleDataTransferObject
     /** @var float|int|null */
     public $minimumResidualValue;
 
+    public ?TaxDepreciationMethod $taxDepreciationMethod;
+
     /** @var float|int|null */
     public $taxDepreciationRate;
 
     /** @var float|int|null */
     public $value;
-
-    public ?BalloonRVInputPattern $balloonRVInputPattern;
-
-    public ?EstimateBasisNonRealEstateAsset $estimateBasis;
-
-    public ?TaxDepreciationMethod $taxDepreciationMethod;
 
     public function __construct(array $parameters = [])
     {

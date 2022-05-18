@@ -13,14 +13,14 @@ class DiscountMargin extends FlexibleDataTransferObject
     /** @var float|int|null */
     public $discountRate;
 
+    public ?string $discountReason;
+
     /** @var float|int|null */
     public $discountedAmount;
 
-    public ?DurationUnits $durationUnits;
-
     public ?int $duration;
 
-    public ?string $discountReason;
+    public ?DurationUnits $durationUnits;
 
     public function __construct(array $parameters = [])
     {

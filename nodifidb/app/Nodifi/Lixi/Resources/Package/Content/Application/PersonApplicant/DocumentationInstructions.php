@@ -8,11 +8,11 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class DocumentationInstructions extends FlexibleDataTransferObject
 {
-    public ?string $x_NominatedAuthority;
-
     public ?DocumentationInstructionsMethod $method;
 
     public ?SendDocumentsToPerson $sendDocumentsTo;
+
+    public ?string $x_NominatedAuthority;
 
     public function __construct(array $parameters = [])
     {

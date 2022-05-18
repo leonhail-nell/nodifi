@@ -10,10 +10,10 @@ class SplitAccount extends FlexibleDataTransferObject
 {
     use ParsesDates;
 
-    public ?DateTimeImmutable $actionDate;
-
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\AccountVariation\SplitAccount\Account[]|null */
     public ?array $account;
+
+    public ?DateTimeImmutable $actionDate;
 
     public function __construct(array $parameters = [])
     {

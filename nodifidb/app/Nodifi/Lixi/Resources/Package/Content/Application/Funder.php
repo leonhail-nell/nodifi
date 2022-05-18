@@ -11,10 +11,6 @@ class Funder extends FlexibleDataTransferObject
 {
     use UniquelyIdentified;
 
-    public ?Contact $contact;
-
-    public ?LicenceType $licenceType;
-
     public ?string $ABN;
 
     public ?string $ACN;
@@ -25,7 +21,11 @@ class Funder extends FlexibleDataTransferObject
 
     public ?string $companyName;
 
+    public ?Contact $contact;
+
     public ?string $licenceNumber;
+
+    public ?LicenceType $licenceType;
 
     public ?string $otherIdentifier;
 

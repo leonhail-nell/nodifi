@@ -13,6 +13,10 @@ class PropertyFeatures extends FlexibleDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
+    public ?string $allPropertyFeatures;
+
+    public ?string $builtYear;
+
     /** @var float|int|null */
     public $floorArea;
 
@@ -20,8 +24,6 @@ class PropertyFeatures extends FlexibleDataTransferObject
     public $landArea;
 
     public ?LandAreaUnits $landAreaUnits;
-
-    public ?PoolType $poolType;
 
     public ?int $numberOfBathrooms;
 
@@ -31,13 +33,7 @@ class PropertyFeatures extends FlexibleDataTransferObject
 
     public ?int $numberOfFloors;
 
-    public ?int $totalFloorsInDevelopment;
-
-    public ?int $totalUnitsInDevelopment;
-
-    public ?string $allPropertyFeatures;
-
-    public ?string $builtYear;
+    public ?PoolType $poolType;
 
     public ?string $propertyDescription;
 
@@ -46,6 +42,10 @@ class PropertyFeatures extends FlexibleDataTransferObject
     public ?string $propertyImage;
 
     public ?string $roofMaterial;
+
+    public ?int $totalFloorsInDevelopment;
+
+    public ?int $totalUnitsInDevelopment;
 
     public ?string $wallMaterial;
 

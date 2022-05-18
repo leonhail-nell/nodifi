@@ -13,9 +13,9 @@ class NonRecurringIncome extends FlexibleDataTransferObject
     /** @var float|int|null */
     public $amount;
 
-    public ?NonRecurringIncomeType $type;
-
     public ?string $description;
+
+    public ?NonRecurringIncomeType $type;
 
     public function __construct(array $parameters = [])
     {

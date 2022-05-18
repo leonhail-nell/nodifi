@@ -14,9 +14,9 @@ class PropertyExpense extends FlexibleDataTransferObject
     /** @var float|int|null */
     public $amount;
 
-    public ?FrequencyFull $frequency;
-
     public ?PropertyExpenseCategory $category;
+
+    public ?FrequencyFull $frequency;
 
     public function __construct(array $parameters = [])
     {

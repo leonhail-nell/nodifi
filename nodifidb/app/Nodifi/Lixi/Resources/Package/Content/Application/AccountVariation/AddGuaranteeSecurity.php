@@ -10,9 +10,9 @@ class AddGuaranteeSecurity extends FlexibleDataTransferObject
 {
     use ParsesDates;
 
-    public ?string $x_Security;
-
     public ?DateTimeImmutable $actionDate;
+
+    public ?string $x_Security;
 
     public function __construct(array $parameters = [])
     {

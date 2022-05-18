@@ -12,9 +12,10 @@ class Attachment extends FlexibleDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
-    public ?YesNo $multipleDocumentsInAttachment;
-
     public ?string $URI;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Attachment\Content[]|null */
+    public ?array $content;
 
     public ?string $filename;
 
@@ -22,8 +23,7 @@ class Attachment extends FlexibleDataTransferObject
 
     public ?string $mediaType;
 
-    /** @var \App\Nodifi\Lixi\Resources\Package\Attachment\Content[]|null */
-    public ?array $content;
+    public ?YesNo $multipleDocumentsInAttachment;
 
     public function __construct(array $parameters = [])
     {

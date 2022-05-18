@@ -12,17 +12,17 @@ class PreviousAddress extends FlexibleDataTransferObject
 {
     use ParsesDates;
 
-    public ?string $x_ResidentialAddress;
+    public ?Duration $duration;
 
     public ?DateTimeImmutable $endDate;
-
-    public ?DateTimeImmutable $startDate;
-
-    public ?Duration $duration;
 
     public ?HousingStatus $housingStatus;
 
     public ?string $otherHousingStatusDescription;
+
+    public ?DateTimeImmutable $startDate;
+
+    public ?string $x_ResidentialAddress;
 
     public function __construct(array $parameters = [])
     {

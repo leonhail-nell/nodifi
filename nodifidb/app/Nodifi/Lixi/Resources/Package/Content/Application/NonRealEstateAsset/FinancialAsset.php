@@ -12,16 +12,16 @@ class FinancialAsset extends FlexibleDataTransferObject
 {
     public ?FinancialAccount $accountNumber;
 
-    public ?FinancialAssetType $type;
+    public ?string $description;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\FinancialAsset\ExtraFeature[]|null */
+    public ?array $extraFeature;
 
     public ?Shares $shares;
 
     public ?YesNo $transferOwnershipToSMSF;
 
-    public ?string $description;
-
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\FinancialAsset\ExtraFeature[]|null */
-    public ?array $extraFeature;
+    public ?FinancialAssetType $type;
 
     public function __construct(array $parameters = [])
     {

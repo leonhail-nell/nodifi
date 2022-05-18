@@ -12,9 +12,9 @@ class Trustee extends FlexibleDataTransferObject
     use ParsesDates;
     use Sequenced;
 
-    public ?string $x_Trustee;
-
     public ?DateTimeImmutable $appointmentDate;
+
+    public ?string $x_Trustee;
 
     public function __construct(array $parameters = [])
     {

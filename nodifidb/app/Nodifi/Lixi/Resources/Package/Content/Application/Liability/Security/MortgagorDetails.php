@@ -11,13 +11,13 @@ class MortgagorDetails extends FlexibleDataTransferObject
 {
     use Sequenced;
 
-    public ?string $x_Mortgagor;
-
-    public ?ReasonForDifferentName $reasonForDifferentName;
-
     public ?YesNo $changeNameFormRequired;
 
     public ?string $name;
+
+    public ?ReasonForDifferentName $reasonForDifferentName;
+
+    public ?string $x_Mortgagor;
 
     public function __construct(array $parameters = [])
     {

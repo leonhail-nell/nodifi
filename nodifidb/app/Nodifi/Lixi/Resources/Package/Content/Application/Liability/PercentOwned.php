@@ -7,10 +7,10 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class PercentOwned extends FlexibleDataTransferObject
 {
-    public ?Proportions $proportions;
-
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Liability\PercentOwned\Owner[]|null */
     public ?array $owner;
+
+    public ?Proportions $proportions;
 
     public function __construct(array $parameters = [])
     {

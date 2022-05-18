@@ -10,29 +10,29 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class Standard extends FlexibleDataTransferObject
 {
-    public ?LevelType $levelType;
-
-    public ?StreetSuffix $streetSuffix;
-
-    public ?StreetType $streetType;
-
-    public ?UnitType $unitType;
-
     public ?string $buildingName;
 
     public ?string $level;
 
+    public ?LevelType $levelType;
+
     public ?string $lotSection;
 
-    public ?string $streetName;
+    public ?UnitType $unitType;
 
-    public ?string $streetNumber;
-
-    public ?string $toStreetNumber;
+    public ?string $unit;
 
     public ?string $toUnitNumber;
 
-    public ?string $unit;
+    public ?string $toStreetNumber;
+
+    public ?StreetType $streetType;
+
+    public ?StreetSuffix $streetSuffix;
+
+    public ?string $streetNumber;
+
+    public ?string $streetName;
 
     public function __construct(array $parameters = [])
     {

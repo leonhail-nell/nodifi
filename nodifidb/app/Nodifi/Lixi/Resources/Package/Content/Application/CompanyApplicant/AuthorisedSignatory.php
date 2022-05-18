@@ -9,7 +9,7 @@ class AuthorisedSignatory extends FlexibleDataTransferObject
 {
     use Sequenced;
 
-    public ?string $x_Signatory;
-
     public ?string $positionTitle;
+
+    public ?string $x_Signatory;
 }

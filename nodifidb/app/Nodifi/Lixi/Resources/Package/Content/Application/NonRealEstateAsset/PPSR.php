@@ -9,26 +9,26 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class PPSR extends FlexibleDataTransferObject
 {
-    public ?CollateralClass $collateralClass;
-
-    public ?CollateralType $collateralType;
-
     public ?YesNo $PMSI;
 
     public ?YesNo $PPSRegistrable;
 
+    public ?CollateralClass $collateralClass;
+
+    public ?CollateralType $collateralType;
+
+    public ?string $descriptionOfProceeds;
+
     public ?YesNo $proceedsToBeClaimed;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\PPSR\Registration[]|null */
+    public ?array $registration;
 
     public ?YesNo $subjectToControl;
 
     public ?YesNo $subordinateRegistration;
 
-    public ?string $descriptionOfProceeds;
-
     public ?string $subordinateToNumber;
-
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\PPSR\Registration[]|null */
-    public ?array $registration;
 
     public function __construct(array $parameters = [])
     {

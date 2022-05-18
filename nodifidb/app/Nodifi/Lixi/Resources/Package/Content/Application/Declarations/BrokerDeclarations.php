@@ -11,8 +11,6 @@ class BrokerDeclarations extends FlexibleDataTransferObject
 {
     use ParsesDates;
 
-    public ?DateTimeImmutable $dateAndTimeOfDeclaration;
-
     public ?YesNo $LMIApplicableAndExplainedToTheApplicant;
 
     public ?YesNo $applicantIsTheSamePersonShownInThePhotograph;
@@ -27,7 +25,11 @@ class BrokerDeclarations extends FlexibleDataTransferObject
 
     public ?YesNo $completedOriginalDocumentsAndSightedInThePresenceOfApplicant;
 
+    public ?string $conflictsOfInterestDescription;
+
     public ?YesNo $creditGuideProvided;
+
+    public ?DateTimeImmutable $dateAndTimeOfDeclaration;
 
     public ?YesNo $detailsOfConflictsOfInterestProvided;
 
@@ -35,7 +37,11 @@ class BrokerDeclarations extends FlexibleDataTransferObject
 
     public ?YesNo $interestOnlyMeetsRequirements;
 
+    public ?string $interestOnlyMeetsRequirementsDescription;
+
     public ?YesNo $interestOnlyRisksExplained;
+
+    public ?string $interestOnlyRisksExplainedDescription;
 
     public ?YesNo $lenderInformedAboutAdditionalRequirementAndInformation;
 
@@ -48,12 +54,6 @@ class BrokerDeclarations extends FlexibleDataTransferObject
     public ?YesNo $unsatisfiedJudgmentAgainstAnyApplicantOrCompany;
 
     public ?YesNo $verifyThatTheDataCapturedIsCorrect;
-
-    public ?string $conflictsOfInterestDescription;
-
-    public ?string $interestOnlyMeetsRequirementsDescription;
-
-    public ?string $interestOnlyRisksExplainedDescription;
 
     public function __construct(array $parameters = [])
     {

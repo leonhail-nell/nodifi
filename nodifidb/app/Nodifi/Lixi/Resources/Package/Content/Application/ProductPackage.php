@@ -12,11 +12,7 @@ class ProductPackage extends FlexibleDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
-    public ?YesNo $existingPackage;
-
     public ?string $code;
-
-    public ?string $name;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\ProductPackage\CreditCard[]|null */
     public ?array $creditCard;
@@ -24,11 +20,15 @@ class ProductPackage extends FlexibleDataTransferObject
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\ProductPackage\DepositAccount[]|null */
     public ?array $depositAccount;
 
+    public ?YesNo $existingPackage;
+
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\ProductPackage\Liability[]|null */
     public ?array $liability;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\ProductPackage\LoanDetails[]|null */
     public ?array $loanDetails;
+
+    public ?string $name;
 
     public function __construct(array $parameters = [])
     {

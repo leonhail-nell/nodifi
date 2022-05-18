@@ -14,7 +14,15 @@ class BusinessIncomeRecent extends FlexibleDataTransferObject
 {
     use ParsesDates;
 
-    public ?string $x_Accountant;
+    public ?Addback $addback;
+
+    public ?DateTimeImmutable $endDate;
+
+    public ?ForeignSourcedIncome $foreignSourcedIncome;
+
+    public ?YesNo $hasForeignSourcedIncome;
+
+    public ?YesNo $incomeGreaterThanPreviousYear;
 
     /** @var float|int|null */
     public $profitAfterTax;
@@ -22,23 +30,15 @@ class BusinessIncomeRecent extends FlexibleDataTransferObject
     /** @var float|int|null */
     public $profitBeforeTax;
 
-    public ?Addback $addback;
-
-    public ?DateTimeImmutable $endDate;
-
-    public ?DateTimeImmutable $startDate;
-
-    public ?ForeignSourcedIncome $foreignSourcedIncome;
-
     public ?ProofCodeSelfEmployed $proofCode;
-
-    public ?YesNo $hasForeignSourcedIncome;
-
-    public ?YesNo $incomeGreaterThanPreviousYear;
 
     public ?YesNo $proofSighted;
 
+    public ?DateTimeImmutable $startDate;
+
     public ?YesNo $taxOfficeAssessments;
+
+    public ?string $x_Accountant;
 
     public function __construct(array $parameters = [])
     {

@@ -9,9 +9,9 @@ class SavingsDetails extends FlexibleDataTransferObject
 {
     public ?YesNo $lenderHeldSavingsAccount;
 
-    public ?YesNo $otherLenderHeldSavingsAccount;
-
     public ?string $lenderHeldSavingsAccountDescription;
+
+    public ?YesNo $otherLenderHeldSavingsAccount;
 
     public ?string $otherLenderHeldSavingsAccountDescription;
 

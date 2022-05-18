@@ -13,30 +13,30 @@ class OriginalTerm extends FlexibleDataTransferObject
 {
     use ParsesDates;
 
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Liability\OriginalTerm\DistinctLoanPeriod[]|null */
+    public ?array $distinctLoanPeriod;
+
     public ?DateTimeImmutable $interestOnlyEndDate;
 
     public ?InterestType $interestType;
 
+    public ?int $interestTypeDuration;
+
     public ?LoanTermUnits $interestTypeUnits;
-
-    public ?LoanTermUnits $paymentTypeUnits;
-
-    public ?LoanTermUnits $rolloverPeriodUnits;
-
-    public ?LoanTermUnits $totalTermUnits;
 
     public ?PaymentType $paymentType;
 
-    public ?int $interestTypeDuration;
-
     public ?int $paymentTypeDuration;
+
+    public ?LoanTermUnits $paymentTypeUnits;
 
     public ?int $rolloverPeriodDuration;
 
+    public ?LoanTermUnits $rolloverPeriodUnits;
+
     public ?int $totalTermDuration;
 
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Liability\OriginalTerm\DistinctLoanPeriod[]|null */
-    public ?array $distinctLoanPeriod;
+    public ?LoanTermUnits $totalTermUnits;
 
     public function __construct(array $parameters = [])
     {

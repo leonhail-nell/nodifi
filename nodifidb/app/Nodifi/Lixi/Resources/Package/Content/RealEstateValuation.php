@@ -15,18 +15,18 @@ class RealEstateValuation extends FlexibleDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
-    public ?string $x_Asset;
-
-    public ?string $x_Valuer;
-
     /** @var float|int|null */
     public $totalValuedAmount;
 
-    public ?DateTimeImmutable $valuedDate;
-
     public ?RealEstateValuationType $valuationType;
 
+    public ?DateTimeImmutable $valuedDate;
+
     public ?string $valuerAssignedID;
+
+    public ?string $x_Asset;
+
+    public ?string $x_Valuer;
 
     public function __construct(array $parameters = [])
     {

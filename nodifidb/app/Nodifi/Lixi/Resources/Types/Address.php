@@ -27,37 +27,37 @@ class Address extends FlexibleDataTransferObject
     /** @var float|int|null */
     public $longitude;
 
-    public ?AddressType $type;
+    public ?string $australianPostCode;
 
-    public ?AuState $australianState;
-
-    public ?CountryCode $country;
-
-    public ?DXBox $DXBox;
-
-    public ?DataSource $dataSource;
-
-    public ?DeliveryPoint $deliveryPoint;
-
-    public ?NonStandard $nonStandard;
+    public ?string $overseasState;
 
     public ?POBox $POBox;
 
-    public ?Standard $standard;
+    public ?NonStandard $nonStandard;
+
+    public ?DeliveryPoint $deliveryPoint;
+
+    public ?DXBox $DXBox;
 
     public ?YesNo $TBAAddress;
 
-    public ?string $GNAF_ID;
+    public ?string $overseasPostCode;
+
+    public ?AuState $australianState;
 
     public ?string $LGAName;
 
-    public ?string $australianPostCode;
+    public ?string $GNAF_ID;
+
+    public ?DataSource $dataSource;
+
+    public ?CountryCode $country;
 
     public ?string $city;
 
-    public ?string $overseasPostCode;
+    public ?Standard $standard;
 
-    public ?string $overseasState;
+    public ?AddressType $type;
 
     public ?string $suburb;
 

@@ -7,9 +7,9 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class Business extends FlexibleDataTransferObject
 {
-    public ?FinancialAnalysis $financialAnalysis;
-
     public ?string $businessName;
+
+    public ?FinancialAnalysis $financialAnalysis;
 
     public ?string $mainBusinessActivity;
 }

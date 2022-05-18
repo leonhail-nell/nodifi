@@ -9,8 +9,8 @@ class Shareholder extends FlexibleDataTransferObject
 {
     use Sequenced;
 
-    public ?string $x_Shareholder;
-
     /** @var float|int|null */
     public $percentOwned;
+
+    public ?string $x_Shareholder;
 }

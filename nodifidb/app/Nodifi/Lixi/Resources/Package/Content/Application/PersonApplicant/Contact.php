@@ -13,13 +13,14 @@ class Contact extends FlexibleDataTransferObject
 {
     public ?CurrentAddress $currentAddress;
 
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Contact\EmailAddress[]|null */
+    public ?array $emailAddress;
+
     public ?Phone $faxNumber;
 
     public ?Phone $homePhone;
 
     public ?Phone $mobile;
-
-    public ?Phone $workPhone;
 
     public ?PostSettlementAddress $postSettlementAddress;
 
@@ -27,11 +28,10 @@ class Contact extends FlexibleDataTransferObject
 
     public ?PreviousAddress $previousAddress;
 
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Contact\EmailAddress[]|null */
-    public ?array $emailAddress;
-
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Contact\PriorAddress[]|null */
     public ?array $priorAddress;
+
+    public ?Phone $workPhone;
 
     public function __construct(array $parameters = [])
     {

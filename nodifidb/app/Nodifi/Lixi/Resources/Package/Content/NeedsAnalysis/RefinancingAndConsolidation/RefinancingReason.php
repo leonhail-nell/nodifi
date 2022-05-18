@@ -9,33 +9,33 @@ class RefinancingReason extends FlexibleDataTransferObject
 {
     public ?YesNo $closeToEndOfCurrentLoanTerm;
 
-    public ?YesNo $debtConsolidation;
-
-    public ?YesNo $dissatisfactionWithCurrentLender;
-
-    public ?YesNo $greaterFlexibility;
-
-    public ?YesNo $increaseTotalLoanAmount;
-
-    public ?YesNo $lowerInterestRate;
-
-    public ?YesNo $other;
-
-    public ?YesNo $reducedRepayments;
-
     public ?string $closeToEndOfCurrentLoanTermDetails;
+
+    public ?YesNo $debtConsolidation;
 
     public ?string $debtConsolidationDetails;
 
+    public ?YesNo $dissatisfactionWithCurrentLender;
+
     public ?string $dissatisfactionWithCurrentLenderDetails;
+
+    public ?YesNo $greaterFlexibility;
 
     public ?string $greaterFlexibilityDetails;
 
+    public ?YesNo $increaseTotalLoanAmount;
+
     public ?string $increaseTotalLoanAmountDetails;
+
+    public ?YesNo $lowerInterestRate;
 
     public ?string $lowerInterestRateDetails;
 
+    public ?YesNo $other;
+
     public ?string $otherDetails;
+
+    public ?YesNo $reducedRepayments;
 
     public ?string $reducedRepaymentsDetails;
 

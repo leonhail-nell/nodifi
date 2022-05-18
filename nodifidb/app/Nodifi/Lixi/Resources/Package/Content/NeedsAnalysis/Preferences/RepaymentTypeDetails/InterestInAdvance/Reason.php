@@ -7,6 +7,8 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class Reason extends FlexibleDataTransferObject
 {
+    public ?string $description;
+
     public ?YesNo $discountsOnInterestRate;
 
     public ?YesNo $forTaxPurposes;
@@ -14,8 +16,6 @@ class Reason extends FlexibleDataTransferObject
     public ?YesNo $other;
 
     public ?YesNo $toAssistWithCashFlowAndBudgeting;
-
-    public ?string $description;
 
     public function __construct(array $parameters = [])
     {

@@ -7,15 +7,15 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class DSH extends FlexibleDataTransferObject
 {
-    public ?YesNo $subsidised;
-
-    public ?YesNo $supplement;
-
     public ?string $assignmentCertificate;
 
     public ?string $entitlementCertificate;
 
     public ?string $fileNumber;
+
+    public ?YesNo $subsidised;
+
+    public ?YesNo $supplement;
 
     public function __construct(array $parameters = [])
     {

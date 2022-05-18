@@ -13,8 +13,12 @@ class RateComposition extends FlexibleDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
+    public ?BaseRate $baseRate;
+
     /** @var float|int|null */
     public $customerRiskMargin;
+
+    public ?YesNo $disclosedToCustomer;
 
     /** @var float|int|null */
     public $introductoryMargin;
@@ -25,6 +29,8 @@ class RateComposition extends FlexibleDataTransferObject
     /** @var float|int|null */
     public $paymentTypeMargin;
 
+    public ?string $pricingConstruct;
+
     /** @var float|int|null */
     public $productMargin;
 
@@ -33,12 +39,6 @@ class RateComposition extends FlexibleDataTransferObject
 
     /** @var float|int|null */
     public $totalInterestRate;
-
-    public ?BaseRate $baseRate;
-
-    public ?YesNo $disclosedToCustomer;
-
-    public ?string $pricingConstruct;
 
     public function __construct(array $parameters = [])
     {

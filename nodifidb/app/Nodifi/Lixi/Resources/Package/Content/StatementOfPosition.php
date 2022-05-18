@@ -15,12 +15,12 @@ class StatementOfPosition extends FlexibleDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\StatementOfPosition\Applicant[]|null */
+    public ?array $applicant;
+
     public ?DateTimeImmutable $date;
 
     public ?YesNo $isSigned;
-
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\StatementOfPosition\Applicant[]|null */
-    public ?array $applicant;
 
     public function __construct(array $parameters = [])
     {

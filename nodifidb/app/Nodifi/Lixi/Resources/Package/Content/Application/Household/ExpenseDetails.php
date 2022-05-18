@@ -9,21 +9,21 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class ExpenseDetails extends FlexibleDataTransferObject
 {
-    public ?TotalSystemCalculatedLivingExpenses $totalSystemCalculatedLivingExpenses;
-
-    public ?TotalUserStatedLivingExpenses $totalUserStatedLivingExpenses;
-
     public ?YesNo $brokerVerifiedExpense;
 
     public ?string $brokerVerifiedExpenseDetails;
-
-    public ?string $statedLessThanCalculatedLivingExpensesDetails;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Household\ExpenseDetails\LivingExpense[]|null */
     public ?array $livingExpense;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Household\ExpenseDetails\OtherCommitment[]|null */
     public ?array $otherCommitment;
+
+    public ?string $statedLessThanCalculatedLivingExpensesDetails;
+
+    public ?TotalSystemCalculatedLivingExpenses $totalSystemCalculatedLivingExpenses;
+
+    public ?TotalUserStatedLivingExpenses $totalUserStatedLivingExpenses;
 
     public function __construct(array $parameters = [])
     {

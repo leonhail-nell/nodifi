@@ -7,9 +7,9 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class ConcentrationRisk extends FlexibleDataTransferObject
 {
-    public ?YesNo $customerOrSupplierConcentration;
-
     public ?string $concentrationRiskDetails;
+
+    public ?YesNo $customerOrSupplierConcentration;
 
     public function __construct(array $parameters = [])
     {

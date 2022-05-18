@@ -7,11 +7,11 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class RestrictionOnUseOfLand extends FlexibleDataTransferObject
 {
-    public ?YesNo $restrictionExists;
-
     public ?string $description;
 
     public ?string $registrationNumber;
+
+    public ?YesNo $restrictionExists;
 
     public function __construct(array $parameters = [])
     {

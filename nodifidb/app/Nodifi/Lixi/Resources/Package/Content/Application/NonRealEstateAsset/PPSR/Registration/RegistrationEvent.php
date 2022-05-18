@@ -13,13 +13,13 @@ class RegistrationEvent extends FlexibleDataTransferObject
     use ParsesDates;
     use Sequenced;
 
-    public ?DateTimeImmutable $changeDateTime;
-
-    public ?RegistrationEventType $type;
-
     public ?string $PPSRTransactionID;
 
+    public ?DateTimeImmutable $changeDateTime;
+
     public ?string $changeNumber;
+
+    public ?RegistrationEventType $type;
 
     public function __construct(array $parameters = [])
     {

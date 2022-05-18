@@ -11,74 +11,74 @@ class Income extends FlexibleDataTransferObject
     /** @var float|int|null */
     public $bonusAmount;
 
+    public ?FrequencyShort $bonusFrequency;
+
     /** @var float|int|null */
     public $carAllowanceAmount;
+
+    public ?FrequencyShort $carAllowanceFrequency;
 
     /** @var float|int|null */
     public $commissionAmount;
 
+    public ?FrequencyShort $commissionFrequency;
+
     /** @var float|int|null */
     public $grossRegularOvertimeAmount;
+
+    public ?FrequencyShort $grossRegularOvertimeFrequency;
 
     /** @var float|int|null */
     public $grossSalaryAmount;
 
+    public ?FrequencyShort $grossSalaryFrequency;
+
     /** @var float|int|null */
     public $netBonusAmount;
+
+    public ?FrequencyShort $netBonusFrequency;
 
     /** @var float|int|null */
     public $netCarAllowanceAmount;
 
+    public ?FrequencyShort $netCarAllowanceFrequency;
+
     /** @var float|int|null */
     public $netCommissionAmount;
+
+    public ?FrequencyShort $netCommissionFrequency;
 
     /** @var float|int|null */
     public $netRegularOvertimeAmount;
 
+    public ?FrequencyShort $netRegularOvertimeFrequency;
+
     /** @var float|int|null */
     public $netSalaryAmount;
+
+    public ?FrequencyShort $netSalaryFrequency;
 
     /** @var float|int|null */
     public $netWorkAllowanceAmount;
 
+    public ?FrequencyShort $netWorkAllowanceFrequency;
+
     /** @var float|int|null */
     public $netWorkersCompensationAmount;
+
+    public ?FrequencyShort $netWorkersCompensationFrequency;
+
+    public ?YesNo $proofSighted;
 
     /** @var float|int|null */
     public $workAllowanceAmount;
 
+    public ?FrequencyShort $workAllowanceFrequency;
+
     /** @var float|int|null */
     public $workersCompensationAmount;
 
-    public ?FrequencyShort $bonusFrequency;
-
-    public ?FrequencyShort $carAllowanceFrequency;
-
-    public ?FrequencyShort $commissionFrequency;
-
-    public ?FrequencyShort $grossRegularOvertimeFrequency;
-
-    public ?FrequencyShort $grossSalaryFrequency;
-
-    public ?FrequencyShort $netBonusFrequency;
-
-    public ?FrequencyShort $netCarAllowanceFrequency;
-
-    public ?FrequencyShort $netCommissionFrequency;
-
-    public ?FrequencyShort $netRegularOvertimeFrequency;
-
-    public ?FrequencyShort $netSalaryFrequency;
-
-    public ?FrequencyShort $netWorkAllowanceFrequency;
-
-    public ?FrequencyShort $netWorkersCompensationFrequency;
-
-    public ?FrequencyShort $workAllowanceFrequency;
-
     public ?FrequencyShort $workersCompensationFrequency;
-
-    public ?YesNo $proofSighted;
 
     public function __construct(array $parameters = [])
     {

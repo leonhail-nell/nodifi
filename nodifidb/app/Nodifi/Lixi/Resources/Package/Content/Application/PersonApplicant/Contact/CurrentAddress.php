@@ -12,19 +12,19 @@ class CurrentAddress extends FlexibleDataTransferObject
 {
     use ParsesDates;
 
-    public ?string $x_Landlord;
-
-    public ?string $x_MailingAddress;
-
-    public ?string $x_ResidentialAddress;
-
-    public ?DateTimeImmutable $startDate;
-
     public ?Duration $duration;
 
     public ?HousingStatus $housingStatus;
 
     public ?string $otherHousingStatusDescription;
+
+    public ?DateTimeImmutable $startDate;
+
+    public ?string $x_Landlord;
+
+    public ?string $x_MailingAddress;
+
+    public ?string $x_ResidentialAddress;
 
     public function __construct(array $parameters = [])
     {

@@ -15,7 +15,10 @@ class Income extends FlexibleDataTransferObject
     use ParsesDates;
     use Sequenced;
 
-    public ?string $x_Accountant;
+    public ?Addback $addback;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\Income\BusinessActivityStatement[]|null */
+    public ?array $businessActivityStatement;
 
     /** @var float|int|null */
     public $companyProfitAfterTax;
@@ -23,25 +26,22 @@ class Income extends FlexibleDataTransferObject
     /** @var float|int|null */
     public $companyProfitBeforeTax;
 
-    public ?Addback $addback;
-
     public ?DateTimeImmutable $endDate;
-
-    public ?DateTimeImmutable $startDate;
-
-    public ?ProofCodeCompany $proofCode;
 
     public ?YesNo $incomeGreaterThanPreviousYear;
 
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\Income\NonRecurringIncome[]|null */
+    public ?array $nonRecurringIncome;
+
+    public ?ProofCodeCompany $proofCode;
+
     public ?YesNo $proofSighted;
+
+    public ?DateTimeImmutable $startDate;
 
     public ?YesNo $taxOfficeAssessments;
 
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\Income\BusinessActivityStatement[]|null */
-    public ?array $businessActivityStatement;
-
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\Income\NonRecurringIncome[]|null */
-    public ?array $nonRecurringIncome;
+    public ?string $x_Accountant;
 
     public function __construct(array $parameters = [])
     {

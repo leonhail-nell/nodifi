@@ -7,15 +7,15 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class Shares extends FlexibleDataTransferObject
 {
-    public ?ShareType $type;
-
-    public ?int $quantityOfShares;
-
     public ?string $classOfShare;
 
     public ?string $holderIdentificationNumber;
 
     public ?string $issuingCompany;
+
+    public ?int $quantityOfShares;
+
+    public ?ShareType $type;
 
     public function __construct(array $parameters = [])
     {

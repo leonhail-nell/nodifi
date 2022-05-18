@@ -11,9 +11,9 @@ class OwnerBuilderExperience extends FlexibleDataTransferObject
 
     public ?YesNo $minimalExperience;
 
-    public ?YesNo $worksInBuildingIndustry;
-
     public ?string $otherExperience;
+
+    public ?YesNo $worksInBuildingIndustry;
 
     public function __construct(array $parameters = [])
     {

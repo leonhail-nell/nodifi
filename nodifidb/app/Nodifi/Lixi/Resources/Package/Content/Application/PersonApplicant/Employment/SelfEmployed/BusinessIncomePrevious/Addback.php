@@ -36,12 +36,12 @@ class Addback extends FlexibleDataTransferObject
     /** @var float|int|null */
     public $nonRecurringExpenses;
 
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\SelfEmployed\BusinessIncomePrevious\Addback\OtherAddback[]|null */
+    public ?array $otherAddback;
+
     /** @var float|int|null */
     public $salary;
 
     /** @var float|int|null */
     public $superannuationExcess;
-
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\SelfEmployed\BusinessIncomePrevious\Addback\OtherAddback[]|null */
-    public ?array $otherAddback;
 }

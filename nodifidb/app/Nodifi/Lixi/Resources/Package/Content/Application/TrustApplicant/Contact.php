@@ -14,21 +14,9 @@ class Contact extends FlexibleDataTransferObject
 {
     use ParsesDates;
 
-    public ?string $x_MailingAddress;
-
-    public ?string $x_PrincipalTradingAddress;
-
-    public ?string $x_RegisteredAddress;
-
     public ?ContactPerson $contactPerson;
 
-    public ?DateTimeImmutable $principalTradingAddressStartDate;
-
-    public ?DateTimeImmutable $registeredAddressStartDate;
-
-    public ?Duration $principalTradingAddressDuration;
-
-    public ?Duration $registeredAddressDuration;
+    public ?string $email;
 
     public ?Phone $officeFax;
 
@@ -38,9 +26,21 @@ class Contact extends FlexibleDataTransferObject
 
     public ?PreferredContactCompany $preferredContact;
 
-    public ?string $email;
+    public ?Duration $principalTradingAddressDuration;
+
+    public ?DateTimeImmutable $principalTradingAddressStartDate;
+
+    public ?Duration $registeredAddressDuration;
+
+    public ?DateTimeImmutable $registeredAddressStartDate;
 
     public ?string $webAddress;
+
+    public ?string $x_MailingAddress;
+
+    public ?string $x_PrincipalTradingAddress;
+
+    public ?string $x_RegisteredAddress;
 
     public function __construct(array $parameters = [])
     {

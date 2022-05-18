@@ -8,15 +8,15 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class Contact extends FlexibleDataTransferObject
 {
-    public ?string $x_Address;
-
     public ?ContactPerson $contactPerson;
+
+    public ?string $email;
 
     public ?Phone $officeFax;
 
     public ?Phone $officePhone;
 
-    public ?string $email;
-
     public ?string $webAddress;
+
+    public ?string $x_Address;
 }

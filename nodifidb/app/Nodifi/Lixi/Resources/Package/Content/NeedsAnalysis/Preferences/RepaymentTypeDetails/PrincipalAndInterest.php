@@ -10,11 +10,11 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class PrincipalAndInterest extends FlexibleDataTransferObject
 {
-    public ?FrequencyShort $repaymentFrequency;
-
     public ?Importance $importance;
 
     public ?Reason $reason;
+
+    public ?FrequencyShort $repaymentFrequency;
 
     public ?YesNo $risksExplained;
 

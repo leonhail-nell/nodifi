@@ -17,21 +17,7 @@ class Guarantor extends FlexibleDataTransferObject
 {
     use Sequenced;
 
-    public ?string $x_Guarantor;
-
-    public ?DocumentationDeliveryMethod $documentationDeliveryMethod;
-
     public ?GuarantorAccess $accessType;
-
-    public ?IndependentAdviceTypeRequired $independentAdviceTypeRequired;
-
-    public ?Interview $interview;
-
-    public ?LoanWriterConfirmations $loanWriterConfirmations;
-
-    public ?SecurityGuarantee $securityGuarantee;
-
-    public ?ServicingGuarantee $servicingGuarantee;
 
     public ?YesNo $advisedToSeekIndependentAdvice;
 
@@ -39,7 +25,19 @@ class Guarantor extends FlexibleDataTransferObject
 
     public ?YesNo $demonstratesReadingEnglish;
 
+    public ?DocumentationDeliveryMethod $documentationDeliveryMethod;
+
+    public ?IndependentAdviceTypeRequired $independentAdviceTypeRequired;
+
+    public ?Interview $interview;
+
     public ?YesNo $isUnderPowerOfAttorney;
+
+    public ?LoanWriterConfirmations $loanWriterConfirmations;
+
+    public ?SecurityGuarantee $securityGuarantee;
+
+    public ?ServicingGuarantee $servicingGuarantee;
 
     public ?YesNo $suspectDifficultyUnderstandingEnglish;
 
@@ -56,6 +54,8 @@ class Guarantor extends FlexibleDataTransferObject
     public ?YesNo $understandsGuaranteeSigningPeriod;
 
     public ?YesNo $understandsGuarantorObligations;
+
+    public ?string $x_Guarantor;
 
     public function __construct(array $parameters = [])
     {

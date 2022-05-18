@@ -25,21 +25,21 @@ class OtherExpense extends FlexibleDataTransferObject
 
     public ?Arrears $arrears;
 
-    public ?DateTimeImmutable $endDate;
+    public ?OtherExpenseCategory $category;
 
-    public ?DateTimeImmutable $startDate;
+    public ?string $description;
+
+    public ?DateTimeImmutable $endDate;
 
     public ?FrequencyShort $frequency;
 
-    public ?OtherExpenseCategory $category;
-
-    public ?OtherExpenseType $type;
+    public ?YesNo $hasArrears;
 
     public ?PercentOwned $percentOwned;
 
-    public ?YesNo $hasArrears;
+    public ?DateTimeImmutable $startDate;
 
-    public ?string $description;
+    public ?OtherExpenseType $type;
 
     public function __construct(array $parameters = [])
     {

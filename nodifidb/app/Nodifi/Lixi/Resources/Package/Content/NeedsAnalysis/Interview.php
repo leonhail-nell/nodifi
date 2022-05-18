@@ -11,13 +11,18 @@ class Interview extends FlexibleDataTransferObject
 {
     use ParsesDates;
 
-    public ?string $x_Location;
-
-    public ?DateTimeImmutable $date;
-
     public ?YesNo $allApplicantsPresent;
 
     public ?YesNo $allApplicantsUnderstandEnglish;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis\Interview\Attendee[]|null */
+    public ?array $attendee;
+
+    public ?DateTimeImmutable $date;
+
+    public ?string $details;
+
+    public ?string $interpreterLanguage;
 
     public ?YesNo $interpreterRecommended;
 
@@ -25,12 +30,7 @@ class Interview extends FlexibleDataTransferObject
 
     public ?YesNo $visualOrHearingImpairment;
 
-    public ?string $details;
-
-    public ?string $interpreterLanguage;
-
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis\Interview\Attendee[]|null */
-    public ?array $attendee;
+    public ?string $x_Location;
 
     public function __construct(array $parameters = [])
     {

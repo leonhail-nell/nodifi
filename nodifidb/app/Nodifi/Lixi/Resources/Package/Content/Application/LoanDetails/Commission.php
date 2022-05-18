@@ -20,21 +20,21 @@ class Commission extends FlexibleDataTransferObject
     /** @var float|int|null */
     public $commissionAmount;
 
+    public ?YesNo $commissionPaid;
+
+    public ?CommissionStructure $commissionStructure;
+
+    public ?string $otherCommissionStructureDescription;
+
+    public ?string $promotionCode;
+
+    public ?YesNo $thirdPartyReferee;
+
     /** @var float|int|null */
     public $trail;
 
     /** @var float|int|null */
     public $upfrontPayment;
-
-    public ?CommissionStructure $commissionStructure;
-
-    public ?YesNo $commissionPaid;
-
-    public ?YesNo $thirdPartyReferee;
-
-    public ?string $otherCommissionStructureDescription;
-
-    public ?string $promotionCode;
 
     public function __construct(array $parameters = [])
     {

@@ -13,11 +13,11 @@ class CreditHistory extends FlexibleDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
-    public ?CreditHistoryIssue $issue;
+    public ?string $details;
 
     public ?YesNo $isCurrent;
 
-    public ?string $details;
+    public ?CreditHistoryIssue $issue;
 
     public function __construct(array $parameters = [])
     {

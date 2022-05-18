@@ -13,15 +13,9 @@ class Applicant extends FlexibleDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
-    public ?string $x_Applicant;
-
-    public ?RepaymentOptions $repaymentOptions;
+    public ?int $ageAtEndOfLoan;
 
     public ?YesNo $imminentlyRetiring;
-
-    public ?YesNo $understandsImpactOnRetirementPlans;
-
-    public ?int $ageAtEndOfLoan;
 
     public ?int $intendedRetirementAge;
 
@@ -30,6 +24,12 @@ class Applicant extends FlexibleDataTransferObject
     public ?string $name;
 
     public ?string $number;
+
+    public ?RepaymentOptions $repaymentOptions;
+
+    public ?YesNo $understandsImpactOnRetirementPlans;
+
+    public ?string $x_Applicant;
 
     public function __construct(array $parameters = [])
     {

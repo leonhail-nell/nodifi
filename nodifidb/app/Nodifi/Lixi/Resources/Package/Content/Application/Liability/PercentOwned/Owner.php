@@ -10,12 +10,12 @@ class Owner extends FlexibleDataTransferObject
 {
     use Sequenced;
 
-    public ?string $x_Party;
+    public ?ApplicantType $ownerType;
 
     /** @var float|int|null */
     public $percent;
 
-    public ?ApplicantType $ownerType;
+    public ?string $x_Party;
 
     public function __construct(array $parameters = [])
     {

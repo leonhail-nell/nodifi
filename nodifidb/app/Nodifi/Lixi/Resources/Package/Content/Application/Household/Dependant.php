@@ -14,14 +14,14 @@ class Dependant extends FlexibleDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
-    public ?DateTimeImmutable $dateOfBirth;
-
     public ?int $age;
 
-    public ?string $name;
+    public ?DateTimeImmutable $dateOfBirth;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Household\Dependant\FinancialProvider[]|null */
     public ?array $financialProvider;
+
+    public ?string $name;
 
     public function __construct(array $parameters = [])
     {

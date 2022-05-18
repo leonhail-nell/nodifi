@@ -12,9 +12,9 @@ class LoanToValuationRatio extends FlexibleDataTransferObject
     /** @var float|int|null */
     public $applicationLVR;
 
-    /** @var float|int|null */
-    public $peakDebtLVR;
-
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Summary\LoanToValuationRatio\ContributingValuation[]|null */
     public ?array $contributingValuation;
+
+    /** @var float|int|null */
+    public $peakDebtLVR;
 }

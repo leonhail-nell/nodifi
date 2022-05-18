@@ -14,21 +14,21 @@ class CreditCard extends FlexibleDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
-    public ?string $x_CreditCard;
+    public ?Features $features;
 
     public ?AccountStatus $inclusionType;
-
-    public ?Features $features;
 
     public ?YesNo $isApplicantEligible;
 
     public ?YesNo $lenderDDORequirementsSatisfied;
 
-    public ?YesNo $optOut;
-
     public ?string $number;
 
+    public ?YesNo $optOut;
+
     public ?string $optOutReason;
+
+    public ?string $x_CreditCard;
 
     public function __construct(array $parameters = [])
     {

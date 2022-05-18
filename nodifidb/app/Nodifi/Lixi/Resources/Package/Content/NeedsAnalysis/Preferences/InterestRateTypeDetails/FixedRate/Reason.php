@@ -9,11 +9,11 @@ class Reason extends FlexibleDataTransferObject
 {
     public ?YesNo $avoidingRateIncreaseRisk;
 
+    public ?string $description;
+
     public ?YesNo $makeBudgetingEasier;
 
     public ?YesNo $other;
-
-    public ?string $description;
 
     public function __construct(array $parameters = [])
     {

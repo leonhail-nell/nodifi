@@ -11,15 +11,15 @@ class IncomeYearToDate extends FlexibleDataTransferObject
 {
     use ParsesDates;
 
+    public ?Addback $addback;
+
+    public ?DateTimeImmutable $endDate;
+
     /** @var float|int|null */
     public $profitAfterTax;
 
     /** @var float|int|null */
     public $profitBeforeTax;
-
-    public ?Addback $addback;
-
-    public ?DateTimeImmutable $endDate;
 
     public ?DateTimeImmutable $startDate;
 

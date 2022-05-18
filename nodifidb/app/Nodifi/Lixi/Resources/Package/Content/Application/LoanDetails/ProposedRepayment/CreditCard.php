@@ -9,15 +9,15 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class CreditCard extends FlexibleDataTransferObject
 {
-    public ?CreditCardType $type;
+    public ?string $cardHolderName;
 
     public ?MmMonth $expiryMonth;
 
     public ?YyYear $expiryYear;
 
-    public ?string $cardHolderName;
-
     public ?string $number;
+
+    public ?CreditCardType $type;
 
     public function __construct(array $parameters = [])
     {

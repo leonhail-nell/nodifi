@@ -14,19 +14,19 @@ class DepositAccount extends FlexibleDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
-    public ?string $x_DepositAccount;
+    public ?YesNo $alreadyExists;
 
     public ?Features $features;
-
-    public ?Overdraft $overdraft;
-
-    public ?YesNo $alreadyExists;
 
     public ?YesNo $isApplicantEligible;
 
     public ?YesNo $optOut;
 
     public ?string $optOutReason;
+
+    public ?Overdraft $overdraft;
+
+    public ?string $x_DepositAccount;
 
     public function __construct(array $parameters = [])
     {

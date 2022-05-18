@@ -21,11 +21,11 @@ class AggregatedTransactions extends FlexibleDataTransferObject
 
     public ?AggregatedTransactionsCategoryType $category;
 
-    public ?TransactionType $type;
-
     public ?string $otherCategory;
 
     public ?string $otherCategoryCode;
+
+    public ?TransactionType $type;
 
     public function __construct(array $parameters = [])
     {

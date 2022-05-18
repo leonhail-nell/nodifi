@@ -14,23 +14,23 @@ class Security extends FlexibleDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
-    public ?string $x_Security;
-
-    /** @var float|int|null */
-    public $priorityAmount;
-
-    public ?SecurityAgreement $securityAgreement;
-
-    public ?SecurityPriority $priority;
-
-    public ?YesNo $requiresOriginalMortgageDocument;
-
-    public ?YesNo $signedDocumentsRequired;
-
     public ?string $mortgageNumber;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Liability\Security\MortgagorDetails[]|null */
     public ?array $mortgagorDetails;
+
+    public ?SecurityPriority $priority;
+
+    /** @var float|int|null */
+    public $priorityAmount;
+
+    public ?YesNo $requiresOriginalMortgageDocument;
+
+    public ?SecurityAgreement $securityAgreement;
+
+    public ?YesNo $signedDocumentsRequired;
+
+    public ?string $x_Security;
 
     public function __construct(array $parameters = [])
     {

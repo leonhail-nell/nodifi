@@ -12,12 +12,6 @@ class Company extends FlexibleDataTransferObject
 {
     use UniquelyIdentified;
 
-    public ?Contact $contact;
-
-    public ?LicenceType $licenceType;
-
-    public ?YesNo $businessNameSameAsCompanyName;
-
     public ?string $ABN;
 
     public ?string $BSB;
@@ -28,9 +22,15 @@ class Company extends FlexibleDataTransferObject
 
     public ?string $businessName;
 
+    public ?YesNo $businessNameSameAsCompanyName;
+
     public ?string $companyName;
 
+    public ?Contact $contact;
+
     public ?string $licenceNumber;
+
+    public ?LicenceType $licenceType;
 
     public ?string $otherIdentifier;
 

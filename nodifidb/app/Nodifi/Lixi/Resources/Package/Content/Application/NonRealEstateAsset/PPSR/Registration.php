@@ -13,22 +13,22 @@ class Registration extends FlexibleDataTransferObject
     use ParsesDates;
     use Sequenced;
 
-    public ?DateTimeImmutable $registrationEndDateTime;
-
-    public ?DateTimeImmutable $registrationStartDateTime;
+    public ?string $givingOfNoticeIdentifier;
 
     public ?YesNo $purchaseMoneySecurityInterest;
 
-    public ?string $givingOfNoticeIdentifier;
+    public ?DateTimeImmutable $registrationEndDateTime;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\PPSR\Registration\RegistrationEvent[]|null */
+    public ?array $registrationEvent;
 
     public ?string $registrationNumber;
+
+    public ?DateTimeImmutable $registrationStartDateTime;
 
     public ?string $registrationToken;
 
     public ?string $securedPartyGroupNumber;
-
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\PPSR\Registration\RegistrationEvent[]|null */
-    public ?array $registrationEvent;
 
     public function __construct(array $parameters = [])
     {

@@ -7,7 +7,7 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class Contact extends FlexibleDataTransferObject
 {
-    public ?Phone $mobile;
-
     public ?string $email;
+
+    public ?Phone $mobile;
 }

@@ -13,18 +13,18 @@ class ContributionFunds extends FlexibleDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
-    public ?string $x_AssociatedLoanAccount;
-
-    public ?string $x_FundsHeldInAccount;
-
     /** @var float|int|null */
     public $amount;
 
-    public ?ContributionFundsType $type;
+    public ?string $description;
 
     public ?YesNo $loan;
 
-    public ?string $description;
+    public ?ContributionFundsType $type;
+
+    public ?string $x_AssociatedLoanAccount;
+
+    public ?string $x_FundsHeldInAccount;
 
     public function __construct(array $parameters = [])
     {

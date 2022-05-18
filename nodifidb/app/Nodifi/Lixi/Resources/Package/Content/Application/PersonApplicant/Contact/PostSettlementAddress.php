@@ -11,13 +11,13 @@ class PostSettlementAddress extends FlexibleDataTransferObject
 {
     use ParsesDates;
 
-    public ?string $x_MailingAddress;
-
-    public ?string $x_ResidentialAddress;
+    public ?HousingStatus $housingStatus;
 
     public ?DateTimeImmutable $startDate;
 
-    public ?HousingStatus $housingStatus;
+    public ?string $x_MailingAddress;
+
+    public ?string $x_ResidentialAddress;
 
     public function __construct(array $parameters = [])
     {

@@ -7,11 +7,11 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class Reason extends FlexibleDataTransferObject
 {
+    public ?string $description;
+
     public ?YesNo $flexibilityToAccessPrepaidFundsIfNeeded;
 
     public ?YesNo $other;
-
-    public ?string $description;
 
     public function __construct(array $parameters = [])
     {

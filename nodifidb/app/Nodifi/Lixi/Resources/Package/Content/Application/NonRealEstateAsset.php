@@ -38,18 +38,18 @@ class NonRealEstateAsset extends FlexibleDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
-    public ?string $x_CustomerTransactionAnalysis;
+    public ?ITAndAVEquipment $ITAndAVEquipment;
 
-    public ?string $x_VendorTaxInvoice;
-
-    /** @var float|int|null */
-    public $amountToBeReduced;
+    public ?PPSR $PPSR;
 
     public ?AgriculturalAsset $agriculturalAsset;
 
     public ?Aircraft $aircraft;
 
-    public ?AssetTransaction $transaction;
+    /** @var float|int|null */
+    public $amountToBeReduced;
+
+    public ?string $assetReferenceNumber;
 
     public ?Business $business;
 
@@ -57,7 +57,14 @@ class NonRealEstateAsset extends FlexibleDataTransferObject
 
     public ?ContractDetails $contractDetails;
 
+    public ?YesNo $contractOfSale;
+
     public ?EarthMovingMiningAndConstruction $earthMovingMiningAndConstruction;
+
+    public ?YesNo $encumbered;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\Encumbrance[]|null */
+    public ?array $encumbrance;
 
     public ?EstimatedValue $estimatedValue;
 
@@ -65,9 +72,17 @@ class NonRealEstateAsset extends FlexibleDataTransferObject
 
     public ?FinancialTransactionType $financialTransactionType;
 
+    /** @var \App\Nodifi\Lixi\Resources\Types\FundsDisbursement[]|null */
+    public ?array $fundsDisbursement;
+
     public ?HospitalityAndLeisure $hospitalityAndLeisure;
 
-    public ?ITAndAVEquipment $ITAndAVEquipment;
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\Insurance[]|null */
+    public ?array $insurance;
+
+    public ?string $lenderAssessmentReason;
+
+    public ?YesNo $lenderAssessmentRequired;
 
     public ?Licence $licence;
 
@@ -79,29 +94,13 @@ class NonRealEstateAsset extends FlexibleDataTransferObject
 
     public ?MotorVehicle $motorVehicle;
 
-    public ?NonRealEstateAssetType $type;
-
     public ?OfficeEquipment $officeEquipment;
 
     public ?OtherAsset $otherAsset;
 
-    public ?PPSR $PPSR;
-
     public ?PercentOwned $percentOwned;
 
     public ?PlantEquipmentAndIndustrial $plantEquipmentAndIndustrial;
-
-    public ?ToolsOfTrade $toolsOfTrade;
-
-    public ?WaterRights $waterRights;
-
-    public ?Watercraft $watercraft;
-
-    public ?YesNo $contractOfSale;
-
-    public ?YesNo $encumbered;
-
-    public ?YesNo $lenderAssessmentRequired;
 
     public ?YesNo $primarySecurity;
 
@@ -111,20 +110,21 @@ class NonRealEstateAsset extends FlexibleDataTransferObject
 
     public ?YesNo $toBeUsedAsSecurity;
 
+    public ?ToolsOfTrade $toolsOfTrade;
+
+    public ?AssetTransaction $transaction;
+
+    public ?NonRealEstateAssetType $type;
+
     public ?YesNo $verified;
 
-    public ?string $assetReferenceNumber;
+    public ?WaterRights $waterRights;
 
-    public ?string $lenderAssessmentReason;
+    public ?Watercraft $watercraft;
 
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\Encumbrance[]|null */
-    public ?array $encumbrance;
+    public ?string $x_CustomerTransactionAnalysis;
 
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\Insurance[]|null */
-    public ?array $insurance;
-
-    /** @var \App\Nodifi\Lixi\Resources\Types\FundsDisbursement[]|null */
-    public ?array $fundsDisbursement;
+    public ?string $x_VendorTaxInvoice;
 
     public function __construct(array $parameters = [])
     {

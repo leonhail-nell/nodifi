@@ -9,9 +9,9 @@ class SuperannuationLumpSumFollowingRetirementDetails extends FlexibleDataTransf
 {
     public ?YesNo $financialPlannerDocumentation;
 
-    public ?YesNo $superStatementShowingProjectedSuperannuationAmount;
-
     public ?string $financialPlannerDocumentationDescription;
+
+    public ?YesNo $superStatementShowingProjectedSuperannuationAmount;
 
     public ?string $superStatementShowingProjectedSuperannuationAmountDescription;
 

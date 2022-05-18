@@ -7,6 +7,10 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class BridgingFinance extends FlexibleDataTransferObject
 {
+    public ?int $bridgingTerm;
+
+    public ?YesNo $capitaliseInterest;
+
     /** @var float|int|null */
     public $capitalisedInterestAmount;
 
@@ -18,10 +22,6 @@ class BridgingFinance extends FlexibleDataTransferObject
 
     /** @var float|int|null */
     public $peakDebt;
-
-    public ?YesNo $capitaliseInterest;
-
-    public ?int $bridgingTerm;
 
     public function __construct(array $parameters = [])
     {

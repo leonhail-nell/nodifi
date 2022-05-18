@@ -11,17 +11,17 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class InterestOnly extends FlexibleDataTransferObject
 {
+    public ?Importance $importance;
+
     public ?Duration $interestOnlyDuration;
 
-    public ?FrequencyShort $repaymentFrequency;
-
-    public ?Importance $importance;
+    public ?string $interestOnlyDurationReason;
 
     public ?Reason $reason;
 
-    public ?YesNo $risksExplained;
+    public ?FrequencyShort $repaymentFrequency;
 
-    public ?string $interestOnlyDurationReason;
+    public ?YesNo $risksExplained;
 
     public function __construct(array $parameters = [])
     {

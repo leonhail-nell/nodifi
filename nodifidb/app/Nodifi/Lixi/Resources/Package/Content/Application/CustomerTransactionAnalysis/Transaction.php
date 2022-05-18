@@ -23,13 +23,13 @@ class Transaction extends FlexibleDataTransferObject
 
     public ?DateTimeImmutable $date;
 
-    public ?TransactionType $type;
-
     public ?string $description;
 
     public ?string $otherCategory;
 
     public ?string $otherCategoryCode;
+
+    public ?TransactionType $type;
 
     public function __construct(array $parameters = [])
     {

@@ -9,9 +9,7 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class Contact extends FlexibleDataTransferObject
 {
-    public ?string $x_Address;
-
-    public ?string $x_MailingAddress;
+    public ?string $email;
 
     public ?ContactEmailType $emailType;
 
@@ -21,11 +19,13 @@ class Contact extends FlexibleDataTransferObject
 
     public ?Phone $mobile;
 
-    public ?Phone $workPhone;
-
     public ?PreferredContactPerson $preferredContact;
 
-    public ?string $email;
+    public ?Phone $workPhone;
+
+    public ?string $x_Address;
+
+    public ?string $x_MailingAddress;
 
     public function __construct(array $parameters = [])
     {

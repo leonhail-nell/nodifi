@@ -11,10 +11,6 @@ class Aggregator extends FlexibleDataTransferObject
 {
     use UniquelyIdentified;
 
-    public ?Contact $contact;
-
-    public ?LicenceType $licenceType;
-
     public ?string $ABN;
 
     public ?string $CRMReferenceNumber;
@@ -23,7 +19,11 @@ class Aggregator extends FlexibleDataTransferObject
 
     public ?string $companyName;
 
+    public ?Contact $contact;
+
     public ?string $licenceNumber;
+
+    public ?LicenceType $licenceType;
 
     public ?string $otherIdentifier;
 

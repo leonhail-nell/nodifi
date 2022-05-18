@@ -13,25 +13,25 @@ class LendingGuarantee extends FlexibleDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
-    /** @var float|int|null */
-    public $limit;
-
-    public ?LendingGuaranteeType $type;
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\LendingGuarantee\AssociatedLoanAccount[]|null */
+    public ?array $associatedLoanAccount;
 
     public ?YesNo $crossGuarantee;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\LendingGuarantee\Guarantor[]|null */
+    public ?array $guarantor;
+
+    /** @var float|int|null */
+    public $limit;
 
     public ?YesNo $limited;
 
     public ?YesNo $limitedToFacilityAmount;
 
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\LendingGuarantee\AssociatedLoanAccount[]|null */
-    public ?array $associatedLoanAccount;
-
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\LendingGuarantee\Guarantor[]|null */
-    public ?array $guarantor;
-
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\LendingGuarantee\Security[]|null */
     public ?array $security;
+
+    public ?LendingGuaranteeType $type;
 
     public function __construct(array $parameters = [])
     {

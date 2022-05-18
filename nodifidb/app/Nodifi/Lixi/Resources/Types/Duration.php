@@ -7,9 +7,9 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class Duration extends FlexibleDataTransferObject
 {
-    public ?DurationUnits $units;
-
     public ?int $length;
+
+    public ?DurationUnits $units;
 
     public function __construct(array $parameters = [])
     {

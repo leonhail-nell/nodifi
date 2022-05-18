@@ -17,25 +17,25 @@ class Encumbrance extends FlexibleDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
-    public ?string $x_Title;
+    public ?string $description;
+
+    public ?RealEstateAssetEncumbrance $encumbranceType;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\Encumbrance\InFavourOf[]|null */
+    public ?array $inFavourOf;
+
+    public ?SecurityPriority $priority;
 
     /** @var float|int|null */
     public $priorityAmount;
 
+    public ?string $registeredNumber;
+
     public ?DateTimeImmutable $registrationDate;
-
-    public ?RealEstateAssetEncumbrance $encumbranceType;
-
-    public ?SecurityPriority $priority;
 
     public ?YesNo $toBeDischarged;
 
-    public ?string $description;
-
-    public ?string $registeredNumber;
-
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\Encumbrance\InFavourOf[]|null */
-    public ?array $inFavourOf;
+    public ?string $x_Title;
 
     public function __construct(array $parameters = [])
     {

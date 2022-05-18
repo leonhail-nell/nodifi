@@ -6,7 +6,7 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class RelatedLegalEntities extends FlexibleDataTransferObject
 {
-    public ?int $entityCount;
-
     public ?string $currentCustomers;
+
+    public ?int $entityCount;
 }

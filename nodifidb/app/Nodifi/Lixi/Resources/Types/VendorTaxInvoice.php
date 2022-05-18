@@ -20,9 +20,9 @@ class VendorTaxInvoice extends FlexibleDataTransferObject
 
     public ?string $x_Vendor;
 
-    public ?DateTimeImmutable $taxInvoiceDate;
-
     public ?string $invoiceNumber;
+
+    public ?DateTimeImmutable $taxInvoiceDate;
 
     public function __construct(array $parameters = [])
     {

@@ -19,52 +19,23 @@ class ConstructionDetails extends FlexibleDataTransferObject
 {
     use ParsesDates;
 
-    public ?string $x_Builder;
-
     /** @var float|int|null */
     public $buildPriceAmount;
-
-    /** @var float|int|null */
-    public $estimatedProjectProfit;
-
-    /** @var float|int|null */
-    public $initialAmount;
-
-    /** @var float|int|null */
-    public $landValue;
-
-    /** @var float|int|null */
-    public $outOfContractItemsCost;
-
-    /** @var float|int|null */
-    public $preSalesAmount;
-
-    /** @var float|int|null */
-    public $totalAmount;
 
     public ?BuilderLicence $builderLicence;
 
     public ?BuilderType $builderType;
 
-    public ?ConstructionType $type;
-
-    public ?DateTimeImmutable $estimatedCompletionDate;
-
-    public ?Duration $estimatedConstructionTimeFrame;
-
-    public ?LandValueEstimateBasis $landValueBasis;
-
-    public ?OwnerBuilderExperience $ownerBuilderExperience;
-
-    public ?QuantitySurveyor $quantitySurveyor;
-
-    public ?RelatedBuilder $relatedBuilder;
-
     public ?YesNo $constructionCertificateApproved;
 
     public ?YesNo $constructionInsuranceHeld;
 
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\ConstructionDetails\ConstructionStage[]|null */
+    public ?array $constructionStage;
+
     public ?YesNo $constructionWorksCommenced;
+
+    public ?string $constructionWorksCommencedDetails;
 
     public ?YesNo $copyBuildersLicenceHeld;
 
@@ -74,9 +45,40 @@ class ConstructionDetails extends FlexibleDataTransferObject
 
     public ?YesNo $detailedCostingsHeld;
 
+    public ?DateTimeImmutable $estimatedCompletionDate;
+
+    public ?Duration $estimatedConstructionTimeFrame;
+
+    /** @var float|int|null */
+    public $estimatedProjectProfit;
+
     public ?YesNo $fixedPriceContract;
 
+    /** @var float|int|null */
+    public $initialAmount;
+
+    /** @var float|int|null */
+    public $landValue;
+
+    public ?LandValueEstimateBasis $landValueBasis;
+
+    public ?string $outOfContractItemsComment;
+
+    /** @var float|int|null */
+    public $outOfContractItemsCost;
+
     public ?YesNo $outOfContractItemsRequired;
+
+    public ?OwnerBuilderExperience $ownerBuilderExperience;
+
+    /** @var float|int|null */
+    public $preSalesAmount;
+
+    public ?string $preSalesDetails;
+
+    public ?QuantitySurveyor $quantitySurveyor;
+
+    public ?RelatedBuilder $relatedBuilder;
 
     public ?YesNo $satisfactoryTOCValuationHeld;
 
@@ -84,14 +86,12 @@ class ConstructionDetails extends FlexibleDataTransferObject
 
     public ?YesNo $tenPercentOfLendingAsCash;
 
-    public ?string $constructionWorksCommencedDetails;
+    /** @var float|int|null */
+    public $totalAmount;
 
-    public ?string $outOfContractItemsComment;
+    public ?ConstructionType $type;
 
-    public ?string $preSalesDetails;
-
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\ConstructionDetails\ConstructionStage[]|null */
-    public ?array $constructionStage;
+    public ?string $x_Builder;
 
     public function __construct(array $parameters = [])
     {

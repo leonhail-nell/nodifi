@@ -19,13 +19,13 @@ class Signature extends FlexibleDataTransferObject
 
     public ?string $x_Signatory;
 
-    public ?Capacity $capacity;
-
-    public ?Contact $contact;
-
     public ?DateTimeImmutable $date;
 
     public ?YesNo $electronicSignature;
+
+    public ?Capacity $capacity;
+
+    public ?Contact $contact;
 
     public ?int $rank;
 

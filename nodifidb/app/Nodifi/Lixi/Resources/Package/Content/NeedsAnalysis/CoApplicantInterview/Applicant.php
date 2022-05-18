@@ -12,11 +12,17 @@ class Applicant extends FlexibleDataTransferObject
 {
     use Sequenced;
 
-    public ?string $x_Applicant;
-
     public ?BenefitEnquiries $benefitEnquiries;
 
+    public ?string $benefitEnquiriesDescription;
+
     public ?CoApplicantBenefit $coApplicantBenefit;
+
+    public ?string $coApplicantReason;
+
+    public ?string $name;
+
+    public ?string $number;
 
     public ?YesNo $otherBenefits;
 
@@ -34,13 +40,7 @@ class Applicant extends FlexibleDataTransferObject
 
     public ?YesNo $understandsCoApplicantObligations;
 
-    public ?string $benefitEnquiriesDescription;
-
-    public ?string $coApplicantReason;
-
-    public ?string $name;
-
-    public ?string $number;
+    public ?string $x_Applicant;
 
     public function __construct(array $parameters = [])
     {

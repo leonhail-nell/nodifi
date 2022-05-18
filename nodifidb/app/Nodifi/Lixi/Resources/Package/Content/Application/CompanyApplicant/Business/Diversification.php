@@ -11,11 +11,11 @@ class Diversification extends FlexibleDataTransferObject
 {
     use ParsesDates;
 
+    public ?string $details;
+
     public ?DateTimeImmutable $diversifiedDate;
 
     public ?YesNo $isDiversified;
-
-    public ?string $details;
 
     public function __construct(array $parameters = [])
     {

@@ -9,9 +9,9 @@ class RecurringIncomeFromSuperannuationDetails extends FlexibleDataTransferObjec
 {
     public ?YesNo $financialPlannerDocumentation;
 
-    public ?YesNo $superStatementShowingProjectedRecurringIncome;
-
     public ?string $financialPlannerDocumentationDescription;
+
+    public ?YesNo $superStatementShowingProjectedRecurringIncome;
 
     public ?string $superStatementShowingProjectedRecurringIncomeDescription;
 

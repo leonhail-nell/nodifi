@@ -7,12 +7,10 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class Features extends FlexibleDataTransferObject
 {
-    public ?string $x_PrimaryCardholder;
+    public ?YesNo $cardUpgrade;
 
     /** @var float|int|null */
     public $limit;
-
-    public ?YesNo $cardUpgrade;
 
     public ?string $loyaltyProgramNumber;
 
@@ -22,6 +20,8 @@ class Features extends FlexibleDataTransferObject
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\ProductPackage\CreditCard\Features\SupplementaryCardholder[]|null */
     public ?array $supplementaryCardholder;
+
+    public ?string $x_PrimaryCardholder;
 
     public function __construct(array $parameters = [])
     {

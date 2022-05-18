@@ -13,11 +13,11 @@ class OffsetAccount extends FlexibleDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
-    public ?string $x_Account;
-
     public ?FinancialAccount $accountNumber;
 
     public ?YesNo $isExisting;
+
+    public ?string $x_Account;
 
     public function __construct(array $parameters = [])
     {

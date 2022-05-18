@@ -17,51 +17,40 @@ class AgriculturalAsset extends FlexibleDataTransferObject
 {
     use ParsesDates;
 
-    public ?string $x_GoodToBeUsedAddress;
-
-    /** @var float|int|null */
-    public $cropArea;
-
-    /** @var float|int|null */
-    public $effectiveLife;
-
-    public ?AgriculturalAssetType $type;
-
-    public ?AuState $registeredInState;
-
-    public ?Condition $condition;
-
-    public ?DateTimeImmutable $registrationExpiryDate;
-
-    public ?ExcessUsageCalculationMethod $excessUsageCalculationMethod;
-
-    public ?GoodToBeUsedLocation $goodToBeUsedLocation;
-
-    public ?LandAreaUnits $cropAreaUnits;
-
-    public ?UsageUnitOfMeasurement $usageUnitOfMeasurement;
-
-    public ?int $age;
-
-    public ?int $engineHoursTotal;
-
-    public ?int $includedUsage;
-
-    public ?int $quantity;
-
-    public ?int $usageAtStart;
-
     public ?string $additionalIDType;
 
     public ?string $additionalIDValue;
 
+    public ?int $age;
+
+    public ?Condition $condition;
+
     public ?string $conditionDescription;
+
+    /** @var float|int|null */
+    public $cropArea;
+
+    public ?LandAreaUnits $cropAreaUnits;
 
     public ?string $description;
 
+    /** @var float|int|null */
+    public $effectiveLife;
+
+    public ?int $engineHoursTotal;
+
     public ?string $engineID;
 
+    public ?ExcessUsageCalculationMethod $excessUsageCalculationMethod;
+
     public ?string $expectedHarvestYear;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\AgriculturalAsset\ExtraFeature[]|null */
+    public ?array $extraFeature;
+
+    public ?GoodToBeUsedLocation $goodToBeUsedLocation;
+
+    public ?int $includedUsage;
 
     public ?string $make;
 
@@ -69,16 +58,27 @@ class AgriculturalAsset extends FlexibleDataTransferObject
 
     public ?string $otherInformation;
 
+    public ?int $quantity;
+
+    public ?AuState $registeredInState;
+
+    public ?DateTimeImmutable $registrationExpiryDate;
+
     public ?string $registrationNumber;
 
     public ?string $serialNumber;
 
     public ?string $servicingHistory;
 
+    public ?AgriculturalAssetType $type;
+
+    public ?int $usageAtStart;
+
+    public ?UsageUnitOfMeasurement $usageUnitOfMeasurement;
+
     public ?string $year;
 
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\AgriculturalAsset\ExtraFeature[]|null */
-    public ?array $extraFeature;
+    public ?string $x_GoodToBeUsedAddress;
 
     public function __construct(array $parameters = [])
     {

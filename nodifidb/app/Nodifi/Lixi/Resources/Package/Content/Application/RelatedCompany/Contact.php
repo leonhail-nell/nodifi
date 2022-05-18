@@ -8,11 +8,9 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class Contact extends FlexibleDataTransferObject
 {
-    public ?string $x_Address;
-
-    public ?string $x_RegisteredAddress;
-
     public ?ContactPerson $contactPerson;
+
+    public ?string $email;
 
     public ?Phone $officeFax;
 
@@ -20,10 +18,12 @@ class Contact extends FlexibleDataTransferObject
 
     public ?Phone $officePhone;
 
-    public ?string $email;
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedCompany\Contact\TradingAddress[]|null */
+    public ?array $tradingAddress;
 
     public ?string $webAddress;
 
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedCompany\Contact\TradingAddress[]|null */
-    public ?array $tradingAddress;
+    public ?string $x_Address;
+
+    public ?string $x_RegisteredAddress;
 }

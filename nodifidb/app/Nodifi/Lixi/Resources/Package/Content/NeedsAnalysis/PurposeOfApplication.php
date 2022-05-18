@@ -13,9 +13,9 @@ class PurposeOfApplication extends FlexibleDataTransferObject
     /** @var float|int|null */
     public $amount;
 
-    public ?PurposeOfApplication $purpose;
-
     public ?string $description;
+
+    public ?PurposeOfApplication $purpose;
 
     public function __construct(array $parameters = [])
     {

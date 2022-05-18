@@ -21,11 +21,13 @@ class ProofOfIdentity extends FlexibleDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
-    public ?string $x_AddressOnDocument;
-
-    public ?string $x_LocationDocumentVerified;
+    public ?YesNo $DOBVerified;
 
     public ?AuState $australianStateOfIssue;
+
+    public ?string $cardNumber;
+
+    public ?YesNo $certifiedCopy;
 
     public ?CountryCode $countryOfIssue;
 
@@ -33,47 +35,45 @@ class ProofOfIdentity extends FlexibleDataTransferObject
 
     public ?DateTimeImmutable $dateOfIssue;
 
-    public ?DateTimeImmutable $expiryDate;
-
     public ?DocumentCategory $documentCategory;
-
-    public ?DocumentType $documentType;
-
-    public ?MedicareCard $medicareCard;
-
-    public ?MmMonth $expiryMonth;
-
-    public ?YesNo $DOBVerified;
-
-    public ?YesNo $certifiedCopy;
-
-    public ?YesNo $isPreviousNameIdentification;
-
-    public ?YesNo $nameVerified;
-
-    public ?YesNo $original;
-
-    public ?YesNo $photographVerified;
-
-    public ?YesNo $residentialAddressVerified;
-
-    public ?YesNo $signatureVerified;
-
-    public ?string $cardNumber;
 
     public ?string $documentNumber;
 
+    public ?DocumentType $documentType;
+
+    public ?DateTimeImmutable $expiryDate;
+
+    public ?MmMonth $expiryMonth;
+
     public ?string $expiryYear;
 
+    public ?YesNo $isPreviousNameIdentification;
+
     public ?string $issuingOrganisation;
+
+    public ?MedicareCard $medicareCard;
 
     public ?string $middleNameOnDocument;
 
     public ?string $nameOnDocument;
 
+    public ?YesNo $nameVerified;
+
+    public ?YesNo $original;
+
     public ?string $otherDescription;
 
+    public ?YesNo $photographVerified;
+
     public ?string $placeOfIssue;
+
+    public ?YesNo $residentialAddressVerified;
+
+    public ?YesNo $signatureVerified;
+
+    public ?string $x_AddressOnDocument;
+
+    public ?string $x_LocationDocumentVerified;
 
     public function __construct(array $parameters = [])
     {

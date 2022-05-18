@@ -13,6 +13,10 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class Preferences extends FlexibleDataTransferObject
 {
+    public ?string $conflictDescription;
+
+    public ?YesNo $conflictExists;
+
     public ?FundsAccessType $fundsAccessType;
 
     public ?FundsAccessTypeDetails $fundsAccessTypeDetails;
@@ -21,21 +25,17 @@ class Preferences extends FlexibleDataTransferObject
 
     public ?InterestRateTypeDetails $interestRateTypeDetails;
 
-    public ?PaymentType $repaymentType;
-
-    public ?RepaymentTypeDetails $repaymentTypeDetails;
-
-    public ?YesNo $conflictExists;
+    public ?string $otherPreferences;
 
     public ?YesNo $preferredLenders;
-
-    public ?string $conflictDescription;
-
-    public ?string $otherPreferences;
 
     public ?string $preferredLendersDetails;
 
     public ?string $prioritiesAndReasons;
+
+    public ?PaymentType $repaymentType;
+
+    public ?RepaymentTypeDetails $repaymentTypeDetails;
 
     public ?string $summary;
 

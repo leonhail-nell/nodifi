@@ -13,6 +13,9 @@ class SalesChannel extends FlexibleDataTransferObject
 {
     public ?Aggregator $aggregator;
 
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\SalesChannel\Commission[]|null */
+    public ?array $commission;
+
     public ?Company $company;
 
     public ?Introducer $introducer;
@@ -20,9 +23,6 @@ class SalesChannel extends FlexibleDataTransferObject
     public ?LoanWriter $loanWriter;
 
     public ?SalesChannelType $type;
-
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\SalesChannel\Commission[]|null */
-    public ?array $commission;
 
     public function __construct(array $parameters = [])
     {

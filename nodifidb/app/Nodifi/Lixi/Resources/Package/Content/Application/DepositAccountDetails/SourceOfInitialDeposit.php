@@ -10,12 +10,12 @@ class SourceOfInitialDeposit extends FlexibleDataTransferObject
 {
     use Sequenced;
 
+    public ?string $details;
+
     /** @var float|int|null */
     public $percentage;
 
     public ?SourceOfFundsType $type;
-
-    public ?string $details;
 
     public function __construct(array $parameters = [])
     {

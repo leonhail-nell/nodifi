@@ -8,15 +8,15 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class VisitContact extends FlexibleDataTransferObject
 {
-    public ?string $x_ContactParty;
-
-    public ?VisitContactType $type;
-
     public ?YesNo $boatAccessOnly;
+
+    public ?string $details;
 
     public ?YesNo $fourWDAccessOnly;
 
-    public ?string $details;
+    public ?VisitContactType $type;
+
+    public ?string $x_ContactParty;
 
     public function __construct(array $parameters = [])
     {

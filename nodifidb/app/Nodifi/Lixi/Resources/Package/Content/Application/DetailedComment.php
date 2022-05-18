@@ -14,15 +14,15 @@ class DetailedComment extends FlexibleDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
-    public ?string $x_Author;
-
-    public ?string $x_Context;
-
-    public ?DateTimeImmutable $createdDate;
-
     public ?string $comment;
 
     public ?string $contextDescription;
+
+    public ?DateTimeImmutable $createdDate;
+
+    public ?string $x_Author;
+
+    public ?string $x_Context;
 
     public function __construct(array $parameters = [])
     {

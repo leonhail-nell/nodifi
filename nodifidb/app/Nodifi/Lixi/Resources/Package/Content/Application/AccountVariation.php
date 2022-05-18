@@ -37,12 +37,6 @@ class AccountVariation extends FlexibleDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
-    public ?string $x_AccountToVary;
-
-    public ?string $x_LendingGuaranteeToVary;
-
-    public ?string $x_PostVariationAccount;
-
     public ?AddBorrower $addBorrower;
 
     public ?AddGuarantee $addGuarantee;
@@ -91,11 +85,17 @@ class AccountVariation extends FlexibleDataTransferObject
 
     public ?SwitchProduct $switchProduct;
 
-    public ?UpdatePartyDetails $updatePartyDetails;
-
     public ?VariationType $type;
 
+    public ?UpdatePartyDetails $updatePartyDetails;
+
     public ?string $variationDescription;
+
+    public ?string $x_AccountToVary;
+
+    public ?string $x_LendingGuaranteeToVary;
+
+    public ?string $x_PostVariationAccount;
 
     public function __construct(array $parameters = [])
     {

@@ -16,43 +16,43 @@ class Business extends FlexibleDataTransferObject
 {
     use ParsesDates;
 
-    public ?ConcentrationRisk $concentrationRisk;
-
-    public ?DateTimeImmutable $startDate;
-
-    public ?Diversification $diversification;
-
-    public ?ImportExport $importExport;
-
-    public ?PropertyInvestment $propertyInvestment;
-
-    public ?YesNo $ownPremises;
-
-    public ?YesNo $principalTradingAddressLeased;
-
-    public ?YesNo $tradingEntity;
-
-    public ?YesNoIntent $isAFranchise;
-
-    public ?int $numberOfEmployees;
-
-    public ?int $numberOfLocations;
-
     public ?string $GICSCode;
 
     public ?string $australianBIC;
 
+    public ?ConcentrationRisk $concentrationRisk;
+
     public ?string $customIndustryCode;
 
+    public ?Diversification $diversification;
+
     public ?string $franchiseDetails;
+
+    public ?ImportExport $importExport;
 
     public ?string $industry;
 
     public ?string $industryCode;
 
+    public ?YesNoIntent $isAFranchise;
+
     public ?string $mainBusinessActivity;
 
+    public ?int $numberOfEmployees;
+
+    public ?int $numberOfLocations;
+
+    public ?YesNo $ownPremises;
+
     public ?string $principalTradingAddressLeaseAgreementDetails;
+
+    public ?YesNo $principalTradingAddressLeased;
+
+    public ?PropertyInvestment $propertyInvestment;
+
+    public ?DateTimeImmutable $startDate;
+
+    public ?YesNo $tradingEntity;
 
     public function __construct(array $parameters = [])
     {

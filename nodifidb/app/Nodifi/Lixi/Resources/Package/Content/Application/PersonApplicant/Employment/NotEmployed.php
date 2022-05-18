@@ -19,23 +19,23 @@ class NotEmployed extends FlexibleDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
-    public ?DateTimeImmutable $endDate;
-
-    public ?DateTimeImmutable $startDate;
-
     public ?Duration $duration;
 
-    public ?EmploymentStatus $status;
+    public ?DateTimeImmutable $endDate;
+
+    public ?YesNo $homeDuties;
 
     public ?Income $income;
 
     public ?IncomeStatusOnOrBeforeSettlement $incomeStatusOnOrBeforeSettlement;
 
-    public ?YesNo $homeDuties;
-
     public ?YesNo $onBenefits;
 
     public ?YesNo $retired;
+
+    public ?DateTimeImmutable $startDate;
+
+    public ?EmploymentStatus $status;
 
     public ?YesNo $student;
 

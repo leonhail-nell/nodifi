@@ -8,13 +8,13 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class Rural extends FlexibleDataTransferObject
 {
-    public ?RuralType $type;
-
-    public ?RuralUsage $usage;
-
     public ?int $numberOfBuildings;
 
     public ?string $otherRuralDetails;
+
+    public ?RuralType $type;
+
+    public ?RuralUsage $usage;
 
     public function __construct(array $parameters = [])
     {

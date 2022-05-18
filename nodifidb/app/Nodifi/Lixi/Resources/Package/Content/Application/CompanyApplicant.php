@@ -39,45 +39,77 @@ class CompanyApplicant extends FlexibleDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
-    public ?string $x_Accountant;
-
-    public ?string $x_SoleTrader;
-
-    public ?string $x_Solicitor;
-
-    public ?string $x_TradeReference;
-
-    public ?AbnStatus $ABNStatus;
-
-    public ?AcnStatus $ACNStatus;
-
-    public ?ApplicantType $applicantType;
-
-    public ?AuState $registeredInState;
-
-    public ?Business $business;
-
-    public ?BusinessStructureExcludingTrust $businessStructure;
-
-    public ?Contact $contact;
-
-    public ?CountryCode $registeredInCountry;
-
-    public ?CreditStatus $creditStatus;
+    public ?string $ABN;
 
     public ?DateTimeImmutable $ABNActiveFrom;
 
     public ?DateTimeImmutable $ABNLookupDate;
 
+    public ?AbnStatus $ABNStatus;
+
+    public ?YesNo $ABNVerified;
+
+    public ?string $ACN;
+
     public ?DateTimeImmutable $ACNActiveFrom;
 
     public ?DateTimeImmutable $ACNLookupDate;
 
+    public ?AcnStatus $ACNStatus;
+
+    public ?string $ARBN;
+
+    public ?string $ARSN;
+
+    public ?string $CRMReferenceNumber;
+
     public ?DateTimeImmutable $GSTRegisteredDate;
+
+    public ?string $LOSReferenceNumber;
+
+    public ?OecdCRSStatus $OECDCRSStatus;
+
+    public ?YesNo $allowDirectMarketing;
+
+    public ?YesNo $allowThirdPartyDisclosure;
+
+    public ?ApplicantType $applicantType;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\AuthorisedSignatory[]|null */
+    public ?array $authorisedSignatory;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\BeneficialOwner[]|null */
+    public ?array $beneficialOwner;
+
+    public ?Business $business;
+
+    public ?string $businessName;
+
+    public ?YesNo $businessNameSameAsCompanyName;
+
+    public ?BusinessStructureExcludingTrust $businessStructure;
+
+    public ?string $companyName;
+
+    public ?Contact $contact;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\CreditHistory[]|null */
+    public ?array $creditHistory;
+
+    public ?CreditStatus $creditStatus;
+
+    public ?string $customerTypeCode;
+
+    public ?string $customerTypeDescription;
 
     public ?DateTimeImmutable $dateRegistered;
 
     public ?DeclaredIncome $declaredIncome;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\Director[]|null */
+    public ?array $director;
+
+    public ?string $exchangeListedOn;
 
     public ?ExemptStatus $exemptStatus;
 
@@ -87,6 +119,11 @@ class CompanyApplicant extends FlexibleDataTransferObject
 
     public ?ForeignTaxAssociation $foreignTaxAssociation;
 
+    public ?YesNo $governmentOrganisation;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\Income[]|null */
+    public ?array $income;
+
     public ?IncomePrevious $incomePrevious;
 
     public ?IncomePrior $incomePrior;
@@ -95,41 +132,13 @@ class CompanyApplicant extends FlexibleDataTransferObject
 
     public ?IncomeYearToDate $incomeYearToDate;
 
-    public ?OecdCRSStatus $OECDCRSStatus;
-
-    public ?Privacy $privacy;
-
-    public ?RelatedLegalEntities $relatedLegalEntities;
-
-    public ?ResponsibleLending $responsibleLending;
-
-    public ?TaxDeclarationDetails $taxDeclarationDetails;
-
-    public ?TypeOfIncorporation $typeOfIncorporation;
-
-    public ?YesNo $ABNVerified;
-
-    public ?YesNo $allowDirectMarketing;
-
-    public ?YesNo $allowThirdPartyDisclosure;
-
-    public ?YesNo $businessNameSameAsCompanyName;
-
-    public ?YesNo $governmentOrganisation;
-
     public ?YesNo $isExistingCustomer;
 
     public ?YesNo $isHoldingCompany;
 
+    public ?string $licenceNumber;
+
     public ?YesNo $localAgentOfForeignCompany;
-
-    public ?YesNo $primaryApplicant;
-
-    public ?YesNo $publicAuthority;
-
-    public ?YesNo $registeredForGST;
-
-    public ?YesNo $tradingMoreThanTwoYears;
 
     public ?int $numberOfDirectors;
 
@@ -137,55 +146,46 @@ class CompanyApplicant extends FlexibleDataTransferObject
 
     public ?int $numberOfShareholders;
 
-    public ?string $ABN;
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\Partner[]|null */
+    public ?array $partner;
 
-    public ?string $ACN;
+    public ?YesNo $primaryApplicant;
 
-    public ?string $ARBN;
+    public ?Privacy $privacy;
 
-    public ?string $ARSN;
-
-    public ?string $CRMReferenceNumber;
-
-    public ?string $LOSReferenceNumber;
-
-    public ?string $businessName;
-
-    public ?string $companyName;
-
-    public ?string $customerTypeCode;
-
-    public ?string $customerTypeDescription;
-
-    public ?string $exchangeListedOn;
-
-    public ?string $licenceNumber;
+    public ?YesNo $publicAuthority;
 
     public ?string $reasonForObtainingLoan;
 
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\AuthorisedSignatory[]|null */
-    public ?array $authorisedSignatory;
+    public ?YesNo $registeredForGST;
 
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\BeneficialOwner[]|null */
-    public ?array $beneficialOwner;
+    public ?CountryCode $registeredInCountry;
 
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\CreditHistory[]|null */
-    public ?array $creditHistory;
+    public ?AuState $registeredInState;
 
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\Director[]|null */
-    public ?array $director;
+    public ?RelatedLegalEntities $relatedLegalEntities;
 
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\Income[]|null */
-    public ?array $income;
-
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\Partner[]|null */
-    public ?array $partner;
+    public ?ResponsibleLending $responsibleLending;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\Shareholder[]|null */
     public ?array $shareholder;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\SourceOfWealth[]|null */
     public ?array $sourceOfWealth;
+
+    public ?TaxDeclarationDetails $taxDeclarationDetails;
+
+    public ?YesNo $tradingMoreThanTwoYears;
+
+    public ?TypeOfIncorporation $typeOfIncorporation;
+
+    public ?string $x_Accountant;
+
+    public ?string $x_SoleTrader;
+
+    public ?string $x_Solicitor;
+
+    public ?string $x_TradeReference;
 
     public function __construct(array $parameters = [])
     {

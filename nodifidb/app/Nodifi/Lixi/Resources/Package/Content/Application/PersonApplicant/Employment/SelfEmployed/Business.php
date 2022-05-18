@@ -11,16 +11,6 @@ class Business extends FlexibleDataTransferObject
 {
     use ParsesDates;
 
-    public ?DateTimeImmutable $startDate;
-
-    public ?YesNo $isAFranchise;
-
-    public ?YesNo $ownPremises;
-
-    public ?int $numberOfEmployees;
-
-    public ?int $numberOfLocations;
-
     public ?string $GICSCode;
 
     public ?string $australianBIC;
@@ -31,7 +21,17 @@ class Business extends FlexibleDataTransferObject
 
     public ?string $industryCode;
 
+    public ?YesNo $isAFranchise;
+
     public ?string $mainBusinessActivity;
+
+    public ?int $numberOfEmployees;
+
+    public ?int $numberOfLocations;
+
+    public ?YesNo $ownPremises;
+
+    public ?DateTimeImmutable $startDate;
 
     public function __construct(array $parameters = [])
     {

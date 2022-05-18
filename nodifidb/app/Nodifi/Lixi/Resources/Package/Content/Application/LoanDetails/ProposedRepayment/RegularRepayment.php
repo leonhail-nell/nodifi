@@ -28,35 +28,35 @@ class RegularRepayment extends FlexibleDataTransferObject
     /** @var float|int|null */
     public $capitalisedInterestAmount;
 
+    public ?string $dayOfMonth;
+
+    public ?DayOfWeek $dayOfWeek;
+
+    public ?YesNo $endOfPeriod;
+
+    public ?DateTimeImmutable $firstRepaymentDate;
+
+    public ?FrequencyFull $frequency;
+
+    public ?int $frequencyInterval;
+
+    public ?YesNo $interestPayment;
+
+    public ?DateTimeImmutable $lastRepaymentDate;
+
+    public ?LoanPaymentScheduleType $loanPaymentScheduleType;
+
     /** @var float|int|null */
     public $minimumAmount;
+
+    public ?YesNo $principalPayment;
 
     /** @var float|int|null */
     public $stampDutyAmount;
 
-    public ?DateTimeImmutable $firstRepaymentDate;
-
-    public ?DateTimeImmutable $lastRepaymentDate;
-
-    public ?DayOfWeek $dayOfWeek;
-
-    public ?FrequencyFull $frequency;
-
-    public ?LoanPaymentScheduleType $loanPaymentScheduleType;
-
-    public ?Week $week;
-
-    public ?YesNo $endOfPeriod;
-
-    public ?YesNo $interestPayment;
-
-    public ?YesNo $principalPayment;
-
-    public ?int $frequencyInterval;
-
     public ?int $totalRepayments;
 
-    public ?string $dayOfMonth;
+    public ?Week $week;
 
     public function __construct(array $parameters = [])
     {

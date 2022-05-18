@@ -33,16 +33,24 @@ class Liability extends FlexibleDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
-    public ?string $x_CustomerTransactionAnalysis;
+    public ?DSH $DSH;
 
     /** @var float|int|null */
     public $LVR;
 
+    public ?NccpStatus $NCCPStatus;
+
+    public ?YesNo $SMSFLoan;
+
     /** @var float|int|null */
     public $accelerationPercentage;
 
+    public ?FinancialAccount $accountNumber;
+
     /** @var float|int|null */
     public $annualInterestRate;
+
+    public ?Arrears $arrears;
 
     /** @var float|int|null */
     public $availableForRedrawAmount;
@@ -50,20 +58,75 @@ class Liability extends FlexibleDataTransferObject
     /** @var float|int|null */
     public $balloonRepaymentAmount;
 
+    public ?DateTimeImmutable $balloonRepaymentDate;
+
+    public ?YesNo $buyNowPayLater;
+
+    public ?ClearingFromOtherSource $clearingFromOtherSource;
+
     /** @var float|int|null */
     public $clearingFromOtherSourceAmount;
+
+    public ?ClearingFromThisLoan $clearingFromThisLoan;
 
     /** @var float|int|null */
     public $clearingFromThisLoanAmount;
 
+    public ?YesNo $closingOnSettlement;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Liability\ContinuingRepayment[]|null */
+    public ?array $continuingRepayment;
+
+    public ?CreditCardType $creditCardType;
+
     /** @var float|int|null */
     public $creditLimit;
+
+    public ?string $creditRiskGrade;
+
+    public ?string $description;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Liability\DiscountMargin[]|null */
+    public ?array $discountMargin;
+
+    public ?DocumentationInstructions $documentationInstructions;
+
+    public ?YesNo $fastRefinance;
+
+    public ?FeaturesSelected $featuresSelected;
+
+    public ?YesNo $hasArrears;
+
+    public ?YesNo $hasPreviousArrears;
+
+    public ?YesNo $hasUndrawnFunds;
 
     /** @var float|int|null */
     public $inAdvanceAmount;
 
+    public ?InterestChargeFrequency $interestCalculationFrequency;
+
+    public ?InterestChargeFrequency $interestChargeFrequency;
+
+    public ?YesNo $isOriginalAmountRequestedInForeignCurrency;
+
+    public ?string $lenderAssessmentReason;
+
+    public ?YesNo $lenderAssessmentRequired;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Liability\LendingPurpose[]|null */
+    public ?array $lendingPurpose;
+
+    public ?YesNo $limitExceededCurrently;
+
+    public ?YesNo $limitExceededPreviously;
+
+    public ?DateTimeImmutable $maturityDate;
+
     /** @var float|int|null */
     public $minimumRepaymentRate;
+
+    public ?YesNo $negativelyGeared;
 
     /** @var float|int|null */
     public $negativelyGearedPercentage;
@@ -77,8 +140,31 @@ class Liability extends FlexibleDataTransferObject
     /** @var float|int|null */
     public $originalAmount;
 
+    public ?AmountInForeignCurrency $originalAmountRequestedInForeignCurrency;
+
+    public ?PrimaryPurposeLoanPurpose $originalLoanPurpose;
+
+    public ?OriginalTerm $originalTerm;
+
+    public ?DateTimeImmutable $originationDate;
+
+    public ?string $originatorReferenceID;
+
     /** @var float|int|null */
     public $outstandingBalance;
+
+    public ?YesNo $overdrawn;
+
+    public ?Package $package;
+
+    public ?PercentOwned $percentOwned;
+
+    public ?string $productCode;
+
+    public ?string $productName;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Liability\RateComposition[]|null */
+    public ?array $rateComposition;
 
     /** @var float|int|null */
     public $refinanceAmount;
@@ -86,124 +172,38 @@ class Liability extends FlexibleDataTransferObject
     /** @var float|int|null */
     public $refinanceCosts;
 
-    /** @var float|int|null */
-    public $revertInterestRate;
-
-    /** @var float|int|null */
-    public $undrawnAmount;
-
-    public ?AmountInForeignCurrency $originalAmountRequestedInForeignCurrency;
-
-    public ?Arrears $arrears;
-
-    public ?ClearingFromOtherSource $clearingFromOtherSource;
-
-    public ?ClearingFromThisLoan $clearingFromThisLoan;
-
-    public ?CreditCardType $creditCardType;
-
-    public ?DSH $DSH;
-
-    public ?DateTimeImmutable $balloonRepaymentDate;
-
-    public ?DateTimeImmutable $maturityDate;
-
-    public ?DateTimeImmutable $originationDate;
+    public ?RemainingTerm $remainingTerm;
 
     public ?DateTimeImmutable $repaidDate;
 
-    public ?DocumentationInstructions $documentationInstructions;
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Liability\Repayment[]|null */
+    public ?array $repayment;
 
-    public ?FeaturesSelected $featuresSelected;
-
-    public ?FinancialAccount $accountNumber;
-
-    public ?InterestChargeFrequency $interestCalculationFrequency;
-
-    public ?InterestChargeFrequency $interestChargeFrequency;
-
-    public ?LiabilityType $type;
-
-    public ?NccpStatus $NCCPStatus;
-
-    public ?OriginalTerm $originalTerm;
-
-    public ?Package $package;
-
-    public ?PercentOwned $percentOwned;
-
-    public ?PrimaryPurposeLoanPurpose $originalLoanPurpose;
-
-    public ?RemainingTerm $remainingTerm;
-
-    public ?Software $software;
-
-    public ?YesNo $SMSFLoan;
-
-    public ?YesNo $buyNowPayLater;
-
-    public ?YesNo $closingOnSettlement;
-
-    public ?YesNo $fastRefinance;
-
-    public ?YesNo $hasArrears;
-
-    public ?YesNo $hasPreviousArrears;
-
-    public ?YesNo $hasUndrawnFunds;
-
-    public ?YesNo $isOriginalAmountRequestedInForeignCurrency;
-
-    public ?YesNo $lenderAssessmentRequired;
-
-    public ?YesNo $limitExceededCurrently;
-
-    public ?YesNo $limitExceededPreviously;
-
-    public ?YesNo $negativelyGeared;
-
-    public ?YesNo $overdrawn;
+    /** @var float|int|null */
+    public $revertInterestRate;
 
     public ?YesNo $secured;
 
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Liability\Security[]|null */
+    public ?array $security;
+
+    public ?Software $software;
+
     public ?YesNo $suspended;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Liability\TermsAndConditions[]|null */
+    public ?array $termsAndConditions;
+
+    public ?LiabilityType $type;
+
+    /** @var float|int|null */
+    public $undrawnAmount;
 
     public ?YesNo $verified;
 
     public ?YesNo $writtenOff;
 
-    public ?string $creditRiskGrade;
-
-    public ?string $description;
-
-    public ?string $lenderAssessmentReason;
-
-    public ?string $originatorReferenceID;
-
-    public ?string $productCode;
-
-    public ?string $productName;
-
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Liability\ContinuingRepayment[]|null */
-    public ?array $continuingRepayment;
-
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Liability\DiscountMargin[]|null */
-    public ?array $discountMargin;
-
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Liability\LendingPurpose[]|null */
-    public ?array $lendingPurpose;
-
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Liability\RateComposition[]|null */
-    public ?array $rateComposition;
-
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Liability\Repayment[]|null */
-    public ?array $repayment;
-
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Liability\Security[]|null */
-    public ?array $security;
-
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Liability\TermsAndConditions[]|null */
-    public ?array $termsAndConditions;
+    public ?string $x_CustomerTransactionAnalysis;
 
     public function __construct(array $parameters = [])
     {

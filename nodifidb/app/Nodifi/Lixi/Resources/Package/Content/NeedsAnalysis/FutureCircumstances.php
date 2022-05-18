@@ -7,8 +7,8 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class FutureCircumstances extends FlexibleDataTransferObject
 {
-    public ?ResponsibleLending $responsibleLending;
-
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis\FutureCircumstances\Applicant[]|null */
     public ?array $applicant;
+
+    public ?ResponsibleLending $responsibleLending;
 }

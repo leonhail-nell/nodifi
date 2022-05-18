@@ -9,6 +9,8 @@ class Reason extends FlexibleDataTransferObject
 {
     public ?YesNo $buildUpEquityFromTheStart;
 
+    public ?string $description;
+
     public ?YesNo $higherLendingLimit;
 
     public ?YesNo $lowerDepositRequired;
@@ -16,8 +18,6 @@ class Reason extends FlexibleDataTransferObject
     public ?YesNo $minimiseInterestPaidOverLifeOfLoan;
 
     public ?YesNo $other;
-
-    public ?string $description;
 
     public function __construct(array $parameters = [])
     {

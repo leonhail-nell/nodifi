@@ -10,11 +10,11 @@ class Authoriser extends FlexibleDataTransferObject
 {
     use Sequenced;
 
-    public ?string $x_Party;
-
     public ?YesNo $authorised;
 
     public ?YesNo $authorityVerified;
+
+    public ?string $x_Party;
 
     public function __construct(array $parameters = [])
     {

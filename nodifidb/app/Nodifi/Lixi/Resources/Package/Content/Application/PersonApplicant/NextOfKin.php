@@ -7,9 +7,9 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class NextOfKin extends FlexibleDataTransferObject
 {
-    public ?string $x_Person;
-
     public ?KinRelationship $kinRelationship;
+
+    public ?string $x_Person;
 
     public function __construct(array $parameters = [])
     {

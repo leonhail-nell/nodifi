@@ -7,13 +7,13 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class PersonName extends FlexibleDataTransferObject
 {
-    public ?NameTitle $nameTitle;
-
     public ?string $firstName;
 
     public ?string $knownAs;
 
     public ?string $middleNames;
+
+    public ?NameTitle $nameTitle;
 
     public ?string $otherNameTitle;
 

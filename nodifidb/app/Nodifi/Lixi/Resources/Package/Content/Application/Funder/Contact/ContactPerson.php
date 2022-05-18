@@ -7,11 +7,11 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class ContactPerson extends FlexibleDataTransferObject
 {
-    public ?NameTitle $nameTitle;
-
     public ?string $email;
 
     public ?string $firstName;
+
+    public ?NameTitle $nameTitle;
 
     public ?string $role;
 

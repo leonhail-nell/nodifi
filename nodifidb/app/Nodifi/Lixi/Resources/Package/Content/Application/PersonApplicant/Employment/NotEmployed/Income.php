@@ -9,63 +9,63 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class Income extends FlexibleDataTransferObject
 {
+    public ?YesNo $SMSF;
+
     /** @var float|int|null */
     public $governmentBenefitsAmount;
+
+    public ?FrequencyShort $governmentBenefitsFrequency;
 
     /** @var float|int|null */
     public $netGovernmentBenefitsAmount;
 
+    public ?FrequencyShort $netGovernmentBenefitsFrequency;
+
     /** @var float|int|null */
     public $netNewstartAllowanceAmount;
+
+    public ?FrequencyShort $netNewstartAllowanceFrequency;
 
     /** @var float|int|null */
     public $netOtherIncomeAmount;
 
+    public ?FrequencyShort $netOtherIncomeFrequency;
+
     /** @var float|int|null */
     public $netPrivatePensionAmount;
+
+    public ?FrequencyShort $netPrivatePensionFrequency;
 
     /** @var float|int|null */
     public $netSuperannuationAmount;
 
+    public ?FrequencyShort $netSuperannuationFrequency;
+
     /** @var float|int|null */
     public $newstartAllowanceAmount;
+
+    public ?FrequencyShort $newstartAllowanceFrequency;
 
     /** @var float|int|null */
     public $otherIncomeAmount;
 
+    public ?string $otherIncomeDescription;
+
+    public ?FrequencyShort $otherIncomeFrequency;
+
     /** @var float|int|null */
     public $privatePensionAmount;
+
+    public ?FrequencyShort $privatePensionFrequency;
+
+    public ?ProofCodeNotEmployed $proofCode;
+
+    public ?YesNo $proofSighted;
 
     /** @var float|int|null */
     public $superannuationAmount;
 
-    public ?FrequencyShort $governmentBenefitsFrequency;
-
-    public ?FrequencyShort $netGovernmentBenefitsFrequency;
-
-    public ?FrequencyShort $netNewstartAllowanceFrequency;
-
-    public ?FrequencyShort $netOtherIncomeFrequency;
-
-    public ?FrequencyShort $netPrivatePensionFrequency;
-
-    public ?FrequencyShort $netSuperannuationFrequency;
-
-    public ?FrequencyShort $newstartAllowanceFrequency;
-
-    public ?FrequencyShort $otherIncomeFrequency;
-
-    public ?FrequencyShort $privatePensionFrequency;
-
     public ?FrequencyShort $superannuationFrequency;
-
-    public ?ProofCodeNotEmployed $proofCode;
-
-    public ?YesNo $SMSF;
-
-    public ?YesNo $proofSighted;
-
-    public ?string $otherIncomeDescription;
 
     public function __construct(array $parameters = [])
     {

@@ -12,7 +12,9 @@ class EstimatedValue extends FlexibleDataTransferObject
 {
     use ParsesDates;
 
-    public ?string $x_Valuer;
+    public ?EstimateBasisRealEstateAsset $estimateBasis;
+
+    public ?EstimateMethodology $estimateMethodology;
 
     /** @var float|int|null */
     public $estimatedCGTLiability;
@@ -22,9 +24,7 @@ class EstimatedValue extends FlexibleDataTransferObject
 
     public ?DateTimeImmutable $valuedDate;
 
-    public ?EstimateBasisRealEstateAsset $estimateBasis;
-
-    public ?EstimateMethodology $estimateMethodology;
+    public ?string $x_Valuer;
 
     public function __construct(array $parameters = [])
     {

@@ -22,42 +22,28 @@ class ForeignEmployed extends FlexibleDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
-    public ?string $x_Employer;
+    public ?string $GICSCode;
 
     /** @var float|int|null */
     public $averageHoursPerWeek;
 
-    public ?DateTimeImmutable $endDate;
+    public ?ForeignEmployedBasis $basis;
 
-    public ?DateTimeImmutable $probationDateEnds;
+    public ?YesNo $companyCar;
 
-    public ?DateTimeImmutable $probationDateStarts;
+    public ?string $customIndustryCode;
 
-    public ?DateTimeImmutable $startDate;
+    public ?string $customOccupationCode;
 
     public ?Duration $duration;
 
     public ?EmployerType $employerType;
 
-    public ?EmploymentStatus $status;
-
-    public ?ForeignEmployedBasis $basis;
+    public ?DateTimeImmutable $endDate;
 
     public ?Income $income;
 
     public ?IncomeStatusOnOrBeforeSettlement $incomeStatusOnOrBeforeSettlement;
-
-    public ?RelatedEmployer $relatedEmployer;
-
-    public ?YesNo $companyCar;
-
-    public ?YesNo $onProbation;
-
-    public ?string $GICSCode;
-
-    public ?string $customIndustryCode;
-
-    public ?string $customOccupationCode;
 
     public ?string $industry;
 
@@ -65,7 +51,21 @@ class ForeignEmployed extends FlexibleDataTransferObject
 
     public ?string $occupation;
 
+    public ?YesNo $onProbation;
+
     public ?string $positionTitle;
+
+    public ?DateTimeImmutable $probationDateEnds;
+
+    public ?DateTimeImmutable $probationDateStarts;
+
+    public ?RelatedEmployer $relatedEmployer;
+
+    public ?DateTimeImmutable $startDate;
+
+    public ?EmploymentStatus $status;
+
+    public ?string $x_Employer;
 
     public function __construct(array $parameters = [])
     {

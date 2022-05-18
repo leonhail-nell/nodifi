@@ -7,9 +7,9 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class SwitchProduct extends FlexibleDataTransferObject
 {
-    public ?string $x_ProductDetails;
-
     public ?BasisForAmountRequested $basisForAmountRequested;
+
+    public ?string $x_ProductDetails;
 
     public function __construct(array $parameters = [])
     {

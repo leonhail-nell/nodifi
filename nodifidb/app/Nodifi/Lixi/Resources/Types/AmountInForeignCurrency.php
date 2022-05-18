@@ -12,10 +12,10 @@ class AmountInForeignCurrency extends FlexibleDataTransferObject
     use ParsesDates;
 
     /** @var float|int|null */
-    public $amount;
+    public $exchangeRate;
 
     /** @var float|int|null */
-    public $exchangeRate;
+    public $amount;
 
     public ?CurrencyCode $currencyCode;
 

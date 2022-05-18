@@ -20,17 +20,17 @@ class OtherCommitment extends FlexibleDataTransferObject
     /** @var float|int|null */
     public $amount;
 
-    public ?DateTimeImmutable $endDate;
+    public ?OtherCommitmentCategory $category;
 
-    public ?DateTimeImmutable $startDate;
+    public ?string $description;
+
+    public ?DateTimeImmutable $endDate;
 
     public ?FrequencyFull $frequency;
 
-    public ?OtherCommitmentCategory $category;
-
     public ?PercentOwned $percentResponsible;
 
-    public ?string $description;
+    public ?DateTimeImmutable $startDate;
 
     public function __construct(array $parameters = [])
     {

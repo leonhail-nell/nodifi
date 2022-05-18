@@ -28,18 +28,17 @@ class SelfEmployed extends FlexibleDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
-    public ?string $x_Accountant;
-
-    public ?string $x_Employer;
+    public ?AnzscoOccupationCode $ANZSCOOccupationCode;
 
     /** @var float|int|null */
     public $averageHoursPerWeek;
 
-    public ?AbsOccupationCode $occupationCode;
-
-    public ?AnzscoOccupationCode $ANZSCOOccupationCode;
+    public ?SelfEmployedBasis $basis;
 
     public ?Business $business;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\SelfEmployed\BusinessIncome[]|null */
+    public ?array $businessIncome;
 
     public ?BusinessIncomePrevious $businessIncomePrevious;
 
@@ -49,15 +48,11 @@ class SelfEmployed extends FlexibleDataTransferObject
 
     public ?BusinessIncomeYearToDate $businessIncomeYearToDate;
 
-    public ?DateTimeImmutable $endDate;
-
-    public ?DateTimeImmutable $startDate;
-
     public ?DeclaredIncome $declaredIncome;
 
     public ?Duration $duration;
 
-    public ?EmploymentStatus $status;
+    public ?DateTimeImmutable $endDate;
 
     public ?FinancialAnalysis $financialAnalysis;
 
@@ -65,12 +60,17 @@ class SelfEmployed extends FlexibleDataTransferObject
 
     public ?IncomeStatusOnOrBeforeSettlement $incomeStatusOnOrBeforeSettlement;
 
-    public ?SelfEmployedBasis $basis;
-
     public ?string $occupation;
 
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\SelfEmployed\BusinessIncome[]|null */
-    public ?array $businessIncome;
+    public ?AbsOccupationCode $occupationCode;
+
+    public ?DateTimeImmutable $startDate;
+
+    public ?EmploymentStatus $status;
+
+    public ?string $x_Accountant;
+
+    public ?string $x_Employer;
 
     public function __construct(array $parameters = [])
     {

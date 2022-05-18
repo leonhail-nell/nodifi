@@ -7,9 +7,9 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class PropertyInvestment extends FlexibleDataTransferObject
 {
-    public ?YesNoIntent $isInvolved;
-
     public ?string $details;
+
+    public ?YesNoIntent $isInvolved;
 
     public function __construct(array $parameters = [])
     {

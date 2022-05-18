@@ -18,10 +18,12 @@ class Insurance extends FlexibleDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
-    /** @var float|int|null */
-    public $insuredAmount;
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Insurance\AssociatedLoanAccount[]|null */
+    public ?array $associatedLoanAccount;
 
     public ?CommissionPayable $commissionPayable;
+
+    public ?string $description;
 
     public ?DateTimeImmutable $effectiveDate;
 
@@ -29,21 +31,19 @@ class Insurance extends FlexibleDataTransferObject
 
     public ?InsuranceType $insuranceType;
 
+    /** @var float|int|null */
+    public $insuredAmount;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Insurance\InsuredParty[]|null */
+    public ?array $insuredParty;
+
     public ?Insurer $insurer;
-
-    public ?Premium $premium;
-
-    public ?string $description;
 
     public ?string $otherInsurerName;
 
     public ?string $policyNumber;
 
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Insurance\AssociatedLoanAccount[]|null */
-    public ?array $associatedLoanAccount;
-
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Insurance\InsuredParty[]|null */
-    public ?array $insuredParty;
+    public ?Premium $premium;
 
     public function __construct(array $parameters = [])
     {

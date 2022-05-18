@@ -10,12 +10,12 @@ class SourceOfWealth extends FlexibleDataTransferObject
 {
     use Sequenced;
 
+    public ?string $detail;
+
     /** @var float|int|null */
     public $percentage;
 
     public ?SourceOfFundsType $type;
-
-    public ?string $detail;
 
     public function __construct(array $parameters = [])
     {

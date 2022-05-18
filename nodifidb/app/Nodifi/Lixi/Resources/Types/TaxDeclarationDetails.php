@@ -9,17 +9,17 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class TaxDeclarationDetails extends FlexibleDataTransferObject
 {
-    public ?TaxDeclarationExemptionCategory $exemptionCategory;
-
-    public ?TfnNotProvidedReason $reasonNotProvided;
-
     public ?YesNo $alreadyProvided;
 
-    public ?YesNo $selfCertificationDeclaration;
+    public ?TaxDeclarationExemptionCategory $exemptionCategory;
 
     public ?YesNo $undeclared;
 
     public ?int $taxFileNumber;
+
+    public ?YesNo $selfCertificationDeclaration;
+
+    public ?TfnNotProvidedReason $reasonNotProvided;
 
     public function __construct(array $parameters = [])
     {

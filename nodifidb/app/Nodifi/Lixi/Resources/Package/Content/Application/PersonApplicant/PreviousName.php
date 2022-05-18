@@ -10,13 +10,13 @@ class PreviousName extends FlexibleDataTransferObject
 {
     use Sequenced;
 
-    public ?NameTitle $nameTitle;
-
     public ?string $firstName;
 
     public ?string $middleNames;
 
     public ?string $nameChangeReason;
+
+    public ?NameTitle $nameTitle;
 
     public ?string $surname;
 

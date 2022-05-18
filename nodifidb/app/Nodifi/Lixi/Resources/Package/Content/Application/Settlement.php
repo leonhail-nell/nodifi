@@ -12,17 +12,17 @@ class Settlement extends FlexibleDataTransferObject
     use ParsesDates;
     use Sequenced;
 
-    public ?string $x_SettlementBookingAddress;
-
     /** @var float|int|null */
     public $payoutFigure;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Settlement\Security[]|null */
+    public ?array $security;
 
     public ?DateTimeImmutable $settlementBookingDateTime;
 
     public ?string $settlementReferenceNumber;
 
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Settlement\Security[]|null */
-    public ?array $security;
+    public ?string $x_SettlementBookingAddress;
 
     public function __construct(array $parameters = [])
     {

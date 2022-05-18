@@ -17,7 +17,18 @@ class DistinctLoanPeriod extends FlexibleDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
-    public ?string $x_RateComposition;
+    public ?Duration $duration;
+
+    public ?DateTimeImmutable $endDate;
+
+    public ?InterestType $interestType;
+
+    public ?PaymentType $paymentType;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\Term\DistinctLoanPeriod\Repayment[]|null */
+    public ?array $repayment;
+
+    public ?DateTimeImmutable $startDate;
 
     /** @var float|int|null */
     public $totalFeesAmount;
@@ -25,23 +36,12 @@ class DistinctLoanPeriod extends FlexibleDataTransferObject
     /** @var float|int|null */
     public $totalInterestAmount;
 
+    public ?int $totalRepayments;
+
     /** @var float|int|null */
     public $totalRepaymentsAmount;
 
-    public ?DateTimeImmutable $endDate;
-
-    public ?DateTimeImmutable $startDate;
-
-    public ?Duration $duration;
-
-    public ?InterestType $interestType;
-
-    public ?PaymentType $paymentType;
-
-    public ?int $totalRepayments;
-
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\Term\DistinctLoanPeriod\Repayment[]|null */
-    public ?array $repayment;
+    public ?string $x_RateComposition;
 
     public function __construct(array $parameters = [])
     {

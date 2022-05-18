@@ -7,9 +7,9 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class Commercial extends FlexibleDataTransferObject
 {
-    public ?CommercialType $type;
-
     public ?string $otherCommercialDetails;
+
+    public ?CommercialType $type;
 
     public function __construct(array $parameters = [])
     {

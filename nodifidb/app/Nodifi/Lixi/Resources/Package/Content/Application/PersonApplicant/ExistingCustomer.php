@@ -7,14 +7,14 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class ExistingCustomer extends FlexibleDataTransferObject
 {
-    public ?MmMonth $customerSinceMonth;
+    /** @var \App\Nodifi\Lixi\Resources\Types\FinancialAccount[]|null */
+    public ?array $accountNumber;
 
     public ?string $customerNumber;
 
     public ?string $customerSince;
 
-    /** @var \App\Nodifi\Lixi\Resources\Types\FinancialAccount[]|null */
-    public ?array $accountNumber;
+    public ?MmMonth $customerSinceMonth;
 
     public function __construct(array $parameters = [])
     {

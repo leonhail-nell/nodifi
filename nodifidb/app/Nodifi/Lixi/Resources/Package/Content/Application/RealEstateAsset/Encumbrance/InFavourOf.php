@@ -10,11 +10,11 @@ class InFavourOf extends FlexibleDataTransferObject
 {
     use Sequenced;
 
-    public ?string $x_InFavourOf;
-
     public ?EncumbranceInFavourOfCapacity $capacity;
 
     public ?string $name;
+
+    public ?string $x_InFavourOf;
 
     public function __construct(array $parameters = [])
     {

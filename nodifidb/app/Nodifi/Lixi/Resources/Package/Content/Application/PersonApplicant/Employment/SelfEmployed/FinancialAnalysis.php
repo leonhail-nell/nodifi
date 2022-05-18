@@ -10,10 +10,10 @@ class FinancialAnalysis extends FlexibleDataTransferObject
     /** @var float|int|null */
     public $annualPaymentOnCommitments;
 
-    public ?YesNo $completeFinancialAnalysis;
-
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\SelfEmployed\FinancialAnalysis\CompanyFinancials[]|null */
     public ?array $companyFinancials;
+
+    public ?YesNo $completeFinancialAnalysis;
 
     public function __construct(array $parameters = [])
     {

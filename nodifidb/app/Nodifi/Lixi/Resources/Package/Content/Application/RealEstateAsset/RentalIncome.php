@@ -17,39 +17,39 @@ class RentalIncome extends FlexibleDataTransferObject
     use ParsesDates;
     use Sequenced;
 
-    public ?string $x_Owner;
+    public ?RentalIncomeBasis $basis;
 
     /** @var float|int|null */
     public $confidencePercentage;
 
-    /** @var float|int|null */
-    public $netRentalAmount;
-
-    /** @var float|int|null */
-    public $rentalAmount;
-
     public ?DateTimeImmutable $endDate;
 
-    public ?DateTimeImmutable $startDate;
-
-    public ?DateTimeImmutable $valuedDate;
+    public ?YesNo $evidenceOfTenancy;
 
     public ?FrequencyFull $frequency;
 
-    public ?FrequencyShort $netRentalAmountFrequency;
-
     public ?IncomeStatusOnOrBeforeSettlement $incomeStatusOnOrBeforeSettlement;
 
-    public ?RentalIncomeBasis $basis;
+    /** @var float|int|null */
+    public $netRentalAmount;
 
-    public ?YesNo $evidenceOfTenancy;
+    public ?FrequencyShort $netRentalAmountFrequency;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\RentalIncome\PropertyPart[]|null */
+    public ?array $propertyPart;
+
+    /** @var float|int|null */
+    public $rentalAmount;
 
     public ?YesNo $shortTermRentalAccommodation;
 
     public ?string $shortTermRentalDescription;
 
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\RentalIncome\PropertyPart[]|null */
-    public ?array $propertyPart;
+    public ?DateTimeImmutable $startDate;
+
+    public ?DateTimeImmutable $valuedDate;
+
+    public ?string $x_Owner;
 
     public function __construct(array $parameters = [])
     {

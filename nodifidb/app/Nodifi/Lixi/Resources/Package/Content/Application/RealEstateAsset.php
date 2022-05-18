@@ -36,21 +36,36 @@ class RealEstateAsset extends FlexibleDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
-    public ?string $x_Address;
+    public ?NrasConsortium $NRASConsortium;
 
-    public ?string $x_PropertyAgent;
+    public ?YesNo $NRASProperty;
 
-    public ?AssetTransaction $transaction;
+    public ?YesNo $approvalInPrinciple;
 
     public ?Commercial $commercial;
+
+    public ?YesNo $construction;
 
     public ?ConstructionDetails $constructionDetails;
 
     public ?ContractDetails $contractDetails;
 
+    public ?YesNo $contractOfSale;
+
     public ?DataSource $dataSource;
 
+    public ?YesNo $encumbered;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\Encumbrance[]|null */
+    public ?array $encumbrance;
+
     public ?EstimatedValue $estimatedValue;
+
+    /** @var \App\Nodifi\Lixi\Resources\Types\FundsDisbursement[]|null */
+    public ?array $fundsDisbursement;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\FutureRentalIncome[]|null */
+    public ?array $futureRentalIncome;
 
     public ?HeritageListing $heritageListing;
 
@@ -58,21 +73,49 @@ class RealEstateAsset extends FlexibleDataTransferObject
 
     public ?Industrial $industrial;
 
-    public ?NrasConsortium $NRASConsortium;
+    public ?YesNo $innerCity;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\Insurance[]|null */
+    public ?array $insurance;
+
+    public ?YesNo $investmentPropertyLetter;
+
+    public ?YesNo $legalRepresentation;
+
+    public ?YesNo $multipleDwellings;
 
     public ?Occupancy $occupancy;
 
+    public ?YesNo $onMarketTransaction;
+
     public ?PercentOwned $percentOwned;
+
+    public ?int $populationSize;
+
+    public ?string $primaryLandUse;
 
     public ?PrimaryPurposeRealEstateAsset $primaryPurpose;
 
+    public ?YesNo $primarySecurity;
+
     public ?PrimaryUsage $primaryUsage;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\PropertyExpense[]|null */
+    public ?array $propertyExpense;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\PropertyFeatures[]|null */
+    public ?array $propertyFeatures;
+
+    public ?string $propertyID;
 
     public ?PropertyType $propertyType;
 
-    public ?RealEstateAssetStatus $status;
+    public ?YesNo $purchaseUnderAOCWrap;
 
     public ?Remoteness $remoteness;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\RentalIncome[]|null */
+    public ?array $rentalIncome;
 
     public ?Representation $representation;
 
@@ -82,73 +125,30 @@ class RealEstateAsset extends FlexibleDataTransferObject
 
     public ?Rural $rural;
 
-    public ?ValuationProgram $valuationProgram;
+    public ?RealEstateAssetStatus $status;
 
-    public ?VisitContact $visitContact;
-
-    public ?YesNo $NRASProperty;
-
-    public ?YesNo $approvalInPrinciple;
-
-    public ?YesNo $construction;
-
-    public ?YesNo $contractOfSale;
-
-    public ?YesNo $encumbered;
-
-    public ?YesNo $innerCity;
-
-    public ?YesNo $investmentPropertyLetter;
-
-    public ?YesNo $legalRepresentation;
-
-    public ?YesNo $multipleDwellings;
-
-    public ?YesNo $onMarketTransaction;
-
-    public ?YesNo $primarySecurity;
-
-    public ?YesNo $purchaseUnderAOCWrap;
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\Title[]|null */
+    public ?array $title;
 
     public ?YesNo $toBeSold;
 
     public ?YesNo $toBeUsedAsSecurity;
 
+    public ?AssetTransaction $transaction;
+
+    public ?ValuationProgram $valuationProgram;
+
     public ?YesNo $valuationRequired;
 
     public ?YesNo $verified;
 
+    public ?VisitContact $visitContact;
+
     public ?Zoning $zoning;
 
-    public ?int $populationSize;
+    public ?string $x_Address;
 
-    public ?string $primaryLandUse;
-
-    public ?string $propertyID;
-
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\Encumbrance[]|null */
-    public ?array $encumbrance;
-
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\FutureRentalIncome[]|null */
-    public ?array $futureRentalIncome;
-
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\Insurance[]|null */
-    public ?array $insurance;
-
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\PropertyExpense[]|null */
-    public ?array $propertyExpense;
-
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\PropertyFeatures[]|null */
-    public ?array $propertyFeatures;
-
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\RentalIncome[]|null */
-    public ?array $rentalIncome;
-
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\Title[]|null */
-    public ?array $title;
-
-    /** @var \App\Nodifi\Lixi\Resources\Types\FundsDisbursement[]|null */
-    public ?array $fundsDisbursement;
+    public ?string $x_PropertyAgent;
 
     public function __construct(array $parameters = [])
     {

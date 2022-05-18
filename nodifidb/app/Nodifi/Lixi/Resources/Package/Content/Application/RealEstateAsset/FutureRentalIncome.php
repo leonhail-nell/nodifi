@@ -13,22 +13,22 @@ class FutureRentalIncome extends FlexibleDataTransferObject
     use ParsesDates;
     use Sequenced;
 
-    public ?string $x_Owner;
-
     /** @var float|int|null */
     public $grossRentalAmount;
 
+    public ?FrequencyFull $grossRentalFrequency;
+
     /** @var float|int|null */
     public $netRentalAmount;
-
-    public ?DateTimeImmutable $startDate;
-
-    public ?FrequencyFull $grossRentalFrequency;
 
     public ?FrequencyFull $netRentalFrequency;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\FutureRentalIncome\PropertyPart[]|null */
     public ?array $propertyPart;
+
+    public ?DateTimeImmutable $startDate;
+
+    public ?string $x_Owner;
 
     public function __construct(array $parameters = [])
     {

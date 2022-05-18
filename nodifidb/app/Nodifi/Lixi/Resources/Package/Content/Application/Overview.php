@@ -18,11 +18,7 @@ class Overview extends FlexibleDataTransferObject
 {
     use ParsesDates;
 
-    public ?string $x_MainContactPoint;
-
-    public ?string $x_Solicitor;
-
-    public ?ApplicationDocType $docType;
+    public ?YesNo $SMSFLoan;
 
     public ?ApplicationType $applicationType;
 
@@ -34,17 +30,24 @@ class Overview extends FlexibleDataTransferObject
 
     public ?BridgingFinance $bridgingFinance;
 
-    public ?DateTimeImmutable $expectedSettlementDate;
+    public ?string $brokerApplicationReferenceNumber;
 
-    public ?DateTimeImmutable $policyAssessmentEffectiveDate;
-
-    public ?PricingDetails $pricingDetails;
-
-    public ?YesNo $SMSFLoan;
+    public ?int $brokerApplicationSequenceNumber;
 
     public ?YesNo $combinationLoan;
 
+    public ?string $creditDecisionEngineReferenceNumber;
+
+    public ?int $creditDecisionEngineSequenceNumber;
+
+    public ?ApplicationDocType $docType;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Overview\ExistingCustomer[]|null */
+    public ?array $existingCustomer;
+
     public ?YesNo $exitStrategySpecified;
+
+    public ?DateTimeImmutable $expectedSettlementDate;
 
     public ?YesNo $fastRefinance;
 
@@ -52,46 +55,43 @@ class Overview extends FlexibleDataTransferObject
 
     public ?YesNo $isBridgingFinance;
 
+    public ?string $lenderApplicationReferenceNumber;
+
+    public ?string $lenderPreapprovalReferenceNumber;
+
     public ?YesNo $linkedApplication;
 
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Overview\LinkedApplicationDetails[]|null */
+    public ?array $linkedApplicationDetails;
+
     public ?YesNo $linkedCommercialApplication;
+
+    public ?string $lodgementReferenceNumber;
+
+    public ?int $lodgementSequenceNumber;
+
+    public ?DateTimeImmutable $policyAssessmentEffectiveDate;
+
+    public ?PricingDetails $pricingDetails;
 
     public ?YesNo $privateBanking;
 
     public ?YesNo $proPack;
 
+    public ?string $quoteApprovalCode;
+
+    /** @var \App\Nodifi\Lixi\Resources\Types\Signature[]|null */
+    public ?array $signature;
+
     public ?YesNo $simpleRefinance;
 
     public ?YesNo $urgent;
 
-    public ?int $brokerApplicationSequenceNumber;
-
-    public ?int $creditDecisionEngineSequenceNumber;
-
-    public ?int $lodgementSequenceNumber;
-
-    public ?string $brokerApplicationReferenceNumber;
-
-    public ?string $creditDecisionEngineReferenceNumber;
-
-    public ?string $lenderApplicationReferenceNumber;
-
-    public ?string $lenderPreapprovalReferenceNumber;
-
-    public ?string $lodgementReferenceNumber;
-
-    public ?string $quoteApprovalCode;
-
     public ?string $urgentDetails;
 
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Overview\ExistingCustomer[]|null */
-    public ?array $existingCustomer;
+    public ?string $x_MainContactPoint;
 
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Overview\LinkedApplicationDetails[]|null */
-    public ?array $linkedApplicationDetails;
-
-    /** @var \App\Nodifi\Lixi\Resources\Types\Signature[]|null */
-    public ?array $signature;
+    public ?string $x_Solicitor;
 
     public function __construct(array $parameters = [])
     {

@@ -17,24 +17,13 @@ class Application extends FlexibleDataTransferObject
 {
     use UniquelyIdentified;
 
-    public ?BusinessChannel $businessChannel;
-
-    public ?Declarations $declarations;
-
-    public ?ExitStrategy $exitStrategy;
-
-    public ?Funder $funder;
-
-    public ?Overview $overview;
-
-    public ?SalesChannel $salesChannel;
-
-    public ?Summary $summary;
-
-    public ?YesNo $productionData;
-
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\AccountVariation[]|null */
     public ?array $accountVariation;
+
+    /** @var \App\Nodifi\Lixi\Resources\Types\Address[]|null */
+    public ?array $address;
+
+    public ?BusinessChannel $businessChannel;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant[]|null */
     public ?array $companyApplicant;
@@ -48,11 +37,17 @@ class Application extends FlexibleDataTransferObject
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\CustomerTransactionAnalysis[]|null */
     public ?array $customerTransactionAnalysis;
 
+    public ?Declarations $declarations;
+
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\DepositAccountDetails[]|null */
     public ?array $depositAccountDetails;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\DetailedComment[]|null */
     public ?array $detailedComment;
+
+    public ?ExitStrategy $exitStrategy;
+
+    public ?Funder $funder;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Household[]|null */
     public ?array $household;
@@ -81,6 +76,8 @@ class Application extends FlexibleDataTransferObject
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\OtherIncome[]|null */
     public ?array $otherIncome;
 
+    public ?Overview $overview;
+
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant[]|null */
     public ?array $personApplicant;
 
@@ -89,6 +86,8 @@ class Application extends FlexibleDataTransferObject
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\ProductSet[]|null */
     public ?array $productSet;
+
+    public ?YesNo $productionData;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset[]|null */
     public ?array $realEstateAsset;
@@ -99,17 +98,18 @@ class Application extends FlexibleDataTransferObject
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedPerson[]|null */
     public ?array $relatedPerson;
 
+    public ?SalesChannel $salesChannel;
+
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Settlement[]|null */
     public ?array $settlement;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\SplitLoan[]|null */
     public ?array $splitLoan;
 
+    public ?Summary $summary;
+
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\TrustApplicant[]|null */
     public ?array $trustApplicant;
-
-    /** @var \App\Nodifi\Lixi\Resources\Types\Address[]|null */
-    public ?array $address;
 
     /** @var \App\Nodifi\Lixi\Resources\Types\VendorTaxInvoice[]|null */
     public ?array $vendorTaxInvoice;

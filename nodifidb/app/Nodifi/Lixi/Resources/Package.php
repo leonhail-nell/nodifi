@@ -15,23 +15,23 @@ class Package extends FlexibleDataTransferObject
 {
     use UniquelyIdentified;
 
+    /** @var \App\Nodifi\Lixi\Resources\Package\Attachment[]|null */
+    public ?array $attachment;
+
     public ?Content $content;
 
     public ?Instructions $instructions;
 
+    public ?YesNo $productionData;
+
     public ?Publisher $publisher;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Recipient[]|null */
+    public ?array $recipient;
 
     public ?SchemaVersion $schemaVersion;
 
     public ?TransformMetadata $transformMetadata;
-
-    public ?YesNo $productionData;
-
-    /** @var \App\Nodifi\Lixi\Resources\Package\Attachment[]|null */
-    public ?array $attachment;
-
-    /** @var \App\Nodifi\Lixi\Resources\Package\Recipient[]|null */
-    public ?array $recipient;
 
     public function __construct(array $parameters = [])
     {

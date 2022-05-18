@@ -10,8 +10,6 @@ class FeaturesSelected extends FlexibleDataTransferObject
 {
     use Sequenced;
 
-    public ?string $x_Applicant;
-
     public ?YesNo $EFTPOSCard;
 
     public ?YesNo $chequeBook;
@@ -22,12 +20,14 @@ class FeaturesSelected extends FlexibleDataTransferObject
 
     public ?YesNo $depositBook;
 
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\DepositAccountDetails\FeaturesSelected\ExtraFeature[]|null */
+    public ?array $extraFeature;
+
     public ?YesNo $statementEmailDelivery;
 
     public ?YesNo $statementPaperDelivery;
 
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\DepositAccountDetails\FeaturesSelected\ExtraFeature[]|null */
-    public ?array $extraFeature;
+    public ?string $x_Applicant;
 
     public function __construct(array $parameters = [])
     {

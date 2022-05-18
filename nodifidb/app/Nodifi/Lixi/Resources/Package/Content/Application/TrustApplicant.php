@@ -31,27 +31,57 @@ class TrustApplicant extends FlexibleDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
-    public ?string $x_Accountant;
+    public ?string $ABN;
+
+    public ?string $CRMReferenceNumber;
+
+    public ?string $LOSReferenceNumber;
+
+    public ?OecdCRSStatus $OECDCRSStatus;
 
     public ?ApplicantType $applicantType;
 
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\TrustApplicant\BeneficialOwner[]|null */
+    public ?array $beneficialOwner;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\TrustApplicant\Beneficiary[]|null */
+    public ?array $beneficiary;
+
     public ?Business $business;
+
+    public ?string $businessName;
+
+    public ?YesNo $businessNameSameAsTrustName;
 
     public ?Contact $contact;
 
     public ?CountryCode $countryEstablished;
 
-    public ?DateTimeImmutable $establishmentDate;
+    public ?string $customerTypeCode;
 
-    public ?DateTimeImmutable $vestingDate;
+    public ?string $customerTypeDescription;
+
+    /** @var \App\Nodifi\Lixi\Resources\Types\DealingNumber[]|null */
+    public ?array $dealingNumber;
 
     public ?DeclaredIncome $declaredIncome;
+
+    public ?string $documentationType;
+
+    public ?YesNo $established;
+
+    public ?DateTimeImmutable $establishmentDate;
 
     public ?ExistingCustomer $existingCustomer;
 
     public ?FinancialAnalysis $financialAnalysis;
 
     public ?ForeignTaxAssociation $foreignTaxAssociation;
+
+    public ?YesNo $governmentOrganisation;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\TrustApplicant\Income[]|null */
+    public ?array $income;
 
     public ?IncomePrevious $incomePrevious;
 
@@ -61,69 +91,39 @@ class TrustApplicant extends FlexibleDataTransferObject
 
     public ?IncomeYearToDate $incomeYearToDate;
 
-    public ?OecdCRSStatus $OECDCRSStatus;
-
-    public ?TaxDeclarationDetails $taxDeclarationDetails;
-
-    public ?TrustPurpose $trustPurpose;
-
-    public ?TrustStructure $trustStructure;
-
-    public ?YesNo $businessNameSameAsTrustName;
-
-    public ?YesNo $established;
-
-    public ?YesNo $governmentOrganisation;
-
     public ?YesNo $isExistingCustomer;
-
-    public ?YesNo $primaryApplicant;
 
     public ?int $numberOfBeneficiaries;
 
     public ?int $numberOfTrustees;
 
-    public ?string $ABN;
-
-    public ?string $CRMReferenceNumber;
-
-    public ?string $LOSReferenceNumber;
-
-    public ?string $businessName;
-
-    public ?string $customerTypeCode;
-
-    public ?string $customerTypeDescription;
-
-    public ?string $documentationType;
-
-    public ?string $settlorName;
-
-    public ?string $trustName;
-
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\TrustApplicant\BeneficialOwner[]|null */
-    public ?array $beneficialOwner;
-
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\TrustApplicant\Beneficiary[]|null */
-    public ?array $beneficiary;
-
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\TrustApplicant\Income[]|null */
-    public ?array $income;
+    public ?YesNo $primaryApplicant;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\TrustApplicant\Settlor[]|null */
     public ?array $settlor;
 
+    public ?string $settlorName;
+
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\TrustApplicant\SourceOfWealth[]|null */
     public ?array $sourceOfWealth;
+
+    public ?TaxDeclarationDetails $taxDeclarationDetails;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\TrustApplicant\TrustDeedVariation[]|null */
     public ?array $trustDeedVariation;
 
+    public ?string $trustName;
+
+    public ?TrustPurpose $trustPurpose;
+
+    public ?TrustStructure $trustStructure;
+
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\TrustApplicant\Trustee[]|null */
     public ?array $trustee;
 
-    /** @var \App\Nodifi\Lixi\Resources\Types\DealingNumber[]|null */
-    public ?array $dealingNumber;
+    public ?DateTimeImmutable $vestingDate;
+
+    public ?string $x_Accountant;
 
     public function __construct(array $parameters = [])
     {

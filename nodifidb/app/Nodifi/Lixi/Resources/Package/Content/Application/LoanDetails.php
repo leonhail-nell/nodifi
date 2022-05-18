@@ -33,16 +33,22 @@ class LoanDetails extends FlexibleDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
-    public ?string $x_MasterAgreement;
+    public ?DSH $DSH;
 
     /** @var float|int|null */
     public $LVR;
 
+    public ?YesNo $SMSFLoan;
+
     /** @var float|int|null */
     public $accelerationPercentage;
 
+    public ?FinancialAccount $accountNumber;
+
     /** @var float|int|null */
     public $amountRequested;
+
+    public ?AmountInForeignCurrency $amountRequestedInForeignCurrency;
 
     /** @var float|int|null */
     public $amountRequestedInclusive;
@@ -50,87 +56,77 @@ class LoanDetails extends FlexibleDataTransferObject
     /** @var float|int|null */
     public $amountToBeFinanced;
 
+    public ?AuthorityToOperate $authorityToOperate;
+
     /** @var float|int|null */
     public $balloonRepaymentAmount;
 
-    /** @var float|int|null */
-    public $minimumRepaymentRate;
-
-    /** @var float|int|null */
-    public $proposedAnnualInterestRate;
-
-    /** @var float|int|null */
-    public $revertInterestRate;
-
-    public ?AmountInForeignCurrency $amountRequestedInForeignCurrency;
-
-    public ?AuthorityToOperate $authorityToOperate;
+    public ?DateTimeImmutable $balloonRepaymentDate;
 
     public ?Borrowers $borrowers;
 
     public ?BulkReduction $bulkReduction;
 
-    public ?DSH $DSH;
+    public ?YesNo $buyNowPayLater;
 
-    public ?DateTimeImmutable $balloonRepaymentDate;
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\Commission[]|null */
+    public ?array $commission;
 
-    public ?DateTimeImmutable $estimatedSettlementDate;
+    public ?YesNo $considerLowerLimitIfNotEligible;
 
-    public ?DateTimeImmutable $maturityDate;
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\DiscountMargin[]|null */
+    public ?array $discountMargin;
 
     public ?DocumentationInstructions $documentationInstructions;
 
     public ?EquityRelease $equityRelease;
 
+    public ?DateTimeImmutable $estimatedSettlementDate;
+
+    public ?YesNo $exactAssetNotIdentified;
+
     public ?FeaturesSelected $featuresSelected;
 
-    public ?FinancialAccount $accountNumber;
-
     public ?Funder $funder;
+
+    /** @var \App\Nodifi\Lixi\Resources\Types\FundsDisbursement[]|null */
+    public ?array $fundsDisbursement;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\Guarantor[]|null */
+    public ?array $guarantor;
 
     public ?InterestChargeFrequency $interestCalculationFrequency;
 
     public ?InterestChargeFrequency $interestChargeFrequency;
 
-    public ?LoanPurpose $loanPurpose;
-
-    public ?LoanType $loanType;
-
-    public ?ProposedRepayment $proposedRepayment;
-
-    public ?Software $software;
-
-    public ?StatementCycle $statementCycle;
-
-    public ?StatementInstructions $statementInstructions;
-
-    public ?Term $term;
-
-    public ?YesNo $SMSFLoan;
-
-    public ?YesNo $buyNowPayLater;
-
-    public ?YesNo $considerLowerLimitIfNotEligible;
-
-    public ?YesNo $exactAssetNotIdentified;
-
     public ?YesNo $isAmountRequestedInForeignCurrency;
 
     public ?YesNo $lenderDDORequirementsSatisfied;
 
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\LendingPurpose[]|null */
+    public ?array $lendingPurpose;
+
+    public ?LoanPurpose $loanPurpose;
+
+    public ?LoanType $loanType;
+
+    public ?string $loyaltyProgramNumber;
+
     public ?YesNo $mainProduct;
+
+    public ?DateTimeImmutable $maturityDate;
+
+    /** @var float|int|null */
+    public $minimumRepaymentRate;
 
     public ?YesNo $negativelyGeared;
 
     public ?YesNo $nominateBalloonRepayment;
 
-    public ?YesNo $secured;
-
-    public ?YesNo $taxDeductible;
-
-    public ?string $loyaltyProgramNumber;
-
     public ?string $originatorReferenceID;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\Package[]|null */
+    public ?array $package;
 
     public ?string $productCode;
 
@@ -138,39 +134,43 @@ class LoanDetails extends FlexibleDataTransferObject
 
     public ?string $productSubCategory;
 
-    public ?string $specialConcessionCode;
+    /** @var float|int|null */
+    public $proposedAnnualInterestRate;
 
-    public ?string $templateID;
-
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\Commission[]|null */
-    public ?array $commission;
-
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\DiscountMargin[]|null */
-    public ?array $discountMargin;
-
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\Guarantor[]|null */
-    public ?array $guarantor;
-
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\LendingPurpose[]|null */
-    public ?array $lendingPurpose;
-
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\Package[]|null */
-    public ?array $package;
+    public ?ProposedRepayment $proposedRepayment;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\RateComposition[]|null */
     public ?array $rateComposition;
 
+    /** @var float|int|null */
+    public $revertInterestRate;
+
+    public ?YesNo $secured;
+
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\Security[]|null */
     public ?array $security;
+
+    public ?Software $software;
+
+    public ?string $specialConcessionCode;
+
+    public ?StatementCycle $statementCycle;
+
+    public ?StatementInstructions $statementInstructions;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\SupplementaryCardholder[]|null */
     public ?array $supplementaryCardholder;
 
+    public ?YesNo $taxDeductible;
+
+    public ?string $templateID;
+
+    public ?Term $term;
+
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\TermsAndConditions[]|null */
     public ?array $termsAndConditions;
 
-    /** @var \App\Nodifi\Lixi\Resources\Types\FundsDisbursement[]|null */
-    public ?array $fundsDisbursement;
+    public ?string $x_MasterAgreement;
 
     public function __construct(array $parameters = [])
     {

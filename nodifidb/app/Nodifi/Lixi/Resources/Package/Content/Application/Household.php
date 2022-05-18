@@ -13,16 +13,16 @@ class Household extends FlexibleDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Household\Dependant[]|null */
+    public ?array $dependant;
+
     public ?EducationExpenses $educationExpenses;
 
     public ?ExpenseDetails $expenseDetails;
 
+    public ?string $name;
+
     public ?int $numberOfAdults;
 
     public ?int $numberOfDependants;
-
-    public ?string $name;
-
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Household\Dependant[]|null */
-    public ?array $dependant;
 }

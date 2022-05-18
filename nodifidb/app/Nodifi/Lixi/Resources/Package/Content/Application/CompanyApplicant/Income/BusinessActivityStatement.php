@@ -9,8 +9,8 @@ class BusinessActivityStatement extends FlexibleDataTransferObject
 {
     use Sequenced;
 
+    public ?int $quarter;
+
     /** @var float|int|null */
     public $salesAmount;
-
-    public ?int $quarter;
 }

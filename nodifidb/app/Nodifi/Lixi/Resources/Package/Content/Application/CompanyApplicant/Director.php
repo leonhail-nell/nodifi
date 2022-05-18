@@ -12,9 +12,9 @@ class Director extends FlexibleDataTransferObject
     use ParsesDates;
     use Sequenced;
 
-    public ?string $x_Director;
-
     public ?DateTimeImmutable $appointmentDate;
+
+    public ?string $x_Director;
 
     public function __construct(array $parameters = [])
     {

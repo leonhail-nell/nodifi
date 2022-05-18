@@ -10,21 +10,21 @@ class Watercraft extends FlexibleDataTransferObject
 {
     public ?ExcessUsageCalculationMethod $excessUsageCalculationMethod;
 
-    public ?UsageUnitOfMeasurement $usageUnitOfMeasurement;
-
-    public ?int $includedUsage;
-
-    public ?int $usageAtStart;
-
-    public ?string $hullIdentificationNumber;
-
-    public ?string $watercraftOfficialNumber;
-
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\Watercraft\ExtraFeature[]|null */
     public ?array $extraFeature;
 
+    public ?string $hullIdentificationNumber;
+
+    public ?int $includedUsage;
+
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\Watercraft\OutboardMotor[]|null */
     public ?array $outboardMotor;
+
+    public ?int $usageAtStart;
+
+    public ?UsageUnitOfMeasurement $usageUnitOfMeasurement;
+
+    public ?string $watercraftOfficialNumber;
 
     public function __construct(array $parameters = [])
     {

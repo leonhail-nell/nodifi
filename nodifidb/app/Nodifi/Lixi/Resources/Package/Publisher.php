@@ -12,12 +12,6 @@ class Publisher extends FlexibleDataTransferObject
 {
     use ParsesDates;
 
-    public ?DateTimeImmutable $publishedDateTime;
-
-    public ?Phone $phoneNumber;
-
-    public ?Software $software;
-
     public ?string $LIXICode;
 
     public ?string $companyName;
@@ -26,8 +20,14 @@ class Publisher extends FlexibleDataTransferObject
 
     public ?string $email;
 
+    public ?Phone $phoneNumber;
+
+    public ?DateTimeImmutable $publishedDateTime;
+
     /** @var \App\Nodifi\Lixi\Resources\Package\Publisher\RelatedSoftware[]|null */
     public ?array $relatedSoftware;
+
+    public ?Software $software;
 
     public function __construct(array $parameters = [])
     {

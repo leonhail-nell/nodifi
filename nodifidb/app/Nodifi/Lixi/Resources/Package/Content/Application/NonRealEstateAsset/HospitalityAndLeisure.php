@@ -11,36 +11,29 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class HospitalityAndLeisure extends FlexibleDataTransferObject
 {
-    public ?string $x_GoodToBeUsedAddress;
-
-    /** @var float|int|null */
-    public $effectiveLife;
-
-    public ?Condition $condition;
-
-    public ?ExcessUsageCalculationMethod $excessUsageCalculationMethod;
-
-    public ?GoodToBeUsedLocation $goodToBeUsedLocation;
-
-    public ?HospitalityAndLeisureType $type;
-
-    public ?UsageUnitOfMeasurement $usageUnitOfMeasurement;
-
-    public ?int $age;
-
-    public ?int $includedUsage;
-
-    public ?int $quantity;
-
-    public ?int $usageAtStart;
-
     public ?string $additionalIDType;
 
     public ?string $additionalIDValue;
 
+    public ?int $age;
+
+    public ?Condition $condition;
+
     public ?string $conditionDescription;
 
     public ?string $description;
+
+    /** @var float|int|null */
+    public $effectiveLife;
+
+    public ?ExcessUsageCalculationMethod $excessUsageCalculationMethod;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\HospitalityAndLeisure\ExtraFeature[]|null */
+    public ?array $extraFeature;
+
+    public ?GoodToBeUsedLocation $goodToBeUsedLocation;
+
+    public ?int $includedUsage;
 
     public ?string $make;
 
@@ -48,12 +41,19 @@ class HospitalityAndLeisure extends FlexibleDataTransferObject
 
     public ?string $otherInformation;
 
+    public ?int $quantity;
+
     public ?string $serialNumber;
+
+    public ?HospitalityAndLeisureType $type;
+
+    public ?int $usageAtStart;
+
+    public ?UsageUnitOfMeasurement $usageUnitOfMeasurement;
 
     public ?string $year;
 
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\HospitalityAndLeisure\ExtraFeature[]|null */
-    public ?array $extraFeature;
+    public ?string $x_GoodToBeUsedAddress;
 
     public function __construct(array $parameters = [])
     {

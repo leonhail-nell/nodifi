@@ -24,6 +24,55 @@ class Fee extends FlexibleDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
+    /** @var float|int|null */
+    public $GSTAmount;
+
+    /** @var float|int|null */
+    public $ITCAmount;
+
+    public ?FinancialAccount $accountNumber;
+
+    /** @var float|int|null */
+    public $amount;
+
+    public ?Duration $applicableDuration;
+
+    public ?YesNo $capitaliseFee;
+
+    public ?FeeCategory $category;
+
+    public ?CreditCard $creditCard;
+
+    public ?string $description;
+
+    public ?string $feeCode;
+
+    public ?FrequencyFull $frequency;
+
+    public ?YesNo $isDisclosed;
+
+    public ?YesNo $isEstimated;
+
+    public ?int $numberOfRepeats;
+
+    public ?YesNo $paid;
+
+    public ?PayFeesFrom $payFeesFrom;
+
+    public ?string $payableTo;
+
+    public ?FinancialAccount $payableToAccount;
+
+    public ?FeePaymentTiming $paymentTiming;
+
+    public ?Percentage $percentage;
+
+    public ?DateTimeImmutable $startDate;
+
+    public ?FeeType $type;
+
+    public ?YesNo $willNotBeRefundedConsent;
+
     public ?string $x_Account;
 
     public ?string $x_FinancialProduct;
@@ -31,55 +80,6 @@ class Fee extends FlexibleDataTransferObject
     public ?string $x_ProductSet;
 
     public ?string $x_Security;
-
-    /** @var float|int|null */
-    public $GSTAmount;
-
-    /** @var float|int|null */
-    public $ITCAmount;
-
-    /** @var float|int|null */
-    public $amount;
-
-    public ?CreditCard $creditCard;
-
-    public ?DateTimeImmutable $startDate;
-
-    public ?Duration $applicableDuration;
-
-    public ?FeeCategory $category;
-
-    public ?FeePaymentTiming $paymentTiming;
-
-    public ?FeeType $type;
-
-    public ?FinancialAccount $accountNumber;
-
-    public ?FinancialAccount $payableToAccount;
-
-    public ?FrequencyFull $frequency;
-
-    public ?PayFeesFrom $payFeesFrom;
-
-    public ?Percentage $percentage;
-
-    public ?YesNo $capitaliseFee;
-
-    public ?YesNo $isDisclosed;
-
-    public ?YesNo $isEstimated;
-
-    public ?YesNo $paid;
-
-    public ?YesNo $willNotBeRefundedConsent;
-
-    public ?int $numberOfRepeats;
-
-    public ?string $description;
-
-    public ?string $feeCode;
-
-    public ?string $payableTo;
 
     public function __construct(array $parameters = [])
     {

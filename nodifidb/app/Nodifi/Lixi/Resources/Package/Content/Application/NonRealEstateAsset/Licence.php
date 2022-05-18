@@ -7,9 +7,9 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class Licence extends FlexibleDataTransferObject
 {
-    public ?LicenceAssetType $type;
-
     public ?string $licenceNumber;
+
+    public ?LicenceAssetType $type;
 
     public function __construct(array $parameters = [])
     {

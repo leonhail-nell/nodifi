@@ -11,9 +11,9 @@ class Identifier extends FlexibleDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
-    public ?string $x_Context;
-
     public ?string $attributeName;
 
     public ?string $externalID;
+
+    public ?string $x_Context;
 }

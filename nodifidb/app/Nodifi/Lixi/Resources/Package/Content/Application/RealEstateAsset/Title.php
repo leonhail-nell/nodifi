@@ -15,18 +15,6 @@ class Title extends FlexibleDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
-    public ?PlanType $planType;
-
-    public ?TenureType $tenureType;
-
-    public ?TitleSystem $titleSystem;
-
-    public ?YesNo $duplicateTitleIssued;
-
-    public ?YesNo $unregisteredLand;
-
-    public ?YesNo $unregisteredPlan;
-
     public ?string $autoConsol;
 
     public ?string $block;
@@ -34,6 +22,8 @@ class Title extends FlexibleDataTransferObject
     public ?string $county;
 
     public ?string $district;
+
+    public ?YesNo $duplicateTitleIssued;
 
     public ?string $extent;
 
@@ -53,20 +43,30 @@ class Title extends FlexibleDataTransferObject
 
     public ?string $plan;
 
+    public ?PlanType $planType;
+
     public ?string $realPropertyDescriptor;
 
     public ?string $register;
 
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\Title\RegisteredProprietor[]|null */
+    public ?array $registeredProprietor;
+
     public ?string $section;
+
+    public ?TenureType $tenureType;
 
     public ?string $titleReference;
 
+    public ?TitleSystem $titleSystem;
+
     public ?string $unit;
 
-    public ?string $volume;
+    public ?YesNo $unregisteredLand;
 
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\Title\RegisteredProprietor[]|null */
-    public ?array $registeredProprietor;
+    public ?YesNo $unregisteredPlan;
+
+    public ?string $volume;
 
     public function __construct(array $parameters = [])
     {

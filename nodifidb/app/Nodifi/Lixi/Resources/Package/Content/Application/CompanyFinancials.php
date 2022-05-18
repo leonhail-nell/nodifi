@@ -23,9 +23,9 @@ class CompanyFinancials extends FlexibleDataTransferObject
 
     public ?DateTimeImmutable $endDate;
 
-    public ?DateTimeImmutable $startDate;
-
     public ?ProfitAndLoss $profitAndLoss;
+
+    public ?DateTimeImmutable $startDate;
 
     public function __construct(array $parameters = [])
     {

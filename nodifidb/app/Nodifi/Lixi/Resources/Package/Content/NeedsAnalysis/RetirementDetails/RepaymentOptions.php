@@ -11,15 +11,9 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class RepaymentOptions extends FlexibleDataTransferObject
 {
-    public ?RecurringIncomeFromSuperannuationDetails $recurringIncomeFromSuperannuationDetails;
-
-    public ?SaleOfAssetsDetails $saleOfAssetsDetails;
-
-    public ?SavingsDetails $savingsDetails;
-
-    public ?SuperannuationLumpSumFollowingRetirementDetails $superannuationLumpSumFollowingRetirementDetails;
-
     public ?YesNo $coApplicantIncome;
+
+    public ?string $description;
 
     public ?YesNo $downsizingHome;
 
@@ -29,17 +23,23 @@ class RepaymentOptions extends FlexibleDataTransferObject
 
     public ?YesNo $recurringIncomeFromSuperannuation;
 
+    public ?RecurringIncomeFromSuperannuationDetails $recurringIncomeFromSuperannuationDetails;
+
     public ?YesNo $repaymentOfLoanPriorToRetirement;
 
     public ?YesNo $saleOfAssets;
 
+    public ?SaleOfAssetsDetails $saleOfAssetsDetails;
+
     public ?YesNo $savings;
+
+    public ?SavingsDetails $savingsDetails;
 
     public ?YesNo $superannuationLumpSumFollowingRetirement;
 
-    public ?YesNo $workPastStatutoryRetirementAge;
+    public ?SuperannuationLumpSumFollowingRetirementDetails $superannuationLumpSumFollowingRetirementDetails;
 
-    public ?string $description;
+    public ?YesNo $workPastStatutoryRetirementAge;
 
     public function __construct(array $parameters = [])
     {

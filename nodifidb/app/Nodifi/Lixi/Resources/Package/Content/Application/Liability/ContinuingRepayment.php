@@ -19,23 +19,23 @@ class ContinuingRepayment extends FlexibleDataTransferObject
     /** @var float|int|null */
     public $capitalisedInterestAmount;
 
+    public ?LoanPaymentScheduleType $loanPaymentScheduleType;
+
     /** @var float|int|null */
     public $minimumAmount;
-
-    /** @var float|int|null */
-    public $repaymentAmount;
-
-    public ?LoanPaymentScheduleType $loanPaymentScheduleType;
 
     public ?PaymentTiming $paymentTiming;
 
     public ?PaymentType $paymentType;
 
+    public ?int $remainingRepayments;
+
+    /** @var float|int|null */
+    public $repaymentAmount;
+
     public ?RepaymentFrequency $repaymentFrequency;
 
     public ?YesNo $taxDeductible;
-
-    public ?int $remainingRepayments;
 
     public function __construct(array $parameters = [])
     {

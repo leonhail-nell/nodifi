@@ -16,47 +16,11 @@ class MotorVehicle extends FlexibleDataTransferObject
 {
     use ParsesDates;
 
-    public ?string $x_GoodToBeUsedAddress;
-
-    /** @var float|int|null */
-    public $effectiveLife;
-
-    /** @var float|int|null */
-    public $engineCapacity;
-
-    public ?AuState $registeredInState;
-
-    public ?Condition $condition;
-
-    public ?DateTimeImmutable $registrationExpiryDate;
-
-    public ?ExcessUsageCalculationMethod $excessUsageCalculationMethod;
-
-    public ?UsageUnitOfMeasurement $usageUnitOfMeasurement;
-
-    public ?VehicleSubtype $subtype;
-
-    public ?VehicleType $type;
-
-    public ?int $age;
-
-    public ?int $cylinders;
-
-    public ?int $doors;
-
-    public ?int $engineHoursTotal;
-
-    public ?int $includedUsage;
-
-    public ?int $kilometres;
-
-    public ?int $quantity;
-
-    public ?int $usageAtStart;
-
     public ?string $additionalIDType;
 
     public ?string $additionalIDValue;
+
+    public ?int $age;
 
     public ?string $badge;
 
@@ -64,13 +28,36 @@ class MotorVehicle extends FlexibleDataTransferObject
 
     public ?string $colour;
 
+    public ?Condition $condition;
+
     public ?string $conditionDescription;
+
+    public ?int $cylinders;
 
     public ?string $description;
 
+    public ?int $doors;
+
+    /** @var float|int|null */
+    public $effectiveLife;
+
+    /** @var float|int|null */
+    public $engineCapacity;
+
+    public ?int $engineHoursTotal;
+
     public ?string $engineID;
 
+    public ?ExcessUsageCalculationMethod $excessUsageCalculationMethod;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\MotorVehicle\ExtraFeature[]|null */
+    public ?array $extraFeature;
+
     public ?string $fuelType;
+
+    public ?int $includedUsage;
+
+    public ?int $kilometres;
 
     public ?string $make;
 
@@ -80,20 +67,33 @@ class MotorVehicle extends FlexibleDataTransferObject
 
     public ?string $otherInformation;
 
+    public ?int $quantity;
+
+    public ?AuState $registeredInState;
+
+    public ?DateTimeImmutable $registrationExpiryDate;
+
     public ?string $registrationNumber;
 
     public ?string $serialNumber;
 
     public ?string $series;
 
+    public ?VehicleSubtype $subtype;
+
     public ?string $transmission;
+
+    public ?VehicleType $type;
+
+    public ?int $usageAtStart;
+
+    public ?UsageUnitOfMeasurement $usageUnitOfMeasurement;
 
     public ?string $variant;
 
     public ?string $year;
 
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\MotorVehicle\ExtraFeature[]|null */
-    public ?array $extraFeature;
+    public ?string $x_GoodToBeUsedAddress;
 
     public function __construct(array $parameters = [])
     {

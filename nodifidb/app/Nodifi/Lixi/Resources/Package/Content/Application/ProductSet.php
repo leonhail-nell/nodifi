@@ -12,12 +12,12 @@ class ProductSet extends FlexibleDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
-    public ?string $x_PrimaryApplicant;
-
     public ?Contact $contact;
 
     public ?string $lodgementReferenceNumber;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\ProductSet\Product[]|null */
     public ?array $product;
+
+    public ?string $x_PrimaryApplicant;
 }

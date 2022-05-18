@@ -24,31 +24,21 @@ class OtherIncome extends FlexibleDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
-    public ?string $x_Asset;
-
     /** @var float|int|null */
     public $GSTAmount;
 
     /** @var float|int|null */
     public $amount;
 
-    /** @var float|int|null */
-    public $netAmount;
-
-    /** @var float|int|null */
-    public $previousYearAmount;
+    public ?string $benefitsDescription;
 
     public ?CountryCode $country;
 
-    public ?CurrencyCode $primaryForeignCurrency;
+    public ?string $description;
 
     public ?DateTimeImmutable $endDate;
 
-    public ?DateTimeImmutable $startDate;
-
     public ?FrequencyShort $frequency;
-
-    public ?FrequencyShort $netAmountFrequency;
 
     public ?GovernmentBenefitsType $governmentBenefitsType;
 
@@ -56,23 +46,33 @@ class OtherIncome extends FlexibleDataTransferObject
 
     public ?IncomeVerification $incomeVerification;
 
-    public ?OtherIncomeType $type;
-
-    public ?PercentOwned $percentOwned;
-
-    public ?ProofCodeOther $proofCode;
-
     public ?YesNo $isTaxable;
 
-    public ?YesNo $proofSighted;
+    /** @var float|int|null */
+    public $netAmount;
 
-    public ?YesNo $taxed;
+    public ?FrequencyShort $netAmountFrequency;
 
     public ?int $numberOfRepeats;
 
-    public ?string $benefitsDescription;
+    public ?PercentOwned $percentOwned;
 
-    public ?string $description;
+    /** @var float|int|null */
+    public $previousYearAmount;
+
+    public ?CurrencyCode $primaryForeignCurrency;
+
+    public ?ProofCodeOther $proofCode;
+
+    public ?YesNo $proofSighted;
+
+    public ?DateTimeImmutable $startDate;
+
+    public ?YesNo $taxed;
+
+    public ?OtherIncomeType $type;
+
+    public ?string $x_Asset;
 
     public function __construct(array $parameters = [])
     {

@@ -11,8 +11,6 @@ class Privacy extends FlexibleDataTransferObject
 {
     use ParsesDates;
 
-    public ?DateTimeImmutable $dateSigned;
-
     public ?YesNo $allowApplicationStatusUpdates;
 
     public ?YesNo $allowCreditBureauIdentityCheck;
@@ -28,6 +26,8 @@ class Privacy extends FlexibleDataTransferObject
     public ?YesNo $allowThirdPartyDisclosure;
 
     public ?YesNo $creditAuthoritySigned;
+
+    public ?DateTimeImmutable $dateSigned;
 
     public ?YesNo $privacyActConsentSigned;
 

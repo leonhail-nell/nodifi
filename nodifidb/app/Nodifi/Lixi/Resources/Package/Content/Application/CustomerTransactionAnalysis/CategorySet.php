@@ -11,8 +11,8 @@ class CategorySet extends FlexibleDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
-    public ?string $categorySetName;
-
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\CustomerTransactionAnalysis\CategorySet\AggregatedTransactions[]|null */
     public ?array $aggregatedTransactions;
+
+    public ?string $categorySetName;
 }

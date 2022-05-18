@@ -19,29 +19,29 @@ class Repayment extends FlexibleDataTransferObject
     /** @var float|int|null */
     public $capitalisedInterestAmount;
 
-    /** @var float|int|null */
-    public $minimumAmount;
-
-    /** @var float|int|null */
-    public $repaymentAmount;
+    public ?YesNo $interestPayment;
 
     public ?LoanPaymentScheduleType $loanPaymentScheduleType;
+
+    /** @var float|int|null */
+    public $minimumAmount;
 
     public ?PaymentTiming $paymentTiming;
 
     public ?PaymentType $paymentType;
 
-    public ?RepaymentFrequency $repaymentFrequency;
-
-    public ?YesNo $interestPayment;
-
     public ?YesNo $principalPayment;
 
     public ?YesNo $regular;
 
-    public ?YesNo $taxDeductible;
-
     public ?int $remainingRepayments;
+
+    /** @var float|int|null */
+    public $repaymentAmount;
+
+    public ?RepaymentFrequency $repaymentFrequency;
+
+    public ?YesNo $taxDeductible;
 
     public function __construct(array $parameters = [])
     {

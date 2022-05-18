@@ -10,14 +10,14 @@ class Owner extends FlexibleDataTransferObject
 {
     use Sequenced;
 
-    public ?string $x_Party;
-
     /** @var float|int|null */
     public $percent;
 
     public ?YesNo $primaryBorrower;
 
     public ?string $relationshipTypeCode;
+
+    public ?string $x_Party;
 
     public function __construct(array $parameters = [])
     {

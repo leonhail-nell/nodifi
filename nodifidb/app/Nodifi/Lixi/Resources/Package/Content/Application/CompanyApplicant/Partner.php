@@ -10,12 +10,12 @@ class Partner extends FlexibleDataTransferObject
 {
     use Sequenced;
 
-    public ?string $x_Partner;
+    public ?PartnerType $partnerType;
 
     /** @var float|int|null */
     public $percentOwned;
 
-    public ?PartnerType $partnerType;
+    public ?string $x_Partner;
 
     public function __construct(array $parameters = [])
     {

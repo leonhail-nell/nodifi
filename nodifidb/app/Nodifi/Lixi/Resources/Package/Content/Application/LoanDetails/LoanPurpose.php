@@ -13,13 +13,13 @@ class LoanPurpose extends FlexibleDataTransferObject
 {
     public ?NccpStatus $NCCPStatus;
 
-    public ?Occupancy $occupancy;
-
-    public ?PrimaryPurposeLoanPurpose $primaryPurpose;
-
     public ?RbaLendingPurpose $RBALendingPurpose;
 
+    public ?Occupancy $occupancy;
+
     public ?YesNo $ownerBuilderApplication;
+
+    public ?PrimaryPurposeLoanPurpose $primaryPurpose;
 
     public function __construct(array $parameters = [])
     {

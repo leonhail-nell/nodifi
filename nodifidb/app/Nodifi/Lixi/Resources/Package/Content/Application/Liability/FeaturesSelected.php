@@ -7,9 +7,6 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class FeaturesSelected extends FlexibleDataTransferObject
 {
-    /** @var float|int|null */
-    public $offsetPercentage;
-
     public ?YesNo $chequeBook;
 
     public ?YesNo $creditCard;
@@ -18,9 +15,18 @@ class FeaturesSelected extends FlexibleDataTransferObject
 
     public ?YesNo $depositBook;
 
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Liability\FeaturesSelected\ExtraFeature[]|null */
+    public ?array $extraFeature;
+
     public ?YesNo $holidayLeave;
 
     public ?YesNo $offset;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Liability\FeaturesSelected\OffsetAccount[]|null */
+    public ?array $offsetAccount;
+
+    /** @var float|int|null */
+    public $offsetPercentage;
 
     public ?YesNo $parentalLeave;
 
@@ -35,12 +41,6 @@ class FeaturesSelected extends FlexibleDataTransferObject
     public ?YesNo $redraw;
 
     public ?YesNo $splitLoan;
-
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Liability\FeaturesSelected\ExtraFeature[]|null */
-    public ?array $extraFeature;
-
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Liability\FeaturesSelected\OffsetAccount[]|null */
-    public ?array $offsetAccount;
 
     public function __construct(array $parameters = [])
     {

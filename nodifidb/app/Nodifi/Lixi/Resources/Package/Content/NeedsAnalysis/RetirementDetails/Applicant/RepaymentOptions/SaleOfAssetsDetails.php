@@ -9,17 +9,17 @@ class SaleOfAssetsDetails extends FlexibleDataTransferObject
 {
     public ?YesNo $lenderHeldSecurity;
 
-    public ?YesNo $otherAssets;
-
-    public ?YesNo $otherLenderHeldSecurity;
-
-    public ?YesNo $shares;
-
     public ?string $lenderHeldSecurityDescription;
+
+    public ?YesNo $otherAssets;
 
     public ?string $otherAssetsDescription;
 
+    public ?YesNo $otherLenderHeldSecurity;
+
     public ?string $otherLenderHeldSecurityDescription;
+
+    public ?YesNo $shares;
 
     public ?string $sharesDescription;
 

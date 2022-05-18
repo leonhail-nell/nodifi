@@ -7,12 +7,12 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class PowerOfAttorney extends FlexibleDataTransferObject
 {
-    public ?string $x_POAHolder;
+    /** @var \App\Nodifi\Lixi\Resources\Types\DealingNumber[]|null */
+    public ?array $dealingNumber;
 
     public ?PowerOfAttorneyType $type;
 
-    /** @var \App\Nodifi\Lixi\Resources\Types\DealingNumber[]|null */
-    public ?array $dealingNumber;
+    public ?string $x_POAHolder;
 
     public function __construct(array $parameters = [])
     {

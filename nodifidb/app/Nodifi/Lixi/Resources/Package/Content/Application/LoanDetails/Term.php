@@ -19,6 +19,34 @@ class Term extends FlexibleDataTransferObject
     /** @var float|int|null */
     public $GSTOnTermCharges;
 
+    public ?YesNo $GSTOnTermChargesCapitalised;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\Term\DistinctLoanPeriod[]|null */
+    public ?array $distinctLoanPeriod;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\Term\InterestOnlyReason[]|null */
+    public ?array $interestOnlyReason;
+
+    public ?InterestType $interestType;
+
+    public ?int $interestTypeDuration;
+
+    public ?LoanTermUnits $interestTypeUnits;
+
+    public ?DateTimeImmutable $loanReviewDate;
+
+    public ?Duration $loanReviewPeriod;
+
+    public ?PaymentType $paymentType;
+
+    public ?int $paymentTypeDuration;
+
+    public ?LoanTermUnits $paymentTypeUnits;
+
+    public ?int $rolloverPeriodDuration;
+
+    public ?LoanTermUnits $rolloverPeriodUnits;
+
     /** @var float|int|null */
     public $termChargesAmount;
 
@@ -28,44 +56,16 @@ class Term extends FlexibleDataTransferObject
     /** @var float|int|null */
     public $totalInterestAmount;
 
+    public ?int $totalRepayments;
+
     /** @var float|int|null */
     public $totalRepaymentsAmount;
 
-    public ?DateTimeImmutable $loanReviewDate;
-
-    public ?Duration $loanReviewPeriod;
-
-    public ?InterestType $interestType;
-
-    public ?LoanTermUnits $interestTypeUnits;
-
-    public ?LoanTermUnits $paymentTypeUnits;
-
-    public ?LoanTermUnits $rolloverPeriodUnits;
-
-    public ?LoanTermUnits $totalTermUnits;
-
-    public ?PaymentType $paymentType;
+    public ?int $totalTermDuration;
 
     public ?TotalTermType $totalTermType;
 
-    public ?YesNo $GSTOnTermChargesCapitalised;
-
-    public ?int $interestTypeDuration;
-
-    public ?int $paymentTypeDuration;
-
-    public ?int $rolloverPeriodDuration;
-
-    public ?int $totalRepayments;
-
-    public ?int $totalTermDuration;
-
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\Term\DistinctLoanPeriod[]|null */
-    public ?array $distinctLoanPeriod;
-
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\Term\InterestOnlyReason[]|null */
-    public ?array $interestOnlyReason;
+    public ?LoanTermUnits $totalTermUnits;
 
     public function __construct(array $parameters = [])
     {

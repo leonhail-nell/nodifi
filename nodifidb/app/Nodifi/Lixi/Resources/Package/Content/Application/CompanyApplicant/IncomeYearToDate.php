@@ -11,20 +11,20 @@ class IncomeYearToDate extends FlexibleDataTransferObject
 {
     use ParsesDates;
 
+    public ?Addback $addback;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\IncomeYearToDate\BusinessActivityStatement[]|null */
+    public ?array $businessActivityStatement;
+
     /** @var float|int|null */
     public $companyProfitAfterTax;
 
     /** @var float|int|null */
     public $companyProfitBeforeTax;
 
-    public ?Addback $addback;
-
     public ?DateTimeImmutable $endDate;
 
     public ?DateTimeImmutable $startDate;
-
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\IncomeYearToDate\BusinessActivityStatement[]|null */
-    public ?array $businessActivityStatement;
 
     public function __construct(array $parameters = [])
     {

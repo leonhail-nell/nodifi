@@ -12,13 +12,12 @@ class LoanWriter extends FlexibleDataTransferObject
 {
     use UniquelyIdentified;
 
+    public ?string $accreditationNumber;
+
     public ?Contact $contact;
 
-    public ?LicenceType $licenceType;
-
-    public ?NameTitle $nameTitle;
-
-    public ?string $accreditationNumber;
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\SalesChannel\LoanWriter\DelegatedRecipient[]|null */
+    public ?array $delegatedRecipient;
 
     public ?string $department;
 
@@ -26,16 +25,17 @@ class LoanWriter extends FlexibleDataTransferObject
 
     public ?string $licenceNumber;
 
+    public ?LicenceType $licenceType;
+
     public ?string $managerName;
+
+    public ?NameTitle $nameTitle;
 
     public ?string $otherIdentifier;
 
     public ?string $personRole;
 
     public ?string $surname;
-
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\SalesChannel\LoanWriter\DelegatedRecipient[]|null */
-    public ?array $delegatedRecipient;
 
     public function __construct(array $parameters = [])
     {

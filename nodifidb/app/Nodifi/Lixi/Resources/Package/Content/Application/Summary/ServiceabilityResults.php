@@ -34,15 +34,24 @@ class ServiceabilityResults extends FlexibleDataTransferObject
     /** @var float|int|null */
     public $NSR;
 
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Summary\ServiceabilityResults\Applicant[]|null */
+    public ?array $applicant;
+
+    public ?string $groupIdentifier;
+
+    public ?string $groupName;
+
     /** @var float|int|null */
     public $maximumLoanAmount;
 
     /** @var float|int|null */
     public $maximumRepaymentAmount;
 
+    public ?RepaymentFrequency $maximumRepaymentFrequency;
+
     public ?NetDisposableIncome $netDisposableIncome;
 
-    public ?RepaymentFrequency $maximumRepaymentFrequency;
+    public ?YesNo $serviceable;
 
     public ?TotalGrossIncome $totalGrossIncome;
 
@@ -53,15 +62,6 @@ class ServiceabilityResults extends FlexibleDataTransferObject
     public ?TotalSystemCalculatedLivingExpenses $totalSystemCalculatedLivingExpenses;
 
     public ?TotalUserStatedLivingExpenses $totalUserStatedLivingExpenses;
-
-    public ?YesNo $serviceable;
-
-    public ?string $groupIdentifier;
-
-    public ?string $groupName;
-
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Summary\ServiceabilityResults\Applicant[]|null */
-    public ?array $applicant;
 
     public function __construct(array $parameters = [])
     {

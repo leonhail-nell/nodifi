@@ -17,37 +17,37 @@ class DepositAccountDetails extends FlexibleDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
-    /** @var float|int|null */
-    public $initialDepositAmount;
-
-    /** @var float|int|null */
-    public $proposedAnnualInterestRate;
-
-    public ?Commission $commission;
-
-    public ?DepositAccountType $type;
-
-    public ?DocumentationInstructions $documentationInstructions;
-
-    public ?Package $package;
+    public ?string $accountName;
 
     public ?PercentOwned $accountOwners;
 
-    public ?StatementCycle $statementCycle;
+    public ?Commission $commission;
 
-    public ?string $accountName;
+    public ?DocumentationInstructions $documentationInstructions;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\DepositAccountDetails\FeaturesSelected[]|null */
+    public ?array $featuresSelected;
+
+    /** @var float|int|null */
+    public $initialDepositAmount;
 
     public ?string $originatorReferenceID;
+
+    public ?Package $package;
 
     public ?string $productCode;
 
     public ?string $productName;
 
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\DepositAccountDetails\FeaturesSelected[]|null */
-    public ?array $featuresSelected;
+    /** @var float|int|null */
+    public $proposedAnnualInterestRate;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\DepositAccountDetails\SourceOfInitialDeposit[]|null */
     public ?array $sourceOfInitialDeposit;
+
+    public ?StatementCycle $statementCycle;
+
+    public ?DepositAccountType $type;
 
     public function __construct(array $parameters = [])
     {

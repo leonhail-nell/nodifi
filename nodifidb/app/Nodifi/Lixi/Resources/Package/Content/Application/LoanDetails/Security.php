@@ -13,14 +13,14 @@ class Security extends FlexibleDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
-    public ?string $x_Security;
-
     /** @var float|int|null */
     public $allocatedAmount;
 
+    public ?SecurityPriority $priority;
+
     public ?SecurityAgreement $securityAgreement;
 
-    public ?SecurityPriority $priority;
+    public ?string $x_Security;
 
     public function __construct(array $parameters = [])
     {

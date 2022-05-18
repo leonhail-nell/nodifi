@@ -15,54 +15,54 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class RepaymentOptions extends FlexibleDataTransferObject
 {
-    /** @var float|int|null */
-    public $totalLiability;
-
-    public ?CoApplicantIncomeDetails $coApplicantIncomeDetails;
-
-    public ?DownsizingHomeDetails $downsizingHomeDetails;
-
-    public ?LenderAcceptableAssetsDetails $lenderAcceptableAssetsDetails;
-
-    public ?RecurringIncomeFromSuperannuationDetails $recurringIncomeFromSuperannuationDetails;
-
-    public ?RefinanceDetails $refinanceDetails;
-
-    public ?SaleOfAssetsDetails $saleOfAssetsDetails;
-
-    public ?SavingsDetails $savingsDetails;
-
-    public ?SuperannuationLumpSumFollowingRetirementDetails $superannuationLumpSumFollowingRetirementDetails;
-
     public ?YesNo $allRepaymentStrategiesConsidered;
+
+    public ?string $allRepaymentStrategiesConsideredDescription;
 
     public ?YesNo $coApplicantIncome;
 
+    public ?CoApplicantIncomeDetails $coApplicantIncomeDetails;
+
+    public ?string $description;
+
     public ?YesNo $downsizingHome;
+
+    public ?DownsizingHomeDetails $downsizingHomeDetails;
 
     public ?YesNo $incomeFromOtherInvestments;
 
     public ?YesNo $lenderAcceptableAssets;
 
+    public ?LenderAcceptableAssetsDetails $lenderAcceptableAssetsDetails;
+
     public ?YesNo $other;
 
     public ?YesNo $recurringIncomeFromSuperannuation;
 
+    public ?RecurringIncomeFromSuperannuationDetails $recurringIncomeFromSuperannuationDetails;
+
     public ?YesNo $refinance;
+
+    public ?RefinanceDetails $refinanceDetails;
 
     public ?YesNo $repaymentOfLoanPriorToRetirement;
 
     public ?YesNo $saleOfAssets;
 
+    public ?SaleOfAssetsDetails $saleOfAssetsDetails;
+
     public ?YesNo $savings;
+
+    public ?SavingsDetails $savingsDetails;
 
     public ?YesNo $superannuationLumpSumFollowingRetirement;
 
+    public ?SuperannuationLumpSumFollowingRetirementDetails $superannuationLumpSumFollowingRetirementDetails;
+
+    /** @var float|int|null */
+    public $totalLiability;
+
     public ?YesNo $workPastStatutoryRetirementAge;
-
-    public ?string $allRepaymentStrategiesConsideredDescription;
-
-    public ?string $description;
 
     public function __construct(array $parameters = [])
     {

@@ -9,9 +9,9 @@ class SecurityAgreement extends FlexibleDataTransferObject
 {
     public ?YesNo $held;
 
-    public ?YesNo $toBeDischarged;
-
     public ?string $type;
+
+    public ?YesNo $toBeDischarged;
 
     public function __construct(array $parameters = [])
     {

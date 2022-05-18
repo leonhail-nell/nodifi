@@ -8,8 +8,6 @@ class WaterRights extends FlexibleDataTransferObject
 {
     public ?int $accessRights;
 
-    public ?int $numberOfShares;
-
     public ?string $administrativePlanNumber;
 
     public ?string $descriptionOfWaterRights;
@@ -17,6 +15,8 @@ class WaterRights extends FlexibleDataTransferObject
     public ?string $lotNumber;
 
     public ?string $nameOfCorporation;
+
+    public ?int $numberOfShares;
 
     public ?string $waterLicenceNumber;
 

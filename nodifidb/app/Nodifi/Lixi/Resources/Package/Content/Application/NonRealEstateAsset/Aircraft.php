@@ -14,44 +14,35 @@ class Aircraft extends FlexibleDataTransferObject
 {
     use ParsesDates;
 
-    public ?string $x_GoodToBeUsedAddress;
+    public ?string $additionalIDType;
 
-    /** @var float|int|null */
-    public $effectiveLife;
-
-    public ?AircraftType $type;
-
-    public ?Condition $condition;
-
-    public ?DateTimeImmutable $registrationExpiryDate;
-
-    public ?ExcessUsageCalculationMethod $excessUsageCalculationMethod;
-
-    public ?UsageUnitOfMeasurement $usageUnitOfMeasurement;
+    public ?string $additionalIDValue;
 
     public ?int $age;
 
     public ?int $airFrameHours;
 
-    public ?int $engineHoursTTR;
-
-    public ?int $engineHoursTotal;
-
-    public ?int $includedUsage;
-
-    public ?int $quantity;
-
-    public ?int $usageAtStart;
-
-    public ?string $additionalIDType;
-
-    public ?string $additionalIDValue;
+    public ?Condition $condition;
 
     public ?string $conditionDescription;
 
     public ?string $description;
 
+    /** @var float|int|null */
+    public $effectiveLife;
+
+    public ?int $engineHoursTTR;
+
+    public ?int $engineHoursTotal;
+
     public ?string $engineID;
+
+    public ?ExcessUsageCalculationMethod $excessUsageCalculationMethod;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\Aircraft\ExtraFeature[]|null */
+    public ?array $extraFeature;
+
+    public ?int $includedUsage;
 
     public ?string $make;
 
@@ -59,16 +50,25 @@ class Aircraft extends FlexibleDataTransferObject
 
     public ?string $otherInformation;
 
+    public ?int $quantity;
+
+    public ?DateTimeImmutable $registrationExpiryDate;
+
     public ?string $registrationNumber;
 
     public ?string $serialNumber;
 
     public ?string $servicingHistory;
 
+    public ?AircraftType $type;
+
+    public ?int $usageAtStart;
+
+    public ?UsageUnitOfMeasurement $usageUnitOfMeasurement;
+
     public ?string $year;
 
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\Aircraft\ExtraFeature[]|null */
-    public ?array $extraFeature;
+    public ?string $x_GoodToBeUsedAddress;
 
     public function __construct(array $parameters = [])
     {
