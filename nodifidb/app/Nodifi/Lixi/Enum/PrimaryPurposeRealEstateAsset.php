@@ -23,6 +23,14 @@ class PrimaryPurposeRealEstateAsset extends Enum
             'ownerOccupied' => '10-14',
         ], $this->label);
     }
+
+    public function expense(): ?string
+    {
+        return Arr::get([
+            'investment' => '11-30',
+            'ownerOccupied' => '11-6',
+        ], $this->label);
+    }
     protected static function values(): array
     {
         return [

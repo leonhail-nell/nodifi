@@ -26,6 +26,12 @@ class OtherCommitmentCategory extends Enum
             'childMaintenance' => 'living-family-maintenance',
         ], $this->label) ?: $this->value;
     }
+
+    public function expense(): ?string
+    {
+        return Arr::get([
+            'childMaintenance' => '11-16',
+        ], $this->label);
     }
 
     protected static function values(): array

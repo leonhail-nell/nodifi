@@ -85,6 +85,35 @@ class LivingExpenseCategory extends Enum
         ], $this->label) ?: $this->value;
     }
 
+    public function expense(): ?string
+    {
+        return Arr::get([
+            'bodyCorporateFeesStrataFeesAndLandTaxOnOwnerOccupiedPrincipalPlaceOfResidence' => '11-16',
+            'childcare' => '11-16',
+            'clothingAndPersonalCare' => '11-16',
+            'education' => '11-16',
+            'generalBasicInsurances' => '11-16',
+            'groceries' => '11-16',
+            'healthInsurance' => '11-16',
+            'higherEducationVocationalTrainingAndProfessionalFees' => '11-16',
+            'insurance' => '11-16',
+            'investmentPropertyRunningCosts' => '11-16',
+            'investmentPropertyUtilitiesRatesAndRelatedCosts' => '11-16',
+            'medicalAndHealth' => '11-16',
+            'other' => '11-16',
+            'ownerOccupiedPropertyUtilitiesRatesAndRelatedCosts' => '11-16',
+            'petCare' => '11-16',
+            'primaryResidenceRunningCosts' => '11-16',
+            'privateSchoolingAndTuition' => '11-16',
+            'publicOrGovernmentPrimaryAndSecondaryEducation' => '11-16',
+            'recreationAndEntertainment' => '11-16',
+            'secondaryResidenceRunningCosts' => '11-16',
+            'sicknessAndPersonalAccidentInsuranceLifeInsurance' => '11-16',
+            'telephoneInternetPayTVAndMediaStreamingSubscriptions' => '11-16',
+            'transport' => '11-16',
+        ], $this->label);
+    }
+
     protected static function values(): array
     {
         return [

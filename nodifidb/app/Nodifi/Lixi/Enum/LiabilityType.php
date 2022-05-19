@@ -56,6 +56,34 @@ use Illuminate\Support\Arr;
  */
 class LiabilityType extends Enum
 {
+    public function expense(): ?string
+    {
+        return Arr::get([
+            'amortisingHomeLoan' => '11-6',
+            'bridgingFinance' => '11-25',
+            'carLoan' => '11-18',
+            'commercialBill' => '11-33',
+            'contingentLiability' => '11-33',
+            'creditCard' => '11-11',
+            'HECS-HELP' => '11-32',
+            'hirePurchase' => '11-21',
+            'invoiceFinancingLoan' => '11-25',
+            'lease' => '11-21',
+            'lineOfCredit' => '11-13',
+            'lineOfCreditHomeLoan' => '11-29',
+            'loanAsGuarantor' => '11-24',
+            'marginLoan' => '11-25',
+            'mortgageLoan' => '11-6',
+            'other' => '11-25',
+            'otherLoan' => '11-25',
+            'outstandingTaxation' => '11-34',
+            'overdraft' => '11-14',
+            'personalLoan' => '11-27',
+            'storeCard' => '11-15',
+            'termLoan' => '11-25',
+            'tradeFinanceLoan' => '11-25',
+        ], $this->label);
+    }
     protected static function values(): array
     {
         return [
