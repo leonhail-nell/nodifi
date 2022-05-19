@@ -290,7 +290,6 @@ class InviteApplicantServiceTest extends TenantedTestCase
             ->postJson(route('run-service', 'invite'), [
                 'data' => [
                     'email' => 'michael.dyrynda@nodifi.test',
-                    'sms-template' => null,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertStatus(400);
