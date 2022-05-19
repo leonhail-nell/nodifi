@@ -18,7 +18,7 @@ use Illuminate\Support\Arr;
  * @method static bool isPayslip(int|string $value = null)
  * @method static bool isTaxReturn(int|string $value = null)
  */
-class ProofCodePayg extends Enum
+class ProofCodePAYG extends Enum
 {
     protected static function values(): array
     {
