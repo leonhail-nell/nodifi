@@ -39,6 +39,8 @@ abstract class ApplicationInitialiser
         $this->application = $application;
     }
 
+    abstract protected function associateApplicants(): void;
+
     public function handle(): Application
     {
         $this->initialise();
@@ -161,19 +163,7 @@ abstract class ApplicationInitialiser
             $this->application->loan->update($this->loan);
         }
 
-        if (! empty($this->applicants)) {
-            $initial = $this->applicants;
-
-            $primary = array_shift($this->applicants);
-
-            $this->application->people()->primaryApplicant()->update($primary);
-
-            foreach ($this->applicants as $applicant) {
-                $this->application->people()->create($applicant);
-            }
-
-            $this->applicants = $initial;
-        }
+        $this->associateApplicants();
     }
 
     /**
