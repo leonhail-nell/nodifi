@@ -550,7 +550,6 @@ class InviteApplicantServiceTest extends TenantedTestCase
 
         Event::assertNotDispatched(TriggeredService::class);
         Event::assertNotDispatched(Invited::class);
-    }
 
         Mail::assertNotSent(SendMail::class);
         SmsSender::assertNothingSent();
@@ -787,6 +786,33 @@ class InviteApplicantServiceTest extends TenantedTestCase
             return $sms['mobile_number'] == '0484371494'
             && Str::contains($sms['sms_text'], "https://nodifi.nodificloud.test/some/path?app={$application->guid}&token=");
         });
+        Mail::assertNotSent(SendMail::class);
+    }
+
+    /** @test */
+    public function it_disallows_a_poisoning_of_redirect_url_when_sending_an_sms()
+    {
+        Mail::fake();
+        SmsSender::fake();
+
+        config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
+
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')->state('guest')->create();
+
+        $this
+            ->postJson(route('run-service', 'invite'), [
+                'data' => [
+                    'application' => $application->guid,
+                    'email' => 'joy.tapar@nodifi.test',
+                    'sms-template' => 'tenant-default',
+                    'mobile-phone' => '0484371494',
+                    'redirect-url' => 'https://another-tenant.nodificloud.test/some/path',
+                ],
+            ], $this->authenticateAsGuest())
+            ->assertStatus(400);
+
+        SmsSender::assertNothingSent();
         Mail::assertNotSent(SendMail::class);
     }
 }
