@@ -479,7 +479,7 @@ class InviteApplicantServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_requires_sms_and_email_template_defined()
+    public function it_requires_sms_or_email_template_defined()
     {
         Mail::fake();
         SmsSender::fake();
@@ -551,25 +551,6 @@ class InviteApplicantServiceTest extends TenantedTestCase
         Event::assertNotDispatched(Invited::class);
     }
 
-    /** @test */
-    public function it_requires_either_sms_or_email_are_defined()
-    {
-        Event::fake([TriggeredService::class, Invited::class]);
-
-        $application = FactoryHelpers::factory('applications')->state('guest')->create();
-
-        $this
-            ->postJson(route('run-service', 'invite'), [
-                'data' => [
-                    'application' => $application->guid,
-                    'email-template' => 'tenant-default',
-                    'sms-template' => null,
-                ],
-            ], $this->authenticateAsGuest())
-            ->assertStatus(400);
-
-        Event::assertNotDispatched(TriggeredService::class);
-        Event::assertNotDispatched(Invited::class);
         Mail::assertNotSent(SendMail::class);
         SmsSender::assertNothingSent();
     }
