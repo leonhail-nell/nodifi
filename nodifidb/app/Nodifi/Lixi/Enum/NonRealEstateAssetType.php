@@ -48,6 +48,31 @@ use Illuminate\Support\Arr;
  */
 class NonRealEstateAssetType extends Enum
 {
+    public function element(): ?string
+    {
+        return Arr::get([
+            'agricultural' => 'AgriculturalAsset',
+            'aircraft' => 'Aircraft',
+            'business' => 'Business',
+            'cleaning' => 'CleaningEquipment',
+            'earthMovingMiningAndConstruction' => 'EarthMovingMiningAndConstruction',
+            'financialAsset' => 'FinancialAsset',
+            'hospitalityAndLeisure' => 'HospitalityAndLeisure',
+            'IT and AV Equipment' => 'ITAndAVEquipment',
+            'licence' => 'Licence',
+            'materialsHandlingAndLifting' => 'MaterialsHandlingAndLifting',
+            'medical' => 'MedicalEquipment',
+            'mobileComputing' => 'MobileComputing',
+            'motorVehicleAndTransport' => 'MotorVehicle',
+            'officeEquipment' => 'OfficeEquipment',
+            'other' => 'OtherAsset',
+            'plantEquipmentAndIndustrial' => 'PlantEquipmentAndIndustrial',
+            'toolsOfTrade' => 'ToolsOfTrade',
+            'waterRights' => 'WaterRights',
+            'watercraft' => 'Watercraft',
+        ], $this->label);
+    }
+
     protected static function values(): array
     {
         return [

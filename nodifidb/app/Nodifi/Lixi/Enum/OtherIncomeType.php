@@ -40,6 +40,13 @@ use Illuminate\Support\Arr;
  */
 class OtherIncomeType extends Enum
 {
+    public function element(): ?string
+    {
+        return Arr::get([
+            'governmentBenefits' => 'Package.Content.Application.OtherIncome',
+        ], $this->label);
+    }
+
     public function income(): ?string
     {
         return Arr::get([
