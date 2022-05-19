@@ -3,6 +3,7 @@
 namespace App\Nodifi\Lixi\Enum;
 
 use App\Nodifi\Lixi\Enum;
+use Illuminate\Support\Arr;
 
 /**
  * @method static self credit()
