@@ -63,7 +63,7 @@ use Illuminate\Support\Arr;
  * @method static self QBE()
  * @method static self QBEInsuranceMemberCare()
  * @method static self RAC()
- * @method static self RAC WA()
+ * @method static self RACWA()
  * @method static self RACQInsurance()
  * @method static self RACV()
  * @method static self realInsurance()

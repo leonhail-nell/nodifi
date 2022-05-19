@@ -6,11 +6,11 @@ use App\Nodifi\Lixi\Enum;
 use Illuminate\Support\Arr;
 
 /**
- * @method static self 360 MMS()
- * @method static self 86 400()
+ * @method static self 360MMS()
+ * @method static self 86400()
  * @method static self AAMI()
  * @method static self AAPBSSettlementsServices()
- * @method static self ABN AMRO()
+ * @method static self ABNAMRO()
  * @method static self AFGHomeLoans()
  * @method static self AGC()
  * @method static self AMG()
@@ -322,7 +322,7 @@ use Illuminate\Support\Arr;
  * @method static self queenslandProfessionalCreditUnion()
  * @method static self queenslandTeachersCreditUnion()
  * @method static self RAC()
- * @method static self RAC WA()
+ * @method static self RACWA()
  * @method static self RACV()
  * @method static self RAMS()
  * @method static self REAHomeLoans()
