@@ -104,7 +104,7 @@ class FakeSendSMS
     protected function smsOf($sendable): Collection
     {
         if (is_array($sendable)) {
-            return collect($this->sms)->filter(fn ($sms) => empty(array_diff_assoc($sendable, $sms)));
+            $sendable = fn ($sms) => empty(array_diff_assoc($sendable, $sms));
         }
 
         return collect($this->sms)->filter(fn ($sms) => $sendable($sms));
