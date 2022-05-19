@@ -36,6 +36,25 @@ use Illuminate\Support\Arr;
  */
 class GovernmentBenefitsType extends Enum
 {
+    public function income(): ?string
+    {
+        return Arr::get([
+            'abstudy' => '12-11',
+            'agePension' => '12-3',
+            'austudy' => '12-11',
+            'carerPayment' => '12-4',
+            'childSupport' => '12-15',
+            'crisisPayment' => '12-11',
+            'disabilitySupportPension' => '12-7',
+            'familyAllowance' => '12-8',
+            'mobilityAllowance' => '12-11',
+            'other' => '12-11',
+            'parentingPayment' => '12-12',
+            'widowsAllowance' => '12-13',
+            'youthAllowance' => '12-14',
+        ], $this->label);
+    }
+
     protected static function values(): array
     {
         return [

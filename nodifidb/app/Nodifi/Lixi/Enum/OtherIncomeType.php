@@ -40,6 +40,25 @@ use Illuminate\Support\Arr;
  */
 class OtherIncomeType extends Enum
 {
+    public function income(): ?string
+    {
+        return Arr::get([
+            'annuities' => '12-19',
+            'dividends' => '12-18',
+            'foreignSourced' => '12-26',
+            'interestIncome' => '12-19',
+            'managedInvestment' => '12-19',
+            'otherIncome' => '12-26',
+            'privatePension' => '12-20',
+            'salarySacrificeContribution' => '12-26',
+            'superConcessionalContribution' => '12-26',
+            'superExcessConcessionalContribution' => '12-26',
+            'superNonConcessionalContribution' => '12-26',
+            'superannuation' => '12-22',
+            'workersCompensation' => '12-27',
+        ], $this->label);
+    }
+
     protected static function values(): array
     {
         return [
