@@ -17,6 +17,14 @@ use App\Nodifi\Lixi\Enum;
  */
 class Gender extends Enum
 {
+    public function toNodifi(): ?string
+    {
+        return [
+            'nonBinary' => 'Other',
+            'undisclosed' => 'Other',
+        ][$this->label] ?? $this->value;
+    }
+
     protected static function values(): array
     {
         return [

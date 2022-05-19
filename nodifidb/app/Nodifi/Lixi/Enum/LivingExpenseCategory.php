@@ -55,6 +55,35 @@ use App\Nodifi\Lixi\Enum;
  */
 class LivingExpenseCategory extends Enum
 {
+    public function toNodifi(): ?string
+    {
+        return [
+            'bodyCorporateFeesStrataFeesAndLandTaxOnOwnerOccupiedPrincipalPlaceOfResidence' => 'living-utilities-and-rates',
+            'childcare' => 'living-child-care-fees',
+            'clothingAndPersonalCare' => 'living-food-and-clothing',
+            'education' => 'living-education',
+            'generalBasicInsurances' => 'living-insurance',
+            'groceries' => 'living-food-and-clothing',
+            'healthInsurance' => 'living-insurance',
+            'higherEducationVocationalTrainingAndProfessionalFees' => 'living-education',
+            'insurance' => 'living-insurance',
+            'investmentPropertyRunningCosts' => 'living-other-living-expenses',
+            'investmentPropertyUtilitiesRatesAndRelatedCosts' => 'living-utilities-and-rates',
+            'medicalAndHealth' => 'living-lifestyle',
+            'other' => 'living-other-living-expenses',
+            'ownerOccupiedPropertyUtilitiesRatesAndRelatedCosts' => 'living-utilities-and-rates',
+            'petCare' => 'living-lifestyle',
+            'primaryResidenceRunningCosts' => 'living-running-costs',
+            'privateSchoolingAndTuition' => 'living-education',
+            'publicOrGovernmentPrimaryAndSecondaryEducation' => 'living-education',
+            'recreationAndEntertainment' => 'living-lifestyle',
+            'secondaryResidenceRunningCosts' => 'living-running-costs',
+            'sicknessAndPersonalAccidentInsuranceLifeInsurance' => 'living-lifestyle',
+            'telephoneInternetPayTVAndMediaStreamingSubscriptions' => 'living-tv-and-communications',
+            'transport' => 'living-transport',
+        ][$this->label] ?? $this->value;
+    }
+
     protected static function values(): array
     {
         return [

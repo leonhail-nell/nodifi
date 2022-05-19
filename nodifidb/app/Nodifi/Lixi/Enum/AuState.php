@@ -33,7 +33,7 @@ class AuState extends Enum
             'NT' => 'Northern Territory',
             'QLD' => 'Queensland',
             'SA' => 'South Australia',
-            'TAS' => 'South Australia',
+            'TAS' => 'Tasmania',
             'VIC' => 'Victoria',
             'WA' => 'Western Australia',
         ][$this->label] ?? $this->value;

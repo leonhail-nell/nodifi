@@ -19,6 +19,15 @@ use App\Nodifi\Lixi\Enum;
  */
 class SelfEmployedBasis extends Enum
 {
+    public function toNodifi(): ?string
+    {
+        return [
+            'fullTime' => 'Full-Time',
+            'partTime' => 'Part-Time',
+            'temporary' => 'Casual',
+        ][$this->label] ?? $this->value;
+    }
+
     protected static function values(): array
     {
         return [

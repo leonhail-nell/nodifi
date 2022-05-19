@@ -27,6 +27,13 @@ use App\Nodifi\Lixi\Enum;
  */
 class FrequencyFull extends Enum
 {
+    public function toNodifi(): ?string
+    {
+        return [
+            'yearly' => 'Annual',
+        ][$this->label] ?? $this->value;
+    }
+
     protected static function values(): array
     {
         return [

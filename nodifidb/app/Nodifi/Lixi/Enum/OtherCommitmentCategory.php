@@ -19,6 +19,13 @@ use App\Nodifi\Lixi\Enum;
  */
 class OtherCommitmentCategory extends Enum
 {
+    public function toNodifi(): ?string
+    {
+        return [
+            'childMaintenance' => 'living-family-maintenance',
+        ][$this->label] ?? $this->value;
+    }
+
     protected static function values(): array
     {
         return [

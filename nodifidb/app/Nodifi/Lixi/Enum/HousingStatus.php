@@ -32,8 +32,9 @@ class HousingStatus extends Enum
             'caravan' => 'Boarder',
             'other' => 'Renter - Private',
             'ownHome' => 'Own Outright',
-            'ownHomeMortgage' => 'Mortgate - Owner Occupied',
-            'renting' => 'Renter - Private',
+            'ownHomeMortgage' => 'Mortgage - Owner Occupied',
+            'renting' => 'Renter - Agent',
+            'suppliedByEmployer' => 'Employer Provided',
             'withParents' => 'Living With Parents',
         ][$this->label] ?? $this->value;
     }
