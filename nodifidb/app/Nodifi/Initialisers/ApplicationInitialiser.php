@@ -16,7 +16,7 @@ abstract class ApplicationInitialiser
     protected Application $application;
 
     /** @var array<string, mixed> */
-    protected array $applicant = [];
+    protected array $applicants = [];
 
     /** @var array<string, mixed> */
     protected array $currentOccupancy = [];
@@ -84,7 +84,7 @@ abstract class ApplicationInitialiser
      */
     public function withApplicant(array $attributes = []): self
     {
-        $this->applicant = $attributes;
+        $this->applicants[] = $attributes;
 
         return $this;
     }
@@ -161,8 +161,18 @@ abstract class ApplicationInitialiser
             $this->application->loan->update($this->loan);
         }
 
-        if (! empty($this->applicant)) {
-            $this->application->people()->primaryApplicant()->update($this->applicant);
+        if (! empty($this->applicants)) {
+            $initial = $this->applicants;
+
+            $primary = array_shift($this->applicants);
+
+            $this->application->people()->primaryApplicant()->update($primary);
+
+            foreach ($this->applicants as $applicant) {
+                $this->application->people()->create($applicant);
+            }
+
+            $this->applicants = $initial;
         }
     }
 
