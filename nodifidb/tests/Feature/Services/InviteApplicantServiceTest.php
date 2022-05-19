@@ -18,6 +18,7 @@ class InviteApplicantServiceTest extends TenantedTestCase
     /** @test */
     public function it_can_invite_an_applicant_to_an_application()
     {
+        Mail::fake();
         SmsSender::fake();
         Event::fake([TriggeredService::class, Invited::class]);
 
@@ -56,12 +57,15 @@ class InviteApplicantServiceTest extends TenantedTestCase
                 && $e->user->is(Resources::getModel('users')->firstWhere('email', 'michael.dyrynda@nodifi.test'));
         });
 
+        Mail::assertSent(SendMail::class);
         SmsSender::assertNothingSent();
     }
 
     /** @test */
     public function it_can_invite_an_applicant_to_an_application_with_no_first_name()
     {
+        Mail::fake();
+        SmsSender::fake();
         Event::fake([TriggeredService::class, Invited::class]);
 
         $application = FactoryHelpers::factory('applications')->create();
@@ -94,11 +98,16 @@ class InviteApplicantServiceTest extends TenantedTestCase
             return $e->application->is($application)
                 && $e->user->is(Resources::getModel('users')->firstWhere('email', 'michael.dyrynda@nodifi.test'));
         });
+
+        Mail::assertSent(SendMail::class);
+        SmsSender::assertNothingSent();
     }
 
     /** @test */
     public function it_can_invite_an_applicant_to_an_application_with_no_last_name()
     {
+        Mail::fake();
+        SmsSender::fake();
         Event::fake([TriggeredService::class, Invited::class]);
 
         $application = FactoryHelpers::factory('applications')->create();
@@ -131,11 +140,16 @@ class InviteApplicantServiceTest extends TenantedTestCase
             return $e->application->is($application)
                 && $e->user->is(Resources::getModel('users')->firstWhere('email', 'michael.dyrynda@nodifi.test'));
         });
+
+        Mail::assertSent(SendMail::class);
+        SmsSender::assertNothingSent();
     }
 
     /** @test */
     public function it_can_invite_an_applicant_to_an_application_with_no_name()
     {
+        Mail::fake();
+        SmsSender::fake();
         Event::fake([TriggeredService::class, Invited::class]);
 
         $application = FactoryHelpers::factory('applications')->state('guest')->create();
@@ -167,11 +181,16 @@ class InviteApplicantServiceTest extends TenantedTestCase
             return $e->application->is($application)
                 && $e->user->is(Resources::getModel('users')->firstWhere('email', 'michael.dyrynda@nodifi.test'));
         });
+
+        Mail::assertSent(SendMail::class);
+        SmsSender::assertNothingSent();
     }
 
     /** @test */
     public function it_does_not_create_a_new_user_for_an_existing_user()
     {
+        Mail::fake();
+        SmsSender::fake();
         Event::fake([TriggeredService::class, Invited::class]);
 
         $application = FactoryHelpers::factory('applications')->state('guest')->create();
@@ -207,11 +226,16 @@ class InviteApplicantServiceTest extends TenantedTestCase
             return $e->application->is($application)
                 && $e->user->is(Resources::getModel('users')->firstWhere('email', 'michael.dyrynda@nodifi.test'));
         });
+
+        Mail::assertSent(SendMail::class);
+        SmsSender::assertNothingSent();
     }
 
     /** @test */
     public function it_does_create_a_new_user_for_an_existing_user_that_is_inactive()
     {
+        Mail::fake();
+        SmsSender::fake();
         Event::fake([TriggeredService::class, Invited::class]);
 
         $application = FactoryHelpers::factory('applications')->state('guest')->create();
@@ -250,11 +274,16 @@ class InviteApplicantServiceTest extends TenantedTestCase
                     'active' => 1,
                 ]));
         });
+
+        Mail::assertSent(SendMail::class);
+        SmsSender::assertNothingSent();
     }
 
     /** @test */
     public function it_requires_an_application_to_send_an_invite()
     {
+        Mail::fake();
+        SmsSender::fake();
         Event::fake([TriggeredService::class, Invited::class]);
 
         $this
@@ -268,11 +297,16 @@ class InviteApplicantServiceTest extends TenantedTestCase
 
         Event::assertNotDispatched(TriggeredService::class);
         Event::assertNotDispatched(Invited::class);
+
+        Mail::assertNotSent(SendMail::class);
+        SmsSender::assertNothingSent();
     }
 
     /** @test */
     public function it_requires_an_email_to_send_an_invite()
     {
+        Mail::fake();
+        SmsSender::fake();
         Event::fake([TriggeredService::class, Invited::class]);
 
         $this
@@ -285,11 +319,16 @@ class InviteApplicantServiceTest extends TenantedTestCase
 
         Event::assertNotDispatched(TriggeredService::class);
         Event::assertNotDispatched(Invited::class);
+
+        Mail::assertNotSent(SendMail::class);
+        SmsSender::assertNothingSent();
     }
 
     /** @test */
     public function it_disallows_inviting_an_applicant_to_an_application_the_user_cannot_access()
     {
+        Mail::fake();
+        SmsSender::fake();
         Event::fake([TriggeredService::class, Invited::class]);
 
         $application = FactoryHelpers::factory('applications')->state('owned')->create();
@@ -308,11 +347,16 @@ class InviteApplicantServiceTest extends TenantedTestCase
         Event::assertNotDispatched(Invited::class);
 
         $this->assertTrue($application->users()->where('email', 'michael.dyrynda@nodifi.test')->doesntExist());
+
+        Mail::assertNotSent(SendMail::class);
+        SmsSender::assertNothingSent();
     }
 
     /** @test */
     public function it_requires_a_valid_application()
     {
+        Mail::fake();
+        SmsSender::fake();
         Event::fake([TriggeredService::class, Invited::class]);
 
         $application = FactoryHelpers::factory('applications')->state('owned')->create();
@@ -330,12 +374,16 @@ class InviteApplicantServiceTest extends TenantedTestCase
         Event::assertNotDispatched(Invited::class);
 
         $this->assertTrue($application->users()->where('email', 'michael.dyrynda@nodifi.test')->doesntExist());
+
+        Mail::assertNotSent(SendMail::class);
+        SmsSender::assertNothingSent();
     }
 
     /** @test */
     public function it_sends_the_applicant_invitation_email()
     {
         Mail::fake();
+        SmsSender::fake();
 
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->state('guest')->create();
@@ -362,12 +410,15 @@ class InviteApplicantServiceTest extends TenantedTestCase
         });
 
         $this->assertTrue($application->users()->where('email', 'michael.dyrynda@nodifi.test')->exists());
+
+        SmsSender::assertNothingSent();
     }
 
     /** @test */
     public function it_disallows_poisoning_of_the_redirect_url()
     {
         Mail::fake();
+        SmsSender::fake();
 
         config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
 
@@ -390,12 +441,15 @@ class InviteApplicantServiceTest extends TenantedTestCase
         Mail::assertNotSent(SendMail::class, fn (SendMail $mail) => $mail->hasTo('michael.dyrynda@nodifi.test'));
 
         $this->assertTrue($application->users()->where('email', 'michael.dyrynda@nodifi.test')->doesntExist());
+
+        SmsSender::assertNothingSent();
     }
 
     /** @test */
     public function it_allows_a_valid_redirect_url()
     {
         Mail::fake();
+        SmsSender::fake();
 
         config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
 
@@ -421,11 +475,15 @@ class InviteApplicantServiceTest extends TenantedTestCase
         });
 
         $this->assertTrue($application->users()->where('email', 'michael.dyrynda@nodifi.test')->exists());
+
+        SmsSender::assertNothingSent();
     }
 
     /** @test */
     public function it_requires_sms_and_email_template_defined()
     {
+        Mail::fake();
+        SmsSender::fake();
         Event::fake([TriggeredService::class, Invited::class]);
 
         $application = FactoryHelpers::factory('applications')->state('guest')->create();
@@ -441,11 +499,16 @@ class InviteApplicantServiceTest extends TenantedTestCase
 
         Event::assertNotDispatched(TriggeredService::class);
         Event::assertNotDispatched(Invited::class);
+
+        Mail::assertNotSent(SendMail::class);
+        SmsSender::assertNothingSent();
     }
 
     /** @test */
     public function it_requires_mobile_phone_if_sms_template_has_value()
     {
+        Mail::fake();
+        SmsSender::fake();
         Event::fake([TriggeredService::class, Invited::class]);
 
         $application = FactoryHelpers::factory('applications')->state('guest')->create();
@@ -462,11 +525,16 @@ class InviteApplicantServiceTest extends TenantedTestCase
 
         Event::assertNotDispatched(TriggeredService::class);
         Event::assertNotDispatched(Invited::class);
+
+        Mail::assertNotSent(SendMail::class);
+        SmsSender::assertNothingSent();
     }
 
     /** @test */
     public function it_requires_email_if_email_template_has_value()
     {
+        Mail::fake();
+        SmsSender::fake();
         Event::fake([TriggeredService::class, Invited::class]);
 
         $application = FactoryHelpers::factory('applications')->state('guest')->create();
@@ -503,12 +571,15 @@ class InviteApplicantServiceTest extends TenantedTestCase
 
         Event::assertNotDispatched(TriggeredService::class);
         Event::assertNotDispatched(Invited::class);
+        Mail::assertNotSent(SendMail::class);
+        SmsSender::assertNothingSent();
     }
 
     /** @test */
     public function it_set_the_invitee_as_owner_of_application()
     {
         Mail::fake();
+        SmsSender::fake();
 
         config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
 
@@ -537,12 +608,15 @@ class InviteApplicantServiceTest extends TenantedTestCase
         });
 
         $this->assertTrue($application->owner()->where('email', 'joy.tapar@nodifi.test')->exists());
+
+        SmsSender::assertNothingSent();
     }
 
     /** @test */
     public function it_disallows_invitee_as_application_owner_in_owned_application()
     {
         Mail::fake();
+        SmsSender::fake();
 
         config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
 
@@ -600,12 +674,15 @@ class InviteApplicantServiceTest extends TenantedTestCase
         });
 
         $this->assertTrue($application->owner()->where('email', $user->email)->exists());
+
+        SmsSender::assertNothingSent();
     }
 
     /** @test */
     public function it_sends_an_sms_to_invite_an_applicant()
     {
         SmsSender::fake();
+        Mail::fake();
         Event::fake([TriggeredService::class, Invited::class]);
 
         config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
@@ -636,12 +713,15 @@ class InviteApplicantServiceTest extends TenantedTestCase
         SmsSender::assertSent([
             'mobile_number' => '0484371494',
         ]);
+
+        Mail::assertNotSent(SendMail::class);
     }
 
     /** @test */
     public function it_disallows_sending_sms_without_redirect_url()
     {
         SmsSender::fake();
+        Mail::fake();
         Event::fake([TriggeredService::class, Invited::class]);
 
         $application = FactoryHelpers::factory('applications')->state('guest')->create();
@@ -667,12 +747,15 @@ class InviteApplicantServiceTest extends TenantedTestCase
         });
 
         SmsSender::assertNothingSent();
+
+        Mail::assertNotSent(SendMail::class);
     }
 
     /** @test */
     public function it_disallows_sending_sms_without_mobile_phone()
     {
         SmsSender::fake();
+        Mail::fake();
         Event::fake([TriggeredService::class, Invited::class]);
 
         $application = FactoryHelpers::factory('applications')->state('guest')->create();
@@ -696,11 +779,13 @@ class InviteApplicantServiceTest extends TenantedTestCase
         });
 
         SmsSender::assertNothingSent();
+        Mail::assertNotSent(SendMail::class);
     }
 
     /** @test */
     public function it_allows_a_valid_body_url_to_send_sms()
     {
+        Mail::fake();
         SmsSender::fake();
 
         config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
@@ -724,5 +809,6 @@ class InviteApplicantServiceTest extends TenantedTestCase
             return $sms['mobile_number'] == '0484371494'
             && Str::contains($sms['sms_text'], "https://nodifi.nodificloud.test/some/path?app={$application->guid}&token=");
         });
+        Mail::assertNotSent(SendMail::class);
     }
 }
