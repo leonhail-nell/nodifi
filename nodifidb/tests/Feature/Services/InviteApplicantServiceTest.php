@@ -698,7 +698,7 @@ class InviteApplicantServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_disallows_sending_sms_without_redirect_url()
+    public function it_does_not_send_sms_without_redirect_url()
     {
         SmsSender::fake();
         Mail::fake();
@@ -747,16 +747,13 @@ class InviteApplicantServiceTest extends TenantedTestCase
                     'email' => 'joy.tapar@nodifi.test',
                 ],
             ], $this->authenticateAsGuest())
-            ->assertStatus(200);
+            ->assertStatus(400);
 
         Event::assertNotDispatched(
             TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.invite'
         );
 
-        Event::assertDispatched(Invited::class, function (Invited $e) use ($application) {
-            return $e->application->is($application)
-                && $e->user->is(Resources::getModel('users')->firstWhere('email', 'joy.tapar@nodifi.test'));
-        });
+        Event::assertNotDispatched(Invited::class);
 
         SmsSender::assertNothingSent();
         Mail::assertNotSent(SendMail::class);
