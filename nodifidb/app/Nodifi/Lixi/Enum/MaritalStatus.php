@@ -26,9 +26,9 @@ class MaritalStatus extends Enum
 {
     public function toNodifi(): ?string
     {
-        return [
+        return Arr::get([
             'deFacto' => 'DeFacto',
-        ][$this->label] ?? $this->value;
+        ], $this->label) ?: $this->value;
     }
 
     protected static function values(): array

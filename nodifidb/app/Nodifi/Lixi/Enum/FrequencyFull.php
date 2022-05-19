@@ -30,9 +30,9 @@ class FrequencyFull extends Enum
 {
     public function toNodifi(): ?string
     {
-        return [
+        return Arr::get([
             'yearly' => 'Annual',
-        ][$this->label] ?? $this->value;
+        ], $this->label) ?: $this->value;
     }
 
     protected static function values(): array

@@ -28,7 +28,7 @@ class AuState extends Enum
 {
     public function toNodifi(): ?string
     {
-        return [
+        return Arr::get([
             'ACT' => 'Australian Capital Territory',
             'NSW' => 'New South Wales',
             'NT' => 'Northern Territory',
@@ -37,6 +37,6 @@ class AuState extends Enum
             'TAS' => 'Tasmania',
             'VIC' => 'Victoria',
             'WA' => 'Western Australia',
-        ][$this->label] ?? $this->value;
+        ], $this->label) ?: $this->value;
     }
 }

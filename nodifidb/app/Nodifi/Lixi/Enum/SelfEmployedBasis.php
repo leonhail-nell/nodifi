@@ -22,11 +22,11 @@ class SelfEmployedBasis extends Enum
 {
     public function toNodifi(): ?string
     {
-        return [
+        return Arr::get([
             'fullTime' => 'Full-Time',
             'partTime' => 'Part-Time',
             'temporary' => 'Casual',
-        ][$this->label] ?? $this->value;
+        ], $this->label) ?: $this->value;
     }
 
     protected static function values(): array

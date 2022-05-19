@@ -18,9 +18,9 @@ class EmploymentStatus extends Enum
 {
     public function toNodifi(): ?string
     {
-        return [
+        return Arr::get([
             'primary' => 'Current',
-        ][$this->label] ?? $this->value;
+        ], $this->label) ?: $this->value;
     }
 
     protected static function values(): array

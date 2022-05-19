@@ -58,7 +58,7 @@ class LivingExpenseCategory extends Enum
 {
     public function toNodifi(): ?string
     {
-        return [
+        return Arr::get([
             'bodyCorporateFeesStrataFeesAndLandTaxOnOwnerOccupiedPrincipalPlaceOfResidence' => 'living-utilities-and-rates',
             'childcare' => 'living-child-care-fees',
             'clothingAndPersonalCare' => 'living-food-and-clothing',
@@ -82,7 +82,7 @@ class LivingExpenseCategory extends Enum
             'sicknessAndPersonalAccidentInsuranceLifeInsurance' => 'living-lifestyle',
             'telephoneInternetPayTVAndMediaStreamingSubscriptions' => 'living-tv-and-communications',
             'transport' => 'living-transport',
-        ][$this->label] ?? $this->value;
+        ], $this->label) ?: $this->value;
     }
 
     protected static function values(): array

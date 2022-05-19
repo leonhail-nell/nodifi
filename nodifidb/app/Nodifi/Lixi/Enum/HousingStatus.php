@@ -28,7 +28,7 @@ class HousingStatus extends Enum
 {
     public function toNodifi(): ?string
     {
-        return [
+        return Arr::get([
             'boarding' => 'Boarder',
             'caravan' => 'Boarder',
             'other' => 'Renter - Private',
@@ -37,7 +37,7 @@ class HousingStatus extends Enum
             'renting' => 'Renter - Agent',
             'suppliedByEmployer' => 'Employer Provided',
             'withParents' => 'Living With Parents',
-        ][$this->label] ?? $this->value;
+        ], $this->label) ?: $this->value;
     }
 
     protected static function values(): array
