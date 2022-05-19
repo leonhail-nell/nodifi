@@ -18,6 +18,7 @@ class InviteApplicantServiceTest extends TenantedTestCase
     /** @test */
     public function it_can_invite_an_applicant_to_an_application()
     {
+        SmsSender::fake();
         Event::fake([TriggeredService::class, Invited::class]);
 
         config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
@@ -34,7 +35,6 @@ class InviteApplicantServiceTest extends TenantedTestCase
                     'first-name' => 'Michael',
                     'last-name' => 'Dyrynda',
                     'email-template' => 'tenant-default',
-                    'sms-template' => null,
                     'redirect-url' => 'http://nodifi.nodificloud.test/some/path?with=parameters',
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
@@ -55,6 +55,8 @@ class InviteApplicantServiceTest extends TenantedTestCase
             return $e->application->is($application)
                 && $e->user->is(Resources::getModel('users')->firstWhere('email', 'michael.dyrynda@nodifi.test'));
         });
+
+        SmsSender::assertNothingSent();
     }
 
     /** @test */
