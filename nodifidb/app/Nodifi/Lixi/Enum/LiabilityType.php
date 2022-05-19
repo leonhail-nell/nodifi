@@ -84,6 +84,36 @@ class LiabilityType extends Enum
             'tradeFinanceLoan' => '11-25',
         ], $this->label);
     }
+
+    public function liability(): ?string
+    {
+        return Arr::get([
+            'amortisingHomeLoan' => '13-21',
+            'bridgingFinance' => '13-15',
+            'carLoan' => '13-9',
+            'commercialBill' => '13-24',
+            'contingentLiability' => '13-24',
+            'creditCard' => '13-3',
+            'HECS-HELP' => '13-23',
+            'hirePurchase' => '13-11',
+            'invoiceFinancingLoan' => '13-15',
+            'lease' => '13-11',
+            'lineOfCredit' => '13-5',
+            'lineOfCreditHomeLoan' => '13-19',
+            'loanAsGuarantor' => '13-14',
+            'marginLoan' => '13-15',
+            'mortgageLoan' => '13-21',
+            'other' => '13-24',
+            'otherLoan' => '13-15',
+            'outstandingTaxation' => '13-25',
+            'overdraft' => '13-6',
+            'personalLoan' => '13-17',
+            'storeCard' => '13-7',
+            'termLoan' => '13-15',
+            'tradeFinanceLoan' => '13-15',
+        ], $this->label);
+    }
+
     protected static function values(): array
     {
         return [
