@@ -36,6 +36,25 @@ use Illuminate\Support\Arr;
  */
 class VehicleType extends Enum
 {
+    public function asset(): ?string
+    {
+        return Arr::get([
+            'bicycle' => '10-45',
+            'bodies' => '10-45',
+            'busCoachOrSpecialPurpose' => '10-42',
+            'car' => '10-33',
+            'caravan' => '10-37',
+            'lightCommercial' => '10-33',
+            'locomotive' => '10-45',
+            'motorcycle' => '10-44',
+            'other' => '10-45',
+            'railCars' => '10-45',
+            'trailer' => '10-48',
+            'truck' => '10-41',
+            'watercraft' => '10-35',
+        ], $this->label);
+    }
+
     protected static function values(): array
     {
         return [

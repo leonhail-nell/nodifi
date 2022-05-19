@@ -22,6 +22,14 @@ use Illuminate\Support\Arr;
  */
 class OtherAssetType extends Enum
 {
+    public function asset(): ?string
+    {
+        return Arr::get([
+            'goodWillOfBusiness' => '10-9',
+            'homeContents' => '10-6',
+        ], $this->label);
+    }
+
     protected static function values(): array
     {
         return [

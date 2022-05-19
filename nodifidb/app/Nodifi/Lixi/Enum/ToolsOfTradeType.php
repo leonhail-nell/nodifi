@@ -22,6 +22,18 @@ use Illuminate\Support\Arr;
  */
 class ToolsOfTradeType extends Enum
 {
+    public function asset(): ?string
+    {
+        return Arr::get([
+            'camera' => '10-31',
+            'other' => '10-31',
+            'powerTools' => '10-31',
+            'surveyingEquipment' => '10-31',
+            'toolsLaserBeam' => '10-31',
+            'toolsGeneral' => '10-31',
+        ], $this->label);
+    }
+
     protected static function values(): array
     {
         return [

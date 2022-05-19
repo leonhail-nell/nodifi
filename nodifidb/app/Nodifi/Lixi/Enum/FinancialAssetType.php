@@ -34,6 +34,23 @@ use Illuminate\Support\Arr;
  */
 class FinancialAssetType extends Enum
 {
+    public function asset(): ?string
+    {
+        return Arr::get([
+            'cash' => '10-4',
+            'investment' => '10-14',
+            'managedFunds' => '10-10',
+            'other' => '10-5',
+            'pensionAccount' => '10-4',
+            'receivables' => '10-8',
+            'savingsAccount' => '10-4',
+            'sharesAndDebentures' => '10-11',
+            'superannuation' => '10-12',
+            'termDeposit' => '10-5',
+            'transactionAccount' => '10-4',
+        ], $this->label);
+    }
+
     protected static function values(): array
     {
         return [

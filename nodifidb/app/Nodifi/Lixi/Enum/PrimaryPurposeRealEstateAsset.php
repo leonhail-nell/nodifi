@@ -16,6 +16,13 @@ use Illuminate\Support\Arr;
  */
 class PrimaryPurposeRealEstateAsset extends Enum
 {
+    public function asset(): ?string
+    {
+        return Arr::get([
+            'investment' => '10-16',
+            'ownerOccupied' => '10-14',
+        ], $this->label);
+    }
     protected static function values(): array
     {
         return [
