@@ -75,7 +75,6 @@ class InviteApplicantServiceTest extends TenantedTestCase
                     'email' => 'michael.dyrynda@nodifi.test',
                     'last-name' => 'Dyrynda',
                     'email-template' => 'tenant-default',
-                    'sms-template' => null,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()
@@ -113,7 +112,6 @@ class InviteApplicantServiceTest extends TenantedTestCase
                     'email' => 'michael.dyrynda@nodifi.test',
                     'first-name' => 'Michael',
                     'email-template' => 'tenant-default',
-                    'sms-template' => null,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()
@@ -150,7 +148,6 @@ class InviteApplicantServiceTest extends TenantedTestCase
                     'application' => $application->guid,
                     'email' => 'michael.dyrynda@nodifi.test',
                     'email-template' => 'tenant-default',
-                    'sms-template' => null,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()
@@ -191,7 +188,6 @@ class InviteApplicantServiceTest extends TenantedTestCase
                     'application' => $application->guid,
                     'email' => 'michael.dyrynda@nodifi.test',
                     'email-template' => 'tenant-default',
-                    'sms-template' => null,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()
@@ -232,7 +228,6 @@ class InviteApplicantServiceTest extends TenantedTestCase
                     'application' => $application->guid,
                     'email' => 'michael.dyrynda@nodifi.test',
                     'email-template' => 'tenant-default',
-                    'sms-template' => null,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()
@@ -266,7 +261,6 @@ class InviteApplicantServiceTest extends TenantedTestCase
             ->postJson(route('run-service', 'invite'), [
                 'data' => [
                     'email' => 'michael.dyrynda@nodifi.test',
-                    'email-template' => 'tenant-default',
                     'sms-template' => null,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
@@ -285,8 +279,6 @@ class InviteApplicantServiceTest extends TenantedTestCase
             ->postJson(route('run-service', 'invite'), [
                 'data' => [
                     'application' => 'irrelevant',
-                    'email-template' => 'tenant-default',
-                    'sms-template' => null,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertStatus(400);
@@ -308,7 +300,6 @@ class InviteApplicantServiceTest extends TenantedTestCase
                     'application' => $application->guid,
                     'email' => 'michael.dyrynda@nodifi.test',
                     'email-template' => 'tenant-default',
-                    'sms-template' => null,
                 ],
             ], $this->authenticateAs($this->resolveActor('user')))
             ->assertForbidden();
@@ -331,8 +322,6 @@ class InviteApplicantServiceTest extends TenantedTestCase
                 'data' => [
                     'application' => 'willnotexist',
                     'email' => 'michael.dyrynda@nodifi.test',
-                    'email-template' => 'tenant-default',
-                    'sms-template' => null,
                 ],
             ], $this->authenticateAs($this->resolveActor('user')))
             ->assertStatus(400);
@@ -359,7 +348,6 @@ class InviteApplicantServiceTest extends TenantedTestCase
                     'first-name' => 'Michael',
                     'last-name' => 'Dyrynda',
                     'email-template' => 'tenant-default',
-                    'sms-template' => null,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()
@@ -394,7 +382,6 @@ class InviteApplicantServiceTest extends TenantedTestCase
                     'first-name' => 'Michael',
                     'last-name' => 'Dyrynda',
                     'email-template' => 'tenant-default',
-                    'sms-template' => null,
                     'redirect-url' => 'https://another-tenant.nodifi.test',
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
@@ -423,7 +410,6 @@ class InviteApplicantServiceTest extends TenantedTestCase
                     'first-name' => 'Michael',
                     'last-name' => 'Dyrynda',
                     'email-template' => 'tenant-default',
-                    'sms-template' => null,
                     'redirect-url' => 'https://nodifi.nodificloud.test/some/path',
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
@@ -469,7 +455,6 @@ class InviteApplicantServiceTest extends TenantedTestCase
                 'data' => [
                     'application' => $application->guid,
                     'email' => 'joy.tapar@nodifi.test',
-                    'email-template' => 'tenant-default',
                     'sms-template' => 'tenant-default',
                 ],
             ], $this->authenticateAsGuest())
@@ -538,7 +523,6 @@ class InviteApplicantServiceTest extends TenantedTestCase
                     'first-name' => 'Joy',
                     'last-name' => 'Tapar',
                     'email-template' => 'tenant-default',
-                    'sms-template' => null,
                     'redirect-url' => 'https://nodifi.nodificloud.test/some/path',
                 ],
             ], $this->authenticateAsGuest())
@@ -602,7 +586,6 @@ class InviteApplicantServiceTest extends TenantedTestCase
                     'first-name' => 'Joy',
                     'last-name' => 'Tapar',
                     'email-template' => 'tenant-default',
-                    'sms-template' => null,
                     'redirect-url' => 'https://nodifi.nodificloud.test/some/path',
                 ],
             ], $this->authenticateAsGuest())
@@ -634,7 +617,6 @@ class InviteApplicantServiceTest extends TenantedTestCase
                 'data' => [
                     'application' => $application->guid,
                     'email' => 'joy.tapar@nodifi.test',
-                    'email-template' => null,
                     'sms-template' => 'tenant-default',
                     'mobile-phone' => '0484371494',
                     'redirect-url' => 'https://nodifi.nodificloud.test/some/path',
@@ -669,7 +651,6 @@ class InviteApplicantServiceTest extends TenantedTestCase
                 'data' => [
                     'application' => $application->guid,
                     'email' => 'joy.tapar@nodifi.test',
-                    'email-template' => null,
                     'sms-template' => 'tenant-default',
                     'mobile-phone' => '0484371494',
                 ],
@@ -701,8 +682,6 @@ class InviteApplicantServiceTest extends TenantedTestCase
                 'data' => [
                     'application' => $application->guid,
                     'email' => 'joy.tapar@nodifi.test',
-                    'email-template' => 'tenant-default',
-                    'sms-template' => null,
                 ],
             ], $this->authenticateAsGuest())
             ->assertStatus(200);
@@ -734,7 +713,6 @@ class InviteApplicantServiceTest extends TenantedTestCase
                 'data' => [
                     'application' => $application->guid,
                     'email' => 'joy.tapar@nodifi.test',
-                    'email-template' => null,
                     'sms-template' => 'tenant-default',
                     'mobile-phone' => '0484371494',
                     'redirect-url' => 'https://nodifi.nodificloud.test/some/path',
