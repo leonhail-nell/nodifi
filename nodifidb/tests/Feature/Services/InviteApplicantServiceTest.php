@@ -516,8 +516,8 @@ class InviteApplicantServiceTest extends TenantedTestCase
             ->postJson(route('run-service', 'invite'), [
                 'data' => [
                     'application' => $application->guid,
-                    'email' => 'joy.tapar@nodifi.test',
                     'sms-template' => 'tenant-default',
+                    'mobile-phone' => null,
                 ],
             ], $this->authenticateAsGuest())
             ->assertStatus(400);
@@ -543,6 +543,7 @@ class InviteApplicantServiceTest extends TenantedTestCase
                 'data' => [
                     'application' => $application->guid,
                     'email-template' => 'tenant-default',
+                    'email' => null,
                 ],
             ], $this->authenticateAsGuest())
             ->assertStatus(400);
