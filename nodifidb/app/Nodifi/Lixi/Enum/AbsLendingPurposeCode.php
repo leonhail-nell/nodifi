@@ -100,10 +100,4 @@ use Illuminate\Support\Arr;
  */
 class AbsLendingPurposeCode extends Enum
 {
-    protected static function values(): array
-    {
-        return [
-
-        ];
-    }
 }
