@@ -14,6 +14,8 @@ use App\Models\Flex\FlowStatus;
 use App\Models\Flex\StepStatus;
 use Symfony\Component\Serializer\NameConverter\CamelCaseToSnakeCaseNameConverter;
 
+use App\Http\Helpers\JsonApi\Filters\RelationshipAuthFilter;
+
 //use Illuminate\Support\Arr;
 
 class InitDataService extends Service
@@ -287,6 +289,7 @@ class InitDataService extends Service
     {
         $requestUrl = url()->current();
         $entity = [];
+        // values in excludeResource is base on namespace App\JsonApi\V1\Applications Schema;
         $excludeResource = [
             'users',
             'validations',
@@ -311,6 +314,16 @@ class InitDataService extends Service
                     ]
                 ];
                 $resultData[$resourceName] =   $data;
+                continue;
+            }
+
+            $filter = new RelationshipAuthFilter($app, $resource);
+            $filter->run();
+            if ($filter->isFiltered()) {
+                $resultData[$resourceName] =   [
+                    'data' => null,
+                    'meta'  => ['data-filtered-by-auth' => 1],
+                ];
                 continue;
             }
 
