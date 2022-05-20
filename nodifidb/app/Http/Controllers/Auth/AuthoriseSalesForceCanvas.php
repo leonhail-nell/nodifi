@@ -118,7 +118,7 @@ class AuthoriseSalesForceCanvas extends Controller
     {
         // Log in the request user, such that they are attached as the application owner
         Auth::login(
-            $this->user = Resources::getModel('users')
+            $this->user = Resources::getModel('users')::with('groups')
                  ->firstWhere('username', $this->request->input('nodifiUserData.nodifiUsername'))
         );
     }
@@ -133,6 +133,7 @@ class AuthoriseSalesForceCanvas extends Controller
             ]);
 
             ConsumerIndividual::make($application)
+                ->withGroup($this->user->groups->first())
                 ->withLoan([
                     'loan_type' => 'Asset Finance',
                 ])
