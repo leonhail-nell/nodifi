@@ -2,7 +2,6 @@
 
 namespace App\Nodifi\Lixi\Resources\Types;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\Enum\AddressType;
@@ -10,8 +9,9 @@ use App\Nodifi\Lixi\Enum\AuState;
 use App\Nodifi\Lixi\Enum\CountryCode;
 use App\Nodifi\Lixi\Enum\DataSource;
 use App\Nodifi\Lixi\Enum\YesNo;
-use App\Nodifi\Lixi\Resources\Types\Address\DXBox;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Types\Address\DeliveryPoint;
+use App\Nodifi\Lixi\Resources\Types\Address\DXBox;
 use App\Nodifi\Lixi\Resources\Types\Address\NonStandard;
 use App\Nodifi\Lixi\Resources\Types\Address\POBox;
 use App\Nodifi\Lixi\Resources\Types\Address\Standard;
@@ -76,18 +76,26 @@ class Address extends LixiDataTransferObject
 
     public function toNodifi(): array
     {
-        switch (true) {
-            case $this->type->isDXBox(): $address = $this->DXBox->toNodifi(); break;
-            case $this->type->isNonStandard(): $address = $this->nonStandard->toNodifi(); break;
-            case $this->type->isPOBoxOrBag(): $address = $this->POBox->toNodifi(); break;
-            case $this->type->isStandard(): $address = $this->standard->toNodifi(); break;
-            default: $address = []; break;
+        $address = [
+            'street_number' => null,
+            'street_name' => null,
+            'street_type' => null,
+        ];
+
+        if (! blank($this->type)) {
+            switch (true) {
+                case $this->type->isDXBox(): $address = $this->DXBox->toNodifi(); break;
+                case $this->type->isNonStandard(): $address = $this->nonStandard->toNodifi(); break;
+                case $this->type->isPOBoxOrBag(): $address = $this->POBox->toNodifi(); break;
+                case $this->type->isStandard(): $address = $this->standard->toNodifi(); break;
+            }
         }
 
         return array_merge($address, [
-            'state' => $this->australianState->toNodifi(),
+            'suburb' => $this->suburb,
+            'state' => $this->australianState ? $this->australianState->toNodifi() : null,
+            'country' => $this->country ? $this->country->toNodifi() : null,
             'postcode' => $this->australianPostCode,
-            'country' => $this->country->toNodifi(),
         ]);
     }
 }
