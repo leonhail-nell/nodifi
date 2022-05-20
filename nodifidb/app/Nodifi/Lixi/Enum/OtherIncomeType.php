@@ -50,6 +50,7 @@ class OtherIncomeType extends Enum
     {
         return [
             'annuities' => '12-19',
+            'childMaintenance' => '12-15',
             'dividends' => '12-18',
             'foreignSourced' => '12-26',
             'interestIncome' => '12-19',
@@ -57,9 +58,9 @@ class OtherIncomeType extends Enum
             'otherIncome' => '12-26',
             'privatePension' => '12-20',
             'salarySacrificeContribution' => '12-26',
-            'superConcessionalContribution' => '12-26',
-            'superExcessConcessionalContribution' => '12-26',
-            'superNonConcessionalContribution' => '12-26',
+            'superConcessionalContribution' => '12-22',
+            'superExcessConcessionalContribution' => '12-22',
+            'superNonConcessionalContribution' => '12-22',
             'superannuation' => '12-22',
             'workersCompensation' => '12-27',
         ][$this->label] ?? null;

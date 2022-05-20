@@ -23,6 +23,8 @@ class OtherCommitmentCategory extends Enum
     {
         return [
             'childMaintenance' => 'living-family-maintenance',
+            'childAndSpousalMaintenance' => 'living-family-maintenance',
+            'other' => 'living-other-living-expenses',
         ], $this->label) ?: $this->value;
     }
 
