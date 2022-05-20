@@ -2,7 +2,6 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\Liability;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\Enum\LoanPaymentScheduleType;
@@ -10,6 +9,7 @@ use App\Nodifi\Lixi\Enum\PaymentTiming;
 use App\Nodifi\Lixi\Enum\PaymentType;
 use App\Nodifi\Lixi\Enum\RepaymentFrequency;
 use App\Nodifi\Lixi\Enum\YesNo;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 
 class Repayment extends LixiDataTransferObject
 {
@@ -57,5 +57,23 @@ class Repayment extends LixiDataTransferObject
             'repaymentFrequency' => RepaymentFrequency::tryFrom(data_get($parameters, 'repaymentFrequency')),
             'taxDeductible' => YesNo::tryFrom(data_get($parameters, 'taxDeductible')),
         ]));
+    }
+
+    public function toMonthly(): float
+    {
+        if ($this->repaymentFrequency->isMonthly()) {
+            return (float) $this->repaymentAmount;
+        }
+
+        switch (true) {
+            case $this->repaymentFrequency->isDaily(): $multiplier = 365; break;
+            case $this->repaymentFrequency->isFortnightly(): $multiplier = 26; break;
+            case $this->repaymentFrequency->isHalfYearly(): $multiplier = 2; break;
+            case $this->repaymentFrequency->isQuarterly(): $multiplier = 4; break;
+            case $this->repaymentFrequency->isWeekly(): $multiplier = 52; break;
+            default: $multiplier = 1;
+        }
+
+        return round(bcdiv(bcmul($this->repaymentAmount, $multiplier, 3), 12, 3), 2);
     }
 }
