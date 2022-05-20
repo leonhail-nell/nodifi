@@ -24,6 +24,10 @@ class OrganisationsTableSeeder extends OrganisationSeeder
                 'name'            => 'Price My Car',
                 'slug'            => 'pricemycar',
             ],
+            [
+                'name'            => 'Car Buyers',
+                'slug'            => 'carbuyers',
+            ],
         ];
     }
 }

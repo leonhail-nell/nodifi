@@ -4,6 +4,7 @@ namespace App\Nodifi\Initialisers;
 
 use App\Events\Application\Created;
 use App\Models\Application\Application;
+use App\Models\Application\Group;
 use App\Models\Application\Occupancy;
 use App\Nodifi\Service;
 use App\Nodifi\Services\AppTemplateService;
@@ -19,6 +20,8 @@ abstract class ApplicationInitialiser
 
     /** @var array<string, mixed> */
     protected array $currentOccupancy = [];
+
+    protected Group $group;
 
     /** @var array<string, mixed> */
     protected array $loan = [];
@@ -49,6 +52,15 @@ abstract class ApplicationInitialiser
         $this->calculate();
 
         return $this->application;
+    }
+
+    public function withGroup(?Group $group): self
+    {
+        if ($group && $group->canOwnApps()) {
+            $this->group = $group;
+        }
+
+        return $this;
     }
 
     /**
@@ -141,6 +153,10 @@ abstract class ApplicationInitialiser
      */
     protected function beforeCreated(): void
     {
+        if (isset($this->group)) {
+            $this->application->group()->associate($this->group);
+        }
+
         if (! empty($this->loan)) {
             $this->application->loan->update($this->loan);
         }

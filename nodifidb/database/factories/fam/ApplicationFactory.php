@@ -24,6 +24,10 @@ $factory->state(Application::class, 'guest', function () {
     ];
 });
 
+$factory->state(Application::class, 'ungrouped', [
+    'group_id' => null,
+]);
+
 $factory->state(Application::class, 'owned', function () {
     return [
         'owner_user_id' => FactoryHelpers::factory('users')->state('active'),
