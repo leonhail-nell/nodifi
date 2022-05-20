@@ -95,6 +95,8 @@ class ConstructionDetails extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'builderType' => BuilderType::tryFrom(data_get($parameters, 'builderType')),
             'constructionCertificateApproved' => YesNo::tryFrom(data_get($parameters, 'constructionCertificateApproved')),

@@ -18,6 +18,8 @@ class AccommodationBond extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'expectedAdmissionDate' => $this->parseDate(data_get($parameters, 'expectedAdmissionDate')),
         ]));

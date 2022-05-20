@@ -18,6 +18,8 @@ class Authoriser extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'authorised' => YesNo::tryFrom(data_get($parameters, 'authorised')),
             'authorityVerified' => YesNo::tryFrom(data_get($parameters, 'authorityVerified')),

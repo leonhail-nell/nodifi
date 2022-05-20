@@ -83,6 +83,8 @@ class Fee extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'capitaliseFee' => YesNo::tryFrom(data_get($parameters, 'capitaliseFee')),
             'category' => FeeCategory::tryFrom(data_get($parameters, 'category')),

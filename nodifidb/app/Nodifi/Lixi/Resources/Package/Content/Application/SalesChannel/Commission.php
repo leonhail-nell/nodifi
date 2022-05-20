@@ -35,6 +35,8 @@ class Commission extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'beneficiary' => CommissionBeneficiary::tryFrom(data_get($parameters, 'beneficiary')),
             'commissionPaid' => YesNo::tryFrom(data_get($parameters, 'commissionPaid')),

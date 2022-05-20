@@ -23,6 +23,8 @@ class RegistrationEvent extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'changeDateTime' => $this->parseDate(data_get($parameters, 'changeDateTime')),
             'type' => RegistrationEventType::tryFrom(data_get($parameters, 'type')),

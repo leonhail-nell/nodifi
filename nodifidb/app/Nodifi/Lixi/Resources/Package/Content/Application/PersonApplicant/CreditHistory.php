@@ -21,6 +21,8 @@ class CreditHistory extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'isCurrent' => YesNo::tryFrom(data_get($parameters, 'isCurrent')),
             'issue' => CreditHistoryIssue::tryFrom(data_get($parameters, 'issue')),

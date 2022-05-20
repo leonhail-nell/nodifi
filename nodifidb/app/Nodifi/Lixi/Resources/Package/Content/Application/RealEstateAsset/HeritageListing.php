@@ -11,6 +11,8 @@ class HeritageListing extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'heritageListed' => YesNo::tryFrom(data_get($parameters, 'heritageListed')),
         ]));

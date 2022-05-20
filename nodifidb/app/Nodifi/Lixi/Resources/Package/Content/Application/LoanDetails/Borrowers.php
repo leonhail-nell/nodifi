@@ -14,6 +14,8 @@ class Borrowers extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'proportions' => Proportions::tryFrom(data_get($parameters, 'proportions')),
         ]));

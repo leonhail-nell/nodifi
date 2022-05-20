@@ -53,6 +53,8 @@ class ProposedRepayment extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'anniversaryDate' => $this->parseDate(data_get($parameters, 'anniversaryDate')),
             'method' => ProposedRepaymentMethod::tryFrom(data_get($parameters, 'method')),

@@ -2,9 +2,9 @@
 
 namespace App\Nodifi\Lixi\Resources;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\Enum\YesNo;
-use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Package\Content;
 use App\Nodifi\Lixi\Resources\Package\Instructions;
 use App\Nodifi\Lixi\Resources\Package\Publisher;
@@ -35,6 +35,8 @@ class Package extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'productionData' => YesNo::tryFrom(data_get($parameters, 'productionData')),
         ]));

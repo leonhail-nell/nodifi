@@ -65,6 +65,8 @@ class ServiceabilityResults extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'maximumRepaymentFrequency' => RepaymentFrequency::tryFrom(data_get($parameters, 'maximumRepaymentFrequency')),
             'serviceable' => YesNo::tryFrom(data_get($parameters, 'serviceable')),

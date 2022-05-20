@@ -34,6 +34,8 @@ class LivingExpense extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'category' => LivingExpenseCategory::tryFrom(data_get($parameters, 'category')),
             'endDate' => $this->parseDate(data_get($parameters, 'endDate')),

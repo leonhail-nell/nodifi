@@ -23,6 +23,8 @@ class Amount extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'varyOnValuation' => VaryOnValuation::tryFrom(data_get($parameters, 'varyOnValuation')),
         ]));

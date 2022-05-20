@@ -15,6 +15,8 @@ class RestrictionOnUseOfLand extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'restrictionExists' => YesNo::tryFrom(data_get($parameters, 'restrictionExists')),
         ]));

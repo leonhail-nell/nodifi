@@ -15,6 +15,8 @@ class Capacity extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'type' => CapacityType::tryFrom(data_get($parameters, 'type')),
         ]));

@@ -76,6 +76,8 @@ class OtherIncome extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'country' => CountryCode::tryFrom(data_get($parameters, 'country')),
             'endDate' => $this->parseDate(data_get($parameters, 'endDate')),

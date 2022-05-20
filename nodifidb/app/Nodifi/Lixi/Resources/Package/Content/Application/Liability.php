@@ -207,6 +207,8 @@ class Liability extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'NCCPStatus' => NccpStatus::tryFrom(data_get($parameters, 'NCCPStatus')),
             'SMSFLoan' => YesNo::tryFrom(data_get($parameters, 'SMSFLoan')),

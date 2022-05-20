@@ -34,6 +34,8 @@ class Interview extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'allApplicantsPresent' => YesNo::tryFrom(data_get($parameters, 'allApplicantsPresent')),
             'allApplicantsUnderstandEnglish' => YesNo::tryFrom(data_get($parameters, 'allApplicantsUnderstandEnglish')),

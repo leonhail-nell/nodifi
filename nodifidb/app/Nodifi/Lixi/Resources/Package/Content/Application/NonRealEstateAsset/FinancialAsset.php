@@ -25,6 +25,8 @@ class FinancialAsset extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'transferOwnershipToSMSF' => YesNo::tryFrom(data_get($parameters, 'transferOwnershipToSMSF')),
             'type' => FinancialAssetType::tryFrom(data_get($parameters, 'type')),

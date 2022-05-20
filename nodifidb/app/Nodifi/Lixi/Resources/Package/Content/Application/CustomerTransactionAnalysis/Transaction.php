@@ -33,6 +33,8 @@ class Transaction extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'category' => AggregatedTransactionsCategoryType::tryFrom(data_get($parameters, 'category')),
             'date' => $this->parseDate(data_get($parameters, 'date')),

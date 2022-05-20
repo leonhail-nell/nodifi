@@ -51,6 +51,8 @@ class DepositAccountDetails extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'statementCycle' => StatementCycle::tryFrom(data_get($parameters, 'statementCycle')),
             'type' => DepositAccountType::tryFrom(data_get($parameters, 'type')),

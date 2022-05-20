@@ -30,6 +30,8 @@ class RealEstateValuation extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'valuationType' => RealEstateValuationType::tryFrom(data_get($parameters, 'valuationType')),
             'valuedDate' => $this->parseDate(data_get($parameters, 'valuedDate')),

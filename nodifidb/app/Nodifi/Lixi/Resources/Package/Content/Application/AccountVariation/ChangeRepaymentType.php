@@ -11,6 +11,8 @@ class ChangeRepaymentType extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'repaymentType' => PaymentType::tryFrom(data_get($parameters, 'repaymentType')),
         ]));

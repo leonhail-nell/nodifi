@@ -41,6 +41,8 @@ class Preferences extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'conflictExists' => YesNo::tryFrom(data_get($parameters, 'conflictExists')),
             'fundsAccessType' => FundsAccessType::tryFrom(data_get($parameters, 'fundsAccessType')),

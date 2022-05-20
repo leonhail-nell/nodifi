@@ -13,6 +13,8 @@ class ImportExport extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'isInvolved' => YesNoIntent::tryFrom(data_get($parameters, 'isInvolved')),
         ]));

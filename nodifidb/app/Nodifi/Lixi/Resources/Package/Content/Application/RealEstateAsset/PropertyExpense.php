@@ -20,6 +20,8 @@ class PropertyExpense extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'category' => PropertyExpenseCategory::tryFrom(data_get($parameters, 'category')),
             'frequency' => FrequencyFull::tryFrom(data_get($parameters, 'frequency')),

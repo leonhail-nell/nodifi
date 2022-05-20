@@ -37,6 +37,8 @@ class RelatedPerson extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'dateOfBirth' => $this->parseDate(data_get($parameters, 'dateOfBirth')),
         ]));

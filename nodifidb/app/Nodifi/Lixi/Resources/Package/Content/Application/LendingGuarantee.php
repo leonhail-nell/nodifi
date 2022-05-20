@@ -35,6 +35,8 @@ class LendingGuarantee extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'crossGuarantee' => YesNo::tryFrom(data_get($parameters, 'crossGuarantee')),
             'limited' => YesNo::tryFrom(data_get($parameters, 'limited')),

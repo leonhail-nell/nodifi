@@ -69,6 +69,8 @@ class Term extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'GSTOnTermChargesCapitalised' => YesNo::tryFrom(data_get($parameters, 'GSTOnTermChargesCapitalised')),
             'interestType' => InterestType::tryFrom(data_get($parameters, 'interestType')),

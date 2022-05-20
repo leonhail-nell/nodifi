@@ -45,6 +45,8 @@ class Repayment extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'interestPayment' => YesNo::tryFrom(data_get($parameters, 'interestPayment')),
             'loanPaymentScheduleType' => LoanPaymentScheduleType::tryFrom(data_get($parameters, 'loanPaymentScheduleType')),

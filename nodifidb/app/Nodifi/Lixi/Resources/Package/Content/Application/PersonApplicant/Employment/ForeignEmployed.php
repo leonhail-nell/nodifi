@@ -69,6 +69,8 @@ class ForeignEmployed extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'basis' => ForeignEmployedBasis::tryFrom(data_get($parameters, 'basis')),
             'companyCar' => YesNo::tryFrom(data_get($parameters, 'companyCar')),

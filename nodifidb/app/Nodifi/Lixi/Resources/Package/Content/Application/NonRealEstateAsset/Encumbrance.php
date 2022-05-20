@@ -31,6 +31,8 @@ class Encumbrance extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'encumbranceType' => NonRealEstateAssetEncumbrance::tryFrom(data_get($parameters, 'encumbranceType')),
             'priority' => NonRealEstateSecurityPriority::tryFrom(data_get($parameters, 'priority')),

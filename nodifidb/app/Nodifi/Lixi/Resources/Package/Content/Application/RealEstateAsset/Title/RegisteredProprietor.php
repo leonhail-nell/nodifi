@@ -21,6 +21,8 @@ class RegisteredProprietor extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'changeNameFormRequired' => YesNo::tryFrom(data_get($parameters, 'changeNameFormRequired')),
             'reasonForDifferentName' => ReasonForDifferentName::tryFrom(data_get($parameters, 'reasonForDifferentName')),

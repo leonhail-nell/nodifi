@@ -13,6 +13,8 @@ class BranchStamp extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'stampRequired' => YesNo::tryFrom(data_get($parameters, 'stampRequired')),
             'stamped' => YesNo::tryFrom(data_get($parameters, 'stamped')),

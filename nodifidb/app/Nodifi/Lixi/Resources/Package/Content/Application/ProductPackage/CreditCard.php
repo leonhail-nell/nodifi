@@ -32,6 +32,8 @@ class CreditCard extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'inclusionType' => AccountStatus::tryFrom(data_get($parameters, 'inclusionType')),
             'isApplicantEligible' => YesNo::tryFrom(data_get($parameters, 'isApplicantEligible')),

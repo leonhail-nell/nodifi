@@ -15,6 +15,8 @@ class SecurityGuarantee extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'confirmCouldMeetLoanRepayments' => YesNo::tryFrom(data_get($parameters, 'confirmCouldMeetLoanRepayments')),
             'confirmWouldSellFamilyHome' => YesNo::tryFrom(data_get($parameters, 'confirmWouldSellFamilyHome')),

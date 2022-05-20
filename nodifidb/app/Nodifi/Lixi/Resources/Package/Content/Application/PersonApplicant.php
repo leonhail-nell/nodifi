@@ -233,6 +233,8 @@ class PersonApplicant extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'POAGranted' => YesNo::tryFrom(data_get($parameters, 'POAGranted')),
             'aboriginalOrTorresStraitIslander' => YesNo::tryFrom(data_get($parameters, 'aboriginalOrTorresStraitIslander')),

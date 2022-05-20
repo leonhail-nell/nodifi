@@ -74,6 +74,8 @@ class ContractDetails extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'GSTInclusive' => YesNo::tryFrom(data_get($parameters, 'GSTInclusive')),
             'GSTOverwritten' => YesNo::tryFrom(data_get($parameters, 'GSTOverwritten')),

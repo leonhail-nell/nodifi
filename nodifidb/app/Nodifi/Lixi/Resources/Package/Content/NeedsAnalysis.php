@@ -56,6 +56,8 @@ class NeedsAnalysis extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'clientMandate' => YesNo::tryFrom(data_get($parameters, 'clientMandate')),
             'primaryApplicationPurpose' => PrimaryPurposeLoanPurpose::tryFrom(data_get($parameters, 'primaryApplicationPurpose')),

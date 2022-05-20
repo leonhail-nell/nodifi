@@ -20,6 +20,8 @@ class RefinancingAndConsolidation extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'explainedIncreaseInterestRisk' => YesNo::tryFrom(data_get($parameters, 'explainedIncreaseInterestRisk')),
             'explainedIncreaseLoanTermRisk' => YesNo::tryFrom(data_get($parameters, 'explainedIncreaseLoanTermRisk')),

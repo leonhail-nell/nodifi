@@ -47,6 +47,8 @@ class Insurance extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'effectiveDate' => $this->parseDate(data_get($parameters, 'effectiveDate')),
             'expiryDate' => $this->parseDate(data_get($parameters, 'expiryDate')),

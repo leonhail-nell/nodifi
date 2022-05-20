@@ -18,6 +18,8 @@ class InFavourOf extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'capacity' => EncumbranceInFavourOfCapacity::tryFrom(data_get($parameters, 'capacity')),
         ]));

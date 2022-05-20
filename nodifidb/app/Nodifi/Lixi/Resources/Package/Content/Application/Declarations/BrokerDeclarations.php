@@ -57,6 +57,8 @@ class BrokerDeclarations extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'LMIApplicableAndExplainedToTheApplicant' => YesNo::tryFrom(data_get($parameters, 'LMIApplicableAndExplainedToTheApplicant')),
             'applicantIsTheSamePersonShownInThePhotograph' => YesNo::tryFrom(data_get($parameters, 'applicantIsTheSamePersonShownInThePhotograph')),

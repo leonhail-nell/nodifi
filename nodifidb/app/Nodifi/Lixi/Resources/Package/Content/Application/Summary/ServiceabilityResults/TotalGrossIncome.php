@@ -14,6 +14,8 @@ class TotalGrossIncome extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'frequency' => FrequencyShort::tryFrom(data_get($parameters, 'frequency')),
         ]));

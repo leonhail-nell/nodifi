@@ -74,6 +74,8 @@ class SelfEmployed extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'ANZSCOOccupationCode' => AnzscoOccupationCode::tryFrom(data_get($parameters, 'ANZSCOOccupationCode')),
             'basis' => SelfEmployedBasis::tryFrom(data_get($parameters, 'basis')),

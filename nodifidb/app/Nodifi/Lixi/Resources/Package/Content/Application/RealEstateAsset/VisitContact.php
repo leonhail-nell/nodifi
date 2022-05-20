@@ -20,6 +20,8 @@ class VisitContact extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'boatAccessOnly' => YesNo::tryFrom(data_get($parameters, 'boatAccessOnly')),
             'fourWDAccessOnly' => YesNo::tryFrom(data_get($parameters, 'fourWDAccessOnly')),

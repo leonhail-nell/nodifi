@@ -60,6 +60,8 @@ class RegularRepayment extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'dayOfWeek' => DayOfWeek::tryFrom(data_get($parameters, 'dayOfWeek')),
             'endOfPeriod' => YesNo::tryFrom(data_get($parameters, 'endOfPeriod')),

@@ -13,6 +13,8 @@ class NextOfKin extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'kinRelationship' => KinRelationship::tryFrom(data_get($parameters, 'kinRelationship')),
         ]));

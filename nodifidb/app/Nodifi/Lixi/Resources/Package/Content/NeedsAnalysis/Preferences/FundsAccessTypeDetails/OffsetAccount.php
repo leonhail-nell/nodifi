@@ -17,6 +17,8 @@ class OffsetAccount extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'importance' => Importance::tryFrom(data_get($parameters, 'importance')),
             'risksExplained' => YesNo::tryFrom(data_get($parameters, 'risksExplained')),

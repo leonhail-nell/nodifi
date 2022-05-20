@@ -21,6 +21,8 @@ class PricingDetails extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'discountReason' => DiscountReason::tryFrom(data_get($parameters, 'discountReason')),
             'financialInstitution' => FinancialInstitution::tryFrom(data_get($parameters, 'financialInstitution')),

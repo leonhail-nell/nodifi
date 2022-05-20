@@ -21,6 +21,8 @@ class ATOIncomeStatement extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'endDate' => $this->parseDate(data_get($parameters, 'endDate')),
             'startDate' => $this->parseDate(data_get($parameters, 'startDate')),

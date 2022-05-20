@@ -74,6 +74,8 @@ class RelatedCompany extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'ABNActiveFrom' => $this->parseDate(data_get($parameters, 'ABNActiveFrom')),
             'ABNLookupDate' => $this->parseDate(data_get($parameters, 'ABNLookupDate')),

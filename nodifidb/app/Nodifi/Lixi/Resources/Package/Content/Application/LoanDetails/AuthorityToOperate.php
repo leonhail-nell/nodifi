@@ -11,6 +11,8 @@ class AuthorityToOperate extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'methodOfOperation' => MethodOfOperation::tryFrom(data_get($parameters, 'methodOfOperation')),
         ]));

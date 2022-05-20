@@ -39,6 +39,8 @@ class FundsDisbursement extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'disbursementDate' => $this->parseDate(data_get($parameters, 'disbursementDate')),
             'method' => SurplusFundsDisbursementMethod::tryFrom(data_get($parameters, 'method')),

@@ -19,6 +19,8 @@ class Reason extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'flexibility' => YesNo::tryFrom(data_get($parameters, 'flexibility')),
             'limitingRateIncreaseRisk' => YesNo::tryFrom(data_get($parameters, 'limitingRateIncreaseRisk')),

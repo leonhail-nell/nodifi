@@ -26,6 +26,8 @@ class Settlement extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'settlementBookingDateTime' => $this->parseDate(data_get($parameters, 'settlementBookingDateTime')),
         ]));

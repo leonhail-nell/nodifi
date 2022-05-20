@@ -17,6 +17,8 @@ class SavingsDetails extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'lenderHeldSavingsAccount' => YesNo::tryFrom(data_get($parameters, 'lenderHeldSavingsAccount')),
             'otherLenderHeldSavingsAccount' => YesNo::tryFrom(data_get($parameters, 'otherLenderHeldSavingsAccount')),

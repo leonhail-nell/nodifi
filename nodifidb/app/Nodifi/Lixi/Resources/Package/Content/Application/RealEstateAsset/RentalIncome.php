@@ -53,6 +53,8 @@ class RentalIncome extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'basis' => RentalIncomeBasis::tryFrom(data_get($parameters, 'basis')),
             'endDate' => $this->parseDate(data_get($parameters, 'endDate')),

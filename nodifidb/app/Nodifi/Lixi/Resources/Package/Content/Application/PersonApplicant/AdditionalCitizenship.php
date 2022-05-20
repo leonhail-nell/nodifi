@@ -14,6 +14,8 @@ class AdditionalCitizenship extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'countryOfCitizenship' => CountryCode::tryFrom(data_get($parameters, 'countryOfCitizenship')),
         ]));

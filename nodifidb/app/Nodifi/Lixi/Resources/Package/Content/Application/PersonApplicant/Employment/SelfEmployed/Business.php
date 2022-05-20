@@ -35,6 +35,8 @@ class Business extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'isAFranchise' => YesNo::tryFrom(data_get($parameters, 'isAFranchise')),
             'ownPremises' => YesNo::tryFrom(data_get($parameters, 'ownPremises')),

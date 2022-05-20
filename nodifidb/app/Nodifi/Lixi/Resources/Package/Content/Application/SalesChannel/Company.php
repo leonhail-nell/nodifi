@@ -36,6 +36,8 @@ class Company extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'businessNameSameAsCompanyName' => YesNo::tryFrom(data_get($parameters, 'businessNameSameAsCompanyName')),
             'licenceType' => LicenceType::tryFrom(data_get($parameters, 'licenceType')),

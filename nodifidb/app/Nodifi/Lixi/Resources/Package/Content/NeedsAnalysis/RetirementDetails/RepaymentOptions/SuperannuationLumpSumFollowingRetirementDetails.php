@@ -17,6 +17,8 @@ class SuperannuationLumpSumFollowingRetirementDetails extends LixiDataTransferOb
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'financialPlannerDocumentation' => YesNo::tryFrom(data_get($parameters, 'financialPlannerDocumentation')),
             'superStatementShowingProjectedSuperannuationAmount' => YesNo::tryFrom(data_get($parameters, 'superStatementShowingProjectedSuperannuationAmount')),

@@ -32,6 +32,8 @@ class Registration extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'purchaseMoneySecurityInterest' => YesNo::tryFrom(data_get($parameters, 'purchaseMoneySecurityInterest')),
             'registrationEndDateTime' => $this->parseDate(data_get($parameters, 'registrationEndDateTime')),

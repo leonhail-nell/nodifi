@@ -63,6 +63,8 @@ class Address extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'TBAAddress' => YesNo::tryFrom(data_get($parameters, 'TBAAddress')),
             'australianState' => AuState::tryFrom(data_get($parameters, 'australianState')),

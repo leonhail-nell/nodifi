@@ -13,6 +13,8 @@ class MedicareCard extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'colour' => MedicareCardColour::tryFrom(data_get($parameters, 'colour')),
         ]));

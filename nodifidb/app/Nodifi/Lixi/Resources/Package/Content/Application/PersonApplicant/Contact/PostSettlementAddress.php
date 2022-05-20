@@ -21,6 +21,8 @@ class PostSettlementAddress extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'housingStatus' => HousingStatus::tryFrom(data_get($parameters, 'housingStatus')),
             'startDate' => $this->parseDate(data_get($parameters, 'startDate')),

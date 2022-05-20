@@ -128,6 +128,8 @@ class NonRealEstateAsset extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'contractOfSale' => YesNo::tryFrom(data_get($parameters, 'contractOfSale')),
             'encumbered' => YesNo::tryFrom(data_get($parameters, 'encumbered')),

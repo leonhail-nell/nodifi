@@ -82,6 +82,8 @@ class AgriculturalAsset extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'condition' => Condition::tryFrom(data_get($parameters, 'condition')),
             'cropAreaUnits' => LandAreaUnits::tryFrom(data_get($parameters, 'cropAreaUnits')),

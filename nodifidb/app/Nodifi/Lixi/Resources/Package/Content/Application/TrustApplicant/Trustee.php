@@ -18,6 +18,8 @@ class Trustee extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'appointmentDate' => $this->parseDate(data_get($parameters, 'appointmentDate')),
         ]));

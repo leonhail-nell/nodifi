@@ -31,6 +31,8 @@ class Signature extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'date' => $this->parseDate(data_get($parameters, 'date')),
             'electronicSignature' => YesNo::tryFrom(data_get($parameters, 'electronicSignature')),

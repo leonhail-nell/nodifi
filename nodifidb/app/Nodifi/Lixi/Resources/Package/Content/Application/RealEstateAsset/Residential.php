@@ -20,6 +20,8 @@ class Residential extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'displayHome' => YesNo::tryFrom(data_get($parameters, 'displayHome')),
             'type' => ResidentialType::tryFrom(data_get($parameters, 'type')),

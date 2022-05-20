@@ -36,6 +36,8 @@ class Standard extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'levelType' => LevelType::tryFrom(data_get($parameters, 'levelType')),
             'streetSuffix' => StreetSuffix::tryFrom(data_get($parameters, 'streetSuffix')),

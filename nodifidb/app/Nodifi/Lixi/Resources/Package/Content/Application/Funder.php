@@ -31,6 +31,8 @@ class Funder extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'licenceType' => LicenceType::tryFrom(data_get($parameters, 'licenceType')),
         ]));

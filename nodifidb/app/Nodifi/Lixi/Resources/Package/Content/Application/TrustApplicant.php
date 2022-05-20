@@ -127,6 +127,8 @@ class TrustApplicant extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'OECDCRSStatus' => OecdCRSStatus::tryFrom(data_get($parameters, 'OECDCRSStatus')),
             'applicantType' => ApplicantType::tryFrom(data_get($parameters, 'applicantType')),

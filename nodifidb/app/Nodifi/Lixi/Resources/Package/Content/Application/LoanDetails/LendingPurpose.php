@@ -38,6 +38,8 @@ class LendingPurpose extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'ABSLendingPurposeCode' => AbsLendingPurposeCode::tryFrom(data_get($parameters, 'ABSLendingPurposeCode')),
             'includesRefinancing' => YesNo::tryFrom(data_get($parameters, 'includesRefinancing')),

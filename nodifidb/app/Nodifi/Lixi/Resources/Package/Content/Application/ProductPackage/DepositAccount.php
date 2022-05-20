@@ -30,6 +30,8 @@ class DepositAccount extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'alreadyExists' => YesNo::tryFrom(data_get($parameters, 'alreadyExists')),
             'isApplicantEligible' => YesNo::tryFrom(data_get($parameters, 'isApplicantEligible')),

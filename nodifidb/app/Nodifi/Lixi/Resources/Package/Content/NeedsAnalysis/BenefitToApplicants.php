@@ -13,6 +13,8 @@ class BenefitToApplicants extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'allApplicantsBenefit' => YesNo::tryFrom(data_get($parameters, 'allApplicantsBenefit')),
         ]));

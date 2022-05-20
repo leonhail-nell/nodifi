@@ -17,6 +17,8 @@ class ServicingGuarantee extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'confirmIsBenefitToFamily' => YesNo::tryFrom(data_get($parameters, 'confirmIsBenefitToFamily')),
             'confirmRelationshipToBorrower' => YesNo::tryFrom(data_get($parameters, 'confirmRelationshipToBorrower')),

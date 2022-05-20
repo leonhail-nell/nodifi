@@ -19,6 +19,8 @@ class MaritalStatusDetails extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'maritalStatusChangeDate' => $this->parseDate(data_get($parameters, 'maritalStatusChangeDate')),
             'spouseEarnsIncome' => YesNo::tryFrom(data_get($parameters, 'spouseEarnsIncome')),

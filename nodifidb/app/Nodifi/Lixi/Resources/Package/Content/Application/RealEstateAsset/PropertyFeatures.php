@@ -51,6 +51,8 @@ class PropertyFeatures extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'landAreaUnits' => LandAreaUnits::tryFrom(data_get($parameters, 'landAreaUnits')),
             'poolType' => PoolType::tryFrom(data_get($parameters, 'poolType')),

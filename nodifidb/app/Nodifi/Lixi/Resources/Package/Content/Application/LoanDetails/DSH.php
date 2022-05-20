@@ -19,6 +19,8 @@ class DSH extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'subsidised' => YesNo::tryFrom(data_get($parameters, 'subsidised')),
             'supplement' => YesNo::tryFrom(data_get($parameters, 'supplement')),

@@ -24,6 +24,8 @@ class Security extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'priority' => SecurityPriority::tryFrom(data_get($parameters, 'priority')),
         ]));

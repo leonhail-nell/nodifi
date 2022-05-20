@@ -95,6 +95,8 @@ class Overview extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'SMSFLoan' => YesNo::tryFrom(data_get($parameters, 'SMSFLoan')),
             'applicationType' => ApplicationType::tryFrom(data_get($parameters, 'applicationType')),

@@ -19,6 +19,8 @@ class Diversification extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'diversifiedDate' => $this->parseDate(data_get($parameters, 'diversifiedDate')),
             'isDiversified' => YesNo::tryFrom(data_get($parameters, 'isDiversified')),

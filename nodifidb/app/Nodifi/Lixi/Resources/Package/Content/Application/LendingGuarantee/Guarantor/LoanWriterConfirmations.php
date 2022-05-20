@@ -27,6 +27,8 @@ class LoanWriterConfirmations extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'advisedDocumentsImminentIfSuccessful' => YesNo::tryFrom(data_get($parameters, 'advisedDocumentsImminentIfSuccessful')),
             'advisedIdentificationProcessRequired' => YesNo::tryFrom(data_get($parameters, 'advisedIdentificationProcessRequired')),

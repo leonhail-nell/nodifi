@@ -38,6 +38,8 @@ class Payment extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'GSTOnTermChargesIncluded' => YesNo::tryFrom(data_get($parameters, 'GSTOnTermChargesIncluded')),
             'GSTRebateAmountReplacingPayment' => YesNo::tryFrom(data_get($parameters, 'GSTRebateAmountReplacingPayment')),

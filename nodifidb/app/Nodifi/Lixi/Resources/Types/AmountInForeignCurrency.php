@@ -23,6 +23,8 @@ class AmountInForeignCurrency extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'currencyCode' => CurrencyCode::tryFrom(data_get($parameters, 'currencyCode')),
             'exchangeDateTime' => $this->parseDate(data_get($parameters, 'exchangeDateTime')),

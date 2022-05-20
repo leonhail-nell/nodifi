@@ -23,6 +23,8 @@ class LoanPurpose extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'NCCPStatus' => NccpStatus::tryFrom(data_get($parameters, 'NCCPStatus')),
             'RBALendingPurpose' => RbaLendingPurpose::tryFrom(data_get($parameters, 'RBALendingPurpose')),

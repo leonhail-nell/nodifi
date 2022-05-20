@@ -40,6 +40,8 @@ class OriginalTerm extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'interestOnlyEndDate' => $this->parseDate(data_get($parameters, 'interestOnlyEndDate')),
             'interestType' => InterestType::tryFrom(data_get($parameters, 'interestType')),

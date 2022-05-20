@@ -32,6 +32,8 @@ class FutureRentalIncome extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'grossRentalFrequency' => FrequencyFull::tryFrom(data_get($parameters, 'grossRentalFrequency')),
             'netRentalFrequency' => FrequencyFull::tryFrom(data_get($parameters, 'netRentalFrequency')),

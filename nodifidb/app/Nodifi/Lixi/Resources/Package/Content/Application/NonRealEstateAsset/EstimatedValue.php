@@ -35,6 +35,8 @@ class EstimatedValue extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'balloonRVInputPattern' => BalloonRVInputPattern::tryFrom(data_get($parameters, 'balloonRVInputPattern')),
             'estimateBasis' => EstimateBasisNonRealEstateAsset::tryFrom(data_get($parameters, 'estimateBasis')),

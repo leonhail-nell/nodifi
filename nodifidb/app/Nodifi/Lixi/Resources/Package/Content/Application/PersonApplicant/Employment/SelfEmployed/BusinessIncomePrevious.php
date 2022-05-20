@@ -37,6 +37,8 @@ class BusinessIncomePrevious extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'endDate' => $this->parseDate(data_get($parameters, 'endDate')),
             'hasForeignSourcedIncome' => YesNo::tryFrom(data_get($parameters, 'hasForeignSourcedIncome')),

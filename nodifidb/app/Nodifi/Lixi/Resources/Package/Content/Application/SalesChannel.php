@@ -26,6 +26,8 @@ class SalesChannel extends LixiDataTransferObject
 
     public function __construct(array $parameters = [])
     {
+        $parameters = $this->normalise($parameters);
+
         parent::__construct(array_merge($parameters, [
             'type' => SalesChannelType::tryFrom(data_get($parameters, 'type')),
         ]));
