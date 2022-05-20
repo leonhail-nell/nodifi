@@ -207,6 +207,8 @@ class SalesForceCanvasTest extends TenantedTestCase
             'active' => 'true',
         ]);
 
+        $user->groups()->save(FactoryHelpers::factory('groups')->state('can-own-applications')->make());
+
         $this
             ->post(route('authorise-salesforce-canvas', [
                 'signed_request' => $this->signedContext($payload),

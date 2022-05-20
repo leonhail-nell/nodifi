@@ -4,6 +4,7 @@
 
 use App\Models\Application\Expense;
 use Faker\Generator as Faker;
+use Tests\Concerns\FactoryHelpers;
 
 $factory->define(Expense::class, function (Faker $faker) {
     return [
@@ -25,3 +26,15 @@ $factory->define(Expense::class, function (Faker $faker) {
         'living_other_living_expenses' => $faker->randomFloat(),
     ];
 });
+
+$factory->state(Expense::class, 'with-application', fn () => [
+    'application_id' => FactoryHelpers::factory('applications'),
+]);
+
+$factory
+    ->state(Expense::class, 'null', [])
+    ->afterMakingState(Expense::class, 'null', function (Expense $expense) {
+        foreach (array_keys($expense->getAttributes()) as $attribute) {
+            $expense->setAttribute($attribute, null);
+        }
+    });

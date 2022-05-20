@@ -116,13 +116,11 @@ class AuthoriseSalesForceCanvas extends Controller
      */
     private function ensureUserExists(): void
     {
-        $this->user = Resources::getModel('users')::with('groups')
-            ->firstWhere('username', $this->request->input('nodifiUserData.nodifiUsername'));
-
-        abort_if(is_null($this->user), 400, 'User does not exist.');
-
         // Log in the request user, such that they are attached as the application owner
-        Auth::login($this->user);
+        Auth::login(
+            $this->user = Resources::getModel('users')::with('groups')
+                 ->firstWhere('username', $this->request->input('nodifiUserData.nodifiUsername'))
+        );
     }
 
     private function ensureApplicationExists(): void

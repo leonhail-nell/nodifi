@@ -9,14 +9,14 @@ $factory->define(Group::class, function (Faker $faker) {
     return [
         'name' => $faker->name,
         'slug' => $faker->slug,
-        'active_theme_id' => $faker->unique()->numberBetween(1, 100),
+        'active_theme_id' => $faker->numberBetween(1, 100),
     ];
 });
 
-$factory->state(Group::class, 'can-own-applications', [
+$factory->state(Group::class, 'can-own-applications', fn () => [
     'can_own_applications' => 1,
 ]);
 
-$factory->state(Group::class, 'cannot-own-applications', [
+$factory->state(Group::class, 'cannot-own-applications', fn () => [
     'can_own_applications' => 0,
 ]);

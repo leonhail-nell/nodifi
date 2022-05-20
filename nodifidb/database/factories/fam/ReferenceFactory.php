@@ -4,6 +4,7 @@
 
 use App\Models\Application\Reference;
 use Faker\Generator as Faker;
+use Tests\Concerns\FactoryHelpers;
 
 $factory->define(Reference::class, function (Faker $faker) {
     return [
@@ -16,3 +17,15 @@ $factory->define(Reference::class, function (Faker $faker) {
         'relationship'  => $faker->randomElement(config('values.relationships')),
     ];
 });
+
+$factory->state(Reference::class, 'with-application', fn () => [
+    'application_id' => FactoryHelpers::factory('applications'),
+]);
+
+$factory
+    ->state(Reference::class, 'null', [])
+    ->afterMakingState(Reference::class, 'null', function (Reference $reference) {
+        foreach (array_keys($reference->getAttributes()) as $attribute) {
+            $reference->setAttribute($attribute, null);
+        }
+    });

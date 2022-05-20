@@ -24,7 +24,7 @@ class AdoptApplicationServiceTest extends TenantedTestCase
         $user = $this->b2cUser();
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->state('ownerless')->create();
+        $application = FactoryHelpers::factory('applications')->state('guest')->create();
 
         $this
             ->postJson(route('run-service', 'adopt'), [
@@ -57,7 +57,7 @@ class AdoptApplicationServiceTest extends TenantedTestCase
         Event::fake(TriggeredService::class);
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->state('ownerless')->create();
+        $application = FactoryHelpers::factory('applications')->state('guest')->create();
 
         $this
             ->postJson(route('run-service', 'adopt'), [
@@ -128,7 +128,7 @@ class AdoptApplicationServiceTest extends TenantedTestCase
         Event::fake(TriggeredService::class);
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->state('ownerless')->create();
+        $application = FactoryHelpers::factory('applications')->state('guest')->create();
 
         $this
             ->postJson(route('run-service', 'adopt'), [

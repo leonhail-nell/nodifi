@@ -21,14 +21,14 @@ $factory->define(ValidationRule::class, function (Faker $faker) {
     ];
 });
 
-$factory->state(ValidationRule::class, 'loans', [
+$factory->state(ValidationRule::class, 'loans', fn () => [
     'resource' => 'loans',
 ]);
 
-$factory->state(ValidationRule::class, 'lenient', [
+$factory->state(ValidationRule::class, 'lenient', fn () => [
     'strict' => '0',
 ]);
 
-$factory->state(ValidationRule::class, 'record', [
+$factory->state(ValidationRule::class, 'record', fn () => [
     'level' => 'record',
 ]);

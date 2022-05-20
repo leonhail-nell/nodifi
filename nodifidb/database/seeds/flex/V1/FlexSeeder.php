@@ -21,7 +21,11 @@ class FlexSeeder extends Seeder
         // any newly added records are ADDED TO THE END of their seeding arrays in the BaseData. NEVER INSERT INBETWEEN OR BEFORE existing records. NEVER REMOVE records.
         // Read more in Database\Seeds\Flex\V1\Bits\BaseData
 
-        $this->truncateFlexTables();
+        // The Flex tables will only be truncated when configured to do so. Truncating the tables
+        // always leads to issues with transaction rollback that is used when running tests.
+        if (config('testing.should_truncate_flex')) {
+            $this->truncateFlexTables();
+        }
 
         // seed
 

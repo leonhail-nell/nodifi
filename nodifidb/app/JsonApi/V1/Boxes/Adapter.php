@@ -2,6 +2,7 @@
 
 namespace App\JsonApi\V1\Boxes;
 
+use App;
 use App\Http\Controllers\BoxController;
 use App\Http\Helpers\Boxapi\BoxAppUser;
 use App\JsonApi\V1\FamAdapter;
@@ -13,6 +14,10 @@ class Adapter extends FamAdapter
     protected function created($box)
     {
         parent::created($box);
+
+        if (! config('boxapi.enabled')) {
+            return;
+        }
 
         $boxProcess = new BoxController();
         $boxData = $boxProcess->createFolder($box->application_id);
@@ -28,7 +33,7 @@ class Adapter extends FamAdapter
     {
         parent::updated($box);
 
-        $boxAPI = new BoxAppUser();
+        $boxAPI = App::make(BoxAppUser::class);
 
         $refresh_token = $boxAPI->get_token();
         $iframe_url = config('app.url').'/box/'.$box->folder.'/'.$refresh_token;

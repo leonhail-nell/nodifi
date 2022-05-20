@@ -4,13 +4,15 @@
 
 use App\Models\Application\Loan;
 use Faker\Generator as Faker;
+use Tests\Concerns\FactoryHelpers;
 
 $factory->define(Loan::class, function (Faker $faker) {
     return [
-        'lead_purpose'                     => $faker->word,
+        'lead_purpose'                     => 'Car Loan',
+        'loan_type'                        => 'Asset Finance',
         'lead_loan_amount'                 => $faker->randomFloat(),
         'client_ideal_repayment'           => $faker->randomFloat(),
-        'requested_payment_frequency'      => $faker->word,
+        'requested_payment_frequency'      => 'Weekly',
         'quoted_lender_selected'           => $faker->word,
         'quoted_term_months'               => $faker->randomDigit,
         'quoted_monthly_payments'          => $faker->randomFloat(),
@@ -24,7 +26,7 @@ $factory->define(Loan::class, function (Faker $faker) {
         'quoted_broker_fee'                => $faker->randomFloat(),
         'quoted_account_fee'               => $faker->randomFloat(),
         'submission_comments'              => $faker->sentence(),
-        'sale_type'                        => $faker->name,
+        'sale_type'                        => 'Dealer',
         'sum_purchase_price'               => $faker->randomFloat(),
         'bank_bsb_number'                  => $faker->word,
         'bank_account_name'                => $faker->word,
@@ -39,9 +41,9 @@ $factory->define(Loan::class, function (Faker $faker) {
     ];
 });
 
-$factory->state(Loan::class, 'consumer-individual', [
+$factory->state(Loan::class, 'consumer-individual', fn () => [
     'kind_id' => '2-5',
-    'lead_loan_amount' => 42000,
+    'lead_loan_amount' => 32000,
     'loan_type' => 'Asset Finance',
     'requested_payment_frequency' => 'Monthly',
     'quoted_lender_selected' => 'First Mac',
@@ -55,4 +57,17 @@ $factory->state(Loan::class, 'consumer-individual', [
     'bank_account_number' => 7890123,
     'budgeted_payment_amount' => 29000,
     'finance_for_business_purposes' => 'No',
+    'personal_loan_reason' => 'Motor or Leisure Vehicle',
 ]);
+
+$factory->state(Loan::class, 'with-application', fn () => [
+    'application_id' => FactoryHelpers::factory('applications'),
+]);
+
+$factory
+    ->state(Loan::class, 'null', [])
+    ->afterMakingState(Loan::class, 'null', function (Loan $loan) {
+        foreach (array_keys($loan->getAttributes()) as $attribute) {
+            $loan->setAttribute($attribute, null);
+        }
+    });

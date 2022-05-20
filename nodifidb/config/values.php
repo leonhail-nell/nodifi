@@ -643,6 +643,7 @@ return [
         'Scenario',
         'Price My Car',
         'Dealercell',
+        'Car Buyers',
     ],
     'loan_products' => [
         'Consumer Asset',

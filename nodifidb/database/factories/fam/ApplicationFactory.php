@@ -7,6 +7,7 @@ use App\Models\Application\Group;
 use App\Nodifi\Service;
 use App\Nodifi\Services\CalculateService;
 use Faker\Generator as Faker;
+use Illuminate\Support\Facades\Date;
 use Tests\Concerns\FactoryHelpers;
 
 $factory->define(Application::class, function (Faker $faker) {
@@ -17,9 +18,11 @@ $factory->define(Application::class, function (Faker $faker) {
     ];
 });
 
-$factory->state(Application::class, 'ownerless', [
-    'owner_user_id' => null,
-]);
+$factory->state(Application::class, 'guest', function () {
+    return [
+        'owner_user_id' => null,
+    ];
+});
 
 $factory->state(Application::class, 'ungrouped', [
     'group_id' => null,
@@ -27,7 +30,7 @@ $factory->state(Application::class, 'ungrouped', [
 
 $factory->state(Application::class, 'owned', function () {
     return [
-        'owner_user_id' => FactoryHelpers::factory('users'),
+        'owner_user_id' => FactoryHelpers::factory('users')->state('active'),
     ];
 });
 
@@ -36,6 +39,217 @@ $factory->state(Application::class, 'grouped', function () {
         'group_id' => FactoryHelpers::factory('groups'),
     ];
 });
+
+$factory
+    ->state(Application::class, 'draft', fn () => [
+        'archived_at' => null,
+    ])
+    ->afterCreatingState(Application::class, 'draft', function (Application $application) {
+        $application->sub()->create();
+        $application->users()->attach($application->owner_user_id);
+    });
+
+$factory
+    ->state(Application::class, 'submitted', fn () => [
+        'archived_at' => null,
+    ])
+    ->afterCreatingState(Application::class, 'submitted', function (Application $application) {
+        $application->sub()->save(FactoryHelpers::factory('subs')->state('submitted')->make());
+        $application->users()->attach($application->owner_user_id);
+    });
+
+$factory
+    ->state(Application::class, 'settled', fn () => [
+        'archived_at' => null,
+    ])
+    ->afterCreatingState(Application::class, 'settled', function (Application $application) {
+        $application->sub()->save(FactoryHelpers::factory('subs')->state('settled')->make());
+        $application->users()->attach($application->owner_user_id);
+    });
+
+$factory
+    ->state(Application::class, 'lost', fn () => [
+        'archived_at' => null,
+    ])
+    ->afterCreatingState(Application::class, 'lost', function (Application $application) {
+        $application->sub()->save(FactoryHelpers::factory('subs')->state('lost')->make());
+        $application->users()->attach($application->owner_user_id);
+    });
+
+$factory
+    ->state(Application::class, 'archived', fn () => [
+        'archived_at' => Date::now(),
+    ])
+    ->afterCreatingState(Application::class, 'archived', function (Application $application) {
+        $application->users()->attach($application->owner_user_id);
+    });
+
+$factory
+    ->state(Application::class, 'scenario', fn () => [
+        'archived_at' => null,
+    ])
+    ->afterCreatingState(Application::class, 'scenario', function (Application $application) {
+        $application->sub()->save(FactoryHelpers::factory('subs')->state('scenario')->make());
+        $application->users()->attach($application->owner_user_id);
+    });
+
+$factory
+    ->state(Application::class, 'with-addresses', fn () => [])
+    ->afterCreatingState(Application::class, 'with-addresses', function (Application $application) {
+        $application->addresses()->save(
+            FactoryHelpers::factory('addresses')->make()
+        );
+    });
+
+$factory
+    ->state(Application::class, 'with-assets', fn () => [])
+    ->afterCreatingState(Application::class, 'with-assets', function (Application $application) {
+        $application->assets()->save(
+            FactoryHelpers::factory('assets')->make()
+        );
+    });
+
+$factory
+    ->state(Application::class, 'with-box', fn () => [])
+    ->afterCreatingState(Application::class, 'with-box', function (Application $application) {
+        $application->box()->save(
+            FactoryHelpers::factory('boxes')->make()
+        );
+    });
+
+$factory
+    ->state(Application::class, 'with-businesses', fn () => [])
+    ->afterCreatingState(Application::class, 'with-businesses', function (Application $application) {
+        $application->businesses()->save(
+            FactoryHelpers::factory('businesses')->make()
+        );
+    });
+
+$factory
+    ->state(Application::class, 'with-expenses', fn () => [])
+    ->afterCreatingState(Application::class, 'with-expenses', function (Application $application) {
+        $application->expenses()->save(
+            FactoryHelpers::factory('expenses')->make()
+        );
+    });
+
+$factory
+    ->state(Application::class, 'with-incomes', fn () => [])
+    ->afterCreatingState(Application::class, 'with-incomes', function (Application $application) {
+        $application->incomes()->save(
+            FactoryHelpers::factory('incomes')->make()
+        );
+    });
+
+$factory
+    ->state(Application::class, 'with-liabilities', fn () => [])
+    ->afterCreatingState(Application::class, 'with-liabilities', function (Application $application) {
+        $application->liabilities()->save(
+            FactoryHelpers::factory('liabilities')->make()
+        );
+    });
+
+$factory
+    ->state(Application::class, 'with-loan', fn () => [])
+    ->afterCreatingState(Application::class, 'with-loan', function (Application $application) {
+        $application->loan()->create();
+    });
+
+$factory
+    ->state(Application::class, 'with-occupancies', fn () => [])
+    ->afterCreatingState(Application::class, 'with-occupancies', function (Application $application) {
+        $application->occupancies()->save(
+            FactoryHelpers::factory('occupancies')->make()
+        );
+    });
+
+$factory
+    ->state(Application::class, 'with-parts', fn () => [])
+    ->afterCreatingState(Application::class, 'with-parts', function (Application $application) {
+        $application->parts()->save(
+            FactoryHelpers::factory('parts')->make()
+        );
+    });
+
+$factory
+    ->state(Application::class, 'with-people', fn () => [])
+    ->afterCreatingState(Application::class, 'with-people', function (Application $application) {
+        $application->people()->save(
+            FactoryHelpers::factory('people')->make()
+        );
+    });
+
+$factory
+    ->state(Application::class, 'with-purchases', fn () => [])
+    ->afterCreatingState(Application::class, 'with-purchases', function (Application $application) {
+        $application->purchases()->save(
+            FactoryHelpers::factory('purchases')->make()
+        );
+    });
+
+$factory
+    ->state(Application::class, 'with-references', fn () => [])
+    ->afterCreatingState(Application::class, 'with-references', function (Application $application) {
+        $application->references()->save(
+            FactoryHelpers::factory('references')->make()
+        );
+    });
+
+$factory
+    ->state(Application::class, 'with-bid', fn () => [])
+    ->afterCreatingState(Application::class, 'with-bid', function (Application $application) {
+        $application->bid()->save(
+            FactoryHelpers::factory('bids')->make()
+        );
+    });
+
+$factory
+    ->state(Application::class, 'with-bidLenders', fn () => [])
+    ->afterCreatingState(Application::class, 'with-bidLenders', function (Application $application) {
+        $application->bid()->save(
+            FactoryHelpers::factory('bids')->make()
+        )->bidLenders()->save(
+            FactoryHelpers::factory('bid-lenders')->make()
+        );
+    });
+
+$factory
+    ->state(Application::class, 'with-leads', fn () => [])
+    ->afterCreatingState(Application::class, 'with-leads', function (Application $application) {
+        $application->leads()->save(
+            FactoryHelpers::factory('leads')->make()
+        );
+    });
+
+$factory
+    ->state(Application::class, 'with-lenderSubs', fn () => [])
+    ->afterCreatingState(Application::class, 'with-lenderSubs', function (Application $application) {
+        $application->lenderSubs()->save(
+            FactoryHelpers::factory('lender-subs')->make()
+        );
+    });
+
+$factory
+    ->state(Application::class, 'where-is-barney', fn () => [
+        'archived_at' => null,
+    ])
+    ->afterCreatingState(Application::class, 'where-is-barney', function (Application $application) {
+        $application->sub()->create();
+        $application->leads()->save(FactoryHelpers::factory('leads')->make([
+            'name' => 'Barney Rubble',
+            'person_1_first_name' => 'Barney',
+            'person_1_last_name' => 'Barneyson',
+        ]));
+        $application->businesses()->save(FactoryHelpers::factory('businesses')->make([
+            'business_legal_name' => 'Barnacle Barney and Sons',
+            'registered_business_name' => 'Barney Barnacle Pty Ltd',
+        ]));
+        $application->people()->save(FactoryHelpers::factory('people')->make([
+            'first_name' => 'Barney',
+            'last_name' => 'Stinson',
+        ]));
+        $application->users()->attach($application->owner_user_id);
+    });
 
 $factory
     ->state(Application::class, 'consumer-individual', function () {
@@ -69,7 +283,7 @@ $factory
 
         /** @var \App\Models\Application\Occupancy $occupancy */
         $occupancy = $application->occupancies()->save(
-            FactoryHelpers::factory('occupancies')->make()
+            FactoryHelpers::factory('occupancies')->state('current')->make()
         );
 
         $occupancy->address()->associate($address);
