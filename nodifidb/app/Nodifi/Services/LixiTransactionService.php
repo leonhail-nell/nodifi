@@ -29,9 +29,9 @@ class LixiTransactionService extends Service
                 'required',
                 function ($attribute, $value, $fail) {
                     try {
-                        $package = new LixiPackage($value);
+                        new LixiPackage($value);
                     } catch (Throwable $e) {
-                        $fail("Could not parse Lixi package: {$e->getMessage()}");
+                        $fail('Could not parse Lixi package. Please check your payload and try again.');
                     }
                 },
             ],
