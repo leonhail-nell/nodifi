@@ -50,6 +50,7 @@ class AgriculturalAssetType extends Enum
             'cropsHay' => 'Crops / Hay',
             'fencing' => 'Fencing',
             'fertiliserSlurry' => 'Fertiliser / Slurry',
+            'GPSLaserLevelling' => 'GPS / Laser / Levelling',
             'handlingStorage' => 'Handling / Storage',
             'harvesterHeader' => 'Harvester / Header',
             'irrigation' => 'Irrigation',

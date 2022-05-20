@@ -31,6 +31,7 @@ class EstimateBasisRealEstateAsset extends Enum
             'certifiedValuation' => 'Certified Valuation',
             'contractOfSale' => 'Contract of Sale',
             'electronicValuation' => 'Electronic Valuation',
+            'RPData' => 'RP Data',
             'ratesNotice' => 'Rates Notice',
         ];
     }

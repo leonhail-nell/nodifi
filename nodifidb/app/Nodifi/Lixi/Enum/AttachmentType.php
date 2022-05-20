@@ -302,6 +302,9 @@ class AttachmentType extends Enum
     protected static function values(): array
     {
         return [
+            'ABNRegistrationCertificate' => 'ABN Registration Certificate',
+            'ATONoticeofAssessment' => 'ATO Notice of Assessment',
+            'ATOPortalStatement' => 'ATO Portal Statement',
             'acknowledgmentOfIndependentLegalAdvice' => 'Acknowledgment of Independent Legal Advice',
             'applicationRecommendations' => 'Application Recommendations',
             'australianBirthCertificate' => 'Australian Birth Certificate',
@@ -310,6 +313,7 @@ class AttachmentType extends Enum
             'australianPassport' => 'Australian Passport',
             'australianPhotoFirearmsLicence' => 'Australian Photo Firearms Licence',
             'australianTaxationOfficeCorrespondence(withTFN)' => 'Australian Taxation Office Correspondence (with TFN)',
+            'BASStatement' => 'BAS Statement',
             'balanceSheet' => 'Balance Sheet',
             'bankLetter' => 'Bank Letter',
             'bankStatement' => 'Bank Statement',
@@ -386,9 +390,11 @@ class AttachmentType extends Enum
             'marriageCertificate' => 'Marriage Certificate',
             'medicareCard' => 'Medicare Card',
             'motorVehicleRegistrationOrInsurancePapers' => 'Motor Vehicle Registration or Insurance Papers',
+            'NRASLeaseAgreement' => 'NRAS Lease Agreement',
             'nationalIdentityCard' => 'National Identity Card',
             'offerAndAcceptance' => 'Offer and Acceptance',
             'other' => 'Other',
+            'PAYGSummary' => 'PAYG Summary',
             'partnershipAgreement' => 'Partnership Agreement',
             'paymentReceipt' => 'Payment Receipt',
             'payslip' => 'Payslip',
@@ -411,6 +417,8 @@ class AttachmentType extends Enum
             'refugeeTravelDocument' => 'Refugee Travel Document',
             'rentalAppraisal' => 'Rental Appraisal',
             'rentalStatement' => 'Rental Statement',
+            'SMSFAuditorsReport' => "SMSF Auditor's Report",
+            'SMSFInvestmentStrategy' => 'SMSF Investment Strategy',
             'serviceabilityResultDocument' => 'Serviceability Result Document',
             'serviceabilitySpreadsheet' => 'Serviceability Spreadsheet',
             'settlementStatement' => 'Settlement Statement',

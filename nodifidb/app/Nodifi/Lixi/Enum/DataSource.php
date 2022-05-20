@@ -13,4 +13,10 @@ use App\Nodifi\Lixi\Enum;
  */
 class DataSource extends Enum
 {
+    protected static function values(): array
+    {
+        return [
+            'RPData' => 'RP Data',
+        ];
+    }
 }

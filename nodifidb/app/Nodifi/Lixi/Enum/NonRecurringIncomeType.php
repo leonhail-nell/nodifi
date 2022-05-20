@@ -20,6 +20,7 @@ class NonRecurringIncomeType extends Enum
     protected static function values(): array
     {
         return [
+            'ATOCashBoosts' => 'ATO Cash Boosts',
             'oneOffGovernmentSupplement' => 'One Off Government Supplement',
             'other' => 'Other',
             'saleOfBusinessAsset' => 'Sale of Business Asset',

@@ -18,6 +18,7 @@ class RuralType extends Enum
     protected static function values(): array
     {
         return [
+            '8HectaresorLess' => '8 Hectares or Less',
             'over40Hectares' => 'Over 40 Hectares',
             'over8LessThan40Hectares' => 'Over 8 Less than 40 Hectares',
         ];

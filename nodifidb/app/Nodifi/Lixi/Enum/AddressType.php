@@ -20,7 +20,9 @@ class AddressType extends Enum
     protected static function values(): array
     {
         return [
+            'DXBox' => 'DX Box',
             'nonStandard' => 'Non Standard',
+            'POBoxorBag' => 'PO Box or Bag',
             'standard' => 'Standard',
         ];
     }

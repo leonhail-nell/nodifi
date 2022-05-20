@@ -6,7 +6,7 @@ use App\Nodifi\Lixi\Enum;
 
 /**
  * @method static self borrower()
- * @method static self borrowerandGuarantor()
+ * @method static self borrowerAndGuarantor()
  * @method static self guarantor()
  *
  * @method static bool isBorrower(int|string $value = null)

@@ -190,6 +190,8 @@ class EventNameApplicationInstructions extends Enum
             'employmentCheckCompleted' => 'Employment Check Completed',
             'employmentCheckDelayed' => 'Employment Check Delayed',
             'errorOnSubmission' => 'Error on Submission',
+            'LMIOrdered' => 'LMI Ordered',
+            'LMIResponseReceived' => 'LMI Response Received',
             'loanDocumentsCertifiedForSettlement' => 'Loan Documents Certified for Settlement',
             'loanDocumentsErrorMessageReturned' => 'Loan Documents Error Message Returned',
             'loanDocumentsFollowUp' => 'Loan Documents Follow Up',

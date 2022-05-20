@@ -16,6 +16,7 @@ class IncomeDocumentationType extends Enum
     protected static function values(): array
     {
         return [
+            'ATOIncomeStatement' => 'ATO Income Statement',
             'companyFinancials' => 'Company Financials',
         ];
     }

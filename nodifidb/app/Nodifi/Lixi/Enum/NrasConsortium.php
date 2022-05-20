@@ -40,6 +40,7 @@ class NrasConsortium extends Enum
     protected static function values(): array
     {
         return [
+            '4WallsLtd' => '4 Walls Ltd',
             'acceleratedWealthSystems(Quantum)' => 'Accelerated Wealth Systems (Quantum)',
             'affordableHousingConsultingPtyLtd' => 'Affordable Housing Consulting Pty Ltd',
             'affordableManagementCorporationPtyLtd' => 'Affordable Management Corporation Pty Ltd',

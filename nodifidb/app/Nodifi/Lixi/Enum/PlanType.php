@@ -95,6 +95,7 @@ class PlanType extends Enum
             'depositedPlan' => 'Deposited Plan',
             'diagram' => 'Diagram',
             'filedPlan' => 'Filed Plan',
+            'GROPlan' => 'GRO Plan',
             'groupTitlePlan' => 'Group Title Plan',
             'groupTitlePlanOfAmalgamation' => 'Group Title Plan of Amalgamation',
             'groupTitlePlanOfResubdivision' => 'Group Title Plan of Resubdivision',

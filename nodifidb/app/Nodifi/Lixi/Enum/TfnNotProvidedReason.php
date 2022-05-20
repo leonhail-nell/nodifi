@@ -13,4 +13,11 @@ use App\Nodifi\Lixi\Enum;
  */
 class TfnNotProvidedReason extends Enum
 {
+    protected static function values(): array
+    {
+        return [
+            'TFNNotDisclosed' => 'TFN Not Disclosed',
+            'TFNNotIssued' => 'TFN Not Issued',
+        ];
+    }
 }

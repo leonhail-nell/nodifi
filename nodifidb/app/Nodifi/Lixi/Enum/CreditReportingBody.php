@@ -18,6 +18,7 @@ class CreditReportingBody extends Enum
     protected static function values(): array
     {
         return [
+            'DandB' => 'D and B',
             'experian' => 'Experian',
             'veda' => 'Veda',
         ];

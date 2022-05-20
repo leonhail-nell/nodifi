@@ -124,6 +124,7 @@ class FeeType extends Enum
             'mortgageRegistration' => 'Mortgage Registration',
             'motorVehicleInsurance' => 'Motor Vehicle Insurance',
             'other' => 'Other',
+            'PPSRFee' => 'PPSR Fee',
             'packageFee' => 'Package Fee',
             'rateLockFee' => 'Rate Lock Fee',
             'reDocumentationFee' => 'Re-documentation Fee',

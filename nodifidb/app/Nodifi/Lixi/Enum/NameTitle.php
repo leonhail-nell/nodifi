@@ -48,6 +48,7 @@ class NameTitle extends Enum
             'mx' => 'Mx',
             'other' => 'Other',
             'prof' => 'Prof',
+            'RHon' => 'R Hon',
             'rev' => 'Rev',
             'sir' => 'Sir',
         ];

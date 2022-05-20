@@ -19,6 +19,7 @@ class RentalIncomeBasis extends Enum
     {
         return [
             'applicantEstimate' => 'Applicant Estimate',
+            'RPData' => 'RP Data',
             'tenancyAgreement' => 'Tenancy Agreement',
         ];
     }
