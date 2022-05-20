@@ -25,7 +25,7 @@ class OtherCommitmentCategory extends Enum
             'childMaintenance' => 'living-family-maintenance',
             'childAndSpousalMaintenance' => 'living-family-maintenance',
             'other' => 'living-other-living-expenses',
-        ], $this->label) ?: $this->value;
+        ][$this->label] ?: $this->value;
     }
 
     public function expense(): ?string
