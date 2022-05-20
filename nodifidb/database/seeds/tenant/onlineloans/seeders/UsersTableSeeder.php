@@ -221,7 +221,7 @@ class UsersTableSeeder extends UserSeeder
                     'username' 			=> 'carbuyers.user1',
                     'email'    			=> 'carbuyers.user1@nodifi.com.au',
                     'password' 			=> 'Sa0p|iE;w\VTu^#n/~Km',
-                    'roles'				=> ['5-1','1-1'],
+                    'roles'				=> ['5-1'],
                     'user_settings'		=> [
                         'bid' => 0,
                         'b2b' => 1,
