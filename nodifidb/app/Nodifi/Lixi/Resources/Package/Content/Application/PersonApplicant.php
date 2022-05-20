@@ -2,7 +2,6 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
@@ -14,6 +13,7 @@ use App\Nodifi\Lixi\Enum\KinRelationship;
 use App\Nodifi\Lixi\Enum\MaritalStatus;
 use App\Nodifi\Lixi\Enum\ResidencyStatus;
 use App\Nodifi\Lixi\Enum\YesNo;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Contact;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\DocumentationInstructions;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\ExistingCustomer;
@@ -278,6 +278,19 @@ class PersonApplicant extends LixiDataTransferObject
             'underDuress' => YesNo::tryFrom(data_get($parameters, 'underDuress')),
             'understandApplication' => YesNo::tryFrom(data_get($parameters, 'understandApplication')),
         ]));
+    }
+
+    public function toNodifi(): array
+    {
+        return [
+            'first_name' => optional($this->personName)->firstName,
+            'middle_name' => optional($this->personName)->middleNames,
+            'last_name' => optional($this->personName)->surname,
+            'date_of_birth' => optional($this->dateOfBirth)->format('Y-m-d'),
+            'primary_country_of_citizenship' => optional($this->citizenship)->toNodifi(),
+            'gender' => optional($this->gender)->toNodifi(),
+            'marital_status' => optional($this->maritalStatus)->toNodifi(),
+        ];
     }
 
     public function references(): array
