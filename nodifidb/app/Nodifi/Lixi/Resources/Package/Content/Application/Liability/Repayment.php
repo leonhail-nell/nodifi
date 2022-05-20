@@ -62,7 +62,7 @@ class Repayment extends LixiDataTransferObject
     public function toMonthly(): float
     {
         if ($this->repaymentFrequency->isMonthly()) {
-            return (float) $this->repaymentAmount;
+            return (float) round($this->repaymentAmount, 2);
         }
 
         switch (true) {
@@ -71,7 +71,7 @@ class Repayment extends LixiDataTransferObject
             case $this->repaymentFrequency->isHalfYearly(): $multiplier = 2; break;
             case $this->repaymentFrequency->isQuarterly(): $multiplier = 4; break;
             case $this->repaymentFrequency->isWeekly(): $multiplier = 52; break;
-            default: $multiplier = 1;
+            default: $multiplier = 1; break;
         }
 
         return round(bcdiv(bcmul($this->repaymentAmount, $multiplier, 3), 12, 3), 2);
