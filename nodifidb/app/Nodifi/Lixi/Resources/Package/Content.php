@@ -8,7 +8,7 @@ use App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis;
 
 class Content extends LixiDataTransferObject
 {
-    public ?Application $application;
+    public Application $application;
 
     public ?NeedsAnalysis $needsAnalysis;
 

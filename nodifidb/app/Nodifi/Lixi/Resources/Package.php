@@ -2,9 +2,9 @@
 
 namespace App\Nodifi\Lixi\Resources;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\Enum\YesNo;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Package\Content;
 use App\Nodifi\Lixi\Resources\Package\Instructions;
 use App\Nodifi\Lixi\Resources\Package\Publisher;
@@ -18,7 +18,7 @@ class Package extends LixiDataTransferObject
     /** @var \App\Nodifi\Lixi\Resources\Package\Attachment[]|null */
     public ?array $attachment;
 
-    public ?Content $content;
+    public Content $content;
 
     public ?Instructions $instructions;
 
