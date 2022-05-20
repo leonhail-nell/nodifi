@@ -19,6 +19,8 @@ class PersonApplicantTest extends MappingTest
             'primary_country_of_citizenship' => 'AU',
             'gender' => 'Male',
             'marital_status' => 'Married',
+            'email' => 'elliot.bloem+1@nodifi.com.au',
+            'mobile_phone' => '0419845874',
         ], $applicant->toNodifi());
     }
 }
