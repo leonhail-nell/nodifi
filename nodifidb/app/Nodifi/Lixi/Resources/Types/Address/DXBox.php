@@ -12,8 +12,12 @@ class DXBox extends LixiDataTransferObject
 
     public ?string $provider;
 
-    public function formatted(): string
+    public function toNodifi(): array
     {
-        return trim("{$this->provider} {$this->number} {$this->exchange}");
+        return [
+            'street_number' => null,
+            'street_name' => trim("{$this->provider} {$this->number} {$this->exchange}"),
+            'street_type' => null,
+        ];
     }
 }

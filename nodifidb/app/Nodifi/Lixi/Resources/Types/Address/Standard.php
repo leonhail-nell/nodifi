@@ -18,21 +18,21 @@ class Standard extends LixiDataTransferObject
 
     public ?string $lotSection;
 
-    public ?UnitType $unitType;
-
-    public ?string $unit;
-
-    public ?string $toUnitNumber;
-
-    public ?string $toStreetNumber;
-
-    public ?StreetType $streetType;
-
-    public ?StreetSuffix $streetSuffix;
+    public ?string $streetName;
 
     public ?string $streetNumber;
 
-    public ?string $streetName;
+    public ?StreetSuffix $streetSuffix;
+
+    public ?StreetType $streetType;
+
+    public ?string $toStreetNumber;
+
+    public ?string $toUnitNumber;
+
+    public ?string $unit;
+
+    public ?UnitType $unitType;
 
     public function __construct(array $parameters = [])
     {
@@ -56,13 +56,30 @@ class Standard extends LixiDataTransferObject
             $result .= $this->lotSection.PHP_EOL;
         }
 
+        $result .= $this->level();
+        $result .= $this->unit();
+        $result .= $this->streetNumber();
+        $result .= rtrim(" {$this->streetName} {$this->streetType->toNodifi()}");
+
+        return $result;
+    }
+
+    public function level(): ?string
+    {
         if (! blank($this->levelType) || ! blank($this->level)) {
-            $result .= trim("{$this->levelType->value} {$this->level}").PHP_EOL;
+            return trim("{$this->levelType->toNodifi()} {$this->level}").PHP_EOL;
         }
+
+        return null;
+    }
+
+    public function unit(): ?string
+    {
+        $result = '';
 
         if (! blank($this->unit)) {
             if (! blank($this->unitType)) {
-                $result .= "{$this->unitType} ";
+                $result .= "{$this->unitType->toNodifi()} ";
             }
 
             $result .= "{$this->unit}";
@@ -74,18 +91,43 @@ class Standard extends LixiDataTransferObject
             $result .= ', ';
         }
 
+        return $result;
+    }
+
+    public function streetNumber(): ?string
+    {
+        $result = $this->level();
+        $result .= $this->unit();
         $result .= " {$this->streetNumber}";
 
         if (! blank($this->toStreetNumber)) {
             $result .= " - {$this->toStreetNumber}";
         }
 
-        $result .= " {$this->streetName} {$this->streetType}";
+        return trim($result);
+    }
 
-        if (! blank($this->streetSuffix)) {
-            $result .= " {$this->streetSuffix} ";
+    public function streetType(): ?string
+    {
+        $result = '';
+
+        if (! blank($this->streetType)) {
+            $result .= $this->streetType->toNodifi();
         }
 
-        return $result;
+        if (! blank($this->streetSuffix)) {
+            $result .= " {$this->streetSuffix->toNodifi()}";
+        }
+
+        return trim($result);
+    }
+
+    public function toNodifi(): array
+    {
+        return [
+            'street_number' => $this->streetNumber(),
+            'street_name' => $this->streetName,
+            'street_type' => $this->streetType(),
+        ];
     }
 }

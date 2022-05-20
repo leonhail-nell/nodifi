@@ -20,8 +20,16 @@ class POBox extends LixiDataTransferObject
         ]));
     }
 
-    public function formatted(): string
+    public function toNodifi(): array
     {
-        return trim("{$this->type} {$this->number} {$this->exchange}");
+        return [
+            'street_number' => null,
+            'street_name' => trim(vsprintf('%s%s%s', [
+                ! blank($this->type) ? $this->type->toNodifi() : null,
+                $this->number,
+                $this->exchange,
+            ])),
+            'street_type' => null,
+        ];
     }
 }

@@ -10,8 +10,12 @@ class DeliveryPoint extends LixiDataTransferObject
 
     public ?string $identifierBarcode;
 
-    public function formatted(): string
+    public function toNodifi(): array
     {
-        return trim("{$this->identifier} {$this->identifierBarcode}");
+        return [
+            'street_number' => null,
+            'street_name' => trim("{$this->identifier} {$this->identifierBarcode}"),
+            'street_type' => null,
+        ];
     }
 }

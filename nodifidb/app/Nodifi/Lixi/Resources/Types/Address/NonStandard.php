@@ -10,8 +10,12 @@ class NonStandard extends LixiDataTransferObject
 
     public ?string $line2;
 
-    public function formatted(): string
+    public function toNodifi(): array
     {
-        return trim($this->line1.PHP_EOL.$this->line2);
+        return [
+            'street_number' => null,
+            'street_name' => trim("{$this->line1} {$this->line2}"),
+            'street_type' => null,
+        ];
     }
 }
