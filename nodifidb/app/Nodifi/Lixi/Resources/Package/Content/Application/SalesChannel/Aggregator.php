@@ -13,13 +13,13 @@ class Aggregator extends LixiDataTransferObject
 
     public ?string $ABN;
 
-    public ?string $CRMReferenceNumber;
-
     public ?string $accreditationNumber;
 
     public ?string $companyName;
 
     public ?Contact $contact;
+
+    public ?string $CRMReferenceNumber;
 
     public ?string $licenceNumber;
 

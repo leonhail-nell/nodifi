@@ -16,13 +16,13 @@ class Term extends LixiDataTransferObject
 {
     use ParsesDates;
 
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\Term\DistinctLoanPeriod[]|null */
+    public ?array $distinctLoanPeriod;
+
     /** @var float|int|null */
     public $GSTOnTermCharges;
 
     public ?YesNo $GSTOnTermChargesCapitalised;
-
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\Term\DistinctLoanPeriod[]|null */
-    public ?array $distinctLoanPeriod;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\Term\InterestOnlyReason[]|null */
     public ?array $interestOnlyReason;

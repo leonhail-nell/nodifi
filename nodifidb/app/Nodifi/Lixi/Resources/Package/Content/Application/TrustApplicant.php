@@ -33,12 +33,6 @@ class TrustApplicant extends LixiDataTransferObject
 
     public ?string $ABN;
 
-    public ?string $CRMReferenceNumber;
-
-    public ?string $LOSReferenceNumber;
-
-    public ?OecdCRSStatus $OECDCRSStatus;
-
     public ?ApplicantType $applicantType;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\TrustApplicant\BeneficialOwner[]|null */
@@ -56,6 +50,8 @@ class TrustApplicant extends LixiDataTransferObject
     public ?Contact $contact;
 
     public ?CountryCode $countryEstablished;
+
+    public ?string $CRMReferenceNumber;
 
     public ?string $customerTypeCode;
 
@@ -93,9 +89,13 @@ class TrustApplicant extends LixiDataTransferObject
 
     public ?YesNo $isExistingCustomer;
 
+    public ?string $LOSReferenceNumber;
+
     public ?int $numberOfBeneficiaries;
 
     public ?int $numberOfTrustees;
+
+    public ?OecdCRSStatus $OECDCRSStatus;
 
     public ?YesNo $primaryApplicant;
 
@@ -112,14 +112,14 @@ class TrustApplicant extends LixiDataTransferObject
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\TrustApplicant\TrustDeedVariation[]|null */
     public ?array $trustDeedVariation;
 
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\TrustApplicant\Trustee[]|null */
+    public ?array $trustee;
+
     public ?string $trustName;
 
     public ?TrustPurpose $trustPurpose;
 
     public ?TrustStructure $trustStructure;
-
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\TrustApplicant\Trustee[]|null */
-    public ?array $trustee;
 
     public ?DateTimeImmutable $vestingDate;
 

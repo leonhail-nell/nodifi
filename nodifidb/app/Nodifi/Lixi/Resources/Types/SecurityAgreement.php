@@ -9,9 +9,9 @@ class SecurityAgreement extends LixiDataTransferObject
 {
     public ?YesNo $held;
 
-    public ?string $type;
-
     public ?YesNo $toBeDischarged;
+
+    public ?string $type;
 
     public function __construct(array $parameters = [])
     {

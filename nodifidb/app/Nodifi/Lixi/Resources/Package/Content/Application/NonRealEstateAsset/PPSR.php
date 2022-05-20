@@ -9,15 +9,15 @@ use App\Nodifi\Lixi\Enum\YesNo;
 
 class PPSR extends LixiDataTransferObject
 {
-    public ?YesNo $PMSI;
-
-    public ?YesNo $PPSRegistrable;
-
     public ?CollateralClass $collateralClass;
 
     public ?CollateralType $collateralType;
 
     public ?string $descriptionOfProceeds;
+
+    public ?YesNo $PMSI;
+
+    public ?YesNo $PPSRegistrable;
 
     public ?YesNo $proceedsToBeClaimed;
 

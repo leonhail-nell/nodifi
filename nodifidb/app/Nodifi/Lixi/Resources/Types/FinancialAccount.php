@@ -17,13 +17,13 @@ class FinancialAccount extends LixiDataTransferObject
 
     public ?string $accountTypeName;
 
+    public ?BranchDomicile $branchDomicile;
+
     public ?string $BSB;
 
     public ?FinancialInstitution $financialInstitution;
 
     public ?string $otherFIName;
-
-    public ?BranchDomicile $branchDomicile;
 
     public function __construct(array $parameters = [])
     {

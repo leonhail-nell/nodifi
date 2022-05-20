@@ -14,10 +14,10 @@ class EstimatedValue extends LixiDataTransferObject
 
     public ?EstimateBasisRealEstateAsset $estimateBasis;
 
-    public ?EstimateMethodology $estimateMethodology;
-
     /** @var float|int|null */
     public $estimatedCGTLiability;
+
+    public ?EstimateMethodology $estimateMethodology;
 
     /** @var float|int|null */
     public $value;

@@ -2,16 +2,14 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\Declarations;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Enum\YesNo;
 use DateTimeImmutable;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class BrokerDeclarations extends FlexibleDataTransferObject
+class BrokerDeclarations extends LixiDataTransferObject
 {
     use ParsesDates;
-
-    public ?YesNo $LMIApplicableAndExplainedToTheApplicant;
 
     public ?YesNo $applicantIsTheSamePersonShownInThePhotograph;
 
@@ -44,6 +42,8 @@ class BrokerDeclarations extends FlexibleDataTransferObject
     public ?string $interestOnlyRisksExplainedDescription;
 
     public ?YesNo $lenderInformedAboutAdditionalRequirementAndInformation;
+
+    public ?YesNo $LMIApplicableAndExplainedToTheApplicant;
 
     public ?YesNo $productMeetsApplicantRequirements;
 

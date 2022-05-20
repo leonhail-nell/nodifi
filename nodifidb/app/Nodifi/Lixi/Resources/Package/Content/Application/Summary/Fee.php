@@ -24,12 +24,6 @@ class Fee extends LixiDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
-    /** @var float|int|null */
-    public $GSTAmount;
-
-    /** @var float|int|null */
-    public $ITCAmount;
-
     public ?FinancialAccount $accountNumber;
 
     /** @var float|int|null */
@@ -49,19 +43,25 @@ class Fee extends LixiDataTransferObject
 
     public ?FrequencyFull $frequency;
 
+    /** @var float|int|null */
+    public $GSTAmount;
+
     public ?YesNo $isDisclosed;
 
     public ?YesNo $isEstimated;
+
+    /** @var float|int|null */
+    public $ITCAmount;
 
     public ?int $numberOfRepeats;
 
     public ?YesNo $paid;
 
-    public ?PayFeesFrom $payFeesFrom;
-
     public ?string $payableTo;
 
     public ?FinancialAccount $payableToAccount;
+
+    public ?PayFeesFrom $payFeesFrom;
 
     public ?FeePaymentTiming $paymentTiming;
 

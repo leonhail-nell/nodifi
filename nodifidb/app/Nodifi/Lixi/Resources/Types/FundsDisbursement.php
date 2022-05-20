@@ -22,18 +22,18 @@ class FundsDisbursement extends LixiDataTransferObject
 
     public ?string $x_Address;
 
+    public ?FinancialAccount $accountNumber;
+
     /** @var float|int|null */
     public $amount;
+
+    public ?BillerDetails $billerDetails;
 
     public ?string $companyName;
 
     public ?DateTimeImmutable $disbursementDate;
 
     public ?SurplusFundsDisbursementMethod $method;
-
-    public ?FinancialAccount $accountNumber;
-
-    public ?BillerDetails $billerDetails;
 
     public ?PersonName $personName;
 

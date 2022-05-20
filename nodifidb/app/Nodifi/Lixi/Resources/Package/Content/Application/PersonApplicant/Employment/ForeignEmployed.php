@@ -22,8 +22,6 @@ class ForeignEmployed extends LixiDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
-    public ?string $GICSCode;
-
     /** @var float|int|null */
     public $averageHoursPerWeek;
 
@@ -40,6 +38,8 @@ class ForeignEmployed extends LixiDataTransferObject
     public ?EmployerType $employerType;
 
     public ?DateTimeImmutable $endDate;
+
+    public ?string $GICSCode;
 
     public ?Income $income;
 

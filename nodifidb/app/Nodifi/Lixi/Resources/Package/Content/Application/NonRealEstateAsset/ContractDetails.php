@@ -12,13 +12,6 @@ class ContractDetails extends LixiDataTransferObject
 {
     use ParsesDates;
 
-    /** @var float|int|null */
-    public $GSTAmount;
-
-    public ?YesNo $GSTInclusive;
-
-    public ?YesNo $GSTOverwritten;
-
     public ?DateTimeImmutable $contractDate;
 
     /** @var float|int|null */
@@ -31,6 +24,13 @@ class ContractDetails extends LixiDataTransferObject
     public $depositPaid;
 
     public ?DateTimeImmutable $estimatedSettlementDate;
+
+    /** @var float|int|null */
+    public $GSTAmount;
+
+    public ?YesNo $GSTInclusive;
+
+    public ?YesNo $GSTOverwritten;
 
     /** @var float|int|null */
     public $inputTaxCredit;

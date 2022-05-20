@@ -13,11 +13,11 @@ class RegistrationEvent extends LixiDataTransferObject
     use ParsesDates;
     use Sequenced;
 
-    public ?string $PPSRTransactionID;
-
     public ?DateTimeImmutable $changeDateTime;
 
     public ?string $changeNumber;
+
+    public ?string $PPSRTransactionID;
 
     public ?RegistrationEventType $type;
 

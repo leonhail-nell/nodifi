@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Lixi\Resources\Types;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\Enum\AddressType;
@@ -10,7 +11,6 @@ use App\Nodifi\Lixi\Enum\CountryCode;
 use App\Nodifi\Lixi\Enum\DataSource;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\Resources\Types\Address\DXBox;
-use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Types\Address\DeliveryPoint;
 use App\Nodifi\Lixi\Resources\Types\Address\NonStandard;
 use App\Nodifi\Lixi\Resources\Types\Address\POBox;
@@ -21,45 +21,45 @@ class Address extends LixiDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
-    /** @var float|int|null */
-    public $latitude;
-
-    /** @var float|int|null */
-    public $longitude;
-
     public ?string $australianPostCode;
 
-    public ?string $overseasState;
+    public ?AuState $australianState;
 
-    public ?POBox $POBox;
+    public ?string $city;
 
-    public ?NonStandard $nonStandard;
+    public ?CountryCode $country;
+
+    public ?DataSource $dataSource;
 
     public ?DeliveryPoint $deliveryPoint;
 
     public ?DXBox $DXBox;
 
-    public ?YesNo $TBAAddress;
+    public ?string $GNAF_ID;
 
-    public ?string $overseasPostCode;
-
-    public ?AuState $australianState;
+    /** @var float|int|null */
+    public $latitude;
 
     public ?string $LGAName;
 
-    public ?string $GNAF_ID;
+    /** @var float|int|null */
+    public $longitude;
 
-    public ?DataSource $dataSource;
+    public ?NonStandard $nonStandard;
 
-    public ?CountryCode $country;
+    public ?string $overseasPostCode;
 
-    public ?string $city;
+    public ?string $overseasState;
+
+    public ?POBox $POBox;
 
     public ?Standard $standard;
 
-    public ?AddressType $type;
-
     public ?string $suburb;
+
+    public ?YesNo $TBAAddress;
+
+    public ?AddressType $type;
 
     public function __construct(array $parameters = [])
     {
@@ -70,5 +70,22 @@ class Address extends LixiDataTransferObject
             'dataSource' => DataSource::tryFrom(data_get($parameters, 'dataSource')),
             'type' => AddressType::tryFrom(data_get($parameters, 'type')),
         ]));
+    }
+
+    public function toNodifi(): array
+    {
+        switch (true) {
+            case $this->type->isDXBox(): $address = $this->DXBox->toNodifi(); break;
+            case $this->type->isNonStandard(): $address = $this->nonStandard->toNodifi(); break;
+            case $this->type->isPOBoxOrBag(): $address = $this->POBox->toNodifi(); break;
+            case $this->type->isStandard(): $address = $this->standard->toNodifi(); break;
+            default: $address = []; break;
+        }
+
+        return array_merge($address, [
+            'state' => $this->australianState->toNodifi(),
+            'postcode' => $this->australianPostCode,
+            'country' => $this->country->toNodifi(),
+        ]);
     }
 }

@@ -10,9 +10,9 @@ class Recipient extends LixiDataTransferObject
 {
     use Sequenced;
 
-    public ?string $LIXICode;
-
     public ?string $description;
+
+    public ?string $LIXICode;
 
     public ?string $routingCode;
 

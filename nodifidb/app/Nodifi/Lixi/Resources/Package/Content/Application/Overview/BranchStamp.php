@@ -7,9 +7,9 @@ use App\Nodifi\Lixi\Enum\YesNo;
 
 class BranchStamp extends LixiDataTransferObject
 {
-    public ?YesNo $stampRequired;
-
     public ?YesNo $stamped;
+
+    public ?YesNo $stampRequired;
 
     public function __construct(array $parameters = [])
     {

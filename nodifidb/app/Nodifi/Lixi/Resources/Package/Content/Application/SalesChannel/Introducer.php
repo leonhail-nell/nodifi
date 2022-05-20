@@ -6,11 +6,11 @@ use App\Nodifi\Lixi\LixiDataTransferObject;
 
 class Introducer extends LixiDataTransferObject
 {
-    public ?string $CRMReferenceNumber;
-
     public ?string $companyName;
 
     public ?string $contactName;
+
+    public ?string $CRMReferenceNumber;
 
     public ?string $introducerID;
 }

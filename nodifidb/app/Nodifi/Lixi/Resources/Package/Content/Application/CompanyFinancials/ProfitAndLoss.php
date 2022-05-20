@@ -7,12 +7,6 @@ use App\Nodifi\Lixi\LixiDataTransferObject;
 class ProfitAndLoss extends LixiDataTransferObject
 {
     /** @var float|int|null */
-    public $EBIT;
-
-    /** @var float|int|null */
-    public $EBITDA;
-
-    /** @var float|int|null */
     public $amortisationExpense;
 
     /** @var float|int|null */
@@ -20,6 +14,12 @@ class ProfitAndLoss extends LixiDataTransferObject
 
     /** @var float|int|null */
     public $depreciationExpense;
+
+    /** @var float|int|null */
+    public $EBIT;
+
+    /** @var float|int|null */
+    public $EBITDA;
 
     /** @var float|int|null */
     public $grossProfit;

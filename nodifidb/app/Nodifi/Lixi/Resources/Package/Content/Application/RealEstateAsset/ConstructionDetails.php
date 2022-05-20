@@ -19,12 +19,12 @@ class ConstructionDetails extends LixiDataTransferObject
 {
     use ParsesDates;
 
-    /** @var float|int|null */
-    public $buildPriceAmount;
-
     public ?BuilderLicence $builderLicence;
 
     public ?BuilderType $builderType;
+
+    /** @var float|int|null */
+    public $buildPriceAmount;
 
     public ?YesNo $constructionCertificateApproved;
 

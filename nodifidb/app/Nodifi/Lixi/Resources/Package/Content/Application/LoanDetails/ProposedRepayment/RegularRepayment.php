@@ -20,9 +20,6 @@ class RegularRepayment extends LixiDataTransferObject
     use UniquelyIdentified;
 
     /** @var float|int|null */
-    public $GSTAmount;
-
-    /** @var float|int|null */
     public $amount;
 
     /** @var float|int|null */
@@ -39,6 +36,9 @@ class RegularRepayment extends LixiDataTransferObject
     public ?FrequencyFull $frequency;
 
     public ?int $frequencyInterval;
+
+    /** @var float|int|null */
+    public $GSTAmount;
 
     public ?YesNo $interestPayment;
 

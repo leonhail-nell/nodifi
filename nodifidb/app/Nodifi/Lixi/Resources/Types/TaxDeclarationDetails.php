@@ -13,13 +13,13 @@ class TaxDeclarationDetails extends LixiDataTransferObject
 
     public ?TaxDeclarationExemptionCategory $exemptionCategory;
 
-    public ?YesNo $undeclared;
-
-    public ?int $taxFileNumber;
+    public ?TfnNotProvidedReason $reasonNotProvided;
 
     public ?YesNo $selfCertificationDeclaration;
 
-    public ?TfnNotProvidedReason $reasonNotProvided;
+    public ?int $taxFileNumber;
+
+    public ?YesNo $undeclared;
 
     public function __construct(array $parameters = [])
     {

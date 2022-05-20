@@ -41,12 +41,6 @@ class PersonApplicant extends LixiDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
-    public ?string $CRMReferenceNumber;
-
-    public ?string $LOSReferenceNumber;
-
-    public ?YesNo $POAGranted;
-
     public ?YesNo $aboriginalOrTorresStraitIslander;
 
     public ?YesNo $accountsPreventedFromOverdraw;
@@ -74,6 +68,8 @@ class PersonApplicant extends LixiDataTransferObject
     public ?array $creditHistory;
 
     public ?CreditStatus $creditStatus;
+
+    public ?string $CRMReferenceNumber;
 
     public ?string $customerTypeCode;
 
@@ -107,13 +103,13 @@ class PersonApplicant extends LixiDataTransferObject
 
     public ?Gender $gender;
 
-    public ?YesNo $hasAWill;
-
     public ?YesNo $hasAdditionalCitizenship;
 
     public ?YesNo $hasAppliedForAustralianCitizenship;
 
     public ?YesNo $hasAppliedForPermanentResidencyVisa;
+
+    public ?YesNo $hasAWill;
 
     public ?YesNo $hasPreviousName;
 
@@ -146,6 +142,8 @@ class PersonApplicant extends LixiDataTransferObject
 
     public ?YesNo $localTaxResident;
 
+    public ?string $LOSReferenceNumber;
+
     public ?MaritalStatus $maritalStatus;
 
     public ?MaritalStatusDetails $maritalStatusDetails;
@@ -169,6 +167,8 @@ class PersonApplicant extends LixiDataTransferObject
     public ?PersonName $personName;
 
     public ?string $placeOfBirth;
+
+    public ?YesNo $POAGranted;
 
     public ?PowerOfAttorney $powerOfAttorney;
 

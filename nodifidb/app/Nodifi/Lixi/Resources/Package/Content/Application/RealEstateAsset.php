@@ -80,6 +80,10 @@ class RealEstateAsset extends LixiDataTransferObject
 
     public ?YesNo $multipleDwellings;
 
+    public ?NrasConsortium $NRASConsortium;
+
+    public ?YesNo $NRASProperty;
+
     public ?Occupancy $occupancy;
 
     public ?YesNo $onMarketTransaction;

@@ -29,10 +29,6 @@ class PAYG extends LixiDataTransferObject
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\PAYG\ATOIncomeStatement[]|null */
     public ?array $ATOIncomeStatement;
 
-    public ?YesNo $FIFODIDO;
-
-    public ?string $GICSCode;
-
     public ?string $australianBIC;
 
     /** @var float|int|null */
@@ -49,6 +45,10 @@ class PAYG extends LixiDataTransferObject
     public ?EmployerType $employerType;
 
     public ?DateTimeImmutable $endDate;
+
+    public ?YesNo $FIFODIDO;
+
+    public ?string $GICSCode;
 
     public ?Income $income;
 

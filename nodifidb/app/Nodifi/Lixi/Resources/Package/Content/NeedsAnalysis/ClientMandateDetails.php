@@ -7,8 +7,8 @@ use App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis\ClientMandateDetails
 
 class ClientMandateDetails extends LixiDataTransferObject
 {
+    public ?InterestRateRange $interestRateRange;
+
     /** @var float|int|null */
     public $LVRTarget;
-
-    public ?InterestRateRange $interestRateRange;
 }

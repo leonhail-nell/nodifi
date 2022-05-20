@@ -18,8 +18,6 @@ class Overview extends LixiDataTransferObject
 {
     use ParsesDates;
 
-    public ?YesNo $SMSFLoan;
-
     public ?ApplicationType $applicationType;
 
     public ?BranchDomicile $branchDomicile;
@@ -84,6 +82,8 @@ class Overview extends LixiDataTransferObject
     public ?array $signature;
 
     public ?YesNo $simpleRefinance;
+
+    public ?YesNo $SMSFLoan;
 
     public ?YesNo $urgent;
 

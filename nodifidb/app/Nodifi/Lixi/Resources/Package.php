@@ -18,7 +18,7 @@ class Package extends LixiDataTransferObject
     /** @var \App\Nodifi\Lixi\Resources\Package\Attachment[]|null */
     public ?array $attachment;
 
-    public Content $content;
+    public ?Content $content;
 
     public ?Instructions $instructions;
 

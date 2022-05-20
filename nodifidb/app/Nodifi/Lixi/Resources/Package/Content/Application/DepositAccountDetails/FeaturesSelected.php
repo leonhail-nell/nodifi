@@ -10,8 +10,6 @@ class FeaturesSelected extends LixiDataTransferObject
 {
     use Sequenced;
 
-    public ?YesNo $EFTPOSCard;
-
     public ?YesNo $chequeBook;
 
     public ?YesNo $creditCard;
@@ -19,6 +17,8 @@ class FeaturesSelected extends LixiDataTransferObject
     public ?YesNo $debitCard;
 
     public ?YesNo $depositBook;
+
+    public ?YesNo $EFTPOSCard;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\DepositAccountDetails\FeaturesSelected\ExtraFeature[]|null */
     public ?array $extraFeature;

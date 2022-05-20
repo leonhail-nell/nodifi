@@ -41,14 +41,6 @@ class RelatedCompany extends LixiDataTransferObject
 
     public ?string $AFSLNumber;
 
-    public ?string $CRMReferenceNumber;
-
-    public ?DateTimeImmutable $GSTRegisteredDate;
-
-    public ?string $LOSReferenceNumber;
-
-    public ?string $TPBNumber;
-
     public ?string $businessName;
 
     public ?YesNo $businessNameSameAsCompanyName;
@@ -59,7 +51,13 @@ class RelatedCompany extends LixiDataTransferObject
 
     public ?Contact $contact;
 
+    public ?string $CRMReferenceNumber;
+
     public ?DateTimeImmutable $dateRegistered;
+
+    public ?DateTimeImmutable $GSTRegisteredDate;
+
+    public ?string $LOSReferenceNumber;
 
     public ?int $numberOfPartners;
 
@@ -69,6 +67,8 @@ class RelatedCompany extends LixiDataTransferObject
     public ?YesNo $registeredForGST;
 
     public ?CountryCode $registeredInCountry;
+
+    public ?string $TPBNumber;
 
     public ?TrusteeType $trusteeType;
 

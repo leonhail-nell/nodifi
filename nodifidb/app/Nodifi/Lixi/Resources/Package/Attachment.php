@@ -12,8 +12,6 @@ class Attachment extends LixiDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
-    public ?string $URI;
-
     /** @var \App\Nodifi\Lixi\Resources\Package\Attachment\Content[]|null */
     public ?array $content;
 
@@ -24,6 +22,8 @@ class Attachment extends LixiDataTransferObject
     public ?string $mediaType;
 
     public ?YesNo $multipleDocumentsInAttachment;
+
+    public ?string $URI;
 
     public function __construct(array $parameters = [])
     {

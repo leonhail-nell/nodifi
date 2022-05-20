@@ -72,6 +72,8 @@ class LoanDetails extends LixiDataTransferObject
 
     public ?DocumentationInstructions $documentationInstructions;
 
+    public ?DSH $DSH;
+
     public ?EquityRelease $equityRelease;
 
     public ?DateTimeImmutable $estimatedSettlementDate;
@@ -104,6 +106,9 @@ class LoanDetails extends LixiDataTransferObject
     public ?LoanType $loanType;
 
     public ?string $loyaltyProgramNumber;
+
+    /** @var float|int|null */
+    public $LVR;
 
     public ?YesNo $mainProduct;
 
@@ -142,6 +147,8 @@ class LoanDetails extends LixiDataTransferObject
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\Security[]|null */
     public ?array $security;
+
+    public ?YesNo $SMSFLoan;
 
     public ?Software $software;
 

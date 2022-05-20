@@ -12,13 +12,13 @@ class Publisher extends LixiDataTransferObject
 {
     use ParsesDates;
 
-    public ?string $LIXICode;
-
     public ?string $companyName;
 
     public ?string $contactName;
 
     public ?string $email;
+
+    public ?string $LIXICode;
 
     public ?Phone $phoneNumber;
 

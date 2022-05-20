@@ -13,11 +13,11 @@ class Employment extends LixiDataTransferObject
 {
     use Sequenced;
 
-    public ?PAYG $PAYG;
-
     public ?ForeignEmployed $foreignEmployed;
 
     public ?NotEmployed $notEmployed;
+
+    public ?PAYG $PAYG;
 
     public ?SelfEmployed $selfEmployed;
 }

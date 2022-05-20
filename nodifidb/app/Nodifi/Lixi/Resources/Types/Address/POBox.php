@@ -2,8 +2,8 @@
 
 namespace App\Nodifi\Lixi\Resources\Types\Address;
 
-use App\Nodifi\Lixi\Enum\PoBoxType;
 use App\Nodifi\Lixi\LixiDataTransferObject;
+use App\Nodifi\Lixi\Enum\PoBoxType;
 
 class POBox extends LixiDataTransferObject
 {

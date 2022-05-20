@@ -12,17 +12,17 @@ class Commission extends LixiDataTransferObject
     use Sequenced;
 
     /** @var float|int|null */
-    public $GSTAmount;
-
-    /** @var float|int|null */
-    public $ITCAmount;
-
-    /** @var float|int|null */
     public $commissionAmount;
 
     public ?YesNo $commissionPaid;
 
     public ?CommissionStructure $commissionStructure;
+
+    /** @var float|int|null */
+    public $GSTAmount;
+
+    /** @var float|int|null */
+    public $ITCAmount;
 
     public ?string $otherCommissionStructureDescription;
 

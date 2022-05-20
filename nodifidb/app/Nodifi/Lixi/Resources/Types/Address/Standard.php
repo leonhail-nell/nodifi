@@ -2,11 +2,11 @@
 
 namespace App\Nodifi\Lixi\Resources\Types\Address;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\LevelType;
 use App\Nodifi\Lixi\Enum\StreetSuffix;
 use App\Nodifi\Lixi\Enum\StreetType;
 use App\Nodifi\Lixi\Enum\UnitType;
-use App\Nodifi\Lixi\LixiDataTransferObject;
 
 class Standard extends LixiDataTransferObject
 {

@@ -81,13 +81,13 @@ class Application extends LixiDataTransferObject
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant[]|null */
     public ?array $personApplicant;
 
+    public ?YesNo $productionData;
+
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\ProductPackage[]|null */
     public ?array $productPackage;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\ProductSet[]|null */
     public ?array $productSet;
-
-    public ?YesNo $productionData;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset[]|null */
     public ?array $realEstateAsset;

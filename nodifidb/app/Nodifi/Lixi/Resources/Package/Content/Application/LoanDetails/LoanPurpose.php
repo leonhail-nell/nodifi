@@ -13,13 +13,13 @@ class LoanPurpose extends LixiDataTransferObject
 {
     public ?NccpStatus $NCCPStatus;
 
-    public ?RbaLendingPurpose $RBALendingPurpose;
-
     public ?Occupancy $occupancy;
 
     public ?YesNo $ownerBuilderApplication;
 
     public ?PrimaryPurposeLoanPurpose $primaryPurpose;
+
+    public ?RbaLendingPurpose $RBALendingPurpose;
 
     public function __construct(array $parameters = [])
     {

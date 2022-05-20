@@ -11,12 +11,12 @@ class DiscountMargin extends LixiDataTransferObject
     use Sequenced;
 
     /** @var float|int|null */
+    public $discountedAmount;
+
+    /** @var float|int|null */
     public $discountRate;
 
     public ?string $discountReason;
-
-    /** @var float|int|null */
-    public $discountedAmount;
 
     public ?int $duration;
 

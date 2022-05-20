@@ -57,23 +57,15 @@ class CompanyApplicant extends LixiDataTransferObject
 
     public ?AcnStatus $ACNStatus;
 
-    public ?string $ARBN;
-
-    public ?string $ARSN;
-
-    public ?string $CRMReferenceNumber;
-
-    public ?DateTimeImmutable $GSTRegisteredDate;
-
-    public ?string $LOSReferenceNumber;
-
-    public ?OecdCRSStatus $OECDCRSStatus;
-
     public ?YesNo $allowDirectMarketing;
 
     public ?YesNo $allowThirdPartyDisclosure;
 
     public ?ApplicantType $applicantType;
+
+    public ?string $ARBN;
+
+    public ?string $ARSN;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\AuthorisedSignatory[]|null */
     public ?array $authorisedSignatory;
@@ -98,6 +90,8 @@ class CompanyApplicant extends LixiDataTransferObject
 
     public ?CreditStatus $creditStatus;
 
+    public ?string $CRMReferenceNumber;
+
     public ?string $customerTypeCode;
 
     public ?string $customerTypeDescription;
@@ -121,6 +115,8 @@ class CompanyApplicant extends LixiDataTransferObject
 
     public ?YesNo $governmentOrganisation;
 
+    public ?DateTimeImmutable $GSTRegisteredDate;
+
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\Income[]|null */
     public ?array $income;
 
@@ -140,11 +136,15 @@ class CompanyApplicant extends LixiDataTransferObject
 
     public ?YesNo $localAgentOfForeignCompany;
 
+    public ?string $LOSReferenceNumber;
+
     public ?int $numberOfDirectors;
 
     public ?int $numberOfPartners;
 
     public ?int $numberOfShareholders;
+
+    public ?OecdCRSStatus $OECDCRSStatus;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\Partner[]|null */
     public ?array $partner;

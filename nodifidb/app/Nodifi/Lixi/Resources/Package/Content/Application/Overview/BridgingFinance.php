@@ -9,10 +9,10 @@ class BridgingFinance extends LixiDataTransferObject
 {
     public ?int $bridgingTerm;
 
-    public ?YesNo $capitaliseInterest;
-
     /** @var float|int|null */
     public $capitalisedInterestAmount;
+
+    public ?YesNo $capitaliseInterest;
 
     /** @var float|int|null */
     public $endDebt;

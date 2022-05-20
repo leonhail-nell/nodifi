@@ -17,11 +17,11 @@ class BusinessChannel extends LixiDataTransferObject
 
     public ?string $ACN;
 
-    public ?string $CRMReferenceNumber;
-
     public ?string $companyName;
 
     public ?Contact $contact;
+
+    public ?string $CRMReferenceNumber;
 
     public ?string $lenderID;
 

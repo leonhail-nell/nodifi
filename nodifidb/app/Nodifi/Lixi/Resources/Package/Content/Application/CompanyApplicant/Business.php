@@ -16,8 +16,6 @@ class Business extends LixiDataTransferObject
 {
     use ParsesDates;
 
-    public ?string $GICSCode;
-
     public ?string $australianBIC;
 
     public ?ConcentrationRisk $concentrationRisk;
@@ -27,6 +25,8 @@ class Business extends LixiDataTransferObject
     public ?Diversification $diversification;
 
     public ?string $franchiseDetails;
+
+    public ?string $GICSCode;
 
     public ?ImportExport $importExport;
 

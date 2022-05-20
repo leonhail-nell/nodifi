@@ -31,9 +31,9 @@ class Aircraft extends LixiDataTransferObject
     /** @var float|int|null */
     public $effectiveLife;
 
-    public ?int $engineHoursTTR;
-
     public ?int $engineHoursTotal;
+
+    public ?int $engineHoursTTR;
 
     public ?string $engineID;
 

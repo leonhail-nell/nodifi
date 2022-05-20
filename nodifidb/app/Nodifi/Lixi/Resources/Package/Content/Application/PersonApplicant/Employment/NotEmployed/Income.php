@@ -9,8 +9,6 @@ use App\Nodifi\Lixi\Enum\YesNo;
 
 class Income extends LixiDataTransferObject
 {
-    public ?YesNo $SMSF;
-
     /** @var float|int|null */
     public $governmentBenefitsAmount;
 
@@ -61,6 +59,8 @@ class Income extends LixiDataTransferObject
     public ?ProofCodeNotEmployed $proofCode;
 
     public ?YesNo $proofSighted;
+
+    public ?YesNo $SMSF;
 
     /** @var float|int|null */
     public $superannuationAmount;

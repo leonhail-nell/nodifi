@@ -12,14 +12,14 @@ class AmountInForeignCurrency extends LixiDataTransferObject
     use ParsesDates;
 
     /** @var float|int|null */
-    public $exchangeRate;
-
-    /** @var float|int|null */
     public $amount;
 
     public ?CurrencyCode $currencyCode;
 
     public ?DateTimeImmutable $exchangeDateTime;
+
+    /** @var float|int|null */
+    public $exchangeRate;
 
     public function __construct(array $parameters = [])
     {

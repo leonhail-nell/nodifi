@@ -25,9 +25,6 @@ class OtherIncome extends LixiDataTransferObject
     use UniquelyIdentified;
 
     /** @var float|int|null */
-    public $GSTAmount;
-
-    /** @var float|int|null */
     public $amount;
 
     public ?string $benefitsDescription;
@@ -41,6 +38,9 @@ class OtherIncome extends LixiDataTransferObject
     public ?FrequencyShort $frequency;
 
     public ?GovernmentBenefitsType $governmentBenefitsType;
+
+    /** @var float|int|null */
+    public $GSTAmount;
 
     public ?IncomeStatusOnOrBeforeSettlement $incomeStatusOnOrBeforeSettlement;
 

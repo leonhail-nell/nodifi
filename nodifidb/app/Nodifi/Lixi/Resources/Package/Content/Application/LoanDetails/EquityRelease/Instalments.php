@@ -13,10 +13,10 @@ class Instalments extends LixiDataTransferObject
 
     public ?InstalmentsFrequency $frequency;
 
+    public ?YesNo $indexed;
+
     /** @var float|int|null */
     public $indexRate;
-
-    public ?YesNo $indexed;
 
     public ?int $numberOfInstalments;
 

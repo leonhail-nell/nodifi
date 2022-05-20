@@ -21,8 +21,6 @@ class ProofOfIdentity extends LixiDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
-    public ?YesNo $DOBVerified;
-
     public ?AuState $australianStateOfIssue;
 
     public ?string $cardNumber;
@@ -34,6 +32,8 @@ class ProofOfIdentity extends LixiDataTransferObject
     public ?DateTimeImmutable $dateDocumentVerified;
 
     public ?DateTimeImmutable $dateOfIssue;
+
+    public ?YesNo $DOBVerified;
 
     public ?DocumentCategory $documentCategory;
 

@@ -16,6 +16,14 @@ class Payment extends LixiDataTransferObject
     use UniquelyIdentified;
 
     /** @var float|int|null */
+    public $amount;
+
+    /** @var float|int|null */
+    public $capitalisedInterestAmount;
+
+    public ?DateTimeImmutable $date;
+
+    /** @var float|int|null */
     public $GSTAmount;
 
     public ?YesNo $GSTOnTermChargesIncluded;
@@ -24,14 +32,6 @@ class Payment extends LixiDataTransferObject
     public $GSTRebateAmount;
 
     public ?YesNo $GSTRebateAmountReplacingPayment;
-
-    /** @var float|int|null */
-    public $amount;
-
-    /** @var float|int|null */
-    public $capitalisedInterestAmount;
-
-    public ?DateTimeImmutable $date;
 
     /** @var float|int|null */
     public $stampDutyAmount;

@@ -33,15 +33,6 @@ class Liability extends LixiDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
-    public ?DSH $DSH;
-
-    /** @var float|int|null */
-    public $LVR;
-
-    public ?NccpStatus $NCCPStatus;
-
-    public ?YesNo $SMSFLoan;
-
     /** @var float|int|null */
     public $accelerationPercentage;
 
@@ -91,6 +82,8 @@ class Liability extends LixiDataTransferObject
 
     public ?DocumentationInstructions $documentationInstructions;
 
+    public ?DSH $DSH;
+
     public ?YesNo $fastRefinance;
 
     public ?FeaturesSelected $featuresSelected;
@@ -121,10 +114,15 @@ class Liability extends LixiDataTransferObject
 
     public ?YesNo $limitExceededPreviously;
 
+    /** @var float|int|null */
+    public $LVR;
+
     public ?DateTimeImmutable $maturityDate;
 
     /** @var float|int|null */
     public $minimumRepaymentRate;
+
+    public ?NccpStatus $NCCPStatus;
 
     public ?YesNo $negativelyGeared;
 
@@ -186,6 +184,8 @@ class Liability extends LixiDataTransferObject
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Liability\Security[]|null */
     public ?array $security;
+
+    public ?YesNo $SMSFLoan;
 
     public ?Software $software;
 

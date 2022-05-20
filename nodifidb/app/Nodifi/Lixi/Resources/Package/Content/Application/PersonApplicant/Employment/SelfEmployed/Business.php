@@ -7,14 +7,15 @@ use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Enum\YesNo;
 use DateTimeImmutable;
 
+class Business extends LixiDataTransferObject
 {
     use ParsesDates;
-
-    public ?string $GICSCode;
 
     public ?string $australianBIC;
 
     public ?string $customIndustryCode;
+
+    public ?string $GICSCode;
 
     public ?string $industry;
 

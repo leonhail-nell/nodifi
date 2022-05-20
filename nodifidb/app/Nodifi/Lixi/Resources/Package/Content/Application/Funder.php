@@ -15,17 +15,17 @@ class Funder extends LixiDataTransferObject
 
     public ?string $ACN;
 
-    public ?string $CRMReferenceNumber;
-
-    public ?string $LOSReferenceNumber;
-
     public ?string $companyName;
 
     public ?Contact $contact;
 
+    public ?string $CRMReferenceNumber;
+
     public ?string $licenceNumber;
 
     public ?LicenceType $licenceType;
+
+    public ?string $LOSReferenceNumber;
 
     public ?string $otherIdentifier;
 

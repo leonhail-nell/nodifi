@@ -8,9 +8,9 @@ use App\Nodifi\Lixi\Enum\YesNo;
 
 class ForeignTaxAssociation extends LixiDataTransferObject
 {
-    public ?ForeignTaxAssociationStatus $status;
-
     public ?YesNo $selfCertificationDeclaration;
+
+    public ?ForeignTaxAssociationStatus $status;
 
     public function __construct(array $parameters = [])
     {

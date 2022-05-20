@@ -38,10 +38,6 @@ class NonRealEstateAsset extends LixiDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
-    public ?ITAndAVEquipment $ITAndAVEquipment;
-
-    public ?PPSR $PPSR;
-
     public ?AgriculturalAsset $agriculturalAsset;
 
     public ?Aircraft $aircraft;
@@ -80,6 +76,8 @@ class NonRealEstateAsset extends LixiDataTransferObject
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\Insurance[]|null */
     public ?array $insurance;
 
+    public ?ITAndAVEquipment $ITAndAVEquipment;
+
     public ?string $lenderAssessmentReason;
 
     public ?YesNo $lenderAssessmentRequired;
@@ -102,6 +100,8 @@ class NonRealEstateAsset extends LixiDataTransferObject
 
     public ?PlantEquipmentAndIndustrial $plantEquipmentAndIndustrial;
 
+    public ?PPSR $PPSR;
+
     public ?YesNo $primarySecurity;
 
     public ?YesNo $toBeReduced;
@@ -118,9 +118,9 @@ class NonRealEstateAsset extends LixiDataTransferObject
 
     public ?YesNo $verified;
 
-    public ?WaterRights $waterRights;
-
     public ?Watercraft $watercraft;
+
+    public ?WaterRights $waterRights;
 
     public ?string $x_CustomerTransactionAnalysis;
 

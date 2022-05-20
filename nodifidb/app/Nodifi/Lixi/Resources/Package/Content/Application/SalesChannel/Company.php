@@ -14,11 +14,9 @@ class Company extends LixiDataTransferObject
 
     public ?string $ABN;
 
-    public ?string $BSB;
-
-    public ?string $CRMReferenceNumber;
-
     public ?string $accreditationNumber;
+
+    public ?string $BSB;
 
     public ?string $businessName;
 
@@ -27,6 +25,8 @@ class Company extends LixiDataTransferObject
     public ?string $companyName;
 
     public ?Contact $contact;
+
+    public ?string $CRMReferenceNumber;
 
     public ?string $licenceNumber;
 

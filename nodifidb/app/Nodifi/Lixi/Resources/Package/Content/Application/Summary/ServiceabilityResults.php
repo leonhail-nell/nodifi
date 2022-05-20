@@ -19,27 +19,21 @@ class ServiceabilityResults extends LixiDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Summary\ServiceabilityResults\Applicant[]|null */
+    public ?array $applicant;
+
     /** @var float|int|null */
     public $DSR;
 
     /** @var float|int|null */
     public $DTI;
 
-    /** @var float|int|null */
-    public $LTI;
-
-    /** @var float|int|null */
-    public $MRIM;
-
-    /** @var float|int|null */
-    public $NSR;
-
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Summary\ServiceabilityResults\Applicant[]|null */
-    public ?array $applicant;
-
     public ?string $groupIdentifier;
 
     public ?string $groupName;
+
+    /** @var float|int|null */
+    public $LTI;
 
     /** @var float|int|null */
     public $maximumLoanAmount;
@@ -49,7 +43,13 @@ class ServiceabilityResults extends LixiDataTransferObject
 
     public ?RepaymentFrequency $maximumRepaymentFrequency;
 
+    /** @var float|int|null */
+    public $MRIM;
+
     public ?NetDisposableIncome $netDisposableIncome;
+
+    /** @var float|int|null */
+    public $NSR;
 
     public ?YesNo $serviceable;
 
