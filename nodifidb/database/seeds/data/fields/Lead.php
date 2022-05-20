@@ -172,4 +172,9 @@ return [
         'active' => 1,
         'name' => 'financials_available',
     ],
+    [
+        'id' => '35',
+        'active' => 1,
+        'name' => 'purchase_1_kind',
+    ],
 ];
