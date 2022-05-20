@@ -24,8 +24,6 @@ class LixiPackageTest extends TestCase
 
         $package = new LixiPackage($payload);
 
-        ray($package->package->toArray());
-
         $this->assertInstanceOf(Package::class, $package->package);
         $this->assertInstanceOf(Content::class, $package->package->content);
         $this->assertInstanceOf(Application::class, $package->package->content->application);
