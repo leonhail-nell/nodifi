@@ -22,10 +22,10 @@ class OtherCommitmentCategory extends Enum
     public function toNodifi(): ?string
     {
         return [
-            'childMaintenance' => 'living-family-maintenance',
-            'childAndSpousalMaintenance' => 'living-family-maintenance',
-            'other' => 'living-other-living-expenses',
-        ][$this->label] ?: $this->value;
+            'childMaintenance' => 'living_family_maintenance',
+            'childAndSpousalMaintenance' => 'living_family_maintenance',
+            'other' => 'living_other_living_expenses',
+        ][$this->label] ?? $this->value;
     }
 
     public function expense(): ?string
