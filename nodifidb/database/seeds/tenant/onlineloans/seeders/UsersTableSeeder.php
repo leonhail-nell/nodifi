@@ -212,6 +212,27 @@ class UsersTableSeeder extends UserSeeder
                         'attach_to_users_on_applications_updated' 		=> 0,
                     ],
                 ],
+
+                // 'car buyers' user (must NOT be tenant/admin. Is on same tenant as online loans leads)
+                //
+                // 'car buyers' will only push guest applications, but they need a user to access API credentials
+                [
+                    'active'			=> '1',
+                    'username' 			=> 'carbuyers.user1',
+                    'email'    			=> 'carbuyers.user1@nodifi.com.au',
+                    'password' 			=> 'Sa0p|iE;w\VTu^#n/~Km',
+                    'roles'				=> ['5-1'],
+                    'user_settings'		=> [
+                        'bid' => 0,
+                        'b2b' => 0,
+                        'can_submit_app_own' 							=> 1,
+                        'can_submit_app_others' 						=> 0,
+                        'can_select_app_owner_own' 						=> 1,
+                        'can_select_app_owner_others' 					=> 0,
+                        'attach_to_users_on_applications_created' 		=> 0,
+                        'attach_to_users_on_applications_updated' 		=> 0,
+                    ],
+                ],
             ];
         }
     }
