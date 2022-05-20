@@ -55,7 +55,7 @@ class LixiPackage
                 $key = 'text';
             }
 
-            if (! Str::startsWith($key, $this->safeKeyPrefixes())) {
+            if ($this->shouldFormatKey($key)) {
                 $key = Str::camel($key);
             }
 
@@ -68,45 +68,16 @@ class LixiPackage
     /**
      * Not all package keys should be converted to camel case.
      */
-    protected function safeKeyPrefixes(): array
+    protected function shouldFormatKey(string $key): bool
     {
-        return [
-            'ABN',
-            'ABS',
-            'ACN',
-            'AFSL',
-            'ANZ',
-            'ATO',
-            'AUD',
-            'BSB',
-            'CRM',
-            'DSR',
-            'DTI',
-            'DX',
-            'EFTPOS',
-            'GICS',
-            'GNAF',
-            'GST',
-            'IT',
-            'LGA',
-            'LIXI',
-            'LMI',
-            'LOS',
-            'LVR',
-            'NCCP',
-            'NSR',
-            'NZ',
-            'OECD',
-            'PAYG',
-            'POA',
-            'POBox',
-            'PPSR',
-            'RBA',
-            'SMSF',
-            'TBA',
-            'TIN',
-            'XPath',
-            'x_',
-        ];
+        if (Str::upper(Str::limit($key, 2, '')) === Str::limit($key, 2, '')) {
+            return false;
+        }
+
+        if (Str::startsWith('x_', $key)) {
+            return false;
+        }
+
+        return true;
     }
 }
