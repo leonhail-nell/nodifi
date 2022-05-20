@@ -122,6 +122,7 @@ class LiabilityType extends Enum
             'commercialBill' => 'Commercial Bill',
             'contingentLiability' => 'Contingent Liability',
             'creditCard' => 'Credit Card',
+            'HECSHELP' => 'HECS-HELP',
             'hirePurchase' => 'Hire Purchase',
             'invoiceFinancingLoan' => 'Invoice Financing Loan',
             'lease' => 'Lease',
