@@ -84,17 +84,17 @@ class Address extends LixiDataTransferObject
 
         if (! blank($this->type)) {
             switch (true) {
-                case $this->type->isDXBox(): $address = $this->DXBox->toNodifi(); break;
-                case $this->type->isNonStandard(): $address = $this->nonStandard->toNodifi(); break;
-                case $this->type->isPOBoxOrBag(): $address = $this->POBox->toNodifi(); break;
-                case $this->type->isStandard(): $address = $this->standard->toNodifi(); break;
+                case optional($this->type)->isDXBox(): $address = optional($this->DXBox)->toNodifi(); break;
+                case optional($this->type)->isNonStandard(): $address = optional($this->nonStandard)->toNodifi(); break;
+                case optional($this->type)->isPOBoxOrBag(): $address = optional($this->POBox)->toNodifi(); break;
+                case optional($this->type)->isStandard(): $address = optional($this->standard)->toNodifi(); break;
             }
         }
 
         return array_merge($address, [
             'suburb' => $this->suburb,
-            'state' => $this->australianState ? $this->australianState->toNodifi() : null,
-            'country' => $this->country ? $this->country->toNodifi() : null,
+            'state' => optional($this->australianState)->toNodifi(),
+            'country' => optional($this->country)->toNodifi(),
             'postcode' => $this->australianPostCode,
         ]);
     }
