@@ -9,12 +9,12 @@ class PreviousAddressTest extends MappingTest
     /** @test */
     public function it_correctly_maps_previous_address()
     {
-        $previousAddress = new PreviousAddress($this->fixture('previous-address'));
+        $address = new PreviousAddress($this->fixture('previous-address'));
 
         $this->assertSame([
             'housing_status' => 'Renter - Agent',
             'start_date' => '2012-04-01',
             'end_date' => '2020-03-25',
-        ], $previousAddress->toNodifi());
+        ], $address->toNodifi());
     }
 }
