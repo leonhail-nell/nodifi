@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Event;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\TenantedTestCase;
 
-class LixiIngestServiceTest extends TenantedTestCase
+class LixiTransactionServiceTest extends TenantedTestCase
 {
     use AuthenticatesApiUsers;
 
@@ -53,6 +53,7 @@ class LixiIngestServiceTest extends TenantedTestCase
             ->postJson(route('run-service', 'lixi-transaction'), [
                 'lixi' => $package,
             ], $this->authenticateAs($this->resolveActor('admin')))
+            ->tap(fn ($r) => ray($r->json()))
             ->assertJsonValidationErrors('lixi')
             ->assertStatus(422);
 
