@@ -2,9 +2,9 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Contact;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Enum\HousingStatus;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Types\Duration;
 use DateTimeImmutable;
 
@@ -34,6 +34,14 @@ class CurrentAddress extends LixiDataTransferObject
             'housingStatus' => HousingStatus::tryFrom(data_get($parameters, 'housingStatus')),
             'startDate' => $this->parseDate(data_get($parameters, 'startDate')),
         ]));
+    }
+
+    public function toNodifi(): array
+    {
+        return [
+            'residential_situation' => optional($this->housingStatus)->toNodifi(),
+            'start_date' => optional($this->startDate)->toDateString(),
+        ];
     }
 
     public function references(): array
