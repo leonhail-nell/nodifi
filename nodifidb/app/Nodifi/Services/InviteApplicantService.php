@@ -73,22 +73,19 @@ class InviteApplicantService extends Service
             'email' => [
                 'required',
                 'email',
-                'required_with:email-template',
             ],
             'redirect-url' => [
                 'sometimes',
                 new NodifiCloudDomain,
             ],
             'email-template' => [
-              'present',
-              'required_if:sms-template,null',
               'nullable',
+              'required_without:sms-template',
               'rule' => 'in:'.$this->getTemplates('email'),
             ],
             'sms-template' => [
-              'present',
-              'required_if:email-template,null',
               'nullable',
+              'required_without:email-template',
               'rule' => 'in:'.$this->getTemplates('sms'),
             ],
             'mobile-phone' => [
@@ -96,6 +93,9 @@ class InviteApplicantService extends Service
               'required_with:sms-template',
                new MobilePhone,
             ],
+        ], [
+            'email-template.required_without' => 'You must specify either the email-template or sms-template fields',
+            'sms-template.required_without' => 'You must specify either the email-template or sms-template fields',
         ]);
 
         if ($validator->fails()) {
