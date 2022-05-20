@@ -2,9 +2,9 @@
 
 namespace App\Nodifi\Lixi\Resources\Types;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Enum\FinancialInstitution;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Types\FinancialAccount\BranchDomicile;
 
 class FinancialAccount extends LixiDataTransferObject
@@ -32,5 +32,18 @@ class FinancialAccount extends LixiDataTransferObject
         parent::__construct(array_merge($parameters, [
             'financialInstitution' => FinancialInstitution::tryFrom(data_get($parameters, 'financialInstitution')),
         ]));
+    }
+
+    public function financialInstitutionName(): ?string
+    {
+        if (! $this->financialInstitution) {
+            return null;
+        }
+
+        if ($this->financialInstitution->isOther()) {
+            return $this->otherFIName;
+        }
+
+        return $this->financialInstitution->toNodifi();
     }
 }
