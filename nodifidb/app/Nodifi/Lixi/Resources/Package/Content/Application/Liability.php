@@ -2,18 +2,19 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\Enum\ClearingFromOtherSource;
 use App\Nodifi\Lixi\Enum\ClearingFromThisLoan;
 use App\Nodifi\Lixi\Enum\CreditCardType;
+use App\Nodifi\Lixi\Enum\FrequencyFull;
 use App\Nodifi\Lixi\Enum\InterestChargeFrequency;
 use App\Nodifi\Lixi\Enum\LiabilityType;
 use App\Nodifi\Lixi\Enum\NccpStatus;
 use App\Nodifi\Lixi\Enum\PrimaryPurposeLoanPurpose;
 use App\Nodifi\Lixi\Enum\YesNo;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Liability\Arrears;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Liability\DSH;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Liability\FeaturesSelected;
@@ -242,10 +243,27 @@ class Liability extends LixiDataTransferObject
         ]));
     }
 
+    public function toNodifi(): array
+    {
+        return [
+            'to_be_paid_out' => $this->clearingFromThisLoan->toNodifi(),
+            'credit_limit' => null,
+            'amount_financed' => null,
+            'financial_institution' => optional($this->accountNumber)->financialInstitutionName(),
+            'payment_amount' => $this->monthlyRepaymentAmount(),
+            'payment_frequency' => FrequencyFull::monthly()->toNodifi(),
+        ];
+    }
+
     public function references(): array
     {
         return [
             'x_CustomerTransactionAnalysis',
         ];
+    }
+
+    public function monthlyRepaymentAmount(): float
+    {
+        return collect($this->repayment)->sum->toMonthly();
     }
 }

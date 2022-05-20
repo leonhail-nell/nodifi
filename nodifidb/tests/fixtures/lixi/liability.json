@@ -1,0 +1,54 @@
+{
+    "@AnnualInterestRate": 2.5,
+    "@ClearingFromThisLoan": "No",
+    "@ClearingFromThisLoanAmount": 1200000.0,
+    "@CreditLimit": 1500000.0,
+    "@Description": "Mortgage",
+    "@HasArrears": "No",
+    "@Type": "Other",
+    "@UniqueID": "FinancialLiability_29453113",
+    "AccountNumber": {
+        "@FinancialInstitution": "Other",
+        "@OtherFIName": "Adelaide Bank"
+    },
+    "ContinuingRepayment": [
+        {
+            "@LoanPaymentScheduleType": "Even Total Payments",
+            "@PaymentType": "Principal and Interest",
+            "@TaxDeductible": "No"
+        }
+    ],
+    "OriginalTerm": {
+        "@PaymentType": "Principal and Interest",
+        "@PaymentTypeUnits": "Years",
+        "@TotalTermDuration": 30
+    },
+    "PercentOwned": {
+        "@Proportions": "Equal",
+        "Owner": [
+            {
+                "@Percent": 50.0,
+                "@x_Party": "Family_5163091"
+            },
+            {
+                "@Percent": 50.0,
+                "@x_Party": "Family_5163092"
+            }
+        ]
+    },
+    "Repayment": [
+        {
+            "@LoanPaymentScheduleType": "Even Total Payments",
+            "@PaymentType": "Principal and Interest",
+            "@Regular": "Yes",
+            "@RepaymentAmount": 5000.0,
+            "@RepaymentFrequency": "Monthly",
+            "@TaxDeductible": "No"
+        }
+    ],
+    "Security": [
+        {
+            "@Priority": "First Mortgage"
+        }
+    ]
+}
