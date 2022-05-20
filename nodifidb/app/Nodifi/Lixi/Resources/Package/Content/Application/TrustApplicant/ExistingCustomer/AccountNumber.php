@@ -2,8 +2,8 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\TrustApplicant\ExistingCustomer;
 
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 
-class AccountNumber extends FlexibleDataTransferObject
+class AccountNumber extends LixiDataTransferObject
 {
 }

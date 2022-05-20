@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
@@ -33,9 +34,8 @@ use App\Nodifi\Lixi\Resources\Types\PersonName;
 use App\Nodifi\Lixi\Resources\Types\ResponsibleLending;
 use App\Nodifi\Lixi\Resources\Types\TaxDeclarationDetails;
 use DateTimeImmutable;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class PersonApplicant extends FlexibleDataTransferObject
+class PersonApplicant extends LixiDataTransferObject
 {
     use ParsesDates;
     use Sequenced;

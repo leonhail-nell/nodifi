@@ -2,14 +2,14 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\Enum\BusinessChannelType;
 use App\Nodifi\Lixi\Enum\LicenceType;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\BusinessChannel\Contact;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\BusinessChannel\PanelSolicitor;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class BusinessChannel extends FlexibleDataTransferObject
+class BusinessChannel extends LixiDataTransferObject
 {
     use UniquelyIdentified;
 

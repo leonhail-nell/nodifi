@@ -2,12 +2,12 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\CollateralClass;
 use App\Nodifi\Lixi\Enum\CollateralType;
 use App\Nodifi\Lixi\Enum\YesNo;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class PPSR extends FlexibleDataTransferObject
+class PPSR extends LixiDataTransferObject
 {
     public ?YesNo $PMSI;
 

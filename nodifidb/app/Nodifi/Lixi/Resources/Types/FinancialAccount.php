@@ -2,12 +2,12 @@
 
 namespace App\Nodifi\Lixi\Resources\Types;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Enum\FinancialInstitution;
 use App\Nodifi\Lixi\Resources\Types\FinancialAccount\BranchDomicile;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class FinancialAccount extends FlexibleDataTransferObject
+class FinancialAccount extends LixiDataTransferObject
 {
     use Sequenced;
 

@@ -2,10 +2,10 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\Sequenced;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class Insurance extends FlexibleDataTransferObject
+class Insurance extends LixiDataTransferObject
 {
     use Sequenced;
 

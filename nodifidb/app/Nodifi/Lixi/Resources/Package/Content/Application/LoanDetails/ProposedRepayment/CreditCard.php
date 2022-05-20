@@ -2,12 +2,12 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\ProposedRepayment;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\CreditCardType;
 use App\Nodifi\Lixi\Enum\MmMonth;
 use App\Nodifi\Lixi\Enum\YyYear;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class CreditCard extends FlexibleDataTransferObject
+class CreditCard extends LixiDataTransferObject
 {
     public ?string $cardHolderName;
 

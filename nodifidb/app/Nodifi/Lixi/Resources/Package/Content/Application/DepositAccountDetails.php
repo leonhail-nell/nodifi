@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\Enum\DepositAccountType;
@@ -10,9 +11,8 @@ use App\Nodifi\Lixi\Resources\Package\Content\Application\DepositAccountDetails\
 use App\Nodifi\Lixi\Resources\Package\Content\Application\DepositAccountDetails\Package;
 use App\Nodifi\Lixi\Resources\Types\DocumentationInstructions;
 use App\Nodifi\Lixi\Resources\Types\PercentOwned;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class DepositAccountDetails extends FlexibleDataTransferObject
+class DepositAccountDetails extends LixiDataTransferObject
 {
     use Sequenced;
     use UniquelyIdentified;

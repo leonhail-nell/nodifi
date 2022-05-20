@@ -2,10 +2,10 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\Summary\LoanToValuationRatio;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\Sequenced;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class ContributingValuation extends FlexibleDataTransferObject
+class ContributingValuation extends LixiDataTransferObject
 {
     use Sequenced;
 

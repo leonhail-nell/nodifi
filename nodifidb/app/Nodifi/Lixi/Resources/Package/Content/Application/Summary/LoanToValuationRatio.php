@@ -2,10 +2,10 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\Summary;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class LoanToValuationRatio extends FlexibleDataTransferObject
+class LoanToValuationRatio extends LixiDataTransferObject
 {
     use UniquelyIdentified;
 

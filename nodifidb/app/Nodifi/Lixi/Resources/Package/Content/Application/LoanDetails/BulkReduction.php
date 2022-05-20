@@ -2,11 +2,11 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use DateTimeImmutable;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class BulkReduction extends FlexibleDataTransferObject
+class BulkReduction extends LixiDataTransferObject
 {
     use ParsesDates;
 

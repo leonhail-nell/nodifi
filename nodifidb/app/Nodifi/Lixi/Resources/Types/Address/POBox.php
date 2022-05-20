@@ -3,9 +3,9 @@
 namespace App\Nodifi\Lixi\Resources\Types\Address;
 
 use App\Nodifi\Lixi\Enum\PoBoxType;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 
-class POBox extends FlexibleDataTransferObject
+class POBox extends LixiDataTransferObject
 {
     public ?string $exchange;
 

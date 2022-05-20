@@ -2,10 +2,10 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Declarations\BrokerDeclarations;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class Declarations extends FlexibleDataTransferObject
+class Declarations extends LixiDataTransferObject
 {
     public ?BrokerDeclarations $brokerDeclarations;
 }

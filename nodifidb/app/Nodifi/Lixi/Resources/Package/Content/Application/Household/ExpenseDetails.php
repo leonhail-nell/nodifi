@@ -2,12 +2,12 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\Household;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Household\ExpenseDetails\TotalSystemCalculatedLivingExpenses;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Household\ExpenseDetails\TotalUserStatedLivingExpenses;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class ExpenseDetails extends FlexibleDataTransferObject
+class ExpenseDetails extends LixiDataTransferObject
 {
     public ?YesNo $brokerVerifiedExpense;
 

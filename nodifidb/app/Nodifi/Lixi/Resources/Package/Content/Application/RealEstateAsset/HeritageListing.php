@@ -2,10 +2,10 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\YesNo;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class HeritageListing extends FlexibleDataTransferObject
+class HeritageListing extends LixiDataTransferObject
 {
     public ?YesNo $heritageListed;
 

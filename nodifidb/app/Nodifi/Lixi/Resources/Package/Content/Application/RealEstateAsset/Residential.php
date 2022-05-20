@@ -2,11 +2,11 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\ResidentialType;
 use App\Nodifi\Lixi\Enum\YesNo;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class Residential extends FlexibleDataTransferObject
+class Residential extends LixiDataTransferObject
 {
     public ?YesNo $displayHome;
 

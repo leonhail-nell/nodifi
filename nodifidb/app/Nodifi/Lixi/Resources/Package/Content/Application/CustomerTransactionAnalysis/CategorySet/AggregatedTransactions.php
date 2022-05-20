@@ -2,13 +2,13 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\CustomerTransactionAnalysis\CategorySet;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\Enum\AggregatedTransactionsCategoryType;
 use App\Nodifi\Lixi\Enum\TransactionType;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class AggregatedTransactions extends FlexibleDataTransferObject
+class AggregatedTransactions extends LixiDataTransferObject
 {
     use Sequenced;
     use UniquelyIdentified;

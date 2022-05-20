@@ -2,12 +2,12 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\Enum\LicenceType;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Funder\Contact;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class Funder extends FlexibleDataTransferObject
+class Funder extends LixiDataTransferObject
 {
     use UniquelyIdentified;
 

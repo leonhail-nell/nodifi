@@ -2,12 +2,12 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\BalloonRVInputPattern;
 use App\Nodifi\Lixi\Enum\EstimateBasisNonRealEstateAsset;
 use App\Nodifi\Lixi\Enum\TaxDepreciationMethod;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class EstimatedValue extends FlexibleDataTransferObject
+class EstimatedValue extends LixiDataTransferObject
 {
     /** @var float|int|null */
     public $balloonRVAmount;

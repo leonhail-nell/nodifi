@@ -2,10 +2,10 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis\RefinancingAndConsolidation;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\YesNo;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class RefinancingReason extends FlexibleDataTransferObject
+class RefinancingReason extends LixiDataTransferObject
 {
     public ?YesNo $closeToEndOfCurrentLoanTerm;
 

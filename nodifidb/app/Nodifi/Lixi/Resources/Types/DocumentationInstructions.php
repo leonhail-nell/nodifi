@@ -2,11 +2,11 @@
 
 namespace App\Nodifi\Lixi\Resources\Types;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\DocumentationInstructionsMethod;
 use App\Nodifi\Lixi\Enum\SendDocumentsTo;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class DocumentationInstructions extends FlexibleDataTransferObject
+class DocumentationInstructions extends LixiDataTransferObject
 {
     public ?string $x_DeliverTo;
 

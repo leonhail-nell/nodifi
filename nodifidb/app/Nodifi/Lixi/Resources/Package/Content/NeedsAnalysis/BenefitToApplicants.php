@@ -2,10 +2,10 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\YesNo;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class BenefitToApplicants extends FlexibleDataTransferObject
+class BenefitToApplicants extends LixiDataTransferObject
 {
     public ?YesNo $allApplicantsBenefit;
 

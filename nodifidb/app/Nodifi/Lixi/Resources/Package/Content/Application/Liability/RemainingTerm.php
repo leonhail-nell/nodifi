@@ -2,10 +2,10 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\Liability;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\LoanTermUnits;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class RemainingTerm extends FlexibleDataTransferObject
+class RemainingTerm extends LixiDataTransferObject
 {
     public ?int $duration;
 

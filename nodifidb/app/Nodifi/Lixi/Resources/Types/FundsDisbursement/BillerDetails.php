@@ -2,9 +2,9 @@
 
 namespace App\Nodifi\Lixi\Resources\Types\FundsDisbursement;
 
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 
-class BillerDetails extends FlexibleDataTransferObject
+class BillerDetails extends LixiDataTransferObject
 {
     public ?string $billerCode;
 

@@ -2,9 +2,9 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant;
 
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 
-class RelatedLegalEntities extends FlexibleDataTransferObject
+class RelatedLegalEntities extends LixiDataTransferObject
 {
     public ?string $currentCustomers;
 

@@ -2,13 +2,13 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis\CoApplicantInterview;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Enum\BenefitEnquiries;
 use App\Nodifi\Lixi\Enum\CoApplicantBenefit;
 use App\Nodifi\Lixi\Enum\YesNo;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class Applicant extends FlexibleDataTransferObject
+class Applicant extends LixiDataTransferObject
 {
     use Sequenced;
 

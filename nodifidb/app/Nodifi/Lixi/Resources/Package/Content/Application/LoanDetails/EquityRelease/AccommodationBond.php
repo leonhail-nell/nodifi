@@ -2,11 +2,11 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\EquityRelease;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use DateTimeImmutable;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class AccommodationBond extends FlexibleDataTransferObject
+class AccommodationBond extends LixiDataTransferObject
 {
     use ParsesDates;
 

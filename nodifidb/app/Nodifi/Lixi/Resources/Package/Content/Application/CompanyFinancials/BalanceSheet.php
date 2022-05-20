@@ -2,11 +2,11 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyFinancials;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyFinancials\BalanceSheet\Assets;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyFinancials\BalanceSheet\Liabilities;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class BalanceSheet extends FlexibleDataTransferObject
+class BalanceSheet extends LixiDataTransferObject
 {
     public ?Assets $assets;
 

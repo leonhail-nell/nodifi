@@ -2,11 +2,11 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\AccountVariation;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use DateTimeImmutable;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class BalanceIncrease extends FlexibleDataTransferObject
+class BalanceIncrease extends LixiDataTransferObject
 {
     use ParsesDates;
 

@@ -2,11 +2,11 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\DepositAccountDetails;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Enum\SourceOfFundsType;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class SourceOfInitialDeposit extends FlexibleDataTransferObject
+class SourceOfInitialDeposit extends LixiDataTransferObject
 {
     use Sequenced;
 

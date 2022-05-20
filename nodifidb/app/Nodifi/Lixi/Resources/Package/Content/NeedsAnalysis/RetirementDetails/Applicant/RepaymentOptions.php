@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis\RetirementDetails\Applicant;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis\RetirementDetails\Applicant\RepaymentOptions\CoApplicantIncomeDetails;
 use App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis\RetirementDetails\Applicant\RepaymentOptions\DownsizingHomeDetails;
@@ -11,9 +12,8 @@ use App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis\RetirementDetails\Ap
 use App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis\RetirementDetails\Applicant\RepaymentOptions\SaleOfAssetsDetails;
 use App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis\RetirementDetails\Applicant\RepaymentOptions\SavingsDetails;
 use App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis\RetirementDetails\Applicant\RepaymentOptions\SuperannuationLumpSumFollowingRetirementDetails;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class RepaymentOptions extends FlexibleDataTransferObject
+class RepaymentOptions extends LixiDataTransferObject
 {
     public ?YesNo $allRepaymentStrategiesConsidered;
 

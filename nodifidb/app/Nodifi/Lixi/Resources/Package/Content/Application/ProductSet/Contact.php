@@ -2,9 +2,9 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\ProductSet;
 
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 
-class Contact extends FlexibleDataTransferObject
+class Contact extends LixiDataTransferObject
 {
     public ?string $x_MailingAddress;
 }

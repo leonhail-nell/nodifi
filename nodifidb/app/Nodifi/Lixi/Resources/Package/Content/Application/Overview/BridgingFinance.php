@@ -2,10 +2,10 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\Overview;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\YesNo;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class BridgingFinance extends FlexibleDataTransferObject
+class BridgingFinance extends LixiDataTransferObject
 {
     public ?int $bridgingTerm;
 

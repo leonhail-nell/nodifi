@@ -2,10 +2,10 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\Business;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\YesNo;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class ConcentrationRisk extends FlexibleDataTransferObject
+class ConcentrationRisk extends LixiDataTransferObject
 {
     public ?string $concentrationRiskDetails;
 

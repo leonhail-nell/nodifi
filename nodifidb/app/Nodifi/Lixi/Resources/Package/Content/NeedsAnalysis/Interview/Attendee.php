@@ -2,10 +2,10 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis\Interview;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\Sequenced;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class Attendee extends FlexibleDataTransferObject
+class Attendee extends LixiDataTransferObject
 {
     use Sequenced;
 

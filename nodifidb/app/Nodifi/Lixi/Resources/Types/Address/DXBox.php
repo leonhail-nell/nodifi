@@ -2,9 +2,9 @@
 
 namespace App\Nodifi\Lixi\Resources\Types\Address;
 
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 
-class DXBox extends FlexibleDataTransferObject
+class DXBox extends LixiDataTransferObject
 {
     public ?string $exchange;
 

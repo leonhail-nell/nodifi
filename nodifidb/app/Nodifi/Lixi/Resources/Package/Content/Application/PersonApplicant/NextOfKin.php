@@ -2,10 +2,10 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\KinRelationship;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class NextOfKin extends FlexibleDataTransferObject
+class NextOfKin extends LixiDataTransferObject
 {
     public ?KinRelationship $kinRelationship;
 

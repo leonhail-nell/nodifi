@@ -2,11 +2,11 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Enum\ConcessionCardType;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class ConcessionCard extends FlexibleDataTransferObject
+class ConcessionCard extends LixiDataTransferObject
 {
     use Sequenced;
 

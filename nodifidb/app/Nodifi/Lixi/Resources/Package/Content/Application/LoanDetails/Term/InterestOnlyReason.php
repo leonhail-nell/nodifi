@@ -2,12 +2,12 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\Term;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\Enum\InterestOnlyReason;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class InterestOnlyReason extends FlexibleDataTransferObject
+class InterestOnlyReason extends LixiDataTransferObject
 {
     use Sequenced;
     use UniquelyIdentified;

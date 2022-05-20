@@ -2,10 +2,10 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\ProductPackage\CreditCard;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\YesNo;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class Features extends FlexibleDataTransferObject
+class Features extends LixiDataTransferObject
 {
     public ?YesNo $cardUpgrade;
 

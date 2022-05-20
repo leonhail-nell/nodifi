@@ -2,10 +2,10 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\ProposedRepayment;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\FrequencyFull;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class StructuredPayments extends FlexibleDataTransferObject
+class StructuredPayments extends LixiDataTransferObject
 {
     public ?FrequencyFull $baseFrequency;
 

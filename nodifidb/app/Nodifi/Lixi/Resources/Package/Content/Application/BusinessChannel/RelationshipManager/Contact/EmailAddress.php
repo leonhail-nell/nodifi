@@ -2,10 +2,10 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\BusinessChannel\RelationshipManager\Contact;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\Sequenced;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class EmailAddress extends FlexibleDataTransferObject
+class EmailAddress extends LixiDataTransferObject
 {
     use Sequenced;
 

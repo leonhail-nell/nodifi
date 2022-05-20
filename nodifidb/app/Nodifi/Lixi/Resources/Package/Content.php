@@ -2,13 +2,13 @@
 
 namespace App\Nodifi\Lixi\Resources\Package;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Package\Content\Application;
 use App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class Content extends FlexibleDataTransferObject
+class Content extends LixiDataTransferObject
 {
-    public Application $application;
+    public ?Application $application;
 
     public ?NeedsAnalysis $needsAnalysis;
 

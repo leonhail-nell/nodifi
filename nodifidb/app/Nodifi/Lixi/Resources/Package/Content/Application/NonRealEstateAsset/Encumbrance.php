@@ -2,15 +2,15 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\Enum\NonRealEstateAssetEncumbrance;
 use App\Nodifi\Lixi\Enum\NonRealEstateSecurityPriority;
 use DateTimeImmutable;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class Encumbrance extends FlexibleDataTransferObject
+class Encumbrance extends LixiDataTransferObject
 {
     use ParsesDates;
     use Sequenced;

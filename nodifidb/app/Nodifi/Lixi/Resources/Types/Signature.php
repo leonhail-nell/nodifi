@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Lixi\Resources\Types;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
@@ -9,9 +10,8 @@ use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\Resources\Types\Signature\Capacity;
 use App\Nodifi\Lixi\Resources\Types\Signature\Contact;
 use DateTimeImmutable;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class Signature extends FlexibleDataTransferObject
+class Signature extends LixiDataTransferObject
 {
     use ParsesDates;
     use Sequenced;

@@ -2,10 +2,10 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\SelfEmployed\BusinessIncomeRecent\Addback;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\Sequenced;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class OtherAddback extends FlexibleDataTransferObject
+class OtherAddback extends LixiDataTransferObject
 {
     use Sequenced;
 

@@ -2,13 +2,13 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\Enum\CreditHistoryIssue;
 use App\Nodifi\Lixi\Enum\YesNo;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class CreditHistory extends FlexibleDataTransferObject
+class CreditHistory extends LixiDataTransferObject
 {
     use Sequenced;
     use UniquelyIdentified;

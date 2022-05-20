@@ -10,13 +10,13 @@ use App\Nodifi\Lixi\Enum\CountryCode;
 use App\Nodifi\Lixi\Enum\DataSource;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\Resources\Types\Address\DXBox;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Types\Address\DeliveryPoint;
 use App\Nodifi\Lixi\Resources\Types\Address\NonStandard;
 use App\Nodifi\Lixi\Resources\Types\Address\POBox;
 use App\Nodifi\Lixi\Resources\Types\Address\Standard;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class Address extends FlexibleDataTransferObject
+class Address extends LixiDataTransferObject
 {
     use Sequenced;
     use UniquelyIdentified;

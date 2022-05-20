@@ -2,15 +2,15 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Summary\LoanToValuationRatio;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Summary\RolledUpAmounts;
 use App\Nodifi\Lixi\Resources\Types\DocumentationInstructions;
 use DateTimeImmutable;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class Summary extends FlexibleDataTransferObject
+class Summary extends LixiDataTransferObject
 {
     use ParsesDates;
 

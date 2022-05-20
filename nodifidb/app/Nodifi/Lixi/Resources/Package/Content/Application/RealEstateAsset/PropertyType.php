@@ -2,9 +2,9 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset;
 
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 
-class PropertyType extends FlexibleDataTransferObject
+class PropertyType extends LixiDataTransferObject
 {
     public ?string $categoryTypeName;
 

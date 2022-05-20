@@ -2,12 +2,12 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\SalesChannel;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\Enum\LicenceType;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\SalesChannel\Aggregator\Contact;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class Aggregator extends FlexibleDataTransferObject
+class Aggregator extends LixiDataTransferObject
 {
     use UniquelyIdentified;
 

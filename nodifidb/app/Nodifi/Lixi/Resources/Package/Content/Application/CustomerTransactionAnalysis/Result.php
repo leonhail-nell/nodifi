@@ -2,10 +2,10 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\CustomerTransactionAnalysis;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\YesNo;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class Result extends FlexibleDataTransferObject
+class Result extends LixiDataTransferObject
 {
     public ?string $manualCheckDetails;
 

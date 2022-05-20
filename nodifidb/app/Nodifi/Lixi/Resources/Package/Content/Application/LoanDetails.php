@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
@@ -25,20 +26,12 @@ use App\Nodifi\Lixi\Resources\Types\AmountInForeignCurrency;
 use App\Nodifi\Lixi\Resources\Types\DocumentationInstructions;
 use App\Nodifi\Lixi\Resources\Types\FinancialAccount;
 use DateTimeImmutable;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class LoanDetails extends FlexibleDataTransferObject
+class LoanDetails extends LixiDataTransferObject
 {
     use ParsesDates;
     use Sequenced;
     use UniquelyIdentified;
-
-    public ?DSH $DSH;
-
-    /** @var float|int|null */
-    public $LVR;
-
-    public ?YesNo $SMSFLoan;
 
     /** @var float|int|null */
     public $accelerationPercentage;
@@ -48,10 +41,10 @@ class LoanDetails extends FlexibleDataTransferObject
     /** @var float|int|null */
     public $amountRequested;
 
-    public ?AmountInForeignCurrency $amountRequestedInForeignCurrency;
-
     /** @var float|int|null */
     public $amountRequestedInclusive;
+
+    public ?AmountInForeignCurrency $amountRequestedInForeignCurrency;
 
     /** @var float|int|null */
     public $amountToBeFinanced;

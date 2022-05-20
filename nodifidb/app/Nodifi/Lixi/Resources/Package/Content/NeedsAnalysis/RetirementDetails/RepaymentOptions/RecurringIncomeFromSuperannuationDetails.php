@@ -2,10 +2,10 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis\RetirementDetails\RepaymentOptions;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\YesNo;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class RecurringIncomeFromSuperannuationDetails extends FlexibleDataTransferObject
+class RecurringIncomeFromSuperannuationDetails extends LixiDataTransferObject
 {
     public ?YesNo $financialPlannerDocumentation;
 

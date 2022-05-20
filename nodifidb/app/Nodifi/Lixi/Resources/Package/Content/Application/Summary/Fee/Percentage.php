@@ -2,10 +2,10 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\Summary\Fee;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\CalculationBasis;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class Percentage extends FlexibleDataTransferObject
+class Percentage extends LixiDataTransferObject
 {
     public ?CalculationBasis $calculationBasis;
 

@@ -2,10 +2,10 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\ProductPackage\DepositAccount;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\YesNo;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class Overdraft extends FlexibleDataTransferObject
+class Overdraft extends LixiDataTransferObject
 {
     public ?YesNo $considerLowerOverdraftLimitIfNotEligible;
 

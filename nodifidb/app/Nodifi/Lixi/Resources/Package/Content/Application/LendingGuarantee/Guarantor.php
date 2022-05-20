@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\LendingGuarantee;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Enum\DocumentationDeliveryMethod;
 use App\Nodifi\Lixi\Enum\GuarantorAccess;
@@ -11,9 +12,8 @@ use App\Nodifi\Lixi\Resources\Package\Content\Application\LendingGuarantee\Guara
 use App\Nodifi\Lixi\Resources\Package\Content\Application\LendingGuarantee\Guarantor\LoanWriterConfirmations;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\LendingGuarantee\Guarantor\SecurityGuarantee;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\LendingGuarantee\Guarantor\ServicingGuarantee;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class Guarantor extends FlexibleDataTransferObject
+class Guarantor extends LixiDataTransferObject
 {
     use Sequenced;
 

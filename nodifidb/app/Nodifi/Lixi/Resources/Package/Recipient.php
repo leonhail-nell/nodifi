@@ -2,11 +2,11 @@
 
 namespace App\Nodifi\Lixi\Resources\Package;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Resources\Package\Recipient\Software;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class Recipient extends FlexibleDataTransferObject
+class Recipient extends LixiDataTransferObject
 {
     use Sequenced;
 

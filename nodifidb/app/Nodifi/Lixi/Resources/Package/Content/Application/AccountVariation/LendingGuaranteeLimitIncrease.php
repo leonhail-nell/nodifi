@@ -2,9 +2,9 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\AccountVariation;
 
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 
-class LendingGuaranteeLimitIncrease extends FlexibleDataTransferObject
+class LendingGuaranteeLimitIncrease extends LixiDataTransferObject
 {
     /** @var float|int|null */
     public $increaseAmount;

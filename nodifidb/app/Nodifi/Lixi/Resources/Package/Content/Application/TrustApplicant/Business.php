@@ -2,15 +2,15 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\TrustApplicant;
 
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 
-class Business extends FlexibleDataTransferObject
+class Business extends LixiDataTransferObject
 {
-    public ?string $GICSCode;
-
     public ?string $australianBIC;
 
     public ?string $customIndustryCode;
+
+    public ?string $GICSCode;
 
     public ?string $industry;
 

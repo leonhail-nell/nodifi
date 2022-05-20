@@ -2,10 +2,10 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\SalesChannel\Aggregator;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Types\Phone;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class Contact extends FlexibleDataTransferObject
+class Contact extends LixiDataTransferObject
 {
     public ?string $email;
 

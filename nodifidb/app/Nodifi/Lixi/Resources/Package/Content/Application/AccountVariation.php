@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\Enum\VariationType;
@@ -30,9 +31,8 @@ use App\Nodifi\Lixi\Resources\Package\Content\Application\AccountVariation\Remov
 use App\Nodifi\Lixi\Resources\Package\Content\Application\AccountVariation\SplitAccount;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\AccountVariation\SwitchProduct;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\AccountVariation\UpdatePartyDetails;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class AccountVariation extends FlexibleDataTransferObject
+class AccountVariation extends LixiDataTransferObject
 {
     use Sequenced;
     use UniquelyIdentified;

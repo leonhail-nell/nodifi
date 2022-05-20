@@ -2,12 +2,12 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis\Preferences\FundsAccessTypeDetails;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\Importance;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis\Preferences\FundsAccessTypeDetails\OffsetAccount\Reason;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class OffsetAccount extends FlexibleDataTransferObject
+class OffsetAccount extends LixiDataTransferObject
 {
     public ?Importance $importance;
 

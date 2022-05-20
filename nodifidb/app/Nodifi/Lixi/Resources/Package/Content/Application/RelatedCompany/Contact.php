@@ -2,11 +2,11 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedCompany;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedCompany\Contact\ContactPerson;
 use App\Nodifi\Lixi\Resources\Types\Phone;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class Contact extends FlexibleDataTransferObject
+class Contact extends LixiDataTransferObject
 {
     public ?ContactPerson $contactPerson;
 

@@ -2,14 +2,14 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\SalesChannelType;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\SalesChannel\Aggregator;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\SalesChannel\Company;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\SalesChannel\Introducer;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\SalesChannel\LoanWriter;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class SalesChannel extends FlexibleDataTransferObject
+class SalesChannel extends LixiDataTransferObject
 {
     public ?Aggregator $aggregator;
 

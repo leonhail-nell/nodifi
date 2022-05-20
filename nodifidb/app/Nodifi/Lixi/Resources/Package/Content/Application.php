@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\BusinessChannel;
@@ -11,9 +12,8 @@ use App\Nodifi\Lixi\Resources\Package\Content\Application\Funder;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Overview;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\SalesChannel;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Summary;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class Application extends FlexibleDataTransferObject
+class Application extends LixiDataTransferObject
 {
     use UniquelyIdentified;
 

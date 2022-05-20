@@ -2,10 +2,10 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\CommercialType;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class Commercial extends FlexibleDataTransferObject
+class Commercial extends LixiDataTransferObject
 {
     public ?string $otherCommercialDetails;
 

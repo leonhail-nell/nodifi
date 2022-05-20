@@ -2,13 +2,13 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis\Preferences\RepaymentTypeDetails;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\FrequencyShort;
 use App\Nodifi\Lixi\Enum\Importance;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis\Preferences\RepaymentTypeDetails\PrincipalAndInterest\Reason;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class PrincipalAndInterest extends FlexibleDataTransferObject
+class PrincipalAndInterest extends LixiDataTransferObject
 {
     public ?Importance $importance;
 

@@ -2,10 +2,10 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\LendingGuarantee\Guarantor;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\YesNo;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class LoanWriterConfirmations extends FlexibleDataTransferObject
+class LoanWriterConfirmations extends LixiDataTransferObject
 {
     public ?YesNo $advisedDocumentsImminentIfSuccessful;
 

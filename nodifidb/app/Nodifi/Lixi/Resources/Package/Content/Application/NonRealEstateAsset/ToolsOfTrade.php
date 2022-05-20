@@ -2,13 +2,13 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\Condition;
 use App\Nodifi\Lixi\Enum\ExcessUsageCalculationMethod;
 use App\Nodifi\Lixi\Enum\ToolsOfTradeType;
 use App\Nodifi\Lixi\Enum\UsageUnitOfMeasurement;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class ToolsOfTrade extends FlexibleDataTransferObject
+class ToolsOfTrade extends LixiDataTransferObject
 {
     public ?Condition $condition;
 

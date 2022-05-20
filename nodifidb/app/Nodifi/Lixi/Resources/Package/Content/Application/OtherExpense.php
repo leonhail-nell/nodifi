@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
@@ -12,9 +13,8 @@ use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\OtherExpense\Arrears;
 use App\Nodifi\Lixi\Resources\Types\PercentOwned;
 use DateTimeImmutable;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class OtherExpense extends FlexibleDataTransferObject
+class OtherExpense extends LixiDataTransferObject
 {
     use ParsesDates;
     use Sequenced;

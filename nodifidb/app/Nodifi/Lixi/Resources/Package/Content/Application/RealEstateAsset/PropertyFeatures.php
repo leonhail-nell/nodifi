@@ -2,13 +2,13 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\Enum\LandAreaUnits;
 use App\Nodifi\Lixi\Enum\PoolType;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class PropertyFeatures extends FlexibleDataTransferObject
+class PropertyFeatures extends LixiDataTransferObject
 {
     use Sequenced;
     use UniquelyIdentified;

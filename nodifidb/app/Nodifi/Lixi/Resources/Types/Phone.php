@@ -2,10 +2,10 @@
 
 namespace App\Nodifi\Lixi\Resources\Types;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\AuDialingCode;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class Phone extends FlexibleDataTransferObject
+class Phone extends LixiDataTransferObject
 {
     public ?AuDialingCode $australianDialingCode;
 

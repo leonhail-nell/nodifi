@@ -2,12 +2,12 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\AccountVariation;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Enum\ReleaseSecurityReason;
 use DateTimeImmutable;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class ReleaseGuaranteeSecurity extends FlexibleDataTransferObject
+class ReleaseGuaranteeSecurity extends LixiDataTransferObject
 {
     use ParsesDates;
 

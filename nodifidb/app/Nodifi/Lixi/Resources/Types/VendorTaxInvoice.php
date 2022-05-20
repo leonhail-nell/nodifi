@@ -2,13 +2,13 @@
 
 namespace App\Nodifi\Lixi\Resources\Types;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use DateTimeImmutable;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class VendorTaxInvoice extends FlexibleDataTransferObject
+class VendorTaxInvoice extends LixiDataTransferObject
 {
     use ParsesDates;
     use Sequenced;

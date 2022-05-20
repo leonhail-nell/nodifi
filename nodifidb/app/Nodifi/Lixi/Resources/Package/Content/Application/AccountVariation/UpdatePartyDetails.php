@@ -2,9 +2,9 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\AccountVariation;
 
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 
-class UpdatePartyDetails extends FlexibleDataTransferObject
+class UpdatePartyDetails extends LixiDataTransferObject
 {
     public ?string $x_LoanParty;
 }

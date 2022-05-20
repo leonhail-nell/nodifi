@@ -2,9 +2,9 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\Liability;
 
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 
-class Arrears extends FlexibleDataTransferObject
+class Arrears extends LixiDataTransferObject
 {
     /** @var float|int|null */
     public $amount;

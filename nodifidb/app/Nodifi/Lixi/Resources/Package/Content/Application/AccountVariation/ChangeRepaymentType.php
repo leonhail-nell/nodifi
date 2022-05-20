@@ -2,10 +2,10 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\AccountVariation;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\PaymentType;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class ChangeRepaymentType extends FlexibleDataTransferObject
+class ChangeRepaymentType extends LixiDataTransferObject
 {
     public ?PaymentType $repaymentType;
 

@@ -2,11 +2,11 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\Overview;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\DiscountReason;
 use App\Nodifi\Lixi\Enum\FinancialInstitution;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class PricingDetails extends FlexibleDataTransferObject
+class PricingDetails extends LixiDataTransferObject
 {
     public ?string $description;
 

@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Enum\AgriculturalAssetType;
 use App\Nodifi\Lixi\Enum\AuState;
@@ -11,9 +12,8 @@ use App\Nodifi\Lixi\Enum\GoodToBeUsedLocation;
 use App\Nodifi\Lixi\Enum\LandAreaUnits;
 use App\Nodifi\Lixi\Enum\UsageUnitOfMeasurement;
 use DateTimeImmutable;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class AgriculturalAsset extends FlexibleDataTransferObject
+class AgriculturalAsset extends LixiDataTransferObject
 {
     use ParsesDates;
 

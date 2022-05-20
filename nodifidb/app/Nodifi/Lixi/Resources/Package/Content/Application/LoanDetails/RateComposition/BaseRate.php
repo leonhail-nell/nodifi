@@ -2,9 +2,9 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\RateComposition;
 
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 
-class BaseRate extends FlexibleDataTransferObject
+class BaseRate extends LixiDataTransferObject
 {
     public ?string $code;
 

@@ -2,9 +2,9 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\TrustApplicant;
 
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 
-class DeclaredIncome extends FlexibleDataTransferObject
+class DeclaredIncome extends LixiDataTransferObject
 {
     /** @var float|int|null */
     public $incomeAmount;

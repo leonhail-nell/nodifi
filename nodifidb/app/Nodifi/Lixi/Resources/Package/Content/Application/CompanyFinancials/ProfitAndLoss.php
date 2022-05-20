@@ -2,9 +2,9 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyFinancials;
 
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 
-class ProfitAndLoss extends FlexibleDataTransferObject
+class ProfitAndLoss extends LixiDataTransferObject
 {
     /** @var float|int|null */
     public $EBIT;

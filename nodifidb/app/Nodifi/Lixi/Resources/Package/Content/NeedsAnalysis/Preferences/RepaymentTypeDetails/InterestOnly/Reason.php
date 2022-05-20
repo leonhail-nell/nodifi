@@ -2,10 +2,10 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis\Preferences\RepaymentTypeDetails\InterestOnly;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\YesNo;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class Reason extends FlexibleDataTransferObject
+class Reason extends LixiDataTransferObject
 {
     public ?YesNo $accommodateAnticipatedNonRecurringExpenseItem;
 

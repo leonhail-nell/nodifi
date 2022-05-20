@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Enum\PaymentTiming;
 use App\Nodifi\Lixi\Enum\ProposedRepaymentMethod;
@@ -10,9 +11,8 @@ use App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\ProposedRe
 use App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\ProposedRepayment\StructuredPayments;
 use App\Nodifi\Lixi\Resources\Types\FinancialAccount;
 use DateTimeImmutable;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class ProposedRepayment extends FlexibleDataTransferObject
+class ProposedRepayment extends LixiDataTransferObject
 {
     use ParsesDates;
 

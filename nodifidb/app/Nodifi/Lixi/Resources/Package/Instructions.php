@@ -2,8 +2,8 @@
 
 namespace App\Nodifi\Lixi\Resources\Package;
 
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 
-class Instructions extends FlexibleDataTransferObject
+class Instructions extends LixiDataTransferObject
 {
 }

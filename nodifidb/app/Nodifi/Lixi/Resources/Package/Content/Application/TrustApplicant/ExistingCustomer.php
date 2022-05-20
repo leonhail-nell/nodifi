@@ -2,10 +2,10 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\TrustApplicant;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\MmMonth;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class ExistingCustomer extends FlexibleDataTransferObject
+class ExistingCustomer extends LixiDataTransferObject
 {
     /** @var \App\Nodifi\Lixi\Resources\Types\FinancialAccount[]|null */
     public ?array $accountNumber;

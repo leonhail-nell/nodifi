@@ -2,11 +2,11 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\RuralType;
 use App\Nodifi\Lixi\Enum\RuralUsage;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class Rural extends FlexibleDataTransferObject
+class Rural extends LixiDataTransferObject
 {
     public ?int $numberOfBuildings;
 

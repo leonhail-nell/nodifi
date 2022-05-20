@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\Summary;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
@@ -16,9 +17,8 @@ use App\Nodifi\Lixi\Resources\Package\Content\Application\Summary\Fee\Percentage
 use App\Nodifi\Lixi\Resources\Types\Duration;
 use App\Nodifi\Lixi\Resources\Types\FinancialAccount;
 use DateTimeImmutable;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class Fee extends FlexibleDataTransferObject
+class Fee extends LixiDataTransferObject
 {
     use ParsesDates;
     use Sequenced;

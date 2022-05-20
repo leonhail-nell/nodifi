@@ -2,10 +2,10 @@
 
 namespace App\Nodifi\Lixi\Resources\Types\Signature;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\CapacityType;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class Capacity extends FlexibleDataTransferObject
+class Capacity extends LixiDataTransferObject
 {
     public ?string $x_ParentEntity;
 

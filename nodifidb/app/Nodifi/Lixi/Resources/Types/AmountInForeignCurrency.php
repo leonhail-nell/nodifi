@@ -2,12 +2,12 @@
 
 namespace App\Nodifi\Lixi\Resources\Types;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Enum\CurrencyCode;
 use DateTimeImmutable;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class AmountInForeignCurrency extends FlexibleDataTransferObject
+class AmountInForeignCurrency extends LixiDataTransferObject
 {
     use ParsesDates;
 

@@ -2,8 +2,8 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 
-class VendorTaxInvoice extends FlexibleDataTransferObject
+class VendorTaxInvoice extends LixiDataTransferObject
 {
 }

@@ -2,10 +2,10 @@
 
 namespace App\Nodifi\Lixi\Resources\Types;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\DurationUnits;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class Duration extends FlexibleDataTransferObject
+class Duration extends LixiDataTransferObject
 {
     public ?int $length;
 

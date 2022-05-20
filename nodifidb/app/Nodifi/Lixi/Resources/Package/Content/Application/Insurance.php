@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
@@ -10,9 +11,8 @@ use App\Nodifi\Lixi\Enum\Insurer;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Insurance\CommissionPayable;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Insurance\Premium;
 use DateTimeImmutable;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class Insurance extends FlexibleDataTransferObject
+class Insurance extends LixiDataTransferObject
 {
     use ParsesDates;
     use Sequenced;

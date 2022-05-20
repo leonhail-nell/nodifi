@@ -2,9 +2,9 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant;
 
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 
-class NominatedBorrower extends FlexibleDataTransferObject
+class NominatedBorrower extends LixiDataTransferObject
 {
     public ?string $x_Nominee;
 }

@@ -2,13 +2,13 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\SalesChannel;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Enum\CommissionBeneficiary;
 use App\Nodifi\Lixi\Enum\CommissionStructure;
 use App\Nodifi\Lixi\Enum\YesNo;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class Commission extends FlexibleDataTransferObject
+class Commission extends LixiDataTransferObject
 {
     use Sequenced;
 

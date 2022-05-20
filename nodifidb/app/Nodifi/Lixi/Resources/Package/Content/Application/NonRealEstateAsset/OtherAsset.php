@@ -2,10 +2,10 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\OtherAssetType;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class OtherAsset extends FlexibleDataTransferObject
+class OtherAsset extends LixiDataTransferObject
 {
     public ?string $description;
 

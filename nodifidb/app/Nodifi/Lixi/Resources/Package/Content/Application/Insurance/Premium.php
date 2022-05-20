@@ -2,10 +2,10 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\Insurance;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\FrequencyShort;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class Premium extends FlexibleDataTransferObject
+class Premium extends LixiDataTransferObject
 {
     /** @var float|int|null */
     public $amount;

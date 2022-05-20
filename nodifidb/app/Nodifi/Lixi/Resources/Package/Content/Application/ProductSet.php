@@ -2,12 +2,12 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\ProductSet\Contact;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class ProductSet extends FlexibleDataTransferObject
+class ProductSet extends LixiDataTransferObject
 {
     use Sequenced;
     use UniquelyIdentified;

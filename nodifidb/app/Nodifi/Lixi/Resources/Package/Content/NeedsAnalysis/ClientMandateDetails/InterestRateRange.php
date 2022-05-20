@@ -2,9 +2,9 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis\ClientMandateDetails;
 
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 
-class InterestRateRange extends FlexibleDataTransferObject
+class InterestRateRange extends LixiDataTransferObject
 {
     /** @var float|int|null */
     public $higherInterestRate;

@@ -2,12 +2,12 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\Title;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Enum\ReasonForDifferentName;
 use App\Nodifi\Lixi\Enum\YesNo;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class RegisteredProprietor extends FlexibleDataTransferObject
+class RegisteredProprietor extends LixiDataTransferObject
 {
     use Sequenced;
 

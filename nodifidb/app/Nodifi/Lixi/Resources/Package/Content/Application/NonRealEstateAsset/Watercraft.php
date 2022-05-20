@@ -2,11 +2,11 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\ExcessUsageCalculationMethod;
 use App\Nodifi\Lixi\Enum\UsageUnitOfMeasurement;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class Watercraft extends FlexibleDataTransferObject
+class Watercraft extends LixiDataTransferObject
 {
     public ?ExcessUsageCalculationMethod $excessUsageCalculationMethod;
 

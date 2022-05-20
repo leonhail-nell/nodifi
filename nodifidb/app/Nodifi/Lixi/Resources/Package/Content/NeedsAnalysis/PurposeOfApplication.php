@@ -2,11 +2,11 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Enum\PurposeOfApplication;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class PurposeOfApplication extends FlexibleDataTransferObject
+class PurposeOfApplication extends LixiDataTransferObject
 {
     use Sequenced;
 

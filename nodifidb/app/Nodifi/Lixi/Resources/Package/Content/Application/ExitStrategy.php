@@ -2,9 +2,9 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 
-class ExitStrategy extends FlexibleDataTransferObject
+class ExitStrategy extends LixiDataTransferObject
 {
     public ?string $description;
 }

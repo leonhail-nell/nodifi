@@ -2,10 +2,10 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\AccountVariation;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\YesNo;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class CloseAccount extends FlexibleDataTransferObject
+class CloseAccount extends LixiDataTransferObject
 {
     public ?YesNo $destroyCard;
 

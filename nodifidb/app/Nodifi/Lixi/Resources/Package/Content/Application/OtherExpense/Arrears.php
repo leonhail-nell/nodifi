@@ -2,10 +2,10 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\OtherExpense;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\YesNo;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class Arrears extends FlexibleDataTransferObject
+class Arrears extends LixiDataTransferObject
 {
     /** @var float|int|null */
     public $amount;

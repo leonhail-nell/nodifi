@@ -2,10 +2,10 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\AccountVariation;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\BasisForAmountRequested;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class SwitchProduct extends FlexibleDataTransferObject
+class SwitchProduct extends LixiDataTransferObject
 {
     public ?BasisForAmountRequested $basisForAmountRequested;
 

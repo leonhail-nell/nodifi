@@ -2,11 +2,11 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis\Preferences;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis\Preferences\FundsAccessTypeDetails\OffsetAccount;
 use App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis\Preferences\FundsAccessTypeDetails\Redraw;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class FundsAccessTypeDetails extends FlexibleDataTransferObject
+class FundsAccessTypeDetails extends LixiDataTransferObject
 {
     public ?OffsetAccount $offsetAccount;
 

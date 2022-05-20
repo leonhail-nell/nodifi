@@ -2,10 +2,10 @@
 
 namespace App\Nodifi\Lixi\Resources\Types;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\YesNo;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class ResponsibleLending extends FlexibleDataTransferObject
+class ResponsibleLending extends LixiDataTransferObject
 {
     public ?YesNo $anticipatedChanges;
 

@@ -2,10 +2,10 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\Liability;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\YesNo;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class FeaturesSelected extends FlexibleDataTransferObject
+class FeaturesSelected extends LixiDataTransferObject
 {
     public ?YesNo $chequeBook;
 

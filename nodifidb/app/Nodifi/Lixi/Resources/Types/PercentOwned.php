@@ -2,10 +2,10 @@
 
 namespace App\Nodifi\Lixi\Resources\Types;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\Proportions;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class PercentOwned extends FlexibleDataTransferObject
+class PercentOwned extends LixiDataTransferObject
 {
     public ?Proportions $proportions;
 

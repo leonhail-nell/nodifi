@@ -2,14 +2,14 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\Condition;
 use App\Nodifi\Lixi\Enum\ExcessUsageCalculationMethod;
 use App\Nodifi\Lixi\Enum\GoodToBeUsedLocation;
 use App\Nodifi\Lixi\Enum\ItAndAVEquipmentType;
 use App\Nodifi\Lixi\Enum\UsageUnitOfMeasurement;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class ITAndAVEquipment extends FlexibleDataTransferObject
+class ITAndAVEquipment extends LixiDataTransferObject
 {
     public ?string $additionalIDType;
 

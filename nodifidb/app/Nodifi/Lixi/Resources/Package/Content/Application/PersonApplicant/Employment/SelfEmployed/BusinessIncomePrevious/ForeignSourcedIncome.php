@@ -2,10 +2,10 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\SelfEmployed\BusinessIncomePrevious;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\CurrencyCode;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class ForeignSourcedIncome extends FlexibleDataTransferObject
+class ForeignSourcedIncome extends LixiDataTransferObject
 {
     /** @var float|int|null */
     public $AUDAmount;

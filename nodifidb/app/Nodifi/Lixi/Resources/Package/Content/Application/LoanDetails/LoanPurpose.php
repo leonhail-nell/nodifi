@@ -2,14 +2,14 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\NccpStatus;
 use App\Nodifi\Lixi\Enum\Occupancy;
 use App\Nodifi\Lixi\Enum\PrimaryPurposeLoanPurpose;
 use App\Nodifi\Lixi\Enum\RbaLendingPurpose;
 use App\Nodifi\Lixi\Enum\YesNo;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class LoanPurpose extends FlexibleDataTransferObject
+class LoanPurpose extends LixiDataTransferObject
 {
     public ?NccpStatus $NCCPStatus;
 

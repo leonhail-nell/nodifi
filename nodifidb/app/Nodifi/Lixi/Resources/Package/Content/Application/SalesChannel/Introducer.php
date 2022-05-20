@@ -2,9 +2,9 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\SalesChannel;
 
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 
-class Introducer extends FlexibleDataTransferObject
+class Introducer extends LixiDataTransferObject
 {
     public ?string $CRMReferenceNumber;
 

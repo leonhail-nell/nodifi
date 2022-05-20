@@ -2,8 +2,8 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\PowerOfAttorney;
 
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 
-class DealingNumber extends FlexibleDataTransferObject
+class DealingNumber extends LixiDataTransferObject
 {
 }

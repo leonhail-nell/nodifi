@@ -2,10 +2,10 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\Liability;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\Proportions;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class PercentOwned extends FlexibleDataTransferObject
+class PercentOwned extends LixiDataTransferObject
 {
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Liability\PercentOwned\Owner[]|null */
     public ?array $owner;

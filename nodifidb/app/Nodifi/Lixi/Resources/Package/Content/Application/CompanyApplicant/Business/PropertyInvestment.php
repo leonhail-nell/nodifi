@@ -2,10 +2,10 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\Business;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\YesNoIntent;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class PropertyInvestment extends FlexibleDataTransferObject
+class PropertyInvestment extends LixiDataTransferObject
 {
     public ?string $details;
 

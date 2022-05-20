@@ -2,9 +2,9 @@
 
 namespace App\Nodifi\Lixi\Resources\Package;
 
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 
-class SchemaVersion extends FlexibleDataTransferObject
+class SchemaVersion extends LixiDataTransferObject
 {
     public ?string $LIXICustomVersion;
 

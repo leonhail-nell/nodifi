@@ -2,10 +2,10 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\AccountVariation\SplitAccount;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\Sequenced;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class Account extends FlexibleDataTransferObject
+class Account extends LixiDataTransferObject
 {
     use Sequenced;
 

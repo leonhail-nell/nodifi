@@ -2,9 +2,9 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\DepositAccountDetails;
 
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 
-class Package extends FlexibleDataTransferObject
+class Package extends LixiDataTransferObject
 {
     public ?string $category;
 

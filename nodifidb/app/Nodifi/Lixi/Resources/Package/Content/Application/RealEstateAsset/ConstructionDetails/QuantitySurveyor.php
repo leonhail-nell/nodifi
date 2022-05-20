@@ -2,9 +2,9 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\ConstructionDetails;
 
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 
-class QuantitySurveyor extends FlexibleDataTransferObject
+class QuantitySurveyor extends LixiDataTransferObject
 {
     public ?string $x_QuantitySurveyor;
 }

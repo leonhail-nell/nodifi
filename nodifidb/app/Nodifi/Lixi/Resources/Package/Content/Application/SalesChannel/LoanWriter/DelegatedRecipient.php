@@ -2,10 +2,10 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\SalesChannel\LoanWriter;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\Sequenced;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class DelegatedRecipient extends FlexibleDataTransferObject
+class DelegatedRecipient extends LixiDataTransferObject
 {
     use Sequenced;
 

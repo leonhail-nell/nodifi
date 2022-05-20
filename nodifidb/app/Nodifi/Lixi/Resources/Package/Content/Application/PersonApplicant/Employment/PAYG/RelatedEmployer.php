@@ -2,10 +2,10 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\PAYG;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\YesNo;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class RelatedEmployer extends FlexibleDataTransferObject
+class RelatedEmployer extends LixiDataTransferObject
 {
     public ?YesNo $acknowledgement;
 

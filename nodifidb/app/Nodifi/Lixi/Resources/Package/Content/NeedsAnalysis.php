@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\Enum\PrimaryPurposeLoanPurpose;
 use App\Nodifi\Lixi\Enum\YesNo;
@@ -14,9 +15,8 @@ use App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis\Preferences;
 use App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis\RefinancingAndConsolidation;
 use App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis\RetirementDetails;
 use App\Nodifi\Lixi\Resources\Types\Duration;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class NeedsAnalysis extends FlexibleDataTransferObject
+class NeedsAnalysis extends LixiDataTransferObject
 {
     use UniquelyIdentified;
 

@@ -2,9 +2,9 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Recipient;
 
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 
-class Software extends FlexibleDataTransferObject
+class Software extends LixiDataTransferObject
 {
     public ?string $environment;
 }

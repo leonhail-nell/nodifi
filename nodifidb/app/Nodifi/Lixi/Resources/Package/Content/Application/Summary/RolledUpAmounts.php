@@ -2,9 +2,9 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\Summary;
 
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 
-class RolledUpAmounts extends FlexibleDataTransferObject
+class RolledUpAmounts extends LixiDataTransferObject
 {
     /** @var float|int|null */
     public $totalCreditLimitAmount;

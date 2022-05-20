@@ -2,10 +2,10 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\PowerOfAttorneyType;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class PowerOfAttorney extends FlexibleDataTransferObject
+class PowerOfAttorney extends LixiDataTransferObject
 {
     /** @var \App\Nodifi\Lixi\Resources\Types\DealingNumber[]|null */
     public ?array $dealingNumber;

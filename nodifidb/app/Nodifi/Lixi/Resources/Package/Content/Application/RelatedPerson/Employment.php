@@ -2,10 +2,10 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedPerson;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\AnzscoOccupationCode;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class Employment extends FlexibleDataTransferObject
+class Employment extends LixiDataTransferObject
 {
     public ?AnzscoOccupationCode $ANZSCOOccupationCode;
 

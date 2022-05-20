@@ -2,11 +2,11 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis\RefinancingAndConsolidation\RefinancingReason;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class RefinancingAndConsolidation extends FlexibleDataTransferObject
+class RefinancingAndConsolidation extends LixiDataTransferObject
 {
     public ?string $detailsOfCreditCardPlan;
 

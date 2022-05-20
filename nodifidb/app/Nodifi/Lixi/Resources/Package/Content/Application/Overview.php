@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Enum\ApplicationDocType;
 use App\Nodifi\Lixi\Enum\ApplicationType;
@@ -12,9 +13,8 @@ use App\Nodifi\Lixi\Resources\Package\Content\Application\Overview\BranchStamp;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Overview\BridgingFinance;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Overview\PricingDetails;
 use DateTimeImmutable;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class Overview extends FlexibleDataTransferObject
+class Overview extends LixiDataTransferObject
 {
     use ParsesDates;
 

@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\Term;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
@@ -9,9 +10,8 @@ use App\Nodifi\Lixi\Enum\InterestType;
 use App\Nodifi\Lixi\Enum\PaymentType;
 use App\Nodifi\Lixi\Resources\Types\Duration;
 use DateTimeImmutable;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class DistinctLoanPeriod extends FlexibleDataTransferObject
+class DistinctLoanPeriod extends LixiDataTransferObject
 {
     use ParsesDates;
     use Sequenced;

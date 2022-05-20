@@ -2,9 +2,9 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis;
 
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 
-class CoApplicantInterview extends FlexibleDataTransferObject
+class CoApplicantInterview extends LixiDataTransferObject
 {
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis\CoApplicantInterview\Applicant[]|null */
     public ?array $applicant;

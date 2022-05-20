@@ -2,9 +2,9 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\Household;
 
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 
-class EducationExpenses extends FlexibleDataTransferObject
+class EducationExpenses extends LixiDataTransferObject
 {
     public ?int $numberOfAdultsInFullTimeStudy;
 

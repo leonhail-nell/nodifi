@@ -2,9 +2,9 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\BusinessChannel;
 
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 
-class PanelSolicitor extends FlexibleDataTransferObject
+class PanelSolicitor extends LixiDataTransferObject
 {
     public ?string $x_Solicitor;
 }

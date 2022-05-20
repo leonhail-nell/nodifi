@@ -2,10 +2,10 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\ConstructionDetails;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\YesNo;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class OwnerBuilderExperience extends FlexibleDataTransferObject
+class OwnerBuilderExperience extends LixiDataTransferObject
 {
     public ?YesNo $completedSimilarProjectInLast2Years;
 

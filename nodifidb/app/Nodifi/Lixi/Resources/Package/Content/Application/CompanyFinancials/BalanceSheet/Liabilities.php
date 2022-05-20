@@ -2,9 +2,9 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyFinancials\BalanceSheet;
 
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 
-class Liabilities extends FlexibleDataTransferObject
+class Liabilities extends LixiDataTransferObject
 {
     /** @var float|int|null */
     public $debtAtNominalValue;

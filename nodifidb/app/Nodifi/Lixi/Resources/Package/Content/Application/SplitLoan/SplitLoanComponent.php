@@ -2,10 +2,10 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\SplitLoan;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\Sequenced;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class SplitLoanComponent extends FlexibleDataTransferObject
+class SplitLoanComponent extends LixiDataTransferObject
 {
     use Sequenced;
 

@@ -2,10 +2,10 @@
 
 namespace App\Nodifi\Lixi\Resources\Types;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\NameTitle;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class PersonName extends FlexibleDataTransferObject
+class PersonName extends LixiDataTransferObject
 {
     public ?string $firstName;
 

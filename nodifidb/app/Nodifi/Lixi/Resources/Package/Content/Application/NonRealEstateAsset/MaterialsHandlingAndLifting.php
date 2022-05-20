@@ -2,15 +2,15 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\Condition;
 use App\Nodifi\Lixi\Enum\ExcessUsageCalculationMethod;
 use App\Nodifi\Lixi\Enum\GoodToBeUsedLocation;
 use App\Nodifi\Lixi\Enum\MaterialsHandlingAndLiftingSubtype;
 use App\Nodifi\Lixi\Enum\MaterialsHandlingAndLiftingType;
 use App\Nodifi\Lixi\Enum\UsageUnitOfMeasurement;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class MaterialsHandlingAndLifting extends FlexibleDataTransferObject
+class MaterialsHandlingAndLifting extends LixiDataTransferObject
 {
     public ?string $additionalIDType;
 

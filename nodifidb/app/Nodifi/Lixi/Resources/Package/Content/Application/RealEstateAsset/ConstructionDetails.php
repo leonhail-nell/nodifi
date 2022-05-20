@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Enum\BuilderType;
 use App\Nodifi\Lixi\Enum\ConstructionType;
@@ -13,9 +14,8 @@ use App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\Constr
 use App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\ConstructionDetails\RelatedBuilder;
 use App\Nodifi\Lixi\Resources\Types\Duration;
 use DateTimeImmutable;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class ConstructionDetails extends FlexibleDataTransferObject
+class ConstructionDetails extends LixiDataTransferObject
 {
     use ParsesDates;
 

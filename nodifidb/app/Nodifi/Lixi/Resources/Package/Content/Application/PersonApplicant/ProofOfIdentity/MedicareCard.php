@@ -2,10 +2,10 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\ProofOfIdentity;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\MedicareCardColour;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class MedicareCard extends FlexibleDataTransferObject
+class MedicareCard extends LixiDataTransferObject
 {
     public ?MedicareCardColour $colour;
 

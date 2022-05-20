@@ -2,13 +2,13 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis\Preferences\InterestRateTypeDetails;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\Importance;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis\Preferences\InterestRateTypeDetails\FixedAndVariableRate\Reason;
 use App\Nodifi\Lixi\Resources\Types\Duration;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class FixedAndVariableRate extends FlexibleDataTransferObject
+class FixedAndVariableRate extends LixiDataTransferObject
 {
     public ?Duration $fixedPeriodDuration;
 

@@ -2,12 +2,12 @@
 
 namespace App\Nodifi\Lixi\Resources\Types;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\TaxDeclarationExemptionCategory;
 use App\Nodifi\Lixi\Enum\TfnNotProvidedReason;
 use App\Nodifi\Lixi\Enum\YesNo;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class TaxDeclarationDetails extends FlexibleDataTransferObject
+class TaxDeclarationDetails extends LixiDataTransferObject
 {
     public ?YesNo $alreadyProvided;
 

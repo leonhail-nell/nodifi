@@ -2,10 +2,10 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\EquityRelease;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\VaryOnValuation;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class Amount extends FlexibleDataTransferObject
+class Amount extends LixiDataTransferObject
 {
     /** @var float|int|null */
     public $calculateAsPercentage;

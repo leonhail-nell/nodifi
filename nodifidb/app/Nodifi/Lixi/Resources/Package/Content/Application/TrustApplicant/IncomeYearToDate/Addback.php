@@ -2,9 +2,9 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\TrustApplicant\IncomeYearToDate;
 
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 
-class Addback extends FlexibleDataTransferObject
+class Addback extends LixiDataTransferObject
 {
     /** @var float|int|null */
     public $allowances;

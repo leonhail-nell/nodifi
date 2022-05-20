@@ -2,10 +2,10 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\Household\ExpenseDetails;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\FrequencyShort;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class TotalUserStatedLivingExpenses extends FlexibleDataTransferObject
+class TotalUserStatedLivingExpenses extends LixiDataTransferObject
 {
     /** @var float|int|null */
     public $amount;

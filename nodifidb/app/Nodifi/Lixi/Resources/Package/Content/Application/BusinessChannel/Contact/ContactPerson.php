@@ -2,10 +2,10 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\BusinessChannel\Contact;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\NameTitle;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class ContactPerson extends FlexibleDataTransferObject
+class ContactPerson extends LixiDataTransferObject
 {
     public ?string $email;
 

@@ -2,13 +2,13 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\FinancialAssetType;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\FinancialAsset\Shares;
 use App\Nodifi\Lixi\Resources\Types\FinancialAccount;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class FinancialAsset extends FlexibleDataTransferObject
+class FinancialAsset extends LixiDataTransferObject
 {
     public ?FinancialAccount $accountNumber;
 

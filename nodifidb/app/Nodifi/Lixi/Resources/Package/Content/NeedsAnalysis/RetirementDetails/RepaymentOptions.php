@@ -2,14 +2,14 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis\RetirementDetails;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis\RetirementDetails\RepaymentOptions\RecurringIncomeFromSuperannuationDetails;
 use App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis\RetirementDetails\RepaymentOptions\SaleOfAssetsDetails;
 use App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis\RetirementDetails\RepaymentOptions\SavingsDetails;
 use App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis\RetirementDetails\RepaymentOptions\SuperannuationLumpSumFollowingRetirementDetails;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class RepaymentOptions extends FlexibleDataTransferObject
+class RepaymentOptions extends LixiDataTransferObject
 {
     public ?YesNo $coApplicantIncome;
 

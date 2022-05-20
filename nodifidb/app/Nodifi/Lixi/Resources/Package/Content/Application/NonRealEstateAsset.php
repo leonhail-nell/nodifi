@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\Enum\AssetTransaction;
@@ -31,9 +32,8 @@ use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\Too
 use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\WaterRights;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\Watercraft;
 use App\Nodifi\Lixi\Resources\Types\PercentOwned;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class NonRealEstateAsset extends FlexibleDataTransferObject
+class NonRealEstateAsset extends LixiDataTransferObject
 {
     use Sequenced;
     use UniquelyIdentified;

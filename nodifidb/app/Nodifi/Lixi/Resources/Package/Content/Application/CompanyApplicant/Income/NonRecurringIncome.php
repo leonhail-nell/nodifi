@@ -2,11 +2,11 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\Income;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Enum\NonRecurringIncomeType;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class NonRecurringIncome extends FlexibleDataTransferObject
+class NonRecurringIncome extends LixiDataTransferObject
 {
     use Sequenced;
 

@@ -2,8 +2,8 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails;
 
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 
-class FundsDisbursement extends FlexibleDataTransferObject
+class FundsDisbursement extends LixiDataTransferObject
 {
 }

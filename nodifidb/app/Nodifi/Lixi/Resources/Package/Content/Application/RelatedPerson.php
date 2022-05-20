@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
@@ -11,25 +12,24 @@ use App\Nodifi\Lixi\Resources\Types\ForeignTaxAssociation;
 use App\Nodifi\Lixi\Resources\Types\PersonName;
 use App\Nodifi\Lixi\Resources\Types\TaxDeclarationDetails;
 use DateTimeImmutable;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class RelatedPerson extends FlexibleDataTransferObject
+class RelatedPerson extends LixiDataTransferObject
 {
     use ParsesDates;
     use Sequenced;
     use UniquelyIdentified;
 
-    public ?string $CRMReferenceNumber;
-
-    public ?string $LOSReferenceNumber;
-
     public ?Contact $contact;
+
+    public ?string $CRMReferenceNumber;
 
     public ?DateTimeImmutable $dateOfBirth;
 
     public ?Employment $employment;
 
     public ?ForeignTaxAssociation $foreignTaxAssociation;
+
+    public ?string $LOSReferenceNumber;
 
     public ?PersonName $personName;
 

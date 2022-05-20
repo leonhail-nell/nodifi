@@ -2,9 +2,9 @@
 
 namespace App\Nodifi\Lixi\Resources\Types\Address;
 
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 
-class DeliveryPoint extends FlexibleDataTransferObject
+class DeliveryPoint extends LixiDataTransferObject
 {
     public ?string $identifier;
 

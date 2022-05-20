@@ -2,9 +2,9 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\AccountVariation;
 
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 
-class ReleaseGuarantee extends FlexibleDataTransferObject
+class ReleaseGuarantee extends LixiDataTransferObject
 {
     public ?string $x_LendingGuarantee;
 }

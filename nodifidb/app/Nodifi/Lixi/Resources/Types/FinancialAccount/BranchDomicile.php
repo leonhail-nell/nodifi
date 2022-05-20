@@ -2,9 +2,9 @@
 
 namespace App\Nodifi\Lixi\Resources\Types\FinancialAccount;
 
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 
-class BranchDomicile extends FlexibleDataTransferObject
+class BranchDomicile extends LixiDataTransferObject
 {
     public ?string $internalName;
 

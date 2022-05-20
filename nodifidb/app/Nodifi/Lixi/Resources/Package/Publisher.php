@@ -2,13 +2,13 @@
 
 namespace App\Nodifi\Lixi\Resources\Package;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Resources\Package\Publisher\Software;
 use App\Nodifi\Lixi\Resources\Types\Phone;
 use DateTimeImmutable;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class Publisher extends FlexibleDataTransferObject
+class Publisher extends LixiDataTransferObject
 {
     use ParsesDates;
 

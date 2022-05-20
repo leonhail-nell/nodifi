@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\Enum\AssetTransaction;
@@ -29,16 +30,11 @@ use App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\Rural;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\VisitContact;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\Zoning;
 use App\Nodifi\Lixi\Resources\Types\PercentOwned;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class RealEstateAsset extends FlexibleDataTransferObject
+class RealEstateAsset extends LixiDataTransferObject
 {
     use Sequenced;
     use UniquelyIdentified;
-
-    public ?NrasConsortium $NRASConsortium;
-
-    public ?YesNo $NRASProperty;
 
     public ?YesNo $approvalInPrinciple;
 

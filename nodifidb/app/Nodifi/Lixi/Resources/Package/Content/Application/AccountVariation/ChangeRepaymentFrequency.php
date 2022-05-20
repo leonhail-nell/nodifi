@@ -2,10 +2,10 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\AccountVariation;
 
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\FrequencyFull;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class ChangeRepaymentFrequency extends FlexibleDataTransferObject
+class ChangeRepaymentFrequency extends LixiDataTransferObject
 {
     public ?FrequencyFull $repaymentFrequency;
 
