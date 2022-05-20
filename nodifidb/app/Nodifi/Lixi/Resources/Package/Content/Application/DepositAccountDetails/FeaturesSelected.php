@@ -41,4 +41,11 @@ class FeaturesSelected extends LixiDataTransferObject
             'statementPaperDelivery' => YesNo::tryFrom(data_get($parameters, 'statementPaperDelivery')),
         ]));
     }
+
+    public function references(): array
+    {
+        return [
+            'x_Applicant',
+        ];
+    }
 }

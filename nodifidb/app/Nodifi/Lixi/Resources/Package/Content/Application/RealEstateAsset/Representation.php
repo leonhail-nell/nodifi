@@ -9,4 +9,12 @@ class Representation extends LixiDataTransferObject
     public ?string $x_Conveyancer;
 
     public ?string $x_VendorConveyancer;
+
+    public function references(): array
+    {
+        return [
+            'x_Conveyancer',
+            'x_VendorConveyancer',
+        ];
+    }
 }

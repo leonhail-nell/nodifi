@@ -13,4 +13,11 @@ class Shareholder extends LixiDataTransferObject
     public $percentOwned;
 
     public ?string $x_Shareholder;
+
+    public function references(): array
+    {
+        return [
+            'x_Shareholder',
+        ];
+    }
 }

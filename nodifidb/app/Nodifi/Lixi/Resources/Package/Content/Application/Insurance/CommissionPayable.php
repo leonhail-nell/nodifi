@@ -13,4 +13,11 @@ class CommissionPayable extends LixiDataTransferObject
     public $percentage;
 
     public ?string $x_Payer;
+
+    public function references(): array
+    {
+        return [
+            'x_Payer',
+        ];
+    }
 }

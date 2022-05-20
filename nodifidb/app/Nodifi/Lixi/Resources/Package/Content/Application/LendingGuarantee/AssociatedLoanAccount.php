@@ -10,4 +10,11 @@ class AssociatedLoanAccount extends LixiDataTransferObject
     use Sequenced;
 
     public ?string $x_AssociatedLoanAccount;
+
+    public function references(): array
+    {
+        return [
+            'x_AssociatedLoanAccount',
+        ];
+    }
 }

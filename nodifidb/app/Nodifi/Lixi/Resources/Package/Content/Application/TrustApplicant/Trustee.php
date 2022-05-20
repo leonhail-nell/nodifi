@@ -22,4 +22,11 @@ class Trustee extends LixiDataTransferObject
             'appointmentDate' => $this->parseDate(data_get($parameters, 'appointmentDate')),
         ]));
     }
+
+    public function references(): array
+    {
+        return [
+            'x_Trustee',
+        ];
+    }
 }

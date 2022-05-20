@@ -20,4 +20,11 @@ class ProductSet extends LixiDataTransferObject
     public ?array $product;
 
     public ?string $x_PrimaryApplicant;
+
+    public function references(): array
+    {
+        return [
+            'x_PrimaryApplicant',
+        ];
+    }
 }

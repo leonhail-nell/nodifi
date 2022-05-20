@@ -57,4 +57,11 @@ class Applicant extends LixiDataTransferObject
             'understandsCoApplicantObligations' => YesNo::tryFrom(data_get($parameters, 'understandsCoApplicantObligations')),
         ]));
     }
+
+    public function references(): array
+    {
+        return [
+            'x_Applicant',
+        ];
+    }
 }

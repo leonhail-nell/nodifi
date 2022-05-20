@@ -7,4 +7,11 @@ use App\Nodifi\Lixi\LixiDataTransferObject;
 class Contact extends LixiDataTransferObject
 {
     public ?string $x_MailingAddress;
+
+    public function references(): array
+    {
+        return [
+            'x_MailingAddress',
+        ];
+    }
 }

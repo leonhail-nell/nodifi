@@ -34,4 +34,12 @@ class Contact extends LixiDataTransferObject
             'preferredContact' => PreferredContactPerson::tryFrom(data_get($parameters, 'preferredContact')),
         ]));
     }
+
+    public function references(): array
+    {
+        return [
+            'x_Address',
+            'x_MailingAddress',
+        ];
+    }
 }

@@ -10,4 +10,11 @@ class ContributingValuation extends LixiDataTransferObject
     use Sequenced;
 
     public ?string $x_Valuation;
+
+    public function references(): array
+    {
+        return [
+            'x_Valuation',
+        ];
+    }
 }

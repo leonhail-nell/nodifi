@@ -10,4 +10,11 @@ class Account extends LixiDataTransferObject
     use Sequenced;
 
     public ?string $x_AccountDetails;
+
+    public function references(): array
+    {
+        return [
+            'x_AccountDetails',
+        ];
+    }
 }

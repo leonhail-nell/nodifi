@@ -142,4 +142,11 @@ class TrustApplicant extends LixiDataTransferObject
             'vestingDate' => $this->parseDate(data_get($parameters, 'vestingDate')),
         ]));
     }
+
+    public function references(): array
+    {
+        return [
+            'x_Accountant',
+        ];
+    }
 }

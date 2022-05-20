@@ -10,4 +10,11 @@ class AcceptableAsset extends LixiDataTransferObject
     use Sequenced;
 
     public ?string $x_Asset;
+
+    public function references(): array
+    {
+        return [
+            'x_Asset',
+        ];
+    }
 }

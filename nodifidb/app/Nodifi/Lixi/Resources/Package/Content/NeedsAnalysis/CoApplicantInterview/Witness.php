@@ -22,4 +22,11 @@ class Witness extends LixiDataTransferObject
             'ANZSCOOccupationCode' => AnzscoOccupationCode::tryFrom(data_get($parameters, 'ANZSCOOccupationCode')),
         ]));
     }
+
+    public function references(): array
+    {
+        return [
+            'x_Witness',
+        ];
+    }
 }

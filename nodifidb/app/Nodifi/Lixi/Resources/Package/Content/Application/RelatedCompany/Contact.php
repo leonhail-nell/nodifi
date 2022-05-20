@@ -26,4 +26,12 @@ class Contact extends LixiDataTransferObject
     public ?string $x_Address;
 
     public ?string $x_RegisteredAddress;
+
+    public function references(): array
+    {
+        return [
+            'x_Address',
+            'x_RegisteredAddress',
+        ];
+    }
 }

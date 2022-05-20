@@ -10,4 +10,11 @@ class Repayment extends LixiDataTransferObject
     use Sequenced;
 
     public ?string $x_Repayment;
+
+    public function references(): array
+    {
+        return [
+            'x_Repayment',
+        ];
+    }
 }

@@ -25,4 +25,11 @@ class ContactPerson extends LixiDataTransferObject
             'nameTitle' => NameTitle::tryFrom(data_get($parameters, 'nameTitle')),
         ]));
     }
+
+    public function references(): array
+    {
+        return [
+            'x_ContactPerson',
+        ];
+    }
 }

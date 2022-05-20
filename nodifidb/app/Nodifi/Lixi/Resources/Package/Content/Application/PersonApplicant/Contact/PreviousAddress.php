@@ -32,4 +32,11 @@ class PreviousAddress extends LixiDataTransferObject
             'startDate' => $this->parseDate(data_get($parameters, 'startDate')),
         ]));
     }
+
+    public function references(): array
+    {
+        return [
+            'x_ResidentialAddress',
+        ];
+    }
 }

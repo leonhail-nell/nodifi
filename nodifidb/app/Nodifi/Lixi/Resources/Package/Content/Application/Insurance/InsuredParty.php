@@ -10,4 +10,11 @@ class InsuredParty extends LixiDataTransferObject
     use Sequenced;
 
     public ?string $x_InsuredParty;
+
+    public function references(): array
+    {
+        return [
+            'x_InsuredParty',
+        ];
+    }
 }

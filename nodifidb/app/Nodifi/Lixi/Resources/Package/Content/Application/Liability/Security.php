@@ -40,4 +40,11 @@ class Security extends LixiDataTransferObject
             'signedDocumentsRequired' => YesNo::tryFrom(data_get($parameters, 'signedDocumentsRequired')),
         ]));
     }
+
+    public function references(): array
+    {
+        return [
+            'x_Security',
+        ];
+    }
 }

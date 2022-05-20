@@ -30,4 +30,12 @@ class DetailedComment extends LixiDataTransferObject
             'createdDate' => $this->parseDate(data_get($parameters, 'createdDate')),
         ]));
     }
+
+    public function references(): array
+    {
+        return [
+            'x_Author',
+            'x_Context',
+        ];
+    }
 }

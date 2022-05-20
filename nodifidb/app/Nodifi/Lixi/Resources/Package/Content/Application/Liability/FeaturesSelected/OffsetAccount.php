@@ -25,4 +25,11 @@ class OffsetAccount extends LixiDataTransferObject
             'isExisting' => YesNo::tryFrom(data_get($parameters, 'isExisting')),
         ]));
     }
+
+    public function references(): array
+    {
+        return [
+            'x_Account',
+        ];
+    }
 }

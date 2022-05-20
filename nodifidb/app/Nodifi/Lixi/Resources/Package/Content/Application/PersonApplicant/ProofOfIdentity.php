@@ -96,4 +96,12 @@ class ProofOfIdentity extends LixiDataTransferObject
             'signatureVerified' => YesNo::tryFrom(data_get($parameters, 'signatureVerified')),
         ]));
     }
+
+    public function references(): array
+    {
+        return [
+            'x_AddressOnDocument',
+            'x_LocationDocumentVerified',
+        ];
+    }
 }

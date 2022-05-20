@@ -65,4 +65,11 @@ class CleaningEquipment extends LixiDataTransferObject
             'usageUnitOfMeasurement' => UsageUnitOfMeasurement::tryFrom(data_get($parameters, 'usageUnitOfMeasurement')),
         ]));
     }
+
+    public function references(): array
+    {
+        return [
+            'x_GoodToBeUsedAddress',
+        ];
+    }
 }

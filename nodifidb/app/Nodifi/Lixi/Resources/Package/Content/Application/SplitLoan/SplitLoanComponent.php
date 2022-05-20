@@ -12,4 +12,12 @@ class SplitLoanComponent extends LixiDataTransferObject
     public ?string $x_Liability;
 
     public ?string $x_LoanDetails;
+
+    public function references(): array
+    {
+        return [
+            'x_Liability',
+            'x_LoanDetails',
+        ];
+    }
 }

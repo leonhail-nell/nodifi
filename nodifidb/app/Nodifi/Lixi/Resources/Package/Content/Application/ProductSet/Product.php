@@ -10,4 +10,11 @@ class Product extends LixiDataTransferObject
     use Sequenced;
 
     public ?string $x_FinancialProduct;
+
+    public function references(): array
+    {
+        return [
+            'x_FinancialProduct',
+        ];
+    }
 }

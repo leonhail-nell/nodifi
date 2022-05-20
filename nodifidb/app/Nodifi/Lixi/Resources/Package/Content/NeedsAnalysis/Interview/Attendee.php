@@ -10,4 +10,11 @@ class Attendee extends LixiDataTransferObject
     use Sequenced;
 
     public ?string $x_Party;
+
+    public function references(): array
+    {
+        return [
+            'x_Party',
+        ];
+    }
 }

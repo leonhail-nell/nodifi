@@ -14,4 +14,11 @@ class Applicant extends LixiDataTransferObject
     public ?string $number;
 
     public ?string $x_Applicant;
+
+    public function references(): array
+    {
+        return [
+            'x_Applicant',
+        ];
+    }
 }

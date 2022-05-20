@@ -12,4 +12,11 @@ class LoanDetails extends LixiDataTransferObject
     use UniquelyIdentified;
 
     public ?string $x_LoanDetails;
+
+    public function references(): array
+    {
+        return [
+            'x_LoanDetails',
+        ];
+    }
 }

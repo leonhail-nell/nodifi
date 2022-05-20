@@ -33,4 +33,12 @@ class ContributionFunds extends LixiDataTransferObject
             'type' => ContributionFundsType::tryFrom(data_get($parameters, 'type')),
         ]));
     }
+
+    public function references(): array
+    {
+        return [
+            'x_AssociatedLoanAccount',
+            'x_FundsHeldInAccount',
+        ];
+    }
 }

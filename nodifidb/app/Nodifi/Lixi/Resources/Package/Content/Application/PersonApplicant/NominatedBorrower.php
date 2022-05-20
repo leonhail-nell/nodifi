@@ -7,4 +7,11 @@ use App\Nodifi\Lixi\LixiDataTransferObject;
 class NominatedBorrower extends LixiDataTransferObject
 {
     public ?string $x_Nominee;
+
+    public function references(): array
+    {
+        return [
+            'x_Nominee',
+        ];
+    }
 }

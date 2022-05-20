@@ -12,4 +12,12 @@ class AccountToIncorporate extends LixiDataTransferObject
     public ?string $x_ExistingAccount;
 
     public ?string $x_NewAccount;
+
+    public function references(): array
+    {
+        return [
+            'x_ExistingAccount',
+            'x_NewAccount',
+        ];
+    }
 }

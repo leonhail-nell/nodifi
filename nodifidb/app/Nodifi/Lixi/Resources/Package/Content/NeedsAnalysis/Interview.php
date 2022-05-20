@@ -43,4 +43,11 @@ class Interview extends LixiDataTransferObject
             'visualOrHearingImpairment' => YesNo::tryFrom(data_get($parameters, 'visualOrHearingImpairment')),
         ]));
     }
+
+    public function references(): array
+    {
+        return [
+            'x_Location',
+        ];
+    }
 }

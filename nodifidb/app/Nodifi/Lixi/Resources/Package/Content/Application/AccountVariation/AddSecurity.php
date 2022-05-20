@@ -20,4 +20,11 @@ class AddSecurity extends LixiDataTransferObject
             'actionDate' => $this->parseDate(data_get($parameters, 'actionDate')),
         ]));
     }
+
+    public function references(): array
+    {
+        return [
+            'x_Security',
+        ];
+    }
 }

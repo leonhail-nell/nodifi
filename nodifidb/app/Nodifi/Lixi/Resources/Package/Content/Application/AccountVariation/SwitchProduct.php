@@ -17,4 +17,11 @@ class SwitchProduct extends LixiDataTransferObject
             'basisForAmountRequested' => BasisForAmountRequested::tryFrom(data_get($parameters, 'basisForAmountRequested')),
         ]));
     }
+
+    public function references(): array
+    {
+        return [
+            'x_ProductDetails',
+        ];
+    }
 }

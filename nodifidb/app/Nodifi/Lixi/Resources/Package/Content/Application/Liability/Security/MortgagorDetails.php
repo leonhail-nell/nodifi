@@ -26,4 +26,11 @@ class MortgagorDetails extends LixiDataTransferObject
             'reasonForDifferentName' => ReasonForDifferentName::tryFrom(data_get($parameters, 'reasonForDifferentName')),
         ]));
     }
+
+    public function references(): array
+    {
+        return [
+            'x_Mortgagor',
+        ];
+    }
 }

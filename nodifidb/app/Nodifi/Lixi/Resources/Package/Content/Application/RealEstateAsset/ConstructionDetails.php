@@ -114,4 +114,11 @@ class ConstructionDetails extends LixiDataTransferObject
             'type' => ConstructionType::tryFrom(data_get($parameters, 'type')),
         ]));
     }
+
+    public function references(): array
+    {
+        return [
+            'x_Builder',
+        ];
+    }
 }

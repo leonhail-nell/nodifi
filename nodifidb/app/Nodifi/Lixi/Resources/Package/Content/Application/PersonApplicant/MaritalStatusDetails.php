@@ -24,4 +24,11 @@ class MaritalStatusDetails extends LixiDataTransferObject
             'spouseEarnsIncome' => YesNo::tryFrom(data_get($parameters, 'spouseEarnsIncome')),
         ]));
     }
+
+    public function references(): array
+    {
+        return [
+            'x_Spouse',
+        ];
+    }
 }

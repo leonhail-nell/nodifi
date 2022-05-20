@@ -35,4 +35,12 @@ class RealEstateValuation extends LixiDataTransferObject
             'valuedDate' => $this->parseDate(data_get($parameters, 'valuedDate')),
         ]));
     }
+
+    public function references(): array
+    {
+        return [
+            'x_Asset',
+            'x_Valuer',
+        ];
+    }
 }

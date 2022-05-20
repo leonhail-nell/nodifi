@@ -19,4 +19,12 @@ class Capacity extends LixiDataTransferObject
             'type' => CapacityType::tryFrom(data_get($parameters, 'type')),
         ]));
     }
+
+    public function references(): array
+    {
+        return [
+            'x_ParentEntity',
+            'x_ProductSet',
+        ];
+    }
 }

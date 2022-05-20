@@ -10,4 +10,11 @@ class Settlor extends LixiDataTransferObject
     use Sequenced;
 
     public ?string $x_Settlor;
+
+    public function references(): array
+    {
+        return [
+            'x_Settlor',
+        ];
+    }
 }

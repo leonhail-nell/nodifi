@@ -45,4 +45,11 @@ class BusinessIncomePrevious extends LixiDataTransferObject
             'taxOfficeAssessments' => YesNo::tryFrom(data_get($parameters, 'taxOfficeAssessments')),
         ]));
     }
+
+    public function references(): array
+    {
+        return [
+            'x_Accountant',
+        ];
+    }
 }

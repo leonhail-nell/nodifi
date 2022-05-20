@@ -29,4 +29,11 @@ class Features extends LixiDataTransferObject
             'cardUpgrade' => YesNo::tryFrom(data_get($parameters, 'cardUpgrade')),
         ]));
     }
+
+    public function references(): array
+    {
+        return [
+            'x_PrimaryCardholder',
+        ];
+    }
 }

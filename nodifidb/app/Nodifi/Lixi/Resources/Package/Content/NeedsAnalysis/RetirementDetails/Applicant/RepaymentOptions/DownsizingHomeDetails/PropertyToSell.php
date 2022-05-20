@@ -10,4 +10,11 @@ class PropertyToSell extends LixiDataTransferObject
     use Sequenced;
 
     public ?string $x_Property;
+
+    public function references(): array
+    {
+        return [
+            'x_Property',
+        ];
+    }
 }

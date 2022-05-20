@@ -23,4 +23,11 @@ class Partner extends LixiDataTransferObject
             'partnerType' => PartnerType::tryFrom(data_get($parameters, 'partnerType')),
         ]));
     }
+
+    public function references(): array
+    {
+        return [
+            'x_Partner',
+        ];
+    }
 }

@@ -46,4 +46,11 @@ class Encumbrance extends LixiDataTransferObject
             'toBeDischarged' => YesNo::tryFrom(data_get($parameters, 'toBeDischarged')),
         ]));
     }
+
+    public function references(): array
+    {
+        return [
+            'x_Title',
+        ];
+    }
 }

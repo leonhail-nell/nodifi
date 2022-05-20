@@ -28,4 +28,12 @@ class IndependentAdvice extends LixiDataTransferObject
             'type' => IndependentAdviceTypeRequired::tryFrom(data_get($parameters, 'type')),
         ]));
     }
+
+    public function references(): array
+    {
+        return [
+            'x_Address',
+            'x_Advisor',
+        ];
+    }
 }

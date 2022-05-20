@@ -10,4 +10,11 @@ class NonBorrowingCompany extends LixiDataTransferObject
     use Sequenced;
 
     public ?string $x_NonBorrowingCompany;
+
+    public function references(): array
+    {
+        return [
+            'x_NonBorrowingCompany',
+        ];
+    }
 }

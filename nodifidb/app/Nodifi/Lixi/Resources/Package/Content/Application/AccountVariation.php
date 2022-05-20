@@ -103,4 +103,13 @@ class AccountVariation extends LixiDataTransferObject
             'type' => VariationType::tryFrom(data_get($parameters, 'type')),
         ]));
     }
+
+    public function references(): array
+    {
+        return [
+            'x_AccountToVary',
+            'x_LendingGuaranteeToVary',
+            'x_PostVariationAccount',
+        ];
+    }
 }

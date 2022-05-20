@@ -6,6 +6,11 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 abstract class LixiDataTransferObject extends FlexibleDataTransferObject
 {
+    public function references(): array
+    {
+        return [];
+    }
+
     public function toNodifi(): array
     {
         return $this->parseNodifi($this->all());

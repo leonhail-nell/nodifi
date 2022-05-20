@@ -196,4 +196,11 @@ class LoanDetails extends LixiDataTransferObject
             'taxDeductible' => YesNo::tryFrom(data_get($parameters, 'taxDeductible')),
         ]));
     }
+
+    public function references(): array
+    {
+        return [
+            'x_MasterAgreement',
+        ];
+    }
 }

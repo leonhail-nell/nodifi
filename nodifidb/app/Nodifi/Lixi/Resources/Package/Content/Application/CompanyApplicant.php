@@ -220,4 +220,14 @@ class CompanyApplicant extends LixiDataTransferObject
             'typeOfIncorporation' => TypeOfIncorporation::tryFrom(data_get($parameters, 'typeOfIncorporation')),
         ]));
     }
+
+    public function references(): array
+    {
+        return [
+            'x_Accountant',
+            'x_SoleTrader',
+            'x_Solicitor',
+            'x_TradeReference',
+        ];
+    }
 }

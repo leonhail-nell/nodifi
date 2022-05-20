@@ -98,4 +98,11 @@ class PAYG extends LixiDataTransferObject
             'status' => EmploymentStatus::tryFrom(data_get($parameters, 'status')),
         ]));
     }
+
+    public function references(): array
+    {
+        return [
+            'x_Employer',
+        ];
+    }
 }

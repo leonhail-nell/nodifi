@@ -29,4 +29,11 @@ class CreditCard extends LixiDataTransferObject
             'type' => CreditCardType::tryFrom(data_get($parameters, 'type')),
         ]));
     }
+
+    public function references(): array
+    {
+        return [
+            'x_CardHolder',
+        ];
+    }
 }

@@ -12,4 +12,11 @@ class Liability extends LixiDataTransferObject
     use UniquelyIdentified;
 
     public ?string $x_Liability;
+
+    public function references(): array
+    {
+        return [
+            'x_Liability',
+        ];
+    }
 }

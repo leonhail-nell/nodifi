@@ -7,4 +7,11 @@ use App\Nodifi\Lixi\LixiDataTransferObject;
 class PanelSolicitor extends LixiDataTransferObject
 {
     public ?string $x_Solicitor;
+
+    public function references(): array
+    {
+        return [
+            'x_Solicitor',
+        ];
+    }
 }

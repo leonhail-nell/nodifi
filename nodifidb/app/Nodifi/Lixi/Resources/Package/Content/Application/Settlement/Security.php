@@ -10,4 +10,11 @@ class Security extends LixiDataTransferObject
     use Sequenced;
 
     public ?string $x_Security;
+
+    public function references(): array
+    {
+        return [
+            'x_Security',
+        ];
+    }
 }

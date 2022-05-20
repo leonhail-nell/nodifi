@@ -39,4 +39,11 @@ class CreditCard extends LixiDataTransferObject
             'optOut' => YesNo::tryFrom(data_get($parameters, 'optOut')),
         ]));
     }
+
+    public function references(): array
+    {
+        return [
+            'x_CreditCard',
+        ];
+    }
 }

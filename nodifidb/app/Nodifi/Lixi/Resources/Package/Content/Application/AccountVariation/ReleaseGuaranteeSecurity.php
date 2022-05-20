@@ -24,4 +24,11 @@ class ReleaseGuaranteeSecurity extends LixiDataTransferObject
             'reason' => ReleaseSecurityReason::tryFrom(data_get($parameters, 'reason')),
         ]));
     }
+
+    public function references(): array
+    {
+        return [
+            'x_Security',
+        ];
+    }
 }

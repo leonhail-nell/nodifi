@@ -181,4 +181,12 @@ class RealEstateAsset extends LixiDataTransferObject
             'verified' => YesNo::tryFrom(data_get($parameters, 'verified')),
         ]));
     }
+
+    public function references(): array
+    {
+        return [
+            'x_Address',
+            'x_PropertyAgent',
+        ];
+    }
 }

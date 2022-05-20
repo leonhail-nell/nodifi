@@ -38,4 +38,11 @@ class Applicant extends LixiDataTransferObject
             'understandsImpactOnRetirementPlans' => YesNo::tryFrom(data_get($parameters, 'understandsImpactOnRetirementPlans')),
         ]));
     }
+
+    public function references(): array
+    {
+        return [
+            'x_Applicant',
+        ];
+    }
 }

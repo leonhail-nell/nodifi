@@ -26,4 +26,11 @@ class VisitContact extends LixiDataTransferObject
             'type' => VisitContactType::tryFrom(data_get($parameters, 'type')),
         ]));
     }
+
+    public function references(): array
+    {
+        return [
+            'x_ContactParty',
+        ];
+    }
 }

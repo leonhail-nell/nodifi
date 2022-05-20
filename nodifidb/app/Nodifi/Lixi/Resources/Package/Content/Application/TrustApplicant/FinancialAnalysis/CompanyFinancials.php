@@ -10,4 +10,11 @@ class CompanyFinancials extends LixiDataTransferObject
     use Sequenced;
 
     public ?string $x_CompanyFinancials;
+
+    public function references(): array
+    {
+        return [
+            'x_CompanyFinancials',
+        ];
+    }
 }

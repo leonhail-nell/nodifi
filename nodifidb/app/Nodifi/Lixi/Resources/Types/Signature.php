@@ -36,4 +36,11 @@ class Signature extends LixiDataTransferObject
             'electronicSignature' => YesNo::tryFrom(data_get($parameters, 'electronicSignature')),
         ]));
     }
+
+    public function references(): array
+    {
+        return [
+            'x_Signatory',
+        ];
+    }
 }

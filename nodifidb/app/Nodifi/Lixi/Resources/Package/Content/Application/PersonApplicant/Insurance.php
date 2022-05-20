@@ -10,4 +10,11 @@ class Insurance extends LixiDataTransferObject
     use Sequenced;
 
     public ?string $x_Insurance;
+
+    public function references(): array
+    {
+        return [
+            'x_Insurance',
+        ];
+    }
 }

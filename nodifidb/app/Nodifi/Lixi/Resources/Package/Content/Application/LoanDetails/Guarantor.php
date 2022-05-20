@@ -10,4 +10,11 @@ class Guarantor extends LixiDataTransferObject
     use Sequenced;
 
     public ?string $x_Guarantor;
+
+    public function references(): array
+    {
+        return [
+            'x_Guarantor',
+        ];
+    }
 }

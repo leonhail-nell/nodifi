@@ -82,4 +82,11 @@ class ContractDetails extends LixiDataTransferObject
             'supplierType' => SupplierType::tryFrom(data_get($parameters, 'supplierType')),
         ]));
     }
+
+    public function references(): array
+    {
+        return [
+            'x_Vendor',
+        ];
+    }
 }

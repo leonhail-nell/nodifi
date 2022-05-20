@@ -10,4 +10,11 @@ class BeneficialOwner extends LixiDataTransferObject
     use Sequenced;
 
     public ?string $x_BeneficialOwner;
+
+    public function references(): array
+    {
+        return [
+            'x_BeneficialOwner',
+        ];
+    }
 }

@@ -17,4 +17,11 @@ class NextOfKin extends LixiDataTransferObject
             'kinRelationship' => KinRelationship::tryFrom(data_get($parameters, 'kinRelationship')),
         ]));
     }
+
+    public function references(): array
+    {
+        return [
+            'x_Person',
+        ];
+    }
 }

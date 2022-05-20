@@ -16,4 +16,11 @@ class Identifier extends LixiDataTransferObject
     public ?string $externalID;
 
     public ?string $x_Context;
+
+    public function references(): array
+    {
+        return [
+            'x_Context',
+        ];
+    }
 }

@@ -22,4 +22,11 @@ class InFavourOf extends LixiDataTransferObject
             'capacity' => EncumbranceInFavourOfCapacity::tryFrom(data_get($parameters, 'capacity')),
         ]));
     }
+
+    public function references(): array
+    {
+        return [
+            'x_InFavourOf',
+        ];
+    }
 }

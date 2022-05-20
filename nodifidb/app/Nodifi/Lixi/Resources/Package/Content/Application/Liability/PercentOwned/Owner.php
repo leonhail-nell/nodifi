@@ -23,4 +23,11 @@ class Owner extends LixiDataTransferObject
             'ownerType' => ApplicantType::tryFrom(data_get($parameters, 'ownerType')),
         ]));
     }
+
+    public function references(): array
+    {
+        return [
+            'x_Party',
+        ];
+    }
 }

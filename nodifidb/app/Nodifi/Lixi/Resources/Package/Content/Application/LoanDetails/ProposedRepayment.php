@@ -61,4 +61,11 @@ class ProposedRepayment extends LixiDataTransferObject
             'regular' => YesNo::tryFrom(data_get($parameters, 'regular')),
         ]));
     }
+
+    public function references(): array
+    {
+        return [
+            'x_Account',
+        ];
+    }
 }

@@ -7,4 +7,11 @@ use App\Nodifi\Lixi\LixiDataTransferObject;
 class UpdatePartyDetails extends LixiDataTransferObject
 {
     public ?string $x_LoanParty;
+
+    public function references(): array
+    {
+        return [
+            'x_LoanParty',
+        ];
+    }
 }

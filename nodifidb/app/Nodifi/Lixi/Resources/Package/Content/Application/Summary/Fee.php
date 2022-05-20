@@ -97,4 +97,14 @@ class Fee extends LixiDataTransferObject
             'willNotBeRefundedConsent' => YesNo::tryFrom(data_get($parameters, 'willNotBeRefundedConsent')),
         ]));
     }
+
+    public function references(): array
+    {
+        return [
+            'x_Account',
+            'x_FinancialProduct',
+            'x_ProductSet',
+            'x_Security',
+        ];
+    }
 }

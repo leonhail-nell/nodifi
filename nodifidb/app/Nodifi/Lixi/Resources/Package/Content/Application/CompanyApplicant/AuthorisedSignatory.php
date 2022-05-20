@@ -12,4 +12,11 @@ class AuthorisedSignatory extends LixiDataTransferObject
     public ?string $positionTitle;
 
     public ?string $x_Signatory;
+
+    public function references(): array
+    {
+        return [
+            'x_Signatory',
+        ];
+    }
 }

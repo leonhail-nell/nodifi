@@ -7,4 +7,11 @@ use App\Nodifi\Lixi\LixiDataTransferObject;
 class AddGuarantor extends LixiDataTransferObject
 {
     public ?string $x_Guarantor;
+
+    public function references(): array
+    {
+        return [
+            'x_Guarantor',
+        ];
+    }
 }

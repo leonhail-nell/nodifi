@@ -57,4 +57,11 @@ class ContractDetails extends LixiDataTransferObject
             'licencedRealEstateAgentContract' => YesNo::tryFrom(data_get($parameters, 'licencedRealEstateAgentContract')),
         ]));
     }
+
+    public function references(): array
+    {
+        return [
+            'x_Vendor',
+        ];
+    }
 }

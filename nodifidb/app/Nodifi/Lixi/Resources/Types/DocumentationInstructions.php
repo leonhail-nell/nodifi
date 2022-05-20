@@ -23,4 +23,12 @@ class DocumentationInstructions extends LixiDataTransferObject
             'sendDocumentsTo' => SendDocumentsTo::tryFrom(data_get($parameters, 'sendDocumentsTo')),
         ]));
     }
+
+    public function references(): array
+    {
+        return [
+            'x_DeliverTo',
+            'x_NominatedAuthority',
+        ];
+    }
 }

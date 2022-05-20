@@ -44,4 +44,12 @@ class FundsDisbursement extends LixiDataTransferObject
             'method' => SurplusFundsDisbursementMethod::tryFrom(data_get($parameters, 'method')),
         ]));
     }
+
+    public function references(): array
+    {
+        return [
+            'x_Account',
+            'x_Address',
+        ];
+    }
 }

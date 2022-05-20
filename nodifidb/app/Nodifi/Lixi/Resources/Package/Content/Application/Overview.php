@@ -114,4 +114,12 @@ class Overview extends LixiDataTransferObject
             'urgent' => YesNo::tryFrom(data_get($parameters, 'urgent')),
         ]));
     }
+
+    public function references(): array
+    {
+        return [
+            'x_MainContactPoint',
+            'x_Solicitor',
+        ];
+    }
 }

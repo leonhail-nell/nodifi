@@ -277,4 +277,14 @@ class PersonApplicant extends LixiDataTransferObject
             'understandApplication' => YesNo::tryFrom(data_get($parameters, 'understandApplication')),
         ]));
     }
+
+    public function references(): array
+    {
+        return [
+            'x_Accountant',
+            'x_Household',
+            'x_PersonalReference',
+            'x_Solicitor',
+        ];
+    }
 }

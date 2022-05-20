@@ -7,4 +7,11 @@ use App\Nodifi\Lixi\LixiDataTransferObject;
 class QuantitySurveyor extends LixiDataTransferObject
 {
     public ?string $x_QuantitySurveyor;
+
+    public function references(): array
+    {
+        return [
+            'x_QuantitySurveyor',
+        ];
+    }
 }

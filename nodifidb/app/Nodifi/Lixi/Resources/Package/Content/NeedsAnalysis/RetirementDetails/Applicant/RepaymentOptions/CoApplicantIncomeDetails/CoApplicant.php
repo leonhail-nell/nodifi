@@ -10,4 +10,11 @@ class CoApplicant extends LixiDataTransferObject
     use Sequenced;
 
     public ?string $x_Applicant;
+
+    public function references(): array
+    {
+        return [
+            'x_Applicant',
+        ];
+    }
 }

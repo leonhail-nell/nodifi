@@ -30,4 +30,13 @@ class VendorTaxInvoice extends LixiDataTransferObject
             'taxInvoiceDate' => $this->parseDate(data_get($parameters, 'taxInvoiceDate')),
         ]));
     }
+
+    public function references(): array
+    {
+        return [
+            'x_DeliverTo',
+            'x_Purchaser',
+            'x_Vendor',
+        ];
+    }
 }

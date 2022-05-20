@@ -239,4 +239,11 @@ class Liability extends LixiDataTransferObject
             'writtenOff' => YesNo::tryFrom(data_get($parameters, 'writtenOff')),
         ]));
     }
+
+    public function references(): array
+    {
+        return [
+            'x_CustomerTransactionAnalysis',
+        ];
+    }
 }

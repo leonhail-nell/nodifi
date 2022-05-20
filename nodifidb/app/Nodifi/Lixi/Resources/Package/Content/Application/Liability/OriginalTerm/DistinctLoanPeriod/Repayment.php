@@ -12,4 +12,12 @@ class Repayment extends LixiDataTransferObject
     public ?string $x_ContinuingRepayment;
 
     public ?string $x_Repayment;
+
+    public function references(): array
+    {
+        return [
+            'x_ContinuingRepayment',
+            'x_Repayment',
+        ];
+    }
 }

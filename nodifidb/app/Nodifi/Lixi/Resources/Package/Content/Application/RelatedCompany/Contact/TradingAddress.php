@@ -10,4 +10,11 @@ class TradingAddress extends LixiDataTransferObject
     use Sequenced;
 
     public ?string $x_Address;
+
+    public function references(): array
+    {
+        return [
+            'x_Address',
+        ];
+    }
 }

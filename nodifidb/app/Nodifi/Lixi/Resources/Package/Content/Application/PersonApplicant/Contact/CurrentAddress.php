@@ -33,4 +33,13 @@ class CurrentAddress extends LixiDataTransferObject
             'startDate' => $this->parseDate(data_get($parameters, 'startDate')),
         ]));
     }
+
+    public function references(): array
+    {
+        return [
+            'x_Landlord',
+            'x_MailingAddress',
+            'x_ResidentialAddress',
+        ];
+    }
 }

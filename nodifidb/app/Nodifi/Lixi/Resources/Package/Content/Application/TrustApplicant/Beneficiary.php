@@ -10,4 +10,11 @@ class Beneficiary extends LixiDataTransferObject
     use Sequenced;
 
     public ?string $x_Beneficiary;
+
+    public function references(): array
+    {
+        return [
+            'x_Beneficiary',
+        ];
+    }
 }

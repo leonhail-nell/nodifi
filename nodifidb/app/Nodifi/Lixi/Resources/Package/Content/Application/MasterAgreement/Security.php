@@ -28,4 +28,11 @@ class Security extends LixiDataTransferObject
             'priority' => SecurityPriority::tryFrom(data_get($parameters, 'priority')),
         ]));
     }
+
+    public function references(): array
+    {
+        return [
+            'x_Security',
+        ];
+    }
 }

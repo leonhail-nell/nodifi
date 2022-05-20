@@ -23,4 +23,11 @@ class Authoriser extends LixiDataTransferObject
             'authorityVerified' => YesNo::tryFrom(data_get($parameters, 'authorityVerified')),
         ]));
     }
+
+    public function references(): array
+    {
+        return [
+            'x_Party',
+        ];
+    }
 }

@@ -77,4 +77,11 @@ class Guarantor extends LixiDataTransferObject
             'understandsGuarantorObligations' => YesNo::tryFrom(data_get($parameters, 'understandsGuarantorObligations')),
         ]));
     }
+
+    public function references(): array
+    {
+        return [
+            'x_Guarantor',
+        ];
+    }
 }

@@ -60,4 +60,14 @@ class Contact extends LixiDataTransferObject
             'registeredAddressStartDate' => $this->parseDate(data_get($parameters, 'registeredAddressStartDate')),
         ]));
     }
+
+    public function references(): array
+    {
+        return [
+            'x_MailingAddress',
+            'x_PreviousRegisteredAddress',
+            'x_PrincipalTradingAddress',
+            'x_RegisteredAddress',
+        ];
+    }
 }

@@ -30,4 +30,11 @@ class Settlement extends LixiDataTransferObject
             'settlementBookingDateTime' => $this->parseDate(data_get($parameters, 'settlementBookingDateTime')),
         ]));
     }
+
+    public function references(): array
+    {
+        return [
+            'x_SettlementBookingAddress',
+        ];
+    }
 }

@@ -93,4 +93,11 @@ class OtherIncome extends LixiDataTransferObject
             'type' => OtherIncomeType::tryFrom(data_get($parameters, 'type')),
         ]));
     }
+
+    public function references(): array
+    {
+        return [
+            'x_Asset',
+        ];
+    }
 }

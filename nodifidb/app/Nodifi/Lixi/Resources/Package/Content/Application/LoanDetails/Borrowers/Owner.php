@@ -25,4 +25,11 @@ class Owner extends LixiDataTransferObject
             'primaryBorrower' => YesNo::tryFrom(data_get($parameters, 'primaryBorrower')),
         ]));
     }
+
+    public function references(): array
+    {
+        return [
+            'x_Party',
+        ];
+    }
 }
