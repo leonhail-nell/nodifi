@@ -3,7 +3,6 @@
 namespace App\Nodifi\Lixi\Enum;
 
 use App\Nodifi\Lixi\Enum;
-use Illuminate\Support\Arr;
 
 /**
  * @method static self annuities()
@@ -42,14 +41,14 @@ class OtherIncomeType extends Enum
 {
     public function element(): ?string
     {
-        return Arr::get([
+        return [
             'governmentBenefits' => 'Package.Content.Application.OtherIncome',
-        ], $this->label);
+        ][$this->label] ?? null;
     }
 
     public function income(): ?string
     {
-        return Arr::get([
+        return [
             'annuities' => '12-19',
             'dividends' => '12-18',
             'foreignSourced' => '12-26',
@@ -63,7 +62,7 @@ class OtherIncomeType extends Enum
             'superNonConcessionalContribution' => '12-26',
             'superannuation' => '12-22',
             'workersCompensation' => '12-27',
-        ], $this->label);
+        ][$this->label] ?? null;
     }
 
     protected static function values(): array

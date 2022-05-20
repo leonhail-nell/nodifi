@@ -3,7 +3,6 @@
 namespace App\Nodifi\Lixi\Enum;
 
 use App\Nodifi\Lixi\Enum;
-use Illuminate\Support\Arr;
 
 /**
  * @method static self abstudy()
@@ -38,7 +37,7 @@ class GovernmentBenefitsType extends Enum
 {
     public function income(): ?string
     {
-        return Arr::get([
+        return [
             'abstudy' => '12-11',
             'agePension' => '12-3',
             'austudy' => '12-11',
@@ -52,7 +51,7 @@ class GovernmentBenefitsType extends Enum
             'parentingPayment' => '12-12',
             'widowsAllowance' => '12-13',
             'youthAllowance' => '12-14',
-        ], $this->label);
+        ][$this->label] ?? null;
     }
 
     protected static function values(): array

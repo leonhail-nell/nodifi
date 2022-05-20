@@ -3,7 +3,6 @@
 namespace App\Nodifi\Lixi\Enum;
 
 use App\Nodifi\Lixi\Enum;
-use Illuminate\Support\Arr;
 
 /**
  * @method static self camera()
@@ -24,14 +23,14 @@ class ToolsOfTradeType extends Enum
 {
     public function asset(): ?string
     {
-        return Arr::get([
+        return [
             'camera' => '10-31',
             'other' => '10-31',
             'powerTools' => '10-31',
             'surveyingEquipment' => '10-31',
             'toolsLaserBeam' => '10-31',
             'toolsGeneral' => '10-31',
-        ], $this->label);
+        ][$this->label] ?? null;
     }
 
     protected static function values(): array

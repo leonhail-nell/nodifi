@@ -3,7 +3,6 @@
 namespace App\Nodifi\Lixi\Enum;
 
 use App\Nodifi\Lixi\Enum;
-use Illuminate\Support\Arr;
 
 /**
  * @method static self business()
@@ -18,26 +17,27 @@ class PrimaryPurposeRealEstateAsset extends Enum
 {
     public function asset(): ?string
     {
-        return Arr::get([
-            'investment' => '10-16',
-            'ownerOccupied' => '10-14',
-        ], $this->label);
+        return [
+            'business' => '10-14',
+            'investment' => '10-14',
+            'ownerOccupied' => '10-16',
+        ][$this->label] ?? null;
     }
 
     public function expense(): ?string
     {
-        return Arr::get([
+        return [
             'investment' => '11-30',
             'ownerOccupied' => '11-6',
-        ], $this->label);
+        ][$this->label] ?? null;
     }
 
     public function liability(): ?string
     {
-        return Arr::get([
+        return [
             'investment' => '13-20',
             'ownerOccupied' => '13-21',
-        ], $this->label);
+        ][$this->label] ?? null;
     }
 
     protected static function values(): array

@@ -3,7 +3,6 @@
 namespace App\Nodifi\Lixi\Enum;
 
 use App\Nodifi\Lixi\Enum;
-use Illuminate\Support\Arr;
 
 /**
  * @method static self casual()
@@ -22,11 +21,11 @@ class SelfEmployedBasis extends Enum
 {
     public function toNodifi(): ?string
     {
-        return Arr::get([
+        return [
             'fullTime' => 'Full-Time',
             'partTime' => 'Part-Time',
             'temporary' => 'Casual',
-        ], $this->label) ?: $this->value;
+        ][$this->label] ?? $this->value;
     }
 
     protected static function values(): array

@@ -3,7 +3,6 @@
 namespace App\Nodifi\Lixi\Enum;
 
 use App\Nodifi\Lixi\Enum;
-use Illuminate\Support\Arr;
 
 /**
  * @method static self artWorks()
@@ -24,10 +23,14 @@ class OtherAssetType extends Enum
 {
     public function asset(): ?string
     {
-        return Arr::get([
+        return [
+            'artWorks' => '10-26',
             'goodWillOfBusiness' => '10-9',
             'homeContents' => '10-6',
-        ], $this->label);
+            'intellectualProperty' => '10-9',
+            'other' => '10-26',
+            'stockAndInventory' => '10-30',
+        ][$this->label] ?? null;
     }
 
     protected static function values(): array

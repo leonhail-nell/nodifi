@@ -3,7 +3,6 @@
 namespace App\Nodifi\Lixi\Enum;
 
 use App\Nodifi\Lixi\Enum;
-use Illuminate\Support\Arr;
 
 /**
  * @method static self ACT()
@@ -28,7 +27,7 @@ class AuState extends Enum
 {
     public function toNodifi(): ?string
     {
-        return Arr::get([
+        return [
             'ACT' => 'Australian Capital Territory',
             'NSW' => 'New South Wales',
             'NT' => 'Northern Territory',
@@ -37,6 +36,6 @@ class AuState extends Enum
             'TAS' => 'Tasmania',
             'VIC' => 'Victoria',
             'WA' => 'Western Australia',
-        ], $this->label) ?: $this->value;
+        ][$this->label] ?? $this->value;
     }
 }

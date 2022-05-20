@@ -3,7 +3,6 @@
 namespace App\Nodifi\Lixi\Enum;
 
 use App\Nodifi\Lixi\Enum;
-use Illuminate\Support\Arr;
 
 /**
  * @method static self amortisingHomeLoan()
@@ -58,14 +57,14 @@ class LiabilityType extends Enum
 {
     public function expense(): ?string
     {
-        return Arr::get([
+        return [
             'amortisingHomeLoan' => '11-6',
             'bridgingFinance' => '11-25',
             'carLoan' => '11-18',
             'commercialBill' => '11-33',
             'contingentLiability' => '11-33',
             'creditCard' => '11-11',
-            'HECS-HELP' => '11-32',
+            'HECSHELP' => '11-32',
             'hirePurchase' => '11-21',
             'invoiceFinancingLoan' => '11-25',
             'lease' => '11-21',
@@ -82,19 +81,19 @@ class LiabilityType extends Enum
             'storeCard' => '11-15',
             'termLoan' => '11-25',
             'tradeFinanceLoan' => '11-25',
-        ], $this->label);
+        ][$this->label] ?? null;
     }
 
     public function liability(): ?string
     {
-        return Arr::get([
+        return [
             'amortisingHomeLoan' => '13-21',
             'bridgingFinance' => '13-15',
             'carLoan' => '13-9',
             'commercialBill' => '13-24',
             'contingentLiability' => '13-24',
             'creditCard' => '13-3',
-            'HECS-HELP' => '13-23',
+            'HECSHELP' => '13-23',
             'hirePurchase' => '13-11',
             'invoiceFinancingLoan' => '13-15',
             'lease' => '13-11',
@@ -111,7 +110,7 @@ class LiabilityType extends Enum
             'storeCard' => '13-7',
             'termLoan' => '13-15',
             'tradeFinanceLoan' => '13-15',
-        ], $this->label);
+        ][$this->label] ?? null;
     }
 
     protected static function values(): array

@@ -3,7 +3,6 @@
 namespace App\Nodifi\Lixi\Enum;
 
 use App\Nodifi\Lixi\Enum;
-use Illuminate\Support\Arr;
 
 /**
  * @method static self bicycle()
@@ -38,7 +37,7 @@ class VehicleType extends Enum
 {
     public function asset(): ?string
     {
-        return Arr::get([
+        return [
             'bicycle' => '10-45',
             'bodies' => '10-45',
             'busCoachOrSpecialPurpose' => '10-42',
@@ -52,7 +51,7 @@ class VehicleType extends Enum
             'trailer' => '10-48',
             'truck' => '10-41',
             'watercraft' => '10-35',
-        ], $this->label);
+        ][$this->label] ?? null;
     }
 
     protected static function values(): array

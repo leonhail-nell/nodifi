@@ -3,7 +3,6 @@
 namespace App\Nodifi\Lixi\Enum;
 
 use App\Nodifi\Lixi\Enum;
-use Illuminate\Support\Arr;
 
 /**
  * @method static self boarding()
@@ -28,7 +27,7 @@ class HousingStatus extends Enum
 {
     public function toNodifi(): ?string
     {
-        return Arr::get([
+        return [
             'boarding' => 'Boarder',
             'caravan' => 'Boarder',
             'other' => 'Renter - Private',
@@ -37,7 +36,7 @@ class HousingStatus extends Enum
             'renting' => 'Renter - Agent',
             'suppliedByEmployer' => 'Employer Provided',
             'withParents' => 'Living With Parents',
-        ], $this->label) ?: $this->value;
+        ][$this->label] ?? $this->value;
     }
 
     protected static function values(): array

@@ -3,7 +3,6 @@
 namespace App\Nodifi\Lixi\Enum;
 
 use App\Nodifi\Lixi\Enum;
-use Illuminate\Support\Arr;
 
 /**
  * @method static self board()
@@ -22,16 +21,20 @@ class OtherCommitmentCategory extends Enum
 {
     public function toNodifi(): ?string
     {
-        return Arr::get([
+        return [
             'childMaintenance' => 'living-family-maintenance',
         ], $this->label) ?: $this->value;
     }
 
     public function expense(): ?string
     {
-        return Arr::get([
+        return [
+            'board' => '11-3',
             'childMaintenance' => '11-16',
-        ], $this->label);
+            'childAndSpousalMaintenance' => '11-16',
+            'other' => '11-33',
+            'rent' => '11-8',
+        ][$this->label] ?? null;
     }
 
     protected static function values(): array

@@ -3,11 +3,10 @@
 namespace App\Nodifi\Lixi\Enum;
 
 use App\Nodifi\Lixi\Enum;
-use Illuminate\Support\Arr;
 
 /**
  * @method static self borrower()
- * @method static self borrowerAndGuarantor()
+ * @method static self borrowerandGuarantor()
  * @method static self guarantor()
  *
  * @method static bool isBorrower(int|string $value = null)

@@ -3,7 +3,6 @@
 namespace App\Nodifi\Lixi\Enum;
 
 use App\Nodifi\Lixi\Enum;
-use Illuminate\Support\Arr;
 
 /**
  * @method static self bodyCorporateFeesStrataFeesAndLandTaxOnOwnerOccupiedPrincipalPlaceOfResidence()
@@ -58,7 +57,7 @@ class LivingExpenseCategory extends Enum
 {
     public function toNodifi(): ?string
     {
-        return Arr::get([
+        return [
             'bodyCorporateFeesStrataFeesAndLandTaxOnOwnerOccupiedPrincipalPlaceOfResidence' => 'living-utilities-and-rates',
             'childcare' => 'living-child-care-fees',
             'clothingAndPersonalCare' => 'living-food-and-clothing',
@@ -82,12 +81,12 @@ class LivingExpenseCategory extends Enum
             'sicknessAndPersonalAccidentInsuranceLifeInsurance' => 'living-lifestyle',
             'telephoneInternetPayTVAndMediaStreamingSubscriptions' => 'living-tv-and-communications',
             'transport' => 'living-transport',
-        ], $this->label) ?: $this->value;
+        ][$this->label] ?? $this->value;
     }
 
     public function expense(): ?string
     {
-        return Arr::get([
+        return [
             'bodyCorporateFeesStrataFeesAndLandTaxOnOwnerOccupiedPrincipalPlaceOfResidence' => '11-16',
             'childcare' => '11-16',
             'clothingAndPersonalCare' => '11-16',
@@ -111,7 +110,7 @@ class LivingExpenseCategory extends Enum
             'sicknessAndPersonalAccidentInsuranceLifeInsurance' => '11-16',
             'telephoneInternetPayTVAndMediaStreamingSubscriptions' => '11-16',
             'transport' => '11-16',
-        ], $this->label);
+        ][$this->label] ?? null;
     }
 
     protected static function values(): array

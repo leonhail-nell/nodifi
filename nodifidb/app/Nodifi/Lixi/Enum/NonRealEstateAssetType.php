@@ -3,7 +3,6 @@
 namespace App\Nodifi\Lixi\Enum;
 
 use App\Nodifi\Lixi\Enum;
-use Illuminate\Support\Arr;
 
 /**
  * @method static self agricultural()
@@ -50,7 +49,7 @@ class NonRealEstateAssetType extends Enum
 {
     public function element(): ?string
     {
-        return Arr::get([
+        return [
             'agricultural' => 'AgriculturalAsset',
             'aircraft' => 'Aircraft',
             'business' => 'Business',
@@ -70,7 +69,7 @@ class NonRealEstateAssetType extends Enum
             'toolsOfTrade' => 'ToolsOfTrade',
             'waterRights' => 'WaterRights',
             'watercraft' => 'Watercraft',
-        ], $this->label);
+        ][$this->label] ?? null;
     }
 
     protected static function values(): array

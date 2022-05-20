@@ -3,7 +3,6 @@
 namespace App\Nodifi\Lixi\Enum;
 
 use App\Nodifi\Lixi\Enum;
-use Illuminate\Support\Arr;
 
 /**
  * @method static self daily()
@@ -30,9 +29,9 @@ class FrequencyFull extends Enum
 {
     public function toNodifi(): ?string
     {
-        return Arr::get([
+        return [
             'yearly' => 'Annual',
-        ], $this->label) ?: $this->value;
+        ][$this->label] ?? $this->value;
     }
 
     protected static function values(): array

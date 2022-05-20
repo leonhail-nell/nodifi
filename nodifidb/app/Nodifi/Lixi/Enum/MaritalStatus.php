@@ -3,7 +3,6 @@
 namespace App\Nodifi\Lixi\Enum;
 
 use App\Nodifi\Lixi\Enum;
-use Illuminate\Support\Arr;
 
 /**
  * @method static self deFacto()
@@ -26,9 +25,9 @@ class MaritalStatus extends Enum
 {
     public function toNodifi(): ?string
     {
-        return Arr::get([
+        return [
             'deFacto' => 'DeFacto',
-        ], $this->label) ?: $this->value;
+        ][$this->label] ?? $this->value;
     }
 
     protected static function values(): array

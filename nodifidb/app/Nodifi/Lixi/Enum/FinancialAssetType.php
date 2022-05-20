@@ -3,7 +3,6 @@
 namespace App\Nodifi\Lixi\Enum;
 
 use App\Nodifi\Lixi\Enum;
-use Illuminate\Support\Arr;
 
 /**
  * @method static self cash()
@@ -36,7 +35,7 @@ class FinancialAssetType extends Enum
 {
     public function asset(): ?string
     {
-        return Arr::get([
+        return [
             'cash' => '10-4',
             'investment' => '10-14',
             'managedFunds' => '10-10',
@@ -48,7 +47,8 @@ class FinancialAssetType extends Enum
             'superannuation' => '10-12',
             'termDeposit' => '10-5',
             'transactionAccount' => '10-4',
-        ], $this->label);
+            'trustBeneficialInterest' => '10-8',
+        ][$this->label] ?? null;
     }
 
     protected static function values(): array
