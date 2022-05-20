@@ -15,8 +15,6 @@ use App\Models\Flex\StepStatus;
 use Symfony\Component\Serializer\NameConverter\CamelCaseToSnakeCaseNameConverter;
 
 use App\Http\Helpers\JsonApi\Filters\RelationshipAuthFilter;
-use App\JsonApi\V1\Applications\Schema as ApplicationSchema;
-use App\Models\Application\Application;
 
 //use Illuminate\Support\Arr;
 
