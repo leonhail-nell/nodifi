@@ -1,0 +1,32 @@
+{
+    "@ABN": "123456789",
+    "@ABNVerified": "Yes",
+    "@AllowThirdPartyDisclosure": "No",
+    "@ApplicantType": "Borrower",
+    "@BusinessName": "Company 1",
+    "@BusinessStructure": "Company",
+    "@CompanyName": "Company 1 Pty Ltd",
+    "@NumberOfDirectors": 0,
+    "@NumberOfShareholders": 0,
+    "@PrimaryApplicant": "Yes",
+    "@UniqueID": "Family_238131",
+    "Business": {
+        "@StartDate": "2021-12-05",
+        "ConcentrationRisk": {
+            "@CustomerOrSupplierConcentration": "No"
+        },
+        "Diversification": {},
+        "ImportExport": {},
+        "PropertyInvestment": {}
+    },
+    "Contact": {
+        "@Email": "company.1@nodifi.com.au",
+        "@PreferredContact": "Email",
+        "OfficePhone": {
+            "@Number": "61400000000"
+        }
+    },
+    "DeclaredIncome": {
+        "@IncomeAmount": 800.0
+    }
+}

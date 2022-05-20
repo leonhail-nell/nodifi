@@ -2,7 +2,6 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
@@ -17,6 +16,7 @@ use App\Nodifi\Lixi\Enum\ExemptStatus;
 use App\Nodifi\Lixi\Enum\OecdCRSStatus;
 use App\Nodifi\Lixi\Enum\TypeOfIncorporation;
 use App\Nodifi\Lixi\Enum\YesNo;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\Business;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\Contact;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\DeclaredIncome;
@@ -221,6 +221,17 @@ class CompanyApplicant extends LixiDataTransferObject
             'tradingMoreThanTwoYears' => YesNo::tryFrom(data_get($parameters, 'tradingMoreThanTwoYears')),
             'typeOfIncorporation' => TypeOfIncorporation::tryFrom(data_get($parameters, 'typeOfIncorporation')),
         ]));
+    }
+
+    public function toNodifi(): array
+    {
+        return [
+            'abn_number' => $this->ABN,
+            'registered_business_name' => $this->businessName,
+            'business_legal_name' => $this->companyName,
+            'date_registered_abn' => optional(data_get($this, 'business.startDate'))->toDateString(),
+            'business_phone_number' => data_get($this, 'contact.officePhone.number'),
+        ];
     }
 
     public function references(): array
