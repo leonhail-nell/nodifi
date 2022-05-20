@@ -3,17 +3,13 @@
 namespace Tests\Unit\Lixi\Package\Mapping;
 
 use App\Nodifi\Lixi\Resources\Types\Address;
-use Tests\Concerns\HasPayloads;
-use Tests\TestCase;
 
-class AddressTest extends TestCase
+class AddressTest extends MappingTest
 {
-    use HasPayloads;
-
     /** @test */
     public function it_correctly_maps_a_standard_address()
     {
-        $address = new Address($this->fixture('lixi/standard-address'));
+        $address = new Address($this->fixture('standard-address'));
 
         $this->assertSame([
             'street_number' => '46',
@@ -29,7 +25,7 @@ class AddressTest extends TestCase
     /** @test */
     public function it_correctly_maps_a_standard_unit_address()
     {
-        $address = new Address($this->fixture('lixi/standard-unit-address'));
+        $address = new Address($this->fixture('standard-unit-address'));
 
         $this->assertSame([
             'street_number' => 'Unit 1, 46',
@@ -45,7 +41,7 @@ class AddressTest extends TestCase
     /** @test */
     public function it_handles_empty_values()
     {
-        $fixture = $this->fixture('lixi/standard-address');
+        $fixture = $this->fixture('standard-address');
 
         // Set the entire array null
         array_walk_recursive($fixture, function (&$value) {
