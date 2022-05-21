@@ -2,17 +2,21 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\Household\ExpenseDetails;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\Enum\FrequencyFull;
 use App\Nodifi\Lixi\Enum\LivingExpenseCategory;
+use App\Nodifi\Lixi\LixiDataTransferObject;
+use App\Nodifi\Lixi\Resources\Concerns\NormalisesPaymentFrequency;
 use App\Nodifi\Lixi\Resources\Types\PercentOwned;
 use DateTimeImmutable;
 
 class LivingExpense extends LixiDataTransferObject
 {
+    use NormalisesPaymentFrequency {
+        toMonthly as baseToMonthly;
+    }
     use ParsesDates;
     use Sequenced;
     use UniquelyIdentified;
@@ -42,5 +46,17 @@ class LivingExpense extends LixiDataTransferObject
             'frequency' => FrequencyFull::tryFrom(data_get($parameters, 'frequency')),
             'startDate' => $this->parseDate(data_get($parameters, 'startDate')),
         ]));
+    }
+
+    public function toMonthly(): float
+    {
+        return $this->baseToMonthly($this->frequency, $this->amount);
+    }
+
+    public function toNodifi(): array
+    {
+        return [
+            $this->category->toNodifi() => $this->toMonthly(),
+        ];
     }
 }
