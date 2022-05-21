@@ -2,10 +2,13 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\Household;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\YesNo;
+use App\Nodifi\Lixi\LixiDataTransferObject;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\Household\ExpenseDetails\LivingExpense;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\Household\ExpenseDetails\OtherCommitment;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Household\ExpenseDetails\TotalSystemCalculatedLivingExpenses;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Household\ExpenseDetails\TotalUserStatedLivingExpenses;
+use Illuminate\Support\Collection;
 
 class ExpenseDetails extends LixiDataTransferObject
 {
@@ -32,5 +35,28 @@ class ExpenseDetails extends LixiDataTransferObject
         parent::__construct(array_merge($parameters, [
             'brokerVerifiedExpense' => YesNo::tryFrom(data_get($parameters, 'brokerVerifiedExpense')),
         ]));
+    }
+
+    public function toNodifi(): array
+    {
+        return $this
+            ->monthlyLivingExpenses()
+            ->merge($this->monthlyOtherCommitments())
+            ->sortKeys()
+            ->toArray();
+    }
+
+    public function monthlyLivingExpenses(): Collection
+    {
+        return collect($this->livingExpense)
+            ->groupBy(fn (LivingExpense $expense) => $expense->category->toNodifi())
+            ->transform(fn (Collection $expenses) => $expenses->bcsum(fn (LivingExpense $expense) => $expense->toMonthly()));
+    }
+
+    public function monthlyOtherCommitments(): Collection
+    {
+        return collect($this->otherCommitment)
+            ->groupBy(fn (OtherCommitment $commitment) => $commitment->category->toNodifi())
+            ->transform(fn (Collection $commitments) => $commitments->bcsum(fn (OtherCommitment $commitment) => $commitment->toMonthly()));
     }
 }
