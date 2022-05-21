@@ -3,6 +3,7 @@
 namespace App\Nodifi\Lixi\Enum;
 
 use App\Nodifi\Lixi\Enum;
+use App\Nodifi\Lixi\Enum\Contracts\AnnualisedFrequency;
 
 /**
  * @method static self fortnightly()
@@ -15,13 +16,23 @@ use App\Nodifi\Lixi\Enum;
  * @method static bool isWeekly(int|string $value = null)
  * @method static bool isYearly(int|string $value = null)
  */
-class FrequencyShort extends Enum
+class FrequencyShort extends Enum implements AnnualisedFrequency
 {
     public function toNodifi(): ?string
     {
         return [
             'yearly' => 'Annual',
         ][$this->label] ?? $this->value;
+    }
+
+    public function annualMultiplier(): int
+    {
+        return [
+            'fortnightly' => 26,
+            'monthly' => 12,
+            'weekly' => 52,
+            'yearly' => 1,
+        ][$this->label] ?? 1;
     }
 
     protected static function values(): array
