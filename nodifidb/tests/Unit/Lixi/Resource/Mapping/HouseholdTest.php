@@ -1,8 +1,9 @@
 <?php
 
-namespace Tests\Unit\Lixi\Package\Mapping;
+namespace Tests\Unit\Lixi\Resource\Mapping;
 
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Household;
+use Tests\Unit\Lixi\Resource\MappingTest;
 
 /**
  * @group Lixi

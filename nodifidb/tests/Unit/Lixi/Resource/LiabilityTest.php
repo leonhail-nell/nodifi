@@ -1,30 +1,15 @@
 <?php
 
-namespace Tests\Unit\Lixi\Package\Mapping;
+namespace Tests\Unit\Lixi\Resource;
 
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Liability;
 
 /**
  * @group Lixi
- * @group Lixi-Mapping
+ * @group Lixi-Resource
  */
 class LiabilityTest extends MappingTest
 {
-    /** @test */
-    public function it_correctly_maps_a_liability()
-    {
-        $liability = new Liability($this->fixture('liability'));
-
-        $this->assertSame([
-            'to_be_paid_out' => 'No',
-            'credit_limit' => null,
-            'amount_financed' => null,
-            'financial_institution' => 'Adelaide Bank',
-            'payment_amount' => 5000.00,
-            'payment_frequency' => 'Monthly',
-        ], $liability->toNodifi());
-    }
-
     /** @test */
     public function it_calculates_the_monthly_repayment_amount()
     {

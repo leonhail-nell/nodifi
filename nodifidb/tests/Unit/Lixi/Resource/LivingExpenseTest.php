@@ -1,26 +1,16 @@
 <?php
 
-namespace Tests\Unit\Lixi\Package\Mapping;
+namespace Tests\Unit\Lixi\Resource;
 
 use App\Nodifi\Lixi\Enum\LivingExpenseCategory;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Household\ExpenseDetails\LivingExpense;
 
 /**
  * @group Lixi
- * @group Lixi-Mapping
+ * @group Lixi-Resource
  */
 class LivingExpenseTest extends MappingTest
 {
-    /** @test */
-    public function it_correctly_maps_a_living_expense()
-    {
-        $livingExpense = new LivingExpense($this->fixture('living-expense'));
-
-        $this->assertSame([
-            'living_child_care_fees' => 100.00,
-        ], $livingExpense->toNodifi());
-    }
-
     /**
      * @test
      * @dataProvider livingExpenseProvider

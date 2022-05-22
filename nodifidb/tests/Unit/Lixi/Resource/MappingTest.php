@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Unit\Lixi\Package\Mapping;
+namespace Tests\Unit\Lixi\Resource;
 
 use Tests\Concerns\HasPayloads;
 use Tests\TestCase;
