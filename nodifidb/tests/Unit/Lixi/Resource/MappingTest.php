@@ -17,6 +17,6 @@ abstract class MappingTest extends TestCase
 
     public function fixture(string $fixture, bool $asArray = true)
     {
-        return $this->baseFixture("lixi/{$fixture}");
+        return $this->baseFixture("lixi/{$fixture}", $asArray);
     }
 }
