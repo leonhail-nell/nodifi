@@ -4,6 +4,10 @@ namespace Tests\Unit\Lixi\Package\Mapping;
 
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Contact\CurrentAddress;
 
+/**
+ * @group Lixi
+ * @group Lixi-Mapping
+ */
 class CurrentAddressTest extends MappingTest
 {
     /** @test */

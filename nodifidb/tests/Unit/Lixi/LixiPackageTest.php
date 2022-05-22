@@ -10,6 +10,9 @@ use App\Nodifi\Lixi\Resources\Package\Content\Application;
 use Tests\Concerns\HasPayloads;
 use Tests\TestCase;
 
+/**
+ * @group Lixi
+ */
 class LixiPackageTest extends TestCase
 {
     use HasPayloads;

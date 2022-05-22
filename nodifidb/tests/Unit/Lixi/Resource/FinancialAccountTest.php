@@ -5,6 +5,10 @@ namespace Tests\Unit\Lixi\Resource;
 use App\Nodifi\Lixi\Resources\Types\FinancialAccount;
 use PHPUnit\Framework\TestCase;
 
+/**
+ * @group Lixi
+ * @group Lixi-Resource
+ */
 class FinancialAccountTest extends TestCase
 {
     /**

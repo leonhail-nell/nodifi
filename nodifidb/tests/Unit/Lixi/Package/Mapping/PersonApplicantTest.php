@@ -4,6 +4,10 @@ namespace Tests\Unit\Lixi\Package\Mapping;
 
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant;
 
+/**
+ * @group Lixi
+ * @group Lixi-Mapping
+ */
 class PersonApplicantTest extends MappingTest
 {
     /** @test */

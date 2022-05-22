@@ -4,6 +4,10 @@ namespace Tests\Unit\Lixi\Package\Mapping;
 
 use App\Nodifi\Lixi\Resources\Types\Address;
 
+/**
+ * @group Lixi
+ * @group Lixi-Mapping
+ */
 class AddressTest extends MappingTest
 {
     /** @test */

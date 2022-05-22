@@ -5,6 +5,10 @@ namespace Tests\Unit\Lixi\Resource;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Household\ExpenseDetails\OtherCommitment;
 use PHPUnit\Framework\TestCase;
 
+/**
+ * @group Lixi
+ * @group Lixi-Resource
+ */
 class OtherCommitmentTest extends TestCase
 {
     /**

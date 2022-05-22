@@ -5,6 +5,10 @@ namespace Tests\Unit\Lixi\Package\Mapping;
 use App\Nodifi\Lixi\Enum\LivingExpenseCategory;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Household\ExpenseDetails\LivingExpense;
 
+/**
+ * @group Lixi
+ * @group Lixi-Mapping
+ */
 class LivingExpenseTest extends MappingTest
 {
     /** @test */
