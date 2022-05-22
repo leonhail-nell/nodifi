@@ -12,7 +12,6 @@ use CloudCreativity\LaravelJsonApi\LaravelJsonApi;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Foundation\Application;
 use Illuminate\Queue\Events\JobFailed;
-use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Log;
@@ -121,21 +120,6 @@ class AppServiceProvider extends ServiceProvider
             return new PreventAccessFromTenantDomains(function ($request, $next) {
                 return abort(404);
             });
-        });
-
-        Collection::macro('bcsum', function ($callback = null, int $scale = 2) {
-            /* @var \Illuminate\Support\Collection $this */
-            if (is_null($callback)) {
-                $callback = function ($value) {
-                    return $value;
-                };
-            } else {
-                $callback = $this->valueRetriever($callback);
-            }
-
-            return $this->reduce(function ($result, $item) use ($callback, $scale): float {
-                return bcadd($result, $callback($item), $scale);
-            }, 0);
         });
     }
 
