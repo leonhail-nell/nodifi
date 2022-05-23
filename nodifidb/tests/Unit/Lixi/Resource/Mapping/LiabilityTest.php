@@ -9,7 +9,7 @@ use Tests\Unit\Lixi\Resource\MappingTest;
  * @group Lixi
  * @group Lixi-Mapping
  */
-class LiabilityTest extends 
+class LiabilityTest extends MappingTest
 {
     /** @test */
     public function it_correctly_maps_a_liability()
