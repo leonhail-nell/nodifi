@@ -46,7 +46,7 @@ class OtherIncomeType extends Enum
         ][$this->label] ?? null;
     }
 
-    public function income(): ?string
+    public function incomeKind(): ?string
     {
         return [
             'annuities' => '12-19',

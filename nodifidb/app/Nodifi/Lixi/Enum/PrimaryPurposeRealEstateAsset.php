@@ -15,7 +15,7 @@ use App\Nodifi\Lixi\Enum;
  */
 class PrimaryPurposeRealEstateAsset extends Enum
 {
-    public function asset(): ?string
+    public function assetKind(): ?string
     {
         return [
             'business' => '10-14',
@@ -24,7 +24,7 @@ class PrimaryPurposeRealEstateAsset extends Enum
         ][$this->label] ?? null;
     }
 
-    public function expense(): ?string
+    public function expenseKind(): ?string
     {
         return [
             'investment' => '11-30',
@@ -32,7 +32,7 @@ class PrimaryPurposeRealEstateAsset extends Enum
         ][$this->label] ?? null;
     }
 
-    public function liability(): ?string
+    public function liabilityKind(): ?string
     {
         return [
             'investment' => '13-20',

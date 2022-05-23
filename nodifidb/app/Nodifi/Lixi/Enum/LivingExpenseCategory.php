@@ -84,7 +84,7 @@ class LivingExpenseCategory extends Enum
         ][$this->label] ?? $this->value;
     }
 
-    public function expense(): ?string
+    public function expenseKind(): ?string
     {
         return [
             'bodyCorporateFeesStrataFeesAndLandTaxOnOwnerOccupiedPrincipalPlaceOfResidence' => '11-16',

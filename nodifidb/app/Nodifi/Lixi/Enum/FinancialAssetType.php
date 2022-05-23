@@ -33,7 +33,7 @@ use App\Nodifi\Lixi\Enum;
  */
 class FinancialAssetType extends Enum
 {
-    public function asset(): ?string
+    public function assetKind(): ?string
     {
         return [
             'cash' => '10-4',

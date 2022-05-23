@@ -31,7 +31,7 @@ class Enum extends BaseEnum
     /**
      * Returns the asset kind identifier for the selected value.
      */
-    public function asset(): ?string
+    public function assetKind(): ?string
     {
         return null;
     }
@@ -39,7 +39,7 @@ class Enum extends BaseEnum
     /**
      * Returns the expense kind identifier for the selected value.
      */
-    public function expense(): ?string
+    public function expenseKind(): ?string
     {
         return null;
     }
@@ -47,7 +47,7 @@ class Enum extends BaseEnum
     /**
      * Returns the income kind identifier for the selected value.
      */
-    public function income(): ?string
+    public function incomeKind(): ?string
     {
         return null;
     }
@@ -55,7 +55,7 @@ class Enum extends BaseEnum
     /**
      * Returns the liability kind identifier for the selected value.
      */
-    public function liability(): ?string
+    public function liabilityKind(): ?string
     {
         return null;
     }

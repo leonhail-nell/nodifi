@@ -21,7 +21,7 @@ use App\Nodifi\Lixi\Enum;
  */
 class OtherAssetType extends Enum
 {
-    public function asset(): ?string
+    public function assetKind(): ?string
     {
         return [
             'artWorks' => '10-26',

@@ -35,7 +35,7 @@ use App\Nodifi\Lixi\Enum;
  */
 class VehicleType extends Enum
 {
-    public function asset(): ?string
+    public function assetKind(): ?string
     {
         return [
             'bicycle' => '10-45',

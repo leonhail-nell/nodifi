@@ -35,7 +35,7 @@ use App\Nodifi\Lixi\Enum;
  */
 class GovernmentBenefitsType extends Enum
 {
-    public function income(): ?string
+    public function incomeKind(): ?string
     {
         return [
             'abstudy' => '12-11',

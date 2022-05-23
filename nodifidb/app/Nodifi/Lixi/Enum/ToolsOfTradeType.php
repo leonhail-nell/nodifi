@@ -21,7 +21,7 @@ use App\Nodifi\Lixi\Enum;
  */
 class ToolsOfTradeType extends Enum
 {
-    public function asset(): ?string
+    public function assetKind(): ?string
     {
         return [
             'camera' => '10-31',

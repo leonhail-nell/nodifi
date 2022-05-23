@@ -55,7 +55,7 @@ use App\Nodifi\Lixi\Enum;
  */
 class LiabilityType extends Enum
 {
-    public function expense(): ?string
+    public function expenseKind(): ?string
     {
         return [
             'amortisingHomeLoan' => '11-6',
@@ -84,7 +84,7 @@ class LiabilityType extends Enum
         ][$this->label] ?? null;
     }
 
-    public function liability(): ?string
+    public function liabilityKind(): ?string
     {
         return [
             'amortisingHomeLoan' => '13-21',
