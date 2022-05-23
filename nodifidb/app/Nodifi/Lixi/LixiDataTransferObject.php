@@ -77,7 +77,7 @@ abstract class LixiDataTransferObject extends FlexibleDataTransferObject
             return false;
         }
 
-        if (Str::startsWith('x_', $key)) {
+        if (Str::startsWith($key, 'x_')) {
             return false;
         }
 
