@@ -5,6 +5,7 @@ namespace Tests\Unit\Lixi\Resource;
 use App\Nodifi\Lixi\Enum\NonRealEstateAssetType;
 use App\Nodifi\Lixi\Resources\Contracts\AssetDescriptor;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset;
+use Illuminate\Foundation\Testing\Assert;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -45,6 +46,75 @@ class NonRealEstateAssetTest extends TestCase
             'GHI_789' => 7.00,
             'JKL_012' => 3.00,
         ], $asset->assetOwnership()->toArray());
+    }
+
+    /** @test */
+    public function it_correctly_identifies_the_financial_institution()
+    {
+        $asset = new NonRealEstateAsset([
+            '@Type' => 'Financial Asset',
+            'FinancialAsset' => [
+                '@Description' => 'This is the description',
+                '@Type' => 'Savings Account',
+                'AccountNumber' => [
+                    '@FinancialInstitution' => 'Westpac Bank',
+                    '@OtherFIName' => '',
+                ],
+            ],
+        ]);
+
+        Assert::assertArraySubset([
+            'financial_institution' => 'Westpac Bank',
+            'other_institution' => null,
+        ], $asset->toNodifi());
+    }
+
+    /** @test */
+    public function it_correctly_identifies_the_other_financial_institution()
+    {
+        $asset = new NonRealEstateAsset([
+            '@Type' => 'Financial Asset',
+            'FinancialAsset' => [
+                '@Description' => 'This is the description',
+                '@Type' => 'Savings Account',
+                'AccountNumber' => [
+                    '@FinancialInstitution' => 'Other',
+                    '@OtherFIName' => 'Adelaide Bank',
+                ],
+            ],
+        ]);
+
+        Assert::assertArraySubset([
+            'financial_institution' => 'Other',
+            'other_institution' => 'Adelaide Bank',
+        ], $asset->toNodifi());
+    }
+
+    /** @test */
+    public function it_correctly_identifies_bank_account_details()
+    {
+        $asset = new NonRealEstateAsset([
+            '@Type' => 'Financial Asset',
+            'FinancialAsset' => [
+                '@Description' => 'Commonwealth Bank of Australia',
+                '@Type' => 'Savings Account',
+                'AccountNumber' => [
+                    '@AccountName' => 'Savings',
+                    '@AccountNumber' => '987654321',
+                    '@BSB' => '123456',
+                    '@FinancialInstitution' => 'Other',
+                    '@OtherFIName' => 'Commonwealth Bank of Australia',
+                ],
+            ],
+        ]);
+
+        Assert::assertArraySubset([
+            'financial_institution' => 'Other',
+            'other_institution' => 'Commonwealth Bank of Australia',
+            'bank_account_name' => 'Savings',
+            'bank_account_number' => '987654321',
+            'bsb_number' => '123456',
+        ], $asset->toNodifi());
     }
 
     /**
