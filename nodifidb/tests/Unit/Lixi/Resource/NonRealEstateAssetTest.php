@@ -133,13 +133,25 @@ class NonRealEstateAssetTest extends TestCase
         $this->assertInstanceOf(AssetDescriptor::class, $asset->asset());
     }
 
-    public function assetTypeProvider(): array
+    /** @test */
+    public function it_handles_asset_type_not_set()
     {
-        $types = [];
+        $asset = new NonRealEstateAsset();
 
-        foreach (NonRealEstateAssetType::cases() as $type) {
-            $types[$type->value] = [$type->label];
-        }
+        $this->assertNull($asset->asset());
+        $this->assertNull($asset->description());
+    }
+
+    /** @test */
+    public function it_handles_asset_sub_type_not_set()
+    {
+        $asset = new NonRealEstateAsset([
+            '@Type' => $type = NonRealEstateAssetType::motorVehicleAndTransport(),
+            'MotorVehicle' => [],
+        ]);
+
+        $this->assertSame($type->toNodifi(), $asset->description());
+    }
 
         return $types;
     }
