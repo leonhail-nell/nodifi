@@ -209,7 +209,7 @@ class NonRealEstateAsset extends LixiDataTransferObject
 
     public function assetOwnership(): Collection
     {
-        return collect($this->percentOwned->owner)->mapWithKeys(fn (Owner $owner) => [
+        return collect($this->percentOwned->owner ?? [])->mapWithKeys(fn (Owner $owner) => [
             $owner->x_Party => $owner->percent,
         ]);
     }
