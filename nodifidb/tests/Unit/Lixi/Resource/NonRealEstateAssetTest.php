@@ -2,7 +2,8 @@
 
 namespace Tests\Unit\Lixi\Resource;
 
-use App\Nodifi\Lixi\Resources\Package\Content\Application\Liability\Repayment;
+use App\Nodifi\Lixi\Enum\NonRealEstateAssetType;
+use App\Nodifi\Lixi\Resources\Contracts\AssetDescriptor;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset;
 use PHPUnit\Framework\TestCase;
 
@@ -48,31 +49,28 @@ class NonRealEstateAssetTest extends TestCase
 
     /**
      * @test
-     * @dataProvider repaymentFrequencyProvider
+     * @dataProvider assetTypeProvider
      */
-    public function it_calculates_monthly_repayment_frequency(
-        string $frequency,
-        float $amount,
-        float $monthly
-    ) {
-        $repayment = new Repayment([
-            '@RepaymentFrequency' => $frequency,
-            '@RepaymentAmount' => $amount,
+    public function it_can_identify_the_correct_asset_element(string $type)
+    {
+        $type = NonRealEstateAssetType::from($type);
+
+        $asset = new NonRealEstateAsset([
+            'type' => $type->value,
+            $type->element() => [],
         ]);
 
-        $this->assertSame($monthly, $repayment->toMonthly());
+        $this->assertInstanceOf(AssetDescriptor::class, $asset->asset());
     }
 
-    public function repaymentFrequencyProvider(): iterable
+    public function assetTypeProvider(): array
     {
-        yield 'Daily' => ['Daily', 5.00, 152.08];
-        yield 'Fortnightly' => ['Fortnightly', 2500.00, 5416.67];
-        yield 'Half Yearly' => ['Half Yearly', 6.00, 1.00];
-        yield 'Monthly' => ['Monthly', 12.00, 12.00];
-        yield 'One Off' => ['One Off', 1200.00, 100.00];
-        yield 'Quarterly' => ['Quarterly', 30.00, 10.00];
-        yield 'Seasonal' => ['Seasonal', 120.00, 10.00];
-        yield 'Weekly' => ['Weekly', 500, 2166.67];
-        yield 'Yearly' => ['Yearly', 120.00, 10.00];
+        $types = [];
+
+        foreach (NonRealEstateAssetType::cases() as $type) {
+            $types[$type->value] = [$type->label];
+        }
+
+        return $types;
     }
 }
