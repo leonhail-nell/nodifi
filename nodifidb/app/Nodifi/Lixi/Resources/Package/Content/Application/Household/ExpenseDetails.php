@@ -56,13 +56,13 @@ class ExpenseDetails extends LixiDataTransferObject
     {
         return collect($this->livingExpense)
             ->groupBy(fn (LivingExpense $expense) => $expense->category->toNodifi())
-            ->transform(fn (Collection $expenses) => $expenses->bcsum(fn (LivingExpense $expense) => $expense->toMonthly()));
+            ->map->bcsum(fn (LivingExpense $expense) => $expense->toMonthly());
     }
 
     public function monthlyOtherCommitments(): Collection
     {
         return collect($this->otherCommitment)
             ->groupBy(fn (OtherCommitment $commitment) => $commitment->category->toNodifi())
-            ->transform(fn (Collection $commitments) => $commitments->bcsum(fn (OtherCommitment $commitment) => $commitment->toMonthly()));
+            ->map->bcsum(fn (OtherCommitment $commitment) => $commitment->toMonthly());
     }
 }
