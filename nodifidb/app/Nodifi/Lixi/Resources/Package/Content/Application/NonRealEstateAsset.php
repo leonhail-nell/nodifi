@@ -156,6 +156,7 @@ class NonRealEstateAsset extends LixiDataTransferObject
             'description_other' => optional($this->asset())->description ?: null,
             'financial_institution' => optional($this->financialInstitution())->toNodifi(),
             'other_institution' => data_get($this->financialInstitution(), 'accountNumber.otherFIName'),
+            'ownership' => $this->assetOwnership()->toArray(),
         ];
     }
 
@@ -202,10 +203,10 @@ class NonRealEstateAsset extends LixiDataTransferObject
         ];
     }
 
-    public function assetOwnership(): array
+    public function assetOwnership(): Collection
     {
         return collect($this->percentOwned->owner)->mapWithKeys(fn (Owner $owner) => [
             $owner->x_Party => $owner->percent,
-        ])->toArray();
+        ]);
     }
 }
