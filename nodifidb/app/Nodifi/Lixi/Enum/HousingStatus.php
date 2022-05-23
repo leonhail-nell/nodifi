@@ -39,6 +39,20 @@ class HousingStatus extends Enum
         ][$this->label] ?? $this->value;
     }
 
+    public function expenseKind(): ?string
+    {
+        return [
+            'boarding' => '11-3',
+            'caravan' => '11-3',
+            'other' => '11-9',
+            'ownHome' => '11-7',
+            'ownHomeMortgage' => '11-6',
+            'renting' => '11-8',
+            'suppliedByEmployer' => '11-4',
+            'withParents' => '11-5',
+        ][$this->label] ?? null;
+    }
+
     protected static function values(): array
     {
         return [
