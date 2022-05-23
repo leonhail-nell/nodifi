@@ -17,6 +17,9 @@ class ExpenseDetailsTest extends MappingTest
         $expenseDetails = new ExpenseDetails($this->fixture('expense-details'));
 
         $this->assertSame([
+            'kind_id' => '11-16',
+            'payment_amount' => 5518.32,
+            'payment_frequency' => 'Monthly',
             'living_child_care_fees' => 100.00,
             'living_education' => 35.00,
             'living_family_maintenance' => 50.00,

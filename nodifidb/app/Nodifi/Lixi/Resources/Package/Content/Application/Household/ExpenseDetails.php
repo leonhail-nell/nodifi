@@ -2,6 +2,8 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\Household;
 
+use App\Nodifi\Enum\Kinds\Expense;
+use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Household\ExpenseDetails\LivingExpense;
@@ -39,11 +41,15 @@ class ExpenseDetails extends LixiDataTransferObject
 
     public function toNodifi(): array
     {
-        return $this
+        $expenses = $this
             ->monthlyLivingExpenses()
-            ->merge($this->monthlyOtherCommitments())
-            ->sortKeys()
-            ->toArray();
+            ->merge($this->monthlyOtherCommitments());
+
+        return collect([
+            'kind_id' => Expense::livingExpenses()->value,
+            'payment_amount' => $expenses->bcsum(),
+            'payment_frequency' => Frequency::monthly()->value,
+        ])->merge($expenses->sortKeys())->toArray();
     }
 
     public function monthlyLivingExpenses(): Collection
