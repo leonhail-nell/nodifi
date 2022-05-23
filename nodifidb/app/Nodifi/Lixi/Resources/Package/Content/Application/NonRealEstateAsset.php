@@ -6,10 +6,12 @@ use App\Nodifi\Enum\Kinds\Asset;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\Enum\AssetTransaction;
+use App\Nodifi\Lixi\Enum\FinancialInstitution;
 use App\Nodifi\Lixi\Enum\FinancialTransactionType;
 use App\Nodifi\Lixi\Enum\NonRealEstateAssetType;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\LixiDataTransferObject;
+use App\Nodifi\Lixi\Resources\Contracts\AssetDescriptor;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\AgriculturalAsset;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\Aircraft;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\Business;
@@ -32,8 +34,9 @@ use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\PPS
 use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\ToolsOfTrade;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\Watercraft;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\WaterRights;
-use App\Nodifi\Lixi\Resources\Types\Owner;
 use App\Nodifi\Lixi\Resources\Types\PercentOwned;
+use App\Nodifi\Lixi\Resources\Types\PercentOwned\Owner;
+use Illuminate\Support\Collection;
 
 class NonRealEstateAsset extends LixiDataTransferObject
 {
