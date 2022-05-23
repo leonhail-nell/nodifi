@@ -34,6 +34,17 @@ class FinancialAccount extends LixiDataTransferObject
         ]));
     }
 
+    public function toNodifi(): array
+    {
+        return [
+            'financial_institution' => $this->financialInstitutionName(),
+            'other_institution' => $this->otherFIName ?: null,
+            'bank_account_name' => $this->accountName,
+            'bank_account_number' => $this->accountNumber,
+            'bsb_number' => $this->BSB,
+        ];
+    }
+
     public function financialInstitutionName(): ?string
     {
         if (! $this->financialInstitution) {
@@ -41,7 +52,7 @@ class FinancialAccount extends LixiDataTransferObject
         }
 
         if ($this->financialInstitution->isOther()) {
-            return $this->otherFIName;
+            return $this->otherFIName ?: null;
         }
 
         return $this->financialInstitution->toNodifi();

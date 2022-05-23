@@ -3,6 +3,7 @@
 namespace Tests\Unit\Lixi\Resource;
 
 use App\Nodifi\Lixi\Resources\Types\FinancialAccount;
+use Illuminate\Foundation\Testing\Assert;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -24,6 +25,58 @@ class FinancialAccountTest extends TestCase
             '@FinancialInstitution' => $financialInstitution,
             '@OtherFIName' => $financialInstitutionOther,
         ]))->financialInstitutionName());
+    }
+
+    /** @test */
+    public function it_handles_no_financial_institution_set()
+    {
+        $this->assertNull((new FinancialAccount)->financialInstitutionName());
+    }
+
+    /** @test */
+    public function it_handles_other_financial_institution()
+    {
+        $this->assertSame("Davey Jones' Locker", (new FinancialAccount([
+            '@FinancialInstitution' => 'Other',
+            '@OtherFIName' => "Davey Jones' Locker",
+        ]))->financialInstitutionName());
+    }
+
+    /** @test */
+    public function it_handles_other_financial_institution_not_set()
+    {
+        $this->assertNull((new FinancialAccount([
+            '@FinancialInstitution' => 'Other',
+            '@OtherFIName' => '',
+        ]))->financialInstitutionName());
+    }
+
+    /** @test */
+    public function it_sets_bank_account_details_when_set()
+    {
+        Assert::assertArraySubset([
+            'bank_account_name' => 'Testing',
+            'bank_account_number' => '123987',
+            'bsb_number' => '654123',
+        ], (new FinancialAccount([
+            '@AccountName' => 'Testing',
+            '@AccountNumber' => '123987',
+            '@BSB' => '654123',
+        ]))->toNodifi());
+    }
+
+    /** @test */
+    public function it_handles_bank_account_not_set()
+    {
+        Assert::assertArraySubset([
+            'bank_account_name' => '',
+            'bank_account_number' => '',
+            'bsb_number' => '',
+        ], (new FinancialAccount([
+            '@AccountName' => null,
+            '@AccountNumber' => null,
+            '@BSB' => null,
+        ]))->toNodifi());
     }
 
     public function accountNumberProvider(): iterable
