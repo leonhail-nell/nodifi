@@ -3,6 +3,7 @@
 namespace Tests\Unit\Lixi\Resource\Mapping;
 
 use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset;
+use Illuminate\Foundation\Testing\Assert;
 use Tests\Unit\Lixi\Resource\MappingTest;
 
 /**
@@ -16,16 +17,16 @@ class NonRealEstateAssetTest extends MappingTest
     {
         $asset = new NonRealEstateAsset($this->fixture('non-real-estate-asset'));
 
-        $this->assertSame([
+        Assert::assertArraySubset([
             'kind_id' => '10-4',
             'asset_description' => 'Financial Asset - Cash',
             'asset_value' => 10000.00,
             'description_other' => null,
-            'financial_institution' => 'Other',
-            'other_institution' => null,
             'ownership' => [
                 'Family_5163105' => 100.00,
             ],
+            'financial_institution' => 'Other',
+            'other_institution' => null,
         ], $asset->toNodifi());
     }
 
@@ -34,13 +35,11 @@ class NonRealEstateAssetTest extends MappingTest
     {
         $asset = new NonRealEstateAsset($this->fixture('other-non-real-estate-asset'));
 
-        $this->assertSame([
+        Assert::assertArraySubset([
             'kind_id' => '10-26',
             'asset_description' => 'Other - Other',
             'asset_value' => 150.00,
             'description_other' => 'Vaccum',
-            'financial_institution' => null,
-            'other_institution' => null,
             'ownership' => [
                 'Family_5163105' => 100.00,
             ],
