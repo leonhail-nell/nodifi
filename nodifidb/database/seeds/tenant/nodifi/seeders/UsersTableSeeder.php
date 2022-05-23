@@ -947,3 +947,4 @@ class UsersTableSeeder extends UserSeeder
         }
     }
 }
+ 
