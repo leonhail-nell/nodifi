@@ -20,6 +20,7 @@ class NonRealEstateAssetTest extends MappingTest
             'kind_id' => '10-4',
             'asset_description' => 'Financial Asset - Cash',
             'asset_value' => 10000.00,
+            'description_other' => null,
             'financial_institution' => 'Other',
             'other_institution' => null,
             'ownership' => [
