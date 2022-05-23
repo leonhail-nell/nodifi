@@ -17,8 +17,6 @@ class Signature extends LixiDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
-    public ?string $x_Signatory;
-
     public ?Capacity $capacity;
 
     public ?Contact $contact;
@@ -28,6 +26,8 @@ class Signature extends LixiDataTransferObject
     public ?YesNo $electronicSignature;
 
     public ?int $rank;
+
+    public ?string $x_Signatory;
 
     public function __construct(array $parameters = [])
     {

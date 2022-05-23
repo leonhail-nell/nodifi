@@ -7,6 +7,9 @@ use App\Nodifi\Lixi\Enum\Proportions;
 
 class PercentOwned extends LixiDataTransferObject
 {
+    /** @var \App\Nodifi\Lixi\Resources\Types\PercentOwned\Owner[]|null */
+    public ?array $owner;
+
     public ?Proportions $proportions;
 
     public function __construct(array $parameters = [])

@@ -14,15 +14,18 @@ class VendorTaxInvoice extends LixiDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
+    /** @var \App\Nodifi\Lixi\Resources\Types\VendorTaxInvoice\Asset[]|null */
+    public ?array $asset;
+
+    public ?string $invoiceNumber;
+
+    public ?DateTimeImmutable $taxInvoiceDate;
+
     public ?string $x_DeliverTo;
 
     public ?string $x_Purchaser;
 
     public ?string $x_Vendor;
-
-    public ?string $invoiceNumber;
-
-    public ?DateTimeImmutable $taxInvoiceDate;
 
     public function __construct(array $parameters = [])
     {

@@ -8,13 +8,13 @@ use App\Nodifi\Lixi\Enum\SendDocumentsTo;
 
 class DocumentationInstructions extends LixiDataTransferObject
 {
-    public ?string $x_DeliverTo;
-
-    public ?string $x_NominatedAuthority;
-
     public ?DocumentationInstructionsMethod $method;
 
     public ?SendDocumentsTo $sendDocumentsTo;
+
+    public ?string $x_DeliverTo;
+
+    public ?string $x_NominatedAuthority;
 
     public function __construct(array $parameters = [])
     {

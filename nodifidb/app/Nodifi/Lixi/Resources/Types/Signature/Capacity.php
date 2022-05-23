@@ -7,11 +7,11 @@ use App\Nodifi\Lixi\Enum\CapacityType;
 
 class Capacity extends LixiDataTransferObject
 {
+    public ?CapacityType $type;
+
     public ?string $x_ParentEntity;
 
     public ?string $x_ProductSet;
-
-    public ?CapacityType $type;
 
     public function __construct(array $parameters = [])
     {

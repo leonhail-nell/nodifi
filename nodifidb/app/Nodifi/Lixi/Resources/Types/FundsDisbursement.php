@@ -18,10 +18,6 @@ class FundsDisbursement extends LixiDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
-    public ?string $x_Account;
-
-    public ?string $x_Address;
-
     public ?FinancialAccount $accountNumber;
 
     /** @var float|int|null */
@@ -36,6 +32,10 @@ class FundsDisbursement extends LixiDataTransferObject
     public ?SurplusFundsDisbursementMethod $method;
 
     public ?PersonName $personName;
+
+    public ?string $x_Account;
+
+    public ?string $x_Address;
 
     public function __construct(array $parameters = [])
     {

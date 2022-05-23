@@ -9,6 +9,9 @@ class SecurityAgreement extends LixiDataTransferObject
 {
     public ?YesNo $held;
 
+    /** @var \App\Nodifi\Lixi\Resources\Types\SecurityAgreement\TermsAndConditions[]|null */
+    public ?array $termsAndConditions;
+
     public ?YesNo $toBeDischarged;
 
     public ?string $type;
