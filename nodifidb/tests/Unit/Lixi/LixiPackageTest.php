@@ -39,10 +39,10 @@ class LixiPackageTest extends TestCase
 
     public function lixiPackageProvider(): iterable
     {
-        yield '2521439' => ['lixi/package-mycrm-2521439'];
-        yield '2521440' => ['lixi/package-mycrm-2521440'];
-        yield '2521447' => ['lixi/package-mycrm-2521447'];
-        yield '2521456' => ['lixi/package-mycrm-2521456'];
-        yield '2521457' => ['lixi/package-mycrm-2521457'];
+        yield '2521439' => ['lixi/package/mycrm-2521439'];
+        yield '2521440' => ['lixi/package/mycrm-2521440'];
+        yield '2521447' => ['lixi/package/mycrm-2521447'];
+        yield '2521456' => ['lixi/package/mycrm-2521456'];
+        yield '2521457' => ['lixi/package/mycrm-2521457'];
     }
 }
