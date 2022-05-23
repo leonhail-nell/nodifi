@@ -1,0 +1,27 @@
+{
+    "@ToBeSold": "No",
+    "@ToBeUsedAsSecurity": "No",
+    "@Type": "Financial Asset",
+    "@UniqueID": "FinancialInfo_7846749",
+    "EstimatedValue": {
+        "@EstimateBasis": "Applicant Estimate",
+        "@Value": 10000.0
+    },
+    "FinancialAsset": {
+        "@Description": "",
+        "@Type": "Cash",
+        "AccountNumber": {
+            "@FinancialInstitution": "Other",
+            "@OtherFIName": ""
+        }
+    },
+    "PercentOwned": {
+        "@Proportions": "Specified",
+        "Owner": [
+            {
+                "@Percent": 100.0,
+                "@x_Party": "Family_5163105"
+            }
+        ]
+    }
+}

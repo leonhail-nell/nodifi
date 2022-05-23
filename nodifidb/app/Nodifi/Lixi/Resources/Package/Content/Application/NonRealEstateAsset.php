@@ -2,13 +2,14 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
+use App\Nodifi\Enum\Kinds\Asset;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\Enum\AssetTransaction;
 use App\Nodifi\Lixi\Enum\FinancialTransactionType;
 use App\Nodifi\Lixi\Enum\NonRealEstateAssetType;
 use App\Nodifi\Lixi\Enum\YesNo;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\AgriculturalAsset;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\Aircraft;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\Business;
@@ -26,11 +27,12 @@ use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\Mob
 use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\MotorVehicle;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\OfficeEquipment;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\OtherAsset;
-use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\PPSR;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\PlantEquipmentAndIndustrial;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\PPSR;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\ToolsOfTrade;
-use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\WaterRights;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\Watercraft;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\WaterRights;
+use App\Nodifi\Lixi\Resources\Types\Owner;
 use App\Nodifi\Lixi\Resources\Types\PercentOwned;
 
 class NonRealEstateAsset extends LixiDataTransferObject
@@ -145,11 +147,59 @@ class NonRealEstateAsset extends LixiDataTransferObject
         ]));
     }
 
+    public function toNodifi(): array
+    {
+        return [
+            'kind_id' => $this->asset()->type->assetKind(),
+            'asset_description' => $this->description(),
+            'asset_value' => data_get($this, 'estimatedValue.value'),
+            'financial_institution' => optional($this->financialAsset()->accountNumber)->financialInstitution->toNodifi(),
+            'other_institution' => optional($this->financialAsset()->accountNumber)->otherFIName ?: null,
+            'ownership' => $this->assetOwnership(),
+        ];
+    }
+
+    public function financialAsset(): FinancialAsset
+    {
+        if (! $this->type->isFinancialAsset()) {
+            return new FinancialAsset;
+        }
+
+        return $this->financialAsset;
+    }
+
+    public function asset()
+    {
+        if (! $this->type) {
+            return;
+        }
+
+        return data_get($this, $this->type->element());
+    }
+
+    public function description(): string
+    {
+        $description = $this->type->value;
+
+        if ($type = optional($this->asset())->type) {
+            $description .= " - {$type->toNodifi()}";
+        }
+
+        return $description;
+    }
+
     public function references(): array
     {
         return [
             'x_CustomerTransactionAnalysis',
             'x_VendorTaxInvoice',
         ];
+    }
+
+    public function assetOwnership(): array
+    {
+        return collect($this->percentOwned->owner)->mapWithKeys(fn (Owner $owner) => [
+            $owner->x_Party => $owner->percent,
+        ])->toArray();
     }
 }
