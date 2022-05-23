@@ -42,7 +42,7 @@ class OtherIncomeType extends Enum
     public function element(): ?string
     {
         return [
-            'governmentBenefits' => 'Package.Content.Application.OtherIncome',
+            'governmentBenefits' => 'governmentBenefits',
         ][$this->label] ?? null;
     }
 
