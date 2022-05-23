@@ -187,15 +187,19 @@ class NonRealEstateAsset extends LixiDataTransferObject
         return data_get($this, $this->type->element());
     }
 
-    public function description(): string
+    public function description(): ?string
     {
-        $description = $this->type->value;
+        $result = collect();
 
-        if ($type = optional($this->asset())->type) {
-            $description .= " - {$type->toNodifi()}";
+        if ($this->type) {
+            $result->push($this->type->toNodifi());
         }
 
-        return $description;
+        if ($type = optional($this->asset())->type) {
+            $result->push($type->toNodifi());
+        }
+
+        return $result->implode(' - ') ?: null;
     }
 
     public function references(): array
