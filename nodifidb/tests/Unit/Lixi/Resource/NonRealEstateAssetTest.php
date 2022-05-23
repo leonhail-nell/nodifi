@@ -153,6 +153,10 @@ class NonRealEstateAssetTest extends TestCase
         $this->assertSame($type->toNodifi(), $asset->description());
     }
 
-        return $types;
+    public function assetTypeProvider(): iterable
+    {
+        foreach (NonRealEstateAssetType::toArray() as $label => $value) {
+            yield $value => [$label];
+        }
     }
 }
