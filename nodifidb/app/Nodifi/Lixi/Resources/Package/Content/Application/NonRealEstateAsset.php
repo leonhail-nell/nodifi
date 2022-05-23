@@ -153,19 +153,19 @@ class NonRealEstateAsset extends LixiDataTransferObject
             'kind_id' => $this->asset()->type->assetKind(),
             'asset_description' => $this->description(),
             'asset_value' => data_get($this, 'estimatedValue.value'),
-            'financial_institution' => optional($this->financialAsset()->accountNumber)->financialInstitution->toNodifi(),
-            'other_institution' => optional($this->financialAsset()->accountNumber)->otherFIName ?: null,
-            'ownership' => $this->assetOwnership(),
+            'description_other' => optional($this->asset())->description ?: null,
+            'financial_institution' => optional($this->financialInstitution())->toNodifi(),
+            'other_institution' => data_get($this->financialInstitution(), 'accountNumber.otherFIName'),
         ];
     }
 
-    public function financialAsset(): FinancialAsset
+    public function financialInstitution(): ?FinancialInstitution
     {
         if (! $this->type->isFinancialAsset()) {
-            return new FinancialAsset;
+            return null;
         }
 
-        return $this->financialAsset;
+        return $this->financialAsset->accountNumber->financialInstitution;
     }
 
     /**
