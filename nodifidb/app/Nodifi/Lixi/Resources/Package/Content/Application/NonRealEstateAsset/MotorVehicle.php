@@ -2,7 +2,6 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Enum\AuState;
 use App\Nodifi\Lixi\Enum\Condition;
@@ -10,9 +9,11 @@ use App\Nodifi\Lixi\Enum\ExcessUsageCalculationMethod;
 use App\Nodifi\Lixi\Enum\UsageUnitOfMeasurement;
 use App\Nodifi\Lixi\Enum\VehicleSubtype;
 use App\Nodifi\Lixi\Enum\VehicleType;
+use App\Nodifi\Lixi\LixiDataTransferObject;
+use App\Nodifi\Lixi\Resources\Contracts\AssetDescriptor;
 use DateTimeImmutable;
 
-class MotorVehicle extends LixiDataTransferObject
+class MotorVehicle extends LixiDataTransferObject implements AssetDescriptor
 {
     use ParsesDates;
 

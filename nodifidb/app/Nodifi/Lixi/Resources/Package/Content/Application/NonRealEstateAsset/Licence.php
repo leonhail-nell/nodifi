@@ -2,10 +2,11 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\LicenceAssetType;
+use App\Nodifi\Lixi\LixiDataTransferObject;
+use App\Nodifi\Lixi\Resources\Contracts\AssetDescriptor;
 
-class Licence extends LixiDataTransferObject
+class Licence extends LixiDataTransferObject implements AssetDescriptor
 {
     public ?string $licenceNumber;
 

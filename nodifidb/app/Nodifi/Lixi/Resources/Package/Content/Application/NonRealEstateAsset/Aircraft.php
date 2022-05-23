@@ -2,15 +2,16 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Enum\AircraftType;
 use App\Nodifi\Lixi\Enum\Condition;
 use App\Nodifi\Lixi\Enum\ExcessUsageCalculationMethod;
 use App\Nodifi\Lixi\Enum\UsageUnitOfMeasurement;
+use App\Nodifi\Lixi\LixiDataTransferObject;
+use App\Nodifi\Lixi\Resources\Contracts\AssetDescriptor;
 use DateTimeImmutable;
 
-class Aircraft extends LixiDataTransferObject
+class Aircraft extends LixiDataTransferObject implements AssetDescriptor
 {
     use ParsesDates;
 

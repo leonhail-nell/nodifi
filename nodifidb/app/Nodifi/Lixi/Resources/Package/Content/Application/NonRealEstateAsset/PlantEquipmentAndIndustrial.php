@@ -2,14 +2,15 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\Condition;
 use App\Nodifi\Lixi\Enum\ExcessUsageCalculationMethod;
 use App\Nodifi\Lixi\Enum\GoodToBeUsedLocation;
 use App\Nodifi\Lixi\Enum\PlantEquipmentAndIndustrialType;
 use App\Nodifi\Lixi\Enum\UsageUnitOfMeasurement;
+use App\Nodifi\Lixi\LixiDataTransferObject;
+use App\Nodifi\Lixi\Resources\Contracts\AssetDescriptor;
 
-class PlantEquipmentAndIndustrial extends LixiDataTransferObject
+class PlantEquipmentAndIndustrial extends LixiDataTransferObject implements AssetDescriptor
 {
     public ?string $additionalIDType;
 

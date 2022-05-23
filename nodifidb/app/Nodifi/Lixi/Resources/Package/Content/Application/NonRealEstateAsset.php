@@ -168,10 +168,16 @@ class NonRealEstateAsset extends LixiDataTransferObject
         return $this->financialAsset;
     }
 
-    public function asset()
+    /**
+     * A type is set for non-real estate assets and additional information about
+     * that asset is then made available via a corresponding sibling elements.
+     *
+     * @see \App\Nodifi\Lixi\Enum\NonRealEstateAssetType::element()
+     */
+    public function asset(): ?AssetDescriptor
     {
         if (! $this->type) {
-            return;
+            return null;
         }
 
         return data_get($this, $this->type->element());

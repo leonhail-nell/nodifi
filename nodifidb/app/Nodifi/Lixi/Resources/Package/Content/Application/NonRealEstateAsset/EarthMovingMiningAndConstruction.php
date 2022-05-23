@@ -2,15 +2,16 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\Condition;
 use App\Nodifi\Lixi\Enum\EarthMovingMiningAndConstructionSubtype;
 use App\Nodifi\Lixi\Enum\EarthMovingMiningAndConstructionType;
 use App\Nodifi\Lixi\Enum\ExcessUsageCalculationMethod;
 use App\Nodifi\Lixi\Enum\GoodToBeUsedLocation;
 use App\Nodifi\Lixi\Enum\UsageUnitOfMeasurement;
+use App\Nodifi\Lixi\LixiDataTransferObject;
+use App\Nodifi\Lixi\Resources\Contracts\AssetDescriptor;
 
-class EarthMovingMiningAndConstruction extends LixiDataTransferObject
+class EarthMovingMiningAndConstruction extends LixiDataTransferObject implements AssetDescriptor
 {
     public ?string $additionalIDType;
 
