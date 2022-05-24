@@ -1,0 +1,26 @@
+{
+    "SelfEmployed": {
+        "@Basis": "Full Time",
+        "@EndDate": "2016-07-05",
+        "@Occupation": "Sole Trade",
+        "@StartDate": "2009-04-04",
+        "@Status": "Previous",
+        "@UniqueID": "Employment_2948154",
+        "@x_Employer": "EmployerCompany_2948154",
+        "Business": {
+            "@Industry": "Kick Butt Enterprises Pty Ltd",
+            "@StartDate": "2009-04-04"
+        },
+        "BusinessPrevious": [
+            {
+                "@EndDate": "2016-07-05",
+                "@ProfitBeforeTax": 100000.0,
+                "@StartDate": "2009-04-04"
+            }
+        ],
+        "Duration": {
+            "@Length": 87,
+            "@Units": "Months"
+        }
+    }
+}
