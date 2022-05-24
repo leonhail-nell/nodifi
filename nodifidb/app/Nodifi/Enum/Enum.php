@@ -6,7 +6,6 @@ use BadMethodCallException;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 use Spatie\Enum\Enum as BaseEnum;
-use Spatie\Enum\EnumDefinition;
 
 abstract class Enum extends BaseEnum
 {
@@ -60,7 +59,7 @@ abstract class Enum extends BaseEnum
 
         $definition = static::definitions()
             ->mapWithKeys(function ($name, $id) {
-                $methodName = Str::camel(str_replace('-', '', $name));
+                $methodName = Str::camel(str_replace(['-', '/', ',', "'", '(', ')'], '', $name));
 
                 return [$methodName => new EnumDefinition($methodName, $id, $name)];
             })
