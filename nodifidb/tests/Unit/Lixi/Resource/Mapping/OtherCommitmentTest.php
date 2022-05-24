@@ -22,6 +22,9 @@ class OtherCommitmentTest extends MappingTest
             'expense_group' => 'Other Expense',
             'payment_amount' => 50.00,
             'payment_frequency' => 'Monthly',
+            'ownership' => [
+                'Family_5163095' => 100.00,
+            ],
         ], $otherCommitment->toNodifi());
     }
 }

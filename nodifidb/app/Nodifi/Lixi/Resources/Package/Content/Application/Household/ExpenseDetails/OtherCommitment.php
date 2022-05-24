@@ -10,12 +10,17 @@ use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\Enum\FrequencyFull;
 use App\Nodifi\Lixi\Enum\OtherCommitmentCategory;
 use App\Nodifi\Lixi\LixiDataTransferObject;
+use App\Nodifi\Lixi\Resources\Concerns\IdentifiesOwnership;
 use App\Nodifi\Lixi\Resources\Concerns\NormalisesPaymentFrequency;
 use App\Nodifi\Lixi\Resources\Types\PercentOwned;
 use DateTimeImmutable;
+use Illuminate\Support\Collection;
 
 class OtherCommitment extends LixiDataTransferObject
 {
+    use IdentifiesOwnership {
+        ownership as baseOwnership;
+    }
     use NormalisesPaymentFrequency {
         toMonthly as baseToMonthly;
     }
@@ -57,11 +62,17 @@ class OtherCommitment extends LixiDataTransferObject
             'expense_group' => ExpenseGroup::otherExpense(),
             'payment_amount' => $this->toMonthly(),
             'payment_frequency' => Frequency::monthly(),
+            'ownership' => $this->ownership()->toArray(),
         ];
     }
 
     public function toMonthly(): float
     {
         return $this->baseToMonthly($this->frequency, $this->amount);
+    }
+
+    public function ownership(): Collection
+    {
+        return $this->baseOwnership($this->percentResponsible->owner ?? []);
     }
 }
