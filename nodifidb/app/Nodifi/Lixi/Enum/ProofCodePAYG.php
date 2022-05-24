@@ -19,6 +19,17 @@ use App\Nodifi\Lixi\Enum;
  */
 class ProofCodePAYG extends Enum
 {
+    public function toNodifi(): ?string
+    {
+        return [
+            'employmentContract' => 'Full Documentation',
+            'groupCertificate' => 'Full Documentation',
+            'letterFromEmployer' => 'Full Documentation',
+            'payslip' => 'Self Declaration',
+            'taxReturn' => 'Full Documentation',
+        ][$this->label] ?? $this->value;
+    }
+
     protected static function values(): array
     {
         return [
