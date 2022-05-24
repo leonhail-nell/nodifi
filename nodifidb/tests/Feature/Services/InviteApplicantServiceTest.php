@@ -286,10 +286,16 @@ class InviteApplicantServiceTest extends TenantedTestCase
         SmsSender::fake();
         Event::fake([TriggeredService::class, Invited::class]);
 
+        $application = FactoryHelpers::factory('applications')->state('guest')->create();
+
+        // test - no 'application' in payload
+        // expected: 400 
+
         $this
             ->postJson(route('run-service', 'invite'), [
                 'data' => [
                     'email' => 'michael.dyrynda@nodifi.test',
+                    'email-template' => 'tenant-default',
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertStatus(400);
@@ -299,6 +305,20 @@ class InviteApplicantServiceTest extends TenantedTestCase
 
         Mail::assertNotSent(SendMail::class);
         SmsSender::assertNothingSent();
+        
+        // control
+        // expected: 200 
+
+        $this
+        ->postJson(route('run-service', 'invite'), [
+            'data' => [
+                'application' => $application->guid,
+                'email' => 'michael.dyrynda@nodifi.test',
+                'email-template' => 'tenant-default',
+            ],
+        ], $this->authenticateAs($this->resolveActor('admin')))
+        ->assertStatus(200);
+
     }
 
     /** @test */
