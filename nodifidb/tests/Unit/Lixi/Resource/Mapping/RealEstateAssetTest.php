@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Unit\Lixi\Package\Mapping;
+namespace Tests\Unit\Lixi\Resource\Mapping;
 
 use App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset;
 use Illuminate\Foundation\Testing\Assert;
