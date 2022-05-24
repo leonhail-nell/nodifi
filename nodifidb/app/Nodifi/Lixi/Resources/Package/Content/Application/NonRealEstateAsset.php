@@ -151,13 +151,15 @@ class NonRealEstateAsset extends LixiDataTransferObject
 
     public function toNodifi(): array
     {
-        return array_merge([
+        return collect([
             'kind_id' => $this->asset()->type->assetKind(),
             'asset_description' => $this->description(),
             'asset_value' => data_get($this, 'estimatedValue.value'),
             'description_other' => data_get($this->asset(), 'description'),
             'ownership' => $this->assetOwnership()->toArray(),
-        ], optional(data_get($this, 'financialAsset.accountNumber', []))->toNodifi());
+        ])->when($this->financialAsset->accountNumber ?? false, function (Collection $data) {
+            return $data->merge($this->financialAsset->accountNumber->toNodifi());
+        })->toArray();
     }
 
     public function financialInstitution(): ?FinancialInstitution
