@@ -2,6 +2,8 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\Household\ExpenseDetails;
 
+use App\Nodifi\Enum\Values\ExpenseGroup;
+use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
@@ -46,6 +48,16 @@ class OtherCommitment extends LixiDataTransferObject
             'frequency' => FrequencyFull::tryFrom(data_get($parameters, 'frequency')),
             'startDate' => $this->parseDate(data_get($parameters, 'startDate')),
         ]));
+    }
+
+    public function toNodifi(): array
+    {
+        return [
+            'kind_id' => optional($this->category)->expenseKind(),
+            'expense_group' => ExpenseGroup::otherExpense(),
+            'payment_amount' => $this->toMonthly(),
+            'payment_frequency' => Frequency::monthly(),
+        ];
     }
 
     public function toMonthly(): float
