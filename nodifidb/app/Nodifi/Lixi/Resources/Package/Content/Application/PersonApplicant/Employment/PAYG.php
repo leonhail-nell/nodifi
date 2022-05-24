@@ -2,7 +2,6 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
@@ -13,6 +12,7 @@ use App\Nodifi\Lixi\Enum\EmploymentStatus;
 use App\Nodifi\Lixi\Enum\IncomeStatusOnOrBeforeSettlement;
 use App\Nodifi\Lixi\Enum\PaygBasis;
 use App\Nodifi\Lixi\Enum\YesNo;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\PAYG\Income;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\PAYG\RelatedEmployer;
 use App\Nodifi\Lixi\Resources\Types\Duration;
@@ -99,6 +99,20 @@ class PAYG extends LixiDataTransferObject
             'startDate' => $this->parseDate(data_get($parameters, 'startDate')),
             'status' => EmploymentStatus::tryFrom(data_get($parameters, 'status')),
         ]));
+    }
+
+    public function toNodifi(): array
+    {
+        return collect([
+            'employer_id' => $this->x_Employer,
+            'employment_job_status' => optional($this->basis)->toNodifi(),
+            'income_situation' => optional($this->status)->toNodifi(),
+            'job_title' => $this->positionTitle,
+            'start_date' => optional($this->startDate)->toDateString(),
+            'end_date' => optional($this->endDate)->toDateString(),
+        ])
+            ->merge(optional($this->income)->toNodifi() ?? [])
+            ->toArray();
     }
 
     public function references(): array
