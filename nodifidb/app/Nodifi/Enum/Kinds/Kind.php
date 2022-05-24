@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\File;
 
 abstract class Kind extends Enum
 {
-    protected static function kind(): string
+    protected static function source(): string
     {
         return class_basename(static::class);
     }
@@ -16,7 +16,7 @@ abstract class Kind extends Enum
     protected static function definitions(): Collection
     {
         return collect(json_decode(File::get(resource_path('files/lookup/kinds.json')), true))
-            ->where('name', static::kind())
+            ->where('name', static::source())
             ->mapWithKeys(fn ($kind) => static::fetchKinds($kind));
     }
 

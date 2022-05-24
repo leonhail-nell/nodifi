@@ -11,6 +11,8 @@ abstract class Enum extends BaseEnum
 {
     private static array $definitionCache = [];
 
+    abstract protected static function source(): string;
+
     abstract protected static function definitions(): Collection;
 
     public function __construct($value)
