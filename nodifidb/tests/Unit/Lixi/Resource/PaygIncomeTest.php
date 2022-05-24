@@ -40,6 +40,10 @@ class PaygIncomeTest extends TestsTestCase
         ]);
 
         $this->assertSame(2166.67, $income->netMonthlyAmount());
+
+        Assert::assertArraySubset([
+            'net_monthly_amount' => 2166.67,
+        ], $income->toNodifi());
     }
 
     /** @test */
@@ -51,6 +55,10 @@ class PaygIncomeTest extends TestsTestCase
         ]);
 
         $this->assertSame(2166.67, $income->netMonthlyBonus());
+
+        Assert::assertArraySubset([
+            'bonus_monthly_net' => 2166.67,
+        ], $income->toNodifi());
     }
 
     /** @test */
@@ -62,6 +70,21 @@ class PaygIncomeTest extends TestsTestCase
         ]);
 
         $this->assertSame(2166.67, $income->netMonthlyCommission());
+
+        Assert::assertArraySubset([
+            'commission_monthly_net' => 2166.67,
+        ], $income->toNodifi());
+    }
+
+    /** @test */
+    public function it_calculates_net_monthly_overtime()
+    {
+        $income = new Income([
+            '@NetRegularOvertimeAmount' => 500.00,
+            '@NetRegularOvertimeFrequency' => 'Weekly',
+        ]);
+
+        $this->assertSame(2166.67, $income->netMonthlyOvertime());
     }
 
     /**
@@ -85,5 +108,6 @@ class PaygIncomeTest extends TestsTestCase
         yield 'Salary' => ['netMonthlyAmount', 'net_monthly_amount'];
         yield 'Bonus' => ['netMonthlyBonus', 'bonus_monthly_net'];
         yield 'Commission' => ['netMonthlyCommission', 'commission_monthly_net'];
+        yield 'Overtime' => ['netMonthlyOvertime', 'commission_monthly_net'];
     }
 }
