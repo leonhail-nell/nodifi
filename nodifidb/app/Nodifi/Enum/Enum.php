@@ -26,7 +26,7 @@ abstract class Enum extends BaseEnum
         if (is_null($definition)) {
             $enumClass = static::class;
 
-            throw new BadMethodCallException("There's no value {$value} defined for enum {$enumClass}, consider adding it in the Kinds lookup.");
+            throw new BadMethodCallException("There's no value {$value} defined for enum {$enumClass}.");
         }
 
         $this->value = $definition->value;
