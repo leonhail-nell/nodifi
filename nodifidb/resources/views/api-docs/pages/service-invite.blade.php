@@ -58,7 +58,7 @@
 						<tr>
 							<td><span class="resource-attribute"><code>email</code></span></td>
 							<td><span class="resource-value"><code>string</code></span></td>
-							<td><span class="resource-description">Required</span></td>
+							<td><span class="resource-description">Required. Email invite will be sent to this email address if <code>email-template</code> option is set.</span></td>
 						</tr>
 						<tr>
 							<td><span class="resource-attribute"><code>redirect-url</code></span></td>
@@ -89,13 +89,6 @@
 							</td>
 						</tr>
 						<tr>
-							<td><span class="resource-attribute"><code>email</code></span></td>
-							<td><span class="resource-value"><code>string</code></span></td>
-							<td><span class="resource-description">
-								Required if <code>email-template</code> is not null.
-							</td>
-						</tr>
-						<tr>
 							<td><span class="resource-attribute"><code>sms-template</code></span></td>
 							<td><span class="resource-value"><code>string</code></span></td>
 							<td><span class="resource-description">
@@ -112,7 +105,7 @@
 							<td><span class="resource-attribute"><code>mobile-phone</code></span></td>
 							<td><span class="resource-value"><code>string</code></span></td>
 							<td><span class="resource-description">
-								Required if <code>sms-template</code> is not null.
+								Required if <code>sms-template</code> is not null. SMS invite will be sent to this phone number if <code>sms-template</code> option is set.</span>
 							</td>
 						</tr>
 					</tbody>
