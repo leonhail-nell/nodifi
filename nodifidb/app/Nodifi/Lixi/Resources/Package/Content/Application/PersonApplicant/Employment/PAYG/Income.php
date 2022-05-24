@@ -2,13 +2,19 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\PAYG;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
+use App\Nodifi\Enum\Kinds\Income as IncomeKind;
 use App\Nodifi\Lixi\Enum\FrequencyShort;
 use App\Nodifi\Lixi\Enum\ProofCodePAYG;
 use App\Nodifi\Lixi\Enum\YesNo;
+use App\Nodifi\Lixi\LixiDataTransferObject;
+use App\Nodifi\Lixi\Resources\Concerns\NormalisesPaymentFrequency;
 
 class Income extends LixiDataTransferObject
 {
+    use NormalisesPaymentFrequency {
+        toMonthly as baseToMonthly;
+    }
+
     /** @var float|int|null */
     public $bonusAmount;
 
@@ -123,5 +129,65 @@ class Income extends LixiDataTransferObject
             'workAllowanceFrequency' => FrequencyShort::tryFrom(data_get($parameters, 'workAllowanceFrequency')),
             'workersCompensationFrequency' => FrequencyShort::tryFrom(data_get($parameters, 'workersCompensationFrequency')),
         ]));
+    }
+
+    public function toNodifi(): array
+    {
+        return [
+            'kind_id' => ($kind = IncomeKind::from('PAYG Employment'))->value,
+            'additional_notes' => $kind->label,
+            'bonus_monthly_net' => $this->netMonthlyBonus(),
+            'commission_monthly_net' => $this->netMonthlyCommission(),
+            'net_monthly_amount' => $this->netMonthlyAmount(),
+            'net_standard_pay' => $this->netSalaryAmount,
+            'income_period' => optional($this->netSalaryFrequency)->toNodifi(),
+            'net_income' => $this->netAnnualIncome(),
+            'overtime_pay_monthly_net' => $this->netMonthlyOvertime(),
+            'work_allowance_net_monthly' => $this->netMonthlyWorkAllowance(),
+            'income_verification_method' => optional($this->proofCode)->toNodifi(),
+        ];
+    }
+
+    public function netMonthlyBonus(): ?float
+    {
+        return $this->baseToMonthly($this->netBonusFrequency, $this->netBonusAmount);
+    }
+
+    public function netMonthlyAmount(): ?float
+    {
+        return $this->baseToMonthly($this->netSalaryFrequency, $this->netSalaryAmount);
+    }
+
+    public function netMonthlyCommission(): float
+    {
+        return $this->baseToMonthly($this->netCommissionFrequency, $this->netCommissionAmount);
+    }
+
+    public function netMonthlyOvertime(): float
+    {
+        return $this->baseToMonthly($this->netRegularOvertimeFrequency, $this->netRegularOvertimeAmount);
+    }
+
+    public function netAnnualIncome(): float
+    {
+        return collect([
+            ['frequency' => $this->netCommissionFrequency, 'amount' => $this->netCommissionAmount],
+            ['frequency' => $this->netRegularOvertimeFrequency, 'amount' => $this->netRegularOvertimeAmount],
+            ['frequency' => $this->netSalaryFrequency, 'amount' => $this->netSalaryAmount],
+        ])
+            ->reject(fn ($income) => count(array_filter($income)) !== 2)
+            ->map(fn ($income) => bcmul($income['frequency']->annualMultiplier(), $income['amount'], 3))
+            ->bcsum();
+    }
+
+    public function netMonthlyWorkAllowance(): float
+    {
+        return collect([
+            [$this->netCarAllowanceFrequency, $this->netCarAllowanceAmount],
+            [$this->netWorkAllowanceFrequency, $this->netWorkAllowanceAmount],
+            [$this->permanentAllowanceFrequency, $this->permanentAllowanceAmount],
+        ])
+            ->reject(fn ($allowance) => count(array_filter($allowance)) !== 2)
+            ->bcsum(fn ($allowance) => $this->baseToMonthly(...$allowance));
     }
 }

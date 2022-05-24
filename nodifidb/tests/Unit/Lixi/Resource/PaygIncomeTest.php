@@ -87,6 +87,25 @@ class PaygIncomeTest extends TestsTestCase
         $this->assertSame(2166.67, $income->netMonthlyOvertime());
     }
 
+    /** @test */
+    public function it_calculates_net_income()
+    {
+        $income = new Income([
+            '@NetCommissionAmount' => 5000.00,
+            '@NetCommissionFrequency' => 'Yearly',
+            '@NetRegularOvertimeAmount' => 500.00,
+            '@NetRegularOvertimeFrequency' => 'Weekly',
+            '@NetSalaryAmount' => 500.00,
+            '@NetSalaryFrequency' => 'Weekly',
+        ]);
+
+        $this->assertSame(57000.00, $income->netAnnualIncome());
+
+        Assert::assertArraySubset([
+            'net_income' => 57000.00,
+        ], $income->toNodifi());
+    }
+
     /**
      * @test
      * @dataProvider nullIncomeInputProvider
