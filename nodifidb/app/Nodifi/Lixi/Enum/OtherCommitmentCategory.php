@@ -3,6 +3,8 @@
 namespace App\Nodifi\Lixi\Enum;
 
 use App\Nodifi\Lixi\Enum;
+use App\Nodifi\Lixi\Enum\Concerns\IdentifiesExpenseTypes;
+use App\Nodifi\Lixi\Enum\Contracts\ExpenseIdentifier;
 
 /**
  * @method static self board()
@@ -17,8 +19,10 @@ use App\Nodifi\Lixi\Enum;
  * @method static bool isOther(int|string $value = null)
  * @method static bool isRent(int|string $value = null)
  */
-class OtherCommitmentCategory extends Enum
+class OtherCommitmentCategory extends Enum implements ExpenseIdentifier
 {
+    use IdentifiesExpenseTypes;
+
     public function toNodifi(): ?string
     {
         return [

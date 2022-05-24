@@ -3,6 +3,8 @@
 namespace App\Nodifi\Lixi\Enum;
 
 use App\Nodifi\Lixi\Enum;
+use App\Nodifi\Lixi\Enum\Concerns\IdentifiesExpenseTypes;
+use App\Nodifi\Lixi\Enum\Contracts\ExpenseIdentifier;
 
 /**
  * @method static self boarding()
@@ -23,8 +25,10 @@ use App\Nodifi\Lixi\Enum;
  * @method static bool isSuppliedByEmployer(int|string $value = null)
  * @method static bool isWithParents(int|string $value = null)
  */
-class HousingStatus extends Enum
+class HousingStatus extends Enum implements ExpenseIdentifier
 {
+    use IdentifiesExpenseTypes;
+
     public function toNodifi(): ?string
     {
         return [
