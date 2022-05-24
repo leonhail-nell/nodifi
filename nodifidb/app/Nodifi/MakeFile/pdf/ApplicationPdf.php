@@ -91,9 +91,7 @@ class ApplicationPdf
             $expenses = $application->expenses();
             $general_expenses = $expenses->doesntHave('liabilities')->get();
 
-            [$pdfData['Assets'], $pdfData['Assets']['Combined Asset Value']] = self::getAssets($assets);
-
-            [$pdfData['Liabilities'], $pdfData['Liabilities']['Combined Amount Owing']] = self::getLiabilities($liabilities);
+            $pdfData['Assets and Liabilities'] = self::getAssetsandLiabilities($assets, $liabilities);
 
             [$pdfData['General Household Expenses']['Data'], $pdfData['General Household Expenses']['Combined General Monthly Expenses']] = self::getExpenses($general_expenses);
 
