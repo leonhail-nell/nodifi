@@ -23,6 +23,17 @@ use App\Nodifi\Lixi\Enum;
  */
 class PaygBasis extends Enum
 {
+    public function toNodifi(): ?string
+    {
+        return [
+            'commissionOnly' => 'Other Income',
+            'fullTime' => 'Full-Time',
+            'partTime' => 'Part-Time',
+            'seasonal' => 'Casual',
+            'temporary' => 'Casual',
+        ][$this->label] ?? $this->value;
+    }
+
     protected static function values(): array
     {
         return [
