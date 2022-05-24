@@ -19,8 +19,8 @@ class EmailController extends Controller
 
     public function sendMail()
     {
-        if (! empty($this->data) && config('mail.enabled') == true) {
-            
+        if (! empty($this->data) && config('mail.enabled')) {
+
             Mail::to($this->data->to)
                 ->cc($this->data->cc ?? [])
                 ->bcc($this->data->bcc ?? [])
