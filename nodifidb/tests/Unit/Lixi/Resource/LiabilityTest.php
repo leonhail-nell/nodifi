@@ -2,7 +2,9 @@
 
 namespace Tests\Unit\Lixi\Resource;
 
+use App\Nodifi\Lixi\Enum\LiabilityType;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Liability;
+use Illuminate\Foundation\Testing\Assert;
 
 /**
  * @group Lixi
@@ -35,5 +37,33 @@ class LiabilityTest extends MappingTest
         ]);
 
         $this->assertSame(9000.00, $liability->monthlyRepaymentAmount());
+    }
+
+    /**
+     * @test
+     * @dataProvider liabilityTypeProvider
+     */
+    public function it_correctly_identifies_the_liability_amount(LiabilityType $type, string $field)
+    {
+        $liability = new Liability([
+            '@Type' => $type->value,
+            '@CreditLimit' => 1000.00,
+        ]);
+
+        Assert::assertArraySubset([
+            $field => 1000.00,
+        ], $liability->toNodifi());
+    }
+
+    public function liabilityTypeProvider(): iterable
+    {
+        yield 'Credit Card' => [LiabilityType::creditCard(), 'credit_limit'];
+        yield 'Line of Credit' => [LiabilityType::lineOfCredit(), 'credit_limit'];
+        yield 'Overdraft' => [LiabilityType::overdraft(), 'credit_limit'];
+        yield 'Store Card' => [LiabilityType::storeCard(), 'credit_limit'];
+        yield 'Bridging Finance' => [LiabilityType::bridgingFinance(), 'amount_financed'];
+        yield 'Hire Purchase' => [LiabilityType::hirePurchase(), 'amount_financed'];
+        yield 'Lease' => [LiabilityType::lease(), 'amount_financed'];
+        yield 'Personal Loan' => [LiabilityType::personalLoan(), 'amount_financed'];
     }
 }

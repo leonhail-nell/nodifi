@@ -27,6 +27,7 @@ use App\Nodifi\Lixi\Resources\Types\AmountInForeignCurrency;
 use App\Nodifi\Lixi\Resources\Types\DocumentationInstructions;
 use App\Nodifi\Lixi\Resources\Types\FinancialAccount;
 use DateTimeImmutable;
+use Illuminate\Support\Collection;
 
 class Liability extends LixiDataTransferObject
 {
@@ -245,14 +246,21 @@ class Liability extends LixiDataTransferObject
 
     public function toNodifi(): array
     {
-        return [
-            'to_be_paid_out' => $this->clearingFromThisLoan->toNodifi(),
-            'credit_limit' => null,
-            'amount_financed' => null,
+        return collect([
+            'to_be_paid_out' => optional($this->clearingFromThisLoan)->toNodifi(),
             'financial_institution' => optional($this->accountNumber)->financialInstitutionName(),
             'payment_amount' => $this->monthlyRepaymentAmount(),
             'payment_frequency' => FrequencyFull::monthly()->toNodifi(),
-        ];
+        ])->when(
+            $this->type->equals(
+                LiabilityType::creditCard(),
+                LiabilityType::lineOfCredit(),
+                LiabilityType::overdraft(),
+                LiabilityType::storeCard()
+            ),
+            fn (Collection $collection) => $collection->merge(['credit_limit' => $this->creditLimit]),
+            fn (Collection $collection) => $collection->merge(['amount_financed' => $this->creditLimit]),
+        )->toArray();
     }
 
     public function references(): array
