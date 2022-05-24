@@ -3,6 +3,7 @@
 namespace Tests\Unit\Lixi\Resource\Mapping;
 
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Liability;
+use Illuminate\Foundation\Testing\Assert;
 use Tests\Unit\Lixi\Resource\MappingTest;
 
 /**
@@ -16,10 +17,10 @@ class LiabilityTest extends MappingTest
     {
         $liability = new Liability($this->fixture('liability'));
 
-        $this->assertSame([
+        Assert::assertArraySubset([
+            'kind_id' => '13-24',
             'to_be_paid_out' => 'No',
-            'credit_limit' => null,
-            'amount_financed' => null,
+            'amount_financed' => 1500000.0,
             'financial_institution' => 'Adelaide Bank',
             'payment_amount' => 5000.00,
             'payment_frequency' => 'Monthly',

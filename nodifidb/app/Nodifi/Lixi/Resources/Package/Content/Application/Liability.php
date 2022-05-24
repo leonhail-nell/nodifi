@@ -247,6 +247,7 @@ class Liability extends LixiDataTransferObject
     public function toNodifi(): array
     {
         return collect([
+            'kind_id' => optional($this->type)->liabilityKind(),
             'to_be_paid_out' => optional($this->clearingFromThisLoan)->toNodifi(),
             'financial_institution' => optional($this->accountNumber)->financialInstitutionName(),
             'payment_amount' => $this->monthlyRepaymentAmount(),
