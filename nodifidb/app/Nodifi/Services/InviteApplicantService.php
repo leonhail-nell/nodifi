@@ -3,6 +3,7 @@
 namespace App\Nodifi\Services;
 
 use App\Events\Application\Invited;
+use App\Exceptions\InviteApplicantException;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\TenantUserHelpers;
 use App\Jobs\SendInviteToEditEmail;
@@ -99,7 +100,7 @@ class InviteApplicantService extends Service
         ]);
 
         if ($validator->fails()) {
-            abort(400, "Application Invite Failed. {$validator->errors()->first()}");
+            throw new InviteApplicantException($validator);
         }
     }
 

@@ -368,6 +368,9 @@ class InviteApplicantServiceTest extends TenantedTestCase
                     'email-template' => 'tenant-default',
                 ],
             ], $this->authenticateAs($this->resolveActor('user')))
+            ->assertJson([
+                'fields' => ['application'],
+            ])
             ->assertStatus(400);
 
         Event::assertNotDispatched(TriggeredService::class);
