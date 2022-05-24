@@ -1,9 +1,10 @@
 <?php
 
-namespace Tests\Unit\Lixi\Resource;
+namespace Tests\Unit\Lixi\Resource\Mapping;
 
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\PAYG\Income;
 use Illuminate\Foundation\Testing\Assert;
+use Tests\Unit\Lixi\Resource\MappingTest;
 
 class PaygIncomeTest extends MappingTest
 {
