@@ -186,21 +186,6 @@
 							<td></td>
 						</tr>
 						<tr>
-							<td><code>application-type</code></td>
-							<td><code>n/a</code></td>
-							<td>Required. Value <b>MUST BE</b> <code>"Consumer - Individual"</code></td>
-						</tr>
-						<tr>
-							<td><code>loan-type</code></td>
-							<td><code>application.loan.loan-type</code></td>
-							<td>Required.</td>
-						</tr>
-						<tr>
-							<td><code>finance-for-business-purposes</code></td>
-							<td><code>application.loan.finance-for-business-purposes</code></td>
-							<td></td>
-						</tr>
-						<tr>
 							<td><code>person-1-first-name</code></td>
 							<td><code>application.people[0].first-name</code></td>
 							<td>Required.</td>
