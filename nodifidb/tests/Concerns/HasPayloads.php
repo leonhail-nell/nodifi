@@ -1,0 +1,34 @@
+<?php
+
+namespace Tests\Concerns;
+
+use PHPUnit\Framework\Assert;
+
+trait HasPayloads
+{
+    public function fixture(string $fixture, bool $asArray = true)
+    {
+        $path = base_path("tests/fixtures/{$fixture}.json");
+
+        if (! file_exists($path)) {
+            Assert::markTestIncomplete("Please check that the `{$fixture}` fixture exists at `{$path}`.");
+        }
+
+        $fixture = file_get_contents($path);
+
+        return $asArray ? json_decode($fixture, true) : $fixture;
+    }
+
+    public function payload(string $fixture, array $replacements = [])
+    {
+        $path = base_path("tests/fixtures/payloads/{$fixture}.json");
+
+        if (! file_exists($path)) {
+            Assert::markTestIncomplete("Please check that the `{$fixture}` payload exists at `{$path}`.");
+        }
+
+        return json_decode(view([
+            'template' => file_get_contents($path),
+        ], $replacements));
+    }
+}

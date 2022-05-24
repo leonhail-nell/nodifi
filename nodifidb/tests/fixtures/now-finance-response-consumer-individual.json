@@ -1,0 +1,17 @@
+{
+    "data": {
+        "partner_id": "NF",
+        "score": 900,
+        "cr_score": null,
+        "interest_rate": 11.99,
+        "comparison_rate": 5.95,
+        "total_amount_inc_fees": "33650.00",
+        "application_fee": "0.00",
+        "debit_fee": "0.00",
+        "repayment_frequency": "fortnightly",
+        "repayment_amount": "431.41",
+        "repayments_count": 78,
+        "loan_term": 36
+    },
+    "origination_fee": "1650.00"
+}

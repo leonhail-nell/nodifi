@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Flex\Flow;
-use App\Nodifi\Facades\Flex;
+use App\Nodifi\Facades\NodifiData;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Redirect;
@@ -162,7 +162,7 @@ class TenantAdminController extends Controller
     public function delete(Request $request)
     {
         abort_if(
-            Flex::isInProduction(),
+            NodifiData::isInProduction(),
             403,
             'Production environment detected. Delete request denied. This function is disabled on production to prevent data loss resulting from user error. If you really do want to delete this tenant, do it via CLI.'
         );
@@ -215,7 +215,7 @@ class TenantAdminController extends Controller
     private function refreshAndSeed($id)
     {
         abort_if(
-            Flex::isInProduction(),
+            NodifiData::isInProduction(),
             403,
             'Production environment detected. Refresh request denied. This function is disabled on production to prevent data loss resulting from user error. If you really do want to refresh this tenant, do it via CLI.'
         );

@@ -1,0 +1,93 @@
+{
+    "quoteCreated": "2019-03-21T07:17:35.142Z",
+    "amountRequested": 32000,
+    "productQuotes": [
+        {
+            "productId": 21,
+            "name": "Personal Loan 36 Month",
+            "description": "36 Month Loan",
+            "term": 36,
+            "loanAmount": 32000,
+            "annualRate": 11.99,
+            "financierRate": 11.99,
+            "rateType": "Fixed",
+            "repayment": 917.33,
+            "repaymentFrequency": "Monthly",
+            "totalRepaid": 40386.96,
+            "effectiveRate": 9.56,
+            "upfrontFees": [
+                {
+                    "name": "Credit Assistance Fee",
+                    "amount": 700,
+                    "feeType": "CreditAssistanceFee"
+                }
+            ],
+            "repaymentFees": [
+                {
+                    "name": "Account Management Fee",
+                    "amount": 9,
+                    "feeType": "AccountManagementFee"
+                }
+            ]
+        },
+        {
+            "productId": 22,
+            "name": "Personal Loan 60 Month",
+            "description": "60 Month Loan",
+            "term": 60,
+            "loanAmount": 36690,
+            "annualRate": 5.8,
+            "rateType": "Fixed",
+            "repayment": 714.91,
+            "repaymentFrequency": "Monthly",
+            "totalRepaid": 42894.6,
+            "effectiveRate": 8.27,
+            "upfrontFees": [
+                {
+                    "name": "Credit Assistance Fee",
+                    "amount": 700,
+                    "feeType": "CreditAssistanceFee"
+                }
+            ],
+            "repaymentFees": [
+                {
+                    "name": "Account Management Fee",
+                    "amount": 9,
+                    "feeType": "AccountManagementFee"
+                }
+            ]
+        },
+        {
+            "productId": 38,
+            "name": "Personal Loan 84 Month",
+            "description": "84 Month Loan",
+            "term": 84,
+            "loanAmount": 36690,
+            "annualRate": 6.3,
+            "rateType": "Fixed",
+            "repayment": 550.28,
+            "repaymentFrequency": "Monthly",
+            "totalRepaid": 46223.52,
+            "effectiveRate": 8.27,
+            "upfrontFees": [
+                {
+                    "name": "Credit Assistance Fee",
+                    "amount": 700,
+                    "feeType": "CreditAssistanceFee"
+                }
+            ],
+            "repaymentFees": [
+                {
+                    "name": "Account Management Fee",
+                    "amount": 9,
+                    "feeType": "AccountManagementFee"
+                }
+            ]
+        }
+    ],
+    "additionalInformation": [
+        {
+            "riskCategory": "Tier 1"
+        }
+    ]
+}

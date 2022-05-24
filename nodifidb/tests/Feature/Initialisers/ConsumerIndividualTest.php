@@ -17,7 +17,7 @@ class ConsumerIndividualTest extends TenantedTestCase
     public function it_can_initialise_a_new_consumer_individual_application()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = FactoryHelpers::factory('applications')->state('ungrouped')->create();
 
         $application = ConsumerIndividual::make($application)->handle();
 
@@ -26,8 +26,10 @@ class ConsumerIndividualTest extends TenantedTestCase
         $this->assertTrue($application->relationLoaded('sub'));
         $this->assertTrue($application->relationLoaded('people'));
         $this->assertTrue($application->relationLoaded('occupancies'));
+        $this->assertTrue($application->relationLoaded('group'));
 
         $this->assertNull($application->owner);
+        $this->assertNull($application->group);
         $this->assertTrue($application->users->isEmpty());
         $this->assertSame(1, $application->people->count());
         $this->assertTrue($application->primaryApplicant()->exists());
@@ -122,5 +124,53 @@ class ConsumerIndividualTest extends TenantedTestCase
 
         $this->assertTrue($application->owner->is($user));
         $this->assertTrue($application->users()->where('user_id', $user->id)->exists());
+    }
+
+    /** @test */
+    public function it_can_associate_an_application_with_a_group()
+    {
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')->state('ungrouped')->create();
+
+        Auth::login($user = $this->resolveActor('user'));
+
+        ConsumerIndividual::make($application)
+            ->withGroup($group = $user->groups->first())
+            ->handle();
+
+        $this->assertTrue($application->group->is($group));
+    }
+
+    /** @test */
+    public function it_accounts_for_missing_group()
+    {
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')->state('ungrouped')->create();
+
+        Auth::login($this->resolveActor('user'));
+
+        ConsumerIndividual::make($application)
+            ->withGroup(null)
+            ->handle();
+
+        $this->assertNull($application->group);
+    }
+
+    /** @test */
+    public function it_prevents_using_groups_that_cannot_own_applications()
+    {
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')->state('ungrouped')->create();
+
+        /** @var \App\Models\Application\Group $group */
+        $group = FactoryHelpers::factory('groups')->state('cannot-own-applications')->create();
+
+        Auth::login($this->resolveActor('user'));
+
+        ConsumerIndividual::make($application)
+            ->withGroup($group)
+            ->handle();
+
+        $this->assertNull($application->group);
     }
 }

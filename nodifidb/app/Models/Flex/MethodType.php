@@ -16,7 +16,7 @@ class MethodType extends FlexModel
      *
      * @var array
      */
-    protected $fillable = ['client', 'name'];
+    protected $fillable = ['client', 'side', 'name'];
 
     protected $casts = [
         'id'         => 'integer',

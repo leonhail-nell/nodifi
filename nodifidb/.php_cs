@@ -19,4 +19,6 @@ return (new MattAllan\LaravelCodeStyle\Config())
         'ordered_imports' => [
             'sort_algorithm' => 'alpha',
         ],
-    ]);
+        'psr_autoloading' => true,
+    ])
+    ->setRiskyAllowed(true);

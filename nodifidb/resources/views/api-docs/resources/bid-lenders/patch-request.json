@@ -24,12 +24,12 @@
             "risk-fee": 499.00,
             "ppsr-fee": 0.00,
             "monthly-account-fee": 9.90,
-            "payment-terms": "In Arreas",
             "base-rate" : 9.50,
             "customer-rate": 9.50,
             "brokerage-commission": 7890.00,
             "total-commission" : 3479.00,
             "monthly-payment" : 6579.00
+            "payment-terms": "In Arrears",
         },
         "relationships": {
             "bid": {

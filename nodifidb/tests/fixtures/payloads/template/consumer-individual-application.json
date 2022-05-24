@@ -1,0 +1,22 @@
+{
+    "data": {
+        "type": "applications",
+        "attributes": {
+            "finance-for-business-purposes": "No"
+        },
+        "relationships": {
+            "group": {
+                "data": {
+                    "type": "groups",
+                    "id": "{{ $groupId }}"
+                }
+            },
+            "owner": {
+                "data": {
+                    "type": "users",
+                    "id": "{{ $ownerId }}"
+                }
+            }
+        }
+    }
+}

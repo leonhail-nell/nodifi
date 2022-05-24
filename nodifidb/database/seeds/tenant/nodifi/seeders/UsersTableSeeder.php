@@ -925,7 +925,25 @@ class UsersTableSeeder extends UserSeeder
                     
                 ],
 
-                // test
+                // erin
+                [
+                    'active'			=> '1',
+                    'username' 			=> 'erin.fitzgerald',
+                    'email'    			=> 'erin.fitzgerald@nodifi.com.au',
+                    'password' 			=> 'Pg85vYir6=GY-AMv',
+                    'roles'				=> ['5-1'], //user
+                    'user_settings'		=> [
+                        'bid' => 0,
+                        'b2b' => 1,
+                        'can_submit_app_own' 							=> 1,
+                        'can_submit_app_others' 						=> 0,
+                        'can_select_app_owner_own' 						=> 1,
+                        'can_select_app_owner_others' 					=> 0,
+                        'attach_to_users_on_applications_created' 		=> 0,
+                        'attach_to_users_on_applications_updated' 		=> 0
+                    ],
+                    'groups'			=> $groupIds['nodifi'],
+                ],
             ];
         }
     }

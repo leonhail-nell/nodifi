@@ -12,7 +12,7 @@ class RunQuote extends BaseApi
     use Plenti;
 
     private $endpoint = 'FinanceQuote/application/quote';
-   
+
     const CONFIG_PATH_WINDOWS = 'resources\files\lookup\lenders\Plenti';
     const CONFIG_PATH_LINUX = 'resources/files/lookup/lenders/Plenti';
 
@@ -54,7 +54,7 @@ class RunQuote extends BaseApi
     {
         $this->request = [
             'headers' => ['Content-Type' => 'application/json',
-                        'partnerId' => config('services.plenti.partner-personal-id')],
+                        'partnerId' => config('services.plenti.partner-personal-id'), ],
             'body' => json_encode($this->payload),
         ];
     }
@@ -68,8 +68,8 @@ class RunQuote extends BaseApi
         $income = $this->getCurrentIncome($person->incomes()->get());
         $termInMonthsEmployment = $this->getTimeInEmploymentMonths($person->incomes()->get());
         $termInYearsEmployment = $this->getTimeInEmploymentYears($person->incomes()->get());
-        $originationFee = $this->getOriginationFee($loan->lead_loan_amount,$loan->requested_broker_fee);
-        
+        $originationFee = $this->getOriginationFee($loan->lead_loan_amount, $loan->requested_broker_fee);
+
         $this->payload = [
             'experience' => 'Standard',
             'applicant' => [
@@ -90,7 +90,7 @@ class RunQuote extends BaseApi
                 'ownershipStatus'=> $this->enums['ownership_status'][$occupancy->residential_situation],
             ],
             'extraFields'=> [
-                'brokerage' => $originationFee
+                'brokerage' => $originationFee,
             ],
             'platform'=> 'Retail',
         ];
@@ -105,21 +105,19 @@ class RunQuote extends BaseApi
         }
 
         $loanTerm = $this->application->loan->quoted_term_months;
-        $productQuotes = $response['productQuotes'];
 
-        foreach ($productQuotes as $productQuote) {
-            if ($productQuote['term'] == $loanTerm) {
-                $termInMonths = $productQuote['term'];
-                $monthlyPayment = $productQuote['repayment'];
-                $amountFinance = $productQuote['loanAmount'];
+        if ($productQuote = collect($response['productQuotes'] ?? [])->firstWhere('term', $loanTerm)) {
+            $termInMonths = $productQuote['term'];
+            $monthlyPayment = $productQuote['repayment'];
+            $amountFinance = $productQuote['loanAmount'];
 
-                $comparison_rate = $this->getComparisonRate($termInMonths, $monthlyPayment, $amountFinance, 0);
-                
-                list($bankFees,$monthlyAccountFee,$commissionIncGst, $riskFee, $originationFee) = $this->getUpfrontRepaymentFees($productQuote, $amountFinance);
+            $comparisonRate = $this->getComparisonRate($termInMonths, $monthlyPayment, $amountFinance, 0);
 
-                $this->quoteResponse['quotable'] = 'Yes';
+            [$bankFees, $monthlyAccountFee, $commissionIncGst, $riskFee, $originationFee] = $this->getUpfrontRepaymentFees($productQuote, $amountFinance);
 
-                $this->quoteResponse['actual-payment'] = [
+            $this->quoteResponse = array_merge($this->quoteResponse, [
+                'quotable' => 'Yes',
+                'actual-payment' => [
                     'base-rate' => $productQuote['financierRate'],
                     'customer-rate' => $productQuote['annualRate'],
                     'term-in-months' => $termInMonths,
@@ -130,15 +128,14 @@ class RunQuote extends BaseApi
                     'naf' => $amountFinance,
                     'balloon' => 0,
                     'account-fee' => $monthlyAccountFee,
-                    'comparison-rate' => $comparison_rate,
-                ];
-                
-                $this->quoteResponse['variables'] = [
+                    'comparison-rate' => $comparisonRate,
+                ],
+                'variables' => [
                     'ppsr' => 0,
                     'monthly-account-fee' => $monthlyAccountFee,
                     'setup-risk-fee' => $riskFee,
-                ];
-            }
+                ],
+            ]);
         }
     }
 }

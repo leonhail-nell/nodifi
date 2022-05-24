@@ -23,11 +23,9 @@
  *
  */
 
-ini_set('max_execution_time', 300); // when seeding all flows for a new tenant, this can take a while
-
+use App\Http\Helpers\CommonHelpers;
 use App\Http\Helpers\Console;
 use App\Http\Helpers\DataHelpers;
-use App\Http\Helpers\CommonHelpers;
 use App\Models\Flex\Block;
 use App\Models\Flex\Component;
 use App\Models\Flex\Flow;
@@ -41,6 +39,7 @@ use App\Models\Flex\Subscription;
 use App\Models\Flex\Tag;
 use Database\Seeds\Flex\V1\Flows\Bits\BaseData;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Log;
 
 class FlowSeeder extends Seeder
@@ -294,7 +293,7 @@ class FlowSeeder extends Seeder
 
         report($error); // writes error to log
 
-        if (Console::runningInConsole()) {
+        if (App::runningInConsole()) {
             Console::alert($cleanUpMessage);
             Console::log($error->getMessage());
         } else {
