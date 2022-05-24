@@ -365,6 +365,7 @@ class InviteApplicantServiceTest extends TenantedTestCase
                 'data' => [
                     'application' => 'willnotexist',
                     'email' => 'michael.dyrynda@nodifi.test',
+                    'email-template' => 'tenant-default',
                 ],
             ], $this->authenticateAs($this->resolveActor('user')))
             ->assertStatus(400);
