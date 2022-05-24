@@ -152,8 +152,48 @@ trait AppPDF
         return [$mergeArr, self::formatMoney($combined)];
     }
 
+    public static function assets($assets) : array
+    {
+        foreach ($assets as $asset) {
+
+           if ( $asset->kind()->exists()) {
+
+                $liability = $asset->liabilities[0] ?? null;
+                
+                if ($asset->businesses()->exists()) {
+                    $arr['Business'][] = self::mapAsetsLiabilities($asset, $liability, $asset);
+                }else{
+                    $arr['Person'][] = self::mapAsetsLiabilities($asset, $liability, $asset);
+                }
+           }
+
+        }
+
+        return $arr ?? [];
+
+    }
+
+    public static function liabilitiesWithNoAsset($liabilities) : array
+    {
+        foreach ($liabilities as $liability) {
+
+           if ( !$liability->assets()->exists() && $liability->kind()->exists()) {
+                
+                if ($liability->businesses()->exists()) {
+                    $arr['Business'][] = self::mapAsetsLiabilities(null, $liability, $liability, 'Liability');
+                }else{
+                    $arr['Person'][] = self::mapAsetsLiabilities(null, $liability, $liability, 'Liability');
+                }
+           }
+        }
+
+        return $arr ?? [];
+
+    }
+
     public static function mapAsetsLiabilities($asset, $liability, $resource, $model = 'Asset') : array
     {
+
         return [
 
             'Id' => $resource->id ?? null,
@@ -174,7 +214,7 @@ trait AppPDF
     public static function getAssetsandLiabilities($assets, $liabilities)
     {
 
-        $assetsArr = self::Assets($assets);
+        $assetsArr = self::assets($assets);
         $liabilitiesArr = self::liabilitiesWithNoAsset($liabilities);
 
         $arr = array_merge_recursive($assetsArr, $liabilitiesArr);
