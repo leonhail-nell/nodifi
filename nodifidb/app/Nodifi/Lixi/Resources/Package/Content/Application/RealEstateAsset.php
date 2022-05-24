@@ -2,7 +2,6 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\Enum\AssetTransaction;
@@ -16,6 +15,8 @@ use App\Nodifi\Lixi\Enum\RealEstateAssetStatus;
 use App\Nodifi\Lixi\Enum\Remoteness;
 use App\Nodifi\Lixi\Enum\ValuationProgram;
 use App\Nodifi\Lixi\Enum\YesNo;
+use App\Nodifi\Lixi\LixiDataTransferObject;
+use App\Nodifi\Lixi\Resources\Concerns\IdentifiesOwnership;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\Commercial;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\ConstructionDetails;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\ContractDetails;
@@ -30,9 +31,13 @@ use App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\Rural;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\VisitContact;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\Zoning;
 use App\Nodifi\Lixi\Resources\Types\PercentOwned;
+use Illuminate\Support\Collection;
 
 class RealEstateAsset extends LixiDataTransferObject
 {
+    use IdentifiesOwnership {
+        ownership as baseOwnership;
+    }
     use Sequenced;
     use UniquelyIdentified;
 
@@ -182,6 +187,25 @@ class RealEstateAsset extends LixiDataTransferObject
             'valuationRequired' => YesNo::tryFrom(data_get($parameters, 'valuationRequired')),
             'verified' => YesNo::tryFrom(data_get($parameters, 'verified')),
         ]));
+    }
+
+    public function toNodifi(): array
+    {
+        return [
+            'kind_id' => optional($this->primaryPurpose)->assetKind(),
+            'address_id' => $this->x_Address,
+            'liability_kind' => optional($this->primaryPurpose)->liabilityKind(),
+            'expense_kind' => optional($this->primaryPurpose)->expenseKind(),
+            'asset_description' => optional($this->occupancy)->toNodifi(),
+            'asset_value' => optional($this->estimatedValue)->value,
+            'description_other' => optional($this->transaction)->toNodifi(),
+            'ownership' => $this->ownership()->toArray(),
+        ];
+    }
+
+    public function ownership(): Collection
+    {
+        return $this->baseOwnership($this->percentOwned->owner ?? []);
     }
 
     public function references(): array
