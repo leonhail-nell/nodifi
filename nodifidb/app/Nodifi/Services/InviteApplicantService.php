@@ -47,7 +47,7 @@ class InviteApplicantService extends Service
 
         $data = $this->mixData($user);
 
-        $this->dipatchEmailInvite($data);
+        $this->dispatchEmailInvite($data);
 
         $this->dispatchSMSInvite($data);
 
@@ -116,7 +116,7 @@ class InviteApplicantService extends Service
         ]);
     }
 
-    private function dipatchEmailInvite(array $data) : void
+    private function dispatchEmailInvite(array $data) : void
     {
         if (blank($this->data('data.email-template'))) {
             return;
