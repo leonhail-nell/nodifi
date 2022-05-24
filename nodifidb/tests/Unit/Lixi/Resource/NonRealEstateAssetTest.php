@@ -45,7 +45,7 @@ class NonRealEstateAssetTest extends TestCase
             'DEF_456' => 15.00,
             'GHI_789' => 7.00,
             'JKL_012' => 3.00,
-        ], $asset->assetOwnership()->toArray());
+        ], $asset->ownership($asset->percentOwned->owner)->toArray());
     }
 
     /** @test */

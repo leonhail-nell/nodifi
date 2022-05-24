@@ -10,6 +10,7 @@ use App\Nodifi\Lixi\Enum\FinancialTransactionType;
 use App\Nodifi\Lixi\Enum\NonRealEstateAssetType;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\LixiDataTransferObject;
+use App\Nodifi\Lixi\Resources\Concerns\IdentifiesOwnership;
 use App\Nodifi\Lixi\Resources\Contracts\AssetDescriptor;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\AgriculturalAsset;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\Aircraft;
@@ -34,11 +35,13 @@ use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\Too
 use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\Watercraft;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\WaterRights;
 use App\Nodifi\Lixi\Resources\Types\PercentOwned;
-use App\Nodifi\Lixi\Resources\Types\PercentOwned\Owner;
 use Illuminate\Support\Collection;
 
 class NonRealEstateAsset extends LixiDataTransferObject
 {
+    use IdentifiesOwnership {
+        ownership as baseOwnership;
+    }
     use Sequenced;
     use UniquelyIdentified;
 
@@ -156,7 +159,7 @@ class NonRealEstateAsset extends LixiDataTransferObject
             'asset_description' => $this->description(),
             'asset_value' => $this->estimatedValue(),
             'description_other' => optional($this->asset())->description,
-            'ownership' => $this->assetOwnership()->toArray(),
+            'ownership' => $this->ownership()->toArray(),
         ])->when($this->financialAsset->accountNumber ?? false, function (Collection $data) {
             return $data->merge($this->financialAsset->accountNumber->toNodifi());
         })->toArray();
@@ -210,18 +213,16 @@ class NonRealEstateAsset extends LixiDataTransferObject
         return $this->estimatedValue->value;
     }
 
+    public function ownership(): Collection
+    {
+        return $this->baseOwnership($this->percentOwned->owner ?? []);
+    }
+
     public function references(): array
     {
         return [
             'x_CustomerTransactionAnalysis',
             'x_VendorTaxInvoice',
         ];
-    }
-
-    public function assetOwnership(): Collection
-    {
-        return collect($this->percentOwned->owner ?? [])->mapWithKeys(fn (Owner $owner) => [
-            $owner->x_Party => $owner->percent,
-        ]);
     }
 }
