@@ -154,8 +154,8 @@ class NonRealEstateAsset extends LixiDataTransferObject
         return collect([
             'kind_id' => $this->asset()->type->assetKind(),
             'asset_description' => $this->description(),
-            'asset_value' => data_get($this, 'estimatedValue.value'),
             'description_other' => data_get($this->asset(), 'description'),
+            'asset_value' => $this->estimatedValue(),
             'ownership' => $this->assetOwnership()->toArray(),
         ])->when($this->financialAsset->accountNumber ?? false, function (Collection $data) {
             return $data->merge($this->financialAsset->accountNumber->toNodifi());
@@ -199,6 +199,15 @@ class NonRealEstateAsset extends LixiDataTransferObject
         }
 
         return $result->implode(' - ') ?: null;
+    }
+
+    public function estimatedValue(): ?float
+    {
+        if (! $this->estimatedValue) {
+            return null;
+        }
+
+        return $this->estimatedValue->value;
     }
 
     public function references(): array

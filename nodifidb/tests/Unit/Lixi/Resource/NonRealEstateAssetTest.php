@@ -153,6 +153,34 @@ class NonRealEstateAssetTest extends TestCase
         $this->assertSame($type->toNodifi(), $asset->description());
     }
 
+    /** @test */
+    public function it_handles_asset_value()
+    {
+        $asset = new NonRealEstateAsset([
+            'EstimatedValue' => [
+                '@Value' => 100.00,
+            ],
+        ]);
+
+        $this->assertSame(100.00, $asset->estimatedValue());
+    }
+
+    /** @test */
+    public function it_handles_asset_value_not_set()
+    {
+        $asset = new NonRealEstateAsset();
+
+        $this->assertNull($asset->estimatedValue());
+
+        $asset = new NonRealEstateAsset([
+            'EsimatedValue' => [
+                '@Value' => '',
+            ],
+        ]);
+
+        $this->assertNull($asset->estimatedValue());
+    }
+
     public function assetTypeProvider(): iterable
     {
         foreach (NonRealEstateAssetType::toArray() as $label => $value) {
