@@ -17,7 +17,23 @@ The `composer test` script runs some composer configuration then runs phpunit.
     "vendor/bin/phpunit"
 ],
 ```
-You can pass `phpunit` options through the `composer test` command using the double dash. For example, to see the titles of each tests in the output as they run, you can add phpunit's `--testdox` option e.g. `composer test -- tests/Unit/GlobalHelpersTest.php --testdox`
+You can pass `phpunit` options through the `composer test` command using the double dash `--`. Below are some examples of some common options you may want to use.
+
+### Option: Show Test Names
+Add phpunit's `--testdox` option e.g.
+```bash
+composer test -- tests/Unit/GlobalHelpersTest.php --testdox
+```
+
+### Option: Filter a Single Test Method
+Add phpunit's `--filter` option e.g. 
+```bash
+composer test -- --filter method_name path/to/file.php
+```
+Or using one of our existing tests (and combining with the above `--testdox` option) 
+```bash
+composer test -- --filter it_handles_getting_bare_nodifi_cloud_url tests/Unit/GlobalHelpersTest.php --testdox
+```
 
 ### Configuration
 
