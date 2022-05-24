@@ -34,6 +34,18 @@ class QuotePdf
         $quoteLenders = [];
         foreach ($quoteResult['lenders'] as $key => $qr) {
             if (in_array($qr['name'], $selectedLenders)) {
+                if (blank($qr['actual-payment']['balloon'])) {
+                    $qr['actual-payment']['balloon'] = 0;
+                }
+
+                if (blank($qr['base-rate-payment']['balloon'])) {
+                    $qr['base-rate-payment']['balloon'] = 0;
+                }
+
+                if (blank($qr['max-rate-payment']['balloon'])) {
+                    $qr['max-rate-payment']['balloon'] = 0;
+                }
+
                 $quoteLenders[] = $qr;
             }
         }
