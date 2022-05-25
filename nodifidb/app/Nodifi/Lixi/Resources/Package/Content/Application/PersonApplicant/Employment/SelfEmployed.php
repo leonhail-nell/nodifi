@@ -2,6 +2,9 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment;
 
+use App\Nodifi\Enum\Kinds\Income as IncomeKind;
+use App\Nodifi\Enum\Values\EmploymentJobStatus;
+use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
@@ -93,12 +96,22 @@ class SelfEmployed extends LixiDataTransferObject
 
     public function toNodifi(): array
     {
-        return [
-            'start_date' => optional($this->startDate)->toDateString(),
-            'end_date' => optional($this->endDate)->toDateString(),
-            'net_income' => optional($this->currentIncome())->profitBeforeTax ?: 0.00,
-            'income' => $this->income()->map->toNodifi()->toArray(),
-        ];
+        return $this
+            ->income()
+            ->map(fn (BusinessIncome $income) => [
+                'references' => [
+                    'employer_id' => $this->x_Employer,
+                ],
+                'kind_id' => IncomeKind::selfEmployed()->value,
+                'employment_job_status' => EmploymentJobStatus::selfEmployedSoleTrader()->value,
+                'income_situation' => optional($income->situation())->__toString(),
+                'reporting_period' => optional($income->reportingPeriod())->__toString(),
+                'gross_annual_income' => $income->profitBeforeTax(),
+                'income_period' => Frequency::annual()->value,
+                'start_date' => optional($income->startDate())->toDateString(),
+                'end_date' => optional($income->endDate())->toDateString(),
+            ])
+            ->toArray();
     }
 
     /**
