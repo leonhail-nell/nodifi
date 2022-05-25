@@ -143,6 +143,7 @@ class Income extends LixiDataTransferObject
             'overtime_pay_monthly_net' => $this->netMonthlyOvertime(),
             'work_allowance_net_monthly' => $this->netMonthlyWorkAllowance(),
             'income_verification_method' => optional($this->proofCode)->toNodifi(),
+            'gross_annual_income' => $this->grossAnnualIncome(),
         ];
     }
 
@@ -163,7 +164,12 @@ class Income extends LixiDataTransferObject
 
     public function netMonthlyOvertime(): float
     {
-        return $this->baseToMonthly($this->netRegularOvertimeFrequency, $this->netRegularOvertimeAmount);
+        return $this->toMonthly($this->netRegularOvertimeFrequency, $this->netRegularOvertimeAmount);
+    }
+
+    public function grossAnnualIncome(): float
+    {
+        return $this->toAnnual($this->grossSalaryFrequency, $this->grossSalaryAmount);
     }
 
     public function netAnnualIncome(): float

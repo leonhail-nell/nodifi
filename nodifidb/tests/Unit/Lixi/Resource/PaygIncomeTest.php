@@ -117,6 +117,17 @@ class PaygIncomeTest extends TestsTestCase
         $this->assertSame(416.67, $income->netMonthlyBonus());
     }
 
+    /** @test */
+    public function it_calculates_gross_annual_income()
+    {
+        $income = new Income([
+            '@GrossSalaryAmount' => 1923.08,
+            '@GrossSalaryFrequency' => 'Weekly',
+        ]);
+
+        $this->assertSame(100000.16, $income->grossAnnualIncome());
+    }
+
     /**
      * @test
      * @dataProvider nullIncomeInputProvider
