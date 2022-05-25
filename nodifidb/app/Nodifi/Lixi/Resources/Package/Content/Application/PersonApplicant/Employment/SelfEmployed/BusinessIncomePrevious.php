@@ -5,11 +5,12 @@ namespace App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\LixiDataTransferObject;
+use App\Nodifi\Lixi\Resources\Contracts\Income;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\SelfEmployed\BusinessIncomePrevious\Addback;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\SelfEmployed\BusinessIncomePrevious\ForeignSourcedIncome;
 use Carbon\CarbonImmutable;
 
-class BusinessIncomePrevious extends LixiDataTransferObject
+class BusinessIncomePrevious extends LixiDataTransferObject implements Income
 {
     use ParsesDates;
 
@@ -46,6 +47,21 @@ class BusinessIncomePrevious extends LixiDataTransferObject
             'startDate' => $this->parseDate(data_get($parameters, 'startDate')),
             'taxOfficeAssessments' => YesNo::tryFrom(data_get($parameters, 'taxOfficeAssessments')),
         ]));
+    }
+
+    public function endDate(): ?CarbonImmutable
+    {
+        return $this->endDate;
+    }
+
+    public function profitBeforeTax()
+    {
+        return $this->profitBeforeTax;
+    }
+
+    public function startDate(): ?CarbonImmutable
+    {
+        return $this->startDate;
     }
 
     public function references(): array

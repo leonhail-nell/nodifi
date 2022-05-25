@@ -12,7 +12,9 @@ use App\Nodifi\Lixi\Enum\IncomeDocumentationType;
 use App\Nodifi\Lixi\Enum\IncomeStatusOnOrBeforeSettlement;
 use App\Nodifi\Lixi\Enum\SelfEmployedBasis;
 use App\Nodifi\Lixi\LixiDataTransferObject;
+use App\Nodifi\Lixi\Resources\Contracts\Income;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\SelfEmployed\Business;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\SelfEmployed\BusinessIncome;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\SelfEmployed\BusinessIncomePrevious;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\SelfEmployed\BusinessIncomePrior;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\SelfEmployed\BusinessIncomeRecent;
@@ -21,6 +23,7 @@ use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employ
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\SelfEmployed\FinancialAnalysis;
 use App\Nodifi\Lixi\Resources\Types\Duration;
 use Carbon\CarbonImmutable;
+use Illuminate\Support\Collection;
 
 class SelfEmployed extends LixiDataTransferObject
 {
@@ -86,6 +89,48 @@ class SelfEmployed extends LixiDataTransferObject
             'startDate' => $this->parseDate(data_get($parameters, 'startDate')),
             'status' => EmploymentStatus::tryFrom(data_get($parameters, 'status')),
         ]));
+    }
+
+    public function toNodifi(): array
+    {
+        return [
+            'start_date' => optional($this->startDate)->toDateString(),
+            'end_date' => optional($this->endDate)->toDateString(),
+            'net_income' => optional($this->currentIncome())->profitBeforeTax ?: 0.00,
+            'income' => $this->income()->map->toNodifi()->toArray(),
+        ];
+    }
+
+    /**
+     * @return \Illuminate\Support\Collection<array-key, \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\SelfEmployed\BusinessIncome>
+     */
+    public function income(): Collection
+    {
+        return collect($this->businessIncome)
+            ->when($this->businessIncomeYearToDate, fn (Collection $c) => $c->push($this->businessIncomeYearToDate))
+            ->when($this->businessIncomeRecent, fn (Collection $c) => $c->push($this->businessIncomeRecent))
+            ->when($this->businessIncomePrevious, fn (Collection $c) => $c->push($this->businessIncomePrevious))
+            ->when($this->businessIncomePrior, fn (Collection $c) => $c->push($this->businessIncomePrior))
+            ->map(fn (Income $income): BusinessIncome => new BusinessIncome([
+                '@StartDate' => $income->startDate(),
+                '@EndDate' => $income->endDate(),
+                '@ProfitBeforeTax' => $income->profitBeforeTax(),
+            ]))
+            ->unique('startDate')
+            ->sortByDesc(fn (BusinessIncome $income) => $income->startDate);
+    }
+
+    public function currentIncome(): ?BusinessIncome
+    {
+        return $this->income()->first(fn (BusinessIncome $income) => $income->isCurrent());
+    }
+
+    /**
+     * @return \Illuminate\Support\Collection<array-key, \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\SelfEmployed\BusinessIncome>
+     */
+    public function previousIncome(): Collection
+    {
+        return $this->income()->filter->isPrevious();
     }
 
     public function references(): array
