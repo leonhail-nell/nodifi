@@ -6,18 +6,19 @@ use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use DateTimeImmutable;
+use Carbon\CarbonImmutable;
 
 class ATOIncomeStatement extends LixiDataTransferObject
 {
     use ParsesDates;
     use Sequenced;
 
-    public ?DateTimeImmutable $endDate;
+    public ?CarbonImmutable $endDate;
 
     /** @var float|int|null */
     public $grossIncome;
 
-    public ?DateTimeImmutable $startDate;
+    public ?CarbonImmutable $startDate;
 
     public function __construct(array $parameters = [])
     {

@@ -6,6 +6,7 @@ use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Enum\YesNo;
 use DateTimeImmutable;
+use Carbon\CarbonImmutable;
 
 class BrokerDeclarations extends LixiDataTransferObject
 {
@@ -27,7 +28,7 @@ class BrokerDeclarations extends LixiDataTransferObject
 
     public ?YesNo $creditGuideProvided;
 
-    public ?DateTimeImmutable $dateAndTimeOfDeclaration;
+    public ?CarbonImmutable $dateAndTimeOfDeclaration;
 
     public ?YesNo $detailsOfConflictsOfInterestProvided;
 

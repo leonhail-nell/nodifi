@@ -7,6 +7,7 @@ use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Enum\GoodsDelivery;
 use DateTimeImmutable;
+use Carbon\CarbonImmutable;
 
 class Asset extends LixiDataTransferObject
 {
@@ -15,7 +16,7 @@ class Asset extends LixiDataTransferObject
 
     public ?string $assetDescription;
 
-    public ?DateTimeImmutable $deliveryDate;
+    public ?CarbonImmutable $deliveryDate;
 
     /** @var float|int|null */
     public $depositPaid;

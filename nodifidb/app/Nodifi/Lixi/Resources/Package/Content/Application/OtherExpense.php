@@ -12,7 +12,7 @@ use App\Nodifi\Lixi\Enum\OtherExpenseType;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\OtherExpense\Arrears;
 use App\Nodifi\Lixi\Resources\Types\PercentOwned;
-use DateTimeImmutable;
+use Carbon\CarbonImmutable;
 
 class OtherExpense extends LixiDataTransferObject
 {
@@ -29,7 +29,7 @@ class OtherExpense extends LixiDataTransferObject
 
     public ?string $description;
 
-    public ?DateTimeImmutable $endDate;
+    public ?CarbonImmutable $endDate;
 
     public ?FrequencyShort $frequency;
 
@@ -37,7 +37,7 @@ class OtherExpense extends LixiDataTransferObject
 
     public ?PercentOwned $percentOwned;
 
-    public ?DateTimeImmutable $startDate;
+    public ?CarbonImmutable $startDate;
 
     public ?OtherExpenseType $type;
 

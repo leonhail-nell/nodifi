@@ -8,6 +8,7 @@ use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\Enum\YesNo;
 use DateTimeImmutable;
+use Carbon\CarbonImmutable;
 
 class StatementOfPosition extends LixiDataTransferObject
 {
@@ -18,7 +19,7 @@ class StatementOfPosition extends LixiDataTransferObject
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\StatementOfPosition\Applicant[]|null */
     public ?array $applicant;
 
-    public ?DateTimeImmutable $date;
+    public ?CarbonImmutable $date;
 
     public ?YesNo $isSigned;
 

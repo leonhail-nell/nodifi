@@ -6,6 +6,7 @@ use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Enum\YesNo;
 use DateTimeImmutable;
+use Carbon\CarbonImmutable;
 
 class Business extends LixiDataTransferObject
 {
@@ -31,7 +32,7 @@ class Business extends LixiDataTransferObject
 
     public ?YesNo $ownPremises;
 
-    public ?DateTimeImmutable $startDate;
+    public ?CarbonImmutable $startDate;
 
     public function __construct(array $parameters = [])
     {

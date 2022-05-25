@@ -8,6 +8,7 @@ use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Enum\IdentityCheckMethod;
 use App\Nodifi\Lixi\Enum\YesNo;
 use DateTimeImmutable;
+use Carbon\CarbonImmutable;
 
 class IdentityCheck extends LixiDataTransferObject
 {
@@ -16,7 +17,7 @@ class IdentityCheck extends LixiDataTransferObject
 
     public ?string $dataSource;
 
-    public ?DateTimeImmutable $date;
+    public ?CarbonImmutable $date;
 
     public ?IdentityCheckMethod $method;
 

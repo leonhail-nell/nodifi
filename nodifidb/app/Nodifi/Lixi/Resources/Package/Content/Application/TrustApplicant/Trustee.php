@@ -6,13 +6,14 @@ use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use DateTimeImmutable;
+use Carbon\CarbonImmutable;
 
 class Trustee extends LixiDataTransferObject
 {
     use ParsesDates;
     use Sequenced;
 
-    public ?DateTimeImmutable $appointmentDate;
+    public ?CarbonImmutable $appointmentDate;
 
     public ?string $x_Trustee;
 

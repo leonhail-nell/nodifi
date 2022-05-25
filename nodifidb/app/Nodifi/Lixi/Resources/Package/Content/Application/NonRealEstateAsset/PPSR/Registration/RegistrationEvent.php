@@ -7,13 +7,14 @@ use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Enum\RegistrationEventType;
 use DateTimeImmutable;
+use Carbon\CarbonImmutable;
 
 class RegistrationEvent extends LixiDataTransferObject
 {
     use ParsesDates;
     use Sequenced;
 
-    public ?DateTimeImmutable $changeDateTime;
+    public ?CarbonImmutable $changeDateTime;
 
     public ?string $changeNumber;
 

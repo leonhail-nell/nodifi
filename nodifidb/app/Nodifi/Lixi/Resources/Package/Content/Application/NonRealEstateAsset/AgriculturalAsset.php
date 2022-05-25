@@ -11,8 +11,7 @@ use App\Nodifi\Lixi\Enum\GoodToBeUsedLocation;
 use App\Nodifi\Lixi\Enum\LandAreaUnits;
 use App\Nodifi\Lixi\Enum\UsageUnitOfMeasurement;
 use App\Nodifi\Lixi\LixiDataTransferObject;
-use App\Nodifi\Lixi\Resources\Contracts\AssetDescriptor;
-use DateTimeImmutable;
+use Carbon\CarbonImmutable;
 
 class AgriculturalAsset extends LixiDataTransferObject implements AssetDescriptor
 {
@@ -63,7 +62,7 @@ class AgriculturalAsset extends LixiDataTransferObject implements AssetDescripto
 
     public ?AuState $registeredInState;
 
-    public ?DateTimeImmutable $registrationExpiryDate;
+    public ?CarbonImmutable $registrationExpiryDate;
 
     public ?string $registrationNumber;
 

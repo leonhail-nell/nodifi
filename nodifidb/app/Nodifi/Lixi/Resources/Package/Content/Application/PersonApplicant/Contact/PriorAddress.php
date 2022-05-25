@@ -7,7 +7,7 @@ use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Enum\HousingStatus;
 use App\Nodifi\Lixi\Resources\Types\Duration;
-use DateTimeImmutable;
+use Carbon\CarbonImmutable;
 
 class PriorAddress extends LixiDataTransferObject
 {
@@ -16,13 +16,13 @@ class PriorAddress extends LixiDataTransferObject
 
     public ?Duration $duration;
 
-    public ?DateTimeImmutable $endDate;
+    public ?CarbonImmutable $endDate;
 
     public ?HousingStatus $housingStatus;
 
     public ?string $otherHousingStatusDescription;
 
-    public ?DateTimeImmutable $startDate;
+    public ?CarbonImmutable $startDate;
 
     public ?string $x_ResidentialAddress;
 

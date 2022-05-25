@@ -7,6 +7,7 @@ use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use DateTimeImmutable;
+use Carbon\CarbonImmutable;
 
 class DetailedComment extends LixiDataTransferObject
 {
@@ -18,7 +19,7 @@ class DetailedComment extends LixiDataTransferObject
 
     public ?string $contextDescription;
 
-    public ?DateTimeImmutable $createdDate;
+    public ?CarbonImmutable $createdDate;
 
     public ?string $x_Author;
 

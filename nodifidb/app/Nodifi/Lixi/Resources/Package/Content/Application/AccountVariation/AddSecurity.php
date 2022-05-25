@@ -5,12 +5,13 @@ namespace App\Nodifi\Lixi\Resources\Package\Content\Application\AccountVariation
 use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use DateTimeImmutable;
+use Carbon\CarbonImmutable;
 
 class AddSecurity extends LixiDataTransferObject
 {
     use ParsesDates;
 
-    public ?DateTimeImmutable $actionDate;
+    public ?CarbonImmutable $actionDate;
 
     public ?string $x_Security;
 

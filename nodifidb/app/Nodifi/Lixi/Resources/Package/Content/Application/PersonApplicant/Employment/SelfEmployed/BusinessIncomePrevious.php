@@ -7,7 +7,7 @@ use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\SelfEmployed\BusinessIncomePrevious\Addback;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\SelfEmployed\BusinessIncomePrevious\ForeignSourcedIncome;
-use DateTimeImmutable;
+use Carbon\CarbonImmutable;
 
 class BusinessIncomePrevious extends LixiDataTransferObject
 {
@@ -15,7 +15,7 @@ class BusinessIncomePrevious extends LixiDataTransferObject
 
     public ?Addback $addback;
 
-    public ?DateTimeImmutable $endDate;
+    public ?CarbonImmutable $endDate;
 
     public ?ForeignSourcedIncome $foreignSourcedIncome;
 
@@ -29,7 +29,7 @@ class BusinessIncomePrevious extends LixiDataTransferObject
     /** @var float|int|null */
     public $profitBeforeTax;
 
-    public ?DateTimeImmutable $startDate;
+    public ?CarbonImmutable $startDate;
 
     public ?YesNo $taxOfficeAssessments;
 

@@ -9,7 +9,7 @@ use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyFinancials\BalanceSheet;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyFinancials\CurrentMarketData;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyFinancials\ProfitAndLoss;
-use DateTimeImmutable;
+use Carbon\CarbonImmutable;
 
 class CompanyFinancials extends LixiDataTransferObject
 {
@@ -21,11 +21,11 @@ class CompanyFinancials extends LixiDataTransferObject
 
     public ?CurrentMarketData $currentMarketData;
 
-    public ?DateTimeImmutable $endDate;
+    public ?CarbonImmutable $endDate;
 
     public ?ProfitAndLoss $profitAndLoss;
 
-    public ?DateTimeImmutable $startDate;
+    public ?CarbonImmutable $startDate;
 
     public function __construct(array $parameters = [])
     {

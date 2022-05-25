@@ -16,7 +16,7 @@ use App\Nodifi\Lixi\Enum\OtherIncomeType;
 use App\Nodifi\Lixi\Enum\ProofCodeOther;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\Resources\Types\PercentOwned;
-use DateTimeImmutable;
+use Carbon\CarbonImmutable;
 
 class OtherIncome extends LixiDataTransferObject
 {
@@ -33,7 +33,7 @@ class OtherIncome extends LixiDataTransferObject
 
     public ?string $description;
 
-    public ?DateTimeImmutable $endDate;
+    public ?CarbonImmutable $endDate;
 
     public ?FrequencyShort $frequency;
 
@@ -66,7 +66,7 @@ class OtherIncome extends LixiDataTransferObject
 
     public ?YesNo $proofSighted;
 
-    public ?DateTimeImmutable $startDate;
+    public ?CarbonImmutable $startDate;
 
     public ?YesNo $taxed;
 

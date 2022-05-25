@@ -26,7 +26,7 @@ use App\Nodifi\Lixi\Resources\Package\Content\Application\Liability\Software;
 use App\Nodifi\Lixi\Resources\Types\AmountInForeignCurrency;
 use App\Nodifi\Lixi\Resources\Types\DocumentationInstructions;
 use App\Nodifi\Lixi\Resources\Types\FinancialAccount;
-use DateTimeImmutable;
+use Carbon\CarbonImmutable;
 use Illuminate\Support\Collection;
 
 class Liability extends LixiDataTransferObject
@@ -51,7 +51,7 @@ class Liability extends LixiDataTransferObject
     /** @var float|int|null */
     public $balloonRepaymentAmount;
 
-    public ?DateTimeImmutable $balloonRepaymentDate;
+    public ?CarbonImmutable $balloonRepaymentDate;
 
     public ?YesNo $buyNowPayLater;
 
@@ -119,7 +119,7 @@ class Liability extends LixiDataTransferObject
     /** @var float|int|null */
     public $LVR;
 
-    public ?DateTimeImmutable $maturityDate;
+    public ?CarbonImmutable $maturityDate;
 
     /** @var float|int|null */
     public $minimumRepaymentRate;
@@ -146,7 +146,7 @@ class Liability extends LixiDataTransferObject
 
     public ?OriginalTerm $originalTerm;
 
-    public ?DateTimeImmutable $originationDate;
+    public ?CarbonImmutable $originationDate;
 
     public ?string $originatorReferenceID;
 
@@ -174,7 +174,7 @@ class Liability extends LixiDataTransferObject
 
     public ?RemainingTerm $remainingTerm;
 
-    public ?DateTimeImmutable $repaidDate;
+    public ?CarbonImmutable $repaidDate;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Liability\Repayment[]|null */
     public ?array $repayment;

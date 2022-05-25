@@ -10,7 +10,7 @@ use App\Nodifi\Lixi\Enum\LivingExpenseCategory;
 use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Concerns\NormalisesPaymentFrequency;
 use App\Nodifi\Lixi\Resources\Types\PercentOwned;
-use DateTimeImmutable;
+use Carbon\CarbonImmutable;
 
 class LivingExpense extends LixiDataTransferObject
 {
@@ -28,13 +28,13 @@ class LivingExpense extends LixiDataTransferObject
 
     public ?string $description;
 
-    public ?DateTimeImmutable $endDate;
+    public ?CarbonImmutable $endDate;
 
     public ?FrequencyFull $frequency;
 
     public ?PercentOwned $percentResponsible;
 
-    public ?DateTimeImmutable $startDate;
+    public ?CarbonImmutable $startDate;
 
     public function __construct(array $parameters = [])
     {

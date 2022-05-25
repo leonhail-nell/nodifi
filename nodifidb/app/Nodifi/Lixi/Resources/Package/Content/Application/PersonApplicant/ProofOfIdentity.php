@@ -13,7 +13,7 @@ use App\Nodifi\Lixi\Enum\DocumentType;
 use App\Nodifi\Lixi\Enum\MmMonth;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\ProofOfIdentity\MedicareCard;
-use DateTimeImmutable;
+use Carbon\CarbonImmutable;
 
 class ProofOfIdentity extends LixiDataTransferObject
 {
@@ -29,9 +29,9 @@ class ProofOfIdentity extends LixiDataTransferObject
 
     public ?CountryCode $countryOfIssue;
 
-    public ?DateTimeImmutable $dateDocumentVerified;
+    public ?CarbonImmutable $dateDocumentVerified;
 
-    public ?DateTimeImmutable $dateOfIssue;
+    public ?CarbonImmutable $dateOfIssue;
 
     public ?YesNo $DOBVerified;
 
@@ -41,7 +41,7 @@ class ProofOfIdentity extends LixiDataTransferObject
 
     public ?DocumentType $documentType;
 
-    public ?DateTimeImmutable $expiryDate;
+    public ?CarbonImmutable $expiryDate;
 
     public ?MmMonth $expiryMonth;
 

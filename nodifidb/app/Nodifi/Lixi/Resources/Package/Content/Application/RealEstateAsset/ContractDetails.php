@@ -6,6 +6,7 @@ use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Enum\YesNo;
 use DateTimeImmutable;
+use Carbon\CarbonImmutable;
 
 class ContractDetails extends LixiDataTransferObject
 {
@@ -13,7 +14,7 @@ class ContractDetails extends LixiDataTransferObject
 
     public ?YesNo $armsLengthTransaction;
 
-    public ?DateTimeImmutable $contractDate;
+    public ?CarbonImmutable $contractDate;
 
     /** @var float|int|null */
     public $contractPriceAmount;
@@ -35,9 +36,9 @@ class ContractDetails extends LixiDataTransferObject
 
     public ?YesNo $earlyReleaseOfDepositAuthorityRequested;
 
-    public ?DateTimeImmutable $estimatedSettlementDate;
+    public ?CarbonImmutable $estimatedSettlementDate;
 
-    public ?DateTimeImmutable $financeApprovalDate;
+    public ?CarbonImmutable $financeApprovalDate;
 
     public ?YesNo $licencedRealEstateAgentContract;
 

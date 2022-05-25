@@ -7,6 +7,7 @@ use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use DateTimeImmutable;
+use Carbon\CarbonImmutable;
 
 class VendorTaxInvoice extends LixiDataTransferObject
 {
@@ -19,7 +20,7 @@ class VendorTaxInvoice extends LixiDataTransferObject
 
     public ?string $invoiceNumber;
 
-    public ?DateTimeImmutable $taxInvoiceDate;
+    public ?CarbonImmutable $taxInvoiceDate;
 
     public ?string $x_DeliverTo;
 

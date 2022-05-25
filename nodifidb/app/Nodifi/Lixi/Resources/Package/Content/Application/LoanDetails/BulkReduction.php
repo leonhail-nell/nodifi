@@ -5,6 +5,7 @@ namespace App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails;
 use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use DateTimeImmutable;
+use Carbon\CarbonImmutable;
 
 class BulkReduction extends LixiDataTransferObject
 {
@@ -13,7 +14,7 @@ class BulkReduction extends LixiDataTransferObject
     /** @var float|int|null */
     public $amount;
 
-    public ?DateTimeImmutable $estimatedDate;
+    public ?CarbonImmutable $estimatedDate;
 
     public function __construct(array $parameters = [])
     {

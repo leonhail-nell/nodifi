@@ -6,6 +6,7 @@ use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use DateTimeImmutable;
+use Carbon\CarbonImmutable;
 
 class Settlement extends LixiDataTransferObject
 {
@@ -18,7 +19,7 @@ class Settlement extends LixiDataTransferObject
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Settlement\Security[]|null */
     public ?array $security;
 
-    public ?DateTimeImmutable $settlementBookingDateTime;
+    public ?CarbonImmutable $settlementBookingDateTime;
 
     public ?string $settlementReferenceNumber;
 

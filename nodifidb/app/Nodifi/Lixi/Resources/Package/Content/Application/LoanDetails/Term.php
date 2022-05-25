@@ -10,7 +10,7 @@ use App\Nodifi\Lixi\Enum\PaymentType;
 use App\Nodifi\Lixi\Enum\TotalTermType;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\Resources\Types\Duration;
-use DateTimeImmutable;
+use Carbon\CarbonImmutable;
 
 class Term extends LixiDataTransferObject
 {
@@ -33,7 +33,7 @@ class Term extends LixiDataTransferObject
 
     public ?LoanTermUnits $interestTypeUnits;
 
-    public ?DateTimeImmutable $loanReviewDate;
+    public ?CarbonImmutable $loanReviewDate;
 
     public ?Duration $loanReviewPeriod;
 

@@ -6,7 +6,7 @@ use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Enum\HousingStatus;
 use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Types\Duration;
-use DateTimeImmutable;
+use Carbon\CarbonImmutable;
 
 class CurrentAddress extends LixiDataTransferObject
 {
@@ -18,7 +18,7 @@ class CurrentAddress extends LixiDataTransferObject
 
     public ?string $otherHousingStatusDescription;
 
-    public ?DateTimeImmutable $startDate;
+    public ?CarbonImmutable $startDate;
 
     public ?string $x_Landlord;
 

@@ -33,7 +33,7 @@ use App\Nodifi\Lixi\Resources\Types\ForeignTaxAssociation;
 use App\Nodifi\Lixi\Resources\Types\PersonName;
 use App\Nodifi\Lixi\Resources\Types\ResponsibleLending;
 use App\Nodifi\Lixi\Resources\Types\TaxDeclarationDetails;
-use DateTimeImmutable;
+use Carbon\CarbonImmutable;
 
 class PersonApplicant extends LixiDataTransferObject
 {
@@ -75,9 +75,9 @@ class PersonApplicant extends LixiDataTransferObject
 
     public ?string $customerTypeDescription;
 
-    public ?DateTimeImmutable $dateOfBirth;
+    public ?CarbonImmutable $dateOfBirth;
 
-    public ?DateTimeImmutable $dateOfCitizenship;
+    public ?CarbonImmutable $dateOfCitizenship;
 
     public ?YesNo $directorOfNonBorrowingCompany;
 
@@ -118,7 +118,7 @@ class PersonApplicant extends LixiDataTransferObject
 
     public ?YesNo $immigrant;
 
-    public ?DateTimeImmutable $immigrationDate;
+    public ?CarbonImmutable $immigrationDate;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\IndependentAdvice[]|null */
     public ?array $independentAdvice;
@@ -162,7 +162,7 @@ class PersonApplicant extends LixiDataTransferObject
 
     public ?YesNo $onBehalfOfUnincorporatedAssociation;
 
-    public ?DateTimeImmutable $permanentResidencyDate;
+    public ?CarbonImmutable $permanentResidencyDate;
 
     public ?PersonName $personName;
 
@@ -208,7 +208,7 @@ class PersonApplicant extends LixiDataTransferObject
 
     public ?TaxDeclarationDetails $taxDeclarationDetails;
 
-    public ?DateTimeImmutable $temporaryVisaExpiryDate;
+    public ?CarbonImmutable $temporaryVisaExpiryDate;
 
     public ?YesNo $underDuress;
 

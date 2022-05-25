@@ -6,12 +6,13 @@ use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Enum\ReleaseSecurityReason;
 use DateTimeImmutable;
+use Carbon\CarbonImmutable;
 
 class ReleaseGuaranteeSecurity extends LixiDataTransferObject
 {
     use ParsesDates;
 
-    public ?DateTimeImmutable $actionDate;
+    public ?CarbonImmutable $actionDate;
 
     public ?ReleaseSecurityReason $reason;
 

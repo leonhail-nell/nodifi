@@ -20,7 +20,7 @@ use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employ
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\SelfEmployed\DeclaredIncome;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\SelfEmployed\FinancialAnalysis;
 use App\Nodifi\Lixi\Resources\Types\Duration;
-use DateTimeImmutable;
+use Carbon\CarbonImmutable;
 
 class SelfEmployed extends LixiDataTransferObject
 {
@@ -52,7 +52,7 @@ class SelfEmployed extends LixiDataTransferObject
 
     public ?Duration $duration;
 
-    public ?DateTimeImmutable $endDate;
+    public ?CarbonImmutable $endDate;
 
     public ?FinancialAnalysis $financialAnalysis;
 
@@ -64,7 +64,7 @@ class SelfEmployed extends LixiDataTransferObject
 
     public ?AbsOccupationCode $occupationCode;
 
-    public ?DateTimeImmutable $startDate;
+    public ?CarbonImmutable $startDate;
 
     public ?EmploymentStatus $status;
 

@@ -13,7 +13,7 @@ use App\Nodifi\Lixi\Enum\CountryCode;
 use App\Nodifi\Lixi\Enum\TrusteeType;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedCompany\Contact;
-use DateTimeImmutable;
+use Carbon\CarbonImmutable;
 
 class RelatedCompany extends LixiDataTransferObject
 {
@@ -23,9 +23,9 @@ class RelatedCompany extends LixiDataTransferObject
 
     public ?string $ABN;
 
-    public ?DateTimeImmutable $ABNActiveFrom;
+    public ?CarbonImmutable $ABNActiveFrom;
 
-    public ?DateTimeImmutable $ABNLookupDate;
+    public ?CarbonImmutable $ABNLookupDate;
 
     public ?AbnStatus $ABNStatus;
 
@@ -33,9 +33,9 @@ class RelatedCompany extends LixiDataTransferObject
 
     public ?string $ACN;
 
-    public ?DateTimeImmutable $ACNActiveFrom;
+    public ?CarbonImmutable $ACNActiveFrom;
 
-    public ?DateTimeImmutable $ACNLookupDate;
+    public ?CarbonImmutable $ACNLookupDate;
 
     public ?AcnStatus $ACNStatus;
 
@@ -53,9 +53,9 @@ class RelatedCompany extends LixiDataTransferObject
 
     public ?string $CRMReferenceNumber;
 
-    public ?DateTimeImmutable $dateRegistered;
+    public ?CarbonImmutable $dateRegistered;
 
-    public ?DateTimeImmutable $GSTRegisteredDate;
+    public ?CarbonImmutable $GSTRegisteredDate;
 
     public ?string $LOSReferenceNumber;
 

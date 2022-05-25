@@ -16,7 +16,7 @@ use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\PAYG\Income;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\PAYG\RelatedEmployer;
 use App\Nodifi\Lixi\Resources\Types\Duration;
-use DateTimeImmutable;
+use Carbon\CarbonImmutable;
 
 class PAYG extends LixiDataTransferObject
 {
@@ -44,7 +44,7 @@ class PAYG extends LixiDataTransferObject
 
     public ?EmployerType $employerType;
 
-    public ?DateTimeImmutable $endDate;
+    public ?CarbonImmutable $endDate;
 
     public ?YesNo $FIFODIDO;
 
@@ -68,13 +68,13 @@ class PAYG extends LixiDataTransferObject
 
     public ?string $positionTitle;
 
-    public ?DateTimeImmutable $probationDateEnds;
+    public ?CarbonImmutable $probationDateEnds;
 
-    public ?DateTimeImmutable $probationDateStarts;
+    public ?CarbonImmutable $probationDateStarts;
 
     public ?RelatedEmployer $relatedEmployer;
 
-    public ?DateTimeImmutable $startDate;
+    public ?CarbonImmutable $startDate;
 
     public ?EmploymentStatus $status;
 

@@ -31,7 +31,7 @@ use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\Relat
 use App\Nodifi\Lixi\Resources\Types\ForeignTaxAssociation;
 use App\Nodifi\Lixi\Resources\Types\ResponsibleLending;
 use App\Nodifi\Lixi\Resources\Types\TaxDeclarationDetails;
-use DateTimeImmutable;
+use Carbon\CarbonImmutable;
 
 class CompanyApplicant extends LixiDataTransferObject
 {
@@ -41,9 +41,9 @@ class CompanyApplicant extends LixiDataTransferObject
 
     public ?string $ABN;
 
-    public ?DateTimeImmutable $ABNActiveFrom;
+    public ?CarbonImmutable $ABNActiveFrom;
 
-    public ?DateTimeImmutable $ABNLookupDate;
+    public ?CarbonImmutable $ABNLookupDate;
 
     public ?AbnStatus $ABNStatus;
 
@@ -51,9 +51,9 @@ class CompanyApplicant extends LixiDataTransferObject
 
     public ?string $ACN;
 
-    public ?DateTimeImmutable $ACNActiveFrom;
+    public ?CarbonImmutable $ACNActiveFrom;
 
-    public ?DateTimeImmutable $ACNLookupDate;
+    public ?CarbonImmutable $ACNLookupDate;
 
     public ?AcnStatus $ACNStatus;
 
@@ -96,7 +96,7 @@ class CompanyApplicant extends LixiDataTransferObject
 
     public ?string $customerTypeDescription;
 
-    public ?DateTimeImmutable $dateRegistered;
+    public ?CarbonImmutable $dateRegistered;
 
     public ?DeclaredIncome $declaredIncome;
 
@@ -115,7 +115,7 @@ class CompanyApplicant extends LixiDataTransferObject
 
     public ?YesNo $governmentOrganisation;
 
-    public ?DateTimeImmutable $GSTRegisteredDate;
+    public ?CarbonImmutable $GSTRegisteredDate;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\Income[]|null */
     public ?array $income;

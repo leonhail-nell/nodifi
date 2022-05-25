@@ -10,13 +10,13 @@ use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\ProposedRepayment\CreditCard;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\ProposedRepayment\StructuredPayments;
 use App\Nodifi\Lixi\Resources\Types\FinancialAccount;
-use DateTimeImmutable;
+use Carbon\CarbonImmutable;
 
 class ProposedRepayment extends LixiDataTransferObject
 {
     use ParsesDates;
 
-    public ?DateTimeImmutable $anniversaryDate;
+    public ?CarbonImmutable $anniversaryDate;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\ProposedRepayment\Authoriser[]|null */
     public ?array $authoriser;
@@ -34,7 +34,7 @@ class ProposedRepayment extends LixiDataTransferObject
     /** @var float|int|null */
     public $perDiemPaymentAmount;
 
-    public ?DateTimeImmutable $perDiemPaymentDate;
+    public ?CarbonImmutable $perDiemPaymentDate;
 
     /** @var float|int|null */
     public $perDiemPaymentGSTAmount;

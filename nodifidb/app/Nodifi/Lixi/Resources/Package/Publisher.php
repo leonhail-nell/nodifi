@@ -6,7 +6,7 @@ use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Resources\Package\Publisher\Software;
 use App\Nodifi\Lixi\Resources\Types\Phone;
-use DateTimeImmutable;
+use Carbon\CarbonImmutable;
 
 class Publisher extends LixiDataTransferObject
 {
@@ -22,7 +22,7 @@ class Publisher extends LixiDataTransferObject
 
     public ?Phone $phoneNumber;
 
-    public ?DateTimeImmutable $publishedDateTime;
+    public ?CarbonImmutable $publishedDateTime;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Publisher\RelatedSoftware[]|null */
     public ?array $relatedSoftware;

@@ -2,10 +2,10 @@
 
 namespace App\Nodifi\Lixi\Resources\Types;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Enum\CurrencyCode;
-use DateTimeImmutable;
+use App\Nodifi\Lixi\LixiDataTransferObject;
+use Carbon\CarbonImmutable;
 
 class AmountInForeignCurrency extends LixiDataTransferObject
 {
@@ -16,7 +16,7 @@ class AmountInForeignCurrency extends LixiDataTransferObject
 
     public ?CurrencyCode $currencyCode;
 
-    public ?DateTimeImmutable $exchangeDateTime;
+    public ?CarbonImmutable $exchangeDateTime;
 
     /** @var float|int|null */
     public $exchangeRate;

@@ -9,6 +9,7 @@ use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\Enum\NonRealEstateAssetEncumbrance;
 use App\Nodifi\Lixi\Enum\NonRealEstateSecurityPriority;
 use DateTimeImmutable;
+use Carbon\CarbonImmutable;
 
 class Encumbrance extends LixiDataTransferObject
 {
@@ -27,7 +28,7 @@ class Encumbrance extends LixiDataTransferObject
 
     public ?string $registeredNumber;
 
-    public ?DateTimeImmutable $registrationDate;
+    public ?CarbonImmutable $registrationDate;
 
     public function __construct(array $parameters = [])
     {

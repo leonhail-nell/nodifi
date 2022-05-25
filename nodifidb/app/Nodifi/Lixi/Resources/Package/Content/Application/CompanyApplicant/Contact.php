@@ -8,7 +8,7 @@ use App\Nodifi\Lixi\Enum\PreferredContactCompany;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\Contact\ContactPerson;
 use App\Nodifi\Lixi\Resources\Types\Duration;
 use App\Nodifi\Lixi\Resources\Types\Phone;
-use DateTimeImmutable;
+use Carbon\CarbonImmutable;
 
 class Contact extends LixiDataTransferObject
 {
@@ -28,17 +28,17 @@ class Contact extends LixiDataTransferObject
 
     public ?Duration $previousRegisteredAddressDuration;
 
-    public ?DateTimeImmutable $previousRegisteredAddressEndDate;
+    public ?CarbonImmutable $previousRegisteredAddressEndDate;
 
-    public ?DateTimeImmutable $previousRegisteredAddressStartDate;
+    public ?CarbonImmutable $previousRegisteredAddressStartDate;
 
     public ?Duration $principalTradingAddressDuration;
 
-    public ?DateTimeImmutable $principalTradingAddressStartDate;
+    public ?CarbonImmutable $principalTradingAddressStartDate;
 
     public ?Duration $registeredAddressDuration;
 
-    public ?DateTimeImmutable $registeredAddressStartDate;
+    public ?CarbonImmutable $registeredAddressStartDate;
 
     public ?string $webAddress;
 

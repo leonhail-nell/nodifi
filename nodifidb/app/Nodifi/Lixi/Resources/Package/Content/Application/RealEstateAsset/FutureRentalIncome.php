@@ -7,6 +7,7 @@ use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Enum\FrequencyFull;
 use DateTimeImmutable;
+use Carbon\CarbonImmutable;
 
 class FutureRentalIncome extends LixiDataTransferObject
 {
@@ -26,7 +27,7 @@ class FutureRentalIncome extends LixiDataTransferObject
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\FutureRentalIncome\PropertyPart[]|null */
     public ?array $propertyPart;
 
-    public ?DateTimeImmutable $startDate;
+    public ?CarbonImmutable $startDate;
 
     public ?string $x_Owner;
 

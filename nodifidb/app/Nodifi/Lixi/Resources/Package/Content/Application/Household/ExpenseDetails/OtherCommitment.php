@@ -13,7 +13,7 @@ use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Concerns\IdentifiesOwnership;
 use App\Nodifi\Lixi\Resources\Concerns\NormalisesPaymentFrequency;
 use App\Nodifi\Lixi\Resources\Types\PercentOwned;
-use DateTimeImmutable;
+use Carbon\CarbonImmutable;
 use Illuminate\Support\Collection;
 
 class OtherCommitment extends LixiDataTransferObject
@@ -35,13 +35,13 @@ class OtherCommitment extends LixiDataTransferObject
 
     public ?string $description;
 
-    public ?DateTimeImmutable $endDate;
+    public ?CarbonImmutable $endDate;
 
     public ?FrequencyFull $frequency;
 
     public ?PercentOwned $percentResponsible;
 
-    public ?DateTimeImmutable $startDate;
+    public ?CarbonImmutable $startDate;
 
     public function __construct(array $parameters = [])
     {

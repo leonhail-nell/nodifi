@@ -11,6 +11,7 @@ use App\Nodifi\Lixi\Enum\IncomeStatusOnOrBeforeSettlement;
 use App\Nodifi\Lixi\Enum\RentalIncomeBasis;
 use App\Nodifi\Lixi\Enum\YesNo;
 use DateTimeImmutable;
+use Carbon\CarbonImmutable;
 
 class RentalIncome extends LixiDataTransferObject
 {
@@ -22,7 +23,7 @@ class RentalIncome extends LixiDataTransferObject
     /** @var float|int|null */
     public $confidencePercentage;
 
-    public ?DateTimeImmutable $endDate;
+    public ?CarbonImmutable $endDate;
 
     public ?YesNo $evidenceOfTenancy;
 
@@ -45,9 +46,9 @@ class RentalIncome extends LixiDataTransferObject
 
     public ?string $shortTermRentalDescription;
 
-    public ?DateTimeImmutable $startDate;
+    public ?CarbonImmutable $startDate;
 
-    public ?DateTimeImmutable $valuedDate;
+    public ?CarbonImmutable $valuedDate;
 
     public ?string $x_Owner;
 

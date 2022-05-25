@@ -23,7 +23,7 @@ use App\Nodifi\Lixi\Resources\Package\Content\Application\TrustApplicant\IncomeR
 use App\Nodifi\Lixi\Resources\Package\Content\Application\TrustApplicant\IncomeYearToDate;
 use App\Nodifi\Lixi\Resources\Types\ForeignTaxAssociation;
 use App\Nodifi\Lixi\Resources\Types\TaxDeclarationDetails;
-use DateTimeImmutable;
+use Carbon\CarbonImmutable;
 
 class TrustApplicant extends LixiDataTransferObject
 {
@@ -66,7 +66,7 @@ class TrustApplicant extends LixiDataTransferObject
 
     public ?YesNo $established;
 
-    public ?DateTimeImmutable $establishmentDate;
+    public ?CarbonImmutable $establishmentDate;
 
     public ?ExistingCustomer $existingCustomer;
 
@@ -121,7 +121,7 @@ class TrustApplicant extends LixiDataTransferObject
 
     public ?TrustStructure $trustStructure;
 
-    public ?DateTimeImmutable $vestingDate;
+    public ?CarbonImmutable $vestingDate;
 
     public ?string $x_Accountant;
 

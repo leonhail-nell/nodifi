@@ -9,7 +9,7 @@ use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\Resources\Types\Signature\Capacity;
 use App\Nodifi\Lixi\Resources\Types\Signature\Contact;
-use DateTimeImmutable;
+use Carbon\CarbonImmutable;
 
 class Signature extends LixiDataTransferObject
 {
@@ -21,7 +21,7 @@ class Signature extends LixiDataTransferObject
 
     public ?Contact $contact;
 
-    public ?DateTimeImmutable $date;
+    public ?CarbonImmutable $date;
 
     public ?YesNo $electronicSignature;
 

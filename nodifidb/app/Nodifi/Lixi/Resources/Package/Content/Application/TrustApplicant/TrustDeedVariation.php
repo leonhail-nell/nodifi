@@ -7,6 +7,7 @@ use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use DateTimeImmutable;
+use Carbon\CarbonImmutable;
 
 class TrustDeedVariation extends LixiDataTransferObject
 {
@@ -14,7 +15,7 @@ class TrustDeedVariation extends LixiDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
-    public ?DateTimeImmutable $date;
+    public ?CarbonImmutable $date;
 
     public ?string $description;
 

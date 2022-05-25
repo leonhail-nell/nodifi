@@ -9,7 +9,7 @@ use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\Enum\InterestType;
 use App\Nodifi\Lixi\Enum\PaymentType;
 use App\Nodifi\Lixi\Resources\Types\Duration;
-use DateTimeImmutable;
+use Carbon\CarbonImmutable;
 
 class DistinctLoanPeriod extends LixiDataTransferObject
 {
@@ -19,7 +19,7 @@ class DistinctLoanPeriod extends LixiDataTransferObject
 
     public ?Duration $duration;
 
-    public ?DateTimeImmutable $endDate;
+    public ?CarbonImmutable $endDate;
 
     public ?InterestType $interestType;
 
@@ -28,7 +28,7 @@ class DistinctLoanPeriod extends LixiDataTransferObject
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\Term\DistinctLoanPeriod\Repayment[]|null */
     public ?array $repayment;
 
-    public ?DateTimeImmutable $startDate;
+    public ?CarbonImmutable $startDate;
 
     /** @var float|int|null */
     public $totalFeesAmount;

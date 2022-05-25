@@ -11,7 +11,7 @@ use App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedPerson\Employme
 use App\Nodifi\Lixi\Resources\Types\ForeignTaxAssociation;
 use App\Nodifi\Lixi\Resources\Types\PersonName;
 use App\Nodifi\Lixi\Resources\Types\TaxDeclarationDetails;
-use DateTimeImmutable;
+use Carbon\CarbonImmutable;
 
 class RelatedPerson extends LixiDataTransferObject
 {
@@ -23,7 +23,7 @@ class RelatedPerson extends LixiDataTransferObject
 
     public ?string $CRMReferenceNumber;
 
-    public ?DateTimeImmutable $dateOfBirth;
+    public ?CarbonImmutable $dateOfBirth;
 
     public ?Employment $employment;
 

@@ -8,6 +8,7 @@ use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\Enum\SignificantChange;
 use DateTimeImmutable;
+use Carbon\CarbonImmutable;
 
 class SignificantChange extends LixiDataTransferObject
 {
@@ -19,12 +20,12 @@ class SignificantChange extends LixiDataTransferObject
 
     public ?string $description;
 
-    public ?DateTimeImmutable $endDate;
+    public ?CarbonImmutable $endDate;
 
     /** @var float|int|null */
     public $monthlyFinancialImpact;
 
-    public ?DateTimeImmutable $startDate;
+    public ?CarbonImmutable $startDate;
 
     public function __construct(array $parameters = [])
     {

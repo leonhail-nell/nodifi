@@ -12,7 +12,7 @@ use App\Nodifi\Lixi\Resources\Package\Content\Application\Overview\BranchSign;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Overview\BranchStamp;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Overview\BridgingFinance;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Overview\PricingDetails;
-use DateTimeImmutable;
+use Carbon\CarbonImmutable;
 
 class Overview extends LixiDataTransferObject
 {
@@ -45,7 +45,7 @@ class Overview extends LixiDataTransferObject
 
     public ?YesNo $exitStrategySpecified;
 
-    public ?DateTimeImmutable $expectedSettlementDate;
+    public ?CarbonImmutable $expectedSettlementDate;
 
     public ?YesNo $fastRefinance;
 
@@ -68,7 +68,7 @@ class Overview extends LixiDataTransferObject
 
     public ?int $lodgementSequenceNumber;
 
-    public ?DateTimeImmutable $policyAssessmentEffectiveDate;
+    public ?CarbonImmutable $policyAssessmentEffectiveDate;
 
     public ?PricingDetails $pricingDetails;
 

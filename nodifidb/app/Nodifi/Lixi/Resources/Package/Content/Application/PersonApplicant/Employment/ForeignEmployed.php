@@ -14,7 +14,7 @@ use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\ForeignEmployed\Income;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\ForeignEmployed\RelatedEmployer;
 use App\Nodifi\Lixi\Resources\Types\Duration;
-use DateTimeImmutable;
+use Carbon\CarbonImmutable;
 
 class ForeignEmployed extends LixiDataTransferObject
 {
@@ -37,7 +37,7 @@ class ForeignEmployed extends LixiDataTransferObject
 
     public ?EmployerType $employerType;
 
-    public ?DateTimeImmutable $endDate;
+    public ?CarbonImmutable $endDate;
 
     public ?string $GICSCode;
 
@@ -55,13 +55,13 @@ class ForeignEmployed extends LixiDataTransferObject
 
     public ?string $positionTitle;
 
-    public ?DateTimeImmutable $probationDateEnds;
+    public ?CarbonImmutable $probationDateEnds;
 
-    public ?DateTimeImmutable $probationDateStarts;
+    public ?CarbonImmutable $probationDateStarts;
 
     public ?RelatedEmployer $relatedEmployer;
 
-    public ?DateTimeImmutable $startDate;
+    public ?CarbonImmutable $startDate;
 
     public ?EmploymentStatus $status;
 

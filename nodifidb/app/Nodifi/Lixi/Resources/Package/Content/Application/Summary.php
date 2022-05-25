@@ -8,7 +8,7 @@ use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Summary\LoanToValuationRatio;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Summary\RolledUpAmounts;
 use App\Nodifi\Lixi\Resources\Types\DocumentationInstructions;
-use DateTimeImmutable;
+use Carbon\CarbonImmutable;
 
 class Summary extends LixiDataTransferObject
 {
@@ -23,7 +23,7 @@ class Summary extends LixiDataTransferObject
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Summary\Fee[]|null */
     public ?array $fee;
 
-    public ?DateTimeImmutable $feesDisclosureDate;
+    public ?CarbonImmutable $feesDisclosureDate;
 
     public ?YesNo $holdsAConcessionCard;
 

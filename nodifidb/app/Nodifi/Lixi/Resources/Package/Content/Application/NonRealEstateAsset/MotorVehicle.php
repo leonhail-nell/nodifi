@@ -10,8 +10,7 @@ use App\Nodifi\Lixi\Enum\UsageUnitOfMeasurement;
 use App\Nodifi\Lixi\Enum\VehicleSubtype;
 use App\Nodifi\Lixi\Enum\VehicleType;
 use App\Nodifi\Lixi\LixiDataTransferObject;
-use App\Nodifi\Lixi\Resources\Contracts\AssetDescriptor;
-use DateTimeImmutable;
+use Carbon\CarbonImmutable;
 
 class MotorVehicle extends LixiDataTransferObject implements AssetDescriptor
 {
@@ -72,7 +71,7 @@ class MotorVehicle extends LixiDataTransferObject implements AssetDescriptor
 
     public ?AuState $registeredInState;
 
-    public ?DateTimeImmutable $registrationExpiryDate;
+    public ?CarbonImmutable $registrationExpiryDate;
 
     public ?string $registrationNumber;
 

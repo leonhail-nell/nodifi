@@ -6,13 +6,13 @@ use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\Resources\Types\AmountInForeignCurrency;
-use DateTimeImmutable;
+use Carbon\CarbonImmutable;
 
 class LimitIncrease extends LixiDataTransferObject
 {
     use ParsesDates;
 
-    public ?DateTimeImmutable $actionDate;
+    public ?CarbonImmutable $actionDate;
 
     /** @var float|int|null */
     public $increaseAmount;

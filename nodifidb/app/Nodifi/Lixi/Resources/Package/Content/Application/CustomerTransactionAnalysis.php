@@ -7,7 +7,7 @@ use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\CustomerTransactionAnalysis\Result;
-use DateTimeImmutable;
+use Carbon\CarbonImmutable;
 
 class CustomerTransactionAnalysis extends LixiDataTransferObject
 {
@@ -22,11 +22,11 @@ class CustomerTransactionAnalysis extends LixiDataTransferObject
 
     public ?string $dataAggregator;
 
-    public ?DateTimeImmutable $endDate;
+    public ?CarbonImmutable $endDate;
 
     public ?Result $result;
 
-    public ?DateTimeImmutable $startDate;
+    public ?CarbonImmutable $startDate;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\CustomerTransactionAnalysis\Transaction[]|null */
     public ?array $transaction;

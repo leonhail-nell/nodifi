@@ -7,13 +7,14 @@ use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Enum\IndependentAdviceTypeRequired;
 use DateTimeImmutable;
+use Carbon\CarbonImmutable;
 
 class IndependentAdvice extends LixiDataTransferObject
 {
     use ParsesDates;
     use Sequenced;
 
-    public ?DateTimeImmutable $date;
+    public ?CarbonImmutable $date;
 
     public ?IndependentAdviceTypeRequired $type;
 

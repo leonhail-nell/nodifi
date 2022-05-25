@@ -7,6 +7,7 @@ use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use DateTimeImmutable;
+use Carbon\CarbonImmutable;
 
 class Dependant extends LixiDataTransferObject
 {
@@ -16,7 +17,7 @@ class Dependant extends LixiDataTransferObject
 
     public ?int $age;
 
-    public ?DateTimeImmutable $dateOfBirth;
+    public ?CarbonImmutable $dateOfBirth;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Household\Dependant\FinancialProvider[]|null */
     public ?array $financialProvider;

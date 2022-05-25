@@ -5,7 +5,7 @@ namespace App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant
 use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\IncomeYearToDate\Addback;
-use DateTimeImmutable;
+use Carbon\CarbonImmutable;
 
 class IncomeYearToDate extends LixiDataTransferObject
 {
@@ -22,9 +22,9 @@ class IncomeYearToDate extends LixiDataTransferObject
     /** @var float|int|null */
     public $companyProfitBeforeTax;
 
-    public ?DateTimeImmutable $endDate;
+    public ?CarbonImmutable $endDate;
 
-    public ?DateTimeImmutable $startDate;
+    public ?CarbonImmutable $startDate;
 
     public function __construct(array $parameters = [])
     {

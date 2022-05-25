@@ -8,6 +8,7 @@ use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\Enum\YesNo;
 use DateTimeImmutable;
+use Carbon\CarbonImmutable;
 
 class Payment extends LixiDataTransferObject
 {
@@ -21,7 +22,7 @@ class Payment extends LixiDataTransferObject
     /** @var float|int|null */
     public $capitalisedInterestAmount;
 
-    public ?DateTimeImmutable $date;
+    public ?CarbonImmutable $date;
 
     /** @var float|int|null */
     public $GSTAmount;

@@ -6,12 +6,13 @@ use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Enum\YesNo;
 use DateTimeImmutable;
+use Carbon\CarbonImmutable;
 
 class MaritalStatusDetails extends LixiDataTransferObject
 {
     use ParsesDates;
 
-    public ?DateTimeImmutable $maritalStatusChangeDate;
+    public ?CarbonImmutable $maritalStatusChangeDate;
 
     public ?YesNo $spouseEarnsIncome;
 
