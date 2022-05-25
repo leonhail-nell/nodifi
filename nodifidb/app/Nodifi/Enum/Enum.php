@@ -49,7 +49,7 @@ abstract class Enum extends BaseEnum
     }
 
     /**
-     * @return \Spatie\Enum\EnumDefinition[]
+     * @return \App\Nodifi\Enum\EnumDefinition[]
      */
     private static function resolveDefinition(): array
     {
