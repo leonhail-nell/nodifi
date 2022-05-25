@@ -284,15 +284,16 @@ class PersonApplicant extends LixiDataTransferObject
     public function toNodifi(): array
     {
         return [
-            'first_name' => data_get($this, 'personName.firstName'),
-            'middle_name' => data_get($this, 'personName.middleNames'),
-            'last_name' => data_get($this, 'personName.surname'),
+            'first_name' => data_get($this, 'personName.firstName') ?: null,
+            'middle_name' => data_get($this, 'personName.middleNames') ?: null,
+            'last_name' => data_get($this, 'personName.surname') ?: null,
             'date_of_birth' => optional($this->dateOfBirth)->toDateString(),
             'primary_country_of_citizenship' => optional($this->citizenship)->toNodifi(),
             'gender' => optional($this->gender)->toNodifi(),
             'marital_status' => optional($this->maritalStatus)->toNodifi(),
             'email' => data_get($this, 'contact.emailAddress.0.email'),
             'mobile_phone' => data_get($this, 'contact.mobile.number'),
+            'income' => $this->income()->all(),
         ];
     }
 
