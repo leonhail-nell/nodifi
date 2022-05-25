@@ -1,0 +1,148 @@
+{
+    "@ApplicantType": "Borrower",
+    "@DateOfBirth": "1991-08-10",
+    "@FirstHomeBuyer": "No",
+    "@Gender": "Undisclosed",
+    "@HasPreviousName": "No",
+    "@IsExistingCustomer": "No",
+    "@MaritalStatus": "Single",
+    "@PrimaryApplicant": "Yes",
+    "@ResidencyStatus": "Non Resident",
+    "@UnderstandApplication": "Yes",
+    "@UniqueID": "Family_5163095",
+    "@x_Household": "Family_4337456",
+    "@YearsInCurrentProfession": 5.0,
+    "Contact": {
+        "@PreferredContact": "Mobile",
+        "CurrentAddress": {
+            "@x_MailingAddress": "Address_6460335",
+            "@x_ResidentialAddress": "Address_3421327",
+            "Duration": {
+                "@Length": 0,
+                "@Units": "Months"
+            }
+        },
+        "EmailAddress": [
+            {
+                "@Email": "elliot.bloem+2@nodifi.com.au",
+                "@EmailType": "Home"
+            }
+        ],
+        "Mobile": {
+            "@AustralianDialingCode": "02",
+            "@CountryCode": "61",
+            "@Number": "0419845874"
+        },
+        "PostSettlementAddress": {
+            "@HousingStatus": "Own Home",
+            "@x_ResidentialAddress": "Address_3726633"
+        }
+    },
+    "Employment": [
+        {
+            "NotEmployed": {
+                "@StartDate": "2020-03-16",
+                "@EndDate": "",
+                "@OnBenefits": "Yes",
+                "@Status": "Current",
+                "Income": {
+                    "@NetGovernmentBenefitsAmount": 650.0,
+                    "@NetGovernmentBenefitsFrequency": "Fortnightly"
+                }
+            }
+        },
+        {
+            "PAYG": {
+                "@Basis": "Full Time",
+                "@CompanyCar": "Yes",
+                "@Occupation": "Head of Everything",
+                "@OnProbation": "No",
+                "@PositionTitle": "Head of Everything",
+                "@EndDate": "2020-03-15",
+                "@StartDate": "2017-04-05",
+                "@Status": "Primary",
+                "@UniqueID": "Employment_2948153",
+                "@x_Employer": "EmployerCompany_2948153",
+                "Duration": {
+                    "@Length": 60,
+                    "@Units": "Months"
+                },
+                "Income": {
+                    "@BonusAmount": 20000.0,
+                    "@BonusFrequency": "Yearly",
+                    "@CarAllowanceAmount": 1600.0,
+                    "@CarAllowanceFrequency": "Yearly",
+                    "@CommissionAmount": 1000.0,
+                    "@CommissionFrequency": "Monthly",
+                    "@GrossRegularOvertimeAmount": 2000.0,
+                    "@GrossRegularOvertimeAmountConditionOfEmployment": "No",
+                    "@GrossRegularOvertimeFrequency": "Monthly",
+                    "@GrossSalaryAmount": 60000.0,
+                    "@GrossSalaryFrequency": "Yearly",
+                    "@WorkAllowanceAmountConditionOfEmployment": "No"
+                }
+            }
+        }
+    ],
+    "PersonName": {
+        "@FirstName": "Kick",
+        "@KnownAs": "Kick",
+        "@MiddleNames": "",
+        "@NameTitle": "Mr",
+        "@Surname": "Butt"
+    },
+    "Privacy": {
+        "@AllowApplicationStatusUpdates": "Yes",
+        "@AllowCreditBureauIdentityCheck": "Yes",
+        "@AllowCreditCheck": "Yes",
+        "@AllowElectronicIdentityCheck": "Yes",
+        "@PrivacyActConsentSigned": "Yes"
+    },
+    "ProofOfIdentity": [
+        {
+            "@CertifiedCopy": "Yes",
+            "@CountryOfIssue": "AU",
+            "@DateOfIssue": "2019-12-18",
+            "@DocumentNumber": "1234212",
+            "@DocumentType": "Other",
+            "@ExpiryDate": "2022-04-22",
+            "@IssuingOrganisation": "Australian Government",
+            "@MiddleNameOnDocument": "Kick",
+            "@NameOnDocument": "Kick Butt",
+            "@Original": "No",
+            "@OtherDescription": "Birth Certificate",
+            "@PlaceOfIssue": "SA"
+        },
+        {
+            "@CertifiedCopy": "Yes",
+            "@CountryOfIssue": "AU",
+            "@DateOfIssue": "2021-10-10",
+            "@DocumentNumber": "BT12234",
+            "@DocumentType": "Other",
+            "@ExpiryDate": "2023-11-03",
+            "@IssuingOrganisation": "South Australian Government",
+            "@MiddleNameOnDocument": "Kick",
+            "@NameOnDocument": "Kick Butt",
+            "@Original": "No",
+            "@OtherDescription": "Drivers Licence Australia",
+            "@PlaceOfIssue": "SA"
+        },
+        {
+            "@CertifiedCopy": "No",
+            "@CountryOfIssue": "AU",
+            "@DateOfIssue": "2015-05-21",
+            "@DocumentNumber": "987665",
+            "@DocumentType": "Other",
+            "@ExpiryDate": "2022-09-07",
+            "@IssuingOrganisation": "Australian Government",
+            "@MiddleNameOnDocument": "Kick",
+            "@NameOnDocument": "Kick Butt",
+            "@Original": "Yes",
+            "@OtherDescription": "Passport Australia",
+            "@PlaceOfIssue": "VIC"
+        }
+    ],
+    "ResponsibleLending": {
+        "@AnticipatedChanges": "No"
+    }
+}

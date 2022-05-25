@@ -58,4 +58,32 @@ class PersonApplicantTest extends MappingTest
             ],
         ], $applicant->toNodifi());
     }
+
+    /** @test */
+    public function it_correctly_maps_not_employed_person_applicant()
+    {
+        $applicant = new PersonApplicant($this->fixture('not-employed-person-applicant'));
+
+        Assert::assertArraySubset([
+            'first_name' => 'Kick',
+            'middle_name' => null,
+            'last_name' => 'Butt',
+            'date_of_birth' => '1991-08-10',
+            'primary_country_of_citizenship' => null,
+            'gender' => 'Other',
+            'marital_status' => 'Single',
+            'email' => 'elliot.bloem+2@nodifi.com.au',
+            'mobile_phone' => '0419845874',
+            'income' => [
+                [
+                    'kind_id' => '12-2',
+                    'start_date' => '2020-03-16',
+                ],
+                [
+                    'kind_id' => '12-28',
+                    'start_date' => '2017-04-05',
+                ],
+            ],
+        ], $applicant->toNodifi());
+    }
 }
