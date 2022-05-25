@@ -3,6 +3,7 @@
 namespace Tests\Unit\Lixi\Resource\Mapping;
 
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant;
+use Illuminate\Foundation\Testing\Assert;
 use Tests\Unit\Lixi\Resource\MappingTest;
 
 /**
@@ -16,7 +17,7 @@ class PersonApplicantTest extends MappingTest
     {
         $applicant = new PersonApplicant($this->fixture('person-applicant'));
 
-        $this->assertSame([
+        Assert::assertArraySubset([
             'first_name' => 'Elliot',
             'middle_name' => 'Lewis',
             'last_name' => 'Bloem',
