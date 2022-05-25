@@ -13,6 +13,7 @@ use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Log;
+use App\Events\Application\Submitted as AppSubmitted;
 
 class FlowCompleted implements ShouldQueue
 {
@@ -30,10 +31,12 @@ class FlowCompleted implements ShouldQueue
      *
      * @return void
      */
-    public function __construct($application, $flow)
+    public function __construct($application, $flow, $auth = null, $ip = null)
     {
         $this->application = $application;
         $this->flow = $flow;
+        $this->auth = $auth;
+        $this->ip = $ip;
     }
 
     /**
@@ -116,13 +119,14 @@ class FlowCompleted implements ShouldQueue
 
                 if ($sf_object_id != null) {
 
+                    event(new AppSubmitted($application, $this->auth, ['ip' => $this->ip, 'flow' => $this->flow]));
+
                     $this->sub->application_number = $salesforce->fetchLeadEnquiryNumber($sf_object_id);
                     $this->sub->sf_lead = $sf_object_id;
                     $this->sub->save();
 
                     Log::info('Updated Sub Record. Subs ID: '.$this->sub->id.', SF Object ID: '.$sf_object_id);
                 
-
                     if (strpos($this->flow->slug, 'flow-') !== false) {
                         $fileNoteData = [
                         'Lead__c'          => $sf_object_id,
@@ -152,6 +156,7 @@ class FlowCompleted implements ShouldQueue
                             Log::error('Cannot update the lead. No Lead ID found. Lead Id: '.$this->leads->first()->id);
                         }
                     } else {
+
                         $this->sub->application_number = $salesforce->fetchLeadEnquiryNumber($lead);
                         $this->sub->sf_lead = $lead;
                         $this->sub->save();
@@ -225,6 +230,7 @@ class FlowCompleted implements ShouldQueue
             $feSubmissionData = $feSubmission->mapData();
             $sf_fe_submission_id = $salesforce->insertSalesforceObj('Frontend_Submission__c', $feSubmissionData, $this->application->id);
             Log::info('Created FE Submission Record. Application ID: '.$this->application->id.', SF Object ID: '.$sf_fe_submission_id);
+
         } catch (\Throwable $ex) {
             Log::error($ex);
             $path = explode('/', $ex->getFile());
