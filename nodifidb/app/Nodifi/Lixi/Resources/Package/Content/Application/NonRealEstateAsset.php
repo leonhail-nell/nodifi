@@ -155,7 +155,7 @@ class NonRealEstateAsset extends LixiDataTransferObject
     public function toNodifi(): array
     {
         return collect([
-            'kind_id' => $this->asset()->type->assetKind(),
+            'kind_id' => optional(data_get($this->asset(), 'type'))->assetKind(),
             'asset_description' => $this->description(),
             'asset_value' => $this->estimatedValue(),
             'description_other' => optional($this->asset())->description,
