@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment;
 
+use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
@@ -53,5 +54,15 @@ class NotEmployed extends LixiDataTransferObject
             'status' => EmploymentStatus::tryFrom(data_get($parameters, 'status')),
             'student' => YesNo::tryFrom(data_get($parameters, 'student')),
         ]));
+    }
+
+    public function toNodifi(): array
+    {
+        return array_merge([
+            'start_date' => optional($this->startDate)->toDateString(),
+            'end_date' => optional($this->endDate)->toDateString(),
+            'income_situation' => optional($this->status)->toNodifi(),
+            'income_period' => Frequency::monthly(),
+        ], optional($this->income)->toNodifi() ?: []);
     }
 }
