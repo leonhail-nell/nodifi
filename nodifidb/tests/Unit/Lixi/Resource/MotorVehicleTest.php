@@ -21,6 +21,6 @@ class MotorVehicleTest extends TestCase
             'make' => 'Tesla',
             'model' => 'Model 3 Long Range',
             'year_of_manufacture' => '2022',
-        ], $vehicle->details());
+        ], $vehicle->toNodifi());
     }
 }

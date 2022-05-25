@@ -111,7 +111,7 @@ class MotorVehicle extends LixiDataTransferObject implements AssetDescriptor
         ]));
     }
 
-    public function details(): array
+    public function toNodifi(): array
     {
         return [
             'make' => $this->make,
