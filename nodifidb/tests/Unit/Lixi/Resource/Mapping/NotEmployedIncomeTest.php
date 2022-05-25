@@ -36,6 +36,28 @@ class NotEmployedIncomeTest extends TestCase
         ], $income->toNodifi());
     }
 
+    /** @test */
+    public function it_calculates_monthly_amount()
+    {
+        $income = new Income([
+            '@NetGovernmentBenefitsFrequency' => 'Fortnightly',
+            '@NetGovernmentBenefitsAmount' => 650.00,
+        ]);
+
+        $this->assertSame(1408.33, $income->toMonthly());
+    }
+
+    /** @test */
+    public function it_calculates_annual_amount()
+    {
+        $income = new Income([
+            '@NetGovernmentBenefitsFrequency' => 'Fortnightly',
+            '@NetGovernmentBenefitsAmount' => 650.00,
+        ]);
+
+        $this->assertSame(16900.00, $income->toAnnual());
+    }
+
     public function notEmployedIncomeProvider(): iterable
     {
         yield 'Government benefits' => ['12-2', 'NetGovernmentBenefits'];

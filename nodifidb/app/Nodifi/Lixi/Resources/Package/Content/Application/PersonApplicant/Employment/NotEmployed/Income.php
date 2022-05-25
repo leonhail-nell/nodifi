@@ -11,7 +11,10 @@ use App\Nodifi\Lixi\Resources\Concerns\NormalisesPaymentFrequency;
 
 class Income extends LixiDataTransferObject
 {
-    use NormalisesPaymentFrequency;
+    use NormalisesPaymentFrequency {
+        toMonthly as baseToMonthly;
+        toAnnual as baseToAnnual;
+    }
 
     /** @var float|int|null */
     public $governmentBenefitsAmount;
@@ -98,7 +101,7 @@ class Income extends LixiDataTransferObject
 
         return [
             'kind_id' => $income['kind'] ?? null,
-            'net_monthly_amount' => $income['amount'] ?? 0.00,
+            'net_monthly_amount' => $this->toMonthly(),
         ];
     }
 
@@ -107,24 +110,47 @@ class Income extends LixiDataTransferObject
         return collect([
             [
                 'kind' => KindsIncome::centrelink()->value,
-                'amount' => $this->toMonthly($this->netGovernmentBenefitsFrequency, $this->netGovernmentBenefitsAmount),
+                'amount' => $this->netGovernmentBenefitsAmount,
+                'frequency' => $this->netGovernmentBenefitsFrequency,
             ],
             [
                 'kind' => KindsIncome::newstart()->value,
-                'amount' => $this->toMonthly($this->netNewstartAllowanceFrequency, $this->netNewstartAllowanceAmount),
+                'amount' => $this->netNewstartAllowanceAmount,
+                'frequency' => $this->netNewstartAllowanceFrequency,
             ],
             [
                 'kind' => KindsIncome::otherBenefits()->value,
-                'amount' => $this->toMonthly($this->netOtherIncomeFrequency, $this->netOtherIncomeAmount),
+                'amount' => $this->netOtherIncomeAmount,
+                'frequency' => $this->netOtherIncomeFrequency,
             ],
             [
                 'kind' => KindsIncome::privatePension()->value,
-                'amount' => $this->toMonthly($this->netPrivatePensionFrequency, $this->netPrivatePensionAmount),
+                'amount' => $this->netPrivatePensionAmount,
+                'frequency' => $this->netPrivatePensionFrequency,
             ],
             [
                 'kind' => KindsIncome::superannuation()->value,
-                'amount' => $this->toMonthly($this->netSuperannuationFrequency, $this->netSuperannuationAmount),
+                'amount' => $this->netSuperannuationAmount,
+                'frequency' => $this->netSuperannuationFrequency,
             ],
         ])->first(fn ($income) => $income['amount'] > 0);
+    }
+
+    public function toMonthly(): float
+    {
+        if (! $income = $this->resolveIncome()) {
+            return 0.00;
+        }
+
+        return $this->baseToMonthly($income['frequency'], $income['amount']);
+    }
+
+    public function toAnnual(): float
+    {
+        if (! $income = $this->resolveIncome()) {
+            return 0.00;
+        }
+
+        return $this->baseToAnnual($income['frequency'], $income['amount']);
     }
 }
