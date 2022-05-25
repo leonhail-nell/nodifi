@@ -3,6 +3,7 @@
 namespace Tests\Unit\Lixi\Resource\Mapping;
 
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\SelfEmployed;
+use Illuminate\Foundation\Testing\Assert;
 use Illuminate\Support\Facades\Date;
 use Tests\Unit\Lixi\Resource\MappingTest;
 
@@ -15,7 +16,7 @@ class SelfEmployedTest extends MappingTest
 
         $employment = new SelfEmployed($this->fixture('employment-self-employed'));
 
-        $this->assertSame([
+        Assert::assertArraySubset([
             [
                 'references' => [
                     'employer_id' => 'EmployerCompany_2948154',
