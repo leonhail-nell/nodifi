@@ -329,10 +329,8 @@ class GenerateBidPDFTestController extends Controller
 
         $pdfData = $this->createDummyData(); // app data
 
-        // dd($pdfData);
-
         //$pdf = PDF::loadView('bid.app-pdf', compact('pdfData'));
-        $pdf = PDF::loadView('pdf.quote-pdf', compact('pdfData'));
+        $pdf = PDF::loadView('pdf.application-pdf', compact('pdfData'));
         $pdf->setOption('margin-left', 0)
         ->setOption('margin-right', 0)
         ->setOption('margin-top', 0)
@@ -348,12 +346,12 @@ class GenerateBidPDFTestController extends Controller
 
     private function createDummyData()
     {
-        $path = CommonHelpers::isWindows() ? self::CONFIG_PATH_WINDOWS.'\quote_dummy.json' : self::CONFIG_PATH_LINUX.'/application_pdf.json';
+        $path = CommonHelpers::isWindows() ? self::CONFIG_PATH_WINDOWS.'\application_pdf.json' : self::CONFIG_PATH_LINUX.'/application_pdf.json';
         $dummyPath = base_path($path);
-        // $dummyData = include($dummyPath); //* uncomment this if you want to test the app pdf
-
+        //$dummyData = include($dummyPath); //* uncomment this if you want to test the app pdf
+        
         $dummyData = json_decode(file_get_contents($dummyPath), true); //* comment this if you want to test app pdf
-
+        //dd($dummyData);
         return $dummyData;
     }
 }

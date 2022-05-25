@@ -8,6 +8,22 @@
     <link rel="stylesheet" type="text/css" href="{{ Config::get('app.url') . '/assets/css/app.css' }}" />
     <link rel="stylesheet" type="text/css" href="{{ Config::get('app.url') . '/assets/css/app-pdf.css' }}" />
 
+
+    <style>
+        .debug {
+            border: 1px solid red;
+        }
+
+        .business td.font-heavy {
+            font-size: 10px;
+            font-weight: bolder;
+        }
+
+        .business td > div {
+            font-size: 10px;
+        }
+    </style>
+
 </head>
 
 <body style="background-color: white;">
@@ -883,7 +899,7 @@
                             @endif
 
                             @if(isset($applicant[$key]['Business Details']))
-                                @if(isset($pdfData['Assets']['Business']) || isset($pdfData['Liabilities']['Business']))
+                                @if(isset($pdfData['Assets and Liabilities']['Business']))
 
                                     <?php
 
@@ -891,40 +907,66 @@
 
                                     ?>
 
-                                    @if(isset($pdfData['Assets']['Business']))
+                                    <!-- Bryan -->
+
+                                    @if(isset($pdfData['Assets and Liabilities']['Business']))
                                         <div class="sub-content" style="margin-top: 30px;">
                                             <div class="title">
                                                 <table style="width: 100%">
                                                     <tr>
-                                                        <td style="width: 50%">Assets</td>
+                                                        <td style="width: 50%">Assets and Liabilities</td>
                                                         <td style="width: 50%; text-align: right; padding-right: 10px;">
-                                                        {{$applicant[$key]['Business Details']['Business Entity Name'] ? $applicant[$key]['Business Details']['Business Entity Name'] : '-'}}
+                                                            {{$applicant[$key]['Business Details']['Business Entity Name'] ? $applicant[$key]['Business Details']['Business Entity Name'] : '-'}}
                                                         </td>
                                                     </tr>
                                                 </table>
                                             </div>
                                             <div class="data">
-                                                <table class="general-pages">
+                                                <table class="general-pages business">
 
                                                     <tr>
-                                                        <td style="width: 5%">ID</td>
-                                                        <td style="width: 10%">Link</td>
-                                                        <td style="width: 75%">Asset Type and Description</td>
-                                                        <td style="width: 10%; text-align:right">
-                                                            Value
-                                                        </td>
+                                                        <td style="width: 15%; padding: 10px;" class="font-heavy">Type and Description</td>
+                                                        <td style="width: 10%; padding: 10px;" class="font-heavy">Owned By</td>
+                                                        <td style="width: 10%; padding: 10px;" class="font-heavy">Asset Value</td>
+                                                        <td style="width: 10%; padding: 10px;" class="font-heavy">Borrowed Limit</td>
+                                                        <td style="width: 10%; padding: 10px;" class="font-heavy">Amount Owing</td>
+                                                        <td style="width: 10%; padding: 10px;" class="font-heavy">Monthly Payment</td>
                                                     </tr>
 
-                                                    @foreach($pdfData['Assets']['Business'] as $key => $asset)
+                                                    @foreach($pdfData['Assets and Liabilities']['Business'] as $key => $asset)
                                                         <tr>
-                                                            <td class="td-text">{{$asset['Id']}}</td>
-                                                            <td class="td-text">{{$asset['Link']}}</td>
-                                                            <td class="td-text">
-                                                                <div>{{$asset['Type']}}</div>
-                                                                <div>{{$asset['Address']}}</div>
-                                                            </td class="td-text">
-                                                            <td class="td-text"  style="text-align:right">{{$asset['Amount'] ? $asset['Amount'] : '-'}}</td>
-                                                        </tr>
+
+                                                            <td>
+
+                                                                @if(isset($asset['Type']))
+                                                                    @if($asset['Type'] == 'Investment Property' || $asset['Type'] == 'Owner Occupied')
+                                                                        <p class="m-0">{{ $asset['Type'] }}</p>
+                                                                        <p class="m-0 font-italic">{{ $asset['Address'] }}</p>
+                                                                        <p class="m-0"><strong>{{ $asset['Financial Institution'] }}</strong></p>
+                                                                    @elseif($asset['Type'] == 'Home Contents' || $asset['Type'] == 'Business Account')
+                                                                        <p class="m-0">{{ $asset['Type'] }}</p>
+                                                                    @elseif($asset['Type'] == 'Motor Vehicle')
+                                                                        <p class="m-0">{{ $asset['Type'] }}</p>
+                                                                        <p class="m-0">{{ $asset['Year Make Model'] }}</p>
+                                                                        <p class="m-0"><strong>{{ $asset['Financial Institution'] }}</strong></p>
+                                                                    @elseif($asset['Type'] == 'Credit Card')
+                                                                        <p class="m-0">{{ $asset['Type'] }}</p>
+                                                                        <p class="m-0"><strong>{{ $asset['Financial Institution'] }}</strong></p>
+                                                                    @elseif($asset['Type'] == 'Cash in Bank')
+                                                                        <p class="m-0">{{ $asset['Type'] }}</p>
+                                                                        <p class="m-0"><strong>{{ $asset['Financial Institution'] }}</strong></p>
+                                                                    @else
+                                                                    {{ '-' }}
+                                                                    @endif 
+                                                                @endif
+                                                        
+                                                            </td>
+                                                            <td >{{$asset['Owners']}}</td>
+                                                            <td >{{isset($asset['Asset Value']) ? '$ '.number_format($asset['Asset Value']) : '-' }}</td>
+                                                            <td >{{isset($asset['Credit Limit']) ? '$ '.number_format($asset['Credit Limit']) : '-' }}</td>
+                                                            <td >{{isset($asset['Amount Owing']) ? '$ '.number_format($asset['Amount Owing']) : '-' }}</td>
+                                                            <td >{{isset($asset['Monthly Payment']) ? '$ '.number_format($asset['Monthly Payment']) : '-' }}</td>
+                                                        </tr> 
                                                     @endforeach
 
                                                 </table>
@@ -932,21 +974,52 @@
                                             <div class="data-footer">
                                                 <table style="width: 100%;">
                                                     <tr>
-                                                        <td style="width: 70%;"></td>
-                                                        <td style="width: 30%;">
+                                                        <td style="width: 20%;">&nbsp;</td>
+                                                        <td style="width: 20%;">
                                                             <div class="right">
-                                                                <div>
-                                                                    Combined Asset Value
+                                                                <div class="text-right">
+                                                                    <div>Combined</div>
+                                                                    <div>Asset Value</div>
+                                                                </div>
+                                                                <div class="text-right">
+                                                                {{ isset($pdfData['Assets and Liabilities']['Combined Values']['Business']['Combined Asset Values']) ? $pdfData['Assets and Liabilities']['Combined Values']['Business']['Combined Asset Values'] : '' }}
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                        <td style="width: 20%;">
+                                                            <div class="text-right">
+                                                                <div class="text-right">
+                                                                    <div>Combined</div>
+                                                                    <div>Borrowed Limits</div>
+                                                                </div>
+                                                                <div class="text-right">
+                                                                    {{ isset($pdfData['Assets and Liabilities']['Combined Values']['Business']['Combined Credit Limits']) ? $pdfData['Assets and Liabilities']['Combined Values']['Business']['Combined Credit Limits'] : '' }}
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                        <td style="width: 20%;">
+                                                            <div class="right">
+                                                                <div class="text-right">
+                                                                    <div>Combined</div>
+                                                                    <div>Amount Owing</div>
+                                                                </div>
+                                                                <div class="text-right">
+                                                                    {{ isset($pdfData['Assets and Liabilities']['Combined Values']['Business']['Combined Amount Owing']) ? $pdfData['Assets and Liabilities']['Combined Values']['Business']['Combined Amount Owing'] : '' }}
+                                                            </div>
+                                                        </td>
+                                                        <td style="width: 20%;">
+                                                            <div class="text-right">
+                                                                <div class="text-right">
+                                                                    <div>Combined</div>
+                                                                    <div>Monthly Payment</div>
                                                                 </div>
                                                                 <div class="right">
-                                                                    {{$pdfData['Assets']['Combined Asset Value']['Business'] ? $pdfData['Assets']['Combined Asset Value']['Business'] : '-'}}
-                                                                </div>
+                                                                {{ isset($pdfData['Assets and Liabilities']['Combined Values']['Business']['Combined Monthly Payment']) ? $pdfData['Assets and Liabilities']['Combined Values']['Business']['Combined Monthly Payment'] : '' }}
                                                             </div>
                                                         </td>
                                                     </tr>
                                                 </table>
                                             </div>
-                                        </div>
                                     @endif
 
                                     @if(isset($pdfData['Liabilities']['Business']))
@@ -1022,6 +1095,8 @@
                                             </div>
                                         </div>
                                     @endif
+
+                                    <!-- Bryan -->
 
                                 @endif
                             @endif
@@ -2069,57 +2144,43 @@
         @endforeach
     @endif
 
-    @if(isset($pdfData['Assets']['Person']) || isset($pdfData['Liabilities']['Person']) || isset($pdfData['General Household Expenses']))
+    @if(isset($pdfData['Assets and Liabilities']['Person']) || isset($pdfData['General Household Expenses']))
         
         <?php 
         
             $all_obj = [];
 
-            if(isset($pdfData['Assets']['Person'])) {
-                $title['Title'] = "Assets";
+            if(isset($pdfData['Assets and Liabilities']['Person'])) {
+                $title['Title'] = "Assets and Liabilities";
                 array_push($all_obj, $title);
 
-                foreach($pdfData['Assets']['Person'] as $asset) {
+                foreach($pdfData['Assets and Liabilities']['Person'] as $asset) {
                     $obj['Id'] = $asset['Id'];
                     $obj['Type'] = $asset['Type'];
-                    $obj['Object-Type'] = "Assets";
                     $obj['Owners'] = $asset['Owners'];
-                    $obj['Link'] = $asset['Link'];
-                    $obj['Amount'] = $asset['Amount'];
+                    $obj['Asset Value'] = $asset['Asset Value'];
+                    $obj['Amount Owing'] = $asset['Amount Owing'];
                     $obj['Address'] = $asset['Address'];
+                    $obj['Object-Type'] = "Assets and Liabilities";
 
-                    array_push($all_obj, $obj);
-                }
 
-                $combine['Combined-Assets'] = $pdfData['Assets']['Combined Asset Value'];
-                $combine['identify'] = "assets";
-
-                array_push($all_obj, $combine);
-
-            }
-
-            if(isset($pdfData['Liabilities']['Person'])) {
-                $title['Title'] = "Liabilities";
-                array_push($all_obj, $title);
-
-                foreach($pdfData['Liabilities']['Person'] as $asset) {
-                    $obj['Id'] = $asset['Id'];
-                    $obj['Type'] = $asset['Type'];
-                    $obj['Owners'] = $asset['Owners'];
-                    $obj['Object-Type'] = "Liabilities";
-                    $obj['Link'] = $asset['Link'];
-                    $obj['Amount'] = $asset['Amount'];
-                    $obj['Credit Limit'] = $asset['Credit Limit'];
+                    $obj['Financial Institution'] = $asset['Financial Institution'];
                     $obj['Monthly Payment'] = $asset['Monthly Payment'];
+                    $obj['Credit Limit'] = $asset['Credit Limit'];
+                    $obj['Year Make Model'] = $asset['Year Make Model'];
 
-                    array_push($all_obj, $obj);
+                    array_push($all_obj, $obj); 
                 }
 
-                $combine['Combined-Liabilities'] = $pdfData['Liabilities']['Combined Amount Owing'];
-                $combine['identify'] = "liabilities";
+                    $combine['Combined Asset Value'] = $pdfData['Assets and Liabilities']['Combined Values']['Person']['Combined Asset Values'];
+                    $combine['Combined Credit Limits'] = $pdfData['Assets and Liabilities']['Combined Values']['Person']['Combined Credit Limits'];
+                    $combine['Combined Amount Owing'] = $pdfData['Assets and Liabilities']['Combined Values']['Person']['Combined Amount Owing'];
+                    $combine['Combined Monthly Payment'] = $pdfData['Assets and Liabilities']['Combined Values']['Person']['Combined Monthly Payment'];
+                    $combine['identify'] = "assets-and-liabilities";
 
-                array_push($all_obj, $combine);
+                    array_push($all_obj, $combine);
 
+                    
             }
 
             if(isset($pdfData['General Household Expenses']['Data']) && sizeof($pdfData['General Household Expenses']['Data']) > 0) {
@@ -2167,53 +2228,25 @@
                         <table class="general-pages">
                             @for($i = 0; $i < sizeof($all); $i++)
                                 @if(isset($all[$i]['Title']))
-                                    @if($all[$i]['Title'] == 'Assets')
-                                        <div class="title">Assets</div>
+                                    @if($all[$i]['Title'] == 'Assets and Liabilities')
+                                        <div class="title">Assets and Liabilities</div>
                                         <tr>
                                             <table style="width: 100%">
                                                 <tr>
                                                     <td style="width: 100%">
                                                         <table style="width: 100%; font-weight: bold">
                                                             <tr>
-                                                                <td style="width: 5%; padding: 10px;">ID</td>
-                                                                <td style="width: 10%; padding: 10px;">Link</td>
-                                                                <td style="width: 35%; padding: 10px;">Asset Type and Description</td>
-                                                                <td style="width: 40%; padding: 10px;">Owners</td>
-                                                                <td style="width: 10%; padding: 10px; text-align:right">Value</td>
+                                                                <td style="width: 15%; padding: 10px;" class="font-heavy">Type and Description</td>
+                                                                <td style="width: 10%; padding: 10px;" class="font-heavy">Owned By</td>
+                                                                <td style="width: 10%; padding: 10px;" class="font-heavy">Asset Value</td>
+                                                                <td style="width: 10%; padding: 10px;" class="font-heavy">Borrowed Limit</td>
+                                                                <td style="width: 10%; padding: 10px;" class="font-heavy">Amount Owing</td>
+                                                                <td style="width: 10%; padding: 10px;" class="font-heavy">Monthly Payment</td>
                                                             </tr>
                                                         </table>
                                                     </td>
                                                 </tr>
                                             </table>
-                                        </tr>
-                                    @elseif($all[$i]['Title'] == 'Liabilities')
-                                        <div class="title" style="margin-top: 30px;">Liabilities</div>
-                                        <tr>
-                                            <td style="width: 100%">
-                                                <table style="width: 100%; font-weight: bold">
-                                                    <tr>
-                                                        <td style="width: 5%; padding: 10px;">ID</td>
-                                                        <td style="width: 10%; padding: 10px;">Link</td>
-                                                        <td style="width: 35%; padding: 10px;">Asset Type and Description</td>
-                                                        <td style="width: 20%; padding: 10px;">Owners</td>
-                                                        <td style="width: 10%; padding: 10px;">
-                                                            <div style="text-align:center">
-                                                                Borrowed / Limit
-                                                            </div>
-                                                        </td>
-                                                        <td style="width: 10%; padding: 10px;" style="text-align:center">
-                                                            <div style="text-align:center">
-                                                                Amount Owing
-                                                            </div>
-                                                        </td>
-                                                        <td style="width: 10%; padding: 10px;" style="text-align:right">
-                                                            <div style="text-align:right">
-                                                                Monthly Payment
-                                                            </div>
-                                                        </td>
-                                                    </tr>
-                                                </table>
-                                            </td>
                                         </tr>
                                     @elseif($all[$i]['Title'] == 'General Household Expenses')
                                         <div class="title" style="margin-top: 30px;">General Household Expenses</div>
@@ -2230,81 +2263,65 @@
                                         </tr>
                                     @endif
                                 @else
-                                    @if(isset($all[$i]['Object-Type']) && $all[$i]['Object-Type'] == 'Assets')
+                                    @if(isset($all[$i]['Object-Type']) && $all[$i]['Object-Type'] == 'Assets and Liabilities')
                                         <tr>
                                             <table style="width: 100%; table-layout: fixed;">
                                                 <tr>
-                                                    <td style="width: 5%; padding: 10px;">
-                                                        <div style="height: 40px;">
-                                                            {{isset($all[$i]['Id']) ? $all[$i]['Id'] : '-'}}
+                                                    <td style="width: 15%; padding: 10px;">
+                                                        <div>
+                                                            
+                                                            @if(isset($all[$i]['Type']))
+                                                                @if($all[$i]['Type'] == 'Investment Property' || $all[$i]['Type'] == 'Owner Occupied')
+                                                                    <p class="m-0">{{ $all[$i]['Type'] }}</p>
+                                                                    <p class="m-0 font-italic">{{ $all[$i]['Address'] }}</p>
+                                                                    <p class="m-0"><strong>{{ $all[$i]['Financial Institution'] }}</strong></p>
+                                                                @elseif($all[$i]['Type'] == 'Home Contents')
+                                                                    <p class="m-0">{{ $all[$i]['Type'] }}</p>
+                                                                @elseif($all[$i]['Type'] == 'Motor Vehicle')
+                                                                    <p class="m-0">{{ $all[$i]['Type'] }}</p>
+                                                                    <p class="m-0">{{ $all[$i]['Year Make Model'] }}</p>
+                                                                    <p class="m-0"><strong>{{ $all[$i]['Financial Institution'] }}</strong></p>
+                                                                @elseif($all[$i]['Type'] == 'Credit Card')
+                                                                    <p class="m-0">{{ $all[$i]['Type'] }}</p>
+                                                                    <p class="m-0"><strong>{{ $all[$i]['Financial Institution'] }}</strong></p>
+                                                                @elseif($all[$i]['Type'] == 'Cash in Bank')
+                                                                    <p class="m-0">{{ $all[$i]['Type'] }}</p>
+                                                                    <p class="m-0"><strong>{{ $all[$i]['Financial Institution'] }}</strong></p>
+                                                                @else
+                                                                {{ '-' }}
+                                                                @endif 
+                                                            @endif
                                                         </div>
                                                     </td>
                                                     <td style="width: 10%; padding: 10px;">
                                                         <div style="height: 40px;">
-                                                            {{isset($all[$i]['Link']) ? $all[$i]['Link'] : '-'}}
-                                                        </div>
-                                                    </td>
-                                                    <td style="width: 35%; padding: 10px;">
-                                                        <div style="height: 40px;">
-                                                            <div>{{isset($all[$i]['Type']) ? $all[$i]['Type'] : '-'}}</div>
-                                                            <div>{{isset($all[$i]['Address']) ? $all[$i]['Address'] : '-'}}</div>
-                                                        </div>
-                                                    </td>
-                                                    <td style="width: 40%; padding: 10px;">
-                                                        <div style="height: 40px;">
                                                             {{isset($all[$i]['Owners']) ? $all[$i]['Owners'] : '-'}}
                                                         </div>
                                                     </td>
-                                                    <td style="width: 10%; padding: 10px; text-align:right">
+                                                    <td style="width: 10%; padding: 10px;"> 
                                                         <div style="height: 40px;">
-                                                            {{isset($all[$i]['Amount']) ? $all[$i]['Amount'] : '-'}}
+                                                            <div>{{isset($all[$i]['Asset Value']) ? '$ '.number_format($all[$i]['Asset Value']) : '-'}}</div>
+                                                        </div>
+                                                    </td>
+                                                    <td style="width: 10%; padding: 10px;">
+                                                        <div style="height: 40px;">
+                                                            {{isset($all[$i]['Credit Limit']) ? '$ '.number_format($all[$i]['Credit Limit']) : '-'}}
+                                                        </div>
+                                                    </td>
+                                                    <td style="width: 10%; padding: 10px;">
+                                                        <div style="height: 40px;">
+                                                            {{isset($all[$i]['Amount Owing']) ? '$ '.number_format($all[$i]['Amount Owing']) : '-'}}
+                                                        </div>
+                                                    </td>
+                                                    <td style="width: 10%; padding: 10px;">
+                                                        <div style="height: 40px;">
+                                                            {{isset($all[$i]['Monthly Payment']) ? '$ '.number_format($all[$i]['Monthly Payment']) : '-'}}
                                                         </div>
                                                     </td>
                                                 </tr>
                                             </table>
                                         </tr>
-                                    @elseif(isset($all[$i]['Object-Type']) && $all[$i]['Object-Type'] == 'Liabilities')
-                                        <tr>
-                                            <table style="width: 100%; table-layout: fixed;">
-                                                <tr>
-                                                    <td style="width: 5%; padding: 10px;">
-                                                        <div style="height: 40px;">
-                                                            {{isset($all[$i]['Id']) ? $all[$i]['Id'] : '-'}}
-                                                        </div>
-                                                    </td>
-                                                    <td style="width: 10%; padding: 10px;">
-                                                        <div style="height: 40px;">
-                                                            {{isset($all[$i]['Link']) ? $all[$i]['Link'] : '-'}}
-                                                        </div>
-                                                    </td>
-                                                    <td style="width: 35%; padding: 10px;">
-                                                        <div style="height: 40px;">
-                                                            {{isset($all[$i]['Type']) ? $all[$i]['Type'] : '-'}}
-                                                        </div>
-                                                    </td>
-                                                    <td style="width: 20%; padding: 10px;">
-                                                        <div style="height: 40px;">
-                                                            {{isset($all[$i]['Owners']) ? $all[$i]['Owners'] : '-'}}
-                                                        </div>
-                                                    </td>
-                                                    <td style="width: 10%; padding: 10px; text-align:center">
-                                                        <div style="height: 40px;">
-                                                            {{isset($all[$i]['Credit Limit']) ? $all[$i]['Credit Limit'] : '-'}}
-                                                        </div>
-                                                    </td>
-                                                    <td style="width: 10%; padding: 10px; text-align:center">
-                                                        <div style="height: 40px;">
-                                                            {{isset($all[$i]['Amount']) ? $all[$i]['Amount'] : '-'}}
-                                                        </div>
-                                                    </td>
-                                                    <td style="width: 10%; padding: 10px; text-align:right">
-                                                        <div style="height: 40px;">
-                                                            {{isset($all[$i]['Monthly Payment']) ? $all[$i]['Monthly Payment'] : '-'}}
-                                                        </div>
-                                                    </td>
-                                                </tr>
-                                            </table>
-                                        </tr>
+
                                     @elseif(isset($all[$i]['Object-Type']) && $all[$i]['Object-Type'] == 'Expenses')
                                         <tr class="tab">
                                             <table style="width: 100%; table-layout: fixed;">
@@ -2327,82 +2344,84 @@
                                                 </tr>
                                             </table>
                                         </tr>
-                                    @elseif(isset($all[$i]['identify']) && $all[$i]['identify'] == 'expense')
-                                        <div class="data-footer">
-                                            <table style="width: 100%;">
-                                                <tr>
-                                                    <td style="width: 20%;"></td>
-                                                    <td style="width: 80%;">
-                                                        <div class="right">
-                                                            <div>
-                                                                Combined General Monthly Expenses
-                                                            </div>
-                                                            <div class="right">
-                                                                {{$all[$i]['Combined-Expenses']}}
-                                                            </div>
-                                                        </div>
-                                                    </td>
-                                                </tr>
-                                            </table>
-                                        </div>
-                                    @elseif(isset($all[$i]['identify']) && $all[$i]['identify'] == 'liabilities')
-                                        <div class="data-footer">
-                                            <table style="width: 100%;">
-                                                <tr>
-                                                    <td style="width: 30%;">
-                                                        <div>
-                                                            Combined Borrowed / Limits
-                                                        </div>
-                                                        <div>
-                                                            {{$all[$i]['Combined-Liabilities']['Person']['Combined Credit Limits'] ? $all[$i]['Combined-Liabilities']['Person']['Combined Credit Limits'] : '-'}}
-                                                        </div>
-                                                    </td>
-                                                    <td style="width: 32%; text-align: center;">
-                                                        <div>
-                                                            Combined Amount Owing
-                                                        </div>
-                                                        <div>
-                                                            {{$all[$i]['Combined-Liabilities']['Person']['Combined Amount Owing'] ? $all[$i]['Combined-Liabilities']['Person']['Combined Amount Owing'] : '-'}}
-                                                        </div>
-                                                    </td>
-                                                    <td style="width: 33%;">
-                                                        <div class="right">
-                                                            <div>
-                                                                Combined Monthly Payment
-                                                            </div>
-                                                            <div class="right">
-                                                                {{$all[$i]['Combined-Liabilities']['Person']['Combined Monthly Payment'] ? $all[$i]['Combined-Liabilities']['Person']['Combined Monthly Payment'] : '-' }}
-                                                            </div>
-                                                        </div>
-                                                    </td>
-                                                </tr>
-                                            </table>
-                                        </div>
-                                    @elseif(isset($all[$i]['identify']) && $all[$i]['identify'] == 'assets')
-                                        <div class="data-footer">
-                                            <table style="width: 100%;">
-                                                <tr>
-                                                    <td style="width: 70%;"></td>
-                                                    <td style="width: 30%;">
-                                                        <div class="right">
-                                                            <div>
-                                                                Combined Asset Value
-                                                            </div>
-                                                            <div class="right">
-                                                                {{$all[$i]['Combined-Assets']['Person'] ? $all[$i]['Combined-Assets']['Person'] : '-'}}
-                                                            </div>
-                                                        </div>
-                                                    </td>
-                                                </tr>
-                                            </table>
-                                        </div>
                                     @endif
+                                
                                 @endif
 
+                                @if(isset($all[$i]['identify']) && $all[$i]['identify'] == 'assets-and-liabilities')
+
+                                    <div class="data-footer">
+                                        <table style="width: 100%;">
+                                            <tr>
+                                                <td style="width: 20%;">&nbsp;</td>
+                                                <td style="width: 20%;">
+                                                    <div class="right">
+                                                        <div class="text-right">
+                                                            <div>Combined</div>
+                                                            <div>Asset Value</div>
+                                                        </div>
+                                                        <div class="text-right">
+                                                        {{ isset($all[$i]['Combined Asset Value']) ? $all[$i]['Combined Asset Value'] : '' }}
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td style="width: 20%;">
+                                                    <div class="text-right">
+                                                        <div class="text-right">
+                                                            <div>Combined</div>
+                                                            <div>Borrowed Limits</div>
+                                                        </div>
+                                                        <div class="text-right">
+                                                            {{ isset($all[$i]['Combined Credit Limits']) ? $all[$i]['Combined Credit Limits'] : '' }}
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td style="width: 20%;">
+                                                    <div class="right">
+                                                        <div class="text-right">
+                                                            <div>Combined</div>
+                                                            <div>Amount Owing</div>
+                                                        </div>
+                                                        <div class="text-right">
+                                                            {{ isset($all[$i]['Combined Amount Owing']) ? $all[$i]['Combined Amount Owing'] : '' }}
+                                                    </div>
+                                                </td>
+                                                <td style="width: 20%;">
+                                                    <div class="text-right">
+                                                        <div class="text-right">
+                                                            <div>Combined</div>
+                                                            <div>Monthly Payment</div>
+                                                        </div>
+                                                        <div class="right">
+                                                        {{ isset($all[$i]['Combined Monthly Payment']) ? $all[$i]['Combined Monthly Payment'] : '' }}
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </div>
+
+                                @elseif(isset($all[$i]['identify']) && $all[$i]['identify'] == 'expense')
+                                    <div class="data-footer">
+                                        <table style="width: 100%;">
+                                            <tr>
+                                                <td style="width: 20%;"></td>
+                                                <td style="width: 80%;">
+                                                    <div class="right">
+                                                        <div>
+                                                            Combined General Monthly Expenses
+                                                        </div>
+                                                        <div class="right">
+                                                            {{$all[$i]['Combined-Expenses']}}
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                @endif
                             @endfor
                         </table>
                     </div>
-                    
                 </div>
             </div>
 
@@ -2415,7 +2434,6 @@
         @endforeach
 
     @endif
-
     
 </body>
 
