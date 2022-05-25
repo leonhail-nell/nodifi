@@ -34,6 +34,7 @@ use App\Nodifi\Lixi\Resources\Types\PersonName;
 use App\Nodifi\Lixi\Resources\Types\ResponsibleLending;
 use App\Nodifi\Lixi\Resources\Types\TaxDeclarationDetails;
 use Carbon\CarbonImmutable;
+use Illuminate\Support\Collection;
 
 class PersonApplicant extends LixiDataTransferObject
 {
@@ -293,6 +294,15 @@ class PersonApplicant extends LixiDataTransferObject
             'email' => data_get($this, 'contact.emailAddress.0.email'),
             'mobile_phone' => data_get($this, 'contact.mobile.number'),
         ];
+    }
+
+    public function income(): Collection
+    {
+        return collect($this->employment)
+            ->map->toNodifi()
+            ->flatten(1)
+            ->sortByDesc('start_date')
+            ->values();
     }
 
     public function references(): array
