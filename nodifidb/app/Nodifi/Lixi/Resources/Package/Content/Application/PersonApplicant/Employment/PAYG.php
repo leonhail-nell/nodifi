@@ -104,7 +104,6 @@ class PAYG extends LixiDataTransferObject
     public function toNodifi(): array
     {
         return collect([
-            'employer_id' => $this->x_Employer,
             'employment_job_status' => optional($this->basis)->toNodifi(),
             'income_situation' => optional($this->status)->toNodifi(),
             'job_title' => $this->positionTitle,
