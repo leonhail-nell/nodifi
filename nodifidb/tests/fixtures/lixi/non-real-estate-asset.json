@@ -9,10 +9,13 @@
     },
     "FinancialAsset": {
         "@Description": "",
-        "@Type": "Cash",
+        "@Type": "Savings Account",
         "AccountNumber": {
             "@FinancialInstitution": "Other",
-            "@OtherFIName": ""
+            "@OtherFIName": "Commonwealth Bank of Australia",
+            "@AccountName": "Savings",
+            "@AccountNumber": "987654321",
+            "@BSB": "666333"
         }
     },
     "PercentOwned": {

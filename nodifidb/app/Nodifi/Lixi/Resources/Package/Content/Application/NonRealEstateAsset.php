@@ -164,6 +164,8 @@ class NonRealEstateAsset extends LixiDataTransferObject
             return $data->merge($this->financialAsset->accountNumber->toNodifi());
         })->when($this->motorVehicle, function (Collection $data) {
             return $data->merge($this->motorVehicle->details());
+        })->when($this->financialAsset, function (Collection $data) {
+            return $data->merge($this->financialAsset->toNodifi());
         })->toArray();
     }
 

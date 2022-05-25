@@ -19,14 +19,17 @@ class NonRealEstateAssetTest extends MappingTest
 
         Assert::assertArraySubset([
             'kind_id' => '10-4',
-            'asset_description' => 'Financial Asset - Cash',
+            'asset_description' => 'Financial Asset - Savings Account',
             'asset_value' => 10000.00,
             'description_other' => null,
             'ownership' => [
                 'Family_5163105' => 100.00,
             ],
             'financial_institution' => 'Other',
-            'other_institution' => null,
+            'other_institution' => 'Commonwealth Bank of Australia',
+            'bank_account_name' => 'Savings',
+            'bank_account_number' => '987654321',
+            'bsb_number' => '666333',
         ], $asset->toNodifi());
     }
 
