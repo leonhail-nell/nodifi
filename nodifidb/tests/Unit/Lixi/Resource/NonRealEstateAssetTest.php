@@ -139,6 +139,25 @@ class NonRealEstateAssetTest extends TestCase
         ], $asset->toNodifi());
     }
 
+    /** @test */
+    public function it_correctly_identifies_tools_of_trade_details()
+    {
+        $asset = new NonRealEstateAsset([
+            '@Type' => 'Tools of Trade',
+            'ToolsOfTrade' => [
+                '@Type' => 'Camera',
+                '@Make' => 'Sony',
+                '@Model' => 'A6400',
+            ],
+        ]);
+
+        Assert::assertArraySubset([
+            'kind_id' => '10-31',
+            'make' => 'Sony',
+            'model' => 'A6400',
+        ], $asset->toNodifi());
+    }
+
     /**
      * @test
      * @dataProvider assetTypeProvider

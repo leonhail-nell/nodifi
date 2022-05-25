@@ -43,4 +43,12 @@ class ToolsOfTrade extends LixiDataTransferObject implements AssetDescriptor
             'usageUnitOfMeasurement' => UsageUnitOfMeasurement::tryFrom(data_get($parameters, 'usageUnitOfMeasurement')),
         ]));
     }
+
+    public function toNodifi(): array
+    {
+        return [
+            'make' => $this->make,
+            'model' => $this->model,
+        ];
+    }
 }
