@@ -1,0 +1,26 @@
+<?php
+
+namespace Tests\Unit\Lixi\Resource;
+
+use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\MotorVehicle;
+use PHPUnit\Framework\TestCase;
+
+class MotorVehicleTest extends TestCase
+{
+    /** @test */
+    public function it_identifies_motor_vehicle_details()
+    {
+        $vehicle = new MotorVehicle([
+            '@Make' => 'Tesla',
+            '@Model' => 'Model 3',
+            '@Variant' => 'Long Range',
+            '@Year' => '2022',
+        ]);
+
+        $this->assertSame([
+            'make' => 'Tesla',
+            'model' => 'Model 3 Long Range',
+            'year_of_manufacture' => '2022',
+        ], $vehicle->details());
+    }
+}

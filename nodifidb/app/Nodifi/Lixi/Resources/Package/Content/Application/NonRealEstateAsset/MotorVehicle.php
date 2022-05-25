@@ -111,6 +111,15 @@ class MotorVehicle extends LixiDataTransferObject implements AssetDescriptor
         ]));
     }
 
+    public function details(): array
+    {
+        return [
+            'make' => $this->make,
+            'model' => trim("{$this->model} {$this->variant}"),
+            'year_of_manufacture' => $this->year,
+        ];
+    }
+
     public function references(): array
     {
         return [

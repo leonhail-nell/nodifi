@@ -117,6 +117,28 @@ class NonRealEstateAssetTest extends TestCase
         ], $asset->toNodifi());
     }
 
+    /** @test */
+    public function it_correctly_identifies_motor_vehicle_details()
+    {
+        $asset = new NonRealEstateAsset([
+            '@Type' => 'Motor Vehicle and Transport',
+            'MotorVehicle' => [
+                '@Type' => 'Car',
+                '@Make' => 'Tesla',
+                '@Model' => 'Model 3',
+                '@Year' => '2022',
+                '@Variant' => 'Long Range',
+            ],
+        ]);
+
+        Assert::assertArraySubset([
+            'kind_id' => '10-33',
+            'make' => 'Tesla',
+            'model' => 'Model 3 Long Range',
+            'year_of_manufacture' => '2022',
+        ], $asset->toNodifi());
+    }
+
     /**
      * @test
      * @dataProvider assetTypeProvider
