@@ -14,7 +14,6 @@ class EmploymentTest extends MappingTest
         $employment = new Employment($this->fixture('employment-payg'));
 
         Assert::assertArraySubset([
-            'employer_id' => 'EmployerCompany_2948158',
             'employment_job_status' => 'Full-Time',
             'income_situation' => 'Current',
             'job_title' => 'Head of Sweeping',

@@ -14,7 +14,6 @@ class PAYGTest extends MappingTest
         $payg = new PAYG($this->fixture('payg-employment'));
 
         Assert::assertArraySubset([
-            'employer_id' => 'EmployerCompany_2948158',
             'employment_job_status' => 'Full-Time',
             'income_situation' => 'Current',
             'job_title' => 'Head of Sweeping',
