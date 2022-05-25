@@ -25,7 +25,8 @@ class Employment extends LixiDataTransferObject
     public function toNodifi(): array
     {
         return collect()
-            ->when($this->PAYG, fn (Collection $collection) => $collection->merge($this->PAYG->toNodifi()))
+            ->when($this->PAYG, fn (Collection $c) => $c->push($this->PAYG->toNodifi()))
+            ->when($this->selfEmployed, fn (Collection $c) => $c->merge($this->selfEmployed->toNodifi()))
             ->toArray();
     }
 }
