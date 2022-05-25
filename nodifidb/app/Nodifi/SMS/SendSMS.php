@@ -17,14 +17,11 @@ class SendSMS
         'sender_id',
     ];
 
-    public function __construct($params)
+    public function send(array $params)
     {
         $this->params = $params;
-    }
 
-    public function send()
-    {
-        //* send sms magic
+        $this->params['mobile_number'] = preg_replace('/[^\d]+/', '', $this->params['mobile_number']);
 
         $this->validateRequest();
 

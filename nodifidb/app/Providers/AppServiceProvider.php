@@ -7,6 +7,7 @@ use App\Http\Helpers\CommonHelpers;
 use App\Nodifi\NodifiData;
 use App\Nodifi\SimpleKyc\Contracts\Client;
 use App\Nodifi\SimpleKyc\SimpleKycClient;
+use App\Nodifi\SMS\SendSMS;
 use CloudCreativity\LaravelJsonApi\LaravelJsonApi;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Foundation\Application;
@@ -47,6 +48,7 @@ class AppServiceProvider extends ServiceProvider
         });
 
         $this->app->singleton('nodifi.data', fn () => new NodifiData());
+        $this->app->singleton('sms.sender', fn () => new SendSMS());
     }
 
     /**
