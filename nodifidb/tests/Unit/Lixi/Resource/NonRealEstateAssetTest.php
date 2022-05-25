@@ -158,6 +158,23 @@ class NonRealEstateAssetTest extends TestCase
         ], $asset->toNodifi());
     }
 
+    /** @test */
+    public function it_correctly_identifies_other_asset_details()
+    {
+        $asset = new NonRealEstateAsset([
+            '@Type' => 'Other',
+            'OtherAsset' => [
+                '@Type' => 'Home Contents',
+                '@Description' => 'Everything I own',
+            ],
+        ]);
+
+        Assert::assertArraySubset([
+            'kind_id' => '10-6',
+            'asset_description' => 'Everything I own',
+        ], $asset->toNodifi());
+    }
+
     /**
      * @test
      * @dataProvider assetTypeProvider

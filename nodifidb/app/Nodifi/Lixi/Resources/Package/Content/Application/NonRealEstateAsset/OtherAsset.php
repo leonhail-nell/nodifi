@@ -23,4 +23,11 @@ class OtherAsset extends LixiDataTransferObject implements AssetDescriptor
             'type' => OtherAssetType::tryFrom(data_get($parameters, 'type')),
         ]));
     }
+
+    public function toNodifi(): array
+    {
+        return [
+            'asset_description' => $this->description ?: null,
+        ];
+    }
 }

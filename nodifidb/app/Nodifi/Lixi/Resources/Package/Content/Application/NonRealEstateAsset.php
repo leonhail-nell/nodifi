@@ -168,6 +168,8 @@ class NonRealEstateAsset extends LixiDataTransferObject
             return $data->merge($this->financialAsset->toNodifi());
         })->when($this->toolsOfTrade, function (Collection $data) {
             return $data->merge($this->toolsOfTrade->toNodifi());
+        })->when($this->otherAsset, function (Collection $data) {
+            return $data->merge($this->otherAsset->toNodifi());
         })->toArray();
     }
 
