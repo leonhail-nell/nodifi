@@ -106,6 +106,17 @@ class PaygIncomeTest extends TestsTestCase
         ], $income->toNodifi());
     }
 
+    /** @test */
+    public function it_calculates_bonus_income()
+    {
+        $income = new Income([
+            '@NetBonusAmount' => 5000.00,
+            '@NetBonusFrequency' => 'Yearly',
+        ]);
+
+        $this->assertSame(416.67, $income->netMonthlyBonus());
+    }
+
     /**
      * @test
      * @dataProvider nullIncomeInputProvider
