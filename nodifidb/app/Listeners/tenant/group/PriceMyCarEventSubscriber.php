@@ -3,7 +3,7 @@
 namespace App\Listeners\tenant\group;
 
 use App\Events\Lead\Created;
-use App\Nodifi\SMS\SendSMS;
+use App\Nodifi\Facades\SmsSender;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Facades\Log;
 
@@ -50,16 +50,11 @@ class PriceMyCarEventSubscriber implements ShouldQueue
         Log::info('LISTEN PriceMyCarEventSubscriber. Params: ', [$name, $mobile]);
 
         if (! empty($name) && empty(! $mobile)) {
-            $params = [
-                // 'sms_text'      =>  "Hi {$name},\nTo receive your Competitive finance quote, please click the link below.\n{$link}\n“No Cost, no obligation, and no impact to your credit score quote”.\nOnline Loans - Price my Car",
-                'sms_text'      =>  "Hi {$name},\nThank you for requesting a finance quote. One of the team members from Online Loans Team will be in touch with you shortly to discuss.",
-                'mobile_number' =>  $mobile,
-                'sender_id'     =>  self::SENDER,
-            ];
-
-            $smsClass = new SendSMS($params);
-
-            return $smsClass->send();
+            return SmsSender::send([
+                'sms_text' => __('sms.online_loans.leads_quote', ['name' => $name]),
+                'mobile_number' => $mobile,
+                'sender_id' => self::SENDER,
+            ]);
         }
     }
 
