@@ -11,9 +11,7 @@ use App\Nodifi\Lixi\Resources\Concerns\NormalisesPaymentFrequency;
 
 class Income extends LixiDataTransferObject
 {
-    use NormalisesPaymentFrequency {
-        toMonthly as baseToMonthly;
-    }
+    use NormalisesPaymentFrequency;
 
     /** @var float|int|null */
     public $bonusAmount;
@@ -150,17 +148,17 @@ class Income extends LixiDataTransferObject
 
     public function netMonthlyBonus(): ?float
     {
-        return $this->baseToMonthly($this->netBonusFrequency, $this->netBonusAmount);
+        return $this->toMonthly($this->netBonusFrequency, $this->netBonusAmount);
     }
 
     public function netMonthlyAmount(): ?float
     {
-        return $this->baseToMonthly($this->netSalaryFrequency, $this->netSalaryAmount);
+        return $this->toMonthly($this->netSalaryFrequency, $this->netSalaryAmount);
     }
 
     public function netMonthlyCommission(): float
     {
-        return $this->baseToMonthly($this->netCommissionFrequency, $this->netCommissionAmount);
+        return $this->toMonthly($this->netCommissionFrequency, $this->netCommissionAmount);
     }
 
     public function netMonthlyOvertime(): float
@@ -188,6 +186,6 @@ class Income extends LixiDataTransferObject
             [$this->permanentAllowanceFrequency, $this->permanentAllowanceAmount],
         ])
             ->reject(fn ($allowance) => count(array_filter($allowance)) !== 2)
-            ->bcsum(fn ($allowance) => $this->baseToMonthly(...$allowance));
+            ->bcsum(fn ($allowance) => $this->toMonthly(...$allowance));
     }
 }
