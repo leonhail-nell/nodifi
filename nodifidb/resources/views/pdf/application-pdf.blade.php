@@ -907,7 +907,7 @@
 
                                     ?>
 
-                                    <!-- Bryan -->
+                                    <!-- FLX-8106 -->
 
                                     @if(isset($pdfData['Assets and Liabilities']['Business']))
                                         <div class="sub-content" style="margin-top: 30px;">
@@ -1020,83 +1020,8 @@
                                                     </tr>
                                                 </table>
                                             </div>
-                                    @endif
-
-                                    @if(isset($pdfData['Liabilities']['Business']))
-                                        <div class="sub-content" style="margin-top: 30px;">
-                                            <div class="title">
-                                                <table style="width: 100%">
-                                                    <tr>
-                                                        <td style="width: 50%">Liabilities</td>
-                                                        <td style="width: 50%; text-align: right; padding-right: 10px;">
-                                                        {{$business_name}}
-                                                        </td>
-                                                    </tr>
-                                                </table>
-                                            </div>
-                                            <div class="data">
-                                                <table class="general-pages">
-
-                                                    <tr>
-                                                        <td style="width: 5%">ID</td>
-                                                        <td style="width: 10%">Link</td>
-                                                        <td style="width: 55%">Asset Type and Description</td>
-                                                        <td style="width: 10%; text-align:center;">Borrowed / Limit</td>
-                                                        <td style="width: 10%; text-align:center;">Amount Owing</td>
-                                                        <td style="width: 10%; text-align:right;">Monthly Payment</td>
-                                                    </tr>
-
-                                                    @foreach($pdfData['Liabilities']['Business'] as $key => $liability)
-                                                        <tr>
-                                                            <td class="td-text">{{$liability['Id']}}</td>
-                                                            <td class="td-text">{{$liability['Link']}}</td>
-                                                            <td class="td-text">
-                                                                <div>{{$liability['Type']}}</div>
-                                                            </td class="td-text">
-                                                            <td class="td-text" style="text-align:center;">{{$liability['Credit Limit'] ? $liability['Credit Limit'] : '-'}}</td>
-                                                            <td class="td-text" style="text-align:center;">{{$liability['Amount'] ? $liability['Amount'] : '-'}}</td>
-                                                            <td class="td-text" style="text-align:right;">{{$liability['Monthly Payment'] ? $liability['Monthly Payment'] : '-'}}</td>
-                                                        </tr>
-                                                    @endforeach
-
-                                                </table>
-                                            </div>
-                                            <div class="data-footer">
-                                                <table style="width: 100%;">
-                                                    <tr>
-                                                        <td style="width: 30%;">
-                                                            <div>
-                                                                Combined Borrowed / Limits
-                                                            </div>
-                                                            <div>
-                                                                {{$pdfData['Liabilities']['Combined Amount Owing']['Business']['Combined Credit Limits'] ? $pdfData['Liabilities']['Combined Amount Owing']['Business']['Combined Credit Limits'] : '-'}}
-                                                            </div>
-                                                        </td>
-                                                        <td style="width: 32%; text-align: center;">
-                                                            <div>
-                                                                Combined Amount Owing
-                                                            </div>
-                                                            <div>
-                                                                {{$pdfData['Liabilities']['Combined Amount Owing']['Business']['Combined Amount Owing'] ? $pdfData['Liabilities']['Combined Amount Owing']['Business']['Combined Amount Owing'] : '-'}}
-                                                            </div>
-                                                        </td>
-                                                        <td style="width: 33%;">
-                                                            <div class="right">
-                                                                <div>
-                                                                    Combined Monthly Payment
-                                                                </div>
-                                                                <div class="right">
-                                                                    {{$pdfData['Liabilities']['Combined Amount Owing']['Business']['Combined Monthly Payment'] ? $pdfData['Liabilities']['Combined Amount Owing']['Business']['Combined Monthly Payment'] : '-'}}
-                                                                </div>
-                                                            </div>
-                                                        </td>
-                                                    </tr>
-                                                </table>
-                                            </div>
                                         </div>
                                     @endif
-
-                                    <!-- Bryan -->
 
                                 @endif
                             @endif
@@ -2294,27 +2219,27 @@
                                                         </div>
                                                     </td>
                                                     <td style="width: 10%; padding: 10px;">
-                                                        <div style="height: 40px;">
+                                                        <div>
                                                             {{isset($all[$i]['Owners']) ? $all[$i]['Owners'] : '-'}}
                                                         </div>
                                                     </td>
                                                     <td style="width: 10%; padding: 10px;"> 
-                                                        <div style="height: 40px;">
+                                                        <div>
                                                             <div>{{isset($all[$i]['Asset Value']) ? '$ '.number_format($all[$i]['Asset Value']) : '-'}}</div>
                                                         </div>
                                                     </td>
                                                     <td style="width: 10%; padding: 10px;">
-                                                        <div style="height: 40px;">
+                                                        <div>
                                                             {{isset($all[$i]['Credit Limit']) ? '$ '.number_format($all[$i]['Credit Limit']) : '-'}}
                                                         </div>
                                                     </td>
                                                     <td style="width: 10%; padding: 10px;">
-                                                        <div style="height: 40px;">
+                                                        <div>
                                                             {{isset($all[$i]['Amount Owing']) ? '$ '.number_format($all[$i]['Amount Owing']) : '-'}}
                                                         </div>
                                                     </td>
                                                     <td style="width: 10%; padding: 10px;">
-                                                        <div style="height: 40px;">
+                                                        <div>
                                                             {{isset($all[$i]['Monthly Payment']) ? '$ '.number_format($all[$i]['Monthly Payment']) : '-'}}
                                                         </div>
                                                     </td>
@@ -2327,17 +2252,17 @@
                                             <table style="width: 100%; table-layout: fixed;">
                                                 <tr>
                                                     <td style="width: 30%; padding: 10px;">
-                                                        <div style="height: 40px;">
+                                                        <div>
                                                             {{isset($all[$i]['Type']) ? $all[$i]['Type'] : '-'}}
                                                         </div>
                                                     </td>
                                                     <td style="width: 50%; padding: 10px;">
-                                                        <div style="height: 40px;">
+                                                        <div>
                                                             {{isset($all[$i]['Owners']) ? $all[$i]['Owners'] : '-'}}
                                                         </div>
                                                     </td>
                                                     <td style="width: 20%;padding: 10px;text-align:right;">
-                                                        <div style="height: 40px;">
+                                                        <div>
                                                             {{isset($all[$i]['Amount']) ? $all[$i]['Amount'] : '$0'}}
                                                         </div>
                                                     </td>
