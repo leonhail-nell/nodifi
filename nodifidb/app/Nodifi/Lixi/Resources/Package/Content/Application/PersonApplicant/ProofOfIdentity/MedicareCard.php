@@ -2,8 +2,8 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\ProofOfIdentity;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\MedicareCardColour;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 
 class MedicareCard extends LixiDataTransferObject
 {

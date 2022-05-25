@@ -2,9 +2,9 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis\Preferences\RepaymentTypeDetails;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\Importance;
 use App\Nodifi\Lixi\Enum\YesNo;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis\Preferences\RepaymentTypeDetails\InterestInAdvance\Reason;
 
 class InterestInAdvance extends LixiDataTransferObject

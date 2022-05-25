@@ -2,8 +2,8 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\PowerOfAttorneyType;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 
 class PowerOfAttorney extends LixiDataTransferObject
 {

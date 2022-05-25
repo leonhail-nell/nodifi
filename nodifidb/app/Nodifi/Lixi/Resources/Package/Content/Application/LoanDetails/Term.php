@@ -2,13 +2,13 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Enum\InterestType;
 use App\Nodifi\Lixi\Enum\LoanTermUnits;
 use App\Nodifi\Lixi\Enum\PaymentType;
 use App\Nodifi\Lixi\Enum\TotalTermType;
 use App\Nodifi\Lixi\Enum\YesNo;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Types\Duration;
 use Carbon\CarbonImmutable;
 

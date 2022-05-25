@@ -2,9 +2,9 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\Encumbrance;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Enum\EncumbranceInFavourOfCapacity;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 
 class InFavourOf extends LixiDataTransferObject
 {

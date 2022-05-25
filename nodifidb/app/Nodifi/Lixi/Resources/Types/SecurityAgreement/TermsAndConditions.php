@@ -2,8 +2,8 @@
 
 namespace App\Nodifi\Lixi\Resources\Types\SecurityAgreement;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\Sequenced;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 
 class TermsAndConditions extends LixiDataTransferObject
 {

@@ -2,9 +2,9 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\EquityRelease;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\InstalmentsFrequency;
 use App\Nodifi\Lixi\Enum\YesNo;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 
 class Instalments extends LixiDataTransferObject
 {

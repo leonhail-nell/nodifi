@@ -2,11 +2,11 @@
 
 namespace App\Nodifi\Lixi\Resources\Types;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\Enum\SurplusFundsDisbursementMethod;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\FinancialAccount;
 use App\Nodifi\Lixi\Resources\PersonName;
 use App\Nodifi\Lixi\Resources\Types\FundsDisbursement\BillerDetails;

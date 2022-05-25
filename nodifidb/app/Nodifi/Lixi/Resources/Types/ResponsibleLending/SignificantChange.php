@@ -2,12 +2,11 @@
 
 namespace App\Nodifi\Lixi\Resources\Types\ResponsibleLending;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\Enum\SignificantChange;
-use DateTimeImmutable;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use Carbon\CarbonImmutable;
 
 class SignificantChange extends LixiDataTransferObject

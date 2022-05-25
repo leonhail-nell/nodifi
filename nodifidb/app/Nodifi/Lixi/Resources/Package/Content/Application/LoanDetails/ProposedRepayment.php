@@ -2,11 +2,11 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Enum\PaymentTiming;
 use App\Nodifi\Lixi\Enum\ProposedRepaymentMethod;
 use App\Nodifi\Lixi\Enum\YesNo;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\ProposedRepayment\CreditCard;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\ProposedRepayment\StructuredPayments;
 use App\Nodifi\Lixi\Resources\Types\FinancialAccount;

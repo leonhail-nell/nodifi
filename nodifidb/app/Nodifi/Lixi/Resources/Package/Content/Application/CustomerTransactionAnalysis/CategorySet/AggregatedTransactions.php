@@ -2,11 +2,11 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\CustomerTransactionAnalysis\CategorySet;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\Enum\AggregatedTransactionsCategoryType;
 use App\Nodifi\Lixi\Enum\TransactionType;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 
 class AggregatedTransactions extends LixiDataTransferObject
 {

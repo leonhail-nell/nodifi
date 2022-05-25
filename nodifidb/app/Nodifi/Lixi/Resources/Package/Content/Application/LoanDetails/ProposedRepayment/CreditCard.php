@@ -2,10 +2,10 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\ProposedRepayment;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\CreditCardType;
 use App\Nodifi\Lixi\Enum\MmMonth;
 use App\Nodifi\Lixi\Enum\YyYear;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 
 class CreditCard extends LixiDataTransferObject
 {

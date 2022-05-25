@@ -2,8 +2,8 @@
 
 namespace App\Nodifi\Lixi\Resources\Types\ResponsibleLending\Mitigant;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\YesNo;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 
 class SaleOfAssets extends LixiDataTransferObject
 {

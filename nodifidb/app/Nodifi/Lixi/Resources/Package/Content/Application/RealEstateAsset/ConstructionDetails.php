@@ -2,12 +2,12 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Enum\BuilderType;
 use App\Nodifi\Lixi\Enum\ConstructionType;
 use App\Nodifi\Lixi\Enum\LandValueEstimateBasis;
 use App\Nodifi\Lixi\Enum\YesNo;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\ConstructionDetails\BuilderLicence;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\ConstructionDetails\OwnerBuilderExperience;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\ConstructionDetails\QuantitySurveyor;

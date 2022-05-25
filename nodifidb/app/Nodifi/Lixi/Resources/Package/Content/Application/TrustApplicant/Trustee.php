@@ -2,10 +2,9 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\TrustApplicant;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
-use DateTimeImmutable;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use Carbon\CarbonImmutable;
 
 class Trustee extends LixiDataTransferObject

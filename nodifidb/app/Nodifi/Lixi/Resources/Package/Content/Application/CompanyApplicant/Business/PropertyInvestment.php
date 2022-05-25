@@ -2,8 +2,8 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\Business;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\YesNoIntent;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 
 class PropertyInvestment extends LixiDataTransferObject
 {

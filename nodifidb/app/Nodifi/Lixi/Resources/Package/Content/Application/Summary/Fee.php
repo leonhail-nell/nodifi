@@ -2,7 +2,6 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\Summary;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
@@ -12,6 +11,7 @@ use App\Nodifi\Lixi\Enum\FeeType;
 use App\Nodifi\Lixi\Enum\FrequencyFull;
 use App\Nodifi\Lixi\Enum\PayFeesFrom;
 use App\Nodifi\Lixi\Enum\YesNo;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Summary\Fee\CreditCard;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Summary\Fee\Percentage;
 use App\Nodifi\Lixi\Resources\Types\Duration;

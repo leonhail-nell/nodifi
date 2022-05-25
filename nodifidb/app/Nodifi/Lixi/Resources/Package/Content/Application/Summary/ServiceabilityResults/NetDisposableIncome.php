@@ -2,8 +2,8 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\Summary\ServiceabilityResults;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\FrequencyShort;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 
 class NetDisposableIncome extends LixiDataTransferObject
 {

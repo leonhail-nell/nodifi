@@ -10,6 +10,7 @@ use App\Nodifi\Lixi\Enum\UsageUnitOfMeasurement;
 use App\Nodifi\Lixi\Enum\VehicleSubtype;
 use App\Nodifi\Lixi\Enum\VehicleType;
 use App\Nodifi\Lixi\LixiDataTransferObject;
+use App\Nodifi\Lixi\Resources\Contracts\AssetDescriptor;
 use Carbon\CarbonImmutable;
 
 class MotorVehicle extends LixiDataTransferObject implements AssetDescriptor

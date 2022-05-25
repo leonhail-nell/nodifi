@@ -2,13 +2,13 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\Enum\PlanType;
 use App\Nodifi\Lixi\Enum\TenureType;
 use App\Nodifi\Lixi\Enum\TitleSystem;
 use App\Nodifi\Lixi\Enum\YesNo;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 
 class Title extends LixiDataTransferObject
 {

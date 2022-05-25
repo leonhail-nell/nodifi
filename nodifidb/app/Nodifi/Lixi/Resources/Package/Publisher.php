@@ -2,8 +2,8 @@
 
 namespace App\Nodifi\Lixi\Resources\Package;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Package\Publisher\Software;
 use App\Nodifi\Lixi\Resources\Types\Phone;
 use Carbon\CarbonImmutable;

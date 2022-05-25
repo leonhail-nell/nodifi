@@ -2,8 +2,8 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\Household\Dependant;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\Sequenced;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 
 class FinancialProvider extends LixiDataTransferObject
 {

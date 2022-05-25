@@ -2,9 +2,9 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\Overview;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\DiscountReason;
 use App\Nodifi\Lixi\Enum\FinancialInstitution;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 
 class PricingDetails extends LixiDataTransferObject
 {

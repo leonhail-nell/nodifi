@@ -2,10 +2,10 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\Enum\VariationType;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\AccountVariation\AddBorrower;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\AccountVariation\AddGuarantee;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\AccountVariation\AddGuaranteeSecurity;

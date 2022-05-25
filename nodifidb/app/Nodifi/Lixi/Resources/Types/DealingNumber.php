@@ -2,10 +2,10 @@
 
 namespace App\Nodifi\Lixi\Resources\Types;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\Enum\AuState;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 
 class DealingNumber extends LixiDataTransferObject
 {

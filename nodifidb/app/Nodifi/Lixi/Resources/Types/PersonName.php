@@ -2,8 +2,8 @@
 
 namespace App\Nodifi\Lixi\Resources\Types;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\NameTitle;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 
 class PersonName extends LixiDataTransferObject
 {

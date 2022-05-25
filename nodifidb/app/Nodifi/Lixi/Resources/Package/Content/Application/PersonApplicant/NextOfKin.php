@@ -2,8 +2,8 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\KinRelationship;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 
 class NextOfKin extends LixiDataTransferObject
 {

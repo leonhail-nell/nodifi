@@ -2,8 +2,8 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedPerson;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\AnzscoOccupationCode;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 
 class Employment extends LixiDataTransferObject
 {

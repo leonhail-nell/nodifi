@@ -2,9 +2,9 @@
 
 namespace App\Nodifi\Lixi\Resources\Types;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\DocumentationInstructionsMethod;
 use App\Nodifi\Lixi\Enum\SendDocumentsTo;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 
 class DocumentationInstructions extends LixiDataTransferObject
 {

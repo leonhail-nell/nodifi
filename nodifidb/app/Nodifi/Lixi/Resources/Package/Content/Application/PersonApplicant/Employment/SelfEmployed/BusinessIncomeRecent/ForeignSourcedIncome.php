@@ -2,8 +2,8 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\SelfEmployed\BusinessIncomeRecent;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\CurrencyCode;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 
 class ForeignSourcedIncome extends LixiDataTransferObject
 {

@@ -2,11 +2,10 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Enum\IndependentAdviceTypeRequired;
-use DateTimeImmutable;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use Carbon\CarbonImmutable;
 
 class IndependentAdvice extends LixiDataTransferObject

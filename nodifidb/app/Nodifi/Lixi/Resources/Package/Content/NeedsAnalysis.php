@@ -2,10 +2,10 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\Enum\PrimaryPurposeLoanPurpose;
 use App\Nodifi\Lixi\Enum\YesNo;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis\BenefitToApplicants;
 use App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis\ClientMandateDetails;
 use App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis\CoApplicantInterview;

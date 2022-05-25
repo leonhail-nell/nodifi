@@ -2,8 +2,8 @@
 
 namespace App\Nodifi\Lixi\Resources\Types\Signature;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\CapacityType;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 
 class Capacity extends LixiDataTransferObject
 {

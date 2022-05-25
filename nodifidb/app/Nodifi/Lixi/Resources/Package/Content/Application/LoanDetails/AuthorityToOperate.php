@@ -2,8 +2,8 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\MethodOfOperation;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 
 class AuthorityToOperate extends LixiDataTransferObject
 {

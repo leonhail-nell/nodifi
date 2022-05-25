@@ -2,7 +2,6 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
@@ -11,6 +10,7 @@ use App\Nodifi\Lixi\Enum\InterestChargeFrequency;
 use App\Nodifi\Lixi\Enum\LoanType;
 use App\Nodifi\Lixi\Enum\StatementCycle;
 use App\Nodifi\Lixi\Enum\YesNo;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\AuthorityToOperate;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\Borrowers;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\BulkReduction;

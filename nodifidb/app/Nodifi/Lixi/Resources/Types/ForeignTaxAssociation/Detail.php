@@ -2,11 +2,11 @@
 
 namespace App\Nodifi\Lixi\Resources\Types\ForeignTaxAssociation;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Enum\CountryCode;
 use App\Nodifi\Lixi\Enum\ForeignTaxAssociationStatus;
 use App\Nodifi\Lixi\Enum\TinNotProvidedReason;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 
 class Detail extends LixiDataTransferObject
 {

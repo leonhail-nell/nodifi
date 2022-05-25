@@ -2,7 +2,6 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
@@ -11,6 +10,7 @@ use App\Nodifi\Lixi\Enum\EmploymentStatus;
 use App\Nodifi\Lixi\Enum\ForeignEmployedBasis;
 use App\Nodifi\Lixi\Enum\IncomeStatusOnOrBeforeSettlement;
 use App\Nodifi\Lixi\Enum\YesNo;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\ForeignEmployed\Income;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\ForeignEmployed\RelatedEmployer;
 use App\Nodifi\Lixi\Resources\Types\Duration;

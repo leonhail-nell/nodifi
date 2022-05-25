@@ -2,8 +2,8 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Publisher;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\Sequenced;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 
 class RelatedSoftware extends LixiDataTransferObject
 {

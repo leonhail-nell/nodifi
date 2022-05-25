@@ -11,6 +11,7 @@ use App\Nodifi\Lixi\Enum\GoodToBeUsedLocation;
 use App\Nodifi\Lixi\Enum\LandAreaUnits;
 use App\Nodifi\Lixi\Enum\UsageUnitOfMeasurement;
 use App\Nodifi\Lixi\LixiDataTransferObject;
+use App\Nodifi\Lixi\Resources\Contracts\AssetDescriptor;
 use Carbon\CarbonImmutable;
 
 class AgriculturalAsset extends LixiDataTransferObject implements AssetDescriptor

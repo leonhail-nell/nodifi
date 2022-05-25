@@ -2,8 +2,8 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\FinancialAsset;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\ShareType;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 
 class Shares extends LixiDataTransferObject
 {

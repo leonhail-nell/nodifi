@@ -2,11 +2,11 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\Enum\DepositAccountType;
 use App\Nodifi\Lixi\Enum\StatementCycle;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\DepositAccountDetails\Commission;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\DepositAccountDetails\Package;
 use App\Nodifi\Lixi\Resources\Types\DocumentationInstructions;

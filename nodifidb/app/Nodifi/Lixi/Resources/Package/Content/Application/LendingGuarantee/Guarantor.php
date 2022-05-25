@@ -2,12 +2,12 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\LendingGuarantee;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Enum\DocumentationDeliveryMethod;
 use App\Nodifi\Lixi\Enum\GuarantorAccess;
 use App\Nodifi\Lixi\Enum\IndependentAdviceTypeRequired;
 use App\Nodifi\Lixi\Enum\YesNo;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\LendingGuarantee\Guarantor\Interview;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\LendingGuarantee\Guarantor\LoanWriterConfirmations;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\LendingGuarantee\Guarantor\SecurityGuarantee;

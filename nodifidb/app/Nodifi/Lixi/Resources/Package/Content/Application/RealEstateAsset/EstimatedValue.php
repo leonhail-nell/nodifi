@@ -2,11 +2,10 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Enum\EstimateBasisRealEstateAsset;
 use App\Nodifi\Lixi\Enum\EstimateMethodology;
-use DateTimeImmutable;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use Carbon\CarbonImmutable;
 
 class EstimatedValue extends LixiDataTransferObject

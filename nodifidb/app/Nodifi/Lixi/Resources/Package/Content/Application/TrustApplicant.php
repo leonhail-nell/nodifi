@@ -2,7 +2,6 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
@@ -12,6 +11,7 @@ use App\Nodifi\Lixi\Enum\OecdCRSStatus;
 use App\Nodifi\Lixi\Enum\TrustPurpose;
 use App\Nodifi\Lixi\Enum\TrustStructure;
 use App\Nodifi\Lixi\Enum\YesNo;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\TrustApplicant\Business;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\TrustApplicant\Contact;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\TrustApplicant\DeclaredIncome;

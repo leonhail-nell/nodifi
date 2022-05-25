@@ -2,8 +2,8 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\Summary\Fee;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\CalculationBasis;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 
 class Percentage extends LixiDataTransferObject
 {

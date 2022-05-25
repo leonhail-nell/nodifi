@@ -2,9 +2,9 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\RuralType;
 use App\Nodifi\Lixi\Enum\RuralUsage;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 
 class Rural extends LixiDataTransferObject
 {

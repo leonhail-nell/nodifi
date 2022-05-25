@@ -2,8 +2,8 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\YesNo;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\EquityRelease\AccommodationBond;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\EquityRelease\Amount;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\EquityRelease\Instalments;

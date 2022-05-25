@@ -2,9 +2,9 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedPerson;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Enum\ContactEmailType;
 use App\Nodifi\Lixi\Enum\PreferredContactPerson;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Types\Phone;
 
 class Contact extends LixiDataTransferObject

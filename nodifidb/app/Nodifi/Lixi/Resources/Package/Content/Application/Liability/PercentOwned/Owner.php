@@ -2,9 +2,9 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\Liability\PercentOwned;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Enum\ApplicantType;
+use App\Nodifi\Lixi\LixiDataTransferObject;
 
 class Owner extends LixiDataTransferObject
 {
