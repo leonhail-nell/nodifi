@@ -295,10 +295,9 @@ trait AppPDF
 
     public static function formatMoney($amount)
     {
-        if ($amount) {
-            return '$'.number_format((int) $amount);
-        }
-
+        
+        return (blank($amount)) ? 0 : '$'.number_format((int) $amount);
+        
     }
 
     public static function formatDate($date)
@@ -772,4 +771,14 @@ trait AppPDF
 
         return include $basePath;
     }
+    
+    public static function sanitizeEmptyString($data) : array
+    {
+        array_walk_recursive($data,function(&$item, $key) {
+            $item = blank($item) ? 0 : $item;
+        });
+
+        return $data;
+    }
+    
 }
