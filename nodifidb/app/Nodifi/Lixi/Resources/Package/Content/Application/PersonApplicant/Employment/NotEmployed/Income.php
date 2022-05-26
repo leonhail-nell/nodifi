@@ -2,7 +2,7 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\NotEmployed;
 
-use App\Nodifi\Enum\Kinds\Income as KindsIncome;
+use App\Nodifi\Enum\Kinds\Income as IncomeKind;
 use App\Nodifi\Lixi\Enum\FrequencyShort;
 use App\Nodifi\Lixi\Enum\ProofCodeNotEmployed;
 use App\Nodifi\Lixi\Enum\YesNo;
@@ -109,27 +109,27 @@ class Income extends LixiDataTransferObject
     {
         return collect([
             [
-                'kind' => KindsIncome::centrelink()->value,
+                'kind' => IncomeKind::centrelink()->value,
                 'amount' => $this->netGovernmentBenefitsAmount,
                 'frequency' => $this->netGovernmentBenefitsFrequency,
             ],
             [
-                'kind' => KindsIncome::newstart()->value,
+                'kind' => IncomeKind::newstart()->value,
                 'amount' => $this->netNewstartAllowanceAmount,
                 'frequency' => $this->netNewstartAllowanceFrequency,
             ],
             [
-                'kind' => KindsIncome::otherBenefits()->value,
+                'kind' => IncomeKind::otherBenefits()->value,
                 'amount' => $this->netOtherIncomeAmount,
                 'frequency' => $this->netOtherIncomeFrequency,
             ],
             [
-                'kind' => KindsIncome::privatePension()->value,
+                'kind' => IncomeKind::privatePension()->value,
                 'amount' => $this->netPrivatePensionAmount,
                 'frequency' => $this->netPrivatePensionFrequency,
             ],
             [
-                'kind' => KindsIncome::superannuation()->value,
+                'kind' => IncomeKind::superannuation()->value,
                 'amount' => $this->netSuperannuationAmount,
                 'frequency' => $this->netSuperannuationFrequency,
             ],
