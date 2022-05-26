@@ -34,7 +34,7 @@
         }
 
         .font-heavy {
-            font-weight: 600;
+            font-weight: 600 !important;
         }
     </style>
 
@@ -980,7 +980,7 @@
                                                                     <div class="combined-title">Combined <br> Asset Value</div>
                                                                 </div>
                                                                 <div class="combined-value text-right">
-                                                                {{ isset($pdfData['Assets and Liabilities']['Combined Values']['Business']['Combined Asset Values']) ? $pdfData['Assets and Liabilities']['Combined Values']['Business']['Combined Asset Values'] : '' }}
+                                                                {{ isset($pdfData['Assets and Liabilities']['Combined Values']['Business']['Combined Asset Values']) ? $pdfData['Assets and Liabilities']['Combined Values']['Business']['Combined Asset Values'] : '-' }}
                                                                 </div>
                                                             </div>
                                                         </td>
@@ -990,7 +990,7 @@
                                                                     <div class="combined-title">Combined <br> Borrowed Limits </div>
                                                                 </div>
                                                                 <div class="combined-value text-right">
-                                                                    {{ isset($pdfData['Assets and Liabilities']['Combined Values']['Business']['Combined Credit Limits']) ? $pdfData['Assets and Liabilities']['Combined Values']['Business']['Combined Credit Limits'] : '' }}
+                                                                    {{ isset($pdfData['Assets and Liabilities']['Combined Values']['Business']['Combined Credit Limits']) ? $pdfData['Assets and Liabilities']['Combined Values']['Business']['Combined Credit Limits'] : '-' }}
                                                                 </div>
                                                             </div>
                                                         </td>
@@ -1000,7 +1000,7 @@
                                                                     <div class="combined-title">Combined <br> Amount Owing </div>
                                                                 </div>
                                                                 <div class="combined-value text-right">
-                                                                    {{ isset($pdfData['Assets and Liabilities']['Combined Values']['Business']['Combined Amount Owing']) ? $pdfData['Assets and Liabilities']['Combined Values']['Business']['Combined Amount Owing'] : '' }}
+                                                                    {{ isset($pdfData['Assets and Liabilities']['Combined Values']['Business']['Combined Amount Owing']) ? $pdfData['Assets and Liabilities']['Combined Values']['Business']['Combined Amount Owing'] : '-' }}
                                                             </div>
                                                         </td>
                                                         <td style="width: 20%;">
@@ -1009,7 +1009,7 @@
                                                                     <div class="combined-title">Combined <br> Monthly Payment </div>
                                                                 </div>
                                                                 <div class="combined-value text-right">
-                                                                {{ isset($pdfData['Assets and Liabilities']['Combined Values']['Business']['Combined Monthly Payment']) ? $pdfData['Assets and Liabilities']['Combined Values']['Business']['Combined Monthly Payment'] : '' }}
+                                                                {{ isset($pdfData['Assets and Liabilities']['Combined Values']['Business']['Combined Monthly Payment']) ? $pdfData['Assets and Liabilities']['Combined Values']['Business']['Combined Monthly Payment'] : '-' }}
                                                             </div>
                                                         </td>
                                                     </tr>
