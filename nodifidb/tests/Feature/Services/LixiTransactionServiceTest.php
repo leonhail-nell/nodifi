@@ -3,8 +3,11 @@
 namespace Tests\Feature\Services;
 
 use App\Events\Services\TriggeredService;
+use App\Http\Helpers\JsonApi\Resources;
+use App\User;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Storage;
+use Laravel\Passport\Passport;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\TenantedTestCase;
 
@@ -21,7 +24,7 @@ class LixiTransactionServiceTest extends TenantedTestCase
             ->postJson(route('run-service', 'lixi-transaction'), [
                 'lixi' => $this->fixture('lixi/package/mycrm-2521439'),
             ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertOk();
+            ->assertCreated();
 
         Event::assertDispatched(TriggeredService::class, function (TriggeredService $event) {
             return $event->eventName === 'run.lixiTransaction';
@@ -69,6 +72,46 @@ class LixiTransactionServiceTest extends TenantedTestCase
 
         // This ensures we are only ever storing the *encrypted* Lixi package
         $this->assertStringNotContainsString('"lixi"', Storage::get($key));
+    }
+
+    /** @test */
+    public function it_creates_an_application_resource_for_a_valid_package()
+    {
+        Storage::fake();
+        Event::fake(TriggeredService::class);
+
+        $actor = tap($this->resolveActor('admin'), function (User $actor) {
+            Passport::actingAs($actor = $this->resolveActor('admin'));
+
+            $actor->load('groups');
+        });
+
+        $response = $this
+            ->withoutExceptionHandling()
+            ->postJson(route('run-service', 'lixi-transaction'), [
+                'lixi' => $this->fixture('lixi/package/mycrm-2521439'),
+            ])
+            ->assertCreated();
+
+        /** @var \App\Models\Application\Application $application */
+        $application = Resources::getModel('applications')
+            ->with('owner', 'group', 'addresses', 'people', 'businesses', 'liabilities', 'assets')
+            ->firstWhere('guid', $response->json('application.guid'));
+
+        $this->assertNotNull($application);
+        $this->assertTrue($application->owner->is($actor));
+        $this->assertTrue($application->group->is($actor->groups->first()));
+
+        $this->assertSame(5, $application->addresses->count());
+        $this->assertSame(2, $application->people->count());
+        $this->assertSame(1, $application->businesses->count());
+        $this->assertSame(8, $application->liabilities->count());
+        $this->assertSame(11, $application->assets->count());
+
+        ray($application->toArray());
+
+        // Don't store the pacakge on successful ingest
+        Storage::assertMissing("lixi-request-{$response->headers->get('X-Request-ID')}");
     }
 
     public function invalidPackageProvider(): iterable
