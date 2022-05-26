@@ -41,7 +41,10 @@ class LixiTransactionServiceTest extends TenantedTestCase
 
         Event::assertNotDispatched(TriggeredService::class);
 
-        Storage::assertExists("lixi-request-{$response->headers->get('X-Request-ID')}");
+        Storage::assertExists($key = "lixi-request-{$response->headers->get('X-Request-ID')}");
+
+        // This ensures we are only ever storing the *encrypted* Lixi package
+        $this->assertStringNotContainsString('"lixi"', Storage::get($key));
     }
 
     /**
@@ -62,7 +65,10 @@ class LixiTransactionServiceTest extends TenantedTestCase
 
         Event::assertNotDispatched(TriggeredService::class);
 
-        Storage::assertExists("lixi-request-{$response->headers->get('X-Request-ID')}");
+        Storage::assertExists($key = "lixi-request-{$response->headers->get('X-Request-ID')}");
+
+        // This ensures we are only ever storing the *encrypted* Lixi package
+        $this->assertStringNotContainsString('"lixi"', Storage::get($key));
     }
 
     public function invalidPackageProvider(): iterable
