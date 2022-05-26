@@ -12,6 +12,10 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Date;
 use PHPUnit\Framework\TestCase;
 
+/**
+ * @group Lixi
+ * @group Lixi-Resource
+ */
 class SelfEmployedTest extends TestCase
 {
     /** @test */

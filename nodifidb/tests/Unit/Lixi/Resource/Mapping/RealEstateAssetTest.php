@@ -6,6 +6,10 @@ use App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset;
 use Illuminate\Foundation\Testing\Assert;
 use Tests\Unit\Lixi\Resource\MappingTest;
 
+/**
+ * @group Lixi
+ * @group Lixi-Mapping
+ */
 class RealEstateAssetTest extends MappingTest
 {
     /** @test */

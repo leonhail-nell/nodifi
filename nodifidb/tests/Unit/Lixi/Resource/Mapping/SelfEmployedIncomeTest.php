@@ -5,6 +5,10 @@ namespace Tests\Unit\Lixi\Resource\Mapping;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\SelfEmployed\BusinessIncome;
 use Tests\Unit\Lixi\Resource\MappingTest;
 
+/**
+ * @group Lixi
+ * @group Lixi-Mapping
+ */
 class SelfEmployedIncomeTest extends MappingTest
 {
     /** @test */

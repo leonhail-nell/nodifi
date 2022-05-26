@@ -5,6 +5,10 @@ namespace Tests\Unit\Lixi\Resource;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\MotorVehicle;
 use PHPUnit\Framework\TestCase;
 
+/**
+ * @group Lixi
+ * @group Lixi-Resource
+ */
 class MotorVehicleTest extends TestCase
 {
     /** @test */

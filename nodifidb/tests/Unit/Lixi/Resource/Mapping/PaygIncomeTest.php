@@ -6,6 +6,10 @@ use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employ
 use Illuminate\Foundation\Testing\Assert;
 use Tests\Unit\Lixi\Resource\MappingTest;
 
+/**
+ * @group Lixi
+ * @group Lixi-Mapping
+ */
 class PaygIncomeTest extends MappingTest
 {
     /** @test */

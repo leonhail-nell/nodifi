@@ -7,6 +7,10 @@ use Illuminate\Foundation\Testing\Assert;
 use Illuminate\Support\Facades\Date;
 use Tests\Unit\Lixi\Resource\MappingTest;
 
+/**
+ * @group Lixi
+ * @group Lixi-Mapping
+ */
 class SelfEmployedTest extends MappingTest
 {
     /** @test */

@@ -6,6 +6,10 @@ use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\Fin
 use Illuminate\Support\Arr;
 use Tests\Unit\Lixi\Resource\MappingTest;
 
+/**
+ * @group Lixi
+ * @group Lixi-Mapping
+ */
 class FinancialAssetTest extends MappingTest
 {
     /** @test */

@@ -8,6 +8,10 @@ use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employ
 use Illuminate\Support\Facades\Date;
 use Tests\TestCase;
 
+/**
+ * @group Lixi
+ * @group Lixi-Resource
+ */
 class BusinessIncomeTest extends TestCase
 {
     /**

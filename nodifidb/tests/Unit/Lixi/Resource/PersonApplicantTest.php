@@ -8,6 +8,10 @@ use Illuminate\Support\Collection;
 use Tests\Concerns\HasPayloads;
 use Tests\TestCase;
 
+/**
+ * @group Lixi
+ * @group Lixi-Resource
+ */
 class PersonApplicantTest extends TestCase
 {
     use HasPayloads;
