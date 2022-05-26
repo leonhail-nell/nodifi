@@ -22,6 +22,16 @@
         .business td > div {
             font-size: 10px;
         }
+
+        .combined-title {
+            font-size: .8em;
+            margin-bottom: 5px;
+        }
+
+        .combined-value {
+            font-weight: bolder;
+            font-size: 1.1em;
+        }
     </style>
 
 </head>
@@ -976,44 +986,40 @@
                                                     <tr>
                                                         <td style="width: 20%;">&nbsp;</td>
                                                         <td style="width: 20%;">
-                                                            <div class="right">
+                                                            <div>
                                                                 <div class="text-right">
-                                                                    <div>Combined</div>
-                                                                    <div>Asset Value</div>
+                                                                    <div class="combined-title">Combined <br> Asset Value</div>
                                                                 </div>
-                                                                <div class="text-right">
+                                                                <div class="combined-value text-right">
                                                                 {{ isset($pdfData['Assets and Liabilities']['Combined Values']['Business']['Combined Asset Values']) ? $pdfData['Assets and Liabilities']['Combined Values']['Business']['Combined Asset Values'] : '' }}
                                                                 </div>
                                                             </div>
                                                         </td>
                                                         <td style="width: 20%;">
-                                                            <div class="text-right">
+                                                            <div>
                                                                 <div class="text-right">
-                                                                    <div>Combined</div>
-                                                                    <div>Borrowed Limits</div>
+                                                                    <div class="combined-title">Combined <br> Borrowed Limits </div>
                                                                 </div>
-                                                                <div class="text-right">
+                                                                <div class="combined-value text-right">
                                                                     {{ isset($pdfData['Assets and Liabilities']['Combined Values']['Business']['Combined Credit Limits']) ? $pdfData['Assets and Liabilities']['Combined Values']['Business']['Combined Credit Limits'] : '' }}
                                                                 </div>
                                                             </div>
                                                         </td>
                                                         <td style="width: 20%;">
-                                                            <div class="right">
+                                                            <div>
                                                                 <div class="text-right">
-                                                                    <div>Combined</div>
-                                                                    <div>Amount Owing</div>
+                                                                    <div class="combined-title">Combined <br> Amount Owing </div>
                                                                 </div>
-                                                                <div class="text-right">
+                                                                <div class="combined-value text-right">
                                                                     {{ isset($pdfData['Assets and Liabilities']['Combined Values']['Business']['Combined Amount Owing']) ? $pdfData['Assets and Liabilities']['Combined Values']['Business']['Combined Amount Owing'] : '' }}
                                                             </div>
                                                         </td>
                                                         <td style="width: 20%;">
-                                                            <div class="text-right">
+                                                            <div>
                                                                 <div class="text-right">
-                                                                    <div>Combined</div>
-                                                                    <div>Monthly Payment</div>
+                                                                    <div class="combined-title">Combined <br> Monthly Payment </div>
                                                                 </div>
-                                                                <div class="right">
+                                                                <div class="combined-value text-right">
                                                                 {{ isset($pdfData['Assets and Liabilities']['Combined Values']['Business']['Combined Monthly Payment']) ? $pdfData['Assets and Liabilities']['Combined Values']['Business']['Combined Monthly Payment'] : '' }}
                                                             </div>
                                                         </td>
@@ -2280,45 +2286,41 @@
                                             <tr>
                                                 <td style="width: 20%;">&nbsp;</td>
                                                 <td style="width: 20%;">
-                                                    <div class="right">
+                                                    <div>
                                                         <div class="text-right">
-                                                            <div>Combined</div>
-                                                            <div>Asset Value</div>
+                                                            <div class="combined-title">Combined <br/>Asset Value</div>
                                                         </div>
-                                                        <div class="text-right">
-                                                        {{ isset($all[$i]['Combined Asset Value']) ? $all[$i]['Combined Asset Value'] : '' }}
-                                                        </div>
-                                                    </div>
-                                                </td>
-                                                <td style="width: 20%;">
-                                                    <div class="text-right">
-                                                        <div class="text-right">
-                                                            <div>Combined</div>
-                                                            <div>Borrowed Limits</div>
-                                                        </div>
-                                                        <div class="text-right">
-                                                            {{ isset($all[$i]['Combined Credit Limits']) ? $all[$i]['Combined Credit Limits'] : '' }}
+                                                        <div class="text-right combined-value">
+                                                        {{ isset($all[$i]['Combined Asset Value']) ? $all[$i]['Combined Asset Value'] : '-' }}
                                                         </div>
                                                     </div>
                                                 </td>
                                                 <td style="width: 20%;">
-                                                    <div class="right">
+                                                    <div>
                                                         <div class="text-right">
-                                                            <div>Combined</div>
-                                                            <div>Amount Owing</div>
+                                                            <div class="combined-title">Combined <br/>Borrowed Limits</div>
                                                         </div>
-                                                        <div class="text-right">
-                                                            {{ isset($all[$i]['Combined Amount Owing']) ? $all[$i]['Combined Amount Owing'] : '' }}
+                                                        <div class="text-right combined-value">
+                                                            {{ isset($all[$i]['Combined Credit Limits']) ? $all[$i]['Combined Credit Limits'] : '-' }}
+                                                        </div>
                                                     </div>
                                                 </td>
                                                 <td style="width: 20%;">
-                                                    <div class="text-right">
+                                                    <div>
                                                         <div class="text-right">
-                                                            <div>Combined</div>
-                                                            <div>Monthly Payment</div>
+                                                            <div class="combined-title">Combined <br/>Amount Owing</div>
                                                         </div>
-                                                        <div class="right">
-                                                        {{ isset($all[$i]['Combined Monthly Payment']) ? $all[$i]['Combined Monthly Payment'] : '' }}
+                                                        <div class="text-right combined-value">
+                                                            {{ isset($all[$i]['Combined Amount Owing']) ? $all[$i]['Combined Amount Owing'] : '-' }}
+                                                    </div>
+                                                </td>
+                                                <td style="width: 20%;">
+                                                    <div>
+                                                        <div class="text-right">
+                                                            <div class="combined-title">Combined <br/>Monthly Payment</div>
+                                                        </div>
+                                                        <div class="text-right combined-value">
+                                                        {{ isset($all[$i]['Combined Monthly Payment']) ? $all[$i]['Combined Monthly Payment'] : '-' }}
                                                     </div>
                                                 </td>
                                             </tr>
@@ -2331,11 +2333,11 @@
                                             <tr>
                                                 <td style="width: 20%;"></td>
                                                 <td style="width: 80%;">
-                                                    <div class="right">
-                                                        <div>
+                                                    <div class="text-right">
+                                                        <div class="combined-title">
                                                             Combined General Monthly Expenses
                                                         </div>
-                                                        <div class="right">
+                                                        <div class="combined-value text-right">
                                                             {{$all[$i]['Combined-Expenses']}}
                                                         </div>
                                                     </div>
