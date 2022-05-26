@@ -28,26 +28,13 @@
                                     "id": "1"
                                 }
                             },
-                            "users": {
-                                "data": [
-                                    {
-                                        "meta": {
-                                            "data-excluded": 1
-                                        },
-                                        "links": {
-                                            "self": "http://medezi.nodifidb.test/api/v1/applications/1/relationships/users",
-                                            "related": "http://medezi.nodifidb.test/api/v1/applications/1/users"
-                                        }
-                                    }
-                                ]
-                            },
                             "loan": {
                                 "data": {
                                     "type": "loans",
                                     "id": "1"
                                 }
                             },
-                            ...........
+                            //...
                             "people": {
                                 "data": [
                                     {
@@ -56,7 +43,7 @@
                                     }
                                 ]
                             },
-                            ............
+                            //...
                             "group": {
                                 "data": {
                                     "type": "groups",
@@ -111,359 +98,19 @@
                                     }
                                 ]
                             },
-                            "sub": {
+                            //...
+                            },
+                            "calculation": {
                                 "data": {
-                                    "type": "sub",
+                                    "type": "calculation",
                                     "id": "1"
                                 }
                             },
-                            ...........
-                            },
-                            "calculation": {
-                                "data": [
-                                    {
-                                        "type": "calculation",
-                                        "id": "1"
-                                    }
-                                ]
-                            },
-                            ...........
+                            //...
                         }
                     },
                     "included": [
-                        {
-                            "type": "users",
-                            "id": "1",
-                            "attributes": {
-                                "created-by-user-id": null,
-                                "active": 1,
-                                "username": "developer",
-                                "email": "developer@nodifi.com.au",
-                                "email-verified-at": "2022-03-25 05:48:20",
-                                "remember-token": "yes",
-                                "created-at": "2022-03-25 05:48:20",
-                                "updated-at": "2022-03-25 05:48:20"
-                            },
-                            "relationships": {
-                                "relationships": {
-                                    "user-setting": {
-                                        "data": {
-                                            "type": "user-settings",
-                                            "id": 1
-                                        }
-                                    },
-                                    "roles": [
-                                        {
-                                            "type": "roles",
-                                            "id": "5-1"
-                                        },
-                                        {
-                                            "type": "roles",
-                                            "id": "1-1"
-                                        }
-                                    ],
-                                    "groups": []
-                                }
-                            }
-                        },
-                        {
-                            "type": "user-setting",
-                            "id": "1",
-                            "attributes": {
-                                "settingable-id": 1,
-                                "settingable-type": "users",
-                                "bid": 0,
-                                "b2b": 1,
-                                "locked-rate": null,
-                                "locked-discount": null,
-                                "can-submit-app-own": 0,
-                                "can-submit-app-others": 0,
-                                "can-select-app-owner-own": 0,
-                                "can-select-app-owner-others": 0,
-                                "attach-to-users-on-applications-created": 0,
-                                "attach-to-users-on-applications-updated": 0,
-                                "can-select-app-commercial-funding": 0,
-                                "can-select-app-commercial-asset": 0,
-                                "can-select-app-consumer-personal": 0,
-                                "can-select-app-consumer-asset": 0,
-                                "can-select-scenario": 0,
-                                "can-select-tnf": 0,
-                                "can-select-quote": 0,
-                                "can-select-application": 0,
-                                "created-at": "2022-03-25 05:48:20",
-                                "updated-at": "2022-03-25 05:48:20"
-                            }
-                        },
-                        {
-                            "type": "loans",
-                            "id": "1",
-                            "attributes": {
-                                "kind-id": "2-5",
-                                "loan-type": "Asset Finance",
-                                "lead-purpose": null,
-                                "lead-loan-amount": null,
-                                "client-ideal-repayment": null,
-                                "requested-payment-frequency": null,
-                                "budgeted-payment-amount": null,
-                                "quoted-lender-selected": null,
-                                "quoted-term-months": null,
-                                "quoted-monthly-payments": null,
-                                "quoted-payment-terms": null,
-                                "quoted-naf": null,
-                                "quoted-balloon": null,
-                                "quoted-base-rate": null,
-                                "quoted-customer-rate": null,
-                                "quoted-broker-commission-inc-gst": null,
-                                "quoted-bank-fees": null,
-                                "quoted-broker-fee": null,
-                                "quoted-account-fee": null,
-                                "submission-comments": null,
-                                "sale-type": null,
-                                "sum-purchase-price": null,
-                                "bank-bsb-number": null,
-                                "bank-account-name": null,
-                                "bank-account-number": null,
-                                "personal-loan-reason": null,
-                                "requested-broker-fee": null,
-                                "requested-writing-rate": null,
-                                "customer-discount-rate": null,
-                                "quoted-results": null,
-                                "finance-for-business-purposes": "No",
-                                "submit-to-lender": null,
-                                "lender-plenti-customer-reason": null,
-                                "lender-plenti-customer-reason-explanation": null,
-                                "lender-plenti-customer-paid-method-when-loan-due": null
-                            },
-                            "relationships": [
-                                {
-                                    "application": {
-                                        "data": {
-                                            "type": "applications",
-                                            "id": 1
-                                        }
-                                    }
-                                },
-                                {
-                                    "kind": {
-                                        "data": {
-                                            "type": "kinds",
-                                            "id": "2-5"
-                                        }
-                                    }
-                                },
-                                {
-                                    "childParts": {
-                                        "data": [
-                                            {
-                                                "type": "parts",
-                                                "id": 1
-                                            }
-                                        ]
-                                    }
-                                }
-                            ]
-                        },
-                        {
-                            "type": "calculations",
-                            "id": "1",
-                            "attributes": {
-                                "application-type": "Consumer - Individual",
-                                "loan-amount": null,
-                                "primary-applicant-id": 1,
-                                "primary-applicant-type": "people"
-                            }
-                        },
-                        {
-                            "type": "flow-statuses",
-                            "id": "1",
-                            "attributes": {
-                                "current-step": 1,
-                                "highest-step": null,
-                                "completed": 0
-                            },
-                            "relationships": {
-                                "flow": {
-                                    "data": {
-                                        "type": "flow",
-                                        "id": "1"
-                                    }
-                                },
-                                "entity": {
-                                    "data": {
-                                        "type": "people",
-                                        "id": "1"
-                                    }
-                                }
-                            }
-                        },
-                        {
-                            "type": "step-statuses",
-                            "id": "1",
-                            "attributes": {
-                                "value": "pristine",
-                                "included": 1,
-                                "enabled": 1,
-                                "laravel-through-key": 1
-                            },
-                            "relationships": {
-                                "flow-status": {
-                                    "data": {
-                                        "type": "flow-statuses",
-                                        "id": "1"
-                                    }
-                                },
-                                "step": {
-                                    "data": {
-                                        "type": "steps",
-                                        "id": "1"
-                                    }
-                                }
-                            }
-                        },
-                        {
-                            "type": "step-statuses",
-                            "id": "2",
-                            "attributes": {
-                                "value": "pristine",
-                                "included": 1,
-                                "enabled": 1,
-                                "laravel-through-key": 1
-                            },
-                            "relationships": {
-                                "flow-status": {
-                                    "data": {
-                                        "type": "flow-statuses",
-                                        "id": "1"
-                                    }
-                                },
-                                "step": {
-                                    "data": {
-                                        "type": "steps",
-                                        "id": "2"
-                                    }
-                                }
-                            }
-                        },
-                        {
-                            "type": "step-statuses",
-                            "id": "3",
-                            "attributes": {
-                                "value": "pristine",
-                                "included": 1,
-                                "enabled": 1,
-                                "laravel-through-key": 1
-                            },
-                            "relationships": {
-                                "flow-status": {
-                                    "data": {
-                                        "type": "flow-statuses",
-                                        "id": "1"
-                                    }
-                                },
-                                "step": {
-                                    "data": {
-                                        "type": "steps",
-                                        "id": "3"
-                                    }
-                                }
-                            }
-                        },
-                        {
-                            "type": "step-statuses",
-                            "id": "4",
-                            "attributes": {
-                                "value": "pristine",
-                                "included": 1,
-                                "enabled": 1,
-                                "laravel-through-key": 1
-                            },
-                            "relationships": {
-                                "flow-status": {
-                                    "data": {
-                                        "type": "flow-statuses",
-                                        "id": "1"
-                                    }
-                                },
-                                "step": {
-                                    "data": {
-                                        "type": "steps",
-                                        "id": "4"
-                                    }
-                                }
-                            }
-                        },
-                        {
-                            "type": "step-statuses",
-                            "id": "5",
-                            "attributes": {
-                                "value": "pristine",
-                                "included": 1,
-                                "enabled": 1,
-                                "laravel-through-key": 1
-                            },
-                            "relationships": {
-                                "flow-status": {
-                                    "data": {
-                                        "type": "flow-statuses",
-                                        "id": "1"
-                                    }
-                                },
-                                "step": {
-                                    "data": {
-                                        "type": "steps",
-                                        "id": "5"
-                                    }
-                                }
-                            }
-                        },
-                        {
-                            "type": "step-statuses",
-                            "id": "6",
-                            "attributes": {
-                                "value": "pristine",
-                                "included": 1,
-                                "enabled": 1,
-                                "laravel-through-key": 1
-                            },
-                            "relationships": {
-                                "flow-status": {
-                                    "data": {
-                                        "type": "flow-statuses",
-                                        "id": "1"
-                                    }
-                                },
-                                "step": {
-                                    "data": {
-                                        "type": "steps",
-                                        "id": "6"
-                                    }
-                                }
-                            }
-                        },
-                        {
-                            "type": "step-statuses",
-                            "id": "7",
-                            "attributes": {
-                                "value": "pristine",
-                                "included": 1,
-                                "enabled": 1,
-                                "laravel-through-key": 1
-                            },
-                            "relationships": {
-                                "flow-status": {
-                                    "data": {
-                                        "type": "flow-statuses",
-                                        "id": "1"
-                                    }
-                                },
-                                "step": {
-                                    "data": {
-                                        "type": "steps",
-                                        "id": "7"
-                                    }
-                                }
-                            }
-                        }
+                        // included record data represented the same as it is on the json:api resources
                     ]
                 },
                 "flow": {
