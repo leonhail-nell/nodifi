@@ -51,14 +51,14 @@ class LixiTransactionService extends Service
                 'errors' => $e->errors(),
             ]);
 
-            // Re-throw so this bubbles up to the HTTP kernel for handling
-            throw $e;
-        } finally {
             // Store the *encrypted* package on disk for later review.
             Storage::put(
                 "lixi-request-{$this->requestId()}",
                 Crypt::encryptString(static::$request->getContent())
             );
+
+            // Re-throw so this bubbles up to the HTTP kernel for handling
+            throw $e;
         }
 
         return $this;
