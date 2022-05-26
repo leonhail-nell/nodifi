@@ -193,7 +193,6 @@ class RealEstateAsset extends LixiDataTransferObject
     {
         return [
             'kind_id' => optional($this->primaryPurpose)->assetKind(),
-            'address_id' => $this->x_Address,
             'liability_kind' => optional($this->primaryPurpose)->liabilityKind(),
             'expense_kind' => optional($this->primaryPurpose)->expenseKind(),
             'asset_description' => optional($this->occupancy)->toNodifi(),
