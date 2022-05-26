@@ -5,14 +5,13 @@ namespace App\Nodifi\Services;
 use App\Nodifi\Service;
 use App\Nodifi\Services\CalculateService;
 use App\Nodifi\Services\InitStatusesService;
-use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Str;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Jobs\CreateBox as BoxJob;
 use App\Models\Flex\Flow;
 use App\Models\Flex\FlowStatus;
 use App\Models\Flex\StepStatus;
-use Symfony\Component\Serializer\NameConverter\CamelCaseToSnakeCaseNameConverter;
+use App\Nodifi\Services\EvaluateStepStatesService as EvaluateService;
 
 use App\Http\Helpers\JsonApi\Filters\RelationshipAuthFilter;
 
@@ -119,6 +118,9 @@ class InitDataService extends Service
         foreach ($flowStatusData as $fs) {
             $flow_statuses[] = $this->attributesToFields($fs, ['application_id', 'entity_type', 'created_at', 'updated_at'], 'flow-statuses');
         }
+
+        // lets evaluate the step status
+        (new EvaluateService(null, false))->processInitialStates($flowData, $app);
 
         // process step status
         $step_statuses = [];
@@ -289,31 +291,42 @@ class InitDataService extends Service
     {
         $requestUrl = url()->current();
         $entity = [];
-        // values in excludeResource is base on namespace App\JsonApi\V1\Applications Schema;
+        // excludeResource is base on namespace App\JsonApi\V1\Applications Schema;
+        // values of resource might be remove or exclude. 
         $excludeResource = [
-            'users',
-            'validations',
-            'mapping-results',
-            'event-logs'
+            'box'             => 'remove', 
+            'event-logs'      => 'remove',
+            'file-notes'      => 'remove',
+            'lender-subs'     => 'remove',
+            'mapping-results' => 'remove',
+            'quote '          => 'remove',
+            'sub'             => 'remove',
+            'users'           => 'remove',
+            'validations '    => 'remove',
         ];
-        $forceToObject = ['loans', 'groups', 'sub', 'users', 'bid'];
+
+        $forceToObject = ['loans', 'groups', 'sub', 'users', 'bid', 'calculation']; // add value to one to one relationship resources
         $resultData = [];
 
         $relatedResource =  Resources::getRelatedAliases('applications');
         foreach ($relatedResource as $resourceName => $resource) {
             $data['data'] = in_array($resourceName, $forceToObject) ? null : [];
 
-            if (in_array($resourceName, $excludeResource)) {
-                $url = substr($requestUrl, 0, strpos($requestUrl, 'run'));
+            if (in_array(strtolower($resourceName), array_keys($excludeResource))) {
+                $excludeValue = $excludeResource[strtolower($resourceName)]; 
 
-                $data['data'][] = [
-                    'meta'  => ['data-excluded' => 1],
-                    'links' => [
-                        'self'    => $url . 'applications/' . $app->id . '/relationships/' . $resourceName,
-                        'related' => $url . 'applications/' . $app->id . '/' . $resourceName
-                    ]
-                ];
-                $resultData[$resourceName] =   $data;
+                if (strtolower($excludeValue) == 'exclude'){
+                    $url = substr($requestUrl, 0, strpos($requestUrl, 'run'));
+                    $data['data'][] = [
+                        'meta'  => ['data-excluded' => 1],
+                        'links' => [
+                            'self'    => $url . 'applications/' . $app->id . '/relationships/' . $resourceName,
+                            'related' => $url . 'applications/' . $app->id . '/' . $resourceName
+                        ]
+                    ];
+                    $resultData[$resourceName] =   $data;
+                }
+                
                 continue;
             }
 

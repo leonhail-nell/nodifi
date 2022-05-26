@@ -34,6 +34,10 @@ class EvaluateStepStatesService extends Service
         $stepStatuses = $flowStatus->stepStatuses;
         $stepsWithStates = self::getStepWithStates($flowStatus->flow);
 
+        $this->evaluateStepStatuses($stepStatuses, $stepsWithStates);
+    }
+
+    private function evaluateStepStatuses($stepStatuses, $stepsWithStates) {
         foreach ($stepStatuses as $stepStatus) {
             $stepStates = $stepsWithStates->where('id', $stepStatus->step->id)->first();
             $states = $stepStates['data'] ?? null;
@@ -48,6 +52,13 @@ class EvaluateStepStatesService extends Service
 
             $this->evaluateStates($stepStatus, $states);
         }
+    }
+
+
+    public function processInitialStates($flow, $app) {
+        $this->app = $app; 
+        $stepsWithStates = self::getStepWithStates($flow);
+        $this->evaluateStepStatuses($flow->stepStatuses, $stepsWithStates);
     }
 
     public static function getStepWithStates($flow)
