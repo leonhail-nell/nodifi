@@ -966,7 +966,7 @@
                                                                         <p class="m-0">{{ $asset['Type'] }}</p>
                                                                         <p class="m-0"><strong>{{ $asset['Financial Institution'] }}</strong></p>
                                                                     @else
-                                                                    {{ '-' }}
+                                                                    {{ $asset['Type'] }}
                                                                     @endif 
                                                                 @endif
                                                         
@@ -2219,7 +2219,7 @@
                                                                     <p class="m-0">{{ $all[$i]['Type'] }}</p>
                                                                     <p class="m-0"><strong>{{ $all[$i]['Financial Institution'] }}</strong></p>
                                                                 @else
-                                                                {{ '-' }}
+                                                                    {{ $all[$i]['Type'] }}
                                                                 @endif 
                                                             @endif
                                                         </div>
