@@ -37,21 +37,27 @@ class LixiTransactionService extends Service
                             new LixiPackage($value);
                         } catch (Throwable $e) {
                             $fail('Please check your payload and try again.');
+
+                            Log::warning("Could not parse Lixi package. {$e->getMessage()}", [
+                                'request-id' => $this->requestId(),
+                            ]);
                         }
                     },
                 ],
             ])->validate();
-        } catch (ValidationException $exception) {
-            Log::warning("Could not parse Lixi package. {$exception->getMessage()}", [
+        } catch (ValidationException $e) {
+            Log::warning("Invalid Lixi transaction request. {$e->getMessage()}", [
                 'request-id' => $this->requestId(),
-                'errors' => $exception->errors(),
+                'errors' => $e->errors(),
             ]);
 
-            throw $exception;
+            // Re-throw so this bubbles up to the HTTP kernel for handling
+            throw $e;
         } finally {
+            // Store the *encrypted* package on disk for later review.
             Storage::put(
                 "lixi-request-{$this->requestId()}",
-                Crypt::encryptString(json_encode(static::$request->json()))
+                Crypt::encryptString(static::$request->getContent())
             );
         }
 
