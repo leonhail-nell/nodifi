@@ -102,18 +102,18 @@ class LixiPackageTest extends TestCase
     public function it_can_fetch_a_resource_by_unique_reference()
     {
         tap(new LixiPackage($this->fixture('lixi/package/mycrm-2521439')), function (LixiPackage $package) {
-            $this->assertInstanceOf(Address::class, $package->reference('Address_3421327'));
-            $this->assertInstanceOf(CompanyApplicant::class, $package->reference('Family_238131'));
-            $this->assertInstanceOf(CompanyFinancials::class, $package->reference('Family_4337453'));
-            $this->assertInstanceOf(Household::class, $package->reference('Family_4337454'));
-            $this->assertInstanceOf(Dependant::class, $package->reference('Person_5163093'));
-            $this->assertInstanceOf(Liability::class, $package->reference('FinancialLiability_29453130'));
-            $this->assertInstanceOf(NonRealEstateAsset::class, $package->reference('FinancialInfo_7846720'));
-            $this->assertInstanceOf(PersonApplicant::class, $package->reference('Family_5163091'));
-            $this->assertInstanceOf(RealEstateAsset::class, $package->reference('FinancialInfo_7846713'));
-            $this->assertInstanceOf(Encumbrance::class, $package->reference('FinancialLiability_4885558'));
-            $this->assertInstanceOf(Aggregator::class, $package->reference('Aggregator_2'));
-            $this->assertInstanceOf(LoanWriter::class, $package->reference('Family_4337445'));
+            $this->assertInstanceOf(Address::class, $package->resource('Address_3421327'));
+            $this->assertInstanceOf(CompanyApplicant::class, $package->resource('Family_238131'));
+            $this->assertInstanceOf(CompanyFinancials::class, $package->resource('Family_4337453'));
+            $this->assertInstanceOf(Household::class, $package->resource('Family_4337454'));
+            $this->assertInstanceOf(Dependant::class, $package->resource('Person_5163093'));
+            $this->assertInstanceOf(Liability::class, $package->resource('FinancialLiability_29453130'));
+            $this->assertInstanceOf(NonRealEstateAsset::class, $package->resource('FinancialInfo_7846720'));
+            $this->assertInstanceOf(PersonApplicant::class, $package->resource('Family_5163091'));
+            $this->assertInstanceOf(RealEstateAsset::class, $package->resource('FinancialInfo_7846713'));
+            $this->assertInstanceOf(Encumbrance::class, $package->resource('FinancialLiability_4885558'));
+            $this->assertInstanceOf(Aggregator::class, $package->resource('Aggregator_2'));
+            $this->assertInstanceOf(LoanWriter::class, $package->resource('Family_4337445'));
         });
     }
 

@@ -47,21 +47,42 @@ class LixiPackage
     public function references(): array
     {
         if (! isset(static::$references)) {
-            $this->findReferences($this->package->content->toArray(), 'uniqueID');
+            static::$references = collect($this->findResources('uniqueID'))
+                ->mapWithKeys(fn ($path, $key) => [$key => [
+                    'path' => $path,
+                    'fam_resource' => null,
+                ]])
+                ->toArray();
         }
 
         return static::$references;
     }
 
-    public function reference(string $reference): ?LixiDataTransferObject
+    /**
+     * Get the corresponding package resource for the given reference.
+     */
+    public function resource(string $reference): ?LixiDataTransferObject
     {
-        return data_get($this->package->content, data_get($this->references(), "{$reference}.path"));
+        if (! $path = data_get($this->references(), "{$reference}.path")) {
+            return null;
+        }
+
+        return data_get($this->package->content, $path);
     }
 
-    private function findReferences(array $haystack, string $needle): void
+    /**
+     * Recursively search the Lixi package content for an object identified by
+     * $needle. Returns an array of resource paths in dot-notation keyed by
+     * the needle, such that the corresponding resource can be returned.
+     *
+     * @return array<string, string>
+     */
+    private function findResources(string $needle): array
     {
+        $references = [];
+
         $recursor = new RecursiveIteratorIterator(
-            new RecursiveArrayIterator($haystack)
+            new RecursiveArrayIterator($this->package->content->toArray())
         );
 
         foreach ($recursor as $key => $value) {
@@ -72,13 +93,12 @@ class LixiPackage
                     $keys[] = $recursor->getSubIterator($i)->key();
                 }
 
-                if (! isset(static::$references[$value])) {
-                    static::$references[$value] = [
-                        'path' => implode('.', $keys),
-                        'fam_resource' => null,
-                    ];
+                if (! isset($references[$value])) {
+                    $references[$value] = implode('.', $keys);
                 }
             }
         }
+
+        return $references;
     }
 }
