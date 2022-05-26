@@ -2,14 +2,20 @@
 
 namespace App\Nodifi\Lixi;
 
+use App\Nodifi\Lixi\Resources\Contracts\UniquelyIdentifiable;
 use Illuminate\Support\Str;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-abstract class LixiDataTransferObject extends FlexibleDataTransferObject
+abstract class LixiDataTransferObject extends FlexibleDataTransferObject implements UniquelyIdentifiable
 {
     public function __construct(array $parameters = [])
     {
         parent::__construct($this->normalise($parameters));
+    }
+
+    public function identifier(): ?string
+    {
+        return null;
     }
 
     public function references(): array
