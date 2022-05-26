@@ -35,6 +35,7 @@
 
         .font-heavy {
             font-weight: 600 !important;
+            font-weight: bolder !important;
         }
     </style>
 
