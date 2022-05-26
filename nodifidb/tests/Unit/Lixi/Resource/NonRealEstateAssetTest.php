@@ -171,7 +171,8 @@ class NonRealEstateAssetTest extends TestCase
 
         Assert::assertArraySubset([
             'kind_id' => '10-6',
-            'asset_description' => 'Everything I own',
+            'asset_description' => 'Other - Home Contents',
+            'description_other' => 'Everything I own',
         ], $asset->toNodifi());
     }
 

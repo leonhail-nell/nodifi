@@ -199,17 +199,11 @@ class NonRealEstateAsset extends LixiDataTransferObject
 
     public function description(): ?string
     {
-        $result = collect();
-
-        if ($this->type) {
-            $result->push($this->type->toNodifi());
-        }
-
-        if ($type = optional($this->asset())->type) {
-            $result->push($type->toNodifi());
-        }
-
-        return $result->implode(' - ') ?: null;
+        return collect()
+            ->when($this->type, fn (Collection $c) => $c->merge($this->type->toNodifi()))
+            ->when($type = optional($this->asset())->type, fn (Collection $c) => $c->merge($type->toNodifi()))
+            ->unique()
+            ->implode(' - ') ?: null;
     }
 
     public function estimatedValue(): ?float
