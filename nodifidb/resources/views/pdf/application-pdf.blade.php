@@ -32,6 +32,10 @@
             font-weight: bolder;
             font-size: 1.1em;
         }
+
+        .font-heavy {
+            font-weight: 600;
+        }
     </style>
 
 </head>
@@ -949,25 +953,10 @@
                                                             <td>
 
                                                                 @if(isset($asset['Type']))
-                                                                    @if($asset['Type'] == 'Investment Property' || $asset['Type'] == 'Owner Occupied')
                                                                         <p class="m-0">{{ $asset['Type'] }}</p>
                                                                         <p class="m-0 font-italic">{{ $asset['Address'] }}</p>
-                                                                        <p class="m-0"><strong>{{ $asset['Financial Institution'] }}</strong></p>
-                                                                    @elseif($asset['Type'] == 'Home Contents' || $asset['Type'] == 'Business Account')
-                                                                        <p class="m-0">{{ $asset['Type'] }}</p>
-                                                                    @elseif($asset['Type'] == 'Motor Vehicle')
-                                                                        <p class="m-0">{{ $asset['Type'] }}</p>
+                                                                        <p class="m-0 font-heavy">{{ $asset['Financial Institution'] }}</p>
                                                                         <p class="m-0">{{ $asset['Year Make Model'] }}</p>
-                                                                        <p class="m-0"><strong>{{ $asset['Financial Institution'] }}</strong></p>
-                                                                    @elseif($asset['Type'] == 'Credit Card')
-                                                                        <p class="m-0">{{ $asset['Type'] }}</p>
-                                                                        <p class="m-0"><strong>{{ $asset['Financial Institution'] }}</strong></p>
-                                                                    @elseif($asset['Type'] == 'Cash in Bank')
-                                                                        <p class="m-0">{{ $asset['Type'] }}</p>
-                                                                        <p class="m-0"><strong>{{ $asset['Financial Institution'] }}</strong></p>
-                                                                    @else
-                                                                    {{ $asset['Type'] }}
-                                                                    @endif 
                                                                 @endif
                                                         
                                                             </td>
@@ -2200,27 +2189,11 @@
                                                 <tr>
                                                     <td style="width: 15%; padding: 10px;">
                                                         <div>
-                                                            
                                                             @if(isset($all[$i]['Type']))
-                                                                @if($all[$i]['Type'] == 'Investment Property' || $all[$i]['Type'] == 'Owner Occupied')
                                                                     <p class="m-0">{{ $all[$i]['Type'] }}</p>
                                                                     <p class="m-0 font-italic">{{ $all[$i]['Address'] }}</p>
-                                                                    <p class="m-0"><strong>{{ $all[$i]['Financial Institution'] }}</strong></p>
-                                                                @elseif($all[$i]['Type'] == 'Home Contents')
-                                                                    <p class="m-0">{{ $all[$i]['Type'] }}</p>
-                                                                @elseif($all[$i]['Type'] == 'Motor Vehicle')
-                                                                    <p class="m-0">{{ $all[$i]['Type'] }}</p>
+                                                                    <p class="m-0 font-heavy">{{ $all[$i]['Financial Institution'] }}</p>
                                                                     <p class="m-0">{{ $all[$i]['Year Make Model'] }}</p>
-                                                                    <p class="m-0"><strong>{{ $all[$i]['Financial Institution'] }}</strong></p>
-                                                                @elseif($all[$i]['Type'] == 'Credit Card')
-                                                                    <p class="m-0">{{ $all[$i]['Type'] }}</p>
-                                                                    <p class="m-0"><strong>{{ $all[$i]['Financial Institution'] }}</strong></p>
-                                                                @elseif($all[$i]['Type'] == 'Cash in Bank')
-                                                                    <p class="m-0">{{ $all[$i]['Type'] }}</p>
-                                                                    <p class="m-0"><strong>{{ $all[$i]['Financial Institution'] }}</strong></p>
-                                                                @else
-                                                                    {{ $all[$i]['Type'] }}
-                                                                @endif 
                                                             @endif
                                                         </div>
                                                     </td>
