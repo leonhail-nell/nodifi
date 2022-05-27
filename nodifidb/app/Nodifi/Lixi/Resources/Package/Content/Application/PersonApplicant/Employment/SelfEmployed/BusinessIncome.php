@@ -9,13 +9,12 @@ use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Enum\ProofCodeSelfEmployed;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\LixiDataTransferObject;
-use App\Nodifi\Lixi\Resources\Contracts\Income;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\SelfEmployed\BusinessIncome\Addback;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\SelfEmployed\BusinessIncome\ForeignSourcedIncome;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Date;
 
-class BusinessIncome extends LixiDataTransferObject implements Income
+class BusinessIncome extends LixiDataTransferObject
 {
     use ParsesDates;
     use Sequenced;
@@ -61,27 +60,14 @@ class BusinessIncome extends LixiDataTransferObject implements Income
         ]));
     }
 
-    public function endDate(): ?CarbonImmutable
-    {
-        return $this->endDate;
-    }
-
-    public function profitBeforeTax()
-    {
-        return $this->profitBeforeTax;
-    }
-
-    public function startDate(): ?CarbonImmutable
-    {
-        return $this->startDate;
-    }
-
     public function toNodifi(): array
     {
         return [
-            'start_date' => optional($this->startDate)->toDateString(),
             'end_date' => optional($this->endDate)->toDateString(),
-            'net_income' => $this->profitBeforeTax,
+            'gross_annual_income' => $this->profitBeforeTax,
+            'income_situation' => (string) $this->situation(),
+            'reporting_period' => (string) $this->reportingPeriod(),
+            'start_date' => optional($this->startDate)->toDateString(),
         ];
     }
 

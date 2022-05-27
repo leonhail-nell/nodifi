@@ -26,7 +26,10 @@ use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employ
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\SelfEmployed\FinancialAnalysis;
 use App\Nodifi\Lixi\Resources\Types\Duration;
 use Carbon\CarbonImmutable;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Date;
+use Resources;
 
 class SelfEmployed extends LixiDataTransferObject
 {
@@ -98,42 +101,39 @@ class SelfEmployed extends LixiDataTransferObject
     {
         return $this
             ->income()
-            ->map(fn (BusinessIncome $income) => [
+            ->map(fn ($income) => array_merge($income, [
                 'employer_id' => $this->x_Employer,
                 'kind_id' => IncomeKind::selfEmployed()->value,
                 'employment_job_status' => EmploymentJobStatus::selfEmployedSoleTrader()->value,
-                'income_situation' => optional($income->situation())->__toString(),
-                'reporting_period' => optional($income->reportingPeriod())->__toString(),
-                'gross_annual_income' => $income->profitBeforeTax(),
                 'income_period' => Frequency::annual()->value,
-                'start_date' => optional($income->startDate())->toDateString(),
-                'end_date' => optional($income->endDate())->toDateString(),
-            ])
+            ]))
             ->toArray();
     }
 
     /**
-     * @return \Illuminate\Support\Collection<array-key, \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\SelfEmployed\BusinessIncome>
+     * @return \Illuminate\Support\Collection<array-key, array-value>
      */
     public function income(): Collection
     {
-        return collect($this->businessIncome)
-            ->when($this->businessIncomeYearToDate, fn (Collection $c) => $c->push($this->businessIncomeYearToDate))
-            ->when($this->businessIncomeRecent, fn (Collection $c) => $c->push($this->businessIncomeRecent))
-            ->when($this->businessIncomePrevious, fn (Collection $c) => $c->push($this->businessIncomePrevious))
-            ->when($this->businessIncomePrior, fn (Collection $c) => $c->push($this->businessIncomePrior))
-            ->map(fn (Income $income): BusinessIncome => new BusinessIncome([
-                '@StartDate' => $income->startDate(),
-                '@EndDate' => $income->endDate(),
-                '@ProfitBeforeTax' => $income->profitBeforeTax(),
+        return collect($this->businessIncome)->map->toNodifi()
+            ->when($this->businessIncomeYearToDate, fn (Collection $c) => $c->push($this->businessIncomeYearToDate->toNodifi()))
+            ->when($this->businessIncomeRecent, fn (Collection $c) => $c->push($this->businessIncomeRecent->toNodifi()))
+            ->when($this->businessIncomePrevious, fn (Collection $c) => $c->push($this->businessIncomePrevious->toNodifi()))
+            ->when($this->businessIncomePrior, fn (Collection $c) => $c->push($this->businessIncomePrior->toNodifi()))
+            ->map(fn ($income) => array_merge($income, [
+                'incomeable_type' => Resources::getModel('people')->getMorphClass(),
+                'incomeable_id' => $this->uniqueID,
             ]))
-            ->unique('startDate')
-            ->sortByDesc(fn (BusinessIncome $income) => $income->startDate);
+            ->unique('start_date')
+            ->sortByDesc('start_date');
     }
 
     public function currentIncome(): ?BusinessIncome
     {
-        return $this->income()->first(fn (BusinessIncome $income) => $income->isCurrent());
+        return new BusinessIncome($this->income()->first(fn ($income) => Date::now()->between(
+            Date::parse(Arr::get($income, 'start_date')),
+            Date::parse(Arr::get($income, 'end_date'))
+        )));
     }
 
     /**
@@ -141,7 +141,10 @@ class SelfEmployed extends LixiDataTransferObject
      */
     public function previousIncome(): Collection
     {
-        return $this->income()->filter->isPrevious();
+        return $this
+            ->income()
+            ->filter(fn ($income) => ! is_null(Arr::get($income, 'end_date')) && Date::parse(Arr::get($income, 'start_date'))->isPast())
+            ->map(fn ($income) => new BusinessIncome($income));
     }
 
     public function references(): array

@@ -3,6 +3,7 @@
 namespace Tests\Unit\Lixi\Resource\Mapping;
 
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\SelfEmployed\BusinessIncome;
+use Illuminate\Foundation\Testing\Assert;
 use Tests\Unit\Lixi\Resource\MappingTest;
 
 /**
@@ -16,10 +17,12 @@ class SelfEmployedIncomeTest extends MappingTest
     {
         $income = new BusinessIncome($this->fixture('self-employed-income'));
 
-        $this->assertSame([
-            'start_date' => '2009-04-04',
+        Assert::assertArraySubset([
             'end_date' => '2016-07-05',
-            'net_income' => 100000.00,
+            'start_date' => '2009-04-04',
+            'gross_annual_income' => 100000.00,
+            'income_situation' => 'Previous',
+            'reporting_period' => 'Previous FY',
         ], $income->toNodifi());
     }
 }

@@ -4,9 +4,10 @@ namespace Tests\Unit\Lixi\Resource;
 
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\SelfEmployed;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\SelfEmployed\BusinessIncome;
+use Illuminate\Foundation\Testing\Assert;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Date;
-use PHPUnit\Framework\TestCase;
+use Tests\TestCase;
 
 /**
  * @group Lixi
@@ -134,10 +135,10 @@ class SelfEmployedTest extends TestCase
             ],
         ]);
 
-        tap($employment->income()->first(), function (BusinessIncome $income) use ($start, $end) {
-            $this->assertSame($start, $income->startDate->toDateString());
-            $this->assertSame($end, $income->endDate->toDateString());
-            $this->assertSame(100000.00, $income->profitBeforeTax);
+        tap($employment->income()->first(), function ($income) use ($start, $end) {
+            $this->assertSame($start, $income['start_date']);
+            $this->assertSame($end, $income['end_date']);
+            $this->assertSame(100000.00, $income['gross_annual_income']);
         });
     }
 
@@ -160,10 +161,10 @@ class SelfEmployedTest extends TestCase
             ],
         ]);
 
-        tap($employment->income()->first(), function (BusinessIncome $income) {
-            $this->assertSame('2020-07-01', $income->endDate->toDateString());
-            $this->assertSame('2021-06-30', $income->startDate->toDateString());
-            $this->assertSame(100000.00, $income->profitBeforeTax);
+        tap($employment->income()->first(), function ($income) {
+            $this->assertSame('2020-07-01', $income['end_date']);
+            $this->assertSame('2021-06-30', $income['start_date']);
+            $this->assertSame(100000.00, $income['gross_annual_income']);
         });
     }
 
@@ -191,28 +192,24 @@ class SelfEmployedTest extends TestCase
             ],
         ]);
 
-        $this->assertContainsOnlyInstancesOf(BusinessIncome::class, $employment->income());
-        $this->assertSame([
+        Assert::assertArraySubset([
             [
-                'start_date' => '2021-07-01',
                 'end_date' => null,
+                'start_date' => '2021-07-01',
             ],
             [
-                'start_date' => '2020-07-01',
                 'end_date' => '2021-06-30',
+                'start_date' => '2020-07-01',
             ],
             [
-                'start_date' => '2019-07-01',
                 'end_date' => '2020-06-30',
+                'start_date' => '2019-07-01',
             ],
             [
-                'start_date' => '2018-07-01',
                 'end_date' => '2019-06-30',
+                'start_date' => '2018-07-01',
             ],
-            ], $employment->income()->map(fn (BusinessIncome $income) => [
-                'start_date' => optional($income->startDate)->toDateString(),
-                'end_date' => optional($income->endDate)->toDateString(),
-            ])->values()->all());
+            ], $employment->income()->values()->all());
     }
 
     /** @test */
@@ -240,7 +237,7 @@ class SelfEmployedTest extends TestCase
         ]);
 
         $this->assertCount(2, $employment->income());
-        $this->assertSame([
+        Assert::assertArraySubset([
             [
                 'start_date' => '2021-07-01',
                 'end_date' => null,
@@ -249,10 +246,7 @@ class SelfEmployedTest extends TestCase
                 'start_date' => '2020-07-01',
                 'end_date' => '2021-06-30',
             ],
-        ], $employment->income()->map(fn (BusinessIncome $income) => [
-            'start_date' => $income->startDate->toDateString(),
-            'end_date' => optional($income->endDate)->toDateString(),
-        ])->values()->all());
+        ], $employment->income()->values()->all());
     }
 
     public function previousIncomeProvider(): iterable
