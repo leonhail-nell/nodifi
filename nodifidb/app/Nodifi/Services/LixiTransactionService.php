@@ -154,7 +154,7 @@ class LixiTransactionService extends Service
 
                 // Create the income record
                 $income = $this->application->incomes()->save(
-                    Resources::getModel('incomes')::make($income)
+                    Resources::getModel('incomes')::make()->forceFill($income)
                 );
 
                 // Associate it with the corresponding incomeable
