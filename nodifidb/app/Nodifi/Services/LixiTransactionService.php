@@ -138,9 +138,9 @@ class LixiTransactionService extends Service
     private function associateIncomeResources(): self
     {
         collect()
-            ->merge($this->realEstateIncome())
+            ->merge($this->realEstateAssetIncome())
             ->merge($this->personalApplicantIncome())
-            ->merge($this->companyIncome())
+            ->merge($this->companyApplicantIncome())
             ->each(function ($income) {
                 $type = Arr::pull($income, 'incomeable_type');
 
@@ -166,7 +166,7 @@ class LixiTransactionService extends Service
         return $this;
     }
 
-    private function realEstateIncome(): Collection
+    private function realEstateAssetIncome(): Collection
     {
         if (! $this->package->application()->realEstateAsset) {
             return collect();
