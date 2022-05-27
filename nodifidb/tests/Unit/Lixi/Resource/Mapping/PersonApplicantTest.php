@@ -27,7 +27,6 @@ class PersonApplicantTest extends MappingTest
             'marital_status' => 'Married',
             'email' => 'elliot.bloem+1@nodifi.com.au',
             'mobile_phone' => '0419845874',
-            'income' => [],
         ], $applicant->toNodifi());
     }
 
@@ -46,16 +45,6 @@ class PersonApplicantTest extends MappingTest
             'marital_status' => 'Single',
             'email' => 'elliot.bloem+2@nodifi.com.au',
             'mobile_phone' => '0419845874',
-            'income' => [
-                [
-                    'kind_id' => '12-28',
-                    'start_date' => '2017-04-05',
-                ],
-                [
-                    'kind_id' => '12-29',
-                    'start_date' => '2009-04-04',
-                ],
-            ],
         ], $applicant->toNodifi());
     }
 
@@ -74,16 +63,6 @@ class PersonApplicantTest extends MappingTest
             'marital_status' => 'Single',
             'email' => 'elliot.bloem+2@nodifi.com.au',
             'mobile_phone' => '0419845874',
-            'income' => [
-                [
-                    'kind_id' => '12-2',
-                    'start_date' => '2020-03-16',
-                ],
-                [
-                    'kind_id' => '12-28',
-                    'start_date' => '2017-04-05',
-                ],
-            ],
         ], $applicant->toNodifi());
     }
 }
