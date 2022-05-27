@@ -8,7 +8,6 @@ use App\Nodifi\Enum\Kinds\Income;
 use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\LixiPackage;
 use App\Nodifi\Lixi\Resources\Contracts\UniquelyIdentifiable;
-use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant;
 use App\Nodifi\Service;
 use Illuminate\Http\Response;
 use Illuminate\Support\Arr;
@@ -131,13 +130,19 @@ class LixiTransactionService extends Service
             $this->associateResources(...$resource);
         }
 
+        ray($this->famResources);
+
+        return $this;
+    }
+
     private function associateIncomeResources(): self
     {
-        $incomes = collect()
+        collect()
             ->merge($this->realEstateIncome())
             ->merge($this->paygIncome())
-
-        $this->application->incomes()->createMany($incomes->toArray());
+            ->merge($this->selfEmployedIncome())
+            ->merge($this->notEmployedIncome())
+            ->merge($this->companyIncome())
             ->each(function ($income) {
                 $type = Arr::pull($income, 'incomeable_type');
 
@@ -207,4 +212,22 @@ class LixiTransactionService extends Service
             });
     }
 
+    private function selfEmployedIncome(): Collection
+    {
+        return collect();
+    }
+
+    private function notEmployedIncome(): Collection
+    {
+        return collect();
+    }
+
+    private function companyIncome(): Collection
+    {
+        if (! $this->package->application()->companyApplicant) {
+            return collect();
+        }
+
+        return collect($this->package->application()->companyApplicant)->map->income()->flatten(1);
+    }
 }
