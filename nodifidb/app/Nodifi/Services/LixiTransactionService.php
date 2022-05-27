@@ -140,7 +140,6 @@ class LixiTransactionService extends Service
         collect()
             ->merge($this->realEstateIncome())
             ->merge($this->personalApplicantIncome())
-            ->merge($this->notEmployedIncome())
             ->merge($this->companyIncome())
             ->each(function ($income) {
                 $type = Arr::pull($income, 'incomeable_type');
