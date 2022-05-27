@@ -7,10 +7,11 @@ use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Enum\ProofCodeCompany;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\LixiDataTransferObject;
+use App\Nodifi\Lixi\Resources\Contracts\Income as IncomeContract;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\Income\Addback;
 use Carbon\CarbonImmutable;
 
-class Income extends LixiDataTransferObject
+class Income extends LixiDataTransferObject implements IncomeContract
 {
     use ParsesDates;
     use Sequenced;
@@ -55,6 +56,31 @@ class Income extends LixiDataTransferObject
             'startDate' => $this->parseDate(data_get($parameters, 'startDate')),
             'taxOfficeAssessments' => YesNo::tryFrom(data_get($parameters, 'taxOfficeAssessments')),
         ]));
+    }
+
+    public function endDate(): ?CarbonImmutable
+    {
+        return $this->endDate;
+    }
+
+    /** @return float|int|null */
+    public function profitBeforeTax()
+    {
+        return $this->companyProfitBeforeTax;
+    }
+
+    public function startDate(): ?CarbonImmutable
+    {
+        return $this->startDate;
+    }
+
+    public function toNodifi(): array
+    {
+        return [
+            'start_date' => optional($this->startDate)->toDateString(),
+            'end_date' => optional($this->endDate)->toDateString(),
+            'gross_annual_income' => $this->companyProfitBeforeTax,
+        ];
     }
 
     public function references(): array

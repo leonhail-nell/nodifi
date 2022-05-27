@@ -17,11 +17,13 @@ use App\Nodifi\Lixi\Enum\OecdCRSStatus;
 use App\Nodifi\Lixi\Enum\TypeOfIncorporation;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\LixiDataTransferObject;
+use App\Nodifi\Lixi\Resources\Contracts\Income as IncomeContract;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\Business;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\Contact;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\DeclaredIncome;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\ExistingCustomer;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\FinancialAnalysis;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\Income as CompanyApplicantIncome;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\IncomePrevious;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\IncomePrior;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\IncomeRecent;
@@ -32,6 +34,7 @@ use App\Nodifi\Lixi\Resources\Types\ForeignTaxAssociation;
 use App\Nodifi\Lixi\Resources\Types\ResponsibleLending;
 use App\Nodifi\Lixi\Resources\Types\TaxDeclarationDetails;
 use Carbon\CarbonImmutable;
+use Illuminate\Support\Collection;
 
 class CompanyApplicant extends LixiDataTransferObject
 {
@@ -229,9 +232,27 @@ class CompanyApplicant extends LixiDataTransferObject
             'abn_number' => $this->ABN,
             'registered_business_name' => $this->businessName,
             'business_legal_name' => $this->companyName,
-            'date_registered_abn' => optional(data_get($this, 'business.startDate'))->toDateString(),
             'business_phone_number' => data_get($this, 'contact.officePhone.number'),
         ];
+    }
+
+    /**
+     * @return \Illuminate\Support\Collection<array-key, \App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\Income>
+     */
+    public function income(): Collection
+    {
+        return collect($this->income)
+            ->when($this->incomeYearToDate, fn (Collection $c) => $c->push($this->incomeYearToDate))
+            ->when($this->incomeRecent, fn (Collection $c) => $c->push($this->incomeRecent))
+            ->when($this->incomePrevious, fn (Collection $c) => $c->push($this->incomePrevious))
+            ->when($this->incomePrior, fn (Collection $c) => $c->push($this->incomePrior))
+            ->map(fn (IncomeContract $income): CompanyApplicantIncome => new CompanyApplicantIncome([
+                '@StartDate' => $income->startDate(),
+                '@EndDate' => $income->endDate(),
+                '@CompanyProfitBeforeTax' => $income->profitBeforeTax(),
+            ]))
+            ->unique('startDate')
+            ->sortByDesc(fn (CompanyApplicantIncome $income) => $income->startDate);
     }
 
     public function references(): array
