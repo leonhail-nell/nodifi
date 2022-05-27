@@ -145,6 +145,32 @@ class LixiTransactionServiceTest extends TenantedTestCase
         Storage::assertMissing("lixi-request-{$response->headers->get('X-Request-ID')}");
     }
 
+    /** @test */
+    public function it_handles_self_employed_income()
+    {
+        Storage::fake();
+        Event::fake(TriggeredService::class);
+
+        Passport::actingAs($this->resolveActor('admin'));
+
+        $response = $this
+            ->postJson(route('run-service', 'lixi-transaction'), [
+                'lixi' => $this->fixture('lixi/package/mycrm-2521440'),
+            ])
+            ->assertCreated();
+
+        /** @var \App\Models\Application\Application $application */
+        $application = Resources::getModel('applications')
+            ->with('incomes')
+            ->firstWhere('guid', $response->json('application.guid'));
+
+        $this->assertNotNull($application);
+        $this->assertSame(1, ($incomes = $application->incomes->where('kind_id', '12-29'))->count());
+        $this->assertSame(1, DB::table('incomeables')->whereIn('income_id', $incomes->pluck('id'))->count());
+
+        // Don't store the pacakge on successful ingest
+        Storage::assertMissing("lixi-request-{$response->headers->get('X-Request-ID')}");
+    }
     public function invalidPackageProvider(): iterable
     {
         yield ['Empty' => [[]]];

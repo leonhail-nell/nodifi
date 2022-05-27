@@ -214,11 +214,6 @@ class LixiTransactionService extends Service
             });
     }
 
-    private function selfEmployedIncome(): Collection
-    {
-        return collect();
-    }
-
     private function notEmployedIncome(): Collection
     {
         return collect();
