@@ -118,3 +118,10 @@ if (! function_exists('getTokenisedUrl')) {
         ])))->__toString();
     }
 }
+
+if (! function_exists('array_is_multidimensional')) {
+    function array_is_multidimensional(array $array): bool
+    {
+        return count($array) !== count($array, COUNT_RECURSIVE);
+    }
+}

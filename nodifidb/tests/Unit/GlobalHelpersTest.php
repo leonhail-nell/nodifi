@@ -118,4 +118,18 @@ class GlobalHelpersTest extends TenantedTestCase
             getTokenisedUrl('https://nodifi.nodificloud.test/some/delicious/path/?some=parameter', 'the-token')
         );
     }
+
+    /** @test */
+    public function it_identifies_if_an_array_is_a_multidimensional()
+    {
+        $this->assertFalse(array_is_multidimensional(['key' => 'value']));
+        $this->assertTrue(array_is_multidimensional([
+            [
+                'key' => 'value',
+            ],
+            [
+                'another' => 'value',
+            ],
+        ]));
+    }
 }
