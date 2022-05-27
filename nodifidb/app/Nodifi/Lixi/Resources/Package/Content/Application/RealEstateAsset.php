@@ -2,6 +2,10 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
+use App\Nodifi\Enum\Kinds\Income;
+use App\Nodifi\Enum\Values\EmploymentJobStatus;
+use App\Nodifi\Enum\Values\Frequency;
+use App\Nodifi\Enum\Values\IncomeSituation;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\Enum\AssetTransaction;
@@ -17,6 +21,7 @@ use App\Nodifi\Lixi\Enum\ValuationProgram;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Concerns\IdentifiesOwnership;
+use App\Nodifi\Lixi\Resources\Concerns\NormalisesPaymentFrequency;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\Commercial;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\ConstructionDetails;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\ContractDetails;
@@ -24,6 +29,7 @@ use App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\Estima
 use App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\HeritageListing;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\Industrial;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\PropertyType;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\RentalIncome;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\Representation;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\Residential;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\RestrictionOnUseOfLand;
@@ -38,6 +44,7 @@ class RealEstateAsset extends LixiDataTransferObject
     use IdentifiesOwnership {
         ownership as baseOwnership;
     }
+    use NormalisesPaymentFrequency;
     use Sequenced;
     use UniquelyIdentified;
 
@@ -189,16 +196,34 @@ class RealEstateAsset extends LixiDataTransferObject
         ]));
     }
 
+    public function monthlyIncome(): float
+    {
+        if (! $this->rentalIncome) {
+            return 0.00;
+        }
+
+        return collect($this->rentalIncome)->bcsum(fn (RentalIncome $rentalIncome) => $rentalIncome->toMonthly());
+    }
+
     public function toNodifi(): array
     {
         return [
             'kind_id' => optional($this->primaryPurpose)->assetKind(),
-            'liability_kind' => optional($this->primaryPurpose)->liabilityKind(),
-            'expense_kind' => optional($this->primaryPurpose)->expenseKind(),
             'asset_description' => optional($this->occupancy)->toNodifi(),
             'asset_value' => optional($this->estimatedValue)->value,
             'description_other' => optional($this->transaction)->toNodifi(),
-            'ownership' => $this->ownership()->toArray(),
+        ];
+    }
+
+    public function income(): array
+    {
+        return [
+            'kind_id' => Income::rentalIncome()->value,
+            'address_id' => $this->x_Address,
+            'employment_job_status' => EmploymentJobStatus::otherIncome()->value,
+            'income_period' => Frequency::monthly()->value,
+            'income_situation' => IncomeSituation::current()->value,
+            'net_monthly_amount' => $this->monthlyIncome(),
         ];
     }
 

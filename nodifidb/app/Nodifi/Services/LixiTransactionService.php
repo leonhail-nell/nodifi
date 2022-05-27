@@ -9,6 +9,7 @@ use App\Nodifi\Lixi\LixiPackage;
 use App\Nodifi\Lixi\Resources\Contracts\UniquelyIdentifiable;
 use App\Nodifi\Service;
 use Illuminate\Http\Response;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Log;
@@ -34,7 +35,8 @@ class LixiTransactionService extends Service
         $this
             ->ensureValidPayload()
             ->createApplication()
-            ->associateApplicationResources();
+            ->associateApplicationResources()
+            ->associateIncomeResources();
 
         $this->responseStatus = Response::HTTP_CREATED;
         $this->responseData = [
@@ -127,6 +129,29 @@ class LixiTransactionService extends Service
             $this->associateResources(...$resource);
         }
 
+    private function associateIncomeResources(): self
+    {
+        $incomes = collect()
+            ->merge($this->realEstateIncome())
+
+        $this->application->incomes()->createMany($incomes->toArray());
+
         return $this;
+    }
+
+    private function realEstateIncome(): Collection
+    {
+        if (! $this->package->application()->realEstateAsset) {
+            return collect();
+        }
+
+        return collect($this->package->application()->realEstateAsset)
+            ->whereKeyExists('rentalIncome')
+            ->map->income()
+            ->transform(function ($income) {
+                Arr::set($income, 'address_id', Arr::get($this->famResources, $income['address_id']));
+
+                return $income;
+            });
     }
 }

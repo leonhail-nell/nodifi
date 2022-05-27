@@ -10,10 +10,14 @@ use App\Nodifi\Lixi\Enum\IncomeStatusOnOrBeforeSettlement;
 use App\Nodifi\Lixi\Enum\RentalIncomeBasis;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\LixiDataTransferObject;
+use App\Nodifi\Lixi\Resources\Concerns\NormalisesPaymentFrequency;
 use Carbon\CarbonImmutable;
 
 class RentalIncome extends LixiDataTransferObject
 {
+    use NormalisesPaymentFrequency {
+        toMonthly as baseToMonthly;
+    }
     use ParsesDates;
     use Sequenced;
 
@@ -66,6 +70,11 @@ class RentalIncome extends LixiDataTransferObject
             'startDate' => $this->parseDate(data_get($parameters, 'startDate')),
             'valuedDate' => $this->parseDate(data_get($parameters, 'valuedDate')),
         ]));
+    }
+
+    public function toMonthly(): float
+    {
+        return $this->baseToMonthly($this->netRentalAmountFrequency, $this->netRentalAmount);
     }
 
     public function references(): array

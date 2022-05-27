@@ -21,5 +21,10 @@ class CollectionServiceProvider extends ServiceProvider
                 return (float) bcadd($result, $callback($item), $scale);
             }, 0);
         });
+
+        Collection::macro('whereKeyExists', function ($key) {
+            /* @var \Illuminate\Support\Collection $this */
+            return $this->filter(fn ($value) => isset($value->{$key}) && ! blank($value->{$key}));
+        });
     }
 }

@@ -19,15 +19,9 @@ class RealEstateAssetTest extends MappingTest
 
         Assert::assertArraySubset([
             'kind_id' => '10-16',
-            'address_id' => 'Address_6460338',
-            'liability_kind' => '13-21',
-            'expense_kind' => '11-6',
             'asset_description' => 'Owner Primary',
             'asset_value' => 2000000.00,
             'description_other' => 'Owns',
-            'ownership' => [
-                'Family_5163095' => 100.00,
-            ],
         ], $asset->toNodifi());
     }
 
@@ -41,8 +35,6 @@ class RealEstateAssetTest extends MappingTest
 
         Assert::assertArraySubset([
             'kind_id' => '10-14',
-            'liability_kind' => '13-20',
-            'expense_kind' => '11-30',
         ], $asset->toNodifi());
     }
 }
