@@ -203,7 +203,6 @@ class LixiTransactionServiceTest extends TenantedTestCase
         Passport::actingAs($this->resolveActor('admin'));
 
         $response = $this
-            ->withoutExceptionHandling()
             ->postJson(route('run-service', 'lixi-transaction'), [
                 'lixi' => $this->fixture('lixi/package/mycrm-2521439-company-applicant'),
             ])

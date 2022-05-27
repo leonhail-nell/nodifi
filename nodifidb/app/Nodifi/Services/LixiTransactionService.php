@@ -140,8 +140,6 @@ class LixiTransactionService extends Service
             $this->associateResources(...$resource);
         }
 
-        ray($this->famResources);
-
         return $this;
     }
 
