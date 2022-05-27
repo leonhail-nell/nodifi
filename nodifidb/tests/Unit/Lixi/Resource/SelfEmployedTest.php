@@ -4,10 +4,6 @@ namespace Tests\Unit\Lixi\Resource;
 
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\SelfEmployed;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\SelfEmployed\BusinessIncome;
-use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\SelfEmployed\BusinessIncomePrevious;
-use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\SelfEmployed\BusinessIncomePrior;
-use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\SelfEmployed\BusinessIncomeRecent;
-use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\SelfEmployed\BusinessIncomeYearToDate;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Date;
 use PHPUnit\Framework\TestCase;
@@ -123,7 +119,6 @@ class SelfEmployedTest extends TestCase
      */
     public function it_matches_business_income_previous(
         string $field,
-        string $class,
         string $status,
         string $start,
         string $end
@@ -139,7 +134,7 @@ class SelfEmployedTest extends TestCase
             ],
         ]);
 
-        tap($employment->income()->first(), function (BusinessIncome $income) use ($class, $start, $end) {
+        tap($employment->income()->first(), function (BusinessIncome $income) use ($start, $end) {
             $this->assertSame($start, $income->startDate->toDateString());
             $this->assertSame($end, $income->endDate->toDateString());
             $this->assertSame(100000.00, $income->profitBeforeTax);
@@ -264,28 +259,24 @@ class SelfEmployedTest extends TestCase
     {
         yield 'Business income year to date' => [
             'BusinessIncomeYearToDate',
-            BusinessIncomeYearToDate::class,
             'Primary',
             '2021-07-01',
             '2022-05-25',
         ];
         yield 'Business income recent' => [
             'BusinessIncomeRecent',
-            BusinessIncomeRecent::class,
             'Previous',
             '2020-07-01',
             '2021-06-30',
         ];
         yield 'Business income previous' => [
             'BusinessIncomePrevious',
-            BusinessIncomePrevious::class,
             'Previous',
             '2019-07-01',
             '2020-06-30',
         ];
         yield 'Business income prior' => [
             'BusinessIncomePrior',
-            BusinessIncomePrior::class,
             'Previous',
             '2018-07-01',
             '2019-06-30',
