@@ -14,9 +14,8 @@
             border: 1px solid red;
         }
 
-        .business td.font-heavy {
+        .business td {
             font-size: 10px;
-            font-weight: bolder;
         }
 
         .business td > div {
@@ -2124,7 +2123,7 @@
 
             }
             
-            $chunk_array = array_chunk($all_obj, 13);
+            $chunk_array = array_chunk($all_obj, 16);
 
         ?>
 
@@ -2137,7 +2136,7 @@
                     <img src="{{ url('assets/tenant/nodifi/img/logo.png') }}" width="140">
                 </div>
                 <div class="title">
-                    <div>FINANCE APPLICATION</div>
+                    <div>Finance Application</div>
                 </div>
                 <div class="sub-title">{{$pdfData['Finance Application']}}</div>
 
@@ -2157,12 +2156,12 @@
                                                     <td style="width: 100%">
                                                         <table style="width: 100%; font-weight: bold">
                                                             <tr>
-                                                                <td style="width: 15%; padding: 10px;" class="font-heavy">Type and Description</td>
-                                                                <td style="width: 10%; padding: 10px;" class="font-heavy">Owned By</td>
-                                                                <td style="width: 10%; padding: 10px;" class="font-heavy">Asset Value</td>
-                                                                <td style="width: 10%; padding: 10px;" class="font-heavy">Borrowed Limit</td>
-                                                                <td style="width: 10%; padding: 10px;" class="font-heavy">Amount Owing</td>
-                                                                <td style="width: 10%; padding: 10px;" class="font-heavy">Monthly Payment</td>
+                                                                <td style="width: 15%; padding: 10px;">Type and Description</td>
+                                                                <td style="width: 10%; padding: 10px;">Owned By</td>
+                                                                <td style="width: 10%; padding: 10px;">Asset Value</td>
+                                                                <td style="width: 10%; padding: 10px;">Borrowed Limit</td>
+                                                                <td style="width: 10%; padding: 10px;">Amount Owing</td>
+                                                                <td style="width: 10%; padding: 10px;">Monthly Payment</td>
                                                             </tr>
                                                         </table>
                                                     </td>
