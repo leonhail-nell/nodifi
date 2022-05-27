@@ -208,6 +208,7 @@ class RealEstateAsset extends LixiDataTransferObject
     public function toNodifi(): array
     {
         return [
+            'address_id' => $this->x_Address,
             'kind_id' => optional($this->primaryPurpose)->assetKind(),
             'asset_description' => optional($this->occupancy)->toNodifi(),
             'asset_value' => optional($this->estimatedValue)->value,

@@ -148,6 +148,10 @@ class LixiTransactionService extends Service
                     $id = Arr::get($this->famResources, $id);
                 }
 
+                if ($addressId = Arr::pull($income, 'address_id')) {
+                    Arr::set($income, 'address_id', Arr::get($this->famResources, $addressId));
+                }
+
                 // Create the income record
                 $income = $this->application->incomes()->save(
                     Resources::getModel('incomes')::make($income)
@@ -170,12 +174,7 @@ class LixiTransactionService extends Service
 
         return collect($this->package->application()->realEstateAsset)
             ->whereKeyExists('rentalIncome')
-            ->map->income()
-            ->transform(function ($income) {
-                Arr::set($income, 'address_id', Arr::get($this->famResources, $income['address_id']));
-
-                return $income;
-            });
+            ->map->income();
     }
 
     private function personalApplicantIncome(): Collection

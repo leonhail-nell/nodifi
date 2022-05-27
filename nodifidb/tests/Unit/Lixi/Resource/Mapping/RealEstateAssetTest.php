@@ -18,6 +18,7 @@ class RealEstateAssetTest extends MappingTest
         $asset = new RealEstateAsset($this->fixture('real-estate-asset'));
 
         Assert::assertArraySubset([
+            'address_id' => 'Address_6460338',
             'kind_id' => '10-16',
             'asset_description' => 'Owner Primary',
             'asset_value' => 2000000.00,
