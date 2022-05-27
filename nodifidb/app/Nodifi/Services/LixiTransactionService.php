@@ -139,7 +139,7 @@ class LixiTransactionService extends Service
     {
         collect()
             ->merge($this->realEstateIncome())
-            ->merge($this->paygIncome())
+            ->merge($this->personalApplicantIncome())
             ->merge($this->selfEmployedIncome())
             ->merge($this->notEmployedIncome())
             ->merge($this->companyIncome())
@@ -180,7 +180,7 @@ class LixiTransactionService extends Service
             });
     }
 
-    private function paygIncome(): Collection
+    private function personalApplicantIncome(): Collection
     {
         if (! $this->package->application()->personApplicant) {
             return collect();
