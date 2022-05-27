@@ -24,6 +24,8 @@ class RealEstateIncomeTest extends TestCase
         ]);
 
         $this->assertSame([
+            'incomeable_type' => 'assets',
+            'incomeable_id' => null,
             'kind_id' => '12-21',
             'address_id' => null,
             'employment_job_status' => 'Other Income',
@@ -37,6 +39,8 @@ class RealEstateIncomeTest extends TestCase
     public function it_handles_no_rental_income_set()
     {
         $this->assertSame([
+            'incomeable_type' => 'assets',
+            'incomeable_id' => null,
             'kind_id' => '12-21',
             'address_id' => null,
             'employment_job_status' => 'Other Income',
