@@ -300,6 +300,9 @@ class PersonApplicant extends LixiDataTransferObject
         ];
     }
 
+    /**
+     * @return \Illuminate\Support\Collection<array-key, array-value>
+     */
     public function income(): Collection
     {
         return collect($this->employment)

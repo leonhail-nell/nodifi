@@ -235,7 +235,7 @@ class CompanyApplicant extends LixiDataTransferObject
     }
 
     /**
-     * @return \Illuminate\Support\Collection<array-key, \App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\Income>
+     * @return \Illuminate\Support\Collection<array-key, mixed>
      */
     public function income(): Collection
     {
