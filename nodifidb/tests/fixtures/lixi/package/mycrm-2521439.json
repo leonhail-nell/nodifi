@@ -1033,8 +1033,8 @@
                         "RentalIncome": [
                             {
                                 "@EvidenceOfTenancy": "Yes",
-                                "@Frequency": "Monthly",
-                                "@RentalAmount": 3466.67
+                                "@NetRentalAmountFrequency": "Monthly",
+                                "@NetRentalAmount": 3466.67
                             }
                         ],
                         "Residential": {
