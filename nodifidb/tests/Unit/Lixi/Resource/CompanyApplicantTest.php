@@ -3,7 +3,7 @@
 namespace Tests\Unit\Lixi\Resource;
 
 use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant;
-use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\Income;
+use Illuminate\Foundation\Testing\Assert;
 use Tests\TestCase;
 
 class CompanyApplicantTest extends TestCase
@@ -30,8 +30,7 @@ class CompanyApplicantTest extends TestCase
             ],
         ]);
 
-        $this->assertContainsOnlyInstancesOf(Income::class, $applicant->income());
-        $this->assertSame([
+        Assert::assertArraySubset([
             [
                 'start_date' => '2021-07-01',
                 'end_date' => null,
@@ -48,10 +47,7 @@ class CompanyApplicantTest extends TestCase
                 'start_date' => '2018-07-01',
                 'end_date' => '2019-06-30',
             ],
-        ], $applicant->income()->map(fn (Income $income) => [
-            'start_date' => optional($income->startDate)->toDateString(),
-            'end_date' => optional($income->endDate)->toDateString(),
-        ])->values()->all());
+        ], $applicant->income()->values()->all());
     }
 
     /** @test */
@@ -79,7 +75,7 @@ class CompanyApplicantTest extends TestCase
         ]);
 
         $this->assertCount(2, $applicant->income());
-        $this->assertSame([
+        Assert::assertArraySubset([
             [
                 'start_date' => '2021-07-01',
                 'end_date' => null,
@@ -88,9 +84,6 @@ class CompanyApplicantTest extends TestCase
                 'start_date' => '2020-07-01',
                 'end_date' => '2021-06-30',
             ],
-        ], $applicant->income()->map(fn (Income $income) => [
-            'start_date' => $income->startDate->toDateString(),
-            'end_date' => optional($income->endDate)->toDateString(),
-        ])->values()->all());
+        ], $applicant->income()->values()->all());
     }
 }

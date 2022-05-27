@@ -17,13 +17,11 @@ use App\Nodifi\Lixi\Enum\OecdCRSStatus;
 use App\Nodifi\Lixi\Enum\TypeOfIncorporation;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\LixiDataTransferObject;
-use App\Nodifi\Lixi\Resources\Contracts\Income as IncomeContract;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\Business;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\Contact;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\DeclaredIncome;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\ExistingCustomer;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\FinancialAnalysis;
-use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\Income as CompanyApplicantIncome;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\IncomePrevious;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\IncomePrior;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\IncomeRecent;
@@ -242,17 +240,16 @@ class CompanyApplicant extends LixiDataTransferObject
     public function income(): Collection
     {
         return collect($this->income)
-            ->when($this->incomeYearToDate, fn (Collection $c) => $c->push($this->incomeYearToDate))
-            ->when($this->incomeRecent, fn (Collection $c) => $c->push($this->incomeRecent))
-            ->when($this->incomePrevious, fn (Collection $c) => $c->push($this->incomePrevious))
-            ->when($this->incomePrior, fn (Collection $c) => $c->push($this->incomePrior))
-            ->map(fn (IncomeContract $income): CompanyApplicantIncome => new CompanyApplicantIncome([
-                '@StartDate' => $income->startDate(),
-                '@EndDate' => $income->endDate(),
-                '@CompanyProfitBeforeTax' => $income->profitBeforeTax(),
+            ->when($this->incomeYearToDate, fn (Collection $c) => $c->push($this->incomeYearToDate->toNodifi()))
+            ->when($this->incomeRecent, fn (Collection $c) => $c->push($this->incomeRecent->toNodifi()))
+            ->when($this->incomePrevious, fn (Collection $c) => $c->push($this->incomePrevious->toNodifi()))
+            ->when($this->incomePrior, fn (Collection $c) => $c->push($this->incomePrior->toNodifi()))
+            ->transform(fn ($income) => array_merge($income, [
+                'incomeable_type' => 'businesses',
+                'incomeable_id' => $this->uniqueID,
             ]))
-            ->unique('startDate')
-            ->sortByDesc(fn (CompanyApplicantIncome $income) => $income->startDate);
+            ->unique('start_date')
+            ->sortByDesc('start_date');
     }
 
     public function references(): array
