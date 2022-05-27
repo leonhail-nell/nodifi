@@ -16,7 +16,10 @@ class ApplicationsController extends JsonApiController
         parent::updating($application, $request);
 
         Service::runMany([
-            new InitStatusesService($application),
+            new InitStatusesService([
+                'application' => $application,
+                'request'     => $request->all()
+            ]),
             new GenerateBidPdfService($application),
         ]);
     }

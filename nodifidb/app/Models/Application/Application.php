@@ -740,6 +740,11 @@ class Application extends Model
         return $query->doesntHave('users')/* ->when($authUser, $filterUsers) */;
     }
 
+    public function scopeGuid($query, $guid)
+    {
+        return $query->where('guid', $guid)->first();
+    }
+
     /**
      * ! ATTENTION:
      * * This is used by other classes. Please be aware when updating this function.

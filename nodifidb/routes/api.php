@@ -252,6 +252,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                     $relation->hasMany('expenses');
                     $relation->hasMany('occupancies');
                     $relation->hasMany('commitments');
+                    $relation->hasMany('flow-statuses', 'flowStatuses');
                     // ! [FLEX1-569]
                     // $relation->hasMany('parent-businesses', 'businesses');
                     // $relation->hasMany('parent-loans', 'loans');
@@ -268,6 +269,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                     $relation->hasMany('liabilities');
                     $relation->hasMany('expenses');
                     $relation->hasMany('commitments');
+                    $relation->hasMany('flow-statuses', 'flowStatuses');
                     // ! [FLEX1-569]
                     // $relation->hasMany('people');
                     // $relation->hasMany('businesses');
@@ -440,6 +442,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 $relation->hasOne('application');
                 $relation->hasOne('flow');
                 $relation->hasMany('step-statuses');
+                $relation->hasOne('entity');
             });
 
             $api->resource('layouts')->relationships(function ($relation) {

@@ -29,6 +29,7 @@
             "customer-discount-rate": 3.00,
             "quoted-results": null,
             "finance-for-business-purposes": "No",
+            "submit-to-lender": null,
             "lender-plenti-customer-reason" : "LowerMonthlyPayment",
             "lender-plenti-customer-reason-explanation" : "Test reason explnation",
             "lender-plenti-customer-paid-method-when-loan-due" : "Cash"
