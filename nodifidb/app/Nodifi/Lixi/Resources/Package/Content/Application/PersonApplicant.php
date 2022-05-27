@@ -310,7 +310,7 @@ class PersonApplicant extends LixiDataTransferObject
             ->sortByDesc('start_date')
             ->transform(fn ($income) => array_merge($income, [
                 'incomeable_type' => Resources::getModel('people')->getMorphClass(),
-                'person_id' => $this->uniqueID,
+                'incomeable_id' => $this->uniqueID,
             ]))
             ->values();
     }

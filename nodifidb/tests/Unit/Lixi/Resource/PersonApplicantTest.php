@@ -28,7 +28,7 @@ class PersonApplicantTest extends TestCase
             Assert::assertArraySubset([
                 [
                     'incomeable_type' => 'people',
-                    'person_id' => 'Family_5163095',
+                    'incomeable_id' => 'Family_5163095',
                     'employer_id' => 'EmployerCompany_2948153',
                     'kind_id' => '12-28',
                     'employment_job_status' => 'Full-Time',
@@ -36,7 +36,7 @@ class PersonApplicantTest extends TestCase
                 ],
                 [
                     'incomeable_type' => 'people',
-                    'person_id' => 'Family_5163095',
+                    'incomeable_id' => 'Family_5163095',
                     'employer_id' => 'EmployerCompany_2948154',
                     'kind_id' => '12-29',
                     'employment_job_status' => 'Self-Employed - Sole-Trader',
