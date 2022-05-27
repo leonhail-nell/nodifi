@@ -61,8 +61,12 @@ class LixiPackage
     /**
      * Get the corresponding package resource for the given reference.
      */
-    public function resource(string $reference): ?LixiDataTransferObject
+    public function resource(?string $reference): ?LixiDataTransferObject
     {
+        if (is_null($reference)) {
+            return null;
+        }
+
         if (! $path = data_get($this->references(), "{$reference}.path")) {
             return null;
         }

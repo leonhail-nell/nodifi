@@ -117,6 +117,15 @@ class LixiPackageTest extends TestCase
         });
     }
 
+    /** @test */
+    public function it_handles_a_null_resource_reference()
+    {
+        tap(new LixiPackage($this->fixture('lixi/package/mycrm-2521439')), function (LixiPackage $package) {
+            $this->assertNull($package->resource(null));
+            $this->assertNull($package->resource('does not exist'));
+        });
+    }
+
     public function lixiPackageProvider(): iterable
     {
         yield '2521439' => ['lixi/package/mycrm-2521439'];
