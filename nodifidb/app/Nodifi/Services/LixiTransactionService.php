@@ -4,9 +4,11 @@ namespace App\Nodifi\Services;
 
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Application;
+use App\Nodifi\Enum\Kinds\Income;
 use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\LixiPackage;
 use App\Nodifi\Lixi\Resources\Contracts\UniquelyIdentifiable;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant;
 use App\Nodifi\Service;
 use Illuminate\Http\Response;
 use Illuminate\Support\Arr;
@@ -133,8 +135,24 @@ class LixiTransactionService extends Service
     {
         $incomes = collect()
             ->merge($this->realEstateIncome())
+            ->merge($this->paygIncome())
 
         $this->application->incomes()->createMany($incomes->toArray());
+            ->each(function ($income) {
+                $type = Arr::pull($income, 'incomeable_type');
+
+                if ($id = Arr::pull($income, 'incomeable_id')) {
+                    $id = Arr::get($this->famResources, $id);
+                }
+
+                // Create the income record
+                $income = $this->application->incomes()->create($income);
+
+                // Associate it with the corresponding person or business resource
+                if ($type && $id) {
+                    Resources::getModel($type)::make()->forceFill(['id' => $id])->incomes()->attach($income);
+                }
+            });
 
         return $this;
     }
@@ -154,4 +172,39 @@ class LixiTransactionService extends Service
                 return $income;
             });
     }
+
+    private function paygIncome(): Collection
+    {
+        if (! $this->package->application()->personApplicant) {
+            return collect();
+        }
+
+        return collect($this->package->application()->personApplicant)
+            ->map->income()
+            ->flatten(1)
+            ->transform(function ($income) {
+                /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedCompany $employer */
+                $employer = $this->package->resource(Arr::pull($income, 'employer_id'));
+
+                /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedPerson $contact */
+                $contact = $this->package->resource(Arr::get($employer, 'contact.contactPerson.x_ContactPerson'));
+
+                $person = Arr::pull($income, 'person_id');
+                $kind = Income::tryFrom(Arr::get($income, 'kind_id'));
+
+                $isPAYG = optional($kind)->isPAYGEmployment() ?: false;
+                $isSelfEmployed = optional($kind)->isSelfEmployed() ?: false;
+
+                return array_merge($income, [
+                    'incomeable_id' => $person,
+                    'abn' => data_get($employer, 'ABN'),
+                    'business_name' => $isSelfEmployed ? data_get($income, 'businessName') : null,
+                    'contact_person_direct_mobile' => data_get($contact, 'contact.mobile.number'),
+                    'employment_contact_phone' => data_get($employer, 'contact.officePhone.number'),
+                    'employer_name' => $isPAYG ? data_get($employer, 'businessName') : null,
+                    'employment_contact_person' => $isPAYG ? optional(data_get($contact, 'personName'))->name() : null,
+                ]);
+            });
+    }
+
 }
