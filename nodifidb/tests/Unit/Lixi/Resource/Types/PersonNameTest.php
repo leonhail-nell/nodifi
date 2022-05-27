@@ -1,0 +1,51 @@
+<?php
+
+namespace Tests\Unit\Lixi\Resource\Types;
+
+use App\Nodifi\Lixi\Resources\Types\PersonName;
+use PHPUnit\Framework\TestCase;
+
+class PersonNameTest extends TestCase
+{
+    /** @test */
+    public function it_can_identify_a_person_name()
+    {
+        $person = new PersonName([
+            '@NameTitle' => 'Mr',
+            '@FirstName' => 'Michael',
+            '@MiddleNames' => 'Richard',
+            '@Surname' => 'Dyrynda',
+        ]);
+
+        $this->assertSame('Mr Michael Richard Dyrynda', $person->name());
+        $this->assertSame('Mr Michael Richard Dyrynda', (string) $person);
+    }
+
+    /** @test */
+    public function it_prefers_known_as()
+    {
+        $person = new PersonName([
+            '@NameTitle' => 'Mr',
+            '@KnownAs' => 'Mike',
+            '@FirstName' => 'Michael',
+            '@MiddleNames' => 'Richard',
+            '@Surname' => 'Dyrynda',
+        ]);
+
+        $this->assertSame('Mr Mike Richard Dyrynda', $person->name());
+        $this->assertSame('Mr Mike Richard Dyrynda', (string) $person);
+    }
+
+    /** @test */
+    public function it_handles_missing_fields()
+    {
+        $person = new PersonName([
+            '@NameTitle' => 'Mr',
+            '@FirstName' => 'Michael',
+            '@Surname' => 'Dyrynda',
+        ]);
+
+        $this->assertSame('Mr Michael Dyrynda', $person->name());
+        $this->assertSame('Mr Michael Dyrynda', (string) $person);
+    }
+}
