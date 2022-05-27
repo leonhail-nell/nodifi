@@ -2,46 +2,6 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant;
 
-use App\Nodifi\Lixi\Concerns\ParsesDates;
-use App\Nodifi\Lixi\LixiDataTransferObject;
-use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\IncomeYearToDate\Addback;
-use Carbon\CarbonImmutable;
-
-class IncomeYearToDate extends LixiDataTransferObject
+class IncomeYearToDate extends Income
 {
-    use ParsesDates;
-
-    public ?Addback $addback;
-
-    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\IncomeYearToDate\BusinessActivityStatement[]|null */
-    public ?array $businessActivityStatement;
-
-    /** @var float|int|null */
-    public $companyProfitAfterTax;
-
-    /** @var float|int|null */
-    public $companyProfitBeforeTax;
-
-    public ?CarbonImmutable $endDate;
-
-    public ?CarbonImmutable $startDate;
-
-    public function __construct(array $parameters = [])
-    {
-        $parameters = $this->normalise($parameters);
-
-        parent::__construct(array_merge($parameters, [
-            'endDate' => $this->parseDate(data_get($parameters, 'endDate')),
-            'startDate' => $this->parseDate(data_get($parameters, 'startDate')),
-        ]));
-    }
-
-    public function toNodifi(): array
-    {
-        return [
-            'end_date' => optional($this->endDate)->toDateString(),
-            'start_date' => optional($this->startDate)->toDateString(),
-            'amount' => $this->companyProfitBeforeTax,
-        ];
-    }
 }

@@ -2,59 +2,6 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant;
 
-use App\Nodifi\Lixi\Concerns\ParsesDates;
-use App\Nodifi\Lixi\Enum\YesNo;
-use App\Nodifi\Lixi\LixiDataTransferObject;
-use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\IncomePrevious\Addback;
-use Carbon\CarbonImmutable;
-
-class IncomePrevious extends LixiDataTransferObject
+class IncomePrevious extends Income
 {
-    use ParsesDates;
-
-    public ?Addback $addback;
-
-    /** @var float|int|null */
-    public $companyProfitAfterTax;
-
-    /** @var float|int|null */
-    public $companyProfitBeforeTax;
-
-    public ?CarbonImmutable $endDate;
-
-    public ?YesNo $incomeGreaterThanPreviousYear;
-
-    public ?CarbonImmutable $startDate;
-
-    public ?YesNo $taxOfficeAssessments;
-
-    public ?string $x_Accountant;
-
-    public function __construct(array $parameters = [])
-    {
-        $parameters = $this->normalise($parameters);
-
-        parent::__construct(array_merge($parameters, [
-            'endDate' => $this->parseDate(data_get($parameters, 'endDate')),
-            'incomeGreaterThanPreviousYear' => YesNo::tryFrom(data_get($parameters, 'incomeGreaterThanPreviousYear')),
-            'startDate' => $this->parseDate(data_get($parameters, 'startDate')),
-            'taxOfficeAssessments' => YesNo::tryFrom(data_get($parameters, 'taxOfficeAssessments')),
-        ]));
-    }
-
-    public function toNodifi(): array
-    {
-        return [
-            'end_date' => optional($this->endDate)->toDateString(),
-            'start_date' => optional($this->startDate)->toDateString(),
-            'amount' => $this->companyProfitBeforeTax,
-        ];
-    }
-
-    public function references(): array
-    {
-        return [
-            'x_Accountant',
-        ];
-    }
 }
