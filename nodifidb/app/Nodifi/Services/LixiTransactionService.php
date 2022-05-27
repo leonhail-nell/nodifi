@@ -109,9 +109,19 @@ class LixiTransactionService extends Service
             collect(data_get($this->package->application(), $property))
                 ->reject(fn (UniquelyIdentifiable $r) => is_null($r->identifier()))
                 ->reject(fn (UniquelyIdentifiable $r) => $this->famResources->has($r->identifier()))
-                ->mapWithKeys(fn (LixiDataTransferObject $object) => [
-                    $object->identifier() => $this->application->{$resource}()->create($object->toNodifi())->getKey(),
-                ])
+                ->mapWithKeys(function (LixiDataTransferObject $object) use ($resource) {
+                    $data = $object->toNodifi();
+
+                    if ($addressId = Arr::pull($data, 'address_id')) {
+                        Arr::set($data, 'address_id', Arr::get($this->famResources, $addressId));
+                    }
+
+                    return [
+                        $object->identifier() => $this->application->{$resource}()->create(
+                            Resources::getModel($resource)::make()->forceFill($data)->toArray()
+                        )->getKey(),
+                    ];
+                })
         );
 
         return $this;
@@ -193,14 +203,12 @@ class LixiTransactionService extends Service
                 /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedPerson $contact */
                 $contact = $this->package->resource(Arr::get($employer, 'contact.contactPerson.x_ContactPerson'));
 
-                $person = Arr::pull($income, 'person_id');
                 $kind = Income::tryFrom(Arr::get($income, 'kind_id'));
 
                 $isPAYG = optional($kind)->isPAYGEmployment() ?: false;
                 $isSelfEmployed = optional($kind)->isSelfEmployed() ?: false;
 
                 return array_merge($income, [
-                    'incomeable_id' => $person,
                     'abn' => data_get($employer, 'ABN'),
                     'business_name' => $isSelfEmployed ? data_get($income, 'businessName') : null,
                     'contact_person_direct_mobile' => data_get($contact, 'contact.mobile.number'),
