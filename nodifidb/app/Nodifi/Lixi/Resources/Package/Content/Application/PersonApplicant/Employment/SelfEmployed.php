@@ -99,9 +99,7 @@ class SelfEmployed extends LixiDataTransferObject
         return $this
             ->income()
             ->map(fn (BusinessIncome $income) => [
-                'references' => [
-                    'employer_id' => $this->x_Employer,
-                ],
+                'employer_id' => $this->x_Employer,
                 'kind_id' => IncomeKind::selfEmployed()->value,
                 'employment_job_status' => EmploymentJobStatus::selfEmployedSoleTrader()->value,
                 'income_situation' => optional($income->situation())->__toString(),

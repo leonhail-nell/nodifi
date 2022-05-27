@@ -22,9 +22,7 @@ class SelfEmployedTest extends MappingTest
 
         Assert::assertArraySubset([
             [
-                'references' => [
-                    'employer_id' => 'EmployerCompany_2948154',
-                ],
+                'employer_id' => 'EmployerCompany_2948154',
                 'kind_id' => '12-29',
                 'employment_job_status' => 'Self-Employed - Sole-Trader',
                 'income_situation' => 'Previous',

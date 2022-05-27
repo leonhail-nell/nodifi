@@ -19,9 +19,7 @@ class EmploymentTest extends MappingTest
 
         Assert::assertArraySubset([
             [
-                'references' => [
-                    'employer_id' => 'EmployerCompany_2948158',
-                ],
+                'employer_id' => 'EmployerCompany_2948158',
                 'employment_job_status' => 'Full-Time',
                 'income_situation' => 'Current',
                 'job_title' => 'Head of Sweeping',
