@@ -27,14 +27,18 @@ class PersonApplicantTest extends TestCase
 
             Assert::assertArraySubset([
                 [
-                    'kind_id' => '12-28',
+                    'incomeable_type' => 'people',
+                    'person_id' => 'Family_5163095',
                     'employer_id' => 'EmployerCompany_2948153',
+                    'kind_id' => '12-28',
                     'employment_job_status' => 'Full-Time',
                     'start_date' => '2017-04-05',
                 ],
                 [
-                    'kind_id' => '12-29',
+                    'incomeable_type' => 'people',
+                    'person_id' => 'Family_5163095',
                     'employer_id' => 'EmployerCompany_2948154',
+                    'kind_id' => '12-29',
                     'employment_job_status' => 'Self-Employed - Sole-Trader',
                     'start_date' => '2009-04-04',
                 ],

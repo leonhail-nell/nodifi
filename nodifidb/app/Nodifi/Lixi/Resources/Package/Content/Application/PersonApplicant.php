@@ -36,6 +36,7 @@ use App\Nodifi\Lixi\Resources\Types\ResponsibleLending;
 use App\Nodifi\Lixi\Resources\Types\TaxDeclarationDetails;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Collection;
+use Resources;
 
 class PersonApplicant extends LixiDataTransferObject
 {
@@ -305,6 +306,10 @@ class PersonApplicant extends LixiDataTransferObject
             ->map->toNodifi()
             ->flatten(1)
             ->sortByDesc('start_date')
+            ->transform(fn ($income) => array_merge($income, [
+                'incomeable_type' => Resources::getModel('people')->getMorphClass(),
+                'person_id' => $this->uniqueID,
+            ]))
             ->values();
     }
 
