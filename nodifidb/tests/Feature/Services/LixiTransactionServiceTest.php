@@ -119,14 +119,9 @@ class LixiTransactionServiceTest extends TenantedTestCase
         Storage::fake();
         Event::fake(TriggeredService::class);
 
-        $actor = tap($this->resolveActor('admin'), function (User $actor) {
-            Passport::actingAs($actor = $this->resolveActor('admin'));
-
-            $actor->load('groups');
-        });
+        Passport::actingAs($this->resolveActor('admin'));
 
         $response = $this
-            ->withoutExceptionHandling()
             ->postJson(route('run-service', 'lixi-transaction'), [
                 'lixi' => $this->fixture('lixi/package/mycrm-2521440'),
             ])
