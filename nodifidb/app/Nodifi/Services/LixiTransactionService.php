@@ -182,7 +182,8 @@ class LixiTransactionService extends Service
 
         return collect($this->package->application()->realEstateAsset)
             ->whereKeyExists('rentalIncome')
-            ->map->income();
+            ->map->income()
+            ->values();
     }
 
     private function personalApplicantIncome(): Collection
