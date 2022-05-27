@@ -211,12 +211,14 @@ class LixiTransactionService extends Service
             });
     }
 
-    private function companyIncome(): Collection
+    private function companyApplicantIncome(): Collection
     {
         if (! $this->package->application()->companyApplicant) {
             return collect();
         }
 
-        return collect($this->package->application()->companyApplicant)->map->income()->flatten(1);
+        return collect($this->package->application()->companyApplicant)
+            ->map->income()
+            ->flatten(1);
     }
 }

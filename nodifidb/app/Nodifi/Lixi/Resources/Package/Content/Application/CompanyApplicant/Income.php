@@ -62,7 +62,7 @@ class Income extends LixiDataTransferObject
         return [
             'start_date' => optional($this->startDate)->toDateString(),
             'end_date' => optional($this->endDate)->toDateString(),
-            'gross_annual_income' => $this->companyProfitBeforeTax,
+            'profit_before_tax_annual' => $this->companyProfitBeforeTax,
         ];
     }
 

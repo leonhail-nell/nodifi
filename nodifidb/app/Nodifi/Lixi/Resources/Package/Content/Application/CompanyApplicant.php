@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
+use App\Nodifi\Enum\Kinds\Income;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
@@ -239,12 +240,18 @@ class CompanyApplicant extends LixiDataTransferObject
      */
     public function income(): Collection
     {
-        return collect($this->income)
+        return collect($this->income)->map->toNodifi()
             ->when($this->incomeYearToDate, fn (Collection $c) => $c->push($this->incomeYearToDate->toNodifi()))
             ->when($this->incomeRecent, fn (Collection $c) => $c->push($this->incomeRecent->toNodifi()))
             ->when($this->incomePrevious, fn (Collection $c) => $c->push($this->incomePrevious->toNodifi()))
             ->when($this->incomePrior, fn (Collection $c) => $c->push($this->incomePrior->toNodifi()))
             ->transform(fn ($income) => array_merge($income, [
+                'kind_id' => Income::businessIncome()->value,
+                'abn' => $this->ABN,
+                'business_name' => $this->businessName,
+                'contact_person_direct_mobile' => data_get($this->contact, 'officeMobile.number'),
+                'income_period' => null,
+                'reporting_period' => null,
                 'incomeable_type' => 'businesses',
                 'incomeable_id' => $this->uniqueID,
             ]))
