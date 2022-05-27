@@ -140,7 +140,6 @@ class LixiTransactionService extends Service
         collect()
             ->merge($this->realEstateIncome())
             ->merge($this->personalApplicantIncome())
-            ->merge($this->selfEmployedIncome())
             ->merge($this->notEmployedIncome())
             ->merge($this->companyIncome())
             ->each(function ($income) {
@@ -212,11 +211,6 @@ class LixiTransactionService extends Service
                     'employment_contact_person' => $isPAYG ? optional(data_get($contact, 'personName'))->name() : null,
                 ]);
             });
-    }
-
-    private function notEmployedIncome(): Collection
-    {
-        return collect();
     }
 
     private function companyIncome(): Collection
