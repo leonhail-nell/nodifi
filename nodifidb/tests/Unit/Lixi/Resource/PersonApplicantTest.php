@@ -3,6 +3,7 @@
 namespace Tests\Unit\Lixi\Resource;
 
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\PreviousName;
 use Illuminate\Foundation\Testing\Assert;
 use Illuminate\Support\Collection;
 use Tests\Concerns\HasPayloads;
@@ -43,5 +44,48 @@ class PersonApplicantTest extends TestCase
                 ],
             ], $income);
         });
+    }
+
+    /** @test */
+    public function it_supports_single_previous_name()
+    {
+        $personApplicant = new PersonApplicant([
+            '@HasPreviousName' => 'Yes',
+            'PreviousName' => [
+                '@Surname' => 'Smith',
+            ],
+        ]);
+
+        $this->assertIsArray($personApplicant->previousName);
+        $this->assertContainsOnlyInstancesOf(PreviousName::class, $personApplicant->previousName);
+    }
+
+    /** @test */
+    public function it_supports_multiple_previous_name()
+    {
+        $personApplicant = new PersonApplicant([
+            '@HasPreviousName' => 'Yes',
+            'PreviousName' => [
+                [
+                    '@Surname' => 'Smith',
+                ],
+                [
+                    '@Surname' => 'Saget',
+                ],
+            ],
+        ]);
+
+        $this->assertIsArray($personApplicant->previousName);
+        $this->assertContainsOnlyInstancesOf(PreviousName::class, $personApplicant->previousName);
+    }
+
+    /** @test */
+    public function it_supports_no_previous_name()
+    {
+        $personApplicant = new PersonApplicant([
+            '@HasPreviousName' => 'No',
+        ]);
+
+        $this->assertNull($personApplicant->previousName);
     }
 }

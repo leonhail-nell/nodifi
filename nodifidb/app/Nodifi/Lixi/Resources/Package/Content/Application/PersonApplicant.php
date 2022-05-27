@@ -21,6 +21,7 @@ use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Marita
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\NextOfKin;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\NominatedBorrower;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\PowerOfAttorney;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\PreviousName;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Privacy;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\PropertySoldToRecoverDebt;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\SeekingAdditionalFinanceForSecurityPurchase;
@@ -271,6 +272,7 @@ class PersonApplicant extends LixiDataTransferObject
             'maritalStatus' => MaritalStatus::tryFrom(data_get($parameters, 'maritalStatus')),
             'onBehalfOfUnincorporatedAssociation' => YesNo::tryFrom(data_get($parameters, 'onBehalfOfUnincorporatedAssociation')),
             'permanentResidencyDate' => $this->parseDate(data_get($parameters, 'permanentResidencyDate')),
+            'previousName' => $this->arrayOfArrays(PreviousName::class, data_get($parameters, 'previousName')),
             'primaryApplicant' => YesNo::tryFrom(data_get($parameters, 'primaryApplicant')),
             'principalForeignResidence' => CountryCode::tryFrom(data_get($parameters, 'principalForeignResidence')),
             'relationshipToPrimaryApplicant' => KinRelationship::tryFrom(data_get($parameters, 'relationshipToPrimaryApplicant')),
