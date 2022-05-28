@@ -227,7 +227,7 @@ class RealEstateAsset extends LixiDataTransferObject
             'employment_job_status' => EmploymentJobStatus::otherIncome()->value,
             'income_period' => Frequency::monthly()->value,
             'income_situation' => IncomeSituation::current()->value,
-            'net_monthly_amount' => $this->monthlyIncome(),
+            'investment_income' => $this->monthlyIncome(),
         ];
     }
 

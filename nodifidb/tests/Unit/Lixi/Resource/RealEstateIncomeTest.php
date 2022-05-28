@@ -31,7 +31,7 @@ class RealEstateIncomeTest extends TestCase
             'employment_job_status' => 'Other Income',
             'income_period' => 'Monthly',
             'income_situation' => 'Current',
-            'net_monthly_amount' => 3233.33,
+            'investment_income' => 3233.33,
         ], $asset->income());
     }
 
@@ -46,7 +46,7 @@ class RealEstateIncomeTest extends TestCase
             'employment_job_status' => 'Other Income',
             'income_period' => 'Monthly',
             'income_situation' => 'Current',
-            'net_monthly_amount' => 0.00,
+            'investment_income' => 0.00,
         ], (new RealEstateAsset)->income());
     }
 }
