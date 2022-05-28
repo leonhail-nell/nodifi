@@ -5,7 +5,6 @@ namespace Tests\Feature\Services;
 use App\Events\Services\TriggeredService;
 use App\Http\Helpers\JsonApi\Resources;
 use App\User;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Storage;
 use Laravel\Passport\Passport;
@@ -113,139 +112,32 @@ class LixiTransactionServiceTest extends TenantedTestCase
         Storage::assertMissing("lixi-request-{$response->headers->get('X-Request-ID')}");
     }
 
-    /** @test */
-    public function it_handles_payg_income()
+    /**
+     * @test
+     * @dataProvider applicationIncomeProvider
+     */
+    public function it_handles_applicant_income(string $package, string $kind, string $resource, int $count)
     {
-        Storage::fake();
-        Event::fake(TriggeredService::class);
-
         Passport::actingAs($this->resolveActor('admin'));
 
         $response = $this
             ->postJson(route('run-service', 'lixi-transaction'), [
-                'lixi' => $this->fixture('lixi/package/mycrm-2521440'),
+                'lixi' => $this->fixture("lixi/package/{$package}"),
             ])
             ->assertCreated();
 
         /** @var \App\Models\Application\Application $application */
         $application = Resources::getModel('applications')
-            ->with('incomes')
+            ->with('incomes', "{$resource}.incomes")
             ->firstWhere('guid', $response->json('application.guid'));
 
-        $this->assertNotNull($application);
-        $this->assertSame(1, ($incomes = $application->incomes->where('kind_id', '12-28'))->count());
-        $this->assertSame(1, DB::table('incomeables')->whereIn('income_id', $incomes->pluck('id'))->count());
+        // Ensure the income is attached to the application
+        $this->assertSame($count, $application->incomes->where('kind_id', $kind)->count());
 
-        // Don't store the pacakge on successful ingest
-        Storage::assertMissing("lixi-request-{$response->headers->get('X-Request-ID')}");
-    }
-
-    /** @test */
-    public function it_handles_self_employed_income()
-    {
-        Storage::fake();
-        Event::fake(TriggeredService::class);
-
-        Passport::actingAs($this->resolveActor('admin'));
-
-        $response = $this
-            ->postJson(route('run-service', 'lixi-transaction'), [
-                'lixi' => $this->fixture('lixi/package/mycrm-2521440'),
-            ])
-            ->assertCreated();
-
-        /** @var \App\Models\Application\Application $application */
-        $application = Resources::getModel('applications')
-            ->with('incomes')
-            ->firstWhere('guid', $response->json('application.guid'));
-
-        $this->assertNotNull($application);
-        $this->assertSame(1, ($incomes = $application->incomes->where('kind_id', '12-29'))->count());
-        $this->assertSame(1, DB::table('incomeables')->whereIn('income_id', $incomes->pluck('id'))->count());
-
-        // Don't store the pacakge on successful ingest
-        Storage::assertMissing("lixi-request-{$response->headers->get('X-Request-ID')}");
-    }
-
-    /** @test */
-    public function it_handles_not_employed_income()
-    {
-        Storage::fake();
-        Event::fake(TriggeredService::class);
-
-        Passport::actingAs($this->resolveActor('admin'));
-
-        $response = $this
-            ->postJson(route('run-service', 'lixi-transaction'), [
-                'lixi' => $this->fixture('lixi/package/mycrm-2521457-not-employed'),
-            ])
-            ->assertCreated();
-
-        /** @var \App\Models\Application\Application $application */
-        $application = Resources::getModel('applications')
-            ->with('incomes')
-            ->firstWhere('guid', $response->json('application.guid'));
-
-        $this->assertNotNull($application);
-        $this->assertSame(1, ($incomes = $application->incomes->where('kind_id', '12-2'))->count());
-        $this->assertSame(1, DB::table('incomeables')->whereIn('income_id', $incomes->pluck('id'))->count());
-
-        // Don't store the pacakge on successful ingest
-        Storage::assertMissing("lixi-request-{$response->headers->get('X-Request-ID')}");
-    }
-
-    /** @test */
-    public function it_handles_company_applicant_income()
-    {
-        Storage::fake();
-        Event::fake(TriggeredService::class);
-
-        Passport::actingAs($this->resolveActor('admin'));
-
-        $response = $this
-            ->postJson(route('run-service', 'lixi-transaction'), [
-                'lixi' => $this->fixture('lixi/package/mycrm-2521439-company-applicant'),
-            ])
-            ->assertCreated();
-
-        /** @var \App\Models\Application\Application $application */
-        $application = Resources::getModel('applications')
-            ->with('incomes')
-            ->firstWhere('guid', $response->json('application.guid'));
-
-        $this->assertNotNull($application);
-        $this->assertSame(1, ($incomes = $application->incomes->where('kind_id', '12-30'))->count());
-        $this->assertSame(1, DB::table('incomeables')->whereIn('income_id', $incomes->pluck('id'))->count());
-
-        // Don't store the pacakge on successful ingest
-        Storage::assertMissing("lixi-request-{$response->headers->get('X-Request-ID')}");
-    }
-
-    /** @test */
-    public function it_handles_real_estate_asset_income()
-    {
-        Storage::fake();
-        Event::fake(TriggeredService::class);
-
-        Passport::actingAs($this->resolveActor('admin'));
-
-        $response = $this
-            ->postJson(route('run-service', 'lixi-transaction'), [
-                'lixi' => $this->fixture('lixi/package/mycrm-2521439-company-applicant'),
-            ])
-            ->assertCreated();
-
-        /** @var \App\Models\Application\Application $application */
-        $application = Resources::getModel('applications')
-            ->with('incomes')
-            ->firstWhere('guid', $response->json('application.guid'));
-
-        $this->assertNotNull($application);
-        $this->assertSame(1, ($incomes = $application->assets()->whereHas('incomes', fn ($q) => $q->where('kind_id', '12-21')))->count());
-        $this->assertSame(1, DB::table('assetables')->whereIn('asset_id', $incomes->pluck('id'))->count());
-
-        // Don't store the pacakge on successful ingest
-        Storage::assertMissing("lixi-request-{$response->headers->get('X-Request-ID')}");
+        // Ensure the income is attached to the resource
+        $this->assertSame($count, $application->{$resource}->filter(function ($resource) use ($kind) {
+            return $resource->incomes->contains('kind_id', $kind);
+        })->count());
     }
 
     public function invalidPackageProvider(): iterable
@@ -253,5 +145,14 @@ class LixiTransactionServiceTest extends TenantedTestCase
         yield ['Empty' => [[]]];
         yield ['No content' => ['Package' => []]];
         yield ['No application' => ['Package' => ['Content' => []]]];
+    }
+
+    public function applicationIncomeProvider(): iterable
+    {
+        yield 'PAYG' => ['mycrm-2521440', '12-28', 'people', 1];
+        yield 'Self employed' => ['mycrm-2521440', '12-29', 'people', 1];
+        yield 'Not employed' => ['mycrm-2521457-not-employed', '12-2', 'people', 1];
+        yield 'Company' => ['mycrm-2521439-company-applicant', '12-30', 'businesses', 1];
+        yield 'Real estate asset' => ['mycrm-2521439-company-applicant', '12-21', 'assets', 1];
     }
 }
