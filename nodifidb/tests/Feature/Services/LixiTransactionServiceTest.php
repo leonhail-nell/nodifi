@@ -142,9 +142,24 @@ class LixiTransactionServiceTest extends TenantedTestCase
 
     public function invalidPackageProvider(): iterable
     {
-        yield ['Empty' => [[]]];
-        yield ['No content' => ['Package' => []]];
-        yield ['No application' => ['Package' => ['Content' => []]]];
+        yield 'Empty' => [[]];
+        yield 'No content' => [['Package' => []]];
+        yield 'No application' => [['Package' => ['Content' => []]]];
+        yield 'Invalid data' => [
+            [
+                'Package' => [
+                    'Content' => [
+                        'Application' => [
+                            'Address' => [
+                                [
+                                    '@AustralianPostCode' => 1234,
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+        ];
     }
 
     public function applicationIncomeProvider(): iterable

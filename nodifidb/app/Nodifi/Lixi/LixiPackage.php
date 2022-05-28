@@ -20,7 +20,7 @@ class LixiPackage
         $this->payload = $payload;
 
         $this->package = new Package(
-            data_get($this->payload, 'Package')
+            data_get($this->payload, 'Package') ?: []
         );
     }
 

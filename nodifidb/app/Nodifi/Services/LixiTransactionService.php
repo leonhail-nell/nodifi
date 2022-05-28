@@ -57,15 +57,12 @@ class LixiTransactionService extends Service
             Validator::make($this->data(), [
                 'lixi' => [
                     'required',
+                    'array',
                     function ($attribute, $value, $fail) {
                         try {
                             $this->package = new LixiPackage($value);
                         } catch (Throwable $e) {
-                            $fail('Please check your payload and try again.');
-
-                            Log::warning("Could not parse Lixi package. {$e->getMessage()}", [
-                                'request-id' => $this->requestId(),
-                            ]);
+                            $fail($e->getMessage());
                         }
                     },
                 ],
