@@ -1,0 +1,51 @@
+{
+    "@ApprovalInPrinciple": "No",
+    "@Occupancy": "Owner Primary",
+    "@PrimaryPurpose": "Investment",
+    "@PrimaryUsage": "Residential",
+    "@ToBeUsedAsSecurity": "No",
+    "@Transaction": "Owns",
+    "@UniqueID": "FinancialInfo_7846714",
+    "@x_Address": "Address_3421327",
+    "ContractDetails": {},
+    "Encumbrance": [
+        {
+            "@EncumbranceType": "Mortgage",
+            "@Priority": "First Mortgage",
+            "@UniqueID": "FinancialLiability_4885559"
+        }
+    ],
+    "EstimatedValue": {
+        "@EstimateBasis": "Applicant Estimate",
+        "@Value": 1200000.0
+    },
+    "PercentOwned": {
+        "@Proportions": "Equal",
+        "Owner": [
+            {
+                "@Percent": 50.0,
+                "@x_Party": "Family_5163091"
+            },
+            {
+                "@Percent": 50.0,
+                "@x_Party": "Family_5163092"
+            }
+        ]
+    },
+    "PropertyType": {
+        "@PropertyTypeName": "Holiday Home"
+    },
+    "RentalIncome": [
+        {
+            "@EvidenceOfTenancy": "Yes",
+            "@NetRentalAmountFrequency": "Monthly",
+            "@NetRentalAmount": 3466.67
+        }
+    ],
+    "Residential": {
+        "@Type": "Holiday Home"
+    },
+    "Zoning": {
+        "@Type": "Residential"
+    }
+}

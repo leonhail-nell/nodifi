@@ -220,6 +220,7 @@ class RealEstateAsset extends LixiDataTransferObject
     public function income(): array
     {
         return [
+            'person_id' => $this->ownership()->keys()->first(),
             'incomeable_type' => Resources::getModel('assets')->getMorphClass(),
             'incomeable_id' => $this->uniqueID,
             'kind_id' => Income::rentalIncome()->value,

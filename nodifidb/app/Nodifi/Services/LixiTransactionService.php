@@ -4,6 +4,7 @@ namespace App\Nodifi\Services;
 
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Application;
+use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds\Income;
 use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\LixiPackage;
@@ -153,6 +154,10 @@ class LixiTransactionService extends Service
                     $id = Arr::get($this->famResources, $id);
                 }
 
+                if ($personId = Arr::pull($income, 'person_id')) {
+                    $personId = Arr::get($this->famResources, $personId);
+                }
+
                 if ($addressId = Arr::pull($income, 'address_id')) {
                     Arr::set($income, 'address_id', Arr::get($this->famResources, $addressId));
                 }
@@ -165,6 +170,12 @@ class LixiTransactionService extends Service
                 // Associate it with the corresponding incomeable
                 if ($type && $id) {
                     Resources::getModel($type)::make()->forceFill(['id' => $id])->incomes()->attach($income);
+                }
+
+                if ($personId) {
+                    tap(Resources::getModel('people')->find($personId), function (Person $person) use ($income) {
+                        $person->incomes()->attach($income);
+                    });
                 }
             });
 

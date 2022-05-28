@@ -3,9 +3,8 @@
 namespace Tests\Unit\Lixi\Resource;
 
 use App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset;
-use Tests\TestCase;
 
-class RealEstateIncomeTest extends TestCase
+class RealEstateIncomeTest extends MappingTest
 {
     /** @test */
     public function it_identifies_the_monthly_rental_income_amount()
@@ -24,6 +23,7 @@ class RealEstateIncomeTest extends TestCase
         ]);
 
         $this->assertSame([
+            'person_id' => null,
             'incomeable_type' => 'assets',
             'incomeable_id' => null,
             'kind_id' => '12-21',
@@ -39,6 +39,7 @@ class RealEstateIncomeTest extends TestCase
     public function it_handles_no_rental_income_set()
     {
         $this->assertSame([
+            'person_id' => null,
             'incomeable_type' => 'assets',
             'incomeable_id' => null,
             'kind_id' => '12-21',
@@ -48,5 +49,21 @@ class RealEstateIncomeTest extends TestCase
             'income_situation' => 'Current',
             'investment_income' => 0.00,
         ], (new RealEstateAsset)->income());
+    }
+
+    /** @test */
+    public function it_handles_rental_income()
+    {
+        $this->assertSame([
+            'person_id' => 'Family_5163091',
+            'incomeable_type' => 'assets',
+            'incomeable_id' => 'FinancialInfo_7846714',
+            'kind_id' => '12-21',
+            'address_id' => 'Address_3421327',
+            'employment_job_status' => 'Other Income',
+            'income_period' => 'Monthly',
+            'income_situation' => 'Current',
+            'investment_income' => 3466.67,
+        ], (new RealEstateAsset($this->fixture('investment-income-asset')))->income());
     }
 }

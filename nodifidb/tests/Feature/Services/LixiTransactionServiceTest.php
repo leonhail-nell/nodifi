@@ -140,6 +140,29 @@ class LixiTransactionServiceTest extends TenantedTestCase
         })->count());
     }
 
+    /** @test */
+    public function it_handles_real_estate_income()
+    {
+        Passport::actingAs($this->resolveActor('admin'));
+
+        $response = $this
+            ->withoutExceptionHandling()
+            ->postJson(route('run-service', 'lixi-transaction'), [
+                'lixi' => $this->fixture('lixi/package/mycrm-2521439'),
+            ])
+            ->assertCreated();
+
+        /** @var \App\Models\Application\Application $application */
+        $application = Resources::getModel('applications')
+            ->with('people.incomes')
+            ->firstWhere('guid', $response->json('application.guid'));
+
+        // Ensure the income is attached to the person
+        $this->assertSame(1, $application->people->filter(function ($person) {
+            return $person->incomes->contains('kind_id', '12-21');
+        })->count());
+    }
+
     public function invalidPackageProvider(): iterable
     {
         yield 'Empty' => [[]];
