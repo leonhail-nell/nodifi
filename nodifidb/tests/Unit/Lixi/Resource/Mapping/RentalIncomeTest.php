@@ -1,0 +1,24 @@
+<?php
+
+namespace Tests\Unit\Lixi\Resource\Mapping;
+
+use App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\RentalIncome;
+use Illuminate\Foundation\Testing\Assert;
+use Tests\Unit\Lixi\Resource\MappingTest;
+
+class RentalIncomeTest extends MappingTest
+{
+    /** @test */
+    public function it_correctly_maps_rental_income()
+    {
+        $income = new RentalIncome($this->fixture('rental-income'));
+
+        Assert::assertArraySubset([
+            'end_date' => null,
+            'income_period' => 'Monthly',
+            'income_situation' => 'Current',
+            'investment_income' => 1300.00,
+            'start_date' => '2021-11-22',
+        ], $income->toNodifi());
+    }
+}

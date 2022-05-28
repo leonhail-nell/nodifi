@@ -2,6 +2,8 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset;
 
+use App\Nodifi\Enum\Values\Frequency;
+use App\Nodifi\Enum\Values\IncomeSituation;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Enum\FrequencyFull;
@@ -70,6 +72,17 @@ class RentalIncome extends LixiDataTransferObject
             'startDate' => $this->parseDate(data_get($parameters, 'startDate')),
             'valuedDate' => $this->parseDate(data_get($parameters, 'valuedDate')),
         ]));
+    }
+
+    public function toNodifi(): array
+    {
+        return [
+            'end_date' => optional($this->endDate)->toDateString(),
+            'income_period' => Frequency::monthly()->value,
+            'income_situation' => IncomeSituation::current()->value,
+            'investment_income' => $this->toMonthly(),
+            'start_date' => optional($this->startDate)->toDateString(),
+        ];
     }
 
     public function toMonthly(): float
