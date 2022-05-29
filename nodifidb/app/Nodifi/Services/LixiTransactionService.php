@@ -9,6 +9,7 @@ use App\Nodifi\Enum\Kinds\Income;
 use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\LixiPackage;
 use App\Nodifi\Lixi\Resources\Contracts\UniquelyIdentifiable;
+use App\Nodifi\Lixi\TransformLixi;
 use App\Nodifi\Service;
 use Illuminate\Http\Response;
 use Illuminate\Support\Arr;
@@ -34,11 +35,15 @@ class LixiTransactionService extends Service
 
     protected function runService(): void
     {
+        $this->ensureValidPayload();
+
+        $this->famResources = collect();
+
+        $this->application = (new TransformLixi($this->package, static::$request->user()))->toNodifi();
+
         $this
-            ->ensureValidPayload()
-            ->createApplication()
             ->associateApplicationResources()
-            ->associateIncomeResources();
+            ->associateIncomeResources()
 
         $this->responseStatus = Response::HTTP_CREATED;
         $this->responseData = [
@@ -89,8 +94,6 @@ class LixiTransactionService extends Service
 
     private function createApplication(): self
     {
-        $this->famResources = collect();
-
         $this->application = tap(Resources::getModel('applications')->make(), function (Application $application) {
             $application->owner()->associate(static::$request->user());
             $application->group()->associate(static::$request->user()->groups()->first());
