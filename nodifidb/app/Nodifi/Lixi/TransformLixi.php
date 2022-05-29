@@ -6,6 +6,7 @@ use App\Models\Application\Application;
 use App\Nodifi\Lixi\Actions\AssociateCompanyApplicantIncome;
 use App\Nodifi\Lixi\Actions\AssociatePersonApplicantIncome;
 use App\Nodifi\Lixi\Actions\AssociateRealEstateIncome;
+use App\Nodifi\Lixi\Actions\AssociateRealEstateLiability;
 use App\Nodifi\Lixi\Actions\AssociateResources;
 use App\Nodifi\Lixi\Actions\CreateApplication;
 use App\User;
@@ -37,6 +38,7 @@ class TransformLixi
                 AssociateRealEstateIncome::class,
                 AssociatePersonApplicantIncome::class,
                 AssociateCompanyApplicantIncome::class,
+                AssociateRealEstateLiability::class,
             ])
             ->thenReturn()->getApplication();
     }

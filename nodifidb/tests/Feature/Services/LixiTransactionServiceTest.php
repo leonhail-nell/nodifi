@@ -104,7 +104,7 @@ class LixiTransactionServiceTest extends TenantedTestCase
         $this->assertSame(5, $application->addresses->count());
         $this->assertSame(2, $application->people->count());
         $this->assertSame(1, $application->businesses->count());
-        $this->assertSame(8, $application->liabilities->count());
+        $this->assertSame(10, $application->liabilities->count());
         $this->assertSame(11, $application->assets->count());
         $this->assertSame(1, $application->incomes->count());
 
@@ -159,6 +159,36 @@ class LixiTransactionServiceTest extends TenantedTestCase
         // Ensure the income is attached to the person
         $this->assertSame(1, $application->people->filter(function ($person) {
             return $person->incomes->contains('kind_id', '12-21');
+        })->count());
+    }
+
+    /** @test */
+    public function it_handles_real_estate_liability()
+    {
+        Passport::actingAs($this->resolveActor('admin'));
+
+        $response = $this
+            ->postJson(route('run-service', 'lixi-transaction'), [
+                'lixi' => $this->fixture('lixi/package/mycrm-2521439'),
+            ])
+            ->assertCreated();
+
+        /** @var \App\Models\Application\Application $application */
+        $application = Resources::getModel('applications')
+            ->with('liabilities', 'people.liabilities')
+            ->firstWhere('guid', $response->json('application.guid'));
+
+        // Ensure the liability is attached to the application
+        $this->assertSame(1, $application->liabilities->where('kind_id', '13-20')->count());
+        $this->assertSame(1, $application->liabilities->where('kind_id', '13-21')->count());
+
+        // Ensure the liability is attached to the person
+        $this->assertSame(1, $application->people->filter(function ($person) {
+            return $person->liabilities->contains('kind_id', '13-20');
+        })->count());
+
+        $this->assertSame(1, $application->people->filter(function ($person) {
+            return $person->liabilities->contains('kind_id', '13-21');
         })->count());
     }
 
