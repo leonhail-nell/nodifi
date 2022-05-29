@@ -4,7 +4,6 @@ namespace App\Nodifi\Lixi\Concerns;
 
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Income;
-use App\Models\Application\Person;
 use App\Nodifi\Lixi\LixiTraveler;
 use Illuminate\Support\Arr;
 

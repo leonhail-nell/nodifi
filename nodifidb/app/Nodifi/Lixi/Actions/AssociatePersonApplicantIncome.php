@@ -32,16 +32,15 @@ class AssociatePersonApplicantIncome
                 $isPAYG = optional($kind)->isPAYGEmployment() ?: false;
                 $isSelfEmployed = optional($kind)->isSelfEmployed() ?: false;
 
-                return array_merge($income, [
+                $this->associateIncome(array_merge($income, [
                     'abn' => data_get($employer, 'ABN'),
                     'business_name' => $isSelfEmployed ? data_get($income, 'businessName') : null,
                     'contact_person_direct_mobile' => data_get($contact, 'contact.mobile.number'),
                     'employment_contact_phone' => data_get($employer, 'contact.officePhone.number'),
                     'employer_name' => $isPAYG ? data_get($employer, 'businessName') : null,
                     'employment_contact_person' => $isPAYG ? optional(data_get($contact, 'personName'))->name() : null,
-                ]);
-            })
-            ->each(fn ($income) => $this->associateIncome($income));
+                ]));
+            });
 
         return $next($traveler);
     }
