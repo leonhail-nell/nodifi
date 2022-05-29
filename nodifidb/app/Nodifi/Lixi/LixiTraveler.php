@@ -4,6 +4,7 @@ namespace App\Nodifi\Lixi;
 
 use App\Models\Application\Application;
 use App\User;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 
 class LixiTraveler
@@ -44,14 +45,29 @@ class LixiTraveler
 
     public function setFamResource(string $lixiId, int $famId): self
     {
-        $this->famResources->push([$lixiId => $famId]);
+        $this->famResources = $this->famResources->merge([$lixiId => $famId]);
 
         return $this;
+    }
+
+    public function hasFamResource($key): bool
+    {
+        return $this->famResources->has($key);
+    }
+
+    public function getFamResource($key): ?string
+    {
+        return Arr::get($this->famResources, $key);
     }
 
     public function getUser(): User
     {
         return $this->user;
+    }
+
+    public function getPackage(): LixiPackage
+    {
+        return $this->package;
     }
 
     public function getApplication(): Application

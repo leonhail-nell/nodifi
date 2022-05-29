@@ -3,6 +3,10 @@
 namespace App\Nodifi\Lixi;
 
 use App\Models\Application\Application;
+use App\Nodifi\Lixi\Actions\AssociateCompanyApplicantIncome;
+use App\Nodifi\Lixi\Actions\AssociatePersonApplicantIncome;
+use App\Nodifi\Lixi\Actions\AssociateRealEstateIncome;
+use App\Nodifi\Lixi\Actions\AssociateResources;
 use App\Nodifi\Lixi\Actions\CreateApplication;
 use App\User;
 use Illuminate\Pipeline\Pipeline;
@@ -29,7 +33,11 @@ class TransformLixi
             )
             ->through([
                 CreateApplication::class,
+                AssociateResources::class,
+                AssociateRealEstateIncome::class,
+                AssociatePersonApplicantIncome::class,
+                AssociateCompanyApplicantIncome::class,
             ])
-            ->then(fn (LixiTraveler $traveler) => $traveler->getApplication());
+            ->thenReturn()->getApplication();
     }
 }

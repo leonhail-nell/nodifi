@@ -8,7 +8,7 @@ use App\Nodifi\Lixi\LixiTraveler;
 
 class CreateApplication
 {
-    public function __invoke(LixiTraveler $traveler, $next)
+    public function __invoke(LixiTraveler $traveler, callable $next)
     {
         $application = tap(Resources::getModel('applications'), function (Application $application) use ($traveler) {
             $application->owner()->associate($traveler->getUser());
