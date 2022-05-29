@@ -14,7 +14,7 @@ class AssociateRealEstateLiabilityTest extends TenantedTestCase
     /** @test */
     public function it_associates_real_estate_liability_with_an_application()
     {
-        $traveler = (new LixiTraveler)->setApplication(
+        $traveler = LixiTraveler::make()->setApplication(
             FactoryHelpers::factory('applications')->create()
         )->setLixiPackage(new LixiPackage($this->fixture('lixi/package/mycrm-2521439')));
 
@@ -34,7 +34,7 @@ class AssociateRealEstateLiabilityTest extends TenantedTestCase
     /** @test */
     public function it_associates_real_estate_liability_with_a_person()
     {
-        $traveler = (new LixiTraveler)->setApplication(
+        $traveler = LixiTraveler::make()->setApplication(
             $application = FactoryHelpers::factory('applications')->create()
         )->setLixiPackage(new LixiPackage($this->fixture('lixi/package/mycrm-2521439')));
 

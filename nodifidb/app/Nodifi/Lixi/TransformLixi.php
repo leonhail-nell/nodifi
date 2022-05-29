@@ -3,6 +3,7 @@
 namespace App\Nodifi\Lixi;
 
 use App\Models\Application\Application;
+use App\Nodifi\Concerns\Makeable;
 use App\Nodifi\Lixi\Actions\AssociateCompanyApplicantIncome;
 use App\Nodifi\Lixi\Actions\AssociatePersonApplicantIncome;
 use App\Nodifi\Lixi\Actions\AssociateRealEstateIncome;
@@ -15,6 +16,8 @@ use Illuminate\Support\Facades\App;
 
 class TransformLixi
 {
+    use Makeable;
+
     protected LixiPackage $package;
 
     protected User $user;
@@ -28,10 +31,7 @@ class TransformLixi
     public function toNodifi(): Application
     {
         return App::make(Pipeline::class)
-            ->send((new LixiTraveler)
-                ->setLixiPackage($this->package)
-                ->setUser($this->user)
-            )
+            ->send(LixiTraveler::make()->setLixiPackage($this->package)->setUser($this->user))
             ->through([
                 CreateApplication::class,
                 AssociateResources::class,

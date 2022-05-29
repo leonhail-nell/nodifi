@@ -3,12 +3,15 @@
 namespace App\Nodifi\Lixi;
 
 use App\Models\Application\Application;
+use App\Nodifi\Concerns\Makeable;
 use App\User;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 
 class LixiTraveler
 {
+    use Makeable;
+
     protected Application $application;
 
     protected LixiPackage $package;

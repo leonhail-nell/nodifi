@@ -25,7 +25,7 @@ class LixiTransactionService extends Service
     {
         $this->ensureValidPayload();
 
-        $application = (new TransformLixi($this->package, static::$request->user()))->toNodifi();
+        $application = TransformLixi::make($this->package, static::$request->user())->toNodifi();
 
         $this->responseStatus = Response::HTTP_CREATED;
         $this->responseData = [
