@@ -132,4 +132,56 @@ class GlobalHelpersTest extends TenantedTestCase
             ],
         ]));
     }
+
+    /** @test */
+    public function it_converts_to_an_array_of_arrays()
+    {
+        $this->assertSame([
+            ['single' => 'value'],
+        ], array_of_arrays(['single' => 'value']));
+
+        $this->assertSame([
+            ['single' => 'value'],
+        ], array_of_arrays([
+            ['single' => 'value'],
+        ]));
+
+        $this->assertSame([], array_of_arrays([]));
+        $this->assertSame([], array_of_arrays(null));
+    }
+
+    /** @test */
+    public function it_converts_an_array_to_an_array_of_objects()
+    {
+        $this->assertContainsOnlyInstancesOf(
+            ValueObject::class,
+            $collection = array_of(ValueObject::class, ['single' => 'value'])
+        );
+
+        $this->assertCount(1, $collection);
+
+        $this->assertContainsOnlyInstancesOf(
+            ValueObject::class,
+            $collection = array_of(ValueObject::class, [['single' => 'value']])
+        );
+
+        $this->assertCount(1, $collection);
+    }
+
+    /** @ttest */
+    public function it_handles_converting_an_empty_array()
+    {
+        $this->assertEmpty(array_of(ValueObject::class, null));
+        $this->assertEmpty(array_of(ValueObject::class, []));
+    }
+}
+
+class ValueObject
+{
+    protected $parameters;
+
+    public function __construct($parameters)
+    {
+        $this->parameters = $parameters;
+    }
 }

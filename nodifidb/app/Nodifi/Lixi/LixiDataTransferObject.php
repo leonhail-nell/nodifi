@@ -94,22 +94,4 @@ abstract class LixiDataTransferObject extends FlexibleDataTransferObject impleme
 
         return true;
     }
-
-    /**
-     * @template TValue
-     * @param  class-string<TValue>  $type
-     * @return TValue[]|null
-     */
-    protected function arrayOfArrays(string $type, ?array $array = [])
-    {
-        if (empty($array)) {
-            return null;
-        }
-
-        if (! array_is_multidimensional($array)) {
-            $array = [$array];
-        }
-
-        return array_map(fn ($value) => new $type($value), $array);
-    }
 }

@@ -125,3 +125,32 @@ if (! function_exists('array_is_multidimensional')) {
         return count($array) !== count($array, COUNT_RECURSIVE);
     }
 }
+
+if (! function_exists('array_of_arrays')) {
+    function array_of_arrays(?array $array = []): array
+    {
+        if (empty($array)) {
+            return [];
+        }
+
+        if (! array_is_multidimensional($array)) {
+            $array = [$array];
+        }
+
+        return $array;
+    }
+}
+
+if (! function_exists('array_of')) {
+    /**
+     * Take an array, or array of arrays, and convert to an array of $type instances.
+     *
+     * @template TValue
+     * @param  class-string<TValue>  $type
+     * @return TValue[]|null
+     */
+    function array_of(string $type, ?array $array = []): array
+    {
+        return array_map(fn ($value) => new $type($value), array_of_arrays($array));
+    }
+}

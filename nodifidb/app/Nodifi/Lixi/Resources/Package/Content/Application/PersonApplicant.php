@@ -273,7 +273,7 @@ class PersonApplicant extends LixiDataTransferObject
             'maritalStatus' => MaritalStatus::tryFrom(data_get($parameters, 'maritalStatus')),
             'onBehalfOfUnincorporatedAssociation' => YesNo::tryFrom(data_get($parameters, 'onBehalfOfUnincorporatedAssociation')),
             'permanentResidencyDate' => $this->parseDate(data_get($parameters, 'permanentResidencyDate')),
-            'previousName' => $this->arrayOfArrays(PreviousName::class, data_get($parameters, 'previousName')),
+            'previousName' => array_of(PreviousName::class, data_get($parameters, 'previousName')) ?: null,
             'primaryApplicant' => YesNo::tryFrom(data_get($parameters, 'primaryApplicant')),
             'principalForeignResidence' => CountryCode::tryFrom(data_get($parameters, 'principalForeignResidence')),
             'relationshipToPrimaryApplicant' => KinRelationship::tryFrom(data_get($parameters, 'relationshipToPrimaryApplicant')),
