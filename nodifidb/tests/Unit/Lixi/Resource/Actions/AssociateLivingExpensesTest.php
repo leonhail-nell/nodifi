@@ -2,6 +2,7 @@
 
 namespace Tests\Unit\Lixi\Resource\Actions;
 
+use App\Models\Application\Expense;
 use App\Nodifi\Lixi\Actions\AssociateLivingExpenses;
 use App\Nodifi\Lixi\LixiPackage;
 use App\Nodifi\Lixi\LixiTraveler;
@@ -66,5 +67,50 @@ class AssociateLivingExpensesTest extends TenantedTestCase
         AssociateLivingExpenses::make($traveler)->execute();
 
         $this->assertTrue($traveler->getApplication()->expenses()->doesntExist());
+    }
+
+    /** @test */
+    public function it_increments_existing_living_expense_records_of_the_ssame_kind()
+    {
+        $traveler = LixiTraveler::make()->setApplication(
+            $application = FactoryHelpers::factory('applications')->create()
+        )->setLixiPackage(LixiPackage::make([
+            'Package' => [
+                'Content' => [
+                    'Application' => [
+                        'Household' => [
+                            [
+                                'ExpenseDetails' => [
+                                    'LivingExpense' => [
+                                        [
+                                            '@Category' => 'Other',
+                                            '@Amount' => 1200.00,
+                                            '@Frequency' => 'Yearly',
+                                        ],
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+        ]));
+
+        $application->expenses()->create([
+            'kind_id' => '11-16',
+            'living_other_living_expenses' => 100.00,
+            'payment_amount' => 100.00,
+        ]);
+
+        AssociateLivingExpenses::make($traveler)->execute();
+
+        $expenses = $traveler->getApplication()->expenses()->get();
+
+        $this->assertCount(1, $expenses);
+
+        tap($expenses->first(), function (Expense $expense) {
+            $this->assertSame(200.00, $expense->living_other_living_expenses);
+            $this->assertSame(200.00, $expense->payment_amount);
+        });
     }
 }

@@ -14,6 +14,7 @@ class AssociateLivingExpenses extends LixiAction
 
             foreach ($data->except(['kind_id', 'payment_amount', 'payment_frequency']) as $key => $value) {
                 $expense->increment($key, $value);
+                $expense->increment('payment_amount', $value);
             }
 
             $expense->save();
