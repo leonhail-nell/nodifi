@@ -3,6 +3,7 @@
 namespace App\Nodifi\Lixi\Actions;
 
 use App\Http\Helpers\JsonApi\Resources;
+use App\Nodifi\Enum\Values\Frequency;
 use Illuminate\Support\Collection;
 
 class AssociateLivingExpenses extends LixiAction
@@ -10,9 +11,9 @@ class AssociateLivingExpenses extends LixiAction
     public function execute(): void
     {
         $this->expenses()->each(function (Collection $data, string $person) {
-            $expense = $this->getApplication()->expenses()->firstOrCreate(
-                $data->only('kind_id', 'payment_frequency')->toArray()
-            );
+            $expense = $this->getApplication()->expenses()->updateOrCreate($data->only('kind_id')->toArray(), [
+                'payment_frequency' => Frequency::monthly()->value,
+            ]);
 
             foreach ($data->except(['kind_id', 'payment_amount', 'payment_frequency']) as $key => $value) {
                 $expense->{$key} = bcadd($expense->{$key}, $value, 2);

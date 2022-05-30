@@ -115,6 +115,7 @@ class AssociateLivingExpensesTest extends TenantedTestCase
         tap($expenses->first(), function (Expense $expense) {
             $this->assertSame(200.00, $expense->living_other_living_expenses);
             $this->assertSame(200.00, $expense->payment_amount);
+            $this->assertSame('Monthly', $expense->payment_frequency);
         });
     }
 }
