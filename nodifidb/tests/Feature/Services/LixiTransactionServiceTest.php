@@ -88,7 +88,7 @@ class LixiTransactionServiceTest extends TenantedTestCase
 
         $response = $this
             ->postJson(route('run-service', 'lixi-transaction'), [
-                'lixi' => $this->fixture('lixi/package/mycrm-2521439'),
+                'lixi' => $this->fixture('lixi/package/mycrm-2521440'),
             ])
             ->assertCreated();
 
@@ -101,13 +101,13 @@ class LixiTransactionServiceTest extends TenantedTestCase
         $this->assertTrue($application->owner->is($actor));
         $this->assertTrue($application->group->is($actor->groups->first()));
 
-        $this->assertSame(5, $application->addresses->count());
-        $this->assertSame(2, $application->people->count());
-        $this->assertSame(1, $application->businesses->count());
-        $this->assertSame(10, $application->liabilities->count());
-        $this->assertSame(11, $application->assets->count());
-        $this->assertSame(1, $application->incomes->count());
-        $this->assertSame(0, $application->expenses->count());
+        $this->assertSame(10, $application->addresses->count());
+        $this->assertSame(1, $application->people->count());
+        $this->assertSame(0, $application->businesses->count());
+        $this->assertSame(4, $application->liabilities->count());
+        $this->assertSame(14, $application->assets->count());
+        $this->assertSame(3, $application->incomes->count());
+        $this->assertSame(1, $application->expenses->count());
 
         // Don't store the pacakge on successful ingest
         Storage::assertMissing("lixi-request-{$response->headers->get('X-Request-ID')}");
