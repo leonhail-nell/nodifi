@@ -25,19 +25,19 @@ class AssociateResources extends LixiAction
 
     protected function associateResources(string $property, string $resource): self
     {
-        collect(data_get($this->traveler->getPackage()->application(), $property))
+        collect(data_get($this->getPackage()->application(), $property))
             ->reject(fn (UniquelyIdentifiable $r) => is_null($r->identifier()))
             ->reject(fn (UniquelyIdentifiable $r) => $this->traveler->hasFamResource($r->identifier()))
             ->each(function (LixiDataTransferObject $object) use ($resource) {
                 $data = $object->toNodifi();
 
                 if ($addressId = Arr::pull($data, 'address_id')) {
-                    Arr::set($data, 'address_id', $this->traveler->getFamResource($addressId));
+                    Arr::set($data, 'address_id', $this->getFamResource($addressId));
                 }
 
-                $this->traveler->setFamResource(
+                $this->setFamResource(
                     $object->identifier(),
-                    $this->traveler->getApplication()->{$resource}()->create(
+                    $this->getApplication()->{$resource}()->create(
                         Resources::getModel($resource)::make()->forceFill($data)->toArray()
                     )->getKey(),
                 );

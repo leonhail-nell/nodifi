@@ -4,7 +4,6 @@ namespace App\Nodifi\Lixi\Actions;
 
 use App\Nodifi\Enum\Kinds\Income;
 use App\Nodifi\Lixi\Concerns\AssociatesIncome;
-use App\Nodifi\Lixi\LixiTraveler;
 use Illuminate\Support\Arr;
 
 class AssociatePersonApplicantIncome extends LixiAction
@@ -12,36 +11,46 @@ class AssociatePersonApplicantIncome extends LixiAction
     use AssociatesIncome;
 
     public function execute(): void
-
-    public function __invoke(LixiTraveler $traveler, callable $next)
     {
-        $this->traveler = $traveler;
-
-        collect($this->traveler->getPackage()->application()->personApplicant)
+        collect($this->getPackage()->application()->personApplicant)
             ->map->income()
             ->flatten(1)
             ->transform(function ($income) {
-                /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedCompany $employer */
-                $employer = $this->traveler->getPackage()->resource(Arr::pull($income, 'employer_id'));
-
-                /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedPerson $contact */
-                $contact = $this->traveler->getPackage()->resource(Arr::get($employer, 'contact.contactPerson.x_ContactPerson'));
-
                 $kind = Income::tryFrom(Arr::get($income, 'kind_id'));
 
                 $isPAYG = optional($kind)->isPAYGEmployment() ?: false;
                 $isSelfEmployed = optional($kind)->isSelfEmployed() ?: false;
 
-                $this->associateIncome(array_merge($income, [
-                    'abn' => data_get($employer, 'ABN'),
-                    'business_name' => $isSelfEmployed ? data_get($income, 'businessName') : null,
-                    'contact_person_direct_mobile' => data_get($contact, 'contact.mobile.number'),
-                    'employment_contact_phone' => data_get($employer, 'contact.officePhone.number'),
-                    'employer_name' => $isPAYG ? data_get($employer, 'businessName') : null,
-                    'employment_contact_person' => $isPAYG ? optional(data_get($contact, 'personName'))->name() : null,
+                $this->associateIncome(array_merge(Arr::except($income, ['employer_id']), [
+                    'abn' => $this->employer($income, 'ABN'),
+                    'business_name' => $isSelfEmployed ? $this->employer($income, 'businessName') : null,
+                    'contact_person_direct_mobile' => $this->contactPerson($income, 'contact.mobile.number'),
+                    'employment_contact_phone' => $this->contactPerson($income, 'contact.officePhone.number'),
+                    'employer_name' => $isPAYG ? $this->contacPerson($income, 'businessName') : null,
+                    'employment_contact_person' => $isPAYG ? optional($this->contactPerson($income, 'personName'))->name() : null,
                 ]));
             });
+    }
 
-        return $next($traveler);
+    private function employer(?array $income, ?string $key): ?string
+    {
+        if (blank($income)) {
+            return null;
+        }
+
+        if (blank($employer = $this->getPackage()->resource(Arr::get($income, 'employer_id')))) {
+            return null;
+        }
+
+        return Arr::get($employer, $key);
+    }
+
+    private function contactPerson(?array $employer, string $key): ?string
+    {
+        if (blank($employer) || blank($key)) {
+            return null;
+        }
+
+        return $this->getPackage()->resource(Arr::get($employer, "contact.contactPerson.x_ContactPerson.{$key}"));
     }
 }
