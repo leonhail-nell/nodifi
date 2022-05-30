@@ -2,7 +2,6 @@
 
 namespace Tests\Unit\Lixi\Resource\Actions;
 
-use App\Http\Helpers\JsonApi\Resources;
 use App\Nodifi\Lixi\Actions\AssociateRealEstateLiability;
 use App\Nodifi\Lixi\LixiPackage;
 use App\Nodifi\Lixi\LixiTraveler;
@@ -40,17 +39,17 @@ class AssociateRealEstateLiabilityTest extends TenantedTestCase
 
         $traveler->setFamResource(
             'Family_5163091',
-            $person = ($application->people()->save(FactoryHelpers::factory('people')->make()))->getKey()
+            ($person = $application->people()->save(FactoryHelpers::factory('people')->make()))->getKey()
         );
 
         AssociateRealEstateLiability::make($traveler)->execute();
 
-        $this->assertTrue(Resources::getModel('people')->find($person)->liabilities()->where([
+        $this->assertTrue($person->liabilities()->where([
             'kind_id' => '13-21',
             'liability_description' => 'Owner Occupied - Industrial - Mortgage',
         ])->exists());
 
-        $this->assertTrue(Resources::getModel('people')->find($person)->liabilities()->where([
+        $this->assertTrue($person->liabilities()->where([
             'kind_id' => '13-20',
             'liability_description' => 'Investment - Residential - Mortgage',
         ])->exists());
