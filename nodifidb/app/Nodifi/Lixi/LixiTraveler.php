@@ -75,7 +75,6 @@ class LixiTraveler
 
     public function hasFamResource(?string $key): bool
     {
-        return $this->application;
         return $this->famResources->has($key);
     }
 }
