@@ -41,28 +41,39 @@ class ExpenseDetails extends LixiDataTransferObject
 
     public function toNodifi(): array
     {
-        $expenses = $this
-            ->monthlyLivingExpenses()
-            ->merge($this->monthlyOtherCommitments());
-
-        return collect([
-            'kind_id' => Expense::livingExpenses()->value,
-            'payment_amount' => $expenses->bcsum(),
-            'payment_frequency' => Frequency::monthly()->value,
-        ])->merge($expenses->sortKeys())->toArray();
+        return [
+            'living_expenses' => $this->monthlyLivingExpenses()->toArray(),
+            'other_commitments' => $this->otherMonthlyCommitments()->toArray(),
+        ];
     }
 
     public function monthlyLivingExpenses(): Collection
     {
         return collect($this->livingExpense)
-            ->groupBy(fn (LivingExpense $expense) => $expense->category->toNodifi())
-            ->map->bcsum(fn (LivingExpense $expense) => $expense->toMonthly());
+            ->groupBy(fn (LivingExpense $expense) => $expense->ownership()->keys()->first())
+            ->map(fn (Collection $expenses) => $expenses
+                ->groupBy(fn (LivingExpense $expense) => $expense->category->toNodifi())
+                ->map->bcsum(fn (LivingExpense $expense) => $expense->toMonthly())
+                ->merge([
+                    'kind_id' => Expense::livingExpenses()->value,
+                    'payment_frequency' => Frequency::monthly()->value,
+                    'payment_amount' => $expenses->bcsum(fn (LivingExpense $expense) => $expense->toMonthly()),
+                ])
+            );
     }
 
-    public function monthlyOtherCommitments(): Collection
+    public function otherMonthlyCommitments(): Collection
     {
         return collect($this->otherCommitment)
-            ->groupBy(fn (OtherCommitment $commitment) => $commitment->category->toNodifi())
-            ->map->bcsum(fn (OtherCommitment $commitment) => $commitment->toMonthly());
+            ->groupBy(fn (OtherCommitment $expense) => $expense->ownership()->keys()->first())
+            ->map(fn (Collection $expenses) => $expenses
+                ->groupBy(fn (OtherCommitment $expense) => $expense->category->toNodifi())
+                ->map->bcsum(fn (OtherCommitment $expense) => $expense->toMonthly())
+                ->merge([
+                    'kind_id' => Expense::livingExpenses()->value,
+                    'payment_frequency' => Frequency::monthly()->value,
+                    'payment_amount' => $expenses->bcsum(fn (OtherCommitment $expense) => $expense->toMonthly()),
+                ])
+            );
     }
 }
