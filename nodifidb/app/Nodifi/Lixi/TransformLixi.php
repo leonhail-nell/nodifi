@@ -5,6 +5,7 @@ namespace App\Nodifi\Lixi;
 use App\Models\Application\Application;
 use App\Nodifi\Concerns\Makeable;
 use App\Nodifi\Lixi\Actions\AssociateCompanyApplicantIncome;
+use App\Nodifi\Lixi\Actions\AssociateLivingExpenses;
 use App\Nodifi\Lixi\Actions\AssociatePersonApplicantIncome;
 use App\Nodifi\Lixi\Actions\AssociateRealEstateIncome;
 use App\Nodifi\Lixi\Actions\AssociateRealEstateLiability;
@@ -39,6 +40,7 @@ class TransformLixi
                 AssociatePersonApplicantIncome::class,
                 AssociateCompanyApplicantIncome::class,
                 AssociateRealEstateLiability::class,
+                AssociateLivingExpenses::class,
             ])
             ->thenReturn()->getApplication();
     }
