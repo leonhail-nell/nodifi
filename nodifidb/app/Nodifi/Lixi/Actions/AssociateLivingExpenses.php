@@ -15,7 +15,7 @@ class AssociateLivingExpenses extends LixiAction
                 'payment_frequency' => Frequency::monthly()->value,
             ]);
 
-            foreach ($data->except(['kind_id', 'payment_amount', 'payment_frequency']) as $key => $value) {
+            foreach ($data->except(['kind_id', 'payment_amount', 'payment_frequency'])->reject(fn ($value, $key) => blank($key)) as $key => $value) {
                 $expense->{$key} = bcadd($expense->{$key}, $value, 2);
                 $expense->payment_amount = bcadd($expense->payment_amount, $value, 2);
             }

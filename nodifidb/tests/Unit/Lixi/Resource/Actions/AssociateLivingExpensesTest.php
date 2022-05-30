@@ -74,6 +74,43 @@ class AssociateLivingExpensesTest extends TenantedTestCase
     }
 
     /** @test */
+    public function it_handles_no_category_details()
+    {
+        $traveler = LixiTraveler::make()->setApplication(
+            FactoryHelpers::factory('applications')->create()
+        )->setLixiPackage(LixiPackage::make([
+            'Package' => [
+                'Content' => [
+                    'Application' => [
+                        'Household' => [
+                            [
+                                'ExpenseDetails' => [
+                                    'LivingExpense' => [
+                                        [
+                                            '@Amount' => 1200.00,
+                                            '@Frequency' => 'Yearly',
+                                        ],
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+        ]));
+
+        AssociateLivingExpenses::make($traveler)->execute();
+
+        $expenses = $traveler->getApplication()->expenses()->get();
+
+        $this->assertCount(1, $expenses);
+
+        tap($expenses->first(), function (Expense $expense) {
+            $this->assertSame(null, $expense->payment_amount);
+        });
+    }
+
+    /** @test */
     public function it_increments_existing_living_expense_records_of_the_ssame_kind()
     {
         $traveler = LixiTraveler::make()->setApplication(

@@ -52,7 +52,7 @@ class ExpenseDetails extends LixiDataTransferObject
         return collect($this->livingExpense)
             ->groupBy(fn (LivingExpense $expense) => $expense->ownership()->keys()->first())
             ->map(fn (Collection $expenses) => $expenses
-                ->groupBy(fn (LivingExpense $expense) => $expense->category->toNodifi())
+                ->groupBy(fn (LivingExpense $expense) => optional($expense->category)->toNodifi())
                 ->map->bcsum(fn (LivingExpense $expense) => $expense->toMonthly())
                 ->merge([
                     'kind_id' => Expense::livingExpenses()->value,
