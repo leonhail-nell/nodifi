@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Services;
 
+use App\Http\Helpers\Console;
 use App\Nodifi\Service;
 use App\Nodifi\Services\CalculateService;
 use App\Nodifi\Services\InitStatusesService;
@@ -21,6 +22,8 @@ class InitDataService extends Service
 {
     protected $name = 'init-data';
     protected $allowedActions = ['update'];
+    protected $logTime = 0;
+    protected $displayExecutionTime = true;
 
     protected function runService()
     {
@@ -52,8 +55,12 @@ class InitDataService extends Service
     */
     private function initProcessInitFlow($payload)
     {
+        $logTime = [];
+
         // get application based on guid in the request payload
+        $this->getExecutionTime();
         $app = $this->getApp($payload['input']['guid']);
+        $logTime['getApp'] =  $this->getExecutionTime(true);
 
         // validate app, returns an error array if app is invalid
         $isAppInvalid = $this->validateApp($app);
@@ -64,6 +71,7 @@ class InitDataService extends Service
         // lets get the owner and user setting
         $owner = null;
         $user_setting = null;
+        $this->getExecutionTime();
         if (!empty($app->owner_user_id)) {
             $userRel = $this->getUserInfo($app);
 
@@ -74,9 +82,12 @@ class InitDataService extends Service
             $user_setting = $user->userSetting()->first();
             $user_setting = $this->attributesToFields($user_setting, [], 'user-setting');
         }
+        $logTime['user_setting'] =  $this->getExecutionTime(true);
 
         // get box info
+        $this->getExecutionTime();
         $this->getBox($app->id);
+        $logTime['getBox'] =  $this->getExecutionTime(true);
 
         // get url flow based on flow-slug in the request payload through the ini-dat config
         $flowSlug = $this->getUrlFlowSlug($payload['input']['slug'], $app);
@@ -85,7 +96,11 @@ class InitDataService extends Service
         $flow['attributes']['config'] = $flowData->config;
 
         // run calculate service on app w/ app id
+        $this->getExecutionTime();
         $this->runCalculate($app->id);
+        $calculation = $this->attributesToFields($app->calculation()->first(), ['application_id', 'created_at', 'updated_at'], 'calculations');
+        $logTime['runCalculate'] =  $this->getExecutionTime(true);
+        
 
         $entityType = $payload['input']['entity-type'] ?? null;
         $entityId   = $payload['input']['entity-id'] ?? null;
@@ -94,18 +109,12 @@ class InitDataService extends Service
             'entity_id'   => $entityId
         ];
 
+        $this->getExecutionTime();
         // check if the flow status and step statuses both exists for this combination of flow and app
         if (!$this->statusesExist($flowData, $app, $entityType, $entityId)) {
             // run init statuses service on a particular app if the statuses don't exist
             $this->runInitStatuses($flowSlug, $app, $entityType, $entityId);
         }
-
-        $calculation = $this->attributesToFields($app->calculation()->first(), ['application_id', 'created_at', 'updated_at'], 'calculations');
-
-        // get the included loan
-        $loan_resource = $app->loan()->first();
-        $loan = $this->attributesToFields($loan_resource, ['application_id', 'created_at', 'updated_at'], 'loans');
-        $loan['relationships'] = $this->getLoanRelationships($loan_resource);
 
         // process flow status
         if (!empty($entityType) && !empty($entityId)) {
@@ -121,7 +130,17 @@ class InitDataService extends Service
 
         // lets evaluate the step status
         (new EvaluateService(null, false))->processInitialStates($flowData, $app);
+        $logTime['flow_status'] =  $this->getExecutionTime(true);
 
+
+        $this->getExecutionTime();
+        // get the included loan
+        $loan_resource = $app->loan()->first();
+        $loan = $this->attributesToFields($loan_resource, ['application_id', 'created_at', 'updated_at'], 'loans');
+        $loan['relationships'] =  $this->getLoanRelationships($loan_resource);
+        $logTime['loan'] =  $this->getExecutionTime(true);
+
+        $this->getExecutionTime();
         // process step status
         $step_statuses = [];
         if (count($flowStatusData) < 1) {
@@ -136,14 +155,19 @@ class InitDataService extends Service
                 $step_statuses[] = $this->attributesToFields($ss, ['application_id', 'created_at', 'updated_at'], 'step-statuses');
             }
         }
+        $logTime['step_status'] =  $this->getExecutionTime(true);
+
 
         $lenderSelected = $loan['attributes']['quoted_lender_selected'] ?? '';
         $term_group = $this->getTermGroupSlug($lenderSelected, $app);
 
+        $this->getExecutionTime();
         $attr= $this->attributesToFields($app, [], 'applications');
         $id = strval($attr['id']);
         $attributes = $attr['attributes'];
         $relationships = $this->getApplicationRelationships($app);
+        $logTime['app_relationships'] =  $this->getExecutionTime(true);
+
 
         $included = [];
         $included_list =  [$owner, $user_setting, $loan, $calculation, $flow_statuses, $step_statuses];
@@ -163,6 +187,7 @@ class InitDataService extends Service
         data_set($response, 'output.application.included', $included);
         data_set($response, 'output.flow.data', $flow);
         data_set($response, 'output.term-group', $term_group);
+        data_set($response, 'execution', $logTime);
 
         return $response;
     }
@@ -652,5 +677,15 @@ class InitDataService extends Service
         data_set($result, 'relationships.groups', $uGroups);
 
         return $result;
+    }
+
+    private function getExecutionTime($returnResult = false) {
+        if (!$returnResult) {
+            $this->logTime = microtime(true); 
+            return;
+        }
+        
+        $time_end = microtime(true);
+        return round(($time_end - $this->logTime), 4);
     }
 }
