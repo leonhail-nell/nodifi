@@ -24,7 +24,7 @@ class CollectionServiceProvider extends ServiceProvider
 
         Collection::macro('whereKeyExists', function ($key) {
             /* @var \Illuminate\Support\Collection $this */
-            return $this->filter(fn ($value) => isset($value->{$key}) && ! blank($value->{$key}));
+            return $this->reject(fn ($value) => blank(data_get($value, $key)));
         });
     }
 }
