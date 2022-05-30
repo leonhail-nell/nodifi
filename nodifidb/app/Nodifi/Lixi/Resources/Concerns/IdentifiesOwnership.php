@@ -7,6 +7,9 @@ use Illuminate\Support\Collection;
 
 trait IdentifiesOwnership
 {
+    /**
+     * @return \Illuminate\Support\Collection<string, string>
+     */
     public function ownership(array $owners = []): Collection
     {
         return collect($owners)->mapWithKeys(fn (Owner $owner) => [
