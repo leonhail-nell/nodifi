@@ -7,11 +7,11 @@ use App\Nodifi\Lixi\Concerns\AssociatesIncome;
 use App\Nodifi\Lixi\LixiTraveler;
 use Illuminate\Support\Arr;
 
-class AssociatePersonApplicantIncome
+class AssociatePersonApplicantIncome extends LixiAction
 {
     use AssociatesIncome;
 
-    protected LixiTraveler $traveler;
+    public function execute(): void
 
     public function __invoke(LixiTraveler $traveler, callable $next)
     {

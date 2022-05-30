@@ -18,7 +18,7 @@ class AssociateRealEstateLiabilityTest extends TenantedTestCase
             FactoryHelpers::factory('applications')->create()
         )->setLixiPackage(new LixiPackage($this->fixture('lixi/package/mycrm-2521439')));
 
-        (new AssociateRealEstateLiability)($traveler, fn (LixiTraveler $traveler) => $traveler);
+        AssociateRealEstateLiability::make($traveler)->execute();
 
         $this->assertTrue($traveler->getApplication()->liabilities()->where([
             'kind_id' => '13-21',
@@ -43,7 +43,7 @@ class AssociateRealEstateLiabilityTest extends TenantedTestCase
             $person = ($application->people()->save(FactoryHelpers::factory('people')->make()))->getKey()
         );
 
-        (new AssociateRealEstateLiability)($traveler, fn (LixiTraveler $traveler) => $traveler);
+        AssociateRealEstateLiability::make($traveler)->execute();
 
         $this->assertTrue(Resources::getModel('people')->find($person)->liabilities()->where([
             'kind_id' => '13-21',

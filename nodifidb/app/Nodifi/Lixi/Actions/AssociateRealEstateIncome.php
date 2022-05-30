@@ -3,24 +3,17 @@
 namespace App\Nodifi\Lixi\Actions;
 
 use App\Nodifi\Lixi\Concerns\AssociatesIncome;
-use App\Nodifi\Lixi\LixiTraveler;
 
-class AssociateRealEstateIncome
+class AssociateRealEstateIncome extends LixiAction
 {
     use AssociatesIncome;
 
-    protected LixiTraveler $traveler;
-
-    public function __invoke(LixiTraveler $traveler, callable $next)
+    public function execute(): void
     {
-        $this->traveler = $traveler;
-
-        collect($this->traveler->getPackage()->application()->realEstateAsset)
+        collect($this->getPackage()->application()->realEstateAsset)
             ->whereKeyExists('rentalIncome')
             ->map->income()
             ->values()
             ->each(fn ($income) => $this->associateIncome($income));
-
-        return $next($traveler);
     }
 }

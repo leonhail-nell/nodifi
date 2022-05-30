@@ -6,9 +6,9 @@ use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Application;
 use App\Nodifi\Lixi\LixiTraveler;
 
-class CreateApplication
+class CreateApplication extends LixiAction
 {
-    public function __invoke(LixiTraveler $traveler, callable $next)
+    public function execute(): void
     {
         $application = tap(Resources::getModel('applications'), function (Application $application) use ($traveler) {
             $application->owner()->associate($traveler->getUser());

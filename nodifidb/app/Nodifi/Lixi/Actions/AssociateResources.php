@@ -4,18 +4,13 @@ namespace App\Nodifi\Lixi\Actions;
 
 use App\Http\Helpers\JsonApi\Resources;
 use App\Nodifi\Lixi\LixiDataTransferObject;
-use App\Nodifi\Lixi\LixiTraveler;
 use App\Nodifi\Lixi\Resources\Contracts\UniquelyIdentifiable;
 use Illuminate\Support\Arr;
 
-class AssociateResources
+class AssociateResources extends LixiAction
 {
-    protected LixiTraveler $traveler;
-
-    public function __invoke(LixiTraveler $traveler, callable $next)
+    public function execute(): void
     {
-        $this->traveler = $traveler;
-
         foreach ([
             ['address', 'addresses'],
             ['personApplicant', 'people'],
@@ -26,8 +21,6 @@ class AssociateResources
         ] as $resource) {
             $this->associateResources(...$resource);
         }
-
-        return $next($traveler);
     }
 
     protected function associateResources(string $property, string $resource): self
