@@ -30,7 +30,7 @@ class LixiDataTransferObjectError extends TypeError
 
         $this->parseInvalidType();
 
-        return vsprintf('Element `lixi.%s.%s` should be of type `%s`. Received `%s`, which is %s.', [
+        return vsprintf('Element `lixi.%s%s` should be of type `%s`. Received `%s`, which is %s.', [
             $this->invalidTypePath(),
             $this->element,
             $this->expectedType(),
@@ -50,11 +50,9 @@ class LixiDataTransferObjectError extends TypeError
         [$this->property, $this->expected, $this->actual, $this->type] = collect($matches)->slice(1)->values();
         [$this->path, $this->element] = explode('::', $this->property);
 
-        $this->element = Str::studly($this->element);
-
-        if ($this->isPrimitive()) {
-            $this->element = "@{$this->element}";
-        }
+        $this->element = with(Str::studly($this->element), function (string $element): string {
+            return $this->isPrimitive() ? "@{$element}" : ".{$element}";
+        });
     }
 
     private function isPrimitive(): bool
