@@ -53,19 +53,14 @@ class LixiTraveler
         return $this;
     }
 
-    public function hasFamResource($key): bool
+    public function getApplication(): Application
     {
-        return $this->famResources->has($key);
+        return $this->application;
     }
 
-    public function getFamResource($key): ?string
+    public function getFamResource(?string $key): ?string
     {
         return Arr::get($this->famResources, $key);
-    }
-
-    public function getUser(): User
-    {
-        return $this->user;
     }
 
     public function getPackage(): LixiPackage
@@ -73,8 +68,14 @@ class LixiTraveler
         return $this->package;
     }
 
-    public function getApplication(): Application
+    public function getUser(): User
+    {
+        return $this->user;
+    }
+
+    public function hasFamResource(?string $key): bool
     {
         return $this->application;
+        return $this->famResources->has($key);
     }
 }
