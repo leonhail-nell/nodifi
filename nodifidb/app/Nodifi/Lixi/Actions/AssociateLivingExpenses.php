@@ -10,11 +10,13 @@ class AssociateLivingExpenses extends LixiAction
     public function execute(): void
     {
         $this->expenses()->each(function (Collection $data, string $person) {
-            $expense = $this->getApplication()->expenses()->firstOrCreate($data->only('kind_id')->toArray());
+            $expense = $this->getApplication()->expenses()->firstOrCreate(
+                $data->only('kind_id', 'payment_frequency')->toArray()
+            );
 
             foreach ($data->except(['kind_id', 'payment_amount', 'payment_frequency']) as $key => $value) {
-                $expense->increment($key, $value);
-                $expense->increment('payment_amount', $value);
+                $expense->{$key} = bcadd($expense->{$key}, $value, 2);
+                $expense->payment_amount = bcadd($expense->payment_amount, $value, 2);
             }
 
             $expense->save();

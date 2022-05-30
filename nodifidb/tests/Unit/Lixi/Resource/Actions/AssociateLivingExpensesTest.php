@@ -22,6 +22,8 @@ class AssociateLivingExpensesTest extends TenantedTestCase
 
         $this->assertSame(1, $traveler->getApplication()->expenses()->where([
             'kind_id' => '11-16',
+            'payment_frequency' => 'Monthly',
+            'payment_amount' => 5468.32,
         ])->count());
     }
 
@@ -41,6 +43,8 @@ class AssociateLivingExpensesTest extends TenantedTestCase
 
         $this->assertSame(1, $person->expenses()->where([
             'kind_id' => '11-16',
+            'payment_frequency' => 'Monthly',
+            'payment_amount' => 5468.32,
         ])->count());
     }
 
