@@ -31,7 +31,6 @@ class Household extends LixiDataTransferObject
         return [
             'number_of_dependants' => $this->numberOfDependants,
             'age_of_dependants' => collect($this->dependant)->pluck('age')->implode(','),
-            'expenses' => $this->expenseDetails->toNodifi(),
         ];
     }
 }
