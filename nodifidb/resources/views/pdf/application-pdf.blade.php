@@ -927,7 +927,9 @@
                                         <?php
                                             $arr = array();
                                             foreach ($pdfData['Assets and Liabilities']['Business'] as $value) {
-                                                array_push($arr, $value['Owners']);
+                                                foreach($value['Owners'] as $owners) {
+                                                    array_push($arr, $owners);
+                                                }
                                             }
 
                                             $search = array_search($key,$arr,true);
@@ -958,7 +960,6 @@
                                                     </tr>
 
                                                     @foreach($pdfData['Assets and Liabilities']['Business'] as $index => $asset)
-                                                        @if($asset['Owners'] == $applicant[$key]['Business Details']['Business Entity Name'])
                                                         <tr>
                                                             <td>
                                                                 @if(isset($asset['Type']))
@@ -968,13 +969,14 @@
                                                                         <p class="m-0">{{ $asset['Year Make Model'] }}</p>
                                                                 @endif
                                                             </td>
-                                                            <td >{{$asset['Owners']}}</td>
-                                                            <td >{{isset($asset['Asset Value']) ? '$ '.number_format($asset['Asset Value']) : '-' }}</td>
-                                                            <td >{{isset($asset['Credit Limit']) ? '$ '.number_format($asset['Credit Limit']) : '-' }}</td>
-                                                            <td >{{isset($asset['Amount Owing']) ? '$ '.number_format($asset['Amount Owing']) : '-' }}</td>
-                                                            <td >{{isset($asset['Monthly Payment']) ? '$ '.number_format($asset['Monthly Payment']) : '-' }}</td>
+                                                            <td>
+                                                                {{ implode(', ', $asset['Owners']) }}
+                                                            </td>
+                                                            <td>{{isset($asset['Asset Value']) ? '$ '.number_format($asset['Asset Value']) : '-' }}</td>
+                                                            <td>{{isset($asset['Credit Limit']) ? '$ '.number_format($asset['Credit Limit']) : '-' }}</td>
+                                                            <td>{{isset($asset['Amount Owing']) ? '$ '.number_format($asset['Amount Owing']) : '-' }}</td>
+                                                            <td>{{isset($asset['Monthly Payment']) ? '$ '.number_format($asset['Monthly Payment']) : '-' }}</td>
                                                         </tr>
-                                                        @endif
                                                     @endforeach
 
                                                 </table>
