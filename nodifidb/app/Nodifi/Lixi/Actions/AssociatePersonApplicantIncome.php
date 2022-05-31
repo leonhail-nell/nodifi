@@ -26,7 +26,7 @@ class AssociatePersonApplicantIncome extends LixiAction
                     'business_name' => $isSelfEmployed ? $this->employer($income, 'businessName') : null,
                     'contact_person_direct_mobile' => $this->contactPerson($income, 'contact.mobile.number'),
                     'employment_contact_phone' => $this->contactPerson($income, 'contact.officePhone.number'),
-                    'employer_name' => $isPAYG ? $this->contacPerson($income, 'businessName') : null,
+                    'employer_name' => $isPAYG ? $this->contactPerson($income, 'businessName') : null,
                     'employment_contact_person' => $isPAYG ? optional($this->contactPerson($income, 'personName'))->name() : null,
                 ]));
             });
