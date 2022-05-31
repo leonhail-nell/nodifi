@@ -270,40 +270,36 @@ class InitDataService extends Service
 
     /**
      * This will return box data depending on the application id.
-     * It always expects for application applicationId
+     * It always expects for application applicationId.
      *
-     * @param Integer $applicationId
-     * @return response[]
+     * @return array
      */
-    private function getBox($applicationId)
+    private function getBox()
     {
         $result = [
             'folder-status' => 'new',
-            'data' => []
+            'data' => [],
         ];
-        // lets query if box folder exist
-        $boxInfo = Resources::getClass('boxes')::where(['application_id' => $applicationId])->first();
 
-        if (empty($boxInfo)) {
+        if (empty($boxInfo = $this->application->box)) {
             // get the domain before dispatching the box job as this will return an error if not done beforehand
             $host = request()->getHost();
             $tenant = tenancy()->findByDomain($host);
             $domain = $tenant->domains[0];
-            dispatch(new BoxJob($applicationId, $domain));
+            dispatch(new BoxJob($this->application->id, $domain));
+
             return $result;
         }
 
         $data = $this->attributesToFields($boxInfo);
 
-        $id = strval($data['id']);
-        $attributes = $data['attributes'];
-
-        $response = [];
-        data_set($response, 'type', 'boxes');
-        data_set($response, 'data.id', $id);
-        data_set($response, 'data.attributes', $attributes);
-
-        return $response;
+        return array_merge($result, [
+            'type' => 'boxes',
+            'data' => [
+                'id' => strval($data['id']),
+                'attributes' => $data['attributes'],
+            ],
+        ]);
     }
 
     /**
@@ -396,6 +392,7 @@ class InitDataService extends Service
     {
         return $this->application = Resources::getModel('applications')
             ->with([
+                'box',
                 'owner' => fn ($query) => $query->with('userSetting', 'roles', 'groups'),
             ])
             ->firstWhere('guid', $guid);
