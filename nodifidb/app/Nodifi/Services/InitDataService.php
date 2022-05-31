@@ -2,24 +2,22 @@
 
 namespace App\Nodifi\Services;
 
-use App\Http\Helpers\Console;
-use App\Nodifi\Service;
-use App\Nodifi\Services\CalculateService;
-use App\Nodifi\Services\InitStatusesService;
-use Illuminate\Support\Str;
+use App\Http\Helpers\JsonApi\Filters\RelationshipAuthFilter;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Jobs\CreateBox as BoxJob;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
+use App\Models\Application\Loan;
 use App\Models\Flex\Flow;
 use App\Models\Flex\FlowStatus;
-use App\Models\Flex\StepStatus;
+use App\Nodifi\Service;
 use App\Nodifi\Services\EvaluateStepStatesService as EvaluateService;
-
-use App\Http\Helpers\JsonApi\Filters\RelationshipAuthFilter;
 use App\Role;
 use App\User;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\App;
+use Illuminate\Support\Str;
 
 //use Illuminate\Support\Arr;
 
