@@ -39,11 +39,11 @@ class CalculateService extends Service
                 'message'        => 'Application calculation finished.',
                 'data' => [
                     'application-id' => $application->id,
-                    'calculation-id' => $application->calculation()->first()->id,
+                    'calculation-id' => $application->calculation->id,
                 ],
             ];
 
-            event(new Calculate($application->calculation()->first(), $application));
+            event(new Calculate($application->calculation, $application));
         } catch (Exception $e) {
             $this->responseStatus = 500;
             $this->responseData = [
