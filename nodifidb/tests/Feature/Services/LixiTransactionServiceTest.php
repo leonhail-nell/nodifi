@@ -148,7 +148,7 @@ class LixiTransactionServiceTest extends TenantedTestCase
 
         /** @var \App\Models\Application\Application $application */
         $application = Resources::getModel('applications')
-            ->with('owner', 'group', 'addresses', 'people', 'businesses', 'liabilities', 'assets', 'incomes', 'expenses')
+            ->with('owner', 'group', 'addresses', 'people', 'businesses', 'liabilities', 'assets', 'incomes', 'expenses', 'occupancies')
             ->firstWhere('guid', $response->json('application.guid'));
 
         $this->assertNotNull($application);
@@ -162,6 +162,7 @@ class LixiTransactionServiceTest extends TenantedTestCase
         $this->assertSame(14, $application->assets->count());
         $this->assertSame(3, $application->incomes->count());
         $this->assertSame(1, $application->expenses->count());
+        $this->assertSame(1, $application->occupancies->count());
 
         // Don't store the pacakge on successful ingest
         Storage::assertMissing("lixi-request-{$response->headers->get('X-Request-ID')}");
