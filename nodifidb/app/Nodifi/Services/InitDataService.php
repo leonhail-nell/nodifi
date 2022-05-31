@@ -193,35 +193,34 @@ class InitDataService extends Service
     }
 
     /**
-     * This will get the relationships of the loan resource
-     *
-     * @param loanResource
-     * @return loanRelArr[]
+     * This will get the relationships of the loan resource.
      */
-    private function getLoanRelationships($loanResource)
+    private function getLoanRelationships(Loan $loanResource): array
     {
         $loanRelationships = Resources::getRelatedAliases('loans');
+        $loanResource->load(...array_values($loanRelationships));
+
         foreach ($loanRelationships as $loanRelationship) {
-            if ($loanResource->{$loanRelationship}()->doesntExist()) {
+            if (blank($loanResource->{$loanRelationship})) {
                 continue;
             }
 
             if ($loanRelationship === Str::plural($loanRelationship)) {
                 $data = [[
-                    'type' => $this->getRelationshipType(get_class($loanResource->{$loanRelationship}()->first())),
-                    'id' => $loanResource->{$loanRelationship}()->first()->id
+                    'type' => $this->getRelationshipType(get_class($loanResource->{$loanRelationship}->first())),
+                    'id' => $loanResource->{$loanRelationship}->first()->id,
                 ]];
             } else {
                 $data = [
-                    'type' => $this->getRelationshipType(get_class($loanResource->{$loanRelationship}()->first())),
-                    'id' => $loanResource->{$loanRelationship}()->first()->id
+                    'type' => $this->getRelationshipType(get_class($loanResource->{$loanRelationship})),
+                    'id' => $loanResource->{$loanRelationship}->id,
                 ];
             }
 
             $loanRelArr[] = [
                 "$loanRelationship" => [
                     'data' => $data,
-                ]
+                ],
             ];
         }
 
