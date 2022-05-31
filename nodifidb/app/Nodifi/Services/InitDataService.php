@@ -68,9 +68,8 @@ class InitDataService extends Service
         $logTime['getApp'] =  $this->getExecutionTime(true);
 
         // validate app, returns an error array if app is invalid
-        $isAppInvalid = $this->validateApp($app);
-        if (($isAppInvalid)) {
-            return $isAppInvalid;
+        if ($appInvalid = $this->validateApp($app)) {
+            return $appInvalid;
         }
 
         // lets get the owner and user setting
