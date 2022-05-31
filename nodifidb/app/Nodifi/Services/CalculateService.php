@@ -21,7 +21,7 @@ class CalculateService extends Service
             return;
         }
 
-        $data = $this->data()['data'];
+        $data = $this->data('data');
 
         $application = Resources::getClass('applications')::find($data['application-id']);
 
