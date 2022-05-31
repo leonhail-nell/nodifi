@@ -105,10 +105,6 @@ class InitDataService extends Service
 
         $entityType = $payload['input']['entity-type'] ?? null;
         $entityId   = $payload['input']['entity-id'] ?? null;
-        $entity = [
-            'entity_type' =>  $entityType,
-            'entity_id'   => $entityId
-        ];
 
         $this->getExecutionTime();
         // check if the flow status and step statuses both exists for this combination of flow and app
@@ -118,10 +114,13 @@ class InitDataService extends Service
         }
 
         // process flow status
-        if (!empty($entityType) && !empty($entityId)) {
-            $flowStatusData =  $app->flowStatuses()->where($entity)->get() ;
+        if (! empty($entityType) && ! empty($entityId)) {
+            $flowStatusData = collect([$app->flowStatuses->first(function (FlowStatus $status) use ($entityType, $entityId) {
+                return $status->entity_type === $entityType
+                    && $status->entity_id === $entityId;
+            })]);
         } else {
-            $flowStatusData =  $app->flowStatuses()->get() ;
+            $flowStatusData = $app->flowStatuses;
         }
 
         $flow_statuses = [];
