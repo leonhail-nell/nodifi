@@ -35,7 +35,7 @@ class InitDataService extends Service
             return;
         }
 
-        $this->displayExecutionTime = $data['debug'] ?? false;  // change true to false if deployed to prod
+        $this->displayExecutionTime = !empty($data['debug']) ? true : false;  // change true to false if deployed to prod
 
         // lets loop on init data to be procecessed
         $response = [];
@@ -676,7 +676,7 @@ class InitDataService extends Service
             ];
         }
 
-        data_set($result, 'user-setting', $uSettingRel);
+        data_set($result, 'user-settings', $uSettingRel);
         data_set($result, 'roles', $uRole);
         data_set($result, 'groups', $uGroups);
 
