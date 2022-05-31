@@ -8,8 +8,8 @@ use App\Nodifi\Lixi\Actions\AssociateCompanyApplicantIncome;
 use App\Nodifi\Lixi\Actions\AssociateCurrentOccupancies;
 use App\Nodifi\Lixi\Actions\AssociateLivingExpenses;
 use App\Nodifi\Lixi\Actions\AssociatePersonApplicantIncome;
+use App\Nodifi\Lixi\Actions\AssociateRealEstateAsset;
 use App\Nodifi\Lixi\Actions\AssociateRealEstateIncome;
-use App\Nodifi\Lixi\Actions\AssociateRealEstateLiability;
 use App\Nodifi\Lixi\Actions\AssociateResources;
 use App\Nodifi\Lixi\Actions\CreateApplication;
 use App\User;
@@ -37,10 +37,10 @@ class TransformLixi
             ->through([
                 CreateApplication::class,
                 AssociateResources::class,
+                AssociateRealEstateAsset::class,
                 AssociateRealEstateIncome::class,
                 AssociatePersonApplicantIncome::class,
                 AssociateCompanyApplicantIncome::class,
-                AssociateRealEstateLiability::class,
                 AssociateLivingExpenses::class,
                 AssociateCurrentOccupancies::class,
             ])

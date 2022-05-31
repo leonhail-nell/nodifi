@@ -161,7 +161,7 @@ class LixiTransactionServiceTest extends TenantedTestCase
         $this->assertSame(4, $application->liabilities->count());
         $this->assertSame(14, $application->assets->count());
         $this->assertSame(3, $application->incomes->count());
-        $this->assertSame(1, $application->expenses->count());
+        $this->assertSame(3, $application->expenses->count());
         $this->assertSame(1, $application->occupancies->count());
 
         // Don't store the pacakge on successful ingest
