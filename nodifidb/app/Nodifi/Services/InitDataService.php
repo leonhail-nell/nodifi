@@ -395,6 +395,7 @@ class InitDataService extends Service
             ->with([
                 'box',
                 'owner' => fn ($query) => $query->with('userSetting', 'roles', 'groups'),
+                ...array_values(Arr::except(Resources::getRelatedAliases('applications'), ['box', 'owner'])),
             ])
             ->firstWhere('guid', $guid);
     }
