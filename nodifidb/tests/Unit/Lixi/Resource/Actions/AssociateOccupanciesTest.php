@@ -16,16 +16,16 @@ class AssociateOccupanciesTest extends TenantedTestCase
     {
         $traveler = LixiTraveler::make()->setApplication(
             $application = FactoryHelpers::factory('applications')->create()
-        )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521440')));
+        )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521456')));
 
         $traveler->setFamResource(
-            'Address_3421327',
+            'Address_3726633',
             /** @var \App\Models\Application\Address $address */
             ($address = $application->addresses()->save(FactoryHelpers::factory('addresses')->make()))->getKey()
         );
 
         $traveler->setFamResource(
-            'Family_5163095',
+            'Family_5163105',
             /** @var \App\Models\Application\Person $person */
             ($person = $application->people()->save(FactoryHelpers::factory('people')->make()))->getKey()
         );
@@ -37,8 +37,8 @@ class AssociateOccupanciesTest extends TenantedTestCase
             'address_id' => $address->getKey(),
             'person_id' => $person->getKey(),
             'end_date' => null,
-            'start_date' => null,
-            'residential_situation' => null,
+            'start_date' => '2012-04-01',
+            'residential_situation' => 'Renter - Agent',
         ])->exists());
     }
 }
