@@ -45,7 +45,7 @@ class AssociateLivingExpensesTest extends TenantedTestCase
             'kind_id' => '11-16',
             'payment_frequency' => 'Monthly',
             'payment_amount' => 5468.32,
-        ])->count());
+        ])->whereHas('people', fn ($q) => $q->where('id', $person->getKey()))->count());
     }
 
     /** @test */

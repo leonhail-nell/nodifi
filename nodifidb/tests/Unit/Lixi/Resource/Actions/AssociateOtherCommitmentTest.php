@@ -44,6 +44,6 @@ class AssociateOtherCommitmentTest extends TenantedTestCase
             'kind_id' => '11-16',
             'payment_frequency' => 'Monthly',
             'payment_amount' => 50.00,
-        ])->count());
+        ])->whereHas('people', fn ($q) => $q->where('id', $person->getKey()))->count());
     }
 }

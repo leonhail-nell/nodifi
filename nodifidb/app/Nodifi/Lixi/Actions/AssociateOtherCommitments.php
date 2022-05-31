@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Lixi\Actions;
 
+use App\Models\Application\Expense;
 use App\Nodifi\Enum\Values\Frequency;
 use Illuminate\Support\Collection;
 
@@ -10,10 +11,7 @@ class AssociateOtherCommitments extends LixiAction
     public function execute(): void
     {
         $this->expenses()->each(function (Collection $data, string $person) {
-            /** @var \App\Models\Application\Expense $expense */
-            $expense = $this->getApplication()->expenses()->updateOrCreate($data->only('kind_id')->toArray(), [
-                'payment_frequency' => Frequency::monthly()->value,
-            ]);
+            $expense = $this->createExpenseResource($data);
 
             foreach ($data->except(['kind_id', 'payment_amount', 'payment_frequency'])->reject(fn ($value, $key) => blank($key)) as $key => $value) {
                 $expense->{$key} = bcadd($expense->{$key}, $value, 2);
@@ -34,5 +32,12 @@ class AssociateOtherCommitments extends LixiAction
             ->pluck('expenseDetails')
             ->map->otherMonthlyCommitments()
             ->flatMap(fn (Collection $expenses) => $expenses);
+    }
+
+    private function createExpenseResource(Collection $data): Expense
+    {
+        return $this->getApplication()->expenses()->updateOrCreate($data->only('kind_id')->toArray(), [
+            'payment_frequency' => Frequency::monthly()->value,
+        ]);
     }
 }
