@@ -16,13 +16,10 @@ class AssociateCurrentOccupancies extends LixiAction
             ->each(function (PersonApplicant $applicant) {
                 Resources::getModel('occupancies')
                     ->fill($applicant->contact->currentAddress->toNodifi())
-                    ->application()->associate($this->getApplication())
-                    ->person()->associate(Resources::getModel('people')->forceFill([
-                        'id' => $this->getFamResource($applicant->uniqueID),
-                    ]))
-                    ->address()->associate(Resources::getModel('addresses')->forceFill([
-                        'id' => $this->getFamResource($applicant->contact->currentAddress->x_ResidentialAddress),
-                    ]))->save();
+                    ->application()->associate($this->getApplication()->getKey())
+                    ->person()->associate($this->getFamResource($applicant->uniqueID))
+                    ->address()->associate($this->getFamResource($applicant->contact->currentAddress->x_ResidentialAddress))
+                    ->save();
             });
     }
 }

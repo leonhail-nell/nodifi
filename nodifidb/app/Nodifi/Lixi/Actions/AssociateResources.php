@@ -38,7 +38,7 @@ class AssociateResources extends LixiAction
                 $this->setFamResource(
                     $object->identifier(),
                     $this->getApplication()->{$resource}()->create(
-                        Resources::getModel($resource)::make()->forceFill($data)->toArray()
+                        Resources::getModel($resource)->forceFill($data)->toArray()
                     )->getKey(),
                 );
             });

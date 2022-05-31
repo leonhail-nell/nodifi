@@ -2,7 +2,6 @@
 
 namespace App\Nodifi\Lixi\Actions;
 
-use App\Http\Helpers\JsonApi\Resources;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset;
 
 class AssociateRealEstateLiability extends LixiAction
@@ -24,9 +23,7 @@ class AssociateRealEstateLiability extends LixiAction
                     ]);
 
                     if ($person = $this->getFamResource($asset->ownership()->keys()->first())) {
-                        Resources::getModel('people')->forceFill([
-                            'id' => $person,
-                        ])->liabilities()->attach($liability);
+                        $liability->people()->attach($person);
                     }
                 }
             });

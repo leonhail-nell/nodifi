@@ -2,7 +2,6 @@
 
 namespace App\Nodifi\Lixi\Actions;
 
-use App\Http\Helpers\JsonApi\Resources;
 use App\Nodifi\Enum\Values\Frequency;
 use Illuminate\Support\Collection;
 
@@ -11,6 +10,7 @@ class AssociateOtherCommitments extends LixiAction
     public function execute(): void
     {
         $this->expenses()->each(function (Collection $data, string $person) {
+            /** @var \App\Models\Application\Expense $expense */
             $expense = $this->getApplication()->expenses()->updateOrCreate($data->only('kind_id')->toArray(), [
                 'payment_frequency' => Frequency::monthly()->value,
             ]);
@@ -23,7 +23,7 @@ class AssociateOtherCommitments extends LixiAction
             $expense->save();
 
             if ($person = $this->getFamResource($person)) {
-                Resources::getModel('people')->forceFill(['id' => $person])->expenses()->attach($expense);
+                $expense->people()->attach($person);
             }
         });
     }
