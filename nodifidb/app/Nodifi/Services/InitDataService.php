@@ -9,12 +9,16 @@ use App\Nodifi\Services\InitStatusesService;
 use Illuminate\Support\Str;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Jobs\CreateBox as BoxJob;
+use App\Models\Application\Application;
+use App\Models\Application\Group;
 use App\Models\Flex\Flow;
 use App\Models\Flex\FlowStatus;
 use App\Models\Flex\StepStatus;
 use App\Nodifi\Services\EvaluateStepStatesService as EvaluateService;
 
 use App\Http\Helpers\JsonApi\Filters\RelationshipAuthFilter;
+use App\Role;
+use App\User;
 
 //use Illuminate\Support\Arr;
 
@@ -72,15 +76,11 @@ class InitDataService extends Service
         $owner = null;
         $user_setting = null;
         $this->getExecutionTime();
-        if (!empty($app->owner_user_id)) {
-            $userRel = $this->getUserInfo($app);
-
+        if (! empty($app->owner_user_id)) {
             // get the included owner and user setting
-            $user = Resources::getClass('users')::where(['id' => $app->owner_user_id])->first();
-            $owner = $this->attributesToFields($user, ['password'], 'users');
-            $owner['relationships'] = $userRel;
-            $user_setting = $user->userSetting()->first();
-            $user_setting = $this->attributesToFields($user_setting, [], 'user-setting');
+            $owner = $this->attributesToFields($app->owner, ['password'], 'users');
+            $owner['relationships'] = $this->getUserInfo($app->owner);
+            $user_setting = $this->attributesToFields($app->owner->userSetting, [], 'user-setting');
         }
         $logTime['user_setting'] =  $this->getExecutionTime(true);
 
@@ -391,14 +391,13 @@ class InitDataService extends Service
         return $resultData;
     }
 
-
-    /**
-     * @param String $guid
-     * @return Application
-     */
-    private function getApp($guid)
+    private function getApp(string $guid): Application
     {
-        return Resources::getClass('applications')::guid($guid);
+        return Resources::getModel('applications')
+            ->with([
+                'owner' => fn ($query) => $query->with('userSetting', 'roles', 'groups'),
+            ])
+            ->firstWhere('guid', $guid);
     }
 
 
@@ -631,52 +630,30 @@ class InitDataService extends Service
     }
 
     /**
-     * This will get the app owner information
+     * This will get the app owner information.
      */
-    private function getUserInfo($app)
+    private function getUserInfo(?User $user)
     {
-        $forceToObject = [];
-        $excludeResources = ['owned-applications', 'applications', 'committed-commitments', 'quote-settings',
-                        'committer-commitments', 'event-logs'];
-        $resultData = [];
+        if (! $user) {
+            return;
+        }
 
-        $userObj = Resources::getClass('users')::where(['id' => $app->owner_user_id])->first();
-
-        // lets get the user setting
-        $setting =  $userObj->userSetting()->first();
-        $uSettingRel = [
-            'data' => [
-                'type' => $this->getRelationshipType(get_class($setting)),
-                'id'   => $setting->id
-            ]
-        ];
-
-        // lets get the roles
-        $roles = $userObj->roles()->get();
-        $uRole = [];
-        foreach ($roles as $role) {
-            $uRole[] = [
+        return [
+            'user-setting' => [
+                'data' => [
+                    'type' => $this->getRelationshipType(get_class($user->userSetting)),
+                    'id'   => $user->userSetting->id,
+                ],
+            ],
+            'roles' => $user->roles->map(fn (Role $role) => [
                 'type' => $role->type,
-                'id'   => $role->id
-            ];
-        }
-
-
-        // lets get the groups
-        $groups = $userObj->groups()->get();
-        $uGroups = [];
-        foreach ($groups as $group) {
-            $uGroups[] = [
+                'id'   => $role->id,
+            ])->toArray(),
+            'groups' => $user->groups->map(fn (Group $group) => [
                 'type' => $group->type,
-                'id'   => $group->id
-            ];
-        }
-
-        data_set($result, 'relationships.user-setting', $uSettingRel);
-        data_set($result, 'relationships.roles', $uRole);
-        data_set($result, 'relationships.groups', $uGroups);
-
-        return $result;
+                'id'   => $group->id,
+            ])->toArray(),
+        ];
     }
 
     private function getExecutionTime($returnResult = false) {
