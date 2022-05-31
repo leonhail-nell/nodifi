@@ -26,7 +26,7 @@ class AssociateResources extends LixiAction
     {
         collect(data_get($this->getPackage()->application(), $property))
             ->reject(fn (UniquelyIdentifiable $r) => blank($r->identifier()))
-            ->reject(fn (UniquelyIdentifiable $r) => $this->traveler->hasFamResource($r->identifier()))
+            ->reject(fn (UniquelyIdentifiable $r) => $this->hasFamResource($r->identifier()))
             ->each(function (LixiDataTransferObject $object) use ($resource) {
                 $data = $object->toNodifi();
 
