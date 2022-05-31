@@ -8,7 +8,7 @@ use App\Nodifi\Lixi\LixiTraveler;
 use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
-class AssociateRealEstateAssetTest extends TenantedTestCase
+class AssociateRealEstateAssetsTest extends TenantedTestCase
 {
     /** @test */
     public function it_associates_real_estate_asset_with_an_application()
