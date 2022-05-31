@@ -419,9 +419,10 @@ class InitDataService extends Service
         // Artisan::call('config:clear');  //its not needed, it will rely on deployment process
         $config = config('nodifi-api-service-init-data');
 
-        if ($this->isAsset($app)) {
+        if ($this->isAsset()) {
             return $config['flow_group'][$slug]['asset'] ?? $config['flow_group'][$slug]['default'] ?? $slug;
         }
+
         return $config['flow_group'][$slug]['default'] ?? $slug;
     }
 
@@ -528,13 +529,9 @@ class InitDataService extends Service
         return $result;
     }
 
-    /**
-     * @param Application $app
-     * @return Boolean
-     */
-    private function isAsset($app)
+    private function isAsset(): bool
     {
-        return $app->loan()->first()->loan_type === 'Asset Finance' ? true : false;
+        return optional($this->application->loan)->loan_type === 'Asset Finance';
     }
 
     /**
