@@ -28,6 +28,7 @@ class InitDataService extends Service
     protected $allowedActions = ['update'];
     protected $logTime = 0;
     protected $displayExecutionTime = true;
+    protected Application $application;
 
     protected function runService()
     {
@@ -393,7 +394,7 @@ class InitDataService extends Service
 
     private function getApp(string $guid): Application
     {
-        return Resources::getModel('applications')
+        return $this->application = Resources::getModel('applications')
             ->with([
                 'owner' => fn ($query) => $query->with('userSetting', 'roles', 'groups'),
             ])
