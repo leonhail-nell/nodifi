@@ -127,11 +127,9 @@ class InitDataService extends Service
         if (count($flowStatusData) < 1) {
             $step_statuses = 'error: No flow statuses created';
         } else {
-            if (!empty($entityType) && !empty($entityId)) {
-                $stepStatusData = $app->stepStatuses()->where(['flow_status_id'=> $flowStatusData[0]->id])->get();
-            } else {
-                $stepStatusData = $app->stepStatuses()->get();
-            }
+            // UPDATE: for post release additons, removed getting of step statuses per flow status per entity and instead, get all step statuses
+            $stepStatusData = $app->stepStatuses()->get();
+
             foreach ($stepStatusData as $ss) {
                 $step_statuses[] = $this->attributesToFields($ss, ['application_id', 'created_at', 'updated_at'], 'step-statuses');
             }
@@ -292,9 +290,9 @@ class InitDataService extends Service
         $requestUrl = url()->current();
         $entity = [];
         // excludeResource is base on namespace App\JsonApi\V1\Applications Schema;
-        // values of resource might be remove or exclude. 
+        // values of resource might be remove or exclude.
         $excludeResource = [
-            'box'             => 'remove', 
+            'box'             => 'remove',
             'event-logs'      => 'remove',
             'file-notes'      => 'remove',
             'lender-subs'     => 'remove',
@@ -313,9 +311,9 @@ class InitDataService extends Service
             $data['data'] = in_array($resourceName, $forceToObject) ? null : [];
 
             if (in_array(strtolower($resourceName), array_keys($excludeResource))) {
-                $excludeValue = $excludeResource[strtolower($resourceName)]; 
+                $excludeValue = $excludeResource[strtolower($resourceName)];
 
-                if (strtolower($excludeValue) == 'exclude'){
+                if (strtolower($excludeValue) == 'exclude') {
                     $url = substr($requestUrl, 0, strpos($requestUrl, 'run'));
                     $data['data'][] = [
                         'meta'  => ['data-excluded' => 1],
@@ -326,7 +324,7 @@ class InitDataService extends Service
                     ];
                     $resultData[$resourceName] =   $data;
                 }
-                
+
                 continue;
             }
 
