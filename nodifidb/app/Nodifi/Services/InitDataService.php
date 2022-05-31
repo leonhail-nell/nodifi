@@ -23,17 +23,19 @@ class InitDataService extends Service
     protected $name = 'init-data';
     protected $allowedActions = ['update'];
     protected $logTime = 0;
-    protected $displayExecutionTime = true;
+    protected $displayExecutionTime = false;
 
     protected function runService()
     {
         $data = $this->data()['data'] ?? null;
-
+       
         if (empty($data)) {
             $this->responseStatus = 400;
             $this->responseData = ['message'=> 'Invalid request'];
             return;
         }
+
+        $this->displayExecutionTime = $data['debug'] ?? false;  // change true to false if deployed to prod
 
         // lets loop on init data to be procecessed
         $response = [];
@@ -87,7 +89,7 @@ class InitDataService extends Service
         // get box info
         $this->getExecutionTime();
         $this->getBox($app->id);
-        $logTime['getBox'] =  $this->getExecutionTime(true);
+        $logTime['get_box'] =  $this->getExecutionTime(true);
 
         // get url flow based on flow-slug in the request payload through the ini-dat config
         $flowSlug = $this->getUrlFlowSlug($payload['input']['slug'], $app);
@@ -99,7 +101,7 @@ class InitDataService extends Service
         $this->getExecutionTime();
         $this->runCalculate($app->id);
         $calculation = $this->attributesToFields($app->calculation()->first(), ['application_id', 'created_at', 'updated_at'], 'calculations');
-        $logTime['runCalculate'] =  $this->getExecutionTime(true);
+        $logTime['calculate'] =  $this->getExecutionTime(true);
         
 
         $entityType = $payload['input']['entity-type'] ?? null;
@@ -114,6 +116,8 @@ class InitDataService extends Service
         if (!$this->statusesExist($flowData, $app, $entityType, $entityId)) {
             // run init statuses service on a particular app if the statuses don't exist
             $this->runInitStatuses($flowSlug, $app, $entityType, $entityId);
+            // lets evaluate the step status
+            (new EvaluateService(null, false))->processInitialStates($flowData, $app);
         }
 
         // process flow status
@@ -125,11 +129,9 @@ class InitDataService extends Service
 
         $flow_statuses = [];
         foreach ($flowStatusData as $fs) {
-            $flow_statuses[] = $this->attributesToFields($fs, ['application_id', 'entity_type', 'created_at', 'updated_at'], 'flow-statuses');
+            $flow_statuses[] =  $this->attributesToFields($fs, ['application_id', 'entity_type', 'created_at', 'updated_at'], 'flow-statuses');
         }
 
-        // lets evaluate the step status
-        (new EvaluateService(null, false))->processInitialStates($flowData, $app);
         $logTime['flow_status'] =  $this->getExecutionTime(true);
 
 
@@ -187,7 +189,9 @@ class InitDataService extends Service
         data_set($response, 'output.application.included', $included);
         data_set($response, 'output.flow.data', $flow);
         data_set($response, 'output.term-group', $term_group);
-        data_set($response, 'execution', $logTime);
+
+        if ($this->displayExecutionTime)
+            data_set($response, 'execution', $logTime);
 
         return $response;
     }
@@ -327,7 +331,9 @@ class InitDataService extends Service
             'quote '          => 'remove',
             'sub'             => 'remove',
             'users'           => 'remove',
-            'validations '    => 'remove',
+            'validations'     => 'remove',
+            'flow-statuses'   => 'remove',
+            'step-statuses'   => 'remove',
         ];
 
         $forceToObject = ['loans', 'groups', 'sub', 'users', 'bid', 'calculation']; // add value to one to one relationship resources
@@ -645,10 +651,8 @@ class InitDataService extends Service
         // lets get the user setting
         $setting =  $userObj->userSetting()->first();
         $uSettingRel = [
-            'data' => [
                 'type' => $this->getRelationshipType(get_class($setting)),
                 'id'   => $setting->id
-            ]
         ];
 
         // lets get the roles
@@ -672,9 +676,9 @@ class InitDataService extends Service
             ];
         }
 
-        data_set($result, 'relationships.user-setting', $uSettingRel);
-        data_set($result, 'relationships.roles', $uRole);
-        data_set($result, 'relationships.groups', $uGroups);
+        data_set($result, 'user-setting', $uSettingRel);
+        data_set($result, 'roles', $uRole);
+        data_set($result, 'groups', $uGroups);
 
         return $result;
     }
