@@ -32,7 +32,7 @@ class InitDataService extends Service
 
     protected function runService()
     {
-        $data = $this->data()['data'] ?? null;
+        $data = $this->data('data');
 
         if (empty($data)) {
             $this->responseStatus = 400;
