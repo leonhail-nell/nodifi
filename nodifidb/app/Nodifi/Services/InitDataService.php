@@ -35,11 +35,13 @@ class InitDataService extends Service
             return;
         }
 
-        $this->displayExecutionTime = !empty($data['debug']) ? true : false;  // change true to false if deployed to prod
+        
 
         // lets loop on init data to be procecessed
         $response = [];
         foreach ($data as $input) {
+            $this->displayExecutionTime = !empty($input['debug']) ? true : false;  // change true to false if deployed to prod
+
             if (strtolower($input['type']) == 'init-flow') {
                 $response['data'][] = $this->initProcessInitFlow($input);
             }
