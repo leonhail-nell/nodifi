@@ -398,14 +398,9 @@ class InitDataService extends Service
             ->firstWhere('guid', $guid);
     }
 
-
-    /**
-     * @param Integer $applicationId
-     * @return void
-     */
-    private function runCalculate($applicationId)
+    private function runCalculate(): void
     {
-        $calculate = new CalculateService(["data" => ["application-id" => $applicationId]]);
+        $calculate = new CalculateService(['data' => ['application-id' => $this->application]]);
         $calculate->runService();
     }
 

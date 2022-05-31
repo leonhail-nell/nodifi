@@ -4,6 +4,7 @@ namespace App\Nodifi\Services;
 
 use App\Events\Calculation\Calculate;
 use App\Http\Helpers\JsonApi\Resources;
+use App\Models\Application\Application;
 use App\Nodifi\CalculationEngine;
 use App\Nodifi\Service;
 use Exception;
@@ -23,7 +24,11 @@ class CalculateService extends Service
 
         $data = $this->data('data');
 
-        $application = Resources::getClass('applications')::find($data['application-id']);
+        // In instances where the CalculateService is called internally and to avoid
+        // extraneous database queries, allow passing of the Application instance.
+        $application = $data['application-id'] instanceof Application
+            ? $data['application-id']
+            : Resources::getClass('applications')::find($data['application-id']);
 
         // if (!in_array($application, $allowedResources)) return;
 
