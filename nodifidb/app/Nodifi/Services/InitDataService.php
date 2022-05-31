@@ -19,6 +19,7 @@ use App\Nodifi\Services\EvaluateStepStatesService as EvaluateService;
 use App\Http\Helpers\JsonApi\Filters\RelationshipAuthFilter;
 use App\Role;
 use App\User;
+use Illuminate\Database\Eloquent\Model;
 
 //use Illuminate\Support\Arr;
 
@@ -360,8 +361,11 @@ class InitDataService extends Service
                 continue;
             }
 
-
-            $items = $app->{$resource}()->get();
+            if (($items = $app->{$resource}) instanceof Model) {
+                $items = collect([$items]);
+            } elseif (is_null($items)) {
+                $items = collect();
+            }
 
             foreach ($items as $item) {
                 $type =  empty($item->type) ? $item->baseRoute : $item->type;
