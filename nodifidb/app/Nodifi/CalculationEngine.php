@@ -40,8 +40,6 @@ abstract class CalculationEngine
      * Calculates values in the application by running all
      * calculations supported for all resources attached to the given application.
      *
-     * @param App\Models\Application\Application $application
-     *
      * @return array The calculations that were run, and their result.
      */
     public static function calculateValuesInApplication(Application $application)
@@ -58,10 +56,6 @@ abstract class CalculationEngine
 
     /**
      * Calculates the supported values/attributes.
-     *
-     * @param App\Models\Application\Application $application
-     * @param string $resource
-     * @param int $resourceId
      *
      * @return array The calculations that were run, and their result.
      */
