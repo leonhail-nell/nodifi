@@ -409,12 +409,7 @@ class InitDataService extends Service
         $calculate->runService();
     }
 
-    /**
-     * @param String $slug
-     * @param Application $app
-     * @return flowSlug
-     */
-    private function getUrlFlowSlug($slug, $app)
+    private function getUrlFlowSlug(string $slug): string
     {
         // Artisan::call('config:clear');  //its not needed, it will rely on deployment process
         $config = config('nodifi-api-service-init-data');
@@ -426,14 +421,9 @@ class InitDataService extends Service
         return $config['flow_group'][$slug]['default'] ?? $slug;
     }
 
-    /**
-     *
-     * @param String $flowSlug
-     * @return flow config
-     */
-    private function getFlowConfig($flowSlug)
+    private function getFlowConfig(string $flowSlug): ?Flow
     {
-        return Flow::where('slug', $flowSlug)->first() ?? null;
+        return Flow::with('statuses', 'stepStatuses.step')->firstWhere('slug', $flowSlug);
     }
 
     /**
@@ -561,33 +551,24 @@ class InitDataService extends Service
     }
 
     /**
-     * @param String $flowSlug
-     * @param Application $app
-     * @param String $entityType
-     * @param String|Integer $entityId
-     * @return boolean
+     * @param string $entityType
+     * @param string|int $entityId
+     * @return bool
      */
-    private function statusesExist($flow, $app, $entityType = null, $entityId = null)
+    private function statusesExist(Flow $flow, $entityType = null, $entityId = null)
     {
         if ($flow) {
             if ($entityType && $entityId) {
-                $flowStatus = FlowStatus::where([
-                    'flow_id' => $flow->id,
-                    'application_id' => $app->id,
-                    'entity_type' => $entityType,
-                    'entity_id' => $entityId
-                ])->first() ?? null;
+                $flowStatus = $flow->statuses->first(function (FlowStatus $status) use ($entityType, $entityId) {
+                    return $status->entity_type === $entityType
+                        && $status->entity_id === $entityId;
+                });
             } else {
-                $flowStatus = FlowStatus::where([
-                    'flow_id' => $flow->id,
-                    'application_id' => $app->id
-                ])->first() ?? null;
+                $flowStatus = $flow->statuses->first();
             }
 
             if ($flowStatus) {
-                if (StepStatus::where('flow_status_id', $flowStatus->id)->first()) {
-                    return true;
-                }
+                return $flow->stepStatuses->contains('flow_status_id', $flowStatus->id);
             }
         }
 
