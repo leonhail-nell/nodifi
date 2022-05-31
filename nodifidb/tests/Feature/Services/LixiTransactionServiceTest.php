@@ -75,6 +75,60 @@ class LixiTransactionServiceTest extends TenantedTestCase
     }
 
     /** @test */
+    public function it_requires_a_valid_transaction_type()
+    {
+        Storage::fake();
+
+        Passport::actingAs($this->resolveActor('admin'));
+
+        $response = $this
+            ->postJson(route('run-service', 'lixi-transaction'), [
+                'lixi' => [
+                    'Package' => [
+                        'Content' => [
+                            'Application' => [],
+                        ],
+                        'SchemaVersion' => [
+                            '@LIXITransactionType' => 'ACC',
+                            '@LIXIVersion' => '2.6.35',
+                        ],
+                    ],
+                ],
+            ])
+            ->assertJsonValidationErrors('lixi.Package.SchemaVersion.@LIXITransactionType')
+            ->assertStatus(422);
+
+        Storage::assertExists("lixi-request-{$response->headers->get('X-Request-ID')}");
+    }
+
+    /** @test */
+    public function it_requires_a_valid_transaction_version()
+    {
+        Storage::fake();
+
+        Passport::actingAs($this->resolveActor('admin'));
+
+        $response = $this
+            ->postJson(route('run-service', 'lixi-transaction'), [
+                'lixi' => [
+                    'Package' => [
+                        'Content' => [
+                            'Application' => [],
+                        ],
+                        'SchemaVersion' => [
+                            '@LIXITransactionType' => 'CAL',
+                            '@LIXIVersion' => '2.6.34',
+                        ],
+                    ],
+                ],
+            ])
+            ->assertJsonValidationErrors('lixi.Package.SchemaVersion.@LIXIVersion')
+            ->assertStatus(422);
+
+        Storage::assertExists("lixi-request-{$response->headers->get('X-Request-ID')}");
+    }
+
+    /** @test */
     public function it_creates_an_application_resource_for_a_valid_package()
     {
         Storage::fake();

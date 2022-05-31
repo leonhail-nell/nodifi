@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Services;
 
+use App\Nodifi\Lixi\Enum\SupportedTransactionType;
 use App\Nodifi\Lixi\LixiPackage;
 use App\Nodifi\Lixi\TransformLixi;
 use App\Nodifi\Service;
@@ -10,6 +11,7 @@ use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Throwable;
 
@@ -54,6 +56,18 @@ class LixiTransactionService extends Service
                         }
                     },
                 ],
+                'lixi.Package.SchemaVersion.@LIXITransactionType' => [
+                    Rule::in(SupportedTransactionType::cases()),
+                ],
+                'lixi.Package.SchemaVersion.@LIXIVersion' => [
+                    function ($attribute, $value, $fail) {
+                        if (version_compare($value, '2.6.35', '<')) {
+                            $fail('The minimum supported transaction version is 2.6.35');
+                        }
+                    },
+                ],
+            ], [
+                'lixi.Package.SchemaVersion.@LIXITransactionType.in' => 'Supported LIXI transaction types are: '.implode(', ', SupportedTransactionType::cases()),
             ])->validate();
         } catch (ValidationException $e) {
             Log::warning("Invalid Lixi transaction request. {$e->getMessage()}", [
