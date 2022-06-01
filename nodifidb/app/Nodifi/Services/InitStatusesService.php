@@ -27,8 +27,7 @@ class InitStatusesService extends Service
 
     private function setupFlow()
     {
-        $flow = Flow::where('slug', $this->param)
-                        ->first();
+        $flow = Flow::with('steps')->firstWhere('slug', $this->param);
 
         if (is_null($flow)) {
             abort(400, 'Flow is invalid.');
@@ -44,9 +43,7 @@ class InitStatusesService extends Service
         }
         $flow_status->save();
 
-        $steps = $flow->steps()->get();
-
-        foreach ($steps as $step) {
+        foreach ($flow->steps as $step) {
             $step_status = new \App\Models\Flex\StepStatus();
 
             $step_status->flowStatus()->associate($flow_status);
