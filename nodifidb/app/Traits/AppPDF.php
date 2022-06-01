@@ -395,6 +395,7 @@ trait AppPDF
                     $parentArr[$partKind.' - '.$mostParentName] = [];
 
                     $mostParentArr = [
+                        'Id' => $part->child->id,
                         'Part' => $partKind.' - '.$mostParentName,
                         'Resource' => $mostParentKind,
                     ];
@@ -408,17 +409,12 @@ trait AppPDF
                     if ($parentName == $mostParentName) {
                         $childArr[$childName] = [
                                 'Row' => [
-                                    'Ids' => $part->child->id,
+                                    'Id' => $part->child->id,
                                     'Part' => $partKind.' - '.$childName,
                                     'Resource' => $childKind,
                                 ],
                             ];
-                    } else {
-                        $childArr[$parentName]['Row'] = [
-                                    'Part' => $partKind.' - '.$parentName,
-                                    'Resource' => $childKind,
-                            ];
-
+                    } else {                    
                         $childArr[$parentName]['Children'][$partKind.' - '.$childName][] = [
                                 'Row' => [
                                     'Id' => $part->child->id,
