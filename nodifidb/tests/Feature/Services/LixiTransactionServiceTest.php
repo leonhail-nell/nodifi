@@ -135,6 +135,42 @@ class LixiTransactionServiceTest extends TenantedTestCase
     }
 
     /** @test */
+    public function it_requires_a_valid_loan_type_when_present()
+    {
+        Storage::fake();
+
+        Passport::actingAs($this->resolveActor('admin'));
+
+        $this
+            ->postJson(route('run-service', 'lixi-transaction'), [
+                'lixi' => $this->fixture('lixi/package/mycrm-2521439'),
+                'loans' => [
+                    'type' => 'Invalid type',
+                ],
+            ])
+            ->assertJsonValidationErrors('loans.type')
+            ->assertStatus(422);
+    }
+
+    /** @test */
+    public function it_requires_a_valid_loan_product_when_present()
+    {
+        Storage::fake();
+
+        Passport::actingAs($this->resolveActor('admin'));
+
+        $this
+            ->postJson(route('run-service', 'lixi-transaction'), [
+                'lixi' => $this->fixture('lixi/package/mycrm-2521439'),
+                'loans' => [
+                    'product' => 'Invalid type',
+                ],
+            ])
+            ->assertJsonValidationErrors('loans.product')
+            ->assertStatus(422);
+    }
+
+    /** @test */
     public function it_creates_an_application_resource_for_a_valid_package()
     {
         Storage::fake();
@@ -149,18 +185,26 @@ class LixiTransactionServiceTest extends TenantedTestCase
         $response = $this
             ->postJson(route('run-service', 'lixi-transaction'), [
                 'lixi' => $this->fixture('lixi/package/mycrm-2521440'),
+                'loans' => [
+                    'type' => 'Asset Finance',
+                    'product' => 'Consumer Asset',
+                ],
             ])
             ->assertCreated();
 
         /** @var \App\Models\Application\Application $application */
         $application = Resources::getModel('applications')
-            ->with('owner', 'group', 'addresses', 'people', 'businesses', 'liabilities', 'assets', 'incomes', 'expenses', 'occupancies')
+            ->with('owner', 'group', 'loan', 'addresses', 'people', 'businesses', 'liabilities', 'assets', 'incomes', 'expenses', 'occupancies')
             ->firstWhere('guid', $response->json('application.guid'));
 
         $this->assertNotNull($application);
+        $this->assertSame('Asset Finance', $application->loan->loan_type);
+        $this->assertSame('Consumer Asset', $application->loan->lead_purpose);
+
         $this->assertTrue($application->owner->is($actor));
         $this->assertTrue($application->group->is($actor->groups->first()));
 
+        $this->assertNotNull($application->loan);
         $this->assertSame(10, $application->addresses->count());
         $this->assertSame(1, $application->people->count());
         $this->assertSame(0, $application->businesses->count());

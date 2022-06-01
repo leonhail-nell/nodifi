@@ -2,6 +2,8 @@
 
 namespace App\Nodifi\Services;
 
+use App\Nodifi\Enum\Values\LoanProduct;
+use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Lixi\Enum\SupportedTransactionType;
 use App\Nodifi\Lixi\LixiPackage;
 use App\Nodifi\Lixi\TransformLixi;
@@ -66,8 +68,18 @@ class LixiTransactionService extends Service
                         }
                     },
                 ],
+                'loans.type' => [
+                    'nullable',
+                    Rule::in(LoanType::toArray()),
+                ],
+                'loans.product' => [
+                    'nullable',
+                    Rule::in(LoanProduct::toArray()),
+                ],
             ], [
                 'lixi.Package.SchemaVersion.@LIXITransactionType.in' => 'Supported LIXI transaction types are: '.implode(', ', SupportedTransactionType::cases()),
+                'loans.type.in' => 'Supported loan types are: '.implode(', ', LoanType::toArray()),
+                'loans.product.in' => 'Supported loan products are: '.implode(', ', LoanProduct::toArray()),
             ])->validate();
         } catch (ValidationException $e) {
             Log::warning("Invalid Lixi transaction request. {$e->getMessage()}", [
