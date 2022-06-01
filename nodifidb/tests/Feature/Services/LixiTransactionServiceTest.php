@@ -188,15 +188,19 @@ class LixiTransactionServiceTest extends TenantedTestCase
 
         /** @var \App\Models\Application\Application $application */
         $application = Resources::getModel('applications')
-            ->with('owner', 'group', 'loan', 'addresses', 'people', 'businesses', 'liabilities', 'assets', 'incomes', 'expenses', 'occupancies')
+            ->with('owner', 'group', 'loan', 'calculation', 'addresses', 'people', 'businesses', 'liabilities', 'assets', 'incomes', 'expenses', 'occupancies')
             ->firstWhere('guid', $response->json('application.guid'));
 
         $this->assertNotNull($application);
-        $this->assertSame('Asset Finance', $application->loan->loan_type);
-        $this->assertSame('Consumer Asset', $application->loan->lead_purpose);
 
         $this->assertTrue($application->owner->is($actor));
         $this->assertTrue($application->group->is($actor->groups->first()));
+
+        $this->assertNotNull($application->loan);
+        $this->assertSame('Asset Finance', $application->loan->loan_type);
+        $this->assertSame('Consumer Asset', $application->loan->lead_purpose);
+
+        $this->assertNotNull($application->calculation);
 
         $this->assertNotNull($application->loan);
         $this->assertSame(10, $application->addresses->count());
