@@ -10,6 +10,7 @@ use App\Models\Application\Group;
 use App\Models\Application\Loan;
 use App\Models\Flex\Flow;
 use App\Models\Flex\FlowStatus;
+use App\Models\Flex\StepStatus;
 use App\Nodifi\Service;
 use App\Nodifi\Services\EvaluateStepStatesService as EvaluateService;
 use App\Role;
@@ -148,10 +149,10 @@ class InitDataService extends Service
         if (count($flowStatusData) < 1) {
             $step_statuses = 'error: No flow statuses created';
         } else {
-            if (!empty($entityType) && !empty($entityId)) {
-                $stepStatusData = $app->stepStatuses()->where(['flow_status_id'=> $flowStatusData[0]->id])->get();
+            if (! empty($entityType) && ! empty($entityId)) {
+                $stepStatusData = $this->application->stepStatuses->filter(fn (StepStatus $status) => $status->flow_status_id === $flowStatusData[0]->id);
             } else {
-                $stepStatusData = $app->stepStatuses()->get();
+                $stepStatusData = $this->application->stepStatuses;
             }
             foreach ($stepStatusData as $ss) {
                 $step_statuses[] = $this->attributesToFields($ss, ['application_id', 'created_at', 'updated_at'], 'step-statuses');
