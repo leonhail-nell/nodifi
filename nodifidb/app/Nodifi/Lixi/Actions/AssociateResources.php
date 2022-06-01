@@ -31,22 +31,25 @@ class AssociateResources extends LixiAction
             ->reject(fn (UniquelyIdentifiable $r) => blank($r->identifier()))
             ->reject(fn (UniquelyIdentifiable $r) => $this->hasFamResource($r->identifier()))
             ->each(function (LixiDataTransferObject $object) use ($resource) {
-                $data = $object->toNodifi();
-
-                if ($addressId = Arr::pull($data, 'address_id')) {
-                    Arr::set($data, 'address_id', $this->getFamResource($addressId));
-                }
-
                 $this->setFamResource(
                     $object->identifier(),
-                    $this->getApplication()->{$resource}()->create(
-                        Resources::getModel($resource)->forceFill($data)->toArray()
-                    )->getKey(),
+                    ($record = $this->getApplication()->{$resource}()->create(
+                        Resources::getModel($resource)->forceFill($this->prepareResource($object))->toArray()
+                    ))->getKey(),
                 );
 
                 $this->associatePeople($object, $record);
             });
 
         return $this;
+    }
+
+    private function prepareResource(LixiDataTransferObject $object): array
+    {
+        return tap($object->toNodifi(), function (array &$data) {
+            if ($addressId = Arr::pull($data, 'address_id')) {
+                Arr::set($data, 'address_id', $this->getFamResource($addressId));
+            }
+        });
     }
 }
