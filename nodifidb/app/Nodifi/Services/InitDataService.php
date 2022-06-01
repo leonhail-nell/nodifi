@@ -2,9 +2,6 @@
 
 namespace App\Nodifi\Services;
 
-use App\Http\Helpers\Console;
-use App\Nodifi\Services\CalculateService;
-use App\Nodifi\Services\InitStatusesService;
 use App\Http\Helpers\JsonApi\Filters\RelationshipAuthFilter;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Jobs\CreateBox as BoxJob;
