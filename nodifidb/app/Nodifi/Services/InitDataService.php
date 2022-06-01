@@ -3,18 +3,24 @@
 namespace App\Nodifi\Services;
 
 use App\Http\Helpers\Console;
-use App\Nodifi\Service;
 use App\Nodifi\Services\CalculateService;
 use App\Nodifi\Services\InitStatusesService;
-use Illuminate\Support\Str;
+use App\Http\Helpers\JsonApi\Filters\RelationshipAuthFilter;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Jobs\CreateBox as BoxJob;
+use App\Models\Application\Application;
+use App\Models\Application\Group;
+use App\Models\Application\Loan;
 use App\Models\Flex\Flow;
 use App\Models\Flex\FlowStatus;
-use App\Models\Flex\StepStatus;
+use App\Nodifi\Service;
 use App\Nodifi\Services\EvaluateStepStatesService as EvaluateService;
-
-use App\Http\Helpers\JsonApi\Filters\RelationshipAuthFilter;
+use App\Role;
+use App\User;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\App;
+use Illuminate\Support\Str;
 
 //use Illuminate\Support\Arr;
 
@@ -23,12 +29,13 @@ class InitDataService extends Service
     protected $name = 'init-data';
     protected $allowedActions = ['update'];
     protected $logTime = 0;
-    protected $displayExecutionTime = false;
+    protected $displayExecutionTime = true;
+    protected Application $application;
 
     protected function runService()
     {
-        $data = $this->data()['data'] ?? null;
-       
+        $data = $this->data('data');
+
         if (empty($data)) {
             $this->responseStatus = 400;
             $this->responseData = ['message'=> 'Invalid request'];
@@ -67,24 +74,19 @@ class InitDataService extends Service
         $logTime['getApp'] =  $this->getExecutionTime(true);
 
         // validate app, returns an error array if app is invalid
-        $isAppInvalid = $this->validateApp($app);
-        if (($isAppInvalid)) {
-            return $isAppInvalid;
+        if ($appInvalid = $this->validateApp($app)) {
+            return $appInvalid;
         }
 
         // lets get the owner and user setting
         $owner = null;
         $user_setting = null;
         $this->getExecutionTime();
-        if (!empty($app->owner_user_id)) {
-            $userRel = $this->getUserInfo($app);
-
+        if (! empty($app->owner_user_id)) {
             // get the included owner and user setting
-            $user = Resources::getClass('users')::where(['id' => $app->owner_user_id])->first();
-            $owner = $this->attributesToFields($user, ['password'], 'users');
-            $owner['relationships'] = $userRel;
-            $user_setting = $user->userSetting()->first();
-            $user_setting = $this->attributesToFields($user_setting, [], 'user-setting');
+            $owner = $this->attributesToFields($app->owner, ['password'], 'users');
+            $owner['relationships'] = $this->getUserInfo($app->owner);
+            $user_setting = $this->attributesToFields($app->owner->userSetting, [], 'user-setting');
         }
         $logTime['user_setting'] =  $this->getExecutionTime(true);
 
@@ -108,14 +110,10 @@ class InitDataService extends Service
 
         $entityType = $payload['input']['entity-type'] ?? null;
         $entityId   = $payload['input']['entity-id'] ?? null;
-        $entity = [
-            'entity_type' =>  $entityType,
-            'entity_id'   => $entityId
-        ];
 
         $this->getExecutionTime();
         // check if the flow status and step statuses both exists for this combination of flow and app
-        if (!$this->statusesExist($flowData, $app, $entityType, $entityId)) {
+        if (! $this->statusesExist($flowData, $entityType, $entityId)) {
             // run init statuses service on a particular app if the statuses don't exist
             $this->runInitStatuses($flowSlug, $app, $entityType, $entityId);
             // lets evaluate the step status
@@ -123,10 +121,13 @@ class InitDataService extends Service
         }
 
         // process flow status
-        if (!empty($entityType) && !empty($entityId)) {
-            $flowStatusData =  $app->flowStatuses()->where($entity)->get() ;
+        if (! empty($entityType) && ! empty($entityId)) {
+            $flowStatusData = collect([$app->flowStatuses->first(function (FlowStatus $status) use ($entityType, $entityId) {
+                return $status->entity_type === $entityType
+                    && $status->entity_id === $entityId;
+            })]);
         } else {
-            $flowStatusData =  $app->flowStatuses()->get() ;
+            $flowStatusData = $app->flowStatuses;
         }
 
         $flow_statuses = [];
@@ -199,35 +200,34 @@ class InitDataService extends Service
     }
 
     /**
-     * This will get the relationships of the loan resource
-     *
-     * @param loanResource
-     * @return loanRelArr[]
+     * This will get the relationships of the loan resource.
      */
-    private function getLoanRelationships($loanResource)
+    private function getLoanRelationships(Loan $loanResource): array
     {
         $loanRelationships = Resources::getRelatedAliases('loans');
+        $loanResource->load(...array_values($loanRelationships));
+
         foreach ($loanRelationships as $loanRelationship) {
-            if ($loanResource->{$loanRelationship}()->doesntExist()) {
+            if (blank($loanResource->{$loanRelationship})) {
                 continue;
             }
 
             if ($loanRelationship === Str::plural($loanRelationship)) {
                 $data = [[
-                    'type' => $this->getRelationshipType(get_class($loanResource->{$loanRelationship}()->first())),
-                    'id' => $loanResource->{$loanRelationship}()->first()->id
+                    'type' => $this->getRelationshipType(get_class($loanResource->{$loanRelationship}->first())),
+                    'id' => $loanResource->{$loanRelationship}->first()->id,
                 ]];
             } else {
                 $data = [
-                    'type' => $this->getRelationshipType(get_class($loanResource->{$loanRelationship}()->first())),
-                    'id' => $loanResource->{$loanRelationship}()->first()->id
+                    'type' => $this->getRelationshipType(get_class($loanResource->{$loanRelationship})),
+                    'id' => $loanResource->{$loanRelationship}->id,
                 ];
             }
 
             $loanRelArr[] = [
                 "$loanRelationship" => [
                     'data' => $data,
-                ]
+                ],
             ];
         }
 
@@ -257,10 +257,17 @@ class InitDataService extends Service
         $updated_inc_arr = [];
 
         foreach ($inc_data_arr as $key => $inc_val_arr) {
+
             if (isset($inc_val_arr[0])) { // is an array within an array
-                foreach ($inc_val_arr as $inc_val) {
-                    $inc_data_arr[] = $inc_val;
+               
+                if (!is_array($inc_val_arr)) {
+                    $inc_data_arr[] = $inc_val_arr;
+                } else {
+                    foreach ($inc_val_arr as $inc_val) {
+                        $inc_data_arr[] = $inc_val;
+                    }
                 }
+                
                 unset($inc_data_arr[$key]); // remove arrays within an array
             }
         }
@@ -275,40 +282,36 @@ class InitDataService extends Service
 
     /**
      * This will return box data depending on the application id.
-     * It always expects for application applicationId
+     * It always expects for application applicationId.
      *
-     * @param Integer $applicationId
-     * @return response[]
+     * @return array
      */
-    private function getBox($applicationId)
+    private function getBox()
     {
         $result = [
             'folder-status' => 'new',
-            'data' => []
+            'data' => [],
         ];
-        // lets query if box folder exist
-        $boxInfo = Resources::getClass('boxes')::where(['application_id' => $applicationId])->first();
 
-        if (empty($boxInfo)) {
+        if (empty($boxInfo = $this->application->box)) {
             // get the domain before dispatching the box job as this will return an error if not done beforehand
             $host = request()->getHost();
             $tenant = tenancy()->findByDomain($host);
             $domain = $tenant->domains[0];
-            dispatch(new BoxJob($applicationId, $domain));
+            dispatch(new BoxJob($this->application->id, $domain));
+
             return $result;
         }
 
         $data = $this->attributesToFields($boxInfo);
 
-        $id = strval($data['id']);
-        $attributes = $data['attributes'];
-
-        $response = [];
-        data_set($response, 'type', 'boxes');
-        data_set($response, 'data.id', $id);
-        data_set($response, 'data.attributes', $attributes);
-
-        return $response;
+        return array_merge($result, [
+            'type' => 'boxes',
+            'data' => [
+                'id' => strval($data['id']),
+                'attributes' => $data['attributes'],
+            ],
+        ]);
     }
 
     /**
@@ -373,8 +376,11 @@ class InitDataService extends Service
                 continue;
             }
 
-
-            $items = $app->{$resource}()->get();
+            if (($items = $app->{$resource}) instanceof Model) {
+                $items = collect([$items]);
+            } elseif (is_null($items)) {
+                $items = collect();
+            }
 
             foreach ($items as $item) {
                 $type =  empty($item->type) ? $item->baseRoute : $item->type;
@@ -399,64 +405,50 @@ class InitDataService extends Service
         return $resultData;
     }
 
-
-    /**
-     * @param String $guid
-     * @return Application
-     */
-    private function getApp($guid)
+    private function getApp(string $guid): Application
     {
-        return Resources::getClass('applications')::guid($guid);
+        return $this->application = Resources::getModel('applications')
+            ->with([
+                'box',
+                'owner' => fn ($query) => $query->with('userSetting', 'roles', 'groups'),
+                ...array_values(Arr::except(Resources::getRelatedAliases('applications'), ['box', 'owner'])),
+            ])
+            ->firstWhere('guid', $guid);
     }
 
-
-    /**
-     * @param Integer $applicationId
-     * @return void
-     */
-    private function runCalculate($applicationId)
+    private function runCalculate(): void
     {
-        $calculate = new CalculateService(["data" => ["application-id" => $applicationId]]);
+        $calculate = new CalculateService(['data' => ['application-id' => $this->application]]);
         $calculate->runService();
     }
 
-    /**
-     * @param String $slug
-     * @param Application $app
-     * @return flowSlug
-     */
-    private function getUrlFlowSlug($slug, $app)
+    private function getUrlFlowSlug(string $slug): string
     {
         // Artisan::call('config:clear');  //its not needed, it will rely on deployment process
         $config = config('nodifi-api-service-init-data');
 
-        if ($this->isAsset($app)) {
+        if ($this->isAsset()) {
             return $config['flow_group'][$slug]['asset'] ?? $config['flow_group'][$slug]['default'] ?? $slug;
         }
+
         return $config['flow_group'][$slug]['default'] ?? $slug;
     }
 
-    /**
-     *
-     * @param String $flowSlug
-     * @return flow config
-     */
-    private function getFlowConfig($flowSlug)
+    private function getFlowConfig(string $flowSlug): ?Flow
     {
-        return Flow::where('slug', $flowSlug)->first() ?? null;
+        return Flow::with('statuses', 'stepStatuses.step')->firstWhere('slug', $flowSlug);
     }
 
     /**
-     * @param String $flowSlug
-     * @param Application $app
-     * @param String $entityType
-     * @param String|Integer $entityId
+     * @param string $flowSlug
+     * @param string $entityType
+     * @param string|int $entityId
      * @return void
      */
-    private function runInitStatuses($flowSlug, $app, $entityType = null, $entityId = null)
+    private function runInitStatuses($flowSlug, $entityType = null, $entityId = null)
     {
         $initStatuses = new InitStatusesService([]);
-        $initStatuses->setParams($flowSlug, $app, $entityType, $entityId);
+        $initStatuses->setParams($flowSlug, $this->application, $entityType, $entityId);
         $initStatuses->runService();
     }
 
@@ -539,13 +531,9 @@ class InitDataService extends Service
         return $result;
     }
 
-    /**
-     * @param Application $app
-     * @return Boolean
-     */
-    private function isAsset($app)
+    private function isAsset(): bool
     {
-        return $app->loan()->first()->loan_type === 'Asset Finance' ? true : false;
+        return optional($this->application->loan)->loan_type === 'Asset Finance';
     }
 
     /**
@@ -575,33 +563,24 @@ class InitDataService extends Service
     }
 
     /**
-     * @param String $flowSlug
-     * @param Application $app
-     * @param String $entityType
-     * @param String|Integer $entityId
-     * @return boolean
+     * @param string $entityType
+     * @param string|int $entityId
+     * @return bool
      */
-    private function statusesExist($flow, $app, $entityType = null, $entityId = null)
+    private function statusesExist(Flow $flow, $entityType = null, $entityId = null)
     {
         if ($flow) {
             if ($entityType && $entityId) {
-                $flowStatus = FlowStatus::where([
-                    'flow_id' => $flow->id,
-                    'application_id' => $app->id,
-                    'entity_type' => $entityType,
-                    'entity_id' => $entityId
-                ])->first() ?? null;
+                $flowStatus = $flow->statuses->first(function (FlowStatus $status) use ($entityType, $entityId) {
+                    return $status->entity_type === $entityType
+                        && $status->entity_id === $entityId;
+                });
             } else {
-                $flowStatus = FlowStatus::where([
-                    'flow_id' => $flow->id,
-                    'application_id' => $app->id
-                ])->first() ?? null;
+                $flowStatus = $flow->statuses->first();
             }
 
             if ($flowStatus) {
-                if (StepStatus::where('flow_status_id', $flowStatus->id)->first()) {
-                    return true;
-                }
+                return $flow->stepStatuses->contains('flow_status_id', $flowStatus->id);
             }
         }
 
@@ -609,12 +588,13 @@ class InitDataService extends Service
     }
 
     /**
-     * @param Application $app
-     * @return Array|Null
+     * @throws \Symfony\Component\HttpKernel\Exception\HttpException
+     *
+     * @return array
      */
-    private function validateApp($app)
+    private function validateApp()
     {
-        if (empty($app->id)) {
+        if (! isset($this->application) || empty($this->application->id)) {
             return [
                 'type'    => 'init-flow',
                 'output'  => null,
@@ -622,67 +602,41 @@ class InitDataService extends Service
             ];
         }
 
-        if (!$this->isAppAccessible($app)) {
+        if (! $this->isAppAccessible()) {
             abort(403, 'Forbidden Access.');
         }
+    }
 
-        return null;
+    private function isAppAccessible(): bool
+    {
+        return $this->application->accessible($this->allowedActions[0]);
     }
 
     /**
-     * @param String $action
-     * @return Boolean
+     * This will get the app owner information.
      */
-    private function isAppAccessible($app)
+    private function getUserInfo(?User $user)
     {
-        return $app->accessible($this->allowedActions[0]);
-    }
+        if (! $user) {
+            return;
+        }
 
-    /**
-     * This will get the app owner information
-     */
-    private function getUserInfo($app)
-    {
-        $forceToObject = [];
-        $excludeResources = ['owned-applications', 'applications', 'committed-commitments', 'quote-settings',
-                        'committer-commitments', 'event-logs'];
-        $resultData = [];
-
-        $userObj = Resources::getClass('users')::where(['id' => $app->owner_user_id])->first();
-
-        // lets get the user setting
-        $setting =  $userObj->userSetting()->first();
-        $uSettingRel = [
-                'type' => $this->getRelationshipType(get_class($setting)),
-                'id'   => $setting->id
-        ];
-
-        // lets get the roles
-        $roles = $userObj->roles()->get();
-        $uRole = [];
-        foreach ($roles as $role) {
-            $uRole[] = [
+        return [
+            'user-setting' => [
+                'data' => [
+                    'type' => $this->getRelationshipType(get_class($user->userSetting)),
+                    'id'   => $user->userSetting->id,
+                ],
+            ],
+            'roles' => $user->roles->map(fn (Role $role) => [
                 'type' => $role->type,
-                'id'   => $role->id
-            ];
-        }
-
-
-        // lets get the groups
-        $groups = $userObj->groups()->get();
-        $uGroups = [];
-        foreach ($groups as $group) {
-            $uGroups[] = [
+                'id'   => $role->id,
+            ])->toArray(),
+            'groups' => $user->groups->map(fn (Group $group) => [
                 'type' => $group->type,
-                'id'   => $group->id
-            ];
-        }
-
-        data_set($result, 'user-settings', $uSettingRel);
-        data_set($result, 'roles', $uRole);
-        data_set($result, 'groups', $uGroups);
-
-        return $result;
+                'id'   => $group->id,
+            ])->toArray(),
+        ];
     }
 
     private function getExecutionTime($returnResult = false) {
@@ -694,4 +648,5 @@ class InitDataService extends Service
         $time_end = microtime(true);
         return round(($time_end - $this->logTime), 4);
     }
+
 }
