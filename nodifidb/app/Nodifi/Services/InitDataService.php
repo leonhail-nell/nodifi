@@ -545,12 +545,7 @@ class InitDataService extends Service
         return strpos($this->application->calculation->application_type, 'Individual') === 0;
     }
 
-    /**
-     * @param string $entityType
-     * @param string|int $entityId
-     * @return bool
-     */
-    private function statusesExist(Flow $flow, $entityType = null, $entityId = null)
+    private function statusesExist(Flow $flow, ?string $entityType = null, ?string $entityId = null): bool
     {
         if ($flow) {
             if ($entityType && $entityId) {
