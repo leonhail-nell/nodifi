@@ -19,7 +19,6 @@ class AssociateResources extends LixiAction
             ['personApplicant', 'people'],
             ['companyApplicant', 'businesses'],
             ['liability', 'liabilities'],
-            ['nonRealEstateAsset', 'assets'],
         ] as $resource) {
             $this->associateResources(...$resource);
         }
