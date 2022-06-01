@@ -6,12 +6,15 @@ use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Asset;
 use App\Models\Application\Expense;
 use App\Models\Application\Liability;
+use App\Nodifi\Lixi\Concerns\AssociatesPeople;
 use App\Nodifi\Lixi\Resources\Contracts\UniquelyIdentifiable;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset;
 use Illuminate\Support\Arr;
 
 class AssociateRealEstateAssets extends LixiAction
 {
+    use AssociatesPeople;
+
     public function execute(): void
     {
         collect($this->getPackage()->application()->realEstateAsset)
@@ -29,11 +32,9 @@ class AssociateRealEstateAssets extends LixiAction
 
                     $expense->liabilities()->attach($liability);
 
-                    if ($person = $this->getFamResource($realEstateAsset->ownership()->keys()->first())) {
-                        $liability->people()->attach($person);
-                        $expense->people()->attach($person);
-                        $asset->people()->attach($person);
-                    }
+                    $this->associatePeople($realEstateAsset, $asset);
+                    $this->associatePeople($realEstateAsset, $expense);
+                    $this->associatePeople($realEstateAsset, $liability);
                 }
             });
     }

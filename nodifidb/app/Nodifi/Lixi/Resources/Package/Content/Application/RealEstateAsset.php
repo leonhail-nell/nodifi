@@ -21,8 +21,9 @@ use App\Nodifi\Lixi\Enum\Remoteness;
 use App\Nodifi\Lixi\Enum\ValuationProgram;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\LixiDataTransferObject;
-use App\Nodifi\Lixi\Resources\Concerns\IdentifiesOwnership;
+use App\Nodifi\Lixi\Resources\Concerns\HasOwners;
 use App\Nodifi\Lixi\Resources\Concerns\NormalisesPaymentFrequency;
+use App\Nodifi\Lixi\Resources\Contracts\IdentifiesOwnership;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\Commercial;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\ConstructionDetails;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\ContractDetails;
@@ -38,13 +39,10 @@ use App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\Rural;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\VisitContact;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\Zoning;
 use App\Nodifi\Lixi\Resources\Types\PercentOwned;
-use Illuminate\Support\Collection;
 
-class RealEstateAsset extends LixiDataTransferObject
+class RealEstateAsset extends LixiDataTransferObject implements IdentifiesOwnership
 {
-    use IdentifiesOwnership {
-        ownership as baseOwnership;
-    }
+    use HasOwners;
     use NormalisesPaymentFrequency;
     use Sequenced;
     use UniquelyIdentified;
@@ -230,11 +228,6 @@ class RealEstateAsset extends LixiDataTransferObject
             'income_situation' => IncomeSituation::current()->value,
             'investment_income' => $this->monthlyIncome(),
         ];
-    }
-
-    public function ownership(): Collection
-    {
-        return $this->baseOwnership($this->percentOwned->owner ?? []);
     }
 
     public function references(): array

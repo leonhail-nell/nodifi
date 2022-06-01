@@ -8,17 +8,15 @@ use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\Enum\FrequencyFull;
 use App\Nodifi\Lixi\Enum\LivingExpenseCategory;
 use App\Nodifi\Lixi\LixiDataTransferObject;
-use App\Nodifi\Lixi\Resources\Concerns\IdentifiesOwnership;
+use App\Nodifi\Lixi\Resources\Concerns\HasOwners;
 use App\Nodifi\Lixi\Resources\Concerns\NormalisesPaymentFrequency;
+use App\Nodifi\Lixi\Resources\Contracts\IdentifiesOwnership;
 use App\Nodifi\Lixi\Resources\Types\PercentOwned;
 use Carbon\CarbonImmutable;
-use Illuminate\Support\Collection;
 
-class LivingExpense extends LixiDataTransferObject
+class LivingExpense extends LixiDataTransferObject implements IdentifiesOwnership
 {
-    use IdentifiesOwnership {
-        ownership as baseOwnership;
-    }
+    use HasOwners;
     use NormalisesPaymentFrequency {
         toMonthly as baseToMonthly;
     }
@@ -51,11 +49,6 @@ class LivingExpense extends LixiDataTransferObject
             'frequency' => FrequencyFull::tryFrom(data_get($parameters, 'frequency')),
             'startDate' => $this->parseDate(data_get($parameters, 'startDate')),
         ]));
-    }
-
-    public function ownership(): Collection
-    {
-        return $this->baseOwnership(optional($this->percentResponsible)->owner ?? []);
     }
 
     public function toMonthly(): float

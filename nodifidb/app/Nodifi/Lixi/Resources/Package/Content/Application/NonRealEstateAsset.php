@@ -10,8 +10,9 @@ use App\Nodifi\Lixi\Enum\FinancialTransactionType;
 use App\Nodifi\Lixi\Enum\NonRealEstateAssetType;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\LixiDataTransferObject;
-use App\Nodifi\Lixi\Resources\Concerns\IdentifiesOwnership;
+use App\Nodifi\Lixi\Resources\Concerns\HasOwners;
 use App\Nodifi\Lixi\Resources\Contracts\AssetDescriptor;
+use App\Nodifi\Lixi\Resources\Contracts\IdentifiesOwnership;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\AgriculturalAsset;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\Aircraft;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\Business;
@@ -37,11 +38,9 @@ use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\Wat
 use App\Nodifi\Lixi\Resources\Types\PercentOwned;
 use Illuminate\Support\Collection;
 
-class NonRealEstateAsset extends LixiDataTransferObject
+class NonRealEstateAsset extends LixiDataTransferObject implements IdentifiesOwnership
 {
-    use IdentifiesOwnership {
-        ownership as baseOwnership;
-    }
+    use HasOwners;
     use Sequenced;
     use UniquelyIdentified;
 
@@ -213,11 +212,6 @@ class NonRealEstateAsset extends LixiDataTransferObject
         }
 
         return $this->estimatedValue->value;
-    }
-
-    public function ownership(): Collection
-    {
-        return $this->baseOwnership($this->percentOwned->owner ?? []);
     }
 
     public function references(): array

@@ -10,12 +10,15 @@ use App\Nodifi\Lixi\Enum\OtherExpenseCategory;
 use App\Nodifi\Lixi\Enum\OtherExpenseType;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\LixiDataTransferObject;
+use App\Nodifi\Lixi\Resources\Concerns\HasOwners;
+use App\Nodifi\Lixi\Resources\Contracts\IdentifiesOwnership;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\OtherExpense\Arrears;
 use App\Nodifi\Lixi\Resources\Types\PercentOwned;
 use Carbon\CarbonImmutable;
 
-class OtherExpense extends LixiDataTransferObject
+class OtherExpense extends LixiDataTransferObject implements IdentifiesOwnership
 {
+    use HasOwners;
     use ParsesDates;
     use Sequenced;
     use UniquelyIdentified;

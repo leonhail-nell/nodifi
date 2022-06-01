@@ -15,11 +15,14 @@ use App\Nodifi\Lixi\Enum\OtherIncomeType;
 use App\Nodifi\Lixi\Enum\ProofCodeOther;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\LixiDataTransferObject;
+use App\Nodifi\Lixi\Resources\Concerns\HasOwners;
+use App\Nodifi\Lixi\Resources\Contracts\IdentifiesOwnership;
 use App\Nodifi\Lixi\Resources\Types\PercentOwned;
 use Carbon\CarbonImmutable;
 
-class OtherIncome extends LixiDataTransferObject
+class OtherIncome extends LixiDataTransferObject implements IdentifiesOwnership
 {
+    use HasOwners;
     use ParsesDates;
     use Sequenced;
     use UniquelyIdentified;

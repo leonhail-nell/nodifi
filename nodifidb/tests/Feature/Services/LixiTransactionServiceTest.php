@@ -239,11 +239,11 @@ class LixiTransactionServiceTest extends TenantedTestCase
         $this->assertSame(1, $application->liabilities->where('kind_id', '13-21')->count());
 
         // Ensure the liability is attached to the person
-        $this->assertSame(1, $application->people->filter(function ($person) {
+        $this->assertSame(2, $application->people->filter(function ($person) {
             return $person->liabilities->contains('kind_id', '13-20');
         })->count());
 
-        $this->assertSame(1, $application->people->filter(function ($person) {
+        $this->assertSame(2, $application->people->filter(function ($person) {
             return $person->liabilities->contains('kind_id', '13-21');
         })->count());
     }

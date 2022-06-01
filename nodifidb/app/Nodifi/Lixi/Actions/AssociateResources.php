@@ -3,12 +3,15 @@
 namespace App\Nodifi\Lixi\Actions;
 
 use App\Http\Helpers\JsonApi\Resources;
+use App\Nodifi\Lixi\Concerns\AssociatesPeople;
 use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Contracts\UniquelyIdentifiable;
 use Illuminate\Support\Arr;
 
 class AssociateResources extends LixiAction
 {
+    use AssociatesPeople;
+
     public function execute(): void
     {
         foreach ([
@@ -40,6 +43,8 @@ class AssociateResources extends LixiAction
                         Resources::getModel($resource)->forceFill($data)->toArray()
                     )->getKey(),
                 );
+
+                $this->associatePeople($object, $record);
             });
 
         return $this;

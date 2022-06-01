@@ -15,6 +15,8 @@ use App\Nodifi\Lixi\Enum\NccpStatus;
 use App\Nodifi\Lixi\Enum\PrimaryPurposeLoanPurpose;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\LixiDataTransferObject;
+use App\Nodifi\Lixi\Resources\Concerns\HasOwners;
+use App\Nodifi\Lixi\Resources\Contracts\IdentifiesOwnership;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Liability\Arrears;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Liability\DSH;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Liability\FeaturesSelected;
@@ -29,8 +31,9 @@ use App\Nodifi\Lixi\Resources\Types\FinancialAccount;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Collection;
 
-class Liability extends LixiDataTransferObject
+class Liability extends LixiDataTransferObject implements IdentifiesOwnership
 {
+    use HasOwners;
     use ParsesDates;
     use Sequenced;
     use UniquelyIdentified;
