@@ -17,7 +17,7 @@ trait AppPDF
     public static $config_path_windows = 'app\Nodifi\MakeFile\pdf\field';
     public static $config_path_linux = 'app/Nodifi/MakeFile/pdf/field';
 
-    public static function getOwners($resource)
+    public static function getOwners($resource, $ownerType = 'All')
     {
         $busArr = [];
         $peopleArr = [];
@@ -40,11 +40,12 @@ trait AppPDF
             }
         }
 
-        $ownersArr = array_merge($busArr, $peopleArr);
-
-        $owners = implode(',', $ownersArr);
-
-        return $owners;
+        if ($ownerType == 'All') {
+            return implode(',', array_merge($busArr, $peopleArr));
+        }else{
+            return ($ownerType == 'Business') ? $busArr : implode(',', $peopleArr);
+        }
+        
     }
 
     public static function getIncomes($role, $roleName, $fields)
@@ -161,9 +162,11 @@ trait AppPDF
                 $liability = $asset->liabilities[0] ?? null;
                 
                 if ($asset->businesses()->exists()) {
-                    $arr['Business'][] = self::mapAsetsLiabilities($asset, $liability, $asset);
-                }else{
-                    $arr['Person'][] = self::mapAsetsLiabilities($asset, $liability, $asset);
+                    $arr['Business'][] = self::mapAsetsLiabilities($asset, $liability, $asset, 'Business');
+                }
+
+                if ($asset->people()->exists()) {
+                    $arr['Person'][] = self::mapAsetsLiabilities($asset, $liability, $asset, 'Person');
                 }
            }
 
@@ -180,9 +183,11 @@ trait AppPDF
            if ( !$liability->assets()->exists() && $liability->kind()->exists()) {
                 
                 if ($liability->businesses()->exists()) {
-                    $arr['Business'][] = self::mapAsetsLiabilities(null, $liability, $liability, 'Liability');
-                }else{
-                    $arr['Person'][] = self::mapAsetsLiabilities(null, $liability, $liability, 'Liability');
+                    $arr['Business'][] = self::mapAsetsLiabilities(null, $liability, $liability, 'Business', 'Liability' );
+                }
+
+                if ($liability->people()->exists()) {
+                    $arr['Person'][] = self::mapAsetsLiabilities(null, $liability, $liability, 'Person', 'Liability');
                 }
            }
         }
@@ -191,14 +196,13 @@ trait AppPDF
 
     }
 
-    public static function mapAsetsLiabilities($asset, $liability, $resource, $model = 'Asset') : array
+    public static function mapAsetsLiabilities($asset, $liability, $resource, $ownerType, $model = 'Asset') : array
     {
-
         return [
 
             'Id' => $resource->id ?? null,
             'Type' => Helpers::getKindName($model, $resource->kind->id ?? null),
-            'Owners' => self::getOwners($resource),
+            'Owners' => self::getOwners($resource, $ownerType),
             'Asset Value' => $asset->asset_value ?? 0,
             'Amount Owing' => $liability->amount_owing ?? 0,
             'Address' => self::getAddress($asset->address ?? null),
