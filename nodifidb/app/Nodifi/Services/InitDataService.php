@@ -101,11 +101,10 @@ class InitDataService extends Service
         $flow['attributes']['config'] = $flowData->config;
 
         // run calculate service on app w/ app id
-        $this->getExecutionTime();
-        $logTime['calculate'] =  $this->getExecutionTime(true);
-        
+        $this->getExecutionTime();        
         $this->runCalculate();
         $calculation = $this->attributesToFields($this->application->calculation, ['application_id', 'created_at', 'updated_at'], 'calculations');
+        $logTime['calculate'] =  $this->getExecutionTime(true);
 
         $entityType = $payload['input']['entity-type'] ?? null;
         $entityId   = $payload['input']['entity-id'] ?? null;
