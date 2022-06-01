@@ -4,6 +4,7 @@
 /public/storage
 /storage/*.key
 /storage/tenant
+/storage/tenant/*
 /vendor
 .env
 .env.testing
