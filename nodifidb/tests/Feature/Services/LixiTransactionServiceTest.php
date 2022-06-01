@@ -9,17 +9,11 @@ use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Storage;
 use Laravel\Passport\Passport;
 use Tests\Concerns\AuthenticatesApiUsers;
-use Tests\TenantDatabaseState;
 use Tests\TenantedTestCase;
 
 class LixiTransactionServiceTest extends TenantedTestCase
 {
     use AuthenticatesApiUsers;
-
-    protected function tenant(): string
-    {
-        return TenantDatabaseState::UNIVERSAL_TENANT_ID;
-    }
 
     /** @test */
     public function it_can_ingest_a_lixi_package()
@@ -50,7 +44,7 @@ class LixiTransactionServiceTest extends TenantedTestCase
 
         Event::assertNotDispatched(TriggeredService::class);
 
-        Storage::assertExists($key = "lixi-request-{$this->tenant()}-{$response->headers->get('X-Request-ID')}");
+        Storage::assertExists($key = "lixi-request-{$response->headers->get('X-Request-ID')}");
 
         // This ensures we are only ever storing the *encrypted* Lixi package
         $this->assertStringNotContainsString('"lixi"', Storage::get($key));
@@ -74,7 +68,7 @@ class LixiTransactionServiceTest extends TenantedTestCase
 
         Event::assertNotDispatched(TriggeredService::class);
 
-        Storage::assertExists($key = "lixi-request-{$this->tenant()}-{$response->headers->get('X-Request-ID')}");
+        Storage::assertExists($key = "lixi-request-{$response->headers->get('X-Request-ID')}");
 
         // This ensures we are only ever storing the *encrypted* Lixi package
         $this->assertStringNotContainsString('"lixi"', Storage::get($key));
@@ -104,7 +98,7 @@ class LixiTransactionServiceTest extends TenantedTestCase
             ->assertJsonValidationErrors('lixi.Package.SchemaVersion.@LIXITransactionType')
             ->assertStatus(422);
 
-        Storage::assertExists("lixi-request-{$this->tenant()}-{$response->headers->get('X-Request-ID')}");
+        Storage::assertExists("lixi-request-{$response->headers->get('X-Request-ID')}");
     }
 
     /** @test */
@@ -131,7 +125,7 @@ class LixiTransactionServiceTest extends TenantedTestCase
             ->assertJsonValidationErrors('lixi.Package.SchemaVersion.@LIXIVersion')
             ->assertStatus(422);
 
-        Storage::assertExists("lixi-request-{$this->tenant()}-{$response->headers->get('X-Request-ID')}");
+        Storage::assertExists("lixi-request-{$response->headers->get('X-Request-ID')}");
     }
 
     /** @test */
@@ -215,7 +209,7 @@ class LixiTransactionServiceTest extends TenantedTestCase
         $this->assertSame(1, $application->occupancies->count());
 
         // Don't store the pacakge on successful ingest
-        Storage::assertMissing("lixi-request-{$this->tenant()}-{$response->headers->get('X-Request-ID')}");
+        Storage::assertMissing("lixi-request-{$response->headers->get('X-Request-ID')}");
     }
 
     /**
