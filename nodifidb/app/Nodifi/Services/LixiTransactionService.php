@@ -75,9 +75,11 @@ class LixiTransactionService extends Service
                 'errors' => $e->errors(),
             ]);
 
+            $tenant = tenant('id');
+
             // Store the *encrypted* package on disk for later review.
             Storage::put(
-                "lixi-request-{$this->requestId()}",
+                "lixi-request-{$tenant}-{$this->requestId()}",
                 Crypt::encryptString(static::$request->getContent())
             );
 
