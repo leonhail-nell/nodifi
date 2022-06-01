@@ -14,6 +14,9 @@ use App\Models\Flex\StepStatus;
 use App\Nodifi\Services\EvaluateStepStatesService as EvaluateService;
 
 use App\Http\Helpers\JsonApi\Filters\RelationshipAuthFilter;
+use App\Models\Application\TermGroup;
+use App\Models\Application\Commitment;
+use DB;
 
 //use Illuminate\Support\Arr;
 
@@ -127,7 +130,7 @@ class InitDataService extends Service
         if (count($flowStatusData) < 1) {
             $step_statuses = 'error: No flow statuses created';
         } else {
-            // UPDATE: for post release additons, removed getting of step statuses per flow status per entity and instead, get all step statuses
+            // UPDATE: for post release additons. removed getting of step statuses per flow status per entity and instead, get all step statuses
             $stepStatusData = $app->stepStatuses()->get();
 
             foreach ($stepStatusData as $ss) {
@@ -135,13 +138,22 @@ class InitDataService extends Service
             }
         }
 
-        $lenderSelected = $loan['attributes']['quoted_lender_selected'] ?? '';
+        $lenderSelected = $loan['attributes']['quoted-lender-selected'] ?? '';
         $term_group = $this->getTermGroupSlug($lenderSelected, $app);
+
+        // get the commitments per lender (per term group)
+        $commitments = $app->commitments();
+        $lenderCommitments = $commitments->whereHas('terms', function ($query) use ($term_group) {
+            $query->whereHas('termGroups', function ($query2) use ($term_group) {
+                $query2->where('term_groups.slug', $term_group);
+            });
+        })->get();
 
         $attr= $this->attributesToFields($app, [], 'applications');
         $id = strval($attr['id']);
         $attributes = $attr['attributes'];
         $relationships = $this->getApplicationRelationships($app);
+
 
         $included = [];
         $included_list =  [$owner, $user_setting, $loan, $calculation, $flow_statuses, $step_statuses];
@@ -161,6 +173,7 @@ class InitDataService extends Service
         data_set($response, 'output.application.included', $included);
         data_set($response, 'output.flow.data', $flow);
         data_set($response, 'output.term-group', $term_group);
+        data_set($response, 'output.commitments', $lenderCommitments);
 
         return $response;
     }
@@ -301,6 +314,7 @@ class InitDataService extends Service
             'sub'             => 'remove',
             'users'           => 'remove',
             'validations '    => 'remove',
+            'commitments'     => 'remove' // will remove in application relationships response because we will format this per lender
         ];
 
         $forceToObject = ['loans', 'groups', 'sub', 'users', 'bid', 'calculation']; // add value to one to one relationship resources
