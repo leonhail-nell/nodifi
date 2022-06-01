@@ -4,6 +4,7 @@ namespace App\Nodifi\Services;
 
 use App\Models\Flex\Flow;
 use App\Nodifi\Service;
+use Illuminate\Database\Eloquent\Collection;
 
 class InitStatusesService extends Service
 {
@@ -54,6 +55,9 @@ class InitStatusesService extends Service
             $step_status->value = 'pristine';
             $step_status->save();
         }
+
+        // Set the FlowStatus back on the application, so that it doesn't need to query the database again.
+        $this->application->setRelation('flowStatuses', Collection::make([$flow_status]));
     }
 
     private function setClassVars()
