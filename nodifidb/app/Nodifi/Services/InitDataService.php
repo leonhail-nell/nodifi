@@ -599,10 +599,10 @@ class InitDataService extends Service
     /**
      * This will get the app owner information.
      */
-    private function getUserInfo(): ?array
+    private function getUserInfo(): array
     {
         if (! $this->application->owner) {
-            return;
+            return [];
         }
 
         return [
