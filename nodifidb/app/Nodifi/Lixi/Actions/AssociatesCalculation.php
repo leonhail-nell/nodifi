@@ -13,7 +13,7 @@ class AssociatesCalculation extends LixiAction
 
         (new CalculateService([
             'data' => [
-                'application-id' => $this->getApplication()->getKey(),
+                'application-id' => $this->getApplication(),
             ],
         ], false))->run();
     }
