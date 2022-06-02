@@ -2,6 +2,7 @@
 
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 
+use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
 use App\Nodifi\Service;

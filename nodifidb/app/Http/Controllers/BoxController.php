@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App;
 use App\Http\Helpers\Boxapi\BoxAppUser;
 use App\Http\Helpers\BoxHelpers;
 use App\Models\Application\Application;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\App;
 
 class BoxController extends Controller
 {
