@@ -158,6 +158,7 @@ class InitDataService extends Service
         $response = [];
         data_set($response, 'type', 'init-flow');
         data_set($response, 'output.application.data.id', $id);
+        data_set($response, 'output.application.data.type', "applications");
         data_set($response, 'output.application.data.attributes', $attributes);
         data_set($response, 'output.application.data.relationships', $relationships);
         data_set($response, 'output.application.included', $included);
