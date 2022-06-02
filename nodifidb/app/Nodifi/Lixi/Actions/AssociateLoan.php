@@ -9,6 +9,7 @@ class AssociateLoan extends LixiAction
         $this->getApplication()->loan()->create([
             'loan_type' => $this->request->input('loans.type'),
             'lead_purpose' => $this->request->input('loans.product'),
+            'finance_for_business_purposes' => isset($this->getPackage()->application()->companyApplicant) ? 'Yes' : 'No',
         ]);
     }
 }
