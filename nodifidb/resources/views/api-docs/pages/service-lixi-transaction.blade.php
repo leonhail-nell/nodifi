@@ -7,25 +7,131 @@
 		<div class="item-content">
 
 			<h4>Description</h4>
-			<p>The Lixi Transaction service accepts valid Lixi Package data and creates corresponding Nodifi resources.</p>
+			<p>The Lixi Transaction service accepts valid <a href="https://lixi.org.au/" target="_blank">Lixi Package</a> data and creates corresponding Nodifi resources.</p>
 
-			<h4 class="pb-5">Currently support transaction types</h4>
+			<h4>Supported transaction types</h4>
 
-			<div class="table-responsive mb-5">
+			<div class="table-responsive mt-4 mb-5">
 			<table class="table table-striped table-sm">
+				<colgroup>
+					<col style="width:5%" />
+					<col style="width:55%" />
+					<col style="width:30%" />
+					<col style="width:10%" />
+				</colgroup>
 				<thead>
 					<tr>
-						<th>Transaction</th>
-						<th>Minimum Version</th>
+						<th colspan="2">Standard</th>
+						<th>Supported Version</th>
+						<th>Specification</th>
 					</tr>
 				</thead>
 				<tbody>
 					<tr>
-						<td><span class="type"><code>CAL</code></span></td>
-						<td><span class="resource-description">2.6.35</span></td>
+						<td>
+							<a name="supported-transaction-cal"></a>
+							<span class="type"><code>CAL</code></span>
+						</td>
+						<td><span class="type">LIXI2 Credit Applications for Australia Standard </span></td>
+						<td><span class="resource-description">>= <a href="https://lixi.org.au/lixi-standard/lixi-cal-2_6_35-standard/" target="_blank">2.6.35</a>, <= <a href="https://lixi.org.au/lixi-standard/lixi-cal-2_6_49-standard/" target="_blank">2.6.49</a></span></td>
+						<td><a href="https://lixi.org.au/lixi-standard/credit-applications-for-australia-cal/" target="_blank">View</a></td>
 					</tr>
 				</tbody>
+				<tfoot>
+					<tr>
+						<td colspan="4">
+							For each transaction type, the minimum is the lowest supported version. The maximum value is the maximum <em>tested</em> supported versions. Newer versions that are backwards-compatible, in accordance with the Lixi <a href="https://lixi.org.au/lixi2-deprecation-strategy/" target="_blank">deprecation strategy</a> may also be supported.</td>
+						</td>
+				</tfoot>
 			</table>
+			</div>
+
+			<h4>Request headers</h4>
+
+			<div class="table-responsive mt-4 mb-5">
+				<table class="table table-striped table-sm">
+					<colgroup>
+						<col style="width:20%" />
+						<col style="width:55%" />
+						<col style="width:15%" />
+						<col style="width:10%" />
+					</colgroup>
+					<thead>
+						<tr>
+							<th>Header</th>
+							<th>Description</th>
+							<th>Type</th>
+							<th>Required</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td><span class="type"><code>X-Request-ID</code></span></td>
+							<td>
+								<span class="type">A unique request Identifier for the transaction request.</span><br>
+								<span class="resource-description">If empty, a <a href="https://datatracker.ietf.org/doc/html/rfc4122#section-4.4" target="_blank">UUIDv4</a> string will be generated and returned in the response.</span>
+							</td>
+							<td><code>string</code></td>
+							<td>No</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<h4>Request body</h4>
+
+			<div class="table-responsive mt-4 mb-5">
+				<table class="table table-striped table-sm">
+					<colgroup>
+						<col style="width:20%" />
+						<col style="width:55%" />
+						<col style="width:15%" />
+						<col style="width:10%" />
+					</colgroup>
+					<thead>
+						<tr>
+							<th>Field</th>
+							<th>Description</th>
+							<th>Type</th>
+							<th>Required</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td><span class="type"><code>lixi</code></span></td>
+							<td>
+								<span class="resource-description">
+									A Lixi <code>Package</code> object, containing a <a href="#supported-transaction-cal">supported</a> <code>CAL</code> transaction object.</span>
+							</td>
+							<td><code>object</code></td>
+							<td>Yes</td>
+						</tr>
+						<tr>
+							<td><span class="type"><code>loans</code></span></td>
+							<td><span class="resource-description">Sets the loan details for this application</span></td>
+							<td><code>object</code></td>
+							<td>No</td>
+						</tr>
+						<tr>
+							<td><span class="type"><code>loans.type</code></span></td>
+							<td>
+								<span class="type">Sets the loan type for this application.</span><br>
+								<span class="resource-description">Must be a valid <a href="/api/docs/v1/values#value-list-loan_types">Loan Type</a>.</span>
+							</td>
+							<td><code>string|null</code></td>
+							<td>No</td>
+						</tr>
+						<tr>
+							<td><span class="type"><code>loans.product</code></span></td>
+							<td>
+								<span class="type">Sets the loan product for this application.</span><br>
+								<span class="resource-description">Must be a valid <a href="/api/docs/v1/values#value-list-loan_products">Loan Product</a>.</span>
+							</td>
+							<td><code>string|null</code></td>
+							<td>No</td>
+						</tr>
+					</tbody>
+				</table>
 			</div>
 
 			<h4 id="failed-requests">Failed requests</h4>
