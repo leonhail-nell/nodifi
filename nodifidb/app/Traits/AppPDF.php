@@ -381,20 +381,53 @@ trait AppPDF
     }
 
     public static function getBusinessStructure($parts)
-    {
-        $childArr = $parentArr = [];
-        $busArr = null;
+    {   
         
+        list($mostParentArr, $mostParentArrKey, $mostParentName, $mostParentKind) = self::getMostParentPart($parts);
+        
+        $busArr[$mostParentArrKey]['Row'] = $mostParentArr;
+        
+        $childArr = ($mostParentKind != "Individual") ? self::getChildrenPartHierarchy($parts,$mostParentName) : [];
+        
+        $busArr[$mostParentArrKey]['Children'] = [$childArr];
+
+        // * Add the most parent to children
+
+        // $x = 0;
+        // foreach ($parentArr as $key => $value) {
+        //     // echo $key; echo "<br>";
+        //     if ($x == 0) {
+        //         $busArr[$key]['Row'] = $mostParentArr;
+        //     }
+
+        //     $busArr[$key]['Children'] = [$childArr];
+
+        //     $x++;
+        // }
+
+        return $busArr;
+    }
+    
+    public static function getMostParentPart($parts)
+    {
         $mostParentPart = $parts->where('kind_id','3-2')->first();
         $partKind = Helpers::getKindName('Part', $mostParentPart->kind->id);
         [$mostParentKind, $mostParentName] = self::getPartNameAndKind($mostParentPart->child);
-        $parentArr[$partKind.' - '.$mostParentName] = [];
         
         $mostParentArr = [
             'Id' => $mostParentPart->child->id,
             'Part' => $partKind.' - '.$mostParentName,
             'Resource' => $mostParentKind,
         ];
+        
+        $mostParentArrKey = $partKind.' - '.$mostParentName;
+        
+        return array($mostParentArr,$mostParentArrKey,$mostParentName,$mostParentKind);
+    }
+    
+    public static function getChildrenPartHierarchy($parts, $mostParentName)
+    {
+        $childArr = [];
         
         foreach ($parts as $key => $part) {
             if (! empty($part->kind)) {
@@ -423,23 +456,10 @@ trait AppPDF
                 }
             }
         }
-
-        // * Add the most parent to children
-
-        $x = 0;
-        foreach ($parentArr as $key => $value) {
-            // echo $key; echo "<br>";
-            if ($x == 0) {
-                $busArr[$key]['Row'] = $mostParentArr;
-            }
-
-            $busArr[$key]['Children'] = [$childArr];
-
-            $x++;
-        }
-
-        return $busArr;
+        
+        return $childArr;
     }
+    
 
     public static function getLoanData($application)
     {
