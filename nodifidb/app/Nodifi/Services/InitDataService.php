@@ -140,7 +140,7 @@ class InitDataService extends Service
 
         $lenderSelected = $loan['attributes']['quoted-lender-selected'] ?? '';
         $term_group = $this->getTermGroupSlug($lenderSelected, $app);
-
+        $term_group = 'sdasda';
         // get the commitments per lender (per term group)
         $commitments = $app->commitments();
         $lenderCommitment = $commitments->whereHas('terms', function ($query) use ($term_group) {
@@ -149,8 +149,12 @@ class InitDataService extends Service
             });
         })->first();
 
-        $commitment = $this->attributesToFields($lenderCommitment, ['application_id','created_at', 'updated_at'], 'commitments');
-        $commitment['relationships'] = $this->getCommitmentsRelationships($lenderCommitment);
+        if (!blank($lenderCommitment)) {
+            $commitment = $this->attributesToFields($lenderCommitment, ['application_id','created_at', 'updated_at'], 'commitments');
+            $commitment['relationships'] = $this->getCommitmentsRelationships($lenderCommitment);
+        } else {
+            $commitment = null;
+        }
 
         $attr= $this->attributesToFields($app, [], 'applications');
         $id = strval($attr['id']);
@@ -695,13 +699,13 @@ class InitDataService extends Service
                 ];
             }
 
-            $loanRelArr[] = [
+            $commitmentsRelArr[] = [
                 "$commitmentsRelationship" => [
                     'data' => $data,
                 ]
             ];
         }
 
-        return $loanRelArr;
+        return $commitmentsRelArr;
     }
 }
