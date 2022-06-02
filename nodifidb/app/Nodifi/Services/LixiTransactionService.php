@@ -2,20 +2,16 @@
 
 namespace App\Nodifi\Services;
 
-use App\Nodifi\Enum\Values\LoanProduct;
-use App\Nodifi\Enum\Values\LoanType;
-use App\Nodifi\Lixi\Enum\SupportedTransactionType;
+use App\Http\Requests\LixiTransactionRequest;
 use App\Nodifi\Lixi\LixiPackage;
 use App\Nodifi\Lixi\TransformLixi;
 use App\Nodifi\Service;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
-use Throwable;
 
 class LixiTransactionService extends Service
 {
@@ -46,41 +42,9 @@ class LixiTransactionService extends Service
     private function ensureValidPayload(): self
     {
         try {
-            Validator::make($this->data(), [
-                'lixi' => [
-                    'required',
-                    'array',
-                    function ($attribute, $value, $fail) {
-                        try {
-                            $this->package = new LixiPackage($value);
-                        } catch (Throwable $e) {
-                            $fail($e->getMessage());
-                        }
-                    },
-                ],
-                'lixi.Package.SchemaVersion.@LIXITransactionType' => [
-                    Rule::in(SupportedTransactionType::cases()),
-                ],
-                'lixi.Package.SchemaVersion.@LIXIVersion' => [
-                    function ($attribute, $value, $fail) {
-                        if (version_compare($value, '2.6.35', '<')) {
-                            $fail('The minimum supported transaction version is 2.6.35');
-                        }
-                    },
-                ],
-                'loans.type' => [
-                    'nullable',
-                    Rule::in(LoanType::toArray()),
-                ],
-                'loans.product' => [
-                    'nullable',
-                    Rule::in(LoanProduct::toArray()),
-                ],
-            ], [
-                'lixi.Package.SchemaVersion.@LIXITransactionType.in' => 'Supported LIXI transaction types are: '.implode(', ', SupportedTransactionType::cases()),
-                'loans.type.in' => 'Supported loan types are: '.implode(', ', LoanType::toArray()),
-                'loans.product.in' => 'Supported loan products are: '.implode(', ', LoanProduct::toArray()),
-            ])->validate();
+            App::make(LixiTransactionRequest::class);
+
+            $this->package = new LixiPackage(static::$request->json('lixi'));
         } catch (ValidationException $e) {
             Log::warning("Invalid Lixi transaction request. {$e->getMessage()}", [
                 'request-id' => $this->requestId(),

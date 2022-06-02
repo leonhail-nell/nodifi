@@ -3,6 +3,7 @@
 namespace App\Nodifi\Lixi;
 
 use App\Nodifi\Concerns\Makeable;
+use App\Nodifi\Lixi\Concerns\ValidatesLixiPackage;
 use App\Nodifi\Lixi\Resources\Package;
 use App\Nodifi\Lixi\Resources\Package\Content\Application;
 use RecursiveArrayIterator;
@@ -11,6 +12,7 @@ use RecursiveIteratorIterator;
 class LixiPackage
 {
     use Makeable;
+    use ValidatesLixiPackage;
 
     public Package $package;
 
