@@ -17,6 +17,7 @@ use App\Role;
 use App\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Str;
 
@@ -547,17 +548,17 @@ class InitDataService extends Service
         return strpos($this->application->calculation->application_type, 'Individual') === 0;
     }
 
-    private function statusesExist(Flow $flow, ?string $entityType = null, ?string $entityId = null): bool
+    private function statusesExist(Flow $flow, ?string $entityType = null, ?int $entityId = null): bool
     {
         if ($flow) {
-            if ($entityType && $entityId) {
-                $flowStatus = $flow->statuses->first(function (FlowStatus $status) use ($entityType, $entityId) {
-                    return $status->entity_type === $entityType
-                        && $status->entity_id === $entityId;
-                });
-            } else {
-                $flowStatus = $flow->statuses->first();
-            }
+            $flowStatus = $this->application->flowStatuses
+                ->when($entityType && $entityId, function (Collection $collection) use ($entityType, $entityId) {
+                    return $collection->filter(function (FlowStatus $status) use ($entityType, $entityId) {
+                        return $status->entity_type === $entityType
+                            && $status->entity_id === $entityId;
+                    });
+                })
+                ->first(fn (FlowStatus $status) => $status->flow_id === $flow->getKey());
 
             if ($flowStatus) {
                 return $this->application->stepStatuses->contains('flow_status_id', $flowStatus->id);
