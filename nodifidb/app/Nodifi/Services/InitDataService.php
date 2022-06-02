@@ -140,7 +140,7 @@ class InitDataService extends Service
 
         $lenderSelected = $loan['attributes']['quoted-lender-selected'] ?? '';
         $term_group = $this->getTermGroupSlug($lenderSelected, $app);
-        $term_group = 'sdasda';
+
         // get the commitments per lender (per term group)
         $commitments = $app->commitments();
         $lenderCommitment = $commitments->whereHas('terms', function ($query) use ($term_group) {
@@ -174,6 +174,7 @@ class InitDataService extends Service
         // lets construct the response
         $response = [];
         data_set($response, 'type', 'init-flow');
+        data_set($response, 'output.application.data.type', "applications");
         data_set($response, 'output.application.data.id', $id);
         data_set($response, 'output.application.data.attributes', $attributes);
         data_set($response, 'output.application.data.relationships', $relationships);
