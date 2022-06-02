@@ -143,11 +143,14 @@ class InitDataService extends Service
 
         // get the commitments per lender (per term group)
         $commitments = $app->commitments();
-        $lenderCommitments = $commitments->whereHas('terms', function ($query) use ($term_group) {
+        $lenderCommitment = $commitments->whereHas('terms', function ($query) use ($term_group) {
             $query->whereHas('termGroups', function ($query2) use ($term_group) {
                 $query2->where('term_groups.slug', $term_group);
             });
-        })->get();
+        })->first();
+
+        $commitment = $this->attributesToFields($lenderCommitment, ['application_id','created_at', 'updated_at'], 'commitments');
+        $commitment['relationships'] = $this->getCommitmentsRelationships($lenderCommitment);
 
         $attr= $this->attributesToFields($app, [], 'applications');
         $id = strval($attr['id']);
@@ -173,7 +176,7 @@ class InitDataService extends Service
         data_set($response, 'output.application.included', $included);
         data_set($response, 'output.flow.data', $flow);
         data_set($response, 'output.term-group', $term_group);
-        data_set($response, 'output.commitments', $lenderCommitments);
+        data_set($response, 'output.commitment', $commitment);
 
         return $response;
     }
@@ -664,5 +667,41 @@ class InitDataService extends Service
         data_set($result, 'relationships.groups', $uGroups);
 
         return $result;
+    }
+
+    /**
+     * This will get the relationships of the commitments resource
+     *
+     * @param commitmentsResource
+     * @return commitmentsRelArr[]
+     */
+    private function getCommitmentsRelationships($commitmentsResource)
+    {
+        $commitmentsRelationships = Resources::getRelatedAliases('commitments');
+        foreach ($commitmentsRelationships as $commitmentsRelationship) {
+            if ($commitmentsResource->{$commitmentsRelationship}()->doesntExist()) {
+                continue;
+            }
+
+            if ($commitmentsRelationship === Str::plural($commitmentsRelationship)) {
+                $data = [[
+                    'type' => $this->getRelationshipType(get_class($commitmentsResource->{$commitmentsRelationship}()->first())),
+                    'id' => $commitmentsResource->{$commitmentsRelationship}()->first()->id
+                ]];
+            } else {
+                $data = [
+                    'type' => $this->getRelationshipType(get_class($commitmentsResource->{$commitmentsRelationship}()->first())),
+                    'id' => $commitmentsResource->{$commitmentsRelationship}()->first()->id
+                ];
+            }
+
+            $loanRelArr[] = [
+                "$commitmentsRelationship" => [
+                    'data' => $data,
+                ]
+            ];
+        }
+
+        return $loanRelArr;
     }
 }
