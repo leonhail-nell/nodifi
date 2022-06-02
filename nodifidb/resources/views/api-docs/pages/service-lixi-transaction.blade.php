@@ -46,37 +46,18 @@
 			</table>
 			</div>
 
-			<h4>Request headers</h4>
-
-			<div class="table-responsive mt-4 mb-5">
-				<table class="table table-striped table-sm">
-					<colgroup>
-						<col style="width:20%" />
-						<col style="width:55%" />
-						<col style="width:15%" />
-						<col style="width:10%" />
-					</colgroup>
-					<thead>
-						<tr>
-							<th>Header</th>
-							<th>Description</th>
-							<th>Type</th>
-							<th>Required</th>
-						</tr>
-					</thead>
-					<tbody>
-						<tr>
-							<td><span class="type"><code>X-Request-ID</code></span></td>
-							<td>
-								<span class="type">A unique request Identifier for the transaction request.</span><br>
-								<span class="resource-description">If empty, a <a href="https://datatracker.ietf.org/doc/html/rfc4122#section-4.4" target="_blank">UUIDv4</a> string will be generated and returned in the response.</span>
-							</td>
-							<td><code>string</code></td>
-							<td>No</td>
-						</tr>
-					</tbody>
-				</table>
-			</div>
+			@include('api-docs.bits.resource-headers', [
+				'data' =>  [
+					[
+						'header' => 'X-Request-ID',
+						'value' => '{string|null}',
+						'description' => <<<HTML
+<span class="type">A unique request Identifier for the transaction request.</span><br>
+<span class="resource-description">If empty, a <a href="https://datatracker.ietf.org/doc/html/rfc4122#section-4.4" target="_blank">UUIDv4</a> string will be generated and returned in the response.</span>
+HTML,
+					],
+				],
+			])
 
 			<h4>Request body</h4>
 
