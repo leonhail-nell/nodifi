@@ -18,6 +18,7 @@ class PersonApplicantTest extends MappingTest
         $applicant = new PersonApplicant($this->fixture('person-applicant'));
 
         Assert::assertArraySubset([
+            'kind_id' => '4-2',
             'first_name' => 'Elliot',
             'middle_name' => 'Lewis',
             'last_name' => 'Bloem',

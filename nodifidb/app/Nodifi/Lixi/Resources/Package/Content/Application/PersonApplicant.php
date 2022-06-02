@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
+use App\Nodifi\Enum\Kinds\Person;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
@@ -287,6 +288,7 @@ class PersonApplicant extends LixiDataTransferObject
     public function toNodifi(): array
     {
         return [
+            'kind_id' => Person::individual()->value,
             'first_name' => data_get($this, 'personName.firstName') ?: null,
             'middle_name' => data_get($this, 'personName.middleNames') ?: null,
             'last_name' => data_get($this, 'personName.surname') ?: null,

@@ -202,10 +202,12 @@ class LixiTransactionServiceTest extends TenantedTestCase
         $this->assertSame('Asset Finance', $application->loan->loan_type);
         $this->assertSame('Consumer Asset', $application->loan->lead_purpose);
 
-        $this->assertNotNull($application->calculation);
         $this->assertNotNull($application->sub);
-
         $this->assertNotNull($application->loan);
+
+        $this->assertNotNull($application->calculation);
+        $this->assertSame('Consumer - Individual', $application->calculation->application_type);
+
         $this->assertSame(10, $application->addresses->count());
         $this->assertSame(1, $application->people->count());
         $this->assertSame(0, $application->businesses->count());
