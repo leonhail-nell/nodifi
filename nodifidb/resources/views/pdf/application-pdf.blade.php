@@ -34,7 +34,6 @@
 
         .font-heavy {
             font-weight: 600 !important;
-            font-weight: bolder !important;
         }
     </style>
 
@@ -924,6 +923,19 @@
                                     <!-- FLX-8106 -->
 
                                     @if(isset($pdfData['Assets and Liabilities']['Business']))
+
+                                        <?php
+                                            $arr = array();
+                                            foreach ($pdfData['Assets and Liabilities']['Business'] as $value) {
+                                                foreach($value['Owners'] as $owners) {
+                                                    array_push($arr, $owners);
+                                                }
+                                            }
+
+                                            $search = array_search($key,$arr,true);
+                                        ?>
+
+                                        @if($search !== false)
                                         <div class="sub-content" style="margin-top: 30px;">
                                             <div class="title">
                                                 <table style="width: 100%">
@@ -947,25 +959,24 @@
                                                         <td style="width: 10%; padding: 10px;" class="font-heavy">Monthly Payment</td>
                                                     </tr>
 
-                                                    @foreach($pdfData['Assets and Liabilities']['Business'] as $key => $asset)
+                                                    @foreach($pdfData['Assets and Liabilities']['Business'] as $index => $asset)
                                                         <tr>
-
                                                             <td>
-
                                                                 @if(isset($asset['Type']))
                                                                         <p class="m-0">{{ $asset['Type'] }}</p>
                                                                         <p class="m-0 font-italic">{{ $asset['Address'] }}</p>
                                                                         <p class="m-0 font-heavy">{{ $asset['Financial Institution'] }}</p>
                                                                         <p class="m-0">{{ $asset['Year Make Model'] }}</p>
                                                                 @endif
-                                                        
                                                             </td>
-                                                            <td >{{$asset['Owners']}}</td>
-                                                            <td >{{isset($asset['Asset Value']) ? '$ '.number_format($asset['Asset Value']) : '-' }}</td>
-                                                            <td >{{isset($asset['Credit Limit']) ? '$ '.number_format($asset['Credit Limit']) : '-' }}</td>
-                                                            <td >{{isset($asset['Amount Owing']) ? '$ '.number_format($asset['Amount Owing']) : '-' }}</td>
-                                                            <td >{{isset($asset['Monthly Payment']) ? '$ '.number_format($asset['Monthly Payment']) : '-' }}</td>
-                                                        </tr> 
+                                                            <td>
+                                                                {{ implode(', ', $asset['Owners']) }}
+                                                            </td>
+                                                            <td>{{isset($asset['Asset Value']) ? '$ '.number_format($asset['Asset Value']) : '-' }}</td>
+                                                            <td>{{isset($asset['Credit Limit']) ? '$ '.number_format($asset['Credit Limit']) : '-' }}</td>
+                                                            <td>{{isset($asset['Amount Owing']) ? '$ '.number_format($asset['Amount Owing']) : '-' }}</td>
+                                                            <td>{{isset($asset['Monthly Payment']) ? '$ '.number_format($asset['Monthly Payment']) : '-' }}</td>
+                                                        </tr>
                                                     @endforeach
 
                                                 </table>
@@ -1016,6 +1027,7 @@
                                                 </table>
                                             </div>
                                         </div>
+                                        @endif
                                     @endif
 
                                 @endif
