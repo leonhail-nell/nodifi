@@ -4,6 +4,10 @@ namespace Tests\Unit\Lixi\Resource;
 
 use App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset;
 
+/**
+ * @group Lixi
+ * @group Lixi-Resource
+ */
 class RealEstateIncomeTest extends MappingTest
 {
     /** @test */

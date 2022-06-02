@@ -11,6 +11,10 @@ use Laravel\Passport\Passport;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\TenantedTestCase;
 
+/**
+ * @group Lixi
+ * @group Services
+ */
 class LixiTransactionServiceTest extends TenantedTestCase
 {
     use AuthenticatesApiUsers;

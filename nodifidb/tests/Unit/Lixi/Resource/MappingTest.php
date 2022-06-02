@@ -5,10 +5,6 @@ namespace Tests\Unit\Lixi\Resource;
 use Tests\Concerns\HasPayloads;
 use Tests\TestCase;
 
-/**
- * @group Lixi
- * @group Lixi-Mapping
- */
 abstract class MappingTest extends TestCase
 {
     use HasPayloads {

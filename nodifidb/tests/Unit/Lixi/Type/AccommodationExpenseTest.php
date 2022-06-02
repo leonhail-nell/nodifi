@@ -7,6 +7,10 @@ use App\Nodifi\Lixi\Enum\HousingStatus;
 use App\Nodifi\Lixi\Enum\OtherCommitmentCategory;
 use PHPUnit\Framework\TestCase;
 
+/**
+ * @group Lixi
+ * @group Lixi-Type
+ */
 class AccommodationExpenseTest extends TestCase
 {
     /**

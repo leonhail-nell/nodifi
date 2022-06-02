@@ -1,10 +1,14 @@
 <?php
 
-namespace Tests\Unit\Lixi\Resource\Types;
+namespace Tests\Unit\Lixi\Type;
 
 use App\Nodifi\Lixi\Resources\Types\PersonName;
 use PHPUnit\Framework\TestCase;
 
+/**
+ * @group Lixi
+ * @group Lixi-Type
+ */
 class PersonNameTest extends TestCase
 {
     /** @test */

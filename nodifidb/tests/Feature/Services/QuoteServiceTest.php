@@ -9,6 +9,9 @@ use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\MocksGuzzle;
 use Tests\TenantedTestCase;
 
+/**
+ * @group Services
+ */
 class QuoteServiceTest extends TenantedTestCase
 {
     use MocksGuzzle;

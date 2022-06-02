@@ -9,6 +9,10 @@ use Illuminate\Database\Eloquent\Builder;
 use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
+/**
+ * @group Lixi
+ * @group Lixi-Action
+ */
 class AssociatePersonApplicantsTest extends TenantedTestCase
 {
     /** @test */

@@ -9,6 +9,10 @@ use App\Nodifi\Lixi\LixiTraveler;
 use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
+/**
+ * @group Lixi
+ * @group Lixi-Action
+ */
 class AssociateLivingExpensesTest extends TenantedTestCase
 {
     /** @test */

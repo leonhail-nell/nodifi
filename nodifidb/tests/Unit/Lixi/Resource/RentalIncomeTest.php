@@ -5,6 +5,10 @@ namespace Tests\Unit\Lixi\Resource;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\RentalIncome;
 use Tests\TestCase;
 
+/**
+ * @group Lixi
+ * @group Lixi-Resource
+ */
 class RentalIncomeTest extends TestCase
 {
     /** @test */

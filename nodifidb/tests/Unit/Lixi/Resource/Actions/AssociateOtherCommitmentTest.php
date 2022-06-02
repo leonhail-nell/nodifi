@@ -8,6 +8,10 @@ use App\Nodifi\Lixi\LixiTraveler;
 use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
+/**
+ * @group Lixi
+ * @group Lixi-Action
+ */
 class AssociateOtherCommitmentTest extends TenantedTestCase
 {
     /** @test */

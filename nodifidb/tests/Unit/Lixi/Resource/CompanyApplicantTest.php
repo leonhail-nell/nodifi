@@ -6,6 +6,10 @@ use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant;
 use Illuminate\Foundation\Testing\Assert;
 use Tests\TestCase;
 
+/**
+ * @group Lixi
+ * @group Lixi-Resource
+ */
 class CompanyApplicantTest extends TestCase
 {
     /** @test */
