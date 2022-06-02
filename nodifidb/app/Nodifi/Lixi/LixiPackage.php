@@ -18,7 +18,7 @@ class LixiPackage
 
     public array $payload;
 
-    private static $references;
+    private array $references;
 
     public function __construct(array $payload)
     {
@@ -51,8 +51,8 @@ class LixiPackage
      */
     public function references(): array
     {
-        if (! isset(static::$references)) {
-            static::$references = collect($this->findResources('uniqueID'))
+        if (! isset($this->references)) {
+            $this->references = collect($this->findResources('uniqueID'))
                 ->mapWithKeys(fn ($path, $key) => [$key => [
                     'path' => $path,
                     'fam_resource' => null,
@@ -60,7 +60,7 @@ class LixiPackage
                 ->toArray();
         }
 
-        return static::$references;
+        return $this->references;
     }
 
     /**
