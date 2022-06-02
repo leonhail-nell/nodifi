@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Lixi;
 
+use App\Events\Application\Created;
 use App\Models\Application\Application;
 use App\Nodifi\Concerns\Makeable;
 use App\Nodifi\Lixi\Actions\AssociateCompanyApplicantIncome;
@@ -18,6 +19,7 @@ use App\Nodifi\Lixi\Actions\CreateApplication;
 use App\User;
 use Illuminate\Pipeline\Pipeline;
 use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\Event;
 
 class TransformLixi
 {
@@ -50,6 +52,10 @@ class TransformLixi
                 AssociateCurrentOccupancies::class,
                 AssociatesCalculation::class,
             ])
-            ->thenReturn()->getApplication();
+            ->then(function (LixiTraveler $traveler) {
+                Event::dispatch(new Created($traveler->getApplication(), []));
+
+                return $traveler->getApplication();
+            });
     }
 }
