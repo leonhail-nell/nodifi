@@ -384,36 +384,34 @@ trait AppPDF
     {
         $childArr = $parentArr = [];
         $busArr = null;
-
+        
+        $mostParentPart = $parts->where('kind_id','3-2')->first();
+        $partKind = Helpers::getKindName('Part', $mostParentPart->kind->id);
+        [$mostParentKind, $mostParentName] = self::getPartNameAndKind($mostParentPart->child);
+        $parentArr[$partKind.' - '.$mostParentName] = [];
+        
+        $mostParentArr = [
+            'Id' => $mostParentPart->child->id,
+            'Part' => $partKind.' - '.$mostParentName,
+            'Resource' => $mostParentKind,
+        ];
+        
         foreach ($parts as $key => $part) {
             if (! empty($part->kind)) {
                 $partKind = Helpers::getKindName('Part', $part->kind->id);
-
-                if ($part->parent->type == 'loans') {
-                    [$mostParentKind, $mostParentName] = self::getPartNameAndKind($part->child);
-
-                    $parentArr[$partKind.' - '.$mostParentName] = [];
-
-                    $mostParentArr = [
-                        'Id' => $part->child->id,
-                        'Part' => $partKind.' - '.$mostParentName,
-                        'Resource' => $mostParentKind,
-                    ];
-                }
-
+                
                 if ($part->parent->type == 'businesses' || $part->parent->type == 'people') {
                     [$childKind, $childName] = self::getPartNameAndKind($part->child);
 
                     [$parentKind, $parentName] = self::getPartNameAndKind($part->parent);
-
-                    if ($parentName == $mostParentName) {
-                        $childArr[$childName] = [
-                                'Row' => [
-                                    'Id' => $part->child->id,
-                                    'Part' => $partKind.' - '.$childName,
-                                    'Resource' => $childKind,
-                                ],
+                    
+                    if ($parentName == $mostParentName) {    
+                        $childArr[$childName]['Row'] = [
+                                'Id' => $part->child->id,
+                                'Part' => $partKind.' - '.$childName,
+                                'Resource' => $childKind,
                             ];
+                        krsort($childArr[$childName]);
                     } else {                    
                         $childArr[$parentName]['Children'][$partKind.' - '.$childName][] = [
                                 'Row' => [
