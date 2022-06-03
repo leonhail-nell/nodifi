@@ -5,7 +5,7 @@ namespace App\Http\Requests;
 use App\Nodifi\Enum\Values\LoanProduct;
 use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Lixi\Enum\SupportedTransactionType;
-use App\Nodifi\Lixi\LixiPackage;
+use App\Rules\ValidLixiPackage;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -23,11 +23,7 @@ class LixiTransactionRequest extends FormRequest
             'lixi' => [
                 'required',
                 'array',
-                function ($attribute, $value, $fail) {
-                    if (($package = LixiPackage::validate($value))->isInvalid()) {
-                        $fail($package->validationMessage());
-                    }
-                },
+                new ValidLixiPackage,
             ],
             'lixi.Package.SchemaVersion.@LIXITransactionType' => [
                 Rule::in(SupportedTransactionType::cases()),
