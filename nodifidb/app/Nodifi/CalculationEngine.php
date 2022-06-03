@@ -39,56 +39,46 @@ abstract class CalculationEngine
     /**
      * Calculates values in the application by running all
      * calculations supported for all resources attached to the given application.
-     *
-     * @param App\Models\Application\Application $application
-     *
-     * @return array The calculations that were run, and their result.
      */
-    public static function calculateValuesInApplication(Application $application)
+    public static function calculateValuesInApplication(Application $application): Calculation
     {
         Log::debug('in CalculationEngine::calculateValuesInApplication('.$application->id.')');
 
-        self::calculateValuesInResource($application, 'applications', $application->id);
+        $calculation = self::calculateValuesInResource($application, 'applications', $application->id);
 
-        // Get all calculation data for the application.
-        $calculations = Calculation::where('application_id', $application->id)->get();
+        $application->setRelation('calculation', $calculation);
 
-        return $calculations;
+        return $calculation;
     }
 
     /**
      * Calculates the supported values/attributes.
-     *
-     * @param App\Models\Application\Application $application
-     * @param string $resource
-     * @param int $resourceId
-     *
-     * @return array The calculations that were run, and their result.
      */
-    public static function calculateValuesInResource(Application $application, string $resource, int $resourceId = 0)
-    {
+    public static function calculateValuesInResource(
+        Application $application,
+        string $resource,
+        int $resourceId = 0
+    ): Calculation {
         Log::debug('in CalculationEngine::calculateValuesInResource('.$application->id.', '.$resource.', '.$resourceId.')');
 
         // Delete existing calculation for this resource/record.
-        self::deleteCalculation($application, $resource);
+        self::deleteCalculation($application);
 
-        // Get the eloquent model of the resources we want to calculate.
-        $eloquentClass = Resources::getClass($resource);
-
-        $record = $eloquentClass::where('id', $resourceId)->first();
-
-        $record = $resource == 'applications' ? $record : $record->application()->first();
+        // Given that we are always going to calculatie values for a resource that
+        // belongs to $application, we will either have the application already,
+        // or we need to return it relative to the resource that is loaded.
+        $record = $resource === 'applications'
+            ? $application
+            : Resources::getModel($resource)->with('application')->firstWhere('id', $resourceId)->application;
 
         // Create a calculation record in the database.
-        $calculation = new Calculation();
-        $calculation->application_type = $record->applicationType();
-        $calculation->loan_amount = $record->loanAmount();
-        $calculation->primary_applicant_id = $record->primaryApplicantId();
-        $calculation->primary_applicant_type = $record->primaryApplicantType();
-        $calculation->application()->associate($record);
-        $calculation->save();
-
-        return $calculation;
+        return tap(Calculation::make()->forceFill([
+            'application_id' => $record->getKey(),
+            'application_type' => $record->applicationType(),
+            'loan_amount' => $record->loanAmount(),
+            'primary_applicant_id' => $record->primaryApplicantId(),
+            'primary_applicant_type' => $record->primaryApplicantType(),
+        ]), fn (Calculation $calculation) => $calculation->save());
     }
 
     /**

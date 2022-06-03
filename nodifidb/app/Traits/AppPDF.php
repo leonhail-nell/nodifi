@@ -17,7 +17,7 @@ trait AppPDF
     public static $config_path_windows = 'app\Nodifi\MakeFile\pdf\field';
     public static $config_path_linux = 'app/Nodifi/MakeFile/pdf/field';
 
-    public static function getOwners($resource)
+    public static function getOwners($resource, $ownerType = 'All')
     {
         $busArr = [];
         $peopleArr = [];
@@ -40,11 +40,12 @@ trait AppPDF
             }
         }
 
-        $ownersArr = array_merge($busArr, $peopleArr);
-
-        $owners = implode(',', $ownersArr);
-
-        return $owners;
+        if ($ownerType == 'All') {
+            return implode(',', array_merge($busArr, $peopleArr));
+        }else{
+            return ($ownerType == 'Business') ? $busArr : implode(',', $peopleArr);
+        }
+        
     }
 
     public static function getIncomes($role, $roleName, $fields)
@@ -161,9 +162,11 @@ trait AppPDF
                 $liability = $asset->liabilities[0] ?? null;
                 
                 if ($asset->businesses()->exists()) {
-                    $arr['Business'][] = self::mapAsetsLiabilities($asset, $liability, $asset);
-                }else{
-                    $arr['Person'][] = self::mapAsetsLiabilities($asset, $liability, $asset);
+                    $arr['Business'][] = self::mapAsetsLiabilities($asset, $liability, $asset, 'Business');
+                }
+
+                if ($asset->people()->exists()) {
+                    $arr['Person'][] = self::mapAsetsLiabilities($asset, $liability, $asset, 'Person');
                 }
            }
 
@@ -180,9 +183,11 @@ trait AppPDF
            if ( !$liability->assets()->exists() && $liability->kind()->exists()) {
                 
                 if ($liability->businesses()->exists()) {
-                    $arr['Business'][] = self::mapAsetsLiabilities(null, $liability, $liability, 'Liability');
-                }else{
-                    $arr['Person'][] = self::mapAsetsLiabilities(null, $liability, $liability, 'Liability');
+                    $arr['Business'][] = self::mapAsetsLiabilities(null, $liability, $liability, 'Business', 'Liability' );
+                }
+
+                if ($liability->people()->exists()) {
+                    $arr['Person'][] = self::mapAsetsLiabilities(null, $liability, $liability, 'Person', 'Liability');
                 }
            }
         }
@@ -191,14 +196,13 @@ trait AppPDF
 
     }
 
-    public static function mapAsetsLiabilities($asset, $liability, $resource, $model = 'Asset') : array
+    public static function mapAsetsLiabilities($asset, $liability, $resource, $ownerType, $model = 'Asset') : array
     {
-
         return [
 
             'Id' => $resource->id ?? null,
             'Type' => Helpers::getKindName($model, $resource->kind->id ?? null),
-            'Owners' => self::getOwners($resource),
+            'Owners' => self::getOwners($resource, $ownerType),
             'Asset Value' => $asset->asset_value ?? 0,
             'Amount Owing' => $liability->amount_owing ?? 0,
             'Address' => self::getAddress($asset->address ?? null),
@@ -377,44 +381,71 @@ trait AppPDF
     }
 
     public static function getBusinessStructure($parts)
-    {
-        $childArr = $parentArr = [];
-        $busArr = null;
+    {   
+        
+        list($mostParentArr, $mostParentArrKey, $mostParentName, $mostParentKind) = self::getMostParentPart($parts);
+        
+        $busArr[$mostParentArrKey]['Row'] = $mostParentArr;
+        
+        $childArr = ($mostParentKind != "Individual") ? self::getChildrenPartHierarchy($parts,$mostParentName) : [];
+        
+        $busArr[$mostParentArrKey]['Children'] = [$childArr];
 
+        // * Add the most parent to children
+
+        // $x = 0;
+        // foreach ($parentArr as $key => $value) {
+        //     // echo $key; echo "<br>";
+        //     if ($x == 0) {
+        //         $busArr[$key]['Row'] = $mostParentArr;
+        //     }
+
+        //     $busArr[$key]['Children'] = [$childArr];
+
+        //     $x++;
+        // }
+
+        return $busArr;
+    }
+    
+    public static function getMostParentPart($parts)
+    {
+        $mostParentPart = $parts->where('kind_id','3-2')->first();
+        $partKind = Helpers::getKindName('Part', $mostParentPart->kind->id);
+        [$mostParentKind, $mostParentName] = self::getPartNameAndKind($mostParentPart->child);
+        
+        $mostParentArr = [
+            'Id' => $mostParentPart->child->id,
+            'Part' => $partKind.' - '.$mostParentName,
+            'Resource' => $mostParentKind,
+        ];
+        
+        $mostParentArrKey = $partKind.' - '.$mostParentName;
+        
+        return array($mostParentArr,$mostParentArrKey,$mostParentName,$mostParentKind);
+    }
+    
+    public static function getChildrenPartHierarchy($parts, $mostParentName)
+    {
+        $childArr = [];
+        
         foreach ($parts as $key => $part) {
             if (! empty($part->kind)) {
                 $partKind = Helpers::getKindName('Part', $part->kind->id);
-
-                if ($part->parent->type == 'loans') {
-                    [$mostParentKind, $mostParentName] = self::getPartNameAndKind($part->child);
-
-                    $parentArr[$partKind.' - '.$mostParentName] = [];
-
-                    $mostParentArr = [
-                        'Part' => $partKind.' - '.$mostParentName,
-                        'Resource' => $mostParentKind,
-                    ];
-                }
-
+                
                 if ($part->parent->type == 'businesses' || $part->parent->type == 'people') {
                     [$childKind, $childName] = self::getPartNameAndKind($part->child);
 
                     [$parentKind, $parentName] = self::getPartNameAndKind($part->parent);
-
-                    if ($parentName == $mostParentName) {
-                        $childArr[$childName] = [
-                                'Row' => [
-                                    'Ids' => $part->child->id,
-                                    'Part' => $partKind.' - '.$childName,
-                                    'Resource' => $childKind,
-                                ],
+                    
+                    if ($parentName == $mostParentName) {    
+                        $childArr[$childName]['Row'] = [
+                                'Id' => $part->child->id,
+                                'Part' => $partKind.' - '.$childName,
+                                'Resource' => $childKind,
                             ];
-                    } else {
-                        $childArr[$parentName]['Row'] = [
-                                    'Part' => $partKind.' - '.$parentName,
-                                    'Resource' => $childKind,
-                            ];
-
+                        krsort($childArr[$childName]);
+                    } else {                    
                         $childArr[$parentName]['Children'][$partKind.' - '.$childName][] = [
                                 'Row' => [
                                     'Id' => $part->child->id,
@@ -425,23 +456,10 @@ trait AppPDF
                 }
             }
         }
-
-        // * Add the most parent to children
-
-        $x = 0;
-        foreach ($parentArr as $key => $value) {
-            // echo $key; echo "<br>";
-            if ($x == 0) {
-                $busArr[$key]['Row'] = $mostParentArr;
-            }
-
-            $busArr[$key]['Children'] = [$childArr];
-
-            $x++;
-        }
-
-        return $busArr;
+        
+        return $childArr;
     }
+    
 
     public static function getLoanData($application)
     {
