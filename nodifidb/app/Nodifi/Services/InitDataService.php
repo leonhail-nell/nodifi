@@ -154,11 +154,7 @@ class InitDataService extends Service
         if (count($flowStatusData) < 1) {
             $step_statuses = 'error: No flow statuses created';
         } else {
-            if (! empty($entityType) && ! empty($entityId)) {
-                $stepStatusData = $this->application->stepStatuses->filter(fn (StepStatus $status) => $status->flow_status_id === $flowStatusData[0]->id);
-            } else {
-                $stepStatusData = $this->application->stepStatuses;
-            }
+            $stepStatusData = $this->application->stepStatuses;
             foreach ($stepStatusData as $ss) {
                 $step_statuses[] = $this->attributesToFields($ss, ['application_id', 'created_at', 'updated_at'], 'step-statuses');
             }
