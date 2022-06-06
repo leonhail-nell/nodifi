@@ -72,9 +72,9 @@ class InitDataService extends Service
 
         // get application based on guid in the request payload
         $this->getExecutionTime();
-        $logTime['getApp'] =  $this->getExecutionTime(true);
         $this->getApp($payload['input']['guid']);
-
+        $logTime['getApp'] =  $this->getExecutionTime(true);
+        
         // validate app, returns an error array if app is invalid
         if ($appInvalid = $this->validateApp()) {
             return $appInvalid;
@@ -114,21 +114,26 @@ class InitDataService extends Service
 
         $this->getExecutionTime();
         // check if the flow status and step statuses both exists for this combination of flow and app
-        if (! $stepStatuseData = $this->statusesExist($flowData, $entityType, $entityId)) {
+        if (! $this->statusesExist($flowData, $entityType, $entityId)) {
             // run init statuses service on a particular app if the statuses don't exist
             $this->runInitStatuses($flowSlug, $entityType, $entityId);
             // lets evaluate the step status
             (new EvaluateService(null, false))->processInitialStates($flowData, $this->application);
-
-            $this->application->load('flowStatuses', 'stepStatuses');
+           
         }
 
         // process flow status
+        $this->application->load('flowStatuses', 'stepStatuses');
         if (! empty($entityType) && ! empty($entityId)) {
-            $flowStatusData = $this->application->flowStatuses()->where([['entity_type', '=', $entityType], ['entity_id', '=', $entityId]])->get();
+            $flowStatusData = $this->application->flowStatuses->filter(function (FlowStatus $status) use ($entityType, $entityId) {
+                return $status->entity_type === $entityType
+                    && $status->entity_id == $entityId;
+            });
         } else {
             $flowStatusData = $this->application->flowStatuses;
         }
+
+        
 
         $flow_statuses = [];
         foreach ($flowStatusData as $fs) {
