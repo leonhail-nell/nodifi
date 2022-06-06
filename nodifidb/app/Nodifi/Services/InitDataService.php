@@ -69,8 +69,8 @@ class InitDataService extends Service
 
         // get application based on guid in the request payload
         $this->getExecutionTime();
-        $logTime['getApp'] =  $this->getExecutionTime(true);
         $this->getApp($payload['input']['guid']);
+        $logTime['getApp'] =  $this->getExecutionTime(true);
 
         // validate app, returns an error array if app is invalid
         if ($appInvalid = $this->validateApp()) {
@@ -116,15 +116,15 @@ class InitDataService extends Service
             $this->runInitStatuses($flowSlug, $entityType, $entityId);
             // lets evaluate the step status
             (new EvaluateService(null, false))->processInitialStates($flowData, $this->application);
-
-            $this->application->load('flowStatuses', 'stepStatuses');
         }
+        
 
         // process flow status
+        $this->application->load('flowStatuses', 'stepStatuses');
         if (! empty($entityType) && ! empty($entityId)) {
             $flowStatusData = collect([$this->application->flowStatuses->first(function (FlowStatus $status) use ($entityType, $entityId) {
                 return $status->entity_type === $entityType
-                    && $status->entity_id === $entityId;
+                    && $status->entity_id == $entityId;
             })]);
         } else {
             $flowStatusData = $this->application->flowStatuses;
