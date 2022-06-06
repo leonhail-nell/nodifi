@@ -114,7 +114,7 @@ class InitDataService extends Service
 
         $this->getExecutionTime();
         // check if the flow status and step statuses both exists for this combination of flow and app
-        if (! $this->statusesExist($flowData, $entityType, $entityId)) {
+        if (! $stepStatuseData = $this->statusesExist($flowData, $entityType, $entityId)) {
             // run init statuses service on a particular app if the statuses don't exist
             $this->runInitStatuses($flowSlug, $entityType, $entityId);
             // lets evaluate the step status
@@ -125,10 +125,7 @@ class InitDataService extends Service
 
         // process flow status
         if (! empty($entityType) && ! empty($entityId)) {
-            $flowStatusData = collect([$this->application->flowStatuses->first(function (FlowStatus $status) use ($entityType, $entityId) {
-                return $status->entity_type === $entityType
-                    && $status->entity_id === $entityId;
-            })]);
+            $flowStatusData = $this->application->flowStatuses()->where([['entity_type', '=', $entityType], ['entity_id', '=', $entityId]])->get();
         } else {
             $flowStatusData = $this->application->flowStatuses;
         }
