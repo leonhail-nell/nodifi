@@ -158,6 +158,28 @@ class TermsBaseData
             'description' => '',
             'content' => 'society/society-credit-check-001.jsonc',
         ],
+        
+        // b2c summary
+        [
+            'slug' => 'b2c-summary-accuracy-001',
+            'description' => 'Single. Used on b2c applications on the summary page',
+            'content' => 'b2c-summary/b2c-summary-accuracy-001.jsonc',
+        ],
+        [
+            'slug' => 'b2c-summary-accuracy-002',
+            'description' => 'Joint. Used on b2c applications on the summary page',
+            'content' => 'b2c-summary/b2c-summary-accuracy-002.jsonc',
+        ],
+        [
+            'slug' => 'b2c-summary-equifax-001',
+            'description' => 'Single. Used on b2c applications on the summary page',
+            'content' => 'b2c-summary/b2c-summary-equifax-001.jsonc',
+        ],
+        [
+            'slug' => 'b2c-summary-equifax-002',
+            'description' => 'Joint. Used on b2c applications on the summary page',
+            'content' => 'b2c-summary/b2c-summary-equifax-002.jsonc',
+        ],
     ];
 
     public static function terms()

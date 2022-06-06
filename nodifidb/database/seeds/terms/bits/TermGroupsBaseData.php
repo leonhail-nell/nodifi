@@ -74,6 +74,22 @@ class TermGroupsBaseData
                 "society-privacy-disclosure-001"
             ],
         ],
+        [
+            'slug' => 'b2c-summary-individual',
+            'description' => 'Used on b2c applications on the summary page',
+            'terms' => [
+                "b2c-summary-accuracy-001",
+                "b2c-summary-equifax-001",
+            ],
+        ],
+        [
+            'slug' => 'b2c-summary-joint',
+            'description' => 'Used on b2c applications on the summary page',
+            'terms' => [
+                "b2c-summary-accuracy-002",
+                "b2c-summary-equifax-002",
+            ],
+        ],
     ];
 
     public static function termGroups()
