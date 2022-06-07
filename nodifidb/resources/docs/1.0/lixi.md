@@ -184,6 +184,8 @@ By leveraging the action pipeline paradigm, we construct a complete application 
 
 Each action class, which extends from the `LixiAction` abstract is responsible for one specific action. This starts with creating the application record, but also associating people resources, assets, income, expenses, and more.
 
+Separating the transformation of a Lixi package from the service/controller layer of our API allows us to create Artisan commands to reprocess payloads that may have [failed to process](#lixi-transaction-service-failed-transactions), once any issues have been identified and resolved.
+
 <a name="lixi-package-transformation-traveler"></a>
 ### The Lixi Traveler
 
