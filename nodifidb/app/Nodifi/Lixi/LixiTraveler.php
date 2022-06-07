@@ -58,7 +58,7 @@ class LixiTraveler
         return $this->application;
     }
 
-    public function getFamResource(?string $key): ?string
+    public function getFamResource(?string $key): ?int
     {
         return Arr::get($this->famResources, $key);
     }
