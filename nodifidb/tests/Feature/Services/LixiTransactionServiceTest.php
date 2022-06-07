@@ -4,7 +4,10 @@ namespace Tests\Feature\Services;
 
 use App\Events\Services\TriggeredService;
 use App\Http\Helpers\JsonApi\Resources;
+use App\Models\Application\Loan;
 use App\Nodifi\Enum\Kinds\Loan as LoanKind;
+use App\Nodifi\Enum\Values\LoanProduct;
+use App\Nodifi\Enum\Values\LoanType;
 use App\User;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Storage;
@@ -186,6 +189,30 @@ class LixiTransactionServiceTest extends TenantedTestCase
             ->assertJsonValidationErrors('loans.kind')
             ->assertStatus(422);
     }
+
+    /** @test */
+    public function it_defaults_to_consumer_asset_finance_when_loan_type_is_not_specified()
+    {
+        Passport::actingAs($this->resolveActor('admin'));
+
+        $response = $this
+            ->postJson(route('run-service', 'lixi-transaction'), [
+                'lixi' => $this->fixture('lixi/package/mycrm-2521440'),
+            ])
+            ->assertCreated();
+
+        /** @var \App\Models\Application\Application $application */
+        $application = Resources::getModel('applications')
+            ->with('loan')
+            ->firstWhere('guid', $response->json('application.guid'));
+
+        tap($application->loan, function (Loan $loan) {
+            $this->assertSame(LoanType::assetFinance()->value, $loan->loan_type);
+            $this->assertSame(LoanProduct::consumerAsset()->value, $loan->lead_purpose);
+            $this->assertSame(LoanKind::individual()->value, $loan->kind_id);
+        });
+    }
+
     /** @test */
     public function it_creates_an_application_resource_for_a_valid_package()
     {

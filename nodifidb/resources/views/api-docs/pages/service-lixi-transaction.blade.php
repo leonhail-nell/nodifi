@@ -89,10 +89,25 @@
 							<td><code>object</code></td>
 							<td>Yes</td>
 						</tr>
+
 						<tr>
 							<td><span class="type"><code>loans</code></span></td>
-							<td><span class="resource-description">Sets the loan details for this application</span></td>
+							<td>
+								<span class="resource-description">
+									Sets the loan details for this application.<br>
+									When not specified, the application will default to a Consumer Asset application for an Individual applicant, irrespective of data passed in the Package payload.
+								</span>
+							</td>
 							<td><code>object</code></td>
+							<td>No</td>
+						</tr>
+						<tr>
+							<td><span class="type"><code>loans.kind</code></span></td>
+							<td>
+								<span class="type">Sets the loan kind for this application.</span><br>
+								<span class="resource-description">Must be a valid <a href="/api/docs/v1/resource-kinds">Loan Kind</a> identifier.</span>
+							</td>
+							<td><code>string|null</code></td>
 							<td>No</td>
 						</tr>
 						<tr>
