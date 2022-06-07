@@ -13,6 +13,8 @@ class AssociateCurrentOccupancies extends LixiAction
             ->whereKeyExists('contact.currentAddress')
             ->reject(fn (PersonApplicant $applicant) => blank($applicant->uniqueID))
             ->reject(fn (PersonApplicant $applicant) => blank($applicant->contact->currentAddress->x_ResidentialAddress))
+            ->filter(fn (PersonApplicant $applicant) => $this->hasFamResource($applicant->uniqueID))
+            ->filter(fn (PersonApplicant $applicant) => $this->hasFamResource($applicant->contact->currentAddress->x_ResidentialAddress))
             ->each(function (PersonApplicant $applicant) {
                 Resources::getModel('occupancies')
                     ->fill($applicant->contact->currentAddress->toNodifi())
