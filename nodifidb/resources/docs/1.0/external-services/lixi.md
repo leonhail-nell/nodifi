@@ -10,8 +10,9 @@
     - [Failed transactions](#lixi-transaction-service-failed-transactions)
 - [Lixi Package transformation](#lixi-package-transformation)
     - [The Lixi Traveler](#lixi-package-transformation-traveler)
+    - [Lixi actions](#lixi-package-transformation-actions)
 
-[Lixi](https://lixi.or.au) is a member-based, not-for-profit organisation responsible for data standards that enable efficient transfer of financial data between organisation members.
+[Lixi](https://lixi.org.au) is a member-based, not-for-profit organisation responsible for data standards that enable efficient transfer of financial data between organisation members.
 
 <a name="transaction-types"></a>
 ## Transaction types
@@ -261,3 +262,34 @@ Once [set](#lixi-package-transformation-traveler-setUser) on the `LixiTraveler`,
 #### `hasFamResource(?string $key): bool`
 Determines whether or not a FAM resource has been created for the given `$key` value, which typically represents a Lixi element's unique identifier.
 <br><br>
+
+<a name="lixi-package-transformation-actions"></a>
+### Lixi actions
+
+Lixi actions are discrete PHP classes responsible for one part of the Lixi package [transformation pipeline](#lixi-package-transformation).
+
+Each action class must extend from the `App\Nodifi\Lixi\Actions\Action` class and define an `execute(): void` method.
+
+Within the `execute` method, the class should carry out its main purpose. This may be to create an application record, associate FAM resources, or run services against the Lixi package.
+
+The parent `LixiAction` class is responsible for construction and execution of each task via the `__invoke` method.
+
+In addition, the `LixiAction` class will act as a proxy directly through to the `LixiTraveler` instance. This means that you can reference methods on the `$traveler` instance property either explicitly via `$this->traveler` or implicitly via `$this`.
+
+```php
+$application = $this->traveler->getApplication();
+
+// Is the same as
+$application = $this->getApplication();
+```
+
+Whilst an action class _may_ create additional methods - as in `AssociatePersonApplicantIncome` - to aid in the execution of its singular purpose, it is important to keep each class singularly focussed.
+
+In doing so, each class becomes singularly focussed, discretely testable, and becomes less tightly coupled to the order in which it is executed.
+
+> {info}
+> **Action ordering**
+>
+> Whilst it is a goal that action classes can be executed for any given traveler, and in any order, there are scenarios where certain actions must be be carried out after others are complete. For example, associating occupancies can only occur after addresses and applicants have been created.
+> <br><br>
+> With that in mind, actions should be responsible from ensuring their dependencies are met before completing operations.
