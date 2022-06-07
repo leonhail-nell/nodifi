@@ -46,7 +46,7 @@ Due to the sheer number of resources comprising a single standard, the relevant 
 <a name="implementation-data-transfer-objects"></a>
 ### Data Transfer Objects
 
-The generated Data Transfer Objects extend from the `App\Nodifi\Lixi\LixiDataTransfer` object, which in turn extends from the `Spatie\DataTransferObject\FlexibleDataTransferObject`. The `FlexibleDataTransferObject` allows for unknown fields to be passed into the object, without raising an exception.
+The generated Data Transfer Objects extend from the `App\Nodifi\Lixi\LixiDataTransferObject` object, which in turn extends from the `Spatie\DataTransferObject\FlexibleDataTransferObject`. The `FlexibleDataTransferObject` allows for unknown fields to be passed into the object, without raising an exception.
 
 For known values, they must adhere to their corresponding standard definition. Packages that do not adhere to the relevant specification will raise a `App\Nodifi\Lixi\LixiDataTransferObjectError`.
 
@@ -74,6 +74,10 @@ The `references` method will return an array of all object properties that refer
 The `toNodifi` method is responsible for mapping the Lixi object fields to their Nodifi counterparts.
 
 This method must return an array of key-value pairs, where the key is the database field that its corresponding value will map to when creating FAM resource records.
+
+When falling back to the base `toNodifi` method, the `LixiDataTransferObject` will recursively call `toNodifi` on all children, mapping DTOs and Enums to their corresponding values.
+
+In doing so, each object is responsible for its own structure when Nodifi resources are created. This allows for better testability and narrower scopes of operation.
 
 <a name="implementation-enums" />
 ### Enums
@@ -151,10 +155,10 @@ The `LixiTransactionService` is responsible for two actions:
 ### Valid Lixi Package
 
 For our purposes, a Lixi Package is considered valid if:
-* &bull; The `lixi` key is provided with a minimum of `Package.Content.Application` provided (even if if the `Application` element is empty)
-* &bull; The `Package.SchemaVersion.@LIXITransactionType` is of a [#transaction-types-supported](supported type)
-* &bull; The `Package.SchemaVersion.@LIXIVersion` is of a supported _minimum_ version
-* &bull; If specified, the `loans.type` and `loans.product` values are valid [Loan Type](/api/docs/v1/values#value-list-loan_types) and [Loan Product](/api/docs/v1/values#value-list-loan_products) values
+* The `lixi` key is provided with a minimum of `Package.Content.Application` provided (even if if the `Application` element is empty)
+* The `Package.SchemaVersion.@LIXITransactionType` is of a [supported type](#transaction-types-supported)
+* The `Package.SchemaVersion.@LIXIVersion` is of a supported _minimum_ version
+* If specified, the `loans.type` and `loans.product` values are valid [Loan Type](/api/docs/v1/values#value-list-loan_types) and [Loan Product](/api/docs/v1/values#value-list-loan_products) values
 
 In addition, for any children provided under the `Application` element, they will be validated in accordance with their corresponding [Data Transfer Objects](#implementation-data-transfer-objects). Failure to pass strict validation of known fields will result in a `LixiDataTransferObjectError` being raised, which is caught by the `LixiTransactionService`.
 
@@ -191,9 +195,12 @@ When creating setter methods, the method should return `self` in order to provid
 
 When creating getter methods, these should return individual values, or arrays of values that have been previously set on the `LixiTraveler` instance.
 
+```php
+LixiTraveler::make()
+    ->setLixiPackage(Request::input('lixi'))
+    ->setUser(Request::user());
 ```
-LixiTraveler::make()->setLixiPackage(Request::input('lixi'))->setUser(Request::user());
-```
+<br>
 
 <a name="lixi-package-transformation-traveler-setApplication"></a>
 #### `setApplication(Application $application): self`
@@ -261,7 +268,6 @@ Once [set](#lixi-package-transformation-traveler-setUser) on the `LixiTraveler`,
 <a name="lixi-package-transformation-traveler-hasFamResource"></a>
 #### `hasFamResource(?string $key): bool`
 Determines whether or not a FAM resource has been created for the given `$key` value, which typically represents a Lixi element's unique identifier.
-<br><br>
 
 <a name="lixi-package-transformation-actions"></a>
 ### Lixi actions
@@ -283,13 +289,13 @@ $application = $this->traveler->getApplication();
 $application = $this->getApplication();
 ```
 
-Whilst an action class _may_ create additional methods - as in `AssociatePersonApplicantIncome` - to aid in the execution of its singular purpose, it is important to keep each class singularly focussed.
+Whilst an action class _may_ create additional methods - as in `AssociatePersonApplicantIncome` - it is important to keep each action singularly focussed.
 
-In doing so, each class becomes singularly focussed, discretely testable, and becomes less tightly coupled to the order in which it is executed.
+In doing so, each class becomes discretely testable and less tightly coupled to the order in which it is executed.
 
 > {info}
 > **Action ordering**
 >
 > Whilst it is a goal that action classes can be executed for any given traveler, and in any order, there are scenarios where certain actions must be be carried out after others are complete. For example, associating occupancies can only occur after addresses and applicants have been created.
 > <br><br>
-> With that in mind, actions should be responsible from ensuring their dependencies are met before completing operations.
+> With that in mind, actions should be responsible from ensuring their dependencies are met before completing operations, which will minimise cascading failure when optional fields are missing.

@@ -14,11 +14,11 @@
 - ## Services
     - [Nodifi Services](/{{route}}/{{version}}/nodifi_services)
     - [Adding Roles/Permissions](/{{route}}/{{version}}/roles_permissions)
+    - [Lixi](/{{route}}/{{version}}/lixi)
 - ## Initialisers
     - [Application](/{{route}}/{{version}}/initialisers/application)
 - ## External Services
     - [Simple KYC](/{{route}}/{{version}}/external-services/simple-kyc)
-    - [Lixi](/{{route}}/{{version}}/external-services/lixi)
 - ## Lenders
     - [Adding New NOD Lender](/{{route}}/{{version}}/lenders/new-nod-lender)
     - [Adding New API Lender](/{{route}}/{{version}}/lenders/new-api-lender)
