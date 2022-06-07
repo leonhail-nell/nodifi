@@ -163,7 +163,8 @@ class InitDataService extends Service
         $logTime['step_status'] =  $this->getExecutionTime(true);
 
         
-        $lenderSelected = $loan['attributes']['quoted_lender_selected'] ?? '';
+        $lenderSelected = empty($loan['attributes']['quoted_lender_selected']) ?  '' : strtolower($loan['attributes']['quoted_lender_selected']);
+        $lenderSelected = empty($lenderSelected) && !empty($loan['attributes']['submit_to_lender']) ? strtolower($loan['attributes']['submit_to_lender']) : '';
         $term_group = $this->getTermGroupSlug($lenderSelected);
 
         $this->getExecutionTime();
