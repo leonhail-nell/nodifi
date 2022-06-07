@@ -26,12 +26,12 @@
 				<td><span class="resource-header-value"><code>application/json</code></span></td>
 				<td><span class="resource-header-description">Must be <code>application/json</code></span></td>
 			</tr>
-			@unless (empty($data))
-				@foreach ($data as $header)
+			@unless (empty($data['headers'] ?? []))
+				@foreach ($data['headers'] as $header)
 					<tr>
-						<td><span class="resource-header-key">{{ $header['header'] }}</span></td>
-						<td><span class="resource-header-value"><code>{{ $header['value'] }}</code></span></td>
-						<td><span class="resource-header-description">{!! $header['description'] !!}</span></td>
+						<td><span class="resource-header-key">{{ $header['header'] ?? null }}</span></td>
+						<td><span class="resource-header-value"><code>{{ $header['value'] ?? null }}</code></span></td>
+						<td><span class="resource-header-description">{!! $header['description'] ?? null !!}</span></td>
 					</tr>
 				@endforeach
 			@endforelse

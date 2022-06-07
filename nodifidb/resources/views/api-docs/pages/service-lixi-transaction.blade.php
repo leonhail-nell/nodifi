@@ -48,13 +48,15 @@
 
 			@include('api-docs.bits.resource-headers', [
 				'data' =>  [
-					[
-						'header' => 'X-Request-ID',
-						'value' => '{string|null}',
-						'description' => <<<HTML
-<span class="type">A unique request Identifier for the transaction request.</span><br>
-<span class="resource-description">If empty, a <a href="https://datatracker.ietf.org/doc/html/rfc4122#section-4.4" target="_blank">UUIDv4</a> string will be generated and returned in the response.</span>
-HTML,
+					'headers' => [
+						[
+							'header' => 'X-Request-ID',
+							'value' => '{string|null}',
+							'description' => <<<HTML
+	<span class="type">A unique request Identifier for the transaction request.</span><br>
+	<span class="resource-description">If empty, a <a href="https://datatracker.ietf.org/doc/html/rfc4122#section-4.4" target="_blank">UUIDv4</a> string will be generated and returned in the response.</span>
+	HTML,
+						],
 					],
 				],
 			])
