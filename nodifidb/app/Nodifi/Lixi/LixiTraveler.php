@@ -32,6 +32,13 @@ class LixiTraveler
         return $this;
     }
 
+    public function setFamResource(string $lixiId, int $famId): self
+    {
+        $this->famResources = $this->famResources->merge([$lixiId => $famId]);
+
+        return $this;
+    }
+
     public function setLixiPackage(LixiPackage $package): self
     {
         $this->package = $package;
@@ -42,13 +49,6 @@ class LixiTraveler
     public function setUser(User $user): self
     {
         $this->user = $user;
-
-        return $this;
-    }
-
-    public function setFamResource(string $lixiId, int $famId): self
-    {
-        $this->famResources = $this->famResources->merge([$lixiId => $famId]);
 
         return $this;
     }
