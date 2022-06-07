@@ -42,6 +42,12 @@ abstract class LixiDataTransferObject extends FlexibleDataTransferObject impleme
                 continue;
             }
 
+            if ($value instanceof Enum) {
+                $array[$key] = $value->toNodifi();
+
+                continue;
+            }
+
             if (! is_array($value)) {
                 continue;
             }
