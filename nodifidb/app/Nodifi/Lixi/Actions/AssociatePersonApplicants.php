@@ -39,10 +39,16 @@ class AssociatePersonApplicants extends LixiAction
 
     protected function applicantKind(PersonApplicant $applicant): ?PartKind
     {
-        switch (true) {
-            case $applicant->primaryApplicant->isYes() && $applicant->applicantType->isBorrower(): return PartKind::applicant(); break;
-            case $applicant->primaryApplicant->isNo() && $applicant->applicantType->isBorrower(): return PartKind::nonBorrowingSpouse(); break;
-            case $applicant->applicantType->isGuarantor(): return PartKind::guarantor(); break;
+        if ($applicant->primaryApplicant->isYes() && $applicant->applicantType->isBorrower()) {
+            return PartKind::applicant();
+        }
+
+        if ($applicant->primaryApplicant->isNo() && $applicant->applicantType->isBorrower()) {
+            return PartKind::nonBorrowingSpouse();
+        }
+
+        if ($applicant->applicantType->isGuarantor()) {
+            return PartKind::guarantor();
         }
 
         return null;
