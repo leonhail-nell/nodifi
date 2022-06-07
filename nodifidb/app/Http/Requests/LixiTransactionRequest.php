@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Nodifi\Enum\Kinds\Loan;
 use App\Nodifi\Enum\Values\LoanProduct;
 use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Lixi\Enum\SupportedTransactionType;
@@ -35,6 +36,10 @@ class LixiTransactionRequest extends FormRequest
                     }
                 },
             ],
+            'loans.kind' => [
+                'nullable',
+                Rule::in(array_keys(Loan::toArray())),
+            ],
             'loans.type' => [
                 'nullable',
                 Rule::in(LoanType::toArray()),
@@ -50,6 +55,7 @@ class LixiTransactionRequest extends FormRequest
     {
         return [
             'lixi.Package.SchemaVersion.@LIXITransactionType.in' => 'Supported LIXI transaction types are: '.implode(', ', SupportedTransactionType::cases()),
+            'loans.kind.in' => 'Supported loan kinds are: '.implode(', ', array_keys(Loan::toArray())),
             'loans.type.in' => 'Supported loan types are: '.implode(', ', LoanType::toArray()),
             'loans.product.in' => 'Supported loan products are: '.implode(', ', LoanProduct::toArray()),
         ];
