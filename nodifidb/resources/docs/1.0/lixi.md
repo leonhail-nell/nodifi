@@ -164,6 +164,9 @@ In addition, for any children provided under the `Application` element, they wil
 
 Failures to validate will result in a `422 Unprocessable Entity` error being returned to the API consumer, with relevant error messages provided for the consumer to resolve.
 
+> {info}
+> Note that validation takes into account only that valid data was received, and that it was of valid types, per the relevant [transaction](#transaction-types) definition. There is no logical validation carried out i.e. if the Package contains both `PersonApplicant` and `CompanyApplicant` data will not raise any exceptions.
+
 <a name="lixi-transaction-service-failed-transactions"></a>
 ### Failed transactions
 
