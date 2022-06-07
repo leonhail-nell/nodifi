@@ -162,9 +162,8 @@ class InitDataService extends Service
         }
         $logTime['step_status'] =  $this->getExecutionTime(true);
 
-        
-        $lenderSelected = empty($loan['attributes']['quoted_lender_selected']) ?  '' : strtolower($loan['attributes']['quoted_lender_selected']);
-        $lenderSelected = empty($lenderSelected) && !empty($loan['attributes']['submit_to_lender']) ? strtolower($loan['attributes']['submit_to_lender']) : '';
+        // it became kebab case since $loan is already formatted above using $this->attributesToFields(..) functions
+        $lenderSelected = empty($loan['attributes']['quoted-lender-selected']) ?  '' : strtolower($loan['attributes']['quoted-lender-selected']);
         $term_group = $this->getTermGroupSlug($lenderSelected);
 
         $this->getExecutionTime();
