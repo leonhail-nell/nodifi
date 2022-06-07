@@ -145,12 +145,6 @@ class AppConvertService extends Service
             case 'Consumer - Individual':
             case 'Commercial - Sole Trader':
             case 'Commercial - PAYG Chattel Mortgage':
-                if ( $app->purchases()->exists() ) 
-                {   
-                    foreach ($app->purchases as $key => $purchase) {
-                        $purchase->delete();
-                    }
-                }
                 $people = $app->people()->get();
                 $person = $people->where('id', $this->applicant_1_id)->first();
                 TemplateHelpers::relateParts($app, self::APPLICANT_PART_KIND_ID, $loan, $person, ['priority' => 1]);
@@ -218,6 +212,15 @@ class AppConvertService extends Service
         if ($parts->exists()) {
             foreach ($parts->get() as $part) {
                 $part->delete();
+            }
+        }
+
+        if ($this->data('data.loan-type') == 'Unsecured') {
+            if ( $app->purchases()->exists() ) 
+            {   
+                foreach ($app->purchases as $key => $purchase) {
+                    $purchase->delete();
+                }
             }
         }
     }
