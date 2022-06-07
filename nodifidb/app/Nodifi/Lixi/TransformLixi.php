@@ -25,20 +25,17 @@ class TransformLixi
 {
     use Makeable;
 
-    protected LixiPackage $package;
-
-    protected User $user;
+    protected LixiTraveler $traveler;
 
     public function __construct(LixiPackage $package, User $user)
     {
-        $this->package = $package;
-        $this->user = $user;
+        $this->traveler = LixiTraveler::make()->setLixiPackage($package)->setUser($user);
     }
 
     public function toNodifi(): Application
     {
         return App::make(Pipeline::class)
-            ->send(LixiTraveler::make()->setLixiPackage($this->package)->setUser($this->user))
+            ->send($this->traveler)
             ->through([
                 CreateApplication::class,
                 AssociateLoan::class,
