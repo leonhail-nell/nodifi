@@ -120,73 +120,6 @@ class LixiTransactionServiceTest extends TenantedTestCase
         );
     }
 
-    /** @test */
-    public function it_creates_an_application_resource_for_a_valid_package()
-    {
-        Storage::fake();
-        Event::fake(TriggeredService::class);
-
-        $actor = tap($this->resolveActor('admin'), function (User $actor) {
-            Passport::actingAs($actor);
-
-            $actor->groups()->create([
-                'name' => 'My Group',
-                'can_own_applications' => 1,
-            ]);
-
-            $actor->load('groups');
-        });
-
-        $response = $this
-            ->postJson(route('run-service', 'lixi-transaction'), [
-                'lixi' => $this->fixture('lixi/package/mycrm-2521440'),
-                'loans' => [
-                    'kind' => '2-6',
-                    'type' => 'Asset Finance',
-                    'product' => 'Consumer Asset',
-                ],
-                'groups' => [
-                    'id' => $actor->groups->firstWhere('name', 'My Group')->getKey(),
-                ],
-            ])
-            ->assertCreated();
-
-        /** @var \App\Models\Application\Application $application */
-        $application = Resources::getModel('applications')
-            ->with('owner', 'users', 'group', 'loan', 'sub', 'calculation', 'addresses', 'people', 'businesses', 'liabilities', 'assets', 'incomes', 'expenses', 'occupancies')
-            ->firstWhere('guid', $response->json('application.guid'));
-
-        $this->assertNotNull($application);
-
-        $this->assertTrue($application->owner->is($actor));
-        $this->assertTrue($application->group->is($actor->groups->firstWhere('name', 'My Group')));
-
-        $this->assertTrue($application->users->contains('id', $actor->getKey()));
-
-        $this->assertNotNull($application->loan);
-        $this->assertSame('2-6', $application->loan->kind_id);
-        $this->assertSame('Asset Finance', $application->loan->loan_type);
-        $this->assertSame('Consumer Asset', $application->loan->lead_purpose);
-
-        $this->assertNotNull($application->sub);
-        $this->assertNotNull($application->loan);
-
-        $this->assertNotNull($application->calculation);
-        $this->assertSame('Consumer - Individual', $application->calculation->application_type);
-
-        $this->assertSame(10, $application->addresses->count());
-        $this->assertSame(1, $application->people->count());
-        $this->assertSame(0, $application->businesses->count());
-        $this->assertSame(4, $application->liabilities->count());
-        $this->assertSame(14, $application->assets->count());
-        $this->assertSame(3, $application->incomes->count());
-        $this->assertSame(3, $application->expenses->count());
-        $this->assertSame(1, $application->occupancies->count());
-
-        // Don't store the pacakge on successful ingest
-        Storage::assertMissing("lixi-request-{$response->headers->get('X-Request-ID')}");
-    }
-
     /**
      * @test
      * @dataProvider applicationIncomeProvider
@@ -289,6 +222,73 @@ class LixiTransactionServiceTest extends TenantedTestCase
         $this->assertSame(2, $application->people->filter(function ($person) {
             return $person->liabilities->contains('kind_id', '13-21');
         })->count());
+    }
+
+    /** @test */
+    public function it_creates_an_application_resource_for_a_valid_package()
+    {
+        Storage::fake();
+        Event::fake(TriggeredService::class);
+
+        $actor = tap($this->resolveActor('admin'), function (User $actor) {
+            Passport::actingAs($actor);
+
+            $actor->groups()->create([
+                'name' => 'My Group',
+                'can_own_applications' => 1,
+            ]);
+
+            $actor->load('groups');
+        });
+
+        $response = $this
+            ->postJson(route('run-service', 'lixi-transaction'), [
+                'lixi' => $this->fixture('lixi/package/mycrm-2521440'),
+                'loans' => [
+                    'kind' => '2-6',
+                    'type' => 'Asset Finance',
+                    'product' => 'Consumer Asset',
+                ],
+                'groups' => [
+                    'id' => $actor->groups->firstWhere('name', 'My Group')->getKey(),
+                ],
+            ])
+            ->assertCreated();
+
+        /** @var \App\Models\Application\Application $application */
+        $application = Resources::getModel('applications')
+            ->with('owner', 'users', 'group', 'loan', 'sub', 'calculation', 'addresses', 'people', 'businesses', 'liabilities', 'assets', 'incomes', 'expenses', 'occupancies')
+            ->firstWhere('guid', $response->json('application.guid'));
+
+        $this->assertNotNull($application);
+
+        $this->assertTrue($application->owner->is($actor));
+        $this->assertTrue($application->group->is($actor->groups->firstWhere('name', 'My Group')));
+
+        $this->assertTrue($application->users->contains('id', $actor->getKey()));
+
+        $this->assertNotNull($application->loan);
+        $this->assertSame('2-6', $application->loan->kind_id);
+        $this->assertSame('Asset Finance', $application->loan->loan_type);
+        $this->assertSame('Consumer Asset', $application->loan->lead_purpose);
+
+        $this->assertNotNull($application->sub);
+        $this->assertNotNull($application->loan);
+
+        $this->assertNotNull($application->calculation);
+        $this->assertSame('Consumer - Individual', $application->calculation->application_type);
+
+        $this->assertSame(10, $application->addresses->count());
+        $this->assertSame(1, $application->people->count());
+        $this->assertSame(0, $application->businesses->count());
+        $this->assertSame(4, $application->liabilities->count());
+        $this->assertSame(14, $application->assets->count());
+        $this->assertSame(3, $application->incomes->count());
+        $this->assertSame(3, $application->expenses->count());
+        $this->assertSame(1, $application->occupancies->count());
+
+        // Don't store the pacakge on successful ingest
+        Storage::assertMissing("lixi-request-{$response->headers->get('X-Request-ID')}");
     }
 
     public function applicationIncomeProvider(): iterable
