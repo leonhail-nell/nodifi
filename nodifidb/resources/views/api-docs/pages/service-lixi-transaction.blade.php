@@ -279,6 +279,42 @@
 				</p>
 
 			</div>
+
+			<div class="example" id="example-5">
+				<h6><span class="example-method">Post</span> <code>run/lixi-transaction</code></span></h6>
+				Request body:
+
+				@include('api-docs.resources.services.lixi-transaction.request-with-missing-group')
+
+				<p>Response status: <code>422 Unprocessable Entity</code></p>
+
+				<p>Response body:
+
+					@include('api-docs.resources.services.lixi-transaction.response-with-missing-group')
+
+				</p>
+
+				</p>
+
+			</div>
+
+			<div class="example" id="example-5">
+				<h6><span class="example-method">Post</span> <code>run/lixi-transaction</code></span></h6>
+				Request body:
+
+				@include('api-docs.resources.services.lixi-transaction.request-with-unauthorised-group')
+
+				<p>Response status: <code>403 Forbidden</code></p>
+
+				<p>Response body:
+
+					@include('api-docs.resources.services.lixi-transaction.response-with-unauthorised-group')
+
+				</p>
+
+				</p>
+
+			</div>
 		</div>
 
 	</div>
