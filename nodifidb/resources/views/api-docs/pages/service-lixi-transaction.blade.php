@@ -89,7 +89,25 @@
 							<td><code>object</code></td>
 							<td>Yes</td>
 						</tr>
-
+						<tr>
+							<td><span class="type"><code>groups</code></span></td>
+							<td>
+								<span class="resource-description">
+									Sets the group details for this application.<br>
+								</span>
+							</td>
+							<td><code>object</code></td>
+							<td>Yes</td>
+						</tr>
+						<tr>
+							<td><span class="type"><code>groups.id</code></span></td>
+							<td>
+								<span class="type">Sets the group that this application belongs to.</span><br>
+								<span class="resource-description">Must be a group that can own applications, and that the request user has access to.</span>
+							</td>
+							<td><code>integer</code></td>
+							<td>Yes</td>
+						</tr>
 						<tr>
 							<td><span class="type"><code>loans</code></span></td>
 							<td>

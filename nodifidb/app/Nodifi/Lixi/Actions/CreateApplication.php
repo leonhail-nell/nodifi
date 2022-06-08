@@ -10,7 +10,7 @@ class CreateApplication extends LixiAction
     public function execute(): void
     {
         $application = tap(Resources::getModel('applications'), function (Application $application) {
-            $application->group()->associate($this->getUser()->groups()->first());
+            $application->group()->associate($this->request->input('groups.id'));
 
             $application->save();
         });

@@ -28,10 +28,20 @@ class LixiTransactionServiceTest extends TenantedTestCase
     {
         Event::fake(TriggeredService::class);
 
+        /** @var \App\User $actor */
+        $actor = tap($this->resolveActor('admin'), function (User $actor) {
+            Passport::actingAs($actor = $this->resolveActor('admin'));
+
+            $actor->load('groups');
+        });
+
         $this
             ->postJson(route('run-service', 'lixi-transaction'), [
                 'lixi' => $this->fixture('lixi/package/mycrm-2521439'),
-            ], $this->authenticateAs($this->resolveActor('admin')))
+                'groups' => [
+                    'id' => $actor->groups->first()->getKey(),
+                ],
+            ])
             ->assertCreated();
 
         Event::assertDispatched(TriggeredService::class, function (TriggeredService $event) {
@@ -193,11 +203,19 @@ class LixiTransactionServiceTest extends TenantedTestCase
     /** @test */
     public function it_defaults_to_consumer_asset_finance_when_loan_type_is_not_specified()
     {
-        Passport::actingAs($this->resolveActor('admin'));
+        /** @var \App\User $actor */
+        $actor = tap($this->resolveActor('admin'), function (User $actor) {
+            Passport::actingAs($actor);
+
+            $actor->load('groups');
+        });
 
         $response = $this
             ->postJson(route('run-service', 'lixi-transaction'), [
                 'lixi' => $this->fixture('lixi/package/mycrm-2521440'),
+                'groups' => [
+                    'id' => $actor->groups->first()->getKey(),
+                ],
             ])
             ->assertCreated();
 
@@ -220,7 +238,12 @@ class LixiTransactionServiceTest extends TenantedTestCase
         Event::fake(TriggeredService::class);
 
         $actor = tap($this->resolveActor('admin'), function (User $actor) {
-            Passport::actingAs($actor = $this->resolveActor('admin'));
+            Passport::actingAs($actor);
+
+            $actor->groups()->create([
+                'name' => 'My Group',
+                'can_own_applications' => 1,
+            ]);
 
             $actor->load('groups');
         });
@@ -233,6 +256,9 @@ class LixiTransactionServiceTest extends TenantedTestCase
                     'type' => 'Asset Finance',
                     'product' => 'Consumer Asset',
                 ],
+                'groups' => [
+                    'id' => $actor->groups->firstWhere('name', 'My Group')->getKey(),
+                ],
             ])
             ->assertCreated();
 
@@ -244,7 +270,7 @@ class LixiTransactionServiceTest extends TenantedTestCase
         $this->assertNotNull($application);
 
         $this->assertTrue($application->owner->is($actor));
-        $this->assertTrue($application->group->is($actor->groups->first()));
+        $this->assertTrue($application->group->is($actor->groups->firstWhere('name', 'My Group')));
 
         $this->assertTrue($application->users->contains('id', $actor->getKey()));
 
@@ -278,11 +304,19 @@ class LixiTransactionServiceTest extends TenantedTestCase
      */
     public function it_handles_applicant_income(string $package, string $kind, string $resource, int $count)
     {
-        Passport::actingAs($this->resolveActor('admin'));
+        /** @var \App\User $actor */
+        $actor = tap($this->resolveActor('admin'), function (User $actor) {
+            Passport::actingAs($actor);
+
+            $actor->load('groups');
+        });
 
         $response = $this
             ->postJson(route('run-service', 'lixi-transaction'), [
                 'lixi' => $this->fixture("lixi/package/{$package}"),
+                'groups' => [
+                    'id' => $actor->groups->first()->getKey(),
+                ],
             ])
             ->assertCreated();
 
@@ -303,11 +337,19 @@ class LixiTransactionServiceTest extends TenantedTestCase
     /** @test */
     public function it_handles_real_estate_income()
     {
-        Passport::actingAs($this->resolveActor('admin'));
+        /** @var \App\User $actor */
+        $actor = tap($this->resolveActor('admin'), function (User $actor) {
+            Passport::actingAs($actor);
+
+            $actor->load('groups');
+        });
 
         $response = $this
             ->postJson(route('run-service', 'lixi-transaction'), [
                 'lixi' => $this->fixture('lixi/package/mycrm-2521439'),
+                'groups' => [
+                    'id' => $actor->groups->first()->getKey(),
+                ],
             ])
             ->assertCreated();
 
@@ -325,11 +367,19 @@ class LixiTransactionServiceTest extends TenantedTestCase
     /** @test */
     public function it_handles_real_estate_liability()
     {
-        Passport::actingAs($this->resolveActor('admin'));
+        /** @var \App\User $actor */
+        $actor = tap($this->resolveActor('admin'), function (User $actor) {
+            Passport::actingAs($actor);
+
+            $actor->load('groups');
+        });
 
         $response = $this
             ->postJson(route('run-service', 'lixi-transaction'), [
                 'lixi' => $this->fixture('lixi/package/mycrm-2521439'),
+                'groups' => [
+                    'id' => $actor->groups->first()->getKey(),
+                ],
             ])
             ->assertCreated();
 

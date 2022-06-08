@@ -19,6 +19,9 @@
             }
         }
     },
+    "groups": {
+        "id": 1,
+    },
     "loans": {
         "type": "Asset Finance",
         "product": "Consumer Asset"

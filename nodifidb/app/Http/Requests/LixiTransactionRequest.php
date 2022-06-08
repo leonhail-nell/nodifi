@@ -14,7 +14,20 @@ class LixiTransactionRequest extends FormRequest
 {
     public function authorize()
     {
-        // User has already been authorised by application middleware at this point.
+        if ($groupId = $this->input('groups.id')) {
+            if ($this->user()->hasPermission('create', 'applications', 'all')) {
+                return true;
+            }
+
+            if ($this->user()->hasPermission('create', 'applications', 'group')) {
+                return $this->user()->groups()->where('id', $groupId)->exists();
+            }
+
+            return $this->user()->hasPermission('create', 'applications', 'own');
+        }
+
+        // Group was not passed, which will trigger validation failure.
+        // The request is otherwise authorised to proceed from here.
         return true;
     }
 
@@ -35,6 +48,11 @@ class LixiTransactionRequest extends FormRequest
                         $fail('The minimum supported transaction version is 2.6.35');
                     }
                 },
+            ],
+            'groups.id' => [
+                'required',
+                'integer',
+                Rule::exists('groups')->where('can_own_applications', 1),
             ],
             'loans.kind' => [
                 'nullable',
