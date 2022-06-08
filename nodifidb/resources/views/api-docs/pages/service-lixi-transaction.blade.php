@@ -184,6 +184,42 @@
 							<td><span class="resource-description">Initialises an application for the given Lixi package</span></td>
 							<td><a class="btn btn-tertiary" href="#example-1">Go to Example</a></td>
 						</tr>
+						<tr>
+							<td><span class="resource-method">Post</span></td>
+							<td><span class="resource-endpoint"><code>run/lixi-transaction</code></span></td>
+							<td><span class="resource-description">Unsupported Lixi transaction version</span></td>
+							<td><a class="btn btn-tertiary" href="#example-2">Go to Example</a></td>
+						</tr>
+						<tr>
+							<td><span class="resource-method">Post</span></td>
+							<td><span class="resource-endpoint"><code>run/lixi-transaction</code></span></td>
+							<td><span class="resource-description">Unsupported Lixi transaction type</span></td>
+							<td><a class="btn btn-tertiary" href="#example-3">Go to Example</a></td>
+						</tr>
+						<tr>
+							<td><span class="resource-method">Post</span></td>
+							<td><span class="resource-endpoint"><code>run/lixi-transaction</code></span></td>
+							<td><span class="resource-description">Invalid property primitive type</span></td>
+							<td><a class="btn btn-tertiary" href="#example-4">Go to Example</a></td>
+						</tr>
+						<tr>
+							<td><span class="resource-method">Post</span></td>
+							<td><span class="resource-endpoint"><code>run/lixi-transaction</code></span></td>
+							<td><span class="resource-description">Invalid property Lixi object</span></td>
+							<td><a class="btn btn-tertiary" href="#example-5">Go to Example</a></td>
+						</tr>
+						<tr>
+							<td><span class="resource-method">Post</span></td>
+							<td><span class="resource-endpoint"><code>run/lixi-transaction</code></span></td>
+							<td><span class="resource-description">Missing group identifier</span></td>
+							<td><a class="btn btn-tertiary" href="#example-6">Go to Example</a></td>
+						</tr>
+						<tr>
+							<td><span class="resource-method">Post</span></td>
+							<td><span class="resource-endpoint"><code>run/lixi-transaction</code></span></td>
+							<td><span class="resource-description">Unauthorised group identifier</span></td>
+							<td><a class="btn btn-tertiary" href="#example-7">Go to Example</a></td>
+						</tr>
 					</tbody>
 				</table>
 			</div>
@@ -280,7 +316,7 @@
 
 			</div>
 
-			<div class="example" id="example-5">
+			<div class="example" id="example-6">
 				<h6><span class="example-method">Post</span> <code>run/lixi-transaction</code></span></h6>
 				Request body:
 
@@ -298,7 +334,7 @@
 
 			</div>
 
-			<div class="example" id="example-5">
+			<div class="example" id="example-7">
 				<h6><span class="example-method">Post</span> <code>run/lixi-transaction</code></span></h6>
 				Request body:
 
