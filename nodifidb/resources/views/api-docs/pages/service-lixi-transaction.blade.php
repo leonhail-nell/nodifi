@@ -67,8 +67,9 @@
 				<table class="table table-striped table-sm">
 					<colgroup>
 						<col style="width:20%" />
-						<col style="width:55%" />
-						<col style="width:15%" />
+						<col style="width:50%" />
+						<col style="width:10%" />
+						<col style="width:10%" />
 						<col style="width:10%" />
 					</colgroup>
 					<thead>
@@ -76,6 +77,7 @@
 							<th>Field</th>
 							<th>Description</th>
 							<th>Type</th>
+							<th>Default</th>
 							<th>Required</th>
 						</tr>
 					</thead>
@@ -87,6 +89,7 @@
 									A Lixi <code>Package</code> object, containing a <a href="#supported-transaction-cal">supported</a> <code>CAL</code> transaction object.</span>
 							</td>
 							<td><code>object</code></td>
+							<td>&ndash;</td>
 							<td>Yes</td>
 						</tr>
 						<tr>
@@ -97,6 +100,7 @@
 								</span>
 							</td>
 							<td><code>object</code></td>
+							<td>&ndash;</td>
 							<td>Yes</td>
 						</tr>
 						<tr>
@@ -106,6 +110,7 @@
 								<span class="resource-description">Must be a group that can own applications, and that the request user has access to.</span>
 							</td>
 							<td><code>integer</code></td>
+							<td>&ndash;</td>
 							<td>Yes</td>
 						</tr>
 						<tr>
@@ -117,6 +122,7 @@
 								</span>
 							</td>
 							<td><code>object</code></td>
+							<td>&ndash;</td>
 							<td>No</td>
 						</tr>
 						<tr>
@@ -126,6 +132,7 @@
 								<span class="resource-description">Must be a valid <a href="/api/docs/v1/resource-kinds">Loan Kind</a> identifier.</span>
 							</td>
 							<td><code>string|null</code></td>
+							<td><code>2-5</code></td>
 							<td>No</td>
 						</tr>
 						<tr>
@@ -135,6 +142,7 @@
 								<span class="resource-description">Must be a valid <a href="/api/docs/v1/values#value-list-loan_types">Loan Type</a>.</span>
 							</td>
 							<td><code>string|null</code></td>
+							<td><code>Asset Finance</code></td>
 							<td>No</td>
 						</tr>
 						<tr>
@@ -144,6 +152,7 @@
 								<span class="resource-description">Must be a valid <a href="/api/docs/v1/values#value-list-loan_products">Loan Product</a>.</span>
 							</td>
 							<td><code>string|null</code></td>
+							<td><code>Consumer Asset</code></td>
 							<td>No</td>
 						</tr>
 					</tbody>
