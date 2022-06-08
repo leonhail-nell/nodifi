@@ -35,6 +35,7 @@ class LixiTransactionService extends Service
         $this->responseData = [
             'message' => 'Application successfully created',
             'application' => [
+                'id' => $application->getKey(),
                 'guid' => $application->guid,
             ],
             'links' => [
