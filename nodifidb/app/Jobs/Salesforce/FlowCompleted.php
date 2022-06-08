@@ -68,6 +68,8 @@ class FlowCompleted implements ShouldQueue
 
         $this->sub = $application->sub;
 
+        event(new AppSubmitted($application, $this->auth, ['ip' => $this->ip, 'flow' => $this->flow]));
+
         $mapping_ids = (strpos($this->flow->slug, 'flow-') !== false) ? ['1-1', '1-3', '1-4'] : ['1-1', '1-2'];
         $mappinggService = new MappingService([$application, $mapping_ids]);
         $mappinggService->runProcess();
@@ -118,8 +120,6 @@ class FlowCompleted implements ShouldQueue
                 // $sf_object_id = "00Q2O000001TeSrUAK";
 
                 if ($sf_object_id != null) {
-
-                    event(new AppSubmitted($application, $this->auth, ['ip' => $this->ip, 'flow' => $this->flow]));
 
                     $this->sub->application_number = $salesforce->fetchLeadEnquiryNumber($sf_object_id);
                     $this->sub->sf_lead = $sf_object_id;
