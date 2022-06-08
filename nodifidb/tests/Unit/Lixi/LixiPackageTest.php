@@ -126,6 +126,34 @@ class LixiPackageTest extends TestCase
         });
     }
 
+    /** @test */
+    public function it_determines_if_a_package_key_exists()
+    {
+        $package = LixiPackage::make([
+            'Package' => [
+                'Content' => [
+                    'Application' => [
+                        'null' => null,
+                        'empty' => [],
+                        '@UniqueID' => 'abc123',
+                        'PersonApplicant' => [
+                            [
+                                '@ApplicantType' => 'Borrower',
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+        ]);
+
+        $this->assertFalse($package->has('content.application.missing'));
+        $this->assertFalse($package->has('content.application.null'));
+        $this->assertFalse($package->has('content.application.empty'));
+
+        $this->assertTrue($package->has('content.application.uniqueID'));
+        $this->assertTrue($package->has('content.application.personApplicant'));
+    }
+
     public function lixiPackageProvider(): iterable
     {
         yield '2521439' => ['lixi/package/mycrm-2521439'];

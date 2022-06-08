@@ -78,6 +78,14 @@ class LixiPackage
     }
 
     /**
+     * Determine whether or not the  given dot-notated key exists and is not empty.
+     */
+    public function has(string $key): bool
+    {
+        return ! blank(data_get($this->package, $key));
+    }
+
+    /**
      * Recursively search the Lixi package content for an object identified by
      * $needle. Returns an array of resource paths in dot-notation keyed by
      * the needle, such that the corresponding resource can be returned.
