@@ -149,7 +149,7 @@
 							<td><span class="type"><code>loans.product</code></span></td>
 							<td>
 								<span class="type">Sets the loan product for this application.</span><br>
-								<span class="resource-description">Must be a valid <a href="/api/docs/v1/values#value-list-loan_products">Loan Product</a>.</span>
+								<span class="resource-description">Must be a valid <a href="/api/docs/v1/values#value-list-lead_purposes">Lead Purpose</a>.</span>
 							</td>
 							<td><code>string|null</code></td>
 							<td><code>Consumer Asset</code></td>

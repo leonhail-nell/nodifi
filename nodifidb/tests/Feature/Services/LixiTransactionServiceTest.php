@@ -7,7 +7,6 @@ use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Loan;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds\Loan as LoanKind;
-use App\Nodifi\Enum\Values\LoanProduct;
 use App\Nodifi\Enum\Values\LoanType;
 use App\User;
 use Illuminate\Support\Arr;
@@ -78,7 +77,6 @@ class LixiTransactionServiceTest extends TenantedTestCase
 
         tap($application->loan, function (Loan $loan) {
             $this->assertSame(LoanType::assetFinance()->value, $loan->loan_type);
-            $this->assertSame(LoanProduct::consumerAsset()->value, $loan->lead_purpose);
             $this->assertSame(LoanKind::individual()->value, $loan->kind_id);
         });
     }
@@ -310,7 +308,6 @@ class LixiTransactionServiceTest extends TenantedTestCase
         $this->assertNotNull($application->loan);
         $this->assertSame('2-6', $application->loan->kind_id);
         $this->assertSame('Asset Finance', $application->loan->loan_type);
-        $this->assertSame('Consumer Asset', $application->loan->lead_purpose);
 
         $this->assertNotNull($application->sub);
         $this->assertNotNull($application->loan);
