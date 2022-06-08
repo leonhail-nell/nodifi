@@ -5,10 +5,12 @@ namespace Tests\Feature\Services;
 use App\Events\Services\TriggeredService;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Loan;
+use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds\Loan as LoanKind;
 use App\Nodifi\Enum\Values\LoanProduct;
 use App\Nodifi\Enum\Values\LoanType;
 use App\User;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Storage;
@@ -222,6 +224,44 @@ class LixiTransactionServiceTest extends TenantedTestCase
         $this->assertSame(2, $application->people->filter(function ($person) {
             return $person->liabilities->contains('kind_id', '13-21');
         })->count());
+    }
+
+    /** @test */
+    public function it_creates_an_empty_people_record_if_no_person_applicant_resources_exist()
+    {
+        /** @var \App\User $actor */
+        $actor = tap($this->resolveActor('admin'), function (User $actor) {
+            Passport::actingAs($actor);
+
+            $actor->load('groups');
+        });
+
+        $fixture = tap($this->fixture('lixi/package/mycrm-2521440'), function (array &$fixture) {
+            Arr::forget($fixture, 'Package.Content.Application.PersonApplicant');
+        });
+
+        $response = $this
+            ->postJson(route('run-service', 'lixi-transaction'), [
+                'lixi' => $fixture,
+                'groups' => [
+                    'id' => $actor->groups->first()->getKey(),
+                ],
+            ])
+            ->assertCreated();
+
+        /** @var \App\Models\Application\Application $application */
+        $application = Resources::getModel('applications')
+            ->with('people', 'calculation')
+            ->firstWhere('guid', $response->json('application.guid'));
+
+        // Ensure the default people record is created
+        $this->assertSame(1, $application->people->count());
+
+        tap($application->people->first(), function (Person $person) use ($application) {
+            $this->assertSame('Consumer - Individual', $application->calculation->application_type);
+            $this->assertSame($person->getKey(), $application->calculation->primary_applicant_id);
+            $this->assertSame('people', $application->calculation->primary_applicant_type);
+        });
     }
 
     /** @test */

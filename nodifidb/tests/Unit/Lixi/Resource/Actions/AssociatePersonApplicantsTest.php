@@ -6,6 +6,7 @@ use App\Nodifi\Lixi\Actions\AssociatePersonApplicants;
 use App\Nodifi\Lixi\LixiPackage;
 use App\Nodifi\Lixi\LixiTraveler;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Arr;
 use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
@@ -36,5 +37,40 @@ class AssociatePersonApplicantsTest extends TenantedTestCase
             'email' => 'elliot.bloem+2@nodifi.com.au',
             'gender' => 'Other',
         ])->whereHas('parentParts', fn (Builder $q) => $q->where('kind_id', '3-2'))->exists());
+    }
+
+    /** @test */
+    public function it_creates_a_people_record_if_no_person_applicant_resources_exist()
+    {
+        $fixture = $this->fixture('lixi/package/mycrm-2521440');
+        Arr::forget($fixture, 'Package.Content.Application.PersonApplicant');
+
+        $traveler = LixiTraveler::make()->setApplication(
+            FactoryHelpers::factory('applications')->create()
+        )->setLixiPackage(LixiPackage::make($fixture));
+
+        AssociatePersonApplicants::make($traveler)->execute();
+
+        $this->assertSame(1, $traveler->getApplication()->people()->where([
+            'kind_id' => '4-2',
+        ])->whereHas('parentParts', fn ($q) => $q->where([
+            'priority' => 1,
+            'kind_id' => '3-2',
+        ]))->count());
+    }
+
+    /** @test */
+    public function it_does_not_create_a_people_record_if_a_company_applicant_exists()
+    {
+        $fixture = $this->fixture('lixi/package/mycrm-2521439');
+        Arr::forget($fixture, 'Package.Content.Application.PersonApplicant');
+
+        $traveler = LixiTraveler::make()->setApplication(
+            FactoryHelpers::factory('applications')->create()
+        )->setLixiPackage(LixiPackage::make($fixture));
+
+        AssociatePersonApplicants::make($traveler)->execute();
+
+        $this->assertSame(0, $traveler->getApplication()->people()->count());
     }
 }
