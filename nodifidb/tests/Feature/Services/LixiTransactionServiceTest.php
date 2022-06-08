@@ -9,6 +9,7 @@ use App\Nodifi\Enum\Kinds\Loan as LoanKind;
 use App\Nodifi\Enum\Values\LoanProduct;
 use App\Nodifi\Enum\Values\LoanType;
 use App\User;
+use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Storage;
 use Laravel\Passport\Passport;
@@ -78,6 +79,45 @@ class LixiTransactionServiceTest extends TenantedTestCase
             $this->assertSame(LoanProduct::consumerAsset()->value, $loan->lead_purpose);
             $this->assertSame(LoanKind::individual()->value, $loan->kind_id);
         });
+    }
+
+    /** @test */
+    public function it_returns_the_nodifi_cloud_url_for_a_valid_package_on_creation()
+    {
+        Storage::fake();
+
+        Config::set([
+            'app.nodifi_cloud_protocol' => 'https',
+            'app.nodifi_cloud_domain' => 'nodificloud.test',
+        ]);
+
+        $actor = tap($this->resolveActor('admin'), function (User $actor) {
+            Passport::actingAs($actor);
+
+            $actor->groups()->save(Resources::getModel('groups')->forceFill([
+                'name' => 'My Group',
+                'slug' => 'my-group',
+                'can_own_applications' => 1,
+            ]));
+
+            $actor->load('groups');
+        });
+
+        $response = $this
+            ->postJson(route('run-service', 'lixi-transaction'), [
+                'lixi' => $this->fixture('lixi/package/mycrm-2521440'),
+                'groups' => [
+                    'id' => $actor->groups->firstWhere('name', 'My Group')->getKey(),
+                ],
+            ])
+            ->assertCreated();
+
+        $guid = $response->json('application.guid');
+
+        $this->assertSame(
+            "https://nodifi.nodificloud.test/my-group/applications/b2b-landing?app={$guid}",
+            $response->json('links.self')
+        );
     }
 
     /** @test */

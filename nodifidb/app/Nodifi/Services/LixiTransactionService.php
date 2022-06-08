@@ -2,7 +2,9 @@
 
 namespace App\Nodifi\Services;
 
+use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Requests\LixiTransactionRequest;
+use App\Models\Application\Group;
 use App\Nodifi\Lixi\LixiPackage;
 use App\Nodifi\Lixi\TransformLixi;
 use App\Nodifi\Service;
@@ -15,9 +17,11 @@ use Illuminate\Validation\ValidationException;
 
 class LixiTransactionService extends Service
 {
-    protected $name = 'lixi-transaction';
-
     protected $dispatchEvent = true;
+
+    protected Group $group;
+
+    protected $name = 'lixi-transaction';
 
     protected LixiPackage $package;
 
@@ -33,6 +37,11 @@ class LixiTransactionService extends Service
             'application' => [
                 'guid' => $application->guid,
             ],
+            'links' => [
+                'self' => getNodifiCloudUrl("/{$this->group->slug}/applications/b2b-landing", [
+                    'app' => $application->guid,
+                ]),
+            ],
         ];
     }
 
@@ -45,6 +54,7 @@ class LixiTransactionService extends Service
             App::make(LixiTransactionRequest::class);
 
             $this->package = new LixiPackage(static::$request->json('lixi'));
+            $this->group = Resources::getModel('groups')->find(static::$request->json('groups.id'));
         } catch (ValidationException $e) {
             Log::warning("Invalid Lixi transaction request. {$e->getMessage()}", [
                 'request-id' => $this->requestId(),
