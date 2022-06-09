@@ -220,6 +220,9 @@ class AppConvertService extends Service
             {   
                 foreach ($app->purchases as $key => $purchase) {
                     $purchase->delete();
+                    $flowStepStatus = $app->stepStatuses()->first();
+                    $flowStepStatus->value = "pristine";
+                    $flowStepStatus->save();
                 }
             }
         }
