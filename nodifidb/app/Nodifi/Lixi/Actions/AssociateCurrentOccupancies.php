@@ -17,7 +17,7 @@ class AssociateCurrentOccupancies extends LixiAction
             ->filter(fn (PersonApplicant $applicant) => $this->hasFamResource($applicant->contact->currentAddress->x_ResidentialAddress))
             ->each(function (PersonApplicant $applicant) {
                 Resources::getModel('occupancies')
-                    ->fill($applicant->contact->currentAddress->toNodifi())
+                    ->fill(optional($applicant->contact->currentAddress ?? null)->toNodifi())
                     ->application()->associate($this->getApplication()->getKey())
                     ->person()->associate($this->getFamResource($applicant->uniqueID))
                     ->address()->associate($this->getFamResource($applicant->contact->currentAddress->x_ResidentialAddress))
