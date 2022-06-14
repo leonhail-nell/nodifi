@@ -61,7 +61,7 @@ class Standard extends LixiDataTransferObject
         $result .= $this->level();
         $result .= $this->unit();
         $result .= $this->streetNumber();
-        $result .= rtrim(" {$this->streetName} {$this->streetType->toNodifi()}");
+        $result .= $this->streetName();
 
         return $result;
     }
@@ -107,6 +107,21 @@ class Standard extends LixiDataTransferObject
         }
 
         return trim($result);
+    }
+
+    private function streetName(): string
+    {
+        $return = '';
+
+        if (! blank($this->streetName)) {
+            $return .= " {$this->streetName}";
+        }
+
+        if (! blank($this->streetType)) {
+            $return .= $this->streetType->toNodifi();
+        }
+
+        return $return;
     }
 
     public function streetType(): ?string

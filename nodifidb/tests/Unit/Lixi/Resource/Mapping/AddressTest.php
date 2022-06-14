@@ -3,6 +3,7 @@
 namespace Tests\Unit\Lixi\Resource\Mapping;
 
 use App\Nodifi\Lixi\Resources\Types\Address;
+use Illuminate\Foundation\Testing\Assert;
 use Tests\Unit\Lixi\Resource\MappingTest;
 
 /**
@@ -63,6 +64,28 @@ class AddressTest extends MappingTest
             'state' => null,
             'country' => null,
             'postcode' => null,
+        ], $address->toNodifi());
+    }
+
+    /** @test */
+    public function it_handles_situations_where_street_type_is_null_when_formatting_the_address()
+    {
+        $address = new Address([
+            '@AustralianPostCode' => '5037',
+            '@AustralianState' => 'SA',
+            '@Country' => 'AU',
+            'Standard' => [
+                '@Level' => '1',
+                '@StreetNumber' => '262',
+                '@StreetName' => 'Marion',
+            ],
+            '@Suburb' => 'Netley',
+            '@Type' => 'Standard',
+        ]);
+
+        Assert::assertArraySubset([
+            'street_name' => 'Marion',
+            'street_type' => null,
         ], $address->toNodifi());
     }
 }
