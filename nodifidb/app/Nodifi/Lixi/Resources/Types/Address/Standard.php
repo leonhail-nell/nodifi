@@ -46,7 +46,7 @@ class Standard extends LixiDataTransferObject
         ]));
     }
 
-    public function formatted(): string
+    public function formatted(): ?string
     {
         $result = '';
 
@@ -63,7 +63,7 @@ class Standard extends LixiDataTransferObject
         $result .= $this->streetNumber();
         $result .= $this->streetName();
 
-        return $result;
+        return ! blank($result) ? $result : null;
     }
 
     public function level(): ?string
@@ -99,7 +99,7 @@ class Standard extends LixiDataTransferObject
             $result .= ', ';
         }
 
-        return $result;
+        return ! blank($result) ? $result : null;
     }
 
     public function streetNumber(): ?string
@@ -112,22 +112,22 @@ class Standard extends LixiDataTransferObject
             $result .= " - {$this->toStreetNumber}";
         }
 
-        return trim($result);
+        return ! blank($result) ? $result : null;
     }
 
-    private function streetName(): string
+    private function streetName(): ?string
     {
-        $return = '';
+        $result = '';
 
         if (! blank($this->streetName)) {
-            $return .= " {$this->streetName}";
+            $result .= $this->streetName;
         }
 
         if (! blank($this->streetType)) {
-            $return .= $this->streetType->toNodifi();
+            $result .= " {$this->streetType()}";
         }
 
-        return $return;
+        return ! blank($result) ? $result : null;
     }
 
     public function streetType(): ?string
@@ -142,7 +142,7 @@ class Standard extends LixiDataTransferObject
             $result .= " {$this->streetSuffix->toNodifi()}";
         }
 
-        return trim($result);
+        return ! blank($result) ? $result : null;
     }
 
     public function toNodifi(): array
