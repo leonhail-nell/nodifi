@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
+use Throwable;
 
 class LixiTransactionService extends Service
 {
@@ -56,10 +57,12 @@ class LixiTransactionService extends Service
 
             $this->package = new LixiPackage(static::$request->json('lixi'));
             $this->group = Resources::getModel('groups')->find(static::$request->json('groups.id'));
-        } catch (ValidationException $e) {
+        } catch (Throwable $e) {
             Log::warning("Invalid Lixi transaction request. {$e->getMessage()}", [
                 'request-id' => $this->requestId(),
-                'errors' => $e->errors(),
+                // This could be a ValidationException or it could be some other
+                // framework exception, which we should still catch for debug.
+                'errors' => method_exists($e, 'errors') ? $e->errors() : $e->getMessage(),
             ]);
 
             // Store the *encrypted* package on disk for later review.
