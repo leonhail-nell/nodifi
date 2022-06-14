@@ -68,11 +68,17 @@ class Standard extends LixiDataTransferObject
 
     public function level(): ?string
     {
-        if (! blank($this->levelType) || ! blank($this->level)) {
-            return trim("{$this->levelType->toNodifi()} {$this->level}").PHP_EOL;
+        $result = '';
+
+        if (! blank($this->levelType)) {
+            $result .= $this->levelType->toNodifi();
         }
 
-        return null;
+        if (! blank($this->level)) {
+            $result .= $this->level.PHP_EOL;
+        }
+
+        return ! blank($result) ? $result : null;
     }
 
     public function unit(): ?string

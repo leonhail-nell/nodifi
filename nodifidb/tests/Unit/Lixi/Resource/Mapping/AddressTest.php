@@ -88,4 +88,25 @@ class AddressTest extends MappingTest
             'street_type' => null,
         ], $address->toNodifi());
     }
+
+    /** @test */
+    public function it_handles_situations_where_level_type_is_null_when_formatting_the_address()
+    {
+        $address = new Address([
+            '@AustralianPostCode' => '5037',
+            '@AustralianState' => 'SA',
+            '@Country' => 'AU',
+            'Standard' => [
+                '@Level' => '1',
+                '@StreetNumber' => '262',
+                '@StreetName' => 'Marion',
+            ],
+            '@Suburb' => 'Netley',
+            '@Type' => 'Standard',
+        ]);
+
+        Assert::assertArraySubset([
+            'street_number' => '1'.PHP_EOL.'262',
+        ], $address->toNodifi());
+    }
 }
