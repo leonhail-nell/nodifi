@@ -27,8 +27,8 @@ class NotEmployedTest extends TestCase
             '@Student' => 'No',
             '@UniqueID' => '1',
             'Income' => [
-                '@NetGovernmentBenefitsAmount' => 650.00,
-                '@NetGovernmentBenefitsFrequency' => 'Fortnightly',
+                '@GovernmentBenefitsAmount' => 650.00,
+                '@GovernmentBenefitsFrequency' => 'Fortnightly',
             ],
         ]);
 

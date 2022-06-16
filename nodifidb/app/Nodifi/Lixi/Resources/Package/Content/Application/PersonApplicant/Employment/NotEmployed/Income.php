@@ -110,8 +110,8 @@ class Income extends LixiDataTransferObject
         return collect([
             [
                 'kind' => IncomeKind::centrelink()->value,
-                'amount' => $this->netGovernmentBenefitsAmount,
-                'frequency' => $this->netGovernmentBenefitsFrequency,
+                'amount' => $this->governmentBenefitsAmount,
+                'frequency' => $this->governmentBenefitsFrequency,
             ],
             [
                 'kind' => IncomeKind::newstart()->value,

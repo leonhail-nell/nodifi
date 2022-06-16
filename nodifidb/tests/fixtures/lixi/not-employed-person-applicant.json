@@ -46,8 +46,8 @@
                 "@OnBenefits": "Yes",
                 "@Status": "Current",
                 "Income": {
-                    "@NetGovernmentBenefitsAmount": 650.0,
-                    "@NetGovernmentBenefitsFrequency": "Fortnightly"
+                    "@GovernmentBenefitsAmount": 650.0,
+                    "@GovernmentBenefitsFrequency": "Fortnightly"
                 }
             }
         },

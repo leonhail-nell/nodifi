@@ -44,8 +44,8 @@ class NotEmployedIncomeTest extends TestCase
     public function it_calculates_monthly_amount()
     {
         $income = new Income([
-            '@NetGovernmentBenefitsFrequency' => 'Fortnightly',
-            '@NetGovernmentBenefitsAmount' => 650.00,
+            '@GovernmentBenefitsFrequency' => 'Fortnightly',
+            '@GovernmentBenefitsAmount' => 650.00,
         ]);
 
         $this->assertSame(1408.33, $income->toMonthly());
@@ -55,8 +55,8 @@ class NotEmployedIncomeTest extends TestCase
     public function it_calculates_annual_amount()
     {
         $income = new Income([
-            '@NetGovernmentBenefitsFrequency' => 'Fortnightly',
-            '@NetGovernmentBenefitsAmount' => 650.00,
+            '@GovernmentBenefitsFrequency' => 'Fortnightly',
+            '@GovernmentBenefitsAmount' => 650.00,
         ]);
 
         $this->assertSame(16900.00, $income->toAnnual());
@@ -64,7 +64,7 @@ class NotEmployedIncomeTest extends TestCase
 
     public function notEmployedIncomeProvider(): iterable
     {
-        yield 'Government benefits' => ['12-2', 'NetGovernmentBenefits'];
+        yield 'Government benefits' => ['12-2', 'GovernmentBenefits'];
         yield 'Newstart' => ['12-10', 'NetNewstartAllowance'];
         yield 'Other' => ['12-11', 'NetOtherIncome'];
         yield 'Private pension' => ['12-20', 'NetPrivatePension'];
