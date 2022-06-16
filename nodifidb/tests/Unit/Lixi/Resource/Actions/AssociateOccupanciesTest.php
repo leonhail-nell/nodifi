@@ -43,6 +43,7 @@ class AssociateOccupanciesTest extends TenantedTestCase
             'end_date' => null,
             'start_date' => '2012-04-01',
             'residential_situation' => 'Renter - Agent',
+            'occupancy_situation' => 'Current',
         ])->exists());
     }
 }

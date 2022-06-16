@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Contact;
 
+use App\Nodifi\Enum\Values\OccupancySituation;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Enum\HousingStatus;
@@ -35,6 +36,16 @@ class PriorAddress extends LixiDataTransferObject
             'housingStatus' => HousingStatus::tryFrom(data_get($parameters, 'housingStatus')),
             'startDate' => $this->parseDate(data_get($parameters, 'startDate')),
         ]));
+    }
+
+    public function toNodifi(): array
+    {
+        return [
+            'housing_status' => optional($this->housingStatus)->toNodifi(),
+            'occupancy_situation' => OccupancySituation::previous()->value,
+            'start_date' => optional($this->startDate)->toDateString(),
+            'end_date' => optional($this->endDate)->toDateString(),
+        ];
     }
 
     public function references(): array

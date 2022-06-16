@@ -1,0 +1,26 @@
+<?php
+
+namespace Tests\Unit\Lixi\Resource\Mapping;
+
+use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Contact\PriorAddress;
+use Tests\Unit\Lixi\Resource\MappingTest;
+
+/**
+ * @group Lixi
+ * @group Lixi-Mapping
+ */
+class PriorAddressTest extends MappingTest
+{
+    /** @test */
+    public function it_correctly_maps_prior_address()
+    {
+        $address = new PriorAddress($this->fixture('prior-address'));
+
+        $this->assertSame([
+            'housing_status' => 'Renter - Agent',
+            'occupancy_situation' => 'Previous',
+            'start_date' => '2012-04-01',
+            'end_date' => '2020-03-25',
+        ], $address->toNodifi());
+    }
+}
