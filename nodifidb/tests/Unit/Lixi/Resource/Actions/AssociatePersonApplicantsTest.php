@@ -20,7 +20,7 @@ class AssociatePersonApplicantsTest extends TenantedTestCase
     public function it_associates_person_applicants()
     {
         $traveler = LixiTraveler::make()->setApplication(
-            FactoryHelpers::factory('applications')->create()
+            $application = FactoryHelpers::factory('applications')->state('with-loan')->create()
         )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521440')));
 
         AssociatePersonApplicants::make($traveler)->execute();
@@ -36,7 +36,12 @@ class AssociatePersonApplicantsTest extends TenantedTestCase
             'mobile_phone' => '0419845874',
             'email' => 'elliot.bloem+2@nodifi.com.au',
             'gender' => 'Other',
-        ])->whereHas('parentParts', fn (Builder $q) => $q->where('kind_id', '3-2'))->exists());
+        ])->whereHas('parentParts', fn (Builder $q) => $q->where([
+            'priority' => 1,
+            'kind_id' => '3-2',
+            'parent_partable_id' => $application->loan->getKey(),
+            'parent_partable_type' => 'loans',
+        ]))->exists());
     }
 
     /** @test */
@@ -46,7 +51,7 @@ class AssociatePersonApplicantsTest extends TenantedTestCase
         Arr::forget($fixture, 'Package.Content.Application.PersonApplicant');
 
         $traveler = LixiTraveler::make()->setApplication(
-            FactoryHelpers::factory('applications')->create()
+            $application = FactoryHelpers::factory('applications')->state('with-loan')->create()
         )->setLixiPackage(LixiPackage::make($fixture));
 
         AssociatePersonApplicants::make($traveler)->execute();
@@ -56,6 +61,8 @@ class AssociatePersonApplicantsTest extends TenantedTestCase
         ])->whereHas('parentParts', fn ($q) => $q->where([
             'priority' => 1,
             'kind_id' => '3-2',
+            'parent_partable_id' => $application->loan->getKey(),
+            'parent_partable_type' => 'loans',
         ]))->count());
     }
 
