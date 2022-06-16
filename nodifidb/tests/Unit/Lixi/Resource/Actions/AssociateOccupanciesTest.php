@@ -3,7 +3,7 @@
 namespace Tests\Unit\Lixi\Resource\Actions;
 
 use App\Http\Helpers\JsonApi\Resources;
-use App\Nodifi\Lixi\Actions\AssociateCurrentOccupancies;
+use App\Nodifi\Lixi\Actions\AssociateOccupancies;
 use App\Nodifi\Lixi\LixiPackage;
 use App\Nodifi\Lixi\LixiTraveler;
 use Tests\Concerns\FactoryHelpers;
@@ -34,7 +34,7 @@ class AssociateOccupanciesTest extends TenantedTestCase
             ($person = $application->people()->save(FactoryHelpers::factory('people')->make()))->getKey()
         );
 
-        AssociateCurrentOccupancies::make($traveler)->execute();
+        AssociateOccupancies::make($traveler)->execute();
 
         $this->assertTrue(Resources::getModel('occupancies')->where([
             'application_id' => $application->getKey(),
@@ -44,6 +44,70 @@ class AssociateOccupanciesTest extends TenantedTestCase
             'start_date' => '2012-04-01',
             'residential_situation' => 'Renter - Agent',
             'occupancy_situation' => 'Current',
+        ])->exists());
+    }
+
+    /** @test */
+    public function it_associates_previous_occupancies_with_an_application()
+    {
+        $traveler = LixiTraveler::make()->setApplication(
+            $application = FactoryHelpers::factory('applications')->create()
+        )->setLixiPackage(LixiPackage::make($this->fixture('lixi-package-car-loan')));
+
+        $traveler->setFamResource(
+            'x8248da319c2',
+            /** @var \App\Models\Application\Address $address */
+            ($address = $application->addresses()->save(FactoryHelpers::factory('addresses')->make()))->getKey()
+        );
+
+        $traveler->setFamResource(
+            'x509c626a1c2811ecaaea0242a',
+            /** @var \App\Models\Application\Person $person */
+            ($person = $application->people()->save(FactoryHelpers::factory('people')->make()))->getKey()
+        );
+
+        AssociateOccupancies::make($traveler)->execute();
+
+        $this->assertTrue(Resources::getModel('occupancies')->where([
+            'application_id' => $application->getKey(),
+            'address_id' => $address->getKey(),
+            'person_id' => $person->getKey(),
+            'end_date' => '2022-06-16',
+            'start_date' => '2021-06-16',
+            'residential_situation' => 'Renter - Agent',
+            'occupancy_situation' => 'Previous',
+        ])->exists());
+    }
+
+    /** @test */
+    public function it_associates_prior_occupancies_with_an_application()
+    {
+        $traveler = LixiTraveler::make()->setApplication(
+            $application = FactoryHelpers::factory('applications')->create()
+        )->setLixiPackage(LixiPackage::make($this->fixture('lixi-package-car-loan')));
+
+        $traveler->setFamResource(
+            'x8248da319c3',
+            /** @var \App\Models\Application\Address $address */
+            ($address = $application->addresses()->save(FactoryHelpers::factory('addresses')->make()))->getKey()
+        );
+
+        $traveler->setFamResource(
+            'x509c626a1c2811ecaaea0242a',
+            /** @var \App\Models\Application\Person $person */
+            ($person = $application->people()->save(FactoryHelpers::factory('people')->make()))->getKey()
+        );
+
+        AssociateOccupancies::make($traveler)->execute();
+
+        $this->assertTrue(Resources::getModel('occupancies')->where([
+            'application_id' => $application->getKey(),
+            'address_id' => $address->getKey(),
+            'person_id' => $person->getKey(),
+            'end_date' => '2021-06-16',
+            'start_date' => '2019-06-16',
+            'residential_situation' => 'Renter - Agent',
+            'occupancy_situation' => 'Previous',
         ])->exists());
     }
 }

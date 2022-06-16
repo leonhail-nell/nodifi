@@ -30,6 +30,19 @@
                             "@StreetNumber": "45",
                             "@StreetType": "Road"
                         }
+                    },
+                    {
+                        "@AustralianPostCode": "5037",
+                        "@AustralianState": "SA",
+                        "@Country": "AU",
+                        "@Suburb": "Netley",
+                        "@Type": "Standard",
+                        "@UniqueID": "x8248da319c3",
+                        "Standard": {
+                            "@StreetName": "Marion",
+                            "@StreetNumber": "262",
+                            "@StreetType": "Road"
+                        }
                     }
                 ],
                 "Household": [
@@ -462,12 +475,27 @@
                                 "@Number": "09876544"
                             },
                             "PreviousAddress": {
+                                "@EndDate": "2022-06-16",
+                                "@HousingStatus": "Renting",
+                                "@StartDate": "2021-06-16",
                                 "@x_ResidentialAddress": "x8248da319c2",
                                 "Duration": {
                                     "@Length": 1,
                                     "@Units": "Years"
                                 }
-                            }
+                            },
+                            "PriorAddress": [
+                                {
+                                    "@EndDate": "2021-06-16",
+                                    "@HousingStatus": "Renting",
+                                    "@StartDate": "2019-06-16",
+                                    "@x_ResidentialAddress": "x8248da319c3",
+                                    "Duration": {
+                                        "@Length": 2,
+                                        "@Units": "Years"
+                                    }
+                                }
+                            ]
                         },
                         "Employment": [
                             {

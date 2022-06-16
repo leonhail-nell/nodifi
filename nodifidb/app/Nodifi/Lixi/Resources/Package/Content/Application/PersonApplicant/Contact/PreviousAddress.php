@@ -39,7 +39,7 @@ class PreviousAddress extends LixiDataTransferObject
     public function toNodifi(): array
     {
         return [
-            'housing_status' => optional($this->housingStatus)->toNodifi(),
+            'residential_situation' => optional($this->housingStatus)->toNodifi(),
             'occupancy_situation' => OccupancySituation::previous()->value,
             'start_date' => optional($this->startDate)->toDateString(),
             'end_date' => optional($this->endDate)->toDateString(),

@@ -5,7 +5,7 @@ namespace App\Nodifi\Lixi;
 use App\Models\Application\Application;
 use App\Nodifi\Concerns\Makeable;
 use App\Nodifi\Lixi\Actions\AssociateCompanyApplicantIncome;
-use App\Nodifi\Lixi\Actions\AssociateCurrentOccupancies;
+use App\Nodifi\Lixi\Actions\AssociateOccupancies;
 use App\Nodifi\Lixi\Actions\AssociateLivingExpenses;
 use App\Nodifi\Lixi\Actions\AssociateLoan;
 use App\Nodifi\Lixi\Actions\AssociateNonRealEstateAssets;
@@ -47,7 +47,7 @@ class TransformLixi
                 AssociatePersonApplicantIncome::class,
                 AssociateCompanyApplicantIncome::class,
                 AssociateLivingExpenses::class,
-                AssociateCurrentOccupancies::class,
+                AssociateOccupancies::class,
                 BroadcastsCreation::class,
                 AssociatesCalculation::class,
             ])
