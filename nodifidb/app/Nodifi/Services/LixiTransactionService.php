@@ -9,9 +9,12 @@ use App\Nodifi\Lixi\LixiPackage;
 use App\Nodifi\Lixi\TransformLixi;
 use App\Nodifi\Service;
 use Illuminate\Http\Response;
+use Illuminate\Mail\Message;
 use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 use Throwable;
@@ -73,6 +76,20 @@ class LixiTransactionService extends Service
 
             // Re-throw so this bubbles up to the HTTP kernel for handling
             throw $e;
+        } finally {
+            if (Config::get('debug.lixi.should_email_package_request')
+                && ! blank($recipients = Config::get('debug.lixi.email_request_recipient'))
+            ) {
+                Mail::raw(
+                    static::$request->user()->toJson(JSON_PRETTY_PRINT).PHP_EOL.static::$request->getContent(),
+                    function (Message $message) use ($recipients) {
+                        $message
+                            ->from('lixi.package@nodifi.test')
+                            ->to($recipients)
+                            ->subject('Lixi package for request '.$this->requestId());
+                    }
+                );
+            }
         }
 
         return $this;
