@@ -137,8 +137,8 @@ class Income extends LixiDataTransferObject
             'bonus_monthly_net' => $this->netMonthlyBonus(),
             'commission_monthly_net' => $this->netMonthlyCommission(),
             'net_monthly_amount' => $this->netMonthlyAmount(),
-            'net_standard_pay' => $this->netSalaryAmount,
-            'income_period' => optional($this->netSalaryFrequency)->toNodifi(),
+            'net_standard_pay' => $this->grossSalaryAmount,
+            'income_period' => optional($this->grossSalaryFrequency)->toNodifi(),
             'net_income' => $this->netAnnualIncome(),
             'overtime_pay_monthly_net' => $this->netMonthlyOvertime(),
             'work_allowance_net_monthly' => $this->netMonthlyWorkAllowance(),
@@ -149,22 +149,22 @@ class Income extends LixiDataTransferObject
 
     public function netMonthlyBonus(): ?float
     {
-        return $this->toMonthly($this->netBonusFrequency, $this->netBonusAmount);
+        return $this->toMonthly($this->bonusFrequency, $this->bonusAmount);
     }
 
     public function netMonthlyAmount(): ?float
     {
-        return $this->toMonthly($this->netSalaryFrequency, $this->netSalaryAmount);
+        return $this->toMonthly($this->grossSalaryFrequency, $this->grossSalaryAmount);
     }
 
     public function netMonthlyCommission(): float
     {
-        return $this->toMonthly($this->netCommissionFrequency, $this->netCommissionAmount);
+        return $this->toMonthly($this->commissionFrequency, $this->commissionAmount);
     }
 
     public function netMonthlyOvertime(): float
     {
-        return $this->toMonthly($this->netRegularOvertimeFrequency, $this->netRegularOvertimeAmount);
+        return $this->toMonthly($this->grossRegularOvertimeFrequency, $this->grossRegularOvertimeAmount);
     }
 
     public function grossAnnualIncome(): float
@@ -175,9 +175,9 @@ class Income extends LixiDataTransferObject
     public function netAnnualIncome(): float
     {
         return collect([
-            ['frequency' => $this->netCommissionFrequency, 'amount' => $this->netCommissionAmount],
-            ['frequency' => $this->netRegularOvertimeFrequency, 'amount' => $this->netRegularOvertimeAmount],
-            ['frequency' => $this->netSalaryFrequency, 'amount' => $this->netSalaryAmount],
+            ['frequency' => $this->commissionFrequency, 'amount' => $this->commissionAmount],
+            ['frequency' => $this->grossRegularOvertimeFrequency, 'amount' => $this->grossRegularOvertimeAmount],
+            ['frequency' => $this->grossSalaryFrequency, 'amount' => $this->grossSalaryAmount],
         ])
             ->reject(fn ($income) => count(array_filter($income)) !== 2)
             ->map(fn ($income) => bcmul($income['frequency']->annualMultiplier(), $income['amount'], 3))
@@ -187,8 +187,8 @@ class Income extends LixiDataTransferObject
     public function netMonthlyWorkAllowance(): float
     {
         return collect([
-            [$this->netCarAllowanceFrequency, $this->netCarAllowanceAmount],
-            [$this->netWorkAllowanceFrequency, $this->netWorkAllowanceAmount],
+            [$this->carAllowanceFrequency, $this->carAllowanceAmount],
+            [$this->workAllowanceFrequency, $this->workAllowanceAmount],
             [$this->permanentAllowanceFrequency, $this->permanentAllowanceAmount],
         ])
             ->reject(fn ($allowance) => count(array_filter($allowance)) !== 2)

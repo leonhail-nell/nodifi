@@ -16,10 +16,10 @@ class PaygIncomeTest extends TestsTestCase
     public function it_calculates_net_monthly_work_allowance()
     {
         $income = new Income([
-            '@NetCarAllowanceAmount' => 100.00,
-            '@NetCarAllowanceFrequency' => 'Weekly',
-            '@NetWorkAllowanceAmount' => 200.00,
-            '@NetWorkAllowanceFrequency' => 'Fortnightly',
+            '@CarAllowanceAmount' => 100.00,
+            '@CarAllowanceFrequency' => 'Weekly',
+            '@WorkAllowanceAmount' => 200.00,
+            '@WorkAllowanceFrequency' => 'Fortnightly',
             '@PermanentAllowanceAmount' => 500.00,
             '@PermanentAllowanceFrequency' => 'Monthly',
         ]);
@@ -35,8 +35,8 @@ class PaygIncomeTest extends TestsTestCase
     public function it_calculates_net_monthly_salary()
     {
         $income = new Income([
-            '@NetSalaryAmount' => 500.00,
-            '@NetSalaryFrequency' => 'Weekly',
+            '@GrossSalaryAmount' => 500.00,
+            '@GrossSalaryFrequency' => 'Weekly',
         ]);
 
         $this->assertSame(2166.67, $income->netMonthlyAmount());
@@ -50,8 +50,8 @@ class PaygIncomeTest extends TestsTestCase
     public function it_calculates_net_monthly_bonus()
     {
         $income = new Income([
-            '@NetBonusAmount' => 500.00,
-            '@NetBonusFrequency' => 'Weekly',
+            '@BonusAmount' => 500.00,
+            '@BonusFrequency' => 'Weekly',
         ]);
 
         $this->assertSame(2166.67, $income->netMonthlyBonus());
@@ -65,8 +65,8 @@ class PaygIncomeTest extends TestsTestCase
     public function it_calculates_net_monthly_commission()
     {
         $income = new Income([
-            '@NetCommissionAmount' => 500.00,
-            '@NetCommissionFrequency' => 'Weekly',
+            '@CommissionAmount' => 500.00,
+            '@CommissionFrequency' => 'Weekly',
         ]);
 
         $this->assertSame(2166.67, $income->netMonthlyCommission());
@@ -80,8 +80,8 @@ class PaygIncomeTest extends TestsTestCase
     public function it_calculates_net_monthly_overtime()
     {
         $income = new Income([
-            '@NetRegularOvertimeAmount' => 500.00,
-            '@NetRegularOvertimeFrequency' => 'Weekly',
+            '@GrossRegularOvertimeAmount' => 500.00,
+            '@GrossRegularOvertimeFrequency' => 'Weekly',
         ]);
 
         $this->assertSame(2166.67, $income->netMonthlyOvertime());
@@ -91,12 +91,12 @@ class PaygIncomeTest extends TestsTestCase
     public function it_calculates_net_income()
     {
         $income = new Income([
-            '@NetCommissionAmount' => 5000.00,
-            '@NetCommissionFrequency' => 'Yearly',
-            '@NetRegularOvertimeAmount' => 500.00,
-            '@NetRegularOvertimeFrequency' => 'Weekly',
-            '@NetSalaryAmount' => 500.00,
-            '@NetSalaryFrequency' => 'Weekly',
+            '@CommissionAmount' => 5000.00,
+            '@CommissionFrequency' => 'Yearly',
+            '@GrossRegularOvertimeAmount' => 500.00,
+            '@GrossRegularOvertimeFrequency' => 'Weekly',
+            '@GrossSalaryAmount' => 500.00,
+            '@GrossSalaryFrequency' => 'Weekly',
         ]);
 
         $this->assertSame(57000.00, $income->netAnnualIncome());
@@ -110,8 +110,8 @@ class PaygIncomeTest extends TestsTestCase
     public function it_calculates_bonus_income()
     {
         $income = new Income([
-            '@NetBonusAmount' => 5000.00,
-            '@NetBonusFrequency' => 'Yearly',
+            '@BonusAmount' => 5000.00,
+            '@BonusFrequency' => 'Yearly',
         ]);
 
         $this->assertSame(416.67, $income->netMonthlyBonus());

@@ -28,7 +28,7 @@ class PaygIncomeTest extends MappingTest
             'net_standard_pay' => 500.00,
             'overtime_pay_monthly_net' => 2166.67,
             'work_allowance_net_monthly' => 166.67,
-            'gross_annual_income' => 0.00,
+            'gross_annual_income' => 26000.00,
         ], $income->toNodifi());
     }
 }
