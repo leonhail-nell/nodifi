@@ -168,7 +168,7 @@ class InitDataService extends Service
 
         $this->getExecutionTime();
          // get the commitments per lender (per term group)
-         $commitments = [];
+         $commitments = null;
          $lenderCommitment = $this->application->commitments()->whereHas('terms', function ($query) use ($term_group) {
              $query->whereHas('termGroups', function ($query2) use ($term_group) {
                  $query2->where('term_groups.slug', $term_group);
