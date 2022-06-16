@@ -16,12 +16,12 @@ class RealEstateIncomeTest extends MappingTest
         $asset = new RealEstateAsset([
             'RentalIncome' => [
                 [
-                    '@NetRentalAmountFrequency' => 'Weekly',
-                    '@NetRentalAmount' => 400.00,
+                    '@Frequency' => 'Weekly',
+                    '@RentalAmount' => 400.00,
                 ],
                 [
-                    '@NetRentalAmountFrequency' => 'Monthly',
-                    '@NetRentalAmount' => 1500.00,
+                    '@Frequency' => 'Monthly',
+                    '@RentalAmount' => 1500.00,
                 ],
             ],
         ]);

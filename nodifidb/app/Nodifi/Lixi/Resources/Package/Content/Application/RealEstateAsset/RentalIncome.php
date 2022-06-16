@@ -87,7 +87,7 @@ class RentalIncome extends LixiDataTransferObject
 
     public function toMonthly(): float
     {
-        return $this->baseToMonthly($this->netRentalAmountFrequency, $this->netRentalAmount);
+        return $this->baseToMonthly($this->frequency, $this->rentalAmount);
     }
 
     public function references(): array
