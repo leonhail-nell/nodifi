@@ -155,13 +155,21 @@ class NonRealEstateAsset extends LixiDataTransferObject implements IdentifiesOwn
     {
         return collect([
             'kind_id' => optional(data_get($this->asset(), 'type'))->assetKind(),
-            'asset_description' => ! $this->type->isOther() ? optional($this->asset())->description : null,
+            'asset_description' => $this->description(),
             'asset_value' => $this->estimatedValue(),
-            'description_other' => $this->type->isOther() ? $this->otherAsset->description : null,
+            'description_other' => optional($this->asset())->description,
             'ownership' => $this->ownership()->toArray(),
-        ])
-            ->when($this->asset(), fn (Collection $data) => $data->merge($this->asset()->toNodifi()))
-            ->toArray();
+        ])->when($this->financialAsset->accountNumber ?? false, function (Collection $data) {
+            return $data->merge($this->financialAsset->accountNumber->toNodifi());
+        })->when($this->motorVehicle, function (Collection $data) {
+            return $data->merge($this->motorVehicle->toNodifi());
+        })->when($this->financialAsset, function (Collection $data) {
+            return $data->merge($this->financialAsset->toNodifi());
+        })->when($this->toolsOfTrade, function (Collection $data) {
+            return $data->merge($this->toolsOfTrade->toNodifi());
+        })->when($this->otherAsset, function (Collection $data) {
+            return $data->merge($this->otherAsset->toNodifi());
+        })->toArray();
     }
 
     public function financialInstitution(): ?FinancialInstitution
@@ -186,6 +194,15 @@ class NonRealEstateAsset extends LixiDataTransferObject implements IdentifiesOwn
         }
 
         return data_get($this, $this->type->element());
+    }
+
+    public function description(): ?string
+    {
+        return collect()
+            ->when($this->type, fn (Collection $c) => $c->merge($this->type->toNodifi()))
+            ->when($type = optional($this->asset())->type, fn (Collection $c) => $c->merge($type->toNodifi()))
+            ->unique()
+            ->implode(' - ') ?: null;
     }
 
     public function estimatedValue(): ?float
