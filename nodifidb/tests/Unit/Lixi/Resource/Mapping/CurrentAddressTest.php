@@ -18,6 +18,7 @@ class CurrentAddressTest extends MappingTest
 
         $this->assertSame([
             'residential_situation' => 'Renter - Agent',
+            'occupancy_situation' => 'Current',
             'start_date' => '2012-04-01',
         ], $address->toNodifi());
     }

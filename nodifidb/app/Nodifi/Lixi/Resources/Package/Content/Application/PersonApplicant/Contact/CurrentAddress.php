@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Contact;
 
+use App\Nodifi\Enum\Values\OccupancySituation;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Enum\HousingStatus;
 use App\Nodifi\Lixi\LixiDataTransferObject;
@@ -40,6 +41,7 @@ class CurrentAddress extends LixiDataTransferObject
     {
         return [
             'residential_situation' => optional($this->housingStatus)->toNodifi(),
+            'occupancy_situation' => OccupancySituation::current()->value,
             'start_date' => optional($this->startDate)->toDateString(),
         ];
     }
