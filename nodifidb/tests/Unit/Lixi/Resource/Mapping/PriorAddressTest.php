@@ -17,7 +17,7 @@ class PriorAddressTest extends MappingTest
         $address = new PriorAddress($this->fixture('prior-address'));
 
         $this->assertSame([
-            'housing_status' => 'Renter - Agent',
+            'residential_situation' => 'Renter - Agent',
             'occupancy_situation' => 'Previous',
             'start_date' => '2012-04-01',
             'end_date' => '2020-03-25',
