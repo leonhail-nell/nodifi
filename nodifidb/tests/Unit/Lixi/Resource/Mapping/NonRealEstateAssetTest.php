@@ -19,7 +19,7 @@ class NonRealEstateAssetTest extends MappingTest
 
         Assert::assertArraySubset([
             'kind_id' => '10-4',
-            'asset_description' => null,
+            'asset_description' => 'Financial Asset - Savings Account',
             'asset_value' => 10000.00,
             'description_other' => null,
             'ownership' => [
@@ -40,7 +40,7 @@ class NonRealEstateAssetTest extends MappingTest
 
         Assert::assertArraySubset([
             'kind_id' => '10-26',
-            'asset_description' => null,
+            'asset_description' => 'Other',
             'asset_value' => 150.00,
             'description_other' => 'Vaccum',
             'ownership' => [
