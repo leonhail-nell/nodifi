@@ -91,7 +91,6 @@ class IncomeTest extends TenantedTestCase
         });
 
         $response = $this
-            ->withoutExceptionHandling()
             ->postJson(route('run-service', 'lixi-transaction'), [
                 'lixi' => $this->fixture('lixi/package/mycrm-2521440'),
                 'groups' => [
