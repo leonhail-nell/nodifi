@@ -17,12 +17,12 @@ class RealEstateAssetTest extends TestCase
         $asset = new RealEstateAsset([
             'RentalIncome' => [
                 [
-                    '@NetRentalAmount' => 500.00,
-                    '@NetRentalAmountFrequency' => 'Weekly',
+                    '@RentalAmount' => 500.00,
+                    '@Frequency' => 'Weekly',
                 ],
                 [
-                    '@NetRentalAmount' => 500.00,
-                    '@NetRentalAmountFrequency' => 'Monthly',
+                    '@RentalAmount' => 500.00,
+                    '@Frequency' => 'Monthly',
                 ],
             ],
         ]);

@@ -15,8 +15,8 @@ class RentalIncomeTest extends TestCase
     public function it_calculates_monthly_rental_income()
     {
         $income = new RentalIncome([
-            '@NetRentalAmount' => 500.00,
-            '@NetRentalAmountFrequency' => 'Weekly',
+            '@RentalAmount' => 500.00,
+            '@Frequency' => 'Weekly',
         ]);
 
         $this->assertSame(2166.67, $income->toMonthly());
