@@ -106,6 +106,7 @@ class SelfEmployed extends LixiDataTransferObject
                 'kind_id' => IncomeKind::selfEmployed()->value,
                 'employment_job_status' => EmploymentJobStatus::selfEmployedSoleTrader()->value,
                 'income_period' => Frequency::annual()->value,
+                'nature_of_business' => $this->business->industry,
             ]))
             ->toArray();
     }

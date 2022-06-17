@@ -20,18 +20,18 @@ class AssociatePersonApplicantIncome extends LixiAction
             ->transform(function ($income) {
                 $kind = Income::tryFrom(Arr::get($income, 'kind_id'));
 
-                $isSelfEmployed = optional($kind)->isSelfEmployed() ?: false;
+                $isPAYG = optional($kind)->isPAYGEmployment() ?: false;
                 $employer = $this->employer($income);
                 $contact = $this->contactPerson($employer);
 
                 $this->associateIncome(array_merge(Arr::except($income, ['employer_id']), [
                     'abn' => $employer->ABN ?? null,
                     'address_id' => $contact->contact->x_Address ?? null,
-                    'business_name' => $isSelfEmployed ? ($employer->businessName ?? null) : null,
-                    'contact_person_direct_mobile' => $contact->contact->mobile->number ?? null,
-                    'employment_contact_phone' => optional($contact->contact)->number(),
-                    'employer_name' => $employer->companyName ?? null,
-                    'employment_contact_person' => $contact->name(),
+                    'business_name' => ! $isPAYG ? ($employer->businessName ?? null) : null,
+                    'contact_person_direct_mobile' => ! $isPAYG ? ($contact->contact->mobile->number ?? null) : null,
+                    'employment_contact_phone' => $isPAYG ? optional($contact->contact)->number() : null,
+                    'employer_name' => $isPAYG ? ($employer->companyName ?? null) : null,
+                    'employment_contact_person' => $isPAYG ? $contact->name() : null,
                 ]));
             });
     }

@@ -11,7 +11,7 @@ use Tests\TenantedTestCase;
 class AssociatePersonApplicantIncomeTest extends TenantedTestCase
 {
     /** @test */
-    public function it_associates_the_employer_address()
+    public function it_associates_the_payg_employer_details()
     {
         $traveler = LixiTraveler::make()->setApplication(
             $application = FactoryHelpers::factory('applications')->create()
@@ -25,7 +25,37 @@ class AssociatePersonApplicantIncomeTest extends TenantedTestCase
         AssociatePersonApplicantIncome::make($traveler)->execute();
 
         $this->assertTrue(
-            $application->incomes()->where('address_id', $address->getKey())->exists()
+            $application->incomes()->where([
+                'address_id' => $address->getKey(),
+                'employment_contact_phone' => '61400000111',
+                'employer_name' => 'Nodifi Pty Ltd',
+                'employment_contact_person' => 'Nodifi Pty Ltd Mutton',
+            ])->exists()
+        );
+    }
+
+    /** @test */
+    public function it_associates_the_self_employed_address()
+    {
+        $traveler = LixiTraveler::make()->setApplication(
+            $application = FactoryHelpers::factory('applications')->create()
+        )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521440')));
+
+        $traveler->setFamResource(
+            'Address_6460337',
+            ($address = $application->addresses()->save(FactoryHelpers::factory('addresses')->make()))->getKey()
+        );
+
+        AssociatePersonApplicantIncome::make($traveler)->execute();
+
+        $this->assertTrue(
+            $application->incomes()->where([
+                'address_id' => $address->getKey(),
+                'business_name' => 'Kick Butt Enterprises Pty Ltd',
+                'abn' => '82608769409',
+                'contact_person_direct_mobile' => '61400000000',
+                'nature_of_business' => 'Kick Butt Enterprises Pty Ltd',
+            ])->exists()
         );
     }
 }
