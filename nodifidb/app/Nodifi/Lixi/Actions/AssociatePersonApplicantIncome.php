@@ -4,6 +4,8 @@ namespace App\Nodifi\Lixi\Actions;
 
 use App\Nodifi\Enum\Kinds\Income;
 use App\Nodifi\Lixi\Concerns\AssociatesIncome;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedCompany;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedPerson;
 use Illuminate\Support\Arr;
 
 class AssociatePersonApplicantIncome extends LixiAction
@@ -18,39 +20,38 @@ class AssociatePersonApplicantIncome extends LixiAction
             ->transform(function ($income) {
                 $kind = Income::tryFrom(Arr::get($income, 'kind_id'));
 
-                $isPAYG = optional($kind)->isPAYGEmployment() ?: false;
                 $isSelfEmployed = optional($kind)->isSelfEmployed() ?: false;
+                $employer = $this->employer($income);
+                $contact = $this->contactPerson($employer);
 
                 $this->associateIncome(array_merge(Arr::except($income, ['employer_id']), [
-                    'abn' => $this->employer($income, 'ABN'),
-                    'business_name' => $isSelfEmployed ? $this->employer($income, 'businessName') : null,
-                    'contact_person_direct_mobile' => $this->contactPerson($income, 'contact.mobile.number'),
-                    'employment_contact_phone' => $this->contactPerson($income, 'contact.officePhone.number'),
-                    'employer_name' => $isPAYG ? $this->contactPerson($income, 'businessName') : null,
-                    'employment_contact_person' => $isPAYG ? optional($this->contactPerson($income, 'personName'))->name() : null,
+                    'abn' => $employer->ABN ?? null,
+                    'business_name' => $isSelfEmployed ? ($employer->businessName ?? null) : null,
+                    'contact_person_direct_mobile' => $contact->contact->mobile->number ?? null,
+                    'employment_contact_phone' => optional($contact->contact)->number(),
+                    'employer_name' => $employer->companyName ?? null,
+                    'employment_contact_person' => $contact->name(),
                 ]));
             });
     }
 
-    private function employer(?array $income, ?string $key): ?string
+    private function employer(?array &$income): ?RelatedCompany
     {
         if (blank($income)) {
             return null;
         }
 
-        if (blank($employer = $this->getPackage()->resource(Arr::get($income, 'employer_id')))) {
-            return null;
-        }
-
-        return Arr::get($employer, $key);
+        return $this->getPackage()->resource(Arr::pull($income, 'employer_id'));
     }
 
-    private function contactPerson(?array $employer, string $key): ?string
+    private function contactPerson(?RelatedCompany $relatedCompany): ?RelatedPerson
     {
-        if (blank($employer) || blank($key)) {
+        if (blank($relatedCompany)) {
             return null;
         }
 
-        return $this->getPackage()->resource(Arr::get($employer, "contact.contactPerson.x_ContactPerson.{$key}"));
+        return $this->getPackage()->resource(
+            $relatedCompany->contact->contactPerson->x_ContactPerson
+        );
     }
 }
