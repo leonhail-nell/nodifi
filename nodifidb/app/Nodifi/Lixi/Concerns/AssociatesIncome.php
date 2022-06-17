@@ -4,13 +4,10 @@ namespace App\Nodifi\Lixi\Concerns;
 
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Income;
-use App\Nodifi\Lixi\LixiTraveler;
 use Illuminate\Support\Arr;
 
 trait AssociatesIncome
 {
-    protected LixiTraveler $traveler;
-
     protected function associateIncome(array $income): void
     {
         $incomeableType = $this->identifyFamResourceType($income);
@@ -62,6 +59,7 @@ trait AssociatesIncome
             return null;
         }
 
-        return $this->traveler->getFamResource($id);
+        return $this->getFamResource($id);
     }
+
 }
