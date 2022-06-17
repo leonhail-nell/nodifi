@@ -37,6 +37,33 @@ class Contact extends LixiDataTransferObject
         ]));
     }
 
+    public function number(): ?string
+    {
+        // If the contact defines a preferred contact method, try and fetch that
+        if ($this->preferredContact &&
+            ! $this->preferredContact->isEmail() &&
+            ($number = data_get($this, $this->preferredContact->label))
+        ) {
+            /* @var \App\Nodifi\Lixi\Resources\Types\Phone $number */
+            return $number->number;
+        }
+
+        // Otherwise, try mobile, then work, and home phones
+        if ($this->mobile) {
+            return $this->mobile->number;
+        }
+
+        if ($this->workPhone) {
+            return $this->workPhone->number;
+        }
+
+        if ($this->homePhone) {
+            return $this->homePhone->number;
+        }
+
+        return null;
+    }
+
     public function references(): array
     {
         return [
