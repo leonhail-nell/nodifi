@@ -43,4 +43,9 @@ class RelatedPerson extends LixiDataTransferObject
             'dateOfBirth' => $this->parseDate(data_get($parameters, 'dateOfBirth')),
         ]));
     }
+
+    public function name(): ?string
+    {
+        return $this->personName->name();
+    }
 }
