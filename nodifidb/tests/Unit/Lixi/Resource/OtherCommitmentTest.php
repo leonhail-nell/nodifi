@@ -28,6 +28,19 @@ class OtherCommitmentTest extends TestCase
         $this->assertSame($monthly, $repayment->toMonthly());
     }
 
+    /**
+     * @test
+     * @dataProvider accommodationExpenseProvider
+     */
+    public function it_identifies_accommodation_expenses(string $category, bool $isAccommodation)
+    {
+        $repayment = new OtherCommitment([
+            '@Category' => $category,
+        ]);
+
+        $this->assertSame($isAccommodation, $repayment->isAccommodation());
+    }
+
     public function repaymentFrequencyProvider(): iterable
     {
         yield 'Daily' => ['Daily', 5.00, 152.08];
@@ -39,5 +52,12 @@ class OtherCommitmentTest extends TestCase
         yield 'Seasonal' => ['Seasonal', 120.00, 10.00];
         yield 'Weekly' => ['Weekly', 500, 2166.67];
         yield 'Yearly' => ['Yearly', 120.00, 10.00];
+    }
+
+    public function accommodationExpenseProvider(): iterable
+    {
+        yield 'Rent' => ['Rent', true];
+        yield 'Board' => ['Board', true];
+        yield 'Child Maintenance' => ['Child Maintenance', false];
     }
 }

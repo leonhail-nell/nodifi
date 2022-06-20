@@ -59,4 +59,31 @@ class AssociateOtherCommitmentTest extends TenantedTestCase
             'payment_amount' => 50.00,
         ])->whereHas('people', fn ($q) => $q->where('id', $person->getKey()))->count());
     }
+
+    /** @test */
+    public function it_associates_rent_and_board_correctly()
+    {
+        $traveler = LixiTraveler::make()->setApplication(
+            $application = FactoryHelpers::factory('applications')->create()
+        )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-139e55a5-88a7-47da-9acc-791154740d5e-rent-and-board')));
+
+        $traveler->setFamResource(
+            'Family_5163228',
+            ($person = $application->people()->save(FactoryHelpers::factory('people')->make()))->getKey()
+        );
+
+        AssociateOtherCommitments::make($traveler)->execute();
+
+        $this->assertSame(1, $person->expenses()->where([
+            'kind_id' => '11-3',
+            'payment_frequency' => 'Monthly',
+            'payment_amount' => 28.00,
+        ])->whereHas('people', fn ($q) => $q->where('id', $person->getKey()))->count());
+
+        $this->assertSame(1, $person->expenses()->where([
+            'kind_id' => '11-8',
+            'payment_frequency' => 'Monthly',
+            'payment_amount' => 7.00,
+        ])->whereHas('people', fn ($q) => $q->where('id', $person->getKey()))->count());
+    }
 }

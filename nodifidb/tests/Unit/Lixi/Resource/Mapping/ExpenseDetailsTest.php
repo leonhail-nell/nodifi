@@ -53,6 +53,7 @@ class ExpenseDetailsTest extends MappingTest
         $this->assertSame([
             'living_expenses' => [],
             'other_commitments' => [],
+            'accommodation_expenses' => [],
         ], $expenseDetails->toNodifi());
     }
 }

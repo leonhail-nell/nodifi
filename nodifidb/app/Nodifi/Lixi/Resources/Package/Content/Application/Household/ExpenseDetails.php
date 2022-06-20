@@ -44,6 +44,7 @@ class ExpenseDetails extends LixiDataTransferObject
         return [
             'living_expenses' => $this->monthlyLivingExpenses()->toArray(),
             'other_commitments' => $this->otherMonthlyCommitments()->toArray(),
+            'accommodation_expenses' => $this->accommodationExpenses()->toArray(),
         ];
     }
 
@@ -65,7 +66,8 @@ class ExpenseDetails extends LixiDataTransferObject
     public function otherMonthlyCommitments(): Collection
     {
         return collect($this->otherCommitment)
-            ->groupBy(fn (OtherCommitment $expense) => $expense->ownership()->keys()->first())
+            ->reject->isAccommodation()
+            ->groupBy(fn (OtherCommitment $commitment) => $commitment->ownership()->keys()->implode(','))
             ->map(fn (Collection $expenses) => $expenses
                 ->groupBy(fn (OtherCommitment $expense) => optional($expense->category)->toNodifi())
                 ->map->bcsum(fn (OtherCommitment $expense) => $expense->toMonthly())
@@ -75,5 +77,10 @@ class ExpenseDetails extends LixiDataTransferObject
                     'payment_amount' => $expenses->bcsum(fn (OtherCommitment $expense) => $expense->toMonthly()),
                 ])
             );
+    }
+
+    public function accommodationExpenses(): Collection
+    {
+        return collect($this->otherCommitment)->filter->isAccommodation();
     }
 }

@@ -67,4 +67,12 @@ class OtherCommitment extends LixiDataTransferObject
     {
         return $this->baseToMonthly($this->frequency, $this->amount);
     }
+
+    public function isAccommodation(): bool
+    {
+        return in_array($this->category, [
+            OtherCommitmentCategory::rent(),
+            OtherCommitmentCategory::board(),
+        ]);
+    }
 }
