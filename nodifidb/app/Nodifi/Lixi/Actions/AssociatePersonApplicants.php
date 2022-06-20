@@ -9,6 +9,7 @@ use App\Nodifi\Enum\Kinds\Part as PartKind;
 use App\Nodifi\Enum\Kinds\Person as PersonKind;
 use App\Nodifi\Lixi\Resources\Contracts\UniquelyIdentifiable;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\ProofOfIdentity;
 
 class AssociatePersonApplicants extends LixiAction
 {
@@ -46,6 +47,13 @@ class AssociatePersonApplicants extends LixiAction
             if ($household = $this->getPackage()->resource($applicant->x_Household)) {
                 $data = array_merge($data, $household->toNodifi());
             }
+
+            collect($applicant->proofOfIdentity)
+                ->filter(fn (ProofOfIdentity $proof) => $proof->isAustralianDriversLicence() || $proof->isPassport())
+                ->map->toNodifi()
+                ->each(function ($proof) use (&$data) {
+                    $data = array_merge($data, $proof);
+                });
         });
     }
 

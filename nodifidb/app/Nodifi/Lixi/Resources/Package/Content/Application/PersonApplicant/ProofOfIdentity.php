@@ -14,12 +14,17 @@ use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\ProofOfIdentity\MedicareCard;
 use Carbon\CarbonImmutable;
+use Illuminate\Support\Collection;
 
 class ProofOfIdentity extends LixiDataTransferObject
 {
     use ParsesDates;
     use Sequenced;
     use UniquelyIdentified;
+
+    public const AUSTRALIAN_DRIVERS_LICENCE = 'Drivers Licence Australia';
+
+    public const AUSTRALIAN_PASSPORT = 'Passport Australia';
 
     public ?AuState $australianStateOfIssue;
 
@@ -99,11 +104,69 @@ class ProofOfIdentity extends LixiDataTransferObject
         ]));
     }
 
+    public function toNodifi(): array
+    {
+        return collect()
+            ->when($this->isAustralianDriversLicence(), fn (Collection $collection) => $collection->merge($this->australianDriversLicence()))
+            ->when($this->isPassport(), fn (Collection $collection) => $collection->merge($this->passport()))
+            ->toArray();
+    }
+
+    public function isAustralianDriversLicence(): bool
+    {
+        return $this->documentType->isAustralianDriversLicence()
+            || ($this->documentType->isOther() && $this->otherDescription === static::AUSTRALIAN_DRIVERS_LICENCE);
+    }
+
+    public function isPassport(): bool
+    {
+        if ($this->documentType->isAustralianPassport()) {
+            return true;
+        }
+
+        if ($this->documentType->isInternationalPassport()) {
+            return true;
+        }
+
+        if ($this->documentType->isOther() && $this->otherDescription === static::AUSTRALIAN_PASSPORT) {
+            return true;
+        }
+
+        return false;
+    }
+
+    public function stateOfIssue(): ?AuState
+    {
+        if ($this->australianStateOfIssue) {
+            return $this->australianStateOfIssue;
+        }
+
+        return AuState::tryFrom($this->placeOfIssue);
+    }
+
     public function references(): array
     {
         return [
             'x_AddressOnDocument',
             'x_LocationDocumentVerified',
+        ];
+    }
+
+    private function australianDriversLicence(): array
+    {
+        return [
+            'drivers_licence_number' => $this->documentNumber,
+            'drivers_licence_state' => $this->stateOfIssue()->toNodifi(),
+            'drivers_licence_card_number' => null,
+            'drivers_licence_expiry' => $this->expiryDate->toDateString(),
+        ];
+    }
+
+    private function passport(): array
+    {
+        return [
+            'passport_number' => $this->documentNumber,
+            'passport_expiry' => $this->expiryDate->toDateString(),
         ];
     }
 }

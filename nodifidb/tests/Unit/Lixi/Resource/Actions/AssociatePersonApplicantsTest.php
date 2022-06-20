@@ -80,4 +80,29 @@ class AssociatePersonApplicantsTest extends TenantedTestCase
 
         $this->assertSame(0, $traveler->getApplication()->people()->count());
     }
+
+    /** @test */
+    public function it_associates_proof_of_identity()
+    {
+        $traveler = LixiTraveler::make()->setApplication(
+            $application = FactoryHelpers::factory('applications')->state('with-loan')->create()
+        )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521440')));
+
+        AssociatePersonApplicants::make($traveler)->execute();
+
+        $this->assertTrue($traveler->getApplication()->people()->where([
+            'kind_id' => '4-2',
+            'drivers_licence_number' => 'BT12234',
+            'drivers_licence_state' => 'South Australia',
+            'drivers_licence_card_number' => null,
+            'drivers_licence_expiry' => '2023-11-03',
+            'passport_number' => '987665',
+            'passport_expiry' => '2022-09-07',
+        ])->whereHas('parentParts', fn (Builder $q) => $q->where([
+            'priority' => 1,
+            'kind_id' => '3-2',
+            'parent_partable_id' => $application->loan->getKey(),
+            'parent_partable_type' => 'loans',
+        ]))->exists());
+    }
 }
