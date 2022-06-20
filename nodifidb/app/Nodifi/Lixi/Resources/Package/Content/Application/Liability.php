@@ -8,7 +8,6 @@ use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\Enum\ClearingFromOtherSource;
 use App\Nodifi\Lixi\Enum\ClearingFromThisLoan;
 use App\Nodifi\Lixi\Enum\CreditCardType;
-use App\Nodifi\Lixi\Enum\FrequencyFull;
 use App\Nodifi\Lixi\Enum\InterestChargeFrequency;
 use App\Nodifi\Lixi\Enum\LiabilityType;
 use App\Nodifi\Lixi\Enum\NccpStatus;
@@ -251,10 +250,10 @@ class Liability extends LixiDataTransferObject implements IdentifiesOwnership
     {
         return collect([
             'kind_id' => optional($this->type)->liabilityKind(),
+            'amount_owing' => $this->outstandingBalance,
             'to_be_paid_out' => optional($this->clearingFromThisLoan)->toNodifi(),
             'financial_institution' => optional($this->accountNumber)->financialInstitutionName(),
-            'payment_amount' => $this->monthlyRepaymentAmount(),
-            'payment_frequency' => FrequencyFull::monthly()->toNodifi(),
+            'other_institution' => optional($this->accountNumber)->otherFIName,
         ])->when(
             $this->type->equals(
                 LiabilityType::creditCard(),
