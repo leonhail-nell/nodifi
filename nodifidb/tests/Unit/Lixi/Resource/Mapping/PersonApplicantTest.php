@@ -23,7 +23,7 @@ class PersonApplicantTest extends MappingTest
             'middle_name' => 'Lewis',
             'last_name' => 'Bloem',
             'date_of_birth' => null,
-            'primary_country_of_citizenship' => 'AU',
+            'primary_country_of_citizenship' => 'Australia',
             'gender' => 'Male',
             'marital_status' => 'Married',
             'email' => 'elliot.bloem+1@nodifi.com.au',

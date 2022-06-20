@@ -23,7 +23,7 @@ class AddressTest extends MappingTest
             'street_type' => 'Road',
             'suburb' => 'Stirling',
             'state' => 'South Australia',
-            'country' => 'AU',
+            'country' => 'Australia',
             'postcode' => '5152',
         ], $address->toNodifi());
     }
@@ -39,7 +39,7 @@ class AddressTest extends MappingTest
             'street_type' => 'Road',
             'suburb' => 'Stirling',
             'state' => 'South Australia',
-            'country' => 'AU',
+            'country' => 'Australia',
             'postcode' => '5152',
         ], $address->toNodifi());
     }

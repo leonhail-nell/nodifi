@@ -2,7 +2,9 @@
 
 namespace App\Nodifi\Lixi\Enum;
 
+use App\Nodifi\Enum\Values\Country;
 use App\Nodifi\Lixi\Enum;
+use Throwable;
 
 /**
  * @method static self AD()
@@ -509,6 +511,47 @@ use App\Nodifi\Lixi\Enum;
  */
 class CountryCode extends Enum
 {
+    public function toNodifi(): ?string
+    {
+        $mapped = [
+            'AX' => 'Åland Islands',
+            'BS' => 'Bahamas',
+            'CV' => 'Cape Verde',
+            'CC' => 'Cocos [Keeling] Islands',
+            'CG' => 'Congo (Brazzaville)',
+            'CD' => 'Congo (Kinshasa)',
+            'CI' => "Cote d'Ivoire",
+            'CZ' => 'Czech Republic',
+            'GM' => 'Gambia, The',
+            'GW' => 'Buinea-Bissau',
+            'KP' => 'Korea, North',
+            'KR' => 'Korea, South',
+            'LA' => 'Laos',
+            'MO' => 'Macau',
+            'MM' => 'Myanmar [Burma]',
+            'PS' => 'Palestinian Territories',
+            'PN' => 'Pitcairn Islands',
+            'RE' => 'Réunion',
+            'RU' => 'Russia',
+            'BL' => 'Saint Barthélemy',
+            'SH' => 'Saint Helena',
+            'MF' => 'Saint Martin',
+            'ST' => 'São Tomé and Príncipe',
+            'SS' => 'Sudan',
+            'SY' => 'Syria',
+            'TZ' => 'Tanzania',
+            'TL' => 'Timor-Leste',
+            'GB' => 'United Kingdom',
+            'VN' => 'Vietnam',
+        ][$this->label] ?? null;
+
+        try {
+            return Country::from($mapped ?: $this->value)->value;
+        } catch (Throwable $e) {
+            return Country::unknownOrInvalidRegion()->value;
+        }
+    }
+
     protected static function values(): array
     {
         return [
