@@ -2,41 +2,80 @@
 
 namespace App\Nodifi\Lixi\Actions;
 
+use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Expense;
+use App\Models\Application\Person;
+use App\Nodifi\Enum\Kinds\Expense as ExpenseKind;
 use App\Nodifi\Enum\Values\Frequency;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\Household\ExpenseDetails\OtherCommitment;
 use Illuminate\Support\Collection;
 
 class AssociateOtherCommitments extends LixiAction
 {
     public function execute(): void
     {
-        $this->expenses()->each(function (Collection $data, string $person) {
-            $expense = $this->createExpenseResource($data);
+        $this->associateOtherExpenses();
 
-            foreach ($data->except(['kind_id', 'payment_amount', 'payment_frequency'])->reject(fn ($value, $key) => blank($key)) as $key => $value) {
-                $expense->{$key} = bcadd($expense->{$key}, $value, 2);
-                $expense->payment_amount = bcadd($expense->payment_amount, $value, 2);
-            }
+        $this->associateAccommodationExpenses();
+    }
+
+    private function associateOtherExpenses(): void
+    {
+        $this->otherExpenses()->each(function (Collection $data, string $people) {
+            $expense = $this->createExpenseResource(ExpenseKind::livingExpenses()->value);
+
+            $data
+                ->except(['kind_id', 'payment_frequency', 'payment_amount'])
+                ->each(function ($amount, $field) use ($expense) {
+                    $expense->{$field} = bcadd($expense->{$field}, $amount, 2);
+                    $expense->payment_amount = bcadd($expense->payment_amount, $amount, 2);
+                });
+
+            collect(explode(',', $people))
+                ->filter(fn ($owner) => $this->hasFamResource($owner))
+                ->each(fn ($owner) => $expense->people()->attach($this->getFamResource($owner)));
 
             $expense->save();
-
-            if ($person = $this->getFamResource($person)) {
-                $expense->people()->attach($person);
-            }
         });
     }
 
-    private function expenses(): Collection
+    private function associateAccommodationExpenses(): void
+    {
+        $this->accommodationExpenses()->each(function (OtherCommitment $commitment) {
+            $expense = $this->createExpenseResource($commitment->category->expenseKind());
+
+            $expense->payment_amount = bcadd($expense->payment_amount, $commitment->toMonthly(), 2);
+
+            $commitment
+                ->ownership()
+                ->keys()
+                ->filter(fn ($owner) => $this->hasFamResource($owner))
+                ->map(fn ($owner) => Resources::getModel('people')->forceFill(['id' => $this->getFamResource($owner)]))
+                ->each(fn (Person $person) => $expense->people()->attach($person));
+
+            $expense->save();
+        });
+    }
+
+    private function otherExpenses(): Collection
     {
         return collect($this->getPackage()->application()->household)
             ->pluck('expenseDetails')
-            ->map->otherMonthlyCommitments()
-            ->flatMap(fn (Collection $expenses) => $expenses);
+            ->flatMap->otherMonthlyCommitments();
     }
 
-    private function createExpenseResource(Collection $data): Expense
+    private function accommodationExpenses(): Collection
     {
-        return $this->getApplication()->expenses()->updateOrCreate($data->only('kind_id')->toArray(), [
+        return collect($this->getPackage()->application()->household)
+            ->pluck('expenseDetails')
+            ->flatMap->accommodationExpenses();
+    }
+
+    private function createExpenseResource(string $kindId): Expense
+    {
+        return $this->getApplication()->expenses()->updateOrCreate([
+            'kind_id' => $kindId,
+        ], [
             'payment_frequency' => Frequency::monthly()->value,
         ]);
     }
