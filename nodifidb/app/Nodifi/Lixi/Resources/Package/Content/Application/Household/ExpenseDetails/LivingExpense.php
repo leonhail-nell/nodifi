@@ -43,8 +43,12 @@ class LivingExpense extends LixiDataTransferObject implements IdentifiesOwnershi
     {
         $parameters = $this->normalise($parameters);
 
+        if (! ($category = LivingExpenseCategory::tryFrom(data_get($parameters, 'description')))) {
+            $category = LivingExpenseCategory::tryFrom(data_get($parameters, 'category'));
+        }
+
         parent::__construct(array_merge($parameters, [
-            'category' => LivingExpenseCategory::tryFrom(data_get($parameters, 'category')),
+            'category' => $category,
             'endDate' => $this->parseDate(data_get($parameters, 'endDate')),
             'frequency' => FrequencyFull::tryFrom(data_get($parameters, 'frequency')),
             'startDate' => $this->parseDate(data_get($parameters, 'startDate')),

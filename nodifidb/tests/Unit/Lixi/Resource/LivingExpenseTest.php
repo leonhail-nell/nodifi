@@ -35,6 +35,22 @@ class LivingExpenseTest extends MappingTest
         $this->assertSame($expectedValue, $livingExpense->toMonthly());
     }
 
+    /**
+     * @test
+     * @dataProvider myCrmLivingExpenseProvider
+     */
+    public function it_correctly_maps_mycrm_lixi_living_expenses(string $description)
+    {
+        $livingExpense = new LivingExpense([
+            '@Description' => $description,
+            '@Amount' => 100.00,
+            '@Frequency' => 'Monthly',
+        ]);
+
+        $this->assertTrue($livingExpense->category->equals(LivingExpenseCategory::from($description)));
+        $this->assertSame(100.00, $livingExpense->toMonthly());
+    }
+
     public function livingExpenseProvider(): iterable
     {
         yield 'Daily internet' => [
@@ -93,5 +109,50 @@ class LivingExpenseTest extends MappingTest
             'living_insurance',
             175.00,
         ];
+    }
+
+    public function myCrmLivingExpenseProvider(): iterable
+    {
+        yield 'bodyCorporate' => ['bodyCorporate'];
+        yield 'buildingInsurance' => ['buildingInsurance'];
+        yield 'childCare' => ['childCare'];
+        yield 'cinemaConcertsMemberships' => ['cinemaConcertsMemberships'];
+        yield 'clothingFootwear' => ['clothingFootwear'];
+        yield 'contentsInsurance' => ['contentsInsurance'];
+        yield 'cosmetics' => ['cosmetics'];
+        yield 'councilRates' => ['councilRates'];
+        yield 'diningOut' => ['diningOut'];
+        yield 'dryCleaning' => ['dryCleaning'];
+        yield 'electricityGas' => ['electricityGas'];
+        yield 'furnishingsElectrical' => ['furnishingsElectrical'];
+        yield 'gambling' => ['gambling'];
+        yield 'giftsMiscellaneous' => ['giftsMiscellaneous'];
+        yield 'gymSports' => ['gymSports'];
+        yield 'higherEducationVocationalTrainingexcludingHECSHELP' => ['higherEducationVocationalTrainingexcludingHECSHELP'];
+        yield 'homeMobilePhone' => ['homeMobilePhone'];
+        yield 'homeOperation' => ['homeOperation'];
+        yield 'homeRepairs' => ['homeRepairs'];
+        yield 'incomeProtection' => ['incomeProtection'];
+        yield 'internetPayTVMediaStreamingSubscriptions' => ['internetPayTVMediaStreamingSubscriptions'];
+        yield 'lifeInsurance' => ['lifeInsurance'];
+        yield 'medicalHealth' => ['medicalHealth'];
+        yield 'naturalTherapies' => ['naturalTherapies'];
+        yield 'personalCare' => ['personalCare'];
+        yield 'petrol' => ['petrol'];
+        yield 'pets' => ['pets'];
+        yield 'privateSchoolCosts' => ['privateSchoolCosts'];
+        yield 'publicSchoolCosts' => ['publicSchoolCosts'];
+        yield 'publicTransport' => ['publicTransport'];
+        yield 'registration' => ['registration'];
+        yield 'regularDonations' => ['regularDonations'];
+        yield 'repairsMaintenance' => ['repairsMaintenance'];
+        yield 'runningCosts' => ['runningCosts'];
+        yield 'taxiRideSharing' => ['taxiRideSharing'];
+        yield 'tollsParkingetc' => ['tollsParkingetc'];
+        yield 'travelHolidays' => ['travelHolidays'];
+        yield 'vehicleInsurance' => ['vehicleInsurance'];
+        yield 'vehicleMaintenance' => ['vehicleMaintenance'];
+        yield 'voluntarySuper' => ['voluntarySuper'];
+        yield 'waterSewer' => ['waterSewer'];
     }
 }
