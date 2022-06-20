@@ -21,12 +21,21 @@ class AssociateOtherCommitmentTest extends TenantedTestCase
             FactoryHelpers::factory('applications')->create()
         )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521440')));
 
+        // When associating other commitments, it should add to existing items
+        $traveler->getApplication()->expenses()->create([
+            'kind_id' => '11-16',
+            'living_family_maintenance' => 50.00,
+            'payment_frequency' => 'Monthly',
+            'payment_amount' => 50.00,
+        ]);
+
         AssociateOtherCommitments::make($traveler)->execute();
 
         $this->assertSame(1, $traveler->getApplication()->expenses()->where([
             'kind_id' => '11-16',
+            'living_family_maintenance' => 100.00,
             'payment_frequency' => 'Monthly',
-            'payment_amount' => 50.00,
+            'payment_amount' => 100.00,
         ])->count());
     }
 
