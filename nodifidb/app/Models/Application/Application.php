@@ -538,7 +538,7 @@ class Application extends Model
     public function isCommercial()
     {
         // ! will return false if no loan is present
-        return $this->loan()->exists() ? ($this->loan->finance_for_business_purposes == 'Yes' ? true : false) : false;
+        return $this->loan()->exists() ? ($this->loan()->first()->finance_for_business_purposes == 'Yes' ? true : false) : false;
     }
 
     public function isConsumer()
