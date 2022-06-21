@@ -257,7 +257,7 @@ function logMessage($message) {
 
   {{ logMessage('Migrating tenant {$tenant} database...') }}
 
-  cd {{ $releaseDir }}/nodifidb
+  cd {{ $docRoot }}
 
   {{ $PHP }} artisan tenants:migrate --tenant={{ $tenant }}
 @endtask
