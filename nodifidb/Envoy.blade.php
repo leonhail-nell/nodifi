@@ -52,8 +52,9 @@ $releaseName = date('YmdHis');
 $releaseDir = "{$releasesDir}/{$releaseName}";
 $persistence = "{$baseDir}/persistent";
 
-$PHP='/usr/bin/php74';
-$composerPath="{$baseDir}/bin";
+$PHP_VERSION='php74';
+$PHP="/usr/bin/{$PHP_VERSION}";
+$composerPath='$HOME/bin';
 
 function logMessage($message) {
   return "echo '\033[32m" .$message. "\033[0m';\n";
@@ -122,7 +123,7 @@ function logMessage($message) {
   if [[ ! -f "{{ $composerPath }}/composer" ]]; then
     {{ logMessage("Installing composer...") }}
 
-    mkdir -p {{ $baseDir }}/bin
+    mkdir -p {{ $composerPath }}
 
     {{ $PHP }} -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
     {{ $PHP }} -r "if (hash_file('sha384', 'composer-setup.php') === '55ce33d7678c5a611085589f1f3ddf8b3c52d662cd01d4ba75c0ee0459970c2200a51f492d557530c71c15d8dba01eae') { echo 'Installer verified'; } else { echo 'Installer corrupt'; unlink('composer-setup.php'); } echo PHP_EOL;"
@@ -219,8 +220,8 @@ function logMessage($message) {
 
   cd {{ $docRoot }}
 
-  {{--{{ $PHP }} artisan view:clear--}}
-  {{--{{ $PHP }} artisan config:cache--}}
+  {{ $PHP }} artisan view:clear
+  {{ $PHP }} artisan config:cache
 
   # Reload FPM to force nginx to pick up the new symlink
   {{--sudo systemctl reload {{ $PHP }}-php-fpm.service--}}
