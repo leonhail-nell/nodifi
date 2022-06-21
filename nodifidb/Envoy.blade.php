@@ -224,7 +224,7 @@ function logMessage($message) {
   {{ $PHP }} artisan config:cache
 
   # Reload FPM to force nginx to pick up the new symlink
-  {{--sudo systemctl reload {{ $PHP }}-php-fpm.service--}}
+  sudo systemctl reload {{ $PHP_VERSION }}-php-fpm.service
 @endtask
 
 @task('clean old releases', ['on' => 'remote', 'parallel' => true])
