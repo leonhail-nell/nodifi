@@ -65,7 +65,7 @@ function logMessage($message) {
 
 @story('setup')
   ensure directories exist
-  ensure ssh is configured
+  ensure ssh configured
   ensure git configured
   ensure composer exists
   ensure central database exists
@@ -78,7 +78,6 @@ function logMessage($message) {
   mark release
   link release
   bless release
-  clean old releases
 @endstory
 
 @story('deploy')
@@ -101,6 +100,18 @@ function logMessage($message) {
   if [[ ! -f {{ $persistence }}/.env ]]; then
     echo ".env file does not exist in {{ $persistence }}. Please remedy."
     exit 1
+  fi
+@endtask
+
+@task('ensure ssh configured', ['on' => 'remote', 'parallel' => true])
+  {{ logMessage("Ensuring ssh is configured...") }}
+
+  ssh-keyscan bitbucket.org >> $HOME/.ssh/known_hosts
+
+  if [[ ! -f "$HOME/.ssh/config" ]]; then
+    echo "Host bitbucket.org" >> $HOME/.ssh/config
+    echo "    IdentityFile ~/.ssh/deploy" >> $HOME/.ssh/config
+    echo "    IdentitiesOnly yes" >> $HOME/.ssh/config
   fi
 @endtask
 
@@ -136,7 +147,7 @@ function logMessage($message) {
 @task('ensure central database exists', ['on' => 'primary'])
   {{ logMessage("Ensuring {$centralDatabase} database exists...") }}
 
-  scl enable rh-mysql57 -- mysql -e "create database if not exists {{ $centralDatabase }}"
+  mysql -e "create database if not exists {{ $centralDatabase }}"
 @endtask
 
 @task('clone repo', ['on' => 'remote', 'parallel' => true])
@@ -150,18 +161,6 @@ function logMessage($message) {
   echo "*" > .git/info/sparse-checkout
   echo "!storage" >> .git/info/sparse-checkout
   git read-tree -mu HEAD
-@endtask
-
-@task('ensure ssh is configured', ['on' => 'remote', 'parallel' => true])
-  {{ logMessage("Ensuring ssh is configured...") }}
-
-  ssh-keyscan bitbucket.org >> $HOME/.ssh/known_hosts
-
-  if [[ ! -f "$HOME/.ssh/config" ]]; then
-    echo "Host bitbucket.org" >> $HOME/.ssh/config
-    echo "    IdentityFile ~/.ssh/deploy" >> $HOME/.ssh/config
-    echo "    IdentitiesOnly yes" >> $HOME/.ssh/config
-  fi
 @endtask
 
 @task('setup storage', ['on' => 'remote', 'parallel' => true])
@@ -180,19 +179,6 @@ function logMessage($message) {
   cd {{ $releaseDir }}/nodifidb
 
   {{ $PHP }} {{ $composerPath }}/composer install --prefer-dist --no-scripts --no-dev -q -o
-@endtask
-
-@task('mark release', ['on' => 'remote', 'parallel' => true])
-  {{ logMessage('Marking release...') }}
-
-  cd {{ $releaseDir }}
-
-  revision=`git rev-parse HEAD | tr -d '\n'`
-  release="{{ $releaseName }}.$revision"
-
-  echo "Release is $release"
-
-  echo "$release" > nodifidb/public/release
 @endtask
 
 @task('configure app', ['on' => 'remote', 'parallel' => true])
@@ -214,6 +200,35 @@ function logMessage($message) {
 
   {{ $PHP }} artisan migrate --database=central
   {{ $PHP }} artisan db:seed --database=central --class=CentralUserSeeder
+@endtask
+
+@task('passport keys', ['on' => 'primary'])
+  {{ logMessage('Ensuring passport keys exist...') }}
+
+  cd {{ $releaseDir }}/nodifidb
+
+  if [[ ! -f "storage/oauth-public.key" && ! -f "storage/oauth-private.key" ]]; then
+    {{ logMessage('Creating passport keys on primary server...') }}
+
+    {{ $PHP }} artisan passport:keys
+
+    {{ logMessage('You must ensure these keys are on all servers manually!') }}
+  else 
+    {{ logMessage('Passport keys already exist on this server...') }}
+  fi
+@endtask
+
+@task('mark release', ['on' => 'remote', 'parallel' => true])
+  {{ logMessage('Marking release...') }}
+
+  cd {{ $releaseDir }}
+
+  revision=`git rev-parse HEAD | tr -d '\n'`
+  release="{{ $releaseName }}.$revision"
+
+  echo "Release is $release"
+
+  echo "$release" > nodifidb/public/release
 @endtask
 
 @task('link release', ['on' => 'remote', 'parallel' => true])
@@ -244,22 +259,6 @@ function logMessage($message) {
     {{ logMessage('Cleaning old releases...') }}
 
     ls -dt {{ $releasesDir }}/* | tail -n +4 | xargs rm -rf
-@endtask
-
-@task('passport keys', ['on' => 'primary'])
-  {{ logMessage('Ensuring passport keys exist...') }}
-
-  cd {{ $releaseDir }}/nodifidb
-
-  if [[ ! -f "storage/oauth-public.key" && ! -f "storage/oauth-private.key" ]]; then
-    {{ logMessage('Creating passport keys on primary server...') }}
-
-    {{ $PHP }} artisan passport:keys
-
-    {{ logMessage('You must ensure these keys are on all servers manually!') }}
-  else 
-    {{ logMessage('Passport keys already exist on this server...') }}
-  fi
 @endtask
 
 @task('migrate tenant', ['on' => 'primary'])
