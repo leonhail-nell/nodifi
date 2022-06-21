@@ -23,6 +23,7 @@ switch (true) {
     $docRoot = "{$baseDir}/3nodifidata";
     $servers = [
       'primary1.stg.nodifi-anchorbuild.com',
+      'admin1.stg.nodifi-anchorbuild.com',
     ]; 
     break;
 
@@ -32,6 +33,7 @@ switch (true) {
     $servers = [
       'primary1.prod.nodifi-anchorbuild.com',
       'primary2.prod.nodifi-anchorbuild.com',
+      'admin1.prod.nodifi-anchorbuild.com',
     ]; 
     break;
 }
