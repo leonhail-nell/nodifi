@@ -1,0 +1,260 @@
+@setup
+# The following may be passed via the envoy command i.e. vendor/bin/envoy --branch= --user= --env=
+$branch ??= 'master';
+$user ??= 'deploy';
+$repo ??= 'git@bitbucket.org:pgadevs/dat.git';
+$centralDatabase ??= 'dat_central';
+$environment ??= 'stg';
+
+if (! in_array($environment, $validEnvironments = ['stg', 'prod', 'local'])) {
+  die('Invalid environment. Choose one of `'.implode('`, `', $validEnvironments));
+}
+
+switch (true) {
+  case $environment === 'local';
+    if (! isset($baseDir)) {
+      die('You must define --baseDir= for local deployment');
+    }
+    $docRoot = "{$baseDir}/current";
+    break;
+
+  case $environment === 'stg': 
+    $baseDir = '/home/deploy';
+    $docRoot = "{$baseDir}/3nodifidata";
+    $servers = [
+      'primary1.stg.nodifi-anchorbuild.com',
+    ]; 
+    break;
+
+  case $environment === 'prod': 
+    $baseDir = '/home/deploy';
+    $docRoot = "{$baseDir}/nodifidata";
+    $servers = [
+      'primary1.prod.nodifi-anchorbuild.com',
+      'primary2.prod.nodifi-anchorbuild.com',
+    ]; 
+    break;
+}
+
+# Override remote server definition for local deployment
+$servers = $environment === 'local' 
+  ? ['127.0.0.1'] 
+  : array_map(fn ($server) => "{$user}@{$server}", $servers ?? []);
+
+# For actions, such as migrations, that should always be run from one server
+$primaryServer = $servers[0];
+
+# Release configuration
+$releasesDir = "{$baseDir}/releases";
+$releaseName = date('YmdHis');
+$releaseDir = "{$releasesDir}/{$releaseName}";
+$persistence = "{$baseDir}/persistent";
+
+$PHP='/usr/bin/php74';
+$composerPath="{$baseDir}/bin";
+
+function logMessage($message) {
+  return "echo '\033[32m" .$message. "\033[0m';\n";
+}
+@endsetup
+
+@servers(['local' => '127.0.0.1', 'remote' => $servers, 'primary' => [$primaryServer]])
+
+@story('setup')
+  ensure directories exist
+  ensure git configured
+  ensure composer exists
+  ensure central database exists
+  clone repo
+  setup storage
+  run composer
+  configure app
+  migrate central database
+  passport keys
+  mark release
+  link release
+  bless release
+  clean old releases
+@endstory
+
+@story('deploy')
+  clone repo
+  run composer
+  configure app
+  migrate central database
+  mark release
+  link release
+  bless release
+  clean old releases
+@endstory
+
+@task('ensure directories exist', ['on' => 'remote', 'parallel' => true])
+  {{ logMessage('Ensuring persistent data structure exists...') }}
+
+  [ -d {{ $releasesDir }} ] || mkdir -v {{ $releasesDir }}
+  [ -d {{ $persistence }} ] || mkdir -v {{ $persistence }}
+
+  if [[ ! -f {{ $persistence }}/.env ]]; then
+    echo ".env file does not exist in {{ $persistence }}. Please remedy."
+    exit 1
+  fi
+@endtask
+
+@task('ensure git configured', ['on' => 'remote', 'parallel' => true])
+  {{ logMessage("Ensuring {$repo} is accessible...") }}
+
+  accessible=$(git ls-remote {{ $repo }} {{ $branch }} 2> /tmp/accessible-repo | cut -f 1)
+  output=$(cat /tmp/accessible-repo)
+
+  rm -rf /tmp/accessible-repo
+
+  if [ -n "$output" ]; then
+    echo 'Unable to access {{ $repo }}. Check ssh configuration.'
+    exit 3
+  fi
+@endtask
+
+@task('ensure composer exists', ['on' => 'remote', 'parallel' => true])
+  {{ logMessage("Ensuring composer exists...") }}
+
+  if [[ ! -f "{{ $composerPath }}/composer" ]]; then
+    {{ logMessage("Installing composer...") }}
+
+    mkdir -p {{ $baseDir }}/bin
+
+    {{ $PHP }} -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
+    {{ $PHP }} -r "if (hash_file('sha384', 'composer-setup.php') === '55ce33d7678c5a611085589f1f3ddf8b3c52d662cd01d4ba75c0ee0459970c2200a51f492d557530c71c15d8dba01eae') { echo 'Installer verified'; } else { echo 'Installer corrupt'; unlink('composer-setup.php'); } echo PHP_EOL;"
+    {{ $PHP }} composer-setup.php --install-dir={{ $composerPath }} --filename=composer
+    {{ $PHP }} -r "unlink('composer-setup.php');"
+  fi
+@endtask
+
+@task('ensure central database exists', ['on' => 'primary'])
+  {{ logMessage("Ensuring {$centralDatabase} database exists...") }}
+
+  scl enable rh-mysql57 -- mysql -e "create database if not exists {{ $centralDatabase }}"
+@endtask
+
+@task('clone repo', ['on' => 'remote', 'parallel' => true])
+  {{ logMessage("Cloning repository {$repo}...") }}
+
+  git clone --depth 1 --single-branch -b {{ $branch }} {{ $repo }} {{ $releaseDir }}
+
+  cd {{ $releaseDir }}
+
+  git config core.sparsecheckout true
+  echo "*" > .git/info/sparse-checkout
+  echo "!storage" >> .git/info/sparse-checkout
+  git read-tree -mu HEAD
+@endtask
+
+@task('setup storage', ['on' => 'remote', 'parallel' => true])
+  cd {{ $persistence }}
+
+  if [[ ! -d storage ]]; then
+    {{ logMessage("Creating persistent storage structure in {$persistence}...") }}
+
+    cp -R {{ $releaseDir }}/nodifidb/storage .
+  fi
+@endtask
+
+@task('run composer', ['on' => 'remote', 'parallel' => true])
+  {{ logMessage('Installing project dependencies...') }}
+
+  cd {{ $releaseDir }}/nodifidb
+
+  {{ $PHP }} {{ $composerPath }}/composer install --prefer-dist --no-scripts --no-dev -q -o
+@endtask
+
+@task('mark release', ['on' => 'remote', 'parallel' => true])
+  {{ logMessage('Marking release...') }}
+
+  cd {{ $releaseDir }}
+
+  revision=`git rev-parse HEAD | tr -d '\n'`
+  release="{{ $releaseName }}.$revision"
+
+  echo "Release is $release"
+
+  echo "$release" > nodifidb/public/release
+@endtask
+
+@task('configure app', ['on' => 'remote', 'parallel' => true])
+  {{ logMessage('Configuring application...') }}
+
+  cd {{ $releaseDir }}
+
+  ln -sfn {{ $persistence }}/.env nodifidb/.env
+
+  # Remove the versioned storage structure and replace it with a symlink to persistence
+  rm -rf nodifidb/storage
+  ln -sfn {{ $persistence }}/storage nodifidb
+@endtask
+
+@task('migrate central database', ['on' => 'primary'])
+  {{ logMessage('Migrating central database...') }}
+
+  cd {{ $releaseDir }}/nodifidb
+
+  {{ $PHP }} artisan migrate --database=central
+  {{ $PHP }} artisan db:seed --database=central --class=CentralUserSeeder
+@endtask
+
+@task('link release', ['on' => 'remote', 'parallel' => true])
+  {{ logMessage('Linking release...') }}
+
+  if [[ -d "{{ $docRoot }}" ]]; then
+    {{ logMessage("{$docRoot} exists. Moving...") }}
+
+    mv {{ $docRoot }} {{ $docRoot }}.bak
+  fi
+
+  ln -sfn {{ $releaseDir }}/nodifidb {{ $docRoot }}
+@endtask
+
+@task('bless release', ['on' => 'remote', 'parallel' => true])
+  {{ logMessage('Blessing release...') }}
+
+  cd {{ $docRoot }}
+
+  {{--{{ $PHP }} artisan view:clear--}}
+  {{--{{ $PHP }} artisan config:cache--}}
+
+  # Reload FPM to force nginx to pick up the new symlink
+  {{--sudo systemctl reload {{ $PHP }}-php-fpm.service--}}
+@endtask
+
+@task('clean old releases', ['on' => 'remote', 'parallel' => true])
+    {{ logMessage('Cleaning old releases...') }}
+
+    ls -dt {{ $releasesDir }}/* | tail -n +4 | xargs rm -rf
+@endtask
+
+@task('passport keys', ['on' => 'primary'])
+  {{ logMessage('Ensuring passport keys exist...') }}
+
+  cd {{ $releaseDir }}/nodifidb
+
+  if [[ ! -f "storage/oauth-public.key" && ! -f "storage/oauth-private.key" ]]; then
+    {{ logMessage('Creating passport keys on primary server...') }}
+
+    {{ $PHP }} artisan passport:keys
+
+    {{ logMessage('You must ensure these keys are on all servers manually!') }}
+  else 
+    {{ logMessage('Passport keys already exist on this server...') }}
+  fi
+@endtask
+
+@task('migrate tenant', ['on' => 'primary'])
+  if [[ -z "{{ $tenant }}" ]]; then
+    echo 'Cannot migrate tenant. You must pass --tenant=<guid>'
+    exit 1
+  fi
+
+  {{ logMessage('Migrating tenant {$tenant} database...') }}
+
+  cd {{ $releaseDir }}/nodifidb
+
+  {{ $PHP }} artisan tenants:migrate --tenant={{ $tenant }}
+@endtask

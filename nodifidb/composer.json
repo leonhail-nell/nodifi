@@ -17,6 +17,7 @@
         "fideloper/proxy": "^4.0",
         "fruitcake/laravel-cors": "^2.0",
         "kitetail/zttp": "^0.6.0",
+        "laravel/envoy": "^2.8",
         "laravel/framework": "6.*",
         "laravel/passport": "^8.0",
         "laravel/tinker": "^1.0",
