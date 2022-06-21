@@ -27,6 +27,8 @@ class AssociateLiabilities extends LixiAction
                     ])
                 );
 
+                $expense->liabilities()->attach($resource);
+
                 $liability
                     ->ownership()
                     ->filter(fn ($percent, $party) => $this->hasFamResource($party))
