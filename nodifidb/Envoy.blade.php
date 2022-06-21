@@ -65,6 +65,7 @@ function logMessage($message) {
 
 @story('setup')
   ensure directories exist
+  ensure ssh is configured
   ensure git configured
   ensure composer exists
   ensure central database exists
@@ -149,6 +150,18 @@ function logMessage($message) {
   echo "*" > .git/info/sparse-checkout
   echo "!storage" >> .git/info/sparse-checkout
   git read-tree -mu HEAD
+@endtask
+
+@task('ensure ssh is configured', ['on' => 'remote', 'parallel' => true])
+  {{ logMessage("Ensuring ssh is configured...") }}
+
+  ssh-keyscan bitbucket.org >> $HOME/.ssh/known_hosts
+
+  if [[ ! -f "$HOME/.ssh/config" ]]; then
+    echo "Host bitbucket.org" >> $HOME/.ssh/config
+    echo "    IdentityFile ~/.ssh/deploy" >> $HOME/.ssh/config
+    echo "    IdentitiesOnly yes" >> $HOME/.ssh/config
+  fi
 @endtask
 
 @task('setup storage', ['on' => 'remote', 'parallel' => true])
