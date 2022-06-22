@@ -157,7 +157,7 @@ function logMessage($message) {
     mysql=(scl enable rh-mysql57 -- mysql)
   fi
 
-  "${mysql[@]}" -e "create database if not exists {{ $centralDatabase }}"
+  "${mysql[@]}" -e "create database if not exists dummy; create database if not exists {{ $centralDatabase }};"
 @endtask
 
 @task('clone repo', ['on' => 'remote', 'parallel' => true])
