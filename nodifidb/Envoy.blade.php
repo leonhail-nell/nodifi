@@ -17,13 +17,13 @@ switch (true) {
     if (! isset($baseDir)) {
       die('You must define --baseDir= for local deployment');
     }
-    $application = 'nd';
+    $application ??= 'nd';
     $docRoot = "{$baseDir}/{$application}/current";
     break;
 
   case $environment === 'stg': 
     $baseDir = '/home/deploy';
-    $application = '3nodifidata';
+    $application ??= '3nodifidata';
     $docRoot = "{$baseDir}/{$application}";
     $servers = [
       'primary1.stg.nodifi-anchorbuild.com',
