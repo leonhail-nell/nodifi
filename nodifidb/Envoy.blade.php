@@ -180,6 +180,9 @@ function logMessage($message) {
     {{ logMessage("Creating persistent storage structure in {$persistence}...") }}
 
     cp -R {{ $releaseDir }}/nodifidb/storage .
+
+    # Set permissions such that the group can write to storage directories
+    find ./storage -type d -exec chmod 775 {} \;
   fi
 @endtask
 
