@@ -165,7 +165,7 @@ Once we have a baseline state, we clone the repository, configure our applicatio
 
 Any migrations against the `central` database _only_ are run automatically at this point.
 
-We then mark the release, joining the generated release ID (`YmdHis`) and the currently git sha and writing it to `public/release`. The release is then linked to the document root, and optimisation tasks take place, before reloading PHP-FPM.
+We then mark the release, joining the generated release ID (`YmdHis`) and the currently git SHA and writing it to `public/release.txt`. The release is then linked to the document root, and optimisation tasks take place, before reloading PHP-FPM.
 
 Lastly, a cleanup of old releases is carried out. This preserves all but the three most recent releases on the server, allowing for simple rollback, allowing for simple rollback.
 

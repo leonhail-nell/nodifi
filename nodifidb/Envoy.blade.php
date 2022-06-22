@@ -263,7 +263,7 @@ function logMessage($message) {
 
   echo "Release is $release"
 
-  echo "$release" > nodifidb/public/release
+  echo "$release" > nodifidb/public/release.txt
 @endtask
 
 @task('link release', ['on' => 'remote', 'parallel' => true])
