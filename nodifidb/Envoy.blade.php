@@ -174,7 +174,7 @@ function logMessage($message) {
 @endtask
 
 @task('clone repo', ['on' => 'remote', 'parallel' => true])
-  {{ logMessage("Cloning repository {$branch} from {$repo}...") }}
+  {{ logMessage("Cloning branch {$branch} from {$repo}...") }}
 
   git clone --depth 1 --single-branch -b {{ $branch }} {{ $repo }} {{ $releaseDir }}
 
