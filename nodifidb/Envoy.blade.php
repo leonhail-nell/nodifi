@@ -228,6 +228,9 @@ function logMessage($message) {
   # Remove the versioned storage structure and replace it with a symlink to persistence
   rm -rf nodifidb/storage
   ln -sfn {{ $persistence }}/storage nodifidb
+
+  cd nodifidb
+  {{ $PHP }} artisan config:cache
 @endtask
 
 @task('migrate central database', ['on' => 'primary'])
@@ -308,7 +311,6 @@ function logMessage($message) {
   cd {{ $docRoot }}
 
   {{ $PHP }} artisan view:clear
-  {{ $PHP }} artisan config:cache
 
   # Reload FPM to force nginx to pick up the new symlink
   sudo systemctl reload {{ $PHP_VERSION }}-php-fpm.service
