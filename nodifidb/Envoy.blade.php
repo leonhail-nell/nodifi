@@ -109,9 +109,20 @@ function logMessage($message) {
 @task('ensure ssh configured', ['on' => 'remote', 'parallel' => true])
   {{ logMessage("Ensuring ssh is configured...") }}
 
-  ssh-keyscan bitbucket.org >> $HOME/.ssh/known_hosts
+  ip=`dig -t a +short bitbucket.org`
 
-  if [[ ! -f "$HOME/.ssh/config" ]]; then
+  # Only keyscan bitbucket.org if known_hosts doesn't exist or it's missing
+  if ! grep -q bitbucket.org $HOME/.ssh/known_hosts 2&> /dev/null; then
+    ssh-keyscan -t rsa bitbucket.org >> $HOME/.ssh/known_hosts
+  fi
+
+  # Only keyscan bitbucket.org's IP address if it's missing
+  if ! grep -q "$ip" $HOME/.ssh/known_hosts 2&> /dev/null; then
+    ssh-keyscan -t rsa "$ip" >> $HOME/.ssh/known_hosts
+  fi
+
+  # Only add bitbucket.org SSH config if the ssh config doesn't exist or it's missing
+  if ! grep -q "Host bitbucket.org" $HOME/.ssh/config 2&> /dev/null; then
     echo "Host bitbucket.org" >> $HOME/.ssh/config
     echo "    IdentityFile ~/.ssh/deploy" >> $HOME/.ssh/config
     echo "    IdentitiesOnly yes" >> $HOME/.ssh/config
