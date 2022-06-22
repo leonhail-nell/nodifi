@@ -3,6 +3,7 @@
 $branch ??= 'master';
 $user ??= 'deploy';
 $repo ??= 'git@bitbucket.org:pgadevs/dat.git';
+$dummyDatabase ??= 'dummy';
 $centralDatabase ??= 'dat_central';
 $environment ??= 'stg';
 
@@ -159,7 +160,7 @@ function logMessage($message) {
 @endtask
 
 @task('ensure central database exists', ['on' => 'primary'])
-  {{ logMessage("Ensuring {$centralDatabase} database exists...") }}
+  {{ logMessage("Ensuring {$centralDatabase} and {$dummyDatabase} databases exists...") }}
 
   # If the mysql binary is in $PATH, use it, otherwise enable it via scl
   if command -v mysql &> /dev/null; then
@@ -168,7 +169,7 @@ function logMessage($message) {
     mysql=(scl enable rh-mysql57 -- mysql)
   fi
 
-  "${mysql[@]}" -e "create database if not exists dummy; create database if not exists {{ $centralDatabase }};"
+  "${mysql[@]}" -e "create database if not exists {{ $dummyDatabase }}; create database if not exists {{ $centralDatabase }};"
 @endtask
 
 @task('clone repo', ['on' => 'remote', 'parallel' => true])
