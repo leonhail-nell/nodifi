@@ -1,5 +1,15 @@
 # Deployments
 
+- [Digital Pacific](#deploy-digital-pacific)
+- [Amazon Web Services (AWS)](#deploy-aws)
+    - [Directory structure](#deploy-aws-directory-structure)
+    - [Setup](#deploy-aws-setup)
+    - [Deploy](#deploy-aws-deploy)
+    - [Migrating Tenants](#deploy-aws-migrate-tenants)
+
+<a name="deploy-digital-pacific"></a>
+## Digital Pacific
+
 Current deployments steps are:
 1. SSH into the server and `cd ~/dat/nodifidb`
 2. Backup the master branch e.g. `git branch master-backup-{YYYY}-{MM}-{DD}`
@@ -75,3 +85,95 @@ echo 'Deployment complete'
 1. Composer `--no-dev` option. This MUST always be included on production. It tells Composer not to install the `require-dev` dependencies like `phpunit`. This not only optimises the deployment, but it also prevents potentially desctructive or insecure processes that are used for development, from running on production.
 2. Composer `--optimize-autoloader` option. As per [composer docs](https://getcomposer.org/doc/articles/autoloader-optimization.md#autoloader-optimization), this is recommended to be used on production, to speed up deployments, but to be left off for local development as it can cause issues around class/file recognition.
 3. Artisan `cache` vs `clear`. Use `cache` on production, use `clear` on local/development, for similar reasons as the  `--optimize-autoloader` option on Composer.
+
+<a name="deploy-aws"></a>
+## Amazon Web Services (AWS)
+
+Deployment to our staging and production environments within AWS are handled by [Laravel Envoy](https://laravel.com/docs/6.x/envoy). Envoy ensures a consistent deployment strategy, without missing steps, and can be triggered manually from local hosts, and ultimately in an auotmated fashion via CI/CD.
+
+There are two primary stories enabled via our configuration: [setup](#deploy-aws-setup) and [deploy](#deploy-aws-deploy).
+
+All tasks that are defined within the `Envoy.blade.php` configuration file should be discrete tasks, responsible for one thing only. Wherever possible, these tasks should be idempotent, ensuring that repeated execution leads to the same end state.
+
+> {info}
+> When not specified, deployments will default to `--environment=stg`. Deployment to production is an intentional task.
+
+```shell
+vendor/bin/envoy run <task> 
+  [--environment={local,*stg*,prod}]
+  [--branch={master}]
+  [--user={deploy}] 
+  [--repo={git@bitbucket.org:pgadevs/dat.git}]
+  [--centralDatabase={dat_central}]
+```
+
+Deployment to AWS should take place from your local machine only. The application servers are only available via SSH key authentication via the Bastion server. The configuration of this is beyond the scope of this document. Please see [AWS access](/{{route}}/{{version}}/aws_access).
+
+<a name="deploy-aws-directory-structure"></a>
+### Directory structure
+
+By deploying releases into discrete folders, and using symlinks to point at a specific release we facilitate zero-downtime deployment _as well as_ the ability to easily rollback in the event of errors by simply updating the symlink for the current release.
+
+This folder structure also enables us to deploy different versions of the same - or different - applications to the same host. On the staging environment, for example, we can deploy `3nodifidata` and `2nodifidata` with different versions and their own persistence, without interfering with each other.
+
+```shell
+|-- 2nodifidata -> /home/deploy/releases/2nodifidata/20220612011848/nodifidb/
+|-- 3nodifidata -> /home/deploy/releases/3nodifidata/20220621011848/nodifidb/
+|-- persistent
+|   `-- 3nodifidata
+|       |-- .env
+|       `-- storage
+|           |-- app
+|           |-- framework
+|           |   |-- cache
+|           |   |   `-- data
+|           |   |-- sessions
+|           |   `-- views
+|           |-- logs
+|           |-- oauth-private.key
+|           `-- oauth-public.key
+`-- releases
+`-- 3nodifidata
+|-- 20220621011744
+|   `-- nodifidb
+|-- 20220621011822
+|   `-- nodifidb
+`-- 20220621011848
+`-- nodifidb
+```
+
+From the above, we can see that `2nodifidata` and `3nodifidata` are pointing at different releases, though they both reside on the same physical host.
+
+<a name="deploy-aws-setup"></a>
+### Setup
+
+Setup is used for configuration of new environments or servers, or to handle executing of new tasks to existing environments. This enables a consistent state for our applications, irrespective of where or on how many servers they are deployed.
+
+This story is responsible for ensuring the directory structure exists, SSH and git are configured, that composer is installed, and that our central (and `dummy`) databases are configured. This stage is non-destructive, that is to say if configuration or databases already exist, they will not be overridden.
+
+If not present i.e. on the first run of the `setup` story, Passport keys are generated.
+
+> {info}
+> For a group of servers, the Passport keys are configured on the primary server only - that is to say, the first server defined in the environment's `$servers` array. For any other servers in the group, you will need to manually copy across the keys.
+
+Once this occurs, the remaining steps are the same as for `deploy`.
+
+<a name="deploy-aws-deploy"></a>
+### Deploy
+
+Once we have a baseline state, we clone the repository, configure our application (symlinking the `.env` file), setup storage by replacing the `storage` directory in our release with a symlink that points to the relevant storage directory within the `persistent` storage folder.
+
+Any migrations against the `central` database _only_ are run automatically at this point.
+
+We then mark the release, joining the generated release ID (`YmdHis`) and the currently git sha and writing it to `public/release`. The release is then linked to the document root, and optimisation tasks take place, before reloading PHP-FPM.
+
+Lastly, a cleanup of old releases is carried out. This preserves all but the three most recent releases on the server, allowing for simple rollback, allowing for simple rollback.
+
+<a name="deploy-aws-migrate-tenants"></a>
+### Migrating tenants
+
+For simplicity's sake, migrating of tenants can be done via Envoy on a per-tenant basis.
+
+```shell
+vendor/bin/envoy run 'migrate tenant' --tenant=<guid>
+```
