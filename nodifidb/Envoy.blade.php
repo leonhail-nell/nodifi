@@ -106,6 +106,11 @@ function logMessage($message) {
     echo ".env file does not exist in {{ $persistence }}. Please remedy."
     exit 1
   fi
+
+  if [[ ! -f {{ $persistence }}/box_private_key.pem ]]; then
+    echo "box_private_key.pem file does not exist in {{ $persistence }}. Please remedy."
+    exit 4
+  fi
 @endtask
 
 @task('ensure ssh configured', ['on' => 'remote', 'parallel' => true])
@@ -216,6 +221,7 @@ function logMessage($message) {
   cd {{ $releaseDir }}
 
   ln -sfn {{ $persistence }}/.env nodifidb/.env
+  ln -sfn {{ $persistence }}/box_private_key.pem nodifidb/box_private_key.pem
 
   # Remove the versioned storage structure and replace it with a symlink to persistence
   rm -rf nodifidb/storage
