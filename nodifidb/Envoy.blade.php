@@ -82,6 +82,7 @@ function logMessage($message) {
   mark release
   link release
   bless release
+  clean old releases
 @endstory
 
 @story('deploy')
