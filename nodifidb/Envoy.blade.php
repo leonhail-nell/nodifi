@@ -15,12 +15,14 @@ switch (true) {
     if (! isset($baseDir)) {
       die('You must define --baseDir= for local deployment');
     }
-    $docRoot = "{$baseDir}/current";
+    $application = 'nd';
+    $docRoot = "{$baseDir}/{$application}/current";
     break;
 
   case $environment === 'stg': 
     $baseDir = '/home/deploy';
-    $docRoot = "{$baseDir}/3nodifidata";
+    $application = '3nodifidata';
+    $docRoot = "{$baseDir}/{$application}";
     $servers = [
       'primary1.stg.nodifi-anchorbuild.com',
       'admin1.stg.nodifi-anchorbuild.com',
@@ -29,7 +31,8 @@ switch (true) {
 
   case $environment === 'prod': 
     $baseDir = '/home/deploy';
-    $docRoot = "{$baseDir}/nodifidata";
+    $application = 'nodifidata';
+    $docRoot = "{$baseDir}/{$application}";
     $servers = [
       'primary1.prod.nodifi-anchorbuild.com',
       'primary2.prod.nodifi-anchorbuild.com',
@@ -47,10 +50,10 @@ $servers = $environment === 'local'
 $primaryServer = $servers[0];
 
 # Release configuration
-$releasesDir = "{$baseDir}/releases";
+$releasesDir = "{$baseDir}/releases/{$application}";
 $releaseName = date('YmdHis');
 $releaseDir = "{$releasesDir}/{$releaseName}";
-$persistence = "{$baseDir}/persistent";
+$persistence = "{$baseDir}/persistent/{$application}";
 
 $PHP_VERSION='php74';
 $PHP="/usr/bin/{$PHP_VERSION}";
