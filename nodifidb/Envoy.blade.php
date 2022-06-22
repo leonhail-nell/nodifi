@@ -150,7 +150,14 @@ function logMessage($message) {
 @task('ensure central database exists', ['on' => 'primary'])
   {{ logMessage("Ensuring {$centralDatabase} database exists...") }}
 
-  mysql -e "create database if not exists {{ $centralDatabase }}"
+  # If the mysql binary is in $PATH, use it, otherwise enable it via scl
+  if command -v mysql &> /dev/null; then
+    mysql=(mysql)
+  else
+    mysql=(scl enable rh-mysql57 -- mysql)
+  fi
+
+  "${mysql[@]}" -e "create database if not exists {{ $centralDatabase }}"
 @endtask
 
 @task('clone repo', ['on' => 'remote', 'parallel' => true])
