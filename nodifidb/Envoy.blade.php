@@ -181,6 +181,9 @@ function logMessage($message) {
 
     cp -R {{ $releaseDir }}/nodifidb/storage .
 
+    # We won't need the testing directory in production
+    rm -rf storage/framework/testing
+
     # Set permissions such that the group can write to storage directories
     find ./storage -type d -exec chmod 775 {} \;
   fi
