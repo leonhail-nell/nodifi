@@ -79,6 +79,7 @@ function logMessage($message) {
   configure app
   migrate central database
   passport keys
+  clean up
   mark release
   link release
   bless release
@@ -90,6 +91,7 @@ function logMessage($message) {
   run composer
   configure app
   migrate central database
+  clean up
   mark release
   link release
   bless release
@@ -251,6 +253,28 @@ function logMessage($message) {
   else 
     {{ logMessage('Passport keys already exist on this server...') }}
   fi
+@endtask
+
+@task('clean up', ['on' => 'remote', 'parallel' => true])
+  {{ logMessage('Cleaning up release...') }}
+
+  # Remove files not needed in deployed application
+  files=(
+    composer.lock
+    composer_master.lock
+    config
+    Envoy.blade.php
+    package.json
+    phpunit.example.xml
+    readme.md
+    tests
+    webpack.mix.js
+    yarn.lock
+  )
+
+  for i in "${files[@]}"; do
+    rm -rf "{{ $releaseDir }}/nodifidb/$i"
+  done
 @endtask
 
 @task('mark release', ['on' => 'remote', 'parallel' => true])
