@@ -34,7 +34,7 @@ class RealEstateIncomeTest extends MappingTest
             'address_id' => null,
             'employment_job_status' => 'Other Income',
             'income_period' => 'Monthly',
-            'income_situation' => 'Current',
+            'income_situation' => 'Secondary',
             'investment_income' => 3233.33,
         ], $asset->income());
     }
@@ -50,7 +50,7 @@ class RealEstateIncomeTest extends MappingTest
             'address_id' => null,
             'employment_job_status' => 'Other Income',
             'income_period' => 'Monthly',
-            'income_situation' => 'Current',
+            'income_situation' => 'Secondary',
             'investment_income' => 0.00,
         ], (new RealEstateAsset)->income());
     }
@@ -66,7 +66,7 @@ class RealEstateIncomeTest extends MappingTest
             'address_id' => 'Address_3421327',
             'employment_job_status' => 'Other Income',
             'income_period' => 'Monthly',
-            'income_situation' => 'Current',
+            'income_situation' => 'Secondary',
             'investment_income' => 3466.67,
         ], (new RealEstateAsset($this->fixture('investment-income-asset')))->income());
     }

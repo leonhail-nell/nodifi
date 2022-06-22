@@ -79,7 +79,7 @@ class RentalIncome extends LixiDataTransferObject
         return [
             'end_date' => optional($this->endDate)->toDateString(),
             'income_period' => Frequency::monthly()->value,
-            'income_situation' => IncomeSituation::current()->value,
+            'income_situation' => IncomeSituation::secondary()->value,
             'investment_income' => $this->toMonthly(),
             'start_date' => optional($this->startDate)->toDateString(),
         ];

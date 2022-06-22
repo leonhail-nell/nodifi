@@ -20,7 +20,7 @@ class RentalIncomeTest extends MappingTest
         Assert::assertArraySubset([
             'end_date' => null,
             'income_period' => 'Monthly',
-            'income_situation' => 'Current',
+            'income_situation' => 'Secondary',
             'investment_income' => 1300.00,
             'start_date' => '2021-11-22',
         ], $income->toNodifi());
