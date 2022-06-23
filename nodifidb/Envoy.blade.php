@@ -168,7 +168,7 @@ function logMessage($message) {
 @endtask
 
 @task('ensure central database exists', ['on' => 'primary'])
-  {{ logMessage("Ensuring {$centralDatabase} and {$dummyDatabase} databases exists...") }}
+  {{ logMessage("Ensuring {$centralDatabase} and {$dummyDatabase} databases exist...") }}
 
   # If the mysql binary is in $PATH, use it, otherwise enable it via scl
   if command -v mysql &> /dev/null; then
