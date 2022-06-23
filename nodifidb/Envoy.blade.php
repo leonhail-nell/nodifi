@@ -283,7 +283,8 @@ function logMessage($message) {
   cd {{ $releaseDir }}
 
   revision=`git rev-parse HEAD | tr -d '\n'`
-  release="{{ $releaseName }}.$revision"
+  branch=`git rev-parse --abbrev-ref HEAD | tr -d '\n'`
+  release="{{ $releaseName }}.$branch-$revision"
 
   echo "Release is $release"
 
