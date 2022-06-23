@@ -235,7 +235,7 @@ function logMessage($message) {
 
   cd {{ $releaseDir }}/nodifidb
 
-  {{ $PHP }} artisan migrate --database=central
+  {{ $PHP }} artisan migrate --force --database=central
   {{ $PHP }} artisan db:seed --database=central --class=CentralUserSeeder
 @endtask
 
