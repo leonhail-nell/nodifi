@@ -98,6 +98,11 @@ function logMessage($message) {
   clean old releases
 @endstory
 
+@story('rollback')
+  prepare rollback
+  bless release
+@endstory
+
 @task('ensure directories exist', ['on' => 'remote', 'parallel' => true])
   {{ logMessage('Ensuring persistent data structure exists...') }}
 
@@ -372,4 +377,20 @@ function logMessage($message) {
       echo ''
     fi
   done
+@endtask
+
+@task('prepare rollback', ['on' => 'remote'])
+  if [[ -z "{{ $release }}" ]]; then
+    echo 'Cannot complete rollback. You must pass --release=<release>'
+    exit 5
+  fi
+
+  if [[ ! -d {{ $releasesDir }}/{{ $release }} ]]; then
+    echo 'Release directory {{ $releasesDir }}/{{ $release }} does not exist.'
+    exit 6
+  fi
+
+  {{ logMessage('Rolling back to previous release...') }}
+
+  ln -sfn {{ $releasesDir }}/{{ $release }}/nodifidb {{ $docRoot }}
 @endtask

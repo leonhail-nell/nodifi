@@ -7,6 +7,7 @@
     - [Deploy](#deploy-aws-deploy)
     - [Migrating Tenants](#deploy-aws-migrate-tenants)
     - [List Releases](#deploy-aws-list-releases)
+    - [Rollback](#deploy-aws-rollback)
 
 <a name="deploy-digital-pacific"></a>
 ## Digital Pacific
@@ -198,3 +199,25 @@ To aid in the ability to rapidly rollback when necessary, there is a `list-relea
 [deploy@primary1.stg.nodifi-anchorbuild.com]: 20220623055337 (20220623055337.add-envoy-deploy-c210d130bb313aa357b78af9057fe4b070b46c5c)
 [deploy@primary1.stg.nodifi-anchorbuild.com]: 20220623055436 (20220623055436.add-envoy-deploy-c210d130bb313aa357b78af9057fe4b070b46c5c) *
 ```
+
+<a name="deploy-aws-rollback"></a>
+### Rollback
+
+Should you need to rollback a release, the `rollback` story will handle swapping the active symlink and reloading PHP-FPM.
+
+Once the release has been identified, you may initiate a rollback by passing the `--release=<release>` argument to Envoy.
+
+> {info}
+> Note that rollback will only update the release currently linked to the document root. This means that caution should be used when rolling back releases where code changes depend on changes in the database.
+
+```shell
+> vendor/bin/envoy run rollback --release=20220623055337
+[deploy@primary1.stg.nodifi-anchorbuild.com]: Rolling back to previous release...
+[deploy@admin1.stg.nodifi-anchorbuild.com]: Rolling back to previous release...
+[deploy@primary1.stg.nodifi-anchorbuild.com]: Blessing release...
+[deploy@admin1.stg.nodifi-anchorbuild.com]: Blessing release...
+[deploy@primary1.stg.nodifi-anchorbuild.com]: Compiled views cleared!
+[deploy@admin1.stg.nodifi-anchorbuild.com]: Compiled views cleared!
+```
+
+The `rollback` story does not restrict the direction you roll, so you may roll forward if necessary.
