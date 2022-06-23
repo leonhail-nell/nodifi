@@ -5,7 +5,6 @@ $user ??= 'deploy';
 $repo ??= 'git@bitbucket.org:pgadevs/dat.git';
 $dummyDatabase ??= 'dummy';
 $centralDatabase ??= 'dat_central';
-$application ??= 'nodifidata';
 $environment ??= 'stg';
 
 if (! in_array($environment, $validEnvironments = ['stg', 'prod', 'local'])) {
@@ -33,6 +32,7 @@ switch (true) {
 
   case $environment === 'prod': 
     $baseDir = '/home/deploy';
+    $application ??= 'nodifidata';
     $docRoot = "{$baseDir}/{$application}";
     $servers = [
       'primary1.prod.nodifi-anchorbuild.com',
