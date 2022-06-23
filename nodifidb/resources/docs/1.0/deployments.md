@@ -6,6 +6,7 @@
     - [Setup](#deploy-aws-setup)
     - [Deploy](#deploy-aws-deploy)
     - [Migrating Tenants](#deploy-aws-migrate-tenants)
+    - [List Releases](#deploy-aws-list-releases)
 
 <a name="deploy-digital-pacific"></a>
 ## Digital Pacific
@@ -176,4 +177,24 @@ For simplicity's sake, migrating of tenants can be done via Envoy on a per-tenan
 
 ```shell
 vendor/bin/envoy run 'migrate tenant' --tenant=<guid>
+```
+
+<a name="deploy-aws-list-releases"></a>
+### Listing releases
+
+To aid in the ability to rapidly rollback when necessary, there is a `list-releases` task. For any given `--environment`, this will show any releases as well as the current one.
+
+```shell
+> vendor/bin/envoy run list-releases --environment=prod
+[deploy@primary1.prod.nodifi-anchorbuild.com]: Looking for prod releases...
+[deploy@primary1.prod.nodifi-anchorbuild.com]: There are no releases on the prod environment
+
+> vendor/bin/envoy run list-releases --environment=stg
+[deploy@primary1.stg.nodifi-anchorbuild.com]: Looking for stg releases...
+[deploy@primary1.stg.nodifi-anchorbuild.com]: =====================================
+[deploy@primary1.stg.nodifi-anchorbuild.com]: The current release is 20220623055436
+[deploy@primary1.stg.nodifi-anchorbuild.com]: =====================================
+[deploy@primary1.stg.nodifi-anchorbuild.com]: 20220623055250 (20220623055250.add-envoy-deploy-c210d130bb313aa357b78af9057fe4b070b46c5c)
+[deploy@primary1.stg.nodifi-anchorbuild.com]: 20220623055337 (20220623055337.add-envoy-deploy-c210d130bb313aa357b78af9057fe4b070b46c5c)
+[deploy@primary1.stg.nodifi-anchorbuild.com]: 20220623055436 (20220623055436.add-envoy-deploy-c210d130bb313aa357b78af9057fe4b070b46c5c) *
 ```

@@ -332,3 +332,44 @@ function logMessage($message) {
 
   {{ $PHP }} artisan tenants:migrate --tenant={{ $tenant }}
 @endtask
+
+@task('list-releases', ['on' => 'primary'])
+  {{ logMessage("Looking for {$environment} releases...") }}
+
+  releases=({{ $releasesDir }}/*)
+
+  if [[ "${#releases[@]}" -eq 1 ]]; then
+    echo 'There are no releases on the {{ $environment }} environment'
+    exit 0
+  fi
+
+  current=$(basename $(dirname $(readlink -f {{ $docRoot }})))
+  description="The current release is $current"
+
+  printf '=%.0s' $(seq 1 "${#description}")
+  echo ''
+  echo $description
+  echo ''
+  printf '=%.0s' $(seq 1 "${#description}")
+  echo ''
+
+  for release in "${releases[@]}"; do
+    name=""
+    release=`basename $release`
+    releaseFile="{{ $releasesDir }}/$release/nodifidb/public/release.txt"
+
+    if [[ -f "$releaseFile" ]]; then
+      name=`cat $releaseFile | tr -d '\n'`
+
+      echo -n "$space$release ($name)"
+    else
+      echo -n "$space$release"
+    fi
+
+    if [[ "$current" -eq "$release" ]]; then
+      echo ' *'
+    else
+      echo ''
+    fi
+  done
+@endtask
