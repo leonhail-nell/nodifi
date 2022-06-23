@@ -214,7 +214,7 @@ function logMessage($message) {
 
   cd {{ $releaseDir }}/nodifidb
 
-  {{ $PHP }} {{ $composerPath }}/composer install --prefer-dist --no-scripts --no-dev -q -o
+  {{ $PHP }} {{ $composerPath }}/composer install --no-interaction --no-scripts --no-progress --no-dev --prefer-dist -q -o
 @endtask
 
 @task('configure app', ['on' => 'remote', 'parallel' => true])
