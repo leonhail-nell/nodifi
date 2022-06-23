@@ -294,7 +294,7 @@ function logMessage($message) {
 @task('link release', ['on' => 'remote', 'parallel' => true])
   {{ logMessage('Linking release...') }}
 
-  if [[ -d "{{ $docRoot }}" ]]; then
+  if [[ ! -L "{{ $docRoot }}" && -d "{{ $docRoot }}" ]]; then
     {{ logMessage("{$docRoot} exists. Moving...") }}
 
     mv {{ $docRoot }} {{ $docRoot }}.bak
