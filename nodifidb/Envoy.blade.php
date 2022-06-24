@@ -325,17 +325,20 @@ function logMessage($message) {
     ls -dt {{ $releasesDir }}/* | tail -n +4 | xargs rm -rf
 @endtask
 
-@task('migrate tenant', ['on' => 'primary'])
-  if [[ -z "{{ $tenant }}" ]]; then
-    echo 'Cannot migrate tenant. You must pass --tenant=<guid>'
+@task('prepare rollback', ['on' => 'remote'])
+  if [[ -z "{{ $release }}" ]]; then
+    echo 'Cannot complete rollback. You must pass --release=<release>'
     exit 1
   fi
 
-  {{ logMessage('Migrating tenant {$tenant} database...') }}
+  if [[ ! -d {{ $releasesDir }}/{{ $release }} ]]; then
+    echo 'Release directory {{ $releasesDir }}/{{ $release }} does not exist.'
+    exit 1
+  fi
 
-  cd {{ $docRoot }}
+  {{ logMessage('Rolling back to previous release...') }}
 
-  {{ $PHP }} artisan tenants:migrate --tenant={{ $tenant }}
+  ln -sfn {{ $releasesDir }}/{{ $release }}/nodifidb {{ $docRoot }}
 @endtask
 
 @task('list-releases', ['on' => 'primary'])
@@ -379,18 +382,89 @@ function logMessage($message) {
   done
 @endtask
 
-@task('prepare rollback', ['on' => 'remote'])
-  if [[ -z "{{ $release }}" ]]; then
-    echo 'Cannot complete rollback. You must pass --release=<release>'
-    exit 5
-  fi
+{{-- Tenant-related tasks --}}
 
-  if [[ ! -d {{ $releasesDir }}/{{ $release }} ]]; then
-    echo 'Release directory {{ $releasesDir }}/{{ $release }} does not exist.'
-    exit 6
-  fi
+@task('list-tenants', ['on' => 'primary'])
+  cd {{ $docRoot }}
 
-  {{ logMessage('Rolling back to previous release...') }}
-
-  ln -sfn {{ $releasesDir }}/{{ $release }}/nodifidb {{ $docRoot }}
+  {{ $PHP }} artisan tenants:list
 @endtask
+
+@task('create-tenant', ['on' => 'primary'])
+  if [[ -z "{{ $host }}" ]]; then
+    echo 'You must pass --host=<host>'
+    exit 1
+  fi
+
+  {{ logMessage("Creating new tenant {$tenant}...") }}
+
+  cd {{ $docRoot }}
+
+  {{ $PHP }} artisan tenants:create -d {{ $host }}
+@endtask
+
+@task('migrate-tenant', ['on' => 'primary'])
+  if [[ -z "{{ $tenant }}" ]]; then
+    echo 'You must pass --tenant=<tenant>'
+    exit 1
+  fi
+
+  cd {{ $docRoot }}
+
+  if [[ "{{ $tenant }}" = "all" ]]; then
+    {{ logMessage("Migrating all tenants...") }}
+
+    tenants=""
+    readarray -t list < <({{ $PHP }} artisan tenants:list | tail -n +2)
+    count="${#list[@]}"
+
+    for tenant in "${list[@]}"; do
+      tenant=$(echo "$tenant" | cut -d " " -f 3)
+      tenants+="--tenants=${tenant} "
+    done
+  else
+    {{ logMessage("Migrating specified tenants...") }}
+
+    tenants="--tenants={{ implode(' --tenants=', array_map(fn ($tenant) => trim($tenant), explode(',', $tenant))) }}"
+    count={{ count(explode(',', $tenant)) }}
+  fi
+
+  echo "There are $count tenants to be migrated..."
+
+  {{ $PHP }} artisan tenants:migrate $tenants --force
+@endtask
+
+@task('seed-tenant', ['on' => 'primary'])
+  if [[ -z "{{ $tenant }}" || -z "{{ $class }}" ]]; then
+    echo 'You must pass --tenant=<tenant> --class=<class>'
+    exit 1
+  fi
+
+  cd {{ $docRoot }}
+
+  {{ logMessage("Running tenant seeder with class {$class}...") }}
+
+  if [[ "{{ $tenant }}" = "all" ]]; then
+    {{ logMessage("Seeding all tenants...") }}
+
+    tenants=""
+    readarray -t list < <({{ $PHP }} artisan tenants:list | tail -n +2)
+    count="${#list[@]}"
+
+    for tenant in "${list[@]}"; do
+      tenant=$(echo "$tenant" | cut -d " " -f 3)
+      tenants+="--tenants=${tenant} "
+    done
+  else
+    {{ logMessage("Seeding specified tenants...") }}
+
+    tenants="--tenants={{ implode(' --tenants=', array_map(fn ($tenant) => trim($tenant), explode(',', $tenant))) }}"
+    count={{ count(explode(',', $tenant)) }}
+  fi
+
+  echo "There are $count tenants to be seeded..."
+
+  {{ $PHP }} artisan tenants:seed $tenants --class={{ $class }} --force
+@endtask
+
+{{-- End tenant-related tasks --}}

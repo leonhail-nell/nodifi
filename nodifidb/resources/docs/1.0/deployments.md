@@ -5,9 +5,14 @@
     - [Directory structure](#deploy-aws-directory-structure)
     - [Setup](#deploy-aws-setup)
     - [Deploy](#deploy-aws-deploy)
-    - [Migrating Tenants](#deploy-aws-migrate-tenants)
     - [List Releases](#deploy-aws-list-releases)
     - [Rollback](#deploy-aws-rollback)
+    - [Tenants](#deploy-aws-tenants)
+      - [Creating Tenants](#deploy-aws-create-tenants)
+      - [Listing Tenants](#deploy-aws-list-tenants)
+      - [Migrating Tenants](#deploy-aws-migrate-tenants)
+      - [Seeding Tenants](#deploy-aws-seed-tenants)
+
 
 <a name="deploy-digital-pacific"></a>
 ## Digital Pacific
@@ -171,15 +176,6 @@ We then mark the release, joining the generated release ID (`YmdHis`) and the cu
 
 Lastly, a cleanup of old releases is carried out. This preserves all but the three most recent releases on the server, allowing for simple rollback, allowing for simple rollback.
 
-<a name="deploy-aws-migrate-tenants"></a>
-### Migrating tenants
-
-For simplicity's sake, migrating of tenants can be done via Envoy on a per-tenant basis.
-
-```shell
-vendor/bin/envoy run 'migrate tenant' --tenant=<guid>
-```
-
 <a name="deploy-aws-list-releases"></a>
 ### Listing releases
 
@@ -221,3 +217,78 @@ Once the release has been identified, you may initiate a rollback by passing the
 ```
 
 The `rollback` story does not restrict the direction you roll, so you may roll forward if necessary.
+
+<a name="deploy-aws-tenants"></a>
+## Tenants
+
+<a name="deploy-aws-create-tenants"></a>
+### Creating tenants
+
+Creating tenants can be created via Envoy task, which will pass through to Artisan on the `primary` server (seeing as creating the same tenant on multiple hosts serves no purpose).
+
+```shell
+> vendor/bin/envoy run create-tenant --host=anchor.3nodifidata.com
+[deploy@primary1.stg.nodifi-anchorbuild.com]: 4f280310-e92f-47e0-8e5a-bbe018db202d
+```
+
+<a name="deploy-aws-list-tenants"></a>
+### Listing tenants
+
+You may list all the configured tenants for the given environment using the `list-tenants` task.
+
+```shell
+> envoy run list-tenants
+[deploy@primary1.stg.nodifi-anchorbuild.com]: Listing all tenants.
+[deploy@primary1.stg.nodifi-anchorbuild.com]: [Tenant] id: 4f280310-e92f-47e0-8e5a-bbe018db202d @ nodifi.3nodifidata.com
+```
+
+<a name="deploy-aws-migrate-tenants"></a>
+### Migrating tenants
+
+You may migrate one or more tenants for the given environment using the `migrate-tenant` task.
+
+You _must_ pass the `--tenant` option. 
+
+You may migrate:
+* one tenant, by passing an individual GUID
+* multiple tenants, by passing a comma-separated list of GUIDs
+* all tenants, by passing `--tenant=all`
+
+```shell
+> vendor/bin/envoy run migrate-tenant --tenant=4f280310-e92f-47e0-8e5a-bbe018db202d
+[deploy@primary1.stg.nodifi-anchorbuild.com]: Migrating specified tenants...
+[deploy@primary1.stg.nodifi-anchorbuild.com]: There are 1 tenants to be migrated...
+[deploy@primary1.stg.nodifi-anchorbuild.com]: Tenant: 4f280310-e92f-47e0-8e5a-bbe018db202d
+[deploy@primary1.stg.nodifi-anchorbuild.com]: Nothing to migrate.
+```
+
+<a name="deploy-aws-seed-tenants"></a>
+### Seeding tenants
+
+You may seed one or more tenants for the given environment using the `seed-tenant` task.
+
+You _must_ pass both `--tenant` and `--class` options.
+
+You may seed:
+* one tenant, by passing an individual GUID
+* multiple tenants, by passing a comma-separated list of GUIDs
+* all tenants, by passing `--tenant=all`
+
+```shell
+> vendor/bin/envoy run seed-tenant --tenant=4f280310-e92f-47e0-8e5a-bbe018db202 --class=NodifiDatabaseSeeder
+[deploy@primary1.stg.nodifi-anchorbuild.com]: Running tenant seeder with class NodifiDatabaseSeeder...
+[deploy@primary1.stg.nodifi-anchorbuild.com]: Seeding specified tenants...
+[deploy@primary1.stg.nodifi-anchorbuild.com]: There are 1 tenants to be seeded...
+[deploy@primary1.stg.nodifi-anchorbuild.com]: Tenant: 4f280310-e92f-47e0-8e5a-bbe018db202
+[deploy@primary1.stg.nodifi-anchorbuild.com]: Seeding: Database\Seeds\Tenant\Nodifi\Seeders\OrganisationsTableSeeder
+[deploy@primary1.stg.nodifi-anchorbuild.com]: Seeded:  Database\Seeds\Tenant\Nodifi\Seeders\OrganisationsTableSeeder (0.01 seconds)
+[deploy@primary1.stg.nodifi-anchorbuild.com]: Seeding: Database\Seeds\Tenant\Nodifi\Seeders\ClientSeeder
+[deploy@primary1.stg.nodifi-anchorbuild.com]: Seeded:  Database\Seeds\Tenant\Nodifi\Seeders\ClientSeeder (0.02 seconds)
+[deploy@primary1.stg.nodifi-anchorbuild.com]: Seeding: Database\Seeds\Tenant\Nodifi\Seeders\ThemesTableSeeder
+[deploy@primary1.stg.nodifi-anchorbuild.com]: Seeded:  Database\Seeds\Tenant\Nodifi\Seeders\ThemesTableSeeder (0.07 seconds)
+[deploy@primary1.stg.nodifi-anchorbuild.com]: Seeding: Database\Seeds\Tenant\Nodifi\Seeders\GroupsTableSeeder
+[deploy@primary1.stg.nodifi-anchorbuild.com]: Seeded:  Database\Seeds\Tenant\Nodifi\Seeders\GroupsTableSeeder (0.04 seconds)
+[deploy@primary1.stg.nodifi-anchorbuild.com]: Seeding: Database\Seeds\Tenant\Nodifi\Seeders\UsersTableSeeder
+[deploy@primary1.stg.nodifi-anchorbuild.com]: Seeded:  Database\Seeds\Tenant\Nodifi\Seeders\UsersTableSeeder (5.58 seconds)
+[deploy@primary1.stg.nodifi-anchorbuild.com]: Database seeding completed successfully.
+```
