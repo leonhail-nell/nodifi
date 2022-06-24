@@ -106,8 +106,8 @@ function logMessage($message) {
 @task('ensure directories exist', ['on' => 'remote', 'parallel' => true])
   {{ logMessage('Ensuring persistent data structure exists...') }}
 
-  [ -d {{ $releasesDir }} ] || mkdir -v {{ $releasesDir }}
-  [ -d {{ $persistence }} ] || mkdir -v {{ $persistence }}
+  [ -d {{ $releasesDir }} ] || mkdir -pv {{ $releasesDir }}
+  [ -d {{ $persistence }} ] || mkdir -pv {{ $persistence }}
 
   if [[ ! -f {{ $persistence }}/.env ]]; then
     echo ".env file does not exist in {{ $persistence }}. Please remedy."
