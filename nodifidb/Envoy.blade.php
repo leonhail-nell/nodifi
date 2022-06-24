@@ -4,7 +4,7 @@ $branch ??= 'master';
 $user ??= 'deploy';
 $repo ??= 'git@bitbucket.org:pgadevs/dat.git';
 $dummyDatabase ??= 'dummy';
-$centralDatabase ??= 'dat_central';
+$centralDatabase ??= 'central';
 $environment ??= 'stg';
 
 if (! in_array($environment, $validEnvironments = ['stg', 'prod', 'local'])) {
