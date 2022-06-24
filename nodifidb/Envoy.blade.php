@@ -272,6 +272,7 @@ function logMessage($message) {
     package.json
     phpunit.example.xml
     readme.md
+    server.php
     tests
     webpack.mix.js
     yarn.lock
