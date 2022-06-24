@@ -63,6 +63,7 @@ class UsersTableSeeder extends UserSeeder
             $groupIds = $this->getIdsForGroupDependencies([
                 'nodifi',
                 'loanmarket',
+                'nucleus',
             ]);
 
             /*
@@ -550,6 +551,22 @@ class UsersTableSeeder extends UserSeeder
                         'b2b' => 1,
                     ],
                     'groups'			=> $groupIds['nodifi'],
+                ],
+
+                // nucleus
+
+                [
+                    'active'			=> '1',
+                    'username' 			=> 'nucleus.user1',
+                    'email'    			=> 'nucleus.user1@nodifi.com.au',
+                    'password' 			=> '4IHS-%9&X@HX',
+                    'roles'				=> ['5-1'], // user
+                    'user_settings'		=> [
+                        'bid' => 0,
+                        'b2b' => 1,
+                    ],
+                    'groups'			=> $groupIds['nucleus'],
+                    
                 ],
             ];
         }
