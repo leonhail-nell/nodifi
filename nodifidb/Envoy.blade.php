@@ -83,6 +83,7 @@ function logMessage($message) {
   mark release
   link release
   bless release
+  reload fpm
   clean old releases
 @endstory
 
@@ -95,12 +96,18 @@ function logMessage($message) {
   mark release
   link release
   bless release
+  reload fpm
   clean old releases
 @endstory
 
 @story('rollback')
   prepare rollback
   bless release
+  reload fpm
+@endstory
+
+@story('reload-config')
+  reload fpm
 @endstory
 
 @task('ensure directories exist', ['on' => 'remote', 'parallel' => true])
@@ -315,6 +322,10 @@ function logMessage($message) {
   cd {{ $docRoot }}
 
   {{ $PHP }} artisan view:clear
+@endtask
+
+@task('reload fpm', ['on' => 'remote', 'parallel' => true])
+  {{ logMessage("Reloading {$PHP_VERSION}-fpm...") }}
 
   # Reload FPM to force nginx to pick up the new symlink
   sudo systemctl reload {{ $PHP_VERSION }}-php-fpm.service
