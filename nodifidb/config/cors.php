@@ -8,6 +8,8 @@ $allowedOrigins = [
     '*.nodifi.com.au',
     '*.positivelendingsolutions.com.au',
     '*.onlineloans.com.au',
+    // dave: temporary, for AWS migration testing
+    '*.4nodificloud.com',
 ];
 
 // add dev/local origins when on dev envs (note: sometimes local clients connect to dev envs)
