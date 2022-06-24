@@ -116,7 +116,7 @@ function logMessage($message) {
 
   if [[ ! -f {{ $persistence }}/box_private_key.pem ]]; then
     echo "box_private_key.pem file does not exist in {{ $persistence }}. Please remedy."
-    exit 4
+    exit 1
   fi
 @endtask
 
@@ -153,7 +153,7 @@ function logMessage($message) {
 
   if [ -n "$output" ]; then
     echo 'Unable to access {{ $repo }}. Check ssh configuration.'
-    exit 3
+    exit 1
   fi
 @endtask
 
