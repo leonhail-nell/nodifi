@@ -227,6 +227,7 @@ class RealEstateAsset extends LixiDataTransferObject implements IdentifiesOwners
             'income_period' => Frequency::monthly()->value,
             'income_situation' => IncomeSituation::secondary()->value,
             'investment_income' => $this->monthlyIncome(),
+            'net_monthly_amount' => $this->monthlyIncome(),
         ];
     }
 

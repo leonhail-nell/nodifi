@@ -36,6 +36,7 @@ class RealEstateIncomeTest extends MappingTest
             'income_period' => 'Monthly',
             'income_situation' => 'Secondary',
             'investment_income' => 3233.33,
+            'net_monthly_amount' => 3233.33,
         ], $asset->income());
     }
 
@@ -52,6 +53,7 @@ class RealEstateIncomeTest extends MappingTest
             'income_period' => 'Monthly',
             'income_situation' => 'Secondary',
             'investment_income' => 0.00,
+            'net_monthly_amount' => 0.00,
         ], (new RealEstateAsset)->income());
     }
 
@@ -68,6 +70,7 @@ class RealEstateIncomeTest extends MappingTest
             'income_period' => 'Monthly',
             'income_situation' => 'Secondary',
             'investment_income' => 3466.67,
+            'net_monthly_amount' => 3466.67,
         ], (new RealEstateAsset($this->fixture('investment-income-asset')))->income());
     }
 }
