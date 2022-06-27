@@ -12,6 +12,7 @@ class AssociateLiabilities extends LixiAction
     public function execute(): void
     {
         collect($this->getPackage()->application()->liability)
+            ->reject(fn (Liability $liability) => $liability->isSecuredMortgage())
             ->each(function (Liability $liability) {
                 /** @var \App\Models\Application\Liability $resource */
                 $resource = $this->getApplication()->liabilities()->save(
