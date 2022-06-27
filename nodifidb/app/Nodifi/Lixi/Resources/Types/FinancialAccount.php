@@ -47,10 +47,6 @@ class FinancialAccount extends LixiDataTransferObject
 
     public function financialInstitutionName(): ?string
     {
-        if (! $this->financialInstitution || $this->financialInstitution->isOther()) {
-            return null;
-        }
-
-        return $this->financialInstitution->toNodifi();
+        return optional($this->financialInstitution)->toNodifi();
     }
 }

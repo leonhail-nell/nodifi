@@ -21,7 +21,7 @@ class LiabilityTest extends MappingTest
             'kind_id' => '13-24',
             'to_be_paid_out' => 'No',
             'amount_financed' => 1500000.0,
-            'financial_institution' => null,
+            'financial_institution' => 'Other',
             'other_institution' => 'Adelaide Bank',
         ], $liability->toNodifi());
 

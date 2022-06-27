@@ -36,7 +36,7 @@ class FinancialAccountTest extends TestCase
     /** @test */
     public function it_handles_other_financial_institution()
     {
-        $this->assertNull((new FinancialAccount([
+        $this->assertSame('Other', (new FinancialAccount([
             '@FinancialInstitution' => 'Other',
             '@OtherFIName' => "Davey Jones' Locker",
         ]))->financialInstitutionName());
@@ -45,7 +45,7 @@ class FinancialAccountTest extends TestCase
     /** @test */
     public function it_handles_other_financial_institution_not_set()
     {
-        $this->assertNull((new FinancialAccount([
+        $this->assertSame('Other', (new FinancialAccount([
             '@FinancialInstitution' => 'Other',
             '@OtherFIName' => '',
         ]))->financialInstitutionName());
@@ -82,20 +82,20 @@ class FinancialAccountTest extends TestCase
     public function accountNumberProvider(): iterable
     {
         yield 'ANZ' => ['ANZ Bank', null, 'ANZ Bank'];
-        yield 'Cash flow it' => ['Other', 'Cash flow it', null];
+        yield 'Cash flow it' => ['Other', 'Cash flow it', 'Other'];
         yield 'Commonwealth Bank' => ['Commonwealth Bank', null, 'Commonwealth Bank'];
-        yield 'Latitude' => ['Other', 'Latitude', null];
+        yield 'Latitude' => ['Other', 'Latitude', 'Other'];
         yield 'Macquarie' => ['Macquarie', null, 'Macquarie'];
-        yield 'Money Place' => ['Other', 'Money Place', null];
-        yield 'Moula' => ['Other', 'Moula', null];
+        yield 'Money Place' => ['Other', 'Money Place', 'Other'];
+        yield 'Moula' => ['Other', 'Moula', 'Other'];
         yield 'NAB' => ['NAB', null, 'NAB'];
-        yield 'Now Finance' => ['Other', 'Now Finance', null];
+        yield 'Now Finance' => ['Other', 'Now Finance', 'Other'];
         yield 'Pepper' => ['Pepper', null, 'Pepper'];
-        yield 'Plenti' => ['Other', 'Plenti', null];
-        yield 'Prospa' => ['Other', 'Prospa', null];
-        yield 'Shift' => ['Other', 'Shift', null];
-        yield 'Spotcap' => ['Other', 'Spotcap', null];
+        yield 'Plenti' => ['Other', 'Plenti', 'Other'];
+        yield 'Prospa' => ['Other', 'Prospa', 'Other'];
+        yield 'Shift' => ['Other', 'Shift', 'Other'];
+        yield 'Spotcap' => ['Other', 'Spotcap', 'Other'];
         yield 'Westpac Bank' => ['Westpac Bank', null, 'Westpac Bank'];
-        yield 'Wisr' => ['Other', 'Wisr', null];
+        yield 'Wisr' => ['Other', 'Wisr', 'Other'];
     }
 }
