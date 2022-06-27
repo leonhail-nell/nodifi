@@ -55,6 +55,14 @@ class LiabilityTest extends MappingTest
         ], $liability->toNodifi());
     }
 
+    /** @test */
+    public function it_identifies_a_secured_mortgage_liability()
+    {
+        $liability = new Liability($this->fixture('secured-liability'));
+
+        $this->assertTrue($liability->isSecuredMortgage());
+    }
+
     public function liabilityTypeProvider(): iterable
     {
         yield 'Credit Card' => [LiabilityType::creditCard(), 'credit_limit'];

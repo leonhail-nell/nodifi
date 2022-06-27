@@ -23,6 +23,7 @@ use App\Nodifi\Lixi\Resources\Package\Content\Application\Liability\OriginalTerm
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Liability\Package;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Liability\PercentOwned;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Liability\RemainingTerm;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\Liability\Security;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Liability\Software;
 use App\Nodifi\Lixi\Resources\Types\AmountInForeignCurrency;
 use App\Nodifi\Lixi\Resources\Types\DocumentationInstructions;
@@ -276,5 +277,12 @@ class Liability extends LixiDataTransferObject implements IdentifiesOwnership
     public function monthlyRepaymentAmount(): float
     {
         return collect($this->repayment)->sum->toMonthly();
+    }
+
+    public function isSecuredMortgage(): bool
+    {
+        return collect($this->security ?: [])
+            ->filter(fn (Security $security) => $security->priority->isMortgage())
+            ->isNotEmpty();
     }
 }

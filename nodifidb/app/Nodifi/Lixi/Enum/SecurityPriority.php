@@ -32,4 +32,14 @@ class SecurityPriority extends Enum
             'unregisteredMortgage' => 'Unregistered Mortgage',
         ];
     }
+
+    public function isMortgage(): bool
+    {
+        return in_array($this->value, [
+            static::firstMortgage(),
+            static::secondMortgage(),
+            static::thirdMortgage(),
+            static::unregisteredMortgage(),
+        ]);
+    }
 }
