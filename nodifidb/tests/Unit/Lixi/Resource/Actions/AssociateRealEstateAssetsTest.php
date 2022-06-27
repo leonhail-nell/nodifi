@@ -19,10 +19,10 @@ class AssociateRealEstateAssetsTest extends TenantedTestCase
     {
         $traveler = LixiTraveler::make()->setApplication(
             $application = FactoryHelpers::factory('applications')->create()
-        )->setLixiPackage(new LixiPackage($this->fixture('lixi/package/mycrm-2521439')));
+        )->setLixiPackage(new LixiPackage($this->fixture('lixi/package/mycrm-3f2553ca-5ee8-4ea1-aa31-0d62b3d1bb05-mortgage-liability')));
 
         $traveler->setFamResource(
-            'Family_5163091',
+            'Family_5163101',
             ($person = $application->people()->create())->getKey()
         );
 
@@ -32,26 +32,25 @@ class AssociateRealEstateAssetsTest extends TenantedTestCase
         $this->assertTrue(
             $application->assets()->where([
                 'kind_id' => '10-16',
+                'asset_description' => 'Owner Primary',
+                'asset_value' => 500000.00,
             ])
             ->whereHas('people', fn ($q) => $q->where('id', $person->getKey()))
-            ->whereHas('expenses', fn ($q) => $q->where('kind_id', '11-6'))
+            ->whereHas('expenses', fn ($q) => $q->where([
+                'kind_id' => '11-6',
+                'payment_amount' => 3500.00,
+                'payment_frequency' => 'Monthly',
+                'financial_institution' => 'Other',
+                'other_institution' => 'ANZ Australia',
+            ]))
             ->whereHas('liabilities', fn ($q) => $q->where([
                 'kind_id' => '13-21',
-                'liability_description' => 'Owner Occupied - Industrial - Mortgage',
-            ]))
-            ->exists()
-        );
-
-        // Investment mortgage
-        $this->assertTrue(
-            $application->assets()->where([
-                'kind_id' => '10-14',
-            ])
-            ->whereHas('people', fn ($q) => $q->where('id', $person->getKey()))
-            ->whereHas('expenses', fn ($q) => $q->where('kind_id', '11-30'))
-            ->whereHas('liabilities', fn ($q) => $q->where([
-                'kind_id' => '13-20',
-                'liability_description' => 'Investment - Residential - Mortgage',
+                'liability_description' => 'Owner Occupied - Residential',
+                'amount_financed' => 390000.00,
+                'amount_owing' => 386999.00,
+                'financial_institution' => 'Other',
+                'other_institution' => 'ANZ Australia',
+                'loan_account_number' => '123456789',
             ]))
             ->exists()
         );

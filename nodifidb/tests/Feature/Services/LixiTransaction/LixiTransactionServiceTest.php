@@ -121,44 +121,6 @@ class LixiTransactionServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_handles_real_estate_liability()
-    {
-        /** @var \App\User $actor */
-        $actor = tap($this->resolveActor('admin'), function (User $actor) {
-            Passport::actingAs($actor);
-
-            $actor->load('groups');
-        });
-
-        $response = $this
-            ->postJson(route('run-service', 'lixi-transaction'), [
-                'lixi' => $this->fixture('lixi/package/mycrm-2521439'),
-                'groups' => [
-                    'id' => $actor->groups->first()->getKey(),
-                ],
-            ])
-            ->assertCreated();
-
-        /** @var \App\Models\Application\Application $application */
-        $application = Resources::getModel('applications')
-            ->with('liabilities', 'people.liabilities')
-            ->firstWhere('guid', $response->json('application.guid'));
-
-        // Ensure the liability is attached to the application
-        $this->assertSame(1, $application->liabilities->where('kind_id', '13-20')->count());
-        $this->assertSame(1, $application->liabilities->where('kind_id', '13-21')->count());
-
-        // Ensure the liability is attached to the person
-        $this->assertSame(2, $application->people->filter(function ($person) {
-            return $person->liabilities->contains('kind_id', '13-20');
-        })->count());
-
-        $this->assertSame(2, $application->people->filter(function ($person) {
-            return $person->liabilities->contains('kind_id', '13-21');
-        })->count());
-    }
-
-    /** @test */
     public function it_creates_an_empty_people_record_if_no_person_applicant_resources_exist()
     {
         /** @var \App\User $actor */
@@ -252,10 +214,10 @@ class LixiTransactionServiceTest extends TenantedTestCase
         $this->assertSame(10, $application->addresses->count());
         $this->assertSame(1, $application->people->count());
         $this->assertSame(0, $application->businesses->count());
-        $this->assertSame(6, $application->liabilities->count());
+        $this->assertSame(0, $application->liabilities->count());
         $this->assertSame(14, $application->assets->count());
         $this->assertSame(3, $application->incomes->count());
-        $this->assertSame(5, $application->expenses->count());
+        $this->assertSame(1, $application->expenses->count());
         $this->assertSame(1, $application->occupancies->count());
 
         // Don't store the pacakge on successful ingest

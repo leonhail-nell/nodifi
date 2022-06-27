@@ -4,9 +4,12 @@ namespace App\Nodifi\Lixi\Actions;
 
 use App\Models\Application\Expense;
 use App\Models\Application\Liability;
+use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Lixi\Concerns\AssociatesPeople;
 use App\Nodifi\Lixi\Concerns\CreatesAssets;
 use App\Nodifi\Lixi\Resources\Contracts\UniquelyIdentifiable;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\Liability as LixiLiability;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\Liability\Security;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset;
 
 class AssociateRealEstateAssets extends LixiAction
@@ -21,10 +24,11 @@ class AssociateRealEstateAssets extends LixiAction
             ->reject(fn (UniquelyIdentifiable $r) => $this->hasFamResource($r->identifier()))
             ->each(function (RealEstateAsset $realEstateAsset) {
                 $asset = $this->createAssetResource($realEstateAsset);
+                $lixiLiability = $this->liabilityFor($realEstateAsset);
 
-                foreach (($realEstateAsset->encumbrance ?? []) as $encumbrance) {
-                    $liability = $this->createLiabilityResource($realEstateAsset, $encumbrance);
-                    $expense = $this->createExpenseResource($realEstateAsset);
+                if ($lixiLiability) {
+                    $liability = $this->createLiabilityResource($realEstateAsset, $lixiLiability);
+                    $expense = $this->createExpenseResource($realEstateAsset, $lixiLiability);
 
                     $asset->liabilities()->attach($liability);
                     $asset->expenses()->attach($expense);
@@ -38,22 +42,48 @@ class AssociateRealEstateAssets extends LixiAction
             });
     }
 
-    private function createLiabilityResource(RealEstateAsset $realEstateAsset, $encumbrance): Liability
-    {
-        return $this->getApplication()->liabilities()->create([
+    private function createLiabilityResource(
+        RealEstateAsset $realEstateAsset,
+        ?LixiLiability $lixiLiability
+    ): ?Liability {
+        if (! $lixiLiability) {
+            return null;
+        }
+
+        return $this->getApplication()->liabilities()->create(array_merge($lixiLiability->toNodifi(), [
             'kind_id' => optional($realEstateAsset->primaryPurpose)->liabilityKind(),
             'liability_description' => collect([
                 optional($realEstateAsset->primaryPurpose)->toNodifi(),
                 optional($realEstateAsset->primaryUsage)->toNodifi(),
-                optional($encumbrance->encumbranceType)->toNodifi(),
             ])->filter()->implode(' - '),
+        ]));
+    }
+
+    private function createExpenseResource(
+        RealEstateAsset $realEstateAsset,
+        ?LixiLiability $lixiLiability
+    ): ?Expense {
+        if (! $lixiLiability) {
+            return null;
+        }
+
+        return $this->getApplication()->expenses()->create([
+            'kind_id' => optional($realEstateAsset->primaryPurpose)->expenseKind(),
+            'payment_amount' => $lixiLiability->monthlyRepaymentAmount(),
+            'payment_frequency' => Frequency::monthly()->value,
+            'financial_institution' => optional($lixiLiability->accountNumber)->financialInstitutionName(),
+            'other_institution' => optional($lixiLiability->accountNumber)->otherFIName,
         ]);
     }
 
-    private function createExpenseResource(RealEstateAsset $realEstateAsset): Expense
+    private function liabilityFor(RealEstateAsset $realEstateAsset): ?LixiLiability
     {
-        return $this->getApplication()->expenses()->create([
-            'kind_id' => optional($realEstateAsset->primaryPurpose)->expenseKind(),
-        ]);
+        return collect($this->getPackage()->application()->liability ?? [])
+            ->filter(function (LixiLiability $liability) use ($realEstateAsset) {
+                return collect($liability->security ?? [])
+                    ->filter(fn (Security $security) => $security->x_Security === $realEstateAsset->uniqueID)
+                    ->isNotEmpty();
+            })
+            ->first();
     }
 }

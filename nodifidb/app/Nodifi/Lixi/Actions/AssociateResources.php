@@ -17,7 +17,6 @@ class AssociateResources extends LixiAction
         foreach ([
             ['address', 'addresses'],
             ['companyApplicant', 'businesses'],
-            ['liability', 'liabilities'],
         ] as $resource) {
             $this->associateResources(...$resource);
         }
