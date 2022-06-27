@@ -109,6 +109,7 @@ class ProofOfIdentity extends LixiDataTransferObject
         return collect()
             ->when($this->isAustralianDriversLicence(), fn (Collection $collection) => $collection->merge($this->australianDriversLicence()))
             ->when($this->isPassport(), fn (Collection $collection) => $collection->merge($this->passport()))
+            ->when($this->isMedicare(), fn (Collection $collection) => $collection->merge($this->medicareCard()))
             ->toArray();
     }
 
@@ -133,6 +134,11 @@ class ProofOfIdentity extends LixiDataTransferObject
         }
 
         return false;
+    }
+
+    public function isMedicare(): bool
+    {
+        return optional($this->documentType)->isMedicareCard();
     }
 
     public function stateOfIssue(): ?AuState
@@ -167,6 +173,16 @@ class ProofOfIdentity extends LixiDataTransferObject
         return [
             'passport_number' => $this->documentNumber,
             'passport_expiry' => $this->expiryDate->toDateString(),
+        ];
+    }
+
+    private function medicareCard(): array
+    {
+        return [
+            'medicare_number' => vsprintf('%s %s', [
+                $this->documentNumber,
+                optional($this->medicareCard)->individualReferenceNumber,
+            ]),
         ];
     }
 }

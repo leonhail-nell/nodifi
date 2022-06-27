@@ -67,4 +67,16 @@ class ProofOfIdentityTest extends MappingTest
             'passport_expiry' => '2022-09-07',
         ], $proof->toNodifi());
     }
+
+    /** @test */
+    public function it_identifies_a_medicare_card()
+    {
+        $proof = new ProofOfIdentity($this->fixture('medicare-card'));
+
+        $this->assertTrue($proof->isMedicare());
+
+        Assert::assertArraySubset([
+            'medicare_number' => '12345678 1',
+        ], $proof->toNodifi());
+    }
 }
