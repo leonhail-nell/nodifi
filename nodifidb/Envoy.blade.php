@@ -237,9 +237,6 @@ function logMessage($message) {
   # Remove the versioned storage structure and replace it with a symlink to persistence
   rm -rf nodifidb/storage
   ln -sfn {{ $persistence }}/storage nodifidb
-
-  cd nodifidb
-  {{ $PHP }} artisan config:cache
 @endtask
 
 @task('migrate central database', ['on' => 'primary'])
@@ -274,7 +271,6 @@ function logMessage($message) {
   files=(
     composer.lock
     composer_master.lock
-    config
     Envoy.blade.php
     package.json
     phpunit.example.xml
@@ -321,7 +317,10 @@ function logMessage($message) {
 
   cd {{ $docRoot }}
 
-  {{ $PHP }} artisan view:clear
+  {{ $PHP }} artisan optimize
+  
+  # Once the app is optimised, configuration is cached, and the config directory is no longer needed.
+  rm -rf config
 @endtask
 
 @task('reload fpm', ['on' => 'remote', 'parallel' => true])
