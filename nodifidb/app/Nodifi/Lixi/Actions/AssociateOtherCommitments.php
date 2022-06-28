@@ -33,6 +33,7 @@ class AssociateOtherCommitments extends LixiAction
 
             collect(explode(',', $people))
                 ->filter(fn ($owner) => $this->hasFamResource($owner))
+                ->filter(fn ($owner) => $expense->doesntHavePerson($this->getFamResource($owner)))
                 ->each(fn ($owner) => $expense->people()->attach($this->getFamResource($owner)));
 
             $expense->save();

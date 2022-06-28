@@ -20,7 +20,7 @@ class AssociateLivingExpenses extends LixiAction
 
             $expense->save();
 
-            if ($person = $this->getFamResource($person)) {
+            if (($person = $this->getFamResource($person)) && $expense->doesntHavePerson($person)) {
                 $expense->people()->attach($person);
             }
         });
