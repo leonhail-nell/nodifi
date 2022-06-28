@@ -5,6 +5,7 @@ namespace Tests\Unit\Lixi\Resource\Actions;
 use App\Nodifi\Lixi\Actions\AssociateRealEstateIncome;
 use App\Nodifi\Lixi\LixiPackage;
 use App\Nodifi\Lixi\LixiTraveler;
+use Illuminate\Support\Facades\Date;
 use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
@@ -17,6 +18,8 @@ class AssociateRealEstateIncomeTest extends TenantedTestCase
     /** @test */
     public function it_associates_real_estate_income()
     {
+        Date::setTestNow('2022-06-28');
+
         $traveler = LixiTraveler::make()->setApplication(
             $application = FactoryHelpers::factory('applications')->create()
         )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521440')));
@@ -35,6 +38,7 @@ class AssociateRealEstateIncomeTest extends TenantedTestCase
                 'income_situation' => 'Secondary',
                 'investment_income' => 1083.33,
                 'net_monthly_amount' => 1083.33,
+                'start_date' => '2021-12-30',
             ])->exists()
         );
     }

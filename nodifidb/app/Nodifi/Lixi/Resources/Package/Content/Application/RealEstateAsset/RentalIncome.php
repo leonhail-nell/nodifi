@@ -14,6 +14,7 @@ use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Concerns\NormalisesPaymentFrequency;
 use Carbon\CarbonImmutable;
+use Illuminate\Support\Facades\Date;
 
 class RentalIncome extends LixiDataTransferObject
 {
@@ -82,7 +83,7 @@ class RentalIncome extends LixiDataTransferObject
             'income_situation' => IncomeSituation::secondary()->value,
             'investment_income' => $this->toMonthly(),
             'net_monthly_amount' => $this->toMonthly(),
-            'start_date' => optional($this->startDate)->toDateString(),
+            'start_date' => optional($this->startDate)->toDateString() ?: Date::today()->subDays(180)->toDateString(),
         ];
     }
 

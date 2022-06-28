@@ -39,6 +39,7 @@ use App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\Rural;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\VisitContact;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\Zoning;
 use App\Nodifi\Lixi\Resources\Types\PercentOwned;
+use Illuminate\Support\Facades\Date;
 
 class RealEstateAsset extends LixiDataTransferObject implements IdentifiesOwnership
 {
@@ -228,6 +229,7 @@ class RealEstateAsset extends LixiDataTransferObject implements IdentifiesOwners
             'income_situation' => IncomeSituation::secondary()->value,
             'investment_income' => $this->monthlyIncome(),
             'net_monthly_amount' => $this->monthlyIncome(),
+            'start_date' => Date::now()->subDays(180)->toDateString(),
         ];
     }
 
