@@ -15,9 +15,16 @@ class DataDogProvider extends ServiceProvider
             foreach (logger()->getLogger()->getHandlers() as $handler) {
                 if ($handler instanceof FormattableHandlerInterface) {
                     /** @var \Monolog\Handler\FormattableHandlerInterface $handler */
-                    $handler->setFormatter((new JsonFormatter)->includeStacktraces());
+                    $handler->setFormatter($this->getJsonFormatter());
                 }
             }
         }
+    }
+
+    private function getJsonFormatter(): JsonFormatter
+    {
+        return tap(new JsonFormatter, function (JsonFormatter $formatter) {
+            $formatter->includeStacktraces();
+        });
     }
 }
