@@ -106,10 +106,6 @@ function logMessage($message) {
   reload fpm
 @endstory
 
-@story('reload-config')
-  reload fpm
-@endstory
-
 @task('ensure directories exist', ['on' => 'remote', 'parallel' => true])
   {{ logMessage('Ensuring persistent data structure exists...') }}
 
