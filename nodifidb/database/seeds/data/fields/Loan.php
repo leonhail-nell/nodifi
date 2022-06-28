@@ -172,4 +172,100 @@ return [
         'active'      => 1,
         'name'        => 'submit_to_lender',
     ],
+    // Additional for MyApps2
+    [
+        'id'          => '35',
+        'active'      => 1,
+        'name'        => 'actual_writing_rate',
+    ],
+    [
+        'id'          => '36',
+        'active'      => 1,
+        'name'        => 'actual_account_fee',
+    ],
+    [
+        'id'          => '37',
+        'active'      => 1,
+        'name'        => 'actual_broker_fee',
+    ],
+    [
+        'id'          => '38',
+        'active'      => 1,
+        'name'        => 'actual_bank_fees',
+    ],
+    [
+        'id'          => '39',
+        'active'      => 1,
+        'name'        => 'actual_broker_commission_inc_gst',
+    ],
+    [
+        'id'          => '40',
+        'active'      => 1,
+        'name'        => 'actual_customer_rate',
+    ],
+    [
+        'id'          => '41',
+        'active'      => 1,
+        'name'        => 'actual_base_rate',
+    ],
+    [
+        'id'          => '42',
+        'active'      => 1,
+        'name'        => 'actual_balloon',
+    ],
+    [
+        'id'          => '43',
+        'active'      => 1,
+        'name'        => 'actual_naf',
+    ],
+    [
+        'id'          => '44',
+        'active'      => 1,
+        'name'        => 'actual_payment_terms',
+    ],
+    [
+        'id'          => '45',
+        'active'      => 1,
+        'name'        => 'actual_monthly_payments',
+    ],
+    [
+        'id'          => '46',
+        'active'      => 1,
+        'name'        => 'actual_term_months',
+    ],
+    [
+        'id'          => '47',
+        'active'      => 1,
+        'name'        => 'actual_payment_frequency',
+    ],
+    [
+        'id'          => '48',
+        'active'      => 1,
+        'name'        => 'actual_required_loan_amount',
+    ],
+    [
+        'id'          => '49',
+        'active'      => 1,
+        'name'        => 'requested_balloon',
+    ],
+    [
+        'id'          => '50',
+        'active'      => 1,
+        'name'        => 'requested_payment_terms',
+    ],
+    [
+        'id'          => '51',
+        'active'      => 1,
+        'name'        => 'requested_term_months',
+    ],
+    [
+        'id'          => '52',
+        'active'      => 1,
+        'name'        => 'requested_required_loan_amount',
+    ],
+    [
+        'id'          => '53',
+        'active'      => 1,
+        'name'        => 'selected_lender_quote_algorithm_slug',
+    ],
 ];
