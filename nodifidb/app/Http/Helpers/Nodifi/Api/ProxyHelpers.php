@@ -262,17 +262,6 @@ class ProxyHelpers
 
                 break;
 
-                case 'lead_loan_amount':
-
-                    if (empty($value)) {
-                        $purchases = $resource->application->purchases()->get();
-                        $value = self::getSumOfPurchases($purchases);
-                    } else {
-                        $value = $value;
-                    }
-
-                break;
-
                 default:
                     $value = $value;
                 break;
