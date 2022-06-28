@@ -133,7 +133,7 @@
                                                 "arguments": {
                                                     "url": "/{route.group-slug}/flows/{config.flow.parent-flow.slug}/1/{route.application-guid}",
                                                     "parent-step": 2,
-                                                    "click-type": "Next"
+                                                    "click-type": "Back"
                                                 }
                                             }
                                         }
