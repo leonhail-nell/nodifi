@@ -137,5 +137,6 @@ class AssociateLiabilitiesTest extends TenantedTestCase
         AssociateLiabilities::make($traveler)->execute();
 
         $this->assertSame(2, $traveler->getApplication()->liabilities()->count());
+        $this->assertSame(2, $person->liabilities()->count());
     }
 }
