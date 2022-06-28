@@ -18,6 +18,12 @@ class DataDogProvider extends ServiceProvider
                     $handler->setFormatter($this->getJsonFormatter());
                 }
             }
+
+            logger()->getLogger()->pushProcessor(function ($record) {
+                $record['headers'] = request()->headers->all();
+
+                return $record;
+            });
         }
     }
 
