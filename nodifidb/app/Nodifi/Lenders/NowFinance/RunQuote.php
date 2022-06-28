@@ -56,14 +56,14 @@ class RunQuote extends BaseApi
         $loan = $application->loan;
         $person = $application->primaryApplicant();
 
-        $orginationFeeCriteria = $this->getOriginationFeeCriteria($loan->lead_loan_amount);
+        $orginationFeeCriteria = $this->getOriginationFeeCriteria($loan->requested_required_loan_amount);
         $requestedBrokerFee = $loan->requested_broker_fee ?? 0;
         $originationFee = min($requestedBrokerFee, $orginationFeeCriteria);
 
         $this->payload = [
             'score' => $person->comprehensive_credit_score,
-            'loan_amount' => $loan->lead_loan_amount,
-            'term_in_months' => $loan->quoted_term_months,
+            'loan_amount' => $loan->requested_required_loan_amount,
+            'term_in_months' => $loan->requested_term_months,
             'billing_frequency' => $this->enums['billing_frequency'][$loan->requested_payment_frequency],
             'origination_fee' => $originationFee,
         ];

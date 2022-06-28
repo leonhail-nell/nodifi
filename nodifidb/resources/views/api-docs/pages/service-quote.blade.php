@@ -661,9 +661,7 @@ if (loan.kind.id == "2-5") {
 							<tr>
 								<td><span class="resource-fam-resource"><code>loans</code></span></td>
 								<td><span class="resource-fam-record"><a href="keywords#loan"><code>loan</code></a></span></td>
-
-								{{-- Note: Planned FAM field change  "requested-payment-terms" --}}
-								<td><span class="resource-fam-field"><code>quoted-payment-terms</code></span></td>
+								<td><span class="resource-fam-field"><code>requested-payment-terms</code></span></td>
 
 								<td><span class="resource-quote-attribute"><code>payment-terms</code></span></td>
 								<td><span class="resource-description"></span></td>
@@ -829,9 +827,7 @@ return days / 365
 							<tr>
 								<td><span class="resource-fam-resource"><code>purchases</code></span></td>
 								<td><span class="resource-fam-record"><a href="keywords#purchase"><code> purchase</code></a></span></td>
-
-								{{-- Note: Planned FAM field change to  "requested-required-loan-amount" --}}
-								<td><span class="resource-fam-field"><code>required-loan-amount</code></span></td>
+								<td><span class="resource-fam-field"><code>requested-required-loan-amount</code></span></td>
 
 								<td><span class="resource-quote-attribute"><code>amount-required</code></span></td>
 								<td><span class="resource-description"></span></td>
@@ -839,19 +835,14 @@ return days / 365
 							<tr>
 								<td><span class="resource-fam-resource"><code>purchases</code></span></td>
 								<td><span class="resource-fam-record"><a href="keywords#purchase"><code> purchase</code></a></span></td>
-
-								{{-- Note: Planned FAM field change  "requested-term-months" --}}
-								<td><span class="resource-fam-field"><code>quoted-term-months</code></span></td>
-
+								<td><span class="resource-fam-field"><code>requested-term-months</code></span></td>
 								<td><span class="resource-quote-attribute"><code>term-requested</code></span></td>
 								<td><span class="resource-description"></span></td>
 							</tr>
 							<tr>
 								<td><span class="resource-fam-resource"><code>purchases</code></span></td>
 								<td><span class="resource-fam-record"><a href="keywords#purchase"><code> purchase</code></a></span></td>
-
-								{{-- Note: Planned FAM field change  "requested-balloon" --}}
-								<td><span class="resource-fam-field"><code>quoted-balloon</code></span></td>
+								<td><span class="resource-fam-field"><code>requested-balloon</code></span></td>
 
 								<td><span class="resource-quote-attribute"><code>balloon-requested</code></span></td>
 								<td><span class="resource-description"></span></td>

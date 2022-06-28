@@ -105,8 +105,8 @@ class SubmitApplication extends BaseApi
 
             'quote' => [
                 'applicationId' => $this->applicationId,
-                'amount' => (int) $loan->lead_loan_amount,
-                'term' => $this->mapTerms($loan->quoted_term_months),
+                'amount' => (int) $loan->requested_required_loan_amount,
+                'term' => $this->mapTerms($loan->requested_term_months),
                 'repaymentFrequency' => $loan->requested_payment_frequency ?? 'Monthly',
                 'loanType' => $this->enums['loan_type'][$loan->loan_type],
                 'brokerServiceFee' => (int) $loan->requested_broker_fee,

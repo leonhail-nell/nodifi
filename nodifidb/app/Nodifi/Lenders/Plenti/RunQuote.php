@@ -68,7 +68,7 @@ class RunQuote extends BaseApi
         $income = $this->getCurrentIncome($person->incomes()->get());
         $termInMonthsEmployment = $this->getTimeInEmploymentMonths($person->incomes()->get());
         $termInYearsEmployment = $this->getTimeInEmploymentYears($person->incomes()->get());
-        $originationFee = $this->getOriginationFee($loan->lead_loan_amount, $loan->requested_broker_fee);
+        $originationFee = $this->getOriginationFee($loan->requested_required_loan_amount, $loan->requested_broker_fee);
 
         $this->payload = [
             'experience' => 'Standard',
@@ -76,7 +76,7 @@ class RunQuote extends BaseApi
                 'creditScore' => $person->comprehensive_credit_score,
             ],
             'loan' => [
-                'amount' => $loan->lead_loan_amount,
+                'amount' => $loan->requested_required_loan_amount,
                 'purpose' => $this->enums['purpose'][$loan->personal_loan_reason],
                 'securedLoan' => false,
             ],
@@ -104,7 +104,7 @@ class RunQuote extends BaseApi
             return;
         }
 
-        $loanTerm = $this->application->loan->quoted_term_months;
+        $loanTerm = $this->application->loan->requested_term_months;
 
         if ($productQuote = collect($response['productQuotes'] ?? [])->firstWhere('term', $loanTerm)) {
             $termInMonths = $productQuote['term'];

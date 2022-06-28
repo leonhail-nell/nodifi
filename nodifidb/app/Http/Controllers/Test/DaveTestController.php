@@ -733,17 +733,17 @@ class DaveTestController extends Controller
     {
         if (! Loan::find(1)) {
             $loan = new Loan();
-            $loan->lead_loan_amount = 33; // just setting a field to help identify the record in the db (change it to whatever for testing)
+            $loan->requested_required_loan_amount = 33; // just setting a field to help identify the record in the db (change it to whatever for testing)
             $loan->save();
         }
         if (! Loan::find(2)) {
             $loan = new Loan();
-            $loan->lead_loan_amount = 66; // just setting a field to help identify the record in the db (change it to whatever for testing)
+            $loan->requested_required_loan_amount = 66; // just setting a field to help identify the record in the db (change it to whatever for testing)
             $loan->save();
         }
         if (! Loan::find(3)) {
             $loan = new Loan();
-            $loan->lead_loan_amount = 99; // just setting a field to help identify the record in the db (change it to whatever for testing)
+            $loan->requested_required_loan_amount = 99; // just setting a field to help identify the record in the db (change it to whatever for testing)
             $loan->save();
         }
     }

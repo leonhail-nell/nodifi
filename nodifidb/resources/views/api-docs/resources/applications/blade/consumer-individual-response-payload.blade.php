@@ -123,7 +123,7 @@
                 "loan-type": null,
                 "finance-for-business-purposes": "No",
                 "lead-purpose": null,
-                "lead-loan-amount": null,
+                "requested-required-loan-amount": null,
                 "client-ideal-repayment": null,
                 "requested-payment-frequency": null,
                 "budgeted-payment-amount": null,

@@ -26,7 +26,7 @@ class AccessSeeker
     {
         $liabilities = $this->primaryApplicant->liabilities()->get();
 
-        $orginationFeeCriteria = $this->getOriginationFeeCriteria($this->loan->lead_loan_amount);
+        $orginationFeeCriteria = $this->getOriginationFeeCriteria($this->loan->requested_required_loan_amount);
         $originationFee = min($this->loan->requested_broker_fee, $orginationFeeCriteria);
 
         $numOfDebts = $this->getNumberOfDebts($this->loan->personal_loan_reason, $liabilities);
@@ -37,8 +37,8 @@ class AccessSeeker
 
         return array_merge($debtsDetails, $applicantDetails,[
             'loan_purpose' => $this->enums['loan_purpose'][$this->loan->personal_loan_reason],
-            'loan_amount' => $this->loan->lead_loan_amount,
-            'term_in_months' => $this->loan->quoted_term_months,
+            'loan_amount' => $this->loan->requested_required_loan_amount,
+            'term_in_months' => $this->loan->requested_term_months,
             'billing_frequency' => $this->enums['billing_frequency'][$this->loan->requested_payment_frequency],
             'joint_application' => $this->isJointApplication,
 

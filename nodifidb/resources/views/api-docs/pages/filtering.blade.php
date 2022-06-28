@@ -80,7 +80,7 @@
 				         <td><span class="filter-example-description">Filters for people named John Smith</span></td>
 				      </tr>
 					  <tr>
-				         <td><span class="filter-example-request"><code>loans?filter[]=[lead-loan-amount=55000]</code></span></td>
+				         <td><span class="filter-example-request"><code>loans?filter[]=[requested-required-loan-amount=55000]</code></span></td>
 				         <td><span class="filter-example-description">Filters for loans with a $55,000 loan amount</span></td>
 				      </tr>
 					  <tr>

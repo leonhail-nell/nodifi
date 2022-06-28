@@ -10,7 +10,7 @@ $factory->define(Loan::class, function (Faker $faker) {
     return [
         'lead_purpose'                     => 'Car Loan',
         'loan_type'                        => 'Asset Finance',
-        'lead_loan_amount'                 => $faker->randomFloat(),
+        'requested_required_loan_amount'   => $faker->randomFloat(),
         'client_ideal_repayment'           => $faker->randomFloat(),
         'requested_payment_frequency'      => 'Weekly',
         'quoted_lender_selected'           => $faker->word,
@@ -19,6 +19,7 @@ $factory->define(Loan::class, function (Faker $faker) {
         'quoted_payment_terms'             => $faker->word,
         'quoted_naf'                       => $faker->randomFloat(),
         'quoted_balloon'                   => $faker->randomFloat(),
+        'requested_balloon'                => $faker->randomFloat(),
         'quoted_base_rate'                 => $faker->randomFloat(),
         'quoted_customer_rate'             => $faker->randomFloat(),
         'quoted_broker_commission_inc_gst' => $faker->randomFloat(),
@@ -43,7 +44,7 @@ $factory->define(Loan::class, function (Faker $faker) {
 
 $factory->state(Loan::class, 'consumer-individual', fn () => [
     'kind_id' => '2-5',
-    'lead_loan_amount' => 32000,
+    'requested_required_loan_amount' => 32000,
     'loan_type' => 'Asset Finance',
     'requested_payment_frequency' => 'Monthly',
     'quoted_lender_selected' => 'First Mac',

@@ -9,7 +9,7 @@ class TestLocalFieldFlowSeeder extends Seeder
 {
     const FIELDS = [
         ['name' => 'lead_purpose'],
-        ['name' => 'lead_loan_amount'],
+        ['name' => 'requested_required_loan_amount'],
         ['name' => 'client_ideal_repayment'],
         ['name' => 'requested_payment_frequency'],
         ['name' => 'submission_comments'],
@@ -19,7 +19,7 @@ class TestLocalFieldFlowSeeder extends Seeder
 
     const VALIDATION_RULES = [
         ['name' => 'lead_purpose_required'],
-        ['name' => 'lead_loan_amount_required'],
+        ['name' => 'requested_required_loan_amount_required'],
         ['name' => 'client_ideal_repayment_required'],
         ['name' => 'requested_payment_frequency_required'],
         ['name' => 'submission_comments_required'],

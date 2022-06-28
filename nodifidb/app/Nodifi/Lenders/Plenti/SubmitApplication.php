@@ -177,7 +177,7 @@ class SubmitApplication extends BaseApi
                 ],
                 'debts' => $debtsArr, // * Debts can be 1 or more
                 'loan' => [
-                    'amount' => $loan->lead_loan_amount ?? 0,
+                    'amount' => $loan->requested_required_loan_amount ?? 0,
                     'purpose' => $this->enums['purpose'][$loan->personal_loan_reason] ?? null,
                     'purposeReason' => $this->enums['purpose'][$loan->personal_loan_reason] == 'Other' ? $loan->personal_loan_reason : null,
                     'term' => $this->getRequestedTerm($loan->quoted_term_months),
@@ -204,14 +204,14 @@ class SubmitApplication extends BaseApi
 
         //* Require the following attributes if quoted_balloon is greater than 0
 
-        if (!empty($loan->quoted_balloon) && $loan->quoted_balloon > 0) {
+        if (!empty($loan->requested_balloon) && $loan->requested_balloon > 0) {
             
             $this->payload['Application']['termsAndConditions']['balloonPaymentConsentConfirmation'] = $this->commit($commitments,$this->enums['terms']['asset']['balloonPaymentConsentConfirmation']);
 
             $baloonPayment = [
-                'enableBalloonPayment' => ! empty($loan->quoted_balloon) ? true : false,
-                'balloonPaymentAmount' => (int) $loan->quoted_balloon ?? 0,
-                'balloonPaymentPercentage' => $loan->quoted_balloon > 0 ? round(($loan->quoted_balloon / $purchase->required_loan_amount) * 100,2) : 0,
+                'enableBalloonPayment' => ! empty($loan->requested_balloon) ? true : false,
+                'balloonPaymentAmount' => (int) $loan->requested_balloon ?? 0,
+                'balloonPaymentPercentage' => $loan->requested_balloon > 0 ? round(($loan->requested_balloon / $purchase->required_loan_amount) * 100,2) : 0,
                 'customerReason' => $loan->lender_plenti_customer_reason ?? null,
                 'customerReasonExplanation' => $loan->lender_plenti_customer_reason_explanation ?? null,
                 'customerPaidMethodWhenLoanDue' => $loan->lender_plenti_customer_paid_method_when_loan_due ?? null,

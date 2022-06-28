@@ -4,7 +4,7 @@
         "attributes": {
             "loan-type": "Asset Finance",
             "lead-purpose": "Car Loan",
-            "lead-loan-amount": 50000,
+            "requested-required-loan-amount": 50000,
             "client-ideal-repayment": 300,
             "requested-payment-frequency": "Weekly",
             "budgeted-payment-amount": 500,

@@ -41,11 +41,11 @@ class QuotesTestSeeder extends Seeder
 
         $loans = new App\Models\Application\Loan();
         $loans->kind_id = ($loanProduct == 'Consumer') ? '2-5' : $commercial_kinds[$this->getRandomIndex($commercial_kinds)];
-        $loans->quoted_term_months = $term_months[$this->getRandomIndex($term_months)];
+        $loans->requested_term_months = $term_months[$this->getRandomIndex($term_months)];
         $loans->sale_type = $sale_type[$this->getRandomIndex($sale_type)];
         $loans->quoted_broker_fee = 2500;
         $loans->quoted_customer_rate = 30;
-        $loans->quoted_payment_terms = 'In Arrears';
+        $loans->requested_payment_terms = 'In Arrears';
         $loans->application()->associate($application);
         $loans->save();
 
