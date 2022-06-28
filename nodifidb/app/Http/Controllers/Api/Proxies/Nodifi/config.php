@@ -13,17 +13,17 @@ $quotes = [
     ],
     'term_requested' => [
         'resource' => 'loan',
-        'field' => 'quoted_term_months',
+        'field' => 'requested_term_months',
         'function' => null,
     ],
     'amount_required' => [
         'resource' => 'loan',
-        'field' => 'lead_loan_amount',
+        'field' => 'requested_required_loan_amount',
         'function' => null,
     ],
     'balloon_requested' => [
         'resource' => 'loan',
-        'field' => 'quoted_balloon',
+        'field' => 'requested_balloon',
         'function' => null,
     ],
     'vendor_type' => [
@@ -33,7 +33,7 @@ $quotes = [
     ],
     'payment_terms' => [
         'resource' => 'loan',
-        'field' => 'quoted_payment_terms',
+        'field' => 'requested_payment_terms',
         'function' => null,
     ],
     'requested_broker_fee' => [
