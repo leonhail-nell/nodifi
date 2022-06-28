@@ -495,7 +495,7 @@ trait BidPDF
 
         if ($kind->name == 'Individual' && $loan->personal_loan_reason != null) {
             $return_data['What are you looking to do?'] = 'Obtain an unsecured personal loan';
-            $return_data['Immediate Goals and Objectives'] = 'Borrow $ '.number_format($loan->lead_loan_amount, 2).' for '.$loan->personal_loan_reason.', without any security being provided.';
+            $return_data['Immediate Goals and Objectives'] = 'Borrow $ '.number_format($loan->requested_required_loan_amount, 2).' for '.$loan->personal_loan_reason.', without any security being provided.';
         } else {
             if ($kind->name == 'Individual') {
                 $purchases = $application->purchases()->first();
@@ -505,7 +505,7 @@ trait BidPDF
                     $model = $purchases->model;
                 }
                 $return_data['What are you looking to do?'] = 'Obtain a secured loan for personal use';
-                $return_data['Immediate Goals and Objectives'] = 'Borrow $ '.number_format($loan->lead_loan_amount, 2).' to purchase a '.$year.' '.$make.' '.$model;
+                $return_data['Immediate Goals and Objectives'] = 'Borrow $ '.number_format($loan->requested_required_loan_amount, 2).' to purchase a '.$year.' '.$make.' '.$model;
             }
         }
 
