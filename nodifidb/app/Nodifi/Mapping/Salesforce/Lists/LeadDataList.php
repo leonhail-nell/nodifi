@@ -225,7 +225,7 @@ class LeadDataList
             'Loan_Type__c'                      =>      $loan_type,
             'Bypass_Dupecheck__c'               =>      true,
             'Lead_Application_Type__c'          =>      Helpers::getApplicationType($this->calculations),
-            'Lead_Loan_Amount__c'               =>      empty($attributes['lead-loan-amount']) ? $required_loan_amunt : $attributes['lead-loan-amount'],
+            'Lead_Loan_Amount__c'               =>      $attributes['requested-required-loan-amount'] ?? 0,
             'Loan_Purpose__c'                   =>      Helpers::getLeadPurpose($asset_type, $sub_asset_type, $loan_type),
             'Primary_Purchase_Sale_Type__c'     =>      $attributes['sale-type'],
             'Purchase_Price__c'                 =>      $purchase_price,
@@ -246,7 +246,7 @@ class LeadDataList
             'Status'                            =>      'New',
             'Inbound_Submission_Comments__c'    =>      $attributes['submission-comments'],
             'Client_Ideal_Repayment__c'         =>      number_format((float) $attributes['quoted-monthly-payments'], 2, '.', ''),
-            // 'Term_Requested__c'                 =>      $attributes['quoted-term-months'] . ' months', Commenting this for now until FE resolved the issue in Indicative Quote
+            'Term_Requested__c'                 =>      $attributes['quoted-term-months'] . ' months',
             'Payment_Terms__c'                  =>      $attributes['quoted-payment-terms'],
             'Balloon_Requested__c'              =>      $attributes['quoted-balloon'],
             'Mentioned_Rate__c'                 =>      $attributes['quoted-customer-rate'],

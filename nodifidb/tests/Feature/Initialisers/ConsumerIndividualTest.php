@@ -65,11 +65,11 @@ class ConsumerIndividualTest extends TenantedTestCase
 
         ConsumerIndividual::make($application)->withLoan([
             'loan_type' => 'Asset Finance',
-            'lead_loan_amount' => 65765,
+            'requested_required_loan_amount' => 65765,
         ])->handle();
 
         $this->assertEquals('Asset Finance', $application->loan->loan_type);
-        $this->assertEquals(65765, $application->loan->lead_loan_amount);
+        $this->assertEquals(65765, $application->loan->requested_required_loan_amount);
     }
 
     /** @test */
