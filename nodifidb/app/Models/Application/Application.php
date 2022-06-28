@@ -614,17 +614,17 @@ class Application extends Model
 
     public function loanAmount()
     {
-        $total_loan_amount = 0;
+        // $total_loan_amount = 0;
 
-        if ($this->purchases()->count() != 0) {
-            foreach ($this->purchases()->get() as $purchase) {
-                $total_loan_amount += $purchase->required_loan_amount;
-            }
-        } else {
-            $total_loan_amount = $this->loan()->exists() ? $this->loan()->first()->lead_loan_amount : null;
-        }
+        // if ($this->purchases()->count() != 0) {
+        //     foreach ($this->purchases()->get() as $purchase) {
+        //         $total_loan_amount += $purchase->required_loan_amount;
+        //     }
+        // } else {
+        //     $total_loan_amount = $this->loan()->exists() ? $this->loan()->first()->requested_required_loan_amount : null;
+        // }
 
-        return $total_loan_amount;
+        return $this->loan()->first()->requested_required_loan_amount ?? 0;
     }
 
     public function getlastFlowStep()
