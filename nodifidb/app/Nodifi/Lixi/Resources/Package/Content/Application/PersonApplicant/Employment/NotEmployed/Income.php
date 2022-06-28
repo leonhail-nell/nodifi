@@ -101,7 +101,7 @@ class Income extends LixiDataTransferObject
 
         return [
             'kind_id' => $income['kind'] ?? null,
-            'net_monthly_amount' => $this->toMonthly(),
+            'net_monthly_amount' => floor($this->toMonthly()),
         ];
     }
 

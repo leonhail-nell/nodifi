@@ -36,8 +36,8 @@ class AssociateRealEstateIncomeTest extends TenantedTestCase
                 'address_id' => $address->getKey(),
                 'income_period' => 'Monthly',
                 'income_situation' => 'Secondary',
-                'investment_income' => 1083.33,
-                'net_monthly_amount' => 1083.33,
+                'investment_income' => 1083.00,
+                'net_monthly_amount' => 1083.00,
                 'start_date' => '2021-12-30',
             ])->exists()
         );

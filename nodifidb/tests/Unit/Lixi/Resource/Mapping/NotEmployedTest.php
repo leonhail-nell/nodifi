@@ -37,7 +37,7 @@ class NotEmployedTest extends TestCase
             'end_date' => null,
             'start_date' => '2000-01-01',
             'income_situation' => 'Current',
-            'net_monthly_amount' => 1408.33,
+            'net_monthly_amount' => 1408.00,
             'income_period' => 'Monthly',
         ], $employment->toNodifi());
     }

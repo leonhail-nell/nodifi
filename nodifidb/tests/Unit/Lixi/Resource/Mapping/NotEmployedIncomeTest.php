@@ -25,7 +25,7 @@ class NotEmployedIncomeTest extends TestCase
 
         Assert::assertArraySubset([
             'kind_id' => $kind,
-            'net_monthly_amount' => 1408.33,
+            'net_monthly_amount' => 1408.00,
         ], $income->toNodifi());
     }
 

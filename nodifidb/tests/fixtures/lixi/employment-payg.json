@@ -23,7 +23,7 @@
             "@GrossRegularOvertimeAmount": 500.0,
             "@GrossRegularOvertimeAmountConditionOfEmployment": "No",
             "@GrossRegularOvertimeFrequency": "Weekly",
-            "@GrossSalaryAmount": 500.0,
+            "@GrossSalaryAmount": 500.3,
             "@GrossSalaryFrequency": "Weekly"
         }
     }

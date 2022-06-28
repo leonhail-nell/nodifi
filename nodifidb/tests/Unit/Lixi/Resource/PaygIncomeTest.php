@@ -27,7 +27,7 @@ class PaygIncomeTest extends TestsTestCase
         $this->assertSame(1366.66, $income->netMonthlyWorkAllowance());
 
         Assert::assertArraySubset([
-            'work_allowance_net_monthly' => 1366.66,
+            'work_allowance_net_monthly' => 1366.00,
         ], $income->toNodifi());
     }
 
@@ -42,7 +42,7 @@ class PaygIncomeTest extends TestsTestCase
         $this->assertSame(2166.67, $income->netMonthlyAmount());
 
         Assert::assertArraySubset([
-            'net_monthly_amount' => 2166.67,
+            'net_monthly_amount' => 2166.00,
         ], $income->toNodifi());
     }
 
@@ -57,7 +57,7 @@ class PaygIncomeTest extends TestsTestCase
         $this->assertSame(2166.67, $income->netMonthlyBonus());
 
         Assert::assertArraySubset([
-            'bonus_monthly_net' => 2166.67,
+            'bonus_monthly_net' => 2166.00,
         ], $income->toNodifi());
     }
 
@@ -72,7 +72,7 @@ class PaygIncomeTest extends TestsTestCase
         $this->assertSame(2166.67, $income->netMonthlyCommission());
 
         Assert::assertArraySubset([
-            'commission_monthly_net' => 2166.67,
+            'commission_monthly_net' => 2166.00,
         ], $income->toNodifi());
     }
 
@@ -91,18 +91,18 @@ class PaygIncomeTest extends TestsTestCase
     public function it_calculates_net_income()
     {
         $income = new Income([
-            '@CommissionAmount' => 5000.00,
+            '@CommissionAmount' => 5000.10,
             '@CommissionFrequency' => 'Yearly',
-            '@GrossRegularOvertimeAmount' => 500.00,
+            '@GrossRegularOvertimeAmount' => 500.20,
             '@GrossRegularOvertimeFrequency' => 'Weekly',
-            '@GrossSalaryAmount' => 500.00,
+            '@GrossSalaryAmount' => 500.30,
             '@GrossSalaryFrequency' => 'Weekly',
         ]);
 
-        $this->assertSame(57000.00, $income->netAnnualIncome());
+        $this->assertSame(57026.10, $income->netAnnualIncome());
 
         Assert::assertArraySubset([
-            'net_income' => 57000.00,
+            'net_income' => 57026.00,
         ], $income->toNodifi());
     }
 
