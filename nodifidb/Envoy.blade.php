@@ -286,6 +286,7 @@ function logMessage($message) {
   files=(
     composer.lock
     composer_master.lock
+    deploy
     Envoy.blade.php
     package.json
     phpunit.example.xml
