@@ -9,5 +9,5 @@ interface IdentifiesOwnership
     /**
      * @return \Illuminate\Support\Collection<string, string>
      */
-    public function ownership(?array $owners = null): Collection;
+    public function ownership(?array $owners = null, bool $includeAll = false): Collection;
 }
