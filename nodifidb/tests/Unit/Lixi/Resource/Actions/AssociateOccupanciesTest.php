@@ -110,4 +110,31 @@ class AssociateOccupanciesTest extends TenantedTestCase
             'occupancy_situation' => 'Previous',
         ])->exists());
     }
+
+    /** @test */
+    public function it_does_not_duplicate_previous_addresses()
+    {
+        $traveler = LixiTraveler::make()->setApplication(
+            $application = FactoryHelpers::factory('applications')->create()
+        )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-65884f80-0ff1-4005-8a48-5cd8fac717c4-address-duplicates')));
+
+        foreach (['Address_6460461', 'Address_6460323', 'Address_6460461', 'Address_6460323'] as $addressId) {
+            $traveler->setFamResource(
+                $addressId,
+                /** @var \App\Models\Application\Address $address */
+                ($address = $application->addresses()->save(FactoryHelpers::factory('addresses')->make()))->getKey()
+            );
+        }
+
+        $traveler->setFamResource(
+            'Family_5163101',
+            /** @var \App\Models\Application\Person $person */
+            ($person = $application->people()->save(FactoryHelpers::factory('people')->make()))->getKey()
+        );
+
+        AssociateOccupancies::make($traveler)->execute();
+
+        $this->assertSame(2, $person->occupancies()->where('occupancy_situation', 'Previous')->count());
+        $this->assertSame(2, $traveler->getApplication()->occupancies()->count());
+    }
 }

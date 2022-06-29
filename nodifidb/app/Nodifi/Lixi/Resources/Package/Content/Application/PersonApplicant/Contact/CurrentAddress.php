@@ -7,10 +7,11 @@ use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Enum\HousingStatus;
 use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Contracts\FingerprintsResource;
+use App\Nodifi\Lixi\Resources\Contracts\ResidentialAddress;
 use App\Nodifi\Lixi\Resources\Types\Duration;
 use Carbon\CarbonImmutable;
 
-class CurrentAddress extends LixiDataTransferObject implements FingerprintsResource
+class CurrentAddress extends LixiDataTransferObject implements FingerprintsResource, ResidentialAddress
 {
     use ParsesDates;
 
@@ -36,6 +37,11 @@ class CurrentAddress extends LixiDataTransferObject implements FingerprintsResou
             'housingStatus' => HousingStatus::tryFrom(data_get($parameters, 'housingStatus')),
             'startDate' => $this->parseDate(data_get($parameters, 'startDate')),
         ]));
+    }
+
+    public function residentialAddressId(): string
+    {
+        return $this->x_ResidentialAddress;
     }
 
     public function fingerprint(): string
