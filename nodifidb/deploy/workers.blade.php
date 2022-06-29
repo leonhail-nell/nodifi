@@ -56,10 +56,14 @@
       if [ "$configExists" -eq "0" ]; then
         echo 'Existing configuration detected. Reloading...'
         systemctl --user daemon-reload
+        systemctl --user restart {{ $workerName }}
       else
         # Start and enable the service
         systemctl --user enable --now {{ $workerName }}
       fi
+
+      # Give the task a chance to start up
+      sleep 1
 
       echo '{{ str_repeat('=', 120) }}'
       systemctl --user status {{ $workerName }}
