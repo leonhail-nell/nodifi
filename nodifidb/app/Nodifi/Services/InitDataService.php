@@ -177,7 +177,9 @@ class InitDataService extends Service
  
          if (!blank($lenderCommitment)) {
              $commitments = $this->attributesToFields($lenderCommitment, ['application_id','created_at', 'updated_at'], 'commitments');
-             $commitments['relationships'] = $this->getModelRelationship($lenderCommitment, 'commitments');
+             
+             if(isset($commitments['relationships']))
+                $commitments['relationships'] = $this->getModelRelationship($lenderCommitment, 'commitments');
          } 
         $logTime['commitments'] =  $this->getExecutionTime(true);
          
