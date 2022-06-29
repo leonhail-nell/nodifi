@@ -82,3 +82,20 @@
     @endfor
   @endforeach
 @endtask
+
+@task('worker-logs', ['on' => 'workers', 'parallel' => false])
+  {{ logMessage('Checking logs for supervised workers...') }}
+
+  @foreach ($supervised as $worker => $configuration)
+    @for ($i = 1; $i <= $configuration['processes']; $i++)
+      @php
+        $workerName = "{$worker}-{$i}.service";
+      @endphp
+
+      echo '{{ str_repeat('=', 120) }}'
+      echo 'Fetching logs for {{ $workerName }}...'
+      echo '{{ str_repeat('=', 120) }}'
+      journalctl --user -u {{ $workerName }}
+    @endfor
+  @endforeach
+@endtask
