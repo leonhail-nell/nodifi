@@ -22,4 +22,23 @@ class CurrentAddressTest extends MappingTest
             'start_date' => '2012-04-01',
         ], $address->toNodifi());
     }
+
+    /** @test */
+    public function it_fingerprints_a_address()
+    {
+        $address = new CurrentAddress([
+            '@HousingStatus' => 'Boarding',
+            '@StartDate' => '2005-01-01',
+            '@x_ResidentialAddress' => 'Address_6460323',
+            'Duration' => [
+                '@Length' => 161,
+                '@Units' => 'Months',
+            ],
+        ]);
+
+        $this->assertSame(
+            'be37979244b89813b677a0fa5190ad25b1b97c26',
+            $address->fingerprint()
+        );
+    }
 }

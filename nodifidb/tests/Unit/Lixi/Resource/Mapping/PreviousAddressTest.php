@@ -23,4 +23,24 @@ class PreviousAddressTest extends MappingTest
             'end_date' => '2020-03-25',
         ], $address->toNodifi());
     }
+
+    /** @test */
+    public function it_fingerprints_a_address()
+    {
+        $address = new PreviousAddress([
+            '@EndDate' => '2018-06-01',
+            '@HousingStatus' => 'Boarding',
+            '@StartDate' => '2005-01-01',
+            '@x_ResidentialAddress' => 'Address_6460323',
+            'Duration' => [
+                '@Length' => 161,
+                '@Units' => 'Months',
+            ],
+        ]);
+
+        $this->assertSame(
+            'e69451ea029691ee137837cae08fe54abe168edc',
+            $address->fingerprint()
+        );
+    }
 }

@@ -7,10 +7,11 @@ use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Enum\HousingStatus;
 use App\Nodifi\Lixi\LixiDataTransferObject;
+use App\Nodifi\Lixi\Resources\Contracts\FingerprintsResource;
 use App\Nodifi\Lixi\Resources\Types\Duration;
 use Carbon\CarbonImmutable;
 
-class PriorAddress extends LixiDataTransferObject
+class PriorAddress extends LixiDataTransferObject implements FingerprintsResource
 {
     use ParsesDates;
     use Sequenced;
@@ -20,7 +21,6 @@ class PriorAddress extends LixiDataTransferObject
     public ?CarbonImmutable $endDate;
 
     public ?HousingStatus $housingStatus;
-
     public ?string $otherHousingStatusDescription;
 
     public ?CarbonImmutable $startDate;
@@ -46,6 +46,15 @@ class PriorAddress extends LixiDataTransferObject
             'start_date' => optional($this->startDate)->toDateString(),
             'end_date' => optional($this->endDate)->toDateString(),
         ];
+    }
+
+    public function fingerprint(): string
+    {
+        return sha1(vsprintf('%s.%s.%s', [
+            optional($this->startDate)->toDateString(),
+            optional($this->endDate)->toDateString(),
+            $this->x_ResidentialAddress,
+        ]));
     }
 
     public function references(): array
