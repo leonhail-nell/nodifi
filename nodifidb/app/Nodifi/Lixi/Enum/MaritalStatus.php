@@ -27,6 +27,10 @@ class MaritalStatus extends Enum
     {
         return [
             'deFacto' => 'DeFacto',
+            'divorced' => 'Single',
+            'separated' => 'Single',
+            'unknown' => 'Single',
+            'widowed' => 'Single',
         ][$this->label] ?? $this->value;
     }
 
@@ -34,12 +38,12 @@ class MaritalStatus extends Enum
     {
         return [
             'deFacto' => 'De Facto',
-            'divorced' => 'Single',
+            'divorced' => 'Divorced',
             'married' => 'Married',
-            'separated' => 'Single',
+            'separated' => 'Separated',
             'single' => 'Single',
-            'unknown' => 'Single',
-            'widowed' => 'Single',
+            'unknown' => 'Unknown',
+            'widowed' => 'Widowed',
         ];
     }
 }
