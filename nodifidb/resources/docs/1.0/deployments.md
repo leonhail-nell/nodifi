@@ -12,6 +12,11 @@
       - [Listing Tenants](#deploy-aws-list-tenants)
       - [Migrating Tenants](#deploy-aws-migrate-tenants)
       - [Seeding Tenants](#deploy-aws-seed-tenants)
+    - [Supervised workers](#deploy-aws-supervised-workers)
+      - [Reload workers](#deploy-aws-reload-workers)
+      - [Worker status](#deploy-aws-worker-status)
+      - [Worker logs](#deploy-aws-worker-logs)
+      - [Removing supervised tasks](#deploy-aws-removing-tasks)
 
 
 <a name="deploy-digital-pacific"></a>
@@ -163,6 +168,8 @@ If not present i.e. on the first run of the `setup` story, Passport keys are gen
 > {info}
 > For a group of servers, the Passport keys are configured on the primary server only - that is to say, the first server defined in the environment's `$servers` array. For any other servers in the group, you will need to manually copy across the keys.
 
+In addition, tasks that are supervised under systemd are configured as part of the deployment setup with the `setup workers` task.
+
 Once this occurs, the remaining steps are the same as for `deploy`.
 
 <a name="deploy-aws-deploy"></a>
@@ -301,3 +308,92 @@ You may seed:
 [deploy@primary1.stg.nodifi-anchorbuild.com]: Seeded:  Database\Seeds\Tenant\Nodifi\Seeders\UsersTableSeeder (5.58 seconds)
 [deploy@primary1.stg.nodifi-anchorbuild.com]: Database seeding completed successfully.
 ```
+
+<a name="deploy-aws-supervised-workers"></a>
+## Supervised workers
+
+Supervised workers, which are managed by [`systemd`](https://en.wikipedia.org/wiki/Systemd) are configured during the setup of a new host.
+
+Should the configuration of workers need to be changed, this may be done by running the `'setup workers'` task. This task will check for the existence of a worker configuration and reload it if need be, or setup and enable the new worker if it doesn't exist.
+
+That is to say, by modifying the configuration of tasks defined within Envoy's `$supervised` array, we can modify the number of running processes, change the running command, etc.
+
+> {info}
+> Note that **removal** of supervised tasks must currently be completed manually.
+
+<a name="deploy-aws-reload-workers"></a>
+### Reload workers
+
+Though typically part of the [`deploy`](#deploy-aws-deploy) story, you may trigger the reload of all configured workers with the `reload-workers` task.
+
+This task _should_ be carried out any time code accessed by the workers changes. Do note, however, that the current configuration of these workers means they will automatically stop after a period of time when their queue is empty.
+
+```shell
+> vendor/bin/envoy run reload-workers
+[deploy@primary1.stg.nodifi-anchorbuild.com]: Reloading supervised workers...
+[deploy@primary1.stg.nodifi-anchorbuild.com]: Reloading 3nodifidata-worker-1.service...
+[deploy@primary1.stg.nodifi-anchorbuild.com]: Reloading 3nodifidata-worker-2.service...
+[deploy@admin1.stg.nodifi-anchorbuild.com]: Reloading supervised workers...
+[deploy@admin1.stg.nodifi-anchorbuild.com]: Reloading 3nodifidata-worker-1.service...
+[deploy@admin1.stg.nodifi-anchorbuild.com]: Reloading 3nodifidata-worker-2.service...
+```
+
+<a name="deploy-aws-worker-status"></a>
+### Worker status
+
+You may check the running worker status with the `worker-status` task.
+
+```shell
+> vendor/bin/run worker-status
+[deploy@primary1.stg.nodifi-anchorbuild.com]: Checking status of supervised workers...
+[deploy@primary1.stg.nodifi-anchorbuild.com]: ========================================================================================================================
+[deploy@primary1.stg.nodifi-anchorbuild.com]: ● 3nodifidata-worker-1.service - Run the default queue worker for 3nodifidata
+[deploy@primary1.stg.nodifi-anchorbuild.com]: Loaded: loaded (/home/deploy/.config/systemd/user/3nodifidata-worker-1.service; enabled; vendor preset: enabled)
+[deploy@primary1.stg.nodifi-anchorbuild.com]: Active: active (running) since Wed 2022-06-29 14:07:23 AEST; 10s ago
+[deploy@primary1.stg.nodifi-anchorbuild.com]: Main PID: 24819 (php74)
+[deploy@primary1.stg.nodifi-anchorbuild.com]: CGroup: /user.slice/user-1000.slice/user@1000.service/3nodifidata-worker-1.service
+[deploy@primary1.stg.nodifi-anchorbuild.com]: └─24819 /usr/bin/php74 artisan queue:work database --sleep=10 --tries=3 --stop-when-empty
+[deploy@primary1.stg.nodifi-anchorbuild.com]: Jun 29 14:07:23 primary1.stg.nodifi-anchorbuild.com systemd[25947]: Started Run the default queue worker for 3nodifidata.
+<snip>
+```
+
+<a name="deploy-aws-worker-logs"></a>
+### Worker logs
+
+You may inspect the running workers' log files with the `worker-logs` task.
+
+```shell
+> vendor/bin/envoy run worker-logs
+[deploy@primary1.stg.nodifi-anchorbuild.com]: Checking logs for supervised workers...
+[deploy@primary1.stg.nodifi-anchorbuild.com]: ========================================================================================================================
+[deploy@primary1.stg.nodifi-anchorbuild.com]: Fetching logs for 3nodifidata-worker-1.service...
+[deploy@primary1.stg.nodifi-anchorbuild.com]: ========================================================================================================================
+[deploy@primary1.stg.nodifi-anchorbuild.com]: -- No entries --
+[deploy@primary1.stg.nodifi-anchorbuild.com]: ========================================================================================================================
+[deploy@primary1.stg.nodifi-anchorbuild.com]: Fetching logs for 3nodifidata-worker-2.service...
+[deploy@primary1.stg.nodifi-anchorbuild.com]: ========================================================================================================================
+[deploy@primary1.stg.nodifi-anchorbuild.com]: -- No entries --
+[deploy@admin1.stg.nodifi-anchorbuild.com]: Checking logs for supervised workers...
+[deploy@admin1.stg.nodifi-anchorbuild.com]: ========================================================================================================================
+[deploy@admin1.stg.nodifi-anchorbuild.com]: Fetching logs for 3nodifidata-worker-1.service...
+[deploy@admin1.stg.nodifi-anchorbuild.com]: ========================================================================================================================
+[deploy@admin1.stg.nodifi-anchorbuild.com]: -- No entries --
+[deploy@admin1.stg.nodifi-anchorbuild.com]: ========================================================================================================================
+[deploy@admin1.stg.nodifi-anchorbuild.com]: Fetching logs for 3nodifidata-worker-2.service...
+[deploy@admin1.stg.nodifi-anchorbuild.com]: ========================================================================================================================
+[deploy@admin1.stg.nodifi-anchorbuild.com]: -- No entries --
+```
+
+<a name="deploy-aws-removing-tasks"></a>
+### Removing supervised tasks
+
+This task must be completed manually on the remote server(s) in question.
+
+```shell
+systemctl --user stop <worker>.service
+systemctl --user disable <worker>.service
+rm -rf ~/.config/systemd/user/<worker>.service
+systemctl --user daemon-reload
+```
+
+This will stop the running worker, remove it's configuration from systemd, prevent the configuration from being re-enabled, and lastly reload the user's systemd configuration.
