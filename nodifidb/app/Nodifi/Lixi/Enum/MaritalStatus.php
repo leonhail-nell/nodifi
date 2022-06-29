@@ -34,12 +34,12 @@ class MaritalStatus extends Enum
     {
         return [
             'deFacto' => 'De Facto',
-            'divorced' => 'Divorced',
+            'divorced' => 'Single',
             'married' => 'Married',
-            'separated' => 'Separated',
+            'separated' => 'Single',
             'single' => 'Single',
-            'unknown' => 'Unknown',
-            'widowed' => 'Widowed',
+            'unknown' => 'Single',
+            'widowed' => 'Single',
         ];
     }
 }
