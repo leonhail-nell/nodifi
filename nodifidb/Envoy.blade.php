@@ -11,6 +11,10 @@ if (! in_array($environment, $validEnvironments = ['stg', 'prod', 'local'])) {
   die('Invalid environment. Choose one of `'.implode('`, `', $validEnvironments));
 }
 
+$PHP_VERSION='php74';
+$PHP="/usr/bin/{$PHP_VERSION}";
+$composerPath='$HOME/bin';
+
 switch (true) {
   case $environment === 'local';
     if (! isset($baseDir)) {
@@ -47,6 +51,9 @@ $servers = $environment === 'local'
   ? ['127.0.0.1'] 
   : array_map(fn ($server) => "{$user}@{$server}", $servers ?? []);
 
+# By default, the workers and servers are the same group, but allow separation
+$workers ??= $servers;
+
 # For actions, such as migrations, that should always be run from one server
 $primaryServer = $servers[0];
 
@@ -56,16 +63,21 @@ $releaseName = date('YmdHis');
 $releaseDir = "{$releasesDir}/{$releaseName}";
 $persistence = "{$baseDir}/persistent/{$application}";
 
-$PHP_VERSION='php74';
-$PHP="/usr/bin/{$PHP_VERSION}";
-$composerPath='$HOME/bin';
+# Commands that should be supervised by systemd
+$supervised = [
+  "{$application}-worker" => [
+    'description' => "Run the default queue worker for {$application}",
+    'processes' => 2,
+    'command' => "{$PHP} artisan queue:work database --sleep=10 --tries=3 --stop-when-empty" 
+  ],
+];
 
 function logMessage($message) {
   return "echo '\033[32m" .$message. "\033[0m';\n";
 }
 @endsetup
 
-@servers(['local' => '127.0.0.1', 'remote' => $servers, 'primary' => [$primaryServer]])
+@servers(['local' => '127.0.0.1', 'remote' => $servers, 'primary' => [$primaryServer], 'workers' => $workers])
 
 @story('setup')
   ensure directories exist
@@ -83,6 +95,7 @@ function logMessage($message) {
   mark release
   link release
   bless release
+  setup workers
   reload fpm
   clean old releases
 @endstory
@@ -97,6 +110,7 @@ function logMessage($message) {
   link release
   bless release
   reload fpm
+  reload workers
   clean old releases
 @endstory
 
@@ -104,6 +118,11 @@ function logMessage($message) {
   prepare rollback
   bless release
   reload fpm
+  reload workers
+@endstory
+
+@story('reload-workers')
+  reload workers
 @endstory
 
 @task('ensure directories exist', ['on' => 'remote', 'parallel' => true])
@@ -326,6 +345,74 @@ function logMessage($message) {
   sudo systemctl reload {{ $PHP_VERSION }}-php-fpm.service
 @endtask
 
+@task('reload workers', ['on' => 'workers', 'parallel' => false])
+  {{ logMessage("Reloading supervised workers...") }}
+
+  systemctl --user daemon-reload
+
+  @foreach ($supervised as $worker => $configuration)
+    @for ($i = 1; $i <= $configuration['processes']; $i++)
+      @php
+        $workerName = "{$worker}-{$i}.service"
+      @endphp
+
+      echo 'Reloading {{ $workerName }}...'
+      systemctl --user restart {{ $worker }}-{{ $i }}
+    @endfor
+  @endforeach
+@endtask
+
+@task('setup workers', ['on' => 'workers', 'parallel' => false])
+  @php
+    $configDir="{$baseDir}/.config/systemd/user";
+  @endphp
+
+  echo 'Ensuring configuration base dir exists at {{ $configDir }}...'
+
+  [ -d "{{ $configDir }}" ] || mkdir -pv {{ $configDir }}
+
+  @foreach($supervised as $worker => $configuration)
+    @for ($i = 1; $i <= $configuration['processes']; $i++)
+      @php
+        $workerName = "{$worker}-{$i}";
+        $configPath = "{$configDir}/{$workerName}.service";
+
+        $template = str_replace([
+          '##unit_description##',
+          '##service_restart##',
+          '##service_working_dir##',
+          '##service_command##',
+          '##install_wanted_by##',
+        ], [
+          $configuration['description'],
+          'always',
+          $docRoot,
+          $configuration['command'],
+          'default.target',
+        ], file_get_contents(__DIR__.'/deploy/worker.stub'));
+      @endphp
+
+      echo 'Configuring systemd worker {{ $workerName }} for {{ $application }}...'
+
+      configExists=$([ -f "{{ $configPath }}" ]; echo $?)
+
+      echo '{{ $template }}' > {{ $configPath }}
+
+      if [ "$configExists" -eq "0" ]; then
+        echo 'Existing configuration detected. Reloading...'
+        systemctl --user daemon-reload
+      else
+        # Start and enable the service
+        systemctl --user enable --now {{ $workerName }}
+      fi
+
+      echo '{{ str_repeat('=', 120) }}'
+      systemctl --user status {{ $workerName }}
+      echo '{{ str_repeat('=', 120) }}'
+    @endfor
+  @endforeach
+@endtask
+
 @task('clean old releases', ['on' => 'remote', 'parallel' => true])
     {{ logMessage('Cleaning old releases...') }}
 
@@ -387,6 +474,21 @@ function logMessage($message) {
       echo ''
     fi
   done
+@endtask
+
+@task('worker-status', ['on' => 'workers', 'parallel' => false])
+  {{ logMessage('Checking status of supervised workers...') }}
+
+  @foreach ($supervised as $worker => $configuration)
+    @for ($i = 1; $i <= $configuration['processes']; $i++)
+      @php
+        $workerName = "{$worker}-{$i}.service";
+      @endphp
+
+      echo '{{ str_repeat('=', 120) }}'
+      systemctl --user status {{ $workerName }}
+    @endfor
+  @endforeach
 @endtask
 
 {{-- Tenant-related tasks --}}
