@@ -1,0 +1,27 @@
+<?php
+
+return [
+
+    "plan" => [
+        "bid" => [
+            "document_name" => "Statement of Credit Assistance",
+            "primary_color" => "#019ddd",
+            "logo_url" => null
+        ],
+    ],
+    "choice" => [
+        "bid" => [
+            "document_name" => "Statement of Credit Assistance",
+            "primary_color" => "#019ddd",
+            "logo_url" => null
+        ],
+    ],
+    "loanmarket" => [
+        "bid" => [
+            "document_name" => "Game Plan",
+            "primary_color" => "#019ddd",
+            "logo_url" => url('assets/pdf/logo.png')
+        ]
+    ]
+
+];
