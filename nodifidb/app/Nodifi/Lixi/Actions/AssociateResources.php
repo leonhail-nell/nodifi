@@ -5,6 +5,7 @@ namespace App\Nodifi\Lixi\Actions;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Nodifi\Lixi\Concerns\AssociatesPeople;
 use App\Nodifi\Lixi\LixiDataTransferObject;
+use App\Nodifi\Lixi\Resources\Contracts\IdentifiesOwnership;
 use App\Nodifi\Lixi\Resources\Contracts\UniquelyIdentifiable;
 use Illuminate\Support\Arr;
 
@@ -35,7 +36,9 @@ class AssociateResources extends LixiAction
                     ))->getKey(),
                 );
 
-                $this->associatePeople($object, $record);
+                if ($object instanceof IdentifiesOwnership) {
+                    $this->associatePeople($object->ownership(), $record);
+                }
             });
 
         return $this;

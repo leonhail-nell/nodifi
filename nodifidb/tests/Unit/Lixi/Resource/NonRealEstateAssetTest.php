@@ -49,6 +49,34 @@ class NonRealEstateAssetTest extends TestCase
     }
 
     /** @test */
+    public function it_ignores_non_controlling_owners()
+    {
+        $asset = new NonRealEstateAsset([
+            'PercentOwned' => [
+                'Owner' => [
+                    [
+                        '@Percent' => 75.00,
+                        '@x_Party' => 'ABC_123',
+                    ],
+                    [
+                        '@Percent' => 25.00,
+                        '@x_Party' => 'DEF_456',
+                    ],
+                    [
+                        '@Percent' => 0.00,
+                        '@x_Party' => 'GHI_789',
+                    ],
+                ],
+            ],
+        ]);
+
+        $this->assertSame([
+            'ABC_123' => 75.00,
+            'DEF_456' => 25.00,
+        ], $asset->ownership($asset->percentOwned->owner)->toArray());
+    }
+
+    /** @test */
     public function it_correctly_identifies_the_financial_institution()
     {
         $asset = new NonRealEstateAsset([

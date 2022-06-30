@@ -2,26 +2,20 @@
 
 namespace App\Nodifi\Lixi\Concerns;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
-use App\Nodifi\Lixi\Resources\Contracts\IdentifiesOwnership;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Collection;
 
 trait AssociatesPeople
 {
-    protected function associatePeople(LixiDataTransferObject $object, Model $record): void
+    protected function associatePeople(Collection $people, Model $record): void
     {
-        if (! $object instanceof IdentifiesOwnership) {
-            return;
-        }
-
         if (! method_exists($record, 'people') && ! method_exists($record, 'person')) {
             return;
         }
 
         [$method, $relation] = $this->identifyPeopleRelationship($record);
 
-        $object
-            ->ownership()
+        $people
             ->filter(fn ($percent, $party) => $this->hasFamResource($party))
             ->each(fn ($percent, $party) => $record->{$method}()->{$relation}($this->getFamResource($party)));
     }

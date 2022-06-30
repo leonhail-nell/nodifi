@@ -36,11 +36,14 @@ use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\Too
 use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\Watercraft;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\WaterRights;
 use App\Nodifi\Lixi\Resources\Types\PercentOwned;
+use App\Nodifi\Lixi\Resources\Types\PercentOwned\Owner;
 use Illuminate\Support\Collection;
 
 class NonRealEstateAsset extends LixiDataTransferObject implements IdentifiesOwnership
 {
-    use HasOwners;
+    use HasOwners {
+        ownership as baseOwnership;
+    }
     use Sequenced;
     use UniquelyIdentified;
 
@@ -215,6 +218,14 @@ class NonRealEstateAsset extends LixiDataTransferObject implements IdentifiesOwn
         }
 
         return $this->estimatedValue->value;
+    }
+
+    public function ownership(?iterable $owners = null): Collection
+    {
+        return $this->baseOwnership(
+            collect($this->percentOwned->owner ?? [])
+                ->filter(fn (Owner $owner) => $owner->percent > 0)
+        );
     }
 
     public function references(): array

@@ -10,7 +10,7 @@ trait HasOwners
     /**
      * @return \Illuminate\Support\Collection<string, string>
      */
-    public function ownership(?array $owners = null, bool $includeAll = false): Collection
+    public function ownership(?iterable $owners = null): Collection
     {
         if (is_null($owners)) {
             if (property_exists($this, 'percentOwned')) {
@@ -20,10 +20,8 @@ trait HasOwners
             }
         }
 
-        return collect($owners ?: [])
-            ->unless($includeAll, fn (Collection $owners) => $owners->filter(fn (Owner $owner) => $owner->percent > 0))
-            ->mapWithKeys(fn (Owner $owner) => [
-                $owner->x_Party => $owner->percent,
-            ]);
+        return collect($owners ?: [])->mapWithKeys(fn (Owner $owner) => [
+            $owner->x_Party => $owner->percent,
+        ]);
     }
 }

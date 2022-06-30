@@ -39,11 +39,15 @@ use App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\Rural;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\VisitContact;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\Zoning;
 use App\Nodifi\Lixi\Resources\Types\PercentOwned;
+use App\Nodifi\Lixi\Resources\Types\PercentOwned\Owner;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Date;
 
 class RealEstateAsset extends LixiDataTransferObject implements IdentifiesOwnership
 {
-    use HasOwners;
+    use HasOwners {
+        ownership as baseOwnership;
+    }
     use NormalisesPaymentFrequency;
     use Sequenced;
     use UniquelyIdentified;
@@ -231,6 +235,14 @@ class RealEstateAsset extends LixiDataTransferObject implements IdentifiesOwners
             'net_monthly_amount' => floor($this->monthlyIncome()),
             'start_date' => Date::now()->subDays(180)->toDateString(),
         ];
+    }
+
+    public function ownership(?iterable $owners = null): Collection
+    {
+        return $this->baseOwnership(
+            collect($this->percentOwned->owner ?? [])
+                ->filter(fn (Owner $owner) => $owner->percent > 0)
+        );
     }
 
     public function references(): array

@@ -20,7 +20,7 @@ class AssociateNonRealEstateAssets extends LixiAction
             ->each(function (NonRealEstateAsset $nonRealEstateAsset) {
                 $asset = $this->createAssetResource($nonRealEstateAsset);
 
-                $this->associatePeople($nonRealEstateAsset, $asset);
+                $this->associatePeople($nonRealEstateAsset->ownership(), $asset);
             });
     }
 }
