@@ -27,4 +27,26 @@ class MotorVehicleTest extends TestCase
             'year_of_manufacture' => '2022',
         ], $vehicle->toNodifi());
     }
+
+    /** @test */
+    public function it_identifies_a_motor_bike()
+    {
+        $vehicle = new MotorVehicle([
+            '@Description' => '2022 Harley',
+            '@Type' => 'Motorcycle',
+        ]);
+
+        $this->assertTrue($vehicle->isMotorcycle());
+    }
+
+    /** @test */
+    public function it_identifies_a_motor_bike_by_description()
+    {
+        $vehicle = new MotorVehicle([
+            '@Description' => '2022 Harley (Bike)',
+            '@Type' => 'Car',
+        ]);
+
+        $this->assertTrue($vehicle->isMotorcycle());
+    }
 }

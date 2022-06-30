@@ -98,7 +98,7 @@ class AssociateNonRealEstateAssetsTest extends TenantedTestCase
         $this->assertTrue(
             $application
                 ->assets()->where([
-                    'kind_id' => '10-33',
+                    'kind_id' => '10-44',
                     'asset_description' => 'Car - 2022 Harley (Bike)',
                 ])
                 ->whereHas('people', fn ($q) => $q->whereIn('assetable_id', [$person1->getKey(), $person2->getKey()]), 1)

@@ -6,7 +6,7 @@ use App\Nodifi\Lixi\Enum\NonRealEstateAssetType;
 use App\Nodifi\Lixi\Resources\Contracts\AssetDescriptor;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset;
 use Illuminate\Foundation\Testing\Assert;
-use PHPUnit\Framework\TestCase;
+use Tests\TestCase;
 
 /**
  * @group Lixi
@@ -266,6 +266,24 @@ class NonRealEstateAssetTest extends TestCase
         ]);
 
         $this->assertNull($asset->estimatedValue());
+    }
+
+    /** @test */
+    public function it_correctly_identifies_a_bike_asset()
+    {
+        $asset = new NonRealEstateAsset([
+            '@Type' => 'Motor Vehicle and Transport',
+            'MotorVehicle' => [
+                '@Description' => '2022 Harley (Bike)',
+                '@Type' => 'Car',
+            ],
+        ]);
+
+        $this->assertTrue($asset->isMotorcycle());
+
+        Assert::assertArraySubset([
+            'kind_id' => '10-44',
+        ], $asset->toNodifi());
     }
 
     public function assetTypeProvider(): iterable

@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
+use App\Nodifi\Enum\Kinds\Asset;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\Enum\AssetTransaction;
@@ -157,7 +158,9 @@ class NonRealEstateAsset extends LixiDataTransferObject implements IdentifiesOwn
     public function toNodifi(): array
     {
         return collect([
-            'kind_id' => optional(data_get($this->asset(), 'type'))->assetKind(),
+            'kind_id' => $this->isMotorcycle()
+                ? Asset::motorBike()->value
+                : optional(data_get($this->asset(), 'type'))->assetKind(),
             'asset_description' => $this->description(),
             'asset_value' => $this->estimatedValue(),
             'description_other' => optional($this->asset())->description ?: null,
@@ -218,6 +221,19 @@ class NonRealEstateAsset extends LixiDataTransferObject implements IdentifiesOwn
         }
 
         return $this->estimatedValue->value;
+    }
+
+    public function isMotorcycle(): bool
+    {
+        if (! ($asset = $this->asset())) {
+            return false;
+        }
+
+        if (! method_exists($asset, 'isMotorcycle')) {
+            return false;
+        }
+
+        return $asset->isMotorcycle();
     }
 
     public function ownership(?iterable $owners = null): Collection

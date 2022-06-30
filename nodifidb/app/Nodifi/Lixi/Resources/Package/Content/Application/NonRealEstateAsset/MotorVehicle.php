@@ -12,6 +12,7 @@ use App\Nodifi\Lixi\Enum\VehicleType;
 use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Contracts\AssetDescriptor;
 use Carbon\CarbonImmutable;
+use Illuminate\Support\Str;
 
 class MotorVehicle extends LixiDataTransferObject implements AssetDescriptor
 {
@@ -118,6 +119,15 @@ class MotorVehicle extends LixiDataTransferObject implements AssetDescriptor
             'model' => trim("{$this->model} {$this->variant}"),
             'year_of_manufacture' => $this->year,
         ];
+    }
+
+    public function isMotorcycle(): bool
+    {
+        if (optional($this->type)->isMotorcycle()) {
+            return true;
+        }
+
+        return optional($this->type)->isCar() && Str::endsWith($this->description, '(Bike)');
     }
 
     public function references(): array
