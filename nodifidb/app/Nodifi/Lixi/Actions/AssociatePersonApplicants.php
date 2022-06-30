@@ -62,7 +62,7 @@ class AssociatePersonApplicants extends LixiAction
         collect(data_get($this->getPackage()->application(), 'personApplicant'))
             ->reject(fn (UniquelyIdentifiable $r) => blank($r->identifier()))
             ->reject(fn (UniquelyIdentifiable $r) => $this->hasFamResource($r->identifier()))
-            ->sortBy(fn (PersonApplicant $applicant) => $applicant->primaryApplicant->isYes())
+            ->sortByDesc(fn (PersonApplicant $applicant) => $applicant->primaryApplicant->isYes())
             ->each(function (PersonApplicant $applicant, $key) {
                 $this->setFamResource(
                     $applicant->identifier(),
