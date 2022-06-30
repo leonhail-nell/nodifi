@@ -52,7 +52,7 @@ class AssociatePersonApplicantIncome extends LixiAction
         }
 
         return $this->getPackage()->resource(
-            $relatedCompany->contact->contactPerson->x_ContactPerson
+            optional($relatedCompany->contact->contactPerson)->x_ContactPerson
         );
     }
 }
