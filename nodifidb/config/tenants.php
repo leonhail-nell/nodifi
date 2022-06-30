@@ -20,7 +20,7 @@ return [
         "bid" => [
             "document_name" => "Game Plan",
             "primary_color" => "#019ddd",
-            "logo_url" => url('assets/pdf/logo.png')
+            "logo_url" => env('APP_URL') . '/assets/pdf/logo.png'
         ]
     ]
 
