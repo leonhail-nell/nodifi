@@ -26,6 +26,9 @@ return [
     'nod-asset-wisr-auto'           => ['lender-logo-wisr', 'Wisr Auto', ''],
     'nod-asset-resimac'             => ['lender-logo-resimac', 'Resimac', ''],
     'nod-asset-morris'              => ['lender-logo-morris', 'Morris', ''],
+    'nod-asset-grow'                => ['lender-logo-grow', 'Grow', ''],
+    'nod-asset-flexi-commercial'    => ['lender-logo-flexicomm', 'Flexi Commercial', ''],
+    'nod-asset-selfco-leasing'      => ['lender-logo-selfco', 'Selfco Leasing', ''],
     'nod-personal-wisr'             => ['lender-logo-wisr', 'Wisr PL', ''],
     
     'api-personal-society-one'      => ['lender-logo-society','Society One', 'SubmitApplication'],
