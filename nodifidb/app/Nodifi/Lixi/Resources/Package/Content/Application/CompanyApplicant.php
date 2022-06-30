@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
+use App\Nodifi\Enum\Kinds\Business as BusinessKind;
 use App\Nodifi\Enum\Kinds\Income;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
@@ -18,6 +19,7 @@ use App\Nodifi\Lixi\Enum\OecdCRSStatus;
 use App\Nodifi\Lixi\Enum\TypeOfIncorporation;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\LixiDataTransferObject;
+use App\Nodifi\Lixi\Resources\Contracts\Applicant;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\Business;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\Contact;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\DeclaredIncome;
@@ -35,7 +37,7 @@ use App\Nodifi\Lixi\Resources\Types\TaxDeclarationDetails;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Collection;
 
-class CompanyApplicant extends LixiDataTransferObject
+class CompanyApplicant extends LixiDataTransferObject implements Applicant
 {
     use ParsesDates;
     use Sequenced;
@@ -225,9 +227,20 @@ class CompanyApplicant extends LixiDataTransferObject
         ]));
     }
 
+    public function isPrimaryApplicant(): bool
+    {
+        return optional($this->primaryApplicant)->isYes() ?: false;
+    }
+
+    public function applicantType(): ApplicantType
+    {
+        return $this->applicantType;
+    }
+
     public function toNodifi(): array
     {
         return [
+            'kind_id' => BusinessKind::company()->value,
             'abn_number' => $this->ABN,
             'registered_business_name' => $this->businessName,
             'business_legal_name' => $this->companyName,

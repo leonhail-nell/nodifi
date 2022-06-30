@@ -17,6 +17,7 @@ class CompanyApplicantTest extends MappingTest
         $applicant = new CompanyApplicant($this->fixture('company-applicant'));
 
         $this->assertSame([
+            'kind_id' => '5-2',
             'abn_number' => '123456789',
             'registered_business_name' => 'Company 1',
             'business_legal_name' => 'Company 1 Pty Ltd',
