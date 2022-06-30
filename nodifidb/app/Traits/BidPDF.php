@@ -453,7 +453,7 @@ trait BidPDF
                     ],
                     'licensee' => $licensee,
                     'legal_entity_name' => isset($legal_entity_name) ? $legal_entity_name[0]->Name : null,
-                    'branding_color' => isset($partner->BrandingColour_Primary__c) ? $partner->BrandingColour_Primary__c : config("tenants.$tenant.primary_color"),
+                    'branding_color' => isset($partner->BrandingColour_Primary__c) ? $partner->BrandingColour_Primary__c : config("tenants.$tenant.bid.primary_color"),
                     'logo_url' => isset($partner->LogoURL__c) ? $partner->LogoURL__c : config("tenants.$tenant.bid.logo_url"),
                     'document_name' => config("tenants.$tenant.bid.document_name") ?? null,
                 ];
