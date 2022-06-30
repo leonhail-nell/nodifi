@@ -5,6 +5,8 @@ namespace App\Nodifi\Lixi\Enum;
 use App\Nodifi\Lixi\Enum;
 
 /**
+ * These values map directly to the Lixi spec via the @Type attribute.
+ *
  * @method static self amortisingHomeLoan()
  * @method static self bridgingFinance()
  * @method static self carLoan()
@@ -52,12 +54,31 @@ use App\Nodifi\Lixi\Enum;
  * @method static bool isStoreCard(int|string $value = null)
  * @method static bool isTermLoan(int|string $value = null)
  * @method static bool isTradeFinanceLoan(int|string $value = null)
+ *
+ * These are custom values mapped to the MyCRM-Lixi integration via the @Description attribute
+ *
+ * @method static self ATOCentrelinkDebt()
+ * @method static self chargeCard()
+ * @method static self courtRuledChildMaintenance()
+ * @method static self courtRuledOtherDebt()
+ * @method static self buyNowPayLater()
+ * @method static self studentLoan()
+ * @method static self maintenance()
+ *
+ * @method static self isATOCentrelinkDebt(int|string $value = null)
+ * @method static self isChargeCard(int|string $value = null)
+ * @method static self isCourtRuledChildMaintenance(int|string $value = null)
+ * @method static self isCourtRuledOtherDebt(int|string $value = null)
+ * @method static self isBuyNowPayLater(int|string $value = null)
+ * @method static self isStudentLoan(int|string $value = null)
+ * @method static self isMaintenance(int|string $value = null)
  */
 class LiabilityType extends Enum
 {
     public function expenseKind(): ?string
     {
         return [
+            // These values are derived form the LiabilityType.@Type property
             'amortisingHomeLoan' => '11-6',
             'bridgingFinance' => '11-25',
             'carLoan' => '11-18',
@@ -81,12 +102,22 @@ class LiabilityType extends Enum
             'storeCard' => '11-15',
             'termLoan' => '11-25',
             'tradeFinanceLoan' => '11-25',
+
+            // These values are derived form the LiabilityType.@Description property to cater to MyCRM-Lixi
+            'ATOCentrelinkDebt' => '11-25',
+            'chargeCard' => '11-11',
+            'courtRuledChildMaintenance' => '11-25',
+            'courtRuledOtherDebt' => '11-25',
+            'buyNowPayLater' => '11-27',
+            'studentLoan' => '11-32',
+            'maintenance' => '11-25',
         ][$this->label] ?? null;
     }
 
     public function liabilityKind(): ?string
     {
         return [
+            // These values are derived form the LiabilityType.@Type property
             'amortisingHomeLoan' => '13-21',
             'bridgingFinance' => '13-15',
             'carLoan' => '13-9',
@@ -110,12 +141,22 @@ class LiabilityType extends Enum
             'storeCard' => '13-7',
             'termLoan' => '13-15',
             'tradeFinanceLoan' => '13-15',
+
+            // These values are derived form the LiabilityType.@Description property to cater to MyCRM-Lixi
+            'ATOCentrelinkDebt' => '13-24',
+            'chargeCard' => '13-3',
+            'courtRuledChildMaintenance' => '13-24',
+            'courtRuledOtherDebt' => '13-24',
+            'buyNowPayLater' => '13-17',
+            'studentLoan' => '13-23',
+            'maintenance' => '13-24',
         ][$this->label] ?? null;
     }
 
     protected static function values(): array
     {
         return [
+            // These values are derived form the LiabilityType.@Type property
             'amortisingHomeLoan' => 'Amortising Home Loan',
             'bridgingFinance' => 'Bridging Finance',
             'carLoan' => 'Car Loan',
@@ -139,6 +180,15 @@ class LiabilityType extends Enum
             'storeCard' => 'Store Card',
             'termLoan' => 'Term Loan',
             'tradeFinanceLoan' => 'Trade Finance Loan',
+
+            // These values are derived form the LiabilityType.@Description property to cater to MyCRM-Lixi
+            'ATOCentrelinkDebt' => 'ATO Centrelink Debt',
+            'chargeCard' => 'Charge Card',
+            'courtRuledChildMaintenance' => 'Court Ruled Child Maintenance',
+            'courtRuledOtherDebt' => 'Court Ruled Other Debt',
+            'buyNowPayLater' => 'Buy Now Pay Later',
+            'studentLoan' => 'Student Loan',
+            'maintenance' => 'Maintenance',
         ];
     }
 }

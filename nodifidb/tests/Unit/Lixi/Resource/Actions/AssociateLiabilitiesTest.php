@@ -139,4 +139,26 @@ class AssociateLiabilitiesTest extends TenantedTestCase
         $this->assertSame(2, $traveler->getApplication()->liabilities()->count());
         $this->assertSame(2, $person->liabilities()->count());
     }
+
+    /** @test */
+    public function it_associates_other_liability_types()
+    {
+        $traveler = LixiTraveler::make()->setApplication(
+            FactoryHelpers::factory('applications')->create()
+        )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-3f2553ca-5ee8-4ea1-aa31-0d62b3d1bb05-mortgage-liability')));
+
+        $traveler->setFamResource(
+            'Family_5163101',
+            /** @var \App\Models\Application\Person $person */
+            ($person = FactoryHelpers::factory('people')->create())->getKey()
+        );
+
+        AssociateLiabilities::make($traveler)->execute();
+
+        $this->assertTrue(
+            $person->liabilities()->where([
+                'kind_id' => '13-23',
+            ])->exists()
+        );
+    }
 }

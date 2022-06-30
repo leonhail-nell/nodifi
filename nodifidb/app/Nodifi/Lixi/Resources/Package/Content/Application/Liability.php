@@ -28,12 +28,15 @@ use App\Nodifi\Lixi\Resources\Package\Content\Application\Liability\Software;
 use App\Nodifi\Lixi\Resources\Types\AmountInForeignCurrency;
 use App\Nodifi\Lixi\Resources\Types\DocumentationInstructions;
 use App\Nodifi\Lixi\Resources\Types\FinancialAccount;
+use App\Nodifi\Lixi\Resources\Types\PercentOwned\Owner;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Collection;
 
 class Liability extends LixiDataTransferObject implements IdentifiesOwnership
 {
-    use HasOwners;
+    use HasOwners {
+        ownership as baseOwnership;
+    }
     use ParsesDates;
     use Sequenced;
     use UniquelyIdentified;
@@ -214,6 +217,10 @@ class Liability extends LixiDataTransferObject implements IdentifiesOwnership
     {
         $parameters = $this->normalise($parameters);
 
+        if (! $type = LiabilityType::tryFrom(data_get($parameters, 'description'))) {
+            $type = LiabilityType::tryFrom(data_get($parameters, 'type'));
+        }
+
         parent::__construct(array_merge($parameters, [
             'NCCPStatus' => NccpStatus::tryFrom(data_get($parameters, 'NCCPStatus')),
             'SMSFLoan' => YesNo::tryFrom(data_get($parameters, 'SMSFLoan')),
@@ -241,7 +248,7 @@ class Liability extends LixiDataTransferObject implements IdentifiesOwnership
             'repaidDate' => $this->parseDate(data_get($parameters, 'repaidDate')),
             'secured' => YesNo::tryFrom(data_get($parameters, 'secured')),
             'suspended' => YesNo::tryFrom(data_get($parameters, 'suspended')),
-            'type' => LiabilityType::tryFrom(data_get($parameters, 'type')),
+            'type' => $type,
             'verified' => YesNo::tryFrom(data_get($parameters, 'verified')),
             'writtenOff' => YesNo::tryFrom(data_get($parameters, 'writtenOff')),
         ]));
@@ -268,13 +275,6 @@ class Liability extends LixiDataTransferObject implements IdentifiesOwnership
         )->toArray();
     }
 
-    public function references(): array
-    {
-        return [
-            'x_CustomerTransactionAnalysis',
-        ];
-    }
-
     public function monthlyRepaymentAmount(): float
     {
         return collect($this->repayment)->sum->toMonthly();
@@ -285,5 +285,20 @@ class Liability extends LixiDataTransferObject implements IdentifiesOwnership
         return collect($this->security ?: [])
             ->filter(fn (Security $security) => $security->priority->isMortgage())
             ->isNotEmpty();
+    }
+
+    public function ownership(?iterable $owners = null): Collection
+    {
+        return $this->baseOwnership(
+            collect($this->percentOwned->owner ?? [])
+                ->filter(fn (Owner $owner) => $owner->percent > 0)
+        );
+    }
+
+    public function references(): array
+    {
+        return [
+            'x_CustomerTransactionAnalysis',
+        ];
     }
 }

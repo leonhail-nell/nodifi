@@ -39,6 +39,34 @@ class LiabilityTest extends MappingTest
         $this->assertSame(9000.00, $liability->monthlyRepaymentAmount());
     }
 
+    /** @test */
+    public function it_ignores_non_controlling_owners()
+    {
+        $liability = new Liability([
+            'PercentOwned' => [
+                'Owner' => [
+                    [
+                        '@Percent' => 75.00,
+                        '@x_Party' => 'ABC_123',
+                    ],
+                    [
+                        '@Percent' => 25.00,
+                        '@x_Party' => 'DEF_456',
+                    ],
+                    [
+                        '@Percent' => 0.00,
+                        '@x_Party' => 'GHI_789',
+                    ],
+                ],
+            ],
+        ]);
+
+        $this->assertSame([
+            'ABC_123' => 75.00,
+            'DEF_456' => 25.00,
+        ], $liability->ownership($liability->percentOwned->owner)->toArray());
+    }
+
     /**
      * @test
      * @dataProvider liabilityTypeProvider
