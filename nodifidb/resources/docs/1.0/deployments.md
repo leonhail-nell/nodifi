@@ -12,6 +12,7 @@
       - [Listing Tenants](#deploy-aws-list-tenants)
       - [Migrating Tenants](#deploy-aws-migrate-tenants)
       - [Seeding Tenants](#deploy-aws-seed-tenants)
+      - [Seeding Flex for Tenants](#deploy-aws-seed-flex-for-tenants)
     - [Supervised workers](#deploy-aws-supervised-workers)
       - [Reload workers](#deploy-aws-reload-workers)
       - [Worker status](#deploy-aws-worker-status)
@@ -307,6 +308,42 @@ You may seed:
 [deploy@primary1.stg.nodifi-anchorbuild.com]: Seeding: Database\Seeds\Tenant\Nodifi\Seeders\UsersTableSeeder
 [deploy@primary1.stg.nodifi-anchorbuild.com]: Seeded:  Database\Seeds\Tenant\Nodifi\Seeders\UsersTableSeeder (5.58 seconds)
 [deploy@primary1.stg.nodifi-anchorbuild.com]: Database seeding completed successfully.
+```
+<a name="deploy-aws-seed-flex-for-tenants"></a>
+
+### Seeding Flex for tenants
+
+Each tenant will have their own respective `{Tenant}DatabaseSeeder` class, as demonstrated above for the `NodifiDatabaseSeeder`.
+
+These classes call all other seeders required to initialise a new tenant, or update an existing one, provided their respective `{Tenant}DatabaseSeeder` class and linked classes have been configured in the codebase. Read more about that [here](/{{route}}/{{version}}/tenants/database).
+
+The Flex seeders are not included in these `{Tenant}DatabaseSeeder` classes, as they don't change often and they contain intensive processes that can take a while to run. They can be run via envoy as separate seeders:
+```bash
+envoy run seed-tenant --class=FlexSeeder --tenant=TENANTGUID
+envoy run seed-tenant --class=FlowSeeder --tenant=TENANTGUID
+```
+In the above `TENANTGUID` is your tenant guid.
+
+### Generating Flow Configs
+
+There is also 1 additional command that must be run to generate the `config` field json values for the above seeded flow records. ATM, there is no task for this command in the current envoy configuration. So for the time being, it can be run by sshing into any of the servers for the environment and running:
+```bash
+php74 artisan flow:config --tenants=TENANTGUID --id=FLOWID
+```
+In the above `TENANTGUID` is your tenant guid, `FLOWID` is the id of the flow record you wish to generate the `config` value for.
+
+You can generate the `config` values for all flows with the following command:
+```bash
+for i in {1..FLOWCOUNT}; do php74 artisan flow:config --tenants=TENANTGUID --id="$i"; done
+```
+In the above `TENANTGUID` is your tenant guid, `FLOWCOUNT` is the record count in the tenant's `flx1_flows` table e.g. where
+
+`FLOWCOUNT` = 127
+
+`TENANTGUID` = 11111111-2222-3333-4444-555555555555:
+
+```bash
+for i in {1..127}; do php74 artisan flow:config --tenants=11111111-2222-3333-4444-555555555555 --id="$i"; done
 ```
 
 <a name="deploy-aws-supervised-workers"></a>
