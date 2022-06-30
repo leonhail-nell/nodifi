@@ -18,6 +18,7 @@ use App\Nodifi\Lixi\Actions\AssociateRealEstateAssets;
 use App\Nodifi\Lixi\Actions\AssociateRealEstateIncome;
 use App\Nodifi\Lixi\Actions\AssociateResources;
 use App\Nodifi\Lixi\Actions\AssociatesCalculation;
+use App\Nodifi\Lixi\Actions\AssociateTrustApplicants;
 use App\Nodifi\Lixi\Actions\BroadcastsCreation;
 use App\Nodifi\Lixi\Actions\CreateApplication;
 use App\User;
@@ -45,6 +46,7 @@ class TransformLixi
                 AssociateResources::class,
                 AssociatePersonApplicants::class,
                 AssociateCompanyApplicants::class,
+                AssociateTrustApplicants::class,
                 AssociateNonRealEstateAssets::class,
                 AssociateRealEstateAssets::class,
                 AssociateRealEstateIncome::class,

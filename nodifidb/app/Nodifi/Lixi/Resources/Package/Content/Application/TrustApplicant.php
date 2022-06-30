@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
+use App\Nodifi\Enum\Kinds\Business as BusinessKind;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
@@ -12,6 +13,7 @@ use App\Nodifi\Lixi\Enum\TrustPurpose;
 use App\Nodifi\Lixi\Enum\TrustStructure;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\LixiDataTransferObject;
+use App\Nodifi\Lixi\Resources\Contracts\Applicant;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\TrustApplicant\Business;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\TrustApplicant\Contact;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\TrustApplicant\DeclaredIncome;
@@ -25,7 +27,7 @@ use App\Nodifi\Lixi\Resources\Types\ForeignTaxAssociation;
 use App\Nodifi\Lixi\Resources\Types\TaxDeclarationDetails;
 use Carbon\CarbonImmutable;
 
-class TrustApplicant extends LixiDataTransferObject
+class TrustApplicant extends LixiDataTransferObject implements Applicant
 {
     use ParsesDates;
     use Sequenced;
@@ -143,6 +145,24 @@ class TrustApplicant extends LixiDataTransferObject
             'trustStructure' => TrustStructure::tryFrom(data_get($parameters, 'trustStructure')),
             'vestingDate' => $this->parseDate(data_get($parameters, 'vestingDate')),
         ]));
+    }
+
+    public function toNodifi(): array
+    {
+        return [
+            'kind_id' => BusinessKind::trust()->value,
+            'business_legal_name' => $this->trustName,
+        ];
+    }
+
+    public function isPrimaryApplicant(): bool
+    {
+        return optional($this->primaryApplicant)->isYes() ?: false;
+    }
+
+    public function applicantType(): ApplicantType
+    {
+        return $this->applicantType;
     }
 
     public function references(): array
