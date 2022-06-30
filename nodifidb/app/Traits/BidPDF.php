@@ -400,7 +400,7 @@ trait BidPDF
         $brokerId = self::getBrokerId($application);
 
         $brokerData = $salesforce->fetchReferralCompanyContactById($brokerId);
-        $tenant = strtolower(getCurrentTenant());
+        $tenant = str_replace(' ', '', strtolower(getCurrentTenant()));
 
         if (! empty($brokerData)) {
             $accoutName = $brokerData[0]->Contact_First_Name__c.' '.$brokerData[0]->Contact_Last_Name__c;
