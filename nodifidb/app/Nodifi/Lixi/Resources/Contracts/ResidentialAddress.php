@@ -2,9 +2,7 @@
 
 namespace App\Nodifi\Lixi\Resources\Contracts;
 
-interface ResidentialAddress
+interface ResidentialAddress extends Nodifiable
 {
     public function residentialAddressId(): string;
-
-    public function toNodifi(): array;
 }
