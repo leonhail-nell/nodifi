@@ -115,7 +115,7 @@ class AssociateLivingExpensesTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_increments_existing_living_expense_records_of_the_ssame_kind()
+    public function it_increments_existing_living_expense_records_of_the_same_kind()
     {
         $traveler = LixiTraveler::make()->setApplication(
             $application = FactoryHelpers::factory('applications')->create()
