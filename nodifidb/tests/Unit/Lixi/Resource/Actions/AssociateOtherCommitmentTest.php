@@ -69,21 +69,39 @@ class AssociateOtherCommitmentTest extends TenantedTestCase
 
         $traveler->setFamResource(
             'Family_5163228',
-            ($person = $application->people()->save(FactoryHelpers::factory('people')->make()))->getKey()
+            ($person1 = $application->people()->save(FactoryHelpers::factory('people')->make()))->getKey()
+        );
+
+        $traveler->setFamResource(
+            'Family_6666666',
+            ($person2 = $application->people()->save(FactoryHelpers::factory('people')->make()))->getKey()
         );
 
         AssociateOtherCommitments::make($traveler)->execute();
 
-        $this->assertSame(1, $person->expenses()->where([
-            'kind_id' => '11-3',
-            'payment_frequency' => 'Monthly',
-            'payment_amount' => 28.00,
-        ])->whereHas('people', fn ($q) => $q->where('id', $person->getKey()))->count());
+        // person 1 is wholly responsible for rent
+        $this->assertTrue(
+            $application
+                ->expenses()->where([
+                    'kind_id' => '11-8',
+                    'payment_frequency' => 'Monthly',
+                    'payment_amount' => 7.00,
+                ])
+                ->whereHas('people', fn ($q) => $q->whereIn('expenseable_id', [$person1->getKey(), $person2->getKey()]), 1)
+                ->exists()
+        );
 
-        $this->assertSame(1, $person->expenses()->where([
-            'kind_id' => '11-8',
-            'payment_frequency' => 'Monthly',
-            'payment_amount' => 7.00,
-        ])->whereHas('people', fn ($q) => $q->where('id', $person->getKey()))->count());
+        // Both applicants are responsible for the board expense
+        $this->assertTrue(
+            $application
+                ->expenses()->where([
+                    'kind_id' => '11-3',
+                    'payment_frequency' => 'Monthly',
+                    'payment_amount' => 28.00,
+                ])
+                ->with('people')
+                ->whereHas('people', fn ($q) => $q->whereIn('expenseable_id', [$person1->getKey(), $person2->getKey()]), 2)
+                ->exists()
+        );
     }
 }

@@ -204,6 +204,10 @@
                                             {
                                                 "@Percent": 100.0,
                                                 "@x_Party": "Family_5163228"
+                                            },
+                                            {
+                                                "@Percent": 0.0,
+                                                "@x_Party": "Family_6666666"
                                             }
                                         ]
                                     }
@@ -218,8 +222,12 @@
                                         "@Proportions": "Specified",
                                         "Owner": [
                                             {
-                                                "@Percent": 100.0,
+                                                "@Percent": 50.0,
                                                 "@x_Party": "Family_5163228"
+                                            },
+                                            {
+                                                "@Percent": 50.0,
+                                                "@x_Party": "Family_6666666"
                                             }
                                         ]
                                     }
@@ -299,6 +307,57 @@
                         "@ResidencyStatus": "Non Resident",
                         "@UnderstandApplication": "Yes",
                         "@UniqueID": "Family_5163228",
+                        "@x_Household": "Family_4337548",
+                        "Contact": {
+                            "@PreferredContact": "Mobile",
+                            "CurrentAddress": {
+                                "@HousingStatus": "Own Home Mortgage",
+                                "@StartDate": "2010-01-01",
+                                "@x_ResidentialAddress": "Address_6460470",
+                                "Duration": {
+                                    "@Length": 149,
+                                    "@Units": "Months"
+                                }
+                            },
+                            "EmailAddress": [
+                                {
+                                    "@Email": "prim@mail.com",
+                                    "@EmailType": "Home"
+                                }
+                            ],
+                            "Mobile": {
+                                "@AustralianDialingCode": "02",
+                                "@CountryCode": "61",
+                                "@Number": "0400000000"
+                            }
+                        },
+                        "PersonName": {
+                            "@FirstName": "ChrisMapTest",
+                            "@KnownAs": "ChrisMapTest",
+                            "@MiddleNames": "",
+                            "@Surname": "20061533"
+                        },
+                        "Privacy": {
+                            "@AllowApplicationStatusUpdates": "Yes",
+                            "@AllowCreditBureauIdentityCheck": "Yes",
+                            "@AllowCreditCheck": "No",
+                            "@AllowElectronicIdentityCheck": "Yes",
+                            "@PrivacyActConsentSigned": "Yes"
+                        },
+                        "ResponsibleLending": { "@AnticipatedChanges": "No" }
+                    },
+                    {
+                        "@ApplicantType": "Borrower",
+                        "@DateOfBirth": "1980-01-25",
+                        "@FirstHomeBuyer": "No",
+                        "@Gender": "Male",
+                        "@HasPreviousName": "No",
+                        "@IsExistingCustomer": "No",
+                        "@MaritalStatus": "Single",
+                        "@PrimaryApplicant": "Yes",
+                        "@ResidencyStatus": "Non Resident",
+                        "@UnderstandApplication": "Yes",
+                        "@UniqueID": "Family_6666666",
                         "@x_Household": "Family_4337548",
                         "Contact": {
                             "@PreferredContact": "Mobile",

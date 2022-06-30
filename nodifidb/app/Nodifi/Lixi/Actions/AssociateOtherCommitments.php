@@ -49,6 +49,7 @@ class AssociateOtherCommitments extends LixiAction
 
             $commitment
                 ->ownership()
+                ->filter(fn ($percent) => $percent > 0)
                 ->keys()
                 ->filter(fn ($owner) => $this->hasFamResource($owner))
                 ->map(fn ($owner) => Resources::getModel('people')->forceFill(['id' => $this->getFamResource($owner)]))
