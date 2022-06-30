@@ -15,6 +15,7 @@ use App\Nodifi\Lixi\Enum\MaritalStatus;
 use App\Nodifi\Lixi\Enum\ResidencyStatus;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\LixiDataTransferObject;
+use App\Nodifi\Lixi\Resources\Contracts\Applicant;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Contact;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\DocumentationInstructions;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\ExistingCustomer;
@@ -39,7 +40,7 @@ use Carbon\CarbonImmutable;
 use Illuminate\Support\Collection;
 use Resources;
 
-class PersonApplicant extends LixiDataTransferObject
+class PersonApplicant extends LixiDataTransferObject implements Applicant
 {
     use ParsesDates;
     use Sequenced;
@@ -283,6 +284,16 @@ class PersonApplicant extends LixiDataTransferObject
             'underDuress' => YesNo::tryFrom(data_get($parameters, 'underDuress')),
             'understandApplication' => YesNo::tryFrom(data_get($parameters, 'understandApplication')),
         ]));
+    }
+
+    public function isPrimaryApplicant(): bool
+    {
+        return optional($this->primaryApplicant)->isYes() ?: false;
+    }
+
+    public function applicantType(): ApplicantType
+    {
+        return $this->applicantType;
     }
 
     public function toNodifi(): array
