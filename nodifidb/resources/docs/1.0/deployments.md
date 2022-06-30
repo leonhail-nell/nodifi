@@ -13,6 +13,7 @@
       - [Migrating Tenants](#deploy-aws-migrate-tenants)
       - [Seeding Tenants](#deploy-aws-seed-tenants)
       - [Seeding Flex for Tenants](#deploy-aws-seed-flex-for-tenants)
+      - [Generating Flow Configs for Tenants](#deploy-aws-generate-flow-configs-for-tenants)
     - [Supervised workers](#deploy-aws-supervised-workers)
       - [Reload workers](#deploy-aws-reload-workers)
       - [Worker status](#deploy-aws-worker-status)
@@ -324,7 +325,9 @@ envoy run seed-tenant --class=FlowSeeder --tenant=TENANTGUID
 ```
 In the above `TENANTGUID` is your tenant guid.
 
-### Generating Flow Configs
+<a name="deploy-aws-generate-flow-configs-for-tenants"></a>
+
+### Generating flow configs for tenants
 
 There is also 1 additional command that must be run to generate the `config` field json values for the above seeded flow records. ATM, there is no task for this command in the current envoy configuration. So for the time being, it can be run by sshing into any of the servers for the environment and running:
 ```bash
