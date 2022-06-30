@@ -7,12 +7,15 @@ use App\Models\Application\Part;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds\Part as PartKind;
 use App\Nodifi\Enum\Kinds\Person as PersonKind;
+use App\Nodifi\Lixi\Concerns\IdentifiesApplicantPart;
 use App\Nodifi\Lixi\Resources\Contracts\UniquelyIdentifiable;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\ProofOfIdentity;
 
 class AssociatePersonApplicants extends LixiAction
 {
+    use IdentifiesApplicantPart;
+
     public function execute(): void
     {
         if ($this->shouldCreateDefaultPerson()) {
@@ -22,23 +25,6 @@ class AssociatePersonApplicants extends LixiAction
         }
 
         $this->createPeopleFromApplicants();
-    }
-
-    protected function applicantKind(PersonApplicant $applicant): ?PartKind
-    {
-        if ($applicant->primaryApplicant->isYes() && $applicant->applicantType->isBorrower()) {
-            return PartKind::applicant();
-        }
-
-        if ($applicant->primaryApplicant->isNo() && $applicant->applicantType->isBorrower()) {
-            return PartKind::nonBorrowingSpouse();
-        }
-
-        if ($applicant->applicantType->isGuarantor()) {
-            return PartKind::guarantor();
-        }
-
-        return null;
     }
 
     private function prepareApplicant(PersonApplicant $applicant): array
@@ -73,7 +59,7 @@ class AssociatePersonApplicants extends LixiAction
 
                 if (($kind = $this->applicantKind($applicant)) ?? null) {
                     $this->associatePersonParts($person, [
-                        'priority' => $applicant->primaryApplicant->isYes() ? 1 : $key + 1,
+                        'priority' => $applicant->isPrimaryApplicant() ? 1 : $key + 1,
                     ], $kind);
                 }
             });
