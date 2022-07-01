@@ -161,7 +161,7 @@ class NonRealEstateAsset extends LixiDataTransferObject implements IdentifiesOwn
             'kind_id' => $this->isMotorcycle()
                 ? Asset::motorBike()->value
                 : optional(data_get($this->asset(), 'type'))->assetKind(),
-            'asset_description' => $this->description(),
+            'asset_description' => data_get($this->asset(), 'description'),
             'asset_value' => $this->estimatedValue(),
             'description_other' => optional($this->asset())->description ?: null,
             'ownership' => $this->ownership()->toArray(),
@@ -200,18 +200,6 @@ class NonRealEstateAsset extends LixiDataTransferObject implements IdentifiesOwn
         }
 
         return data_get($this, $this->type->element());
-    }
-
-    public function description(): ?string
-    {
-        return collect()
-            ->when($this->asset(), fn (Collection $c) => $c->merge([
-                optional($this->asset()->type)->toNodifi(),
-                $this->asset()->description,
-            ]))
-            ->unique()
-            ->filter()
-            ->implode(' - ') ?: null;
     }
 
     public function estimatedValue(): ?float

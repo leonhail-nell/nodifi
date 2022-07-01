@@ -88,7 +88,7 @@ class AssociateNonRealEstateAssetsTest extends TenantedTestCase
             $application
                 ->assets()->where([
                     'kind_id' => '10-35',
-                    'asset_description' => 'Watercraft - BOATDESCRIPTIONFIELD',
+                    'asset_description' => 'BOATDESCRIPTIONFIELD',
                 ])
                 ->whereHas('people', fn ($q) => $q->whereIn('assetable_id', [$person1->getKey(), $person2->getKey()]), 2)
                 ->exists()
@@ -99,7 +99,7 @@ class AssociateNonRealEstateAssetsTest extends TenantedTestCase
             $application
                 ->assets()->where([
                     'kind_id' => '10-44',
-                    'asset_description' => 'Car - 2022 Harley (Bike)',
+                    'asset_description' => '2022 Harley (Bike)',
                 ])
                 ->whereHas('people', fn ($q) => $q->whereIn('assetable_id', [$person1->getKey(), $person2->getKey()]), 1)
                 ->exists()
@@ -110,7 +110,7 @@ class AssociateNonRealEstateAssetsTest extends TenantedTestCase
             $application
                 ->assets()->where([
                     'kind_id' => '10-33',
-                    'asset_description' => 'Car - 2021 Jeep (4WD)',
+                    'asset_description' => '2021 Jeep (4WD)',
                 ])
                 ->whereHas('people', fn ($q) => $q->whereIn('assetable_id', [$person1->getKey(), $person2->getKey()]), 1)
                 ->exists()

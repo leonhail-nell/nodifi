@@ -199,7 +199,7 @@ class NonRealEstateAssetTest extends TestCase
 
         Assert::assertArraySubset([
             'kind_id' => '10-6',
-            'asset_description' => 'Home Contents - Everything I own',
+            'asset_description' => 'Everything I own',
             'description_other' => 'Everything I own',
         ], $asset->toNodifi());
     }
@@ -226,18 +226,6 @@ class NonRealEstateAssetTest extends TestCase
         $asset = new NonRealEstateAsset();
 
         $this->assertNull($asset->asset());
-        $this->assertNull($asset->description());
-    }
-
-    /** @test */
-    public function it_handles_asset_sub_type_not_set()
-    {
-        $asset = new NonRealEstateAsset([
-            '@Type' => NonRealEstateAssetType::motorVehicleAndTransport(),
-            'MotorVehicle' => [],
-        ]);
-
-        $this->assertNull($asset->description());
     }
 
     /** @test */
