@@ -9,6 +9,9 @@ use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\MocksGuzzle;
 use Tests\TenantedTestCase;
 
+/**
+ * @group Services
+ */
 class GlassesGuideServiceTest extends TenantedTestCase
 {
     use AuthenticatesApiUsers;

@@ -15,6 +15,7 @@
 - ## Services
     - [Nodifi Services](/{{route}}/{{version}}/nodifi_services)
     - [Adding Roles/Permissions](/{{route}}/{{version}}/roles_permissions)
+    - [Lixi](/{{route}}/{{version}}/lixi)
 - ## Initialisers
     - [Application](/{{route}}/{{version}}/initialisers/application)
 - ## External Services

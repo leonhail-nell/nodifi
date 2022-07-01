@@ -1,0 +1,11 @@
+{
+    "@Condition": "New",
+    "@Description": "Content creation camera",
+    "@ExcessUsageCalculationMethod": "Per Annum",
+    "@IncludedUsage": 365,
+    "@Make": "Sony",
+    "@Model": "A6400",
+    "@Type": "Camera",
+    "@UsageAtStart": 0,
+    "@UsageUnitOfMeasurement": "Days"
+}

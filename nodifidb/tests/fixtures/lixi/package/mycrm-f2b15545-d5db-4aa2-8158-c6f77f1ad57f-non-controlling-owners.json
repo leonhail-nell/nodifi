@@ -1,0 +1,333 @@
+{
+    "Package": {
+        "@ProductionData": "No",
+        "Content": {
+            "Application": {
+                "@UniqueID": "LoanScenario-2521786-",
+                "Address": [
+                    {
+                        "@AustralianPostCode": "5039",
+                        "@AustralianState": "SA",
+                        "@City": "EDWARDSTOWN",
+                        "@Country": "AU",
+                        "@Latitude": -34.9783904,
+                        "@Longitude": 138.5731795,
+                        "@Suburb": "EDWARDSTOWN",
+                        "@Type": "Standard",
+                        "@UniqueID": "Address_3247730",
+                        "Standard": {
+                            "@StreetName": "SOUTH",
+                            "@StreetNumber": "962",
+                            "@StreetType": "Road"
+                        }
+                    }
+                ],
+                "Household": [
+                    {
+                        "@NumberOfAdults": 2,
+                        "@NumberOfDependants": 0,
+                        "@UniqueID": "Family_4337571",
+                        "ExpenseDetails": {}
+                    }
+                ],
+                "NonRealEstateAsset": [
+                    {
+                        "@ToBeSold": "No",
+                        "@ToBeUsedAsSecurity": "No",
+                        "@Type": "Motor Vehicle and Transport",
+                        "@UniqueID": "FinancialInfo_7847109",
+                        "EstimatedValue": {
+                            "@EstimateBasis": "Applicant Estimate",
+                            "@Value": 5000.0
+                        },
+                        "MotorVehicle": {
+                            "@Description": "BOATDESCRIPTIONFIELD",
+                            "@Make": "",
+                            "@Type": "Watercraft"
+                        },
+                        "PercentOwned": {
+                            "@Proportions": "Specified",
+                            "Owner": [
+                                {
+                                    "@Percent": 50.0,
+                                    "@x_Party": "Family_5163259"
+                                },
+                                {
+                                    "@Percent": 50.0,
+                                    "@x_Party": "Family_5163260"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "@ToBeSold": "No",
+                        "@ToBeUsedAsSecurity": "No",
+                        "@Type": "Motor Vehicle and Transport",
+                        "@UniqueID": "FinancialInfo_7847110",
+                        "EstimatedValue": {
+                            "@EstimateBasis": "Applicant Estimate",
+                            "@Value": 2000.0
+                        },
+                        "MotorVehicle": {
+                            "@Age": 0,
+                            "@Description": "2022 Harley (Bike)",
+                            "@Make": "Harley",
+                            "@Type": "Car",
+                            "@Year": "2022"
+                        },
+                        "PercentOwned": {
+                            "@Proportions": "Specified",
+                            "Owner": [
+                                {
+                                    "@Percent": 100.0,
+                                    "@x_Party": "Family_5163259"
+                                },
+                                {
+                                    "@Percent": 0.0,
+                                    "@x_Party": "Family_5163260"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "@ToBeSold": "No",
+                        "@ToBeUsedAsSecurity": "No",
+                        "@Type": "Motor Vehicle and Transport",
+                        "@UniqueID": "FinancialInfo_7847111",
+                        "EstimatedValue": {
+                            "@EstimateBasis": "Applicant Estimate",
+                            "@Value": 36000.0
+                        },
+                        "MotorVehicle": {
+                            "@Age": 1,
+                            "@Description": "2021 Jeep (4WD)",
+                            "@Make": "Jeep",
+                            "@Type": "Car",
+                            "@Year": "2021"
+                        },
+                        "PercentOwned": {
+                            "@Proportions": "Specified",
+                            "Owner": [
+                                {
+                                    "@Percent": 100.0,
+                                    "@x_Party": "Family_5163260"
+                                },
+                                {
+                                    "@Percent": 0.0,
+                                    "@x_Party": "Family_5163259"
+                                }
+                            ]
+                        }
+                    }
+                ],
+                "Overview": {
+                    "@ApplicationType": "Loan",
+                    "@BrokerApplicationReferenceNumber": "2521786",
+                    "@IsBridgingFinance": "No"
+                },
+                "PersonApplicant": [
+                    {
+                        "@ApplicantType": "Borrower",
+                        "@DateOfBirth": "2000-01-01",
+                        "@FirstHomeBuyer": "No",
+                        "@Gender": "Male",
+                        "@HasPreviousName": "No",
+                        "@IsExistingCustomer": "No",
+                        "@MaritalStatus": "Single",
+                        "@PrimaryApplicant": "Yes",
+                        "@ResidencyStatus": "Non Resident",
+                        "@UnderstandApplication": "Yes",
+                        "@UniqueID": "Family_5163259",
+                        "@x_Household": "Family_4337571",
+                        "Contact": {
+                            "@PreferredContact": "Mobile",
+                            "EmailAddress": [
+                                {
+                                    "@Email": "no@mail.com",
+                                    "@EmailType": "Home"
+                                }
+                            ],
+                            "Mobile": {
+                                "@AustralianDialingCode": "02",
+                                "@CountryCode": "61",
+                                "@Number": "0411222222"
+                            }
+                        },
+                        "PersonName": {
+                            "@FirstName": "Chris",
+                            "@KnownAs": "Chris",
+                            "@MiddleNames": "",
+                            "@Surname": "29061626"
+                        },
+                        "Privacy": {
+                            "@AllowApplicationStatusUpdates": "Yes",
+                            "@AllowCreditBureauIdentityCheck": "Yes",
+                            "@AllowCreditCheck": "No",
+                            "@AllowElectronicIdentityCheck": "Yes",
+                            "@PrivacyActConsentSigned": "Yes"
+                        },
+                        "ResponsibleLending": {
+                            "@AnticipatedChanges": "No"
+                        }
+                    },
+                    {
+                        "@ApplicantType": "Borrower",
+                        "@DateOfBirth": "2001-02-02",
+                        "@FirstHomeBuyer": "No",
+                        "@Gender": "Female",
+                        "@HasPreviousName": "No",
+                        "@IsExistingCustomer": "No",
+                        "@MaritalStatus": "Single",
+                        "@PrimaryApplicant": "No",
+                        "@ResidencyStatus": "Non Resident",
+                        "@UnderstandApplication": "Yes",
+                        "@UniqueID": "Family_5163260",
+                        "@x_Household": "Family_4337571",
+                        "Contact": {
+                            "@PreferredContact": "Mobile",
+                            "EmailAddress": [
+                                {
+                                    "@Email": "numbertwo@mail.com",
+                                    "@EmailType": "Home"
+                                }
+                            ],
+                            "Mobile": {
+                                "@AustralianDialingCode": "02",
+                                "@CountryCode": "61",
+                                "@Number": "0411222333"
+                            }
+                        },
+                        "PersonName": {
+                            "@FirstName": "MISSUS",
+                            "@KnownAs": "MISSUS",
+                            "@MiddleNames": "",
+                            "@Surname": "29061626"
+                        },
+                        "Privacy": {
+                            "@AllowApplicationStatusUpdates": "Yes",
+                            "@AllowCreditBureauIdentityCheck": "Yes",
+                            "@AllowCreditCheck": "No",
+                            "@AllowElectronicIdentityCheck": "Yes",
+                            "@PrivacyActConsentSigned": "Yes"
+                        },
+                        "ResponsibleLending": {
+                            "@AnticipatedChanges": "No"
+                        }
+                    }
+                ],
+                "SalesChannel": {
+                    "@Type": "Mortgage Broker",
+                    "Aggregator": {
+                        "@ABN": "67632405504",
+                        "@UniqueID": "Aggregator_2",
+                        "Contact": {
+                            "OfficePhone": {
+                                "@Number": "1800 763 486 (free call)"
+                            }
+                        }
+                    },
+                    "Company": {
+                        "@ABN": "19619419028",
+                        "@CompanyName": "Nodifi Pty Ltd",
+                        "@LicenceNumber": ""
+                    },
+                    "LoanWriter": {
+                        "@FirstName": "Chris",
+                        "@NameTitle": "Mr",
+                        "@Surname": "Sims",
+                        "@UniqueID": "Family_4337445",
+                        "Contact": {
+                            "@Email": "chris.sims@nodifi.com.au",
+                            "@x_Address": "Address_3247730",
+                            "Fax": {},
+                            "Mobile": {
+                                "@Number": "0419812851"
+                            },
+                            "OfficePhone": {}
+                        }
+                    }
+                },
+                "Summary": {
+                    "LoanToValuationRatio": {}
+                }
+            },
+            "NeedsAnalysis": {
+                "Preferences": {
+                    "@ConflictExists": "No",
+                    "FundsAccessTypeDetails": {
+                        "OffsetAccount": {
+                            "@Importance": "Not Important",
+                            "@RisksExplained": "No"
+                        },
+                        "Redraw": {
+                            "@Importance": "Not Important",
+                            "@RisksExplained": "No"
+                        }
+                    },
+                    "InterestRateTypeDetails": {
+                        "FixedAndVariableRate": {
+                            "@Importance": "Not Important",
+                            "@RisksExplained": "No"
+                        },
+                        "FixedRate": {
+                            "@Importance": "Not Important",
+                            "@RisksExplained": "No"
+                        },
+                        "VariableRate": {
+                            "@Importance": "Not Important",
+                            "@RisksExplained": "No"
+                        }
+                    },
+                    "RepaymentTypeDetails": {
+                        "InterestInAdvance": {
+                            "@Importance": "Not Important",
+                            "@RisksExplained": "No"
+                        },
+                        "InterestOnly": {
+                            "@Importance": "Not Important",
+                            "@RisksExplained": "No"
+                        },
+                        "LineOfCredit": {
+                            "@Importance": "Not Important",
+                            "@RisksExplained": "No"
+                        },
+                        "PrincipalAndInterest": {
+                            "@Importance": "Not Important",
+                            "@RisksExplained": "No"
+                        }
+                    }
+                },
+                "RetirementDetails": {
+                    "Applicant": [
+                        {
+                            "@x_Applicant": "Family_5163259"
+                        },
+                        {
+                            "@x_Applicant": "Family_5163260"
+                        }
+                    ]
+                }
+            }
+        },
+        "Instructions": {
+            "ApplicationInstructions": {
+                "Submit": {
+                    "@AssessmentType": "Full",
+                    "@IsAccountVariation": "No"
+                }
+            }
+        },
+        "Publisher": {
+            "@LIXICode": "Nodifi"
+        },
+        "Recipient": [
+            {
+                "@LIXICode": "Nodifi"
+            }
+        ],
+        "SchemaVersion": {
+            "@LIXITransactionType": "CAL",
+            "@LIXIVersion": "2.6.35"
+        }
+    }
+}

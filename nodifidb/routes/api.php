@@ -16,7 +16,6 @@
 //});
 
 use CloudCreativity\LaravelJsonApi\Facades\JsonApi;
-use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Route;
 
 $requestsPerMinute = config('app.requests_per_minute'); // default
@@ -46,7 +45,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
         });
 
         // Proxies
-        Route::middleware(['auth.token', 'auth:api', 'nodifi.services'])->group(function () {
+        Route::middleware(['auth.token', 'auth:api', 'nodifi.services', 'request.identify'])->group(function () {
             Route::prefix('run')->group(function () {
                 // These endpoints are proxied through to the Lightning platform API
                 Route::post('quote', 'Api\Proxies\Nodifi\QuoteController@run')->name('run-quote');

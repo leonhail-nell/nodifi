@@ -8,6 +8,9 @@ use Laravel\Passport\Passport;
 use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
+/**
+ * @group Services
+ */
 class ResetPasswordTest extends TenantedTestCase
 {
     /** @test */

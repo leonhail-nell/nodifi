@@ -1,5 +1,9 @@
 # Validation Engine
 
+- [Enumerations](#enumerations)
+    - [Kinds](#enumerations-kinds)
+    - [Values](#enumerations-values)
+
 ## Synopsis
 This validation engine is used to run checks on the data in the database. When the validation engine is run on an `applications` resource, it will run every validation for every resource for that application. It will then store the results as the `validations` resource.
 
@@ -137,3 +141,114 @@ For this validator to be run when the validation engine is used, it must be used
 
 #### 4. Run the validations
 Now, running `ValidationEngine::validateApplication($application)` or calling `/api/v1/application/:id/validate` will run our new validation for all address records in the given application.
+
+<a name="enumerations" />
+## Enumerations
+
+Enumerations are used heavily throughout the Nodifi application.
+
+These are typically referenced either directly by string i.e. `Bank of South Australia` or by kind identifier i.e. `11-16` (Living Expenses).
+
+In order to provide some type safety around usage of enumerations and values within the application, but also to minimise typos from leaking into production, we provide data structures that extend from the [`spatie/enum`](https://github.com/spatie/enum) functionality.
+
+There are two different types of enumeration provided in this manner - [Kinds](#enumerations-kinds) and [Values](#enumerations-values) - described in detail below.
+
+```php
+use App\Nodifi\Enum\Kinds\Asset;
+
+// Using kinds.id
+$homeContents = Asset::from('10-6');
+
+// Using camel-cased version of kinds.name as the method name
+$homeContents = Asset::homeContents();
+
+$homeContents->value; // 10-6
+$homeContents->label; // Home Contents
+$homeContents->isHomeContents(); // true
+```
+
+Additionally, it is possible to resolve an enum from the enum label `kinds.name`.
+
+```php
+// Using kinds.name
+$businessAccount = Asset::from('Business Account');
+$businessAccount->value; // 10-3
+$businessAccount->label; // Business Account
+$businessAccount->isBusinessAccount(); // true
+$businessAccount->equals($homeContents); // false
+```
+
+By using enums, we have validation that only valid options are used for any given kind.
+
+For example, you cannot use `Asset::from('Mortgage - Owner Occupied')` or `Asset::from('11-6')` without triggering a runtime exception.
+
+Enums are cached during a request cycle, such that there are no memory overheads for multiple calls to the same enum instance.
+
+<a name="enumerations-kinds" />
+### Kinds
+
+For simplicity, valid kind enums are based on kind groupings within the `resources/files/lookup/kinds.json` document.
+
+Definition of a new `Kind` enum should extend from `App\Nodifi\Enum\Kinds\Kind`, which will recursively resolve all values from the group. For this to function, the enum class name should match the top level `name` property.
+
+For example, the `Person` enum will map to the following object automatically.
+
+```json
+{
+  "name": "Person",
+  "id": "4-1",
+  "children": [
+    {
+      "name": "Individual",
+      "id": "4-2",
+      "children": []
+    }
+  ]
+}
+```
+
+Therefore, the `Person` kind enum will be defined as follows.
+
+```php
+<?php
+
+namespace App\Nodifi\Enum\Kinds;
+
+class Person extends Kind
+{
+}
+```
+
+In the event the class name does not match the `name` property exactly, you may override the `protected static function kind(): string`, which returns the value of the `name` property.
+
+<a name="enumerations-values" />
+### Values
+
+Similarly to [kinds](#enumerations-kinds), `Values` are based on groups defined within the `config/values.php` configuration file.
+
+Definitions of a new `Value` num should extend from `App\Nodifi\Enum\Values\Value`, which will resolve vall values from the config group. For this to function, the `Value` class name match the singular value of the corresponding `values.php` key.
+
+For example, the `State` enum will map to the following config key automatically.
+
+```php
+return [
+    'states' => [
+        'Australian Capital Territory',
+        // ...
+    ],
+];
+```
+
+Therefore, the `State` value enum will be defined as follows.
+
+```php
+<?php
+
+namespace App\Nodifi\Enum\Values;
+
+class State extends Value
+{
+}
+```
+
+In the event the class name does not match the `values.php` key exactly, you may override the `protected static function source(): string`, which returns the value of the `key` property.

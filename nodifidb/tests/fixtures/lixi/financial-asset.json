@@ -1,0 +1,11 @@
+{
+    "@Description": "Commonwealth Bank of Australia",
+    "@Type": "Savings Account",
+    "AccountNumber": {
+        "@AccountName": "Savings",
+        "@AccountNumber": "987654321",
+        "@BSB": "123456",
+        "@FinancialInstitution": "Other",
+        "@OtherFIName": "Commonwealth Bank of Australia"
+    }
+}
