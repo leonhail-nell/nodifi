@@ -1,0 +1,14 @@
+{
+    "data": {
+        "type": "assister-submissions",
+        "id": "1",
+        "attributes": {
+            "active": 0,
+            "external_reference": "Some reference data 255 character length",
+            "external_data": {
+                "some-field" : "some value" 
+                ... // dynamic json object
+            } 
+        }
+    }
+}

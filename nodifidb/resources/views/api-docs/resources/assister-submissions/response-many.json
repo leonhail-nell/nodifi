@@ -1,0 +1,19 @@
+{
+    "meta": {
+        "page": {
+            "current-page": 1,
+            "per-page": 15,
+            "from": 1,
+            "to": 5,
+            "total": 5,
+            "last-page": 1
+        }
+    },
+    "links": {
+        "first": "http://nodifi.nodifidb.test/api/v1/assister-submissions?page%5Bnumber%5D=1&page%5Bsize%5D=15",
+        "last": "http://nodifi.nodifidb.test/api/v1/assister-submissions?page%5Bnumber%5D=1&page%5Bsize%5D=15"
+    },
+    "data": [
+	    // note: this will be an array of records represented exactly as they are when requesting a singular record
+    ]
+}
