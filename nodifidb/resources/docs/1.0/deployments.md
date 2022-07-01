@@ -311,7 +311,6 @@ You may seed:
 [deploy@primary1.stg.nodifi-anchorbuild.com]: Database seeding completed successfully.
 ```
 <a name="deploy-aws-seed-flex-for-tenants"></a>
-
 ### Seeding Flex for tenants
 
 Each tenant will have their own respective `{Tenant}DatabaseSeeder` class, as demonstrated above for the `NodifiDatabaseSeeder`.
@@ -326,27 +325,18 @@ envoy run seed-tenant --class=FlowSeeder --tenant=TENANTGUID
 In the above `TENANTGUID` is your tenant guid.
 
 <a name="deploy-aws-generate-flow-configs-for-tenants"></a>
-
 ### Generating flow configs for tenants
 
-There is also 1 additional command that must be run to generate the `config` field json values for the above seeded flow records. ATM, there is no task for this command in the current envoy configuration. So for the time being, it can be run by sshing into any of the servers for the environment and running:
-```bash
-php74 artisan flow:config --tenants=TENANTGUID --id=FLOWID
-```
-In the above `TENANTGUID` is your tenant guid, `FLOWID` is the id of the flow record you wish to generate the `config` value for.
+In order to generate the `config` field json values for the above seeded flow records, you may use the `flow-config` task.
 
-You can generate the `config` values for all flows with the following command:
-```bash
-for i in {1..FLOWCOUNT}; do php74 artisan flow:config --tenants=TENANTGUID --id="$i"; done
-```
-In the above `TENANTGUID` is your tenant guid, `FLOWCOUNT` is the record count in the tenant's `flx1_flows` table e.g. where
+This task requires two parameters, `--tenant=<guid>` and _one_ of either `--flow=<flow_id>` or `--count<flow_count>`.
 
-`FLOWCOUNT` = 127
+When passed a flow using the `--flow` argument, configuration will be generated for that specific flow.
 
-`TENANTGUID` = 11111111-2222-3333-4444-555555555555:
+When passed a count using the `--count` argument, configurations between ID 1 and `--count` will be generated. For example, the below will generate configurations for ID 1 through 10.
 
 ```bash
-for i in {1..127}; do php74 artisan flow:config --tenants=11111111-2222-3333-4444-555555555555 --id="$i"; done
+> vendor/bin/envoy run flow-config --tenant=4f280310-e92f-47e0-8e5a-bbe018db202d --count=10
 ```
 
 <a name="deploy-aws-supervised-workers"></a>

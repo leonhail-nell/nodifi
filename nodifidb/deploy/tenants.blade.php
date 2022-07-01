@@ -82,3 +82,29 @@
 
   {{ $PHP }} artisan tenants:seed $tenants --class={{ $class }} --force
 @endtask
+
+@task('flow-config', ['on' => 'primary'])
+  if [[ -z "{{ $tenant }}" ]]; then
+    echo 'You must pass --tenant=<tenant> [--count=<flow_count> --flow=<flow_id>]'
+    exit 1
+  fi
+
+  if [[ ! -z "{{ $count }}" && ! -z "{{ $flow }}" ]]; then
+    echo 'You must specify either a specific flow with --flow=<flow_id> OR number of flows with --count=<flow_count>'
+    exit 1
+  fi
+
+  cd {{ $docRoot }}
+
+  @if ($flow)
+    {{ logMessage("Configuring flow {$flow} for tenant {$tenant}...")}}
+
+    {{ $PHP }} artisan flow:config --tenants={{ $tenant }} --id={{ $flow }}
+  @else
+    {{ logMessage("Configuring flows 1 through {$count} for tenant {$tenant}...")}}
+    
+    for i in {1..{{ $count }}}; do
+      {{ $PHP }} artisan flow:config --tenants={{ $tenant }} --id=$i
+    done
+  @endif
+@endtask
