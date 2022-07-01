@@ -503,6 +503,10 @@ return [
                         'label' => 'Adopt Application',
                         'url'   => 'service-adopt-application',
                     ],
+                    [
+                        'label' => 'Lixi Transaction',
+                        'url'   => 'service-lixi-transaction',
+                    ],
                 ],
             ],
 

@@ -16,7 +16,7 @@ trait HasPayloads
 
         $fixture = file_get_contents($path);
 
-        return $asArray ? json_decode($fixture, true) : $fixture;
+        return $asArray ? json_decode($fixture, $asArray) : $fixture;
     }
 
     public function payload(string $fixture, array $replacements = [])

@@ -1,0 +1,30 @@
+{
+    "@ToBeSold": "No",
+    "@ToBeUsedAsSecurity": "No",
+    "@Type": "Financial Asset",
+    "@UniqueID": "FinancialInfo_7846749",
+    "EstimatedValue": {
+        "@EstimateBasis": "Applicant Estimate",
+        "@Value": 10000.0
+    },
+    "FinancialAsset": {
+        "@Description": "",
+        "@Type": "Savings Account",
+        "AccountNumber": {
+            "@FinancialInstitution": "Other",
+            "@OtherFIName": "Commonwealth Bank of Australia",
+            "@AccountName": "Savings",
+            "@AccountNumber": "987654321",
+            "@BSB": "666333"
+        }
+    },
+    "PercentOwned": {
+        "@Proportions": "Specified",
+        "Owner": [
+            {
+                "@Percent": 100.0,
+                "@x_Party": "Family_5163105"
+            }
+        ]
+    }
+}
