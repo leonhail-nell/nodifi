@@ -7,15 +7,12 @@ use App\Models\Application\Part;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds\Part as PartKind;
 use App\Nodifi\Enum\Kinds\Person as PersonKind;
-use App\Nodifi\Lixi\Concerns\IdentifiesApplicantPart;
 use App\Nodifi\Lixi\Resources\Contracts\UniquelyIdentifiable;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\ProofOfIdentity;
 
 class AssociatePersonApplicants extends LixiAction
 {
-    use IdentifiesApplicantPart;
-
     public function execute(): void
     {
         if ($this->shouldCreateDefaultPerson()) {
@@ -57,11 +54,9 @@ class AssociatePersonApplicants extends LixiAction
                     ))->getKey()
                 );
 
-                if (($kind = $this->applicantKind($applicant)) ?? null) {
-                    $this->associatePersonParts($person, [
-                        'priority' => $applicant->isPrimaryApplicant() ? 1 : $key + 1,
-                    ], $kind);
-                }
+                $this->associatePersonParts($person, [
+                    'priority' => $applicant->isPrimaryApplicant() ? 1 : $key + 1,
+                ]);
             });
     }
 
@@ -77,7 +72,7 @@ class AssociatePersonApplicants extends LixiAction
             'kind_id' => PersonKind::individual()->value,
         ]), [
             'priority' => 1,
-        ], PartKind::applicant());
+        ]);
     }
 
     private function createPerson(?array $attributes = []): Person
@@ -85,11 +80,11 @@ class AssociatePersonApplicants extends LixiAction
         return $this->getApplication()->people()->create($attributes);
     }
 
-    private function associatePersonParts(Person $person, array $partAttributes, PartKind $kind): void
+    private function associatePersonParts(Person $person, array $partAttributes): void
     {
-        tap($person->parentParts()->make($partAttributes), function (Part $part) use ($partAttributes, $kind) {
+        tap($person->parentParts()->make($partAttributes), function (Part $part) {
             $part->application()->associate($this->getApplication());
-            $part->kind()->associate($kind->value);
+            $part->kind()->associate(PartKind::applicant()->value);
             $part->parent()->associate($this->getApplication()->loan);
             $part->save();
         });
