@@ -99,6 +99,10 @@ return [
         'event-logs'       => \App\Models\Application\EventLog::class,
         'lender-subs'       => \App\Models\Application\LenderSub::class,
 
+        // Myapps 2
+        'assisters'            => \App\Models\Application\Assister::class,
+        'assister-submissions' => \App\Models\Application\AssisterSubmission::class,
+
         // flex
         'blocks'        => \App\Models\Flex\Block::class,
         'components'    => \App\Models\Flex\Component::class,

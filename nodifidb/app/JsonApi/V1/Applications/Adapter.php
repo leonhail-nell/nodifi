@@ -177,4 +177,10 @@ class Adapter extends BaseAdapter
     {
         return $this->hasMany();
     }
+
+    protected function assisterSubmissions()
+    {
+        return $this->hasMany();
+    }
+
 }

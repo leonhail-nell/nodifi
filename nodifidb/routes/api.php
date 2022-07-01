@@ -196,6 +196,19 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 $relation->hasMany('committed-users');
                 $relation->hasOne('committer');
             });
+
+            // MyApps V2
+            $api->resource('assisters')->relationships(function ($relation) {
+                $relation->hasMany('assister-submissions');
+            });
+            $api->resource('assister-submissions')->relationships(function ($relation) {
+                $relation->hasOne('application');
+                $relation->hasOne('assister');
+            });
+
+            
+
+
             // Primary Objects
             // Only allow validation for FAM resources
             // NOTE: Unsure of how this will  affect the relationship routes

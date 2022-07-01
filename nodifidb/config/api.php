@@ -221,6 +221,18 @@ return [
                 'singular'       => 'file-note',
                 'build-examples' => ['post', 'get-all', 'get-one'],
             ],
+            [
+                'page'           => 'resource-assisters',
+                'plural'         => 'assisters',
+                'singular'       => 'assister',
+                'build-examples' => ['post', 'get-all', 'get-one'],
+            ],
+            [
+                'page'           => 'resource-assister-submissions',
+                'plural'         => 'asssiter-submissions',
+                'singular'       => 'assister-submission',
+                'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
+            ],
         ],
 
         'menu' => [
