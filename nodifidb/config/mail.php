@@ -131,6 +131,11 @@ return [
             'name' => env('MAIL_FROM_NAME', 'Medezi'),
         ],
 
+        'anchor' => [
+            'address' => env('MAIL_FROM_ADDRESS', 'anchor@nodifi.com'),
+            'name' => env('MAIL_FROM_NAME', 'Anchor Nodifi'),
+        ],
+
     ],
 
     'to' => [
