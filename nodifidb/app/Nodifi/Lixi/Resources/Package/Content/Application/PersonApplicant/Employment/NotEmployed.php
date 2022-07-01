@@ -12,7 +12,7 @@ use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\NotEmployed\Income;
 use App\Nodifi\Lixi\Resources\Types\Duration;
-use Carbon\CarbonImmutable;
+use Illuminate\Support\Carbon;
 
 class NotEmployed extends LixiDataTransferObject
 {
@@ -22,7 +22,7 @@ class NotEmployed extends LixiDataTransferObject
 
     public ?Duration $duration;
 
-    public ?CarbonImmutable $endDate;
+    public ?Carbon $endDate;
 
     public ?YesNo $homeDuties;
 
@@ -34,7 +34,7 @@ class NotEmployed extends LixiDataTransferObject
 
     public ?YesNo $retired;
 
-    public ?CarbonImmutable $startDate;
+    public ?Carbon $startDate;
 
     public ?EmploymentStatus $status;
 

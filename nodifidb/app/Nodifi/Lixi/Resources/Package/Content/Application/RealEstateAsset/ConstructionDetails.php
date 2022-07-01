@@ -13,7 +13,7 @@ use App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\Constr
 use App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\ConstructionDetails\QuantitySurveyor;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\ConstructionDetails\RelatedBuilder;
 use App\Nodifi\Lixi\Resources\Types\Duration;
-use Carbon\CarbonImmutable;
+use Illuminate\Support\Carbon;
 
 class ConstructionDetails extends LixiDataTransferObject
 {
@@ -45,7 +45,7 @@ class ConstructionDetails extends LixiDataTransferObject
 
     public ?YesNo $detailedCostingsHeld;
 
-    public ?CarbonImmutable $estimatedCompletionDate;
+    public ?Carbon $estimatedCompletionDate;
 
     public ?Duration $estimatedConstructionTimeFrame;
 

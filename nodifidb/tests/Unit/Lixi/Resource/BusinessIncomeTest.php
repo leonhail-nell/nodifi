@@ -49,6 +49,6 @@ class BusinessIncomeTest extends TestCase
         yield 'No end date' => ['2022-05-01', null, true, false, 'Current FY YTD', 'Current'];
         yield 'End of financial year' => ['2022-05-01', '2022-06-30', true, false, 'Current FY YTD', 'Current'];
         yield 'Past end date' => ['2022-05-01', '2022-05-23', false, true, 'Previous FY', 'Previous'];
-        yield 'Overlapping end date' => ['2022-05-01', '2022-05-24', true, true, 'Current FY YTD', 'Current'];
+        yield 'Overlapping end date' => ['2022-05-01', '2022-05-24', true, false, 'Current FY YTD', 'Current'];
     }
 }

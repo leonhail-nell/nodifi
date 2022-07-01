@@ -9,7 +9,7 @@ use App\Nodifi\Lixi\Enum\RealEstateAssetEncumbrance;
 use App\Nodifi\Lixi\Enum\SecurityPriority;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\LixiDataTransferObject;
-use Carbon\CarbonImmutable;
+use Illuminate\Support\Carbon;
 
 class Encumbrance extends LixiDataTransferObject
 {
@@ -31,7 +31,7 @@ class Encumbrance extends LixiDataTransferObject
 
     public ?string $registeredNumber;
 
-    public ?CarbonImmutable $registrationDate;
+    public ?Carbon $registrationDate;
 
     public ?YesNo $toBeDischarged;
 

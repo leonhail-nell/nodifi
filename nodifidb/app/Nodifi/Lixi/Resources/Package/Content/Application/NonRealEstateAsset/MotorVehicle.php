@@ -11,7 +11,7 @@ use App\Nodifi\Lixi\Enum\VehicleSubtype;
 use App\Nodifi\Lixi\Enum\VehicleType;
 use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Contracts\AssetDescriptor;
-use Carbon\CarbonImmutable;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
 
 class MotorVehicle extends LixiDataTransferObject implements AssetDescriptor
@@ -73,7 +73,7 @@ class MotorVehicle extends LixiDataTransferObject implements AssetDescriptor
 
     public ?AuState $registeredInState;
 
-    public ?CarbonImmutable $registrationExpiryDate;
+    public ?Carbon $registrationExpiryDate;
 
     public ?string $registrationNumber;
 

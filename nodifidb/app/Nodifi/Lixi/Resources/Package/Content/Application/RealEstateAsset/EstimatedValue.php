@@ -6,7 +6,7 @@ use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Enum\EstimateBasisRealEstateAsset;
 use App\Nodifi\Lixi\Enum\EstimateMethodology;
 use App\Nodifi\Lixi\LixiDataTransferObject;
-use Carbon\CarbonImmutable;
+use Illuminate\Support\Carbon;
 
 class EstimatedValue extends LixiDataTransferObject
 {
@@ -22,7 +22,7 @@ class EstimatedValue extends LixiDataTransferObject
     /** @var float|int|null */
     public $value;
 
-    public ?CarbonImmutable $valuedDate;
+    public ?Carbon $valuedDate;
 
     public ?string $x_Valuer;
 

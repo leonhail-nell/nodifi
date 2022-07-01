@@ -10,7 +10,7 @@ use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\FinancialAccount;
 use App\Nodifi\Lixi\Resources\PersonName;
 use App\Nodifi\Lixi\Resources\Types\FundsDisbursement\BillerDetails;
-use Carbon\CarbonImmutable;
+use Illuminate\Support\Carbon;
 
 class FundsDisbursement extends LixiDataTransferObject
 {
@@ -27,7 +27,7 @@ class FundsDisbursement extends LixiDataTransferObject
 
     public ?string $companyName;
 
-    public ?CarbonImmutable $disbursementDate;
+    public ?Carbon $disbursementDate;
 
     public ?SurplusFundsDisbursementMethod $method;
 

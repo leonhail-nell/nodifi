@@ -5,13 +5,13 @@ namespace App\Nodifi\Lixi\Resources\Package\Content\Application\AccountVariation
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Enum\ReleaseSecurityReason;
 use App\Nodifi\Lixi\LixiDataTransferObject;
-use Carbon\CarbonImmutable;
+use Illuminate\Support\Carbon;
 
 class ReleaseGuaranteeSecurity extends LixiDataTransferObject
 {
     use ParsesDates;
 
-    public ?CarbonImmutable $actionDate;
+    public ?Carbon $actionDate;
 
     public ?ReleaseSecurityReason $reason;
 

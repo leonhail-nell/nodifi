@@ -8,7 +8,7 @@ use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\TrustApplicant\Contact\ContactPerson;
 use App\Nodifi\Lixi\Resources\Types\Duration;
 use App\Nodifi\Lixi\Resources\Types\Phone;
-use Carbon\CarbonImmutable;
+use Illuminate\Support\Carbon;
 
 class Contact extends LixiDataTransferObject
 {
@@ -28,11 +28,11 @@ class Contact extends LixiDataTransferObject
 
     public ?Duration $principalTradingAddressDuration;
 
-    public ?CarbonImmutable $principalTradingAddressStartDate;
+    public ?Carbon $principalTradingAddressStartDate;
 
     public ?Duration $registeredAddressDuration;
 
-    public ?CarbonImmutable $registeredAddressStartDate;
+    public ?Carbon $registeredAddressStartDate;
 
     public ?string $webAddress;
 

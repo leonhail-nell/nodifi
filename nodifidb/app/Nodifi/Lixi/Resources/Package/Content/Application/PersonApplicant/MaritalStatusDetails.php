@@ -5,13 +5,13 @@ namespace App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\LixiDataTransferObject;
-use Carbon\CarbonImmutable;
+use Illuminate\Support\Carbon;
 
 class MaritalStatusDetails extends LixiDataTransferObject
 {
     use ParsesDates;
 
-    public ?CarbonImmutable $maritalStatusChangeDate;
+    public ?Carbon $maritalStatusChangeDate;
 
     public ?YesNo $spouseEarnsIncome;
 

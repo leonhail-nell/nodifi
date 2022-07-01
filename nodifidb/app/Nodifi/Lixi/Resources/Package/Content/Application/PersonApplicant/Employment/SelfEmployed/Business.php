@@ -5,7 +5,7 @@ namespace App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\LixiDataTransferObject;
-use Carbon\CarbonImmutable;
+use Illuminate\Support\Carbon;
 
 class Business extends LixiDataTransferObject
 {
@@ -31,7 +31,7 @@ class Business extends LixiDataTransferObject
 
     public ?YesNo $ownPremises;
 
-    public ?CarbonImmutable $startDate;
+    public ?Carbon $startDate;
 
     public function __construct(array $parameters = [])
     {

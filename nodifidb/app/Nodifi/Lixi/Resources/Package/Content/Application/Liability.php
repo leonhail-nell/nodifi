@@ -29,7 +29,7 @@ use App\Nodifi\Lixi\Resources\Types\AmountInForeignCurrency;
 use App\Nodifi\Lixi\Resources\Types\DocumentationInstructions;
 use App\Nodifi\Lixi\Resources\Types\FinancialAccount;
 use App\Nodifi\Lixi\Resources\Types\PercentOwned\Owner;
-use Carbon\CarbonImmutable;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 
 class Liability extends LixiDataTransferObject implements IdentifiesOwnership
@@ -57,7 +57,7 @@ class Liability extends LixiDataTransferObject implements IdentifiesOwnership
     /** @var float|int|null */
     public $balloonRepaymentAmount;
 
-    public ?CarbonImmutable $balloonRepaymentDate;
+    public ?Carbon $balloonRepaymentDate;
 
     public ?YesNo $buyNowPayLater;
 
@@ -125,7 +125,7 @@ class Liability extends LixiDataTransferObject implements IdentifiesOwnership
     /** @var float|int|null */
     public $LVR;
 
-    public ?CarbonImmutable $maturityDate;
+    public ?Carbon $maturityDate;
 
     /** @var float|int|null */
     public $minimumRepaymentRate;
@@ -152,7 +152,7 @@ class Liability extends LixiDataTransferObject implements IdentifiesOwnership
 
     public ?OriginalTerm $originalTerm;
 
-    public ?CarbonImmutable $originationDate;
+    public ?Carbon $originationDate;
 
     public ?string $originatorReferenceID;
 
@@ -180,7 +180,7 @@ class Liability extends LixiDataTransferObject implements IdentifiesOwnership
 
     public ?RemainingTerm $remainingTerm;
 
-    public ?CarbonImmutable $repaidDate;
+    public ?Carbon $repaidDate;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Liability\Repayment[]|null */
     public ?array $repayment;

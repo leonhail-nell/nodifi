@@ -5,7 +5,7 @@ namespace App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\LixiDataTransferObject;
-use Carbon\CarbonImmutable;
+use Illuminate\Support\Carbon;
 
 class Interview extends LixiDataTransferObject
 {
@@ -18,7 +18,7 @@ class Interview extends LixiDataTransferObject
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis\Interview\Attendee[]|null */
     public ?array $attendee;
 
-    public ?CarbonImmutable $date;
+    public ?Carbon $date;
 
     public ?string $details;
 

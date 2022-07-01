@@ -4,7 +4,7 @@ namespace App\Nodifi\Lixi\Resources\Package\Content\Application\AccountVariation
 
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\LixiDataTransferObject;
-use Carbon\CarbonImmutable;
+use Illuminate\Support\Carbon;
 
 class SplitAccount extends LixiDataTransferObject
 {
@@ -13,7 +13,7 @@ class SplitAccount extends LixiDataTransferObject
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\AccountVariation\SplitAccount\Account[]|null */
     public ?array $account;
 
-    public ?CarbonImmutable $actionDate;
+    public ?Carbon $actionDate;
 
     public function __construct(array $parameters = [])
     {

@@ -13,7 +13,7 @@ use App\Nodifi\Lixi\Enum\RentalIncomeBasis;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Concerns\NormalisesPaymentFrequency;
-use Carbon\CarbonImmutable;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Date;
 
 class RentalIncome extends LixiDataTransferObject
@@ -29,7 +29,7 @@ class RentalIncome extends LixiDataTransferObject
     /** @var float|int|null */
     public $confidencePercentage;
 
-    public ?CarbonImmutable $endDate;
+    public ?Carbon $endDate;
 
     public ?YesNo $evidenceOfTenancy;
 
@@ -52,9 +52,9 @@ class RentalIncome extends LixiDataTransferObject
 
     public ?string $shortTermRentalDescription;
 
-    public ?CarbonImmutable $startDate;
+    public ?Carbon $startDate;
 
-    public ?CarbonImmutable $valuedDate;
+    public ?Carbon $valuedDate;
 
     public ?string $x_Owner;
 

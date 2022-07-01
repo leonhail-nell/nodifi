@@ -5,7 +5,7 @@ namespace App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Enum\HousingStatus;
 use App\Nodifi\Lixi\LixiDataTransferObject;
-use Carbon\CarbonImmutable;
+use Illuminate\Support\Carbon;
 
 class PostSettlementAddress extends LixiDataTransferObject
 {
@@ -13,7 +13,7 @@ class PostSettlementAddress extends LixiDataTransferObject
 
     public ?HousingStatus $housingStatus;
 
-    public ?CarbonImmutable $startDate;
+    public ?Carbon $startDate;
 
     public ?string $x_MailingAddress;
 

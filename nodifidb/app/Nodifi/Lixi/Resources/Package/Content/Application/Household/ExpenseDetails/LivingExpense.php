@@ -12,7 +12,7 @@ use App\Nodifi\Lixi\Resources\Concerns\HasOwners;
 use App\Nodifi\Lixi\Resources\Concerns\NormalisesPaymentFrequency;
 use App\Nodifi\Lixi\Resources\Contracts\IdentifiesOwnership;
 use App\Nodifi\Lixi\Resources\Types\PercentOwned;
-use Carbon\CarbonImmutable;
+use Illuminate\Support\Carbon;
 
 class LivingExpense extends LixiDataTransferObject implements IdentifiesOwnership
 {
@@ -31,13 +31,13 @@ class LivingExpense extends LixiDataTransferObject implements IdentifiesOwnershi
 
     public ?string $description;
 
-    public ?CarbonImmutable $endDate;
+    public ?Carbon $endDate;
 
     public ?FrequencyFull $frequency;
 
     public ?PercentOwned $percentResponsible;
 
-    public ?CarbonImmutable $startDate;
+    public ?Carbon $startDate;
 
     public function __construct(array $parameters = [])
     {

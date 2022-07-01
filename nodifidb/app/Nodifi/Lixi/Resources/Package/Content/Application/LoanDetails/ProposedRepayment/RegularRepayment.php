@@ -11,7 +11,7 @@ use App\Nodifi\Lixi\Enum\LoanPaymentScheduleType;
 use App\Nodifi\Lixi\Enum\Week;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\LixiDataTransferObject;
-use Carbon\CarbonImmutable;
+use Illuminate\Support\Carbon;
 
 class RegularRepayment extends LixiDataTransferObject
 {
@@ -31,7 +31,7 @@ class RegularRepayment extends LixiDataTransferObject
 
     public ?YesNo $endOfPeriod;
 
-    public ?CarbonImmutable $firstRepaymentDate;
+    public ?Carbon $firstRepaymentDate;
 
     public ?FrequencyFull $frequency;
 
@@ -42,7 +42,7 @@ class RegularRepayment extends LixiDataTransferObject
 
     public ?YesNo $interestPayment;
 
-    public ?CarbonImmutable $lastRepaymentDate;
+    public ?Carbon $lastRepaymentDate;
 
     public ?LoanPaymentScheduleType $loanPaymentScheduleType;
 

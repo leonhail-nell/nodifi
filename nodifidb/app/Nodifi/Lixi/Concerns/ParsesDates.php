@@ -2,17 +2,17 @@
 
 namespace App\Nodifi\Lixi\Concerns;
 
-use Carbon\CarbonImmutable;
-use DateTimeImmutable;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Date;
 
 trait ParsesDates
 {
-    public function parseDate(?string $date): ?DateTimeImmutable
+    public function parseDate(?string $date): ?Carbon
     {
         if (blank($date)) {
             return null;
         }
 
-        return CarbonImmutable::parse($date);
+        return Date::parse($date);
     }
 }

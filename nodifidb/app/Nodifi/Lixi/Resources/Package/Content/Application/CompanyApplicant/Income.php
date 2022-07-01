@@ -8,7 +8,7 @@ use App\Nodifi\Lixi\Enum\ProofCodeCompany;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\Income\Addback;
-use Carbon\CarbonImmutable;
+use Illuminate\Support\Carbon;
 
 class Income extends LixiDataTransferObject
 {
@@ -26,7 +26,7 @@ class Income extends LixiDataTransferObject
     /** @var float|int|null */
     public $companyProfitBeforeTax;
 
-    public ?CarbonImmutable $endDate;
+    public ?Carbon $endDate;
 
     public ?YesNo $incomeGreaterThanPreviousYear;
 
@@ -37,7 +37,7 @@ class Income extends LixiDataTransferObject
 
     public ?YesNo $proofSighted;
 
-    public ?CarbonImmutable $startDate;
+    public ?Carbon $startDate;
 
     public ?YesNo $taxOfficeAssessments;
 

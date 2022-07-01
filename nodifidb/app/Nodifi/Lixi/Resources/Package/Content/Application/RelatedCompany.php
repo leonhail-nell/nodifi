@@ -13,7 +13,7 @@ use App\Nodifi\Lixi\Enum\TrusteeType;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedCompany\Contact;
-use Carbon\CarbonImmutable;
+use Illuminate\Support\Carbon;
 
 class RelatedCompany extends LixiDataTransferObject
 {
@@ -23,9 +23,9 @@ class RelatedCompany extends LixiDataTransferObject
 
     public ?string $ABN;
 
-    public ?CarbonImmutable $ABNActiveFrom;
+    public ?Carbon $ABNActiveFrom;
 
-    public ?CarbonImmutable $ABNLookupDate;
+    public ?Carbon $ABNLookupDate;
 
     public ?AbnStatus $ABNStatus;
 
@@ -33,9 +33,9 @@ class RelatedCompany extends LixiDataTransferObject
 
     public ?string $ACN;
 
-    public ?CarbonImmutable $ACNActiveFrom;
+    public ?Carbon $ACNActiveFrom;
 
-    public ?CarbonImmutable $ACNLookupDate;
+    public ?Carbon $ACNLookupDate;
 
     public ?AcnStatus $ACNStatus;
 
@@ -53,9 +53,9 @@ class RelatedCompany extends LixiDataTransferObject
 
     public ?string $CRMReferenceNumber;
 
-    public ?CarbonImmutable $dateRegistered;
+    public ?Carbon $dateRegistered;
 
-    public ?CarbonImmutable $GSTRegisteredDate;
+    public ?Carbon $GSTRegisteredDate;
 
     public ?string $LOSReferenceNumber;
 

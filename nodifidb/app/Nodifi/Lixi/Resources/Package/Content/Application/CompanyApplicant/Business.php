@@ -10,7 +10,7 @@ use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\Busin
 use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\Business\Diversification;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\Business\ImportExport;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\Business\PropertyInvestment;
-use Carbon\CarbonImmutable;
+use Illuminate\Support\Carbon;
 
 class Business extends LixiDataTransferObject
 {
@@ -50,7 +50,7 @@ class Business extends LixiDataTransferObject
 
     public ?PropertyInvestment $propertyInvestment;
 
-    public ?CarbonImmutable $startDate;
+    public ?Carbon $startDate;
 
     public ?YesNo $tradingEntity;
 

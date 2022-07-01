@@ -25,7 +25,7 @@ use App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\Term;
 use App\Nodifi\Lixi\Resources\Types\AmountInForeignCurrency;
 use App\Nodifi\Lixi\Resources\Types\DocumentationInstructions;
 use App\Nodifi\Lixi\Resources\Types\FinancialAccount;
-use Carbon\CarbonImmutable;
+use Illuminate\Support\Carbon;
 
 class LoanDetails extends LixiDataTransferObject
 {
@@ -54,7 +54,7 @@ class LoanDetails extends LixiDataTransferObject
     /** @var float|int|null */
     public $balloonRepaymentAmount;
 
-    public ?CarbonImmutable $balloonRepaymentDate;
+    public ?Carbon $balloonRepaymentDate;
 
     public ?Borrowers $borrowers;
 
@@ -76,7 +76,7 @@ class LoanDetails extends LixiDataTransferObject
 
     public ?EquityRelease $equityRelease;
 
-    public ?CarbonImmutable $estimatedSettlementDate;
+    public ?Carbon $estimatedSettlementDate;
 
     public ?YesNo $exactAssetNotIdentified;
 
@@ -112,7 +112,7 @@ class LoanDetails extends LixiDataTransferObject
 
     public ?YesNo $mainProduct;
 
-    public ?CarbonImmutable $maturityDate;
+    public ?Carbon $maturityDate;
 
     /** @var float|int|null */
     public $minimumRepaymentRate;

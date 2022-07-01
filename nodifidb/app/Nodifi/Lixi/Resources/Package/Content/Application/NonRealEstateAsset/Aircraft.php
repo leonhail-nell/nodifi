@@ -9,7 +9,7 @@ use App\Nodifi\Lixi\Enum\ExcessUsageCalculationMethod;
 use App\Nodifi\Lixi\Enum\UsageUnitOfMeasurement;
 use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Contracts\AssetDescriptor;
-use Carbon\CarbonImmutable;
+use Illuminate\Support\Carbon;
 
 class Aircraft extends LixiDataTransferObject implements AssetDescriptor
 {
@@ -53,7 +53,7 @@ class Aircraft extends LixiDataTransferObject implements AssetDescriptor
 
     public ?int $quantity;
 
-    public ?CarbonImmutable $registrationExpiryDate;
+    public ?Carbon $registrationExpiryDate;
 
     public ?string $registrationNumber;
 

@@ -5,7 +5,7 @@ namespace App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\LixiDataTransferObject;
-use Carbon\CarbonImmutable;
+use Illuminate\Support\Carbon;
 
 class Diversification extends LixiDataTransferObject
 {
@@ -13,7 +13,7 @@ class Diversification extends LixiDataTransferObject
 
     public ?string $details;
 
-    public ?CarbonImmutable $diversifiedDate;
+    public ?Carbon $diversifiedDate;
 
     public ?YesNo $isDiversified;
 

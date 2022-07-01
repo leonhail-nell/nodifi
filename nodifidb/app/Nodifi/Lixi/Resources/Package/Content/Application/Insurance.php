@@ -10,7 +10,7 @@ use App\Nodifi\Lixi\Enum\Insurer;
 use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Insurance\CommissionPayable;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Insurance\Premium;
-use Carbon\CarbonImmutable;
+use Illuminate\Support\Carbon;
 
 class Insurance extends LixiDataTransferObject
 {
@@ -25,9 +25,9 @@ class Insurance extends LixiDataTransferObject
 
     public ?string $description;
 
-    public ?CarbonImmutable $effectiveDate;
+    public ?Carbon $effectiveDate;
 
-    public ?CarbonImmutable $expiryDate;
+    public ?Carbon $expiryDate;
 
     public ?InsuranceType $insuranceType;
 

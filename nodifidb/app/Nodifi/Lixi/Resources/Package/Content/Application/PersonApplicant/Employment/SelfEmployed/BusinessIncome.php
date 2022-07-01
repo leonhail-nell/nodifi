@@ -11,7 +11,7 @@ use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\SelfEmployed\BusinessIncome\Addback;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\SelfEmployed\BusinessIncome\ForeignSourcedIncome;
-use Carbon\CarbonImmutable;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Date;
 
 class BusinessIncome extends LixiDataTransferObject
@@ -21,7 +21,7 @@ class BusinessIncome extends LixiDataTransferObject
 
     public ?Addback $addback;
 
-    public ?CarbonImmutable $endDate;
+    public ?Carbon $endDate;
 
     public ?ForeignSourcedIncome $foreignSourcedIncome;
 
@@ -39,7 +39,7 @@ class BusinessIncome extends LixiDataTransferObject
 
     public ?YesNo $proofSighted;
 
-    public ?CarbonImmutable $startDate;
+    public ?Carbon $startDate;
 
     public ?YesNo $taxOfficeAssessments;
 
