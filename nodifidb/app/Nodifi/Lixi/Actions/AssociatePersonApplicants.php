@@ -45,7 +45,8 @@ class AssociatePersonApplicants extends LixiAction
         collect(data_get($this->getPackage()->application(), 'personApplicant'))
             ->reject(fn (UniquelyIdentifiable $r) => blank($r->identifier()))
             ->reject(fn (UniquelyIdentifiable $r) => $this->hasFamResource($r->identifier()))
-            ->sortByDesc(fn (PersonApplicant $applicant) => $applicant->primaryApplicant->isYes())
+            ->sortByDesc(fn (PersonApplicant $applicant) => $applicant->isPrimaryApplicant())
+            ->values()
             ->each(function (PersonApplicant $applicant, $key) {
                 $this->setFamResource(
                     $applicant->identifier(),
@@ -55,8 +56,8 @@ class AssociatePersonApplicants extends LixiAction
                 );
 
                 $this->associatePersonParts($person, [
-                    'priority' => $applicant->isPrimaryApplicant() ? 1 : $key + 1,
-                ]);
+                    'priority' => $key + 1,
+                ], $this->applicantKind($key));
             });
     }
 
@@ -72,7 +73,7 @@ class AssociatePersonApplicants extends LixiAction
             'kind_id' => PersonKind::individual()->value,
         ]), [
             'priority' => 1,
-        ]);
+        ], PartKind::applicant());
     }
 
     private function createPerson(?array $attributes = []): Person
@@ -80,13 +81,22 @@ class AssociatePersonApplicants extends LixiAction
         return $this->getApplication()->people()->create($attributes);
     }
 
-    private function associatePersonParts(Person $person, array $partAttributes): void
+    private function associatePersonParts(Person $person, array $partAttributes, ?PartKind $kind): void
     {
-        tap($person->parentParts()->make($partAttributes), function (Part $part) {
+        tap($person->parentParts()->make($partAttributes), function (Part $part) use ($kind) {
             $part->application()->associate($this->getApplication());
-            $part->kind()->associate(PartKind::applicant()->value);
+            $part->kind()->associate($kind->value ?? null);
             $part->parent()->associate($this->getApplication()->loan);
             $part->save();
         });
+    }
+
+    private function applicantKind(int $key): ?PartKind
+    {
+        switch (true) {
+            case $key === 0: return PartKind::applicant();
+            case $key === 1: return PartKind::nonBorrowingSpouse();
+            default: return null;
+        }
     }
 }

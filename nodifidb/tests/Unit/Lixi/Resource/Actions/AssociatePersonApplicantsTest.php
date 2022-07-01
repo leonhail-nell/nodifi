@@ -105,4 +105,143 @@ class AssociatePersonApplicantsTest extends TenantedTestCase
             'parent_partable_type' => 'loans',
         ]))->exists());
     }
+
+    /** @test */
+    public function it_correctly_sets_applicant_parts()
+    {
+        $traveler = LixiTraveler::make()->setApplication(
+            $application = FactoryHelpers::factory('applications')->state('with-loan')->create()
+        )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-trust-applicants')));
+
+        AssociatePersonApplicants::make($traveler)->execute();
+
+        $this->assertSame(3, $application->people()->count());
+
+        $this->assertTrue(
+            $application->people()->where([
+                'first_name' => 'Elliot',
+                'last_name' => 'Bloem',
+            ])->whereHas('parentParts', fn ($q) => $q->where([
+                'kind_id' => '3-2',
+                'priority' => 1,
+            ]))->exists()
+        );
+
+        $this->assertTrue(
+            $application->people()->where([
+                'first_name' => 'Anjelica',
+                'last_name' => 'Bloem',
+            ])->whereHas('parentParts', fn ($q) => $q->where([
+                'kind_id' => '3-6',
+                'priority' => 2,
+            ]))->exists()
+        );
+
+        $this->assertTrue(
+            $application->people()->where([
+                'first_name' => 'Testing',
+                'last_name' => 'Test',
+            ])->whereHas('parentParts', fn ($q) => $q->where([
+                'kind_id' => null,
+                'priority' => 3,
+            ]))->exists()
+        );
+    }
+
+    /** @test */
+    public function it_correctly_sorts_applicants_by_primary_when_out_of_order()
+    {
+        $package = $this->fixture('lixi/package/mycrm-trust-applicants');
+
+        Arr::set($package, 'Package.Content.Application.PersonApplicant.0.@PrimaryApplicant', 'No');
+        Arr::set($package, 'Package.Content.Application.PersonApplicant.1.@PrimaryApplicant', 'Yes');
+
+        $traveler = LixiTraveler::make()->setApplication(
+            $application = FactoryHelpers::factory('applications')->state('with-loan')->create()
+        )->setLixiPackage(LixiPackage::make($package));
+
+        AssociatePersonApplicants::make($traveler)->execute();
+
+        $this->assertSame(3, $application->people()->count());
+
+        $this->assertTrue(
+            $application->people()->where([
+                'first_name' => 'Anjelica',
+                'last_name' => 'Bloem',
+            ])->whereHas('parentParts', fn ($q) => $q->where([
+                'kind_id' => '3-2',
+                'priority' => 1,
+            ]))->exists()
+        );
+
+        $this->assertTrue(
+            $application->people()->where([
+                'first_name' => 'Elliot',
+                'last_name' => 'Bloem',
+            ])->whereHas('parentParts', fn ($q) => $q->where([
+                'kind_id' => '3-6',
+                'priority' => 2,
+            ]))->exists()
+        );
+
+        $this->assertTrue(
+            $application->people()->where([
+                'first_name' => 'Testing',
+                'last_name' => 'Test',
+            ])->whereHas('parentParts', fn ($q) => $q->where([
+                'kind_id' => null,
+                'priority' => 3,
+            ]))->exists()
+        );
+    }
+
+    /** @test */
+    public function it_picks_the_first_applicant_when_nobody_is_primary()
+    {
+        $package = $this->fixture('lixi/package/mycrm-trust-applicants');
+
+        Arr::set($package, 'Package.Content.Application.PersonApplicant.0.@PrimaryApplicant', 'No');
+
+        shuffle($package['Package']['Content']['Application']['PersonApplicant']);
+
+        [$first, $second, $third] = Arr::get($package, 'Package.Content.Application.PersonApplicant');
+
+        $traveler = LixiTraveler::make()->setApplication(
+            $application = FactoryHelpers::factory('applications')->state('with-loan')->create()
+        )->setLixiPackage(LixiPackage::make($package));
+
+        AssociatePersonApplicants::make($traveler)->execute();
+
+        $this->assertSame(3, $application->people()->count());
+
+        $this->assertTrue(
+            $application->people()->where([
+                'first_name' => $first['PersonName']['@FirstName'],
+                'last_name' => $first['PersonName']['@Surname'],
+            ])->whereHas('parentParts', fn ($q) => $q->where([
+                'kind_id' => '3-2',
+                'priority' => 1,
+            ]))->exists()
+        );
+
+        $this->assertTrue(
+            $application->people()->where([
+                'first_name' => $second['PersonName']['@FirstName'],
+                'last_name' => $second['PersonName']['@Surname'],
+            ])->whereHas('parentParts', fn ($q) => $q->where([
+                'kind_id' => '3-6',
+                'priority' => 2,
+            ]))->exists()
+        );
+
+        $this->assertTrue(
+            $application->people()->where([
+                'first_name' => $third['PersonName']['@FirstName'],
+                'last_name' => $third['PersonName']['@Surname'],
+            ])->whereHas('parentParts', fn ($q) => $q->where([
+                'kind_id' => null,
+                'priority' => 3,
+            ]))->exists()
+        );
+    }
 }
