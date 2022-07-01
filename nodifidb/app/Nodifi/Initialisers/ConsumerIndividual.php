@@ -3,6 +3,7 @@
 namespace App\Nodifi\Initialisers;
 
 use App\Models\Application\Application;
+use Illuminate\Support\Arr;
 
 class ConsumerIndividual extends ApplicationInitialiser
 {
@@ -14,5 +15,17 @@ class ConsumerIndividual extends ApplicationInitialiser
         $this->application->load('group', 'loan', 'people', 'sub', 'calculation', 'occupancies.address');
 
         return $this->application;
+    }
+
+    protected function associateApplicants(): void
+    {
+        if (! empty($this->applicants)) {
+            $this->application->people()->primaryApplicant()->update(Arr::first($this->applicants));
+
+            // Add the remaining applicants as associated people
+            collect($this->applicants)->slice(1)->each(function ($applicant) {
+                $this->application->people()->create($applicant);
+            });
+        }
     }
 }

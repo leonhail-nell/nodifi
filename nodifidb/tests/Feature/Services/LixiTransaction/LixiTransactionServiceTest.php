@@ -1,0 +1,226 @@
+<?php
+
+namespace Tests\Feature\Services\LixiTransaction;
+
+use App\Events\Services\TriggeredService;
+use App\Http\Helpers\JsonApi\Resources;
+use App\Models\Application\Loan;
+use App\Models\Application\Person;
+use App\Nodifi\Enum\Kinds\Loan as LoanKind;
+use App\Nodifi\Enum\Values\LoanType;
+use App\User;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Storage;
+use Laravel\Passport\Passport;
+use Tests\Concerns\AuthenticatesApiUsers;
+use Tests\TenantedTestCase;
+
+/**
+ * @group Lixi
+ * @group Services
+ */
+class LixiTransactionServiceTest extends TenantedTestCase
+{
+    use AuthenticatesApiUsers;
+
+    /** @test */
+    public function it_can_ingest_a_lixi_package()
+    {
+        Event::fake(TriggeredService::class);
+
+        /** @var \App\User $actor */
+        $actor = tap($this->resolveActor('admin'), function (User $actor) {
+            Passport::actingAs($actor = $this->resolveActor('admin'));
+
+            $actor->load('groups');
+        });
+
+        $this
+            ->postJson(route('run-service', 'lixi-transaction'), [
+                'lixi' => $this->fixture('lixi/package/mycrm-2521439'),
+                'groups' => [
+                    'id' => $actor->groups->first()->getKey(),
+                ],
+            ])
+            ->assertCreated();
+
+        Event::assertDispatched(TriggeredService::class, function (TriggeredService $event) {
+            return $event->eventName === 'run.lixiTransaction';
+        });
+    }
+
+    /** @test */
+    public function it_defaults_to_consumer_asset_finance_when_loan_type_is_not_specified()
+    {
+        /** @var \App\User $actor */
+        $actor = tap($this->resolveActor('admin'), function (User $actor) {
+            Passport::actingAs($actor);
+
+            $actor->load('groups');
+        });
+
+        $response = $this
+            ->postJson(route('run-service', 'lixi-transaction'), [
+                'lixi' => $this->fixture('lixi/package/mycrm-2521440'),
+                'groups' => [
+                    'id' => $actor->groups->first()->getKey(),
+                ],
+            ])
+            ->assertCreated();
+
+        /** @var \App\Models\Application\Application $application */
+        $application = Resources::getModel('applications')
+            ->with('loan')
+            ->firstWhere('guid', $response->json('application.guid'));
+
+        tap($application->loan, function (Loan $loan) {
+            $this->assertSame(LoanType::assetFinance()->value, $loan->loan_type);
+            $this->assertSame(LoanKind::individual()->value, $loan->kind_id);
+        });
+    }
+
+    /** @test */
+    public function it_returns_the_nodifi_cloud_url_for_a_valid_package_on_creation()
+    {
+        Storage::fake();
+
+        Config::set([
+            'app.nodifi_cloud_protocol' => 'https',
+            'app.nodifi_cloud_domain' => 'nodificloud.test',
+        ]);
+
+        $actor = tap($this->resolveActor('admin'), function (User $actor) {
+            Passport::actingAs($actor);
+
+            $actor->groups()->save(Resources::getModel('groups')->forceFill([
+                'name' => 'My Group',
+                'slug' => 'my-group',
+                'can_own_applications' => 1,
+            ]));
+
+            $actor->load('groups');
+        });
+
+        $response = $this
+            ->postJson(route('run-service', 'lixi-transaction'), [
+                'lixi' => $this->fixture('lixi/package/mycrm-2521440'),
+                'groups' => [
+                    'id' => $actor->groups->firstWhere('name', 'My Group')->getKey(),
+                ],
+            ])
+            ->assertCreated();
+
+        $guid = $response->json('application.guid');
+
+        $this->assertSame(
+            "https://nodifi.nodificloud.test/my-group/applications/b2b-landing?app={$guid}",
+            $response->json('links.self')
+        );
+    }
+
+    /** @test */
+    public function it_creates_an_empty_people_record_if_no_person_applicant_resources_exist()
+    {
+        /** @var \App\User $actor */
+        $actor = tap($this->resolveActor('admin'), function (User $actor) {
+            Passport::actingAs($actor);
+
+            $actor->load('groups');
+        });
+
+        $fixture = tap($this->fixture('lixi/package/mycrm-2521440'), function (array &$fixture) {
+            Arr::forget($fixture, 'Package.Content.Application.PersonApplicant');
+        });
+
+        $response = $this
+            ->postJson(route('run-service', 'lixi-transaction'), [
+                'lixi' => $fixture,
+                'groups' => [
+                    'id' => $actor->groups->first()->getKey(),
+                ],
+            ])
+            ->assertCreated();
+
+        /** @var \App\Models\Application\Application $application */
+        $application = Resources::getModel('applications')
+            ->with('people', 'calculation')
+            ->firstWhere('guid', $response->json('application.guid'));
+
+        // Ensure the default people record is created
+        $this->assertSame(1, $application->people->count());
+
+        tap($application->people->first(), function (Person $person) use ($application) {
+            $this->assertSame('Consumer - Individual', $application->calculation->application_type);
+            $this->assertSame($person->getKey(), $application->calculation->primary_applicant_id);
+            $this->assertSame('people', $application->calculation->primary_applicant_type);
+        });
+    }
+
+    /** @test */
+    public function it_creates_an_application_resource_for_a_valid_package()
+    {
+        Storage::fake();
+        Event::fake(TriggeredService::class);
+
+        $actor = tap($this->resolveActor('admin'), function (User $actor) {
+            Passport::actingAs($actor);
+
+            $actor->groups()->create([
+                'name' => 'My Group',
+                'can_own_applications' => 1,
+            ]);
+
+            $actor->load('groups');
+        });
+
+        $response = $this
+            ->postJson(route('run-service', 'lixi-transaction'), [
+                'lixi' => $this->fixture('lixi/package/mycrm-2521440'),
+                'loans' => [
+                    'kind' => '2-6',
+                    'type' => 'Asset Finance',
+                    'product' => 'Consumer Asset',
+                ],
+                'groups' => [
+                    'id' => $actor->groups->firstWhere('name', 'My Group')->getKey(),
+                ],
+            ])
+            ->assertCreated();
+
+        /** @var \App\Models\Application\Application $application */
+        $application = Resources::getModel('applications')
+            ->with('owner', 'users', 'group', 'loan', 'sub', 'calculation', 'addresses', 'people', 'businesses', 'liabilities', 'assets', 'incomes', 'expenses', 'occupancies')
+            ->firstWhere('guid', $response->json('application.guid'));
+
+        $this->assertNotNull($application);
+
+        $this->assertTrue($application->owner->is($actor));
+        $this->assertTrue($application->group->is($actor->groups->firstWhere('name', 'My Group')));
+
+        $this->assertTrue($application->users->contains('id', $actor->getKey()));
+
+        $this->assertNotNull($application->loan);
+        $this->assertSame('2-6', $application->loan->kind_id);
+        $this->assertSame('Asset Finance', $application->loan->loan_type);
+
+        $this->assertNotNull($application->sub);
+        $this->assertNotNull($application->loan);
+
+        $this->assertNotNull($application->calculation);
+        $this->assertSame('Consumer - Individual', $application->calculation->application_type);
+
+        $this->assertSame(10, $application->addresses->count());
+        $this->assertSame(1, $application->people->count());
+        $this->assertSame(0, $application->businesses->count());
+        $this->assertSame(0, $application->liabilities->count());
+        $this->assertSame(14, $application->assets->count());
+        $this->assertSame(3, $application->incomes->count());
+        $this->assertSame(1, $application->expenses->count());
+        $this->assertSame(1, $application->occupancies->count());
+
+        // Don't store the pacakge on successful ingest
+        Storage::assertMissing("lixi-request-{$response->headers->get('X-Request-ID')}");
+    }
+}
