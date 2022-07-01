@@ -3,6 +3,8 @@
 namespace App\Models\Application;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Storage;
+use League\Flysystem\AwsS3v3\AwsS3Adapter;
 
 class Bid extends Model
 {
@@ -109,6 +111,17 @@ class Bid extends Model
     public static function foreignKeyName()
     {
         return Bid::FOREIGN_KEY_NAME;
+    }
+
+    public function getFileUrlAttribute(): string
+    {
+        if (Storage::disk()->getAdapter() instanceof AwsS3Adapter) {
+            return Storage::temporaryUrl($this->attributes['file_url'], now()->addMinutes(5), [
+                'ResponseContentType' => 'application/pdf',
+            ]);
+        }
+
+        return asset(Storage::url($this->attributes['file_url']));
     }
 
     public static function generatedPdfEvent()
