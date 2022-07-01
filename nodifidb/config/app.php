@@ -1,5 +1,7 @@
 <?php
 
+use App\Providers\CollectionServiceProvider;
+
 return [
 
     /*
@@ -209,6 +211,7 @@ return [
         \SocialiteProviders\Manager\ServiceProvider::class,
         App\Providers\ValidationServiceProvider::class,
         App\Providers\DataDogProvider::class,
+        CollectionServiceProvider::class,
 
     ],
 

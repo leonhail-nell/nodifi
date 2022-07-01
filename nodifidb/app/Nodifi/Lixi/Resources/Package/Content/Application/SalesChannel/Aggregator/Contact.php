@@ -1,0 +1,26 @@
+<?php
+
+namespace App\Nodifi\Lixi\Resources\Package\Content\Application\SalesChannel\Aggregator;
+
+use App\Nodifi\Lixi\LixiDataTransferObject;
+use App\Nodifi\Lixi\Resources\Types\Phone;
+
+class Contact extends LixiDataTransferObject
+{
+    public ?string $email;
+
+    public ?Phone $officeFax;
+
+    public ?Phone $officePhone;
+
+    public ?string $webAddress;
+
+    public ?string $x_Address;
+
+    public function references(): array
+    {
+        return [
+            'x_Address',
+        ];
+    }
+}

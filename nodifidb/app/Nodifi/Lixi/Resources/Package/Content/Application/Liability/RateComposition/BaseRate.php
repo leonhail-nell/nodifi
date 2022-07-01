@@ -1,0 +1,15 @@
+<?php
+
+namespace App\Nodifi\Lixi\Resources\Package\Content\Application\Liability\RateComposition;
+
+use App\Nodifi\Lixi\LixiDataTransferObject;
+
+class BaseRate extends LixiDataTransferObject
+{
+    public ?string $code;
+
+    public ?string $name;
+
+    /** @var float|int|null */
+    public $rate;
+}

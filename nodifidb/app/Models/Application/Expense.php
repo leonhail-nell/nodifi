@@ -165,4 +165,22 @@ class Expense extends Model
     {
         return Expense::FOREIGN_KEY_NAME;
     }
+
+    /**
+     * @param  \App\Models\Application\Person|int  $person
+     */
+    public function hasPerson($person): bool
+    {
+        $person = $person instanceof Person ? $person->getKey() : $person;
+
+        return $this->people()->where('expenseable_id', $person)->exists();
+    }
+
+    /**
+     * @param  \App\Models\Application\Person|int  $person
+     */
+    public function doesntHavePerson($person): bool
+    {
+        return ! $this->hasPerson($person);
+    }
 }
