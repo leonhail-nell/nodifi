@@ -15,6 +15,7 @@ class BidPDFController extends Controller
     {
         $host = request()->getHost();
         $tenant = tenancy()->findByDomain($host);
+        $tenantName = str_replace(' ', '', strtolower(getCurrentTenant()));
         $bid = $application->bid()->first();
 
         // dd($domain);
@@ -63,8 +64,8 @@ class BidPDFController extends Controller
 
         $applicant_firstname = $pdfData['applicants']['borrower'][0]['firstname'];
         $applicant_lastname = $pdfData['applicants']['borrower'][0]['lastname'];
-
-        $filename = 'GamePlan-'.$applicant_firstname.' '.$applicant_lastname.'-'.date('M-d-Y').'.pdf';
+        
+        $filename = config("tenants.$tenantName.bid.document_name").'-'.$applicant_firstname.' '.$applicant_lastname.'-'.date('M-d-Y').'.pdf';
         //  $filepath = storage_path() . "/app/bid/" . $request->route('guid') . "/".$filename;
         $filepath = 'tenant/'.$tenant->id.'/files/bids/'.$application->guid.'/'.$filename;
 
