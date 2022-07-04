@@ -152,8 +152,8 @@ class TrustApplicant extends LixiDataTransferObject implements Applicant
         return [
             'kind_id' => BusinessKind::trust()->value,
             'abn_number' => $this->ABN,
-            'business_legal_name' => $this->businessName,
-            'registered_business_name' => $this->trustName ?: $this->businessName,
+            'business_legal_name' => $this->trustName ?: $this->businessName,
+            'registered_business_name' => $this->businessName,
             'business_phone_number' => '61400000000',
         ];
     }
