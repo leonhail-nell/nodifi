@@ -1,0 +1,29 @@
+{
+    "data": {
+        "type": "assister-submissions",
+        "id": "1",
+        "attributes": {
+            "active": 0,
+            "external-reference": "Some reference data 255 character length",
+            "external-data": {
+                "some-field" : "some value" 
+            },
+            "created-at": "2022-07-01 03:10:45",
+            "updated-at": "2022-07-01 03:18:23"
+        },
+        "relationships": {
+            "application": {
+                "data": {
+                    "type": "applications",
+                    "id": "1"
+                }
+            },
+            "assister": {
+                "data": {
+                    "type": "assisters",
+                    "id": "1"
+                }
+            }
+        }
+    }
+}

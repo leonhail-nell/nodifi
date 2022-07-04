@@ -117,6 +117,7 @@ class Application extends Model
             'eventLogs'      => 'event-logs',
             'commitments'    => null,
             'lenderSubs'     => 'lender-subs',
+            'assisterSubmissions' => 'assister-submissions'
         ];
     }
 
@@ -331,6 +332,12 @@ class Application extends Model
     {
         return $this->hasMany('\App\Models\Application\Commitment');
     }
+
+    public function assisterSubmissions()
+    {
+        return $this->hasMany('\App\Models\Application\AssisterSubmission');
+    }
+
 
     /**
      * Return all members as a Collection (or just those specified in filter).

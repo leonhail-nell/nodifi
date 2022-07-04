@@ -53,6 +53,7 @@ class Schema extends BaseSchema
                 },
             ],
             'event-logs'      => 'exclude',
+            'assister-submissions' => [],
         ]);
     }
 }
