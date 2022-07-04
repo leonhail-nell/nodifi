@@ -614,7 +614,7 @@ class Application extends Model
 
     public function loanAmount()
     {
-        return $this->loan()->first()->requested_required_loan_amount ?? 0;
+        return $this->loan->requested_required_loan_amount ?? 0;
     }
 
     public function getlastFlowStep()
