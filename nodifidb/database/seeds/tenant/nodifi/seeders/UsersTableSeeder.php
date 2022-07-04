@@ -962,35 +962,6 @@ class UsersTableSeeder extends UserSeeder
                     
                 ],
 
-                // bryce
-
-                [
-                    'active'			=> '1',
-                    'username' 			=> 'bryce.donato-edwards',
-                    'email'    			=> 'bryce.donato-edwards@nodifi.com.au',
-                    'password' 			=> 'K!JP=9dHxRyC',
-                    'roles'				=> ['5-1'], // user
-                    'user_settings'		=> [
-                        'bid'                                           => 0,
-                        'b2b'                                           => 1,
-                        'can_submit_app_own' 							=> 1,
-                        'can_submit_app_others' 						=> 0,
-                        'can_select_app_owner_own' 						=> 1,
-                        'can_select_app_owner_others' 					=> 0,
-                        'attach_to_users_on_applications_created' 		=> 0,
-                        'attach_to_users_on_applications_updated' 		=> 0,
-                        'can_select_app_commercial_funding' 		    => 1,
-                        'can_select_app_commercial_asset' 		        => 1,
-                        'can_select_app_consumer_personal' 		        => 1,
-                        'can_select_app_consumer_asset' 		        => 1,
-                        'can_select_scenario' 		                    => 1,
-                        'can_select_tnf' 		                        => 1,
-                        'can_select_quote' 		                        => 1,
-                        'can_select_application' 		                => 1,
-                    ],
-                    'groups'			=> $groupIds['nodifi'],
-                    
-                ],
             ];
         }
     }
