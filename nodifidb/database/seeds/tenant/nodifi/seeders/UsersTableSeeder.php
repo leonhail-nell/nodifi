@@ -978,15 +978,7 @@ class UsersTableSeeder extends UserSeeder
                         'can_select_app_owner_own' 						=> 1,
                         'can_select_app_owner_others' 					=> 0,
                         'attach_to_users_on_applications_created' 		=> 0,
-                        'attach_to_users_on_applications_updated' 		=> 0,
-                        'can_select_app_commercial_funding' 		    => 1,
-                        'can_select_app_commercial_asset' 		        => 1,
-                        'can_select_app_consumer_personal' 		        => 1,
-                        'can_select_app_consumer_asset' 		        => 1,
-                        'can_select_scenario' 		                    => 1,
-                        'can_select_tnf' 		                        => 1,
-                        'can_select_quote' 		                        => 1,
-                        'can_select_application' 		                => 1,
+                        'attach_to_users_on_applications_updated' 		=> 0
                     ],
                     'groups'			=> $groupIds['nodifi'],
                     
