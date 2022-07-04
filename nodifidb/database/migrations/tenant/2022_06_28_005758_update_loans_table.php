@@ -36,35 +36,4 @@ class UpdateLoansTable extends Migration
         });
     }
 
-    /**
-     * Reverse the migrations.
-     *
-     * @return void
-     */
-    public function down()
-    {
-        Schema::table('loans', function (Blueprint $table) {
-            $table->dropColumn([
-                'actual_writing_rate',
-                'actual_account_fee',
-                'actual_broker_fee',
-                'actual_bank_fees',
-                'actual_broker_commission_inc_gst',
-                'actual_customer_rate',
-                'actual_base_rate',
-                'actual_balloon',
-                'actual_naf',
-                'actual_payment_terms',
-                'actual_monthly_payments',
-                'actual_term_months',
-                'actual_payment_frequency',
-                'actual_required_loan_amount',
-                'requested_balloon',
-                'requested_payment_terms',
-                'requested_term_months',
-                'requested_required_loan_amount',
-                'selected_lender_quote_algorithm_slug'
-            ]);
-        });
-    }
 }

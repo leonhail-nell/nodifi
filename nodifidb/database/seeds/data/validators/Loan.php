@@ -1279,7 +1279,7 @@ return [
         'field_id' => '2-43', // actual_monthly_payments
         'validator' => 'Laravel',
         'data' => [
-            'rule' => 'numeric',
+            'rule' => 'integer',
         ],
     ],
     [
