@@ -21,8 +21,8 @@ class CompanyApplicantTest extends MappingTest
         $this->assertSame([
             'kind_id' => '5-2',
             'abn_number' => '123456789',
-            'registered_business_name' => 'Company 1',
             'business_legal_name' => 'Company 1 Pty Ltd',
+            'registered_business_name' => 'Company 1',
             'business_phone_number' => '61400000000',
         ], $applicant->toNodifi());
     }
