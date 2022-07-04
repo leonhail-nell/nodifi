@@ -1,0 +1,20 @@
+<?php
+
+namespace App\Nodifi\Lixi\Resources\Package\Content\Application\Insurance;
+
+use App\Nodifi\Lixi\Concerns\Sequenced;
+use App\Nodifi\Lixi\LixiDataTransferObject;
+
+class AssociatedLoanAccount extends LixiDataTransferObject
+{
+    use Sequenced;
+
+    public ?string $x_AssociatedLoanAccount;
+
+    public function references(): array
+    {
+        return [
+            'x_AssociatedLoanAccount',
+        ];
+    }
+}

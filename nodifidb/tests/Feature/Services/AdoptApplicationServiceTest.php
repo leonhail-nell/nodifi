@@ -11,6 +11,9 @@ use Tests\Concerns\FactoryHelpers;
 use Tests\Concerns\MocksGuzzle;
 use Tests\TenantedTestCase;
 
+/**
+ * @group Services
+ */
 class AdoptApplicationServiceTest extends TenantedTestCase
 {
     use MocksGuzzle;

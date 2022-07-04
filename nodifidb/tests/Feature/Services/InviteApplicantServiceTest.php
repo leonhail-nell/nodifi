@@ -13,6 +13,9 @@ use Illuminate\Support\Str;
 use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
+/**
+ * @group Services
+ */
 class InviteApplicantServiceTest extends TenantedTestCase
 {
     /** @test */

@@ -117,6 +117,8 @@ class AppCloneService extends Service
 
         try {
             $this->cloneRelationships($this->app, $this->clone, $relationships);
+            
+            $this->clone->refresh();
 
             $this->createNewRelated();
         } catch (Exception $e) {

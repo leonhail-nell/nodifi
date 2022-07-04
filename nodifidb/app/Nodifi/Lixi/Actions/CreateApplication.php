@@ -1,0 +1,20 @@
+<?php
+
+namespace App\Nodifi\Lixi\Actions;
+
+use App\Http\Helpers\JsonApi\Resources;
+use App\Models\Application\Application;
+
+class CreateApplication extends LixiAction
+{
+    public function execute(): void
+    {
+        $application = tap(Resources::getModel('applications'), function (Application $application) {
+            $application->group()->associate($this->request->input('groups.id'));
+
+            $application->save();
+        });
+
+        $this->setApplication($application);
+    }
+}

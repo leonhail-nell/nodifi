@@ -1,0 +1,96 @@
+<?php
+
+namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
+
+use App\Nodifi\Lixi\Concerns\ParsesDates;
+use App\Nodifi\Lixi\Concerns\Sequenced;
+use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
+use App\Nodifi\Lixi\Enum\AbnStatus;
+use App\Nodifi\Lixi\Enum\AcnStatus;
+use App\Nodifi\Lixi\Enum\BusinessStructureFull;
+use App\Nodifi\Lixi\Enum\CountryCode;
+use App\Nodifi\Lixi\Enum\TrusteeType;
+use App\Nodifi\Lixi\Enum\YesNo;
+use App\Nodifi\Lixi\LixiDataTransferObject;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedCompany\Contact;
+use Illuminate\Support\Carbon;
+
+class RelatedCompany extends LixiDataTransferObject
+{
+    use ParsesDates;
+    use Sequenced;
+    use UniquelyIdentified;
+
+    public ?string $ABN;
+
+    public ?Carbon $ABNActiveFrom;
+
+    public ?Carbon $ABNLookupDate;
+
+    public ?AbnStatus $ABNStatus;
+
+    public ?YesNo $ABNVerified;
+
+    public ?string $ACN;
+
+    public ?Carbon $ACNActiveFrom;
+
+    public ?Carbon $ACNLookupDate;
+
+    public ?AcnStatus $ACNStatus;
+
+    public ?string $AFSLNumber;
+
+    public ?string $businessName;
+
+    public ?YesNo $businessNameSameAsCompanyName;
+
+    public ?BusinessStructureFull $businessStructure;
+
+    public ?string $companyName;
+
+    public ?Contact $contact;
+
+    public ?string $CRMReferenceNumber;
+
+    public ?Carbon $dateRegistered;
+
+    public ?Carbon $GSTRegisteredDate;
+
+    public ?string $LOSReferenceNumber;
+
+    public ?int $numberOfPartners;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedCompany\Partner[]|null */
+    public ?array $partner;
+
+    public ?YesNo $registeredForGST;
+
+    public ?CountryCode $registeredInCountry;
+
+    public ?string $TPBNumber;
+
+    public ?TrusteeType $trusteeType;
+
+    public function __construct(array $parameters = [])
+    {
+        $parameters = $this->normalise($parameters);
+
+        parent::__construct(array_merge($parameters, [
+            'ABNActiveFrom' => $this->parseDate(data_get($parameters, 'ABNActiveFrom')),
+            'ABNLookupDate' => $this->parseDate(data_get($parameters, 'ABNLookupDate')),
+            'ABNStatus' => AbnStatus::tryFrom(data_get($parameters, 'ABNStatus')),
+            'ABNVerified' => YesNo::tryFrom(data_get($parameters, 'ABNVerified')),
+            'ACNActiveFrom' => $this->parseDate(data_get($parameters, 'ACNActiveFrom')),
+            'ACNLookupDate' => $this->parseDate(data_get($parameters, 'ACNLookupDate')),
+            'ACNStatus' => AcnStatus::tryFrom(data_get($parameters, 'ACNStatus')),
+            'GSTRegisteredDate' => $this->parseDate(data_get($parameters, 'GSTRegisteredDate')),
+            'businessNameSameAsCompanyName' => YesNo::tryFrom(data_get($parameters, 'businessNameSameAsCompanyName')),
+            'businessStructure' => BusinessStructureFull::tryFrom(data_get($parameters, 'businessStructure')),
+            'dateRegistered' => $this->parseDate(data_get($parameters, 'dateRegistered')),
+            'registeredForGST' => YesNo::tryFrom(data_get($parameters, 'registeredForGST')),
+            'registeredInCountry' => CountryCode::tryFrom(data_get($parameters, 'registeredInCountry')),
+            'trusteeType' => TrusteeType::tryFrom(data_get($parameters, 'trusteeType')),
+        ]));
+    }
+}
