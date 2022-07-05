@@ -179,10 +179,10 @@ class ProofOfIdentity extends LixiDataTransferObject
     private function medicareCard(): array
     {
         return [
-            'medicare_number' => vsprintf('%s %s', [
+            'medicare_number' => trim(vsprintf('%s %s', [
                 $this->documentNumber,
                 optional($this->medicareCard)->individualReferenceNumber,
-            ]),
+            ])),
         ];
     }
 }

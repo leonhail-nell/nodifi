@@ -4,6 +4,7 @@ namespace Tests\Unit\Lixi\Resource\Mapping;
 
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\ProofOfIdentity;
 use Illuminate\Foundation\Testing\Assert;
+use Illuminate\Support\Arr;
 use Tests\Unit\Lixi\Resource\MappingTest;
 
 class ProofOfIdentityTest extends MappingTest
@@ -77,6 +78,22 @@ class ProofOfIdentityTest extends MappingTest
 
         Assert::assertArraySubset([
             'medicare_number' => '12345678 1',
+        ], $proof->toNodifi());
+    }
+
+    /** @test */
+    public function it_identifies_a_medicare_card_without_individual_reference_number()
+    {
+        $fixture = tap($this->fixture('medicare-card'), function (&$fixture) {
+            Arr::forget($fixture, 'MedicareCard.@IndividualReferenceNumber');
+        });
+
+        $proof = new ProofOfIdentity($fixture);
+
+        $this->assertTrue($proof->isMedicare());
+
+        Assert::assertArraySubset([
+            'medicare_number' => '12345678',
         ], $proof->toNodifi());
     }
 }
