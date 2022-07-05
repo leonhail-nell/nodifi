@@ -12,7 +12,6 @@ use Illuminate\Support\Facades\Route;
 
 Route::group(['prefix' => 'test'], function () {
     Route::get('/examples', 'Test\ExamplesTestController@index');
-    Route::get('/dave', 'Test\DaveTestController@index');
     Route::get('/validation', 'Test\ValidationTestController@index');
     Route::get('/move-expired-files', 'Test\MoveFileTestController@index');
     Route::get('/jobs/{resource}', 'Test\JobsTestController@index');
