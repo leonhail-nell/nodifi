@@ -19,6 +19,8 @@ class AssisterSubmission extends Model
      */
     protected $casts = [
         'id'                 => 'integer',
+        'application_id'     => 'integer',
+        'assister_id'        => 'integer',
         'active'             => 'integer',
         'external_reference' => 'string',
         'external_data'      => 'array',

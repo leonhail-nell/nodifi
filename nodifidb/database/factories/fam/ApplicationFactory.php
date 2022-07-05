@@ -231,6 +231,14 @@ $factory
     });
 
 $factory
+    ->state(Application::class, 'with-assisterSubmissions', fn () => [])
+    ->afterCreatingState(Application::class, 'with-assisterSubmissions', function (Application $application) {
+        $application->assisterSubmissions()->save(
+            FactoryHelpers::factory('assister-submissions')->make()
+        );
+    });
+
+$factory
     ->state(Application::class, 'where-is-barney', fn () => [
         'archived_at' => null,
     ])

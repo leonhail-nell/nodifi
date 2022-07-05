@@ -14,24 +14,17 @@ class CreateAssistersSubmissionsTable extends Migration
     public function up()
     {
         Schema::create('assister_submissions', function (Blueprint $table) {
+
             $table->bigIncrements('id');
-            $table->unsignedBigInteger('application_id')->references('id')->on('applications');
-            $table->unsignedBigInteger('assister_id')->references('id')->on('assisters');
+            $table->unsignedInteger('application_id');
+            $table->bigInteger('assister_id')->unsigned();
             $table->boolean('active')->default(0);
             $table->string('external_reference', 255)->nullable();
             $table->json('external_data')->nullable();
             $table->timestamps();
-            $table->index('id');
-        });
-    }
 
-    /**
-     * Reverse the migrations.
-     *
-     * @return void
-     */
-    public function down()
-    {
-        Schema::dropIfExists('assister_submissions');
+            $table->foreign('application_id')->references('id')->on('applications');
+            $table->foreign('assister_id')->references('id')->on('assisters');
+        });
     }
 }
