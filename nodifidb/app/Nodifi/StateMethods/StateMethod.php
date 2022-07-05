@@ -4,11 +4,13 @@ namespace App\Nodifi\StateMethods;
 
 use App\Nodifi\StateMethods\Traits\AllPreviousStepsAreValidMethod;
 use App\Nodifi\StateMethods\Traits\EvaluateConditionsMethod;
+use App\Nodifi\StateMethods\Traits\IsApplicationTypeConsumerIndividualNonBorrowingSpouseMethod;
 
 class StateMethod
 {
     use EvaluateConditionsMethod;
     use AllPreviousStepsAreValidMethod;
+    use IsApplicationTypeConsumerIndividualNonBorrowingSpouseMethod;
 
     const VALID_RESULTS = [0, 1];
 

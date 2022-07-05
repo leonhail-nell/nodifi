@@ -1063,4 +1063,16 @@ return [
             'rule' => 'nullable',
         ],
     ],
+    [
+        'id' => '86',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '2-34', // submit_to_lender
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ]
 ];

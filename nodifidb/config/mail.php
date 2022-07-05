@@ -4,6 +4,16 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Mail Enabled
+    |--------------------------------------------------------------------------
+    | Toggle to trigger the email or not.
+    |
+    */
+
+    'enabled' => env('MAIL_ENABLED', 'true'),
+
+    /*
+    |--------------------------------------------------------------------------
     | Mail Driver
     |--------------------------------------------------------------------------
     |
@@ -119,6 +129,11 @@ return [
         'medezi' => [
             'address' => env('MAIL_FROM_ADDRESS', 'medezi@nodifi.com'),
             'name' => env('MAIL_FROM_NAME', 'Medezi'),
+        ],
+
+        'anchor' => [
+            'address' => env('MAIL_FROM_ADDRESS', 'anchor@nodifi.com'),
+            'name' => env('MAIL_FROM_NAME', 'Anchor Nodifi'),
         ],
 
     ],

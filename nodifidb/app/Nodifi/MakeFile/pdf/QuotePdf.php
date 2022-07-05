@@ -29,7 +29,7 @@ class QuotePdf
             abort(400, 'Unable to generate PDF. Quote record does not exist');
         }
 
-        $quoteResult = json_decode($qs->quote->results, true);
+        $quoteResult = self::sanitizeEmptyString(json_decode($qs->quote->results, true));
 
         $quoteLenders = [];
         foreach ($quoteResult['lenders'] as $key => $qr) {

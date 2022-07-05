@@ -102,4 +102,17 @@ return [
             'dat_client_secret' =>  env('ND_MEDEZI_API_CLIENT_SECRET'),
     ],
 
+    /*
+     * Authenticate Anchor tenant
+     */
+
+    'anchor' => [
+
+            'dat_api_url'       =>  env('ND_ANCHOR_API_URL'),
+            'dat_username'      =>  env('ND_ANCHOR_API_USERNAME'),
+            'dat_password'      =>  env('ND_ANCHOR_API_PASSWORD'),
+            'dat_client_id'     =>  env('ND_ANCHOR_API_CLIENT_ID'),
+            'dat_client_secret' =>  env('ND_ANCHOR_API_CLIENT_SECRET'),
+    ],
+
 ];

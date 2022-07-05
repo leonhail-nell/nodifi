@@ -89,7 +89,7 @@
 					<thead>
 						<tr>
 							<th>Attribute</th>
-							<th>Value</th>
+							<th>Data&nbsp;Type</th>
 							<th>Description</th>
 						</tr>
 					</thead>

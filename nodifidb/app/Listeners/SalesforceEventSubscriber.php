@@ -73,12 +73,8 @@ class SalesforceEventSubscriber implements ShouldQueue
             Log::info('LISTEN sendFlowCompletedToSalesforce ', ['application : '.$application->id, 'flow : '.$flow->slug]);
 
             if (Config::get('app.processing_platform') == 'salesforce') {
-                event(new AppSubmitted($application, $authUser, [
-                    'ip' => $event->ip,
-                    'flow' => $flow,
-                ]));
-
-                $job = new FlowCompleted($application, $flow);
+                
+                $job = new FlowCompleted($application, $flow, $authUser, $event->ip);
                 $job->handle();
             } else {
                 $job = new JitterbitFlowCompleted($application->id);

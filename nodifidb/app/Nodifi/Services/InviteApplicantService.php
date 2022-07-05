@@ -3,6 +3,7 @@
 namespace App\Nodifi\Services;
 
 use App\Events\Application\Invited;
+use App\Exceptions\InviteApplicantException;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\TenantUserHelpers;
 use App\Jobs\SendInviteToEditEmail;
@@ -47,7 +48,7 @@ class InviteApplicantService extends Service
 
         $data = $this->mixData($user);
 
-        $this->dipatchEmailInvite($data);
+        $this->dispatchEmailInvite($data);
 
         $this->dispatchSMSInvite($data);
 
@@ -99,7 +100,7 @@ class InviteApplicantService extends Service
         ]);
 
         if ($validator->fails()) {
-            abort(400, "Application Invite Failed. {$validator->errors()->first()}");
+            throw new InviteApplicantException($validator);
         }
     }
 
@@ -116,7 +117,7 @@ class InviteApplicantService extends Service
         ]);
     }
 
-    private function dipatchEmailInvite(array $data) : void
+    private function dispatchEmailInvite(array $data) : void
     {
         if (blank($this->data('data.email-template'))) {
             return;

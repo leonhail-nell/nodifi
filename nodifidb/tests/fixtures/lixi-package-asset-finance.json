@@ -1,0 +1,758 @@
+{
+    "Package": {
+        "@ProductionData": "No",
+        "@UniqueID": "id9001",
+        "Content": {
+            "Application": {
+                "@ProductionData": "No",
+                "@UniqueID": "id9002",
+                "Address": [
+                    {
+                        "@AustralianPostCode": "1425",
+                        "@AustralianState": "NSW",
+                        "@Country": "AU",
+                        "@Suburb": "STRAWBERRY HILLS",
+                        "@Type": "Standard",
+                        "@UniqueID": "id9003",
+                        "Standard": {
+                            "@BuildingName": "Rivers Spur",
+                            "@StreetName": "Logan Boulevard",
+                            "@StreetNumber": "97",
+                            "@StreetType": "Road"
+                        }
+                    },
+                    {
+                        "@AustralianPostCode": "2446",
+                        "@AustralianState": "NSW",
+                        "@Country": "AU",
+                        "@Suburb": "LONG FLAT",
+                        "@Type": "Standard",
+                        "@UniqueID": "id9004",
+                        "Standard": {
+                            "@BuildingName": "Brittany Siding",
+                            "@Level": "Suite 1 Level 1",
+                            "@LevelType": "Level",
+                            "@StreetName": "Frank Centre",
+                            "@StreetNumber": "57",
+                            "@StreetType": "Street"
+                        }
+                    },
+                    {
+                        "@AustralianPostCode": "5724",
+                        "@AustralianState": "SA",
+                        "@Country": "AU",
+                        "@Suburb": "MARLA",
+                        "@Type": "Non Standard",
+                        "@UniqueID": "id9005",
+                        "NonStandard": {
+                            "@Line1": "Plot of land between 53rd and 51st lane",
+                            "@Line2": "Granny Flat"
+                        }
+                    },
+                    {
+                        "@AustralianPostCode": "3765",
+                        "@AustralianState": "VIC",
+                        "@Country": "AU",
+                        "@Suburb": "MONTROSE",
+                        "@Type": "Standard",
+                        "@UniqueID": "id9006",
+                        "Standard": {
+                            "@BuildingName": "Jones Top",
+                            "@StreetName": "Hood Reserve",
+                            "@StreetNumber": "38",
+                            "@StreetType": "Street"
+                        }
+                    },
+                    {
+                        "@AustralianPostCode": "2484",
+                        "@AustralianState": "NSW",
+                        "@Country": "AU",
+                        "@Suburb": "EUNGELLA",
+                        "@Type": "Standard",
+                        "@UniqueID": "id9007",
+                        "Standard": {
+                            "@BuildingName": "Mike Circle",
+                            "@Level": "34",
+                            "@LevelType": "Level",
+                            "@StreetName": "Melissa Circlet",
+                            "@StreetNumber": "025",
+                            "@StreetType": "Street"
+                        }
+                    },
+                    {
+                        "@AustralianPostCode": "2036",
+                        "@AustralianState": "NSW",
+                        "@Country": "AU",
+                        "@Suburb": "EASTGARDENS",
+                        "@Type": "PO Box or Bag",
+                        "@UniqueID": "id9008",
+                        "POBox": {
+                            "@Exchange": "Royal Exchange",
+                            "@Number": "494",
+                            "@Type": "PO Box"
+                        }
+                    },
+                    {
+                        "@AustralianPostCode": "3264",
+                        "@AustralianState": "VIC",
+                        "@Country": "AU",
+                        "@Suburb": "TERANG",
+                        "@Type": "Standard",
+                        "@UniqueID": "id9009",
+                        "Standard": {
+                            "@BuildingName": "Robert Square",
+                            "@Level": "Suite 205",
+                            "@LevelType": "Level",
+                            "@StreetName": "Miller Mall",
+                            "@StreetNumber": "62-11",
+                            "@StreetType": "Street"
+                        }
+                    },
+                    {
+                        "@AustralianPostCode": "2323",
+                        "@AustralianState": "NSW",
+                        "@Country": "AU",
+                        "@Suburb": "MULBRING",
+                        "@Type": "Standard",
+                        "@UniqueID": "id9010",
+                        "Standard": {
+                            "@BuildingName": "David Pass",
+                            "@StreetName": "Chelsea Approach",
+                            "@StreetNumber": "4",
+                            "@StreetType": "Road"
+                        }
+                    }
+                ],
+                "CompanyApplicant": [
+                    {
+                        "@ABN": "79100349118",
+                        "@AllowDirectMarketing": "Yes",
+                        "@ApplicantType": "Borrower",
+                        "@BusinessName": "Brewer-Wolfe",
+                        "@BusinessNameSameAsCompanyName": "No",
+                        "@BusinessStructure": "Company",
+                        "@CompanyName": "Smith Group Ltd",
+                        "@IsExistingCustomer": "Yes",
+                        "@PrimaryApplicant": "Yes",
+                        "@PublicAuthority": "No",
+                        "@SequenceNumber": 1,
+                        "@UniqueID": "id9011",
+                        "Business": {
+                            "@Industry": "Other Structural Metal Product Manufacturing",
+                            "@NumberOfEmployees": 3,
+                            "@OwnPremises": "Yes",
+                            "@StartDate": "2007-06-21"
+                        },
+                        "Contact": {
+                            "@Email": "zlee@hotmail.com",
+                            "@WebAddress": "danny41@scott.com.au",
+                            "@x_PrincipalTradingAddress": "id9003",
+                            "ContactPerson": {
+                                "@x_ContactPerson": "id9025"
+                            },
+                            "OfficeFax": {
+                                "@AustralianDialingCode": "02",
+                                "@CountryCode": "61",
+                                "@Number": "4958 2634"
+                            },
+                            "OfficePhone": {
+                                "@AustralianDialingCode": "02",
+                                "@CountryCode": "61",
+                                "@Number": "4950 2206"
+                            }
+                        },
+                        "Director": [
+                            {
+                                "@SequenceNumber": 1,
+                                "@x_Director": "id9025"
+                            },
+                            {
+                                "@SequenceNumber": 2,
+                                "@x_Director": "id9026"
+                            }
+                        ],
+                        "ExistingCustomer": {
+                            "AccountNumber": [
+                                {
+                                    "@AccountName": "Reed, Brooks and Walton",
+                                    "@AccountNumber": "780823149",
+                                    "@BSB": "082561",
+                                    "@FinancialInstitution": "Greater Building Society",
+                                    "@SequenceNumber": 1,
+                                    "BranchDomicile": {
+                                        "@InternalName": "TOMINGLEY Branch"
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "@ABN": "12118717269",
+                        "@AllowDirectMarketing": "Yes",
+                        "@ApplicantType": "Borrower and Guarantor",
+                        "@BusinessNameSameAsCompanyName": "Yes",
+                        "@BusinessStructure": "Company",
+                        "@CompanyName": "Hunt-Ellis Pty Ltd",
+                        "@PrimaryApplicant": "No",
+                        "@PublicAuthority": "No",
+                        "@SequenceNumber": 2,
+                        "@UniqueID": "id9012",
+                        "Business": {
+                            "@OwnPremises": "Yes",
+                            "@StartDate": "2006-05-07"
+                        },
+                        "Contact": {
+                            "@WebAddress": "ukramer@ibarra.org",
+                            "@x_PrincipalTradingAddress": "id9004",
+                            "ContactPerson": {
+                                "@FirstName": "Andrew",
+                                "@NameTitle": "Mr",
+                                "@Role": "Auditor",
+                                "@Surname": "Root"
+                            },
+                            "OfficeFax": {
+                                "@AustralianDialingCode": "02",
+                                "@CountryCode": "61",
+                                "@Number": "9362 4745"
+                            },
+                            "OfficePhone": {
+                                "@AustralianDialingCode": "02",
+                                "@CountryCode": "61",
+                                "@Number": "9362 1188"
+                            }
+                        }
+                    }
+                ],
+                "LendingGuarantee": [
+                    {
+                        "@SequenceNumber": 1,
+                        "Guarantor": [
+                            {
+                                "@SequenceNumber": 1,
+                                "@x_Guarantor": "id9012"
+                            }
+                        ]
+                    }
+                ],
+                "LoanDetails": [
+                    {
+                        "@EstimatedSettlementDate": "2021-11-27",
+                        "@LoanType": "Commercial Hire Purchase",
+                        "@OriginatorReferenceID": "id9014",
+                        "@ProductName": "PR Low Rate",
+                        "@SequenceNumber": 1,
+                        "@UniqueID": "id9013",
+                        "DiscountMargin": [
+                            {
+                                "@DiscountRate": 2.5,
+                                "@SequenceNumber": 1
+                            }
+                        ],
+                        "LendingPurpose": [
+                            {
+                                "@Description": "Asset Description and Rebate Test",
+                                "@SequenceNumber": 1
+                            }
+                        ],
+                        "ProposedRepayment": {
+                            "@Method": "Direct Debit New Account",
+                            "@PaymentTiming": "In Arrears",
+                            "@PerDiemPaymentAmount": 600.0,
+                            "@PerDiemPaymentDate": "2021-11-18",
+                            "@PerDiemPaymentGSTAmount": 0.0,
+                            "@Regular": "No",
+                            "StructuredPayments": {
+                                "@BaseFrequency": "Monthly",
+                                "Payment": [
+                                    {
+                                        "@Amount": 1900.0,
+                                        "@Date": "2021-11-27",
+                                        "@GSTAmount": 0.0,
+                                        "@GSTOnTermChargesIncluded": "Yes",
+                                        "@SequenceNumber": 1,
+                                        "@StampDutyAmount": 0.0,
+                                        "@UniqueID": "id9015"
+                                    },
+                                    {
+                                        "@Amount": 1000.0,
+                                        "@Date": "2021-12-28",
+                                        "@GSTAmount": 0.0,
+                                        "@GSTRebateAmount": 1000.0,
+                                        "@GSTRebateAmountReplacingPayment": "Yes",
+                                        "@SequenceNumber": 2,
+                                        "@StampDutyAmount": 0.0,
+                                        "@UniqueID": "id9016"
+                                    },
+                                    {
+                                        "@Amount": 1900.0,
+                                        "@Date": "2022-01-28",
+                                        "@GSTAmount": 0.0,
+                                        "@SequenceNumber": 3,
+                                        "@StampDutyAmount": 0.0,
+                                        "@UniqueID": "id9017"
+                                    },
+                                    {
+                                        "@Amount": 1900.0,
+                                        "@Date": "2022-02-27",
+                                        "@GSTAmount": 0.0,
+                                        "@SequenceNumber": 4,
+                                        "@StampDutyAmount": 0.0,
+                                        "@UniqueID": "id9018"
+                                    }
+                                ]
+                            }
+                        },
+                        "RateComposition": [
+                            {
+                                "@OriginatorMargin": 5.0,
+                                "@SequenceNumber": 1,
+                                "@TotalInterestRate": 7.5
+                            }
+                        ],
+                        "Term": {
+                            "@GSTOnTermCharges": 25.77,
+                            "@GSTOnTermChargesCapitalised": "No",
+                            "@TermChargesAmount": 300.0,
+                            "@TotalTermDuration": 4,
+                            "@TotalTermType": "Total Term",
+                            "@TotalTermUnits": "Months"
+                        }
+                    }
+                ],
+                "MasterAgreement": [
+                    {
+                        "@ApprovedLimit": 10000.0,
+                        "@DateOfExecution": "2020-10-27",
+                        "@Description": "Agreement 1",
+                        "@EndDate": "2023-10-28",
+                        "@MasterFacilityLimit": 10000.0,
+                        "@ProductCode": "Fvq2",
+                        "@ProductName": "II Super Offer",
+                        "@Purpose": "To approve the refinance of two residual values to nil over 11 months",
+                        "@SequenceNumber": 1,
+                        "@Status": "Approved",
+                        "@Type": "Reducing",
+                        "@UniqueID": "id9019",
+                        "Security": [
+                            {
+                                "@SequenceNumber": 1,
+                                "@x_Security": "id9020"
+                            }
+                        ]
+                    }
+                ],
+                "NonRealEstateAsset": [
+                    {
+                        "@SequenceNumber": 1,
+                        "@Type": "IT and AV Equipment",
+                        "@UniqueID": "id9020",
+                        "@x_VendorTaxInvoice": "id9034",
+                        "ContractDetails": {
+                            "@GSTAmount": 1000.0,
+                            "@InputTaxCredit": 0.0,
+                            "@OtherCost": 0.0,
+                            "@TotalCost": 10000.0,
+                            "@x_Vendor": "id9023"
+                        },
+                        "EstimatedValue": {
+                            "@BalloonRVAmount": 1100.0,
+                            "@BalloonRVInputPattern": "Amount"
+                        },
+                        "ITAndAVEquipment": {
+                            "@ExcessUsageCalculationMethod": "Per Month",
+                            "@IncludedUsage": 6,
+                            "@Make": "LG",
+                            "@Model": "HB205-1",
+                            "@Quantity": 2,
+                            "@SerialNumber": "123123123",
+                            "@Type": "Television",
+                            "@UsageAtStart": 12,
+                            "@UsageUnitOfMeasurement": "Months",
+                            "@Year": "2016",
+                            "ExtraFeature": [
+                                {
+                                    "@Name": "Screen Size",
+                                    "@SequenceNumber": 1,
+                                    "@Specification": "16 inch"
+                                },
+                                {
+                                    "@Name": "Serial Number",
+                                    "@SequenceNumber": 2,
+                                    "@Specification": "S123456"
+                                },
+                                {
+                                    "@Name": "Invalid Feature",
+                                    "@SequenceNumber": 3,
+                                    "@Specification": "blah"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "@SequenceNumber": 2,
+                        "@Type": "Office Equipment",
+                        "@UniqueID": "id9021",
+                        "@x_VendorTaxInvoice": "id9035",
+                        "ContractDetails": {
+                            "@GSTAmount": 600.0,
+                            "@InputTaxCredit": 100.0,
+                            "@TotalCost": 6169.19,
+                            "@x_Vendor": "id9024"
+                        },
+                        "EstimatedValue": {
+                            "@EstimateBasis": "Contract of Sale",
+                            "@Value": 40.0
+                        },
+                        "OfficeEquipment": {
+                            "@Description": "Asset Profile Description Test",
+                            "@Quantity": 1,
+                            "@SerialNumber": "SCH4424",
+                            "@Type": "Photocopier/Printer"
+                        }
+                    }
+                ],
+                "RelatedCompany": [
+                    {
+                        "@ABN": "80055243902",
+                        "@BusinessNameSameAsCompanyName": "Yes",
+                        "@BusinessStructure": "Company",
+                        "@CompanyName": "Manning-Morgan Pty Ltd",
+                        "@UniqueID": "id9022",
+                        "Contact": {
+                            "@Email": "hollycastillo@gmail.com",
+                            "@WebAddress": "moorepeter@contreras-molina.biz",
+                            "@x_Address": "id9005",
+                            "OfficeFax": {
+                                "@AustralianDialingCode": "08",
+                                "@Number": "4652 0483"
+                            },
+                            "OfficePhone": {
+                                "@AustralianDialingCode": "08",
+                                "@Number": "4500 5677"
+                            }
+                        }
+                    },
+                    {
+                        "@ABN": "19004596951",
+                        "@BusinessNameSameAsCompanyName": "Yes",
+                        "@BusinessStructure": "Company",
+                        "@CompanyName": "Ross, Thornton and Nelson Ltd",
+                        "@UniqueID": "id9023",
+                        "Contact": {
+                            "@Email": "xvargas@garcia-gentry.edu",
+                            "@WebAddress": "stephanie00@gmail.com",
+                            "@x_Address": "id9006",
+                            "ContactPerson": {
+                                "@x_ContactPerson": "id9027"
+                            },
+                            "OfficeFax": {
+                                "@AustralianDialingCode": "03",
+                                "@CountryCode": "05",
+                                "@Number": "8856 5641",
+                                "@OverseasDialingCode": "65"
+                            },
+                            "OfficePhone": {
+                                "@CountryCode": "64",
+                                "@Number": "8829 2967",
+                                "@OverseasDialingCode": "6"
+                            }
+                        }
+                    },
+                    {
+                        "@ABN": "12344897507",
+                        "@BusinessNameSameAsCompanyName": "Yes",
+                        "@BusinessStructure": "Company",
+                        "@CompanyName": "Turner Ltd Pty Ltd",
+                        "@UniqueID": "id9024",
+                        "Contact": {
+                            "@Email": "todd71@yahoo.com",
+                            "@WebAddress": "rgray@lane.net",
+                            "@x_Address": "id9007",
+                            "OfficeFax": {
+                                "@AustralianDialingCode": "03",
+                                "@CountryCode": "05",
+                                "@Number": "8856 4088",
+                                "@OverseasDialingCode": "65"
+                            },
+                            "OfficePhone": {
+                                "@CountryCode": "64",
+                                "@Number": "8255 0711",
+                                "@OverseasDialingCode": "6"
+                            }
+                        }
+                    }
+                ],
+                "RelatedPerson": [
+                    {
+                        "@UniqueID": "id9025",
+                        "Contact": {
+                            "@Email": "joneal@gmail.com",
+                            "@x_Address": "id9003",
+                            "@x_MailingAddress": "id9004",
+                            "HomePhone": {
+                                "@AustralianDialingCode": "02",
+                                "@CountryCode": "61",
+                                "@Number": "4958 2694"
+                            },
+                            "Mobile": {
+                                "@AustralianDialingCode": "02",
+                                "@CountryCode": "61",
+                                "@Number": "0408 550 546"
+                            },
+                            "WorkPhone": {
+                                "@AustralianDialingCode": "02",
+                                "@CountryCode": "61",
+                                "@Number": "4950 0499"
+                            }
+                        },
+                        "PersonName": {
+                            "@FirstName": "Peter",
+                            "@MiddleNames": "Robert",
+                            "@NameTitle": "Mr",
+                            "@Surname": "Moore"
+                        }
+                    },
+                    {
+                        "@UniqueID": "id9026",
+                        "Contact": {
+                            "@Email": "amandapalmer@hotmail.com",
+                            "@x_Address": "id9003",
+                            "@x_MailingAddress": "id9005",
+                            "HomePhone": {
+                                "@AustralianDialingCode": "02",
+                                "@CountryCode": "61",
+                                "@Number": "4958 1911"
+                            },
+                            "Mobile": {
+                                "@AustralianDialingCode": "02",
+                                "@CountryCode": "61",
+                                "@Number": "0406 867 197"
+                            },
+                            "WorkPhone": {
+                                "@AustralianDialingCode": "02",
+                                "@CountryCode": "61",
+                                "@Number": "4950 7757"
+                            }
+                        },
+                        "PersonName": {
+                            "@FirstName": "Elizabeth",
+                            "@MiddleNames": "Alexandra",
+                            "@NameTitle": "Ms",
+                            "@Surname": "Sullivan"
+                        }
+                    },
+                    {
+                        "@UniqueID": "id9027",
+                        "Contact": {
+                            "@Email": "ghiggins@hotmail.com",
+                            "@x_Address": "id9006",
+                            "@x_MailingAddress": "id9006",
+                            "HomePhone": {
+                                "@AustralianDialingCode": "03",
+                                "@CountryCode": "61",
+                                "@Number": "9899 7479"
+                            },
+                            "Mobile": {
+                                "@AustralianDialingCode": "03",
+                                "@CountryCode": "61",
+                                "@Number": "0400 625 205"
+                            },
+                            "WorkPhone": {
+                                "@AustralianDialingCode": "03",
+                                "@CountryCode": "61",
+                                "@Number": "9899 9760"
+                            }
+                        },
+                        "PersonName": {
+                            "@FirstName": "Garrett",
+                            "@MiddleNames": "Tamara",
+                            "@NameTitle": "Mr",
+                            "@Surname": "Jones"
+                        }
+                    }
+                ],
+                "SalesChannel": {
+                    "Aggregator": {
+                        "@UniqueID": "id9028"
+                    },
+                    "Company": {
+                        "@ABN": "72154803359",
+                        "@CompanyName": "Frost Group Ltd",
+                        "@UniqueID": "id9029",
+                        "Contact": {
+                            "@Email": "fboyd@gmail.com",
+                            "@WebAddress": "andrealee@alexander-keith.edu.au",
+                            "@x_Address": "id9008",
+                            "OfficeFax": {
+                                "@AustralianDialingCode": "02",
+                                "@Number": "1300 523 886"
+                            }
+                        }
+                    }
+                },
+                "Summary": {
+                    "Fee": [
+                        {
+                            "@Amount": 100.0,
+                            "@CapitaliseFee": "No",
+                            "@Description": "A free text description.",
+                            "@GSTAmount": 0.0,
+                            "@ITCAmount": 0.0,
+                            "@IsDisclosed": "Yes",
+                            "@NumberOfRepeats": 1,
+                            "@SequenceNumber": 1,
+                            "@StartDate": "2021-11-27",
+                            "@Type": "Application Fee",
+                            "@UniqueID": "id9030"
+                        },
+                        {
+                            "@Amount": 700.0,
+                            "@CapitaliseFee": "Yes",
+                            "@Description": "A free text description.",
+                            "@GSTAmount": 0.0,
+                            "@ITCAmount": 0.0,
+                            "@IsDisclosed": "Yes",
+                            "@SequenceNumber": 2,
+                            "@Type": "Brokerage Fee",
+                            "@UniqueID": "id9031"
+                        }
+                    ]
+                },
+                "TrustApplicant": [
+                    {
+                        "@ApplicantType": "Borrower",
+                        "@BusinessNameSameAsTrustName": "Yes",
+                        "@SequenceNumber": 1,
+                        "@TrustName": "Gary Kirk Property Trust",
+                        "@UniqueID": "id9032",
+                        "Contact": {
+                            "@x_PrincipalTradingAddress": "id9009",
+                            "ContactPerson": {
+                                "@FirstName": "Angela",
+                                "@NameTitle": "Mrs",
+                                "@Role": "Financial Advisor",
+                                "@Surname": "Smith"
+                            },
+                            "OfficeFax": {
+                                "@AustralianDialingCode": "02",
+                                "@Number": "03 9939 1401"
+                            },
+                            "OfficePhone": {
+                                "@AustralianDialingCode": "02",
+                                "@Number": "03 9594 8612"
+                            }
+                        },
+                        "Income": [
+                            {
+                                "@EndDate": "2021-06-30",
+                                "@IncomeGreaterThanPreviousYear": "Yes",
+                                "@ProfitAfterTax": 85000.0,
+                                "@ProfitBeforeTax": 112000.0,
+                                "@ProofCode": "Financial Statement",
+                                "@ProofSighted": "Yes",
+                                "@SequenceNumber": 1,
+                                "@StartDate": "2020-07-01",
+                                "@TaxOfficeAssessments": "No",
+                                "Addback": {
+                                    "@Bonus": 10000.0,
+                                    "@Salary": 105000.0
+                                }
+                            }
+                        ],
+                        "Trustee": [
+                            {
+                                "@SequenceNumber": 1,
+                                "@x_Trustee": "id9011"
+                            }
+                        ]
+                    },
+                    {
+                        "@ApplicantType": "Borrower",
+                        "@BusinessNameSameAsTrustName": "Yes",
+                        "@SequenceNumber": 2,
+                        "@TrustName": "Alexander Webb Property Trust",
+                        "@UniqueID": "id9033",
+                        "Contact": {
+                            "@x_PrincipalTradingAddress": "id9010",
+                            "ContactPerson": {
+                                "@FirstName": "Michael",
+                                "@NameTitle": "Mr",
+                                "@Role": "Director",
+                                "@Surname": "King"
+                            },
+                            "OfficeFax": {
+                                "@AustralianDialingCode": "02",
+                                "@Number": "1300 581 711"
+                            },
+                            "OfficePhone": {
+                                "@AustralianDialingCode": "02",
+                                "@Number": "1300 144 966"
+                            }
+                        },
+                        "Trustee": [
+                            {
+                                "@SequenceNumber": 2,
+                                "@x_Trustee": "id9012"
+                            }
+                        ]
+                    }
+                ],
+                "VendorTaxInvoice": [
+                    {
+                        "@InvoiceNumber": "PJX-190",
+                        "@TaxInvoiceDate": "2021-05-06",
+                        "@UniqueID": "id9034",
+                        "@x_Vendor": "id9023",
+                        "Asset": [
+                            {
+                                "@SequenceNumber": 1,
+                                "@UniqueAssetIdentifier": "A1"
+                            }
+                        ]
+                    },
+                    {
+                        "@InvoiceNumber": "GZQ-073",
+                        "@TaxInvoiceDate": "2021-04-16",
+                        "@UniqueID": "id9035",
+                        "@x_Vendor": "id9022",
+                        "Asset": [
+                            {
+                                "@SequenceNumber": 2,
+                                "@UniqueAssetIdentifier": "A2"
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        "Instructions": {
+            "ApplicationInstructions": {
+                "Submit": {
+                    "@AssessmentType": "Full",
+                    "@IsAccountVariation": "No",
+                    "@IsResubmission": "No"
+                }
+            }
+        },
+        "Publisher": {
+            "@CompanyName": "Cook, Davis and Barnett Pty Ltd",
+            "@LIXICode": "LIXILIXI",
+            "@PublishedDateTime": "2020-03-23T08:46:40",
+            "Software": {
+                "@Description": "A description of the system.",
+                "@LIXICode": "LIXILIXI",
+                "@Name": "LIXI compatible software."
+            }
+        },
+        "Recipient": [
+            {
+                "@LIXICode": "ANZMC1",
+                "@SequenceNumber": 1
+            }
+        ],
+        "SchemaVersion": {
+            "@LIXITransactionType": "CAL",
+            "@LIXIVersion": "2.6.48"
+        }
+    }
+}

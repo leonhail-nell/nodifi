@@ -1,0 +1,16 @@
+{
+    "@Amount": 50.0,
+    "@Category": "Child Maintenance",
+    "@Description": "Child Maintenance",
+    "@Frequency": "Monthly",
+    "@UniqueID": "FinancialInfo_13786079",
+    "PercentResponsible": {
+        "@Proportions": "Specified",
+        "Owner": [
+            {
+                "@Percent": 100.0,
+                "@x_Party": "Family_5163095"
+            }
+        ]
+    }
+}

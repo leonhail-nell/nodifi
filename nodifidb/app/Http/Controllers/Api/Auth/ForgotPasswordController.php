@@ -30,10 +30,10 @@ class ForgotPasswordController extends Controller
     {
         $this->sendResetEmail($request->validated());
 
-        return response()->json([
+        return response()->json(
             ['status'=>'success', 'message' => 'We have emailed your password reset link.'],
             200,
-        ]);
+        );
     }
 
     private function sendResetEmail($input): void

@@ -538,7 +538,7 @@ class Application extends Model
     public function isCommercial()
     {
         // ! will return false if no loan is present
-        return $this->loan()->exists() ? ($this->loan->finance_for_business_purposes == 'Yes' ? true : false) : false;
+        return ($this->loan->finance_for_business_purposes ?? 'No') === 'Yes';
     }
 
     public function isConsumer()
@@ -738,6 +738,11 @@ class Application extends Model
          * * when function - https://laravel.com/docs/6.x/queries#conditional-clauses
          */
         return $query->doesntHave('users')/* ->when($authUser, $filterUsers) */;
+    }
+
+    public function scopeGuid($query, $guid)
+    {
+        return $query->where('guid', $guid)->first();
     }
 
     /**

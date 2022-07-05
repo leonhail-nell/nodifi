@@ -12,6 +12,9 @@ use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
+/**
+ * @group Services
+ */
 class RegisterUserTest extends TenantedTestCase
 {
     use AuthenticatesApiUsers;

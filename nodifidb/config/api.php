@@ -488,6 +488,10 @@ return [
                         'url'   => 'service-init-statuses',
                     ],
                     [
+                        'label' => 'Init Data',
+                        'url'   => 'service-init-data',
+                    ],
+                    [
                         'label' => 'Lender Submit',
                         'url'   => 'service-lender-submit',
                     ],
@@ -498,6 +502,10 @@ return [
                     [
                         'label' => 'Adopt Application',
                         'url'   => 'service-adopt-application',
+                    ],
+                    [
+                        'label' => 'Lixi Transaction',
+                        'url'   => 'service-lixi-transaction',
                     ],
                 ],
             ],

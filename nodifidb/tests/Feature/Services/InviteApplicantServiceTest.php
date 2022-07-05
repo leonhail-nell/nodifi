@@ -13,6 +13,9 @@ use Illuminate\Support\Str;
 use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
+/**
+ * @group Services
+ */
 class InviteApplicantServiceTest extends TenantedTestCase
 {
     /** @test */
@@ -385,8 +388,12 @@ class InviteApplicantServiceTest extends TenantedTestCase
                 'data' => [
                     'application' => 'willnotexist',
                     'email' => 'michael.dyrynda@nodifi.test',
+                    'email-template' => 'tenant-default',
                 ],
             ], $this->authenticateAs($this->resolveActor('user')))
+            ->assertJson([
+                'fields' => ['application'],
+            ])
             ->assertStatus(400);
 
         Event::assertNotDispatched(TriggeredService::class);

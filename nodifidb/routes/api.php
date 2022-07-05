@@ -16,7 +16,6 @@
 //});
 
 use CloudCreativity\LaravelJsonApi\Facades\JsonApi;
-use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Route;
 
 $requestsPerMinute = config('app.requests_per_minute'); // default
@@ -46,7 +45,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
         });
 
         // Proxies
-        Route::middleware(['auth.token', 'auth:api', 'nodifi.services'])->group(function () {
+        Route::middleware(['auth.token', 'auth:api', 'nodifi.services', 'request.identify'])->group(function () {
             Route::prefix('run')->group(function () {
                 // These endpoints are proxied through to the Lightning platform API
                 Route::post('quote', 'Api\Proxies\Nodifi\QuoteController@run')->name('run-quote');
@@ -252,6 +251,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                     $relation->hasMany('expenses');
                     $relation->hasMany('occupancies');
                     $relation->hasMany('commitments');
+                    $relation->hasMany('flow-statuses', 'flowStatuses');
                     // ! [FLEX1-569]
                     // $relation->hasMany('parent-businesses', 'businesses');
                     // $relation->hasMany('parent-loans', 'loans');
@@ -268,6 +268,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                     $relation->hasMany('liabilities');
                     $relation->hasMany('expenses');
                     $relation->hasMany('commitments');
+                    $relation->hasMany('flow-statuses', 'flowStatuses');
                     // ! [FLEX1-569]
                     // $relation->hasMany('people');
                     // $relation->hasMany('businesses');
@@ -440,6 +441,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 $relation->hasOne('application');
                 $relation->hasOne('flow');
                 $relation->hasMany('step-statuses');
+                $relation->hasOne('entity');
             });
 
             $api->resource('layouts')->relationships(function ($relation) {

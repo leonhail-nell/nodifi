@@ -3,10 +3,15 @@
 Current deployments steps are:
 1. SSH into the server and `cd ~/dat/nodifidb`
 2. Backup the master branch e.g. `git branch master-backup-{YYYY}-{MM}-{DD}`
-3. Backup the central database, for now, at least on production you can run `sh ~/dat/nodifidb/db/export-central-database.sh`. This will create a `mysqldump` at `~/dat/nodifidb/db/prod/{timestamp}/nodifidata_central.sql`.
+3. Backup the central database, for now, at least on production you can run: 
+```bash
+sh ~/dat/nodifidb/db/export-central-database.sh
+```
+This will create a `mysqldump` at `~/dat/nodifidb/db/prod/{timestamp}/nodifidata_central.sql`.
 4. Backup the tenant databases - see "Importing and Exporting Tenant Databases" in [Console Commands](/{{route}}/{{version}}/commands).
-5. Run Deploy script - A `deploy.sh` script that has been configured for the specific environment.
-6. Update Tenants - Use the `/tenant-admin` UI to migrate and seed tenants. 
+5. Pull master branch (assuming you have already merged the update to master branch and pushed to the repo)
+6. Run Deploy script - A `deploy.sh` script that has been configured for the specific environment.
+7. Update Tenants - Use the `/tenant-admin` UI to migrate and seed tenants. 
 
 >{info}
 > **Production Focus**

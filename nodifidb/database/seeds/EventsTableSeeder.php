@@ -141,6 +141,14 @@ class EventsTableSeeder extends Seeder
                 'id' => 26,
                 'name' => $this->resource('applications')::EVENTS['adopted'],
             ],
+            [
+                'id'   => 27,
+                'name' => 'steps.beforeLoad',
+            ],
+            [
+                'id'   => 28,
+                'name' => 'components.click',
+            ],
         ];
     }
 

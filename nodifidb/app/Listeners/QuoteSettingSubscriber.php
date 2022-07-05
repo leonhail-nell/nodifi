@@ -12,7 +12,7 @@ class QuoteSettingSubscriber
     public function createDefaultTemplate($event)
     {
         // lets make sure we get the fresh config data
-        Artisan::call('config:clear');
+        // Artisan::call('config:clear');  //its not needed, it will rely on deployment process
 
         // lets pull the default values in config
         $defaultValues = config('quotesetting.templates');

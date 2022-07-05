@@ -106,7 +106,7 @@ abstract class BaseApi
 
         } catch (\Exception $exception) {
             
-            if (config('app.env') == 'production' && in_array($endpoint, $this->notifEndpoints)) {
+            if (config('app.env') != 'local' && in_array($endpoint, $this->notifEndpoints)) {
 
                 $this->sendNotification($endpoint, $exception, $request);
             } 

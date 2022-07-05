@@ -1,0 +1,17 @@
+<?php
+
+namespace App\Nodifi\Lixi\Resources\Package\Content\Application\Overview;
+
+use App\Nodifi\Lixi\LixiDataTransferObject;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\Overview\BranchSign\Contact;
+
+class BranchSign extends LixiDataTransferObject
+{
+    public ?string $BSB;
+
+    public ?Contact $contact;
+
+    public ?string $internalName;
+
+    public ?string $internalNumber;
+}

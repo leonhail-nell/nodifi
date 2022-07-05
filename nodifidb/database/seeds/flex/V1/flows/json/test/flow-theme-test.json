@@ -1,0 +1,653 @@
+{
+	"flow": {
+		"tags": ["b2c", "invite"],
+	    "redirect": {
+	      "on-complete-flow": "completed-flows/b2c/on-complete/{flow}/{application}",
+	      "on-request-completed-flow": "completed-flows/b2c/completed/{flow}/{application}"
+	    },
+		"steps": [
+			{
+				"name": "Loan Requirements",
+				"css-class": "lender-now-finance",
+				"icon": "mdi-file-document-edit-outline",
+				"can-bypass": 1,
+				"layout": {
+					"name": "LeftSideBar1",
+					"spaces": [
+						{
+							"name": "Header",
+							"blocks": [{
+								"component": {
+									"name": "Header1"
+								},
+								"subscriptions": [],
+								"settings": [
+									{
+										"name": "showLeftSideBarToggleButton",
+										"value": 1,
+										"context": "component"
+									}
+								]
+							}]
+						},
+						{
+							"name": "Footer",
+							"blocks": [{
+								"component": {
+									"name": "Footer1"
+								},
+								"subscriptions": [],
+								"settings": []
+							}]
+						},
+						{
+							"name": "Page",
+							"blocks": [
+								{
+									"component": {
+										"name": "StepHeader1"
+									},
+									"subscriptions": [],
+									"settings": []
+								},
+								{
+									"component": {
+										"name": "AssetLoanEditor1"
+									},
+									"subscriptions": [
+										"Stepable"
+									],
+									"settings": []
+								},
+								{
+									"component": {
+										"name": "StepIncrementer1"
+									},
+									"subscriptions": [
+										"Navable"
+									],
+									"settings": []
+								}
+							]
+						},
+						{
+							"name": "LeftSideBar",
+							"blocks": [
+								{
+									"component": {
+										"name": "AppBadge1"
+									},
+									"subscriptions": [],
+									"settings": []
+								},
+								{
+									"component": {
+										"name": "StepSelector1"
+									},
+									"subscriptions": [
+										"Navable"
+									],
+									"settings": []
+								},
+								{
+									"component": {
+										"name": "Button1"
+									},
+									"subscriptions": [],
+									"settings": [
+										{
+											"name": "label",
+											"value": "Save and Exit",
+											"context": "component"
+										},
+										{
+											"name": "onClick",
+											"value": "b2cSaveAndExit",
+											"context": "component"
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"name": "Applicants",
+				"icon": "mdi-account-group",
+				"can-bypass": 1,
+				"layout": {
+					"name": "LeftSideBar1",
+					"spaces": [
+						{
+							"name": "Header",
+							"blocks": [{
+								"component": {
+									"name": "Header1"
+								},
+								"subscriptions": [],
+								"settings": [
+									{
+										"name": "showLeftSideBarToggleButton",
+										"value": 1,
+										"context": "component"
+									}
+								]
+							}]
+						},
+						{
+							"name": "Footer",
+							"blocks": [{
+								"component": {
+									"name": "Footer1"
+								},
+								"subscriptions": [],
+								"settings": []
+							}]
+						},
+						{
+							"name": "Page",
+							"blocks": [
+								{
+									"component": {
+										"name": "StepHeader1"
+									},
+									"subscriptions": [],
+									"settings": []
+								},
+								{
+									"component": {
+										"name": "ApplicantEditor1"
+									},
+									"subscriptions": [
+										"Stepable"
+									],
+									"settings": []
+								},
+								{
+									"component": {
+										"name": "StepIncrementer1"
+									},
+									"subscriptions": [
+										"Navable"
+									],
+									"settings": []
+								}
+							]
+						},
+						{
+							"name": "LeftSideBar",
+							"blocks": [
+								{
+									"component": {
+										"name": "AppBadge1"
+									},
+									"subscriptions": [],
+									"settings": []
+								},
+								{
+									"component": {
+										"name": "StepSelector1"
+									},
+									"subscriptions": [
+										"Navable"
+									],
+									"settings": []
+								},
+								{
+									"component": {
+										"name": "Button1"
+									},
+									"subscriptions": [],
+									"settings": [
+										{
+											"name": "label",
+											"value": "Save and Exit",
+											"context": "component"
+										},
+										{
+											"name": "onClick",
+											"value": "b2cSaveAndExit",
+											"context": "component"
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"name": "Address History",
+				"icon": "mdi-map-marker",
+				"can-bypass": 1,
+				"layout": {
+					"name": "LeftSideBar1",
+					"spaces": [
+						{
+							"name": "Header",
+							"blocks": [{
+								"component": {
+									"name": "Header1"
+								},
+								"subscriptions": [],
+								"settings": [
+									{
+										"name": "showLeftSideBarToggleButton",
+										"value": 1,
+										"context": "component"
+									}
+								]
+							}]
+						},
+						{
+							"name": "Footer",
+							"blocks": [{
+								"component": {
+									"name": "Footer1"
+								},
+								"subscriptions": [],
+								"settings": []
+							}]
+						},
+						{
+							"name": "Page",
+							"blocks": [
+								{
+									"component": {
+										"name": "StepHeader1"
+									},
+									"subscriptions": [],
+									"settings": []
+								},
+								{
+									"component": {
+										"name": "ResidentialHistoryEditor2"
+									},
+									"subscriptions": [
+										"Stepable"
+									],
+									"settings": []
+								},
+								{
+									"component": {
+										"name": "StepIncrementer1"
+									},
+									"subscriptions": [
+										"Navable"
+									],
+									"settings": []
+								}
+							]
+						},
+						{
+							"name": "LeftSideBar",
+							"blocks": [
+								{
+									"component": {
+										"name": "AppBadge1"
+									},
+									"subscriptions": [],
+									"settings": []
+								},
+								{
+									"component": {
+										"name": "StepSelector1"
+									},
+									"subscriptions": [
+										"Navable"
+									],
+									"settings": []
+								},
+								{
+									"component": {
+										"name": "Button1"
+									},
+									"subscriptions": [],
+									"settings": [
+										{
+											"name": "label",
+											"value": "Save and Exit",
+											"context": "component"
+										},
+										{
+											"name": "onClick",
+											"value": "b2cSaveAndExit",
+											"context": "component"
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"name": "Financial Objects",
+				"icon": "mdi-widgets",
+				"can-bypass": 1,
+				"layout": {
+					"name": "LeftSideBar1",
+					"spaces": [
+						{
+							"name": "Header",
+							"blocks": [{
+								"component": {
+									"name": "Header1"
+								},
+								"subscriptions": [],
+								"settings": [
+									{
+										"name": "showLeftSideBarToggleButton",
+										"value": 1,
+										"context": "component"
+									}
+								]
+							}]
+						},
+						{
+							"name": "Footer",
+							"blocks": [{
+								"component": {
+									"name": "Footer1"
+								},
+								"subscriptions": [],
+								"settings": []
+							}]
+						},
+						{
+							"name": "Page",
+							"blocks": [
+								{
+									"component": {
+										"name": "StepHeader1"
+									},
+									"subscriptions": [],
+									"settings": []
+								},
+								{
+									"component": {
+										"name": "FinancialObjectsEditor1"
+									},
+									"subscriptions": [
+										"Stepable"
+									],
+									"settings": []
+								},
+								{
+									"component": {
+										"name": "StepIncrementer1"
+									},
+									"subscriptions": [
+										"Navable"
+									],
+									"settings": []
+								}
+							]
+						},
+						{
+							"name": "LeftSideBar",
+							"blocks": [
+								{
+									"component": {
+										"name": "AppBadge1"
+									},
+									"subscriptions": [],
+									"settings": []
+								},
+								{
+									"component": {
+										"name": "StepSelector1"
+									},
+									"subscriptions": [
+										"Navable"
+									],
+									"settings": []
+								},
+								{
+									"component": {
+										"name": "Button1"
+									},
+									"subscriptions": [],
+									"settings": [
+										{
+											"name": "label",
+											"value": "Save and Exit",
+											"context": "component"
+										},
+										{
+											"name": "onClick",
+											"value": "b2cSaveAndExit",
+											"context": "component"
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"name": "References",
+				"icon": "mdi-account-check",
+				"can-bypass": 1,
+				"layout": {
+					"name": "LeftSideBar1",
+					"spaces": [
+						{
+							"name": "Header",
+							"blocks": [{
+								"component": {
+									"name": "Header1"
+								},
+								"subscriptions": [],
+								"settings": [
+									{
+										"name": "showLeftSideBarToggleButton",
+										"value": 1,
+										"context": "component"
+									}
+								]
+							}]
+						},
+						{
+							"name": "Footer",
+							"blocks": [{
+								"component": {
+									"name": "Footer1"
+								},
+								"subscriptions": [],
+								"settings": []
+							}]
+						},
+						{
+							"name": "Page",
+							"blocks": [
+								{
+									"component": {
+										"name": "StepHeader1"
+									},
+									"subscriptions": [],
+									"settings": []
+								},
+								{
+									"component": {
+										"name": "ReferenceEditor1"
+									},
+									"subscriptions": [
+										"Stepable"
+									],
+									"settings": []
+								},
+								{
+									"component": {
+										"name": "StepIncrementer1"
+									},
+									"subscriptions": [
+										"Navable"
+									],
+									"settings": []
+								}
+							]
+						},
+						{
+							"name": "LeftSideBar",
+							"blocks": [
+								{
+									"component": {
+										"name": "AppBadge1"
+									},
+									"subscriptions": [],
+									"settings": []
+								},
+								{
+									"component": {
+										"name": "StepSelector1"
+									},
+									"subscriptions": [
+										"Navable"
+									],
+									"settings": []
+								},
+								{
+									"component": {
+										"name": "Button1"
+									},
+									"subscriptions": [],
+									"settings": [
+										{
+											"name": "label",
+											"value": "Save and Exit",
+											"context": "component"
+										},
+										{
+											"name": "onClick",
+											"value": "b2cSaveAndExit",
+											"context": "component"
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"name": "Submit",
+				"icon": "mdi-check-decagram",
+				"can-bypass": 1,
+				"states" : {
+					"enabled": {
+						"methods" : [
+							{
+								"side": "server",
+								"name": "allPreviousStepsAreValid",
+								"arguments": null
+							}
+						]
+					}
+				},
+				"layout": {
+					"name": "LeftSideBar1",
+					"spaces": [
+						{
+							"name": "Header",
+							"blocks": [{
+								"component": {
+									"name": "Header1"
+								},
+								"subscriptions": [],
+								"settings": [
+									{
+										"name": "showLeftSideBarToggleButton",
+										"value": 1,
+										"context": "component"
+									}
+								]
+							}]
+						},
+						{
+							"name": "Footer",
+							"blocks": [{
+								"component": {
+									"name": "Footer1"
+								},
+								"subscriptions": [],
+								"settings": []
+							}]
+						},
+						{
+							"name": "Page",
+							"blocks": [
+								{
+									"component": {
+										"name": "StepHeader1"
+									},
+									"subscriptions": [],
+									"settings": []
+								},
+								{
+									"component": {
+										"name": "AppSubmitter2"
+									},
+									"subscriptions": [
+										"Stepable"
+									],
+									"settings": []
+								},
+								{
+									"component": {
+										"name": "StepIncrementer1"
+									},
+									"subscriptions": [
+										"Navable"
+									],
+									"settings": []
+								}
+							]
+						},
+						{
+							"name": "LeftSideBar",
+							"blocks": [
+								{
+									"component": {
+										"name": "AppBadge1"
+									},
+									"subscriptions": [],
+									"settings": []
+								},
+								{
+									"component": {
+										"name": "StepSelector1"
+									},
+									"subscriptions": [
+										"Navable"
+									],
+									"settings": []
+								},
+								{
+									"component": {
+										"name": "Button1"
+									},
+									"subscriptions": [],
+									"settings": [
+										{
+											"name": "label",
+											"value": "Save and Exit",
+											"context": "component"
+										},
+										{
+											"name": "onClick",
+											"value": "b2cSaveAndExit",
+											"context": "component"
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			}
+		]
+	}
+}

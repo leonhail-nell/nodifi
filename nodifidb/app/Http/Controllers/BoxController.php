@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App;
 use App\Http\Helpers\Boxapi\BoxAppUser;
 use App\Http\Helpers\BoxHelpers;
 use App\Models\Application\Application;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\App;
 
 class BoxController extends Controller
 {
@@ -19,13 +19,17 @@ class BoxController extends Controller
         return view('box.index');
     }
 
-    public function createFolder($application_id)
+    public function createFolder($application_id, $domain = null)
     {
         $boxAPI = App::make(BoxAppUser::class);
         $parentFolderId = config('boxapi.folder_id');
-        $host = request()->getHost();
-        $tenant = tenancy()->findByDomain($host);
-        $domain = $tenant->domains[0];
+
+        // check if domain is set (from a job)
+        if (!$domain) {
+            $host = request()->getHost();
+            $tenant = tenancy()->findByDomain($host);
+            $domain = $tenant->domains[0];
+        }
 
         $app = Application::find($application_id);
 
