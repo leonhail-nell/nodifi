@@ -125,10 +125,6 @@ class ProofOfIdentity extends LixiDataTransferObject
             return true;
         }
 
-        if ($this->documentType->isInternationalPassport()) {
-            return true;
-        }
-
         if ($this->documentType->isOther() && $this->otherDescription === static::AUSTRALIAN_PASSPORT) {
             return true;
         }
