@@ -5,7 +5,7 @@
             "per-page": 15,
             "from": 1,
             "to": 5,
-            "total": 5,
+            "total": 1,
             "last-page": 1
         }
     },
@@ -14,6 +14,35 @@
         "last": "http://nodifi.nodifidb.test/api/v1/assister-submissions?page%5Bnumber%5D=1&page%5Bsize%5D=15"
     },
     "data": [
-	    // note: this will be an array of records represented exactly as they are when requesting a singular record
+	    {
+            "type": "assister-submissions",
+            "id": "1",
+            "attributes": {
+                "active": 0,
+                "external-reference": null,
+                "external-data": {
+                    "sf-lead": "00Q2O000001SZlnUAG",
+                    "sf-scenario": null,
+                    "sf-opportunity": "0062O000003YOr6QAG",
+                    "application-number": "00533085"
+                },
+                "created-at": "2022-07-05 23:50:28",
+                "updated-at": "2022-07-05 23:50:28"
+            },
+            "relationships": {
+                "application": {
+                    "data": {
+                        "type": "applications",
+                        "id": "2"
+                    }
+                },
+                "assister": {
+                    "data": {
+                        "type": "assisters",
+                        "id": "2"
+                    }
+                }
+            }
+        }
     ]
 }
