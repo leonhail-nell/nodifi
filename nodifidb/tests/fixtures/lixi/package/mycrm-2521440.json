@@ -1713,6 +1713,18 @@
                                 "@Original": "Yes",
                                 "@OtherDescription": "Passport Australia",
                                 "@PlaceOfIssue": "VIC"
+                            },
+                            {
+                                "@CertifiedCopy": "No",
+                                "@CountryOfIssue": "AU",
+                                "@DocumentNumber": "1234567891",
+                                "@DocumentType": "Medicare Card",
+                                "@ExpiryDate": "2025-06-01",
+                                "@IssuingOrganisation": "Medicare",
+                                "@MiddleNameOnDocument": "Mary Debbie",
+                                "@NameOnDocument": "Mary Debbie Smith",
+                                "@Original": "Yes",
+                                "@PlaceOfIssue": "SA"
                             }
                         ],
                         "ResponsibleLending": {

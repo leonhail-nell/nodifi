@@ -92,6 +92,7 @@ class AssociatePersonApplicantsTest extends TenantedTestCase
 
         $this->assertTrue($traveler->getApplication()->people()->where([
             'kind_id' => '4-2',
+            'medicare_number' => '1234567891',
             'drivers_licence_number' => 'BT12234',
             'drivers_licence_state' => 'South Australia',
             'drivers_licence_card_number' => null,
