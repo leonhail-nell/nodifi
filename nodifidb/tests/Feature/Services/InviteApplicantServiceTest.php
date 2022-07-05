@@ -289,11 +289,6 @@ class InviteApplicantServiceTest extends TenantedTestCase
         SmsSender::fake();
         Event::fake([TriggeredService::class, Invited::class]);
 
-        $application = FactoryHelpers::factory('applications')->state('guest')->create();
-
-        // test - no 'application' in payload
-        // expected: 400 
-
         $this
             ->postJson(route('run-service', 'invite'), [
                 'data' => [
@@ -301,6 +296,9 @@ class InviteApplicantServiceTest extends TenantedTestCase
                     'email-template' => 'tenant-default',
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertJson([
+                'fields' => ['application'],
+            ])
             ->assertStatus(400);
 
         Event::assertNotDispatched(TriggeredService::class);
@@ -308,20 +306,6 @@ class InviteApplicantServiceTest extends TenantedTestCase
 
         Mail::assertNotSent(SendMail::class);
         SmsSender::assertNothingSent();
-        
-        // control
-        // expected: 200 
-
-        $this
-        ->postJson(route('run-service', 'invite'), [
-            'data' => [
-                'application' => $application->guid,
-                'email' => 'michael.dyrynda@nodifi.test',
-                'email-template' => 'tenant-default',
-            ],
-        ], $this->authenticateAs($this->resolveActor('admin')))
-        ->assertStatus(200);
-
     }
 
     /** @test */
@@ -337,6 +321,9 @@ class InviteApplicantServiceTest extends TenantedTestCase
                     'application' => 'irrelevant',
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertJson([
+                'fields' => ['email-template'],
+            ])
             ->assertStatus(400);
 
         Event::assertNotDispatched(TriggeredService::class);
@@ -462,6 +449,9 @@ class InviteApplicantServiceTest extends TenantedTestCase
                     'redirect-url' => 'https://another-tenant.nodifi.test',
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertJson([
+                'fields' => ['redirect-url'],
+            ])
             ->assertStatus(400);
 
         Mail::assertNotSent(SendMail::class, fn (SendMail $mail) => $mail->hasTo('michael.dyrynda@nodifi.test'));
@@ -521,6 +511,9 @@ class InviteApplicantServiceTest extends TenantedTestCase
                     'email' => 'joy.tapar@nodifi.test',
                 ],
             ], $this->authenticateAsGuest())
+            ->assertJson([
+                'fields' => ['email-template', 'sms-template'],
+            ])
             ->assertStatus(400);
 
         Event::assertNotDispatched(TriggeredService::class);
@@ -543,10 +536,14 @@ class InviteApplicantServiceTest extends TenantedTestCase
             ->postJson(route('run-service', 'invite'), [
                 'data' => [
                     'application' => $application->guid,
+                    'email' => 'michael.dyrynda@nodifi.test',
                     'sms-template' => 'tenant-default',
                     'mobile-phone' => null,
                 ],
             ], $this->authenticateAsGuest())
+            ->assertJson([
+                'fields' => ['mobile-phone'],
+            ])
             ->assertStatus(400);
 
         Event::assertNotDispatched(TriggeredService::class);
@@ -573,6 +570,9 @@ class InviteApplicantServiceTest extends TenantedTestCase
                     'email' => null,
                 ],
             ], $this->authenticateAsGuest())
+            ->assertJson([
+                'fields' => ['email'],
+            ])
             ->assertStatus(400);
 
         Event::assertNotDispatched(TriggeredService::class);
@@ -772,8 +772,12 @@ class InviteApplicantServiceTest extends TenantedTestCase
                 'data' => [
                     'application' => $application->guid,
                     'email' => 'joy.tapar@nodifi.test',
+                    'sms-template' => 'tenant-default',
                 ],
             ], $this->authenticateAsGuest())
+            ->assertJson([
+                'fields' => ['mobile-phone'],
+            ])
             ->assertStatus(400);
 
         Event::assertNotDispatched(
@@ -837,6 +841,9 @@ class InviteApplicantServiceTest extends TenantedTestCase
                     'redirect-url' => 'https://another-tenant.nodificloud.test/some/path',
                 ],
             ], $this->authenticateAsGuest())
+            ->assertJson([
+                'fields' => ['redirect-url'],
+            ])
             ->assertStatus(400);
 
         SmsSender::assertNothingSent();
