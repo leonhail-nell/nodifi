@@ -113,15 +113,19 @@ class Bid extends Model
         return Bid::FOREIGN_KEY_NAME;
     }
 
-    public function getFileUrlAttribute(): string
+    public function getFileUrlAttribute(): ?string
     {
+        if (! isset($this->attributes['file_url'])) {
+            return null;
+        }
+
         if (Storage::disk()->getAdapter() instanceof AwsS3Adapter) {
             return Storage::temporaryUrl($this->attributes['file_url'], now()->addMinutes(5), [
                 'ResponseContentType' => 'application/pdf',
             ]);
         }
 
-        return asset(Storage::url($this->attributes['file_url']));
+        return asset($this->attributes['file_url']);
     }
 
     public static function generatedPdfEvent()
