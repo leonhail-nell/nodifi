@@ -9,7 +9,7 @@ use App\Http\Helpers\Console;
 use Illuminate\Support\Facades\Artisan;
 use App\Events\UserSetting\Updated;
 
-class QuoteSettingSubscriber
+class QuoteSettingEventSubscriber
 {
     public function createDefaultTemplate($event, $userSettingEvent = null)
     {
