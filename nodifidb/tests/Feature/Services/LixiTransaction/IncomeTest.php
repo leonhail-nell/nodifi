@@ -33,6 +33,9 @@ class IncomeTest extends TenantedTestCase
                 'groups' => [
                     'id' => $actor->groups->first()->getKey(),
                 ],
+                'users' => [
+                    'id' => $actor->getKey(),
+                ],
             ])
             ->assertCreated();
 
@@ -66,6 +69,9 @@ class IncomeTest extends TenantedTestCase
                 'groups' => [
                     'id' => $actor->groups->first()->getKey(),
                 ],
+                'users' => [
+                    'id' => $actor->getKey(),
+                ],
             ])
             ->assertCreated();
 
@@ -95,6 +101,9 @@ class IncomeTest extends TenantedTestCase
                 'lixi' => $this->fixture('lixi/package/mycrm-2521440'),
                 'groups' => [
                     'id' => $actor->groups->first()->getKey(),
+                ],
+                'users' => [
+                    'id' => $actor->getKey(),
                 ],
             ])
             ->assertCreated();
