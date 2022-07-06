@@ -2,19 +2,18 @@
 
 namespace App\Http\Controllers;
 
+use App\Nodifi\MakeFile\pdf\Concerns\GeneratesPdfUrl;
 use App\Traits\BidPDF;
-use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use PDF;
-use URL;
 
 class BidPDFController extends Controller
 {
     use BidPDF;
+    use GeneratesPdfUrl;
 
     public static function generatePDF($application)
     {
-        $host = request()->getHost();
-        $tenant = tenancy()->findByDomain($host);
         $bid = $application->bid()->first();
 
         // dd($domain);
@@ -66,12 +65,13 @@ class BidPDFController extends Controller
 
         $filename = 'GamePlan-'.$applicant_firstname.' '.$applicant_lastname.'-'.date('M-d-Y').'.pdf';
         //  $filepath = storage_path() . "/app/bid/" . $request->route('guid') . "/".$filename;
-        $filepath = 'tenant/'.$tenant->id.'/files/bids/'.$application->guid.'/'.$filename;
+        $filepath = "files/bids/{$application->guid}/{$filename}";
 
-        if (file_exists($filepath)) {
-            unlink($filepath);
+        if (Storage::has($filepath)) {
+            Storage::delete($filepath);
         }
 
+        /** @var \Barryvdh\Snappy\PdfWrapper $pdf */
         $pdf = PDF::loadView('bid.app-pdf', compact('pdfData'));
 
         $pdf->setPaper('a4');
@@ -82,9 +82,11 @@ class BidPDFController extends Controller
            ->setOption('dpi', 96)
            ->setOption('disable-smart-shrinking', true)
            ->setOption('zoom', env('WKHTML_TO_PDF_ZOOM', 1));
-        $pdf->save($filepath);
 
-        $bid->file_url = URL::to('/'.$filepath);
+        Storage::put($filepath, $pdf->output());
+
+        // Only store a reference to the path, as a signed/temporary URL must be generated using this url as a path.
+        $bid->file_url = asset($filepath);
         $bid->save();
     }
 }
