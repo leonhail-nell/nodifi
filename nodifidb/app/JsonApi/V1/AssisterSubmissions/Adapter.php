@@ -17,9 +17,4 @@ class Adapter extends FamAdapter
     {
         return $this->belongsTo();
     }
-
-    // protected function validations()
-    // {
-    //     return $this->hasMany();
-    // }
 }
