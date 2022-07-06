@@ -196,17 +196,11 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 $relation->hasOne('committer');
             });
 
-            // MyApps V2
             $api->resource('assisters')->relationships(function ($relation) {
                 $relation->hasMany('assister-submissions');
             });
-            $api->resource('assister-submissions')->relationships(function ($relation) {
-                $relation->hasOne('application');
-                $relation->hasOne('assister');
-            });
 
             
-
 
             // Primary Objects
             // Only allow validation for FAM resources
@@ -243,6 +237,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                     $relation->hasMany('file-notes');
                     $relation->hasMany('commitments');
                     $relation->hasMany('event-logs');
+                    $relation->hasMany('assister-submissions');
                 });
 
                 $api->resource('loans')->relationships(function ($relation) {
@@ -425,6 +420,11 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
 
                 $api->resource('lender-subs')->relationships(function ($relation) {
                     $relation->hasOne('application');
+                });
+
+                $api->resource('assister-submissions')->relationships(function ($relation) {
+                    $relation->hasOne('application');
+                    $relation->hasOne('assister');
                 });
             });
 

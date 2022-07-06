@@ -10,6 +10,7 @@ use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\FactoryHelpers;
 use Tests\Concerns\YieldsResources;
 use Tests\TenantedTestCase;
+use Illuminate\Support\Str;
 
 abstract class IncludeRelatedResourceTest extends TenantedTestCase
 {
@@ -35,22 +36,19 @@ abstract class IncludeRelatedResourceTest extends TenantedTestCase
         $response = $this
             ->withResourceType('applications')
             ->doRead($application->getKey(), [
-                'include' => $relationship,
-            ]);
+                'include' => Str::kebab($relationship)
+        ]);
 
-        if (in_array($resource, ['bid-lenders', 'lender-subs'])) {
-            $response->assertStatus(400);
-        } else {
-            $response->assertFetchedOne($application);
+        $response->assertFetchedOne($application);
 
-            Assert::assertArraySubset([
-                'included' => [
-                    [
-                        'type' => $resource,
-                        'id' => $application->{$relationship}->first()->getKey(),
-                    ],
+        Assert::assertArraySubset([
+            'included' => [
+                [
+                    'type' => $resource,
+                    'id' => $application->{$relationship}->first()->getKey(),
                 ],
-            ], $response->json());
-        }
+            ],
+        ], $response->json());
+
     }
 }
