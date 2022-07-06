@@ -5,7 +5,7 @@
             "per-page": 15,
             "from": 1,
             "to": 5,
-            "total": 5,
+            "total": 1,
             "last-page": 1
         }
     },
@@ -14,6 +14,26 @@
         "last": "http://nodifi.nodifidb.test/api/v1/assisters?page%5Bnumber%5D=1&page%5Bsize%5D=15"
     },
     "data": [
-	    // note: this will be an array of records represented exactly as they are when requesting a singular record
+        {
+            "type": "assisters",
+            "id": "1",
+            "attributes": {
+                "name": "Nodifi Referral Hub",
+                "slug": "nodifi-referral-hub",
+                "created-at": "2022-07-01 05:27:34",
+                "updated-at": "2022-07-01 05:27:34"
+            },
+            "relationships": {
+                "assister-submissions": {
+                    "meta": {
+                        "data-excluded": 1
+                    },
+                    "links": {
+                        "self": "http://nodifi.nodifidb.test/api/v1/assisters/7/relationships/assister-submissions",
+                        "related": "http://nodifi.nodifidb.test/api/v1/assisters/7/assister-submissions"
+                    }
+                }
+            }
+        }
     ]
 }
