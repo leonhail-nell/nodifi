@@ -47,6 +47,7 @@ class UserSetting extends Model
         'can_submit_app_own'                      => 'integer',
         'can_submit_app_others'                   => 'integer',
         'can_select_app_owner_own'                => 'integer',
+        'can_select_app_owner_others'             => 'integer',
         'attach_to_users_on_applications_created' => 'integer',
         'attach_to_users_on_applications_updated' => 'integer',
         'can_select_application'                  => 'integer',
