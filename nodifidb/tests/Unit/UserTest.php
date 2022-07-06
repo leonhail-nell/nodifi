@@ -38,26 +38,4 @@ class UserTest extends TenantedTestCase
             $this->assertTrue($user->isB2c());
         });
     }
-
-    /** @test */
-    public function it_identifies_active_users()
-    {
-        FactoryHelpers::factory('users')->state('active')->create([
-            'email' => 'michael.dyrynda@nodifi.test',
-        ]);
-
-        $this->assertTrue(User::active()->where('email', 'michael.dyrynda@nodifi.test')->exists());
-        $this->assertTrue(User::inactive()->where('email', 'michael.dyrynda@nodifi.test')->doesntExist());
-    }
-
-    /** @test */
-    public function it_identifies_inactive_users()
-    {
-        FactoryHelpers::factory('users')->state('inactive')->create([
-            'email' => 'michael.dyrynda@nodifi.test',
-        ]);
-
-        $this->assertTrue(User::inactive()->where('email', 'michael.dyrynda@nodifi.test')->exists());
-        $this->assertTrue(User::active()->where('email', 'michael.dyrynda@nodifi.test')->doesntExist());
-    }
 }

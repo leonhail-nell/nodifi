@@ -4,7 +4,7 @@ namespace Tests\Feature\Services\LixiTransaction;
 
 use App\Events\Services\TriggeredService;
 use App\Http\Helpers\JsonApi\Resources;
-use App\Models\Application\Application;
+use App\Models\Application\Loan;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds\Loan as LoanKind;
 use App\Nodifi\Enum\Values\LoanType;
@@ -15,7 +15,6 @@ use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Storage;
 use Laravel\Passport\Passport;
 use Tests\Concerns\AuthenticatesApiUsers;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 /**
@@ -31,77 +30,21 @@ class LixiTransactionServiceTest extends TenantedTestCase
     {
         Event::fake(TriggeredService::class);
 
-        /* @var \App\User $actor */
-        Passport::actingAs($actor = $this->resolveActor('admin'));
-        $actor->userSetting->update(['attach_to_users_on_applications_created' => 1]);
-        $actor->load('groups');
+        /** @var \App\User $actor */
+        $actor = tap($this->resolveActor('admin'), function (User $actor) {
+            Passport::actingAs($actor = $this->resolveActor('admin'));
 
-        /** @var \App\User $user */
-        $user = FactoryHelpers::factory('users')->state('active')->create();
-        $user->groups()->attach($actor->groups->first()->getKey());
-
-        $response = $this
-            ->withoutExceptionHandling()
-            ->postJson(route('run-service', 'lixi-transaction'), [
-                'lixi' => $this->fixture('lixi/package/mycrm-2521439'),
-                'groups' => [
-                    'id' => $user->groups->first()->getKey(),
-                ],
-                'users' => [
-                    'id' => $user->getKey(),
-                ],
-            ])
-            ->assertCreated();
-
-        tap(
-            Resources::getModel('applications')->with('owner.groups')->firstWhere('guid', $response->json('application.guid')),
-            function (Application $application) use ($actor, $user) {
-                $this->assertTrue($application->owner->is($user));
-                $this->assertTrue($application->group->is($user->groups->first()));
-
-                $this->assertSame(1, $application->users()->where('user_id', $user->getKey())->count());
-                $this->assertSame(1, $application->users()->where('user_id', $actor->getKey())->count());
-            }
-        );
-
-        Event::assertDispatched(TriggeredService::class, function (TriggeredService $event) {
-            return $event->eventName === 'run.lixiTransaction';
+            $actor->load('groups');
         });
-    }
 
-    /** @test */
-    public function it_only_attaches_the_request_user_if_the_setting_is_enabled()
-    {
-        Event::fake(TriggeredService::class);
-
-        /* @var \App\User $actor */
-        Passport::actingAs($actor = $this->resolveActor('admin'));
-        $actor->userSetting->update(['attach_to_users_on_applications_created' => 0]);
-        $actor->load('groups');
-
-        /** @var \App\User $user */
-        $user = FactoryHelpers::factory('users')->state('active')->create();
-        $user->groups()->attach($actor->groups->first()->getKey());
-
-        $response = $this
-            ->withoutExceptionHandling()
+        $this
             ->postJson(route('run-service', 'lixi-transaction'), [
                 'lixi' => $this->fixture('lixi/package/mycrm-2521439'),
                 'groups' => [
-                    'id' => $user->groups->first()->getKey(),
-                ],
-                'users' => [
-                    'id' => $user->getKey(),
+                    'id' => $actor->groups->first()->getKey(),
                 ],
             ])
             ->assertCreated();
-
-        tap(
-            Resources::getModel('applications')->with('owner.groups')->firstWhere('guid', $response->json('application.guid')),
-            function (Application $application) use ($actor) {
-                $this->assertSame(0, $application->users()->where('user_id', $actor->getKey())->count());
-            }
-        );
 
         Event::assertDispatched(TriggeredService::class, function (TriggeredService $event) {
             return $event->eventName === 'run.lixiTransaction';
@@ -124,21 +67,17 @@ class LixiTransactionServiceTest extends TenantedTestCase
                 'groups' => [
                     'id' => $actor->groups->first()->getKey(),
                 ],
-                'users' => [
-                    'id' => $actor->getKey(),
-                ],
             ])
             ->assertCreated();
 
         /** @var \App\Models\Application\Application $application */
         $application = Resources::getModel('applications')
-            ->with('loan', 'owner')
+            ->with('loan')
             ->firstWhere('guid', $response->json('application.guid'));
 
-        tap($application, function (Application $application) use ($actor) {
-            $this->assertTrue($actor->is($application->owner));
-            $this->assertSame(LoanType::assetFinance()->value, $application->loan->loan_type);
-            $this->assertSame(LoanKind::individual()->value, $application->loan->kind_id);
+        tap($application->loan, function (Loan $loan) {
+            $this->assertSame(LoanType::assetFinance()->value, $loan->loan_type);
+            $this->assertSame(LoanKind::individual()->value, $loan->kind_id);
         });
     }
 
@@ -170,9 +109,6 @@ class LixiTransactionServiceTest extends TenantedTestCase
                 'groups' => [
                     'id' => $actor->groups->firstWhere('name', 'My Group')->getKey(),
                 ],
-                'users' => [
-                    'id' => $actor->getKey(),
-                ],
             ])
             ->assertCreated();
 
@@ -203,9 +139,6 @@ class LixiTransactionServiceTest extends TenantedTestCase
                 'lixi' => $fixture,
                 'groups' => [
                     'id' => $actor->groups->first()->getKey(),
-                ],
-                'users' => [
-                    'id' => $actor->getKey(),
                 ],
             ])
             ->assertCreated();
@@ -253,9 +186,6 @@ class LixiTransactionServiceTest extends TenantedTestCase
                 'groups' => [
                     'id' => $actor->groups->firstWhere('name', 'My Group')->getKey(),
                 ],
-                'users' => [
-                    'id' => $actor->getKey(),
-                ],
             ])
             ->assertCreated();
 
@@ -289,9 +219,8 @@ class LixiTransactionServiceTest extends TenantedTestCase
         $this->assertSame(3, $application->incomes->count());
         $this->assertSame(1, $application->expenses->count());
         $this->assertSame(1, $application->occupancies->count());
-        $this->assertSame(1, $application->users->count());
 
-        // Don't store the package on successful ingest
+        // Don't store the pacakge on successful ingest
         Storage::assertMissing("lixi-request-{$response->headers->get('X-Request-ID')}");
     }
 }
