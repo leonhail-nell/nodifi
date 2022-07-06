@@ -126,36 +126,15 @@ class LixiTransactionValidationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_requires_a_user_be_present()
-    {
-        Passport::actingAs($actor = $this->resolveActor('admin'));
-
-        $this
-            ->postJson(route('run-service', 'lixi-transaction'), [
-                'lixi' => $this->fixture('lixi/package/mycrm-2521439'),
-                'groups' => [
-                    'id' => $actor->groups->first()->getKey(),
-                ],
-            ])
-            ->assertJsonValidationErrors('users.id')
-            ->assertStatus(422);
-    }
-
-    /** @test */
     public function it_requires_a_valid_group_that_can_own_applications_is_present()
     {
-        /* @var \App\User $actor */
-        Passport::actingAs($actor = $this->resolveActor('admin'));
+        Passport::actingAs($this->resolveActor('admin'));
 
         $this
-            ->withoutExceptionHandling()
             ->postJson(route('run-service', 'lixi-transaction'), [
                 'lixi' => $this->fixture('lixi/package/mycrm-2521439'),
                 'groups' => [
                     'id' => '9999999',
-                ],
-                'users' => [
-                    'id' => $actor->getKey(),
                 ],
             ])
             ->assertJsonValidationErrors('groups.id')
@@ -165,17 +144,13 @@ class LixiTransactionValidationTest extends TenantedTestCase
     /** @test */
     public function it_requires_that_the_group_id_is_an_integer()
     {
-        /* @var \App\User $actor */
-        Passport::actingAs($actor = $this->resolveActor('admin'));
+        Passport::actingAs($this->resolveActor('admin'));
 
         $this
             ->postJson(route('run-service', 'lixi-transaction'), [
                 'lixi' => $this->fixture('lixi/package/mycrm-2521439'),
                 'groups' => [
                     'id' => 'invalid',
-                ],
-                'users' => [
-                    'id' => $actor->getKey(),
                 ],
             ])
             ->assertJsonValidationErrors('groups.id')
@@ -199,9 +174,6 @@ class LixiTransactionValidationTest extends TenantedTestCase
                 'groups' => [
                     'id' => $group->getKey(),
                 ],
-                'users' => [
-                    'id' => $actor->getKey(),
-                ],
             ])
             ->assertJsonValidationErrors('groups.id')
             ->assertStatus(422);
@@ -213,17 +185,13 @@ class LixiTransactionValidationTest extends TenantedTestCase
         /** @var \App\Models\Application\Group $group */
         $group = FactoryHelpers::factory('groups')->state('can-own-applications')->create();
 
-        /* @var \App\User $actor */
-        Passport::actingAs($actor = $this->resolveActor('group_app_manager'));
+        Passport::actingAs($this->resolveActor('group_app_manager'));
 
         $this
             ->postJson(route('run-service', 'lixi-transaction'), [
                 'lixi' => $this->fixture('lixi/package/mycrm-2521439'),
                 'groups' => [
                     'id' => $group->getKey(),
-                ],
-                'users' => [
-                    'id' => $actor->getKey(),
                 ],
             ])
             ->assertForbidden();
@@ -236,7 +204,7 @@ class LixiTransactionValidationTest extends TenantedTestCase
         $group = FactoryHelpers::factory('groups')->state('can-own-applications')->create();
 
         /** @var \App\User $actor */
-        $actor = tap($this->resolveActor('tenant_app_manager'), fn (User $actor) => $actor->groups()->attach($group));
+        $actor = tap($this->resolveActor('group_app_manager'), fn (User $actor) => $actor->groups()->attach($group));
 
         Passport::actingAs($actor);
 
@@ -245,9 +213,6 @@ class LixiTransactionValidationTest extends TenantedTestCase
                 'lixi' => $this->fixture('lixi/package/mycrm-2521439'),
                 'groups' => [
                     'id' => $group->getKey(),
-                ],
-                'users' => [
-                    'id' => $actor->getKey(),
                 ],
             ])
             ->assertCreated();
