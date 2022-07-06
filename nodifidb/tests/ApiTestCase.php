@@ -3,9 +3,9 @@
 namespace Tests;
 
 use App\Http\Helpers\JsonApi\Resources;
-use App\Http\Helpers\Tests\FactoryHelpers;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Str;
+use Tests\Concerns\FactoryHelpers;
 
 abstract class ApiTestCase extends TenancyTestCase
 {
@@ -192,7 +192,7 @@ abstract class ApiTestCase extends TenancyTestCase
 
             $relatedResource = Resources::getResourceFromRelationship($resource, $relationship);
             $relatedRecords = FactoryHelpers::getRandomRecords($relatedResource, $count);
-            $relatedRecords = $relatedRecords ?: FactoryHelpers::makeResource($relatedResource, $count);
+            $relatedRecords = $relatedRecords ?: FactoryHelpers::makeResource($relatedResource, [], $count);
 
             if ($isManyRelationship) {
                 foreach ($relatedRecords as $record) {

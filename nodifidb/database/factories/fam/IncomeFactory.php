@@ -2,9 +2,9 @@
 
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 
-use App\Http\Helpers\Tests\FactoryHelpers as Helper;
 use App\Models\Application\Income;
 use Faker\Generator as Faker;
+use Tests\Concerns\FactoryHelpers;
 
 $factory->define(Income::class, function (Faker $faker) {
     return [
@@ -41,7 +41,7 @@ $factory->define(Income::class, function (Faker $faker) {
         'same_industry'                     => $faker->randomElement(config('values.boolean')),
         'self_employed_date_registered_abn' => $faker->date(),
         'self_employed_date_registered_gst' => $faker->date(),
-        'self_employed_gst_registered'      => $faker->randomElement(['yes', 'no']),
+        'self_employed_gst_registered'      => $faker->randomElement(config('values.boolean')),
         'start_date'                        => $faker->date(),
         'estimated_term_in_months'          => mt_rand(1, 12),
         'estimated_gap_before_in_weeks'     => mt_rand(10, 40),
@@ -49,28 +49,19 @@ $factory->define(Income::class, function (Faker $faker) {
     ];
 });
 
-$factory->afterMaking(Income::class, function ($resource) {
-    $resource->application()->associate(Helper::makeResource('applications'));
-});
+$factory->state(Income::class, 'with-application', fn () => [
+    'application_id' => FactoryHelpers::factory('applications'),
+]);
 
-$factory->afterCreating(Income::class, function ($resource) {
+$factory->state(Income::class, 'consumer-individual', fn () => [
+    'kind_id' => '12-28',
+    'income_situation' => 'Current',
+]);
 
-    // belongsTo
-    $resource->address()->associate(Helper::makeResource('addresses'));
-    $resource->kind()->associate(Helper::getRandomRecords('kinds', [
-        ['resource', 'incomes'],
-        ['parent_kind_id', '<>', null],
-    ]));
-
-    // morphedByMany
-    $resource->businesses()->save(Helper::makeResource('businesses'));
-    $resource->people()->save(Helper::makeResource('people'));
-
-    // morphToMany
-    $resource->assets()->save(Helper::makeResource('assets'));
-
-    // morphMany
-    $resource->validations()->save(Helper::makeResource('validations'));
-
-    $resource->save();
-});
+$factory
+    ->state(Income::class, 'null', [])
+    ->afterMakingState(Income::class, 'null', function (Income $income) {
+        foreach (array_keys($income->getAttributes()) as $attribute) {
+            $income->setAttribute($attribute, null);
+        }
+    });

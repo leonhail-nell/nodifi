@@ -12,19 +12,27 @@ class FlowStatus extends FlexModel
     protected $table = '{prefix}flow_statuses';
 
     protected $fillable = [
+        'entity_id',
+        'entity_type',
         'current_step',
-        'completed',
+        'completed'
     ];
 
     protected $casts = [
         'id'                       => 'integer',
         'application_id'           => 'integer',
         'flow_id'                  => 'integer',
+        'entity_id'                => 'integer',
+        'entity_type'              => 'string',
         'current_step'             => 'integer',
         'highest_step'             => 'integer',
         'completed'                => 'integer',
         'created_at'               => 'datetime',
         'updated_at'               => 'datetime',
+    ];
+
+    public static $excludeFromSchemaAttributes = [
+        'entity_type',
     ];
 
     protected const FOREIGN_KEY_NAME = 'flow_status_id';
@@ -46,6 +54,7 @@ class FlowStatus extends FlexModel
             'application'  => null,
             'flow'         => null,
             'stepStatuses' => 'step-statuses',
+            'entity'       => null
         ];
     }
 
@@ -67,6 +76,11 @@ class FlowStatus extends FlexModel
     public function stepStatuses()
     {
         return $this->hasMany("$this->modelPath\StepStatus");
+    }
+
+    public function entity()
+    {
+        return $this->morphTo('entity');
     }
 
     public static function createdEvent()

@@ -2,9 +2,9 @@
 
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 
-use App\Http\Helpers\Tests\FactoryHelpers as Helper;
 use App\Models\Application\Purchase;
 use Faker\Generator as Faker;
+use Tests\Concerns\FactoryHelpers;
 
 $factory->define(Purchase::class, function (Faker $faker) {
     return [
@@ -36,24 +36,39 @@ $factory->define(Purchase::class, function (Faker $faker) {
         'hours'                => $faker->randomDigit,
         'vendor_known'         => $faker->randomElement(config('values.boolean')),
         'vendor_name'          => $faker->word,
-        'vendor_phone'         => $faker->phoneNumber,
+        'vendor_phone'         => $faker->e164PhoneNumber,
     ];
 });
 
-$factory->afterMaking(Purchase::class, function ($resource) {
-    $resource->application()->associate(Helper::makeResource('applications'));
+$factory->state(Purchase::class, 'consumer-individual', function (Faker $faker) {
+    return [
+        'kind_id' => '9-2',
+        'purchase_price' => 55000,
+        'cash_deposit' => 10000,
+        'trade_in_amount' => 5000,
+        'trade_in_description' => 'Ford Ranger',
+        'payout_amount' => 2000,
+        'payout_to' => $faker->name(),
+        'required_loan_amount' => 42000,
+        'description' => $faker->sentence(),
+        'condition' => 'New',
+        'year_of_manufacture' => 2021,
+        'make' => 'HONDA',
+        'model' => 'CR-V',
+        'variant' => 'VTi (2WD) 5 SEATS',
+        'nvic' => '07T421',
+        'vendor_known' => 'No',
+    ];
 });
 
-$factory->afterCreating(Purchase::class, function ($resource) {
+$factory->state(Purchase::class, 'with-application', fn () => [
+    'application_id' => FactoryHelpers::factory('applications'),
+]);
 
-    // belongsTo
-    $resource->kind()->associate(Helper::getRandomRecords('kinds', [
-        ['resource', 'purchases'],
-        ['parent_kind_id', '<>', null],
-    ]));
-
-    // morphMany
-    $resource->validations()->save(Helper::makeResource('validations'));
-
-    $resource->save();
-});
+$factory
+    ->state(Purchase::class, 'null', [])
+    ->afterMakingState(Purchase::class, 'null', function (Purchase $purchase) {
+        foreach (array_keys($purchase->getAttributes()) as $attribute) {
+            $purchase->setAttribute($attribute, null);
+        }
+    });

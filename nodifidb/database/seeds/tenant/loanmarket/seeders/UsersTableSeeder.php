@@ -45,6 +45,27 @@ class UsersTableSeeder extends UserSeeder
             ];
         } else {
 
+            /**
+             *
+             * Groups
+             *
+             * Get the group ids via gorup slug, so we can relate users to those groups e.g.
+             * to relate a user to the 'nodifi' group:
+             *
+             * [
+             *     // ...
+             *    'groups'	=> $groupIds['nodifi'],
+             * ]
+             *
+             * If the group slugs passed to getIdsForGroupDependencies are not found, an error will be thrown
+             */
+
+            $groupIds = $this->getIdsForGroupDependencies([
+                'nodifi',
+                'loanmarket',
+                'nucleus',
+            ]);
+
             /*
              * note:
              * * Please ALWAYS ADD 'registered' role (5-1) to a new user.
@@ -74,20 +95,6 @@ class UsersTableSeeder extends UserSeeder
                     'username' 			=> 'jitterbit.user1',
                     'email'    			=> 'jitterbit.user1@nodifi.com.au',
                     'password' 			=> 'nW7qXzY16n#D',
-                    'roles'				=> ['5-1', '1-1'], // admin
-                    'user_settings'		=> [
-                        'bid' => 0,
-                        'b2b' => 1,
-                    ],
-                ],
-
-                // salesforce admin user
-
-                [
-                    'active'			=> '1',
-                    'username' 			=> 'salesforce.user1',
-                    'email'    			=> 'salesforce.user1@nodifi.com.au',
-                    'password' 			=> '9JijwYi;@:xz',
                     'roles'				=> ['5-1', '1-1'], // admin
                     'user_settings'		=> [
                         'bid' => 0,
@@ -189,6 +196,7 @@ class UsersTableSeeder extends UserSeeder
                         'bid' => 0,
                         'b2b' => 1,
                     ],
+                    'groups'			=> $groupIds['loanmarket'],
                 ],
                 // salesforce admin user
                 [
@@ -226,6 +234,7 @@ class UsersTableSeeder extends UserSeeder
                         'bid' => 1,
                         'b2b' => 1,
                     ],
+                    'groups'			=> $groupIds['loanmarket'],
                 ],
                 [
                     'active'			=> '1',
@@ -237,6 +246,327 @@ class UsersTableSeeder extends UserSeeder
                         'bid' => 1,
                         'b2b' => 1,
                     ],
+                    'groups'			=> $groupIds['loanmarket'],
+                ],
+
+                // user for loanmarket to give to a 3rd party for testing
+
+                [
+                    'active'			=> '1',
+                    'username' 			=> 'loanmarket.3p.user1',
+                    'email'    			=> 'loanmarket.3p.user1@nodifi.com.au',
+                    'password' 			=> 'QWR1eSd&##-[D}70',
+                    'roles'				=> ['5-1', '2-1'], // tenant-app-manager
+                    'user_settings'		=> [
+                        'bid' => 1,
+                        'b2b' => 1,
+                        "locked_rate" => 0,
+                        "locked_discount" => 0,
+                        "can_submit_app_own" => 1,
+                        "can_submit_app_others" => 1,
+                        "can_select_app_owner_own" => 1,
+                        "can_select_app_owner_others" => 1,
+                        "attach_to_users_on_applications_created" => 0,
+                        "attach_to_users_on_applications_updated" => 0,
+                    ],
+                ],
+
+                // codecheck
+
+                [
+                    'active'			=> '1',
+                    'username' 			=> 'codecheck.user1',
+                    'email'    			=> 'codecheck.user1@nodifi.com.au',
+                    'password' 			=> 'W5n5A3L?s!F0',
+                    'roles'				=> ['5-1', '2-1'], // tenant app manager
+                    'user_settings'		=> [
+                        'bid' => 0,
+                        'b2b' => 1,
+                        'can_submit_app_own' => 1,
+                        'can_submit_app_others' => 1,
+                        'can_select_app_owner_own' => 1,
+                        'can_select_app_owner_others' => 1,
+                    ],
+                    'groups'			=> $groupIds['loanmarket'],
+                ],
+
+                [
+                    'active'			=> '1',
+                    'username' 			=> 'codecheck.user2',
+                    'email'    			=> 'codecheck.user2@nodifi.com.au',
+                    'password' 			=> 'wCIW$6{3~SNQ',
+                    'roles'				=> ['5-1'], // user
+                    'user_settings'		=> [
+                        'bid' => 0,
+                        'b2b' => 1,
+                        'can_submit_app_own' => 1,
+                        'can_submit_app_others' => 1,
+                        'can_select_app_owner_own' => 1,
+                        'can_select_app_owner_others' => 1,
+                    ],
+                    'groups'			=> $groupIds['loanmarket'],
+                ],
+
+                // test users 1 - 10
+
+                [
+                    'active'			=> '1',
+                    'username' 			=> 'nodifi.user1',
+                    'email'    			=> 'nodifi.user1@nodifi.com.au',
+                    'password' 			=> 'eEG679cyX?ir',
+                    'roles'				=> ['5-1'],
+                    'user_settings'		=> [
+                        'bid' => 0,
+                        'b2b' => 1,
+                    ],
+                    'groups'			=> $groupIds['nodifi'],
+                ],
+                [
+                    'active'			=> '1',
+                    'username' 			=> 'nodifi.user2',
+                    'email'    			=> 'nodifi.user2@nodifi.com.au',
+                    'password' 			=> 'r1$~ajNj3,Z=',
+                    'roles'				=> ['5-1'],
+                    'user_settings'		=> [
+                        'bid' => 0,
+                        'b2b' => 1,
+                    ],
+                    'groups'			=> $groupIds['nodifi'],
+                ],
+                [
+                    'active'			=> '1',
+                    'username' 			=> 'nodifi.user3',
+                    'email'    			=> 'nodifi.user3@nodifi.com.au',
+                    'password' 			=> 'xO_-%bPx|3Tp',
+                    'roles'				=> ['5-1'],
+                    'user_settings'		=> [
+                        'bid' => 0,
+                        'b2b' => 1,
+                    ],
+                    'groups'			=> $groupIds['nodifi'],
+                ],
+                [
+                    'active'			=> '1',
+                    'username' 			=> 'nodifi.user4',
+                    'email'    			=> 'nodifi.user4@nodifi.com.au',
+                    'password' 			=> 'UHE35gZV(3C}',
+                    'roles'				=> ['5-1'],
+                    'user_settings'		=> [
+                        'bid' => 0,
+                        'b2b' => 1,
+                    ],
+                    'groups'			=> $groupIds['nodifi'],
+                ],
+                [
+                    'active'			=> '1',
+                    'username' 			=> 'nodifi.user5',
+                    'email'    			=> 'nodifi.user5@nodifi.com.au',
+                    'password' 			=> 'R<%(W!5}h>DG',
+                    'roles'				=> ['5-1'],
+                    'user_settings'		=> [
+                        'bid' => 0,
+                        'b2b' => 1,
+                    ],
+                    'groups'			=> $groupIds['nodifi'],
+                ],
+                [
+                    'active'			=> '1',
+                    'username' 			=> 'nodifi.user6',
+                    'email'    			=> 'nodifi.user6@nodifi.com.au',
+                    'password' 			=> 'Fhk;SAPID)d7',
+                    'roles'				=> ['5-1'],
+                    'user_settings'		=> [
+                        'bid' => 0,
+                        'b2b' => 1,
+                    ],
+                    'groups'			=> $groupIds['nodifi'],
+                ],
+                [
+                    'active'			=> '1',
+                    'username' 			=> 'nodifi.user7',
+                    'email'    			=> 'nodifi.user7@nodifi.com.au',
+                    'password' 			=> 'dG&Ot[2pNbNA',
+                    'roles'				=> ['5-1'],
+                    'user_settings'		=> [
+                        'bid' => 0,
+                        'b2b' => 1,
+                    ],
+                    'groups'			=> $groupIds['nodifi'],
+                ],
+                [
+                    'active'			=> '1',
+                    'username' 			=> 'nodifi.user8',
+                    'email'    			=> 'nodifi.user8@nodifi.com.au',
+                    'password' 			=> 'SwCm0ViInmE?',
+                        'roles'				=> ['5-1'],
+                        'user_settings'		=> [
+                        'bid' => 0,
+                        'b2b' => 1,
+                    ],
+                    'groups'			=> $groupIds['nodifi'],
+                ],
+                [
+                    'active'			=> '1',
+                    'username' 			=> 'nodifi.user9',
+                    'email'    			=> 'nodifi.user9@nodifi.com.au',
+                    'password' 			=> 'X1ODbCZY6[uH',
+                    'roles'				=> ['5-1'],
+                    'user_settings'		=> [
+                        'bid' => 0,
+                        'b2b' => 1,
+                    ],
+                    'groups'			=> $groupIds['nodifi'],
+                ],
+                [
+                    'active'			=> '1',
+                    'username' 			=> 'nodifi.user10',
+                    'email'    			=> 'nodifi.user10@nodifi.com.au',
+                    'password' 			=> 'E@0z>Ve0Y*%k',
+                    'roles'				=> ['5-1'],
+                    'user_settings'		=> [
+                        'bid' => 0,
+                        'b2b' => 1,
+                    ],
+                    'groups'			=> $groupIds['nodifi'],
+                ],
+
+                // test users 11 - 20
+
+                [
+                    'active'			=> '1',
+                    'username' 			=> 'nodifi.user11',
+                    'email'    			=> 'nodifi.user11@nodifi.com.au',
+                    'password' 			=> 'SwCm0ViInmE?',
+                    'roles'				=> ['5-1'],
+                    'user_settings'		=> [
+                        'bid' => 1, // bid user (chris requested this)
+                        'b2b' => 1,
+                    ],
+                    'groups'			=> $groupIds['nodifi'],
+                ],
+                [
+                    'active'			=> '1',
+                    'username' 			=> 'nodifi.user12',
+                    'email'    			=> 'nodifi.user12@nodifi.com.au',
+                    'password' 			=> 'eP/6m`2Dye><',
+                    'roles'				=> ['5-1'],
+                    'user_settings'		=> [
+                        'bid' => 0,
+                        'b2b' => 1,
+                    ],
+                    'groups'			=> $groupIds['nodifi'],
+                ],
+                [
+                    'active'			=> '1',
+                    'username' 			=> 'nodifi.user13',
+                    'email'    			=> 'nodifi.user13@nodifi.com.au',
+                    'password' 			=> 'AfW~13cpxTYE',
+                    'roles'				=> ['5-1'],
+                    'user_settings'		=> [
+                        'bid' => 0,
+                        'b2b' => 1,
+                    ],
+                    'groups'			=> $groupIds['nodifi'],
+                ],
+                [
+                    'active'			=> '1',
+                    'username' 			=> 'nodifi.user14',
+                    'email'    			=> 'nodifi.user14@nodifi.com.au',
+                    'password' 			=> 'xHcRbXM~!@1R',
+                    'roles'				=> ['5-1'],
+                    'user_settings'		=> [
+                        'bid' => 0,
+                        'b2b' => 1,
+                    ],
+                    'groups'			=> $groupIds['nodifi'],
+                ],
+                [
+                    'active'			=> '1',
+                    'username' 			=> 'nodifi.user15',
+                    'email'    			=> 'nodifi.user15@nodifi.com.au',
+                    'password' 			=> 'ZR5XB6E7V?yx',
+                    'roles'				=> ['5-1'],
+                    'user_settings'		=> [
+                        'bid' => 0,
+                        'b2b' => 1,
+                    ],
+                    'groups'			=> $groupIds['nodifi'],
+                ],
+                [
+                    'active'			=> '1',
+                    'username' 			=> 'nodifi.user16',
+                    'email'    			=> 'nodifi.user16@nodifi.com.au',
+                    'password' 			=> 'q#w42S#6GX=z',
+                        'roles'				=> ['5-1'],
+                        'user_settings'		=> [
+                        'bid' => 0,
+                        'b2b' => 1,
+                    ],
+                    'groups'			=> $groupIds['nodifi'],
+                ],
+                [
+                    'active'			=> '1',
+                    'username' 			=> 'nodifi.user17',
+                    'email'    			=> 'nodifi.user17@nodifi.com.au',
+                    'password' 			=> 'T@Y&972{C-^g',
+                    'roles'				=> ['5-1'],
+                    'user_settings'		=> [
+                        'bid' => 0,
+                        'b2b' => 1,
+                    ],
+                    'groups'			=> $groupIds['nodifi'],
+                ],
+                [
+                    'active'			=> '1',
+                    'username' 			=> 'nodifi.user18',
+                    'email'    			=> 'nodifi.user18@nodifi.com.au',
+                    'password' 			=> '1]a13ON*1^8]',
+                        'roles'				=> ['5-1'],
+                        'user_settings'		=> [
+                        'bid' => 0,
+                        'b2b' => 1,
+                    ],
+                    'groups'			=> $groupIds['nodifi'],
+                ],
+                [
+                    'active'			=> '1',
+                    'username' 			=> 'nodifi.user19',
+                    'email'    			=> 'nodifi.user19@nodifi.com.au',
+                    'password' 			=> 'SBbsD)8*TyfU',
+                    'roles'				=> ['5-1'],
+                    'user_settings'		=> [
+                        'bid' => 0,
+                        'b2b' => 1,
+                    ],
+                    'groups'			=> $groupIds['nodifi'],
+                ],
+                [
+                    'active'			=> '1',
+                    'username' 			=> 'nodifi.user20',
+                    'email'    			=> 'nodifi.user20@nodifi.com.au',
+                    'password' 			=> 'Dx:&k]T]5GGh',
+                        'roles'				=> ['5-1'],
+                        'user_settings'		=> [
+                        'bid' => 0,
+                        'b2b' => 1,
+                    ],
+                    'groups'			=> $groupIds['nodifi'],
+                ],
+
+                // nucleus
+
+                [
+                    'active'			=> '1',
+                    'username' 			=> 'nucleus.user1',
+                    'email'    			=> 'nucleus.user1@nodifi.com.au',
+                    'password' 			=> '4IHS-%9&X@HX',
+                    'roles'				=> ['5-1'], // user
+                    'user_settings'		=> [
+                        'bid' => 0,
+                        'b2b' => 1,
+                    ],
+                    'groups'			=> $groupIds['nucleus'],
+                    
                 ],
             ];
         }

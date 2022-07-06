@@ -1,0 +1,28 @@
+{
+  "context": {
+    "environment": {
+      "parameters": {
+        "nodifiUserData": {
+          "tenant": "{{ $tenant ?? ''}}",
+          "nodifiUsername": "{{ $username ?? ''}}",
+          "active": {{ $active ?? 'false'}}
+        },
+        "opportunityData": {
+          "Nodifi_Application_GUID__c": "{{ $guid ?? ''}}",
+          "Id": "{{ $opportunityId ?? ''}}",
+          "Primary_Applicant__r": {
+            "FirstName": "{{ $firstName ?? ''}}",
+            "LastName": "{{ $lastName ?? ''}}",
+            "MobilePhone": "{{ $mobilePhone ?? ''}}",
+            "Email": "{{ $email ?? ''}}",
+            "MailingStreet": "{{ $mailingStreet ?? ''}}",
+            "MailingCity": "{{ $mailingCity ?? ''}}",
+            "MailingState": "{{ $mailingState ?? ''}}",
+            "MailingPostalCode": "{{ $mailingPostalCode ?? ''}}",
+            "MailingCountry": "{{ $mailingCountry ?? ''}}"
+          }
+        }
+      }
+    }
+  }
+}

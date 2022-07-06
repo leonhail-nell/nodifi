@@ -26,60 +26,64 @@
 			<h4 class="item-title">Route Services</h3>
 
 			<div class="table-responsive mb-5">
-			    <table class="table table-striped table-sm">
-				   	<thead>
-				      <tr>
-				         <th>Example</th>
-				         <th>Description</th>
-				      </tr>
-				   	</thead>
-				   	<tbody>
-					  <tr>
-				         <td><span class="filter-example-request"><code>run/quote</code></span></td>
-				         <td><span class="filter-example-description">Runs the <code>quote</code> service on the request payload.</span></td>
-				      </tr>
-					  <tr>
-				         <td><span class="filter-example-request"><code>run/glasses-guide</code></span></td>
-				         <td><span class="filter-example-description">Runs the <code>glasses-guide</code> service on the request payload.</span></td>
-				      </tr>
+				<table class="table table-striped table-sm">
+					<thead>
+						<tr>
+							<th>Example</th>
+							<th>Description</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td><span class="filter-example-request"><code>run/quote</code></span></td>
+							<td><span class="filter-example-description">Runs the <code>quote</code> service on the request payload.</span></td>
+						</tr>
+						<tr>
+							<td><span class="filter-example-request"><code>run/glasses-guide</code></span></td>
+							<td><span class="filter-example-description">Runs the <code>glasses-guide</code> service on the request payload.</span></td>
+						</tr>
+						<tr>
+							<td><span class="filter-example-request"><code>run/init-data</code></span></td>
+							<td><span class="filter-example-description">Runs the <code>init-data</code> service on the request payload.</span></td>
+						</tr>
 					</tbody>
-			    </table>
-			 </div>
+				</table>
+			</div>
 
 			<h4 class="item-title">Query Services</h3>
 
 			<div class="table-responsive mb-5">
-			    <table class="table table-striped table-sm">
-				   	<thead>
-				      <tr>
-				         <th>Example</th>
-				         <th>Description</th>
-				      </tr>
-				   	</thead>
-				   	<tbody>
-					  <tr>
-				         <td><span class="filter-example-request"><code>quote-settings/1?run-quote</code></span></td>
-				         <td><span class="filter-example-description">Runs the <code>quote</code> service on the <code>quote-settings</code> record where id is 1.</span></td>
-				      </tr>
-					  <tr>
-				         <td><span class="filter-example-request"><code>applications/1?run-quote</code></span></td>
-				         <td><span class="filter-example-description">Runs the <code>quote</code> service on the <code>applications</code> record where id is 1.</span></td>
-				      </tr>
-					  <tr>
-				         <td><span class="filter-example-request"><code>applications/1?run-calculate</code></span></td>
-				         <td><span class="filter-example-description">Runs the <code>calculate</code> service on the <code>applications</code> record where id is 1.</span></td>
-				      </tr>
-					  <tr>
-				         <td><span class="filter-example-request"><code>leads/1?run-expand="consumer-individual"</code></span></td>
-				         <td><span class="filter-example-description">Runs the <code>expand</code> service. with the "consumer-individual" setting, on the <code>leads</code> record where id is 1.</span></td>
-				      </tr>
-					  <tr>
-				         <td><span class="filter-example-request"><code>applications/1?run-init-flow[flow]="b2c-consumer-asset-3"</code></span></td>
-				         <td><span class="filter-example-description">Runs the <code>init-flow[flow]</code> service. with the "b2c-consumer-asset-3" setting, on the <code>applications</code> record where id is 1.</span></td>
-				      </tr>
+				<table class="table table-striped table-sm">
+					<thead>
+						<tr>
+							<th>Example</th>
+							<th>Description</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td><span class="filter-example-request"><code>quote-settings/1?run-quote</code></span></td>
+							<td><span class="filter-example-description">Runs the <code>quote</code> service on the <code>quote-settings</code> record where id is 1.</span></td>
+						</tr>
+						<tr>
+							<td><span class="filter-example-request"><code>applications/1?run-quote</code></span></td>
+							<td><span class="filter-example-description">Runs the <code>quote</code> service on the <code>applications</code> record where id is 1.</span></td>
+						</tr>
+						<tr>
+							<td><span class="filter-example-request"><code>applications/1?run-calculate</code></span></td>
+							<td><span class="filter-example-description">Runs the <code>calculate</code> service on the <code>applications</code> record where id is 1.</span></td>
+						</tr>
+						<tr>
+							<td><span class="filter-example-request"><code>leads/1?run-expand="consumer-individual"</code></span></td>
+							<td><span class="filter-example-description">Runs the <code>expand</code> service. with the "consumer-individual" setting, on the <code>leads</code> record where id is 1.</span></td>
+						</tr>
+						<tr>
+							<td><span class="filter-example-request"><code>applications/1?run-init-statuses[flow]="b2c-consumer-asset-3"</code></span></td>
+							<td><span class="filter-example-description">Runs the <code>init-statuses[flow]</code> service. with the "b2c-consumer-asset-3" setting, on the <code>applications</code> record where id is 1.</span></td>
+						</tr>
 					</tbody>
-			    </table>
-			 </div>
+				</table>
+			</div>
 
 			<h4 class="item-title">More Info on Services</h3>
 

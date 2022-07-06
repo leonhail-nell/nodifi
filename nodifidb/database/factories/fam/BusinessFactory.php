@@ -2,10 +2,9 @@
 
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 
-use App\Http\Helpers\Tests\FactoryHelpers;
-use App\Http\Helpers\Tests\FactoryHelpers as Helper;
 use App\Models\Application\Business;
 use Faker\Generator as Faker;
+use Tests\Concerns\FactoryHelpers;
 
 $factory->define(Business::class, function (Faker $faker) {
     return [
@@ -17,42 +16,21 @@ $factory->define(Business::class, function (Faker $faker) {
         'nature_of_business'           => $faker->name,
         'date_registered_abn'          => $faker->date(),
         'date_registered_gst'          => $faker->date(),
-        'gst_registered'               => $faker->randomElement(['yes', 'no']),
-        'deposit_available'            => $faker->randomElement(['yes', 'no']),
-        'last_tax_return_available'    => $faker->randomElement(['yes', 'no']),
-        'cash_flow_forecast_available' => $faker->randomElement(['yes', 'no']),
+        'gst_registered'               => $faker->randomElement(config('values.boolean')),
+        'deposit_available'            => $faker->randomElement(config('values.boolean')),
+        'last_tax_return_available'    => $faker->randomElement(config('values.boolean')),
+        'cash_flow_forecast_available' => $faker->randomElement(config('values.boolean')),
     ];
 });
 
-$factory->afterMaking(Business::class, function ($resource) {
-    $resource->application()->associate(Helper::makeResource('applications'));
-});
+$factory->state(Business::class, 'with-application', fn () => [
+    'application_id' => FactoryHelpers::factory('applications'),
+]);
 
-$factory->afterCreating(Business::class, function ($resource) {
-
-    // belongsTo
-    $resource->kind()->associate(Helper::getRandomRecords('kinds', [
-        ['resource', 'businesses'],
-        ['parent_kind_id', '<>', null],
-    ]));
-
-    // morphedByMany
-    $resource->addresses()->save(Helper::makeResource('addresses'));
-    $resource->incomes()->save(Helper::makeResource('incomes'));
-    $resource->assets()->save(Helper::makeResource('assets'));
-    $resource->liabilities()->save(Helper::makeResource('liabilities'));
-    $resource->expenses()->save(Helper::makeResource('expenses'));
-
-    // ! [FLEX1-569]
-    // $resource->people()->save(Helper::makeResource('people'));
-    // $resource->businesses()->save(Helper::makeResource('businesses'));
-    // $resource->parentBusinesses()->save(Helper::makeResource('businesses'));
-    // $resource->parentLoans()->save(Helper::makeResource('loans'));
-    $resource->parentParts()->save(FactoryHelpers::makePart('parent', 'loans'));
-    $resource->childParts()->save(FactoryHelpers::makePart('child', 'businesses'));
-
-    // morphMany
-    $resource->validations()->save(Helper::makeResource('validations'));
-
-    $resource->save();
-});
+$factory
+    ->state(Business::class, 'null', [])
+    ->afterMakingState(Business::class, 'null', function (Business $business) {
+        foreach (array_keys($business->getAttributes()) as $attribute) {
+            $business->setAttribute($attribute, null);
+        }
+    });

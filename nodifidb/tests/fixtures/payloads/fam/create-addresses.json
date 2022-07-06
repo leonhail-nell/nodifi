@@ -1,0 +1,24 @@
+{
+    "type": "addresses",
+    @unless (isset($attributes))
+    "attributes": {
+        "street_number": "123",
+        "street_name": "Elephant Street",
+        "street_type": "Street",
+        "suburb": "Springfield",
+        "state": "South Australia",
+        "postcode": "1234",
+        "country": "Australia"
+    },
+    @else
+    "attributes": @json($attributes),
+    @endunless
+    "relationships": {
+        "application": {
+            "data": {
+                "type": "applications",
+                "id": "{{ $applicationId }}"
+            }
+        }
+    }
+}

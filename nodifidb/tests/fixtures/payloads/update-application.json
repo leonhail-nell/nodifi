@@ -1,0 +1,19 @@
+{
+    "type": "applications",
+    "id": "{{ $applicationId }}",
+    "attributes": {},
+    @unless (isset($relationships))
+    "relationships": {
+        "people": {
+            "data": [
+                {
+                    "type": "people",
+                    "id": "{{ $personId }}"
+                }
+            ]
+        }
+    }
+    @else
+    "relationships": @json($relationships)
+    @endunless
+}

@@ -4,6 +4,16 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Mail Enabled
+    |--------------------------------------------------------------------------
+    | Toggle to trigger the email or not.
+    |
+    */
+
+    'enabled' => env('MAIL_ENABLED', 'true'),
+
+    /*
+    |--------------------------------------------------------------------------
     | Mail Driver
     |--------------------------------------------------------------------------
     |
@@ -114,6 +124,16 @@ return [
         'pls' => [
             'address' => env('MAIL_FROM_ADDRESS', 'positivelendingsolutions@nodifi.com'),
             'name' => env('MAIL_FROM_NAME', 'Positive Lending Solutions'),
+        ],
+
+        'medezi' => [
+            'address' => env('MAIL_FROM_ADDRESS', 'medezi@nodifi.com'),
+            'name' => env('MAIL_FROM_NAME', 'Medezi'),
+        ],
+
+        'anchor' => [
+            'address' => env('MAIL_FROM_ADDRESS', 'anchor@nodifi.com'),
+            'name' => env('MAIL_FROM_NAME', 'Anchor Nodifi'),
         ],
 
     ],

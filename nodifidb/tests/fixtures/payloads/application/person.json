@@ -1,0 +1,53 @@
+{
+    "type": "people",
+    "attributes": {
+        "first-name": "John",
+        "last-name": "Smith",
+        "date-of-birth": "1990-05-05",
+        "marital-status": "Single",
+        "number-of-dependants": "0",
+        "mobile-phone": "0413688492",
+        "other-phone": "0413688492",
+        "email": "johnsmith@emailaddress.com",
+        "primary-country-of-citizenship": "Australia",
+        "secondary-country-of-citizenship": "Australia",
+        "previous-bankrupt": "No",
+        "medicare-number": "1234567890",
+        "drivers-licence-number": "C1001",
+        "drivers-licence-state": "Tasmania",
+        "drivers-licence-card-number": "3",
+        "drivers-licence-expiry": "2027-05-01",
+        "passport-number": "PT89172346",
+        "passport-expiry": "2022-02-15",
+        "gender": "Male",
+        "credit-status": "No Infringements"
+    },
+    "relationships": {
+        "application": {
+            "data": {
+                "type": "applications",
+                "id": "{{ $applicationId }}"
+            }
+        },
+        "kind": {
+            "data": {
+                "type": "kinds",
+                "id": "{{ $kindId }}"
+            }
+        }
+        @isset($incomes)
+        ,
+        "incomes": {
+            "data": [
+                @foreach ($incomes as $incomeId)
+                {
+                    "type": "incomes",
+                    "id": "{{ $incomeId }}"
+                }
+                @unless($loop->last),@endunless
+                @endforeach
+            ]
+        }
+        @endisset
+    }
+}

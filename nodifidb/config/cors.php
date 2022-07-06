@@ -8,6 +8,8 @@ $allowedOrigins = [
     '*.nodifi.com.au',
     '*.positivelendingsolutions.com.au',
     '*.onlineloans.com.au',
+    // dave: temporary, for AWS migration testing
+    '*.4nodificloud.com',
 ];
 
 // add dev/local origins when on dev envs (note: sometimes local clients connect to dev envs)
@@ -24,6 +26,11 @@ if (env('APP_ENV') != 'production') {
         '*.2nodificloud.com',
         '*.3nodificloud.com',
         '*.dev-nodifi.com.au',
+        'medezi.1nodificloud.com',
+        'medezi.2nodificloud.com',
+        'medezi.3nodificloud.com',
+        'medezi.dev-nodifi.com.au',
+        ...explode(',', env('NC_ALLOWED_ORIGINS')),
     ]);
 }
 

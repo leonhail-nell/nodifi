@@ -96,7 +96,7 @@
 				         <td><span class="filter-example-description">Filters for assets that belong to application id 88 or 99. Note that <code>application</code> is the name of the relationship on the <code>assets</code> resource, as opposed to being the related resource name <code>applications</code></span></td>
 				      </tr>
 					  <tr>
-				         <td><span class="filter-example-request"><code>application?filter[]=[users.username=mike123]</code></span></td>
+				         <td><span class="filter-example-request"><code>applications?filter[]=[users.username=mike123]</code></span></td>
 				         <td><span class="filter-example-description">Filters for applications that belong to a user with username <code>mike123</code>.
 				      </tr>
 					  <tr>
@@ -128,8 +128,8 @@
 				         <td><span class="filter-example-description">Filters for occupancies that have a start date <strong>later than</strong> 2020-01-01</span></td>
 				      </tr>
 					  <tr>
-				         <td><span class="filter-example-request"><code>occupancies?filter[]=[start-date>2020-02-29;end-date=null;occupancy-situation!=Renting]</code></span></td>
-				         <td><span class="filter-example-description">Filters for occupancies that have a start date <strong>later than</strong> 2020-02-29 <strong>AND</strong> without an end date <strong>AND</strong> occupancy situation that <strong>IS NOT</strong> Renting</span></td>
+				         <td><span class="filter-example-request"><code>occupancies?filter[]=[start-date>2020-02-29;end-date=null;residential-category!=Renting]</code></span></td>
+				         <td><span class="filter-example-description">Filters for occupancies that have a start date <strong>later than</strong> 2020-02-29 <strong>AND</strong> without an end date <strong>AND</strong> residential category that <strong>IS NOT</strong> Renting</span></td>
 				      </tr>
 					  <tr>
 				         <td><span class="filter-example-request"><code>users?filter[]=[email~gmail]</code></span></td>

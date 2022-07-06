@@ -1,42 +1,31 @@
 <?php
 
-use App\Http\Helpers\Tests\FactoryHelpers as Helper;
+/** @var \Illuminate\Database\Eloquent\Factory $factory */
+
 use App\Models\Application\Address;
 use Faker\Generator as Faker;
+use Tests\Concerns\FactoryHelpers;
 
 $factory->define(Address::class, function (Faker $faker) {
     return [
-        'street_number' => $faker->randomDigit,
-        'street_name' => $faker->streetName,
-        'street_type' => $faker->streetSuffix,
-        'suburb' => $faker->city,
-        'state' => $faker->state,
-        'postcode' => $faker->postcode,
-        'country' => $faker->country,
+        'street_number' => $faker->randomDigit(),
+        'street_name' => $faker->streetName(),
+        'street_type' => $faker->streetSuffix(),
+        'suburb' => $faker->randomElement(['Norwood', 'Edwardstown', 'Netley']),
+        'state' => 'South Australia',
+        'postcode' => '5000',
+        'country' => 'Australia',
     ];
 });
 
-$factory->afterMaking(Address::class, function ($resource) {
-    $resource->application()->associate(Helper::makeResource('applications'));
-});
+$factory->state(Address::class, 'with-application', fn () => [
+    'application_id' => FactoryHelpers::factory('applications'),
+]);
 
-$factory->afterCreating(Address::class, function ($resource, $faker) {
-
-    // belongsTo
-    $resource->location()->associate(Helper::makeResource('locations'));
-
-    // hasMany
-    $resource->references()->save(Helper::makeResource('references'));
-    $resource->assets()->save(Helper::makeResource('assets'));
-    $resource->expenses()->save(Helper::makeResource('expenses'));
-    $resource->incomes()->save(Helper::makeResource('incomes'));
-    $resource->occupancies()->save(Helper::makeResource('occupancies'));
-
-    // morphedByMany
-    $resource->businesses()->save(Helper::makeResource('businesses'));
-
-    // morphMany
-    $resource->validations()->save(Helper::makeResource('validations'));
-
-    $resource->save();
-});
+$factory
+    ->state(Address::class, 'null', [])
+    ->afterMakingState(Address::class, 'null', function (Address $address) {
+        foreach (array_keys($address->getAttributes()) as $attribute) {
+            $address->setAttribute($attribute, null);
+        }
+    });

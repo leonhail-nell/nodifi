@@ -2,221 +2,107 @@
 
 namespace Tests\Unit\Validators;
 
-use App\Http\Helpers\Console;
 use App\Http\Helpers\JsonApi\Resources;
-use App\Http\Helpers\Tests\FactoryHelpers;
-use Tests\TenancyTestCase;
+use App\Models\Application\Asset;
+use App\Models\Application\Kind;
+use App\Models\Application\ValidationRule;
+use App\Nodifi\ValidationEngine\ValidatorInterface;
+use App\Nodifi\ValidationEngine\Validators\RelatedRequiredByKindsValidator;
+use Tests\Concerns\FactoryHelpers;
+use Tests\TenantedTestCase;
 
-class RelatedRequiredByKindsTest extends TenancyTestCase
+class RelatedRequiredByKindsTest extends TenantedTestCase
 {
-    // See other Variables in Parent Class
+    private ValidationRule $rule;
 
-    /**
-     * Can be set to refresh / delete
-     * null - recreates database. basically cleans it up
-     * retain - retains data
-     * delete - deletes tenant and database.
-     */
-    protected $databaseSetting;
-    // Sometimes there's an issue where there are too many db connections,
-    // Set this to true if you encouter it.
-    protected $persistentConnection = false;
-    // Add other seeders to be run on tenant here
-    protected $seeders = ['KindsTableSeeder' /* 'FieldsTableSeeder', 'ValidationRulesTableSeeder' */];
+    /** @param string[] */
+    private array $validatableKinds = ['10-14', '10-16'];
 
-    protected $debug = false;
+    private Kind $kinds;
 
-    private $validatorPath = '\\App\\Nodifi\\ValidationEngine\\Validators\\';
-    private $validatorName = 'RelatedRequiredByKinds';
+    private ValidatorInterface $validator;
 
-    // This runs every for testFunction
-    public function setUp(): void
+    protected function setUp(): void
     {
         parent::setUp();
-    }
 
-    // Add any one time initializations here
-    protected function init()
-    {
-    }
+        $this->kinds = Resources::getModel('kinds');
 
-    public function testStart()
-    {
-        $this->start();
-    }
+        $this->validator = new RelatedRequiredByKindsValidator;
 
-    // ****** Add your testFunctions here ******************************
-
-    public function testValidator()
-    {
-        $rule = Resources::getModel('validation-rules');
-
-        $resource = 'assets';
-        $relatedResource = 'businesses';
-        $relationship = 'businesses';
-        $min = 2;
-        $max = 4;
-        $validatableKinds = ['10-14', '10-16'];
-
-        $rule->id = 'test-29';
-        $rule->resource = $resource;
-        $rule->active = '1';
-        $rule->strict = '0';
-        $rule->level = 'record';
-        $rule->value = 'validator';
-        $rule->name = 'related_required_by_kinds_unit_test_validator';
-        //$rule->name      = 'investment_property_owner_occupied_address_required';
-        $rule->validator = $this->validatorName;
-        $rule->data = [
-            'validatable' => ['kinds' =>  $validatableKinds],
-            'related' => [
-                'relationship' => $relationship,
-                'min' => $min,
-                'max' => $max,
-            ],
-        ];
-
-        $rule->save();
-
-        $validator = $this->getValidatorClass();
-
-        Console::logTitle($this->validatorName);
-
-        $validatable_kinds_string = implode(',', $validatableKinds);
-
-        // Passing scenario
-        Console::logScenario("Passing scenario - Has validatable of kinds $validatable_kinds_string with related record count within $min and $max records");
-
-        $expectedResult = true; // pass
-
-        $kinds = Resources::getClass('kinds');
-
-        $passingRecord = FactoryHelpers::makeResource($resource);
-        $passingRecord->kind()->associate($kinds::resource('assets', 14))->save();
-
-        for ($count = 1; $count <= $min + 1; $count++) {
-            $relatedRecord = FactoryHelpers::makeResource($relatedResource);
-            $passingRecord->$relationship()->save($relatedRecord);
-        }
-
-        $result = $validator->validate($passingRecord, $rule);
-
-        $output = $this->makeOutput($resource, $passingRecord, $relationship);
-        //$output[$relationship] = $passingRecord->$relationship()->get();
-
-        Console::logRule($resource, $rule);
-        Console::logResult($output, $result, $expectedResult);
-
-        $this->assertEquals($expectedResult, $result);
-
-        // ----------------------
-
-        Console::logScenario("Passing scenario - testing validatable kind(s) other than kind(s) $validatable_kinds_string [validation should pass, as validatable does not match a kind]");
-
-        $passingRecord = FactoryHelpers::makeResource($resource);
-        $passingRecord->kind()->associate($kinds::resource('expenses', 18))->save();
-
-        /*
-
-                // In this test, we're testing that validatables pass unconditionally (if they do not match any kinds in the validatable.kind data)
-                // So to isolate this logic, we want the test to otherwise fail, hence we do not add any related resources.
-                // e.g. even though the validator is expecting min 2 of resources (and this validatable has 0), the validatable is not of the kind that is under validation, so it passes by default.
-
-                for($count = 1; $count <= $min + 1; $count++)
-                {
-                    $relatedRecord = FactoryHelpers::makeResource($relatedResource);
-                    $passingRecord->$relationship()->save($relatedRecord);
-                }
-        */
-
-        $result = $validator->validate($passingRecord, $rule);
-
-        $output = $this->makeOutput($resource, $passingRecord, $relationship);
-        //$output[$relationship] = $passingRecord->$relationship()->get();
-
-        Console::logRule($resource, $rule);
-        Console::logResult($output, $result, $expectedResult);
-
-        $this->assertEquals($expectedResult, $result);
-
-        // Failing scenario
-
-        $expectedResult = false; // fail
-
-        // ----------------------
-
-        Console::logScenario("Failing scenario - testing for validatable kind(s) $validatable_kinds_string related.min [Has less than $min related records]");
-
-        $failingRecord = FactoryHelpers::makeResource($resource);
-        $failingRecord->kind()->associate($kinds::resource('assets', 14))->save();
-
-        for ($count = 1; $count <= $min - 1; $count++) {
-            $relatedRecord = FactoryHelpers::makeResource($relatedResource);
-            $failingRecord->$relationship()->save($relatedRecord);
-        }
-
-        $result = $validator->validate($failingRecord, $rule);
-
-        $output = $this->makeOutput($resource, $failingRecord, $relationship);
-        //$output[$relationship] = $failingRecord->$relationship()->get();
-
-        Console::logRule($resource, $rule);
-        Console::logResult($output, $result, $expectedResult);
-
-        $this->assertEquals($expectedResult, $result);
-
-        // ----------------------
-
-        Console::logScenario("Failing scenario - testing for validatable kind(s) $validatable_kinds_string related.max [Has more than $max related records]");
-
-        $failingRecord = FactoryHelpers::makeResource($resource);
-        $failingRecord->kind()->associate($kinds::resource('assets', 14))->save();
-
-        for ($count = 1; $count <= $max + 1; $count++) {
-            $relatedRecord = FactoryHelpers::makeResource($relatedResource);
-            $failingRecord->$relationship()->save($relatedRecord);
-        }
-
-        $result = $validator->validate($failingRecord, $rule);
-
-        $output = $this->makeOutput($resource, $failingRecord, $relationship);
-        //$output[$relationship] = $failingRecord->$relationship()->get();
-
-        Console::logRule($resource, $rule);
-        Console::logResult($output, $result, $expectedResult);
-
-        $this->assertEquals($expectedResult, $result);
-    }
-
-    // ************************************************************
-
-    public function testEnd()
-    {
-        $this->end();
-    }
-
-    private function getValidatorClass()
-    {
-        if (is_null($this->validatorName)) {
-            dd('Please set $validatorName in your test!');
-        }
-
-        $class = $this->validatorPath.$this->validatorName.'Validator';
-
-        return new $class();
-    }
-
-    private function makeOutput($resource, $record, $relationship)
-    {
-        return [
-            $resource => [
-                'id' => $record->id,
-                'kind_id' => $record->kind()->first()->id,
-                $relationship => [
-                    'count' => $record->$relationship()->get()->count(),
-                    'ids' => $record->$relationship()->get()->pluck('id'),
+        $this->rule = tap(FactoryHelpers::factory('validation-rules')->create([
+            'id' => 'test-29',
+            'resource' => 'assets',
+            'active' => '1',
+            'strict' => '0',
+            'level' => 'record',
+            'value' => 'validator',
+            'name' => 'related_required_by_kinds_unit_test_validator',
+            'validator' => class_basename(RelatedRequiredByKindsValidator::class),
+            'data' => [
+                'validatable' => ['kinds' =>  $this->validatableKinds],
+                'related' => [
+                    'relationship' => 'businesses',
+                    'min' => 2,
+                    'max' => 4,
                 ],
             ],
-        ];
+        ]))->save();
+    }
+
+    /** @test */
+    public function it_has_valid_related_records_within_the_bound_range()
+    {
+        /** @var \App\Models\Application\Asset $asset */
+        $asset = tap(FactoryHelpers::factory('assets')->create(), function (Asset $asset) {
+            $asset->kind()->associate($this->kinds::resource('assets', 14))->save();
+        });
+
+        $asset->businesses()->saveMany(
+            FactoryHelpers::factory('businesses')->times(3)->make()
+        );
+
+        $this->assertTrue($this->validator->validate($asset, $this->rule));
+    }
+
+    /** @test */
+    public function it_has_valid_related_records_from_other_kind_group_as_kind_is_not_validated()
+    {
+        /** @var \App\Models\Application\Asset $asset */
+        $asset = tap(FactoryHelpers::factory('assets')->create(), function (Asset $asset) {
+            $asset->kind()->associate($this->kinds::resource('expenses', 18))->save();
+        });
+
+        $this->assertTrue($this->validator->validate($asset, $this->rule));
+    }
+
+    /** @test */
+    public function it_has_valid_related_records_below_the_minimum_required()
+    {
+        /** @var \App\Models\Application\Asset $asset */
+        $asset = tap(FactoryHelpers::factory('assets')->create(), function (Asset $asset) {
+            $asset->kind()->associate($this->kinds::resource('assets', 14))->save();
+        });
+
+        $asset->businesses()->save(
+            FactoryHelpers::factory('businesses')->make()
+        );
+
+        $this->assertFalse($this->validator->validate($asset, $this->rule));
+    }
+
+    /** @test */
+    public function it_has_valid_related_kinds_above_the_maximum_allowed()
+    {
+        /** @var \App\Models\Application\Asset $asset */
+        $asset = tap(FactoryHelpers::factory('assets')->create(), function (Asset $asset) {
+            $asset->kind()->associate($this->kinds::resource('assets', 14))->save();
+        });
+
+        $asset->businesses()->saveMany(
+            FactoryHelpers::factory('businesses')->times(5)->make()
+        );
+
+        $this->assertFalse($this->validator->validate($asset, $this->rule));
     }
 }

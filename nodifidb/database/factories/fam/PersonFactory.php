@@ -1,20 +1,10 @@
 <?php
 
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
-use App\Http\Helpers\Tests\FactoryHelpers as Helper;
+
 use App\Models\Application\Person;
 use Faker\Generator as Faker;
-
-/*
-|--------------------------------------------------------------------------
-| Model Factories
-|--------------------------------------------------------------------------
-|
-| This directory should contain each of the model factory definitions for
-| your application. Factories provide a convenient way to generate new
-| model instances for testing / seeding your application's database.
-|
-*/
+use Tests\Concerns\FactoryHelpers;
 
 $factory->define(Person::class, function (Faker $faker) {
     return [
@@ -22,61 +12,77 @@ $factory->define(Person::class, function (Faker $faker) {
         'middle_name'                      => $faker->lastName,
         'last_name'                        => $faker->lastName,
         'date_of_birth'                    => $faker->date(),
-        'marital_status'                   => $faker->randomElement(['single', 'married', 'divorced']),
+        'marital_status'                   => $faker->randomElement(config('values.marital_statuses')),
         'number_of_dependants'             => 0,
         'age_of_dependants'                => $faker->randomDigit,
         'mobile_phone'                     => $faker->phoneNumber,
         'other_phone'                      => $faker->phoneNumber,
         'email'                            => $faker->unique()->safeEmail,
-        'primary_country_of_citizenship'   => $faker->country,
-        'secondary_country_of_citizenship' => $faker->country,
+        'primary_country_of_citizenship'   => 'Australia',
+        'secondary_country_of_citizenship' => 'New Zealand',
         'visa_expiry_date'                 => $faker->date(),
-        'previous_bankrupt'                => $faker->randomElement(['yes', 'no']),
+        'previous_bankrupt'                => $faker->randomElement(config('values.boolean')),
         'bankruptcy_status'                => $faker->randomElement(['n/a', 'in progress']),
         'bankruptcy_declared_date'         => $faker->date(),
         'bankruptcy_discharge_date'        => $faker->date(),
         'medicare_number'                  => $faker->ean13,
-        'drivers_licence_state'            => $faker->state,
+        'drivers_licence_state'            => 'South Australia',
         'drivers_licence_number'           => $faker->ean8,
         'drivers_licence_card_number'      => $faker->isbn13,
         'drivers_licence_expiry'           => $faker->date(),
         'passport_number'                  => $faker->isbn13,
         'passport_expiry'                  => $faker->date(),
-        'gender'                           => $faker->randomElement(['Male', 'Female']),
-        'credit_status'                    => $faker->word,
-        'visa'                             => $faker->ean8,
+        'gender'                           => $faker->randomElement(config('values.genders')),
+        'credit_status'                    => 'No Infringements',
+        'visa'                             => '010',
     ];
 });
 
-$factory->afterMaking(Person::class, function ($resource) {
-    $resource->application()->associate(Helper::makeResource('applications'));
+$factory->state(Person::class, 'consumer-individual', fn () => [
+    'kind_id' => '4-2',
+    'first_name' => 'Jane',
+    'last_name' => 'Smith',
+    'date_of_birth' => '1990_05_05',
+    'marital_status' => 'Single',
+    'number_of_dependants' => '0',
+    'mobile_phone' => '0413688492',
+    'other_phone' => '0413688492',
+    'email' => 'johnsmith@emailaddress.com',
+    'primary_country_of_citizenship' => 'Australia',
+    'secondary_country_of_citizenship' => 'Australia',
+    'previous_bankrupt' => 'No',
+    'medicare_number' => '1234567890',
+    'drivers_licence_number' => 'C1001',
+    'drivers_licence_state' => 'Tasmania',
+    'drivers_licence_card_number' => '3',
+    'drivers_licence_expiry' => '2027_05_01',
+    'passport_number' => 'PT89172346',
+    'passport_expiry' => '2022_02_15',
+    'gender' => 'Male',
+    'credit_status' => 'No Infringements',
+    'comprehensive_credit_score' => '999',
+]);
+
+$factory->state(Person::class, 'unsure-credit', function (Faker $faker) {
+    return [
+        'credit_status' => 'Unsure',
+    ];
 });
 
-$factory->afterCreating(Person::class, function ($resource) {
-
-    // belongsTo
-    $resource->kind()->associate(Helper::getRandomRecords('kinds', [
-        ['resource', 'people'],
-        ['parent_kind_id', '<>', null],
-    ]));
-
-    // morphToMany
-    $resource->incomes()->save(Helper::makeResource('incomes'));
-    $resource->assets()->save(Helper::makeResource('assets'));
-    $resource->liabilities()->save(Helper::makeResource('liabilities'));
-    $resource->expenses()->save(Helper::makeResource('expenses'));
-
-    // hasMany
-    $resource->occupancies()->save(Helper::makeResource('occupancies'));
-
-    // morphedByMany
-    // ! [FLEX1-569]
-    // $resource->parentBusinesses()->save(Helper::makeResource('businesses'));
-    // $resource->parentLoans()->save(Helper::makeResource('loans'));
-    $resource->parentParts()->save(Helper::makePart('parent', 'businesses'));
-
-    // morphMany
-    $resource->validations()->save(Helper::makeResource('validations'));
-
-    $resource->save();
+$factory->state(Person::class, 'paid-infringements', function (Faker $faker) {
+    return [
+        'credit_status' => 'Paid Infringements',
+    ];
 });
+
+$factory->state(Person::class, 'with-application', fn () => [
+    'application_id' => FactoryHelpers::factory('applications'),
+]);
+
+$factory
+    ->state(Person::class, 'null', [])
+    ->afterMakingState(Person::class, 'null', function (Person $person) {
+        foreach (array_keys($person->getAttributes()) as $attribute) {
+            $person->setAttribute($attribute, null);
+        }
+    });

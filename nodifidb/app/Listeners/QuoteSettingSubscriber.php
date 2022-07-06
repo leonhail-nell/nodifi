@@ -43,7 +43,7 @@ class QuoteSettingSubscriber
      * lets process teh creation of templates
      */
     private function defaultQuotationTemplate($userId) {
-        Artisan::call('config:clear');
+        
          // lets pull the default values in config
          $configTemplates = config('quotesetting.templates');
 

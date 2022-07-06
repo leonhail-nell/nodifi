@@ -2,17 +2,17 @@
 
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 
-use App\Http\Helpers\Tests\FactoryHelpers;
-use App\Http\Helpers\Tests\FactoryHelpers as Helper;
 use App\Models\Application\Loan;
 use Faker\Generator as Faker;
+use Tests\Concerns\FactoryHelpers;
 
 $factory->define(Loan::class, function (Faker $faker) {
     return [
-        'lead_purpose'                     => $faker->word,
+        'lead_purpose'                     => 'Car Loan',
+        'loan_type'                        => 'Asset Finance',
         'lead_loan_amount'                 => $faker->randomFloat(),
         'client_ideal_repayment'           => $faker->randomFloat(),
-        'requested_payment_frequency'      => $faker->word,
+        'requested_payment_frequency'      => 'Weekly',
         'quoted_lender_selected'           => $faker->word,
         'quoted_term_months'               => $faker->randomDigit,
         'quoted_monthly_payments'          => $faker->randomFloat(),
@@ -26,42 +26,48 @@ $factory->define(Loan::class, function (Faker $faker) {
         'quoted_broker_fee'                => $faker->randomFloat(),
         'quoted_account_fee'               => $faker->randomFloat(),
         'submission_comments'              => $faker->sentence(),
-        'sale_type'                        => $faker->name,
+        'sale_type'                        => 'Dealer',
         'sum_purchase_price'               => $faker->randomFloat(),
         'bank_bsb_number'                  => $faker->word,
         'bank_account_name'                => $faker->word,
         'bank_account_number'              => $faker->word,
         'personal_loan_reason'             => $faker->randomElement(config('values.person_loan_reasons')),
         'requested_broker_fee'             => $faker->randomFloat(),
-        'requested_writing_rate'           => $faker->randomFloat(),
-        'customer_discount_rate'           => $faker->randomFloat(),
+        'requested_writing_rate'           => $faker->randomFloat(2, 0, 99),
+        'customer_discount_rate'           => $faker->randomFloat(2, 0, 99),
         'quoted_results'                   => $faker->text,
         'budgeted_payment_amount'          => $faker->randomFloat(),
         'finance_for_business_purposes'    => $faker->randomElement(config('values.boolean')),
     ];
 });
 
-$factory->afterMaking(Loan::class, function ($resource) {
-    $resource->application()->associate(Helper::makeResource('applications'));
-});
+$factory->state(Loan::class, 'consumer-individual', fn () => [
+    'kind_id' => '2-5',
+    'lead_loan_amount' => 32000,
+    'loan_type' => 'Asset Finance',
+    'requested_payment_frequency' => 'Monthly',
+    'quoted_lender_selected' => 'First Mac',
+    'quoted_term_months' => '36',
+    'quoted_payment_terms' => 'In Arrears',
+    'quoted_balloon' => 1,
+    'submission_comments' => 'Factory consumer application',
+    'sale_type' => 'Dealer',
+    'bank_bsb_number' => 123456,
+    'bank_account_name' => 'FactoryBank',
+    'bank_account_number' => 7890123,
+    'budgeted_payment_amount' => 29000,
+    'finance_for_business_purposes' => 'No',
+    'personal_loan_reason' => 'Motor or Leisure Vehicle',
+]);
 
-$factory->afterCreating(Loan::class, function ($resource) {
+$factory->state(Loan::class, 'with-application', fn () => [
+    'application_id' => FactoryHelpers::factory('applications'),
+]);
 
-    // belongsTo
-    $resource->kind()->associate(Helper::getRandomRecords('kinds', [
-        ['resource', 'loans'],
-        ['parent_kind_id', '<>', null],
-    ]));
-
-    // morphedToMany
-    // ! [FLEX1-569]
-    // $resource->businesses()->save(Helper::makeResource('businesses'));
-    // $resource->people()->save(Helper::makeResource('people'));
-    // $resource->references()->save(Helper::makeResource('references'));
-    $resource->childParts()->save(FactoryHelpers::makePart('child', 'businesses'));
-
-    // morphMany
-    $resource->validations()->save(Helper::makeResource('validations'));
-
-    $resource->save();
-});
+$factory
+    ->state(Loan::class, 'null', [])
+    ->afterMakingState(Loan::class, 'null', function (Loan $loan) {
+        foreach (array_keys($loan->getAttributes()) as $attribute) {
+            $loan->setAttribute($attribute, null);
+        }
+    });

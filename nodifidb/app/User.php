@@ -65,6 +65,11 @@ class User extends Authenticatable
         'saved'   => Saved::class,
     ];
 
+    public function nextId(): int
+    {
+        return static::max('id') + 1;
+    }
+
     public function getRelated()
     {
         return [
@@ -255,5 +260,15 @@ class User extends Authenticatable
         return $query->whereHas('groups', function ($query) use ($groups) {
             $query->whereIn('id', $groups);
         });
+    }
+
+    public function isB2b(): bool
+    {
+        return ($this->userSetting->b2b ?? 0) === 1;
+    }
+
+    public function isB2c(): bool
+    {
+        return ($this->userSetting->b2b ?? 0) === 0;
     }
 }

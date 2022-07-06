@@ -1,0 +1,23 @@
+{
+    "@ToBeSold": "No",
+    "@ToBeUsedAsSecurity": "No",
+    "@Type": "Other",
+    "@UniqueID": "FinancialInfo_7846757",
+    "EstimatedValue": {
+        "@EstimateBasis": "Applicant Estimate",
+        "@Value": 150.0
+    },
+    "OtherAsset": {
+        "@Description": "Vaccum",
+        "@Type": "Other"
+    },
+    "PercentOwned": {
+        "@Proportions": "Specified",
+        "Owner": [
+            {
+                "@Percent": 100.0,
+                "@x_Party": "Family_5163105"
+            }
+        ]
+    }
+}

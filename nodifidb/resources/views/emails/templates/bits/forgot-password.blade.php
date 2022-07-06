@@ -15,14 +15,14 @@
 		    <p><b>Name: </b> {{ $body['user-details']['username'] }} </p>
 		    <p><b>Email: </b> {{ $body['user-details']['email'] }} </p>
 
-		    @if(!isset($body['reset-url']))
+		    @if(!isset($body['url']))
 
 		    	<p><b>Reset Token: </b> {{ $body['token'] }} </p>
 
 		    @else
 
 		    	<a style="margin-top:30px; font-size:14px;font-family:Helvetica,Arial,sans-serif;font-weight:bold;color:#ffffff;text-decoration:none;background-color:#00a2ff;border-top:10px solid #00a2ff;border-bottom:10px solid #00a2ff;border-left:25px solid #00a2ff;border-right:25px solid #00a2ff;border-radius:6px;display:inline-block"
-			    href={{ $body['reset-url']."?token=".$body['token'] }}>
+					href="{{ $body['url'] }}">
 				    Reset Password
 				</a>
 

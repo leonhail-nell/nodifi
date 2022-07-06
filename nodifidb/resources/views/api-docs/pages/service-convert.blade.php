@@ -16,53 +16,53 @@
 			    <table class="table table-striped table-sm">
 				   	<thead>
 				      <tr>
-				         <th>Slug</th>
+				         <th>Application Type</th>
 				         <th>Description</th>
 				      </tr>
 				   	</thead>
 				   	<tbody>
 					  <tr>
-				         <td><span class="resource-endpoint"><code>consumer-individual</code></span></td>
+				         <td><span class="resource-endpoint"><code>Consumer Individual</code></span></td>
 				         <td><span class="resource-description">Consumer loan (Individual) with 1 Applicant, who is a person (Individual).</span></td>
 						 {{-- <td><a class="btn btn-tertiary" href="#consumer-individual">Go to Example</a></td> --}}
 				      </tr>
 					  <tr>
-				         <td><span class="resource-endpoint"><code>consumer-joint</code></span></td>
+				         <td><span class="resource-endpoint"><code>Consumer Joint</code></span></td>
 				         <td><span class="resource-description">Consumer loan (Individual) with 2 Applicants, who are people (Individuals).</span></td>
 						 {{-- <td><a class="btn btn-tertiary" href="#consumer-joint">Go to Example</a></td> --}}
 				      </tr>
 					  <tr>
-				         <td><span class="resource-endpoint"><code>consumer-individual-non-borrowing-spouse</code></span></td>
+				         <td><span class="resource-endpoint"><code>Consumer Individual Non Borrowing Spouse</code></span></td>
 				         <td><span class="resource-description">Consumer loan (Individual) with 1 Applicant and 1 Non-borrowing spouse, who are people (Individuals).</span></td>
 						 {{-- <td><a class="btn btn-tertiary" href="#consumer-individual-non-borrowing-spouse">Go to Example</a></td> --}}
 				      </tr>
 					  <tr>
-				         <td><span class="resource-endpoint"><code>commercial-company</code></span></td>
+				         <td><span class="resource-endpoint"><code>Commercial Company</code></span></td>
 				         <td><span class="resource-description">Commercial loan (Company) with 1 Applicant, which is a business (Company).</span></td>
 						 {{-- <td><a class="btn btn-tertiary" href="#commercial-company">Go to Example</a></td> --}}
 				      </tr>
 					  <tr>
-				         <td><span class="resource-endpoint"><code>commercial-partnership</code></span></td>
+				         <td><span class="resource-endpoint"><code>Commercial Partnership</code></span></td>
 				         <td><span class="resource-description">Commercial loan (Partnership) with 1 Applicant, which is a business (Partnership).</span></td>
 						 {{-- <td><a class="btn btn-tertiary" href="#commercial-partnership">Go to Example</a></td> --}}
 				      </tr>
 					  <tr>
-				         <td><span class="resource-endpoint"><code>commercial-payg-chattel-mortgage</code></span></td>
+				         <td><span class="resource-endpoint"><code>Commercial Payg Chattel Mortgage</code></span></td>
 				         <td><span class="resource-description">Commercial loan (Individual) with 1 Applicant, who is a person (Individual).</span></td>
 						 {{-- <td><a class="btn btn-tertiary" href="#commercial-payg-chattel-mortgage">Go to Example</a></td> --}}
 				      </tr>
 					  <tr>
-				         <td><span class="resource-endpoint"><code>commercial-sole-trader</code></span></td>
+				         <td><span class="resource-endpoint"><code>Commercial Sole Trader</code></span></td>
 				         <td><span class="resource-description">Commercial loan (Sole Trader) with 1 Applicant, who is a person (Individual).</span></td>
 						 {{-- <td><a class="btn btn-tertiary" href="#commercial-sole-trader">Go to Example</a></td> --}}
 				      </tr>
 					  <tr>
-				         <td><span class="resource-endpoint"><code>commercial-trust-individual-trustee</code></span></td>
+				         <td><span class="resource-endpoint"><code>Commercial Trust Individual Trustee</code></span></td>
 				         <td><span class="resource-description">Commercial loan (Trust) with 1 Applicant, which is a business (Trust) which has 1 Trustee, who is a person (Individual).</span></td>
 						 {{-- <td><a class="btn btn-tertiary" href="#commercial-trust-individual-trustee">Go to Example</a></td> --}}
 				      </tr>
 					  <tr>
-				         <td><span class="resource-endpoint"><code>commercial-trust-company-trustee</code></span></td>
+				         <td><span class="resource-endpoint"><code>Commercial Trust Company Trustee</code></span></td>
 				         <td><span class="resource-description">Commercial loan (Trust) with 1 Applicant, which is a business (Trust) which has 1 Trustee, which is a business (Company).</span></td>
 						 {{-- <td><a class="btn btn-tertiary" href="#commercial-trust-company-trustee">Go to Example</a></td> --}}
 				      </tr>
@@ -154,7 +154,8 @@
 
 {
 	"data": {
-		"to": "consumer-individual",
+		"application-type": "Consumer Individual",
+		"loan-type": "Unsecured", // please refer to loan type enums
 		"application-id": "{app id}", 		// must be existing app id and user must have UPDATE permission for this app
 		"applicant-1-id": "{applicant-1-id}" 	// must be a people record and must belong to app.
 	}
@@ -176,7 +177,8 @@
 
 {
 	"data": {
-		"to": "consumer-joint",
+		"application-type": "Consumer Joint",
+		"loan-type": "Unsecured", // please refer to loan type enums
 		"application-id": "{app id}", 		// must be existing app id and user must have UPDATE permission for this app
 		"applicant-1-id": "{applicant-1-id}", 	// must be a people record and must belong to app.
 		"applicant-2-id": "{applicant-2-id}"  	// must be a people record and must belong to app.
@@ -199,7 +201,8 @@
 
 {
 	"data": {
-		"to": "consumer-individual-non-borrowing-spouse",
+		"application-type": "Consumer Individual Non Borrowing Spouse",
+		"loan-type": "Unsecured", // please refer to loan type enums
 		"application-id": "{app id}",					// must be existing app id and user must have UPDATE permission for this app
 		"applicant-1-id": "{applicant-1-id}",				// must be a people record and must belong to app.
 		"non-borrowing-spouse-1-id": "{non-borrowing-spouse-1-id}"  	// must be a people record and must belong to app.
@@ -222,7 +225,8 @@
 
 {
 	"data": {
-		"to": "commercial-company",
+		"application-type": "Commercial Company",
+		"loan-type": "Asset Finance",  // please refer to loan type enums
 		"application-id": "{app id}", 		// must be existing app id and user must have UPDATE permission for this app
 		"applicant-1-id": "{applicant-1-id}" 	// must be a businesses record of kind "Company" and must belong to app.
 	}
@@ -243,7 +247,8 @@
 
 {
 	"data": {
-		"to": "commercial-partnership",
+		"application-type": "Commercial Partnership",
+		"loan-type": "Asset Finance",  // please refer to loan type enums
 		"application-id": "{app id}", 		// must be existing app id and user must have UPDATE permission for this app
 		"applicant-1-id": "{applicant-1-id}" 	// must be a businesses record of kind "Partnership" and must belong to app.
 	}
@@ -264,7 +269,8 @@
 
 {
 	"data": {
-		"to": "commercial-payg-chattel-mortgage",
+		"application-type": "Commercial Payg Chattel Mortgage",
+		"loan-type": "Asset Finance",  // please refer to loan type enums
 		"application-id": "{app id}", 			// must be existing app id and user must have UPDATE permission for this app
 		"applicant-1-id": "{applicant-1-id}" 		// must be a people record and must belong to app.
 	}
@@ -285,7 +291,8 @@
 
 {
 	"data": {
-		"to": "commercial-sole-trader",
+		"application-type": "Commercial Sole Trader",
+		"loan-type": "Asset Finance",  // please refer to loan type enums
 		"application-id": "{app id}", 			// must be existing app id and user must have UPDATE permission for this app
 		"applicant-1-id": "{applicant-1-id}" 		// must be a people record and must belong to app.
 	}
@@ -306,7 +313,8 @@
 
 {
 	"data": {
-		"to": "commercial-trust-individual-trustee",
+		"application-type": "Commercial Trust Individual Trustee",
+		"loan-type": "Asset Finance",  // please refer to loan type enums
 		"application-id": "{app id}", 			// must be existing app id and user must have UPDATE permission for this app
 		"applicant-1-id": "{applicant-1-id}" 		// must be a businesses record of kind "Trust" and must belong to app.
 		"trustee-1-id": "{trustee-1-id}" 		// must be a people record and must belong to app.
@@ -328,7 +336,8 @@
 
 {
 	"data": {
-		"to": "commercial-trust-company-trustee",
+		"application-type": "Commercial Trust Company Trustee",
+		"loan-type": "Asset Finance",  // please refer to loan type enums
 		"application-id": "{app id}", 			// must be existing app id and user must have UPDATE permission for this app
 		"applicant-1-id": "{applicant-1-id}" 		// must be a businesses record of kind "Trust" and must belong to app.
 		"trustee-1-id": "{trustee-1-id}" 		// must be a businesses record of kind "Company" and must belong to app.

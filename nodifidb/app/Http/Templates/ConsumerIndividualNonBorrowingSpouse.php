@@ -9,8 +9,8 @@ return function ($application) {
     $applicantPartKind = '3-2';
     TemplateHelpers::relateParts($application, $applicantPartKind, $loanIndividual, $personIndividual, ['priority' => 1]);
 
-    $personIndividual = TemplateHelpers::attachPerson($application, '4-2');
+    $personIndividualNBS = TemplateHelpers::attachApplicationResource($application, 'people', '4-2', []);
 
     $nonBorrowingSpousePartKind = '3-6';
-    TemplateHelpers::relateParts($application, $nonBorrowingSpousePartKind, $loanIndividual, $personIndividual, ['priority' => 1]);
+    TemplateHelpers::relateParts($application, $nonBorrowingSpousePartKind, null, $personIndividualNBS);
 };

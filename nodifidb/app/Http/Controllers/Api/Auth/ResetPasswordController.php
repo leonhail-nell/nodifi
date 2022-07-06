@@ -6,13 +6,12 @@ use App\Http\Controllers\Controller;
 use App\Http\Helpers\Auth\ResetPasswordProcess;
 use App\Http\Helpers\DataHelpers;
 use App\User;
+use Exception;
 use Illuminate\Foundation\Auth\ResetsPasswords;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Facades\Validator;
-use Illuminate\Support\Str;
 
 class ResetPasswordController extends Controller
 {
@@ -36,25 +35,16 @@ class ResetPasswordController extends Controller
      */
     protected $redirectTo = '/home';
 
-    /**
-     * Create a new controller instance.
-     *
-     * @return void
-     */
-    public function __construct()
-    {
-        //$this->middleware('guest');
-    }
-
     public function showForm(Request $request)
     {
         $token = $request->input('token');
         $email = $request->input('email');
         $username = $request->input('username');
 
-        $user = User::where('email', $email)
-                      ->where('username', $username)
-                      ->first();
+        $user = User::firstWhere([
+            'email' => $email,
+            'username' => $username,
+        ]);
 
         return [
             'token' => $token,
@@ -65,41 +55,31 @@ class ResetPasswordController extends Controller
     public function resetPassword(Request $request)
     {
         $data = DataHelpers::sanitiseConfirmPasswordPayload($request->input());
-        $input = $data['data']['attributes'];
-        $rules = [
-            'token' => 'required',
-            'email' => 'required|email',
-            'password' => 'required|confirmed|min:6',
-        ];
+        $input = data_get($data, 'data.attributes');
 
-        if (! isset($input['token'])) {
-            $input['token'] = $this->generatePasswordResetToken($input['email']);
-        }
+        Validator::make($input, [
+            'token' => ['required'],
+            'email' => ['required', 'email'],
+            'password' => ['required', 'confirmed', 'min:6'],
+        ])->validate();
 
-        $validator = Validator::make($input, $rules);
+        try {
+            $process = new ResetPasswordProcess;
 
-        if ($validator->fails()) {
-            $jsonData = ['status'=>'error', 'message' => $validator->errors()->first()];
-            $code = 400;
-        } else {
-            try {
-                $process = new ResetPasswordProcess;
+            $response = $process->reset($input, function ($user, $password) {
+                $user->password = Hash::make($password);
+                $user->save();
+            });
 
-                $response = $process->reset($input, function ($user, $password) {
-                    $user->password = Hash::make($password);
-                    $user->save();
-                });
-
-                [$jsonData, $code] = $this->getPasswordResponse($response);
-            } catch (\Exception $ex) {
-                if (isset($ex->errorInfo[2])) {
-                    $msg = $ex->errorInfo[2];
-                } else {
-                    $msg = $ex->getMessage();
-                }
-                $jsonData = ['status'=>'error', 'message' => $msg];
-                $code = 400;
+            [$jsonData, $code] = $this->getPasswordResponse($response);
+        } catch (Exception $ex) {
+            if (isset($ex->errorInfo[2])) {
+                $msg = $ex->errorInfo[2];
+            } else {
+                $msg = $ex->getMessage();
             }
+            $jsonData = ['status'=>'error', 'message' => $msg];
+            $code = 400;
         }
 
         return response()->json($jsonData, $code);
@@ -129,17 +109,5 @@ class ResetPasswordController extends Controller
         }
 
         return [$jsonData, $code];
-    }
-
-    public function generatePasswordResetToken($email)
-    {
-        $token = Str::random(255);
-        $hashed_token = Hash::make($token);
-        DB::table('password_resets')->where('email', $email)->delete(); //delete any previous reset request
-        $pw_reset = DB::table('password_resets')->insert(
-                ['email' => $email, 'token' => $hashed_token, 'created_at' => new \DateTime()]
-        );
-
-        return $token;
     }
 }

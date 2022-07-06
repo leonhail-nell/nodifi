@@ -1,0 +1,296 @@
+<?php
+
+namespace Tests\Feature\Services;
+
+use App\User;
+use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Storage;
+use Laravel\Passport\Passport;
+use Tests\Concerns\FactoryHelpers;
+use Tests\TenantedTestCase;
+
+/**
+ * @group Lixi
+ * @group Services
+ */
+class LixiTransactionValidationTest extends TenantedTestCase
+{
+    /** @test */
+    public function it_requires_the_lixi_package()
+    {
+        Storage::fake();
+        Event::fake(TriggeredService::class);
+
+        $response = $this
+            ->postJson(route('run-service', 'lixi-transaction'), [], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertJsonValidationErrors('lixi')
+            ->assertStatus(422);
+
+        Event::assertNotDispatched(TriggeredService::class);
+
+        Storage::assertExists($key = "lixi-request-{$response->headers->get('X-Request-ID')}");
+
+        // This ensures we are only ever storing the *encrypted* Lixi package
+        $this->assertStringNotContainsString('"lixi"', Storage::get($key));
+    }
+
+    /**
+     * @test
+     * @dataProvider invalidPackageProvider
+     */
+    public function it_requires_a_valid_lixi_package(array $package)
+    {
+        Storage::fake();
+        Event::fake(TriggeredService::class);
+
+        $response = $this
+            ->postJson(route('run-service', 'lixi-transaction'), [
+                'lixi' => $package,
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertJsonValidationErrors('lixi')
+            ->assertStatus(422);
+
+        Event::assertNotDispatched(TriggeredService::class);
+
+        Storage::assertExists($key = "lixi-request-{$response->headers->get('X-Request-ID')}");
+
+        // This ensures we are only ever storing the *encrypted* Lixi package
+        $this->assertStringNotContainsString('"lixi"', Storage::get($key));
+    }
+
+    /** @test */
+    public function it_requires_a_valid_transaction_type()
+    {
+        Storage::fake();
+
+        Passport::actingAs($this->resolveActor('admin'));
+
+        $response = $this
+            ->postJson(route('run-service', 'lixi-transaction'), [
+                'lixi' => [
+                    'Package' => [
+                        'Content' => [
+                            'Application' => [],
+                        ],
+                        'SchemaVersion' => [
+                            '@LIXITransactionType' => 'ACC',
+                            '@LIXIVersion' => '2.6.35',
+                        ],
+                    ],
+                ],
+            ])
+            ->assertJsonValidationErrors('lixi.Package.SchemaVersion.@LIXITransactionType')
+            ->assertStatus(422);
+
+        Storage::assertExists("lixi-request-{$response->headers->get('X-Request-ID')}");
+    }
+
+    /** @test */
+    public function it_requires_a_valid_transaction_version()
+    {
+        Storage::fake();
+
+        Passport::actingAs($this->resolveActor('admin'));
+
+        $response = $this
+            ->postJson(route('run-service', 'lixi-transaction'), [
+                'lixi' => [
+                    'Package' => [
+                        'Content' => [
+                            'Application' => [],
+                        ],
+                        'SchemaVersion' => [
+                            '@LIXITransactionType' => 'CAL',
+                            '@LIXIVersion' => '2.6.34',
+                        ],
+                    ],
+                ],
+            ])
+            ->assertJsonValidationErrors('lixi.Package.SchemaVersion.@LIXIVersion')
+            ->assertStatus(422);
+
+        Storage::assertExists("lixi-request-{$response->headers->get('X-Request-ID')}");
+    }
+
+    /** @test */
+    public function it_requires_a_group_be_present()
+    {
+        Passport::actingAs($this->resolveActor('admin'));
+
+        $this
+            ->postJson(route('run-service', 'lixi-transaction'), [
+                'lixi' => $this->fixture('lixi/package/mycrm-2521439'),
+            ])
+            ->assertJsonValidationErrors('groups.id')
+            ->assertStatus(422);
+    }
+
+    /** @test */
+    public function it_requires_a_valid_group_that_can_own_applications_is_present()
+    {
+        Passport::actingAs($this->resolveActor('admin'));
+
+        $this
+            ->postJson(route('run-service', 'lixi-transaction'), [
+                'lixi' => $this->fixture('lixi/package/mycrm-2521439'),
+                'groups' => [
+                    'id' => '9999999',
+                ],
+            ])
+            ->assertJsonValidationErrors('groups.id')
+            ->assertStatus(422);
+    }
+
+    /** @test */
+    public function it_requires_that_the_group_id_is_an_integer()
+    {
+        Passport::actingAs($this->resolveActor('admin'));
+
+        $this
+            ->postJson(route('run-service', 'lixi-transaction'), [
+                'lixi' => $this->fixture('lixi/package/mycrm-2521439'),
+                'groups' => [
+                    'id' => 'invalid',
+                ],
+            ])
+            ->assertJsonValidationErrors('groups.id')
+            ->assertStatus(422);
+    }
+
+    /** @test */
+    public function it_requires_a_group_that_can_own_applications()
+    {
+        /** @var \App\Models\Application\Group $group */
+        $group = FactoryHelpers::factory('groups')->state('cannot-own-applications')->create();
+
+        /** @var \App\User $actor */
+        $actor = tap($this->resolveActor('admin'), fn (User $user) => $user->groups()->attach($group));
+
+        Passport::actingAs($actor);
+
+        $this
+            ->postJson(route('run-service', 'lixi-transaction'), [
+                'lixi' => $this->fixture('lixi/package/mycrm-2521439'),
+                'groups' => [
+                    'id' => $group->getKey(),
+                ],
+            ])
+            ->assertJsonValidationErrors('groups.id')
+            ->assertStatus(422);
+    }
+
+    /** @test */
+    public function it_disallows_a_group_the_request_user_cannot_access()
+    {
+        /** @var \App\Models\Application\Group $group */
+        $group = FactoryHelpers::factory('groups')->state('can-own-applications')->create();
+
+        Passport::actingAs($this->resolveActor('group_app_manager'));
+
+        $this
+            ->postJson(route('run-service', 'lixi-transaction'), [
+                'lixi' => $this->fixture('lixi/package/mycrm-2521439'),
+                'groups' => [
+                    'id' => $group->getKey(),
+                ],
+            ])
+            ->assertForbidden();
+    }
+
+    /** @test */
+    public function it_allows_a_group_the_request_user_can_access()
+    {
+        /** @var \App\Models\Application\Group $group */
+        $group = FactoryHelpers::factory('groups')->state('can-own-applications')->create();
+
+        /** @var \App\User $actor */
+        $actor = tap($this->resolveActor('group_app_manager'), fn (User $actor) => $actor->groups()->attach($group));
+
+        Passport::actingAs($actor);
+
+        $this
+            ->postJson(route('run-service', 'lixi-transaction'), [
+                'lixi' => $this->fixture('lixi/package/mycrm-2521439'),
+                'groups' => [
+                    'id' => $group->getKey(),
+                ],
+            ])
+            ->assertCreated();
+    }
+
+    /** @test */
+    public function it_requires_a_valid_loan_type_when_present()
+    {
+        Storage::fake();
+
+        Passport::actingAs($this->resolveActor('admin'));
+
+        $this
+            ->postJson(route('run-service', 'lixi-transaction'), [
+                'lixi' => $this->fixture('lixi/package/mycrm-2521439'),
+                'loans' => [
+                    'type' => 'Invalid type',
+                ],
+            ])
+            ->assertJsonValidationErrors('loans.type')
+            ->assertStatus(422);
+    }
+
+    /** @test */
+    public function it_requires_a_valid_loan_product_when_present()
+    {
+        Storage::fake();
+
+        Passport::actingAs($this->resolveActor('admin'));
+
+        $this
+            ->postJson(route('run-service', 'lixi-transaction'), [
+                'lixi' => $this->fixture('lixi/package/mycrm-2521439'),
+                'loans' => [
+                    'product' => 'Invalid type',
+                ],
+            ])
+            ->assertJsonValidationErrors('loans.product')
+            ->assertStatus(422);
+    }
+
+    /** @test */
+    public function it_requires_a_valid_loan_kind_when_present()
+    {
+        Storage::fake();
+
+        Passport::actingAs($this->resolveActor('admin'));
+
+        $this
+            ->postJson(route('run-service', 'lixi-transaction'), [
+                'lixi' => $this->fixture('lixi/package/mycrm-2521439'),
+                'loans' => [
+                    'kind' => 'Invalid kind',
+                ],
+            ])
+            ->assertJsonValidationErrors('loans.kind')
+            ->assertStatus(422);
+    }
+
+    public function invalidPackageProvider(): iterable
+    {
+        yield 'Empty' => [[]];
+        yield 'No content' => [['Package' => []]];
+        yield 'No application' => [['Package' => ['Content' => []]]];
+        yield 'Invalid data' => [
+            [
+                'Package' => [
+                    'Content' => [
+                        'Application' => [
+                            'Address' => [
+                                [
+                                    '@AustralianPostCode' => 1234,
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+        ];
+    }
+}

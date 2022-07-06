@@ -2,10 +2,7 @@
 
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 
-use App\Http\Helpers\Tests\CommonHelpers;
-use App\Http\Helpers\Tests\FactoryHelpers as Helper;
 use App\Models\Application\ValidationRule;
-use App\Nodifi\ValidationEngine\ValidationEngine;
 use Faker\Generator as Faker;
 
 $factory->define(ValidationRule::class, function (Faker $faker) {
@@ -24,25 +21,14 @@ $factory->define(ValidationRule::class, function (Faker $faker) {
     ];
 });
 
-$factory->afterCreating(ValidationRule::class, function ($resource) {
+$factory->state(ValidationRule::class, 'loans', fn () => [
+    'resource' => 'loans',
+]);
 
-    // hasMany
-    $validation = Helper::makeResource('validations');
+$factory->state(ValidationRule::class, 'lenient', fn () => [
+    'strict' => '0',
+]);
 
-    $validatableResources = ValidationEngine::getValidatableResources();
-    $validatableResource = CommonHelpers::randomize($validatableResources, 1);
-    $validatableResource = array_pop($validatableResource);
-
-    $validation->validatable()->associate(Helper::makeResource($validatableResource));
-    $validation->save();
-
-    $resource->validations()->save($validation);
-
-    // belongsTo
-    $resource->field()->associate(Helper::getRandomRecords('fields'));
-
-    // belongsToMany
-    $resource->flows()->save(Helper::makeResource('flows'));
-
-    $resource->save();
-});
+$factory->state(ValidationRule::class, 'record', fn () => [
+    'level' => 'record',
+]);

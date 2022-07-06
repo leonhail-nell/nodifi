@@ -1,0 +1,31 @@
+{
+    "type": "occupancies",
+    "attributes": {
+        "start-date": "2016-01-01",
+        @isset($endDate)
+        "end-date": "{{ $endDate }}",
+        @endisset
+        "residential-situation": "Renter - Agent",
+        "occupancy-situation": "{{ $occupancySituation ?? 'Current' }}"
+    },
+    "relationships": {
+        "application": {
+            "data": {
+                "type": "applications",
+                "id": "{{ $applicationId }}"
+            }
+        },
+        "address": {
+            "data": {
+                "type": "addresses",
+                "id": "{{ $addressId }}"
+            }
+        },
+        "person": {
+            "data": {
+                "type": "people",
+                "id": "{{ $personId }}"
+            }
+        }
+    }
+}

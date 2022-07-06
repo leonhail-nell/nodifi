@@ -49,6 +49,7 @@ class Block extends FlexModel
             'component'     => null,
             'space'         => null,
             'subscriptions' => null,
+            'listeners'     => null,
         ];
     }
 
@@ -77,5 +78,10 @@ class Block extends FlexModel
         $customTable = "{$this->prefix()}block_{$this->prefix()}subscription";
 
         return $this->belongsToMany("$this->modelPath\Subscription", $customTable);
+    }
+
+    public function listeners()
+    {
+        return $this->morphMany("$this->modelPath\Listener", "listenerable");
     }
 }

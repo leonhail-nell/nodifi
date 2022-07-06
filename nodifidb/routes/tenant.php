@@ -1,14 +1,12 @@
 <?php
 
+use Illuminate\Support\Facades\Route;
+
 /*
 |--------------------------------------------------------------------------
 | Tenant Routes
 |--------------------------------------------------------------------------
 */
-
-Route::get('/api', function () {
-    return view('welcome');
-});
 
 // test routes
 
@@ -30,8 +28,10 @@ Route::middleware('universal')->group(function () {
     Route::post('login', 'Auth\LoginController@login');
     Route::post('logout', 'Auth\LoginController@logout');
 
-    Route::get('login/okta', 'Auth\Okta\LoginOktaController@redirectToProvider')->name('login-okta');
-    Route::get('login/okta/callback', 'Auth\Okta\LoginOktaController@handleProviderCallback');
+    Route::get('login/{provider}', 'Auth\ProviderLoginController@redirectToProvider')->name('sso-login');
+    Route::get('login/{provider}/callback', 'Auth\ProviderLoginController@handleProviderCallback')->name('sso-callback');
+
+    Route::post('salesforce/authorise', 'Auth\AuthoriseSalesForceCanvas')->name('authorise-salesforce-canvas');
 });
 
 Route::middleware('auth')->group(function () {

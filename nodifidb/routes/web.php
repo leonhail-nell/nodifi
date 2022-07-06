@@ -1,5 +1,7 @@
 <?php
 
+use Illuminate\Support\Facades\Route;
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -10,6 +12,7 @@
 | contains the "web" middleware group. Now create something great!
 |
 */
+
 Route::middleware(['auth'])->group(function () {
     Route::get('/tenant-admin', 'TenantAdminController@index');
     Route::post('/tenant-admin/add', 'TenantAdminController@add');
@@ -21,10 +24,6 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/tenant-admin/seed-quotable-app', 'TenantAdminController@seedQuotableApp');
 
     Route::get('/test/generate-pdf', 'Test\GenerateBidPDFTestController@index');
-
-    // Route::get('/box/{folder_id}/{token}', 'Test\BoxTestController@index');
-
-    //Route::get('/box/{folder_id}/{token}', 'TenantAdminController@index');
 });
 
 Route::get('/box/{folder}/{token}', 'BoxController@index');

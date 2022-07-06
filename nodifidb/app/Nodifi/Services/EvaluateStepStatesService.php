@@ -2,10 +2,12 @@
 
 namespace App\Nodifi\Services;
 
+use App\Models\Application\Application;
+use App\Models\Flex\Flow;
 use App\Nodifi\Service;
 use App\Nodifi\StateMethods\StateMethod;
+use Illuminate\Support\Collection;
 
-// - setup test: php artisan tenant:seed --class=SetupAppFlowSeeder --tenants=
 class EvaluateStepStatesService extends Service
 {
     protected $name = 'evaluate-states';
@@ -31,12 +33,18 @@ class EvaluateStepStatesService extends Service
     {
         $flowStatus = $this->data();
 
+        $flowStatus->flow->load('stepStatuses.flowStatus.stepStatuses.step', 'stepStatuses.step');
+
         $this->app = $flowStatus->application;
         $stepStatuses = $flowStatus->stepStatuses;
         $stepsWithStates = self::getStepWithStates($flowStatus->flow);
 
+        $this->evaluateStepStatuses($stepStatuses, $stepsWithStates);
+    }
+
+    private function evaluateStepStatuses($stepStatuses, $stepsWithStates) {
         foreach ($stepStatuses as $stepStatus) {
-            $stepStates = $stepsWithStates->where('id', $stepStatus->step->id)->first();
+            $stepStates = $stepsWithStates->firstWhere('id', $stepStatus->step->id);
             $states = $stepStates['data'] ?? null;
 
             // check if the step-status doesn't belong to the step with state
@@ -51,7 +59,18 @@ class EvaluateStepStatesService extends Service
         }
     }
 
-    public static function getStepWithStates($flow)
+    public function processInitialStates(Flow $flow, Application $app): void
+    {
+        $this->app = $app;
+        $stepsWithStates = self::getStepWithStates($flow);
+
+        // Load the relationships that will be needed for subsequent evaluation
+        $flow->load('stepStatuses.flowStatus.stepStatuses.step', 'stepStatuses.step');
+
+        $this->evaluateStepStatuses($flow->stepStatuses, $stepsWithStates);
+    }
+
+    public static function getStepWithStates(Flow $flow): Collection
     {
         $flowConfig = json_decode($flow->config, true);
         $flowSteps = $flowConfig['flow']['steps'];

@@ -10,9 +10,8 @@ use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationTreeService\Detail;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationTreeServiceResponse;
 use Illuminate\Support\Facades\App;
 use Spatie\Snapshots\MatchesSnapshots;
-use Tests\TestCase;
 
-class ApplicationTreeServicesTest extends TestCase
+class ApplicationTreeServicesTest extends SimpleKycTest
 {
     use MatchesSnapshots;
 

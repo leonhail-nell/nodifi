@@ -37,6 +37,8 @@ class Person extends Model
         'visa',
         'comprehensive_credit_score',
         'lender_plenti_residency',
+        'lender_society_one_visa_status',
+        'position_on_card',
     ];
 
     /**
@@ -84,8 +86,10 @@ class Person extends Model
         'comprehensive_credit_score_source'     => 'string',
         'visa'                                  => 'string',
         'lender_plenti_residency'               => 'string',
+        'lender_society_one_visa_status'        => 'string',
         'created_at'                            => 'datetime',
         'updated_at'                            => 'datetime',
+        'position_on_card'                      => 'integer'
     ];
 
     // default `type`
@@ -117,6 +121,7 @@ class Person extends Model
             'kind'             => null,
             'parentParts'      => 'parent-parts',
             'commitments'      => null,
+            'flowStatuses'     => 'flow-statuses'
         ];
     }
 
@@ -220,6 +225,11 @@ class Person extends Model
         return $this->morphToMany('\App\Models\Application\Commitment', 'commitmentable');
     }
 
+    public function flowStatuses()
+    {
+        return $this->morphMany('\App\Models\Flex\FlowStatus', 'entity');
+    }
+
     public static function foreignKeyName()
     {
         return Person::FOREIGN_KEY_NAME;
@@ -227,13 +237,12 @@ class Person extends Model
 
     public function isPrimaryApplicant()
     {
-        $part = $this->parentParts()->where('priority', 1)->first(); // added where clause to look for priority 1
+        $part = $this->parentParts->firstWhere('priority', 1); // added where clause to look for priority 1
         if (! $part) { // added checking if part is existing
             return false;
         }
-        $kind = $part->kind()->first();
 
-        return $kind->name == 'Applicant' && $part->priority == 1;
+        return $part->kind->name == 'Applicant' && $part->priority == 1;
     }
 
     public function isNonBorrorwer()
@@ -245,5 +254,14 @@ class Person extends Model
         $kind = $part->kind()->first();
 
         return $kind->name == 'Non-Borrowing Spouse';
+    }
+
+    public function scopePrimaryApplicant($query)
+    {
+        $query->whereHas('parentParts', function ($query) {
+            $query
+                ->whereHas('kind', fn ($q) => $q->where('name', 'Applicant'))
+                ->where('priority', 1);
+        });
     }
 }

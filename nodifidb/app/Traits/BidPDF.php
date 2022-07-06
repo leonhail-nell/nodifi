@@ -135,11 +135,11 @@ trait BidPDF
 
     private static function getSumLivingExpensesData($expenses)
     {
+        
         $data = [];
-        $excluded_field = ['id', 'created_at', 'updated_at', 'application_id', 'address_id', 'kind_id', 'expense_group', 'payment_amount', 'payment_frequency', 'financial_institution', 'other_institution', 'to_be_paid_out', 'pivot', 'expenseable_id', 'expense_id', 'expenseable_type'];
 
-        array_walk_recursive($expenses, function ($item, $key) use (&$data, &$excluded_field) {
-            if (! in_array($key, $excluded_field)) {
+        array_walk_recursive($expenses, function ($item, $key) use (&$data) {
+            if (substr($key,0,6) == "living") {
                 $key = Helpers::sanitizeKeys($key, true);
                 $data[$key] = isset($data[$key]) ? $item + $data[$key] : $item;
             }
@@ -218,7 +218,7 @@ trait BidPDF
             $liabilities = $person->liabilities()->get();
 
             foreach ($liabilities as $liability) {
-                if (Helpers::isNotShared($liability, $return_data[$applicantName])) {
+                if (Helpers::isNotShared($liability, $return_data[$primaryPerson])) {
                     $monthly_expenses = self::getSumMonthlyTotalExpense($liability);
 
                     $data = [
@@ -263,10 +263,25 @@ trait BidPDF
         $total = 0;
 
         foreach ($expLiabilities as $expense) {
-            $total += $expense->payment_amount;
+            $total += self::getFrequencyValue($expense->payment_amount, $expense->payment_frequency);
         }
 
         return $total;
+    }
+
+    private static function getFrequencyValue($paymentAmount, $frequency)
+    {
+        $frequencyValue = [
+            'Annual' => 1,
+            'Fortnightly' => 26,
+            'Weekly' => 52,
+        ];
+
+        if ($frequency === 'Monthly') {
+            return $paymentAmount;
+        }
+
+        return (($paymentAmount * $frequencyValue[$frequency])/12);
     }
 
     public static function getBorrowerSummary($application)

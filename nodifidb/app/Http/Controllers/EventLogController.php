@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Helpers\Console;
 use App\Models\Application\Application;
 use App\Models\Application\Bid;
 use App\Models\Application\Calculation;
@@ -13,6 +12,7 @@ use App\Models\Application\Lead;
 use App\Models\Flex\FlowStatus;
 use App\User;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Request;
 use Laravel\Passport\Passport;
 
 class EventLogController extends Controller
@@ -23,7 +23,6 @@ class EventLogController extends Controller
     {
         $this->eventName = $eventName;
 
-        Console::info($eventName);
         switch ($eventName) {
 
             case Group::EVENTS['created']:
@@ -38,6 +37,7 @@ class EventLogController extends Controller
             case Application::EVENTS['clone']:
             case Application::EVENTS['template']:
             case Application::EVENTS['convert']:
+            case Application::EVENTS['adopted']:
             case Calculation::createdEvent():
             case Bid::generatedPdfEvent():
 
@@ -141,7 +141,7 @@ class EventLogController extends Controller
         $eventLogs->event()->associate($events);
 
         //ip address
-        $eventLogs->ip = (! empty($ip)) ? $ip : \Request::server('REMOTE_ADDR');
+        $eventLogs->ip = (! empty($ip)) ? $ip : Request::ip();
 
         //flow_id
         if (! empty($flow)) {

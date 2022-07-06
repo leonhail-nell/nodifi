@@ -3,8 +3,9 @@
 namespace App\Http\Helpers;
 
 use App\Http\Controllers\EmailController;
-use App\Http\Helpers\Tests\CommonHelpers;
+use App\Http\Helpers\CommonHelpers;
 use App\Models\Application\Term;
+use App\Models\Flex\FlowStatus;
 
 class LenderHelpers
 {
@@ -30,14 +31,6 @@ class LenderHelpers
         return $enumMapList;
     }
 
-    public static function getTermSlugsValues($lender)
-    {
-        $path = CommonHelpers::isWindows() ? self::CONFIG_PATH_WINDOWS.'\\'.$lender.'\term.php' : self::CONFIG_PATH_LINUX.'/'.$lender.'/term.php';
-        $termMapList = include base_path($path);
-
-        return $termMapList;
-    }
-
     public static function getTermsPerLender($lender)
     {
         $terms = Term::all();
@@ -48,7 +41,7 @@ class LenderHelpers
 
             foreach ($termGroup as $key => $tg) {
                 if (isset($tg->slug) && (strpos($tg->slug, strtolower($lender)) !== false)) {
-                    $lenderTerms[] = $term->id;
+                    $lenderTerms[] = $term->slug;
                 }
             }
         }
@@ -64,14 +57,15 @@ class LenderHelpers
 
                 if (! empty($terms)) {
                     foreach ($terms as $key => $t) {
-                        if (in_array($t->id, $lenderTerms)) {
-                            $termList[] = $t->id;
+                        if (in_array($t->slug, $lenderTerms)) {
+                            $termList[] = $t->slug;
                         }
                     }
-
-                    return $termList ?? [];
+                   
                 }
             }
+
+            return $termList ?? [];
         }
     }
 
@@ -86,17 +80,12 @@ class LenderHelpers
 
     public static function getApplicationURL($application)
     {
-        $guid = $application->guid;
-        $flowsStatuses = $application->flowStatuses;
+        $flowStatus = FlowStatus::where('application_id', $application->id)
+        ->latest()->first();
 
-        foreach ($flowsStatuses as $key => $flowStatus) {
-            if (strpos($flowStatus->flow->slug, 'b2b') !== false) {
-                $flow = $flowStatus->flow->slug;
-                $step = $flowStatus->current_step;
-            }
-        }
+        // https://medezi.nodificloud.com/medezi/flows/lender-submission-plenti-2/2/2510543e-baf6-0ffb-62aa-ed347f01f325
 
-        return getNodifiCloudUrl().'/'.'nodifi/flows/'.$flow.'/'.$step.'/'.$guid;
+        return getNodifiCloudUrl().'/'.$application->group->slug.'/flows/'.$flowStatus->flow->slug.'/'.$flowStatus->current_step.'/'.$application->guid;
     }
 
     public static function sendErrorEmailNotif($data, $lenderName)

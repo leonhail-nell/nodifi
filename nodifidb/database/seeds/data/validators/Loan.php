@@ -874,7 +874,7 @@ return [
     [
         'id' => '70',
         'resource' => $resource,
-        'active' => 1,
+        'active' => 0,
         'strict' => '1',
         'level' => 'field',
         'field_id' => '2-29', // finance_for_business_purposes
@@ -901,7 +901,7 @@ return [
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
-        'field_id' => '2-30', // finance_for_business_purposes
+        'field_id' => '2-30', // loan_type
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
@@ -913,7 +913,7 @@ return [
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
-        'field_id' => '2-30', // finance_for_business_purposes
+        'field_id' => '2-30', // loan_type
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'in:'.implode(',', config('values.loan_types')),
@@ -922,10 +922,10 @@ return [
     [
         'id' => '74',
         'resource' => $resource,
-        'active' => 1,
+        'active' => 0,
         'strict' => '1',
         'level' => 'field',
-        'field_id' => '2-30', // finance_for_business_purposes
+        'field_id' => '2-30', // loan_type
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'required',
@@ -1027,4 +1027,52 @@ return [
             'rule' => 'nullable',
         ],
     ],
+    [
+        'id' => '83',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '2-29', // finance_for_business_purposes
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '84',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '2-29', // finance_for_business_purposes
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'in:'.implode(',', config('values.boolean')),
+        ],
+    ],
+    [
+        'id' => '85',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '2-30', // loan_type
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '86',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '2-34', // submit_to_lender
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ]
 ];

@@ -85,21 +85,6 @@ class UsersTableSeeder extends UserSeeder
                     ],
                 ],
 
-                // salesforce admin user
-
-                [
-                    // 'organisation_id'	=> Organisation::slug('fast'),
-                    'active'			=> '1',
-                    'username' 			=> 'salesforce.user1',
-                    'email'    			=> 'salesforce.user1@nodifi.com.au',
-                    'password' 			=> '9JijwYi;@:xz',
-                    'roles'				=> ['5-1', '1-1'], // admin
-                    'user_settings'		=> [
-                        'bid' => 0,
-                        'b2b' => 1,
-                    ],
-                ],
-
                 // internal admin users (for our developers)
 
                 [

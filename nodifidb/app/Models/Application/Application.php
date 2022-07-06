@@ -4,17 +4,20 @@ namespace App\Models\Application;
 
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Flex\Step;
+use App\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
-use Webpatser\Uuid\Uuid;
+use Illuminate\Support\Str;
 
 class Application extends Model
 {
     protected $fillable = [
+        'guid',
         'meta_data',
         'archived_at',
         'tnf',
+        'hybrid_tnf',
     ];
 
     /**
@@ -31,7 +34,8 @@ class Application extends Model
     {
         parent::boot();
         self::creating(function ($model) {
-            $model->guid = (string) Uuid::generate(4);
+            // Only generate a guid if one has not already been set
+            $model->guid = blank($model->guid) ? (string) Str::uuid() : $model->guid;
         });
     }
 
@@ -49,6 +53,7 @@ class Application extends Model
         'source_application_id' => 'integer',
         'meta_data'             => 'string',
         'tnf'                   => 'integer',
+        'hybrid_tnf'            => 'integer',
         'created_at'            => 'datetime',
         'updated_at'            => 'datetime',
         'archived_at'           => 'datetime',
@@ -68,8 +73,9 @@ class Application extends Model
         'invite'    => 'run.invite',
         'clone'     => 'run.clone',
         'template'  => 'run.template',
-        'convert'  => 'run.convert',
+        'convert'   => 'run.convert',
         'submitted' => 'applications.submitted',
+        'adopted'   => 'applications.adopted',
     ];
 
     /*
@@ -485,7 +491,7 @@ class Application extends Model
 
     public function primaryApplicant()
     {
-        $people = $this->people()->get();
+        $people = $this->people()->with('parentParts.kind')->get();
 
         $primaryApplicant = null;
         foreach ($people as $person) {
@@ -532,7 +538,7 @@ class Application extends Model
     public function isCommercial()
     {
         // ! will return false if no loan is present
-        return $this->loan()->exists() ? ($this->loan->finance_for_business_purposes == 'Yes' ? true : false) : false;
+        return ($this->loan->finance_for_business_purposes ?? 'No') === 'Yes';
     }
 
     public function isConsumer()
@@ -650,42 +656,40 @@ class Application extends Model
         return ! $this->isGuest() && $this->owner->id == $authUser;
     }
 
-    public function accessible($action, $user = null)
+    public function accessible($action, User $user = null)
     {
         $resource = 'applications';
 
         // an application is accesible to a user if the application is:
-        /**
+        /*
          * 1) a guest app or
          * 2) the auth user has permission to access them.
          */
-        $authUser = ! is_null($user) ? $user : Auth::user();
-
-        if ($authUser) {
-            if ($authUser->hasPermission($action, $resource, 'all')) {
+        if ($user ??= Auth::user()) {
+            if ($user->hasPermission($action, $resource, 'all')) {
                 return true;
             }
 
-            if ($authUser->hasPermission($action, $resource, 'group')) {
+            if ($user->hasPermission($action, $resource, 'group')) {
                 $appGroup = $this->group()->first();
 
-                if ($authUser->groups()->where('id', $appGroup->id)->exists()) {
+                if ($user->groups()->where('id', $appGroup->id)->exists()) {
                     return true;
                 }
             }
 
-            if ($authUser->hasPermission($action, $resource, 'own')) {
+            if ($user->hasPermission($action, $resource, 'own')) {
                 $ownerAndUsers = array_merge(
                     $this->owner()->pluck('id')->toArray(),
                     $this->users()->pluck('id')->toArray()
                 );
 
-                if (in_array($authUser->id, $ownerAndUsers)) {
+                if (in_array($user->id, $ownerAndUsers)) {
                     return true;
                 }
             }
 
-            if ($this->isGuest() && $authUser->hasPermission($action, $resource, 'guest')) {
+            if ($this->isGuest() && $user->hasPermission($action, $resource, 'guest')) {
                 return true;
             }
         } else {
@@ -736,6 +740,11 @@ class Application extends Model
         return $query->doesntHave('users')/* ->when($authUser, $filterUsers) */;
     }
 
+    public function scopeGuid($query, $guid)
+    {
+        return $query->where('guid', $guid)->first();
+    }
+
     /**
      * ! ATTENTION:
      * * This is used by other classes. Please be aware when updating this function.
@@ -744,7 +753,7 @@ class Application extends Model
      */
     public static function allAccessible($user): Collection
     {
-        $records = collect([]);
+        $records = collect();
 
         if (($guids = getMiddlewareData('StoreKeys', 'keys.guids')) &&
             Resources::hasBasePermissions('read', 'applications', 'guest')) {
