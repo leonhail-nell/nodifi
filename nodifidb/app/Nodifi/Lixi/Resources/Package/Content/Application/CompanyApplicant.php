@@ -242,8 +242,8 @@ class CompanyApplicant extends LixiDataTransferObject implements Applicant
         return [
             'kind_id' => BusinessKind::company()->value,
             'abn_number' => $this->ABN,
-            'registered_business_name' => $this->businessName,
             'business_legal_name' => $this->companyName ?: $this->businessName,
+            'registered_business_name' => $this->businessName,
             'business_phone_number' => data_get($this, 'contact.officePhone.number'),
         ];
     }

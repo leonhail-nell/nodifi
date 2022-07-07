@@ -15,7 +15,8 @@ trait GeneratesPdfUrl
             ]);
         }
 
-        // Storage::url returns a relative link, but as we need to access the url from NC, wrap in url() helper
-        return url(Storage::url($path));
+        // asset() will return a full URL routed via a controller provided by Tenancy for Laravel,
+        // that will handle routing to the correct file location, scoped to the current tenant.
+        return asset($path);
     }
 }

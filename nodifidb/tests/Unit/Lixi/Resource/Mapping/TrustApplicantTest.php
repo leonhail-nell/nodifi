@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Unit\Lixi\Resource;
+namespace Tests\Unit\Lixi\Resource\Mapping;
 
 use App\Nodifi\Lixi\Resources\Package\Content\Application\TrustApplicant;
 use Illuminate\Foundation\Testing\Assert;
@@ -20,8 +20,8 @@ class TrustApplicantTest extends MappingTest
         $this->assertSame([
             'kind_id' => '5-4',
             'abn_number' => null,
-            'business_legal_name' => 'Trading Trust',
-            'registered_business_name' => 'Not Trading Trust',
+            'business_legal_name' => 'Not Trading Trust',
+            'registered_business_name' => 'Trading Trust',
             'business_phone_number' => '61400000000',
         ], $applicant->toNodifi());
     }
@@ -36,8 +36,8 @@ class TrustApplicantTest extends MappingTest
         $applicant = new TrustApplicant($fixture);
 
         Assert::assertArraySubset([
-            'registered_business_name' => 'Trading Trust',
             'business_legal_name' => 'Trading Trust',
+            'registered_business_name' => 'Trading Trust',
         ], $applicant->toNodifi());
     }
 }

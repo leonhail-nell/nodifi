@@ -81,7 +81,7 @@ This is an example of the deploy script for a **production** environment:
 ```bash
 
 # Install/update composer dependecies
-composer install --no-interaction --prefer-dist --optimize-autoloader --no-dev
+composer install --no-interaction --prefer-dist --optimize-autoloader --no-dev --no-scripts
 
 # Migrate central
 php artisan migrate --database=central --force 
@@ -98,7 +98,9 @@ echo 'Deployment complete'
 ### Important Differences Between Environments
 1. Composer `--no-dev` option. This MUST always be included on production. It tells Composer not to install the `require-dev` dependencies like `phpunit`. This not only optimises the deployment, but it also prevents potentially desctructive or insecure processes that are used for development, from running on production.
 2. Composer `--optimize-autoloader` option. As per [composer docs](https://getcomposer.org/doc/articles/autoloader-optimization.md#autoloader-optimization), this is recommended to be used on production, to speed up deployments, but to be left off for local development as it can cause issues around class/file recognition.
-3. Artisan `cache` vs `clear`. Use `cache` on production, use `clear` on local/development, for similar reasons as the  `--optimize-autoloader` option on Composer.
+3. Composer `--no-scripts` option. This will prevent any issues around cached classes from previous Composer installs breaking the new Composer install.
+4. Artisan `cache` vs `clear`. Use `cache` on production, use `clear` on local/development, for similar reasons as the  `--optimize-autoloader` option on Composer.
+
 
 <a name="deploy-aws"></a>
 ## Amazon Web Services (AWS)
