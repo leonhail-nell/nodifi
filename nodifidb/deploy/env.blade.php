@@ -38,8 +38,10 @@
 @endtask
 
 @task('sync environment', ['on' => 'remote', 'parallel' => false])
-  {{ logMessage('Syncing pushed environment file...') }}
+  @unless($dryRun)
+    {{ logMessage('Syncing pushed environment file...') }}
+    echo "mv {{ $persistence }}/.env.pushed {{ $persistence }}/.env"
+  @endunless
 
-  mv {{ $persistence }}/.env.pushed {{ $persistence }}/.env
   rm -rf {{ $persistence }}/.env.pushed
 @endtask
