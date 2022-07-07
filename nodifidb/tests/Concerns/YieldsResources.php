@@ -18,7 +18,7 @@ trait YieldsResources
                 continue;
             }
 
-            yield $resource => [$resource, $this->normaliseResource($resource)];
+            yield $resource => [$resource, $this->relationshipMethod($resource)];
         }
     }
 
@@ -28,11 +28,11 @@ trait YieldsResources
     public function famRelatedResourceProvider(): iterable
     {
         foreach (Resources::FAM as $resource) {
-            if (in_array($resource, ['locations', 'boxes' , 'loans', 'bids', 'lender-subs'])) {
+            if (in_array($resource, ['locations', 'lender-subs'])) {
                 continue;
             }
 
-            yield $resource => [$resource, $this->normaliseResource($resource)];
+            yield $resource => [$resource, $this->relationshipMethod($resource), $this->relationshipName($resource)];
         }
     }
 
@@ -46,7 +46,7 @@ trait YieldsResources
                 continue;
             }
 
-            yield $resource => [$resource, $this->normaliseResource($resource)];
+            yield $resource => [$resource, $this->relationshipMethod($resource)];
         }
     }
 
@@ -60,9 +60,18 @@ trait YieldsResources
         }
     }
 
-    protected function normaliseResource(string $resource): string
+    protected function relationshipMethod(string $resource): string
     {
         return Str::camel([
+            'bids' => 'bid',
+            'boxes' => 'box',
+            'loans' => 'loan',
+        ][$resource] ?? $resource);
+    }
+
+    protected function relationshipName(string $resource): string
+    {
+        return Str::kebab([
             'bids' => 'bid',
             'boxes' => 'box',
             'loans' => 'loan',
