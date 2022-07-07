@@ -252,7 +252,10 @@ function logMessage($message) {
 
   cd {{ $releaseDir }}
 
-  ln -sfn {{ $persistence }}/.env nodifidb/.env
+  # Copy the current .env file from persistence into this release.
+  # By doing this, we version the environment with each release.
+  cp {{ $persistence }}/.env nodifidb/.env
+
   ln -sfn {{ $persistence }}/box_private_key.pem nodifidb/box_private_key.pem
 
   # Remove the versioned storage structure and replace it with a symlink to persistence
