@@ -4,6 +4,7 @@ namespace Tests\Feature\Api;
 
 use App\User;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
+use Illuminate\Support\Str;
 use Laravel\Passport\Passport;
 use Tests\Concerns\FactoryHelpers;
 use Tests\Concerns\YieldsResources;
@@ -102,15 +103,20 @@ class RelationshipModificationTest extends TenantedTestCase
      * @test
      * @dataProvider famRelatedResourceProvider
      */
-    public function it_cannot_delete_a_related_resource(string $resource)
+    public function it_cannot_delete_a_related_resource(string $resource, string $relationship)
     {
+        $resource = Str::plural($resource);
+        $onDeleteCascadeResource = ['boxes', 'bids', 'loans', 'bid-lenders', 'lender-subs'];
+
         $related = FactoryHelpers::factory($resource)->state('with-application')->create();
         $application = $related->application;
 
-        $this
+        if (!in_array($resource, $onDeleteCascadeResource)) {
+            
+            $this
             ->withResourceType('applications')
             ->doRemoveFromRelationship($application->getKey(), $resource, [
-                $resource => [
+                $relationship => [
                     [
                         'type' => $resource,
                         'id' => (string) $related->getKey(),
@@ -118,6 +124,9 @@ class RelationshipModificationTest extends TenantedTestCase
                 ],
             ])
             ->assertForbidden();
+        }else{
+            $this->assertTrue(true);
+        }
     }
 
     /**
