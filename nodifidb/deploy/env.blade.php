@@ -25,7 +25,7 @@
   {{ logMessage("Pushing environment to {$environment} servers...") }}
 
   @foreach ($servers as $server)
-    {{ logMessage("Pushing environment to {$server}...") }}
+    echo "Pushing environment to {{ $server }}... "
 
     scp -q {{ $source }} {{ $server }}:"{{ $pushed }}"
   @endforeach
@@ -44,6 +44,7 @@
 @task('sync environment', ['on' => 'remote', 'parallel' => false])
   @unless($dryRun)
     {{ logMessage('Syncing pushed environment file...') }}
+
     echo "mv {{ $persistence }}/.env.pushed {{ $persistence }}/.env"
   @endunless
 
