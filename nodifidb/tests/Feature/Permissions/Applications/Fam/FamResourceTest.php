@@ -45,11 +45,15 @@ abstract class FamResourceTest extends TenantedTestCase
                 'owner_user_id' => $actor->getKey(),
             ]);
 
+            $this->assister = FactoryHelpers::factory('assisters')->make([
+            ]);
+
             foreach ($this->applicationScaffolds as $scaffold) {
                 $scaffold($this->application, $actor);
             }
 
             $this->application->save();
+            $this->assister->save();
         });
     }
 
@@ -72,12 +76,13 @@ abstract class FamResourceTest extends TenantedTestCase
 
             return;
         }
-
+        
         $this
             ->withResourceType($resource)
             ->doCreate($this->payload("fam/create-{$resource}", [
                 'attributes' => ($attributes = FactoryHelpers::apiFactory($resource))->toArray(),
                 'applicationId' => $this->application->getKey(),
+                'assisterId' => $this->assister->getKey(),
             ]))
             ->assertStatus(201);
 

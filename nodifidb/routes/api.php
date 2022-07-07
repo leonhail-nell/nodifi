@@ -198,7 +198,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
 
             $api->resource('assisters')->relationships(function ($relation) {
                 $relation->hasMany('assister-submissions');
-            });
+            })->readOnly();
 
             
 
