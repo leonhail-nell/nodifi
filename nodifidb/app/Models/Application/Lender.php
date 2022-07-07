@@ -6,8 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Lender extends Model
 {
-    public $timestamps = false;
-
+    
     protected $fillable = [
         'name',
         'slug',
@@ -26,7 +25,7 @@ class Lender extends Model
     protected $casts = [
         'id'          => 'integer',
         'name'        => 'string',
-        'slug' => 'string',
+        'slug'        => 'string',
     ];
 
     /*

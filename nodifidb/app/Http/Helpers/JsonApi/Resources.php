@@ -26,7 +26,7 @@ class Resources
     const FAM_REFERENCE = [
         'fields', 'kinds', 'themes',
         'validation-rules', 'visas', 'assisters',
-        'lenders'
+        'lenders', 'lender-quote-algorithms'
     ];
 
     const FAM_FIXED = [
