@@ -14,21 +14,9 @@ class LixiTransactionRequest extends FormRequest
 {
     public function authorize()
     {
-        if ($groupId = $this->input('groups.id')) {
-            if ($this->user()->hasPermission('create', 'applications', 'all')) {
-                return true;
-            }
-
-            if ($this->user()->hasPermission('create', 'applications', 'group')) {
-                return $this->user()->groups()->where('id', $groupId)->exists();
-            }
-
-            return $this->user()->hasPermission('create', 'applications', 'own');
-        }
-
-        // Group was not passed, which will trigger validation failure.
-        // The request is otherwise authorised to proceed from here.
-        return true;
+        // A user must have the ability to read all users, in order to be able to
+        // use this endpoint. This implies Tenant App Managers and Admin users.
+        return $this->user()->hasPermission('read', 'users', 'all');
     }
 
     public function rules()
@@ -53,6 +41,11 @@ class LixiTransactionRequest extends FormRequest
                 'required',
                 'integer',
                 Rule::exists('groups')->where('can_own_applications', 1),
+            ],
+            'users.id' => [
+                'required',
+                'integer',
+                Rule::exists('users')->where('active', 1),
             ],
             'loans.kind' => [
                 'nullable',

@@ -4,6 +4,7 @@ namespace Tests\Unit\Lixi\Resource\Mapping;
 
 use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\ToolsOfTrade;
 use Illuminate\Foundation\Testing\Assert;
+use Tests\Unit\Lixi\Resource\MappingTest;
 
 /**
  * @group Lixi
