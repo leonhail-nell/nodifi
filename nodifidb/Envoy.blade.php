@@ -125,6 +125,12 @@ function logMessage($message) {
   reload workers
 @endstory
 
+@story('env-push')
+  push environment
+  diff environment
+  sync environment
+@endstory
+
 @task('ensure directories exist', ['on' => 'remote', 'parallel' => true])
   {{ logMessage('Ensuring persistent data structure exists...') }}
 
@@ -411,3 +417,4 @@ function logMessage($message) {
 
 @import('deploy/tenants.blade.php')
 @import('deploy/workers.blade.php')
+@import('deploy/env.blade.php')

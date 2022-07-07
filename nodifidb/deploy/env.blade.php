@@ -1,0 +1,45 @@
+@task('env-pull', ['on' => 'local'])
+  {{ logMessage('Fetching environment file from primary server...') }}
+
+  @php
+    $destination = ".env.{$environment}";
+  @endphp
+
+  scp {{ $primaryServer }}:{{ $persistence }}/.env {{ $destination }}
+
+  {{ logMessage("Environment file has been saved in {$destination}") }}
+@endtask
+
+@task('push environment', ['on' => 'local'])
+  @php
+    $source = "./.env.{$environment}";
+    $pushed = "{$persistence}/.env.pushed";
+    $target = "{$persistence}/.env";
+  @endphp
+
+  if [ ! -f "{{ $source }}" ]; then
+    echo "Cannot find environment file {{ $source }} in this directory. Perhaps you need to run vendor/bin/envoy run env-pull first."
+    exit 1
+  fi
+
+  {{ logMessage("Pushing environment to {$environment} servers...") }}
+
+  @foreach ($servers as $server)
+    {{ logMessage("Pushing environment to {$server}...") }}
+
+    scp -q {{ $source }} {{ $server }}:"{{ $pushed }}"
+  @endforeach
+@endtask
+
+@task('diff environment', ['on' => 'remote', 'parallel' => false])
+  {{ logMessage('Comparing pushed environment file...') }}
+
+  diff -u --suppress-common-lines -d {{ $persistence }}/.env {{ $persistence }}/.env.pushed || :
+@endtask
+
+@task('sync environment', ['on' => 'remote', 'parallel' => false])
+  {{ logMessage('Syncing pushed environment file...') }}
+
+  mv {{ $persistence }}/.env.pushed {{ $persistence }}/.env
+  rm -rf {{ $persistence }}/.env.pushed
+@endtask
