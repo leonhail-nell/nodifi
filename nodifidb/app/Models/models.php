@@ -59,8 +59,9 @@ $resources = [
         'terms'              => ['Term',  null, '53'],
         'term-groups'        => ['TermGroup',  null, '54'],
         'commitments'        => ['Commitment',  null, '55'],
-        'assisters'           => ['Assister',  null, '56'],
+        'assisters'          => ['Assister',  null, '56'],
         'assister-submissions'        => ['AssisterSubmission',  null, '57'],
+        'lenders'            => ['Lender',  null, '58'],
 
     ],
 

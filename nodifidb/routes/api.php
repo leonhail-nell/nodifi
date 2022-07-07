@@ -195,6 +195,14 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 $relation->hasMany('committed-users');
                 $relation->hasOne('committer');
             });
+            
+            $api->resource('lenders')->relationships(function ($relation) {
+                $relation->hasMany('lender-quote-algorithms');
+            })->readOnly();
+            
+            $api->resource('lender-quote-algorithms')->relationships(function ($relation) {
+                $relation->hasOne('lender');
+            })->readOnly();
 
             // MyApps V2
             $api->resource('assisters')->relationships(function ($relation) {

@@ -18,6 +18,17 @@ class Application extends Model
         'archived_at',
         'tnf',
         'hybrid_tnf',
+        'target',
+        'edited',
+        'locked',
+        'status',
+        'stage',
+        'credit_office_name',
+        'settlement_date',
+        'approval_date',
+        'closed_date',
+        'approval_condition',
+        'settlement_docs_req'
     ];
 
     /**
@@ -45,18 +56,28 @@ class Application extends Model
      * @var array
      */
     protected $casts = [
-        'id'                    => 'integer',
-        'guid'                  => 'string',
-        'group_id'              => 'integer',
-        'owner_user_id'         => 'integer',
-        'clone'                 => 'integer',
-        'source_application_id' => 'integer',
-        'meta_data'             => 'string',
-        'tnf'                   => 'integer',
-        'hybrid_tnf'            => 'integer',
-        'created_at'            => 'datetime',
-        'updated_at'            => 'datetime',
-        'archived_at'           => 'datetime',
+        'id'                        => 'integer',
+        'guid'                      => 'string',
+        'group_id'                  => 'integer',
+        'owner_user_id'             => 'integer',
+        'clone'                     => 'integer',
+        'source_application_id'     => 'integer',
+        'meta_data'                 => 'string',
+        'tnf'                       => 'integer',
+        'target'                    => 'string',
+        'edited'                    => 'integer',
+        'locked'                    => 'integer',
+        'status'                    => 'string',
+        'stage'                     => 'string',
+        'credit_office_name'        => 'integer',
+        'settlement_officer_name'   => 'integer',
+        'settlement_date'           => 'integer',
+        'approval_date'             => 'integer',
+        'closed_date'               => 'integer',
+        'approval_condition'        => 'integer',
+        'settlement_docs_req'       => 'datetime',
+        'updated_at'                => 'datetime',
+        'archived_at'               => 'datetime',
     ];
 
     // default `type`

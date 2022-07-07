@@ -25,7 +25,8 @@ class Resources
 
     const FAM_REFERENCE = [
         'fields', 'kinds', 'themes',
-        'validation-rules', 'visas', 'assisters'
+        'validation-rules', 'visas', 'assisters',
+        'lenders'
     ];
 
     const FAM_FIXED = [

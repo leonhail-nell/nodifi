@@ -545,6 +545,12 @@ return [
 
         'picklist-mapping' => [
 
+            'Application' => [
+                'target' => 'application_targets',
+                'status' => 'application_statuses',
+                'stage'  => 'application_stages'
+            ],
+            
             'Addresses' => [
                 'state'   => 'states',
                 'country' => 'countries',
