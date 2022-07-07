@@ -32,9 +32,13 @@
 @endtask
 
 @task('diff environment', ['on' => 'remote', 'parallel' => false])
-  {{ logMessage('Comparing pushed environment file...') }}
+  if [ -f "{{ $persistence }}/.env" ]; then
+    {{ logMessage('Comparing pushed environment file...') }}
 
-  diff -u --suppress-common-lines -d {{ $persistence }}/.env {{ $persistence }}/.env.pushed || :
+    diff -u --suppress-common-lines -d {{ $persistence }}/.env {{ $persistence }}/.env.pushed || :
+  else
+    {{ logMessage("Nothing to compare. {$persistence}/.env does not exist...") }}
+  fi
 @endtask
 
 @task('sync environment', ['on' => 'remote', 'parallel' => false])
