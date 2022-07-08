@@ -251,6 +251,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                     $relation->hasMany('file-notes');
                     $relation->hasMany('commitments');
                     $relation->hasMany('event-logs');
+                    $relation->hasMany('lender-submissions');
                 });
 
                 $api->resource('loans')->relationships(function ($relation) {
@@ -429,10 +430,6 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                     $relation->hasOne('group');
                     $relation->hasOne('application');
                     $relation->hasOne('flow');
-                });
-
-                $api->resource('lender-subs')->relationships(function ($relation) {
-                    $relation->hasOne('application');
                 });
                 
                 $api->resource('lender-submissions')->relationships(function ($relation) {

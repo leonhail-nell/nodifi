@@ -38,7 +38,7 @@ abstract class IncludeRelatedResourceTest extends TenantedTestCase
                 'include' => $relationship,
             ]);
 
-        if (in_array($resource, ['bid-lenders', 'lender-subs'])) {
+        if (in_array($resource, ['bid-lenders', 'lender-submissions'])) {
             $response->assertStatus(400);
         } else {
             $response->assertFetchedOne($application);

@@ -97,7 +97,6 @@ return [
         // 'user-preferences' => \App\UserPreference::class,
         'events'           => \App\Models\Application\Event::class,
         'event-logs'       => \App\Models\Application\EventLog::class,
-        'lender-subs'       => \App\Models\Application\LenderSub::class,
         
         'lenders'          => \App\Models\Application\Lender::class,
         'lender-quote-algorithms' => \App\Models\Application\LenderQuoteAlgorithm::class,

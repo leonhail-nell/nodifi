@@ -137,7 +137,6 @@ class Application extends Model
             'fileNotes'      => 'file-notes',
             'eventLogs'      => 'event-logs',
             'commitments'    => null,
-            'lenderSubs'     => 'lender-subs',
             'assisterSubmissions' => 'assister-submissions',
             'lenderSubmissions' => 'lender-submissions'
         ];
@@ -343,11 +342,6 @@ class Application extends Model
     public function fileNotes()
     {
         return $this->hasMany('\App\Models\Application\FileNote');
-    }
-
-    public function lenderSubs()
-    {
-        return $this->hasMany('\App\Models\Application\LenderSub');
     }
 
     public function commitments()

@@ -328,7 +328,7 @@ class InitDataService extends Service
             'box'             => 'remove', 
             'event-logs'      => 'remove',
             'file-notes'      => 'remove',
-            'lender-subs'     => 'remove',
+            'lender-submissions'     => 'remove',
             'mapping-results' => 'remove',
             'quote '          => 'remove',
             'sub'             => 'remove',

@@ -28,7 +28,7 @@ trait YieldsResources
     public function famRelatedResourceProvider(): iterable
     {
         foreach (Resources::FAM as $resource) {
-            if (in_array($resource, ['boxes', 'loans', 'locations', 'bids', 'lender-subs'])) {
+            if (in_array($resource, ['boxes', 'loans', 'locations', 'bids', 'lender-submissions'])) {
                 continue;
             }
 
@@ -42,7 +42,7 @@ trait YieldsResources
     public function validatableFamResourceProvider(): iterable
     {
         foreach (Resources::FAM as $resource) {
-            if (in_array($resource, ['boxes', 'parts', 'locations', 'leads', 'lender-subs'])) {
+            if (in_array($resource, ['boxes', 'parts', 'locations', 'leads', 'lender-submissions'])) {
                 continue;
             }
 

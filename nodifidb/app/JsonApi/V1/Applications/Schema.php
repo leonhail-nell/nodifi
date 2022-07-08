@@ -47,11 +47,6 @@ class Schema extends BaseSchema
             'mapping-results' => 'exclude',
             'file-notes'      => [],
             'commitments'     => [],
-            'lender-subs'   =>  [
-                self::DATA => function () use ($resource) {
-                    return $resource->lenderSubs()->get();
-                },
-            ],
             'event-logs'      => 'exclude',
             'assister-submissions' => [],
             'lender-submissions'   =>  [
