@@ -6,6 +6,7 @@ $repo ??= 'git@bitbucket.org:pgadevs/dat.git';
 $dummyDatabase ??= 'dummy';
 $centralDatabase ??= 'central';
 $environment ??= 'stg';
+$currentEnv ??= false;
 
 if (! in_array($environment, $validEnvironments = ['stg', 'prod', 'local'])) {
   die('Invalid environment. Choose one of `'.implode('`, `', $validEnvironments));
@@ -62,6 +63,12 @@ $releaseName = $tag ?: date('YmdHis');
 $releaseDir = "{$releasesDir}/{$releaseName}";
 $persistence = "{$baseDir}/persistent/{$application}";
 
+# Environment configuration
+$environmentDir = "{$persistence}/environment";
+$canonicalEnvPath = "{$environmentDir}/.env";
+$currentEnvPath = "{$docRoot}/.env";
+$environmentPath = "{$persistence}/environment/.env.{$releaseName}";
+
 # Commands that should be supervised by systemd
 $supervised = [
   "{$application}-worker" => [
@@ -101,6 +108,7 @@ function logMessage($message) {
 @endstory
 
 @story('deploy')
+  ensure environment config exists
   clone repo
   run composer
   configure app
@@ -137,9 +145,10 @@ function logMessage($message) {
 
   [ -d {{ $releasesDir }} ] || mkdir -pv {{ $releasesDir }}
   [ -d {{ $persistence }} ] || mkdir -pv {{ $persistence }}
+  [ -d {{ $environmentDir }} ] || mkdir -pv {{ $environmentDir }}
 
-  if [[ ! -f {{ $persistence }}/.env ]]; then
-    echo ".env file does not exist in {{ $persistence }}. Please remedy."
+  if [[ ! -f {{ $canonicalEnvPath }} ]]; then
+    echo ".env file does not exist at {{ $canonicalEnvPath }}. Please remedy."
     exit 1
   fi
 
