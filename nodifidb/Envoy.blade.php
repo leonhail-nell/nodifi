@@ -1,11 +1,12 @@
 @setup
 # The following may be passed via the envoy command i.e. vendor/bin/envoy --branch= --user= --env=
-$branch ??= 'master';
+$branch ??= $tag ?: 'master';
 $user ??= 'deploy';
 $repo ??= 'git@bitbucket.org:pgadevs/dat.git';
 $dummyDatabase ??= 'dummy';
 $centralDatabase ??= 'central';
 $environment ??= 'stg';
+$currentEnv ??= false;
 
 if (! in_array($environment, $validEnvironments = ['stg', 'prod', 'local'])) {
   die('Invalid environment. Choose one of `'.implode('`, `', $validEnvironments));
@@ -58,9 +59,15 @@ $primaryServer = $servers[0];
 
 # Release configuration
 $releasesDir = "{$baseDir}/releases/{$application}";
-$releaseName = date('YmdHis');
+$releaseName = $tag ?: date('YmdHis');
 $releaseDir = "{$releasesDir}/{$releaseName}";
 $persistence = "{$baseDir}/persistent/{$application}";
+
+# Environment configuration
+$environmentDir = "{$persistence}/environment";
+$canonicalEnvPath = "{$environmentDir}/.env";
+$currentEnvPath = "{$docRoot}/.env";
+$environmentPath = "{$persistence}/environment/.env.{$releaseName}";
 
 # Commands that should be supervised by systemd
 $supervised = [
@@ -91,26 +98,31 @@ function logMessage($message) {
   migrate central database
   passport keys
   mark release
+  tag release
   bless release
   clean up
   link release
   setup workers
   reload fpm
   clean old releases
+  clean old environment files
 @endstory
 
 @story('deploy')
+  ensure environment config exists
   clone repo
   run composer
   configure app
   migrate central database
   mark release
+  tag release
   bless release
   clean up
   link release
   reload fpm
   reload workers
   clean old releases
+  clean old environment files
 @endstory
 
 @story('rollback')
@@ -135,9 +147,10 @@ function logMessage($message) {
 
   [ -d {{ $releasesDir }} ] || mkdir -pv {{ $releasesDir }}
   [ -d {{ $persistence }} ] || mkdir -pv {{ $persistence }}
+  [ -d {{ $environmentDir }} ] || mkdir -pv {{ $environmentDir }}
 
-  if [[ ! -f {{ $persistence }}/.env ]]; then
-    echo ".env file does not exist in {{ $persistence }}. Please remedy."
+  if [[ ! -f {{ $canonicalEnvPath }} ]]; then
+    echo ".env file does not exist at {{ $canonicalEnvPath }}. Please remedy."
     exit 1
   fi
 
@@ -215,7 +228,13 @@ function logMessage($message) {
 @task('clone repo', ['on' => 'remote', 'parallel' => true])
   {{ logMessage("Cloning branch {$branch} from {$repo}...") }}
 
-  git clone --depth 1 --single-branch -b {{ $branch }} {{ $repo }} {{ $releaseDir }}
+  # When deploying a tag, the release dir may already exist, so we can skip the clone
+  if [[ -d {{ $releaseDir }} ]]; then
+    echo "Release directory already exists. Skipping."
+    exit 0
+  fi
+
+  git clone --depth 1 --single-branch --branch {{ $branch }} {{ $repo }} {{ $releaseDir }}
 
   cd {{ $releaseDir }}
 
@@ -243,23 +262,35 @@ function logMessage($message) {
 
   cd {{ $releaseDir }}/nodifidb
 
+  if [[ -d vendor ]]; then
+    echo "Composer dependencies already exist. Skipping."
+    exit 0
+  fi
+
   {{ $PHP }} {{ $composerPath }}/composer install --no-interaction --no-scripts --no-progress --no-dev --prefer-dist -q -o
 @endtask
 
 @task('configure app', ['on' => 'remote', 'parallel' => true])
   {{ logMessage('Configuring application...') }}
 
-  cd {{ $releaseDir }}
+  if [[ -d $environmentPath ]]; then
+    echo "Application already configured. Skipping."
+    exit 0
+  fi
 
-  # Copy the current .env file from persistence into this release.
-  # By doing this, we version the environment with each release.
-  cp {{ $persistence }}/.env nodifidb/.env
+  # Copy the canonical .env file from persistence to the release-tagged copy.
+  # This allows us to deploy any past release, with the environment as it
+  # was at the time of the release, within the given retention window.
+  cp {{ $canonicalEnvPath }} {{ $environmentPath }}
 
-  ln -sfn {{ $persistence }}/box_private_key.pem nodifidb/box_private_key.pem
+  cd {{ $releaseDir }}/nodifidb
+
+  ln -sfn {{ $environmentPath }} .env
+  ln -sfn {{ $persistence }}/box_private_key.pem box_private_key.pem
 
   # Remove the versioned storage structure and replace it with a symlink to persistence
-  rm -rf nodifidb/storage
-  ln -sfn {{ $persistence }}/storage nodifidb
+  rm -rf storage
+  ln -sfn {{ $persistence }}/storage
 @endtask
 
 @task('migrate central database', ['on' => 'primary'])
@@ -292,6 +323,11 @@ function logMessage($message) {
 
   cd {{ $releaseDir }}
 
+  if [ -f nodifidb/public/release.txt ]; then
+    echo 'Release already exists. Skipping.'
+    exit 0
+  fi
+
   commit=`git rev-parse HEAD | tr -d '\n'`
   release="{{ $releaseName }}.$commit ({{ $branch }})"
 
@@ -300,10 +336,27 @@ function logMessage($message) {
   echo "$release" > nodifidb/public/release.txt
 @endtask
 
+@task('tag release', ['on' => 'local'])
+  {{ logMessage('Tagging release...') }}
+
+  if [ $(git tag -l "{{ $releaseName }}") ]; then
+    echo "Tag for {{ $releaseName }} already exists. Skipping."
+    exit 0
+  fi
+
+  git tag {{ $releaseName }} -m "Release of branch {{ $branch }} deployed to {{ join(', ', $servers) }} by {{ get_current_user() }}"
+  git push --tags
+@endtask
+
 @task('bless release', ['on' => 'remote', 'parallel' => true])
   {{ logMessage('Blessing release...') }}
 
   cd {{ $releaseDir }}/nodifidb
+
+  if [ -f bootstrap/cache/config.php ]; then
+    echo "Application already blessed. Skipping."
+    exit 0
+  fi
 
   {{ $PHP }} artisan optimize
 @endtask
@@ -340,6 +393,7 @@ function logMessage($message) {
 
   # No need to track git history in the release
   rm -rf "{{ $releaseDir }}/.git"
+  rm -rf "{{ $releaseDir }}/.gitignore"
 @endtask
 
 @task('link release', ['on' => 'remote', 'parallel' => true])
@@ -370,6 +424,15 @@ function logMessage($message) {
     {{ logMessage('Cleaning old releases...') }}
 
     ls -dt {{ $releasesDir }}/* | tail -n +4 | xargs rm -rf
+@endtask
+
+@task('clean old environment files', ['on' => 'remote', 'parallel' => true])
+  {{ logMessage('Cleaning environment files older than 7 days...') }}
+
+  cd {{ $environmentDir }}
+
+  # Find .env.* files - to ensure we don't delete the canonical .env - older than 7 days
+  find . -maxdepth 1 -type f -name ".env.*" -mtime +7 -print | xargs rm -rf
 @endtask
 
 @task('prepare rollback', ['on' => 'remote'])
