@@ -118,4 +118,9 @@ class LenderHelpers
         $lenderQuoteAlgo = LenderQuoteAlgorithm::where('slug',$lenderSlug)->first();
         return $lenderQuoteAlgo->lender;
     }
+    
+    public static function getAllLenderSlugs()
+    {
+        return LenderQuoteAlgorithm::all()->pluck('slug');
+    }
 }

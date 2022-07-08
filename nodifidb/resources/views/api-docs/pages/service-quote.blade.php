@@ -467,16 +467,16 @@
 						<table class="table table-striped table-sm v-align-top">
 							<thead>
 								<tr>
-									<th>Lender Key</th>
+									<th>Lender Slug</th>
 									<th>Performance Cost
 									</th>
 								</tr>
 							</thead>
 							<tbody>
-								@foreach ( config('lenders') as $lender => $value )
+								@foreach ( $data['values']['lenders'] as $lenderSlug )
 									<tr>
-										<td><span class="lender-key"><code>{{ $lender }}</code></span></td>
-										<td><span class="lender-performance-cost">{{ (substr($lender,0,3) == "api") ? "Yes" : "No" }}</span></td>
+										<td><span class="lender-key"><code>{{ $lenderSlug }}</code></span></td>
+										<td><span class="lender-performance-cost">{{ (substr($lenderSlug,0,3) == "api") ? "Yes" : "No" }}</span></td>
 									</tr>
 								@endforeach
 							</tbody>

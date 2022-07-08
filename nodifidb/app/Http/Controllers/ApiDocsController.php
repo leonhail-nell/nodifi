@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Helpers\DataHelpers;
 use App\Http\Helpers\CommonHelpers;
+use App\Http\Helpers\LenderHelpers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\URL;
 
@@ -389,6 +390,7 @@ class ApiDocsController extends Controller
             'mapping' 		  => self::$PICKLIST_MAPPING,
             'picklist' 		  => DataHelpers::flattenToEndNodeArrays(self::$PICKLIST, '.'),
             'services-fields' => self::$SERVICES_FIELDS,
+            'lenders'         => LenderHelpers::getAllLenderSlugs()
         ];
     }
 }
