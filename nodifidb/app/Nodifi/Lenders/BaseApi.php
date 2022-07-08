@@ -25,12 +25,14 @@ abstract class BaseApi
         'getCustomerAccessSeekerEligibility'
     ];
 
-    public function __construct($application, $lenderKey)
+    public function __construct($application, $lenderSlug)
     {
         $this->application = $application;
-        $this->lenderKey = $lenderKey;
+        $this->lenderSlug = $lenderSlug;
 
-        [$this->logo, $this->lenderName, $this->class] = config('lenders.'.$this->lenderKey);
+        // [$this->logo, $this->lenderName, $this->class] = config('lenders.'.$this->lenderSlug);
+        
+        [$this->lenderName, $this->logo] = LenderHelpers::getLenderNameAndLogo($this->lenderSlug);
 
         //* Load all the enums
         $this->enums = LenderHelpers::getEnumValues(str_replace(' ', '', $this->lenderName));
@@ -39,7 +41,7 @@ abstract class BaseApi
         $this->url = config('services.'.strtolower(str_replace(" ", "-", $this->lenderName)).'.url');
 
         //* Loan Type
-        $this->loanType = strtok(substr($this->lenderKey, strpos($this->lenderKey, "-") + 1), '-'); 
+        $this->loanType = strtok(substr($this->lenderSlug, strpos($this->lenderSlug, "-") + 1), '-'); 
 
         //* If not production
         $this->isLocal = config('app.env') != 'production' ? true : false;
@@ -88,8 +90,9 @@ abstract class BaseApi
             $nodifiURL = LenderHelpers::getApplicationURL($this->application);
 
             $emailData = [
-                'to' => 'chris.sims@nodifi.com.au',
-                'cc' => ['joy.tapar@nodifi.com.au', 'vianca.aquino@nodifi.com.au'],
+                // 'to' => 'chris.sims@nodifi.com.au',
+                'to' => ['vianca.aquino@nodifi.com.au'],
+                // 'cc' => ['joy.tapar@nodifi.com.au', 'vianca.aquino@nodifi.com.au'],
                 'subject' => ucfirst(config('app.env')).' - ' .$this->lenderName. ' JSON Request',
                 'body' =>  ['url'=> $nodifiURL, 'body' =>  $request['body']],
                 'template' => 'emails/templates/bits/any',
@@ -169,10 +172,10 @@ abstract class BaseApi
             $lenderSub->application()->associate($this->application);
             $lenderSub->application;
             $lenderSub->external_reference = $responseId ?? null;
-            $lenderSub->name = $this->lenderKey;
+            $lenderSub->name = $this->lenderSlug;
             $lenderSub->save();
         }else{
-            Log::error('Error. Unable to save external reference Id. Lender Name : '. $this->lenderKey . ' Application Id : '. $this->application->id);
+            Log::error('Error. Unable to save external reference Id. Lender Name : '. $this->lenderSlug . ' Application Id : '. $this->application->id);
         }
         
     }

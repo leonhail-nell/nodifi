@@ -279,10 +279,10 @@ class QuoteController extends NodifiApiController
     private function checkExistLenders($includedLenders)
     {
         // NOTE: $this->lenders is set to NodifiApiController
-        $lenderKeys = array_keys($this->lenders);
+        $lenderSlugs = array_keys($this->lenders);
 
         foreach ($includedLenders as $lender) {
-            if (! in_array($lender, $lenderKeys)) {
+            if (! in_array($lender, $lenderSlugs)) {
                 abort(404, "$lender key does not exist. Please check your lender keys.");
             }
         }

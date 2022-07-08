@@ -18,14 +18,12 @@ class LenderSubmitService extends Service
             abort('400', 'No Lenders Attribute');
         }
 
-        $lenderKey = $data['lenders']['name'];
+        $lenderSlug = $data['lenders']['name'];
 
         $request = $this->data();
         $application = $request['record'];
 
-        [$logo, $lenderName, $class] = config('lenders.'.$lenderKey);
-
-        $lenderApiClass = new LenderApiController($lenderKey, $application, $class);
+        $lenderApiClass = new LenderApiController($lenderSlug, $application, 'SubmitApplication');
         $lenderApiClass->run();
 
     }
