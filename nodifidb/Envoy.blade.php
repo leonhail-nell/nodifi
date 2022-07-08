@@ -228,7 +228,7 @@ function logMessage($message) {
 @task('clone repo', ['on' => 'remote', 'parallel' => true])
   {{ logMessage("Cloning branch {$branch} from {$repo}...") }}
 
-  # When deploying a tag, the release dir will already exist, so we can skip the clone
+  # When deploying a tag, the release dir may already exist, so we can skip the clone
   if [[ -d {{ $releaseDir }} ]]; then
     echo "Release directory already exists. Skipping."
     exit 0
