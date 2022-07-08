@@ -1,0 +1,565 @@
+{
+    "Package": {
+        "@ProductionData": "No",
+        "Content": {
+            "Application": {
+                "@UniqueID": "LoanScenario-2521447-",
+                "Address": [
+                    {
+                        "@AustralianPostCode": "5037",
+                        "@AustralianState": "SA",
+                        "@City": "Netley",
+                        "@Country": "AU",
+                        "@Latitude": -34.947408700,
+                        "@Longitude": 138.552336600,
+                        "@Suburb": "",
+                        "@Type": "Standard",
+                        "@UniqueID": "Address_6460336",
+                        "Standard": {
+                            "@StreetNumber": "262",
+                            "@Unit": ""
+                        }
+                    },
+                    {
+                        "@AustralianPostCode": "5152",
+                        "@AustralianState": "SA",
+                        "@City": "Stirling",
+                        "@Country": "AU",
+                        "@Latitude": -35.013641900,
+                        "@Longitude": 138.710417700,
+                        "@Suburb": "Stirling",
+                        "@Type": "Standard",
+                        "@UniqueID": "Address_6460333",
+                        "Standard": {
+                            "@StreetName": "Longwood",
+                            "@StreetNumber": "46",
+                            "@StreetType": "Road",
+                            "@Unit": ""
+                        }
+                    },
+                    {
+                        "@AustralianPostCode": "5063",
+                        "@AustralianState": "SA",
+                        "@City": "Parkside",
+                        "@Country": "AU",
+                        "@Latitude": -34.950116700,
+                        "@Longitude": 138.620749300,
+                        "@Suburb": "Parkside",
+                        "@Type": "Standard",
+                        "@UniqueID": "Address_3421327",
+                        "Standard": {
+                            "@StreetName": "Foster",
+                            "@StreetNumber": "22",
+                            "@StreetType": "Street",
+                            "@Unit": ""
+                        }
+                    },
+                    {
+                        "@City": "",
+                        "@Latitude": 0.0,
+                        "@Longitude": 0.0,
+                        "@OverseasPostCode": "",
+                        "@OverseasState": "",
+                        "@UniqueID": "Address_2749207"
+                    },
+                    {
+                        "@AustralianPostCode": "5039",
+                        "@AustralianState": "SA",
+                        "@City": "EDWARDSTOWN",
+                        "@Country": "AU",
+                        "@Latitude": -34.978390400,
+                        "@Longitude": 138.573179500,
+                        "@Suburb": "EDWARDSTOWN",
+                        "@Type": "Standard",
+                        "@UniqueID": "Address_3247730",
+                        "Standard": {
+                            "@StreetName": "SOUTH",
+                            "@StreetNumber": "962",
+                            "@StreetType": "Road"
+                        }
+                    }
+                ],
+                "BusinessChannel": {
+                    "@CompanyName": "Westpac Equipment Finance",
+                    "@UniqueID": "Lender_3915",
+                    "Contact": {}
+                },
+                "ContributionFunds": [
+                    {
+                        "@Amount": 25000.0,
+                        "@Description": "Deposit Paid - ",
+                        "@Type": "Other",
+                        "@UniqueID": "Funds_8545959"
+                    }
+                ],
+                "DetailedComment": [
+                    {
+                        "@ContextDescription": "Lender and product selection rationale - Summary",
+                        "Comment": "X"
+                    },
+                    {
+                        "@ContextDescription": "Lender and product selection rationale - Summary",
+                        "Comment": "X"
+                    },
+                    {
+                        "@ContextDescription": "Lender and product selection rationale - Product features",
+                        "Comment": "X"
+                    },
+                    {
+                        "@ContextDescription": "Lender and product selection rationale - Turn around times",
+                        "Comment": "X"
+                    },
+                    {
+                        "@ContextDescription": "Lender and product selection rationale - Lender preferences",
+                        "Comment": "X"
+                    },
+                    {
+                        "@ContextDescription": "Lender and product selection rationale - Credit policy",
+                        "Comment": "X"
+                    },
+                    {
+                        "@ContextDescription": "Lender and product selection rationale - Borrowing capacity",
+                        "Comment": "X"
+                    },
+                    {
+                        "@ContextDescription": "Lender and product selection rationale - Other",
+                        "Comment": "X"
+                    }
+                ],
+                "Household": [
+                    {
+                        "@NumberOfAdults": 2,
+                        "@NumberOfDependants": 0,
+                        "@UniqueID": "Family_4337460",
+                        "ExpenseDetails": {}
+                    },
+                    {
+                        "@NumberOfAdults": 2,
+                        "@NumberOfDependants": 0,
+                        "@UniqueID": "Family_4337461",
+                        "ExpenseDetails": {}
+                    }
+                ],
+                "LoanDetails": [
+                    {
+                        "@AmountRequested": 128980.4,
+                        "@LoanType": "Term Loan",
+                        "@Secured": "Yes",
+                        "@StatementCycle": "Monthly",
+                        "@TaxDeductible": "No",
+                        "@UniqueID": "LoanStructure_3386723",
+                        "Borrowers": {
+                            "@Proportions": "Equal",
+                            "Owner": [
+                                {
+                                    "@Percent": 100.0,
+                                    "@x_Party": "Family_238132"
+                                }
+                            ]
+                        },
+                        "Commission": [
+                            {
+                                "@CommissionAmount": 0.0,
+                                "@CommissionPaid": "No",
+                                "@ThirdPartyReferee": "Yes",
+                                "@UpfrontPayment": 0.0
+                            }
+                        ],
+                        "FeaturesSelected": {
+                            "@ChequeBook": "No",
+                            "@CreditCard": "No",
+                            "@RateLock": "No",
+                            "@Redraw": "No"
+                        },
+                        "Guarantor": [
+                            {
+                                "@x_Guarantor": "Family_5163101"
+                            }
+                        ],
+                        "LendingPurpose": [
+                            {
+                                "@IncludesRefinancing": "No"
+                            }
+                        ],
+                        "LoanPurpose": {
+                            "@PrimaryPurpose": "Owner Occupied"
+                        },
+                        "ProposedRepayment": {
+                            "RegularRepayment": [
+                                {
+                                    "@Frequency": "Monthly"
+                                }
+                            ]
+                        },
+                        "Term": {
+                            "@PaymentType": "Principal and Interest",
+                            "@TotalTermDuration": 5,
+                            "@TotalTermType": "Total Term",
+                            "@TotalTermUnits": "Years"
+                        }
+                    }
+                ],
+                "OtherIncome": [
+                    {
+                        "@Amount": 17500.00,
+                        "@Description": "Jims Mowing",
+                        "@Frequency": "Yearly",
+                        "@IncomeVerification": "Fully Verified",
+                        "@IsTaxable": "Yes",
+                        "@NetAmountFrequency": "Yearly",
+                        "@Type": "Other Income",
+                        "@UniqueID": "FinancialInfo_3074418",
+                        "PercentOwned": {
+                            "@Proportions": "Specified",
+                            "Owner": [
+                                {
+                                    "@Percent": 100.00,
+                                    "@x_Party": "Family_5163100"
+                                }
+                            ]
+                        }
+                    }
+                ],
+                "Overview": {
+                    "@ApplicationType": "Loan",
+                    "@BrokerApplicationReferenceNumber": "2521447",
+                    "@IsBridgingFinance": "No"
+                },
+                "PersonApplicant": [
+                    {
+                        "@ApplicantType": "Borrower",
+                        "@Citizenship": "NZ",
+                        "@CountryOfBirth": "AU",
+                        "@DateOfBirth": "1991-08-10",
+                        "@FirstHomeBuyer": "No",
+                        "@Gender": "Male",
+                        "@HasPreviousName": "No",
+                        "@IsExistingCustomer": "No",
+                        "@MaritalStatus": "De Facto",
+                        "@MonthsInCurrentProfession": 9.0,
+                        "@MothersMaidenName": "Shazza",
+                        "@PrimaryApplicant": "Yes",
+                        "@PrincipalForeignResidence": "AU",
+                        "@ResidencyStatus": "Permanently in Australia",
+                        "@UnderstandApplication": "Yes",
+                        "@UniqueID": "Family_5163100",
+                        "@x_Household": "Family_4337460",
+                        "@YearsInCurrentProfession": 6.0,
+                        "Contact": {
+                            "@PreferredContact": "Mobile",
+                            "EmailAddress": [
+                                {
+                                    "@Email": "john.fudge@nodifi.com.au",
+                                    "@EmailType": "Home"
+                                }
+                            ],
+                            "Mobile": {
+                                "@AustralianDialingCode": "02",
+                                "@CountryCode": "61",
+                                "@Number": "0419845874"
+                            }
+                        },
+                        "Employment": [
+                            {
+                                "PAYG": {
+                                    "@Basis": "Full Time",
+                                    "@CompanyCar": "Yes",
+                                    "@Occupation": "Lawn Mower",
+                                    "@OnProbation": "Yes",
+                                    "@PositionTitle": "Lawn Mower",
+                                    "@StartDate": "2015-07-07",
+                                    "@Status": "Primary",
+                                    "@UniqueID": "Employment_2948156",
+                                    "@x_Employer": "EmployerCompany_2948156",
+                                    "Duration": {
+                                        "@Length": 81,
+                                        "@Units": "Months"
+                                    },
+                                    "Income": {
+                                        "@BonusAmount": 500.00,
+                                        "@BonusFrequency": "Monthly",
+                                        "@CarAllowanceAmount": 30000.00,
+                                        "@CarAllowanceFrequency": "Yearly",
+                                        "@CommissionAmount": 25000.00,
+                                        "@CommissionFrequency": "Yearly",
+                                        "@GrossRegularOvertimeAmount": 250.00,
+                                        "@GrossRegularOvertimeAmountConditionOfEmployment": "No",
+                                        "@GrossRegularOvertimeFrequency": "Weekly",
+                                        "@GrossSalaryAmount": 83333.33333333333333333333333,
+                                        "@GrossSalaryFrequency": "Monthly",
+                                        "@WorkAllowanceAmount": 800.00,
+                                        "@WorkAllowanceAmountConditionOfEmployment": "No",
+                                        "@WorkAllowanceFrequency": "Fortnightly"
+                                    }
+                                }
+                            }
+                        ],
+                        "IdentityCheck": [
+                            {
+                                "@Method": "In Person"
+                            }
+                        ],
+                        "PersonName": {
+                            "@FirstName": "John",
+                            "@KnownAs": "John",
+                            "@MiddleNames": "Wolfgang",
+                            "@NameTitle": "Mr",
+                            "@Surname": "Fudge"
+                        },
+                        "Privacy": {
+                            "@AllowApplicationStatusUpdates": "Yes",
+                            "@AllowCreditBureauIdentityCheck": "Yes",
+                            "@AllowCreditCheck": "No",
+                            "@AllowElectronicIdentityCheck": "Yes",
+                            "@PrivacyActConsentSigned": "Yes"
+                        },
+                        "ResponsibleLending": {
+                            "@AnticipatedChanges": "No"
+                        }
+                    },
+                    {
+                        "@ApplicantType": "Guarantor",
+                        "@Citizenship": "AU",
+                        "@CountryOfBirth": "AU",
+                        "@DateOfBirth": "1991-08-11",
+                        "@FirstHomeBuyer": "No",
+                        "@Gender": "Male",
+                        "@HasPreviousName": "Yes",
+                        "@IsExistingCustomer": "No",
+                        "@MaritalStatus": "Divorced",
+                        "@MothersMaidenName": "Handwash",
+                        "@PrimaryApplicant": "No",
+                        "@PrincipalForeignResidence": "NZ",
+                        "@ResidencyStatus": "Non Resident",
+                        "@UnderstandApplication": "Yes",
+                        "@UniqueID": "Family_5163101",
+                        "@x_Household": "Family_4337461",
+                        "Contact": {
+                            "@PreferredContact": "Email",
+                            "EmailAddress": [
+                                {
+                                    "@Email": "jane.fudge@nodifi.com.au",
+                                    "@EmailType": "Home"
+                                }
+                            ],
+                            "Mobile": {
+                                "@AustralianDialingCode": "02",
+                                "@CountryCode": "61",
+                                "@Number": "0411111111"
+                            }
+                        },
+                        "PersonName": {
+                            "@FirstName": "Jane",
+                            "@KnownAs": "J Dawg",
+                            "@MiddleNames": "Table",
+                            "@NameTitle": "Miss",
+                            "@Surname": "Fudge"
+                        },
+                        "PreviousName": {
+                            "@Surname": "Brownie"
+                        },
+                        "Privacy": {
+                            "@AllowApplicationStatusUpdates": "Yes",
+                            "@AllowCreditBureauIdentityCheck": "Yes",
+                            "@AllowCreditCheck": "No",
+                            "@AllowElectronicIdentityCheck": "Yes",
+                            "@PrivacyActConsentSigned": "Yes"
+                        },
+                        "ResponsibleLending": {
+                            "@AnticipatedChanges": "No"
+                        }
+                    }
+                ],
+                "RealEstateAsset": [
+                    {
+                        "@ApprovalInPrinciple": "Yes",
+                        "@Construction": "No",
+                        "@Occupancy": "Owner Primary",
+                        "@PrimaryPurpose": "Owner Occupied",
+                        "@PrimarySecurity": "Yes",
+                        "@Status": "Off the Plan",
+                        "@ToBeUsedAsSecurity": "Yes",
+                        "@Transaction": "Purchasing",
+                        "@UniqueID": "SecurityInfo_2749207",
+                        "@x_Address": "Address_2749207",
+                        "EstimatedValue": {
+                            "@EstimateBasis": "Applicant Estimate",
+                            "@Value": 150000.0
+                        },
+                        "PercentOwned": {
+                            "@Proportions": "Equal",
+                            "Owner": [
+                                {
+                                    "@Percent": 50.0,
+                                    "@x_Party": "Family_5163100"
+                                },
+                                {
+                                    "@Percent": 50.0,
+                                    "@x_Party": "Family_5163101"
+                                }
+                            ]
+                        },
+                        "PropertyType": {},
+                        "Zoning": {}
+                    }
+                ],
+                "RelatedCompany": [
+                    {
+                        "@ACN": "101925268",
+                        "@BusinessName": "Jims Mowing",
+                        "@CompanyName": "Jims Mowing",
+                        "@UniqueID": "EmployerCompany_2948156",
+                        "Contact": {
+                            "@x_Address": "Address_6460336",
+                            "ContactPerson": {
+                                "@x_ContactPerson": "EmployerContact_2948156"
+                            },
+                            "OfficePhone": {
+                                "@Number": "61400123000"
+                            }
+                        }
+                    }
+                ],
+                "RelatedPerson": [
+                    {
+                        "@UniqueID": "EmployerContact_2948156",
+                        "Contact": {
+                            "@x_Address": "Address_6460336",
+                            "Mobile": {
+                                "@Number": "61400123000"
+                            }
+                        },
+                        "PersonName": {
+                            "@FirstName": "Jim",
+                            "@KnownAs": "Jims Mowing",
+                            "@Surname": "Greengrass"
+                        }
+                    }
+                ],
+                "SalesChannel": {
+                    "@Type": "Mortgage Broker",
+                    "Aggregator": {
+                        "@ABN": "67632405504",
+                        "@UniqueID": "Aggregator_2",
+                        "Contact": {
+                            "OfficePhone": {
+                                "@Number": "1800 763 486 (free call)"
+                            }
+                        }
+                    },
+                    "Company": {
+                        "@ABN": "19619419028",
+                        "@CompanyName": "Nodifi Pty Ltd",
+                        "@LicenceNumber": ""
+                    },
+                    "LoanWriter": {
+                        "@FirstName": "Chris",
+                        "@NameTitle": "Mr",
+                        "@Surname": "Sims",
+                        "@UniqueID": "Family_4337445",
+                        "Contact": {
+                            "@Email": "chris.sims@nodifi.com.au",
+                            "@x_Address": "Address_3247730",
+                            "Fax": {},
+                            "Mobile": {
+                                "@Number": "0419812851"
+                            },
+                            "OfficePhone": {}
+                        }
+                    }
+                },
+                "Summary": {
+                    "LoanToValuationRatio": {}
+                },
+                "TrustApplicant": [
+                    {
+                        "@ApplicantType": "Borrower",
+                        "@NumberOfBeneficiaries": 0,
+                        "@NumberOfTrustees": 0,
+                        "@TrustName": "Not Trading Trust",
+                        "@UniqueID": "Family_238132",
+                        "Contact": {
+                            "@x_RegisteredAddress": "Address_3421327",
+                            "OfficePhone": {}
+                        }
+                    }
+                ]
+            },
+            "NeedsAnalysis": {
+                "Preferences": {
+                    "@ConflictExists": "No",
+                    "FundsAccessTypeDetails": {
+                        "OffsetAccount": {
+                            "@Importance": "Not Important",
+                            "@RisksExplained": "No"
+                        },
+                        "Redraw": {
+                            "@Importance": "Not Important",
+                            "@RisksExplained": "No"
+                        }
+                    },
+                    "InterestRateTypeDetails": {
+                        "FixedAndVariableRate": {
+                            "@Importance": "Not Important",
+                            "@RisksExplained": "No"
+                        },
+                        "FixedRate": {
+                            "@Importance": "Not Important",
+                            "@RisksExplained": "No"
+                        },
+                        "VariableRate": {
+                            "@Importance": "Not Important",
+                            "@RisksExplained": "No"
+                        }
+                    },
+                    "RepaymentTypeDetails": {
+                        "InterestInAdvance": {
+                            "@Importance": "Not Important",
+                            "@RisksExplained": "No"
+                        },
+                        "InterestOnly": {
+                            "@Importance": "Not Important",
+                            "@RisksExplained": "No"
+                        },
+                        "LineOfCredit": {
+                            "@Importance": "Not Important",
+                            "@RisksExplained": "No"
+                        },
+                        "PrincipalAndInterest": {
+                            "@Importance": "Not Important",
+                            "@RisksExplained": "No"
+                        }
+                    }
+                },
+                "RetirementDetails": {
+                    "Applicant": [
+                        {
+                            "@x_Applicant": "Family_5163100"
+                        },
+                        {
+                            "@x_Applicant": "Family_5163101"
+                        }
+                    ]
+                }
+            }
+        },
+        "Instructions": {
+            "ApplicationInstructions": {
+                "Submit": {
+                    "@AssessmentType": "Full",
+                    "@IsAccountVariation": "No"
+                }
+            }
+        },
+        "Publisher": {
+            "@LIXICode": "LMKLO1"
+        },
+        "Recipient": [
+            {}
+        ],
+        "SchemaVersion": {
+            "@LIXITransactionType": "CAL",
+            "@LIXIVersion": "2.6.35"
+        }
+    }
+}

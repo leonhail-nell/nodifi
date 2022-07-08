@@ -1,0 +1,16 @@
+<?php
+
+namespace App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset;
+
+use App\Nodifi\Lixi\LixiDataTransferObject;
+use App\Nodifi\Lixi\Resources\Contracts\AssetDescriptor;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\Business\FinancialAnalysis;
+
+class Business extends LixiDataTransferObject implements AssetDescriptor
+{
+    public ?string $businessName;
+
+    public ?FinancialAnalysis $financialAnalysis;
+
+    public ?string $mainBusinessActivity;
+}

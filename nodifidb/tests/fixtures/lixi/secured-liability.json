@@ -1,0 +1,54 @@
+{
+    "@AnnualInterestRate": 3.55,
+    "@ClearingFromThisLoan": "No",
+    "@ClearingFromThisLoanAmount": 386999.0,
+    "@CreditLimit": 390000.0,
+    "@Description": "Mortgage",
+    "@HasArrears": "No",
+    "@Type": "Other",
+    "@UniqueID": "FinancialLiability_29454780",
+    "AccountNumber": {
+        "@AccountName": "Mortgage",
+        "@AccountNumber": "123456789",
+        "@BSB": "123456",
+        "@FinancialInstitution": "Other",
+        "@OtherFIName": "ANZ Australia"
+    },
+    "ContinuingRepayment": [
+        {
+            "@LoanPaymentScheduleType": "Even Total Payments",
+            "@PaymentType": "Principal and Interest",
+            "@TaxDeductible": "No"
+        }
+    ],
+    "OriginalTerm": {
+        "@PaymentType": "Principal and Interest",
+        "@PaymentTypeUnits": "Years",
+        "@TotalTermDuration": 30
+    },
+    "PercentOwned": {
+        "@Proportions": "Specified",
+        "Owner": [
+            {
+                "@Percent": 100.0,
+                "@x_Party": "Family_5163101"
+            }
+        ]
+    },
+    "Repayment": [
+        {
+            "@LoanPaymentScheduleType": "Even Total Payments",
+            "@PaymentType": "Principal and Interest",
+            "@Regular": "Yes",
+            "@RepaymentAmount": 3500.0,
+            "@RepaymentFrequency": "Monthly",
+            "@TaxDeductible": "No"
+        }
+    ],
+    "Security": [
+        {
+            "@Priority": "First Mortgage",
+            "@x_Security": "FinancialInfo_7847069"
+        }
+    ]
+}

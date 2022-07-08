@@ -1,0 +1,934 @@
+{
+    "LivingExpense": [
+        {
+            "@Amount": 100.0,
+            "@Category": "Childcare",
+            "@Description": "Child Care",
+            "@Frequency": "Monthly",
+            "@UniqueID": "FinancialInfo_13786078",
+            "PercentResponsible": {
+                "@Proportions": "Specified",
+                "Owner": [
+                    {
+                        "@Percent": 100.0,
+                        "@x_Party": "Family_5163095"
+                    }
+                ]
+            }
+        },
+        {
+            "@Amount": 20.0,
+            "@Category": "Public or Government Primary and Secondary Education",
+            "@Description": "Public School Costs",
+            "@Frequency": "Monthly",
+            "@UniqueID": "FinancialInfo_13786080",
+            "PercentResponsible": {
+                "@Proportions": "Specified",
+                "Owner": [
+                    {
+                        "@Percent": 100.0,
+                        "@x_Party": "Family_5163095"
+                    }
+                ]
+            }
+        },
+        {
+            "@Amount": 15.0,
+            "@Category": "Private Schooling and Tuition",
+            "@Description": "Private School Costs",
+            "@Frequency": "Monthly",
+            "@UniqueID": "FinancialInfo_13786081",
+            "PercentResponsible": {
+                "@Proportions": "Specified",
+                "Owner": [
+                    {
+                        "@Percent": 100.0,
+                        "@x_Party": "Family_5163095"
+                    }
+                ]
+            }
+        },
+        {
+            "@Amount": 30.0,
+            "@Category": "Other",
+            "@Description": "Higher Education & Vocational Training (excluding HECS/HELP)",
+            "@Frequency": "Monthly",
+            "@UniqueID": "FinancialInfo_13786082",
+            "PercentResponsible": {
+                "@Proportions": "Specified",
+                "Owner": [
+                    {
+                        "@Percent": 100.0,
+                        "@x_Party": "Family_5163095"
+                    }
+                ]
+            }
+        },
+        {
+            "@Amount": 45.0,
+            "@Category": "Groceries",
+            "@Description": "Groceries",
+            "@Frequency": "Monthly",
+            "@UniqueID": "FinancialInfo_13786083",
+            "PercentResponsible": {
+                "@Proportions": "Specified",
+                "Owner": [
+                    {
+                        "@Percent": 100.0,
+                        "@x_Party": "Family_5163095"
+                    }
+                ]
+            }
+        },
+        {
+            "@Amount": 25.0,
+            "@Category": "Primary Residence Running Costs",
+            "@Description": "Electricity & Gas",
+            "@Frequency": "Monthly",
+            "@UniqueID": "FinancialInfo_13786084",
+            "PercentResponsible": {
+                "@Proportions": "Specified",
+                "Owner": [
+                    {
+                        "@Percent": 100.0,
+                        "@x_Party": "Family_5163095"
+                    }
+                ]
+            }
+        },
+        {
+            "@Amount": 45.0,
+            "@Category": "Primary Residence Running Costs",
+            "@Description": "Council Rates",
+            "@Frequency": "Monthly",
+            "@UniqueID": "FinancialInfo_13786085",
+            "PercentResponsible": {
+                "@Proportions": "Specified",
+                "Owner": [
+                    {
+                        "@Percent": 100.0,
+                        "@x_Party": "Family_5163095"
+                    }
+                ]
+            }
+        },
+        {
+            "@Amount": 55.0,
+            "@Category": "Primary Residence Running Costs",
+            "@Description": "Water & Sewer",
+            "@Frequency": "Monthly",
+            "@UniqueID": "FinancialInfo_13786086",
+            "PercentResponsible": {
+                "@Proportions": "Specified",
+                "Owner": [
+                    {
+                        "@Percent": 100.0,
+                        "@x_Party": "Family_5163095"
+                    }
+                ]
+            }
+        },
+        {
+            "@Amount": 66.0,
+            "@Category": "Primary Residence Running Costs",
+            "@Description": "Body Corporate",
+            "@Frequency": "Monthly",
+            "@UniqueID": "FinancialInfo_13786087",
+            "PercentResponsible": {
+                "@Proportions": "Specified",
+                "Owner": [
+                    {
+                        "@Percent": 100.0,
+                        "@x_Party": "Family_5163095"
+                    }
+                ]
+            }
+        },
+        {
+            "@Amount": 44.0,
+            "@Category": "Primary Residence Running Costs",
+            "@Description": "Home Operation",
+            "@Frequency": "Monthly",
+            "@UniqueID": "FinancialInfo_13786088",
+            "PercentResponsible": {
+                "@Proportions": "Specified",
+                "Owner": [
+                    {
+                        "@Percent": 100.0,
+                        "@x_Party": "Family_5163095"
+                    }
+                ]
+            }
+        },
+        {
+            "@Amount": 22.0,
+            "@Category": "Primary Residence Running Costs",
+            "@Description": "Home Repairs",
+            "@Frequency": "Monthly",
+            "@UniqueID": "FinancialInfo_13786089",
+            "PercentResponsible": {
+                "@Proportions": "Specified",
+                "Owner": [
+                    {
+                        "@Percent": 100.0,
+                        "@x_Party": "Family_5163095"
+                    }
+                ]
+            }
+        },
+        {
+            "@Amount": 11.0,
+            "@Category": "Primary Residence Running Costs",
+            "@Description": "Furnishings & Electrical",
+            "@Frequency": "Monthly",
+            "@UniqueID": "FinancialInfo_13786090",
+            "PercentResponsible": {
+                "@Proportions": "Specified",
+                "Owner": [
+                    {
+                        "@Percent": 100.0,
+                        "@x_Party": "Family_5163095"
+                    }
+                ]
+            }
+        },
+        {
+            "@Amount": 56.0,
+            "@Category": "Investment Property Running Costs",
+            "@Description": "Building Insurance",
+            "@Frequency": "Monthly",
+            "@UniqueID": "FinancialInfo_13786091",
+            "PercentResponsible": {
+                "@Proportions": "Specified",
+                "Owner": [
+                    {
+                        "@Percent": 100.0,
+                        "@x_Party": "Family_5163095"
+                    }
+                ]
+            }
+        },
+        {
+            "@Amount": 33.0,
+            "@Category": "Primary Residence Running Costs",
+            "@Description": "Contents Insurance",
+            "@Frequency": "Monthly",
+            "@UniqueID": "FinancialInfo_13786092",
+            "PercentResponsible": {
+                "@Proportions": "Specified",
+                "Owner": [
+                    {
+                        "@Percent": 100.0,
+                        "@x_Party": "Family_5163095"
+                    }
+                ]
+            }
+        },
+        {
+            "@Amount": 22.0,
+            "@Category": "Health Insurance",
+            "@Description": "Health Insurance",
+            "@Frequency": "Monthly",
+            "@UniqueID": "FinancialInfo_13786093",
+            "PercentResponsible": {
+                "@Proportions": "Specified",
+                "Owner": [
+                    {
+                        "@Percent": 100.0,
+                        "@x_Party": "Family_5163095"
+                    }
+                ]
+            }
+        },
+        {
+            "@Amount": 44.0,
+            "@Category": "General Basic Insurances",
+            "@Description": "Income Protection",
+            "@Frequency": "Monthly",
+            "@UniqueID": "FinancialInfo_13786094",
+            "PercentResponsible": {
+                "@Proportions": "Specified",
+                "Owner": [
+                    {
+                        "@Percent": 100.0,
+                        "@x_Party": "Family_5163095"
+                    }
+                ]
+            }
+        },
+        {
+            "@Amount": 55.0,
+            "@Category": "Sickness and Personal Accident Insurance, Life Insurance",
+            "@Description": "Life Insurance",
+            "@Frequency": "Monthly",
+            "@UniqueID": "FinancialInfo_13786095",
+            "PercentResponsible": {
+                "@Proportions": "Specified",
+                "Owner": [
+                    {
+                        "@Percent": 100.0,
+                        "@x_Party": "Family_5163095"
+                    }
+                ]
+            }
+        },
+        {
+            "@Amount": 22.0,
+            "@Category": "General Basic Insurances",
+            "@Description": "Vehicle Insurance",
+            "@Frequency": "Monthly",
+            "@UniqueID": "FinancialInfo_13786096",
+            "PercentResponsible": {
+                "@Proportions": "Specified",
+                "Owner": [
+                    {
+                        "@Percent": 100.0,
+                        "@x_Party": "Family_5163095"
+                    }
+                ]
+            }
+        },
+        {
+            "@Amount": 98.0,
+            "@Category": "Investment Property Running Costs",
+            "@Description": "Electricity & Gas",
+            "@Frequency": "Monthly",
+            "@UniqueID": "FinancialInfo_13786097",
+            "PercentResponsible": {
+                "@Proportions": "Specified",
+                "Owner": [
+                    {
+                        "@Percent": 100.0,
+                        "@x_Party": "Family_5163095"
+                    }
+                ]
+            }
+        },
+        {
+            "@Amount": 99.0,
+            "@Category": "Investment Property Running Costs",
+            "@Description": "Council Rates",
+            "@Frequency": "Monthly",
+            "@UniqueID": "FinancialInfo_13786098",
+            "PercentResponsible": {
+                "@Proportions": "Specified",
+                "Owner": [
+                    {
+                        "@Percent": 100.0,
+                        "@x_Party": "Family_5163095"
+                    }
+                ]
+            }
+        },
+        {
+            "@Amount": 78.0,
+            "@Category": "Investment Property Running Costs",
+            "@Description": "Water & Sewer",
+            "@Frequency": "Monthly",
+            "@UniqueID": "FinancialInfo_13786099",
+            "PercentResponsible": {
+                "@Proportions": "Specified",
+                "Owner": [
+                    {
+                        "@Percent": 100.0,
+                        "@x_Party": "Family_5163095"
+                    }
+                ]
+            }
+        },
+        {
+            "@Amount": 77.0,
+            "@Category": "Investment Property Running Costs",
+            "@Description": "Body Corporate",
+            "@Frequency": "Monthly",
+            "@UniqueID": "FinancialInfo_13786100",
+            "PercentResponsible": {
+                "@Proportions": "Specified",
+                "Owner": [
+                    {
+                        "@Percent": 100.0,
+                        "@x_Party": "Family_5163095"
+                    }
+                ]
+            }
+        },
+        {
+            "@Amount": 33.0,
+            "@Category": "Investment Property Running Costs",
+            "@Description": "Repairs & Maintenance",
+            "@Frequency": "Monthly",
+            "@UniqueID": "FinancialInfo_13786101",
+            "PercentResponsible": {
+                "@Proportions": "Specified",
+                "Owner": [
+                    {
+                        "@Percent": 100.0,
+                        "@x_Party": "Family_5163095"
+                    }
+                ]
+            }
+        },
+        {
+            "@Amount": 22.0,
+            "@Category": "Investment Property Running Costs",
+            "@Description": "Running Costs",
+            "@Frequency": "Monthly",
+            "@UniqueID": "FinancialInfo_13786102",
+            "PercentResponsible": {
+                "@Proportions": "Specified",
+                "Owner": [
+                    {
+                        "@Percent": 100.0,
+                        "@x_Party": "Family_5163095"
+                    }
+                ]
+            }
+        },
+        {
+            "@Amount": 11.0,
+            "@Category": "Investment Property Running Costs",
+            "@Description": "Building Insurance",
+            "@Frequency": "Monthly",
+            "@UniqueID": "FinancialInfo_13786103",
+            "PercentResponsible": {
+                "@Proportions": "Specified",
+                "Owner": [
+                    {
+                        "@Percent": 100.0,
+                        "@x_Party": "Family_5163095"
+                    }
+                ]
+            }
+        },
+        {
+            "@Amount": 20.0,
+            "@Category": "Body Corporate Fees, Strata Fees and Land Tax on Owner Occupied Principal Place of Residence",
+            "@Description": "Electricity & Gas",
+            "@Frequency": "Monthly",
+            "@UniqueID": "FinancialInfo_13786104",
+            "PercentResponsible": {
+                "@Proportions": "Specified",
+                "Owner": [
+                    {
+                        "@Percent": 100.0,
+                        "@x_Party": "Family_5163095"
+                    }
+                ]
+            }
+        },
+        {
+            "@Amount": 500.0,
+            "@Category": "Body Corporate Fees, Strata Fees and Land Tax on Owner Occupied Principal Place of Residence",
+            "@Description": "Council Rates",
+            "@Frequency": "Monthly",
+            "@UniqueID": "FinancialInfo_13786105",
+            "PercentResponsible": {
+                "@Proportions": "Specified",
+                "Owner": [
+                    {
+                        "@Percent": 100.0,
+                        "@x_Party": "Family_5163095"
+                    }
+                ]
+            }
+        },
+        {
+            "@Amount": 200.0,
+            "@Category": "Body Corporate Fees, Strata Fees and Land Tax on Owner Occupied Principal Place of Residence",
+            "@Description": "Water & Sewer",
+            "@Frequency": "Monthly",
+            "@UniqueID": "FinancialInfo_13786106",
+            "PercentResponsible": {
+                "@Proportions": "Specified",
+                "Owner": [
+                    {
+                        "@Percent": 100.0,
+                        "@x_Party": "Family_5163095"
+                    }
+                ]
+            }
+        },
+        {
+            "@Amount": 100.0,
+            "@Category": "Body Corporate Fees, Strata Fees and Land Tax on Owner Occupied Principal Place of Residence",
+            "@Description": "Body Corporate",
+            "@Frequency": "Monthly",
+            "@UniqueID": "FinancialInfo_13786107",
+            "PercentResponsible": {
+                "@Proportions": "Specified",
+                "Owner": [
+                    {
+                        "@Percent": 100.0,
+                        "@x_Party": "Family_5163095"
+                    }
+                ]
+            }
+        },
+        {
+            "@Amount": 150.0,
+            "@Category": "Body Corporate Fees, Strata Fees and Land Tax on Owner Occupied Principal Place of Residence",
+            "@Description": "Repairs & Maintenance",
+            "@Frequency": "Monthly",
+            "@UniqueID": "FinancialInfo_13786108",
+            "PercentResponsible": {
+                "@Proportions": "Specified",
+                "Owner": [
+                    {
+                        "@Percent": 100.0,
+                        "@x_Party": "Family_5163095"
+                    }
+                ]
+            }
+        },
+        {
+            "@Amount": 75.0,
+            "@Category": "Body Corporate Fees, Strata Fees and Land Tax on Owner Occupied Principal Place of Residence",
+            "@Description": "Running Costs",
+            "@Frequency": "Monthly",
+            "@UniqueID": "FinancialInfo_13786109",
+            "PercentResponsible": {
+                "@Proportions": "Specified",
+                "Owner": [
+                    {
+                        "@Percent": 100.0,
+                        "@x_Party": "Family_5163095"
+                    }
+                ]
+            }
+        },
+        {
+            "@Amount": 29.0,
+            "@Category": "Body Corporate Fees, Strata Fees and Land Tax on Owner Occupied Principal Place of Residence",
+            "@Description": "Building Insurance",
+            "@Frequency": "Monthly",
+            "@UniqueID": "FinancialInfo_13786110",
+            "PercentResponsible": {
+                "@Proportions": "Specified",
+                "Owner": [
+                    {
+                        "@Percent": 100.0,
+                        "@x_Party": "Family_5163095"
+                    }
+                ]
+            }
+        },
+        {
+            "@Amount": 11.0,
+            "@Category": "Body Corporate Fees, Strata Fees and Land Tax on Owner Occupied Principal Place of Residence",
+            "@Description": "Contents Insurance",
+            "@Frequency": "Monthly",
+            "@UniqueID": "FinancialInfo_13786111",
+            "PercentResponsible": {
+                "@Proportions": "Specified",
+                "Owner": [
+                    {
+                        "@Percent": 100.0,
+                        "@x_Party": "Family_5163095"
+                    }
+                ]
+            }
+        },
+        {
+            "@Amount": 50.0,
+            "@Category": "Medical and health",
+            "@Description": "Medical & Health",
+            "@Frequency": "Monthly",
+            "@UniqueID": "FinancialInfo_13786112",
+            "PercentResponsible": {
+                "@Proportions": "Specified",
+                "Owner": [
+                    {
+                        "@Percent": 100.0,
+                        "@x_Party": "Family_5163095"
+                    }
+                ]
+            }
+        },
+        {
+            "@Amount": 27.0,
+            "@Category": "Recreation and entertainment",
+            "@Description": "Natural Therapies",
+            "@Frequency": "Monthly",
+            "@UniqueID": "FinancialInfo_13786113",
+            "PercentResponsible": {
+                "@Proportions": "Specified",
+                "Owner": [
+                    {
+                        "@Percent": 100.0,
+                        "@x_Party": "Family_5163095"
+                    }
+                ]
+            }
+        },
+        {
+            "@Amount": 100.0,
+            "@Category": "Clothing and personal care",
+            "@Description": "Clothing & Footwear",
+            "@Frequency": "Monthly",
+            "@UniqueID": "FinancialInfo_13786114",
+            "PercentResponsible": {
+                "@Proportions": "Specified",
+                "Owner": [
+                    {
+                        "@Percent": 100.0,
+                        "@x_Party": "Family_5163095"
+                    }
+                ]
+            }
+        },
+        {
+            "@Amount": 50.0,
+            "@Category": "Clothing and personal care",
+            "@Description": "Cosmetics",
+            "@Frequency": "Monthly",
+            "@UniqueID": "FinancialInfo_13786115",
+            "PercentResponsible": {
+                "@Proportions": "Specified",
+                "Owner": [
+                    {
+                        "@Percent": 100.0,
+                        "@x_Party": "Family_5163095"
+                    }
+                ]
+            }
+        },
+        {
+            "@Amount": 75.0,
+            "@Category": "Clothing and personal care",
+            "@Description": "Dry Cleaning",
+            "@Frequency": "Monthly",
+            "@UniqueID": "FinancialInfo_13786116",
+            "PercentResponsible": {
+                "@Proportions": "Specified",
+                "Owner": [
+                    {
+                        "@Percent": 100.0,
+                        "@x_Party": "Family_5163095"
+                    }
+                ]
+            }
+        },
+        {
+            "@Amount": 200.0,
+            "@Category": "Clothing and personal care",
+            "@Description": "Personal Care",
+            "@Frequency": "Monthly",
+            "@UniqueID": "FinancialInfo_13786117",
+            "PercentResponsible": {
+                "@Proportions": "Specified",
+                "Owner": [
+                    {
+                        "@Percent": 100.0,
+                        "@x_Party": "Family_5163095"
+                    }
+                ]
+            }
+        },
+        {
+            "@Amount": 100.0,
+            "@Category": "Pet Care",
+            "@Description": "Pets",
+            "@Frequency": "Monthly",
+            "@UniqueID": "FinancialInfo_13786118",
+            "PercentResponsible": {
+                "@Proportions": "Specified",
+                "Owner": [
+                    {
+                        "@Percent": 100.0,
+                        "@x_Party": "Family_5163095"
+                    }
+                ]
+            }
+        },
+        {
+            "@Amount": 50.0,
+            "@Category": "Recreation and entertainment",
+            "@Description": "Alcohol / Tobacco",
+            "@Frequency": "Monthly",
+            "@UniqueID": "FinancialInfo_13786119",
+            "PercentResponsible": {
+                "@Proportions": "Specified",
+                "Owner": [
+                    {
+                        "@Percent": 100.0,
+                        "@x_Party": "Family_5163095"
+                    }
+                ]
+            }
+        },
+        {
+            "@Amount": 75.0,
+            "@Category": "Recreation and entertainment",
+            "@Description": "Cinema/Concerts/Memberships",
+            "@Frequency": "Monthly",
+            "@UniqueID": "FinancialInfo_13786120",
+            "PercentResponsible": {
+                "@Proportions": "Specified",
+                "Owner": [
+                    {
+                        "@Percent": 100.0,
+                        "@x_Party": "Family_5163095"
+                    }
+                ]
+            }
+        },
+        {
+            "@Amount": 60.0,
+            "@Category": "Recreation and entertainment",
+            "@Description": "Dining Out",
+            "@Frequency": "Monthly",
+            "@UniqueID": "FinancialInfo_13786121",
+            "PercentResponsible": {
+                "@Proportions": "Specified",
+                "Owner": [
+                    {
+                        "@Percent": 100.0,
+                        "@x_Party": "Family_5163095"
+                    }
+                ]
+            }
+        },
+        {
+            "@Amount": 80.0,
+            "@Category": "Recreation and entertainment",
+            "@Description": "Gym / Sports",
+            "@Frequency": "Monthly",
+            "@UniqueID": "FinancialInfo_13786122",
+            "PercentResponsible": {
+                "@Proportions": "Specified",
+                "Owner": [
+                    {
+                        "@Percent": 100.0,
+                        "@x_Party": "Family_5163095"
+                    }
+                ]
+            }
+        },
+        {
+            "@Amount": 90.0,
+            "@Category": "Recreation and entertainment",
+            "@Description": "Travel & Holidays",
+            "@Frequency": "Monthly",
+            "@UniqueID": "FinancialInfo_13786123",
+            "PercentResponsible": {
+                "@Proportions": "Specified",
+                "Owner": [
+                    {
+                        "@Percent": 100.0,
+                        "@x_Party": "Family_5163095"
+                    }
+                ]
+            }
+        },
+        {
+            "@Amount": 100.0,
+            "@Category": "Recreation and entertainment",
+            "@Description": "Gifts & Miscellaneous",
+            "@Frequency": "Monthly",
+            "@UniqueID": "FinancialInfo_13786124",
+            "PercentResponsible": {
+                "@Proportions": "Specified",
+                "Owner": [
+                    {
+                        "@Percent": 100.0,
+                        "@x_Party": "Family_5163095"
+                    }
+                ]
+            }
+        },
+        {
+            "@Amount": 9.0,
+            "@Category": "Recreation and entertainment",
+            "@Description": "Gambling",
+            "@Frequency": "Monthly",
+            "@UniqueID": "FinancialInfo_13786125",
+            "PercentResponsible": {
+                "@Proportions": "Specified",
+                "Owner": [
+                    {
+                        "@Percent": 100.0,
+                        "@x_Party": "Family_5163095"
+                    }
+                ]
+            }
+        },
+        {
+            "@Amount": 30.0,
+            "@Category": "Telephone, internet, pay TV and media streaming subscriptions",
+            "@Description": "Home/Mobile Phone",
+            "@Frequency": "Monthly",
+            "@UniqueID": "FinancialInfo_13786126",
+            "PercentResponsible": {
+                "@Proportions": "Specified",
+                "Owner": [
+                    {
+                        "@Percent": 100.0,
+                        "@x_Party": "Family_5163095"
+                    }
+                ]
+            }
+        },
+        {
+            "@Amount": 20.0,
+            "@Category": "Telephone, internet, pay TV and media streaming subscriptions",
+            "@Description": "Internet, Pay TV & Media Streaming Subscriptions",
+            "@Frequency": "Monthly",
+            "@UniqueID": "FinancialInfo_13786127",
+            "PercentResponsible": {
+                "@Proportions": "Specified",
+                "Owner": [
+                    {
+                        "@Percent": 100.0,
+                        "@x_Party": "Family_5163095"
+                    }
+                ]
+            }
+        },
+        {
+            "@Amount": 300.0,
+            "@Category": "Transport",
+            "@Description": "Petrol",
+            "@Frequency": "Quarterly",
+            "@UniqueID": "FinancialInfo_13786128",
+            "PercentResponsible": {
+                "@Proportions": "Specified",
+                "Owner": [
+                    {
+                        "@Percent": 100.0,
+                        "@x_Party": "Family_5163095"
+                    }
+                ]
+            }
+        },
+        {
+            "@Amount": 200.0,
+            "@Category": "Transport",
+            "@Description": "Registration",
+            "@Frequency": "Fortnightly",
+            "@UniqueID": "FinancialInfo_13786129",
+            "PercentResponsible": {
+                "@Proportions": "Specified",
+                "Owner": [
+                    {
+                        "@Percent": 100.0,
+                        "@x_Party": "Family_5163095"
+                    }
+                ]
+            }
+        },
+        {
+            "@Amount": 100.0,
+            "@Category": "Transport",
+            "@Description": "Vehicle Maintenance",
+            "@Frequency": "Yearly",
+            "@UniqueID": "FinancialInfo_13786130",
+            "PercentResponsible": {
+                "@Proportions": "Specified",
+                "Owner": [
+                    {
+                        "@Percent": 100.0,
+                        "@x_Party": "Family_5163095"
+                    }
+                ]
+            }
+        },
+        {
+            "@Amount": 800.0,
+            "@Category": "Transport",
+            "@Description": "Public Transport",
+            "@Frequency": "Half Yearly",
+            "@UniqueID": "FinancialInfo_13786131",
+            "PercentResponsible": {
+                "@Proportions": "Specified",
+                "Owner": [
+                    {
+                        "@Percent": 100.0,
+                        "@x_Party": "Family_5163095"
+                    }
+                ]
+            }
+        },
+        {
+            "@Amount": 200.0,
+            "@Category": "Transport",
+            "@Description": "Taxi/Ride Sharing",
+            "@Frequency": "Weekly",
+            "@UniqueID": "FinancialInfo_13786132",
+            "PercentResponsible": {
+                "@Proportions": "Specified",
+                "Owner": [
+                    {
+                        "@Percent": 100.0,
+                        "@x_Party": "Family_5163095"
+                    }
+                ]
+            }
+        },
+        {
+            "@Amount": 100.0,
+            "@Category": "Transport",
+            "@Description": "Tolls/Parking etc",
+            "@Frequency": "Quarterly",
+            "@UniqueID": "FinancialInfo_13786133",
+            "PercentResponsible": {
+                "@Proportions": "Specified",
+                "Owner": [
+                    {
+                        "@Percent": 100.0,
+                        "@x_Party": "Family_5163095"
+                    }
+                ]
+            }
+        },
+        {
+            "@Amount": 1000.0,
+            "@Category": "Other",
+            "@Description": "Regular Donations",
+            "@Frequency": "Yearly",
+            "@UniqueID": "FinancialInfo_13786134",
+            "PercentResponsible": {
+                "@Proportions": "Specified",
+                "Owner": [
+                    {
+                        "@Percent": 100.0,
+                        "@x_Party": "Family_5163095"
+                    }
+                ]
+            }
+        },
+        {
+            "@Amount": 222.0,
+            "@Category": "Other",
+            "@Description": "Voluntary Super",
+            "@Frequency": "Fortnightly",
+            "@UniqueID": "FinancialInfo_13786135",
+            "PercentResponsible": {
+                "@Proportions": "Specified",
+                "Owner": [
+                    {
+                        "@Percent": 100.0,
+                        "@x_Party": "Family_5163095"
+                    }
+                ]
+            }
+        }
+    ],
+    "OtherCommitment": [
+        {
+            "@Amount": 50.0,
+            "@Category": "Child Maintenance",
+            "@Description": "Child Maintenance",
+            "@Frequency": "Monthly",
+            "@UniqueID": "FinancialInfo_13786079",
+            "PercentResponsible": {
+                "@Proportions": "Specified",
+                "Owner": [
+                    {
+                        "@Percent": 100.0,
+                        "@x_Party": "Family_5163095"
+                    }
+                ]
+            }
+        }
+    ]
+}

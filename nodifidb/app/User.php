@@ -4,6 +4,7 @@ namespace App;
 
 use App\Events\User\Saved;
 use App\Http\Helpers\JsonApi\Resources;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Collection;
@@ -260,6 +261,16 @@ class User extends Authenticatable
         return $query->whereHas('groups', function ($query) use ($groups) {
             $query->whereIn('id', $groups);
         });
+    }
+
+    public function scopeActive(Builder $query): void
+    {
+        $query->where('active', 1);
+    }
+
+    public function scopeInactive(Builder $query): void
+    {
+        $query->where('active', 0);
     }
 
     public function isB2b(): bool

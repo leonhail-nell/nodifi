@@ -1,0 +1,13 @@
+{
+    "@BonusAmount": 2500.0,
+    "@BonusFrequency": "Yearly",
+    "@CarAllowanceAmount": 2000.0,
+    "@CarAllowanceFrequency": "Yearly",
+    "@CommissionAmount": 5000.0,
+    "@CommissionFrequency": "Yearly",
+    "@GrossRegularOvertimeAmount": 500.0,
+    "@GrossRegularOvertimeAmountConditionOfEmployment": "No",
+    "@GrossRegularOvertimeFrequency": "Weekly",
+    "@GrossSalaryAmount": 500.0,
+    "@GrossSalaryFrequency": "Weekly"
+}
