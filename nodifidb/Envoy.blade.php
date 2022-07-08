@@ -129,6 +129,7 @@ function logMessage($message) {
   push environment
   diff environment
   sync environment
+  show environment warning
 @endstory
 
 @task('ensure directories exist', ['on' => 'remote', 'parallel' => true])

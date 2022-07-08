@@ -50,3 +50,13 @@
 
   rm -rf {{ $persistence }}/.env.pushed
 @endtask
+
+@task('show environment warning', ['on' => 'local'])
+  @unless($dryRun)
+    {{ logMessage(str_repeat('-', 51 + strlen($environment)))}}
+    {{ logMessage("You should delete the .env.{$environment} file from your machine.")}}
+    {{ logMessage(str_repeat('-', 51 + strlen($environment)))}}
+  @else
+    {{ logMessage('Done') }}
+  @endunless
+@endtask
