@@ -45,7 +45,7 @@
   @unless($dryRun)
     {{ logMessage('Syncing pushed environment file...') }}
 
-    echo "mv {{ $persistence }}/.env.pushed {{ $persistence }}/.env"
+    mv {{ $persistence }}/.env.pushed {{ $persistence }}/.env
   @endunless
 
   rm -rf {{ $persistence }}/.env.pushed
