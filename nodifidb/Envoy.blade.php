@@ -21,13 +21,11 @@ switch (true) {
       die('You must define --baseDir= for local deployment');
     }
     $application ??= 'nd';
-    $docRoot = "{$baseDir}/{$application}/current";
     break;
 
   case $environment === 'stg': 
     $baseDir = '/home/deploy';
     $application ??= '3nodifidata';
-    $docRoot = "{$baseDir}/{$application}";
     $servers = [
       'primary1.stg.nodifi-anchorbuild.com',
       'admin1.stg.nodifi-anchorbuild.com',
@@ -37,7 +35,6 @@ switch (true) {
   case $environment === 'prod': 
     $baseDir = '/home/deploy';
     $application ??= 'nodifidata';
-    $docRoot = "{$baseDir}/{$application}";
     $servers = [
       'primary1.prod.nodifi-anchorbuild.com',
       'primary2.prod.nodifi-anchorbuild.com',
@@ -45,6 +42,8 @@ switch (true) {
     ]; 
     break;
 }
+
+$docRoot ??= "{$baseDir}/{$application}";
 
 # Override remote server definition for local deployment
 $servers = $environment === 'local' 
