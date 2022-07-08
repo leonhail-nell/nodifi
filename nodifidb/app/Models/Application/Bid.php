@@ -115,7 +115,7 @@ class Bid extends Model
 
     public function getFileUrlAttribute(): ?string
     {
-        if (! isset($this->attributes['file_url'])) {
+        if (! isset($this->attributes['file_url']) || blank($this->attributes['file_url'])) {
             return null;
         }
 
