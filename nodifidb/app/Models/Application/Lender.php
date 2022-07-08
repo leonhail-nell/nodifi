@@ -38,6 +38,7 @@ class Lender extends Model
     {
         return [
             'lenderQuoteAlgorithms' => 'lender-quote-algorithms',
+            'lenderSubmissions' => 'lender-submissions',
         ];
     }
 
@@ -54,5 +55,10 @@ class Lender extends Model
     public function lenderQuoteAlgorithms()
     {
         return $this->hasMany('\App\Models\Application\LenderQuoteAlgorithm');
+    }
+    
+    public function lenderSubmissions()
+    {
+        return $this->hasMany('\App\Models\Application\LenderSubmission');
     }
 }

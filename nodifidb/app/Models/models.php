@@ -63,6 +63,7 @@ $resources = [
         'assister-submissions'        => ['AssisterSubmission',  null, '57'],
         'lenders'            => ['Lender',  null, '58'],
         'lender-quote-algorithms'     => ['LenderQuoteAlgorithm',  null, '59'],
+        'lender-submissions'        => ['LenderSubmission',  null, '60'],
 
     ],
 

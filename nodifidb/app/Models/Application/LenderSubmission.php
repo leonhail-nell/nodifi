@@ -1,0 +1,86 @@
+<?php
+
+namespace App\Models\Application;
+
+use Illuminate\Database\Eloquent\Model;
+
+class LenderSubmission extends Model
+{
+    protected $fillable = [
+        'other_lender_name',
+        'external_reference',
+        'active',
+        'external_data'
+    ];
+
+    /**
+     * The attributes that should be cast to native types.
+     *
+     * @var array
+     */
+    protected $casts = [
+       'id'                    => 'integer',
+       'application_id'        => 'integer',
+       'lender_id'             => 'integer',
+       'other_lender_name'     => 'string',
+       'active'                => 'integer',
+       'external_reference'    => 'string',
+       'external_data'         => 'json',
+       'created_at'            => 'datetime',
+       'updated_at'            => 'datetime',
+   ];
+
+    // default `type`
+    public $type = 'lender_submissions';
+    // base `route`
+    public $baseRoute = 'lender_submissions';
+    // foreign key name
+    protected const FOREIGN_KEY_NAME = 'lender_submission_id';
+
+    /*
+    * ****************************************
+    ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
+    'relationshipName' => 'relationship-name'
+    * ****************************************
+    */
+    public function getRelated()
+    {
+        return [
+            'application'       => null,
+            'lender'            => null,
+            'validations'       => null
+        ];
+    }
+
+    // Relationships
+
+    public function application()
+    {
+        return $this->belongsTo('\App\Models\Application\Application');
+    }
+    
+    public function lender()
+    {
+        return $this->belongsTo('\App\Models\Application\Lender');
+    }
+
+    // ---------------------------------------------
+
+    public function getCasts()
+    {
+        return $this->casts;
+    }
+
+    public static function foreignKeyName()
+    {
+        return SELF::FOREIGN_KEY_NAME;
+    }
+
+    /**
+     * Return validations attached.
+     */
+    public function validations()
+    {
+        return $this->morphMany('\App\Models\Application\Validation', 'validatable');
+    }
+}

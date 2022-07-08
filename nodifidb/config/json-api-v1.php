@@ -105,6 +105,7 @@ return [
         // Myapps 2
         'assisters'            => \App\Models\Application\Assister::class,
         'assister-submissions' => \App\Models\Application\AssisterSubmission::class,
+        'lender-submissions'       => \App\Models\Application\LenderSubmission::class,    
 
         // flex
         'blocks'        => \App\Models\Flex\Block::class,

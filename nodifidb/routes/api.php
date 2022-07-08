@@ -434,6 +434,12 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 $api->resource('lender-subs')->relationships(function ($relation) {
                     $relation->hasOne('application');
                 });
+                
+                $api->resource('lender-submissions')->relationships(function ($relation) {
+                    $relation->hasOne('application');
+                    $relation->hasOne('lender');
+                    $relation->hasMany('validations');
+                });
             });
 
             // FLEX -----------------------------------------------------------------------------------------

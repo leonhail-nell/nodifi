@@ -12,6 +12,7 @@ class Schema extends BaseSchema
     {
         return $this->formatRelationships($resource, [
             'lender-quote-algorithms' => [],
+            'lender-submissions' => 'exclude',
         ]);
     }
 }

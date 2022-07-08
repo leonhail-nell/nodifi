@@ -54,6 +54,11 @@ class Schema extends BaseSchema
             ],
             'event-logs'      => 'exclude',
             'assister-submissions' => [],
+            'lender-submissions'   =>  [
+                self::DATA => function () use ($resource) {
+                    return $resource->lenderSubmissions()->get();
+                },
+            ],
         ]);
     }
 }

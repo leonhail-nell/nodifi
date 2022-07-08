@@ -16,7 +16,7 @@ class Resources
         'businesses', 'expenses', 'incomes', 'liabilities',
         'loans', 'locations', 'occupancies', 'parts',
         'people', 'purchases', 'references', 'bids', 'bid-lenders',
-        'leads', 'lender-subs', 'assister-submissions'
+        'leads', 'lender-subs', 'assister-submissions', 'lender-submissions'
     ];
 
     const FAM_SYSTEM = [

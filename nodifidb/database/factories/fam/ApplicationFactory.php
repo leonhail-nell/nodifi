@@ -229,6 +229,14 @@ $factory
             FactoryHelpers::factory('lender-subs')->make()
         );
     });
+    
+$factory
+    ->state(Application::class, 'with-lenderSubmissions', fn () => [])
+    ->afterCreatingState(Application::class, 'with-lenderSubmissions', function (Application $application) {
+        $application->lenderSubmissions()->save(
+            FactoryHelpers::factory('lender-submissions')->make()
+        );
+    });
 
 $factory
     ->state(Application::class, 'where-is-barney', fn () => [

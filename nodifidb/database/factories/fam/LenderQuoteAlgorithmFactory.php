@@ -13,6 +13,10 @@ $factory->define(LenderQuoteAlgorithm::class, function (Faker $faker) {
     ];
 });
 
+$factory->state(Lender::class, 'with-lender', fn () => [
+    'lender_id' => FactoryHelpers::factory('lenders'),
+]);
+
 $factory
     ->state(LenderQuoteAlgorithm::class, 'null', [])
     ->afterMakingState(LenderQuoteAlgorithm::class, 'null', function (LenderQuoteAlgorithm $lenderQuoteAlgorithm) {

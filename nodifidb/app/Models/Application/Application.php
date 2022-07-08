@@ -138,7 +138,8 @@ class Application extends Model
             'eventLogs'      => 'event-logs',
             'commitments'    => null,
             'lenderSubs'     => 'lender-subs',
-            'assisterSubmissions' => 'assister-submissions'
+            'assisterSubmissions' => 'assister-submissions',
+            'lenderSubmissions' => 'lender-submissions'
         ];
     }
 
@@ -357,6 +358,11 @@ class Application extends Model
     public function assisterSubmissions()
     {
         return $this->hasMany('\App\Models\Application\AssisterSubmission');
+    }
+    
+    public function lenderSubmissions()
+    {
+        return $this->hasMany('\App\Models\Application\LenderSubmission');
     }
 
 
