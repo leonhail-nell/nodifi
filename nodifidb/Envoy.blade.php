@@ -91,10 +91,10 @@ function logMessage($message) {
   configure app
   migrate central database
   passport keys
-  clean up
   mark release
-  link release
   bless release
+  clean up
+  link release
   setup workers
   reload fpm
   clean old releases
@@ -105,10 +105,10 @@ function logMessage($message) {
   run composer
   configure app
   migrate central database
-  clean up
   mark release
-  link release
   bless release
+  clean up
+  link release
   reload fpm
   reload workers
   clean old releases
@@ -289,20 +289,49 @@ function logMessage($message) {
   fi
 @endtask
 
+@task('mark release', ['on' => 'remote', 'parallel' => true])
+  {{ logMessage('Marking release...') }}
+
+  cd {{ $releaseDir }}
+
+  commit=`git rev-parse HEAD | tr -d '\n'`
+  release="{{ $releaseName }}.$commit ({{ $branch }})"
+
+  echo "Release is $release"
+
+  echo "$release" > nodifidb/public/release.txt
+@endtask
+
+@task('bless release', ['on' => 'remote', 'parallel' => true])
+  {{ logMessage('Blessing release...') }}
+
+  cd {{ $releaseDir }}/nodifidb
+
+  {{ $PHP }} artisan optimize
+@endtask
+
 @task('clean up', ['on' => 'remote', 'parallel' => true])
   {{ logMessage('Cleaning up release...') }}
 
   # Remove files not needed in deployed application
   files=(
+    config
+    deploy
+    tests
+    .editorconfig
+    .env.example
+    .gitattributes
+    .gitignore
+    .php_cs
+    .rnd
+    .styleci.yml
+    Envoy.blade.php
     composer.lock
     composer_master.lock
-    deploy
-    Envoy.blade.php
     package.json
     phpunit.example.xml
     readme.md
     server.php
-    tests
     webpack.mix.js
     yarn.lock
   )
@@ -310,20 +339,9 @@ function logMessage($message) {
   for i in "${files[@]}"; do
     rm -rf "{{ $releaseDir }}/nodifidb/$i"
   done
-@endtask
 
-@task('mark release', ['on' => 'remote', 'parallel' => true])
-  {{ logMessage('Marking release...') }}
-
-  cd {{ $releaseDir }}
-
-  revision=`git rev-parse HEAD | tr -d '\n'`
-  branch=`git rev-parse --abbrev-ref HEAD | tr -d '\n'`
-  release="{{ $releaseName }}.$branch-$revision"
-
-  echo "Release is $release"
-
-  echo "$release" > nodifidb/public/release.txt
+  # No need to track git history in the release
+  rm -rf "{{ $releaseDir }}/.git"
 @endtask
 
 @task('link release', ['on' => 'remote', 'parallel' => true])
@@ -336,17 +354,6 @@ function logMessage($message) {
   fi
 
   ln -sfn {{ $releaseDir }}/nodifidb {{ $docRoot }}
-@endtask
-
-@task('bless release', ['on' => 'remote', 'parallel' => true])
-  {{ logMessage('Blessing release...') }}
-
-  cd {{ $docRoot }}
-
-  {{ $PHP }} artisan optimize
-  
-  # Once the app is optimised, configuration is cached, and the config directory is no longer needed.
-  rm -rf config
 @endtask
 
 @task('reload fpm', ['on' => 'remote', 'parallel' => true])
