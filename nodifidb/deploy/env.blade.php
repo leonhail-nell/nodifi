@@ -60,3 +60,17 @@
     {{ logMessage('Done') }}
   @endunless
 @endtask
+
+@task('ensure environment config exists', ['on' => 'remote', 'parallel' => false])
+  @php
+    // When deploying a tag, we expect a tagged .env file to exist, otherwise we expect the canonical .env to exist
+    $expected = $tag ? $environmentPath : $canonicalEnvPath;
+  @endphp
+
+  {{ logMessage("Checking environment exists at {$expected}") }}
+
+  if [[ ! -f {{ $expected }} ]]; then
+    echo "Configuration file does not exist at {{ $expected }}"
+    exit 1
+  fi
+@endtask
