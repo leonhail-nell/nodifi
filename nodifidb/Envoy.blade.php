@@ -115,7 +115,6 @@ function logMessage($message) {
 
 @story('rollback')
   prepare rollback
-  bless release
   reload fpm
   reload workers
 @endstory
