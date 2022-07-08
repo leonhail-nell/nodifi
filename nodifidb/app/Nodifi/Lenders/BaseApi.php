@@ -4,7 +4,7 @@ namespace App\Nodifi\Lenders;
 
 use App\Http\Controllers\EmailController;
 use App\Http\Helpers\LenderHelpers;
-use App\Models\Application\LenderSub;
+use App\Models\Application\LenderSubmission;
 use GuzzleHttp\Client;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Log;
@@ -29,8 +29,6 @@ abstract class BaseApi
     {
         $this->application = $application;
         $this->lenderSlug = $lenderSlug;
-
-        // [$this->logo, $this->lenderName, $this->class] = config('lenders.'.$this->lenderSlug);
         
         [$this->lenderName, $this->logo] = LenderHelpers::getLenderNameAndLogo($this->lenderSlug);
 
@@ -90,9 +88,8 @@ abstract class BaseApi
             $nodifiURL = LenderHelpers::getApplicationURL($this->application);
 
             $emailData = [
-                // 'to' => 'chris.sims@nodifi.com.au',
-                'to' => ['vianca.aquino@nodifi.com.au'],
-                // 'cc' => ['joy.tapar@nodifi.com.au', 'vianca.aquino@nodifi.com.au'],
+                'to' => 'chris.sims@nodifi.com.au',
+                'cc' => ['joy.tapar@nodifi.com.au', 'vianca.aquino@nodifi.com.au'],
                 'subject' => ucfirst(config('app.env')).' - ' .$this->lenderName. ' JSON Request',
                 'body' =>  ['url'=> $nodifiURL, 'body' =>  $request['body']],
                 'template' => 'emails/templates/bits/any',
@@ -168,12 +165,13 @@ abstract class BaseApi
     protected function saveReferenceId($responseId)
     {
         if (!empty($responseId)) {
-            $lenderSub = new LenderSub();
-            $lenderSub->application()->associate($this->application);
-            $lenderSub->application;
-            $lenderSub->external_reference = $responseId ?? null;
-            $lenderSub->name = $this->lenderSlug;
-            $lenderSub->save();
+            $LenderSubmission = new LenderSubmission;
+            $lender = LenderHelpers::getLender($this->lenderSlug);
+            $LenderSubmission->application()->associate($this->application);
+            $LenderSubmission->lender()->associate($lender);
+            $LenderSubmission->active = 1;
+            $LenderSubmission->external_reference = $responseId ?? null;
+            $LenderSubmission->save();
         }else{
             Log::error('Error. Unable to save external reference Id. Lender Name : '. $this->lenderSlug . ' Application Id : '. $this->application->id);
         }
