@@ -105,6 +105,7 @@ function logMessage($message) {
   setup workers
   reload fpm
   clean old releases
+  clean old environment files
 @endstory
 
 @story('deploy')
@@ -121,6 +122,7 @@ function logMessage($message) {
   reload fpm
   reload workers
   clean old releases
+  clean old environment files
 @endstory
 
 @story('rollback')
@@ -391,6 +393,7 @@ function logMessage($message) {
 
   # No need to track git history in the release
   rm -rf "{{ $releaseDir }}/.git"
+  rm -rf "{{ $releaseDir }}/.gitignore"
 @endtask
 
 @task('link release', ['on' => 'remote', 'parallel' => true])
@@ -421,6 +424,15 @@ function logMessage($message) {
     {{ logMessage('Cleaning old releases...') }}
 
     ls -dt {{ $releasesDir }}/* | tail -n +4 | xargs rm -rf
+@endtask
+
+@task('clean old environment files', ['on' => 'remote', 'parallel' => true])
+  {{ logMessage('Cleaning environment files older than 7 days...') }}
+
+  cd {{ $environmentDir }}
+
+  # Find .env.* files - to ensure we don't delete the canonical .env - older than 7 days
+  find . -maxdepth 1 -type f -name ".env.*" -mtime +7 -print | xargs rm -rf
 @endtask
 
 @task('prepare rollback', ['on' => 'remote'])
