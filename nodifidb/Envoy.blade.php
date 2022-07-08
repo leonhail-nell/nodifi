@@ -11,9 +11,9 @@ if (! in_array($environment, $validEnvironments = ['stg', 'prod', 'local'])) {
   die('Invalid environment. Choose one of `'.implode('`, `', $validEnvironments));
 }
 
-$PHP_VERSION='php74';
-$PHP="/usr/bin/{$PHP_VERSION}";
-$composerPath='$HOME/bin';
+$PHP_VERSION = $phpVersion ?: 'php74';
+$PHP = $php ?: "/usr/bin/{$PHP_VERSION}";
+$composerPath ??= '$HOME/bin';
 
 switch (true) {
   case $environment === 'local';
