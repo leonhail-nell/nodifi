@@ -13,6 +13,8 @@ use App\Models\Application\Lender;
 class LenderSeeder extends Seeder
 {
 
+    const SLUG_PREFIXES = ['nod-asset-','nod-personal-','api-asset-','api-personal-'];
+    
     public function run()
     {
         Log::debug('LenderSeeder: Start seed.');
@@ -61,9 +63,13 @@ class LenderSeeder extends Seeder
      */
     private function getLender($lenderQuoteAlgoSlug)
     {
+        $slug = str_replace(self::SLUG_PREFIXES,'',$lenderQuoteAlgoSlug);
+        $slugExp = explode("-",$slug);
+        $searchLenderSlug = $slugExp[0];
+        
         $lenders = Lender::all();
         foreach ($lenders as $lender) {
-            if(strpos($lenderQuoteAlgoSlug, $lender->slug) !== false){
+            if(strpos($lender->slug, $searchLenderSlug) !== false){
                 return $lender;
             } else {
                 continue;
