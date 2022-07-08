@@ -11,9 +11,9 @@ if (! in_array($environment, $validEnvironments = ['stg', 'prod', 'local'])) {
   die('Invalid environment. Choose one of `'.implode('`, `', $validEnvironments));
 }
 
-$PHP_VERSION='php74';
-$PHP="/usr/bin/{$PHP_VERSION}";
-$composerPath='$HOME/bin';
+$PHP_VERSION = $phpVersion ?: 'php74';
+$PHP = $php ?: "/usr/bin/{$PHP_VERSION}";
+$composerPath ??= '$HOME/bin';
 
 switch (true) {
   case $environment === 'local';
@@ -21,13 +21,11 @@ switch (true) {
       die('You must define --baseDir= for local deployment');
     }
     $application ??= 'nd';
-    $docRoot = "{$baseDir}/{$application}/current";
     break;
 
   case $environment === 'stg': 
     $baseDir = '/home/deploy';
     $application ??= '3nodifidata';
-    $docRoot = "{$baseDir}/{$application}";
     $servers = [
       'primary1.stg.nodifi-anchorbuild.com',
       'admin1.stg.nodifi-anchorbuild.com',
@@ -37,7 +35,6 @@ switch (true) {
   case $environment === 'prod': 
     $baseDir = '/home/deploy';
     $application ??= 'nodifidata';
-    $docRoot = "{$baseDir}/{$application}";
     $servers = [
       'primary1.prod.nodifi-anchorbuild.com',
       'primary2.prod.nodifi-anchorbuild.com',
@@ -45,6 +42,8 @@ switch (true) {
     ]; 
     break;
 }
+
+$docRoot ??= "{$baseDir}/{$application}";
 
 # Override remote server definition for local deployment
 $servers = $environment === 'local' 
@@ -91,10 +90,10 @@ function logMessage($message) {
   configure app
   migrate central database
   passport keys
-  clean up
   mark release
-  link release
   bless release
+  clean up
+  link release
   setup workers
   reload fpm
   clean old releases
@@ -105,10 +104,10 @@ function logMessage($message) {
   run composer
   configure app
   migrate central database
-  clean up
   mark release
-  link release
   bless release
+  clean up
+  link release
   reload fpm
   reload workers
   clean old releases
@@ -116,13 +115,19 @@ function logMessage($message) {
 
 @story('rollback')
   prepare rollback
-  bless release
   reload fpm
   reload workers
 @endstory
 
 @story('reload-workers')
   reload workers
+@endstory
+
+@story('env-push')
+  push environment
+  diff environment
+  sync environment
+  show environment warning
 @endstory
 
 @task('ensure directories exist', ['on' => 'remote', 'parallel' => true])
@@ -246,7 +251,10 @@ function logMessage($message) {
 
   cd {{ $releaseDir }}
 
-  ln -sfn {{ $persistence }}/.env nodifidb/.env
+  # Copy the current .env file from persistence into this release.
+  # By doing this, we version the environment with each release.
+  cp {{ $persistence }}/.env nodifidb/.env
+
   ln -sfn {{ $persistence }}/box_private_key.pem nodifidb/box_private_key.pem
 
   # Remove the versioned storage structure and replace it with a symlink to persistence
@@ -279,20 +287,49 @@ function logMessage($message) {
   fi
 @endtask
 
+@task('mark release', ['on' => 'remote', 'parallel' => true])
+  {{ logMessage('Marking release...') }}
+
+  cd {{ $releaseDir }}
+
+  commit=`git rev-parse HEAD | tr -d '\n'`
+  release="{{ $releaseName }}.$commit ({{ $branch }})"
+
+  echo "Release is $release"
+
+  echo "$release" > nodifidb/public/release.txt
+@endtask
+
+@task('bless release', ['on' => 'remote', 'parallel' => true])
+  {{ logMessage('Blessing release...') }}
+
+  cd {{ $releaseDir }}/nodifidb
+
+  {{ $PHP }} artisan optimize
+@endtask
+
 @task('clean up', ['on' => 'remote', 'parallel' => true])
   {{ logMessage('Cleaning up release...') }}
 
   # Remove files not needed in deployed application
   files=(
+    config
+    deploy
+    tests
+    .editorconfig
+    .env.example
+    .gitattributes
+    .gitignore
+    .php_cs
+    .rnd
+    .styleci.yml
+    Envoy.blade.php
     composer.lock
     composer_master.lock
-    deploy
-    Envoy.blade.php
     package.json
     phpunit.example.xml
     readme.md
     server.php
-    tests
     webpack.mix.js
     yarn.lock
   )
@@ -300,20 +337,9 @@ function logMessage($message) {
   for i in "${files[@]}"; do
     rm -rf "{{ $releaseDir }}/nodifidb/$i"
   done
-@endtask
 
-@task('mark release', ['on' => 'remote', 'parallel' => true])
-  {{ logMessage('Marking release...') }}
-
-  cd {{ $releaseDir }}
-
-  revision=`git rev-parse HEAD | tr -d '\n'`
-  branch=`git rev-parse --abbrev-ref HEAD | tr -d '\n'`
-  release="{{ $releaseName }}.$branch-$revision"
-
-  echo "Release is $release"
-
-  echo "$release" > nodifidb/public/release.txt
+  # No need to track git history in the release
+  rm -rf "{{ $releaseDir }}/.git"
 @endtask
 
 @task('link release', ['on' => 'remote', 'parallel' => true])
@@ -328,19 +354,13 @@ function logMessage($message) {
   ln -sfn {{ $releaseDir }}/nodifidb {{ $docRoot }}
 @endtask
 
-@task('bless release', ['on' => 'remote', 'parallel' => true])
-  {{ logMessage('Blessing release...') }}
-
-  cd {{ $docRoot }}
-
-  {{ $PHP }} artisan optimize
-  
-  # Once the app is optimised, configuration is cached, and the config directory is no longer needed.
-  rm -rf config
-@endtask
-
 @task('reload fpm', ['on' => 'remote', 'parallel' => true])
   {{ logMessage("Reloading {$PHP_VERSION}-fpm...") }}
+
+  if ! command -v systemctl &> /dev/null; then
+    echo "systemd not present. Skipping."
+    exit 0
+  fi
 
   # Reload FPM to force nginx to pick up the new symlink
   sudo systemctl reload {{ $PHP_VERSION }}-php-fpm.service
@@ -411,3 +431,4 @@ function logMessage($message) {
 
 @import('deploy/tenants.blade.php')
 @import('deploy/workers.blade.php')
+@import('deploy/env.blade.php')

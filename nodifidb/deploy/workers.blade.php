@@ -2,6 +2,11 @@
 
 @task('reload workers', ['on' => 'workers', 'parallel' => false])
   {{ logMessage("Reloading supervised workers...") }}
+  
+  if ! command -v systemctl &> /dev/null; then
+    echo "systemd not present. Skipping."
+    exit 0
+  fi
 
   systemctl --user daemon-reload
 
@@ -18,6 +23,11 @@
 @endtask
 
 @task('setup workers', ['on' => 'workers', 'parallel' => false])
+  if ! command -v systemctl &> /dev/null; then
+    echo "systemd not present. Skipping."
+    exit 0
+  fi
+
   @php
     $configDir="{$baseDir}/.config/systemd/user";
   @endphp
@@ -75,6 +85,11 @@
 @task('worker-status', ['on' => 'workers', 'parallel' => false])
   {{ logMessage('Checking status of supervised workers...') }}
 
+  if ! command -v systemctl &> /dev/null; then
+    echo "systemd not present. Skipping."
+    exit 0
+  fi
+
   @foreach ($supervised as $worker => $configuration)
     @for ($i = 1; $i <= $configuration['processes']; $i++)
       @php
@@ -89,6 +104,11 @@
 
 @task('worker-logs', ['on' => 'workers', 'parallel' => false])
   {{ logMessage('Checking logs for supervised workers...') }}
+
+  if ! command -v journalctl &> /dev/null; then
+    echo "systemd not present. Skipping."
+    exit 0
+  fi
 
   @foreach ($supervised as $worker => $configuration)
     @for ($i = 1; $i <= $configuration['processes']; $i++)
