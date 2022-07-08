@@ -359,6 +359,11 @@ function logMessage($message) {
 @task('reload fpm', ['on' => 'remote', 'parallel' => true])
   {{ logMessage("Reloading {$PHP_VERSION}-fpm...") }}
 
+  if ! command -v systemctl &> /dev/null; then
+    echo "systemd not present. Skipping."
+    exit 0
+  fi
+
   # Reload FPM to force nginx to pick up the new symlink
   sudo systemctl reload {{ $PHP_VERSION }}-php-fpm.service
 @endtask
