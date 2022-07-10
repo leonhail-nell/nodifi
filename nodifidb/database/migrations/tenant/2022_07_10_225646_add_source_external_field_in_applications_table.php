@@ -17,16 +17,4 @@ class AddSourceExternalFieldInApplicationsTable extends Migration
             $table->string('source_external_reference', 255)->after('hybrid_tnf')->nullable();
         });
     }
-
-    /**
-     * Reverse the migrations.
-     *
-     * @return void
-     */
-    public function down()
-    {
-        Schema::table('applications', function (Blueprint $table) {
-            $table->dropColumn('source_external_reference');
-        });
-    }
 }
