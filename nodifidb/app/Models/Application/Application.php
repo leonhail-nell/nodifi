@@ -18,6 +18,7 @@ class Application extends Model
         'archived_at',
         'tnf',
         'hybrid_tnf',
+        'source_external_reference'
     ];
 
     /**
@@ -54,6 +55,7 @@ class Application extends Model
         'meta_data'             => 'string',
         'tnf'                   => 'integer',
         'hybrid_tnf'            => 'integer',
+        'source_external_reference' => 'string',
         'created_at'            => 'datetime',
         'updated_at'            => 'datetime',
         'archived_at'           => 'datetime',
