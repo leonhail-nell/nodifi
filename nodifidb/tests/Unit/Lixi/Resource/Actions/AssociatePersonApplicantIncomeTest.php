@@ -27,7 +27,7 @@ class AssociatePersonApplicantIncomeTest extends TenantedTestCase
         $this->assertTrue(
             $application->incomes()->where([
                 'address_id' => $address->getKey(),
-                'employment_contact_phone' => '61400000111',
+                'employment_contact_phone' => '0400000111',
                 'employer_name' => 'Nodifi Pty Ltd',
                 'employment_contact_person' => 'Nodifi Pty Ltd Mutton',
             ])->exists()

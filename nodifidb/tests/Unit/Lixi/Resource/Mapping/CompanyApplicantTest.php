@@ -23,7 +23,7 @@ class CompanyApplicantTest extends MappingTest
             'abn_number' => '123456789',
             'business_legal_name' => 'Company 1 Pty Ltd',
             'registered_business_name' => 'Company 1',
-            'business_phone_number' => '61400000000',
+            'business_phone_number' => '0400000000',
         ], $applicant->toNodifi());
     }
 
