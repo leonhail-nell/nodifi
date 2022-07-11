@@ -2,14 +2,14 @@
 
 return [
 
-    "plan" => [
+    "choice" => [
         "bid" => [
             "document_name" => "Statement of Credit Assistance",
             "primary_color" => "#019ddd",
             "logo_url" => null
         ],
     ],
-    "choice" => [
+    "fast" => [
         "bid" => [
             "document_name" => "Statement of Credit Assistance",
             "primary_color" => "#019ddd",
@@ -19,7 +19,7 @@ return [
     "loanmarket" => [
         "bid" => [
             "document_name" => "Game Plan",
-            "primary_color" => "#019ddd",
+            "primary_color" => "#00ABE6",
             "logo_url" => env('APP_URL') . '/assets/pdf/logo.png'
         ]
     ],
@@ -29,6 +29,13 @@ return [
             "primary_color" => "#019ddd",
             "logo_url" => null
         ]
-    ]
+    ],
+    "plan" => [
+        "bid" => [
+            "document_name" => "Statement of Credit Assistance",
+            "primary_color" => "#019ddd",
+            "logo_url" => null
+        ],
+    ],
 
 ];
