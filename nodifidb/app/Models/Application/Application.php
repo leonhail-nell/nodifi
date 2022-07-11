@@ -817,6 +817,9 @@ class Application extends Model
                 return 'OLOANS';
                 break;
             case 'loanmarket':
+            case 'plan':
+            case 'choice':
+            case 'fast':
                 return 'LMAF';
                 break;
             default:
