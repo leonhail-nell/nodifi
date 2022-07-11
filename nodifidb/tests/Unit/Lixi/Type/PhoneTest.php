@@ -109,4 +109,18 @@ class PhoneTest extends TestCase
 
         $this->assertSame('0883338833', $phone->number);
     }
+
+    /** @test */
+    public function it_handles_e164_phone_number_with_spaces()
+    {
+        $phone = new Phone([
+            'number' => '61 8 8333 8833',
+        ]);
+
+        Assert::assertArraySubset([
+            'number' => '0883338833',
+        ], $phone->toNodifi());
+
+        $this->assertSame('0883338833', $phone->number);
+    }
 }
