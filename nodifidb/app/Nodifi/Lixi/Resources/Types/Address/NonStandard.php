@@ -2,9 +2,7 @@
 
 namespace App\Nodifi\Lixi\Resources\Types\Address;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
-
-class NonStandard extends LixiDataTransferObject
+class NonStandard extends AddressDetails
 {
     public ?string $line1;
 
@@ -17,5 +15,10 @@ class NonStandard extends LixiDataTransferObject
             'street_name' => trim("{$this->line1} {$this->line2}"),
             'street_type' => null,
         ];
+    }
+
+    public function isValid(): bool
+    {
+        return false;
     }
 }
