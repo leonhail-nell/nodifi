@@ -6,9 +6,8 @@ use App\Nodifi\Lixi\Enum\LevelType;
 use App\Nodifi\Lixi\Enum\StreetSuffix;
 use App\Nodifi\Lixi\Enum\StreetType;
 use App\Nodifi\Lixi\Enum\UnitType;
-use App\Nodifi\Lixi\LixiDataTransferObject;
 
-class Standard extends LixiDataTransferObject
+class Standard extends AddressDetails
 {
     public ?string $buildingName;
 
@@ -152,5 +151,12 @@ class Standard extends LixiDataTransferObject
             'street_name' => $this->streetName,
             'street_type' => $this->streetType(),
         ];
+    }
+
+    public function isValid(): bool
+    {
+        return ! blank($this->streetNumber)
+            && ! blank($this->streetName)
+            && ! blank($this->streetType);
     }
 }
