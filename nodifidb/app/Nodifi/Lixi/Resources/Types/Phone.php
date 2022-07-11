@@ -48,6 +48,12 @@ class Phone extends LixiDataTransferObject
 
     public function __toString(): string
     {
-        return preg_replace('/^61(\d{1,13})/', '0$1', $this->number);
+        return preg_replace([
+            '/[^\d]/',
+            '/^61(\d{1,13})/',
+        ], [
+            '',
+            '0$1',
+        ], $this->number);
     }
 }
