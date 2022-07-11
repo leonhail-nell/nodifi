@@ -308,7 +308,7 @@ class PersonApplicant extends LixiDataTransferObject implements Applicant
             'gender' => optional($this->gender)->toNodifi(),
             'marital_status' => optional($this->maritalStatus)->toNodifi(),
             'email' => data_get($this, 'contact.emailAddress.0.email'),
-            'mobile_phone' => data_get($this, 'contact.mobile.number'),
+            'mobile_phone' => optional($this->contact)->mobile->number ?? null,
         ];
     }
 
