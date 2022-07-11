@@ -85,7 +85,7 @@ class BidPDFController extends Controller
         Storage::put($filepath, $pdf->output());
 
         // Only store a reference to the path, as a signed/temporary URL must be generated using this url as a path.
-        $bid->file_url = asset($filepath);
+        $bid->file_url = $filepath;
         $bid->save();
     }
 }
