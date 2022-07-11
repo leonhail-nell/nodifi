@@ -48,10 +48,13 @@ class ExpenseDetails extends LixiDataTransferObject
         ];
     }
 
+    /**
+     * Monthly living expenses are always associated with all listed owners.
+     */
     public function monthlyLivingExpenses(): Collection
     {
         return collect($this->livingExpense)
-            ->groupBy(fn (LivingExpense $expense) => $expense->ownership()->keys()->first())
+            ->groupBy(fn (LivingExpense $expense) => $expense->ownership()->keys()->implode(','))
             ->map(fn (Collection $expenses) => $expenses
                 ->groupBy(fn (LivingExpense $expense) => optional($expense->category)->toNodifi())
                 ->map->bcsum(fn (LivingExpense $expense) => $expense->toMonthly())
@@ -63,6 +66,9 @@ class ExpenseDetails extends LixiDataTransferObject
             );
     }
 
+    /**
+     * Other, non-accommodation monthly commitments should be associated only with all listed owners.
+     */
     public function otherMonthlyCommitments(): Collection
     {
         return collect($this->otherCommitment)
