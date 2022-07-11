@@ -12,8 +12,8 @@ class Phone extends LixiDataTransferObject
     public ?string $countryCode;
 
     /**
-     * The number propery is siet private such that we force access to it
-     * via the magic __get method, allowing us to properly reformat it.
+     * The number propery is set private such that we force access to it
+     * via the magic __get method allowing us to properly reformat it.
      */
     private ?string $number;
 
