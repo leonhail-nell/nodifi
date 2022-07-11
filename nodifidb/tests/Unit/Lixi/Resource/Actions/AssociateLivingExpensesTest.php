@@ -45,11 +45,46 @@ class AssociateLivingExpensesTest extends TenantedTestCase
 
         AssociateLivingExpenses::make($traveler)->execute();
 
-        $this->assertSame(1, $person->expenses()->where([
-            'kind_id' => '11-16',
-            'payment_frequency' => 'Monthly',
-            'payment_amount' => 5468.32,
-        ])->whereHas('people', fn ($q) => $q->where('expenseable_id', $person->getKey()))->count());
+        $this->assertTrue(
+            $application
+                ->expenses()->where([
+                    'kind_id' => '11-16',
+                    'payment_frequency' => 'Monthly',
+                    'payment_amount' => 5468.32,
+                ])
+                ->whereHas('people', fn ($q) => $q->where('expenseable_id', $person->getKey()))
+                ->exists()
+        );
+    }
+
+    /** @test */
+    public function it_associates_living_expenses_with_all_applicants()
+    {
+        $traveler = LixiTraveler::make()->setApplication(
+            $application = FactoryHelpers::factory('applications')->create()
+        )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-b7cd9129-6f0a-47a8-b2a8-d53dcccdb8aa-multiple-applicant-expenses')));
+
+        $traveler->setFamResource(
+            'Family_7635048',
+            ($person1 = $application->people()->save(FactoryHelpers::factory('people')->make()))->getKey()
+        );
+
+        $traveler->setFamResource(
+            'Family_7642234',
+            ($person2 = $application->people()->save(FactoryHelpers::factory('people')->make()))->getKey()
+        );
+
+        AssociateLivingExpenses::make($traveler)->execute();
+
+        $this->assertTrue(
+            $application
+                ->expenses()->where([
+                    'kind_id' => '11-16',
+                    'payment_frequency' => 'Monthly',
+                ])
+                ->whereHas('people', fn ($q) => $q->whereIn('expenseable_id', [$person1->getKey(), $person2->getKey()]), 2)
+                ->exists()
+        );
     }
 
     /** @test */
