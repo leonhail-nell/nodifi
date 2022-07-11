@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Helpers\DataHelpers;
 use App\Http\Helpers\CommonHelpers;
 use App\Http\Helpers\LenderHelpers;
+use App\Http\Helpers\JsonApi\Resources;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\URL;
 
@@ -19,6 +20,7 @@ class ApiDocsController extends Controller
     private static $PICKLIST;
     private static $PICKLIST_MAPPING;
     private static $SERVICES_FIELDS;
+    private static $REFERENCE_RESOURCE_VALUES;
 
     public function __construct()
     {
@@ -45,14 +47,15 @@ class ApiDocsController extends Controller
     public function page($page)
     {
         $data = [
-            'menu' 			=> $this->getMenuWithClass(self::$MENU, $page),
-            'path' 			=> self::$PATH,
-            'page' 			=> 'api-docs.pages.'.$page,
-            'next-page'		=> self::getNextPage($page),
-            'prev-page'		=> self::getPrevPage($page),
-            'values'		=> self::getValues(),
-            'tenant-url'	=> URL::to('/'),
-            'api-url'		=> URL::to('/api/'.config('api.version')),
+            'menu' 			                => $this->getMenuWithClass(self::$MENU, $page),
+            'path' 			                => self::$PATH,
+            'page' 			                => 'api-docs.pages.'.$page,
+            'next-page'		                => self::getNextPage($page),
+            'prev-page'		                => self::getPrevPage($page),
+            'values'		                => self::getValues(),
+            'reference-resource-values'		=> self::getReferenceResourceValues(),
+            'tenant-url'	                => URL::to('/'),
+            'api-url'		                => URL::to('/api/'.config('api.version')),
         ];
 
         $data['resource'] = $this->getResourceForPage($page);
@@ -389,8 +392,15 @@ class ApiDocsController extends Controller
         return [
             'mapping' 		  => self::$PICKLIST_MAPPING,
             'picklist' 		  => DataHelpers::flattenToEndNodeArrays(self::$PICKLIST, '.'),
-            'services-fields' => self::$SERVICES_FIELDS,
-            'lenders'         => LenderHelpers::getAllLenderSlugs()
+            'services-fields' => self::$SERVICES_FIELDS
+        ];
+    }
+    
+    public static function getReferenceResourceValues()
+    {
+        return [
+            'lenders'           => Resources::getModel('lenders')->get(),
+            'lender-slugs'      => LenderHelpers::getAllLenderSlugs()
         ];
     }
 }
