@@ -23,7 +23,7 @@ class TrustApplicantTest extends MappingTest
             'abn_number' => null,
             'business_legal_name' => 'Not Trading Trust',
             'registered_business_name' => 'Trading Trust',
-            'business_phone_number' => '61400000000',
+            'business_phone_number' => '0400000000',
         ], $applicant->toNodifi());
     }
 
