@@ -244,7 +244,7 @@ class CompanyApplicant extends LixiDataTransferObject implements Applicant
             'abn_number' => $this->ABN,
             'business_legal_name' => $this->companyName ?: $this->businessName,
             'registered_business_name' => $this->businessName,
-            'business_phone_number' => data_get($this, 'contact.officePhone.number'),
+            'business_phone_number' => optional($this->contact)->officePhone->number ?? null,
         ];
     }
 
@@ -262,7 +262,7 @@ class CompanyApplicant extends LixiDataTransferObject implements Applicant
                 'kind_id' => Income::businessIncome()->value,
                 'abn' => $this->ABN,
                 'business_name' => $this->businessName,
-                'contact_person_direct_mobile' => data_get($this->contact, 'officeMobile.number'),
+                'contact_person_direct_mobile' => optional($this->contact)->officeMobile->number ?? null,
                 'income_period' => null,
                 'reporting_period' => null,
                 'incomeable_type' => 'businesses',

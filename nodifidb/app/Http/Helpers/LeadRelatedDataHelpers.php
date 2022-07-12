@@ -15,6 +15,9 @@ class LeadRelatedDataHelpers
     const TENANT_GROUP_MAPPING = [
                     'Nodifi' => 'NODIFI - NODI',
                     'Loan Market' => 'LOAN MARKET - LMAF',
+                    'Plan' => 'LOAN MARKET - PLAN',
+                    'Fast' => 'LOAN MARKET - FAST',
+                    'Choice' => 'LOAN MARKET - CHCE',
                 ];
 
     public static function getKindName($resource, $kindId)

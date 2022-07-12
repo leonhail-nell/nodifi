@@ -100,6 +100,8 @@
                         "@UniqueID": "Address_6460336",
                         "Standard": {
                             "@StreetNumber": "262",
+                            "@StreetName": "Marion",
+                            "@StreetType": "Road",
                             "@Unit": ""
                         }
                     },

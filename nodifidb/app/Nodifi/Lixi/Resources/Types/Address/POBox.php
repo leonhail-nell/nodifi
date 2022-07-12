@@ -3,9 +3,8 @@
 namespace App\Nodifi\Lixi\Resources\Types\Address;
 
 use App\Nodifi\Lixi\Enum\PoBoxType;
-use App\Nodifi\Lixi\LixiDataTransferObject;
 
-class POBox extends LixiDataTransferObject
+class POBox extends AddressDetails
 {
     public ?string $exchange;
 
@@ -33,5 +32,10 @@ class POBox extends LixiDataTransferObject
             ])),
             'street_type' => null,
         ];
+    }
+
+    public function isValid(): bool
+    {
+        return false;
     }
 }
