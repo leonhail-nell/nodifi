@@ -120,6 +120,7 @@ class Application extends LixiDataTransferObject
 
         parent::__construct(array_merge($parameters, [
             'productionData' => YesNo::tryFrom(data_get($parameters, 'productionData')),
+            'relatedPerson' => array_filter(data_get($parameters, 'relatedPerson') ?: []),
         ]));
     }
 }

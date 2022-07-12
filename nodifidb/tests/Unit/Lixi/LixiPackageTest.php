@@ -161,5 +161,6 @@ class LixiPackageTest extends TestCase
         yield '2521447' => ['lixi/package/mycrm-2521447'];
         yield '2521456' => ['lixi/package/mycrm-2521456'];
         yield '2521457' => ['lixi/package/mycrm-2521457'];
+        yield 'null related person' => ['lixi/package/mycrm-undefined-offset'];
     }
 }
