@@ -68,6 +68,7 @@ abstract class FamResourceTest extends TenantedTestCase
     public function can_create_a_resource(string $resource, string $relationship)
     {
         $assister = FactoryHelpers::factory('assisters')->create();
+        $lender = FactoryHelpers::factory('lenders')->create();
 
         if ($resource === 'bid-lenders') {
             $this->canCreateBidLender();
@@ -81,9 +82,10 @@ abstract class FamResourceTest extends TenantedTestCase
                 'attributes' => ($attributes = FactoryHelpers::apiFactory($resource))->toArray(),
                 'applicationId' => $this->application->getKey(),
                 'assisterId' => $assister->getKey(),
+                'lenderId' => $lender->getKey(),
             ]))
             ->assertStatus(201);
-
+        
         $this->assertSame(1, $this->application->{$relationship}()->count());
 
         // Box resources have values set from the creation of the external resource

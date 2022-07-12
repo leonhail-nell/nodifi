@@ -7,23 +7,23 @@ use Faker\Generator as Faker;
 
 $factory->define(Lender::class, function (Faker $faker) {
     return [
-        'name' => $faker->randomElement(['Macquarie', 'Pepper', 'First Mac', 'Now Finance']),
-        'slug' => $faker->unique()->randomElement(['macquarie', 'pepper', 'first-mac', 'now-finance'])
+        'name' => $faker->name,
+        'slug' => $faker->unique()->slug
     ];
 });
 
 $factory
-    ->state(Lender::class, 'with-lenderQuoteAlgorithms', fn () => [])
-    ->afterCreatingState(Lender::class, 'with-lenderQuoteAlgorithms', function (Lender $lender) {
-        $lender->lenderQuoteAlgorithms()->save(
-            Lender::factory('lender-quote-algorithms')->make()
+    ->state(Lender::class, 'with-lenderSubmissions', fn () => [])
+    ->afterCreatingState(Lender::class, 'with-lenderSubmissions', function (Lender $lender) {
+        $lender->lenderSubmissions()->save(
+            FactoryHelpers::factory('lender-submissions')->make()
         );
     });
     
 $factory
-    ->state(Lender::class, 'with-lenderSubmissions', fn () => [])
-    ->afterCreatingState(Lender::class, 'with-lenderSubmissions', function (Lender $lender) {
-        $lender->lenderSubmissions()->save(
-            Lender::factory('lender-submissions')->make()
+    ->state(Lender::class, 'with-lenderQuoteAlgorithms', fn () => [])
+    ->afterCreatingState(Lender::class, 'with-lenderQuoteAlgorithms', function (Lender $lender) {
+        $lender->lenderQuoteAlgorithms()->save(
+            FactoryHelpers::factory('lender-quote-algorithms')->make()
         );
     });

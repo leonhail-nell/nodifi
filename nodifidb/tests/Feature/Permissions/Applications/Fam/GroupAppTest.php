@@ -43,6 +43,7 @@ abstract class GroupAppTest extends FamResourceTest
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->state('owned')->create();
         $assister = FactoryHelpers::factory('assisters')->create();
+        $lender = FactoryHelpers::factory('lenders')->create();
 
         if ($resource === 'bid-lenders') {
             $this->cannotCreateBidLender($application);
@@ -56,6 +57,7 @@ abstract class GroupAppTest extends FamResourceTest
                 'applicationId' => $application->getKey(),
                 'attributes' => ($attributes = FactoryHelpers::apiFactory($resource))->toArray(),
                 'assisterId' => $assister->getKey(),
+                'lenderId' => $lender->getKey(),
             ]))
             ->assertForbidden();
 

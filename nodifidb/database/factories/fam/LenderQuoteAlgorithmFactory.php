@@ -9,13 +9,15 @@ use Faker\Generator as Faker;
 $factory->define(LenderQuoteAlgorithm::class, function (Faker $faker) {
     return [
         'lender_id' => factory(Lender::class),
-        'slug' => $faker->unique()->randomElement(['macquarie', 'pepper', 'first-mac', 'now-finance'])
+        'slug' => 'nod-asset-'.$faker->unique()->slug
     ];
 });
 
-$factory->state(Lender::class, 'with-lender', fn () => [
-    'lender_id' => FactoryHelpers::factory('lenders'),
-]);
+$factory->state(LenderQuoteAlgorithm::class, 'with-lender', function (Faker $faker) {
+    return [
+        'lender_id' => FactoryHelpers::factory('lenders'),
+    ];
+});
 
 $factory
     ->state(LenderQuoteAlgorithm::class, 'null', [])

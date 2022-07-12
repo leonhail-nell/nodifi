@@ -9,7 +9,7 @@ use Faker\Generator as Faker;
 use Illuminate\Support\Str;
 use Tests\Concerns\FactoryHelpers;
 
-$factory->define(LenderSub::class, function (Faker $faker) {
+$factory->define(LenderSubmission::class, function (Faker $faker) {
     return [
         'application_id' => factory(Application::class),
         'lender_id' => factory(Lender::class),
@@ -20,17 +20,21 @@ $factory->define(LenderSub::class, function (Faker $faker) {
     ];
 });
 
-$factory->state(Application::class, 'with-application', fn () => [
-    'application_id' => FactoryHelpers::factory('applications'),
-]);
+$factory->state(LenderSubmission::class, 'with-application', function (Faker $faker) {
+    return [
+        'application_id' => FactoryHelpers::factory('applications'),
+    ];
+});
 
-$factory->state(Lender::class, 'with-lender', fn () => [
-    'lender_id' => FactoryHelpers::factory('lenders'),
-]);
+$factory->state(LenderSubmission::class, 'with-lender', function (Faker $faker) {
+    return [
+        'lender_id' => FactoryHelpers::factory('lenders'),
+    ];
+});
 
 $factory
-    ->state(LenderSumission::class, 'null', [])
-    ->afterMakingState(LenderSumission::class, 'null', function (LenderSumission $lenderSubmission) {
+    ->state(LenderSubmission::class, 'null', [])
+    ->afterMakingState(LenderSubmission::class, 'null', function (LenderSubmission $lenderSubmission) {
         foreach (array_keys($lenderSubmission->getAttributes()) as $attribute) {
             $lenderSubmission->setAttribute($attribute, null);
         }

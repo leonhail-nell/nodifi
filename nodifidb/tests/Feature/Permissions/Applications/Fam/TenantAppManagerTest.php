@@ -88,6 +88,7 @@ final class TenantAppManagerTest extends FamResourceTest
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->state('owned')->create();
         $assister = FactoryHelpers::factory('assisters')->create();
+        $lender = FactoryHelpers::factory('lenders')->create();
 
         if ($resource === 'bid-lenders') {
             $this->canCreateBidLender($application);
@@ -98,6 +99,7 @@ final class TenantAppManagerTest extends FamResourceTest
         $payload = $this->payload("fam/create-{$resource}", [
             'applicationId' => $application->getKey(),
             'assisterId' => $assister->getKey(),
+            'lenderId' => $lender->getKey(),
             'attributes' => ($attributes = FactoryHelpers::apiFactory($resource))->toArray(), 
         ]);
 
