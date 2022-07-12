@@ -10,6 +10,18 @@ class LixiDataTransferObjectError extends TypeError
 {
     protected DataTransferObjectError $dataTransferObjectError;
 
+    public ?string $actual = null;
+
+    public ?string $element = null;
+
+    public ?string $expected = null;
+
+    public ?string $path = null;
+
+    public ?string $property = null;
+
+    public ?string $type = null;
+
     public function __construct(DataTransferObjectError $error)
     {
         $this->dataTransferObjectError = $error;
@@ -30,24 +42,31 @@ class LixiDataTransferObjectError extends TypeError
 
         $this->parseInvalidType();
 
-        return vsprintf('Element `lixi.%s%s` should be of type `%s`. Received `%s`, which is %s.', [
+        return vsprintf('Element `lixi.%s%s` should be of type `%s`. Received `%s`%s.', [
             $this->invalidTypePath(),
             $this->element,
             $this->expectedType(),
             $this->actual,
-            $this->type,
+            $this->type ? sprintf(', which is %s', $this->type) : null,
         ]);
     }
 
     protected function parseInvalidType(): void
     {
         preg_match(
-            '/`(.*)` to be of type `(.*)`, instead got value `(.*)`, which is ([^\.]+)/',
+            '/`(.*)` to be of type `(.*)`, instead got value `(.*)`(, which is ([^\.]+))?/',
             $this->dataTransferObjectError->getMessage(),
             $matches
         );
 
-        [$this->property, $this->expected, $this->actual, $this->type] = collect($matches)->slice(1)->values();
+        $matches = collect($matches)->slice(1);
+
+        if ($matches->count() === 3) {
+            [$this->property, $this->expected, $this->actual] = $matches->values();
+        } else {
+            [$this->property, $this->expected, $this->actual, $this->type] = $matches->values();
+        }
+
         [$this->path, $this->element] = explode('::', $this->property);
 
         $this->element = with(Str::studly($this->element), function (string $element): string {
