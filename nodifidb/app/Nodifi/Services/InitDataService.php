@@ -6,6 +6,7 @@ use App\Http\Helpers\JsonApi\Filters\RelationshipAuthFilter;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Jobs\CreateBox as BoxJob;
 use App\Models\Application\Application;
+use App\Http\Helpers\LenderHelpers;
 use App\Models\Application\Group;
 use App\Models\Application\Loan;
 use App\Models\Flex\Flow;
@@ -536,6 +537,8 @@ class InitDataService extends Service
     {
         // Artisan::call('config:clear');  //its not needed, it will rely on deployment process
         $config = config('nodifi-api-service-init-data');
+        
+        $lender = LenderHelpers::getLender()->slug;
 
         if ($this->isIndividual()) {
             return $config['term_group'][$lender]['individual'] ?? $config['term_group'][$lender]['default'] ?? null;
