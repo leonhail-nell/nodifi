@@ -538,7 +538,7 @@ class InitDataService extends Service
         // Artisan::call('config:clear');  //its not needed, it will rely on deployment process
         $config = config('nodifi-api-service-init-data');
         
-        $lender = LenderHelpers::getLender()->slug;
+        $lender = LenderHelpers::getLender($lender)->slug;
 
         if ($this->isIndividual()) {
             return $config['term_group'][$lender]['individual'] ?? $config['term_group'][$lender]['default'] ?? null;
