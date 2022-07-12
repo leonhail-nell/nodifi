@@ -533,12 +533,12 @@ class InitDataService extends Service
         return optional($this->application->loan)->loan_type === 'Asset Finance';
     }
 
-    private function getTermGroupSlug(string $lender): ?string
+    private function getTermGroupSlug(string $lenderSlug): ?string
     {
         // Artisan::call('config:clear');  //its not needed, it will rely on deployment process
         $config = config('nodifi-api-service-init-data');
         
-        $lender = LenderHelpers::getLender($lender)->slug;
+        $lender = LenderHelpers::getLender($lenderSlug)->slug;
 
         if ($this->isIndividual()) {
             return $config['term_group'][$lender]['individual'] ?? $config['term_group'][$lender]['default'] ?? null;
