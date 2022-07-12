@@ -22,6 +22,9 @@
     "groups": {
         "id": 1,
     },
+    "users": {
+        "id": 1
+    },
     "loans": {
         "type": "Asset Finance",
         "product": "Consumer Asset"

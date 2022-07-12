@@ -2,12 +2,13 @@
 
 namespace App\Nodifi\Lixi;
 
+use App\Nodifi\Lixi\Resources\Contracts\Nodifiable;
 use App\Nodifi\Lixi\Resources\Contracts\UniquelyIdentifiable;
 use Illuminate\Support\Str;
 use Spatie\DataTransferObject\DataTransferObjectError;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-abstract class LixiDataTransferObject extends FlexibleDataTransferObject implements UniquelyIdentifiable
+abstract class LixiDataTransferObject extends FlexibleDataTransferObject implements Nodifiable, UniquelyIdentifiable
 {
     public function __construct(array $parameters = [])
     {

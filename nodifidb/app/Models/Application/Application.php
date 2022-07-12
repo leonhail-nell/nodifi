@@ -28,7 +28,8 @@ class Application extends Model
         'approval_date',
         'closed_date',
         'approval_condition',
-        'settlement_docs_req'
+        'settlement_docs_req',
+        'source_external_reference'
     ];
 
     /**
@@ -64,6 +65,8 @@ class Application extends Model
         'source_application_id'     => 'integer',
         'meta_data'                 => 'string',
         'tnf'                       => 'integer',
+        'hybrid_tnf'                => 'integer',
+        'source_external_reference' => 'string',
         'target'                    => 'string',
         'edited'                    => 'integer',
         'locked'                    => 'integer',
@@ -833,6 +836,9 @@ class Application extends Model
                 return 'OLOANS';
                 break;
             case 'loanmarket':
+            case 'plan':
+            case 'choice':
+            case 'fast':
                 return 'LMAF';
                 break;
             default:

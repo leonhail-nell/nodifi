@@ -3,13 +3,12 @@
 namespace Tests\Feature\Permissions\Applications\Fam;
 
 use App\Models\Application\Application;
-use App\Models\Application\BidLender;
 use App\User;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Str;
 use Laravel\Passport\Passport;
 use Resources;
+use Tests\Concerns\AttachesRelatedResources;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\FactoryHelpers;
 use Tests\Concerns\YieldsResources;
@@ -17,6 +16,7 @@ use Tests\TenantedTestCase;
 
 abstract class FamResourceTest extends TenantedTestCase
 {
+    use AttachesRelatedResources;
     use AuthenticatesApiUsers;
     use MakesJsonApiRequests;
     use YieldsResources;
@@ -67,17 +67,20 @@ abstract class FamResourceTest extends TenantedTestCase
      **/
     public function can_create_a_resource(string $resource, string $relationship)
     {
+        $assister = FactoryHelpers::factory('assisters')->create();
+
         if ($resource === 'bid-lenders') {
             $this->canCreateBidLender();
 
             return;
         }
-
+        
         $this
             ->withResourceType($resource)
             ->doCreate($this->payload("fam/create-{$resource}", [
                 'attributes' => ($attributes = FactoryHelpers::apiFactory($resource))->toArray(),
                 'applicationId' => $this->application->getKey(),
+                'assisterId' => $assister->getKey(),
             ]))
             ->assertStatus(201);
 
@@ -153,35 +156,6 @@ abstract class FamResourceTest extends TenantedTestCase
 
         $this->assertTrue(
             $this->application->has($relationship)->doesntExist()
-        );
-    }
-
-    protected function attachBidLenders(Application $application): BidLender
-    {
-        /** @var \App\Models\Application\Bid $bid */
-        $bid = $application->bid()->save(
-            FactoryHelpers::factory('bids')->make()
-        );
-
-        return $bid->bidLenders()->save(
-            FactoryHelpers::factory('bid-lenders')->make()
-        );
-    }
-
-    protected function attachRelationship(
-        string $resource,
-        string $relationship,
-        ?Application $application = null
-    ): Model {
-        $application ??= $this->application;
-        $override = 'attach'.Str::studly($relationship);
-
-        if (method_exists($this, $override)) {
-            return $this->{$override}($application);
-        }
-
-        return $application->{$relationship}()->save(
-            FactoryHelpers::factory($resource)->make()
         );
     }
 

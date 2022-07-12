@@ -1,27 +1,30 @@
 {
     "data": {
         "type": "assister-submissions",
-        "id": "1",
+        "id": "7",
         "attributes": {
             "active": 0,
-            "external-reference": "Some reference data 255 character length",
+            "external-reference": null,
             "external-data": {
-                "some-field" : "some value" 
+                "application-number": "00533085",
+                "sf-lead": "00Q2O000001SZlnUAG",
+                "sf-opportunity": "0062O000003YOr6QAG",
+                "sf-scenario": null
             },
-            "created-at": "2022-07-01 03:10:45",
-            "updated-at": "2022-07-01 03:18:23"
+            "created-at": "2022-07-05 23:50:28",
+            "updated-at": "2022-07-05 23:50:28"
         },
         "relationships": {
             "application": {
                 "data": {
                     "type": "applications",
-                    "id": "1"
+                    "id": "2"
                 }
             },
             "assister": {
                 "data": {
                     "type": "assisters",
-                    "id": "1"
+                    "id": "2"
                 }
             }
         }

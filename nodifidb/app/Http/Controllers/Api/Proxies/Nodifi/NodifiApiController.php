@@ -132,7 +132,9 @@ abstract class NodifiApiController extends Controller
         $url = $this->nodifi_api_url.'/v1/'.$this->apiRouteNOD;
 
         $req = $client->request('POST', $url, [
-            'headers'     => $this->headers,
+            'headers'     => array_filter(array_merge($this->headers, [
+                'X-Request-ID' => request()->header('X-Request-ID'),
+            ])),
             'form_params' => $this->post_params,
         ]);
 

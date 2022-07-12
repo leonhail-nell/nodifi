@@ -5,7 +5,7 @@ $resource = 'assisters';
 return [
     [
         'id' => '1',
-        'resource' => "$resource",
+        'resource' => $resource,
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -17,7 +17,7 @@ return [
     ],
     [
         'id' => '2',
-        'resource' => "$resource",
+        'resource' => $resource,
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -29,7 +29,7 @@ return [
     ],
     [
         'id' => '3',
-        'resource' => "$resource",
+        'resource' => $resource,
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -41,7 +41,7 @@ return [
     ],
     [
         'id' => '4',
-        'resource' => "$resource",
+        'resource' => $resource,
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -53,7 +53,7 @@ return [
     ],
     [
         'id' => '5',
-        'resource' => "$resource",
+        'resource' => $resource,
         'active' => 1,
         'strict' => '1',
         'level' => 'field',

@@ -2,9 +2,7 @@
 
 namespace App\Nodifi\Lixi\Resources\Types\Address;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
-
-class DXBox extends LixiDataTransferObject
+class DXBox extends AddressDetails
 {
     public ?string $exchange;
 
@@ -19,5 +17,10 @@ class DXBox extends LixiDataTransferObject
             'street_name' => trim("{$this->provider} {$this->number} {$this->exchange}"),
             'street_type' => null,
         ];
+    }
+
+    public function isValid(): bool
+    {
+        return false;
     }
 }

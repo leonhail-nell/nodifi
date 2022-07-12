@@ -19,6 +19,7 @@
             "closed_date": "2022-07-08",
             "approval_condition": null,
             "settlement_docs_req": null,
+            "source-external-reference": null,
             "archived-at": null
         },
         "relationships": {
