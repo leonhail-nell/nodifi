@@ -164,7 +164,7 @@ class InitDataService extends Service
         $logTime['step_status'] =  $this->getExecutionTime(true);
 
 
-        $lenderSelected = $loan['attributes']['selected_lender_quote_algorithm_slug'] ?? '';
+        $lenderSelected = $loan['attributes']['selected-lender-quote-algorithm-slug'] ?? '';
         $term_group = $this->getTermGroupSlug($lenderSelected);
 
         $this->getExecutionTime();
