@@ -1,6 +1,7 @@
 /coverage
 /node_modules
 /public/hot
+/public/release
 /public/storage
 /storage/*.key
 /storage/tenant*
