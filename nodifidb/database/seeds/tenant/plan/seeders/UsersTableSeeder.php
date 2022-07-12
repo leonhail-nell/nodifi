@@ -248,15 +248,15 @@ class UsersTableSeeder extends UserSeeder
                     ],
                 ],
 
-                // // valid bid user in SF
+                // valid bid user in SF
                 [
                     'active'			=> '1',
                     'username' 			=> 'bidbroker.065181',
                     'email'    			=> 'bidbroker@nodifi.com.au',
                     'password' 			=> 'b!@9-(&-*O1?yTva',
-                    'roles'				=> ['5-1'], // user
+                    'roles'				=> ['5-1'], // registered
                     'user_settings'		=> [
-                        'bid'                                           => 0,
+                        'bid'                                           => 1,
                         'b2b'                                           => 1,
                         'can_submit_app_own' 							=> 1,
                         'can_submit_app_others' 						=> 0,
