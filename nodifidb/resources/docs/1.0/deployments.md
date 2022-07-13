@@ -264,6 +264,9 @@ vendor/bin/envoy run deploy --tag=20220621011848
 
 This will ensure that the relevant `<persistence>/environment/.env.20220621011848` configuration file exists and proceed with the deploy.
 
+> {info}
+> When deploying a tag that is outside the retention period, the canonical environment file will be used.
+
 Note that you may use `--tag` or `--branch`, with the latter taking precedence, for example:
 <br>
 
@@ -285,6 +288,9 @@ envoy run deploy --branch=chore/envoy-tag-support --tag=20220621011848
 For a tagged release within the retention window, deployment steps will be skipped as necessary to rollback the release.
 
 Deploying tags is also extremely useful to target specific releases that were deployed on staging for production at a later date, ensuring that we have version parity between environments, without unexpected surprises.
+
+> {info}
+> When deploying a tag to a new environment, the canonical environment file will be used, given that the `.env.<releaseName>` file will not exist.
 
 <a name="deploy-aws-list-releases"></a>
 ### Listing releases
