@@ -741,6 +741,18 @@ class BaseData
             'config' => 'b2c/b2c-consumer-personal-5-people-1.json',
         ],
 
+        // New BID related to Hybrid
+        [
+            'slug' => 'b2b-consumer-asset-bid-6',
+            'description' => 'B2B full application for consumer asset bid loans with app owner info in sidebar.',
+            'config' => 'b2b/b2b-consumer-asset-bid-6.json',
+        ],
+        [
+            'slug' => 'b2b-consumer-personal-bid-6',
+            'description' => 'B2B full application for consumer personal bid loans with app owner info in sidebar.',
+            'config' => 'b2b/b2b-consumer-personal-bid-6.json',
+        ],
+
         // FLX-7138
         // [
         //     'slug' => 'b2c-consumer-asset-5-person-1',
