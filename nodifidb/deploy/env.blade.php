@@ -68,15 +68,38 @@
 @endtask
 
 @task('ensure environment config exists', ['on' => 'remote', 'parallel' => false])
-  @php
-    // When deploying a tag, we expect a tagged .env file to exist, otherwise we expect the canonical .env to exist
-    $expected = $tag ? $environmentPath : $canonicalEnvPath;
-  @endphp
+  {{--
+    When deploying a release, there are four scenarios for which we should identify the correct .env file
+      1. An existing tag that has been deployed to this server before
+      2. An existing tag that has been deployed to this server before, outside of the environment retention period
+      3. An existing tag that has *not* been deployed to this server before, i.e. deploying to production after deploying to staging
+      4. A tag that is being deployed for the first time on any environment
 
-  {{ logMessage("Checking environment exists at {$expected}") }}
+    When deploying a tag;
+      - If the tag and .env.<releaseName> file exist, use it
+      - If the tag and .env.<releaseName> file doesn't exist, use the canonical environment file
 
-  if [[ ! -f {{ $expected }} ]]; then
-    echo "Configuration file does not exist at {{ $expected }}"
+    When deploying a branch;
+      - If the canonical environment file exists, use it
+
+    Lastly, if the canonical environment file doesn't exist, exit with error
+  --}}
+
+  {{ logMessage('Checking environment file exists...') }}
+
+  @if ($tag)
+    if [[ -f {{ $environmentPath }} ]]; then
+      echo "Environment file from previous deploy exists at {{ $environmentPath }}"
+      exit 0
+    fi
+
+    echo "Environment file from previous deploy of this tag does not exist. Checking for fallback."
+  @endif
+
+  if [[ ! -f {{ $canonicalEnvPath }} ]]; then
+    echo "Environment file does not exist at {{ $canonicalEnvPath }}."
     exit 1
   fi
+
+  echo "Using canonical environment file at {{ $canonicalEnvPath }}"
 @endtask
