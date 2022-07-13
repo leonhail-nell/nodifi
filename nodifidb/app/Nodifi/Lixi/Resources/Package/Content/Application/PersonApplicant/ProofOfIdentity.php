@@ -125,10 +125,6 @@ class ProofOfIdentity extends LixiDataTransferObject
             return true;
         }
 
-        if ($this->documentType->isInternationalPassport()) {
-            return true;
-        }
-
         if ($this->documentType->isOther() && $this->otherDescription === static::AUSTRALIAN_PASSPORT) {
             return true;
         }
@@ -179,10 +175,10 @@ class ProofOfIdentity extends LixiDataTransferObject
     private function medicareCard(): array
     {
         return [
-            'medicare_number' => vsprintf('%s %s', [
+            'medicare_number' => trim(vsprintf('%s %s', [
                 $this->documentNumber,
                 optional($this->medicareCard)->individualReferenceNumber,
-            ]),
+            ])),
         ];
     }
 }

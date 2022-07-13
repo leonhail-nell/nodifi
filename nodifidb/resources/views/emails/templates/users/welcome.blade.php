@@ -2,7 +2,7 @@
 
 @section('content')
 
-<h1 class="h1">Welcome to {{ $body['tenant'] }}</h1>
+<h1 class="h1">Welcome!</h1>
 <p>We have activated your user account.<p>
 <p>To begin, please click the "Get Started" button below, then once you land on the login page, click the "Forgot Password" link and follow the prompts to set up your account.<p>
 

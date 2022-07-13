@@ -3,9 +3,9 @@
 
 @section('content')
 
-<h1 class="h1">Welcome to {{ ucwords($body['tenant']) }}</h1>
+<h1 class="h1">Welcome</h1>
 <h2 class="h2">Your Finance Application is Ready to Begin</h2>
-<p>Hello. You have been invited to contribute to your {{ $body['tenant'] }} finance application.<p>
+<p>Hello. You have been invited to contribute to your finance application.<p>
 <h3 class="h3">Your Account Details</h3>
 <p>
 	Username: <strong>{{ $body['applicant-details']['username'] }}</strong>
