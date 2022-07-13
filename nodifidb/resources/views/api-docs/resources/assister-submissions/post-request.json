@@ -5,24 +5,24 @@
             "active": 0,
             "external_reference": "Some reference data 255 character length",
             "external_data": {
-                "application-number" : "00533085", 
-                "sf-lead" : "00Q2O000001SZlnUAG",
-                "sf-opportunity" : "0062O000003YOr6QAG",
+                "application-number": "00533085",
+                "sf-lead": "00Q2O000001SZlnUAG",
+                "sf-opportunity": "0062O000003YOr6QAG",
                 "sf-scenario": null
             }
         },
-         "relationships": {
+        "relationships": {
             "application": {
                 "data": {
-                        "type": "applications", 
-                        "id": "1"
-                        }
+                    "type": "applications",
+                    "id": "1"
+                }
             },
             "assister": {
                 "data": {
-                        "type": "assisters", 
-                        "id": "1"
-                        }
+                    "type": "assisters",
+                    "id": "1"
+                }
             }
         }
     }

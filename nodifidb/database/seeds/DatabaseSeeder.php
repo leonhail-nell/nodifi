@@ -21,5 +21,6 @@ class DatabaseSeeder extends Seeder
         $this->call(MappingsTableSeeder::class);
         $this->call(TermSeeder::class);
         $this->call(LenderSeeder::class);
+        $this->call(AssitersTableSeeder::class);
     }
 }

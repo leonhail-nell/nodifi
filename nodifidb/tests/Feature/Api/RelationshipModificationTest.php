@@ -117,8 +117,7 @@ class RelationshipModificationTest extends TenantedTestCase
         $application = FactoryHelpers::factory('applications')->create();
         $related = $this->attachRelationship($resource, $relationshipMethod, $application);
 
-        if (!in_array($resource, $onDeleteCascadeResource)) {
-            
+        if (! in_array($resource, $onDeleteCascadeResource)) {
             $this
             ->withResourceType('applications')
             ->doRemoveFromRelationship($application->getKey(), $relationshipName, [
@@ -130,6 +129,7 @@ class RelationshipModificationTest extends TenantedTestCase
                 ],
             ])
             ->assertStatus($status);
+        }
     }
 
     /**
