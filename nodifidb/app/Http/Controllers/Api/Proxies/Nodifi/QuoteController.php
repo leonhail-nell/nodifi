@@ -141,7 +141,7 @@ class QuoteController extends NodifiApiController
             
         } catch (\Exception $exception) {
             
-            Log::error('Application ID: '.$application->id.' | Payload: '.json_encode($this->post_params, JSON_PRETTY_PRINT). ' | Error: '.$exception->getMessage());
+            Log::error('Application ID: '.$application->id.' | Payload: '.json_encode($this->post_params, JSON_PRETTY_PRINT));
             
             abort(500,$exception->getMessage());
         }
