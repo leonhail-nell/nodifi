@@ -2,6 +2,8 @@
 
 namespace App\Nodifi\StateMethods\Traits;
 
+use Log;
+
 trait doesNotHaveHybridOptionsAndAllPreviousStepsAreValidMethod
 {
     use AllPreviousStepsAreValidMethod;
@@ -9,7 +11,7 @@ trait doesNotHaveHybridOptionsAndAllPreviousStepsAreValidMethod
     protected function doesNotHaveHybridOptionsAndAllPreviousStepsAreValid()
     {
         $hasHybridOptions = false;
-        $tenant = getCurrentTenant();
+        $tenant = getCurrentTenantSubDomain();
         $hybridOptionTenants = [
             'loanmarket',
             'plan',
@@ -20,7 +22,13 @@ trait doesNotHaveHybridOptionsAndAllPreviousStepsAreValidMethod
         $hasHybridOptions = in_array($tenant, $hybridOptionTenants);
         $allPreviousStepsAreValid = $this->allPreviousStepsAreValid();
 
-        return $hasHybridOptions && $allPreviousStepsAreValid;
+        Log::debug('doesNotHaveHybridOptionsAndAllPreviousStepsAreValid', [
+            'tenant'=> $tenant,
+            'hasHybridOptions'=> $hasHybridOptions, 
+            'allPreviousStepsAreValid'=> $allPreviousStepsAreValid
+        ]);
+
+        return !$hasHybridOptions && $allPreviousStepsAreValid;
         
     }
 }

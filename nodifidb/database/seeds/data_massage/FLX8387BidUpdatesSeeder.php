@@ -25,7 +25,7 @@ class FLX8387BidUpdatesSeeder extends Seeder
         Log::info('FLX8387BidUpdatesSeeder - run...');
 
         $newMethodTypeName = "doesNotHaveHybridOptionsAndAllPreviousStepsAreValid";
-        $flows = [
+        $flowSlugs = [
             'b2b-consumer-asset-bid-5',
             'b2b-consumer-personal-bid-5',
             'b2b-commercial-individual-funding-5',
@@ -37,33 +37,59 @@ class FLX8387BidUpdatesSeeder extends Seeder
 
         ];
 
+        try {
+            $tenantId = tenant()->id;
+            Log::info('FLX8387BidUpdatesSeeder - tenant', [$tenantId]);
+        } catch (\Exception $e) {
+            $msg = "failed: tenant not found";
+            Log::info("FLX8387BidUpdatesSeeder - ...$msg");
+            Console::log($msg);
+            return;
+        }
+
         $newMethodType = MethodType::where('name', $newMethodTypeName)->first();
 
         if (!$newMethodType) {
 
-            Log::info("FLX8387BidUpdatesSeeder - ...failed: method '$newMethodTypeName' not found");
-            Console::log("Failed: method '$newMethodTypeName' not found");
+            $msg = "failed: method '$newMethodTypeName' not found";
+            Log::info("FLX8387BidUpdatesSeeder - ...$msg");
+            Console::log($msg);
             return;
 
         } else {
 
             Log::info('FLX8387BidUpdatesSeeder - newMethodType', $newMethodType->toArray());
 
-            foreach ($flows as $flow) {
+            foreach ($flowSlugs as $flowSlug) {
 
-                Log::info('FLX8387BidUpdatesSeeder - updating flow', [$flow]);
 
-                $method = Flow::where('slug', $flow)->first()
-                ->steps()->where('name', 'Submit')->first()
-                ->states()->first()
-                ->methods()->with('methodType')->first();
+                $flow = Flow::where('slug', $flowSlug)->first();
+
+                if (!$flow) {
+
+                    $msg = "warning: flow '$flowSlug' not found";
+                    Log::info("FLX8387BidUpdatesSeeder - ...$msg");
+
+                } else {
+
+                    Log::info('FLX8387BidUpdatesSeeder - updating flow', [$flowSlug, $flow->id]);
+
+                    $method = $flow->steps()->where('name', 'Submit')->first()
+                    ->states()->first()
+                    ->methods()->with('methodType')->first();
+                    
+                    Log::info('FLX8387BidUpdatesSeeder - method (before)', $method->toArray());
+
+                    $newMethodType->methods()->save($method);
+
+                    Log::info('FLX8387BidUpdatesSeeder - method (after )', $method->toArray());
+
+                    Artisan::call('flow:config', [
+                        '--tenants' => $tenantId, 
+                        '--id' => $flow->id,
+                    ]);
                 
-                Log::info('FLX8387BidUpdatesSeeder - method (before)', $method->toArray());
-
-                $newMethodType->methods()->save($method);
-
-                Log::info('FLX8387BidUpdatesSeeder - method (after )', $method->toArray());
-
+                }
             }
 
             Log::info('FLX8387BidUpdatesSeeder - ...done!');
