@@ -10,6 +10,7 @@ use App\Nodifi\Lixi\Enum\CountryCode;
 use App\Nodifi\Lixi\Enum\DataSource;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\LixiDataTransferObject;
+use App\Nodifi\Lixi\Resources\Types\Address\AddressDetails;
 use App\Nodifi\Lixi\Resources\Types\Address\DeliveryPoint;
 use App\Nodifi\Lixi\Resources\Types\Address\DXBox;
 use App\Nodifi\Lixi\Resources\Types\Address\NonStandard;
@@ -83,12 +84,7 @@ class Address extends LixiDataTransferObject
         ];
 
         if (! blank($this->type)) {
-            switch (true) {
-                case optional($this->type)->isDXBox(): $address = optional($this->DXBox)->toNodifi(); break;
-                case optional($this->type)->isNonStandard(): $address = optional($this->nonStandard)->toNodifi(); break;
-                case optional($this->type)->isPOBoxOrBag(): $address = optional($this->POBox)->toNodifi(); break;
-                case optional($this->type)->isStandard(): $address = optional($this->standard)->toNodifi(); break;
-            }
+            $address = optional($this->details())->toNodifi();
         }
 
         return array_merge($address, [
@@ -97,5 +93,20 @@ class Address extends LixiDataTransferObject
             'country' => optional($this->country)->toNodifi(),
             'postcode' => $this->australianPostCode,
         ]);
+    }
+
+    public function isValid(): bool
+    {
+        return optional($this->details())->isValid() ?: false;
+    }
+
+    public function details(): ?AddressDetails
+    {
+        switch (true) {
+            case optional($this->type)->isDXBox(): return $this->DXBox; break;
+            case optional($this->type)->isNonStandard(): return $this->nonStandard; break;
+            case optional($this->type)->isPOBoxOrBag(): return $this->POBox; break;
+            case optional($this->type)->isStandard(): return $this->standard; break;
+        }
     }
 }

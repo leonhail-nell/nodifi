@@ -978,15 +978,72 @@ class UsersTableSeeder extends UserSeeder
                         'can_select_app_owner_own' 						=> 1,
                         'can_select_app_owner_others' 					=> 0,
                         'attach_to_users_on_applications_created' 		=> 0,
-                        'attach_to_users_on_applications_updated' 		=> 0,
-                        'can_select_app_commercial_funding' 		    => 1,
-                        'can_select_app_commercial_asset' 		        => 1,
-                        'can_select_app_consumer_personal' 		        => 1,
-                        'can_select_app_consumer_asset' 		        => 1,
-                        'can_select_scenario' 		                    => 1,
-                        'can_select_tnf' 		                        => 1,
-                        'can_select_quote' 		                        => 1,
-                        'can_select_application' 		                => 1,
+                        'attach_to_users_on_applications_updated' 		=> 0
+                    ],
+                    'groups'			=> $groupIds['nodifi'],
+                    
+                ],
+
+                // aidan evenas
+
+                [
+                    'active'			=> '1',
+                    'username' 			=> 'aidan.evans',
+                    'email'    			=> 'aidan.evans@nodifi.com.au',
+                    'password' 			=> 'As~s6>G0apE%8#W*',
+                    'roles'				=> ['5-1'], // user
+                    'user_settings'		=> [
+                        'bid'                                           => 0,
+                        'b2b'                                           => 1,
+                        'can_submit_app_own' 							=> 1,
+                        'can_submit_app_others' 						=> 0,
+                        'can_select_app_owner_own' 						=> 1,
+                        'can_select_app_owner_others' 					=> 0,
+                        'attach_to_users_on_applications_created' 		=> 0,
+                        'attach_to_users_on_applications_updated' 		=> 0
+                    ],
+                    'groups'			=> $groupIds['nodifi'],
+                    
+                ],
+
+                // elliot bloem
+
+                [
+                    'active'			=> '1',
+                    'username' 			=> 'elliot.bloem',
+                    'email'    			=> 'elliot.bloem@nodifi.com.auu',
+                    'password' 			=> 'v(@7~(&-*O5?yTv}',
+                    'roles'				=> ['5-1'], // user
+                    'user_settings'		=> [
+                        'bid'                                           => 0,
+                        'b2b'                                           => 1,
+                        'can_submit_app_own' 							=> 1,
+                        'can_submit_app_others' 						=> 0,
+                        'can_select_app_owner_own' 						=> 1,
+                        'can_select_app_owner_others' 					=> 0,
+                        'attach_to_users_on_applications_created' 		=> 0,
+                        'attach_to_users_on_applications_updated' 		=> 0
+                    ],
+                    'groups'			=> $groupIds['nodifi'],
+                    
+                ],
+
+                // valid bid user in SF
+                [
+                    'active'			=> '1',
+                    'username' 			=> 'bidbroker.065099',
+                    'email'    			=> 'bidbroker@nodifi.com.au',
+                    'password' 			=> 'b!@9-(&-*O1?yTva',
+                    'roles'				=> ['5-1'], // registered
+                    'user_settings'		=> [
+                        'bid'                                           => 1,
+                        'b2b'                                           => 1,
+                        'can_submit_app_own' 							=> 1,
+                        'can_submit_app_others' 						=> 0,
+                        'can_select_app_owner_own' 						=> 1,
+                        'can_select_app_owner_others' 					=> 0,
+                        'attach_to_users_on_applications_created' 		=> 0,
+                        'attach_to_users_on_applications_updated' 		=> 0
                     ],
                     'groups'			=> $groupIds['nodifi'],
                     

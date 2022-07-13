@@ -7,7 +7,10 @@
 		<div class="item-content">
 
 			<h4>Description</h4>
-			<p>The Lixi Transaction service accepts valid <a href="https://lixi.org.au/" target="_blank">Lixi Package</a> data and creates corresponding Nodifi resources.</p>
+			<p>
+				The Lixi Transaction service accepts valid <a href="https://lixi.org.au/" target="_blank">Lixi Package</a> data and creates corresponding Nodifi resources.<br><br>
+				It is important to note that the request user must have permission to read all users and their groups for this endpoint. Therefore, the request user must either be an admin or - preferably - a tenant app manager.
+			</p>
 
 			<h4>Supported transaction types</h4>
 
@@ -40,7 +43,7 @@
 				<tfoot>
 					<tr>
 						<td colspan="4">
-							For each transaction type, the minimum is the lowest supported version. The maximum value is the maximum <em>tested</em> supported versions. Newer versions that are backwards-compatible, in accordance with the Lixi <a href="https://lixi.org.au/lixi2-deprecation-strategy/" target="_blank">deprecation strategy</a> may also be supported.</td>
+							For each transaction type, the minimum is the lowest supported version. The maximum value is the maximum <em>tested</em> supported version. Newer versions that are backwards-compatible, in accordance with the Lixi <a href="https://lixi.org.au/lixi2-deprecation-strategy/" target="_blank">deprecation strategy</a> may also be supported.</td>
 						</td>
 				</tfoot>
 			</table>
@@ -108,6 +111,27 @@
 							<td>
 								<span class="type">Sets the group that this application belongs to.</span><br>
 								<span class="resource-description">Must be a group that can own applications, and that the request user has access to.</span>
+							</td>
+							<td><code>integer</code></td>
+							<td>&ndash;</td>
+							<td>Yes</td>
+						</tr>
+						<tr>
+							<td><span class="type"><code>users</code></span></td>
+							<td>
+								<span class="resource-description">
+									Sets the owner details for this application.<br>
+								</span>
+							</td>
+							<td><code>object</code></td>
+							<td>&ndash;</td>
+							<td>Yes</td>
+						</tr>
+						<tr>
+							<td><span class="type"><code>users.id</code></span></td>
+							<td>
+								<span class="type">Sets the user that this application belongs to.</span><br>
+								<span class="resource-description">Must be a user that the request user has access to.</span>
 							</td>
 							<td><code>integer</code></td>
 							<td>&ndash;</td>
@@ -213,6 +237,12 @@
 							<td><span class="resource-endpoint"><code>run/lixi-transaction</code></span></td>
 							<td><span class="resource-description">Missing group identifier</span></td>
 							<td><a class="btn btn-tertiary" href="#example-6">Go to Example</a></td>
+						</tr>
+						<tr>
+							<td><span class="resource-method">Post</span></td>
+							<td><span class="resource-endpoint"><code>run/lixi-transaction</code></span></td>
+							<td><span class="resource-description">Missing user identifier</span></td>
+							<td><a class="btn btn-tertiary" href="#example-8">Go to Example</a></td>
 						</tr>
 						<tr>
 							<td><span class="resource-method">Post</span></td>
@@ -327,6 +357,24 @@
 				<p>Response body:
 
 					@include('api-docs.resources.services.lixi-transaction.response-with-missing-group')
+
+				</p>
+
+				</p>
+
+			</div>
+
+			<div class="example" id="example-8">
+				<h6><span class="example-method">Post</span> <code>run/lixi-transaction</code></span></h6>
+				Request body:
+
+				@include('api-docs.resources.services.lixi-transaction.request-with-missing-user')
+
+				<p>Response status: <code>422 Unprocessable Entity</code></p>
+
+				<p>Response body:
+
+					@include('api-docs.resources.services.lixi-transaction.response-with-missing-user')
 
 				</p>
 

@@ -18,6 +18,7 @@ class Application extends Model
         'archived_at',
         'tnf',
         'hybrid_tnf',
+        'source_external_reference'
     ];
 
     /**
@@ -54,6 +55,7 @@ class Application extends Model
         'meta_data'             => 'string',
         'tnf'                   => 'integer',
         'hybrid_tnf'            => 'integer',
+        'source_external_reference' => 'string',
         'created_at'            => 'datetime',
         'updated_at'            => 'datetime',
         'archived_at'           => 'datetime',
@@ -538,7 +540,7 @@ class Application extends Model
     public function isCommercial()
     {
         // ! will return false if no loan is present
-        return $this->loan()->exists() ? ($this->loan()->first()->finance_for_business_purposes == 'Yes' ? true : false) : false;
+        return ($this->loan->finance_for_business_purposes ?? 'No') === 'Yes';
     }
 
     public function isConsumer()
@@ -815,6 +817,9 @@ class Application extends Model
                 return 'OLOANS';
                 break;
             case 'loanmarket':
+            case 'plan':
+            case 'choice':
+            case 'fast':
                 return 'LMAF';
                 break;
             default:
