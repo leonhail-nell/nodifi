@@ -624,7 +624,7 @@
 						"methods" : [
 							{
 								"side": "server",
-								"name": "doesNotHaveHybridOptionsAndAllPreviousStepsAreValid",
+								"name": "allPreviousStepsAreValid",
 								"arguments": null
 							}
 						]
