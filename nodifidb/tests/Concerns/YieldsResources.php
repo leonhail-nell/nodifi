@@ -18,7 +18,7 @@ trait YieldsResources
                 continue;
             }
 
-            yield $resource => [$resource, $this->relationshipMethod($resource)];
+            yield $resource => [$resource, $this->relationshipMethod($resource), $this->relationshipName($resource)];
         }
     }
 

@@ -8,6 +8,7 @@ use App\Models\Application\Group;
 use App\Nodifi\Lixi\LixiPackage;
 use App\Nodifi\Lixi\TransformLixi;
 use App\Nodifi\Service;
+use App\User;
 use Illuminate\Http\Response;
 use Illuminate\Mail\Message;
 use Illuminate\Support\Facades\App;
@@ -24,6 +25,8 @@ class LixiTransactionService extends Service
 
     protected Group $group;
 
+    protected User $owner;
+
     protected $name = 'lixi-transaction';
 
     protected LixiPackage $package;
@@ -32,7 +35,7 @@ class LixiTransactionService extends Service
     {
         $this->ensureValidPayload();
 
-        $application = TransformLixi::make($this->package, static::$request->user())->toNodifi();
+        $application = TransformLixi::make($this->package, $this->owner)->toNodifi();
 
         $this->responseStatus = Response::HTTP_CREATED;
         $this->responseData = [
@@ -58,6 +61,7 @@ class LixiTransactionService extends Service
             App::make(LixiTransactionRequest::class);
 
             $this->package = new LixiPackage(static::$request->json('lixi'));
+            $this->owner = Resources::getModel('users')->find(static::$request->json('users.id'));
             $this->group = Resources::getModel('groups')->find(static::$request->json('groups.id'));
         } catch (Throwable $e) {
             Log::warning("Invalid Lixi transaction request. {$e->getMessage()}", [

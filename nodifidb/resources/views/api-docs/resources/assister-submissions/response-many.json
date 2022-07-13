@@ -14,7 +14,7 @@
         "last": "http://nodifi.nodifidb.test/api/v1/assister-submissions?page%5Bnumber%5D=1&page%5Bsize%5D=15"
     },
     "data": [
-	    {
+        {
             "type": "assister-submissions",
             "id": "1",
             "attributes": {

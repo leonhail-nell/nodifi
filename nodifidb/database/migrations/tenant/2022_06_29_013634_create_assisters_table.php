@@ -14,12 +14,10 @@ class CreateAssistersTable extends Migration
     public function up()
     {
         Schema::create('assisters', function (Blueprint $table) {
-
             $table->bigIncrements('id');
-            $table->string('name', 255);
-            $table->string('slug', 255)->unique();
+            $table->string('name');
+            $table->string('slug')->unique();
             $table->timestamps();
-
         });
     }
 }

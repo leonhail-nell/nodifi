@@ -10,7 +10,6 @@ use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\FactoryHelpers;
 use Tests\Concerns\YieldsResources;
 use Tests\TenantedTestCase;
-use Illuminate\Support\Str;
 
 abstract class IncludeRelatedResourceTest extends TenantedTestCase
 {
@@ -24,8 +23,11 @@ abstract class IncludeRelatedResourceTest extends TenantedTestCase
      * @test
      * @dataProvider famResourceProvider
      */
-    public function it_includes_the_requested_related_resource(string $resource, string $relationship)
-    {
+    public function it_includes_the_requested_related_resource(
+        string $resource,
+        string $relationship,
+        string $relationshipName
+    ) {
         $application = FactoryHelpers::factory('applications')
             ->state("with-{$relationship}")
             ->create()
@@ -36,7 +38,7 @@ abstract class IncludeRelatedResourceTest extends TenantedTestCase
         $response = $this
             ->withResourceType('applications')
             ->doRead($application->getKey(), [
-                'include' => Str::kebab($relationship)
+                'include' => $relationshipName,
         ]);
 
         $response->assertFetchedOne($application);
@@ -49,6 +51,5 @@ abstract class IncludeRelatedResourceTest extends TenantedTestCase
                 ],
             ],
         ], $response->json());
-
     }
 }
