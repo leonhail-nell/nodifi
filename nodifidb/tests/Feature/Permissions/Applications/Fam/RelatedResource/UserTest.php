@@ -17,8 +17,11 @@ final class UserTest extends IncludeRelatedResourceTest
      * @test
      * @dataProvider famResourceProvider
      */
-    public function it_includes_the_requested_related_resource(string $resource, string $relationship)
-    {
+    public function it_includes_the_requested_related_resource(
+        string $resource,
+        string $relationship,
+        string $relationshipName
+    ) {
         $application = FactoryHelpers::factory('applications')
             ->state("with-{$relationship}")
             ->create()
@@ -29,7 +32,7 @@ final class UserTest extends IncludeRelatedResourceTest
         $this
             ->withResourceType('applications')
             ->doRead($application->getKey(), [
-                'include' => $relationship,
+                'include' => $relationshipName,
             ])
             ->assertStatus(400);
     }
