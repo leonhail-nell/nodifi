@@ -744,12 +744,12 @@ class BaseData
         // New BID related to Hybrid
         [
             'slug' => 'b2b-consumer-asset-bid-6',
-            'description' => 'B2B full application for consumer asset bid loans with app owner info in sidebar.',
+            'description' => 'B2B full application for consumer asset bid loans with app owner info in sidebar.For hybrid Tenant',
             'config' => 'b2b/b2b-consumer-asset-bid-6.json',
         ],
         [
             'slug' => 'b2b-consumer-personal-bid-6',
-            'description' => 'B2B full application for consumer personal bid loans with app owner info in sidebar.',
+            'description' => 'B2B full application for consumer personal bid loans with app owner info in sidebar.For hybrid Tenant',
             'config' => 'b2b/b2b-consumer-personal-bid-6.json',
         ],
 
