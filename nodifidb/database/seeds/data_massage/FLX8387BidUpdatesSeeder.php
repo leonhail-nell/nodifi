@@ -24,7 +24,7 @@ class FLX8387BidUpdatesSeeder extends Seeder
         
         Log::info('FLX8387BidUpdatesSeeder - run...');
 
-        $newMethodTypeName = "doesNotHaveHybridOptionsAndAllPreviousStepsAreValid";
+        $newMethodTypeName = "b2bEnableSubmit";
         $flowSlugs = [
             'b2b-consumer-asset-bid-5',
             'b2b-consumer-personal-bid-5',
@@ -62,7 +62,6 @@ class FLX8387BidUpdatesSeeder extends Seeder
 
             foreach ($flowSlugs as $flowSlug) {
 
-
                 $flow = Flow::where('slug', $flowSlug)->first();
 
                 if (!$flow) {
@@ -83,6 +82,8 @@ class FLX8387BidUpdatesSeeder extends Seeder
                     $newMethodType->methods()->save($method);
 
                     Log::info('FLX8387BidUpdatesSeeder - method (after )', $method->toArray());
+
+                    Log::info('FLX8387BidUpdatesSeeder - running flow:config');
 
                     Artisan::call('flow:config', [
                         '--tenants' => $tenantId, 

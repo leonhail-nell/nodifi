@@ -4,11 +4,11 @@ namespace App\Nodifi\StateMethods\Traits;
 
 use Log;
 
-trait doesNotHaveHybridOptionsAndAllPreviousStepsAreValidMethod
+trait B2bEnableSubmitMethod
 {
     use AllPreviousStepsAreValidMethod;
 
-    protected function doesNotHaveHybridOptionsAndAllPreviousStepsAreValid()
+    protected function b2bEnableSubmit()
     {
         $hasHybridOptions = false;
         $tenant = getCurrentTenantSubDomain();
@@ -22,13 +22,16 @@ trait doesNotHaveHybridOptionsAndAllPreviousStepsAreValidMethod
         $hasHybridOptions = in_array($tenant, $hybridOptionTenants);
         $allPreviousStepsAreValid = $this->allPreviousStepsAreValid();
 
-        Log::debug('doesNotHaveHybridOptionsAndAllPreviousStepsAreValid', [
+        $result = !$hasHybridOptions && $allPreviousStepsAreValid;
+
+        Log::debug('b2bEnableSubmit', [
+            'result' => $result,
             'tenant'=> $tenant,
             'hasHybridOptions'=> $hasHybridOptions, 
             'allPreviousStepsAreValid'=> $allPreviousStepsAreValid
         ]);
 
-        return !$hasHybridOptions && $allPreviousStepsAreValid;
+        return $result;
         
     }
 }
