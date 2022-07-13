@@ -10,7 +10,7 @@ class AssociateLivingExpenses extends LixiAction
 {
     public function execute(): void
     {
-        $this->expenses()->each(function (Collection $data, string $person) {
+        $this->expenses()->each(function (Collection $data, string $people) {
             $expense = $this->createExpenseResource($data);
 
             foreach ($data->except(['kind_id', 'payment_amount', 'payment_frequency'])->reject(fn ($value, $key) => blank($key)) as $key => $value) {
@@ -20,9 +20,10 @@ class AssociateLivingExpenses extends LixiAction
 
             $expense->save();
 
-            if (($person = $this->getFamResource($person)) && $expense->doesntHavePerson($person)) {
-                $expense->people()->attach($person);
-            }
+            collect(explode(',', $people))
+                ->filter(fn ($owner) => $this->hasFamResource($owner))
+                ->filter(fn ($owner) => $expense->doesntHavePerson($this->getFamResource($owner)))
+                ->each(fn ($owner) => $expense->people()->attach($this->getFamResource($owner)));
         });
     }
 
