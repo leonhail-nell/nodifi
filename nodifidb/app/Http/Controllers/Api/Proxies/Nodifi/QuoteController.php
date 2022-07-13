@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\LenderApiController;
 use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\Log;
 
 class QuoteController extends NodifiApiController
 {
@@ -133,8 +134,17 @@ class QuoteController extends NodifiApiController
         if ($validate->fails()) {
             abort(400, $validate->errors()->first());
         }
-
-        $this->nodResponse = $this->nodAPICall();
+        
+        try{
+            
+            $this->nodResponse = $this->nodAPICall();
+            
+        } catch (\Exception $exception) {
+            
+            Log::error('Application ID: '.$application->id.' | Payload: '.json_encode($this->post_params, JSON_PRETTY_PRINT). ' | Error: '.$exception->getMessage());
+            
+            abort(500,$exception->getMessage());
+        }
 
         //* Check if Settings is in the request
         $this->lendersSelected = $meta['lenders'];
