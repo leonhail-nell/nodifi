@@ -5,12 +5,14 @@ namespace App\Nodifi\StateMethods;
 use App\Nodifi\StateMethods\Traits\AllPreviousStepsAreValidMethod;
 use App\Nodifi\StateMethods\Traits\EvaluateConditionsMethod;
 use App\Nodifi\StateMethods\Traits\IsApplicationTypeConsumerIndividualNonBorrowingSpouseMethod;
+use App\Nodifi\StateMethods\Traits\doesNotHaveHybridOptionsAndAllPreviousStepsAreValidMethod;
 
 class StateMethod
 {
     use EvaluateConditionsMethod;
     use AllPreviousStepsAreValidMethod;
     use IsApplicationTypeConsumerIndividualNonBorrowingSpouseMethod;
+    use doesNotHaveHybridOptionsAndAllPreviousStepsAreValidMethod;
 
     const VALID_RESULTS = [0, 1];
 
