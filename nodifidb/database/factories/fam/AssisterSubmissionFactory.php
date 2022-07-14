@@ -22,3 +22,11 @@ $factory->state(AssisterSubmission::class, 'with-application', function (Faker $
         'application_id' => FactoryHelpers::factory('applications'),
     ];
 });
+
+$factory
+    ->state(AssisterSubmission::class, 'null', [])
+    ->afterMakingState(AssisterSubmission::class, 'null', function (AssisterSubmission $assisterSubmission) {
+        foreach (array_keys($assisterSubmission->getAttributes()) as $attribute) {
+            $assisterSubmission->setAttribute($attribute, null);
+        }
+});
