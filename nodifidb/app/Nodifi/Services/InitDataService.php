@@ -6,6 +6,7 @@ use App\Http\Helpers\JsonApi\Filters\RelationshipAuthFilter;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Jobs\CreateBox as BoxJob;
 use App\Models\Application\Application;
+use App\Http\Helpers\LenderHelpers;
 use App\Models\Application\Group;
 use App\Models\Application\Loan;
 use App\Models\Flex\Flow;
@@ -163,7 +164,7 @@ class InitDataService extends Service
         $logTime['step_status'] =  $this->getExecutionTime(true);
 
 
-        $lenderSelected = $loan['attributes']['quoted_lender_selected'] ?? '';
+        $lenderSelected = $loan['attributes']['selected-lender-quote-algorithm-slug'] ?? '';
         $term_group = $this->getTermGroupSlug($lenderSelected);
 
         $this->getExecutionTime();
@@ -328,7 +329,7 @@ class InitDataService extends Service
             'box'             => 'remove', 
             'event-logs'      => 'remove',
             'file-notes'      => 'remove',
-            'lender-subs'     => 'remove',
+            'lender-submissions'     => 'remove',
             'mapping-results' => 'remove',
             'quote '          => 'remove',
             'sub'             => 'remove',
@@ -532,10 +533,12 @@ class InitDataService extends Service
         return optional($this->application->loan)->loan_type === 'Asset Finance';
     }
 
-    private function getTermGroupSlug(string $lender): ?string
+    private function getTermGroupSlug(string $lenderSlug): ?string
     {
         // Artisan::call('config:clear');  //its not needed, it will rely on deployment process
         $config = config('nodifi-api-service-init-data');
+        
+        $lender = !empty($lenderSlug) ? LenderHelpers::getLender($lenderSlug)->slug : '';
 
         if ($this->isIndividual()) {
             return $config['term_group'][$lender]['individual'] ?? $config['term_group'][$lender]['default'] ?? null;

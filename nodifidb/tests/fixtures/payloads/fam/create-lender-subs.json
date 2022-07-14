@@ -1,5 +1,5 @@
 {
-    "type": "lender-subs",
+    "type": "lender-submissions",
     @unless (isset($attributes))
     "attributes": {
         "name": "{{ $name ?? 'Test Lender Sub' }}",

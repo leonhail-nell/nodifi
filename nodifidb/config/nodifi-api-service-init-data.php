@@ -88,17 +88,17 @@ return [
      */
     'term_group' => [
 
-        'Plenti' => [
+        'plenti' => [
             'default' => 'plenti-asset-submission',
         ],
 
-        'NowFinance' => [
+        'now-finance' => [
             'default'    => 'now-pl-submission-individual',
             'individual' => 'now-pl-submission-individual',
             'joint'      => 'now-pl-submission-joint'
         ],
 
-        'SocietyOne' => [
+        'society-one' => [
             'default' => 'society-pl-submission'
         ]
     ]

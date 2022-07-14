@@ -18,7 +18,7 @@ class SubmitApplication extends BaseApi
     protected function runLender()
     {
         //* Call the SubmitQuoteApplication to get the applicationId
-        $quote = new SubmitQuoteApplication($this->application, $this->lenderKey);
+        $quote = new SubmitQuoteApplication($this->application, $this->lenderSlug);
         $quoteResponse = $quote->runLender();
 
         if (isset($quoteResponse['quoteRequest']['applicationId'])) {

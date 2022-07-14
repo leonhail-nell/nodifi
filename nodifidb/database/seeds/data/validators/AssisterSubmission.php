@@ -12,7 +12,7 @@ return [
         'field_id' => '57-1', // active
         'validator' => 'Laravel',
         'data' => [
-            'rule' => 'required',
+            'rule' => 'nullable',
         ],
     ],
     [
@@ -24,19 +24,19 @@ return [
         'field_id' => '57-1', // active
         'validator' => 'Laravel',
         'data' => [
-            'rule' => 'numeric',
+            'rule' => 'integer',
         ],
     ],
     [
         'id' => '3',
-        'resource' => "$resource",
+        'resource' => $resource,
         'active' => 1,
-        'strict' => '1',
+        'strict' => 1,
         'level' => 'field',
-        'field_id' => '57-2', // external_reference
+        'field_id' => '57-1', // active
         'validator' => 'Laravel',
         'data' => [
-            'rule' => 'nullable',
+            'rule' => 'in:1,0',
         ],
     ],
     [
@@ -48,7 +48,7 @@ return [
         'field_id' => '57-2', // external_reference
         'validator' => 'Laravel',
         'data' => [
-            'rule' => 'string',
+            'rule' => 'nullable',
         ],
     ],
     [
@@ -57,10 +57,10 @@ return [
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
-        'field_id' => '57-3', // external_data
+        'field_id' => '57-2', // external_reference
         'validator' => 'Laravel',
         'data' => [
-            'rule' => 'nullable',
+            'rule' => 'string',
         ],
     ],
     [
@@ -72,11 +72,23 @@ return [
         'field_id' => '57-3', // external_data
         'validator' => 'Laravel',
         'data' => [
-            'rule' => 'array',
+            'rule' => 'nullable',
         ],
     ],
     [
         'id' => '7',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '57-3', // external_data
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'array',
+        ],
+    ],
+    [
+        'id' => '8',
         'resource' => $resource,
         'active' => 1,
         'strict' => '1',
@@ -91,7 +103,7 @@ return [
         ],
     ],
     [
-        'id' => '8',
+        'id' => '9',
         'resource' => $resource,
         'active' => 1,
         'strict' => '1',

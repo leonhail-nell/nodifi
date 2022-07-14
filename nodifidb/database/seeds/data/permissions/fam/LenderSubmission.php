@@ -1,6 +1,6 @@
 <?php
 
-$resource = 'lender-subs';
+$resource = 'lender-submissions';
 
 return [
 

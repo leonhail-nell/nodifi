@@ -4,11 +4,13 @@ namespace App\Models\Application;
 
 use Illuminate\Database\Eloquent\Model;
 
-class LenderSub extends Model
+class LenderSubmission extends Model
 {
     protected $fillable = [
-        'name',
+        'other_lender_name',
         'external_reference',
+        'active',
+        'external_data'
     ];
 
     /**
@@ -18,18 +20,22 @@ class LenderSub extends Model
      */
     protected $casts = [
        'id'                    => 'integer',
-       'name'                  => 'string',
+       'application_id'        => 'integer',
+       'lender_id'             => 'integer',
+       'other_lender_name'     => 'string',
+       'active'                => 'integer',
        'external_reference'    => 'string',
+       'external_data'         => 'json',
        'created_at'            => 'datetime',
        'updated_at'            => 'datetime',
    ];
 
     // default `type`
-    public $type = 'lender_subs';
+    public $type = 'lender_submissions';
     // base `route`
-    public $baseRoute = 'lender_subs';
+    public $baseRoute = 'lender_submissions';
     // foreign key name
-    protected const FOREIGN_KEY_NAME = 'lender_sub_id';
+    protected const FOREIGN_KEY_NAME = 'lender_submission_id';
 
     /*
     * ****************************************
@@ -41,7 +47,8 @@ class LenderSub extends Model
     {
         return [
             'application'       => null,
-
+            'lender'            => null,
+            'validations'       => null
         ];
     }
 
@@ -50,6 +57,11 @@ class LenderSub extends Model
     public function application()
     {
         return $this->belongsTo('\App\Models\Application\Application');
+    }
+    
+    public function lender()
+    {
+        return $this->belongsTo('\App\Models\Application\Lender');
     }
 
     // ---------------------------------------------

@@ -26,7 +26,7 @@
 					<tbody>
 						<tr>
 							<td><span class="resource-method">Patch</span></td>
-							<td><span class="resource-endpoint"><code>applications/{id}?run-lender-submit&include=lender-subs</code></span></td>
+							<td><span class="resource-endpoint"><code>applications/{id}?run-lender-submit&include=lender-submissions</code></span></td>
 							<td><span class="resource-description">Runs the lender submit service.</span></td>
 							<td><a class="btn btn-tertiary" href="#example-get-1">Go to Example</a></td>
 						</tr>
@@ -37,7 +37,7 @@
 			<h4>Examples</h4>
 
 			<div class="example" id="example-get-1">
-				<h6><span class="example-method">Patch</span> <code>applications/{id}?run-lender-submit&include=lender-subs</code></span></h6>
+				<h6><span class="example-method">Patch</span> <code>applications/{id}?run-lender-submit&include=lender-submissions</code></span></h6>
 				<p>
 
 				Request body:

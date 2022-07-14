@@ -2,12 +2,12 @@
 
 namespace Tests\Feature\Permissions\Applications\Fam;
 
+use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Application;
 use App\User;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Illuminate\Database\Eloquent\Model;
 use Laravel\Passport\Passport;
-use Resources;
 use Tests\Concerns\AttachesRelatedResources;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\FactoryHelpers;
@@ -68,22 +68,24 @@ abstract class FamResourceTest extends TenantedTestCase
     public function can_create_a_resource(string $resource, string $relationship)
     {
         $assister = FactoryHelpers::factory('assisters')->create();
+        $lender = FactoryHelpers::factory('lenders')->create();
 
         if ($resource === 'bid-lenders') {
             $this->canCreateBidLender();
 
             return;
         }
-        
+
         $this
             ->withResourceType($resource)
             ->doCreate($this->payload("fam/create-{$resource}", [
                 'attributes' => ($attributes = FactoryHelpers::apiFactory($resource))->toArray(),
                 'applicationId' => $this->application->getKey(),
                 'assisterId' => $assister->getKey(),
+                'lenderId' => $lender->getKey(),
             ]))
             ->assertStatus(201);
-
+        
         $this->assertSame(1, $this->application->{$relationship}()->count());
 
         // Box resources have values set from the creation of the external resource

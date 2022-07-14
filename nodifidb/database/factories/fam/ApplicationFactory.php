@@ -223,10 +223,10 @@ $factory
     });
 
 $factory
-    ->state(Application::class, 'with-lenderSubs', fn () => [])
-    ->afterCreatingState(Application::class, 'with-lenderSubs', function (Application $application) {
-        $application->lenderSubs()->save(
-            FactoryHelpers::factory('lender-subs')->make()
+    ->state(Application::class, 'with-lenderSubmissions', fn () => [])
+    ->afterCreatingState(Application::class, 'with-lenderSubmissions', function (Application $application) {
+        $application->lenderSubmissions()->save(
+            FactoryHelpers::factory('lender-submissions')->make()
         );
     });
 

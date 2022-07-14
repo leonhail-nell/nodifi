@@ -16,7 +16,7 @@ class Resources
         'businesses', 'expenses', 'incomes', 'liabilities',
         'loans', 'locations', 'occupancies', 'parts',
         'people', 'purchases', 'references', 'bids', 'bid-lenders',
-        'leads', 'lender-subs', 'assister-submissions'
+        'leads', 'assister-submissions', 'lender-submissions'
     ];
 
     const FAM_SYSTEM = [
@@ -25,7 +25,8 @@ class Resources
 
     const FAM_REFERENCE = [
         'fields', 'kinds', 'themes',
-        'validation-rules', 'visas', 'assisters'
+        'validation-rules', 'visas', 'assisters',
+        'lenders', 'lender-quote-algorithms'
     ];
 
     const FAM_FIXED = [
