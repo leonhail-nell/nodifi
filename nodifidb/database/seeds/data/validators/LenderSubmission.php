@@ -58,7 +58,7 @@ return [
         'field_id' => '60-2', // active
         'validator' => 'Laravel',
         'data' => [
-            'rule' => 'required',
+            'rule' => 'nullable',
         ],
     ],
     [
@@ -118,7 +118,7 @@ return [
         'field_id' => '60-4', // external_data
         'validator' => 'Laravel',
         'data' => [
-            'rule' => 'json',
+            'rule' => 'array',
         ],
     ]
 ];

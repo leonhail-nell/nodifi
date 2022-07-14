@@ -19,3 +19,17 @@ $factory->define(LenderSubmission::class, function (Faker $faker) {
         'external_data' => null,
     ];
 });
+
+$factory->state(LenderSubmission::class, 'with-application', function (Faker $faker) {
+    return [
+        'application_id' => FactoryHelpers::factory('applications'),
+    ];
+});
+
+$factory
+    ->state(LenderSubmission::class, 'null', [])
+    ->afterMakingState(LenderSubmission::class, 'null', function (LenderSubmission $lenderSubmission) {
+        foreach (array_keys($lenderSubmission->getAttributes()) as $attribute) {
+            $lenderSubmission->setAttribute($attribute, null);
+        }
+});

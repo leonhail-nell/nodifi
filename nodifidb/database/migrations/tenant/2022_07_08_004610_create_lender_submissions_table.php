@@ -18,7 +18,7 @@ class CreateLenderSubmissionsTable extends Migration
             $table->unsignedInteger('application_id');
             $table->bigInteger('lender_id')->unsigned();
             $table->string('other_lender_name', 255)->nullable();
-            $table->tinyInteger('active')->default(0);
+            $table->tinyInteger('active')->default(0)->nullable();
             $table->string('external_reference', 255)->nullable();
             $table->json('external_data')->nullable();
             $table->timestamps();

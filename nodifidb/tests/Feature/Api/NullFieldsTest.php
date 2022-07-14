@@ -39,6 +39,7 @@ class NullFieldsTest extends TenantedTestCase
                     'attributes' => ($attributes = FactoryHelpers::apiFactory($resource, [], ['null']))->toArray(),
                     'applicationId' => FactoryHelpers::factory('applications')->create()->getKey(),
                     'assisterId' => FactoryHelpers::factory('assisters')->create()->getKey(),
+                    'lenderId' => FactoryHelpers::factory('lenders')->create()->getKey(),
                 ]))
                 ->assertStatus(201);
         }
