@@ -238,27 +238,15 @@ class ProxyHelpers
                 break;
 
                 case 'requested_broker_fee':
-
-                    if ($is_unbounce) {
-                        $value = 495;
-                    } else {
-                        $value = ($value > 0) ? $value : 2500;
-                    }
-
+                    $value = is_numeric($value) ? $value : 2500;
                 break;
 
                 case 'requested_writing_rate':
-                    $value = ($value > 0) ? $value : 30;
+                    $value = is_numeric($value) ? $value : 30;
                 break;
 
                 case 'customer_discount_rate':
-
-                    if ($is_unbounce) {
-                        $value = 1.0;
-                    } else {
-                        $value = ($value != null) ? $value : 0;
-                    }
-
+                    $value = is_numeric($value) ? $value : 0;
                 break;
 
                 case 'lead_loan_amount':
