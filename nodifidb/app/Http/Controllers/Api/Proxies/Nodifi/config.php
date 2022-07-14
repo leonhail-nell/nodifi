@@ -353,4 +353,6 @@ return [
             ],
         ],
     ],
+    
+    'numericFields' => ['balloon_requested','deposit','payout_amount','retail_value','trade_low','trade_value'],
 ];
