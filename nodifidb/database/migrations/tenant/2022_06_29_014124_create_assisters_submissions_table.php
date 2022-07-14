@@ -17,12 +17,12 @@ class CreateAssistersSubmissionsTable extends Migration
             $table->bigIncrements('id');
             $table->unsignedInteger('application_id');
             $table->bigInteger('assister_id')->unsigned();
-            $table->boolean('active')->default(0);
+            $table->tinyInteger('active')->default(0)->nullable();
             $table->string('external_reference')->nullable();
             $table->json('external_data')->nullable();
             $table->timestamps();
 
-            $table->foreign('application_id')->references('id')->on('applications');
+            $table->foreign('application_id')->references('id')->on('applications')->onDelete('cascade');
             $table->foreign('assister_id')->references('id')->on('assisters');
         });
     }
