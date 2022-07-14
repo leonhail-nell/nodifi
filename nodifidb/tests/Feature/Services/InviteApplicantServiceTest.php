@@ -315,10 +315,14 @@ class InviteApplicantServiceTest extends TenantedTestCase
         SmsSender::fake();
         Event::fake([TriggeredService::class, Invited::class]);
 
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')->create();
+
         $this
             ->postJson(route('run-service', 'invite'), [
                 'data' => [
-                    'application' => 'irrelevant',
+                    'application' => $application->guid,
+                    'email' => 'michael.dyrynda@nodifi.com.au',
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertJson([
