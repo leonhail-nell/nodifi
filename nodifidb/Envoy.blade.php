@@ -106,6 +106,7 @@ function logMessage($message) {
   reload fpm
   clean old releases
   clean old environment files
+  display summary
 @endstory
 
 @story('deploy')
@@ -123,6 +124,7 @@ function logMessage($message) {
   reload workers
   clean old releases
   clean old environment files
+  display summary
 @endstory
 
 @story('rollback')
@@ -433,6 +435,21 @@ function logMessage($message) {
 
   # Find .env.* files - to ensure we don't delete the canonical .env - older than 7 days
   find . -maxdepth 1 -type f -name ".env.*" -mtime +7 -print | xargs rm -rf
+@endtask
+
+@task('display summary', ['on' => 'local'])
+  @php
+    $message = vsprintf("Deployment of release `%s` to %d `%s` %s successfully completed!", [
+      $releaseName,
+      count($servers),
+      $environment,
+      count($servers) != 1 ? 'servers' : 'server',
+    ]);
+  @endphp
+
+  {{ logMessage(str_repeat('-', strlen($message))) }}
+  {{ logMessage($message) }}
+  {{ logMessage(str_repeat('-', strlen($message))) }}
 @endtask
 
 @task('prepare rollback', ['on' => 'remote'])
