@@ -14,7 +14,7 @@ trait YieldsResources
     {
         foreach (Resources::FAM as $resource) {
             // Resources that are not related to the application
-            if (in_array($resource, ['locations'])) {
+            if (in_array($resource, ['locations', 'assister-submissions'])) {
                 continue;
             }
 
