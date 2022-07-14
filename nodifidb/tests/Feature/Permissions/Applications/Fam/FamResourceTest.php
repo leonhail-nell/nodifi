@@ -2,12 +2,12 @@
 
 namespace Tests\Feature\Permissions\Applications\Fam;
 
+use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Application;
 use App\User;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Illuminate\Database\Eloquent\Model;
 use Laravel\Passport\Passport;
-use Resources;
 use Tests\Concerns\AttachesRelatedResources;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\FactoryHelpers;
@@ -75,7 +75,7 @@ abstract class FamResourceTest extends TenantedTestCase
 
             return;
         }
-        
+
         $this
             ->withResourceType($resource)
             ->doCreate($this->payload("fam/create-{$resource}", [
