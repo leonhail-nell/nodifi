@@ -12,11 +12,11 @@ class Resources
 {
     const CORE = ['users', 'roles', 'organisations', 'groups'];
     const FAM = [
-        'assister-submissions','addresses', 'assets', 'boxes',
+        'addresses', 'assets', 'boxes',
         'businesses', 'expenses', 'incomes', 'liabilities',
         'loans', 'locations', 'occupancies', 'parts',
         'people', 'purchases', 'references', 'bids', 'bid-lenders',
-        'leads' /*'lender-subs',*/ 
+        'leads', 'lender-subs', 'assister-submissions'
     ];
 
     const FAM_SYSTEM = [
