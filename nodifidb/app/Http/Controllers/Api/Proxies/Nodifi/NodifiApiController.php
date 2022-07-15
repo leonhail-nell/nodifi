@@ -6,8 +6,6 @@ use App\Events\Services\TriggeredService;
 use App\Http\Controllers\Controller;
 use App\Http\Helpers\CommonHelpers;
 use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
-use App\Http\Helpers\LenderHelpers;
-use App\Models\Application\LenderQuoteAlgorithm;
 use GuzzleHttp\Client;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
