@@ -47,6 +47,17 @@ class AddressTest extends MappingTest
         $this->assertSame($valid, $address->isValid());
     }
 
+    /**
+     * @test
+     * @dataProvider addressDetailsProvider
+     */
+    public function it_supports_no_address_details(AddressType $type)
+    {
+        $address = new Address();
+
+        $this->assertNull($address->details());
+    }
+
     public function addressDetailsProvider(): iterable
     {
         yield 'DXBox' => [AddressType::DXBox(), DXBox::class];

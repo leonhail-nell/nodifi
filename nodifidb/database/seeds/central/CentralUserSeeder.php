@@ -4,6 +4,7 @@ use App\Http\Helpers\CommonHelpers;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use App\Http\Helpers\CentralUserHelpers;
 
 /**
  * * Run using this command:.
@@ -17,17 +18,32 @@ class CentralUserSeeder extends Seeder
         /*
          * note:
          *
-         * * ADD YOUR USERS HERE.
-         * * Every re-run of this seeder will truncate the current users and replace them with the ones in the array below.
-         * * Similar to how reference seeders with static IDs work
+         * ADD YOUR USERS HERE.
+         * Users will only be added if not already existing (using 'username' to check)
          *
-         * ALWAYS USE STRONG PASSWORDS. THESE USERS WILL BE SEEDED ON PRODUCTION
+         * Passwords
+         * --------------------------------------------------------------------------------------------------
+         * The password is generated at random with the intention of it being replaced (for security reasons). 
+         * To set the password, after this seeder runs, do the following in CLI:
+         * //// art tinker
+         * //// >>>  Hash::make('YOUR PASSWORD HERE');
+         * Manually copy the hashed output into the password field for this user in the central database
+         * Especially on PROD env, the password must be STRONG and UNIQUE against all other environments
+         * 
          */
+
         return [
             [
-                'email'    => 'dave.longbottom@positivegroup.com.au',
-                'username' => 'dave',
-                'password' => 'WTCan2f*ckw!',
+                'username' => 'admin.developer', // for the team to use
+                'email'    => 'dave.longbottom@nodifi.com.au',
+            ],
+            [
+                'username' => 'dave.longbottom',
+                'email'    => 'dave.longbottom@nodifi.com.au',
+            ],
+            [
+                'username' => 'michael.dyrynda',
+                'email'    => 'michael.dyrynda@nodifi.com.au',
             ],
         ];
     }
@@ -46,12 +62,15 @@ class CentralUserSeeder extends Seeder
         if (DB::connection()->getDatabaseName() !== config('database.connections.central.database')) {
             throw new \Exception('Cannnot Run. Central Database Seeder ONLY.');
         } else {
-            CommonHelpers::truncateTable('users', $staticIdSeeder = true);
-
+            
             foreach ($users as $user) {
-                $this->encryptPassword($user);
+                
+                $existingUser = DB::table('users')->where('username', $user['username'])->first();
 
-                DB::table('users')->insert($user);
+                if (!$existingUser) {
+                    $user['password'] = Hash::make(CentralUserHelpers::randomPassword());
+                    DB::table('users')->insert($user);
+                }
             }
         }
     }
@@ -68,33 +87,6 @@ class CentralUserSeeder extends Seeder
             if (! $user['username']) {
                 throw new \Exception('Error: no username for user. See CentralUserSeeder.');
             }
-            if (! $user['password']) {
-                throw new \Exception('Error: no password for user. See CentralUserSeeder.');
-            }
-
-            // check password strength
-
-            if (strlen($user['password']) < 12) {
-                throw new \Exception("Error: Password for '".$user['username']."' must be at least 12 characters.");
-            }
-
-            if (! preg_match('#[0-9]+#', $user['password'])) {
-                throw new \Exception("Error: Password for '".$user['username']."' must include at least one number.");
-            }
-
-            if (! preg_match('#[a-zA-Z]+#', $user['password'])) {
-                throw new \Exception("Error: Password for '".$user['username']."' must include at least one letter.");
-            }
-
-            if (! preg_match('/[^a-zA-Z\d]/', $user['password'])) {
-                throw new \Exception("Error: Password for '".$user['username']."' must include at least one special character.");
-            }
         }
-    }
-
-    private function encryptPassword(&$user)
-    {
-        $username = $user['username'];
-        $user['password'] = Hash::make($user['password']);
     }
 }
