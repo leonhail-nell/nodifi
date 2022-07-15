@@ -10,6 +10,7 @@ class Lender extends Model
     protected $fillable = [
         'name',
         'slug',
+        'logo'
     ];
 
     protected $table = 'lenders';
@@ -26,6 +27,7 @@ class Lender extends Model
         'id'          => 'integer',
         'name'        => 'string',
         'slug'        => 'string',
+        'logo'        => 'string',
     ];
 
     /*

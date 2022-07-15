@@ -105,17 +105,9 @@ class LenderHelpers
         $email->sendMail();
     }
     
-    public static function getLenderNameAndLogo($lenderSlug)
-    {
-        $lenderQuoteAlgo = LenderQuoteAlgorithm::where('slug',$lenderSlug)->first();
-        $lenderName = $lenderQuoteAlgo->lender->name;
-        $lenderLogo = 'lender-logo-'.$lenderQuoteAlgo->lender->slug;
-        return array($lenderName,$lenderLogo);
-    }
-    
     public static function getLender($lenderSlug)
     {
-        $lenderQuoteAlgo = LenderQuoteAlgorithm::where('slug',$lenderSlug)->first();
+        $lenderQuoteAlgo = LenderQuoteAlgorithm::slug($lenderSlug);
         return $lenderQuoteAlgo->lender;
     }
     

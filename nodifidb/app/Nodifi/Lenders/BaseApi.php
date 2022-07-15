@@ -30,7 +30,8 @@ abstract class BaseApi
         $this->application = $application;
         $this->lenderSlug = $lenderSlug;
         
-        [$this->lenderName, $this->logo] = LenderHelpers::getLenderNameAndLogo($this->lenderSlug);
+        $this->lenderName = LenderHelpers::getLender($this->lenderSlug)->name;
+        $this->logo = LenderHelpers::getLender($this->lenderSlug)->logo;
 
         //* Load all the enums
         $this->enums = LenderHelpers::getEnumValues(str_replace(' ', '', $this->lenderName));

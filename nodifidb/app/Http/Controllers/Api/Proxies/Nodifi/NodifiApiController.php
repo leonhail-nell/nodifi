@@ -158,7 +158,7 @@ abstract class NodifiApiController extends Controller
         
         foreach ($lenderQuoteAlgorithms as $lenderQuoteAlgo) {
             $lenderName = $lenderQuoteAlgo->lender->name;
-            $lenderLogo = "lender-logo-".$lenderQuoteAlgo->lender->slug;
+            $lenderLogo = $lenderQuoteAlgo->lender->logo;
             $this->lenders[$lenderQuoteAlgo->slug] = [$lenderLogo,$lenderName];
         }
     }
