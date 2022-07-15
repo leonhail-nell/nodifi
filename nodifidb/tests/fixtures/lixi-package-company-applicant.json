@@ -1,0 +1,572 @@
+{
+    "Package": {
+        "@ProductionData": "No",
+        "Content": {
+            "Application": {
+                "@ProductionData": "No",
+                "Address": [
+                    {
+                        "@AustralianPostCode": "3000",
+                        "@AustralianState": "VIC",
+                        "@Country": "AU",
+                        "@Suburb": "Melbourne",
+                        "@Type": "Standard",
+                        "@UniqueID": "ADDRESS-001",
+                        "Standard": {
+                            "@StreetName": "Collins",
+                            "@StreetNumber": "18",
+                            "@StreetType": "Street"
+                        }
+                    },
+                    {
+                        "@AustralianPostCode": "2028",
+                        "@AustralianState": "NSW",
+                        "@Country": "AU",
+                        "@Suburb": "Double Bay",
+                        "@Type": "Standard",
+                        "@UniqueID": "ADD002-DOUBLEBAY",
+                        "Standard": {
+                            "@StreetName": "Ocean",
+                            "@StreetNumber": "100",
+                            "@StreetType": "Avenue"
+                        }
+                    }
+                ],
+                "CompanyApplicant": [
+                    {
+                        "@ABN": "12345678901",
+                        "@ABNVerified": "Yes",
+                        "@ApplicantType": "Borrower",
+                        "@BusinessNameSameAsCompanyName": "Yes",
+                        "@BusinessStructure": "Company",
+                        "@CompanyName": "Top Notch Traders",
+                        "@CreditStatus": "Clean",
+                        "@DateRegistered": "2012-03-23",
+                        "@GSTRegisteredDate": "2012-03-23",
+                        "@GovernmentOrganisation": "No",
+                        "@IsExistingCustomer": "Yes",
+                        "@NumberOfDirectors": 3,
+                        "@NumberOfShareholders": 8,
+                        "@OECDCRSStatus": "Active",
+                        "@PrimaryApplicant": "No",
+                        "@PublicAuthority": "No",
+                        "@ReasonForObtainingLoan": "Business expansion.",
+                        "@RegisteredForGST": "No",
+                        "@RegisteredInCountry": "AU",
+                        "@RegisteredInState": "NSW",
+                        "@SequenceNumber": 1,
+                        "@TradingMoreThanTwoYears": "No",
+                        "@TypeOfIncorporation": "Inc",
+                        "@UniqueID": "CA0001",
+                        "AuthorisedSignatory": [
+                            {
+                                "@PositionTitle": "Director",
+                                "@SequenceNumber": 1,
+                                "@x_Signatory": "RP-0002"
+                            }
+                        ],
+                        "Business": {
+                            "@AustralianBIC": "19130",
+                            "@GICSCode": "66335247",
+                            "@Industry": "Trading",
+                            "@IndustryCode": "0100",
+                            "@MainBusinessActivity": "Sample Main Business Activity",
+                            "@NumberOfEmployees": 40,
+                            "@NumberOfLocations": 3,
+                            "@OwnPremises": "Yes",
+                            "@StartDate": "1999-10-23",
+                            "@TradingEntity": "Yes",
+                            "ImportExport": {
+                                "@IsInvolved": "Future Intent"
+                            }
+                        },
+                        "Contact": {
+                            "@PreferredContact": "Office Mobile",
+                            "@x_RegisteredAddress": "ADDRESS-001",
+                            "ContactPerson": {
+                                "@FirstName": "Susan",
+                                "@NameTitle": "Ms",
+                                "@Role": "Senior Business Analyst",
+                                "@Surname": "Dimitrov"
+                            },
+                            "OfficePhone": {
+                                "@AustralianDialingCode": "02",
+                                "@Number": "96325874"
+                            }
+                        },
+                        "DeclaredIncome": {
+                            "@IncomeAmount": 750000.0,
+                            "@NetIncomeAmount": 575000.0
+                        },
+                        "Director": [
+                            {
+                                "@AppointmentDate": "2016-04-05",
+                                "@SequenceNumber": 1,
+                                "@x_Director": "PA002-LIAM"
+                            }
+                        ],
+                        "Income": [
+                            {
+                                "@EndDate": "2021-06-30",
+                                "@ProofSighted": "Yes",
+                                "@SequenceNumber": 1,
+                                "@StartDate": "2020-07-01",
+                                "@TaxOfficeAssessments": "No",
+                                "Addback": {
+                                    "@Allowances": 800000.0,
+                                    "@AmortisationOfGoodwill": 20000.0,
+                                    "@Bonus": 50000.0,
+                                    "@CarExpense": 3000.0,
+                                    "@CarryForwardLosses": 85000.0,
+                                    "@Depreciation": 3500.0,
+                                    "@Interest": 4320.0,
+                                    "@Lease": 6240.0,
+                                    "@Salary": 94870.0
+                                },
+                                "BusinessActivityStatement": [
+                                    {
+                                        "@Quarter": 2,
+                                        "@SalesAmount": 250000.0,
+                                        "@SequenceNumber": 1
+                                    }
+                                ],
+                                "NonRecurringIncome": [
+                                    {
+                                        "@Amount": 5462000.0,
+                                        "@Description": "Ticket Seller",
+                                        "@SequenceNumber": 1,
+                                        "@Type": "Other"
+                                    }
+                                ]
+                            }
+                        ],
+                        "IncomeRecent": {
+                            "@CompanyProfitAfterTax": 420000.0,
+                            "@CompanyProfitBeforeTax": 485000.0,
+                            "@EndDate": "2020-06-30",
+                            "@IncomeGreaterThanPreviousYear": "Yes",
+                            "@ProofCode": "Financial Statement",
+                            "@ProofSighted": "No",
+                            "@StartDate": "2019-07-01",
+                            "Addback": {
+                                "@Allowances": 80000.0,
+                                "@Bonus": 35000.0,
+                                "@CarExpense": 28000.0,
+                                "@Depreciation": 14000.0,
+                                "@Interest": 24999.99,
+                                "@NonCashBenefits": 25000.0,
+                                "@NonRecurringExpenses": 30000.0,
+                                "@PaymentToDirector": 135000.0
+                            }
+                        },
+                        "IncomeYearToDate": {
+                            "@CompanyProfitAfterTax": 420000.0,
+                            "@CompanyProfitBeforeTax": 485000.0,
+                            "@EndDate": "2021-06-30",
+                            "@StartDate": "2020-07-01",
+                            "Addback": {
+                                "@Allowances": 80000.0,
+                                "@Bonus": 35000.0,
+                                "@CarExpense": 28000.0,
+                                "@Depreciation": 14000.0,
+                                "@Interest": 24999.99,
+                                "@NonCashBenefits": 25000.0,
+                                "@NonRecurringExpenses": 30000.0,
+                                "@PaymentToDirector": 135000.0
+                            }
+                        },
+                        "Privacy": {
+                            "@AllowCreditCheck": "Yes",
+                            "@CreditAuthoritySigned": "Yes",
+                            "@PrivacyActConsentSigned": "Yes"
+                        }
+                    }
+                ],
+                "Household": [
+                    {
+                        "@NumberOfAdults": 2,
+                        "@NumberOfDependants": 0,
+                        "@SequenceNumber": 1,
+                        "@UniqueID": "HOUSEHOLD-001",
+                        "ExpenseDetails": {
+                            "LivingExpense": [
+                                {
+                                    "@Amount": 350.0,
+                                    "@Category": "Groceries",
+                                    "@Frequency": "Weekly",
+                                    "@SequenceNumber": 1,
+                                    "@UniqueID": "LE001-GROCERIES",
+                                    "PercentResponsible": {
+                                        "@Proportions": "Specified",
+                                        "Owner": [
+                                            {
+                                                "@Percent": 100.0,
+                                                "@SequenceNumber": 1,
+                                                "@x_Party": "PA002-LIAM"
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "@Amount": 1500.0,
+                                    "@Category": "Investment Property Running Costs",
+                                    "@Frequency": "Monthly",
+                                    "@SequenceNumber": 2,
+                                    "@UniqueID": "LE002-INVESTMENT-CHRIS",
+                                    "PercentResponsible": {
+                                        "@Proportions": "Specified",
+                                        "Owner": [
+                                            {
+                                                "@Percent": 100.0,
+                                                "@SequenceNumber": 1,
+                                                "@x_Party": "PA002-LIAM"
+                                            }
+                                        ]
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                ],
+                "Liability": [
+                    {
+                        "@AnnualInterestRate": 3.75,
+                        "@ClosingOnSettlement": "Yes",
+                        "@OriginalAmount": 600000.0,
+                        "@OriginalLoanPurpose": "Personal",
+                        "@OutstandingBalance": 350000.0,
+                        "@SequenceNumber": 1,
+                        "@Type": "Line of Credit Home Loan",
+                        "PercentOwned": {
+                            "Owner": [
+                                {
+                                    "@Percent": 50.0,
+                                    "@SequenceNumber": 1,
+                                    "@x_Party": "CA0001"
+                                },
+                                {
+                                    "@Percent": 50.0,
+                                    "@SequenceNumber": 2,
+                                    "@x_Party": "PA002-LIAM"
+                                }
+                            ]
+                        },
+                        "RemainingTerm": {
+                            "@Duration": 32,
+                            "@Units": "Months"
+                        },
+                        "Repayment": [
+                            {
+                                "@RepaymentAmount": 3000.0,
+                                "@RepaymentFrequency": "Monthly",
+                                "@SequenceNumber": 1
+                            }
+                        ]
+                    }
+                ],
+                "LoanDetails": [
+                    {
+                        "@AmountRequested": 5500000.0,
+                        "@LoanType": "Term Loan",
+                        "@SequenceNumber": 1,
+                        "@TaxDeductible": "No",
+                        "Borrowers": {
+                            "@Proportions": "Specified",
+                            "Owner": [
+                                {
+                                    "@Percent": 50.0,
+                                    "@SequenceNumber": 1,
+                                    "@x_Party": "CA0001"
+                                },
+                                {
+                                    "@Percent": 50.0,
+                                    "@SequenceNumber": 2,
+                                    "@x_Party": "PA002-LIAM"
+                                }
+                            ]
+                        },
+                        "LendingPurpose": [
+                            {
+                                "@IncludesRefinancing": "No",
+                                "@LenderCode": "NewPurchase",
+                                "@SequenceNumber": 1
+                            }
+                        ],
+                        "LoanPurpose": {
+                            "@PrimaryPurpose": "Owner Occupied"
+                        },
+                        "ProposedRepayment": {
+                            "RegularRepayment": [
+                                {
+                                    "@Amount": 12000.0,
+                                    "@Frequency": "Fortnightly",
+                                    "@SequenceNumber": 1,
+                                    "@UniqueID": "REGREPAYMENT"
+                                }
+                            ]
+                        },
+                        "Security": [
+                            {
+                                "@SequenceNumber": 1,
+                                "@x_Security": "REA002-DOUBLEBAY"
+                            }
+                        ],
+                        "Term": {
+                            "DistinctLoanPeriod": [
+                                {
+                                    "@EndDate": "2025-06-11",
+                                    "@InterestType": "Fixed Rate",
+                                    "@PaymentType": "Interest Capitalised",
+                                    "@SequenceNumber": 1,
+                                    "@StartDate": "2010-03-23",
+                                    "@TotalFeesAmount": 5000.0,
+                                    "@TotalInterestAmount": 3500.0,
+                                    "@TotalRepayments": 180,
+                                    "@TotalRepaymentsAmount": 650000.0,
+                                    "Duration": {
+                                        "@Length": 25,
+                                        "@Units": "Years"
+                                    },
+                                    "Repayment": [
+                                        {
+                                            "@SequenceNumber": 1,
+                                            "@x_Repayment": "REGREPAYMENT"
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    }
+                ],
+                "NonRealEstateAsset": [
+                    {
+                        "@SequenceNumber": 1,
+                        "@Transaction": "Transfer",
+                        "@Type": "Motor Vehicle and Transport",
+                        "@UniqueID": "NREA001-FERRARI",
+                        "EstimatedValue": {
+                            "@EstimateBasis": "Applicant Estimate",
+                            "@Value": 220000.0
+                        },
+                        "MotorVehicle": {
+                            "@Make": "Ferrari",
+                            "@Model": "Testarossa",
+                            "@RegistrationNumber": "THOR",
+                            "@Year": "1984"
+                        },
+                        "PercentOwned": {
+                            "@Proportions": "Specified",
+                            "Owner": [
+                                {
+                                    "@Percent": 50.0,
+                                    "@SequenceNumber": 1,
+                                    "@x_Party": "CA0001"
+                                },
+                                {
+                                    "@Percent": 50.0,
+                                    "@SequenceNumber": 2,
+                                    "@x_Party": "PA002-LIAM"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "@SequenceNumber": 2,
+                        "@Transaction": "Owns",
+                        "@Type": "Financial Asset",
+                        "@UniqueID": "NREA003-SAVINGS",
+                        "EstimatedValue": {
+                            "@EstimateBasis": "Applicant Estimate",
+                            "@Value": 4000000.0
+                        },
+                        "FinancialAsset": {
+                            "@Type": "Savings Account",
+                            "AccountNumber": {
+                                "@AccountName": "Liam Hemsworth",
+                                "@AccountNumber": "1236985214",
+                                "@BSB": "012695",
+                                "@FinancialInstitution": "Infinity Group Finance Pty Ltd"
+                            }
+                        },
+                        "PercentOwned": {
+                            "@Proportions": "Specified",
+                            "Owner": [
+                                {
+                                    "@Percent": 100.0,
+                                    "@SequenceNumber": 1,
+                                    "@x_Party": "PA002-LIAM"
+                                }
+                            ]
+                        }
+                    }
+                ],
+                "PersonApplicant": [
+                    {
+                        "@ApplicantType": "Borrower",
+                        "@Citizenship": "AU",
+                        "@CountryOfBirth": "AU",
+                        "@DateOfBirth": "1990-01-13",
+                        "@FirstHomeBuyer": "Yes",
+                        "@Gender": "Male",
+                        "@MaritalStatus": "Single",
+                        "@PrimaryApplicant": "No",
+                        "@SequenceNumber": 1,
+                        "@UniqueID": "PA002-LIAM",
+                        "@x_Household": "HOUSEHOLD-001",
+                        "Contact": {
+                            "CurrentAddress": {
+                                "@HousingStatus": "Renting",
+                                "@StartDate": "2010-04-24",
+                                "@x_ResidentialAddress": "ADDRESS-001"
+                            },
+                            "EmailAddress": [
+                                {
+                                    "@Email": "liam@australianactorsassociation.com.au",
+                                    "@SequenceNumber": 1
+                                }
+                            ],
+                            "HomePhone": {
+                                "@AustralianDialingCode": "07",
+                                "@Number": "98564534"
+                            },
+                            "Mobile": {
+                                "@AustralianDialingCode": "04",
+                                "@Number": "11223355"
+                            }
+                        },
+                        "Employment": [
+                            {
+                                "@SequenceNumber": 1,
+                                "SelfEmployed": {
+                                    "@ANZSCOOccupationCode": "212112",
+                                    "@Occupation": "Film Producer",
+                                    "@x_Employer": "RELATEDCOMPANY-001",
+                                    "BusinessIncome": [
+                                        {
+                                            "@ProfitAfterTax": 150000.0,
+                                            "@ProfitBeforeTax": 120000.0,
+                                            "@ProofCode": "Financial Statement",
+                                            "@ProofSighted": "Yes",
+                                            "@SequenceNumber": 1,
+                                            "@StartDate": "2019-01-07",
+                                            "Addback": {
+                                                "@Allowances": 25000.0,
+                                                "@Bonus": 30000.0,
+                                                "@DistributionFromPartnership": 30000.0,
+                                                "@Salary": 85000.0
+                                            },
+                                            "ForeignSourcedIncome": {
+                                                "@AUDAmount": 75000.0,
+                                                "@PrimaryForeignCurrency": "CAD"
+                                            }
+                                        }
+                                    ],
+                                    "BusinessIncomePrevious": {
+                                        "@ProfitAfterTax": 66000.0,
+                                        "@ProfitBeforeTax": 100000.0,
+                                        "@StartDate": "2017-01-07"
+                                    },
+                                    "BusinessIncomeRecent": {
+                                        "@ProfitAfterTax": 330000.0,
+                                        "@ProfitBeforeTax": 500000.0,
+                                        "@StartDate": "2018-01-07"
+                                    }
+                                }
+                            }
+                        ],
+                        "PersonName": {
+                            "@FirstName": "Liam",
+                            "@NameTitle": "Mr",
+                            "@Surname": "Hemsworth"
+                        }
+                    }
+                ],
+                "RealEstateAsset": [
+                    {
+                        "@PrimaryUsage": "Residential",
+                        "@SequenceNumber": 1,
+                        "@Transaction": "Owns",
+                        "@UniqueID": "REA001-INVESTMENT",
+                        "EstimatedValue": {
+                            "@EstimateBasis": "Applicant Estimate",
+                            "@Value": 1200000.0
+                        },
+                        "PercentOwned": {
+                            "@Proportions": "Specified",
+                            "Owner": [
+                                {
+                                    "@Percent": 100.0,
+                                    "@SequenceNumber": 1,
+                                    "@x_Party": "CA0001"
+                                }
+                            ]
+                        },
+                        "Residential": {
+                            "@DisplayHome": "Yes",
+                            "@Type": "Multi Dwelling"
+                        }
+                    },
+                    {
+                        "@Occupancy": "Owner Primary",
+                        "@PrimaryPurpose": "Owner Occupied",
+                        "@SequenceNumber": 2,
+                        "@Transaction": "Purchasing",
+                        "@UniqueID": "REA002-DOUBLEBAY",
+                        "@x_Address": "ADD002-DOUBLEBAY",
+                        "EstimatedValue": {
+                            "@EstimateBasis": "Applicant Estimate",
+                            "@EstimateMethodology": "Current Market Value",
+                            "@Value": 9500000.0
+                        }
+                    }
+                ],
+                "RelatedCompany": [
+                    {
+                        "@ABN": "12345678901",
+                        "@BusinessName": "Hemsworth Film Production",
+                        "@BusinessStructure": "Partnership",
+                        "@TrusteeType": "Multiple Companies",
+                        "@UniqueID": "RELATEDCOMPANY-001"
+                    }
+                ],
+                "RelatedPerson": [
+                    {
+                        "@DateOfBirth": "1990-01-03",
+                        "@UniqueID": "RP-0002",
+                        "PersonName": {
+                            "@FirstName": "Pete",
+                            "@NameTitle": "Mr",
+                            "@Surname": "Rogers"
+                        }
+                    }
+                ]
+            }
+        },
+        "Instructions": {
+            "ApplicationInstructions": {
+                "Submit": {
+                    "@AssessmentType": "Indicative",
+                    "@IsAccountVariation": "No",
+                    "@IsResubmission": "No"
+                }
+            }
+        },
+        "Publisher": {
+            "@LIXICode": "LIXIBRKR",
+            "Software": {
+                "@Description": "Sample Message Project",
+                "@LIXICode": "LIXILIXI"
+            }
+        },
+        "Recipient": [
+            {
+                "@LIXICode": "LIXIBANK",
+                "@SequenceNumber": 1
+            }
+        ],
+        "SchemaVersion": {
+            "@LIXITransactionType": "CAL",
+            "@LIXIVersion": "2.6.48"
+        }
+    }
+}

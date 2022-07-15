@@ -1,0 +1,20 @@
+<?php
+
+namespace App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\StatementInstructions;
+
+use App\Nodifi\Lixi\Concerns\Sequenced;
+use App\Nodifi\Lixi\LixiDataTransferObject;
+
+class NameOnStatement extends LixiDataTransferObject
+{
+    use Sequenced;
+
+    public ?string $x_Applicant;
+
+    public function references(): array
+    {
+        return [
+            'x_Applicant',
+        ];
+    }
+}

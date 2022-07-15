@@ -1,0 +1,47 @@
+{
+    "@ApplicantType": "Guarantor",
+    "@Citizenship": "AU",
+    "@FirstHomeBuyer": "No",
+    "@Gender": "Male",
+    "@HasPreviousName": "No",
+    "@IsExistingCustomer": "No",
+    "@MaritalStatus": "Married",
+    "@MothersMaidenName": "",
+    "@PrimaryApplicant": "No",
+    "@PrincipalForeignResidence": "AU",
+    "@ResidencyStatus": "Permanently in Australia",
+    "@UnderstandApplication": "Yes",
+    "@UniqueID": "Family_5163091",
+    "@x_Household": "Family_4337454",
+    "Contact": {
+        "@PreferredContact": "Mobile",
+        "EmailAddress": [
+            {
+                "@Email": "elliot.bloem+1@nodifi.com.au",
+                "@EmailType": "Home"
+            }
+        ],
+        "Mobile": {
+            "@AustralianDialingCode": "02",
+            "@CountryCode": "61",
+            "@Number": "0419845874"
+        }
+    },
+    "PersonName": {
+        "@FirstName": "Elliot",
+        "@KnownAs": "Elliot",
+        "@MiddleNames": "Lewis",
+        "@NameTitle": "Mr",
+        "@Surname": "Bloem"
+    },
+    "Privacy": {
+        "@AllowApplicationStatusUpdates": "Yes",
+        "@AllowCreditBureauIdentityCheck": "Yes",
+        "@AllowCreditCheck": "No",
+        "@AllowElectronicIdentityCheck": "Yes",
+        "@PrivacyActConsentSigned": "Yes"
+    },
+    "ResponsibleLending": {
+        "@AnticipatedChanges": "No"
+    }
+}

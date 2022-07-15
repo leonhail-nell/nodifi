@@ -400,6 +400,7 @@ trait BidPDF
         $brokerId = self::getBrokerId($application);
 
         $brokerData = $salesforce->fetchReferralCompanyContactById($brokerId);
+        $tenant = str_replace(' ', '', strtolower(getCurrentTenant()));
 
         if (! empty($brokerData)) {
             $accoutName = $brokerData[0]->Contact_First_Name__c.' '.$brokerData[0]->Contact_Last_Name__c;
@@ -452,8 +453,9 @@ trait BidPDF
                     ],
                     'licensee' => $licensee,
                     'legal_entity_name' => isset($legal_entity_name) ? $legal_entity_name[0]->Name : null,
-                    'branding_color' => isset($partner->BrandingColour_Primary__c) ? $partner->BrandingColour_Primary__c : null,
-                    'logo_url' => isset($partner->LogoURL__c) ? $partner->LogoURL__c : null,
+                    'branding_color' => isset($partner->BrandingColour_Primary__c) ? $partner->BrandingColour_Primary__c : config("tenants.$tenant.bid.primary_color"),
+                    'logo_url' => isset($partner->LogoURL__c) ? $partner->LogoURL__c : config("tenants.$tenant.bid.logo_url"),
+                    'document_name' => config("tenants.$tenant.bid.document_name") ?? null,
                 ];
             }
         }

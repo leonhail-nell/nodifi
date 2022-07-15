@@ -3,7 +3,7 @@
 
 @section('content')
 
-<h1 class="h1">Welcome to {{ $body['tenant'] }}</h1>
+<h1 class="h1">Welcome!</h1>
 <h3 class="h3">Your Account Details</h3>
 <p>
 	Username: <strong>{{ $body['user-details']['username'] }}</strong>

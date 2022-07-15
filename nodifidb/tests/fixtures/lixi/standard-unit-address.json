@@ -1,0 +1,18 @@
+{
+    "@AustralianPostCode": "5152",
+    "@AustralianState": "SA",
+    "@City": "Stirling",
+    "@Country": "AU",
+    "@Latitude": -35.0136419,
+    "@Longitude": 138.7104177,
+    "@Suburb": "Stirling",
+    "@Type": "Standard",
+    "@UniqueID": "Address_6460333",
+    "Standard": {
+        "@StreetName": "Longwood",
+        "@StreetNumber": "46",
+        "@StreetType": "Road",
+        "@UnitType": "Unit",
+        "@Unit": "1"
+    }
+}

@@ -77,6 +77,7 @@ class Kernel extends HttpKernel
         'lead.expand'          => \App\Http\Middleware\LeadExpand::class,
         'resource.links'       => \App\Http\Middleware\ResourceLinks::class,
         'wildcard.include'     => \App\Http\Middleware\WildcardInclude::class,
+        'request.identify'     => \App\Http\Middleware\IdentifyRequest::class,
     ];
 
     /**

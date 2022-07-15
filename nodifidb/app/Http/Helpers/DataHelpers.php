@@ -348,4 +348,9 @@ class DataHelpers
             ));
         }
     }
+    
+    public static function setZeroIfNull($value)
+    {
+        return ($value) ?? 0;
+    }
 }

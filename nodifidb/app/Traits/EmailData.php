@@ -96,9 +96,9 @@ trait EmailData
 
     public function getInviteApplicantEmailBody($data)
     {
-        $urlRedirect = $data['urlRedirect'] ?? null;
-        $guid = $data['application']->guid;
-        $user = $data['user'];
+        $urlRedirect = data_get($data, 'urlRedirect');
+        $guid = data_get($data, 'application.guid');
+        $user = data_get($data, 'user');
 
         $token = Password::broker()->getRepository()->create($user);
 

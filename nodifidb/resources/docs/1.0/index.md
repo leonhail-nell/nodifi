@@ -7,6 +7,7 @@
     - [Validation Engine](/{{route}}/{{version}}/validation_engine)
     - [Postman](/{{route}}/{{version}}/postman)
     - [Deployments](/{{route}}/{{version}}/deployments)
+    - [AWS Access](/{{route}}/{{version}}/aws_access)
 - ## Resources
     - [New Resource Setup](/{{route}}/{{version}}/resources/new)
     - [Reference Resources](/{{route}}/{{version}}/resources/reference)
@@ -14,6 +15,7 @@
 - ## Services
     - [Nodifi Services](/{{route}}/{{version}}/nodifi_services)
     - [Adding Roles/Permissions](/{{route}}/{{version}}/roles_permissions)
+    - [Lixi](/{{route}}/{{version}}/lixi)
 - ## Initialisers
     - [Application](/{{route}}/{{version}}/initialisers/application)
 - ## External Services

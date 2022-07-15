@@ -71,7 +71,7 @@
                                         "name": "originationFee",
                                         "value": "1000",
                                         "context": "component"
-                                    }   
+                                    }
                                 ]
 							},
 							{
@@ -142,6 +142,17 @@
 				"icon": "mdi-widgets",
 				"can-bypass": 0,
 				"css-class": "lender-nowfinance",
+				"states": {
+                    "enabled": {
+                        "methods": [
+                            {
+                                "side": "server",
+                                "name": "allPreviousStepsAreValid",
+                                "arguments": null
+                            }
+                        ]
+                    }
+                },
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [{

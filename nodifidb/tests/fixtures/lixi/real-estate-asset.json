@@ -1,0 +1,40 @@
+{
+    "@ApprovalInPrinciple": "No",
+    "@Occupancy": "Owner Primary",
+    "@PrimaryPurpose": "Owner Occupied",
+    "@PrimaryUsage": "Rural",
+    "@ToBeUsedAsSecurity": "No",
+    "@Transaction": "Owns",
+    "@UniqueID": "FinancialInfo_7846724",
+    "@x_Address": "Address_6460338",
+    "ContractDetails": {},
+    "Encumbrance": [
+        {
+            "@EncumbranceType": "Mortgage",
+            "@Priority": "First Mortgage",
+            "@UniqueID": "FinancialLiability_4885566"
+        }
+    ],
+    "EstimatedValue": {
+        "@EstimateBasis": "Applicant Estimate",
+        "@Value": 2000000.0
+    },
+    "PercentOwned": {
+        "@Proportions": "Specified",
+        "Owner": [
+            {
+                "@Percent": 100.0,
+                "@x_Party": "Family_5163095"
+            }
+        ]
+    },
+    "PropertyType": {
+        "@PropertyTypeName": "8 Hectares Or Less"
+    },
+    "Rural": {
+        "@Type": "8 Hectares or Less"
+    },
+    "Zoning": {
+        "@Type": "Rural"
+    }
+}
