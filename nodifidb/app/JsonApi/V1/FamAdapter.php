@@ -5,6 +5,7 @@ namespace App\JsonApi\V1;
 use App\Events\Application\Updated as FamUpdated;
 use App\Http\Helpers\AssisterSubmissionJsonHelpers;
 use App\Http\Helpers\JsonApi\Filters\FamAuthFilter;
+use App\Models\Application\AssisterSubmission;
 use CloudCreativity\LaravelJsonApi\Document\ResourceObject;
 use Illuminate\Support\Str;
 
@@ -68,22 +69,6 @@ class FamAdapter extends BaseAdapter
 
     protected function updateJsonData($record, ResourceObject $resource)
     {
-        $resourceType = strtolower($resource->type);
-        $resourceToCheck = [
-            'assister-submissions'
-        ];
-
-        if (!in_array($resourceType, $resourceToCheck)){
-            return;
-        }
-
-        if ($resourceType ==  'assister-submissions' &&  !empty($record->external_data)) {
-            $originalRecord = $record->getOriginal();
-            $originalExternalData = json_decode($originalRecord['external_data'], true);
-            $incomingExternalData  = $record->external_data;
-            $newExternalData = array_merge($originalExternalData,  $incomingExternalData);
-            $record->external_data =  $newExternalData;
-        }
-
+        AssisterSubmission::updateJsonData($resource, $record);
     }
 }

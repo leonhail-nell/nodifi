@@ -66,4 +66,24 @@ class AssisterSubmission extends Model
         return Self::FOREIGN_KEY_NAME;
     }
 
+    public static function updateJsonData($resource, $record)
+    {
+        $resourceType = strtolower($resource->type);
+        $resourceToCheck = [
+            'assister-submissions'
+        ];
+
+        if (!in_array($resourceType, $resourceToCheck)){
+            return;
+        }
+
+        if ($resourceType ==  'assister-submissions' &&  !empty($record->external_data)) {
+            $originalRecord = $record->getOriginal();
+            $originalExternalData = json_decode($originalRecord['external_data'], true);
+            $incomingExternalData  = $record->external_data;
+            $newExternalData = array_replace_recursive($originalExternalData,  $incomingExternalData);
+            $record->external_data =  $newExternalData;
+        }
+    }
+
 }
