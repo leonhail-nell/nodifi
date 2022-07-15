@@ -84,13 +84,13 @@ class FlowSeeder extends Seeder
 
     protected function createRecordsForFlow($data)
     {
-        // Log::debug("FlowSeeder: Creating records for flow with slug '{$data['slug']}'.");
+        Log::debug("FlowSeeder: Creating records for flow with slug '{$data['slug']}'.");
 
         if (Flow::where('slug', $data['slug'])->first()) {
 
             // IMPORTANT: ON PRODUCTION, NEVER EDIT/REMOVE EXISTING FLOWS (or their related records). It can result in id referencing misalignment.
 
-            // Log::debug("FlowSeeder: Flow with slug '{$data['slug']}' already exists. Proceeding to next flow.");
+            Log::debug("FlowSeeder: Flow with slug '{$data['slug']}' already exists. Proceeding to next flow.");
             return;
         }
 
