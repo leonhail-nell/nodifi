@@ -84,13 +84,13 @@ class FlowSeeder extends Seeder
 
     protected function createRecordsForFlow($data)
     {
-        Log::debug("FlowSeeder: Creating records for flow with slug '{$data['slug']}'.");
+        // Log::debug("FlowSeeder: Creating records for flow with slug '{$data['slug']}'.");
 
         if (Flow::where('slug', $data['slug'])->first()) {
 
             // IMPORTANT: ON PRODUCTION, NEVER EDIT/REMOVE EXISTING FLOWS (or their related records). It can result in id referencing misalignment.
 
-            Log::debug("FlowSeeder: Flow with slug '{$data['slug']}' already exists. Proceeding to next flow.");
+            // Log::debug("FlowSeeder: Flow with slug '{$data['slug']}' already exists. Proceeding to next flow.");
             return;
         }
 
@@ -230,6 +230,9 @@ class FlowSeeder extends Seeder
 
                         if (isset($blockData['settings'])) {
                             foreach ($blockData['settings'] as $setting) {
+
+                                Log::debug('FlowSeeder: setting', [$setting]);
+
                                 $setting['value'] = $setting['value'] ?? '';                               
                                 $mSetting = new Setting([
                                                 'name' 		=> $setting['name'],
@@ -239,11 +242,17 @@ class FlowSeeder extends Seeder
                                 $mSetting->block()->associate($block);
                                 $mSetting->save();
 
-                                // lets update the value of current setting if has event
-                                $setting['value'] = $this->procesSettingsWithListeners($setting['value'], $flow, $mSetting->id);
-                              //  $setting['value'] = is_array($setting['value']) ? json_encode($setting['value']) : $setting['value'];
+                                if ($setting['name'] == 'subComponents') {
+                                    // only 'subComponent' settings may have event listeners
+                                    // if they do have listeners, they go through specific processing 
+                                    // to create records for the listeners data
+                                    $setting['value'] = $this->procesSettingsWithListeners($setting['value'], $flow, $mSetting->id);
+                                }
+
                                 $mSetting->value = $setting['value'];
+
                                 $mSetting->save();
+
                             }
                         }
                     }
@@ -264,7 +273,7 @@ class FlowSeeder extends Seeder
 
         if (!is_array($settingValue))
             return $settingValue;
-
+        
         $valueConfig = [];
         foreach($settingValue as $value) {
             // one property tha has event listener it should be array of data
