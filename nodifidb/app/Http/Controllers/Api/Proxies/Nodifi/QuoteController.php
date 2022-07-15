@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\Proxies\Nodifi;
 
 use App\Events\Services\TriggeredService;
 use App\Http\Controllers\Api\LenderApiController;
+use App\Http\Helpers\LenderHelpers;
 use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
@@ -260,10 +261,10 @@ class QuoteController extends NodifiApiController
     {
         $notQuotableLenders = [];
 
-        foreach ($includedLenders as $name) {
-            [$lenderLogo, $lenderName] = $this->lenders[$name];
-
-            $notQuotableLenders[$name] = [
+        foreach ($includedLenders as $lenderKey) {
+            $lenderName = LenderHelpers::getLender($lenderKey)->name;
+            $lenderLogo = LenderHelpers::getLender($lenderKey)->logo;
+            $notQuotableLenders[$lenderKey] = [
                 'name' => $lenderName,
                 'logo-class' => $lenderLogo,
                 'supporting-docs' => [
@@ -278,9 +279,7 @@ class QuoteController extends NodifiApiController
 
     private function checkExistLenders($includedLenders)
     {
-        // NOTE: $this->lenders is set to NodifiApiController
-        $lenderSlugs = array_keys($this->lenders);
-
+        $lenderSlugs = LenderHelpers::getAllLenderSlugs()->toArray();
         foreach ($includedLenders as $lender) {
             if (! in_array($lender, $lenderSlugs)) {
                 abort(404, "$lender key does not exist. Please check your lender keys.");
