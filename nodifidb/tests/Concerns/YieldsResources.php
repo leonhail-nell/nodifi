@@ -60,6 +60,16 @@ trait YieldsResources
         }
     }
 
+    /**
+     * @return iterable<string, string[]>
+     */
+    public function famReferenceResourceProvider(): iterable
+    {
+        foreach (Resources::FAM_REFERENCE as $resource) {
+            yield $resource => [$resource];
+        }
+    }
+
     protected function normaliseResource(string $resource): string
     {
         return Str::camel([
