@@ -214,10 +214,6 @@ class Flow extends FlexModel
 
                         $settings = $block->settings()->get();
 
-                        if (!$settings->isEmpty()) {
-                            Log::debug('Flow::configuration - settings', $settings->toArray());
-                        }
-
                         foreach ($settings as $setting) {
                             // default value
                             $settingValue =  $setting->value;
