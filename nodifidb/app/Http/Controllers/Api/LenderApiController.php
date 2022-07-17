@@ -21,6 +21,10 @@ class LenderApiController extends Controller
         $results = [];
 
         $lenderName = LenderHelpers::getLender($this->lenderSlug)->name;
+        
+        if(is_null($lenderName)){
+            return false;
+        }
 
         $lenderClass = self::LENDERS_PATH.str_replace(' ', '', $lenderName).'\\'.$this->class;
 
