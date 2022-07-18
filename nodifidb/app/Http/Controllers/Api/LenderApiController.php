@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Http\Helpers\LenderHelpers;
 use App\Http\Controllers\Controller;
+use App\Http\Helpers\LenderHelpers;
 
 class LenderApiController extends Controller
 {
@@ -20,10 +20,10 @@ class LenderApiController extends Controller
     {
         $results = [];
 
-        $lenderName = LenderHelpers::getLender($this->lenderSlug)->name;
-        
-        if(is_null($lenderName)){
-            return false;
+        $lenderName = LenderHelpers::getLender('name', $this->lenderSlug);
+
+        if (blank($lenderName)) {
+            return;
         }
 
         $lenderClass = self::LENDERS_PATH.str_replace(' ', '', $lenderName).'\\'.$this->class;

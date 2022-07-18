@@ -3,9 +3,9 @@
 namespace App\Http\Helpers;
 
 use App\Http\Controllers\EmailController;
-use App\Http\Helpers\CommonHelpers;
-use App\Models\Application\Term;
+use App\Models\Application\Lender;
 use App\Models\Application\LenderQuoteAlgorithm;
+use App\Models\Application\Term;
 use App\Models\Flex\FlowStatus;
 
 class LenderHelpers
@@ -62,7 +62,6 @@ class LenderHelpers
                             $termList[] = $t->slug;
                         }
                     }
-                   
                 }
             }
 
@@ -104,15 +103,16 @@ class LenderHelpers
         $email = new EmailController((object) $emailData);
         $email->sendMail();
     }
-    
-    public static function getLender($lenderSlug)
+
+    public static function getLender($attribute, $lenderSlug)
     {
-        $lenderQuoteAlgo = LenderQuoteAlgorithm::slug($lenderSlug);
-        return $lenderQuoteAlgo->lender;
+        return Lender::query()
+                    ->whereHas('lenderQuoteAlgorithms', fn ($query) => $query->where('slug', $lenderSlug))
+                    ->value($attribute);
     }
-    
+
     public static function getAllLenderSlugs()
     {
-        return LenderQuoteAlgorithm::all()->pluck('slug');
+        return LenderQuoteAlgorithm::pluck('slug');
     }
 }

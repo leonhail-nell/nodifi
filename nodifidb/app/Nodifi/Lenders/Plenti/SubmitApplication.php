@@ -2,10 +2,8 @@
 
 namespace App\Nodifi\Lenders\Plenti;
 
-use App\Http\Helpers\LenderHelpers;
 use App\Nodifi\Lenders\BaseApi;
 use App\Nodifi\Lenders\Traits\Plenti;
-use Illuminate\Support\Facades\Log;
 
 class SubmitApplication extends BaseApi
 {
@@ -31,7 +29,6 @@ class SubmitApplication extends BaseApi
         $response = json_decode($response, true);
 
         $this->saveReferenceId($response['Id'] ?? null);
-
     }
 
     protected function setRequest()
@@ -39,7 +36,7 @@ class SubmitApplication extends BaseApi
         $this->request = [
             'headers' => ['Content-Type' => 'application/json',
                         'experience' => $this->loanType == 'personal' ? 'Personal' : 'Standard',
-                        'partnerId' => config('services.plenti.partner-'.$this->loanType.'-id')],
+                        'partnerId' => config('services.plenti.partner-'.$this->loanType.'-id'), ],
             'body' => json_encode($this->payload),
         ];
     }
@@ -93,7 +90,7 @@ class SubmitApplication extends BaseApi
         $secIncomesArr = $this->getSecondaryIncomes($secondaryIncomes, $this->enums);
         $employmentArr = $this->mapEmployment($income, $this->enums);
         $debtsArr = $this->mapDebts($liabilities, $this->enums);
-        
+
         $broker = $application->owner;
 
         $this->payload = [
@@ -184,46 +181,40 @@ class SubmitApplication extends BaseApi
                     'financeType' => $this->enums['finance_type'][$loan->sale_type] ?? null,
                     'saleType' => $this->enums['sale_type'][$loan->sale_type] ?? null,
                     'deposit' => $this->loanType == 'asset' ? (int) $purchase->cash_deposit + (int) $purchase->trade_in_amount ?? 0 : 0,
-                    'addon' => '0', 
+                    'addon' => '0',
                     'purchasedPrice' => $this->loanType == 'asset' ? (int) $purchase->purchase_price ?? 0 : 0,
                     'vehicleCondition' => $this->loanType == 'asset' ? $purchase->condition ?? null : null,
-                    'modelYear' => $this->loanType == 'asset' ? $purchase->year_of_manufacture ?? null: null,
+                    'modelYear' => $this->loanType == 'asset' ? $purchase->year_of_manufacture ?? null : null,
                 ],
                 'borrowerMetaInfo' => [
-                    'sourceFromApi' => true
+                    'sourceFromApi' => true,
                 ],
             ],
         ];
 
         //* Temporary use the personal terms anc conditions for all loan types
         foreach ($this->enums['terms']['personal'] as $key => $term) {
-
-            $this->payload['Application']['termsAndConditions'][$key] = $this->commit($commitments,$term);
-
+            $this->payload['Application']['termsAndConditions'][$key] = $this->commit($commitments, $term);
         }
 
         //* Require the following attributes if quoted_balloon is greater than 0
 
-        if (!empty($loan->requested_balloon) && $loan->requested_balloon > 0) {
-            
-            $this->payload['Application']['termsAndConditions']['balloonPaymentConsentConfirmation'] = $this->commit($commitments,$this->enums['terms']['asset']['balloonPaymentConsentConfirmation']);
+        if (! empty($loan->requested_balloon)) {
+            $this->payload['Application']['termsAndConditions']['balloonPaymentConsentConfirmation'] = $this->commit($commitments, $this->enums['terms']['asset']['balloonPaymentConsentConfirmation']);
 
             $baloonPayment = [
-                'enableBalloonPayment' => ! empty($loan->requested_balloon) ? true : false,
+                'enableBalloonPayment' => ! empty($loan->requested_balloon),
                 'balloonPaymentAmount' => (int) $loan->requested_balloon ?? 0,
-                'balloonPaymentPercentage' => $loan->requested_balloon > 0 ? round(($loan->requested_balloon / $purchase->required_loan_amount) * 100,2) : 0,
+                'balloonPaymentPercentage' => $loan->requested_balloon > 0 ? round(($loan->requested_balloon / $purchase->required_loan_amount) * 100, 2) : 0,
                 'customerReason' => $loan->lender_plenti_customer_reason ?? null,
                 'customerReasonExplanation' => $loan->lender_plenti_customer_reason_explanation ?? null,
                 'customerPaidMethodWhenLoanDue' => $loan->lender_plenti_customer_paid_method_when_loan_due ?? null,
             ];
 
             $this->payload['Application']['balloonPayment'] = $baloonPayment;
-
         }
-
     }
 
-    
     private function sampleResponse()
     {
         return [

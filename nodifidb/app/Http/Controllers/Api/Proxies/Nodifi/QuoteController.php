@@ -262,8 +262,8 @@ class QuoteController extends NodifiApiController
         $notQuotableLenders = [];
 
         foreach ($includedLenders as $lenderKey) {
-            $lenderName = LenderHelpers::getLender($lenderKey)->name;
-            $lenderLogo = LenderHelpers::getLender($lenderKey)->logo;
+            $lenderName = LenderHelpers::getLender('name', $lenderKey);
+            $lenderLogo = LenderHelpers::getLender('logo', $lenderKey);
             $notQuotableLenders[$lenderKey] = [
                 'name' => $lenderName,
                 'logo-class' => $lenderLogo,
