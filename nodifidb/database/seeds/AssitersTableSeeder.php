@@ -1,7 +1,7 @@
 <?php
 
-use Illuminate\Database\Seeder;
 use App\Models\Application\Assister;
+use Illuminate\Database\Seeder;
 
 class AssitersTableSeeder extends Seeder
 {
@@ -12,20 +12,18 @@ class AssitersTableSeeder extends Seeder
      */
     public function run()
     {
-        $records = $this->data();
-
-        foreach ($records as $record) {
+        foreach ($this->data() as $record) {
             Assister::firstOrCreate($record);
         }
     }
-    
+
     private function data()
     {
         return [
             [
                 'name'  => 'Nodifi Referral Hub',
                 'slug'  => 'nodifi-referral-hub',
-            ]
+            ],
         ];
     }
 }

@@ -4,7 +4,6 @@ namespace App\Http\Helpers;
 
 use App\Http\Controllers\EmailController;
 use App\Models\Application\Lender;
-use App\Models\Application\LenderQuoteAlgorithm;
 use App\Models\Application\Term;
 use App\Models\Flex\FlowStatus;
 
@@ -109,10 +108,5 @@ class LenderHelpers
         return Lender::query()
                     ->whereHas('lenderQuoteAlgorithms', fn ($query) => $query->where('slug', $lenderSlug))
                     ->value($attribute);
-    }
-
-    public static function getAllLenderSlugs()
-    {
-        return LenderQuoteAlgorithm::pluck('slug');
     }
 }
