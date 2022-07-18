@@ -14,7 +14,7 @@ trait YieldsResources
     {
         foreach (Resources::FAM as $resource) {
             // Resources that are not related to the application
-            if (in_array($resource, ['locations','assister-submissions'])) {
+            if (in_array($resource, ['locations', 'assister-submissions'])) {
                 continue;
             }
 
@@ -56,6 +56,16 @@ trait YieldsResources
     public function flexResourceProvider(): iterable
     {
         foreach (Resources::FLEX as $resource) {
+            yield $resource => [$resource];
+        }
+    }
+
+    /**
+     * @return iterable<string, string[]>
+     */
+    public function famReferenceResourceProvider(): iterable
+    {
+        foreach (Resources::FAM_REFERENCE as $resource) {
             yield $resource => [$resource];
         }
     }
