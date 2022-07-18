@@ -6,15 +6,15 @@ use App\Http\Helpers\JsonApi\Resources;
 use App\Jobs\Salesforce\FlowCompleted;
 use App\Nodifi\Service;
 use Illuminate\Support\Facades\App;
-
-use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Validator;
-use Illuminate\Validation\Rule;
-
-use App\Models\Application\Application;
-use App\Models\Application\Assister;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Validation\Rule;
+use App\Models\Application\Application;
+use App\Models\Application\Assister;
+use App\Models\Application\AssisterSubmission;
+use App\Models\Flex\Flow;
+
 
 class AssisterSubmissionService extends Service
 {
@@ -24,42 +24,39 @@ class AssisterSubmissionService extends Service
 
     protected Application $application;
 
+    const APP_DEFAULT_TARGET = 'Assister';
+    const APP_SUBMITTING_TARGET = 'Submitting to Target';
+
     protected function runService()
     {
         $this->validate();
         
-        $application = Resources::getClass('applications')::firstWhere('guid', $this->data('data.application'));
+        $this->application = Resources::getClass('applications')::firstWhere('guid', $this->data('data.application'));
+
+        $assister = Assister::firstWhere('slug', $this->data('data.assister'));
         
-        abort_if($application->target != 'Assister', 422, 'Cannot submit the application to assister.');
+        abort_if($this->application->target != self::APP_DEFAULT_TARGET, 422, 'Cannot submit the application to assister.');
 
-        //check if this is resubmission?
-        $assister = Assister::find($this->data('data.assister'));
-        $assisterSub = $application->assisterSubmissions;
+        if (!$this->application->assisterSubmissions()->exists()) $this->createAssisterSub($assister);
 
-        foreach ($assisterSub as $sub) {
-            abort_if($sub->active == 1, 422, 'Cannot re-submit the application with existing active '.$assister->slug.' submission.');
-        }
+        abort_if($this->canResubmit($assister), 422, 'Cannot re-submit the application with existing active '.$this->data('data.assister').' assister submission.');
 
-        //update application target
-        $application->stage = 'Submitting to Target';
-        $application->save();
+        $flow = $this->checkIfRelatedFlowExist($this->application);
 
-        $flow = $application->getMostRecentFlowStatus();
-        $auth = Auth::user();
-        $ip = request()->server('REMOTE_ADDR');
+        abort_if(is_null($flow), 422, 'Invalid related flow. Cannot submit the application to assister.');
 
-        switch ($assister->slug) {
-            case 'nodifi':
-                dispatch(new FlowCompleted($application, $flow, $auth, $ip));
+        $this->updateApplicationTarget();
+
+        switch ($this->data('data.assister')) {
+            case 'nodifi-referral-hub':
+                dispatch(new FlowCompleted($this->application, $flow, Auth::user(), request()->server('REMOTE_ADDR')));
                 break;
             default:
-
             break;
         }
 
-        Log::info('Application Id ' .$application->id.' submitted to assister '. $assister->slug);
+        Log::info('Application submitted to assister', ['application' => $this->application->id, 'assister' => $this->data('data.assister'), 'flow' => $this->data('data.flow')]);
 
-        // dd($this->application);
     }
 
     private function validate()
@@ -71,11 +68,50 @@ class AssisterSubmissionService extends Service
             ],
             'assister' => [
                 'required',
-                Rule::exists(Assister::class, 'id'),
+                Rule::exists(Assister::class, 'slug'),
+            ],
+            'flow' => [
+                'required',
+                Rule::exists(Flow::class, 'slug'),
             ]
         ])->validate();
 
         return $this;
 
+    }
+
+    private function checkIfRelatedFlowExist()
+    {
+        $flowStatuses = $this->application->flowStatuses;
+
+        foreach ($flowStatuses as $flowStatus) {
+            if ($flowStatus->flow->slug == $this->data('data.flow')) {
+                return $flowStatus->flow;
+            }
+        }
+    }
+
+    private function updateApplicationTarget()
+    {
+        $this->application->stage = self::APP_SUBMITTING_TARGET;
+        $this->application->save();
+    }
+
+    private function createAssisterSub($assister)
+    {
+        $assisterSub = App::make(AssisterSubmission::class);
+        $assisterSub->active = 1;
+        $assisterSub->application()->associate($this->application);
+        $assisterSub->assister()->associate($assister);
+        $assisterSub->save();
+    }
+
+    private function canResubmit($assister)
+    {
+        return $this->application->assisterSubmissions()
+        ->where('active', 1)
+        ->where('external_reference','!=', NULL)
+        ->where('assister_id', $assister->id)
+        ->exists();
     }
 }

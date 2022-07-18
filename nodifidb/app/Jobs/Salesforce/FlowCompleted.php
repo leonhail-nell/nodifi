@@ -20,11 +20,11 @@ class FlowCompleted implements ShouldQueue
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels
     ,EmailData;
 
-    protected $application;
-    protected $flow;
-    protected $unbounce;
-    protected $sub;
-    protected $leads;
+    public $application;
+    public $flow;
+    public $unbounce;
+    public $sub;
+    public $leads;
 
     /**
      * Create a new job instance.
