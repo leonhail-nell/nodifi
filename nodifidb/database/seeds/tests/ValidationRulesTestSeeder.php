@@ -59,6 +59,34 @@ class ValidationRulesTestSeeder extends Seeder
                     ],
                 ]),
             ],
+            [
+                'id'        => 'test-22',
+                'active'    => 1,
+                'field_id'  => '1-1',
+                'resource'  => 'applications',
+                'strict'    => 1,
+                'level'     => 'field',
+                'name'      => 'status_in',
+                'value'     => 'validator',
+                'validator' => 'Laravel',
+                'data'      => json_encode([
+                    'rule' => 'in:'.implode(',', config('values.application_statuses')),
+                ]),
+            ],
+            [
+                'id'        => 'test-23',
+                'active'    => 1,
+                'field_id'  => '1-2',
+                'resource'  => 'applications',
+                'strict'    => 1,
+                'level'     => 'field',
+                'name'      => 'stage_in',
+                'value'     => 'validator',
+                'validator' => 'Laravel',
+                'data'      => json_encode([
+                    'rule' => 'in:'.implode(',', config('values.application_stages')),
+                ]),
+            ],
         ]);
     }
 }
