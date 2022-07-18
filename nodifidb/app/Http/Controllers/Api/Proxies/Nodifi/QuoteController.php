@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Api\Proxies\Nodifi;
 
 use App\Events\Services\TriggeredService;
 use App\Http\Controllers\Api\LenderApiController;
-use App\Http\Helpers\LenderHelpers;
 use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
+use App\Models\Application\LenderQuoteAlgorithm;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 
@@ -259,27 +259,24 @@ class QuoteController extends NodifiApiController
 
     private function getNotQuotableResponse($includedLenders)
     {
-        $notQuotableLenders = [];
-
-        foreach ($includedLenders as $lenderKey) {
-            $lenderName = LenderHelpers::getLender('name', $lenderKey);
-            $lenderLogo = LenderHelpers::getLender('logo', $lenderKey);
-            $notQuotableLenders[$lenderKey] = [
-                'name' => $lenderName,
-                'logo-class' => $lenderLogo,
-                'supporting-docs' => [
-                    'Please check with lender.',
-                ],
-                'quotable' => 'No',
-            ];
-        }
-
-        return $notQuotableLenders;
+        return LenderQuoteAlgorithm::query()
+              ->whereIn('slug', $includedLenders)
+              ->get()
+              ->mapWithKeys(fn (LenderQuoteAlgorithm $lenderQuoteAlgo) => [
+                    $lenderQuoteAlgo->slug => [
+                      'name' => $lenderQuoteAlgo->lender->name,
+                      'logo-class' => $lenderQuoteAlgo->lender->logo,
+                      'supporting-docs' => [
+                        'Please check with lender.',
+                      ],
+                      'quotable' => 'No',
+                    ],
+                ])->toArray();
     }
 
     private function checkExistLenders($includedLenders)
     {
-        $lenderSlugs = LenderHelpers::getAllLenderSlugs()->toArray();
+        $lenderSlugs = LenderQuoteAlgorithm::pluck('slug')->toArray();
         foreach ($includedLenders as $lender) {
             if (! in_array($lender, $lenderSlugs)) {
                 abort(404, "$lender key does not exist. Please check your lender keys.");
