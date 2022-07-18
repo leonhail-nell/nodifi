@@ -5,7 +5,7 @@ namespace App\Nodifi\Lixi\Actions;
 use App\Models\Application\Expense;
 use App\Models\Application\Liability;
 use App\Nodifi\Enum\Values\Frequency;
-use App\Nodifi\Lixi\Concerns\AssociatesPeople;
+use App\Nodifi\Lixi\Concerns\AssociatesOwnership;
 use App\Nodifi\Lixi\Concerns\CreatesAssets;
 use App\Nodifi\Lixi\Resources\Contracts\UniquelyIdentifiable;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Liability as LixiLiability;
@@ -14,7 +14,7 @@ use App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset;
 
 class AssociateRealEstateAssets extends LixiAction
 {
-    use AssociatesPeople;
+    use AssociatesOwnership;
     use CreatesAssets;
 
     public function execute(): void
