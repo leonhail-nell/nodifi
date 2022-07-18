@@ -89,6 +89,15 @@ class LenderQuoteAlgorithmBaseData
         ],
         [
             'slug' => 'api-personal-now-finance',
+        ],
+        [
+            'slug' => 'nod-asset-grow',
+        ],
+        [
+            'slug' => 'nod-asset-flexi-commercial',
+        ],
+        [
+            'slug' => 'nod-asset-selfco-leasing',
         ]
     ];
 

@@ -6,7 +6,6 @@ use Illuminate\Database\Eloquent\Model;
 
 class LenderQuoteAlgorithm extends Model
 {
-    
     protected $fillable = [
         'slug',
     ];
@@ -53,5 +52,10 @@ class LenderQuoteAlgorithm extends Model
     public function lender()
     {
         return $this->belongsTo('\App\Models\Application\Lender');
+    }
+
+    public function scopeSlug($query, $slug)
+    {
+        return $query->firstWhere('slug', $slug);
     }
 }
