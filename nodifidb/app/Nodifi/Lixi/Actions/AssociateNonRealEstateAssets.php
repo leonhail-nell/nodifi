@@ -18,9 +18,10 @@ class AssociateNonRealEstateAssets extends LixiAction
             ->reject(fn (UniquelyIdentifiable $r) => blank($r->identifier()))
             ->reject(fn (UniquelyIdentifiable $r) => $this->hasFamResource($r->identifier()))
             ->each(function (NonRealEstateAsset $nonRealEstateAsset) {
-                $asset = $this->createAssetResource($nonRealEstateAsset);
-
-                $this->associatePeople($nonRealEstateAsset->ownership(), $asset);
+                $this->associateOwnership(
+                    $nonRealEstateAsset->ownership(),
+                    $this->createAssetResource($nonRealEstateAsset)
+                );
             });
     }
 }

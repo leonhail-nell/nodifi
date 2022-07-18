@@ -36,9 +36,9 @@ class AssociateRealEstateAssets extends LixiAction
 
                     $expense->liabilities()->attach($liability);
 
-                    $this->associatePeople($ownership, $asset);
-                    $this->associatePeople($ownership, $expense);
-                    $this->associatePeople($ownership, $liability);
+                    $this->associateOwnership($ownership, $asset);
+                    $this->associateOwnership($ownership, $expense);
+                    $this->associateOwnership($ownership, $liability);
                 }
             });
     }
