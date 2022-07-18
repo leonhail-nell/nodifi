@@ -4,7 +4,7 @@ namespace App\Models\Application;
 
 use Illuminate\Database\Eloquent\Model;
 
-class AssisterSubmission extends Model
+class AssisterSubmission extends JsonFieldService
 {
     protected $fillable = [
         'active',

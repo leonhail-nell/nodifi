@@ -28,8 +28,6 @@ class FamAdapter extends BaseAdapter
 
     protected function updating($record, ResourceObject $resource)
     {
-
-        $this->updateJsonData($record, $resource);
         $this->checkApplicationRelationship($record, 'update');
     }
 
@@ -66,9 +64,4 @@ class FamAdapter extends BaseAdapter
         }
     }
  
-
-    protected function updateJsonData($record, ResourceObject $resource)
-    {
-        AssisterSubmission::updateJsonData($resource, $record);
-    }
 }
