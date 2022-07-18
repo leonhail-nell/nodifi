@@ -2,9 +2,10 @@
 
 namespace App\Models\Application;
 
+use App\Models\JsonField;
 use Illuminate\Database\Eloquent\Model;
 
-class AssisterSubmission extends JsonFieldService
+class AssisterSubmission extends JsonField
 {
     protected $fillable = [
         'active',
@@ -64,26 +65,6 @@ class AssisterSubmission extends JsonFieldService
     public static function foreignKeyName()
     {
         return Self::FOREIGN_KEY_NAME;
-    }
-
-    public static function updateJsonData($resource, $record)
-    {
-        $resourceType = strtolower($resource->type);
-        $resourceToCheck = [
-            'assister-submissions'
-        ];
-
-        if (!in_array($resourceType, $resourceToCheck)){
-            return;
-        }
-
-        if ($resourceType ==  'assister-submissions' &&  !empty($record->external_data)) {
-            $originalRecord = $record->getOriginal();
-            $originalExternalData = json_decode($originalRecord['external_data'], true);
-            $incomingExternalData  = $record->external_data;
-            $newExternalData = array_replace_recursive($originalExternalData,  $incomingExternalData);
-            $record->external_data =  $newExternalData;
-        }
     }
 
 }
