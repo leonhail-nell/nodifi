@@ -2,9 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Helpers\DataHelpers;
 use App\Http\Helpers\CommonHelpers;
-use App\Http\Helpers\LenderHelpers;
+use App\Http\Helpers\DataHelpers;
 use App\Http\Helpers\JsonApi\Resources;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\URL;
@@ -20,7 +19,6 @@ class ApiDocsController extends Controller
     private static $PICKLIST;
     private static $PICKLIST_MAPPING;
     private static $SERVICES_FIELDS;
-    private static $REFERENCE_RESOURCE_VALUES;
 
     public function __construct()
     {
@@ -392,15 +390,15 @@ class ApiDocsController extends Controller
         return [
             'mapping' 		  => self::$PICKLIST_MAPPING,
             'picklist' 		  => DataHelpers::flattenToEndNodeArrays(self::$PICKLIST, '.'),
-            'services-fields' => self::$SERVICES_FIELDS
+            'services-fields' => self::$SERVICES_FIELDS,
         ];
     }
-    
+
     public static function getReferenceResourceValues()
     {
         return [
             'lenders'           => Resources::getModel('lenders')->get(),
-            'lender-slugs'      => LenderHelpers::getAllLenderSlugs()
+            'lender-slugs'      => Resources::getModel('lender-quote-algorithms')->pluck('slug'),
         ];
     }
 }

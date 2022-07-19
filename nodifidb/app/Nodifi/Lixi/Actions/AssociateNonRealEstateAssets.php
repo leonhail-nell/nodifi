@@ -2,7 +2,7 @@
 
 namespace App\Nodifi\Lixi\Actions;
 
-use App\Nodifi\Lixi\Concerns\AssociatesPeople;
+use App\Nodifi\Lixi\Concerns\AssociatesOwnership;
 use App\Nodifi\Lixi\Concerns\CreatesAssets;
 use App\Nodifi\Lixi\Resources\Contracts\UniquelyIdentifiable;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset;
@@ -10,7 +10,7 @@ use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset;
 class AssociateNonRealEstateAssets extends LixiAction
 {
     use CreatesAssets;
-    use AssociatesPeople;
+    use AssociatesOwnership;
 
     public function execute(): void
     {
@@ -18,9 +18,10 @@ class AssociateNonRealEstateAssets extends LixiAction
             ->reject(fn (UniquelyIdentifiable $r) => blank($r->identifier()))
             ->reject(fn (UniquelyIdentifiable $r) => $this->hasFamResource($r->identifier()))
             ->each(function (NonRealEstateAsset $nonRealEstateAsset) {
-                $asset = $this->createAssetResource($nonRealEstateAsset);
-
-                $this->associatePeople($nonRealEstateAsset->ownership(), $asset);
+                $this->associateOwnership(
+                    $nonRealEstateAsset->ownership(),
+                    $this->createAssetResource($nonRealEstateAsset)
+                );
             });
     }
 }
