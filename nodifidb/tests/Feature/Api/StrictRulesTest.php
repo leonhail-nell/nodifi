@@ -299,8 +299,7 @@ class StrictRulesTest extends TenantedTestCase
     public function applicationCreateStatusProvider()
     {
         return [
-            'Approved' => ['Approved', 201],
-            'Review' => ['Review', 201],
+            'Draft' => ['Draft', 201],
             'Status 1' => ['Status 1', 422],
             'Null' => [null, 201],
         ];
@@ -309,7 +308,6 @@ class StrictRulesTest extends TenantedTestCase
     public function applicationUpdateStatusProvider()
     {
         return [
-            'Committed' => ['Committed', 200],
             'Submitted' => ['Submitted', 200],
             'Status 2' => ['Status 2', 422],
             'Null' => [null, 200],
@@ -319,8 +317,7 @@ class StrictRulesTest extends TenantedTestCase
     public function applicationCreateStageProvider()
     {
         return [
-            'Open' => ['Open', 201],
-            'Waiting on Docs' => ['Waiting on Docs', 201],
+            'Active' => ['Active', 201],
             'Stage 1' => ['Stage 1', 422],
             'Null' => [null, 201],
         ];
@@ -329,8 +326,7 @@ class StrictRulesTest extends TenantedTestCase
     public function applicationUpdateStageProvider()
     {
         return [
-            'Ready for Submission' => ['Ready for Submission', 200],
-            'Approved with Conditions' => ['Approved with Conditions', 200],
+            'Submitting to Target' => ['Submitting to Target', 200],
             'Stage 2' => ['Stage 2', 422],
             'Null' => [null, 200],
         ];

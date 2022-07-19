@@ -40,7 +40,7 @@ class Application extends Model
     protected $keyType = 'bigInteger';
 
     /**
-     *  Setup model event hooks for guid.
+     *  Setup model event hooks for guid, status and stage.
      */
     public static function boot()
     {
@@ -48,6 +48,8 @@ class Application extends Model
         self::creating(function ($model) {
             // Only generate a guid if one has not already been set
             $model->guid = blank($model->guid) ? (string) Str::uuid() : $model->guid;
+            $model->status = "Draft";
+            $model->stage = "Active";
         });
     }
 
