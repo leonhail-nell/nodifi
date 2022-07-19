@@ -19,7 +19,6 @@ class ApiDocsController extends Controller
     private static $PICKLIST;
     private static $PICKLIST_MAPPING;
     private static $SERVICES_FIELDS;
-    private static $REFERENCE_RESOURCE_VALUES;
 
     public function __construct()
     {
