@@ -70,12 +70,17 @@
                         }
                     },
                     {
-                        "@AustralianPostCode": "6000",
-                        "@AustralianState": "WA",
-                        "@City": "PERTH",
+                        "@AustralianPostCode": "5082",
+                        "@AustralianState": "SA",
+                        "@City": "prospect",
                         "@Country": "AU",
-                        "@Suburb": "PERTH",
-                        "@UniqueID": "Address_7311195"
+                        "@Suburb": "prospect",
+                        "@Type": "Standard",
+                        "@UniqueID": "Address_7645994",
+                        "Standard": {
+                            "@StreetName": "Rose",
+                            "@StreetNumber": "33"
+                        }
                     },
                     {
                         "@AustralianPostCode": "5039",
@@ -134,7 +139,7 @@
                         },
                         "Contact": {
                             "@PreferredContact": "Office Phone",
-                            "@x_RegisteredAddress": "Address_7311195",
+                            "@x_RegisteredAddress": "Address_7645994",
                             "OfficePhone": {
                                 "@Number": "1300769416"
                             }
@@ -148,7 +153,7 @@
                     {
                         "@UniqueID": "Family_6431092",
                         "BalanceSheet": {
-                            "@NetAssets": 150000,
+                            "@NetAssets": 125000,
                             "Assets": {
                                 "@Cash": 0,
                                 "@Intangibles": 0,
@@ -158,7 +163,7 @@
                             },
                             "Liabilities": {
                                 "@TotalCurrentLiabilities": 0,
-                                "@TotalLiabilities": 0
+                                "@TotalLiabilities": 25000
                             }
                         },
                         "ProfitAndLoss": {
@@ -666,6 +671,63 @@
                                 "@PaymentType": "Principal and Interest",
                                 "@Regular": "Yes",
                                 "@RepaymentAmount": 1000,
+                                "@RepaymentFrequency": "Monthly",
+                                "@TaxDeductible": "No"
+                            }
+                        ],
+                        "Security": [
+                            {
+                                "@Priority": "Registered Security"
+                            }
+                        ]
+                    },
+                    {
+                        "@AnnualInterestRate": 0,
+                        "@ClearingFromThisLoan": "Yes",
+                        "@ClearingFromThisLoanAmount": 25000,
+                        "@CreditLimit": 30000,
+                        "@HasArrears": "No",
+                        "@Type": "Car Loan",
+                        "@UniqueID": "FinancialLiability_42335526",
+                        "AccountNumber": {
+                            "@FinancialInstitution": "Other",
+                            "@OtherFIName": "Adelaide Bank"
+                        },
+                        "ContinuingRepayment": [
+                            {
+                                "@LoanPaymentScheduleType": "Even Total Payments",
+                                "@PaymentType": "Principal and Interest",
+                                "@TaxDeductible": "No"
+                            }
+                        ],
+                        "OriginalTerm": {
+                            "@PaymentType": "Principal and Interest",
+                            "@PaymentTypeUnits": "Years",
+                            "@TotalTermDuration": 0
+                        },
+                        "PercentOwned": {
+                            "@Proportions": "Specified",
+                            "Owner": [
+                                {
+                                    "@Percent": 100,
+                                    "@x_Party": "Family_300624"
+                                },
+                                {
+                                    "@Percent": 0,
+                                    "@x_Party": "Family_7635048"
+                                },
+                                {
+                                    "@Percent": 0,
+                                    "@x_Party": "Family_7642234"
+                                }
+                            ]
+                        },
+                        "Repayment": [
+                            {
+                                "@LoanPaymentScheduleType": "Even Total Payments",
+                                "@PaymentType": "Principal and Interest",
+                                "@Regular": "Yes",
+                                "@RepaymentAmount": 500,
                                 "@RepaymentFrequency": "Monthly",
                                 "@TaxDeductible": "No"
                             }
