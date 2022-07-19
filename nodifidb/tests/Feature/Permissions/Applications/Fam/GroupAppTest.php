@@ -14,7 +14,7 @@ abstract class GroupAppTest extends FamResourceTest
 
         $this->scaffoldApplication(function (Application $application, User $actor): void {
             $application->group_id = $actor->groups->first()->id;
-        });       
+        });
     }
 
     /**
@@ -42,8 +42,6 @@ abstract class GroupAppTest extends FamResourceTest
     {
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->state('owned')->create();
-        $assister = FactoryHelpers::factory('assisters')->create();
-        $lender = FactoryHelpers::factory('lenders')->create();
 
         if ($resource === 'bid-lenders') {
             $this->cannotCreateBidLender($application);
@@ -56,8 +54,8 @@ abstract class GroupAppTest extends FamResourceTest
             ->doCreate($this->payload("fam/create-{$resource}", [
                 'applicationId' => $application->getKey(),
                 'attributes' => ($attributes = FactoryHelpers::apiFactory($resource))->toArray(),
-                'assisterId' => $assister->getKey(),
-                'lenderId' => $lender->getKey(),
+                'assisterId' => FactoryHelpers::factory('assisters')->create()->getKey(),
+                'lenderId' => FactoryHelpers::factory('lenders')->create()->getKey(),
             ]))
             ->assertForbidden();
 
