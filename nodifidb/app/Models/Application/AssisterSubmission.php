@@ -2,10 +2,10 @@
 
 namespace App\Models\Application;
 
-use App\Models\JsonField;
+use App\Models\JsonFieldModel;
 use Illuminate\Database\Eloquent\Model;
 
-class AssisterSubmission extends JsonField
+class AssisterSubmission extends JsonFieldModel
 {
     protected $fillable = [
         'active',
@@ -31,6 +31,13 @@ class AssisterSubmission extends JsonField
 
     
     protected const FOREIGN_KEY_NAME = 'assister_submission_id';
+
+    /**
+     * The fields that needs to be check in the JsonFieldModel.
+     *
+     * @var array
+     */
+    protected $jsonField = ['external_data'];
 
     /*
      * ****************************************
