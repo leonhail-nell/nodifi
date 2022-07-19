@@ -260,18 +260,19 @@ class QuoteController extends NodifiApiController
     private function getNotQuotableResponse($includedLenders)
     {
         return LenderQuoteAlgorithm::query()
-              ->whereIn('slug', $includedLenders)
-              ->get()
-              ->mapWithKeys(fn (LenderQuoteAlgorithm $lenderQuoteAlgo) => [
-                    $lenderQuoteAlgo->slug => [
-                      'name' => $lenderQuoteAlgo->lender->name,
-                      'logo-class' => $lenderQuoteAlgo->lender->logo,
-                      'supporting-docs' => [
+            ->with('lender')
+            ->whereIn('slug', $includedLenders)
+            ->get()
+            ->mapWithKeys(fn (LenderQuoteAlgorithm $lenderQuoteAlgo) => [
+                $lenderQuoteAlgo->slug => [
+                    'name' => $lenderQuoteAlgo->lender->name,
+                    'logo-class' => $lenderQuoteAlgo->lender->logo,
+                    'supporting-docs' => [
                         'Please check with lender.',
-                      ],
-                      'quotable' => 'No',
                     ],
-                ])->toArray();
+                    'quotable' => 'No',
+                ],
+            ])->toArray();
     }
 
     private function checkExistLenders($includedLenders)
