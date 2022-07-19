@@ -39,6 +39,7 @@ class ProxyHelpers
                     }
                     
                     $inputs['customer_discount_rate'] = isset($inputs['customer_discount_rate']) ? DataHelpers::setZeroIfNull($inputs['customer_discount_rate']) : 0;
+                    $inputs['vehicle_year'] = isset($inputs['vehicle_year']) ? $inputs['vehicle_year'] : 0;
                     
                     if (isset($inputs['abn_registered_term'])) {
                         if (! is_numeric($inputs['abn_registered_term']) && $inputs['abn_registered_term'] != null) {

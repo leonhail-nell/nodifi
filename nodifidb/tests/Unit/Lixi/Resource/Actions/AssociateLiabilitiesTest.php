@@ -161,4 +161,60 @@ class AssociateLiabilitiesTest extends TenantedTestCase
             ])->exists()
         );
     }
+
+    /** @test */
+    public function it_correctly_associates_company_liabilities()
+    {
+        $traveler = LixiTraveler::make()->setApplication(
+            FactoryHelpers::factory('applications')->create()
+        )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-company-asset-association')));
+
+        $traveler->setFamResource(
+            'Family_300624',
+            /** @var \App\Models\Application\Business $business */
+            ($business = FactoryHelpers::factory('businesses')->create())->getKey()
+        );
+
+        $traveler->setFamResource(
+            'Family_7635048',
+            /** @var \App\Models\Application\Person $person1 */
+            ($person1 = FactoryHelpers::factory('people')->create())->getKey()
+        );
+
+        $traveler->setFamResource(
+            'Family_7642234',
+            /** @var \App\Models\Application\Person $person2 */
+            ($person2 = FactoryHelpers::factory('people')->create())->getKey()
+        );
+
+        AssociateLiabilities::make($traveler)->execute();
+
+        $this->assertTrue(
+            $business->liabilities()->where([
+                'kind_id' => '13-9',
+                'amount_financed' => 30000.00,
+                'amount_owing' => 25000.00,
+            ])->whereHas('expenses', fn ($query) => $query->where([
+                'kind_id' => '11-18',
+                'payment_amount' => 500.00,
+                'payment_frequency' => 'Monthly',
+            ]))->exists()
+        );
+
+        $this->assertTrue(
+            $person1->liabilities()->where([
+                'kind_id' => '13-9',
+                'amount_financed' => 30000.00,
+                'amount_owing' => 25000.00,
+            ])->has('expenses')->doesntExist()
+        );
+
+        $this->assertTrue(
+            $person2->liabilities()->where([
+                'kind_id' => '13-9',
+                'amount_financed' => 30000.00,
+                'amount_owing' => 25000.00,
+            ])->has('expenses')->doesntExist()
+        );
+    }
 }

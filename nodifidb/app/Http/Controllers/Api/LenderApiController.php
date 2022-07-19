@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Models\Application\LenderQuoteAlgorithm;
 use App\Http\Controllers\Controller;
+use App\Models\Application\Lender;
 
 class LenderApiController extends Controller
 {
@@ -20,7 +20,9 @@ class LenderApiController extends Controller
     {
         $results = [];
 
-        $lenderName = $this->getLenderName($this->lenderSlug);
+        if (blank($lenderName = Lender::fromQuoteAlgorithmSlug($this->lenderSlug)->name ?? null)) {
+            return;
+        }
 
         $lenderClass = self::LENDERS_PATH.str_replace(' ', '', $lenderName).'\\'.$this->class;
 
@@ -37,11 +39,5 @@ class LenderApiController extends Controller
         }
 
         return $results;
-    }
-    
-    private function getLenderName($lenderSlug)
-    {
-        $lenderQuoteAlgo = LenderQuoteAlgorithm::where('slug',$lenderSlug)->first();
-        return $lenderQuoteAlgo->lender->name;
     }
 }

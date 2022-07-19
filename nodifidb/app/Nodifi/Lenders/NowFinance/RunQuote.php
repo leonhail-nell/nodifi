@@ -71,7 +71,7 @@ class RunQuote extends BaseApi
 
     protected function setRequest()
     {
-        $tokenKey = config('services.'.strtolower(str_replace(' ', '-', $this->lenderName)).'.token-key');
+        $tokenKey = config('services.'.strtolower(str_replace(' ', '-', $this->lender->name)).'.token-key');
 
         $this->request = [
             'headers' => [

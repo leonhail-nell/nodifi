@@ -4,7 +4,8 @@
 		"id": "4",
 		"attributes": {
 			"name": "Macquarie",
-			"slug": "macquarie"
+			"slug": "macquarie",
+			"logo": "lender-logo-mcquarie"
 		},
 		"relationships": {
 			"lender-quote-algorithms": {
