@@ -7,6 +7,7 @@ use App\Http\Helpers\LenderHelpers;
 use App\Models\Application\Application;
 use App\Models\Application\Lender;
 use App\Models\Application\LenderSubmission;
+use App\Nodifi\Facades\NodifiData;
 use GuzzleHttp\Client;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Log;
@@ -44,8 +45,7 @@ abstract class BaseApi
         //* Loan Type
         $this->loanType = strtok(substr($this->lenderSlug, strpos($this->lenderSlug, '-') + 1), '-');
 
-        //* If not production
-        $this->isLocal = config('app.env') != 'production' ? true : false;
+        $this->isLocal = ! NodifiData::isInProduction();
 
         //* Set the Default Quote Response
         $this->setDefaultQuoteResponse();
