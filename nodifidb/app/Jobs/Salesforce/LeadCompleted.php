@@ -81,7 +81,7 @@ class LeadCompleted implements ShouldQueue
 
                 //* Customer shoud have at least LastName and Mobile or Email
                 if($leadDataJSON['LastName'] != null && ($leadDataJSON['MobilePhone'] != null || $leadDataJSON['Email'] != null)){
-                    $sf_object_id = $salesforce->insertSalesforceObj('Lead', $leadDataJSON += $leadData, self::$application->id);
+                    $sf_object_id = $salesforce->insertSalesforceObj('Lead', $leadDataJSON += $leadData, self::$application);
                 }
                 
                 // $sf_object_id = "00Q2O000001U2xuUAC";
@@ -101,7 +101,7 @@ class LeadCompleted implements ShouldQueue
                     $feSubmissionData = $feSubmission->mapData();
 
                     if ($feSubmissionData) {
-                        $sf_fe_submission_id = $salesforce->insertSalesforceObj('Frontend_Submission__c', $feSubmissionData, self::$application->id);
+                        $sf_fe_submission_id = $salesforce->insertSalesforceObj('Frontend_Submission__c', $feSubmissionData, self::$application);
                         Log::info('Created FE Submission Record. Lead Id: '.$lead->id.', SF Object ID: '.$sf_fe_submission_id);
                     } else {
                         Log::error('Error. Frontend Submission Data is empty. Lead Id: '.$lead->id);
@@ -142,7 +142,7 @@ class LeadCompleted implements ShouldQueue
                         $leadData['Id'] = $leadSalesforce;
                     }
 
-                    $lead_id = $salesforce->updateSalesforceObj('Lead', $leadDataJSON += $leadData, self::$application->id);
+                    $lead_id = $salesforce->updateSalesforceObj('Lead', $leadDataJSON += $leadData, self::$application);
                     Log::info('Updated Lead Record. Application ID: '.self::$application->id.', SF Object ID: '.$lead_id);
                 } else {
                     Log::error('Cannot update the lead. Lead already converted to an Opportunity. '.$opportunityID);

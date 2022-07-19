@@ -74,7 +74,7 @@ class ScenarioCompleted implements ShouldQueue
 
                 // * Insert Lead -------------------------------------------------------------------------------------------------------------------
 
-                $sf_object_id = $salesforce->insertSalesforceObj('Case', $caseDataJSON, self::$application->id);
+                $sf_object_id = $salesforce->insertSalesforceObj('Case', $caseDataJSON, self::$application);
 
                 // $sf_object_id = "00Q2O000001TvCkUAK";
 
@@ -93,7 +93,7 @@ class ScenarioCompleted implements ShouldQueue
                     $feSubmissionData = $feSubmission->mapData();
 
                     if ($feSubmissionData) {
-                        $sf_fe_submission_id = $salesforce->insertSalesforceObj('Frontend_Submission__c', $feSubmissionData, self::$application->id);
+                        $sf_fe_submission_id = $salesforce->insertSalesforceObj('Frontend_Submission__c', $feSubmissionData, self::$application);
                         Log::info('Created FE Submission Record. Lead Id: '.$lead->id.', SF Object ID: '.$sf_fe_submission_id);
                     } else {
                         Log::error('Error. Frontend Submission Data is empty. Lead Id: '.$lead->id);
@@ -129,7 +129,7 @@ class ScenarioCompleted implements ShouldQueue
                     $caseDataJSON['Id'] = $caseSalesforce;
                 }
 
-                $case_id = $salesforce->updateSalesforceObj('Case', $caseDataJSON, self::$application->id);
+                $case_id = $salesforce->updateSalesforceObj('Case', $caseDataJSON, self::$application);
                 Log::info('Updated Case Record. Application ID: '.self::$application->id.', SF Object ID: '.$case_id);
             }
         } catch (\Throwable $ex) {

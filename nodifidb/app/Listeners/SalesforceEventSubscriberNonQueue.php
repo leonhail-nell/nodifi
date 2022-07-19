@@ -50,7 +50,7 @@ class SalesforceEventSubscriberNonQueue
             'PathNotes__c'     => true,
         ];
 
-        $fileNoteId = SalesforceDataController::insertSalesforceObj('File_Note__c', $fileNoteData, $application->id);
+        $fileNoteId = SalesforceDataController::insertSalesforceObj('File_Note__c', $fileNoteData, $application);
 
         if (! is_array($fileNoteId)) {
             Log::info('Created File Note Record. Application ID: '.$application->id.', SF Object ID: '.$fileNoteId);

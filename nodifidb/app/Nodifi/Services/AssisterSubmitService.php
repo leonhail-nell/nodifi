@@ -35,11 +35,11 @@ class AssisterSubmitService extends Service
 
         $assister = Assister::firstWhere('slug', $this->data('data.assister'));
         
-        abort_if($this->application->target != self::APP_DEFAULT_TARGET, 422, 'Cannot submit the application to assister.');
+        abort_if($this->application->target != self::APP_DEFAULT_TARGET && is_null($this->application->target ), 422, 'Cannot submit the application to ' . $this->application->target);
 
-        if (!$this->application->assisterSubmissions()->exists()) $this->createAssisterSub($assister);
+        abort_if($this->hasActiveAssisterSub(), 422, 'Cannot re-submit the application with existing active '.$this->data('data.assister').' assister submission.');
 
-        abort_if($this->canResubmit($assister), 422, 'Cannot re-submit the application with existing active '.$this->data('data.assister').' assister submission.');
+        $assisterSub = $this->createAssisterSub($assister);
 
         $flow = $this->checkIfRelatedFlowExist($this->application);
 
@@ -49,7 +49,7 @@ class AssisterSubmitService extends Service
 
         switch ($this->data('data.assister')) {
             case 'nodifi-referral-hub':
-                dispatch(new FlowCompleted($this->application, $flow, Auth::user(), request()->server('REMOTE_ADDR')));
+                dispatch(new FlowCompleted($this->application, $flow, Auth::user(), request()->server('REMOTE_ADDR'), $assisterSub));
                 break;
             default:
             break;
@@ -104,14 +104,14 @@ class AssisterSubmitService extends Service
         $assisterSub->application()->associate($this->application);
         $assisterSub->assister()->associate($assister);
         $assisterSub->save();
+        return $assisterSub;
     }
 
-    private function canResubmit($assister)
+    private function hasActiveAssisterSub()
     {
-        return $this->application->assisterSubmissions()
+        return $this->application->assisterSubmission()
+        ->with('assister')
         ->where('active', 1)
-        ->where('external_reference','!=', NULL)
-        ->where('assister_id', $assister->id)
         ->exists();
     }
 }
