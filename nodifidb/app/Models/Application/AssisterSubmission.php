@@ -31,6 +31,10 @@ class AssisterSubmission extends Model
     
     protected const FOREIGN_KEY_NAME = 'assister_submission_id';
 
+    const EVENTS = [
+        'submitted'   => 'run.assisterSubmit',
+    ];
+
     /*
      * ****************************************
      ! ADD RELATIONSHIPS IN getRelated Function

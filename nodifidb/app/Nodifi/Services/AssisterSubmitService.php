@@ -16,7 +16,7 @@ use App\Models\Application\AssisterSubmission;
 use App\Models\Flex\Flow;
 
 
-class AssisterSubmissionService extends Service
+class AssisterSubmitService extends Service
 {
     protected $name = 'assister-submit';
 
