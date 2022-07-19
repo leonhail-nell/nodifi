@@ -81,6 +81,11 @@ return [
             'default' => 'lender-submission-societyone-4',
             'asset'   => 'lender-submission-societyone-3'
         ],
+
+        // ASSISTER FLOW
+        'assister-view-consumer-asset' => [
+            'default' => 'assister-view-consumer-asset'
+        ],
     ],
 
     /**
