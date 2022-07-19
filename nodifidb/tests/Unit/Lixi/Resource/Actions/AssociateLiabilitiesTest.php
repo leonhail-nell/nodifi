@@ -194,7 +194,11 @@ class AssociateLiabilitiesTest extends TenantedTestCase
                 'kind_id' => '13-9',
                 'amount_financed' => 30000.00,
                 'amount_owing' => 25000.00,
-            ])->exists()
+            ])->whereHas('expenses', fn ($query) => $query->where([
+                'kind_id' => '11-18',
+                'payment_amount' => 500.00,
+                'payment_frequency' => 'Monthly',
+            ]))->exists()
         );
 
         $this->assertTrue(
@@ -202,7 +206,7 @@ class AssociateLiabilitiesTest extends TenantedTestCase
                 'kind_id' => '13-9',
                 'amount_financed' => 30000.00,
                 'amount_owing' => 25000.00,
-            ])->doesntExist()
+            ])->has('expenses')->doesntExist()
         );
 
         $this->assertTrue(
@@ -210,7 +214,7 @@ class AssociateLiabilitiesTest extends TenantedTestCase
                 'kind_id' => '13-9',
                 'amount_financed' => 30000.00,
                 'amount_owing' => 25000.00,
-            ])->doesntExist()
+            ])->has('expenses')->doesntExist()
         );
     }
 }
