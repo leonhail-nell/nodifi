@@ -25,27 +25,28 @@ class AssisterSubmitService extends Service
     protected Application $application;
 
     const APP_DEFAULT_TARGET = 'Assister';
-    const APP_SUBMITTING_TARGET = 'Submitting to Target';
+    const APP_DEFAULT_STATUS = 'Draft';
+    const APP_DEFAULT_STAGE = 'Submitting to Target';
+
 
     protected function runService()
     {
         $this->validate();
-        
+
         $this->application = Resources::getClass('applications')::firstWhere('guid', $this->data('data.application'));
 
-        $assister = Assister::firstWhere('slug', $this->data('data.assister'));
-        
-        abort_if($this->application->target != self::APP_DEFAULT_TARGET && is_null($this->application->target ), 422, 'Cannot submit the application to ' . $this->application->target);
+
+        abort_if($this->application->target != self::APP_DEFAULT_TARGET && is_null($this->application->target ), 422, 'Cannot submit the application. Target must be ' . self::APP_DEFAULT_TARGET);
 
         abort_if($this->hasActiveAssisterSub(), 422, 'Cannot re-submit the application with existing active '.$this->data('data.assister').' assister submission.');
-
-        $assisterSub = $this->createAssisterSub($assister);
+        
+        $this->createAssisterSub(Assister::firstWhere('slug', $this->data('data.assister')));
 
         $flow = $this->checkIfRelatedFlowExist($this->application);
 
         abort_if(is_null($flow), 422, 'Invalid related flow. Cannot submit the application to assister.');
 
-        $this->updateApplicationTarget();
+        $this->application->update(['status' => self::APP_DEFAULT_STATUS, 'stage' => self::APP_DEFAULT_STAGE]);
 
         switch ($this->data('data.assister')) {
             case 'nodifi-referral-hub':
@@ -91,12 +92,6 @@ class AssisterSubmitService extends Service
         }
     }
 
-    private function updateApplicationTarget()
-    {
-        $this->application->stage = self::APP_SUBMITTING_TARGET;
-        $this->application->save();
-    }
-
     private function createAssisterSub($assister)
     {
         $assisterSub = App::make(AssisterSubmission::class);
@@ -109,7 +104,7 @@ class AssisterSubmitService extends Service
 
     private function hasActiveAssisterSub()
     {
-        return $this->application->assisterSubmission()
+        return $this->application->assisterSubmissions()
         ->with('assister')
         ->where('active', 1)
         ->exists();
