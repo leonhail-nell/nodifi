@@ -34,10 +34,10 @@ class AssisterSubmission extends JsonFieldModel
 
     /**
      * The fields that needs to be check in the JsonFieldModel.
-     *
+     * This is where we put the fields that don't need to be overwrite the value.
      * @var array
      */
-    protected $jsonField = ['external_data'];
+    protected $noOverwriteJsonFields = ['external_data'];
 
     /*
      * ****************************************

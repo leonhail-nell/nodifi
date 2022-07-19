@@ -11,7 +11,7 @@ class JsonFieldModel extends Model
         parent::boot();
         self::updating(function ($model) {
 
-            $fieldChange = $model->jsonField;
+            $fieldChange = $model->noOverwriteJsonFields;
             $originalRecord = $model->original;
 
             if ($fieldChange != NULL) {
