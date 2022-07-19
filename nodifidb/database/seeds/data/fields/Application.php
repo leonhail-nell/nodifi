@@ -12,4 +12,9 @@ return [
         'active'      => 1,
         'name'        => 'stage',
     ],
+    [
+        'id'          => '3',
+        'active'      => 1,
+        'name'        => 'target',
+    ],
 ];

@@ -18,6 +18,7 @@ $factory->define(Application::class, function (Faker $faker) {
         'owner_user_id' => null,
         'status' => null,
         'stage' => null,
+        'target' => null,
     ];
 });
 

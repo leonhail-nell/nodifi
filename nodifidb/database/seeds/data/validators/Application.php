@@ -123,4 +123,28 @@ return [
             'rule' => 'in:'.implode(',', config('values.application_stages')),
         ],
     ],
+    [
+        'id' => '11',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '1-3', // target
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '12',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '1-3', // target
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'in:'.implode(',', config('values.application_targets')),
+        ],
+    ],
 ];
