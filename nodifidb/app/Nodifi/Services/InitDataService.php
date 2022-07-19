@@ -4,10 +4,10 @@ namespace App\Nodifi\Services;
 
 use App\Http\Helpers\JsonApi\Filters\RelationshipAuthFilter;
 use App\Http\Helpers\JsonApi\Resources;
-use App\Http\Helpers\LenderHelpers;
 use App\Jobs\CreateBox as BoxJob;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
+use App\Models\Application\Lender;
 use App\Models\Application\Loan;
 use App\Models\Flex\Flow;
 use App\Models\Flex\FlowStatus;
@@ -532,7 +532,7 @@ class InitDataService extends Service
         // Artisan::call('config:clear');  //its not needed, it will rely on deployment process
         $config = config('nodifi-api-service-init-data');
 
-        $lender = ! empty($lenderSlug) ? LenderHelpers::getLender('slug', $lenderSlug) : '';
+        $lender = Lender::fromQuoteAlgorithmSlug($lenderSlug)->slug ?? '';
 
         if ($this->isIndividual()) {
             return $config['term_group'][$lender]['individual'] ?? $config['term_group'][$lender]['default'] ?? null;

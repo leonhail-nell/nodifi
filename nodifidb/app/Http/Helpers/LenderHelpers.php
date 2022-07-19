@@ -102,11 +102,4 @@ class LenderHelpers
         $email = new EmailController((object) $emailData);
         $email->sendMail();
     }
-
-    public static function getLender($attribute, $lenderSlug)
-    {
-        return Lender::query()
-                    ->whereHas('lenderQuoteAlgorithms', fn ($query) => $query->where('slug', $lenderSlug))
-                    ->value($attribute);
-    }
 }

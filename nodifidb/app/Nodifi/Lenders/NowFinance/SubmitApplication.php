@@ -97,11 +97,11 @@ class SubmitApplication extends BaseApi
             'living_expenses_payed_by_partner'=> $livingExpensesPayedByPartner,
         ]);
     }
-    
+
     protected function setRequest()
     {
-        $tokenKey = config('services.'.strtolower(str_replace(" ", "-", $this->lenderName)).'.token-key');
-        
+        $tokenKey = config('services.'.strtolower(str_replace(' ', '-', $this->lender->name)).'.token-key');
+
         $this->request = [
             'headers' => [
                 'Content-Type' => 'application/json',

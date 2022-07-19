@@ -30,6 +30,13 @@ class Lender extends Model
         'logo'        => 'string',
     ];
 
+    public static function fromQuoteAlgorithmSlug(string $slug): ?self
+    {
+        return static::query()
+            ->whereHas('lenderQuoteAlgorithms', fn ($query) => $query->where('slug', $slug))
+            ->first();
+    }
+
     /*
      * ****************************************
      ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function

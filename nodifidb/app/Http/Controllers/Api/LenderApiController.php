@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Http\Helpers\LenderHelpers;
+use App\Models\Application\Lender;
 
 class LenderApiController extends Controller
 {
@@ -20,9 +20,7 @@ class LenderApiController extends Controller
     {
         $results = [];
 
-        $lenderName = LenderHelpers::getLender('name', $this->lenderSlug);
-
-        if (blank($lenderName)) {
+        if (blank($lenderName = Lender::fromQuoteAlgorithmSlug($this->lenderSlug)->name ?? null)) {
             return;
         }
 

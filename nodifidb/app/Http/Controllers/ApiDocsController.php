@@ -398,7 +398,7 @@ class ApiDocsController extends Controller
     {
         return [
             'lenders'           => Resources::getModel('lenders')->get(),
-            'lender-slugs'      => Resources::getModel('lender-quote-algoriths')->pluck('slug'),
+            'lender-slugs'      => Resources::getModel('lender-quote-algorithms')->pluck('slug'),
         ];
     }
 }
