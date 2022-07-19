@@ -3,6 +3,7 @@
 namespace App\Nodifi\Lixi\Actions;
 
 use App\Http\Helpers\JsonApi\Resources;
+use App\Models\Application\Business;
 use App\Nodifi\Lixi\Resources\Contracts\UniquelyIdentifiable;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant;
 
@@ -16,10 +17,25 @@ class AssociateCompanyApplicants extends LixiAction
             ->each(function (CompanyApplicant $applicant) {
                 $this->setFamResource(
                     $applicant->identifier(),
-                    $this->getApplication()->businesses()->save(
+                    /** @var \App\Models\Application\Business $business */
+                    ($business = $this->getApplication()->businesses()->save(
                         Resources::getModel('businesses')->forceFill($applicant->toNodifi())
-                    )->getKey()
+                    ))->getKey()
                 );
+
+                $this->associateAddresses($applicant, $business);
             });
+    }
+
+    private function associateAddresses(CompanyApplicant $applicant, Business $business): void
+    {
+        collect([
+            $applicant->contact->x_PrincipalTradingAddress ?? null,
+            $applicant->contact->x_RegisteredAddress ?? null,
+            $applicant->contact->x_PreviousRegisteredAddress ?? null,
+        ])
+            ->filter()
+            ->filter(fn (string $address) => $this->hasFamResource($address))
+            ->each(fn (string $address) => $business->addresses()->attach($this->getFamResource($address)));
     }
 }
