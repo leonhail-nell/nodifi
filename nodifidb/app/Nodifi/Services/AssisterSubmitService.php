@@ -49,7 +49,7 @@ class AssisterSubmitService extends Service
 
         switch ($this->data('data.assister')) {
             case 'nodifi-referral-hub':
-                dispatch(new FlowCompleted($this->application, $flow, Auth::user(), request()->server('REMOTE_ADDR'), $assisterSub));
+                dispatch(new FlowCompleted($this->application, $flow, Auth::user(), request()->server('REMOTE_ADDR')));
                 break;
             default:
             break;
