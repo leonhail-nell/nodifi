@@ -229,35 +229,7 @@ class StrictRulesTest extends TenantedTestCase
 
     /**
      * @test
-     * @dataProvider applicationCreateTargetProvider
-     */
-    public function it_requires_valid_target_when_creating_an_application(?string $target, int $status)
-    {
-        /** @var \App\Models\Application\Group $group */
-        $group = FactoryHelpers::factory('groups')->state('can-own-applications')->create();
-
-        $this
-            ->withResourceType('applications')
-            ->doCreate([
-                'type' => 'applications',
-                'attributes' => [
-                    'target' => $target,
-                ],
-                'relationships' => [
-                    'group' => [
-                        'data' => [
-                            'type' => 'groups',
-                            'id' => (string) $group->getKey(),
-                        ],
-                    ],
-                ],
-            ])
-            ->assertStatus($status);
-    }
-
-    /**
-     * @test
-     * @dataProvider applicationUpdateTargetProvider
+     * @dataProvider applicationTargetProvider
      */
     public function it_requires_valid_target_when_updating_an_application(?string $target, int $status)
     {
@@ -332,20 +304,11 @@ class StrictRulesTest extends TenantedTestCase
         ];
     }
 
-    public function applicationCreateTargetProvider()
-    {
-        return [
-            'Lender' => ['Lender', 201],
-            'Target Locked' => ['Target Locked', 422],
-            'Null' => [null, 201],
-        ];
-    }
-
-    public function applicationUpdateTargetProvider()
+    public function applicationTargetProvider()
     {
         return [
             'Assister' => ['Assister', 200],
-            'Enemy Target' => ['Enemy Target', 422],
+            'Enemy Target Locked' => ['Enemy Target Locked', 422],
             'Null' => [null, 200],
         ];
     }
