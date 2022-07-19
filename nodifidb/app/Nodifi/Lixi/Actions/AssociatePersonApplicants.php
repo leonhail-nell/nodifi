@@ -32,12 +32,19 @@ class AssociatePersonApplicants extends LixiAction
             }
 
             collect($applicant->proofOfIdentity)
-                ->filter(fn (ProofOfIdentity $proof) => $proof->isAustralianDriversLicence() || $proof->isPassport())
+                ->filter(fn (ProofOfIdentity $proof) => $this->isAcceptedProofOfIdentity($proof))
                 ->map->toNodifi()
                 ->each(function ($proof) use (&$data) {
                     $data = array_merge($data, $proof);
                 });
         });
+    }
+
+    private function isAcceptedProofOfIdentity(ProofOfIdentity $proof): bool
+    {
+        return $proof->isAustralianDriversLicence()
+            || $proof->isPassport()
+            || $proof->isMedicare();
     }
 
     private function createPeopleFromApplicants(): void

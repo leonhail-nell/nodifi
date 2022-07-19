@@ -4,6 +4,7 @@ namespace App\Nodifi\Lixi\Actions;
 
 use App\Nodifi\Enum\Kinds\Income;
 use App\Nodifi\Lixi\Concerns\AssociatesIncome;
+use App\Nodifi\Lixi\Concerns\IdentifiesAddress;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedCompany;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedPerson;
 use Illuminate\Support\Arr;
@@ -11,6 +12,7 @@ use Illuminate\Support\Arr;
 class AssociatePersonApplicantIncome extends LixiAction
 {
     use AssociatesIncome;
+    use IdentifiesAddress;
 
     public function execute(): void
     {
@@ -26,7 +28,7 @@ class AssociatePersonApplicantIncome extends LixiAction
 
                 $this->associateIncome(array_merge(Arr::except($income, ['employer_id']), [
                     'abn' => $employer->ABN ?? null,
-                    'address_id' => $contact->contact->x_Address ?? null,
+                    'address_id' => $this->identifyAddress(optional(optional($contact)->contact)->x_Address),
                     'business_name' => ! $isPAYG ? ($employer->businessName ?? null) : null,
                     'contact_person_direct_mobile' => ! $isPAYG ? (optional(optional(optional($contact)->contact)->mobile)->number ?? null) : null,
                     'employment_contact_phone' => $isPAYG ? optional(optional($contact)->contact)->number() : null,

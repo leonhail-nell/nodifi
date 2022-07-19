@@ -112,7 +112,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
             // FAM ------------------------------------------------------------------------------------------
 
             // FAM REFERENCE ------------------------------------------------------------------------------------------
-            $api->resource('visas');
+            $api->resource('visas')->readOnly();
 
             $api->resource('kinds')->relationships(function ($relation) {
                 $relation->hasMany('loans');

@@ -41,7 +41,7 @@ class SendInviteToEditEmail implements ShouldQueue
     {  
         (new EmailController((object) [
             'to'       => $this->recipient($this->inviteData['user']->email),
-            'subject'  => "Welcome to ". ucwords(getCurrentTenant()),
+            'subject'  => "Welcome",
             'body'     =>  $this->inviteData['body'],
             'template' =>  $this->template()
         ]))->sendMail();

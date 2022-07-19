@@ -1,0 +1,10 @@
+[Unit]
+Description=##unit_description##
+
+[Service]
+Restart=##service_restart##
+WorkingDirectory=##service_working_dir##
+ExecStart=##service_command##
+
+[Install]
+WantedBy=##install_wanted_by##

@@ -2,9 +2,7 @@
 
 namespace App\Nodifi\Lixi\Resources\Types\Address;
 
-use App\Nodifi\Lixi\LixiDataTransferObject;
-
-class DeliveryPoint extends LixiDataTransferObject
+class DeliveryPoint extends AddressDetails
 {
     public ?string $identifier;
 
@@ -17,5 +15,10 @@ class DeliveryPoint extends LixiDataTransferObject
             'street_name' => trim("{$this->identifier} {$this->identifierBarcode}"),
             'street_type' => null,
         ];
+    }
+
+    public function isValid(): bool
+    {
+        return false;
     }
 }

@@ -42,10 +42,10 @@ class Contact extends LixiDataTransferObject
         // If the contact defines a preferred contact method, try and fetch that
         if ($this->preferredContact &&
             ! $this->preferredContact->isEmail() &&
-            ($number = data_get($this, $this->preferredContact->label))
+            /* @var \App\Nodifi\Lixi\Resources\Types\Phone $phone */
+            ($phone = data_get($this, $this->preferredContact->label))
         ) {
-            /* @var \App\Nodifi\Lixi\Resources\Types\Phone $number */
-            return $number->number;
+            return $phone->number;
         }
 
         // Otherwise, try mobile, then work, and home phones

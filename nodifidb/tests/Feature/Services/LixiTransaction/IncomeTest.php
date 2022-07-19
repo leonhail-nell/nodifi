@@ -33,6 +33,9 @@ class IncomeTest extends TenantedTestCase
                 'groups' => [
                     'id' => $actor->groups->first()->getKey(),
                 ],
+                'users' => [
+                    'id' => $actor->getKey(),
+                ],
             ])
             ->assertCreated();
 
@@ -66,6 +69,9 @@ class IncomeTest extends TenantedTestCase
                 'groups' => [
                     'id' => $actor->groups->first()->getKey(),
                 ],
+                'users' => [
+                    'id' => $actor->getKey(),
+                ],
             ])
             ->assertCreated();
 
@@ -96,6 +102,9 @@ class IncomeTest extends TenantedTestCase
                 'groups' => [
                     'id' => $actor->groups->first()->getKey(),
                 ],
+                'users' => [
+                    'id' => $actor->getKey(),
+                ],
             ])
             ->assertCreated();
 
@@ -105,7 +114,7 @@ class IncomeTest extends TenantedTestCase
             ->firstWhere('guid', $response->json('application.guid'));
 
         $this->assertTrue($application->people->pluck('incomes')->flatten(1)->contains(function (Income $income) {
-            return $income->employment_contact_phone === '61400000111'
+            return $income->employment_contact_phone === '0400000111'
                 && $income->employer_name === 'Nodifi Pty Ltd'
                 && $income->employment_contact_person === 'Nodifi Pty Ltd Mutton';
         }));
