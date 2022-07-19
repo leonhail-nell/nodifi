@@ -14,7 +14,7 @@ class JsonFieldModel extends Model
             $fieldChange = $model->noOverwriteJsonFields;
             $originalRecord = $model->original;
 
-            if ($fieldChange != NULL && is_array($fieldChange)) {
+            if (!is_null($fieldChange) && is_array($fieldChange)) {
                 foreach($fieldChange as $field) {
                     if (!empty($fieldChange) && !empty($originalRecord) && isset($originalRecord[$field])) {
                         $originalExternalData = json_decode($originalRecord[$field], true);
