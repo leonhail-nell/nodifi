@@ -15,12 +15,22 @@ use Illuminate\Support\Facades\Validator;
 
 abstract class BaseApi
 {
-    public Application $application;
-    public $payload;
-    public Lender $lender;
+    protected Application $application;
 
-    //* list of endpoints you want to send a notification
-    protected $notifEndpoints = [
+    protected array $enums;
+
+    protected bool $isLocal;
+
+    protected Lender $lender;
+
+    protected string $lenderSlug;
+
+    protected string $loanType;
+
+    /**
+     * List of endpoints you want to send a notification.
+     */
+    protected array $notifEndpoints = [
         'lenderApplication',
         'lenderApplication?version=v2',
         'get-quote',
@@ -28,6 +38,12 @@ abstract class BaseApi
         'customerApplicationSubmission',
         'getCustomerAccessSeekerEligibility',
     ];
+
+    protected array $payload;
+
+    protected array $quoteResponse;
+
+    protected string $url;
 
     public function __construct(Application $application, string $lenderSlug)
     {
