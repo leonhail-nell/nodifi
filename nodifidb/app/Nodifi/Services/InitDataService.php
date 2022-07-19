@@ -7,6 +7,7 @@ use App\Http\Helpers\JsonApi\Resources;
 use App\Jobs\CreateBox as BoxJob;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
+use App\Models\Application\Lender;
 use App\Models\Application\Loan;
 use App\Models\Flex\Flow;
 use App\Models\Flex\FlowStatus;
@@ -38,15 +39,14 @@ class InitDataService extends Service
         if (empty($data)) {
             $this->responseStatus = 400;
             $this->responseData = ['message'=> 'Invalid request'];
+
             return;
         }
-
-        
 
         // lets loop on init data to be procecessed
         $response = [];
         foreach ($data as $input) {
-            $this->displayExecutionTime = !empty($input['debug']) ? true : false;  // change true to false if deployed to prod
+            $this->displayExecutionTime = ! empty($input['debug']) ? true : false;  // change true to false if deployed to prod
 
             if (strtolower($input['type']) == 'init-flow') {
                 $response['data'][] = $this->initProcessInitFlow($input);
@@ -58,11 +58,11 @@ class InitDataService extends Service
     }
 
     /**
-     * This will process the step initializeation
-    *
-    * @param Array $payload
-    * @return response[]
-    */
+     * This will process the step initializeation.
+     *
+     * @param array $payload
+     * @return response[]
+     */
     private function initProcessInitFlow($payload)
     {
         $logTime = [];
@@ -70,7 +70,7 @@ class InitDataService extends Service
         // get application based on guid in the request payload
         $this->getExecutionTime();
         $this->getApp($payload['input']['guid']);
-        $logTime['getApp'] =  $this->getExecutionTime(true);
+        $logTime['getApp'] = $this->getExecutionTime(true);
 
         // validate app, returns an error array if app is invalid
         if ($appInvalid = $this->validateApp()) {
@@ -87,11 +87,11 @@ class InitDataService extends Service
             $owner['relationships'] = $this->getUserInfo();
             $user_setting = $this->attributesToFields($this->application->owner->userSetting, [], 'user-setting');
         }
-        $logTime['user_setting'] =  $this->getExecutionTime(true);
+        $logTime['user_setting'] = $this->getExecutionTime(true);
 
         // get box info
         $this->getExecutionTime();
-        $logTime['get_box'] =  $this->getExecutionTime(true);
+        $logTime['get_box'] = $this->getExecutionTime(true);
         $this->getBox();
 
         // get url flow based on flow-slug in the request payload through the ini-dat config
@@ -101,13 +101,13 @@ class InitDataService extends Service
         $flow['attributes']['config'] = $flowData->config;
 
         // run calculate service on app w/ app id
-        $this->getExecutionTime();        
+        $this->getExecutionTime();
         $this->runCalculate();
         $calculation = $this->attributesToFields($this->application->calculation, ['application_id', 'created_at', 'updated_at'], 'calculations');
-        $logTime['calculate'] =  $this->getExecutionTime(true);
+        $logTime['calculate'] = $this->getExecutionTime(true);
 
         $entityType = $payload['input']['entity-type'] ?? null;
-        $entityId   = $payload['input']['entity-id'] ?? null;
+        $entityId = $payload['input']['entity-id'] ?? null;
 
         $this->getExecutionTime();
         // check if the flow status and step statuses both exists for this combination of flow and app
@@ -117,7 +117,6 @@ class InitDataService extends Service
             // lets evaluate the step status
             (new EvaluateService(null, false))->processInitialStates($flowData, $this->application);
         }
-        
 
         // process flow status
         $this->application->load('flowStatuses', 'stepStatuses');
@@ -132,18 +131,17 @@ class InitDataService extends Service
 
         $flow_statuses = [];
         foreach ($flowStatusData as $fs) {
-            $flow_statuses[] =  $this->attributesToFields($fs, ['application_id', 'entity_type', 'created_at', 'updated_at'], 'flow-statuses');
+            $flow_statuses[] = $this->attributesToFields($fs, ['application_id', 'entity_type', 'created_at', 'updated_at'], 'flow-statuses');
         }
 
-        $logTime['flow_status'] =  $this->getExecutionTime(true);
-
+        $logTime['flow_status'] = $this->getExecutionTime(true);
 
         $this->getExecutionTime();
         // get the included loan
         $loan_resource = $this->application->loan;
         $loan = $this->attributesToFields($loan_resource, ['application_id', 'created_at', 'updated_at'], 'loans');
-        $loan['relationships'] =  $this->getLoanRelationships($loan_resource);
-        $logTime['loan'] =  $this->getExecutionTime(true);
+        $loan['relationships'] = $this->getLoanRelationships($loan_resource);
+        $logTime['loan'] = $this->getExecutionTime(true);
 
         $this->getExecutionTime();
         // process step status
@@ -160,24 +158,23 @@ class InitDataService extends Service
                 $step_statuses[] = $this->attributesToFields($ss, ['application_id', 'created_at', 'updated_at'], 'step-statuses');
             }
         }
-        $logTime['step_status'] =  $this->getExecutionTime(true);
+        $logTime['step_status'] = $this->getExecutionTime(true);
 
-
-        $lenderSelected = $loan['attributes']['quoted_lender_selected'] ?? '';
+        $lenderSelected = $loan['attributes']['selected-lender-quote-algorithm-slug'] ?? '';
         $term_group = $this->getTermGroupSlug($lenderSelected);
 
         $this->getExecutionTime();
         $attr = $this->attributesToFields($this->application, [], 'applications');
         $id = strval($attr['id']);
         $attributes = $attr['attributes'];
-        $logTime['app_relationships'] =  $this->getExecutionTime(true);
+        $logTime['app_relationships'] = $this->getExecutionTime(true);
 
         $relationships = $this->getApplicationRelationships();
 
         $included = [];
-        $included_list =  [$owner, $user_setting, $loan, $calculation, $flow_statuses, $step_statuses];
+        $included_list = [$owner, $user_setting, $loan, $calculation, $flow_statuses, $step_statuses];
         foreach ($included_list as $included_resources) {
-            if (!blank($included_resources)) {
+            if (! blank($included_resources)) {
                 array_push($included, $included_resources);
             }
         }
@@ -187,15 +184,16 @@ class InitDataService extends Service
         $response = [];
         data_set($response, 'type', 'init-flow');
         data_set($response, 'output.application.data.id', $id);
-        data_set($response, 'output.application.data.type', "applications");
+        data_set($response, 'output.application.data.type', 'applications');
         data_set($response, 'output.application.data.attributes', $attributes);
         data_set($response, 'output.application.data.relationships', $relationships);
         data_set($response, 'output.application.included', $included);
         data_set($response, 'output.flow.data', $flow);
         data_set($response, 'output.term-group', $term_group);
 
-        if ($this->displayExecutionTime)
+        if ($this->displayExecutionTime) {
             data_set($response, 'execution', $logTime);
+        }
 
         return $response;
     }
@@ -248,7 +246,7 @@ class InitDataService extends Service
     }
 
     /**
-     * This will format the included data array in the response
+     * This will format the included data array in the response.
      *
      * @param inc_data_arr[]
      * @return inc_data_arr[]
@@ -258,17 +256,16 @@ class InitDataService extends Service
         $updated_inc_arr = [];
 
         foreach ($inc_data_arr as $key => $inc_val_arr) {
-
             if (isset($inc_val_arr[0])) { // is an array within an array
-               
-                if (!is_array($inc_val_arr)) {
+
+                if (! is_array($inc_val_arr)) {
                     $inc_data_arr[] = $inc_val_arr;
                 } else {
                     foreach ($inc_val_arr as $inc_val) {
                         $inc_data_arr[] = $inc_val;
                     }
                 }
-                
+
                 unset($inc_data_arr[$key]); // remove arrays within an array
             }
         }
@@ -276,7 +273,6 @@ class InitDataService extends Service
         foreach ($inc_data_arr as $inc_data) { // copy to a new clean array to remove numberic keys
             $updated_inc_arr[] = $inc_data;
         }
-
 
         return $updated_inc_arr;
     }
@@ -323,12 +319,12 @@ class InitDataService extends Service
         $requestUrl = url()->current();
         $entity = [];
         // excludeResource is base on namespace App\JsonApi\V1\Applications Schema;
-        // values of resource might be remove or exclude. 
+        // values of resource might be remove or exclude.
         $excludeResource = [
-            'box'             => 'remove', 
+            'box'             => 'remove',
             'event-logs'      => 'remove',
             'file-notes'      => 'remove',
-            'lender-subs'     => 'remove',
+            'lender-submissions'     => 'remove',
             'mapping-results' => 'remove',
             'quote '          => 'remove',
             'sub'             => 'remove',
@@ -341,14 +337,14 @@ class InitDataService extends Service
         $forceToObject = ['loans', 'groups', 'sub', 'users', 'bid', 'calculation']; // add value to one to one relationship resources
         $resultData = [];
 
-        $relatedResource =  Resources::getRelatedAliases('applications');
+        $relatedResource = Resources::getRelatedAliases('applications');
         foreach ($relatedResource as $resourceName => $resource) {
             $data['data'] = in_array($resourceName, $forceToObject) ? null : [];
 
             if (in_array(strtolower($resourceName), array_keys($excludeResource))) {
-                $excludeValue = $excludeResource[strtolower($resourceName)]; 
+                $excludeValue = $excludeResource[strtolower($resourceName)];
 
-                if (strtolower($excludeValue) == 'exclude'){
+                if (strtolower($excludeValue) == 'exclude') {
                     $url = substr($requestUrl, 0, strpos($requestUrl, 'run'));
                     $data['data'][] = [
                         'meta'  => ['data-excluded' => 1],
@@ -357,16 +353,16 @@ class InitDataService extends Service
                             'related' => $url.'applications/'.$this->application->id.'/'.$resourceName,
                         ],
                     ];
-                    $resultData[$resourceName] =   $data;
+                    $resultData[$resourceName] = $data;
                 }
-                
+
                 continue;
             }
 
             $filter = new RelationshipAuthFilter($this->application, $resource);
             $filter->run();
             if ($filter->isFiltered()) {
-                $resultData[$resourceName] =   [
+                $resultData[$resourceName] = [
                     'data' => null,
                     'meta'  => ['data-filtered-by-auth' => 1],
                 ];
@@ -380,12 +376,12 @@ class InitDataService extends Service
             }
 
             foreach ($items as $item) {
-                $type =  empty($item->type) ? $item->baseRoute : $item->type;
+                $type = empty($item->type) ? $item->baseRoute : $item->type;
                 $type = empty($type) ? $resourceName : $type;
 
                 $dataTmp = [
                     'type' => $type,
-                    'id'   => strval($item->id) ,
+                    'id'   => strval($item->id),
                 ];
 
                 if (in_array($type, $forceToObject)) {
@@ -396,7 +392,7 @@ class InitDataService extends Service
                 $data['data'][] = $dataTmp;
             }
 
-            $resultData[$resourceName] =   $data;
+            $resultData[$resourceName] = $data;
         }
 
         return $resultData;
@@ -449,11 +445,11 @@ class InitDataService extends Service
     }
 
     /**
-     * This will just prepare the data to needed format
+     * This will just prepare the data to needed format.
      *
-     * @param Object $resourceData
-     * @param Array $exceptFields
-     * @return Array
+     * @param object $resourceData
+     * @param array $exceptFields
+     * @return array
      */
     private function attributesToFields($resourceData, $exceptFields = [], $resourceType = '')
     {
@@ -478,20 +474,19 @@ class InitDataService extends Service
             }
 
             $key = str_replace('_', '-', $k);
-            $attributes[$key] = in_array($k, $fieldValueToString) && !empty($v) ? strval($v) : $v;
+            $attributes[$key] = in_array($k, $fieldValueToString) && ! empty($v) ? strval($v) : $v;
         }
-
 
         //lets modify the result if flow status
         if ($resourceType == 'flow-statuses') {
             $relationships['flow']['data'] = [
                     'type' => 'flow',
-                    'id'   => $attributes['flow-id']
+                    'id'   => $attributes['flow-id'],
             ];
-            
+
             $relationships['entity']['data'] = [
                 'type' => $resourceData->entity_type,
-                'id'   => $attributes['entity-id'] ?? null
+                'id'   => $attributes['entity-id'] ?? null,
             ];
 
             unset($attributes['flow-id']);
@@ -502,12 +497,12 @@ class InitDataService extends Service
         if ($resourceType == 'step-statuses') {
             $relationships['flow-status']['data'] = [
                     'type' => 'flow-statuses',
-                    'id'   => $attributes['flow-status-id']
+                    'id'   => $attributes['flow-status-id'],
             ];
 
             $relationships['step']['data'] = [
                 'type' => 'steps',
-                'id'   => $attributes['step-id']
+                'id'   => $attributes['step-id'],
             ];
 
             unset($attributes['flow-status-id']);
@@ -517,11 +512,11 @@ class InitDataService extends Service
         $result = [
             'type' => $resourceType,
             'id' => strval($id),
-            'attributes' => $attributes
+            'attributes' => $attributes,
         ];
 
         if (in_array($resourceType, ['step-statuses', 'flow-statuses'])) {
-            $result['relationships'] =  $relationships;
+            $result['relationships'] = $relationships;
         }
 
         return $result;
@@ -532,10 +527,12 @@ class InitDataService extends Service
         return optional($this->application->loan)->loan_type === 'Asset Finance';
     }
 
-    private function getTermGroupSlug(string $lender): ?string
+    private function getTermGroupSlug(string $lenderSlug): ?string
     {
         // Artisan::call('config:clear');  //its not needed, it will rely on deployment process
         $config = config('nodifi-api-service-init-data');
+
+        $lender = Lender::fromQuoteAlgorithmSlug($lenderSlug)->slug ?? '';
 
         if ($this->isIndividual()) {
             return $config['term_group'][$lender]['individual'] ?? $config['term_group'][$lender]['default'] ?? null;
@@ -621,14 +618,16 @@ class InitDataService extends Service
         ];
     }
 
-    private function getExecutionTime($returnResult = false) {
-        if (!$returnResult) {
-            $this->logTime = microtime(true); 
+    private function getExecutionTime($returnResult = false)
+    {
+        if (! $returnResult) {
+            $this->logTime = microtime(true);
+
             return;
         }
-        
+
         $time_end = microtime(true);
+
         return round(($time_end - $this->logTime), 4);
     }
-
 }

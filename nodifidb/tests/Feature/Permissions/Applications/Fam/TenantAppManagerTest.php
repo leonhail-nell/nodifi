@@ -2,8 +2,8 @@
 
 namespace Tests\Feature\Permissions\Applications\Fam;
 
+use App\Http\Helpers\JsonApi\Resources;
 use App\User;
-use Resources;
 use Tests\Concerns\FactoryHelpers;
 
 /**
@@ -96,6 +96,8 @@ final class TenantAppManagerTest extends FamResourceTest
 
         $payload = $this->payload("fam/create-{$resource}", [
             'applicationId' => $application->getKey(),
+            'assisterId' => FactoryHelpers::factory('assisters')->create()->getKey(),
+            'lenderId' => FactoryHelpers::factory('lenders')->create()->getKey(),
             'attributes' => ($attributes = FactoryHelpers::apiFactory($resource))->toArray(),
         ]);
 

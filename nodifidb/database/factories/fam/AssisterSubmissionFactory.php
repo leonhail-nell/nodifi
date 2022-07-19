@@ -29,4 +29,4 @@ $factory
         foreach (array_keys($assisterSubmission->getAttributes()) as $attribute) {
             $assisterSubmission->setAttribute($attribute, null);
         }
-    });
+});

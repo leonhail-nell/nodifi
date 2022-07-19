@@ -1,7 +1,7 @@
 {
 	"data": {
 		"type": "applications",
-		"id": "17",
+		"id": "14",
 		"attributes": {
 			...
 		},
@@ -11,19 +11,36 @@
 	},
 	"included": [
 		{
-			"type": "lender-subs",
-			"id": "27",
+			"type": "lender-submissions",
+			"id": "14",
 			"attributes": {
-				"name": "api-personal-now-finance",
-				"external-reference": "SvoKw1qkC5FZ1WzJQBR0wIB2yhTInhDqqWGjGR7ZPLy7uZch0dpcKP1qIyQK",
-				"created-at": "2022-03-08 04:02:53",
-				"updated-at": "2022-03-08 04:02:53"
+				"other-lender-name": null,
+				"active": 1,
+				"external-reference": "71d9da25-6480-4097-a5ed-b6dea7ebadc2",
+				"external-data": null,
+				"created-at": "2022-07-08 08:26:35",
+				"updated-at": "2022-07-08 08:26:35"
 			},
 			"relationships": {
 				"application": {
 					"data": {
 						"type": "applications",
-						"id": "17"
+						"id": "14"
+					}
+				},
+				"lender": {
+					"data": {
+						"type": "lenders",
+						"id": "19"
+					}
+				},
+				"validations": {
+					"meta": {
+						"data-excluded": 1
+					},
+					"links": {
+						"self": "http://nodifi.dat.test/api/v1/lender-submissions/14/relationships/validations",
+						"related": "http://nodifi.dat.test/api/v1/lender-submissions/14/validations"
 					}
 				}
 			}

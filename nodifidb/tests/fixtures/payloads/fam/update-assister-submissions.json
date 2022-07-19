@@ -1,0 +1,18 @@
+{
+    "type": "assister-submissions",
+    "id": "{{ $id }}",
+    @unless (isset($attributes))
+    "attributes": {
+        "active": "1",
+        "external-reference": "Some reference data 255 character length",
+        "external-data": {
+            "application-number": "00533085",
+            "sf-lead": "00Q2O000001SZlnUAG",
+            "sf-opportunity": "0062O000003YOr6QAG",
+            "sf-scenario": null
+        }
+    },
+    @else
+    "attributes": @json($attributes)
+    @endif
+}

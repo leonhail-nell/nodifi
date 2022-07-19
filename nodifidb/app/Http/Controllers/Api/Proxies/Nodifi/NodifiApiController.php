@@ -61,7 +61,7 @@ abstract class NodifiApiController extends Controller
         $request ??= request();
 
         $this->nodifi_api_url = config('dat.nodifi_api_url');
-        $this->lenders = config('lenders');
+        
         $this->token = $this->getAuthToken();
         $this->setConfig();
 
@@ -148,4 +148,5 @@ abstract class NodifiApiController extends Controller
 
         event(new TriggeredService("run.{$service}"));
     }
+    
 }

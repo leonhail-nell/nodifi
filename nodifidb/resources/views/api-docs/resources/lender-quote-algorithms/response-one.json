@@ -1,0 +1,17 @@
+{
+	"data": {
+		"type": "lender-quote-algorithms",
+		"id": "4",
+		"attributes": {
+			"slug": "nod-asset-macquarie"
+		},
+		"relationships": {
+			"lender": {
+				"data": {
+					"type": "lenders",
+					"id": "4"
+				}
+			}
+		}
+	}
+}

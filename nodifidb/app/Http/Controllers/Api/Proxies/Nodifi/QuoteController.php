@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\Proxies\Nodifi;
 use App\Events\Services\TriggeredService;
 use App\Http\Controllers\Api\LenderApiController;
 use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
+use App\Models\Application\LenderQuoteAlgorithm;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 
@@ -258,31 +259,27 @@ class QuoteController extends NodifiApiController
 
     private function getNotQuotableResponse($includedLenders)
     {
-        $notQuotableLenders = [];
-
-        foreach ($includedLenders as $name) {
-            [$lenderLogo, $lenderName] = $this->lenders[$name];
-
-            $notQuotableLenders[$name] = [
-                'name' => $lenderName,
-                'logo-class' => $lenderLogo,
-                'supporting-docs' => [
-                    'Please check with lender.',
+        return LenderQuoteAlgorithm::query()
+            ->with('lender')
+            ->whereIn('slug', $includedLenders)
+            ->get()
+            ->mapWithKeys(fn (LenderQuoteAlgorithm $lenderQuoteAlgo) => [
+                $lenderQuoteAlgo->slug => [
+                    'name' => $lenderQuoteAlgo->lender->name,
+                    'logo-class' => $lenderQuoteAlgo->lender->logo,
+                    'supporting-docs' => [
+                        'Please check with lender.',
+                    ],
+                    'quotable' => 'No',
                 ],
-                'quotable' => 'No',
-            ];
-        }
-
-        return $notQuotableLenders;
+            ])->toArray();
     }
 
     private function checkExistLenders($includedLenders)
     {
-        // NOTE: $this->lenders is set to NodifiApiController
-        $lenderKeys = array_keys($this->lenders);
-
+        $lenderSlugs = LenderQuoteAlgorithm::pluck('slug')->toArray();
         foreach ($includedLenders as $lender) {
-            if (! in_array($lender, $lenderKeys)) {
+            if (! in_array($lender, $lenderSlugs)) {
                 abort(404, "$lender key does not exist. Please check your lender keys.");
             }
         }

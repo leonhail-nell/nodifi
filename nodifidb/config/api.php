@@ -120,6 +120,24 @@ return [
                 'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
             ],
             [
+                'page'           => 'resource-lenders',
+                'plural'         => 'lenders',
+                'singular'       => 'lender',
+                'build-examples' => ['get-all', 'get-one'],
+            ],
+            [
+                'page'           => 'resource-lender-quote-algorithms',
+                'plural'         => 'lender-quote-algorithms',
+                'singular'       => 'lender-quote-algorithm',
+                'build-examples' => ['get-all', 'get-one'],
+            ],
+            [
+                'page'           => 'resource-lender-submissions',
+                'plural'         => 'lender-submissions',
+                'singular'       => 'lender-submission',
+                'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
+            ],
+            [
                 'page'           => 'resource-liabilities',
                 'plural'         => 'liabilities',
                 'singular'       => 'liability',
@@ -364,6 +382,18 @@ return [
                         'url'   => 'resource-leads',
                     ],
                     [
+                        'label' => 'Lenders',
+                        'url'   => 'resource-lenders',
+                    ],
+                    [
+                        'label' => 'Lender Quote Algorithms',
+                        'url'   => 'resource-lender-quote-algorithms',
+                    ],
+                    [
+                        'label' => 'Lender Submissions',
+                        'url'   => 'resource-lender-submissions',
+                    ],
+                    [
                         'label' => 'Liabilities',
                         'url'   => 'resource-liabilities',
                     ],
@@ -545,6 +575,12 @@ return [
 
         'picklist-mapping' => [
 
+            'Application' => [
+                'target' => 'application_targets',
+                'status' => 'application_statuses',
+                'stage'  => 'application_stages'
+            ],
+            
             'Addresses' => [
                 'state'   => 'states',
                 'country' => 'countries',

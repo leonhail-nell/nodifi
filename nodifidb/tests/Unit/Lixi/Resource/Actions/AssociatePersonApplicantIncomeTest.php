@@ -54,7 +54,7 @@ class AssociatePersonApplicantIncomeTest extends TenantedTestCase
                 'address_id' => null,
                 'business_name' => 'Kick Butt Enterprises Pty Ltd',
                 'abn' => '82608769409',
-                'contact_person_direct_mobile' => '61400000000',
+                'contact_person_direct_mobile' => '0400000000',
                 'nature_of_business' => 'Kick Butt Enterprises Pty Ltd',
             ])->exists()
         );
