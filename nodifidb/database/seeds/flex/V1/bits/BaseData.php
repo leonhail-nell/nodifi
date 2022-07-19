@@ -145,7 +145,8 @@ class BaseData
         ['name' => 'LenderNowFinanceDisclaimers1'],
         ['name' => 'LenderSocietyOneDisclaimers1'],
         ['name' => 'QuoteResult6'],
-        ['name' => 'AppSummary1']
+        ['name' => 'AppSummary1'],
+        ['name' => 'StepHeader3']
     ];
 
     // !! IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE SUBSCRIPTIONS ARRAY.
@@ -192,6 +193,7 @@ class BaseData
         ['side' => 'server', 'name' => 'isApplicationTypeConsumerIndividualNonBorrowingSpouse'],
         ['side' => 'client', 'name' => 'flexSaveAndRedirectAndUpdateParentStepStatus'],
         ['side' => 'server', 'name' => 'b2bEnableSubmit'],
+        ['side' => 'client', 'name' => 'flexEditFlow'],
     ];
 
     // !! IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE METHOD TYPES ARRAY.

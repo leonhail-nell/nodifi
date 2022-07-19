@@ -741,6 +741,14 @@ class BaseData
             'config' => 'b2c/b2c-consumer-personal-5-people-1.json',
         ],
 
+
+        // Assister View
+        [
+            'slug' => 'assister-view-consumer-asset',
+            'description' => 'B2B full application for consumer asset loans. Assister View Flow',
+            'config' => 'b2b/assister-view-consumer-asset.json',
+        ],
+
         // FLX-7138
         // [
         //     'slug' => 'b2c-consumer-asset-5-person-1',

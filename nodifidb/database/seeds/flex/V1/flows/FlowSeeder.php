@@ -119,7 +119,10 @@ class FlowSeeder extends Seeder
 
             if (array_key_exists('redirect', $data['config']['flow'])) {
                 // * the properties on the redirect are fields on the redirect resource
-                $redirect = $flow->redirect()->create(DataHelpers::arrayKeysToCase($data['config']['flow']['redirect'], 'snake'));
+                // $redirect = $flow->redirect()->create(DataHelpers::arrayKeysToCase($data['config']['flow']['redirect'], 'snake'));
+                // * In the newimplementation value in redirect config will be save as json data in the new field
+                $redirect = DataHelpers::arrayKeysToCase($data['config']['flow']['redirect'], 'snake');
+                $flow->redirect()->create(['on_event_flow' => $redirect]);
             }
 
             // flow.steps
@@ -230,6 +233,9 @@ class FlowSeeder extends Seeder
 
                         if (isset($blockData['settings'])) {
                             foreach ($blockData['settings'] as $setting) {
+
+                                Log::debug('FlowSeeder: setting', [$setting]);
+
                                 $setting['value'] = $setting['value'] ?? '';                               
                                 $mSetting = new Setting([
                                                 'name' 		=> $setting['name'],
@@ -239,11 +245,17 @@ class FlowSeeder extends Seeder
                                 $mSetting->block()->associate($block);
                                 $mSetting->save();
 
-                                // lets update the value of current setting if has event
-                                $setting['value'] = $this->procesSettingsWithListeners($setting['value'], $flow, $mSetting->id);
-                              //  $setting['value'] = is_array($setting['value']) ? json_encode($setting['value']) : $setting['value'];
+                                if ($setting['name'] == 'subComponents') {
+                                    // only 'subComponent' settings may have event listeners
+                                    // if they do have listeners, they go through specific processing 
+                                    // to create records for the listeners data
+                                    $setting['value'] = $this->procesSettingsWithListeners($setting['value'], $flow, $mSetting->id);
+                                }
+
                                 $mSetting->value = $setting['value'];
+
                                 $mSetting->save();
+
                             }
                         }
                     }
@@ -264,7 +276,7 @@ class FlowSeeder extends Seeder
 
         if (!is_array($settingValue))
             return $settingValue;
-
+        
         $valueConfig = [];
         foreach($settingValue as $value) {
             // one property tha has event listener it should be array of data

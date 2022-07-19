@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Models\Flex;
+use Log;
 
 class Flow extends FlexModel
 {
@@ -108,6 +109,9 @@ class Flow extends FlexModel
 
     public static function configuration($id = null)
     {
+
+        Log::debug('Flow::configuration - start...', ['flow_id' => $id]);
+
         $config = [];
         $flows = ($id) ? [Flow::find($id)] : Flow::all();
     
@@ -133,6 +137,13 @@ class Flow extends FlexModel
                 'on-complete-flow' => $redirect->on_complete_flow ?? null,
                 'on-request-completed-flow'   => $redirect->on_request_completed_flow ?? null,
             ];
+
+            // if the on_event_flow has value it means this is the new implementation
+            // so we jus overwrite the values of redirects
+            if (!empty( $redirect->on_event_flow)) {
+                $config['flow']['redirect'] = $redirect->on_event_flow;
+            }
+    
 
             $steps = $flow->steps()->orderBy('index')->get();
 
@@ -208,8 +219,8 @@ class Flow extends FlexModel
                             $block_config['listeners'][] = $listenerConfig;
                         }
 
-
                         $settings = $block->settings()->get();
+
                         foreach ($settings as $setting) {
                             // default value
                             $settingValue =  $setting->value;
@@ -218,7 +229,19 @@ class Flow extends FlexModel
                             $values = json_decode($settingValue, true);
                             $settingConfig = [];
                             if(is_array($values) && count($values) > 0) {
-                                foreach($values as $value) {
+                                
+                                foreach($values as $key => $value) {
+
+                                    // if $key is integer meaning its an array of json objects but if not its  a direct json object
+                                    // if its an direct object lets just skip this loop and use the values as is
+                                    // in old config values is either string or a json object 
+                                    // but in the new implementation its either string or array of json object
+
+                                    if (!is_int($key)) {
+                                        $settingConfig = $values;
+                                        break;
+                                    }
+
                                     if (!empty($value['listeners']) && intval($value['listeners']) > 0) {
                                         $listenerConfig = SELF::constructListenerConfig($setting, $value['listeners']);
                                         $value['listeners'] = $listenerConfig;
