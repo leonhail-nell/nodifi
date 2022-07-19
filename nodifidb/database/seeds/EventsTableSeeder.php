@@ -149,6 +149,10 @@ class EventsTableSeeder extends Seeder
                 'id'   => 28,
                 'name' => 'components.click',
             ],
+            [
+                'id'   => 29,
+                'name' => 'run.assisterSubmit',
+            ],
         ];
     }
 

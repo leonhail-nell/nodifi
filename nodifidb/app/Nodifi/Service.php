@@ -4,6 +4,7 @@ namespace App\Nodifi;
 
 use App\Events\Services\TriggeredService;
 use App\Http\Helpers\CommonHelpers;
+use App\Http\Helpers\JsonApi\Resources;
 use Exception;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Event;
@@ -243,9 +244,13 @@ abstract class Service
             return;
         }
 
+        if (!blank($this->data('data.application'))) {
+            $application = Resources::getClass('applications')::firstWhere('guid', $this->data('data.application'));
+        }
+
         $service = Str::camel($this->name);
 
-        Event::dispatch(new TriggeredService("run.{$service}"));
+        Event::dispatch(new TriggeredService("run.{$service}", $application ?? null));
     }
 
     protected function requestId(): string
