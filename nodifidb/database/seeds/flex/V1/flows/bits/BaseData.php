@@ -798,6 +798,48 @@ class BaseData
             'config' => 'assister/assister-edit-consumer-asset.json',
         ],
 
+        [
+            'slug' => 'assister-edit-consumer-personal',
+            'description' => 'B2C full application for consumer asset loans finances sub flow. Assister Edit Flow',
+            'config' => 'assister/assister-edit-consumer-personal.json',
+        ],
+
+        [
+            'slug' => 'assister-edit-commercial-asset',
+            'description' => 'B2B full application for commercial asset loans. Assister Edit Flow',
+            'config' => 'assister/assister-edit-commercial-asset.json',
+        ],
+
+        [
+            'slug' => 'assister-edit-commercial-funding',
+            'description' => 'B2B full application for commercial business funding loans. Assister Edit Flow',
+            'config' => 'assister/assister-edit-commercial-funding.json',
+        ],
+
+        [
+            'slug' => 'assister-edit-commercial-individual-asset',
+            'description' => 'B2B full application for commercial asset loans where primary applicant is an individual (e.g. Sole Trader or PAYG Chattel Mortgage). Assister Edit Flow',
+            'config' => 'assister/assister-edit-commercial-individual-asset.json',
+        ],
+
+        [
+            'slug' => 'assister-edit-commercial-individual-funding',
+            'description' => 'B2B full application for commercial business funding loans where primary applicant is an individual (e.g. Sole Trader or PAYG Chattel Mortgage). Assister Edit Flow',
+            'config' => 'assister/assister-edit-commercial-individual-funding.json',
+        ],
+
+        [
+            'slug' => 'assister-edit-consumer-personal-bid',
+            'description' => 'B2B full application for consumer personal loans (BID). Assister Edit Flow',
+            'config' => 'assister/assister-edit-consumer-personal-bid.json',
+        ],
+
+        [
+            'slug' => 'assister-edit-consumer-asset-bid',
+            'description' => 'B2B full application for consumer asset loans (BID). Assister Edit Flow',
+            'config' => 'assister/assister-edit-consumer-asset-bid.json',
+        ],
+
 
         // FLX-7138
         // [

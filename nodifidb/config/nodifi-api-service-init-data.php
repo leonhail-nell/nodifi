@@ -119,6 +119,34 @@ return [
             'default' => 'assister-edit-consumer-asset'
         ],
 
+        'assister-edit-consumer-personal' => [
+            'default' => 'assister-edit-consumer-personal'
+        ],
+
+        'assister-edit-commercial-asset' => [
+            'default' => 'assister-edit-commercial-asset'
+        ],
+
+        'assister-edit-commercial-funding' => [
+            'default' => 'assister-edit-commercial-funding'
+        ],
+
+        'assister-edit-commercial-individual-asset' => [
+            'default' => 'assister-edit-commercial-individual-asset'
+        ],
+
+        'assister-edit-commercial-individual-funding' => [
+            'default' => 'assister-edit-commercial-individual-funding'
+        ],
+
+        'assister-edit-consumer-personal-bid' => [
+            'default' => 'assister-edit-consumer-personal-bid'
+        ],
+
+        'assister-edit-consumer-asset-bid' => [
+            'default' => 'assister-edit-consumer-asset-bid'
+        ],
+
     ],
 
     /**
