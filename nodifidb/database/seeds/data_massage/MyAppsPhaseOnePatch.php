@@ -150,14 +150,22 @@ class MyAppsPhaseOnePatch extends Seeder
         //lets clean the lender value and make it a kebab case
         $lender = strtolower(DataHelpers::toKebabCase( $this->toCorrectFormat($lenderVal)));
 
+        // lets just make sure on other lender
+        $lender = str_replace(['a-f-s', 'a-n-z', '-p-l'], ['afs', 'anz', ''], $lender);
+
         if (!$isAsset && in_array($lender, ['-society-one' ,  '-now-finance', '-plenti'] )) 
             $prefix = 'api-personal';
+        
+        //special case
+        if (!$isAsset && $lender == '-wisr')
+            $prefix = 'nod-personal';
 
         if (empty($this->lenderQuoteAlgoData))
             $this->lenderQuoteAlgoData = Resources::getModel('lender-quote-algorithms')->get();
 
         $data =  $this->lenderQuoteAlgoData->where('slug', $prefix . $lender)->first();
-        return $data->slug;
+        $this->command->info($prefix . $lender );
+        return $data->slug ;
     }
 
     /**
