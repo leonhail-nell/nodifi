@@ -116,15 +116,15 @@ class MyAppsPhaseOnePatch extends Seeder
         // now time insert assister-submission
         $subsQuery =  DB::table('subs as s')->select(
                             's.application_id',
-                            DB::raw('1 as assiter_id'), // for now id is one since we only have 1 assister
+                            DB::raw('1 as assiter_id'), // for now id is 1 since all assister for now is nodifi and id of nodifi is 1
                             DB::raw('1 as active'), // set default active
                             DB::raw("CONCAT( '{\"sf_lead\":\"', IFNULL(sf_lead, ''), '\",\"sf_scenario\": \"', IFNULL(sf_scenario, '') ,'\",\"sf_opportunity\": \"', IFNULL(sf_opportunity, ''), '\"}') AS 'external_data'")
                         )
                         ->join('loans as l',  's.application_id', '=', 'l.application_id')
                         ->leftJoin('assister_submissions as a', 's.application_id', '=', 'a.application_id')
-                        ->where('submit_to_lender', '=', 'nodifi')
-                        ->whereNull('a.application_id')
-                        ->whereNotNull('sf_lead');
+                        ->where('submit_to_lender', '=', 'nodifi') // make sure we only insert record considered as assister
+                        ->whereNull('a.application_id') // only application that are not present in the assiter_submission table
+                        ->whereNotNull('sf_lead'); // sf_lead that have values are considered submitted to assister
 
         $result = DB::table('assister_submissions')->insertUsing(
             ['application_id', 'assister_id', 'active', 'external_data'],  $subsQuery);
