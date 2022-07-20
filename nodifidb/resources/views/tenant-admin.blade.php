@@ -157,7 +157,13 @@
 			                </tr>
 		                </table>
 	                </div>
-	                
+
+	                @if (session()->has('message'))
+	                  <div class="alert alert-success">
+	                    {!! session('message') !!}
+	                  </div>
+	                @endif
+
 	                <div class="title m-b-md">
 	                    Tenant List
 	                </div>
