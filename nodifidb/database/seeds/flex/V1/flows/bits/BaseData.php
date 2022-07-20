@@ -791,6 +791,14 @@ class BaseData
             'config' => 'assister/assister-view-consumer-asset-bid.json',
         ],
 
+        // Assister Edit
+        [
+            'slug' => 'assister-edit-consumer-asset',
+            'description' => 'B2B full application for consumer asset loans. Assister Edit Flow',
+            'config' => 'assister/assister-edit-consumer-asset.json',
+        ],
+
+
         // FLX-7138
         // [
         //     'slug' => 'b2c-consumer-asset-5-person-1',

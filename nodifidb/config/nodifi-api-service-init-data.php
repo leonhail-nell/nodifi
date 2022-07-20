@@ -114,6 +114,11 @@ return [
         'assister-view-consumer-asset-bid' => [
             'default' => 'assister-view-consumer-asset-bid'
         ],
+
+        'assister-edit-consumer-asset' => [
+            'default' => 'assister-edit-consumer-asset'
+        ],
+
     ],
 
     /**
