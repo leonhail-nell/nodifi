@@ -53,14 +53,6 @@ class MyAppsPhaseOnePatch extends Seeder
     }
 
     /**
-     * This will update the submit_to_lender value
-     * into lender_quote_algorithms.slug
-     */
-    private function updateSubmitToLenderValue() {
-        // if nodifi value update loan.target to assister and create assister submission record
-    }
-
-    /**
      * this will update the selected_lender_quote_algorithm_slug 
      */
     private function updateSelectedLenderQuoteAlgoSlug() {
