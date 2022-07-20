@@ -2,10 +2,9 @@
 
 namespace App\Models\Application;
 
-use App\Models\JsonFieldModel;
 use Illuminate\Database\Eloquent\Model;
 
-class AssisterSubmission extends JsonFieldModel
+class AssisterSubmission extends Model
 {
     protected $fillable = [
         'active',
@@ -72,6 +71,13 @@ class AssisterSubmission extends JsonFieldModel
     public static function foreignKeyName()
     {
         return Self::FOREIGN_KEY_NAME;
+    }
+
+    public function setExternalDataAttribute($value)
+    {
+        $this->attributes['external_data'] = json_encode(
+            array_replace_recursive($this->external_data ?? [], $value)
+        );
     }
 
 }
