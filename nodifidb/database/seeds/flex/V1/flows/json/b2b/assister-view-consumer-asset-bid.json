@@ -80,9 +80,7 @@
 									"component": {
 										"name": "BidEditor1"
 									},
-									"subscriptions": [
-										"Stepable"
-									],
+									"subscriptions": [],
 									"settings": [
 										{
 											"name": "permissions",
@@ -243,9 +241,7 @@
 									"component": {
 										"name": "PurchaseEditor5"
 									},
-									"subscriptions": [
-										"Stepable"
-									],
+									"subscriptions": [],
 									"settings": [
 										{
 											"name": "permissions",
@@ -406,9 +402,7 @@
 									"component": {
 										"name": "ApplicantEditor1"
 									},
-									"subscriptions": [
-										"Stepable"
-									],
+									"subscriptions": [],
 									"settings": [
 										{
 											"name": "permissions",
@@ -569,9 +563,7 @@
 									"component": {
 										"name": "ResidentialHistoryEditor2"
 									},
-									"subscriptions": [
-										"Stepable"
-									],
+									"subscriptions": [],
 									"settings": [
 										{
 											"name": "permissions",
@@ -732,9 +724,7 @@
 									"component": {
 										"name": "FinancialObjectsEditor1"
 									},
-									"subscriptions": [
-										"Stepable"
-									],
+									"subscriptions": [],
 									"settings": [
 										{
 											"name": "permissions",

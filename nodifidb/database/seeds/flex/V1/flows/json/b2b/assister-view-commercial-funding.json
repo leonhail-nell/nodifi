@@ -80,9 +80,7 @@
 									"component": {
 										"name": "LoanEditor2"
 									},
-									"subscriptions": [
-										"Stepable"
-									],
+									"subscriptions": [],
 									"settings": [
 										{
 											"name": "permissions",
@@ -243,9 +241,7 @@
 									"component": {
 										"name": "RoleEditor1"
 									},
-									"subscriptions": [
-										"Stepable"
-									],
+									"subscriptions": [],
 									"settings": [
 										{
 											"name": "permissions",
@@ -406,9 +402,7 @@
 									"component": {
 										"name": "ResidentialHistoryEditor2"
 									},
-									"subscriptions": [
-										"Stepable"
-									],
+									"subscriptions": [],
 									"settings": [
 										{
 											"name": "permissions",
@@ -569,9 +563,7 @@
 									"component": {
 										"name": "FinancialObjectsEditor1"
 									},
-									"subscriptions": [
-										"Stepable"
-									],
+									"subscriptions": [],
 									"settings": [
 										{
 											"name": "permissions",
@@ -732,13 +724,11 @@
 									"component": {
 										"name": "ReferenceEditor1"
 									},
-									"subscriptions": [
-										"Stepable"
-									],
+									"subscriptions": [],
 									"settings": [
 										{
 											"name": "permissions",
-											"value": "-R--",
+											"value": "-RU-",
 											"context": "component"
 										}
 									]
