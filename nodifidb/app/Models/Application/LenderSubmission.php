@@ -36,6 +36,10 @@ class LenderSubmission extends Model
     public $baseRoute = 'lender_submissions';
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'lender_submission_id';
+    
+    const EVENTS = [
+        'submitted'   => 'run.lenderSubmit',
+    ];
 
     /*
     * ****************************************

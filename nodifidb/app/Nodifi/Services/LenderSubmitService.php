@@ -33,11 +33,9 @@ class LenderSubmitService extends Service
 
         abort_if($this->application->target != self::APP_DEFAULT_TARGET, 422, 'Cannot submit the application to lender.');
 
-        if (! $this->application->lenderSubmissions()->exists()) {
-            $this->createLenderSubmission($lender);
-        }
+        abort_if($this->hasActiveLenderSubmission(), 422, 'Cannot submit the application with existing active '.$this->data('data.lender').' lender submission.');
 
-        abort_if($this->canResubmit($lender), 422, 'Cannot re-submit the application with existing active '.$this->data('data.lender').' lender submission.');
+        $this->createLenderSubmission($lender);
 
         // $this->updateApplicationTarget();
 
@@ -78,11 +76,10 @@ class LenderSubmitService extends Service
         $lenderSub->save();
     }
 
-    private function canResubmit($assister)
+    private function hasActiveLenderSubmission()
     {
         return $this->application->lenderSubmissions()
-        ->with('lender')
-        ->where('active', 1)
-        ->exists();
+                ->where('active', 1)
+                ->exists();
     }
 }

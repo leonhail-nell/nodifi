@@ -10,6 +10,7 @@ use App\Models\Application\Event;
 use App\Models\Application\EventLog;
 use App\Models\Application\Group;
 use App\Models\Application\Lead;
+use App\Models\Application\LenderSubmission;
 use App\Models\Flex\FlowStatus;
 use App\User;
 use Illuminate\Support\Facades\Auth;
@@ -44,7 +45,9 @@ class EventLogController extends Controller
             case AssisterSubmission::EVENTS['submitted']:
                 $this->store(['application' => $event->application]);
                 break;
-
+            case LenderSubmission::EVENTS['submitted']:
+                $this->store(['application' => $event->application]);
+                break;
             case Application::EVENTS['submitted']:
 
                 $this->store(['application' => $event->application, 'flow' => $event->flow, 'user' => $event->user, 'client' => $event->client, 'ip' => $event->ip]);

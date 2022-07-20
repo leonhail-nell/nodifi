@@ -6,7 +6,6 @@ use App\Http\Controllers\EmailController;
 use App\Http\Helpers\LenderHelpers;
 use App\Models\Application\Application;
 use App\Models\Application\Lender;
-use App\Models\Application\LenderSubmission;
 use App\Nodifi\Facades\NodifiData;
 use GuzzleHttp\Client;
 use Illuminate\Support\Facades\App;
@@ -177,12 +176,11 @@ abstract class BaseApi
     protected function saveReferenceId($responseId)
     {
         if (! empty($responseId)) {
-            $LenderSubmission = new LenderSubmission;
-            $LenderSubmission->application()->associate($this->application);
-            $LenderSubmission->lender()->associate($this->lender);
-            $LenderSubmission->active = 1;
-            $LenderSubmission->external_reference = $responseId ?? null;
-            $LenderSubmission->save();
+            $this->application->lenderSubmissions()
+                ->where('active', 1)
+                ->update([
+                    'external_reference' => $responseId ?? null,
+                ]);
         } else {
             Log::error('Unable to save external reference ID', [
                 'lender' => $this->lenderSlug,
