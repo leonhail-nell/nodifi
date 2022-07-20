@@ -136,7 +136,7 @@
 				                <td>
 				                    <h1>{{ config('app.name') }}
 					                    <span class="base-domain">{{ config('tenancy.central_domain') }}</span>
-					                    <span class="badge">{{ config('app.env') }}</span>
+					                    <span class="badge">{{ app()->environment() }}</span>
 					                </h1>
 				                </td>
 				                <td style="text-align: right;">
@@ -145,14 +145,14 @@
 					                <!-- <a style="font-size: 18px; font-weight:bold;" href="api/docs/v1" >API Docs</a> -->
 				                </td>
 	
-	                      @if (config('app.env') != 'local')
+	                      @unless (app()->isLocal())
 	                        <td style="text-align: right;">
 	                          <form action="{{ url('logout') }}" method="POST">
 	                            {{ csrf_field() }}
 	                            <button type="submit" class="btn submit-btn-tertiary">Logout</button>
 	                          </form>
 	                        </td>
-	                      @endif
+	                      @endunless
 	
 			                </tr>
 		                </table>
