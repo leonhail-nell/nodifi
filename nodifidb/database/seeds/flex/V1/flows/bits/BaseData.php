@@ -746,49 +746,49 @@ class BaseData
         [
             'slug' => 'assister-view-consumer-asset',
             'description' => 'B2B full application for consumer asset loans. Assister View Flow',
-            'config' => 'b2b/assister-view-consumer-asset.json',
+            'config' => 'assister/assister-view-consumer-asset.json',
         ],
 
         [
             'slug' => 'assister-view-consumer-personal',
             'description' => 'B2C full application for consumer asset loans finances sub flow. Assister View Flow',
-            'config' => 'b2b/assister-view-consumer-personal.json',
+            'config' => 'assister/assister-view-consumer-personal.json',
         ],
 
         [
             'slug' => 'assister-view-commercial-asset',
             'description' => 'B2B full application for commercial asset loans. Assister View Flow',
-            'config' => 'b2b/assister-view-commercial-asset.json',
+            'config' => 'assister/assister-view-commercial-asset.json',
         ],
 
         [
             'slug' => 'assister-view-commercial-funding',
             'description' => 'B2B full application for commercial business funding loans. Assister View Flow',
-            'config' => 'b2b/assister-view-commercial-funding.json',
+            'config' => 'assister/assister-view-commercial-funding.json',
         ],
 
         [
             'slug' => 'assister-view-commercial-individual-asset',
             'description' => 'B2B full application for commercial asset loans where primary applicant is an individual (e.g. Sole Trader or PAYG Chattel Mortgage). Assister View Flow',
-            'config' => 'b2b/assister-view-commercial-individual-asset.json',
+            'config' => 'assister/assister-view-commercial-individual-asset.json',
         ],
 
         [
             'slug' => 'assister-view-commercial-individual-funding',
             'description' => 'B2B full application for commercial business funding loans where primary applicant is an individual (e.g. Sole Trader or PAYG Chattel Mortgage). Assister View Flow',
-            'config' => 'b2b/assister-view-commercial-individual-funding.json',
+            'config' => 'assister/assister-view-commercial-individual-funding.json',
         ],
 
         [
             'slug' => 'assister-view-consumer-personal-bid',
             'description' => 'B2B full application for consumer personal loans (BID). Assister View Flow',
-            'config' => 'b2b/assister-view-consumer-personal-bid.json',
+            'config' => 'assister/assister-view-consumer-personal-bid.json',
         ],
 
         [
             'slug' => 'assister-view-consumer-asset-bid',
             'description' => 'B2B full application for consumer asset loans (BID). Assister View Flow',
-            'config' => 'b2b/assister-view-consumer-asset-bid.json',
+            'config' => 'assister/assister-view-consumer-asset-bid.json',
         ],
 
         // FLX-7138
