@@ -128,7 +128,9 @@ class MyAppsPhaseOnePatch extends Seeder
                             DB::raw('1 as active'), // set default active
                             DB::raw("CONCAT( '{\"sf_lead\":\"', IFNULL(sf_lead, ''), '\",\"sf_scenario\": \"', IFNULL(sf_scenario, '') ,'\",\"sf_opportunity\": \"', IFNULL(sf_opportunity, ''), '\"}') AS 'external_data'")
                         )
+                        ->join('loans as l',  's.application_id', '=', 'l.application_id')
                         ->leftJoin('assister_submissions as a', 's.application_id', '=', 'a.application_id')
+                        ->where('submit_to_lender', '=', 'nodifi')
                         ->whereNull('a.application_id')
                         ->whereNotNull('sf_lead');
 
