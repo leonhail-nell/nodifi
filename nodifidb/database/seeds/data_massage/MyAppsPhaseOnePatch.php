@@ -164,7 +164,6 @@ class MyAppsPhaseOnePatch extends Seeder
             $this->lenderQuoteAlgoData = Resources::getModel('lender-quote-algorithms')->get();
 
         $data =  $this->lenderQuoteAlgoData->where('slug', $prefix . $lender)->first();
-        $this->command->info($prefix . $lender );
         return $data->slug ;
     }
 
