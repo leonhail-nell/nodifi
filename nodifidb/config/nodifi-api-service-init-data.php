@@ -86,6 +86,34 @@ return [
         'assister-view-consumer-asset' => [
             'default' => 'assister-view-consumer-asset'
         ],
+
+        'assister-view-consumer-personal' => [
+            'default' => 'assister-view-consumer-personal'
+        ],
+
+        'assister-view-commercial-asset' => [
+            'default' => 'assister-view-commercial-asset'
+        ],
+
+        'assister-view-commercial-funding' => [
+            'default' => 'assister-view-commercial-funding'
+        ],
+
+        'assister-view-commercial-individual-asset' => [
+            'default' => 'assister-view-commercial-individual-asset'
+        ],
+
+        'assister-view-commercial-individual-funding' => [
+            'default' => 'assister-view-commercial-individual-funding'
+        ],
+
+        'assister-view-consumer-personal-bid' => [
+            'default' => 'assister-view-consumer-personal-bid'
+        ],
+
+        'assister-view-consumer-asset-bid' => [
+            'default' => 'assister-view-consumer-asset-bid'
+        ],
     ],
 
     /**

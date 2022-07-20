@@ -113,7 +113,7 @@
 									"settings": [
 										{
 											"name": "showConvertAppButton",
-											"value": 1,
+											"value": 0,
 											"context": "component"
 										}
 									]
@@ -276,7 +276,7 @@
 									"settings": [
 										{
 											"name": "showConvertAppButton",
-											"value": 1,
+											"value": 0,
 											"context": "component"
 										}
 									]
@@ -439,7 +439,7 @@
 									"settings": [
 										{
 											"name": "showConvertAppButton",
-											"value": 1,
+											"value": 0,
 											"context": "component"
 										}
 									]
@@ -602,7 +602,7 @@
 									"settings": [
 										{
 											"name": "showConvertAppButton",
-											"value": 1,
+											"value": 0,
 											"context": "component"
 										}
 									]
@@ -765,7 +765,7 @@
 									"settings": [
 										{
 											"name": "showConvertAppButton",
-											"value": 1,
+											"value": 0,
 											"context": "component"
 										}
 									]
