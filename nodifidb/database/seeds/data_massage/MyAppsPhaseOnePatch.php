@@ -1,0 +1,176 @@
+<?php
+
+use App\Http\Helpers\DataHelpers;
+use App\Http\Helpers\JsonApi\Resources;
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
+
+use App\Http\Helpers\LenderHelpers;
+
+
+/**
+ *  Seeder to update current records into new table schema
+ *  in line with the Myapps 2 feature
+ *  https://positivegroup.atlassian.net/browse/FLEX1-6900.
+ *
+ *  php artisan  tenants:seed --class=MyAppsPhaseOnePatch --tenants={TENANTGUID}
+ */
+class MyAppsPhaseOnePatch extends Seeder
+{
+
+    private $lenderQuoteAlgoData = null;
+
+    /**
+     * Run the database seeds.
+     *
+     * @return void
+     */
+    public function run()
+    {
+        $this->command->info(
+            "Start running Myapps 2 Phase 1 patch script"
+        );
+            $this->updateMappedFields();
+            $this->updateSelectedLenderQuoteAlgoSlug();
+
+    }
+
+    /** 
+     * this will just update the new fields with
+     * the value of old fields. Affect all records
+     */
+    private function updateMappedFields() {
+      $result =  DB::table('loans')->update([
+            'requested_term_months'          => DB::raw('quoted_term_months'),
+            'requested_payment_terms'        => DB::raw('quoted_payment_terms'),
+            'requested_balloon'              => DB::raw('quoted_balloon'),
+            'requested_required_loan_amount' => DB::raw('lead_loan_amount')
+        ]);
+
+        $this->command->info(
+            "$result total records affected on updating fields: requested_term_months,  requested_payment_terms, requested_balloon, requested_required_loan_amount"
+        );
+    }
+
+    /**
+     * This will update the submit_to_lender value
+     * into lender_quote_algorithms.slug
+     */
+    private function updateSubmitToLenderValue() {
+        // if nodifi value update loan.target to assister and create assister submission record
+    }
+
+    /**
+     * this will update the selected_lender_quote_algorithm_slug 
+     */
+    private function updateSelectedLenderQuoteAlgoSlug() {
+        // let set all target to Lender as default
+        $result = DB::table('applications')->update(['target'  => 'Lender']);
+
+        $this->command->info(
+            "$result total application records affected set to Lender"
+        );
+
+        // now lets update the target to Assister if loan.submit_to_lender = nodifi
+        $result =  DB::table('applications as a')
+            ->join('loans as ln', 'a.id', '=', 'ln.application_id')
+            ->where('ln.submit_to_lender','=', 'nodifi')
+            ->update(['a.target' => 'Assister']);
+
+        $this->command->info(
+            "$result total application records affected set to Assister"
+        );
+
+        // lets update selected_lender_quote_algorithm_slug base on the quoted_lender_selected
+        // lets get all values in quoted_lender_selected
+        $quoteLenders =  DB::table('loans')
+                        ->select('quoted_lender_selected')
+                        ->groupBy('quoted_lender_selected')
+                        ->get();
+
+        foreach($quoteLenders as $oldLender) {
+             if (empty($oldLender->quoted_lender_selected))
+                continue;
+
+            $quotedLenderSlug = $this->getLendersData($oldLender->quoted_lender_selected);
+
+            // lets make sure it not empty
+            if (empty($quotedLenderSlug))
+                continue;
+
+            // for now lets just update regardless if personal or asset
+            $result =  DB::table('loans')
+                ->where('quoted_lender_selected','=', $oldLender->quoted_lender_selected)
+                ->update(['selected_lender_quote_algorithm_slug' => $quotedLenderSlug]);
+            
+            $this->command->info(
+                    "$result records updated in selected_lender_quote_algorithm_slug which are {$oldLender->quoted_lender_selected} into {$quotedLenderSlug}"
+                );
+        }
+
+        // during the update above all consider as all plenti is api-personal-plenti
+        // this time we will update those wiht purchase and make it nod-asset-plenti 
+        $result = DB::table('loans as l')
+            ->join('purchases as p', 'l.application_id', '=', 'p.application_id')
+            ->where('p.kind_id', '<>', '')
+            ->orWhereNotNull('p.kind_id')
+            ->update(['selected_lender_quote_algorithm_slug' => 'nod-asset-plenti']);
+        
+            $this->command->info(
+                "$result records updated in selected_lender_quote_algorithm_slug which are nod-asset-plenti"
+            );
+
+
+        // now time insert assister-submission
+        $subsQuery =  DB::table('subs as s')->select(
+                            's.application_id',
+                            DB::raw('1 as assiter_id'), // for now id is one since we only have 1 assister
+                            DB::raw('1 as active'), // set default active
+                            DB::raw("CONCAT( '{\"sf_lead\":\"', IFNULL(sf_lead, ''), '\",\"sf_scenario\": \"', IFNULL(sf_scenario, '') ,'\",\"sf_opportunity\": \"', IFNULL(sf_opportunity, ''), '\"}') AS 'external_data'")
+                        )
+                        ->leftJoin('assister_submissions as a', 's.application_id', '=', 'a.application_id')
+                        ->whereNull('a.application_id')
+                        ->whereNotNull('sf_lead');
+
+        $result = DB::table('assister_submissions')->insertUsing(
+            ['application_id', 'assister_id', 'active', 'external_data'],  $subsQuery);
+
+        $this->command->info(
+            "$result records inserted in assister_submissions"
+        );
+
+        // finally we update the reference, we dont what to load so much join so we run it separately
+        DB::table('assister_submissions as a')
+            ->join('applications as p', 'a.application_id', '=', 'p.id')
+            ->update(['external_reference' => DB::raw('guid')]);
+        
+
+    }
+
+    /**
+     * get the lender information form lender algo table
+     */
+    private function getLendersData($lenderVal , $isAsset = FALSE) {
+        $prefix = $isAsset ? 'api-personal' : 'nod-asset';
+
+        //lets clean the lender value and make it a kebab case
+        $lender = strtolower(DataHelpers::toKebabCase( $this->toCorrectFormat($lenderVal)));
+
+        if (!$isAsset && in_array($lender, ['-society-one' ,  '-now-finance', '-plenti'] )) 
+            $prefix = 'api-personal';
+
+        if (empty($this->lenderQuoteAlgoData))
+            $this->lenderQuoteAlgoData = Resources::getModel('lender-quote-algorithms')->get();
+
+        $data =  $this->lenderQuoteAlgoData->where('slug', $prefix . $lender)->first();
+        return $data->slug;
+    }
+
+    /**
+     * there are old values that are camelcase lets
+     * put it back to correct form
+     */
+    private function toCorrectFormat($value) {
+        return ucwords(implode(' ',preg_split('/(?=[A-Z])/', $value)));
+    }
+}
