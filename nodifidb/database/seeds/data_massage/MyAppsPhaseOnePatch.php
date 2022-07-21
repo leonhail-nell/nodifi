@@ -118,7 +118,9 @@ class MyAppsPhaseOnePatch extends Seeder
                             's.application_id',
                             DB::raw('1 as assiter_id'), // for now id is 1 since all assister for now is nodifi and id of nodifi is 1
                             DB::raw('1 as active'), // set default active
-                            DB::raw("CONCAT( '{\"sf_lead\":\"', IFNULL(sf_lead, ''), '\",\"sf_scenario\": \"', IFNULL(sf_scenario, '') ,'\",\"sf_opportunity\": \"', IFNULL(sf_opportunity, ''), '\"}') AS 'external_data'")
+                            DB::raw("CONCAT( '{\"sf_lead\":\"', IFNULL(sf_lead, ''), '\",\"sf_scenario\": \"', IFNULL(sf_scenario, '') ,'\",\"sf_opportunity\": \"', IFNULL(sf_opportunity, ''), '\",\"application_number\": \"', IFNULL(application_number, ''), '\"}') AS 'external_data'"),
+                            DB::raw('NOW() as created_at'),
+                            DB::raw('NOW() as updated_at')
                         )
                         ->join('loans as l',  's.application_id', '=', 'l.application_id')
                         ->leftJoin('assister_submissions as a', 's.application_id', '=', 'a.application_id')
@@ -127,7 +129,7 @@ class MyAppsPhaseOnePatch extends Seeder
                         ->whereNotNull('sf_lead'); // sf_lead that have values are considered submitted to assister
 
         $result = DB::table('assister_submissions')->insertUsing(
-            ['application_id', 'assister_id', 'active', 'external_data'],  $subsQuery);
+            ['application_id', 'assister_id', 'active', 'external_data', 'created_at', 'updated_at'],  $subsQuery);
 
         $this->command->info(
             "$result records inserted in assister_submissions"
