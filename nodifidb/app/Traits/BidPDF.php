@@ -78,7 +78,7 @@ trait BidPDF
             if ($income->people->count() > 1) {
                 $resultData[$primaryPerson][$income->id] = [
                     'Type'        => $data['type'],
-                    'Who'         => implode(', ', $income->people->pluck('first_name')->toArray()),
+                    'Who'         => $income->people->pluck('first_name')->implode(', '),
                     'Frequency'   => 'Monthly',
                     'Amount'      => '$ '.number_format($amount, 2),
                 ];
@@ -177,7 +177,7 @@ trait BidPDF
             if ($asset->people->count() > 1) {
                 $resultData[$primaryPerson][$asset->id] = [
                     'Type'      => Helpers::getKindNames($asset),
-                    'Who'       => implode(', ', $asset->people->pluck('first_name')->toArray()),
+                    'Who'       => $asset->people->pluck('first_name')->implode(', '),
                     'Value'     => '$ '.number_format($asset->asset_value, 2),
                 ];
             } else {
@@ -213,7 +213,7 @@ trait BidPDF
             if ($liability->people->count() > 1) {
                 $resultData[$primaryPerson][$liability->id] = [
                     'Type'                      => Helpers::getKindNames($liability),
-                    'Who'                       => implode(', ', $liability->people->pluck('first_name')->toArray()),
+                    'Who'                       => $liability->people->pluck('first_name')->implode(', '),
                     'Financial Institution'     => $liability->financial_institution,
                     'Amount Owing'              => '$ '.number_format($liability->amount_owing, 2),
                     'Credit Limit'              => '$ '.number_format($liability->credit_limit, 2),
