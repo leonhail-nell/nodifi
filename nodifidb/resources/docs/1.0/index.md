@@ -3,6 +3,7 @@
     - [Dependencies](/{{route}}/{{version}}/dependencies)
     - [Setup](/{{route}}/{{version}}/setup)
     - [Testing](/{{route}}/{{version}}/tests)
+    - [Debugging](/{{route}}/{{version}}/debugging)
     - [Console Commands](/{{route}}/{{version}}/commands)
     - [Validation Engine](/{{route}}/{{version}}/validation_engine)
     - [Postman](/{{route}}/{{version}}/postman)
