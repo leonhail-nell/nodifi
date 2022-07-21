@@ -37,12 +37,12 @@ class LenderSubmitService extends Service
 
         $this->createLenderSubmission($lender);
 
-        // $this->updateApplicationTarget();
+        $this->updateApplicationTarget();
 
-        // $lenderApiClass = new LenderApiController($lenderSlug, $application, 'SubmitApplication');
-        // $lenderApiClass->run();
+        $lenderApiClass = new LenderApiController($this->data('data.lender'), $this->application, 'SubmitApplication');
+        $lenderApiClass->run();
 
-        // Log::info('Application submitted to lender', ['application' => $this->application->id, 'lender' => $this->data('data.lender')]);
+        Log::info('Application submitted to lender', ['application' => $this->application->id, 'lender' => $this->data('data.lender')]);
     }
 
     private function validate()
