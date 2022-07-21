@@ -30,7 +30,7 @@ class AssociatePersonApplicantIncome extends LixiAction
                     'abn' => $employer->ABN ?? null,
                     'address_id' => $this->identifyAddress(optional(optional($contact)->contact)->x_Address),
                     'business_name' => ! $isPAYG ? ($employer->businessName ?? null) : null,
-                    'contact_person_direct_mobile' => ! $isPAYG ? (optional(optional(optional($contact)->contact)->mobile)->number ?? null) : null,
+                    'contact_person_direct_mobile' => ! $isPAYG ? (optional(optional(optional($contact)->contact)->mobile)->number ?: null) : null,
                     'employment_contact_phone' => $isPAYG ? optional(optional($contact)->contact)->number() : null,
                     'employer_name' => $isPAYG ? ($employer->companyName ?? null) : null,
                     'employment_contact_person' => $isPAYG ? optional($contact)->name() : null,
