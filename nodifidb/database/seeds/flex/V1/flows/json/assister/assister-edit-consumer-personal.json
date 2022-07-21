@@ -83,13 +83,7 @@
 									"subscriptions": [
 										"Stepable"
 									],
-									"settings": [
-										{
-											"name": "permissions",
-											"value": "-RU-",
-											"context": "component"
-										}
-									]
+									"settings": []
 								},
 								{
 									"component": {
@@ -246,13 +240,7 @@
 									"subscriptions": [
 										"Stepable"
 									],
-									"settings": [
-										{
-											"name": "permissions",
-											"value": "-RU-",
-											"context": "component"
-										}
-									]
+									"settings": []
 								},
 								{
 									"component": {
@@ -409,13 +397,7 @@
 									"subscriptions": [
 										"Stepable"
 									],
-									"settings": [
-										{
-											"name": "permissions",
-											"value": "-RU-",
-											"context": "component"
-										}
-									]
+									"settings": []
 								},
 								{
 									"component": {
@@ -572,13 +554,7 @@
 									"subscriptions": [
 										"Stepable"
 									],
-									"settings": [
-										{
-											"name": "permissions",
-											"value": "-RU-",
-											"context": "component"
-										}
-									]
+									"settings": []
 								},
 								{
 									"component": {
