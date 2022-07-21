@@ -66,6 +66,7 @@ trait BidPDF
     public static function getIncomes($application)
     {
         $primaryPerson = $application->primaryApplicant()->first_name;
+        $resultData = [];
         $totalIncome = 0;
         $incomes = Helpers::getResourceHasPeopleParentParts($application, 'incomes', ['people', 'kind'])
                     ->where('income_situation', '<>', 'Previous');
@@ -167,6 +168,7 @@ trait BidPDF
     public static function getAssets($application)
     {
         $primaryPerson = $application->primaryApplicant()->first_name;
+        $resultData = [];
         $totalAsset = 0;
         $assets = Helpers::getResourceHasPeopleParentParts($application, 'assets', ['people', 'kind']);
 
@@ -199,6 +201,7 @@ trait BidPDF
     public static function getLiabilities($application)
     {
         $primaryPerson = $application->primaryApplicant()->first_name;
+        $resultData = [];
         $totalAmountOwing = 0;
         $totalCreditLimit = 0;
         $totalMonthlyPayment = 0;
@@ -243,8 +246,6 @@ trait BidPDF
         $resultData['Total Amount Owing'] = '$ '.number_format($totalAmountOwing, 2);
         $resultData['Total Credit Limit'] = '$ '.number_format($totalCreditLimit, 2);
         $resultData['Monthly Total Expense'] = '$ '.number_format($totalMonthlyPayment, 2);
-
-        // dd($resultData);
 
         return $resultData;
     }
