@@ -88,6 +88,11 @@ class SendEmailTest extends TenantedTestCase
     /** @test */
     public function it_sends_correct_welcome_email()
     {
+        config([
+            'app.nodifi_cloud_protocol' => 'https',
+            'app.nodifi_cloud_domain' => 'nodifi.test',
+        ]);
+
         $data = (new EmailSender)('welcomeUsers', 'michael.dyrynda@nodifi.com.au');
 
         (new EmailController($data))->sendMail();
@@ -97,7 +102,7 @@ class SendEmailTest extends TenantedTestCase
                 && $mail->data->template === 'emails/templates/users/welcome'
                 && $mail->data->subject === 'Welcome!'
                 && $mail->data->body['tenant'] === 'Nodifi'
-                && $mail->data->body['url'] === 'https://nodifi.1nodifi.cloud';
+                && $mail->data->body['url'] === 'https://nodifi.nodifi.test';
         });
     }
 
