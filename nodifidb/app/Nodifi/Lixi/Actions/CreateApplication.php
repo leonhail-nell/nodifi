@@ -1,0 +1,28 @@
+<?php
+
+namespace App\Nodifi\Lixi\Actions;
+
+use App\Http\Helpers\JsonApi\Resources;
+use App\Models\Application\Application;
+
+class CreateApplication extends LixiAction
+{
+    public function execute(): void
+    {
+        $application = tap(Resources::getModel('applications'), function (Application $application) {
+            $application->group()->associate($this->request->input('groups.id'));
+            $application->owner()->associate($this->request->input('users.id'));
+
+            $application->save();
+
+            // Attach the request user to the application
+            $application->users()->attach($this->request->input('users.id'));
+
+            if ($this->request->user()->userSetting->attach_to_users_on_applications_created === 1) {
+                $application->users()->attach($this->request->user());
+            }
+        });
+
+        $this->setApplication($application);
+    }
+}

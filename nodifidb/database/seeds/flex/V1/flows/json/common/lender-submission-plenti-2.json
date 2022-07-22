@@ -268,6 +268,17 @@
 				"icon": "mdi-widgets",
 				"can-bypass": 0,
 				"css-class": "lender-plenti",
+				"states": {
+                    "enabled": {
+                        "methods": [
+                            {
+                                "side": "server",
+                                "name": "allPreviousStepsAreValid",
+                                "arguments": null
+                            }
+                        ]
+                    }
+                },
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [{

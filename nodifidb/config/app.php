@@ -1,5 +1,7 @@
 <?php
 
+use App\Providers\CollectionServiceProvider;
+
 return [
 
     /*
@@ -208,6 +210,8 @@ return [
         App\Http\Helpers\SalesforceApi\SalesforceServiceProvider::class,
         \SocialiteProviders\Manager\ServiceProvider::class,
         App\Providers\ValidationServiceProvider::class,
+        App\Providers\DataDogProvider::class,
+        CollectionServiceProvider::class,
 
     ],
 

@@ -51,7 +51,7 @@ return [
             'default' => 'b2b-commercial-individual-funding-5'
         ],
 
-        'b2b-commercial-individual-asset"' => [
+        'b2b-commercial-individual-asset' => [
             'default' => 'b2b-commercial-individual-asset-5'
         ],
 
@@ -70,19 +70,19 @@ return [
         'b2b-consumer-asset' => [
             'default' => 'b2b-consumer-asset-5'
         ],
-        
+
         // LENDER SUBMISSION
         'lender-submission-nowfinance' => [
             'default' => 'lender-submission-nowfinance-2',
             'asset'   => 'lender-submission-nowfinance-1'
         ],
-         
+
         'lender-submission-societyone' => [
             'default' => 'lender-submission-societyone-4',
             'asset'   => 'lender-submission-societyone-3'
         ],
     ],
-    
+
     /**
      * TERM GROUP MAP
      */
@@ -104,4 +104,3 @@ return [
     ]
 
 ];
-

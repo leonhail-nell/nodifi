@@ -247,4 +247,9 @@ abstract class Service
 
         Event::dispatch(new TriggeredService("run.{$service}"));
     }
+
+    protected function requestId(): string
+    {
+        return static::$request->header('X-Request-ID');
+    }
 }

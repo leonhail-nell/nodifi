@@ -1,0 +1,665 @@
+{
+    "Package": {
+        "@ProductionData": "No",
+        "Content": {
+            "Application": {
+                "@ProductionData": "No",
+                "Address": [
+                    {
+                        "@AustralianPostCode": "2065",
+                        "@AustralianState": "NSW",
+                        "@Country": "AU",
+                        "@Suburb": "Arncliffe",
+                        "@Type": "Standard",
+                        "@UniqueID": "xae3573c8949",
+                        "Standard": {
+                            "@StreetName": "Walker",
+                            "@StreetNumber": "10",
+                            "@StreetType": "Street"
+                        }
+                    },
+                    {
+                        "@AustralianPostCode": "2261",
+                        "@AustralianState": "NSW",
+                        "@Country": "AU",
+                        "@Suburb": "Kiama",
+                        "@Type": "Standard",
+                        "@UniqueID": "x8248da319c2",
+                        "Standard": {
+                            "@StreetName": "Quarry",
+                            "@StreetNumber": "45",
+                            "@StreetType": "Road"
+                        }
+                    },
+                    {
+                        "@AustralianPostCode": "5037",
+                        "@AustralianState": "SA",
+                        "@Country": "AU",
+                        "@Suburb": "Netley",
+                        "@Type": "Standard",
+                        "@UniqueID": "x8248da319c3",
+                        "Standard": {
+                            "@StreetName": "Marion",
+                            "@StreetNumber": "262",
+                            "@StreetType": "Road"
+                        }
+                    }
+                ],
+                "Household": [
+                    {
+                        "@SequenceNumber": 1,
+                        "@UniqueID": "HOUSEHOLD-001",
+                        "ExpenseDetails": {
+                            "LivingExpense": [
+                                {
+                                    "@Amount": 100.0,
+                                    "@Category": "Body Corporate Fees, Strata Fees and Land Tax on Owner Occupied Principal Place of Residence",
+                                    "@Frequency": "Monthly",
+                                    "@SequenceNumber": 1
+                                },
+                                {
+                                    "@Amount": 200.0,
+                                    "@Category": "Childcare",
+                                    "@Frequency": "Monthly",
+                                    "@SequenceNumber": 2
+                                },
+                                {
+                                    "@Amount": 50.0,
+                                    "@Category": "Clothing and personal care",
+                                    "@Frequency": "Monthly",
+                                    "@SequenceNumber": 3
+                                },
+                                {
+                                    "@Amount": 50.0,
+                                    "@Category": "General Basic Insurances",
+                                    "@Frequency": "Monthly",
+                                    "@SequenceNumber": 4
+                                },
+                                {
+                                    "@Amount": 300.0,
+                                    "@Category": "Groceries",
+                                    "@Frequency": "Monthly",
+                                    "@SequenceNumber": 5
+                                },
+                                {
+                                    "@Amount": 120.0,
+                                    "@Category": "Health Insurance",
+                                    "@Frequency": "Monthly",
+                                    "@SequenceNumber": 6
+                                },
+                                {
+                                    "@Amount": 400.0,
+                                    "@Category": "Higher Education, Vocational Training and Professional Fees",
+                                    "@Frequency": "Monthly",
+                                    "@SequenceNumber": 7
+                                },
+                                {
+                                    "@Amount": 1200.0,
+                                    "@Category": "Investment Property Running Costs",
+                                    "@Frequency": "Monthly",
+                                    "@SequenceNumber": 8
+                                },
+                                {
+                                    "@Amount": 100.0,
+                                    "@Category": "Medical and health",
+                                    "@Frequency": "Monthly",
+                                    "@SequenceNumber": 9
+                                },
+                                {
+                                    "@Amount": 120.0,
+                                    "@Category": "Other",
+                                    "@Frequency": "Monthly",
+                                    "@SequenceNumber": 10
+                                },
+                                {
+                                    "@Amount": 50.0,
+                                    "@Category": "Pet Care",
+                                    "@Frequency": "Monthly",
+                                    "@SequenceNumber": 11
+                                },
+                                {
+                                    "@Amount": 200.0,
+                                    "@Category": "Primary Residence Running Costs",
+                                    "@Frequency": "Monthly",
+                                    "@SequenceNumber": 12
+                                },
+                                {
+                                    "@Amount": 0.0,
+                                    "@Category": "Private Schooling and Tuition",
+                                    "@Frequency": "Monthly",
+                                    "@SequenceNumber": 13
+                                },
+                                {
+                                    "@Amount": 120.0,
+                                    "@Category": "Public or Government Primary and Secondary Education",
+                                    "@Frequency": "Monthly",
+                                    "@SequenceNumber": 14
+                                },
+                                {
+                                    "@Amount": 200.0,
+                                    "@Category": "Recreation and entertainment",
+                                    "@Frequency": "Monthly",
+                                    "@SequenceNumber": 15
+                                },
+                                {
+                                    "@Amount": 120.0,
+                                    "@Category": "Secondary Residence Running Costs",
+                                    "@Frequency": "Monthly",
+                                    "@SequenceNumber": 16
+                                },
+                                {
+                                    "@Amount": 20.0,
+                                    "@Category": "Sickness and Personal Accident Insurance, Life Insurance",
+                                    "@Frequency": "Monthly",
+                                    "@SequenceNumber": 17
+                                },
+                                {
+                                    "@Amount": 100.0,
+                                    "@Category": "Telephone, internet, pay TV and media streaming subscriptions",
+                                    "@Frequency": "Monthly",
+                                    "@SequenceNumber": 18
+                                },
+                                {
+                                    "@Amount": 50.0,
+                                    "@Category": "Transport",
+                                    "@Frequency": "Monthly",
+                                    "@SequenceNumber": 19
+                                }
+                            ],
+                            "OtherCommitment": [
+                                {
+                                    "@Amount": 0.0,
+                                    "@Category": "Board",
+                                    "@Frequency": "Monthly",
+                                    "@SequenceNumber": 1
+                                },
+                                {
+                                    "@Amount": 0.0,
+                                    "@Category": "Child and Spousal Maintenance",
+                                    "@Frequency": "Monthly",
+                                    "@SequenceNumber": 2
+                                },
+                                {
+                                    "@Amount": 2400.0,
+                                    "@Category": "Rent",
+                                    "@Frequency": "Monthly",
+                                    "@SequenceNumber": 3
+                                }
+                            ]
+                        }
+                    }
+                ],
+                "Liability": [
+                    {
+                        "@ClearingFromThisLoan": "No",
+                        "@OutstandingBalance": 450000.0,
+                        "@SequenceNumber": 1,
+                        "@Type": "Amortising Home Loan",
+                        "AccountNumber": {
+                            "@FinancialInstitution": "CBA"
+                        },
+                        "Repayment": [
+                            {
+                                "@PrincipalPayment": "Yes",
+                                "@RepaymentAmount": 3000.0,
+                                "@RepaymentFrequency": "Monthly",
+                                "@SequenceNumber": 1
+                            }
+                        ]
+                    },
+                    {
+                        "@ClearingFromThisLoan": "No",
+                        "@OutstandingBalance": 2000.0,
+                        "@SequenceNumber": 2,
+                        "@Type": "Car Loan",
+                        "AccountNumber": {
+                            "@FinancialInstitution": "NAB"
+                        },
+                        "Repayment": [
+                            {
+                                "@PrincipalPayment": "Yes",
+                                "@RepaymentAmount": 400.0,
+                                "@RepaymentFrequency": "Monthly",
+                                "@SequenceNumber": 2
+                            }
+                        ]
+                    },
+                    {
+                        "@ClearingFromThisLoan": "No",
+                        "@OutstandingBalance": 1000.0,
+                        "@SequenceNumber": 3,
+                        "@Type": "Personal Loan",
+                        "AccountNumber": {
+                            "@FinancialInstitution": "Westpac Bank"
+                        },
+                        "Repayment": [
+                            {
+                                "@PrincipalPayment": "Yes",
+                                "@RepaymentAmount": 100.0,
+                                "@RepaymentFrequency": "Monthly",
+                                "@SequenceNumber": 3
+                            }
+                        ]
+                    },
+                    {
+                        "@ClearingFromThisLoan": "No",
+                        "@OutstandingBalance": 1200.0,
+                        "@SequenceNumber": 4,
+                        "@Type": "Other Loan",
+                        "AccountNumber": {
+                            "@FinancialInstitution": "Afterpay"
+                        },
+                        "Repayment": [
+                            {
+                                "@PrincipalPayment": "Yes",
+                                "@RepaymentAmount": 600.0,
+                                "@RepaymentFrequency": "Monthly",
+                                "@SequenceNumber": 4
+                            }
+                        ]
+                    }
+                ],
+                "LoanDetails": [
+                    {
+                        "@AmountRequested": 20000.0,
+                        "@BalloonRepaymentAmount": 5000.0,
+                        "@SequenceNumber": 1,
+                        "Term": {
+                            "@TotalTermDuration": 3,
+                            "@TotalTermUnits": "Years"
+                        }
+                    }
+                ],
+                "NonRealEstateAsset": [
+                    {
+                        "@SequenceNumber": 1,
+                        "@Transaction": "Purchasing",
+                        "MotorVehicle": {
+                            "@Condition": "New"
+                        }
+                    },
+                    {
+                        "@SequenceNumber": 2,
+                        "@Transaction": "Purchasing",
+                        "ContractDetails": {
+                            "@TotalCost": 35000.0
+                        },
+                        "MotorVehicle": {
+                            "@Make": "Lexus",
+                            "@Model": "NX",
+                            "@Year": "2021"
+                        }
+                    },
+                    {
+                        "@SequenceNumber": 3,
+                        "@Type": "Motor Vehicle and Transport",
+                        "EstimatedValue": {
+                            "@Value": 1000.0
+                        }
+                    },
+                    {
+                        "@SequenceNumber": 4,
+                        "@Type": "Financial Asset",
+                        "EstimatedValue": {
+                            "@Value": 1500.0
+                        },
+                        "FinancialAsset": {
+                            "@Type": "Savings Account"
+                        }
+                    },
+                    {
+                        "@SequenceNumber": 5,
+                        "@Type": "Other",
+                        "EstimatedValue": {
+                            "@Value": 2000.0
+                        },
+                        "OtherAsset": {
+                            "@Type": "Home Contents"
+                        }
+                    },
+                    {
+                        "@SequenceNumber": 6,
+                        "@Type": "Financial Asset",
+                        "EstimatedValue": {
+                            "@Value": 45000.0
+                        },
+                        "FinancialAsset": {
+                            "@Type": "Superannuation"
+                        }
+                    },
+                    {
+                        "@SequenceNumber": 7,
+                        "@Type": "Financial Asset",
+                        "EstimatedValue": {
+                            "@Value": 1000.0
+                        },
+                        "FinancialAsset": {
+                            "@Type": "Shares and Debentures"
+                        }
+                    }
+                ],
+                "OtherIncome": [
+                    {
+                        "@GovernmentBenefitsType": "Family Allowance",
+                        "@NetAmount": 0.0,
+                        "@NetAmountFrequency": "Monthly",
+                        "@SequenceNumber": 1,
+                        "@Type": "Government Benefits"
+                    },
+                    {
+                        "@Description": "Other Income",
+                        "@NetAmount": 1000.0,
+                        "@NetAmountFrequency": "Monthly",
+                        "@SequenceNumber": 2,
+                        "@Type": "Other Income"
+                    }
+                ],
+                "PersonApplicant": [
+                    {
+                        "@ApplicantType": "Borrower",
+                        "@DateOfBirth": "1985-06-04",
+                        "@DirectorOfNonBorrowingCompany": "Yes",
+                        "@LocalTaxResident": "Yes",
+                        "@MaritalStatus": "Married",
+                        "@ResidencyStatus": "Permanently in Australia",
+                        "@SequenceNumber": 1,
+                        "@UniqueID": "x509c1d321c2811ecaaea0242a",
+                        "@x_Household": "HOUSEHOLD-001",
+                        "Contact": {
+                            "CurrentAddress": {
+                                "@HousingStatus": "Renting",
+                                "@x_ResidentialAddress": "xae3573c8949"
+                            },
+                            "EmailAddress": [
+                                {
+                                    "@Email": "john.home.email@gmail.com",
+                                    "@EmailType": "Home",
+                                    "@SequenceNumber": 1
+                                }
+                            ],
+                            "HomePhone": {
+                                "@AustralianDialingCode": "02",
+                                "@Number": "9123234"
+                            },
+                            "Mobile": {
+                                "@AustralianDialingCode": "04",
+                                "@Number": "22880122"
+                            },
+                            "PreviousAddress": {
+                                "@x_ResidentialAddress": "x8248da319c2",
+                                "Duration": {
+                                    "@Length": 1,
+                                    "@Units": "Years"
+                                }
+                            }
+                        },
+                        "Employment": [
+                            {
+                                "@SequenceNumber": 1,
+                                "PAYG": {
+                                    "@Basis": "Full Time",
+                                    "@Occupation": "Business Analyst",
+                                    "@x_Employer": "x3057822ef44",
+                                    "Duration": {
+                                        "@Length": 1,
+                                        "@Units": "Years"
+                                    },
+                                    "Income": {
+                                        "@GrossSalaryAmount": 120000.0,
+                                        "@GrossSalaryFrequency": "Yearly"
+                                    }
+                                }
+                            },
+                            {
+                                "@SequenceNumber": 2,
+                                "PAYG": {
+                                    "@Occupation": "Research Associate",
+                                    "@x_Employer": "x6bb1ac5b149",
+                                    "Duration": {
+                                        "@Length": 4,
+                                        "@Units": "Years"
+                                    }
+                                }
+                            }
+                        ],
+                        "NonBorrowingCompany": [
+                            {
+                                "@SequenceNumber": 1,
+                                "@x_NonBorrowingCompany": "x79499f8eeeb"
+                            }
+                        ],
+                        "PersonName": {
+                            "@FirstName": "John",
+                            "@MiddleNames": "Frank",
+                            "@NameTitle": "Mr",
+                            "@Surname": "Matthews"
+                        },
+                        "Privacy": {
+                            "@AllowCreditCheck": "Yes"
+                        },
+                        "ProofOfIdentity": [
+                            {
+                                "@CardNumber": "2049779123",
+                                "@DocumentNumber": "1234567890",
+                                "@DocumentType": "Australian Drivers Licence",
+                                "@SequenceNumber": 1
+                            }
+                        ]
+                    },
+                    {
+                        "@ApplicantType": "Borrower",
+                        "@DateOfBirth": "1987-05-07",
+                        "@LocalTaxResident": "Yes",
+                        "@MaritalStatus": "Married",
+                        "@ResidencyStatus": "Permanently in Australia",
+                        "@SequenceNumber": 2,
+                        "@UniqueID": "x509c626a1c2811ecaaea0242a",
+                        "Contact": {
+                            "CurrentAddress": {
+                                "@HousingStatus": "Renting",
+                                "@x_ResidentialAddress": "xae3573c8949"
+                            },
+                            "EmailAddress": [
+                                {
+                                    "@Email": "jennys.email.address@hotmail.com",
+                                    "@EmailType": "Home",
+                                    "@SequenceNumber": 1
+                                }
+                            ],
+                            "HomePhone": {
+                                "@AustralianDialingCode": "02",
+                                "@Number": "97162521"
+                            },
+                            "Mobile": {
+                                "@AustralianDialingCode": "04",
+                                "@Number": "09876544"
+                            },
+                            "PreviousAddress": {
+                                "@EndDate": "2022-06-16",
+                                "@HousingStatus": "Renting",
+                                "@StartDate": "2021-06-16",
+                                "@x_ResidentialAddress": "x8248da319c2",
+                                "Duration": {
+                                    "@Length": 1,
+                                    "@Units": "Years"
+                                }
+                            },
+                            "PriorAddress": [
+                                {
+                                    "@EndDate": "2021-06-16",
+                                    "@HousingStatus": "Renting",
+                                    "@StartDate": "2019-06-16",
+                                    "@x_ResidentialAddress": "x8248da319c3",
+                                    "Duration": {
+                                        "@Length": 2,
+                                        "@Units": "Years"
+                                    }
+                                }
+                            ]
+                        },
+                        "Employment": [
+                            {
+                                "@SequenceNumber": 3,
+                                "PAYG": {
+                                    "@Basis": "Full Time",
+                                    "@Occupation": "Administrator",
+                                    "@x_Employer": "x79499f8eeeb",
+                                    "Duration": {
+                                        "@Length": 1,
+                                        "@Units": "Years"
+                                    },
+                                    "Income": {
+                                        "@GrossSalaryAmount": 10000.0,
+                                        "@GrossSalaryFrequency": "Yearly"
+                                    }
+                                }
+                            },
+                            {
+                                "@SequenceNumber": 4,
+                                "PAYG": {
+                                    "@Occupation": "Lecturer",
+                                    "@x_Employer": "x1e24d800590",
+                                    "Duration": {
+                                        "@Length": 2,
+                                        "@Units": "Years"
+                                    }
+                                }
+                            }
+                        ],
+                        "PersonName": {
+                            "@FirstName": "Jenny",
+                            "@MiddleNames": "Jean",
+                            "@NameTitle": "Mrs",
+                            "@Surname": "Matthews"
+                        },
+                        "Privacy": {
+                            "@AllowCreditCheck": "Yes"
+                        },
+                        "ProofOfIdentity": [
+                            {
+                                "@CardNumber": "5678779123",
+                                "@DocumentNumber": "0987654321",
+                                "@DocumentType": "Australian Drivers Licence",
+                                "@SequenceNumber": 2
+                            }
+                        ]
+                    }
+                ],
+                "RealEstateAsset": [
+                    {
+                        "@PrimaryPurpose": "Investment",
+                        "@SequenceNumber": 1,
+                        "@Transaction": "Owns",
+                        "EstimatedValue": {
+                            "@Value": 120000.0
+                        },
+                        "RentalIncome": [
+                            {
+                                "@NetRentalAmount": 10000.0,
+                                "@NetRentalAmountFrequency": "Monthly",
+                                "@SequenceNumber": 1
+                            }
+                        ]
+                    },
+                    {
+                        "@PrimaryPurpose": "Owner Occupied",
+                        "@SequenceNumber": 2,
+                        "@Transaction": "Owns",
+                        "EstimatedValue": {
+                            "@Value": 650000.0
+                        }
+                    }
+                ],
+                "RelatedCompany": [
+                    {
+                        "@CompanyName": "LIXI",
+                        "@UniqueID": "x3057822ef44",
+                        "Contact": {
+                            "@Email": "stevebossman@gmail.com",
+                            "ContactPerson": {
+                                "@FirstName": "Steve",
+                                "@Surname": "Bossman"
+                            },
+                            "OfficePhone": {
+                                "@AustralianDialingCode": "02",
+                                "@Number": "98712341"
+                            }
+                        }
+                    },
+                    {
+                        "@CompanyName": "UTS",
+                        "@UniqueID": "x6bb1ac5b149",
+                        "Contact": {
+                            "@Email": "ghassan.smith@uts.gov.au",
+                            "ContactPerson": {
+                                "@FirstName": "Ghassan",
+                                "@Surname": "Smith"
+                            },
+                            "OfficePhone": {
+                                "@AustralianDialingCode": "04",
+                                "@Number": "98172312"
+                            }
+                        }
+                    },
+                    {
+                        "@CompanyName": "UTS",
+                        "@UniqueID": "x79499f8eeeb",
+                        "Contact": {
+                            "@Email": "jill.johnson@uts.gov.au",
+                            "ContactPerson": {
+                                "@FirstName": "Jill",
+                                "@Surname": "Johnson"
+                            },
+                            "OfficePhone": {
+                                "@AustralianDialingCode": "02",
+                                "@Number": "8123876981"
+                            }
+                        }
+                    },
+                    {
+                        "@CompanyName": "University of Melbourne",
+                        "@UniqueID": "x1e24d800590",
+                        "Contact": {
+                            "@Email": "tom.roger@university.of.melbourne.edu.au",
+                            "ContactPerson": {
+                                "@FirstName": "Thomas",
+                                "@Surname": "Rogers"
+                            },
+                            "OfficePhone": {
+                                "@AustralianDialingCode": "03",
+                                "@Number": "9817623"
+                            }
+                        }
+                    }
+                ]
+            }
+        },
+        "Instructions": {
+            "ApplicationInstructions": {
+                "Submit": {
+                    "@AssessmentType": "Full",
+                    "@IsAccountVariation": "No",
+                    "@IsResubmission": "No"
+                }
+            }
+        },
+        "Publisher": {
+            "@LIXICode": "LIXILIXI",
+            "@PublishedDateTime": "2021-09-24T12:26:52",
+            "Software": {
+                "@LIXICode": "LIXILIXI",
+                "@Name": "LIXI Customisable Forms"
+            }
+        },
+        "Recipient": [
+            {
+                "@LIXICode": "LIXILIXI",
+                "@SequenceNumber": 1
+            }
+        ],
+        "SchemaVersion": {
+            "@LIXITransactionType": "CAL",
+            "@LIXIVersion": "2.6.48"
+        }
+    }
+}

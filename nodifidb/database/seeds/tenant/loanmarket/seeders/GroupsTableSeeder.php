@@ -22,6 +22,14 @@ class GroupsTableSeeder extends GroupSeeder
                 'slug'                    => 'nodifi',
                 'themes'                  => [1, 2, 3],
             ],
+            [
+                'active_theme_id'         => 1,
+                'name'                    => 'Nucleus',
+                'slug'                    => 'nucleus',
+                'themes'                  => [1],
+                'can_own_applications'    => 1,
+                'group_type'              => 'Site',
+            ],
         ];
     }
 }

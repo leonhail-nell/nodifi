@@ -118,4 +118,70 @@ class GlobalHelpersTest extends TenantedTestCase
             getTokenisedUrl('https://nodifi.nodificloud.test/some/delicious/path/?some=parameter', 'the-token')
         );
     }
+
+    /** @test */
+    public function it_identifies_if_an_array_is_a_multidimensional()
+    {
+        $this->assertFalse(array_is_multidimensional(['key' => 'value']));
+        $this->assertTrue(array_is_multidimensional([
+            [
+                'key' => 'value',
+            ],
+            [
+                'another' => 'value',
+            ],
+        ]));
+    }
+
+    /** @test */
+    public function it_converts_to_an_array_of_arrays()
+    {
+        $this->assertSame([
+            ['single' => 'value'],
+        ], array_of_arrays(['single' => 'value']));
+
+        $this->assertSame([
+            ['single' => 'value'],
+        ], array_of_arrays([
+            ['single' => 'value'],
+        ]));
+
+        $this->assertSame([], array_of_arrays([]));
+        $this->assertSame([], array_of_arrays(null));
+    }
+
+    /** @test */
+    public function it_converts_an_array_to_an_array_of_objects()
+    {
+        $this->assertContainsOnlyInstancesOf(
+            ValueObject::class,
+            $collection = array_of(ValueObject::class, ['single' => 'value'])
+        );
+
+        $this->assertCount(1, $collection);
+
+        $this->assertContainsOnlyInstancesOf(
+            ValueObject::class,
+            $collection = array_of(ValueObject::class, [['single' => 'value']])
+        );
+
+        $this->assertCount(1, $collection);
+    }
+
+    /** @ttest */
+    public function it_handles_converting_an_empty_array()
+    {
+        $this->assertEmpty(array_of(ValueObject::class, null));
+        $this->assertEmpty(array_of(ValueObject::class, []));
+    }
+}
+
+class ValueObject
+{
+    protected $parameters;
+
+    public function __construct($parameters)
+    {
+        $this->parameters = $parameters;
+    }
 }
