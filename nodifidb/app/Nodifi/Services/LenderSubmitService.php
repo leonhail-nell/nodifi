@@ -8,7 +8,6 @@ use App\Models\Application\Lender;
 use App\Models\Application\LenderQuoteAlgorithm;
 use App\Models\Application\LenderSubmission;
 use App\Nodifi\Service;
-use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
@@ -21,6 +20,7 @@ class LenderSubmitService extends Service
     const APP_DEFAULT_TARGET = 'Lender';
     const APP_DEFAULT_STAGE = 'Submitting to Target';
     const APP_DEFAULT_STATUS = 'Draft';
+    const SLUG_PREFIXES = ['nod-asset-','nod-personal-','api-asset-','api-personal-'];
 
     protected function runService()
     {
@@ -34,7 +34,7 @@ class LenderSubmitService extends Service
 
         abort_if($this->application->target != self::APP_DEFAULT_TARGET, 422, 'Cannot submit the application to lender.');
 
-        abort_if($this->hasActiveLenderSubmission(), 422, 'Cannot submit the application with existing active '.$this->data('data.lender').' lender submission.');
+        $this->checkActiveLenderSubmission();
 
         $this->createLenderSubmission($lender);
 
@@ -64,17 +64,28 @@ class LenderSubmitService extends Service
 
     private function createLenderSubmission($lender)
     {
-        $lenderSub = App::make(LenderSubmission::class);
-        $lenderSub->active = 1;
-        $lenderSub->application()->associate($this->application);
-        $lenderSub->lender()->associate($lender);
-        $lenderSub->save();
+        LenderSubmission::make(['active' => 1])
+                ->application()->associate($this->application)
+                ->lender()->associate($lender)
+                ->save();
     }
 
-    private function hasActiveLenderSubmission()
+    private function checkActiveLenderSubmission()
     {
-        return $this->application->lenderSubmissions()
-                ->where('active', 1)
-                ->exists();
+        $slug = str_replace(self::SLUG_PREFIXES,'',$this->data('data.lender'));
+        $searchLenderSlug = current(explode("-",$slug));
+        
+        $lenderSubmission = $this->application->lenderSubmissions()
+                ->whereHas('lender', fn ($query) => $query->where('slug','like','%'.$searchLenderSlug.'%'))
+                ->with('lender')
+                ->where('active', 1);
+        
+        if ($lenderSubmission->exists()) {
+            abort(422, 'Cannot submit the application with existing active '.$lenderSubmission->first()->lender->name.' lender submission.');
+        } else {
+            $this->application->lenderSubmissions()
+                    ->where('active', 1)
+                    ->update(['active' => 0]);
+        }
     }
 }
