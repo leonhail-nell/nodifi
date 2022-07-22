@@ -118,7 +118,7 @@ class MyAppsPhaseOnePatch extends Seeder
                             's.application_id',
                             DB::raw('1 as assiter_id'), // for now id is 1 since all assister for now is nodifi and id of nodifi is 1
                             DB::raw('1 as active'), // set default active
-                            DB::raw("CONCAT( '{\"sf_lead\":\"', IFNULL(sf_lead, ''), '\",\"sf_scenario\": \"', IFNULL(sf_scenario, '') ,'\",\"sf_opportunity\": \"', IFNULL(sf_opportunity, ''), '\",\"application_number\": \"', IFNULL(application_number, ''), '\"}') AS 'external_data'"),
+                            DB::raw("CONCAT( '{\"sf-lead\":\"', IFNULL(sf_lead, ''), '\",\"sf-scenario\": \"', IFNULL(sf_scenario, '') ,'\",\"sf-opportunity\": \"', IFNULL(sf_opportunity, ''), '\",\"sf-application-number\": \"', IFNULL(application_number, ''), '\"}') AS 'external_data'"),
                             DB::raw('NOW() as created_at'),
                             DB::raw('NOW() as updated_at')
                         )
