@@ -66,10 +66,12 @@ class AssisterSubmissionTest extends TenantedTestCase
      * @test
      * @dataProvider externalDataProviderUpdate
      */
-    public function it_requires_an_external_data_in_array_format_when_updating(?array $externalData, int $status)
+    public function it_can_update_a_single_property_in_external_data(?array $externalData, int $status)
     {
         /** @var \App\Models\Application\AssisterSubmission $assisterSubmission */
-        $assisterSubmission = FactoryHelpers::factory('assister-submissions')->create();
+        $assisterSubmission = FactoryHelpers::factory('assister-submissions')->create([
+            'external_data' => ["test" => "123", "hello" => "world"],
+        ]);
 
         $this
             ->withResourceType('assister-submissions')
@@ -80,7 +82,58 @@ class AssisterSubmissionTest extends TenantedTestCase
                     'external-data' => $externalData,
                 ],
             ])
-            ->assertStatus($status);
+            ->assertStatus($status)
+            ->assertJson([
+                'data' => [
+                    'attributes' => [
+                        'external-data' => [
+                            "hello" => "world",
+                        ],
+                    ],
+                ]
+            ]);
+    }
+
+    /**
+     * @test
+     * @dataProvider externalDataNestedObjectUpdate
+     */
+    public function it_can_update_a_single_property_in_nested_object_in_external_data(?array $externalData, int $status)
+    {
+        /** @var \App\Models\Application\AssisterSubmission $assisterSubmission */
+        $assisterSubmission = FactoryHelpers::factory('assister-submissions')->create([
+            'external_data' => [
+                "apple" => [
+                    "tast" => "sour",
+                    "colour" => "red"
+                ],
+                "banana" => "yellow", 
+                "pear" => "green"
+            ],
+        ]);
+
+        $this
+            ->withResourceType('assister-submissions')
+            ->doUpdate([
+                'type' => 'assister-submissions',
+                'id' => (string) $assisterSubmission->getKey(),
+                'attributes' => [
+                    'external-data' => $externalData,
+                ],
+            ])
+            ->assertStatus($status)
+            ->assertJson([
+                'data' => [
+                    'attributes' => [
+                        'external-data' => [
+                            "apple" => [
+                                "tast" => "sour"
+                            ],
+                            "pear" => "green"
+                        ],
+                    ],
+                ]
+            ]);
     }
 
     /** @test */
@@ -95,7 +148,7 @@ class AssisterSubmissionTest extends TenantedTestCase
             ->doRead($assisterSubmission->getKey())
             ->assertOk();
 
-            $this->assertJson($assisterSubmission->getOriginal()['external_data'], $strict = true);
+            $this->assertJson($assisterSubmission->getOriginal()['external_data'], $strict = false);
         
     }
 
@@ -110,8 +163,20 @@ class AssisterSubmissionTest extends TenantedTestCase
     public function externalDataProviderUpdate()
     {
         return [
-            'Array' => [["test" => "123"], 200],
-            'Empty Array' => [[], 200],
+            'Array' => [["test" => "456"], 200]
+        ];
+    }
+
+    public function externalDataNestedObjectUpdate()
+    {
+        return [
+            'Array' => [
+                [
+                    "apple" => [
+                        "colour" => "pink"
+                    ],
+                    "banana" => "black"
+                ], 200]
         ];
     }
 }
