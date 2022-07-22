@@ -8,6 +8,7 @@ use App\Models\Application\Lender;
 use App\Models\Application\LenderQuoteAlgorithm;
 use App\Models\Application\LenderSubmission;
 use App\Nodifi\Service;
+use App\Http\Helpers\LenderHelpers;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
@@ -20,7 +21,6 @@ class LenderSubmitService extends Service
     const APP_DEFAULT_TARGET = 'Lender';
     const APP_DEFAULT_STAGE = 'Submitting to Target';
     const APP_DEFAULT_STATUS = 'Draft';
-    const SLUG_PREFIXES = ['nod-asset-','nod-personal-','api-asset-','api-personal-'];
 
     protected function runService()
     {
@@ -72,15 +72,11 @@ class LenderSubmitService extends Service
 
     private function checkActiveLenderSubmission()
     {
-        $slug = str_replace(self::SLUG_PREFIXES,'',$this->data('data.lender'));
-        $searchLenderSlug = current(explode("-",$slug));
+        $searchLenderSlug = LenderHelpers::getKeyToSearchLenderSlug($this->data('data.lender'));
         
-        $lenderSubmission = $this->application->lenderSubmissions()
-                ->whereHas('lender', fn ($query) => $query->where('slug','like','%'.$searchLenderSlug.'%'))
-                ->with('lender')
-                ->where('active', 1);
+        $lenderSubmission = $this->application->getActiveLenderSubmissionFromLenderSlug($searchLenderSlug);
         
-        if ($lenderSubmission->exists()) {
+        if ($lenderSubmission->isNotEmpty()) {
             abort(422, 'Cannot submit the application with existing active '.$lenderSubmission->first()->lender->name.' lender submission.');
         } else {
             $this->application->lenderSubmissions()

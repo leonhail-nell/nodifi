@@ -38,8 +38,7 @@ class LenderSubmitApplication implements ShouldQueue
      */
     public function handle()
     {
-        $class = $this->lenderClass;
-        $lender = new $class($this->application, $this->lenderSlug);
+        $lender = new $this->lenderClass($this->application, $this->lenderSlug);
         $lenderRes = $lender->run();
     }
 }

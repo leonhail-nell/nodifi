@@ -46,7 +46,7 @@ class SubmitApplication extends BaseApi
 
         $response = json_decode($response, true);
 
-        $this->saveReferenceId($response['application']['applicationId'] ?? null);
+        $this->saveResponse($response, data_get($response, 'application.applicationId'));
 
     }
 

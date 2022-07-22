@@ -892,4 +892,18 @@ class Application extends Model
 
         return $resource;
     }
+    
+    /**
+     * ! ATTENTION:
+     * * This is used by other classes. Please be aware when updating this function.
+     *
+     * * Please search for any other uses of this function.
+     */
+    public function getActiveLenderSubmissionFromLenderSlug(string $lenderSlug) : Collection
+    {
+        return $this->lenderSubmissions()
+                ->whereHas('lender', fn ($query) => $query->where('slug','like','%'.$lenderSlug.'%'))
+                ->where('active', 1)
+                ->get();
+    }
 }

@@ -5,10 +5,13 @@ namespace App\Http\Helpers;
 use App\Http\Controllers\EmailController;
 use App\Models\Application\Lender;
 use App\Models\Application\Term;
+use App\Models\Application\Application;
 use App\Models\Flex\FlowStatus;
+use Illuminate\Support\Collection;
 
 class LenderHelpers
 {
+    const SLUG_PREFIXES = ['nod-asset-','nod-personal-','api-asset-','api-personal-']; 
     const CONFIG_PATH_WINDOWS = 'resources\files\lookup\lenders';
     const CONFIG_PATH_LINUX = 'resources/files/lookup/lenders';
 
@@ -101,5 +104,11 @@ class LenderHelpers
 
         $email = new EmailController((object) $emailData);
         $email->sendMail();
+    }
+    
+    public static function getKeyToSearchLenderSlug(string $lenderSlug) : string
+    {
+        $slug = str_replace(self::SLUG_PREFIXES,'',$lenderSlug);
+        return current(explode("-",$slug));
     }
 }

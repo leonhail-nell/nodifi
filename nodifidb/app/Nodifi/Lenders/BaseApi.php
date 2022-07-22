@@ -173,16 +173,16 @@ abstract class BaseApi
         return Validator::make($validatablePayload, $rules);
     }
 
-    protected function saveReferenceId($responseId)
+    protected function saveResponse(array $response, string $responseId)
     {
-        if (! empty($responseId)) {
-            $this->application->lenderSubmissions()
-                ->where('active', 1)
-                ->update([
-                    'external_reference' => $responseId ?? null,
+        if (! empty($response)) {
+            $searchLenderSlug = LenderHelpers::getKeyToSearchLenderSlug($this->lenderSlug);
+            $this->application->getActiveLenderSubmissionFromLenderSlug($searchLenderSlug)->first()->update([
+                    'external_reference' => $responseId,
+                    'external_data' => $response,
                 ]);
         } else {
-            Log::error('Unable to save external reference ID', [
+            Log::error('Unable to save external reference and external data', [
                 'lender' => $this->lenderSlug,
                 'application' => $this->application->id,
               ]);
