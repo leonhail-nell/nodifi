@@ -42,9 +42,9 @@ class EventLogController extends Controller
             case Application::EVENTS['adopted']:
             case Calculation::createdEvent():
             case Bid::generatedPdfEvent():
-            case AssisterSubmission::EVENTS['submitted']:
-                $this->store(['application' => $event->application]);
-                break;
+            // case AssisterSubmission::EVENTS['submitted']:
+            //     $this->store(['application' => $event->application]);
+            //     break;
             case LenderSubmission::EVENTS['submitted']:
                 $this->store(['application' => $event->application]);
                 break;

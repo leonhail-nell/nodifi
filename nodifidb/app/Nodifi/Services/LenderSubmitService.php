@@ -19,7 +19,8 @@ class LenderSubmitService extends Service
     protected $dispatchEvent = true;
 
     const APP_DEFAULT_TARGET = 'Lender';
-    const APP_SUBMITTING_TARGET = 'Submitting to Target';
+    const APP_DEFAULT_STAGE = 'Submitting to Target';
+    const APP_DEFAULT_STATUS = 'Draft';
 
     protected function runService()
     {
@@ -37,7 +38,7 @@ class LenderSubmitService extends Service
 
         $this->createLenderSubmission($lender);
 
-        $this->updateApplicationTarget();
+        $this->application->update(['status' => self::APP_DEFAULT_STATUS, 'stage' => self::APP_DEFAULT_STAGE]);
 
         $lenderApiClass = new LenderApiController($this->data('data.lender'), $this->application, 'SubmitApplication');
         $lenderApiClass->run();
@@ -59,12 +60,6 @@ class LenderSubmitService extends Service
         ])->validate();
 
         return $this;
-    }
-
-    private function updateApplicationTarget()
-    {
-        $this->application->stage = self::APP_SUBMITTING_TARGET;
-        $this->application->save();
     }
 
     private function createLenderSubmission($lender)
