@@ -5,7 +5,6 @@ namespace App\Nodifi\Services;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Jobs\Salesforce\FlowCompleted;
 use App\Nodifi\Service;
-use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
@@ -14,7 +13,6 @@ use App\Models\Application\Application;
 use App\Models\Application\Assister;
 use App\Models\Application\AssisterSubmission;
 use App\Models\Flex\Flow;
-
 
 class AssisterSubmitService extends Service
 {
@@ -34,7 +32,6 @@ class AssisterSubmitService extends Service
         $this->validate();
 
         $this->application = Resources::getClass('applications')::firstWhere('guid', $this->data('data.application'));
-
 
         abort_if($this->application->target != self::APP_DEFAULT_TARGET && is_null($this->application->target ), 422, 'Cannot submit the application. Target must be ' . self::APP_DEFAULT_TARGET);
 
@@ -94,12 +91,10 @@ class AssisterSubmitService extends Service
 
     private function createAssisterSub($assister)
     {
-        $assisterSub = App::make(AssisterSubmission::class);
-        $assisterSub->active = 1;
-        $assisterSub->application()->associate($this->application);
-        $assisterSub->assister()->associate($assister);
-        $assisterSub->save();
-        return $assisterSub;
+        AssisterSubmission::make(['active' => 1])
+            ->application()->associate($this->application)
+            ->assister()->associate($assister)
+            ->save();
     }
 
     private function hasActiveAssisterSub()
