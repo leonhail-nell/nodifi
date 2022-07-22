@@ -32,7 +32,7 @@ class AssisterSubmitService extends Service
         $this->validate();
 
         $this->application = Resources::getClass('applications')::firstWhere('guid', $this->data('data.application'));
-
+        
         abort_if($this->application->target != self::APP_DEFAULT_TARGET && is_null($this->application->target ), 422, 'Cannot submit the application. Target must be ' . self::APP_DEFAULT_TARGET);
 
         abort_if($this->hasActiveAssisterSub(), 422, 'Cannot re-submit the application with existing active '.$this->data('data.assister').' assister submission.');
@@ -47,7 +47,7 @@ class AssisterSubmitService extends Service
 
         switch ($this->data('data.assister')) {
             case 'nodifi-referral-hub':
-                dispatch(new FlowCompleted($this->application, $flow, Auth::user(), request()->server('REMOTE_ADDR')));
+                dispatch(new FlowCompleted($this->application, $flow, Auth::user(), request()->server('REMOTE_ADDR'), Auth::User()->token()->client->id ?? null )) ;
                 break;
             default:
             break;

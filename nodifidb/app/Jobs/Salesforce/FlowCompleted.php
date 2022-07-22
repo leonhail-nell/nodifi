@@ -27,6 +27,7 @@ class FlowCompleted implements ShouldQueue
     public $assisterSub;
     public $auth;
     public $ip;
+    public $client;
     public $externalData = [];
 
     /**
@@ -34,12 +35,13 @@ class FlowCompleted implements ShouldQueue
      *
      * @return void
      */
-    public function __construct($application, $flow, $auth = null, $ip = null)
+    public function __construct($application, $flow, $auth = null, $ip = null, $client = null)
     {
         $this->application = $application;
         $this->flow = $flow;
         $this->auth = $auth;
         $this->ip = $ip;
+        $this->client = $client;
         $this->leads = $this->application->leads;
         $this->assisterSub = $this->application->assisterSubmissions()->where('active', 1)->first();
     }
@@ -51,7 +53,7 @@ class FlowCompleted implements ShouldQueue
      */
     public function handle()
     {
-        event(new AppSubmitted($this->application, $this->auth, ['ip' => $this->ip, 'flow' => $this->flow]));
+        event(new AppSubmitted($this->application, $this->auth, ['ip' => $this->ip, 'flow' => $this->flow, 'client' => $this->client]));
 
         $mapping_ids = (Str::contains($this->flow->slug, 'flow-'))  ? ['1-1', '1-3', '1-4'] : ['1-1', '1-2'];
         $mappinggService = new MappingService([$this->application, $mapping_ids]);
