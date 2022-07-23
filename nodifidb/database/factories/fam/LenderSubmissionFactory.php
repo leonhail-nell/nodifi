@@ -13,9 +13,8 @@ $factory->define(LenderSubmission::class, function (Faker $faker) {
     return [
         'application_id' => factory(Application::class),
         'lender_id' => factory(Lender::class),
-        'other_lender_name' => $faker->company,
-        'active' =>$faker->randomElement([0,1]),
-        'external_reference' => Str::random(20),
+        'active' => 0,
+        'external_reference' => null,
         'external_data' => null,
     ];
 });
@@ -25,6 +24,8 @@ $factory->state(LenderSubmission::class, 'with-application', function (Faker $fa
         'application_id' => FactoryHelpers::factory('applications'),
     ];
 });
+
+$factory->state(LenderSubmission::class, 'active-lender', ['active' => 1]);
 
 $factory
     ->state(LenderSubmission::class, 'null', [])

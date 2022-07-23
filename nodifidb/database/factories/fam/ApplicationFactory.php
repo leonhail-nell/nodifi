@@ -16,6 +16,8 @@ $factory->define(Application::class, function (Faker $faker) {
         'guid' => $faker->uuid,
         'group_id' => factory(Group::class),
         'owner_user_id' => null,
+        'status'=>'Draft',
+        'stage'=>'Active'
     ];
 });
 
@@ -40,6 +42,10 @@ $factory->state(Application::class, 'grouped', function () {
         'group_id' => FactoryHelpers::factory('groups'),
     ];
 });
+
+$factory->state(Application::class, 'target-lender', ['target' => 'Lender']);
+
+$factory->state(Application::class, 'target-assister', ['target' => 'Assiter']);
 
 $factory
     ->state(Application::class, 'draft', fn () => [

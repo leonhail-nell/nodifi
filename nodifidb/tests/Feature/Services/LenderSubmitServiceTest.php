@@ -1,0 +1,373 @@
+<?php
+
+namespace Tests\Feature\Services;
+
+use App\Events\Services\TriggeredService;
+use App\Http\Helpers\LenderHelpers;
+use App\Jobs\LenderSubmitApplication;
+use App\Models\Application\Lender;
+use Illuminate\Support\Facades\Bus;
+use Illuminate\Support\Facades\Event;
+use Tests\Concerns\FactoryHelpers;
+use Tests\TenantedTestCase;
+
+/**
+ * @group Services
+ */
+class LenderSubmitServiceTest extends TenantedTestCase
+{
+    /** @test */
+    public function it_can_submit_lender_application()
+    {
+        Event::fake(TriggeredService::class);
+        Bus::fake(LenderSubmitApplication::class);
+
+        config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
+
+        $application = FactoryHelpers::factory('applications')->state('target-lender')->create();
+
+        $this
+            ->postJson(route('run-service', 'lender-submit'), [
+                'data' => [
+                    'application' => $application->guid,
+                    'lender' => 'api-personal-now-finance',
+                ],
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertOk();
+
+        $this->assertTrue($application->lenderSubmissions()->where('active', 1)->exists());
+
+        Event::assertDispatched(
+            TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.lenderSubmit'
+        );
+
+        Bus::assertDispatched(LenderSubmitApplication::class, function (LenderSubmitApplication $job) use ($application) {
+            return $job->application->id === $application->id;
+        });
+    }
+
+    /** @test */
+    public function it_can_submit_lender_application_when_selected_lender_is_inactive_in_lender_submissions()
+    {
+        Event::fake(TriggeredService::class);
+        Bus::fake(LenderSubmitApplication::class);
+
+        config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
+
+        $application = FactoryHelpers::factory('applications')->state('target-lender')->create();
+
+        FactoryHelpers::factory('lender-submissions')->create([
+            'lender_id' => Lender::fromQuoteAlgorithmSlug('api-personal-now-finance')->id,
+        ])->application()->associate($application)->save();
+
+        $this
+            ->postJson(route('run-service', 'lender-submit'), [
+                'data' => [
+                    'application' => $application->guid,
+                    'lender' => 'api-personal-now-finance',
+                ],
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertOk();
+
+        $this->assertTrue($application->lenderSubmissions()->where('active', 1)->exists());
+        Event::assertDispatched(
+            TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.lenderSubmit'
+        );
+        Bus::assertDispatched(LenderSubmitApplication::class, function (LenderSubmitApplication $job) use ($application) {
+            return $job->application->id === $application->id;
+        });
+    }
+
+    /** @test */
+    public function it_cannot_submit_lender_application_when_selected_lender_is_active_in_lender_submissions()
+    {
+        Event::fake(TriggeredService::class);
+        Bus::fake(LenderSubmitApplication::class);
+
+        config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
+
+        $application = FactoryHelpers::factory('applications')->state('target-lender')->create();
+
+        FactoryHelpers::factory('lender-submissions')->state('active-lender')->create([
+            'lender_id' => Lender::fromQuoteAlgorithmSlug('api-personal-now-finance')->id,
+        ])->application()->associate($application)->save();
+
+        $this
+            ->postJson(route('run-service', 'lender-submit'), [
+                'data' => [
+                    'application' => $application->guid,
+                    'lender' => 'api-personal-now-finance',
+                ],
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertStatus(422);
+
+        $searchLenderSlug = LenderHelpers::getKeyToSearchLenderSlug('api-personal-now-finance');
+        $this->assertTrue($application->getActiveLenderSubmissionFromLenderSlug($searchLenderSlug)->isNotEmpty());
+
+        Event::assertNotDispatched(TriggeredService::class);
+        Bus::assertNotDispatched(LenderSubmitApplication::class);
+    }
+
+    /** @test */
+    public function it_cannot_submit_lender_application_when_lender_does_not_exists()
+    {
+        Event::fake(TriggeredService::class);
+        Bus::fake(LenderSubmitApplication::class);
+
+        config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
+
+        $application = FactoryHelpers::factory('applications')->state('target-lender')->create();
+
+        $this
+            ->postJson(route('run-service', 'lender-submit'), [
+                'data' => [
+                    'application' => $application->guid,
+                    'lender' => 'api-personal-nezuko-money',
+                ],
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertStatus(400);
+
+        $this->assertTrue($application->lenderSubmissions()->where('active', 1)->doesntExist());
+
+        Event::assertNotDispatched(TriggeredService::class);
+        Bus::assertNotDispatched(LenderSubmitApplication::class);
+    }
+
+    /** @test */
+    public function it_cannot_submit_lender_application_when_application_guid_is_incorrect()
+    {
+        Event::fake(TriggeredService::class);
+        Bus::fake(LenderSubmitApplication::class);
+
+        config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
+
+        $application = FactoryHelpers::factory('applications')->state('target-lender')->create();
+
+        $this
+            ->postJson(route('run-service', 'lender-submit'), [
+                'data' => [
+                    'application' => $application->id,
+                    'lender' => 'api-personal-now-finance',
+                ],
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertStatus(400);
+
+        $this->assertTrue($application->lenderSubmissions()->where('active', 1)->doesntExist());
+
+        Event::assertNotDispatched(TriggeredService::class);
+        Bus::assertNotDispatched(LenderSubmitApplication::class);
+    }
+
+    /** @test */
+    public function it_requires_lender_when_submitting_a_lender_application()
+    {
+        Event::fake(TriggeredService::class);
+        Bus::fake(LenderSubmitApplication::class);
+
+        config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
+
+        $application = FactoryHelpers::factory('applications')->state('target-lender')->create();
+
+        $this
+            ->postJson(route('run-service', 'lender-submit'), [
+                'data' => [
+                    'application' => $application->guid,
+                ],
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertStatus(400);
+
+        $this->assertTrue($application->lenderSubmissions()->where('active', 1)->doesntExist());
+
+        Event::assertNotDispatched(TriggeredService::class);
+        Bus::assertNotDispatched(LenderSubmitApplication::class);
+    }
+
+    /** @test */
+    public function it_requires_application_when_submitting_a_lender_application()
+    {
+        Event::fake(TriggeredService::class);
+        Bus::fake(LenderSubmitApplication::class);
+
+        config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
+
+        $application = FactoryHelpers::factory('applications')->state('target-lender')->create();
+
+        $this
+            ->postJson(route('run-service', 'lender-submit'), [
+                'data' => [
+                    'lender' => 'api-personal-now-finance',
+                ],
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertStatus(400);
+
+        $this->assertTrue($application->lenderSubmissions()->where('active', 1)->doesntExist());
+
+        Event::assertNotDispatched(TriggeredService::class);
+        Bus::assertNotDispatched(LenderSubmitApplication::class);
+    }
+
+    /** @test */
+    public function it_requires_lender_application_target_when_submitting_a_lender_application()
+    {
+        Event::fake(TriggeredService::class);
+        Bus::fake(LenderSubmitApplication::class);
+
+        config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
+
+        $application = FactoryHelpers::factory('applications')->state('target-lender')->create();
+
+        $this
+            ->postJson(route('run-service', 'lender-submit'), [
+                'data' => [
+                    'application' => $application->guid,
+                    'lender' => 'api-personal-now-finance',
+                ],
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertOk();
+
+        $this->assertTrue($application->lenderSubmissions()->where('active', 1)->exists());
+        Event::assertDispatched(
+            TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.lenderSubmit'
+        );
+        Bus::assertDispatched(LenderSubmitApplication::class, function (LenderSubmitApplication $job) use ($application) {
+            return $job->application->id === $application->id;
+        });
+    }
+
+    /** @test */
+    public function it_does_create_a_new_lender_submission()
+    {
+        Event::fake(TriggeredService::class);
+        Bus::fake(LenderSubmitApplication::class);
+
+        config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
+
+        $application = FactoryHelpers::factory('applications')->state('target-lender')->create();
+
+        $this
+            ->postJson(route('run-service', 'lender-submit'), [
+                'data' => [
+                    'application' => $application->guid,
+                    'lender' => 'api-personal-now-finance',
+                ],
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertOk();
+
+        $searchLenderSlug = LenderHelpers::getKeyToSearchLenderSlug('api-personal-now-finance');
+        $this->assertTrue($application->getActiveLenderSubmissionFromLenderSlug($searchLenderSlug)->isNotEmpty());
+
+        Event::assertDispatched(
+            TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.lenderSubmit'
+        );
+
+        Bus::assertDispatched(LenderSubmitApplication::class, function (LenderSubmitApplication $job) use ($application) {
+            return $job->application->id === $application->id;
+        });
+    }
+
+    /** @test */
+    public function it_does_update_stage_of_the_application_upon_submission()
+    {
+        Event::fake(TriggeredService::class);
+        Bus::fake(LenderSubmitApplication::class);
+
+        config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
+
+        $application = FactoryHelpers::factory('applications')->state('target-lender')->create();
+
+        $this
+            ->postJson(route('run-service', 'lender-submit'), [
+                'data' => [
+                    'application' => $application->guid,
+                    'lender' => 'api-personal-now-finance',
+                ],
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertOk();
+
+        $this->assertTrue($application->where('stage', 'Submitting to Target')->exists());
+
+        Event::assertDispatched(
+            TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.lenderSubmit'
+        );
+
+        Bus::assertDispatched(LenderSubmitApplication::class, function (LenderSubmitApplication $job) use ($application) {
+            return $job->application->id === $application->id;
+        });
+    }
+
+    /** @test */
+    public function it_will_not_update_stage_of_the_application_if_invalid_submission()
+    {
+        Event::fake(TriggeredService::class);
+        Bus::fake(LenderSubmitApplication::class);
+
+        config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
+
+        $application = FactoryHelpers::factory('applications')->state('target-lender')->create();
+
+        $this
+            ->postJson(route('run-service', 'lender-submit'), [
+                'data' => [
+                    'application' => $application->guid,
+                    'lender' => 'api-personal-money-bank',
+                ],
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertStatus(400);
+
+        $searchLenderSlug = LenderHelpers::getKeyToSearchLenderSlug('api-personal-now-finance');
+
+        $this->assertTrue(($application->where('stage', 'Active')->exists() && $application->getActiveLenderSubmissionFromLenderSlug($searchLenderSlug)->isEmpty()));
+
+        Event::assertNotDispatched(TriggeredService::class);
+        Bus::assertNotDispatched(LenderSubmitApplication::class);
+    }
+
+    /** @test */
+    public function it_disallows_submitting_a_lender_application_when_the_user_cannot_access()
+    {
+        Event::fake(TriggeredService::class);
+        Bus::fake(LenderSubmitApplication::class);
+
+        config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
+
+        $application = FactoryHelpers::factory('applications')->states(['owned', 'target-lender'])->create();
+
+        $this
+            ->postJson(route('run-service', 'lender-submit'), [
+                'data' => [
+                    'application' => $application->guid,
+                    'lender' => 'api-personal-now-finance',
+                ],
+            ], $this->authenticateAs($this->resolveActor('user')))
+            ->assertForbidden();
+
+        $this->assertTrue($application->lenderSubmissions()->where('active', 1)->doesntExist());
+
+        Event::assertNotDispatched(TriggeredService::class);
+        Bus::assertNotDispatched(LenderSubmitApplication::class);
+    }
+
+    /** @test */
+    public function it_disallows_assister_target_when_submitting_a_lender_application()
+    {
+        Event::fake(TriggeredService::class);
+        Bus::fake(LenderSubmitApplication::class);
+
+        config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
+
+        $application = FactoryHelpers::factory('applications')->state('target-assister')->create();
+
+        $this
+             ->postJson(route('run-service', 'lender-submit'), [
+                 'data' => [
+                     'application' => $application->guid,
+                     'lender' => 'api-personal-now-finance',
+                 ],
+             ], $this->authenticateAs($this->resolveActor('admin')))
+             ->assertStatus(422);
+
+        $this->assertTrue($application->lenderSubmissions()->where('active', 1)->doesntExist());
+        Event::assertNotDispatched(TriggeredService::class);
+        Bus::assertNotDispatched(LenderSubmitApplication::class);
+    }
+}

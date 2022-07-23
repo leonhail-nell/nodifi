@@ -4,6 +4,7 @@ namespace App\Models\Application;
 
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Flex\Step;
+use App\Models\Application\LenderSubmission;
 use App\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
@@ -899,10 +900,11 @@ class Application extends Model
      *
      * * Please search for any other uses of this function.
      */
-    public function getActiveLenderSubmissionFromLenderSlug(string $lenderSlug) : Collection
+    public function getActiveLenderSubmissionFromLenderSlug(string $lenderSlug): Collection
     {
         return $this->lenderSubmissions()
                 ->whereHas('lender', fn ($query) => $query->where('slug','like','%'.$lenderSlug.'%'))
+                ->with('lender')
                 ->where('active', 1)
                 ->get();
     }

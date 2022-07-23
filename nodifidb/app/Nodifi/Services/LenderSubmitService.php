@@ -2,13 +2,14 @@
 
 namespace App\Nodifi\Services;
 
+use App\Exceptions\LenderSubmitException;
 use App\Http\Controllers\Api\LenderApiController;
+use App\Http\Helpers\LenderHelpers;
 use App\Models\Application\Application;
 use App\Models\Application\Lender;
 use App\Models\Application\LenderQuoteAlgorithm;
 use App\Models\Application\LenderSubmission;
 use App\Nodifi\Service;
-use App\Http\Helpers\LenderHelpers;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
@@ -28,11 +29,11 @@ class LenderSubmitService extends Service
 
         $this->application = Application::firstWhere('guid', $this->data('data.application'));
 
-        $lender = Lender::query()
-                    ->whereHas('lenderQuoteAlgorithms', fn ($query) => $query->where('slug', $this->data('data.lender')))
-                    ->first();
+        abort_if(! $this->application->accessible('update'), 403, 'Forbidden Access. You cannot submit this application to lender. You do not own nor have access to this application.');
 
-        abort_if($this->application->target != self::APP_DEFAULT_TARGET, 422, 'Cannot submit the application to lender.');
+        $lender = Lender::fromQuoteAlgorithmSlug($this->data('data.lender'));
+
+        abort_if($this->application->target != self::APP_DEFAULT_TARGET, 422, 'Cannot submit the application to lender. The application target must be Lender.');
 
         $this->checkActiveLenderSubmission();
 
@@ -48,7 +49,7 @@ class LenderSubmitService extends Service
 
     private function validate()
     {
-        Validator::make($this->data('data'), [
+        $validator = Validator::make($this->data('data'), [
             'application' => [
                 'required',
                 Rule::exists(Application::class, 'guid'),
@@ -57,9 +58,11 @@ class LenderSubmitService extends Service
                 'required',
                 Rule::exists(LenderQuoteAlgorithm::class, 'slug'),
             ],
-        ])->validate();
+        ]);
 
-        return $this;
+        if ($validator->fails()) {
+            throw new LenderSubmitException($validator);
+        }
     }
 
     private function createLenderSubmission($lender)
@@ -73,9 +76,9 @@ class LenderSubmitService extends Service
     private function checkActiveLenderSubmission()
     {
         $searchLenderSlug = LenderHelpers::getKeyToSearchLenderSlug($this->data('data.lender'));
-        
+
         $lenderSubmission = $this->application->getActiveLenderSubmissionFromLenderSlug($searchLenderSlug);
-        
+
         if ($lenderSubmission->isNotEmpty()) {
             abort(422, 'Cannot submit the application with existing active '.$lenderSubmission->first()->lender->name.' lender submission.');
         } else {

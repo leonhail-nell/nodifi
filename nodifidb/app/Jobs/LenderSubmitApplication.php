@@ -11,13 +11,14 @@ use App\Models\Application\Application;
 
 class LenderSubmitApplication implements ShouldQueue
 {
-    protected Application $application;
-    
-    protected string $lenderSlug;
-    
-    protected string $lenderClass;
     
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
+    
+    public Application $application;
+    
+    public string $lenderSlug;
+    
+    public string $lenderClass;
 
     /**
      * Create a new job instance.
