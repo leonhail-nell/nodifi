@@ -11,7 +11,7 @@ use Tests\Concerns\FactoryHelpers;
 $factory->define(AssisterSubmission::class, function (Faker $faker) {
     return [
         'application_id' => factory(Application::class),
-        'active' => $faker->boolean,
+        'active' =>$faker->randomElement([0,1]),
         'external_reference' => $faker->uuid,
         'assister_id' => factory(Assister::class),
     ];
@@ -22,6 +22,8 @@ $factory->state(AssisterSubmission::class, 'with-application', function (Faker $
         'application_id' => FactoryHelpers::factory('applications'),
     ];
 });
+
+$factory->state(AssisterSubmission::class, 'active-lender', ['active' => 1]);
 
 $factory
     ->state(AssisterSubmission::class, 'null', [])

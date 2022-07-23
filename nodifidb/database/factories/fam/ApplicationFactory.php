@@ -16,6 +16,8 @@ $factory->define(Application::class, function (Faker $faker) {
         'guid' => $faker->uuid,
         'group_id' => factory(Group::class),
         'owner_user_id' => null,
+        'status' => 'Draft',
+        'stage' => 'Active'
     ];
 });
 
@@ -40,6 +42,10 @@ $factory->state(Application::class, 'grouped', function () {
         'group_id' => FactoryHelpers::factory('groups'),
     ];
 });
+
+$factory->state(Application::class, 'target-assister', ['target' => 'Assister']);
+
+$factory->state(Application::class, 'target-lender', ['target' => 'Lender']);
 
 $factory
     ->state(Application::class, 'draft', fn () => [
@@ -235,6 +241,14 @@ $factory
     ->afterCreatingState(Application::class, 'with-assisterSubmissions', function (Application $application) {
         $application->assisterSubmissions()->save(
             FactoryHelpers::factory('assister-submissions')->make()
+        );
+    });
+
+$factory
+    ->state(Application::class, 'with-flowStatuses', fn () => [])
+    ->afterCreatingState(Application::class, 'with-flowStatuses', function (Application $application) {
+        $application->flowStatuses()->save(
+            FactoryHelpers::factory('flow-statuses')->make()
         );
     });
 

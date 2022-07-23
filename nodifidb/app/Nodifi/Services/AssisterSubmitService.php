@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Services;
 
+use App\Exceptions\AssisterSubmissionException;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Jobs\Salesforce\FlowCompleted;
 use App\Nodifi\Service;
@@ -23,7 +24,6 @@ class AssisterSubmitService extends Service
     protected Application $application;
 
     const APP_DEFAULT_TARGET = 'Assister';
-    const APP_DEFAULT_STATUS = 'Draft';
     const APP_DEFAULT_STAGE = 'Submitting to Target';
 
 
@@ -32,8 +32,10 @@ class AssisterSubmitService extends Service
         $this->validate();
 
         $this->application = Resources::getClass('applications')::firstWhere('guid', $this->data('data.application'));
+
+        abort_if(! $this->application->accessible('update'), 403, 'Forbidden Access. You cannot submit this application to assister. You do not own nor have access to this application.');
         
-        abort_if($this->application->target != self::APP_DEFAULT_TARGET && is_null($this->application->target ), 422, 'Cannot submit the application. Target must be ' . self::APP_DEFAULT_TARGET);
+        abort_if($this->application->target != self::APP_DEFAULT_TARGET || is_null($this->application->target), 422, 'Cannot submit the application. Target must be ' . self::APP_DEFAULT_TARGET);
 
         abort_if($this->hasActiveAssisterSub(), 422, 'Cannot re-submit the application with existing active '.$this->data('data.assister').' assister submission.');
         
@@ -43,7 +45,7 @@ class AssisterSubmitService extends Service
 
         abort_if(is_null($flow), 422, 'Invalid related flow. Cannot submit the application to assister.');
 
-        $this->application->update(['status' => self::APP_DEFAULT_STATUS, 'stage' => self::APP_DEFAULT_STAGE]);
+        $this->application->update(['stage' => self::APP_DEFAULT_STAGE]);
 
         switch ($this->data('data.assister')) {
             case 'nodifi-referral-hub':
@@ -59,7 +61,7 @@ class AssisterSubmitService extends Service
 
     private function validate()
     {
-        Validator::make($this->data('data'), [
+        $validator = Validator::make($this->data('data'), [
             'application' => [
                 'required',
                 Rule::exists(Application::class, 'guid'),
@@ -72,9 +74,11 @@ class AssisterSubmitService extends Service
                 'required',
                 Rule::exists(Flow::class, 'slug'),
             ]
-        ])->validate();
+        ]);
 
-        return $this;
+        if ($validator->fails()) {
+            throw new AssisterSubmissionException($validator);
+        }
 
     }
 
