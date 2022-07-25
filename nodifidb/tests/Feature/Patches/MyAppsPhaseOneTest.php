@@ -46,4 +46,23 @@ class MyAppsPhaseOneTest extends TenantedTestCase
 
         $this->assertSame('Lender', $application->fresh()->target);
     }
+
+    /** @test */
+    public function it_sets_application_target_to_assister_for_lender_of_nodifi()
+    {
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')->create([
+            'target' => null,
+        ]);
+
+        $application->loan()->save(
+            FactoryHelpers::factory('loans')->make([
+                'submit_to_lender' => 'nodifi',
+            ])
+        );
+
+        $this->seed(MyAppsPhaseOnePatch::class);
+
+        $this->assertSame('Assister', $application->fresh()->target);
+    }
 }
