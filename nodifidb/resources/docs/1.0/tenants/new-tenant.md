@@ -1,5 +1,19 @@
-# Database
+# Adding New Tenant
 ##### Tenants / Database
+
+## Creating
+As per the tenancy package docs, a tenant can be targeted for seeding like so:
+```bash
+php artisan tenants:create --domain[=DOMAIN]
+```
+This will print the created tenant id (guid) to the console, that ou can use for subsequent commands.
+<br><br>
+The `--domain` should be the full domain, where the subdomain is the tenant slug. Unless there's a very specific reason, the tenant slug should be all lowercase with no hyphens or any other special characters. Generally it shouldn't contain numbers, but if it does, they are treated as another lowercase letter e.g. `something123`.
+<br><br>
+Example:
+```bash
+php artisan tenants:create --domain=mytenant.domain.com
+```
 
 ## Seeding
 
@@ -9,12 +23,24 @@ php artisan tenants:seed --class={seeder class} --tenants={tenant guid}
 ```
 Any seeders made for specific tenants should be placed in the tenants seeder directory `database/seeds/{tenant}` and referenced by the tenants main seeder class in `database/seeds/{tenant}/{tenant}DatabaseSeeder.php`
 
+It's generally easier just to duplicate an existing tenant's files and rename files and classes accordingly, then configure them as needed.
+
+>{warning}
+>**Do NOT seed passwords for production users**
+>
+>In the existing tenant user seeders (like those for nodifi at `Database\Seeds\Tenant\Nodifi\Seeders\UsersTableSeeder`), you'll notice that passwords for production environment users are never seeded. They are generated randomly to satisfy the required field, and can then be overwritten via artisan tinker using `Hash::make` or if you have access to the configured email, you can use the standard password reset feature on Nodifi Cloud login.
+>
+> This is a security precaution. We do not want unhashed user passwords in the codebase.
+
+
 The tenants main seeder can then be called for the tenant like so:
 
 ```bash
 php artisan tenants:seed --class=AlphaDatabaseSeeder --tenants={alpha tenant guid}
 ```
 The command shown above will be called as part of the standard **Seed** or **Refresh** action initiated from the buttons on `/tenant-admin` web route, but the naming conventions must be followed for this to work (see below).
+
+
 
 ### Tenant Seeder Naming Conventions
 
