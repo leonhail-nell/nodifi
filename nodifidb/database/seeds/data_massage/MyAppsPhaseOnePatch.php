@@ -168,6 +168,8 @@ class MyAppsPhaseOnePatch extends Seeder
         }
 
         $data = $this->lenderQuoteAlgoData->where('slug', $prefix.$lender)->first();
+
+        return $data->slug ?? null;
     }
 
     /**
