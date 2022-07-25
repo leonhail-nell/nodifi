@@ -65,4 +65,35 @@ class MyAppsPhaseOneTest extends TenantedTestCase
 
         $this->assertSame('Assister', $application->fresh()->target);
     }
+
+    /**
+     * @test
+     * @dataProvider selectedLenderSlugProvider
+     */
+    public function it_sets_selected_lender_quote_algorithm_slug(
+        ?string $quotedLenderSelected,
+        ?string $lenderQuoteAlgorithmSlug
+    ) {
+        /** @var \App\Models\Application\Loan $loan */
+        $loan = FactoryHelpers::factory('loans')->create([
+            'quoted_lender_selected' => $quotedLenderSelected,
+            'selected_lender_quote_algorithm_slug' => null,
+        ]);
+
+        $this->seed(MyAppsPhaseOnePatch::class);
+
+        $this->assertSame($lenderQuoteAlgorithmSlug, $loan->fresh()->selected_lender_quote_algorithm_slug);
+    }
+
+    public function selectedLenderSlugProvider(): iterable
+    {
+        yield 'NowFinance' => ['NowFinance', 'api-personal-now-finance'];
+        yield 'Wisr' => ['Wisr', 'nod-personal-wisr'];
+        yield 'Wisr Auto' => ['Wisr Auto', 'nod-asset-wisr-auto'];
+        yield 'ANZ Edge' => ['ANZ Edge', 'nod-asset-anz-edge'];
+        yield 'AFS' => ['AFS', 'nod-asset-afs'];
+        yield 'Wisr PL' => ['Wisr PL', 'nod-personal-wisr'];
+        yield 'AMMF' => ['AMMF', 'nod-asset-ammf'];
+        yield 'Not set' => [null, null];
+    }
 }
