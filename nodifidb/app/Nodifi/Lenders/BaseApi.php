@@ -4,49 +4,67 @@ namespace App\Nodifi\Lenders;
 
 use App\Http\Controllers\EmailController;
 use App\Http\Helpers\LenderHelpers;
+use App\Models\Application\Application;
+use App\Models\Application\Lender;
 use App\Models\Application\LenderSubmission;
+use App\Nodifi\Facades\NodifiData;
 use GuzzleHttp\Client;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
-use Str;
 
 abstract class BaseApi
 {
-    public $application, $payload;
+    protected Application $application;
 
-    //* list of endpoints you want to send a notification
-    protected $notifEndpoints = [
+    protected array $enums;
+
+    protected bool $isLocal;
+
+    protected Lender $lender;
+
+    protected string $lenderSlug;
+
+    protected string $loanType;
+
+    /**
+     * List of endpoints you want to send a notification.
+     */
+    protected array $notifEndpoints = [
         'lenderApplication',
         'lenderApplication?version=v2',
         'get-quote',
         'submit-application',
         'customerApplicationSubmission',
-        'getCustomerAccessSeekerEligibility'
+        'getCustomerAccessSeekerEligibility',
     ];
 
-    public function __construct($application, $lenderSlug)
+    protected array $payload;
+
+    protected array $quoteResponse;
+
+    protected string $url;
+
+    public function __construct(Application $application, string $lenderSlug)
     {
         $this->application = $application;
         $this->lenderSlug = $lenderSlug;
-        
-        [$this->lenderName, $this->logo] = LenderHelpers::getLenderNameAndLogo($this->lenderSlug);
+
+        $this->lender = Lender::fromQuoteAlgorithmSlug($lenderSlug);
 
         //* Load all the enums
-        $this->enums = LenderHelpers::getEnumValues(str_replace(' ', '', $this->lenderName));
+        $this->enums = LenderHelpers::getEnumValues(str_replace(' ', '', $this->lender->name));
 
         //* API URL
-        $this->url = config('services.'.strtolower(str_replace(" ", "-", $this->lenderName)).'.url');
+        $this->url = config('services.'.strtolower(str_replace(' ', '-', $this->lender->name)).'.url');
 
         //* Loan Type
-        $this->loanType = strtok(substr($this->lenderSlug, strpos($this->lenderSlug, "-") + 1), '-'); 
+        $this->loanType = strtok(substr($this->lenderSlug, strpos($this->lenderSlug, '-') + 1), '-');
 
-        //* If not production
-        $this->isLocal = config('app.env') != 'production' ? true : false;
+        $this->isLocal = ! NodifiData::isInProduction();
 
         //* Set the Default Quote Response
         $this->setDefaultQuoteResponse();
-
     }
 
     protected function data()
@@ -55,14 +73,16 @@ abstract class BaseApi
     }
 
     abstract protected function runLender();
+
     abstract protected function setRequest();
+
     abstract protected function setPayload();
 
     protected function setDefaultQuoteResponse()
     {
         $this->quoteResponse = [
-            'name' => $this->lenderName,
-            'logo-class' => $this->logo,
+            'name' => $this->lender->name,
+            'logo-class' => $this->lender->logo,
             'supporting-docs' => [
                 'Please check with lender.',
         ],
@@ -84,38 +104,33 @@ abstract class BaseApi
 
         // * email sent to chris
         if (config('app.env') == 'dev' && in_array($endpoint, $this->notifEndpoints)) {
-            
             $nodifiURL = LenderHelpers::getApplicationURL($this->application);
 
             $emailData = [
                 'to' => 'chris.sims@nodifi.com.au',
                 'cc' => ['joy.tapar@nodifi.com.au', 'vianca.aquino@nodifi.com.au'],
-                'subject' => ucfirst(config('app.env')).' - ' .$this->lenderName. ' JSON Request',
+                'subject' => ucfirst(config('app.env')).' - '.$this->lender->name.' JSON Request',
                 'body' =>  ['url'=> $nodifiURL, 'body' =>  $request['body']],
                 'template' => 'emails/templates/bits/any',
             ];
 
             $email = new EmailController((object) $emailData);
             $email->sendMail();
-        } 
+        }
 
         try {
-
             $response = $client->request('POST', $url, $request);
             $response = $response->getBody()->getContents();
-
         } catch (\Exception $exception) {
-            
             if (config('app.env') != 'local' && in_array($endpoint, $this->notifEndpoints)) {
-
                 $this->sendNotification($endpoint, $exception, $request);
-            } 
-            
-            Log::error('Application ID: '.$this->application->id.' | ' .$this->lenderName. ' unable to run POST method: '.$exception->getMessage().' | Payload : '.$request['body']);
-            
+            }
+
+            Log::error('Application ID: '.$this->application->id.' | '.$this->lender->name.' unable to run POST method: '.$exception->getMessage().' | Payload : '.$request['body']);
+
             return [
                 'code' => 500,
-                'message' => $this->lenderName. ' unable to run. '.$exception->getMessage(),
+                'message' => $this->lender->name.' unable to run. '.$exception->getMessage(),
             ];
         }
 
@@ -128,17 +143,14 @@ abstract class BaseApi
         $url = $this->url.'/'.$endpoint;
 
         try {
-
             $response = $client->request('GET', $url, $request);
             $response = $response->getBody()->getContents();
-
         } catch (\Exception $exception) {
-
-            Log::error('Application ID: '.$this->application->id.' | ' .$this->lenderName. ' unable to run GET method: '.$exception->getMessage());
+            Log::error('Application ID: '.$this->application->id.' | '.$this->lender->name.' unable to run GET method: '.$exception->getMessage());
 
             return [
                 'code' => 500,
-                'message' => $this->lenderName. ' unable to run. '.$exception->getMessage(),
+                'message' => $this->lender->name.' unable to run. '.$exception->getMessage(),
             ];
         }
 
@@ -164,18 +176,19 @@ abstract class BaseApi
 
     protected function saveReferenceId($responseId)
     {
-        if (!empty($responseId)) {
+        if (! empty($responseId)) {
             $LenderSubmission = new LenderSubmission;
-            $lender = LenderHelpers::getLender($this->lenderSlug);
             $LenderSubmission->application()->associate($this->application);
-            $LenderSubmission->lender()->associate($lender);
+            $LenderSubmission->lender()->associate($this->lender);
             $LenderSubmission->active = 1;
             $LenderSubmission->external_reference = $responseId ?? null;
             $LenderSubmission->save();
-        }else{
-            Log::error('Error. Unable to save external reference Id. Lender Name : '. $this->lenderSlug . ' Application Id : '. $this->application->id);
+        } else {
+            Log::error('Unable to save external reference ID', [
+                'lender' => $this->lenderSlug,
+                'application' => $this->application->id,
+              ]);
         }
-        
     }
 
     private function sendNotification($endpoint, $exception, $request)
@@ -187,22 +200,17 @@ abstract class BaseApi
             'request-payload' => $request['body'],
         ];
 
-        LenderHelpers::sendErrorEmailNotif($data, $this->lenderName);
-
+        LenderHelpers::sendErrorEmailNotif($data, $this->lender->name);
     }
 
     public function commit($commitments, $slug)
     {
-        if (!is_null($commitments)) {
-
+        if (! is_null($commitments)) {
             foreach ($commitments as $key => $commitment) {
-
                 $terms = $commitment->terms;
 
                 foreach ($terms as $key => $term) {
-
                     if ($term->slug == $slug) {
-                        
                         return true;
                     }
                 }
@@ -210,6 +218,5 @@ abstract class BaseApi
         }
 
         return false;
-        
     }
 }

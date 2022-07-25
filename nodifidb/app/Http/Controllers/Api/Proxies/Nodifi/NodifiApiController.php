@@ -6,7 +6,6 @@ use App\Events\Services\TriggeredService;
 use App\Http\Controllers\Controller;
 use App\Http\Helpers\CommonHelpers;
 use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
-use App\Models\Application\LenderQuoteAlgorithm;
 use GuzzleHttp\Client;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
@@ -62,8 +61,6 @@ abstract class NodifiApiController extends Controller
         $request ??= request();
 
         $this->nodifi_api_url = config('dat.nodifi_api_url');
-        
-        $this->getLenders();
         
         $this->token = $this->getAuthToken();
         $this->setConfig();
@@ -152,14 +149,4 @@ abstract class NodifiApiController extends Controller
         event(new TriggeredService("run.{$service}"));
     }
     
-    private function getLenders()
-    {
-        $lenderQuoteAlgorithms = LenderQuoteAlgorithm::all();
-        
-        foreach ($lenderQuoteAlgorithms as $lenderQuoteAlgo) {
-            $lenderName = $lenderQuoteAlgo->lender->name;
-            $lenderLogo = "lender-logo-".$lenderQuoteAlgo->lender->slug;
-            $this->lenders[$lenderQuoteAlgo->slug] = [$lenderLogo,$lenderName];
-        }
-    }
 }
