@@ -62,38 +62,6 @@ class AssisterSubmissionTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_update_a_single_property_in_external_data()
-    {
-        /** @var \App\Models\Application\AssisterSubmission $assisterSubmission */
-        $assisterSubmission = FactoryHelpers::factory('assister-submissions')->create([
-            'external_data' => ['test' => '123', 'hello' => 'world'],
-        ]);
-
-        $this
-            ->withResourceType('assister-submissions')
-            ->doUpdate([
-                'type' => 'assister-submissions',
-                'id' => (string) $assisterSubmission->getKey(),
-                'attributes' => [
-                    'external-data' => [
-                        'test' => '456',
-                    ],
-                ],
-            ])
-            ->assertOk()
-            ->assertJson([
-                'data' => [
-                    'attributes' => [
-                        'external-data' => [
-                            'test' => '456',
-                            'hello' => 'world',
-                        ],
-                    ],
-                ],
-            ]);
-    }
-
-    /** @test */
     public function it_can_update_a_single_property_in_nested_object_in_external_data()
     {
         /** @var \App\Models\Application\AssisterSubmission $assisterSubmission */
