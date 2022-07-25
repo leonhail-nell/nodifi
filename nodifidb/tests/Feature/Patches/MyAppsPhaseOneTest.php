@@ -139,6 +139,36 @@ class MyAppsPhaseOneTest extends TenantedTestCase
         });
     }
 
+    /** @test */
+    public function it_does_not_create_assister_submission_if_submit_to_lender_is_not_nodifi()
+    {
+        /** @var \App\Models\Application\Loan $loan */
+        $loan = FactoryHelpers::factory('loans')->states('with-application')->create([
+            'submit_to_lender' => 'not-nodifi',
+        ]);
+
+        $this->seed(MyAppsPhaseOnePatch::class);
+
+        $this->assertSame(0, $loan->refresh()->application->assisterSubmissions()->count());
+    }
+
+    /** @test */
+    public function it_does_not_create_assister_submission_if_loan_not_considered_submitted_to_assister()
+    {
+        /** @var \App\Models\Application\Loan $loan */
+        $loan = FactoryHelpers::factory('loans')->states('with-application')->create([
+            'submit_to_lender' => 'nodifi',
+        ]);
+
+        $loan->application->sub()->create([
+            'sf_lead' => null,
+        ]);
+
+        $this->seed(MyAppsPhaseOnePatch::class);
+
+        $this->assertSame(0, $loan->refresh()->application->assisterSubmissions()->count());
+    }
+
     /**
      * @test
      * @dataProvider selectedLenderSlugProvider
