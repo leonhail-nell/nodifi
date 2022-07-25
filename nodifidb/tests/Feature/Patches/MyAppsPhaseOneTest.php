@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Patches;
 
+use App\Models\Application\AssisterSubmission;
 use App\Models\Application\Loan;
 use MyAppsPhaseOnePatch;
 use Tests\Concerns\FactoryHelpers;
@@ -106,6 +107,36 @@ class MyAppsPhaseOneTest extends TenantedTestCase
         $this->seed(MyAppsPhaseOnePatch::class);
 
         $this->assertSame('api-personal-now-finance', $asset->fresh()->selected_lender_quote_algorithm_slug);
+    }
+
+    /** @test */
+    public function it_correctly_creates_assister_submission_records()
+    {
+        /** @var \App\Models\Application\Loan $loan */
+        $loan = FactoryHelpers::factory('loans')->states('with-application')->create([
+            'submit_to_lender' => 'nodifi',
+        ]);
+
+        $loan->application->sub()->create([
+            'sf_lead' => 'assister-submitted',
+            'sf_scenario' => 'the-scenario',
+            'sf_opportunity' => 'the-opportunity',
+            'application_number' => 'the-application-number',
+        ]);
+
+        $this->seed(MyAppsPhaseOnePatch::class);
+
+        tap($loan->refresh()->application->assisterSubmissions()->first(), function (AssisterSubmission $assisterSubmission) use ($loan) {
+            $this->assertSame(1, $assisterSubmission->assister_id);
+            $this->assertSame(1, $assisterSubmission->active);
+
+            $this->assertSame('assister-submitted', $assisterSubmission->external_data['sf-lead']);
+            $this->assertSame('the-scenario', $assisterSubmission->external_data['sf-scenario']);
+            $this->assertSame('the-opportunity', $assisterSubmission->external_data['sf-opportunity']);
+            $this->assertSame('the-application-number', $assisterSubmission->external_data['sf-application-number']);
+
+            $this->assertSame($loan->application->guid, $assisterSubmission->external_reference);
+        });
     }
 
     /**
