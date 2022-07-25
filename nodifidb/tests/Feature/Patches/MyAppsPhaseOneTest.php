@@ -87,13 +87,17 @@ class MyAppsPhaseOneTest extends TenantedTestCase
 
     public function selectedLenderSlugProvider(): iterable
     {
-        yield 'NowFinance' => ['NowFinance', 'api-personal-now-finance'];
         yield 'Wisr' => ['Wisr', 'nod-personal-wisr'];
         yield 'Wisr Auto' => ['Wisr Auto', 'nod-asset-wisr-auto'];
         yield 'ANZ Edge' => ['ANZ Edge', 'nod-asset-anz-edge'];
         yield 'AFS' => ['AFS', 'nod-asset-afs'];
         yield 'Wisr PL' => ['Wisr PL', 'nod-personal-wisr'];
         yield 'AMMF' => ['AMMF', 'nod-asset-ammf'];
+        yield 'SocietyOne' => ['SocietyOne', 'api-personal-society-one'];
+        yield 'Society One' => ['Society One', 'api-personal-society-one'];
+        yield 'NowFinance' => ['NowFinance', 'api-personal-now-finance'];
+        yield 'Now Finance' => ['Now Finance', 'api-personal-now-finance'];
+        yield 'Plenti' => ['Plenti', 'api-personal-plenti'];
         yield 'Not set' => [null, null];
     }
 }
