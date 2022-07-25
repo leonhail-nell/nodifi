@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Unit;
+namespace Tests\Feature\Api\Resources\FAM;
 
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
@@ -85,6 +85,7 @@ class AssisterSubmissionTest extends TenantedTestCase
                 'data' => [
                     'attributes' => [
                         'external-data' => [
+                            'test' => '456',
                             'hello' => 'world',
                         ],
                     ],
@@ -128,7 +129,9 @@ class AssisterSubmissionTest extends TenantedTestCase
                         'external-data' => [
                             'apple' => [
                                 'taste' => 'sour',
+                                'colour' => 'pink',
                             ],
+                            'banana' => 'black',
                             'pear' => 'green',
                         ],
                     ],
