@@ -1,0 +1,36 @@
+<?php
+
+namespace Tests\Feature\Patches;
+
+use App\Models\Application\Loan;
+use MyAppsPhaseOnePatch;
+use Tests\Concerns\FactoryHelpers;
+use Tests\TenantedTestCase;
+
+class MyAppsPhaseOneTest extends TenantedTestCase
+{
+    /** @test */
+    public function it_maps_loan_fields_correctly()
+    {
+        /** @var \App\Models\Application\Loan $loan */
+        $loan = FactoryHelpers::factory('loans')->create([
+            'quoted_term_months' => 12,
+            'requested_term_months' => null,
+            'quoted_payment_terms' => 'In Arrears',
+            'requested_payment_terms' => null,
+            'quoted_balloon' => 5000.00,
+            'requested_balloon' => null,
+            'lead_loan_amount' => 35000.00,
+            'requested_required_loan_amount' => null,
+        ]);
+
+        $this->seed(MyAppsPhaseOnePatch::class);
+
+        tap($loan->refresh(), function (Loan $loan) {
+            $this->assertEquals(12, $loan->requested_term_months);
+            $this->assertEquals('In Arrears', $loan->requested_payment_terms);
+            $this->assertEquals(5000.00, $loan->requested_balloon);
+            $this->assertEquals(35000.00, $loan->requested_required_loan_amount);
+        });
+    }
+}
