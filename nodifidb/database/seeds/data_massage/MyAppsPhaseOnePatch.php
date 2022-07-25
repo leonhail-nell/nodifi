@@ -152,7 +152,7 @@ class MyAppsPhaseOnePatch extends Seeder
         $lender = strtolower(DataHelpers::toKebabCase($this->toCorrectFormat($lenderVal)));
 
         // lets just make sure on other lender
-        $lender = str_replace(['a-f-s', 'a-n-z', '-p-l'], ['afs', 'anz', ''], $lender);
+        $lender = str_replace(['a-f-s', 'a-n-z', 'a-m-m-f', '-p-l'], ['afs', 'anz', 'ammf', ''], $lender);
 
         if (! $isAsset && in_array($lender, ['-society-one',  '-now-finance', '-plenti'])) {
             $prefix = 'api-personal';
