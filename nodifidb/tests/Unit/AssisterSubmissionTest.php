@@ -4,13 +4,12 @@ namespace Tests\Unit;
 
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
-use ValidationRulesTestSeeder;
-use Tests\TenantedTestCase;
 use Tests\Concerns\FactoryHelpers;
+use Tests\TenantedTestCase;
+use ValidationRulesTestSeeder;
 
 class AssisterSubmissionTest extends TenantedTestCase
 {
-
     use MakesJsonApiRequests;
 
     /** @var class-string[] */
@@ -38,28 +37,28 @@ class AssisterSubmissionTest extends TenantedTestCase
         $assister = FactoryHelpers::factory('assisters')->create();
 
         $this
-        ->withResourceType('assister-submissions')
-        ->doCreate([
-            'type' => 'assister-submissions',
-            'attributes' => [
-                'external-data' => $externalData,
-            ],
-            'relationships' => [
-                'application' => [
-                    'data' => [
-                        'type' => 'applications',
-                        'id' => (string) $application->getKey(),
+            ->withResourceType('assister-submissions')
+            ->doCreate([
+                'type' => 'assister-submissions',
+                'attributes' => [
+                    'external-data' => $externalData,
+                ],
+                'relationships' => [
+                    'application' => [
+                        'data' => [
+                            'type' => 'applications',
+                            'id' => (string) $application->getKey(),
+                        ],
+                    ],
+                    'assister' => [
+                        'data' => [
+                            'type' => 'assisters',
+                            'id' => (string) $assister->getKey(),
+                        ],
                     ],
                 ],
-                'assister' => [
-                    'data' => [
-                        'type' => 'assisters',
-                        'id' => (string) $assister->getKey(),
-                    ],
-                ],
-            ]
-        ])
-        ->assertStatus($status);
+            ])
+            ->assertStatus($status);
     }
 
     /**
@@ -70,7 +69,7 @@ class AssisterSubmissionTest extends TenantedTestCase
     {
         /** @var \App\Models\Application\AssisterSubmission $assisterSubmission */
         $assisterSubmission = FactoryHelpers::factory('assister-submissions')->create([
-            'external_data' => ["test" => "123", "hello" => "world"],
+            'external_data' => ['test' => '123', 'hello' => 'world'],
         ]);
 
         $this
@@ -87,10 +86,10 @@ class AssisterSubmissionTest extends TenantedTestCase
                 'data' => [
                     'attributes' => [
                         'external-data' => [
-                            "hello" => "world",
+                            'hello' => 'world',
                         ],
                     ],
-                ]
+                ],
             ]);
     }
 
@@ -103,12 +102,12 @@ class AssisterSubmissionTest extends TenantedTestCase
         /** @var \App\Models\Application\AssisterSubmission $assisterSubmission */
         $assisterSubmission = FactoryHelpers::factory('assister-submissions')->create([
             'external_data' => [
-                "apple" => [
-                    "tast" => "sour",
-                    "colour" => "red"
+                'apple' => [
+                    'tast' => 'sour',
+                    'colour' => 'red',
                 ],
-                "banana" => "yellow", 
-                "pear" => "green"
+                'banana' => 'yellow',
+                'pear' => 'green',
             ],
         ]);
 
@@ -126,13 +125,13 @@ class AssisterSubmissionTest extends TenantedTestCase
                 'data' => [
                     'attributes' => [
                         'external-data' => [
-                            "apple" => [
-                                "tast" => "sour"
+                            'apple' => [
+                                'tast' => 'sour',
                             ],
-                            "pear" => "green"
+                            'pear' => 'green',
                         ],
                     ],
-                ]
+                ],
             ]);
     }
 
@@ -141,21 +140,20 @@ class AssisterSubmissionTest extends TenantedTestCase
     {
         /** @var \App\Models\Application\AssisterSubmission $assisterSubmission */
         $assisterSubmission = FactoryHelpers::factory('assister-submissions')->create([
-            'external_data' => ["test" => "123"],
+            'external_data' => ['test' => '123'],
         ]);
         $this
             ->withResourceType('assister-submissions')
             ->doRead($assisterSubmission->getKey())
             ->assertOk();
 
-            $this->assertJson($assisterSubmission->getOriginal()['external_data'], $strict = false);
-        
+        $this->assertJson($assisterSubmission->getOriginal()['external_data'], $strict = false);
     }
 
     public function externalDataProvider()
     {
         return [
-            'Array' => [["test" => "123"], 201],
+            'Array' => [['test' => '123'], 201],
             'Empty Array' => [[], 201],
         ];
     }
@@ -163,7 +161,7 @@ class AssisterSubmissionTest extends TenantedTestCase
     public function externalDataProviderUpdate()
     {
         return [
-            'Array' => [["test" => "456"], 200]
+            'Array' => [['test' => '456'], 200],
         ];
     }
 
@@ -172,11 +170,11 @@ class AssisterSubmissionTest extends TenantedTestCase
         return [
             'Array' => [
                 [
-                    "apple" => [
-                        "colour" => "pink"
+                    'apple' => [
+                        'colour' => 'pink',
                     ],
-                    "banana" => "black"
-                ], 200]
+                    'banana' => 'black',
+                ], 200, ],
         ];
     }
 }
