@@ -31,13 +31,6 @@ class AssisterSubmission extends Model
     
     protected const FOREIGN_KEY_NAME = 'assister_submission_id';
 
-    /**
-     * The fields that needs to be check in the JsonFieldModel.
-     * This is where we put the fields that don't need to be overwrite the value.
-     * @var array
-     */
-    protected $noOverwriteJsonFields = ['external_data'];
-
     /*
      * ****************************************
      ! ADD RELATIONSHIPS IN getRelated Function
