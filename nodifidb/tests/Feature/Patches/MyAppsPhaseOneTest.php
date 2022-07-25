@@ -33,4 +33,17 @@ class MyAppsPhaseOneTest extends TenantedTestCase
             $this->assertEquals(35000.00, $loan->requested_required_loan_amount);
         });
     }
+
+    /** @test */
+    public function it_sets_application_target_to_lender()
+    {
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')->create([
+            'target' => null,
+        ]);
+
+        $this->seed(MyAppsPhaseOnePatch::class);
+
+        $this->assertSame('Lender', $application->fresh()->target);
+    }
 }
