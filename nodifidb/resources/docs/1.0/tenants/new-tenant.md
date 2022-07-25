@@ -17,10 +17,7 @@ php artisan tenants:create --domain=mytenant.domain.com
 
 ## Seeding
 
-As per the tenancy package docs, a tenant can be targeted for seeding like so:
-```bash
-php artisan tenants:seed --class={seeder class} --tenants={tenant guid}
-```
+
 Any seeders made for specific tenants should be placed in the tenants seeder directory `database/seeds/{tenant}` and referenced by the tenants main seeder class in `database/seeds/{tenant}/{tenant}DatabaseSeeder.php`
 
 It's generally easier just to duplicate an existing tenant's files and rename files and classes accordingly, then configure them as needed.
@@ -32,9 +29,11 @@ It's generally easier just to duplicate an existing tenant's files and rename fi
 >
 > This is a security precaution. We do not want unhashed user passwords in the codebase.
 
-
-The tenants main seeder can then be called for the tenant like so:
-
+As per the tenancy package docs, a tenant can be targeted for seeding like so:
+```bash
+php artisan tenants:seed --class={seeder class} --tenants={tenant guid}
+```
+So, the tenants main seeder can then be called for the tenant like so:
 ```bash
 php artisan tenants:seed --class=AlphaDatabaseSeeder --tenants={alpha tenant guid}
 ```
