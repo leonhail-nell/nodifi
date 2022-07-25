@@ -103,7 +103,7 @@ class AssisterSubmissionTest extends TenantedTestCase
         $assisterSubmission = FactoryHelpers::factory('assister-submissions')->create([
             'external_data' => [
                 'apple' => [
-                    'tast' => 'sour',
+                    'taste' => 'sour',
                     'colour' => 'red',
                 ],
                 'banana' => 'yellow',
@@ -126,7 +126,7 @@ class AssisterSubmissionTest extends TenantedTestCase
                     'attributes' => [
                         'external-data' => [
                             'apple' => [
-                                'tast' => 'sour',
+                                'taste' => 'sour',
                             ],
                             'pear' => 'green',
                         ],
