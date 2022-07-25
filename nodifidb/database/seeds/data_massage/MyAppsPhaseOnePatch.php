@@ -103,13 +103,13 @@ class MyAppsPhaseOnePatch extends Seeder
         // this time we will update those wiht purchase and make it nod-asset-plenti
         $result = DB::table('loans as l')
             ->join('purchases as p', 'l.application_id', '=', 'p.application_id')
-            ->where('p.kind_id', '<>', '')
-            ->orWhereNotNull('p.kind_id')
+            ->where(fn ($q) => $q->where('p.kind_id', '<>', '')->orWhereNotNull('p.kind_id'))
+            ->where('selected_lender_quote_algorithm_slug', 'api-personal-plenti')
             ->update(['selected_lender_quote_algorithm_slug' => 'nod-asset-plenti']);
 
         $this->command->info(
-                "{$result} records updated in selected_lender_quote_algorithm_slug which are nod-asset-plenti"
-            );
+            "{$result} records updated in selected_lender_quote_algorithm_slug which are nod-asset-plenti"
+        );
 
         // now time insert assister-submission
         $subsQuery = DB::table('subs as s')->select(
