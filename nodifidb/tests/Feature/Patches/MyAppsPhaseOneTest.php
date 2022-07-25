@@ -66,6 +66,29 @@ class MyAppsPhaseOneTest extends TenantedTestCase
         $this->assertSame('Assister', $application->fresh()->target);
     }
 
+    /** @test */
+    public function it_correctly_differentiates_plenti_asset_and_personal()
+    {
+        /** @var \App\Models\Application\Loan $personal */
+        $personal = FactoryHelpers::factory('loans')->create([
+            'quoted_lender_selected' => 'Plenti',
+        ]);
+
+        /** @var \App\Models\Application\Loan $asset */
+        $asset = FactoryHelpers::factory('loans')->states('with-application')->create([
+            'quoted_lender_selected' => 'Plenti',
+        ]);
+        $asset->application->purchases()->save(
+            FactoryHelpers::factory('purchases')->create([
+                'kind_id' => '9-1',
+            ])
+        );
+
+        $this->seed(MyAppsPhaseOnePatch::class);
+
+        $this->assertSame('api-personal-plenti', $personal->fresh()->selected_lender_quote_algorithm_slug);
+        $this->assertSame('nod-asset-plenti', $asset->fresh()->selected_lender_quote_algorithm_slug);
+    }
     /**
      * @test
      * @dataProvider selectedLenderSlugProvider
