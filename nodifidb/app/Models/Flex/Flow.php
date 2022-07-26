@@ -193,8 +193,6 @@ class Flow extends FlexModel
 
                     foreach ($blocks as $block) {
                         
-                        Log::debug('block', $block->component()->first()->toArray());
-
                         $block_config = [
                             'id' => $block->id,
                             'component' => [
