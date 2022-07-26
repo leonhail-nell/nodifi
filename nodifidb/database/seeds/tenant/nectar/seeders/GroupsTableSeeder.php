@@ -16,6 +16,7 @@ class GroupsTableSeeder extends GroupSeeder
                 'slug'               => 'nectar',
                 'themes'             => [1, 2, 3],
                 'organisation_id'    => Organisation::slug('nectar'),
+                'can_own_applications' => 1,
             ],
         ];
     }
