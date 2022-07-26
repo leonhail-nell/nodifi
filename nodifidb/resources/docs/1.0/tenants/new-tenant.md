@@ -123,7 +123,8 @@ In addition to this, each tenant also gets a default client secret (`app`) that'
 
 ## Config
 
-There is a file at `config/tenants.php` that has default config values for each tenant. You will need to add your tenant here, using the tenant slug as the array key. Keep the tenants in alphabetical order.
+1. In `config/tenants.php` add the default config values for the tenant, using the tenant slug as the array key. Keep the tenants in alphabetical order.
+2. In `config/dat.php` add the tenant values, using the tenant slug as the array key and the ALL CAPS conversion for the ENV variable names. Keep the tenants in alphabetical order. 
 
 ## Style
 
@@ -142,7 +143,8 @@ See the page on [Deployments](/{{route}}/{{version}}/deployments).
 ## Post-Deployment
 
 Once you've done all of the above, there are some steps that need to be followed to complete the tenant configuration.
-1. Set the `active-theme` for any seeded groups. You can do this via Postman or directly in the database if you have access. We do not do this via the seeder because this setting is technically operational data (a tenant user will be able to change their group's active theme), so we don't want to reset/override their preference next time our tenant seeder runs.
+1. **Active Theme** - Set the `active-theme` for any seeded groups. You can do this via Postman or directly in the database if you have access. We do not do this via the seeder because this setting is technically operational data (a tenant user will be able to change their group's active theme), so we don't want to reset/override their preference next time our tenant seeder runs.
+2. **Environment** - You'll need to add credentials
 
 ## Nodifi Cloud
 
