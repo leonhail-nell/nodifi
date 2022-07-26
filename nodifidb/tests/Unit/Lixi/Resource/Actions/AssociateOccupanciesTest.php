@@ -72,8 +72,8 @@ class AssociateOccupanciesTest extends TenantedTestCase
             'application_id' => $application->getKey(),
             'address_id' => $address->getKey(),
             'person_id' => $person->getKey(),
-            'end_date' => '2022-06-16',
-            'start_date' => '2021-06-16',
+            'end_date' => '2022-06-30',
+            'start_date' => '2021-06-01',
             'residential_situation' => 'Renter - Agent',
             'occupancy_situation' => 'Previous',
         ])->exists());
@@ -104,8 +104,8 @@ class AssociateOccupanciesTest extends TenantedTestCase
             'application_id' => $application->getKey(),
             'address_id' => $address->getKey(),
             'person_id' => $person->getKey(),
-            'end_date' => '2021-06-16',
-            'start_date' => '2019-06-16',
+            'end_date' => '2021-06-30',
+            'start_date' => '2019-06-01',
             'residential_situation' => 'Renter - Agent',
             'occupancy_situation' => 'Previous',
         ])->exists());

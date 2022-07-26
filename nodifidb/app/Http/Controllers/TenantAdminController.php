@@ -34,7 +34,14 @@ class TenantAdminController extends Controller
         $tenantName = rtrim($tenantName, '.');
         $tenantName .= ".{$request->getHost()}";
 
-        tenancy()->create($tenantName);
+        $tenant = tenancy()->create($tenantName);
+
+        if (NodifiData::isInProduction()) {
+            session()->flash(
+                'message',
+                "Be sure to create file and application expiration lifecycle rules in the S3 console for <code>tenant{$tenant->id}</code>"
+            );
+        }
 
         return Redirect::action('TenantAdminController@index');
     }
