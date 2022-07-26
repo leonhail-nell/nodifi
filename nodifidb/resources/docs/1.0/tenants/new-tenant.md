@@ -144,7 +144,7 @@ See the page on [Deployments](/{{route}}/{{version}}/deployments).
 
 Once you've done all of the above, there are some steps that need to be followed to complete the tenant configuration.
 1. **Active Theme** - Set the `active-theme` for any seeded groups. You can do this via Postman or directly in the database if you have access. We do not do this via the seeder because this setting is technically operational data (a tenant user will be able to change their group's active theme), so we don't want to reset/override their preference next time our tenant seeder runs.
-2. **Environment** - You'll need to add credentials
+2. **Environment** - You'll need to add the credentials to the .env file that you added in the `config/dat.php` file. These credentials should come from the `nodifidata.user1` user and use the `nodifi-data` client that all tenants are configured to seed.
 
 ## Nodifi Cloud
 
