@@ -39,8 +39,8 @@ class UsersTableSeeder extends UserSeeder
                     'password' 			=> TenantUserHelpers::randomPassword(),
                     'roles'				=> ['5-1', '1-1'], // admin
                     'user_settings'		=> [
-                        'bid'                                           => 1,
-                        'b2b'                                           => 0,
+                        'bid'                                           => 0,
+                        'b2b'                                           => 1,
                         'can_submit_app_own' 							=> 1,
                         'can_submit_app_others' 						=> 1,
                         'can_select_app_owner_own' 						=> 1,
