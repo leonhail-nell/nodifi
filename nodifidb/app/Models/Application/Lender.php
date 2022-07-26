@@ -10,6 +10,7 @@ class Lender extends Model
     protected $fillable = [
         'name',
         'slug',
+        'logo'
     ];
 
     protected $table = 'lenders';
@@ -26,7 +27,15 @@ class Lender extends Model
         'id'          => 'integer',
         'name'        => 'string',
         'slug'        => 'string',
+        'logo'        => 'string',
     ];
+
+    public static function fromQuoteAlgorithmSlug(string $slug): ?self
+    {
+        return static::query()
+            ->whereHas('lenderQuoteAlgorithms', fn ($query) => $query->where('slug', $slug))
+            ->first();
+    }
 
     /*
      * ****************************************
