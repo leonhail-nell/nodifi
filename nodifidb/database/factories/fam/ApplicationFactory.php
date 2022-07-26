@@ -13,12 +13,8 @@ use Tests\Concerns\FactoryHelpers;
 
 $factory->define(Application::class, function (Faker $faker) {
     return [
-        'guid' => $faker->uuid,
         'group_id' => factory(Group::class),
-        'owner_user_id' => null,
-        'status' => "Draft",
-        'stage' => "Active",
-        'target' => null,
+        'owner_user_id' => null
     ];
 });
 
