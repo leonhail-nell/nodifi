@@ -2,22 +2,22 @@
 
 namespace App\Jobs;
 
+use App\Models\Application\Application;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
-use App\Models\Application\Application;
+use Illuminate\Support\Facades\App;
 
 class LenderSubmitApplication implements ShouldQueue
 {
-    
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
-    
+
     public Application $application;
-    
+
     public string $lenderSlug;
-    
+
     public string $lenderClass;
 
     /**
@@ -39,7 +39,9 @@ class LenderSubmitApplication implements ShouldQueue
      */
     public function handle()
     {
-        $lender = new $this->lenderClass($this->application, $this->lenderSlug);
-        $lenderRes = $lender->run();
+        App::make($this->lenderClass, [
+            'application' => $this->application,
+            'lenderSlug' => $this->lenderSlug,
+        ])->run();
     }
 }

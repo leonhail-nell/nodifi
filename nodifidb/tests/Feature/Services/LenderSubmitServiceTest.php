@@ -9,6 +9,7 @@ use App\Models\Application\Lender;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Event;
 use Tests\Concerns\FactoryHelpers;
+use Tests\Fakes\Nodifi\Lenders\SubmitApplication as FakeSubmitApplication;
 use Tests\TenantedTestCase;
 
 /**
@@ -369,5 +370,36 @@ class LenderSubmitServiceTest extends TenantedTestCase
         $this->assertTrue($application->lenderSubmissions()->where('active', 1)->doesntExist());
         Event::assertNotDispatched(TriggeredService::class);
         Bus::assertNotDispatched(LenderSubmitApplication::class);
+    }
+
+    /** @test */
+    public function it_restores_application_state_on_failed_lender_submission()
+    {
+        Event::fake(TriggeredService::class);
+
+        $this->app->bind(SubmitApplication::class, function ($app, $parameters) {
+            return new FakeSubmitApplication($parameters['application'], $parameters['lenderSlug'], false);
+        });
+
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')->state('target-lender')->create();
+
+        $this
+            ->postJson(route('run-service', 'lender-submit'), [
+                'data' => [
+                    'application' => $application->guid,
+                    'lender' => 'api-personal-now-finance',
+                ],
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertOk();
+
+        tap($application->fresh(), function (Application $application) {
+            $this->assertSame('Draft', $application->status);
+            $this->assertSame('Submission to Target Failed', $application->stage);
+        });
+
+        Event::assertDispatched(
+            TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.lenderSubmit'
+        );
     }
 }

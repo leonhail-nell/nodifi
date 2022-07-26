@@ -10,6 +10,7 @@ use App\Models\Application\Lender;
 use App\Models\Application\LenderQuoteAlgorithm;
 use App\Models\Application\LenderSubmission;
 use App\Nodifi\Service;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
@@ -41,8 +42,11 @@ class LenderSubmitService extends Service
 
         $this->application->update(['status' => self::APP_DEFAULT_STATUS, 'stage' => self::APP_DEFAULT_STAGE]);
 
-        $lenderApiClass = new LenderApiController($this->data('data.lender'), $this->application, 'SubmitApplication');
-        $lenderApiClass->run();
+        App::make(LenderApiController::class, [
+            'lenderSlug' => $this->data('data.lender'),
+            'application' => $this->application,
+            'class' => 'SubmitApplication',
+        ])->run();
 
         Log::info('Application submitted to lender', ['application' => $this->application->id, 'lender' => $this->data('data.lender')]);
     }
