@@ -77,6 +77,15 @@ abstract class BaseApi
 
     abstract protected function setPayload();
 
+    protected function failed(string $reason): void
+    {
+        logger('Failed to submit application to lender', [
+            'application' => $this->application->guid,
+            'lender' => $this->lenderSlug,
+            'reason' => $reason,
+        ]);
+    }
+
     protected function setDefaultQuoteResponse()
     {
         $this->quoteResponse = [
