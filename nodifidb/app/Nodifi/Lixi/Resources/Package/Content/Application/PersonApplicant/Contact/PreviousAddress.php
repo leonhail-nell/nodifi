@@ -57,8 +57,8 @@ class PreviousAddress extends LixiDataTransferObject implements FingerprintsReso
         return [
             'residential_situation' => optional($this->housingStatus)->toNodifi(),
             'occupancy_situation' => OccupancySituation::previous()->value,
-            'start_date' => optional($this->startDate)->toDateString(),
-            'end_date' => optional($this->endDate)->toDateString(),
+            'start_date' => $this->startDate ? $this->startDate->startOfMonth()->toDateString() : null,
+            'end_date' => $this->endDate ? $this->endDate->endOfMonth()->toDateString() : null,
         ];
     }
 
