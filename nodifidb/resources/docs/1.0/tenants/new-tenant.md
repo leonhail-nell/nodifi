@@ -110,7 +110,22 @@ database/
 -- -- -- -- -- -- GroupsTableSeeder.php
 -- -- -- -- -- -- ( any other seeders )
 ```
+### Group Seeders
 
+Every tenant should have at least 1 group of the same name as the tenant slug. This group is used testing. On production the rest of the groups will be created via the Nodifi API (e.g. from the Salesforce integration).
+
+### User Seeders
+
+There are some users that are common to all tenants and must be seeded on developemnt environments to support base functionality. These users can be added/configured in `Database\Seeds\Tenant\{Tenant}\Seeders\UsersTableSeeder`.
+
+| username | description |
+| :- |   :-         |
+| `nodifidata.user1` | Used to self-call Nodifi Data API. Must be configured to the ENV variables pulled in to the tenant's configuration in `config/dat.php` |
+| `developer` | Used by our developers for API and browser testing via Nodifi Cloud. Should be an **admin** role. |
+| `salesforce.user1` | The user to be given to our Salesforce team for use with their integration. |
+| `{tenant}.user1` | Give this user to external integrators to test with. usually a **tenant-app-manager** or **group-app-manager** role, but will depend on the nature of the integration. |
+| `{tenant}.user2` | Another user for external integrators to test with. This user is usually a simple b2b **registered** user to test a typical broker experience but again, this will depend on the integration. **Create a new password in the dev environemnt seeding** for this user, so it is unique against other tenant integration users.|
+| `bidbroker.{salesforce-number}` | If the tenant supports BID users, then this user will need to be created in Salesforce so BID functions can be tested end to end (which involve fetches from the configured Salesforce user). The user needs to be created in Salesforce first, which will create the username which should then be used for this tenant seeder. **Create a new password in the dev environemnt seeding** for this user, so it is unique against other tenantintegration users.|
 
 ### Client Seeders
 
@@ -145,6 +160,12 @@ See the page on [Deployments](/{{route}}/{{version}}/deployments).
 Once you've done all of the above, there are some steps that need to be followed to complete the tenant configuration.
 1. **Active Theme** - Set the `active-theme` for any seeded groups. You can do this via Postman or directly in the database if you have access. We do not do this via the seeder because this setting is technically operational data (a tenant user will be able to change their group's active theme), so we don't want to reset/override their preference next time our tenant seeder runs.
 2. **Environment** - You'll need to add the credentials to the .env file that you added in the `config/dat.php` file. These credentials should come from the `nodifidata.user1` user and use the `nodifi-data` client that all tenants are configured to seed.
+
+## Add Credentials to Google Sheet
+
+1. Dev user credentials need to be added to this [Google Sheet](https://docs.google.com/spreadsheets/d/1rHMMFPaB4w6fHzH1PekGo3YIhdqDZ1Iw-T2xoXJUl2A/edit#gid=757639468)
+2. Once configured, production user credentials need to be added to equivalent sheet (not listed here as minor security measure).
+
 
 ## Nodifi Cloud
 
