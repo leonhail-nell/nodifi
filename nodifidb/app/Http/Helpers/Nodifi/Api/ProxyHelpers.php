@@ -51,6 +51,8 @@ class ProxyHelpers
                         if (! is_numeric($inputs['gst_registered_term']) && $inputs['gst_registered_term'] != null) {
                             $inputs['gst_registered_term'] = floatval(self::diff_in_days_from_now($inputs['gst_registered_term'])) / 365;
                         }
+                    } else {
+                        $inputs['gst_registered_term'] = (data_get($inputs, 'gst_registered_term') == 'Yes') ? null : 0;
                     }
 
                     $inputs['use_defaults'] = 'No';
