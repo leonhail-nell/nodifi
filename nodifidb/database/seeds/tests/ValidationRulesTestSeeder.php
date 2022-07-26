@@ -1,5 +1,8 @@
 <?php
 
+use App\Nodifi\Enum\Values\ApplicationStage;
+use App\Nodifi\Enum\Values\ApplicationStatus;
+use App\Nodifi\Enum\Values\ApplicationTarget;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
@@ -70,7 +73,7 @@ class ValidationRulesTestSeeder extends Seeder
                 'value'     => 'validator',
                 'validator' => 'Laravel',
                 'data'      => json_encode([
-                    'rule' => 'in:'.implode(',', config('values.application_statuses')),
+                    'rule' => 'in:'.implode(',', ApplicationStatus::toValues()),
                 ]),
             ],
             [
@@ -84,7 +87,7 @@ class ValidationRulesTestSeeder extends Seeder
                 'value'     => 'validator',
                 'validator' => 'Laravel',
                 'data'      => json_encode([
-                    'rule' => 'in:'.implode(',', config('values.application_stages')),
+                    'rule' => 'in:'.implode(',', ApplicationStage::toValues()),
                 ]),
             ],
             [
@@ -98,7 +101,7 @@ class ValidationRulesTestSeeder extends Seeder
                 'value'     => 'validator',
                 'validator' => 'Laravel',
                 'data'      => json_encode([
-                    'rule' => 'in:'.implode(',', config('values.application_targets')),
+                    'rule' => 'in:'.implode(',', ApplicationTarget::toValues()),
                 ]),
             ],
         ]);

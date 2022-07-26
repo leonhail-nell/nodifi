@@ -1,5 +1,9 @@
 <?php
 
+use App\Nodifi\Enum\Values\ApplicationStage;
+use App\Nodifi\Enum\Values\ApplicationStatus;
+use App\Nodifi\Enum\Values\ApplicationTarget;
+
 $resource = 'applications';
 
 return [
@@ -84,7 +88,7 @@ return [
         'field_id' => '1-1', // status
         'validator' => 'Laravel',
         'data' => [
-            'rule' => 'in:'.implode(',', config('values.application_statuses')),
+            'rule' => 'in:'.implode(',', ApplicationStatus::toValues()),
         ],
     ],
     [
@@ -120,7 +124,7 @@ return [
         'field_id' => '1-2', // stage
         'validator' => 'Laravel',
         'data' => [
-            'rule' => 'in:'.implode(',', config('values.application_stages')),
+            'rule' => 'in:'.implode(',', ApplicationStage::toValues()),
         ],
     ],
     [
@@ -144,7 +148,7 @@ return [
         'field_id' => '1-3', // target
         'validator' => 'Laravel',
         'data' => [
-            'rule' => 'in:'.implode(',', config('values.application_targets')),
+            'rule' => 'in:'.implode(',', ApplicationTarget::toValues()),
         ],
     ],
 ];
