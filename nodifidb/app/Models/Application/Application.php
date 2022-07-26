@@ -4,6 +4,8 @@ namespace App\Models\Application;
 
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Flex\Step;
+use App\Nodifi\Enum\Values\ApplicationStage;
+use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
@@ -48,8 +50,8 @@ class Application extends Model
         self::creating(function ($model) {
             // Only generate a guid if one has not already been set
             $model->guid = blank($model->guid) ? (string) Str::uuid() : $model->guid;
-            $model->status = "Draft";
-            $model->stage = "Active";
+            $model->status = ApplicationStatus::draft()->value;
+            $model->stage = ApplicationStage::active()->value;
         });
     }
 
