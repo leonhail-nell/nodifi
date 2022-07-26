@@ -118,3 +118,17 @@ Each tenant also has a client seeder (`ClientSeeder.php`), located in their resp
 In addition to this, each tenant also gets a default client secret (`app`) that's generated from `PassportClientSeeder.php`, the client seeder's parent class.
 
 > {danger} Refreshing your tenant will remove and replace ALL your client secrets
+
+### Config
+
+There is a file at `config/tenants.php` that has default config values for each tenant. You will need to add your tenant here, using the tenant slug as the array key. Keep the tenants in alphabetical order.
+
+### Style
+
+1. Add a directory at `resources/views/tenant/{tenant}/style.php` and configure the style file.
+2. Add `logo.png` and `logo.svg` logo files in `public/assets/tenant/{tenant}/img/`.
+
+>{info}
+>**Test Tool**
+>
+>You can test email styles via the email tester tool at this path in your browser `/tools/email-tester?to={send-to-email-address}`
