@@ -22,6 +22,8 @@ Any seeders made for specific tenants should be placed in the tenants seeder dir
 
 It's generally easier just to duplicate an existing tenant's files and rename files and classes accordingly, then configure them as needed.
 
+Note that the `Organisation` found in these seeders is currently a redundant concept, but it is still in most of these seeders. You can generally just leave it and update the slug to your tenant slug, and the seeder should run fine. We will look to remove this from the tenant seeder in a future ticket.
+
 >{warning}
 >**Do NOT seed passwords for production users**
 >
@@ -119,11 +121,11 @@ In addition to this, each tenant also gets a default client secret (`app`) that'
 
 > {danger} Refreshing your tenant will remove and replace ALL your client secrets
 
-### Config
+## Config
 
 There is a file at `config/tenants.php` that has default config values for each tenant. You will need to add your tenant here, using the tenant slug as the array key. Keep the tenants in alphabetical order.
 
-### Style
+## Style
 
 1. Add a directory at `resources/views/tenant/{tenant}/style.php` and configure the style file.
 2. Add `logo.png` and `logo.svg` logo files in `public/assets/tenant/{tenant}/img/`.
@@ -132,3 +134,20 @@ There is a file at `config/tenants.php` that has default config values for each 
 >**Test Tool**
 >
 >You can test email styles via the email tester tool at this path in your browser `/tools/email-tester?to={send-to-email-address}`
+
+## Deployment
+
+See the page on [Deployments](/{{route}}/{{version}}/deployments).
+
+## Post-Deployment
+
+Once you've done all of the above, there are some steps that need to be followed to complete the tenant configuration.
+1. Set the `active-theme` for any seeded groups. You can do this via Postman or directly in the database if you have access. We do not do this via the seeder because this setting is technically operational data (a tenant user will be able to change their group's active theme), so we don't want to reset/override their preference next time our tenant seeder runs.
+
+## Nodifi Cloud
+
+WIP...
+
+## Salesforce
+
+WIP...
