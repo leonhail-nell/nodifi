@@ -3,9 +3,7 @@
 namespace App\JsonApi\V1;
 
 use App\Events\Application\Updated as FamUpdated;
-use App\Http\Helpers\AssisterSubmissionJsonHelpers;
 use App\Http\Helpers\JsonApi\Filters\FamAuthFilter;
-use App\Models\Application\AssisterSubmission;
 use CloudCreativity\LaravelJsonApi\Document\ResourceObject;
 use Illuminate\Support\Str;
 

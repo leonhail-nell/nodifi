@@ -127,6 +127,7 @@ class AssisterSubmissionTest extends TenantedTestCase
         return [
             'Array' => [['test' => '123'], 201],
             'Empty Array' => [[], 201],
+            'Null' => [null, 201],
         ];
     }
 }

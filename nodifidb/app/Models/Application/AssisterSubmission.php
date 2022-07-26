@@ -68,9 +68,11 @@ class AssisterSubmission extends Model
 
     public function setExternalDataAttribute($value)
     {
-        $this->attributes['external_data'] = json_encode(
-            array_replace_recursive($this->external_data ?? [], $value)
-        );
+        if (is_array($value)) {
+            $this->attributes['external_data'] = json_encode(
+                array_replace_recursive($this->external_data ?? [], $value)
+            );
+        }
     }
 
 }
