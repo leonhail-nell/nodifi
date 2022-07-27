@@ -1,118 +1,123 @@
 <?php
 
 return [
-    'admin_email' => env('ADMIN_EMAIL', ''),
-    'admin_password' => env('ADMIN_PASSWORD', ''),
-    'admin_passport_id' => env('ADMIN_PASSPORT_ID', ''),
-    'admin_passport_token' => env('ADMIN_PASSPORT_TOKEN', ''),
 
-    'nodifi_api_url' => env('NODIFI_API_URL', ''),
-    'nodifi_jwt_token' => env('NODIFI_JWT_URL', ''),
-    'nodifi_username' => env('NODIFI_USERNAME', ''),
-    'nodifi_password' => env('NODIFI_PASSWORD', ''),
+        'admin_email' => env('ADMIN_EMAIL', ''),
+        'admin_password' => env('ADMIN_PASSWORD', ''),
+        'admin_passport_id' => env('ADMIN_PASSPORT_ID', ''),
+        'admin_passport_token' => env('ADMIN_PASSPORT_TOKEN', ''),
 
-    /*
-     * Authenticate Nodifi tenant
-     */
+        'nodifi_api_url' => env('NODIFI_API_URL', ''),
+        'nodifi_jwt_token' => env('NODIFI_JWT_URL', ''),
+        'nodifi_username' => env('NODIFI_USERNAME', ''),
+        'nodifi_password' => env('NODIFI_PASSWORD', ''),
 
-    'nodifi' => [
+        /*
+        * Authenticate Anchor tenant
+        */
 
-            'dat_api_url'       =>  env('ND_NODIFI_API_URL'),
-            'dat_username'      =>  env('ND_NODIFI_API_USERNAME'),
-            'dat_password'      =>  env('ND_NODIFI_API_PASSWORD'),
-            'dat_client_id'     =>  env('ND_NODIFI_API_CLIENT_ID'),
-            'dat_client_secret' =>  env('ND_NODIFI_API_CLIENT_SECRET'),
-    ],
+        'anchor' => [
+                'dat_api_url'       =>  env('ND_ANCHOR_API_URL'),
+                'dat_username'      =>  env('ND_ANCHOR_API_USERNAME'),
+                'dat_password'      =>  env('ND_ANCHOR_API_PASSWORD'),
+                'dat_client_id'     =>  env('ND_ANCHOR_API_CLIENT_ID'),
+                'dat_client_secret' =>  env('ND_ANCHOR_API_CLIENT_SECRET'),
+        ],
 
-    /*
-     * Authenticate Onlineloans tenant
-     */
+        /*
+        * Authenticate Choice tenant
+        */
 
-    'onlineloans' => [
+        'choice' => [
+                'dat_api_url'       =>  env('ND_CHOICE_API_URL'),
+                'dat_username'      =>  env('ND_CHOICE_API_USERNAME'),
+                'dat_password'      =>  env('ND_CHOICE_API_PASSWORD'),
+                'dat_client_id'     =>  env('ND_CHOICE_API_CLIENT_ID'),
+                'dat_client_secret' =>  env('ND_CHOICE_API_CLIENT_SECRET'),
+        ],
 
-            'dat_api_url'       =>  env('ND_ONLINELOANS_API_URL'),
-            'dat_username'      =>  env('ND_ONLINELOANS_API_USERNAME'),
-            'dat_password'      =>  env('ND_ONLINELOANS_API_PASSWORD'),
-            'dat_client_id'     =>  env('ND_ONLINELOANS_API_CLIENT_ID'),
-            'dat_client_secret' =>  env('ND_ONLINELOANS_API_CLIENT_SECRET'),
-    ],
+        /*
+        * Authenticate Fast tenant
+        */
 
-    /*
-     * Authenticate Loan Market tenant
-     */
+        'fast' => [
+                'dat_api_url'       =>  env('ND_FAST_API_URL'),
+                'dat_username'      =>  env('ND_FAST_API_USERNAME'),
+                'dat_password'      =>  env('ND_FAST_API_PASSWORD'),
+                'dat_client_id'     =>  env('ND_FAST_API_CLIENT_ID'),
+                'dat_client_secret' =>  env('ND_FAST_API_CLIENT_SECRET'),
+        ],
+        /*
+        * Authenticate Loan Market tenant
+        */
 
-    'loanmarket' => [
+        'loanmarket' => [
+                'dat_api_url'       =>  env('ND_LOANMARKET_API_URL'),
+                'dat_username'      =>  env('ND_LOANMARKET_API_USERNAME'),
+                'dat_password'      =>  env('ND_LOANMARKET_API_PASSWORD'),
+                'dat_client_id'     =>  env('ND_LOANMARKET_API_CLIENT_ID'),
+                'dat_client_secret' =>  env('ND_LOANMARKET_API_CLIENT_SECRET'),
+        ],
 
-            'dat_api_url'       =>  env('ND_LOANMARKET_API_URL'),
-            'dat_username'      =>  env('ND_LOANMARKET_API_USERNAME'),
-            'dat_password'      =>  env('ND_LOANMARKET_API_PASSWORD'),
-            'dat_client_id'     =>  env('ND_LOANMARKET_API_CLIENT_ID'),
-            'dat_client_secret' =>  env('ND_LOANMARKET_API_CLIENT_SECRET'),
-    ],
+        /*
+        * Authenticate Medezi tenant
+        */
 
-    /*
-     * Authenticate Choice tenant
-     */
+        'medezi' => [
+                'dat_api_url'       =>  env('ND_MEDEZI_API_URL'),
+                'dat_username'      =>  env('ND_MEDEZI_API_USERNAME'),
+                'dat_password'      =>  env('ND_MEDEZI_API_PASSWORD'),
+                'dat_client_id'     =>  env('ND_MEDEZI_API_CLIENT_ID'),
+                'dat_client_secret' =>  env('ND_MEDEZI_API_CLIENT_SECRET'),
+        ],
 
-    'choice' => [
+        /*
+        * Authenticate Nodifi tenant
+        */
 
-            'dat_api_url'       =>  env('ND_CHOICE_API_URL'),
-            'dat_username'      =>  env('ND_CHOICE_API_USERNAME'),
-            'dat_password'      =>  env('ND_CHOICE_API_PASSWORD'),
-            'dat_client_id'     =>  env('ND_CHOICE_API_CLIENT_ID'),
-            'dat_client_secret' =>  env('ND_CHOICE_API_CLIENT_SECRET'),
-    ],
+        'nectar' => [
+                'dat_api_url'       =>  env('ND_NECTAR_API_URL'),
+                'dat_username'      =>  env('ND_NECTAR_API_USERNAME'),
+                'dat_password'      =>  env('ND_NECTAR_API_PASSWORD'),
+                'dat_client_id'     =>  env('ND_NECTAR_API_CLIENT_ID'),
+                'dat_client_secret' =>  env('ND_NECTAR_API_CLIENT_SECRET'),
+        ],
 
-    /*
-     * Authenticate Fast tenant
-     */
+        /*
+        * Authenticate Nodifi tenant
+        */
 
-    'fast' => [
+        'nodifi' => [
+                'dat_api_url'       =>  env('ND_NODIFI_API_URL'),
+                'dat_username'      =>  env('ND_NODIFI_API_USERNAME'),
+                'dat_password'      =>  env('ND_NODIFI_API_PASSWORD'),
+                'dat_client_id'     =>  env('ND_NODIFI_API_CLIENT_ID'),
+                'dat_client_secret' =>  env('ND_NODIFI_API_CLIENT_SECRET'),
+        ],
 
-            'dat_api_url'       =>  env('ND_FAST_API_URL'),
-            'dat_username'      =>  env('ND_FAST_API_USERNAME'),
-            'dat_password'      =>  env('ND_FAST_API_PASSWORD'),
-            'dat_client_id'     =>  env('ND_FAST_API_CLIENT_ID'),
-            'dat_client_secret' =>  env('ND_FAST_API_CLIENT_SECRET'),
-    ],
+        /*
+        * Authenticate Onlineloans tenant
+        */
 
-    /*
-     * Authenticate Plan tenant
-     */
+        'onlineloans' => [
+                'dat_api_url'       =>  env('ND_ONLINELOANS_API_URL'),
+                'dat_username'      =>  env('ND_ONLINELOANS_API_USERNAME'),
+                'dat_password'      =>  env('ND_ONLINELOANS_API_PASSWORD'),
+                'dat_client_id'     =>  env('ND_ONLINELOANS_API_CLIENT_ID'),
+                'dat_client_secret' =>  env('ND_ONLINELOANS_API_CLIENT_SECRET'),
+        ],
 
-    'plan' => [
+        /*
+        * Authenticate Plan tenant
+        */
 
-            'dat_api_url'       =>  env('ND_PLAN_API_URL'),
-            'dat_username'      =>  env('ND_PLAN_API_USERNAME'),
-            'dat_password'      =>  env('ND_PLAN_API_PASSWORD'),
-            'dat_client_id'     =>  env('ND_PLAN_API_CLIENT_ID'),
-            'dat_client_secret' =>  env('ND_PLAN_API_CLIENT_SECRET'),
-    ],
+        'plan' => [
 
-    /*
-     * Authenticate Medezi tenant
-     */
-
-    'medezi' => [
-
-            'dat_api_url'       =>  env('ND_MEDEZI_API_URL'),
-            'dat_username'      =>  env('ND_MEDEZI_API_USERNAME'),
-            'dat_password'      =>  env('ND_MEDEZI_API_PASSWORD'),
-            'dat_client_id'     =>  env('ND_MEDEZI_API_CLIENT_ID'),
-            'dat_client_secret' =>  env('ND_MEDEZI_API_CLIENT_SECRET'),
-    ],
-
-    /*
-     * Authenticate Anchor tenant
-     */
-
-    'anchor' => [
-
-            'dat_api_url'       =>  env('ND_ANCHOR_API_URL'),
-            'dat_username'      =>  env('ND_ANCHOR_API_USERNAME'),
-            'dat_password'      =>  env('ND_ANCHOR_API_PASSWORD'),
-            'dat_client_id'     =>  env('ND_ANCHOR_API_CLIENT_ID'),
-            'dat_client_secret' =>  env('ND_ANCHOR_API_CLIENT_SECRET'),
-    ],
+                'dat_api_url'       =>  env('ND_PLAN_API_URL'),
+                'dat_username'      =>  env('ND_PLAN_API_USERNAME'),
+                'dat_password'      =>  env('ND_PLAN_API_PASSWORD'),
+                'dat_client_id'     =>  env('ND_PLAN_API_CLIENT_ID'),
+                'dat_client_secret' =>  env('ND_PLAN_API_CLIENT_SECRET'),
+        ],
 
 ];
