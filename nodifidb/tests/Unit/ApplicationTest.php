@@ -50,6 +50,17 @@ class ApplicationTest extends TenantedTestCase
         $this->assertNotNull($application->status);
         EnumAssertions::assertSameEnumValue(ApplicationStatus::draft(), $application->status);
     }
+
+    /** @test */
+    public function it_disallows_setting_a_status_when_creating_a_new_application_record()
+    {
+        $application = Application::create([
+            'status' => 'Committed',
+        ]);
+
+        EnumAssertions::assertSameEnumValue(ApplicationStatus::draft(), $application->status);
+    }
+
     /** @test */
     public function it_sets_the_stage_into_active_when_creating_a_new_application_record()
     {
@@ -67,6 +78,16 @@ class ApplicationTest extends TenantedTestCase
         ]);
 
         $this->assertNotNull($application->stage);
+        EnumAssertions::assertSameEnumValue(ApplicationStage::active(), $application->stage);
+    }
+
+    /** @test */
+    public function it_disallows_setting_a_stage_when_creating_a_new_application_record()
+    {
+        $application = Application::create([
+            'stage' => 'Submitting to Target',
+        ]);
+
         EnumAssertions::assertSameEnumValue(ApplicationStage::active(), $application->stage);
     }
 }
