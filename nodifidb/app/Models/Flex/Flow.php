@@ -190,7 +190,9 @@ class Flow extends FlexModel
 
                     $blocks = $space->blocks()->where('step_id', $step->id)->orderBy('order')->get();
 
+
                     foreach ($blocks as $block) {
+                        
                         $block_config = [
                             'id' => $block->id,
                             'component' => [
