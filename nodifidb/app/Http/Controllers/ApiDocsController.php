@@ -198,13 +198,13 @@ class ApiDocsController extends Controller
 
         return $resources->where('page', $page)->first();
     }
-    
+
     /**
      * NOTE: we can update this method whenever we'll have another auto set field values in other resources.
      */
     protected function getAutoSetFields(string $page): array
     {
-        switch($page){
+        switch ($page) {
             case 'resource-applications':
                 return [
                     [
@@ -223,11 +223,8 @@ class ApiDocsController extends Controller
                         'when' => 'Upon creation but <strong>CAN BE</strong> edited throughout the application process.',
                     ],
                 ];
-                break;
             default:
                 return [];
-                break;
-
         }
     }
 
