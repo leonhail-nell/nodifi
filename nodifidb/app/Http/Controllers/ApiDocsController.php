@@ -210,24 +210,24 @@ class ApiDocsController extends Controller
                     [
                         'field-name' => 'guid',
                         'value' => 'e89082c4-6297-4f49-ae14-dd8b2b61aa5d',
-                        'when' => 'Upon creation but <strong>CANNOT BE</strong> editted in all application process.'
+                        'when' => 'Upon creation but <strong>CANNOT BE</strong> edited in all application process.',
                     ],
                     [
                         'field-name' => 'status',
                         'value' => ApplicationStatus::draft()->value,
-                        'when' => 'Upon creation but <strong>CAN BE</strong> editted throughout the application process.'
+                        'when' => 'Upon creation but <strong>CAN BE</strong> edited throughout the application process.',
                     ],
                     [
                         'field-name' => 'stage',
                         'value' => ApplicationStage::active()->value,
-                        'when' => 'Upon creation but <strong>CAN BE</strong> editted throughout the application process.'
-                    ]
+                        'when' => 'Upon creation but <strong>CAN BE</strong> edited throughout the application process.',
+                    ],
                 ];
                 break;
             default:
                 return [];
                 break;
-                
+
         }
     }
 
