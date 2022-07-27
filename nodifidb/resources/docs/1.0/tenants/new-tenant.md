@@ -149,6 +149,7 @@ In addition to this, each tenant also gets a default client secret (`app`) that'
 
 1. In `config/tenants.php` add the default config values for the tenant, using the tenant slug as the array key. Keep the tenants in alphabetical order.
 2. In `config/dat.php` add the tenant values, using the tenant slug as the array key and the ALL CAPS conversion for the ENV variable names. Keep the tenants in alphabetical order. 
+3. In `config/mail.php` add the tenant values in the `from` array, using the tenant slug as the array key. Keep the tenants in alphabetical order. 
 
 ## Style
 
