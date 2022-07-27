@@ -24,6 +24,7 @@ It's generally easier just to duplicate an existing tenant's files and rename fi
 
 Note that the `Organisation` found in these seeders is currently a redundant concept, but it is still in most of these seeders. You can generally just leave it and update the slug to your tenant slug, and the seeder should run fine. We will look to remove this from the tenant seeder in a future ticket.
 
+<a id="user-passwords-production">
 >{warning}
 >**Do NOT seed passwords for production users**
 >
@@ -124,8 +125,16 @@ There are some users that are common to all tenants and must be seeded on develo
 | `developer` | Used by our developers for API and browser testing via Nodifi Cloud. Should be an **admin** role. |
 | `salesforce.user1` | The user to be given to our Salesforce team for use with their integration. |
 | `{tenant}.user1` | Give this user to external integrators to test with. usually a **tenant-app-manager** or **group-app-manager** role, but will depend on the nature of the integration. |
-| `{tenant}.user2` | Another user for external integrators to test with. This user is usually a simple b2b **registered** user to test a typical broker experience but again, this will depend on the integration. **Create a new password in the dev environemnt seeding** for this user, so it is unique against other tenant integration users.|
-| `bidbroker.{salesforce-number}` | If the tenant supports BID users, then this user will need to be created in Salesforce so BID functions can be tested end to end (which involve fetches from the configured Salesforce user). The user needs to be created in Salesforce first, which will create the username which should then be used for this tenant seeder. **Create a new password in the dev environemnt seeding** for this user, so it is unique against other tenantintegration users.|
+| `{tenant}.user2` | Another user for external integrators to test with. This user is usually a simple b2b **registered** user to test a typical broker experience but again, this will depend on the integration. **Create a new password in the dev environment seeding** for this user, so it is unique against other tenant integration users.|
+| `bidbroker.{salesforce-number}` | If the tenant supports BID users, then this user will need to be created in Salesforce so BID functions can be tested end to end (which involve fetches from the configured Salesforce user). The user needs to be created in Salesforce first, which will create the username which should then be used for this tenant seeder. **Create a new password in the dev environment seeding** for this user, so it is unique against other tenantintegration users.|
+
+For production environments, users can be seeded with randomly generated ([and ultimately replaced](#user-passwords-production)) passwords. See the `nectar` tenant seeder for an example.
+Production users just need to include:
+1. `nodifidata.user1`
+2. `developer`
+3. `salesforce.user1`
+
+Other users will be created via the Nodifi API (e.g. from the Salesforce integration).
 
 ### Client Seeders
 
