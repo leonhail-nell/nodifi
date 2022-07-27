@@ -6,6 +6,7 @@ use App\Http\Controllers\EmailController;
 use App\Http\Helpers\LenderHelpers;
 use App\Models\Application\Application;
 use App\Models\Application\Lender;
+use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Facades\NodifiData;
 use GuzzleHttp\Client;
 use Illuminate\Support\Facades\App;
@@ -79,6 +80,9 @@ abstract class BaseApi
 
     protected function failed(string $reason): void
     {
+        $this->application->update([
+            'stage' => ApplicationStage::submissionToTargetFailed()->value,
+        ]);
         logger('Failed to submit application to lender', [
             'application' => $this->application->guid,
             'lender' => $this->lenderSlug,
@@ -185,8 +189,7 @@ abstract class BaseApi
     protected function saveResponse(array $response, string $responseId)
     {
         if (! empty($response)) {
-            $searchLenderSlug = LenderHelpers::getKeyToSearchLenderSlug($this->lenderSlug);
-            $this->application->getActiveLenderSubmissionFromLenderSlug($searchLenderSlug)->first()->update([
+            $this->application->getActiveLenderSubmissionFromLenderSlug($this->lenderSlug)->first()->update([
                     'external_reference' => $responseId,
                     'external_data' => $response,
                 ]);

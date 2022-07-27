@@ -16,8 +16,6 @@ $factory->define(Application::class, function (Faker $faker) {
         'guid' => $faker->uuid,
         'group_id' => factory(Group::class),
         'owner_user_id' => null,
-        'status'=>'Draft',
-        'stage'=>'Active'
     ];
 });
 
@@ -43,9 +41,17 @@ $factory->state(Application::class, 'grouped', function () {
     ];
 });
 
-$factory->state(Application::class, 'target-lender', ['target' => 'Lender']);
+$factory->state(Application::class, 'target-lender', [
+    'target' => 'Lender',
+    'status' => 'Draft',
+    'stage'  => 'Active',
+]);
 
-$factory->state(Application::class, 'target-assister', ['target' => 'Assiter']);
+$factory->state(Application::class, 'target-assister', [
+    'target' => 'Assister',
+    'status' => 'Draft',
+    'stage'  => 'Active',
+]);
 
 $factory
     ->state(Application::class, 'draft', fn () => [
@@ -229,10 +235,18 @@ $factory
     });
 
 $factory
-    ->state(Application::class, 'with-lenderSubmissions', fn () => [])
-    ->afterCreatingState(Application::class, 'with-lenderSubmissions', function (Application $application) {
+    ->state(Application::class, 'with-inactive-lenderSubmissions', fn () => [])
+    ->afterCreatingState(Application::class, 'with-inactive-lenderSubmissions', function (Application $application) {
         $application->lenderSubmissions()->save(
-            FactoryHelpers::factory('lender-submissions')->make()
+            FactoryHelpers::factory('lender-submissions')->state('inactive-lender')->make()
+        );
+    });
+
+$factory
+    ->state(Application::class, 'with-active-lenderSubmissions', fn () => [])
+    ->afterCreatingState(Application::class, 'with-active-lenderSubmissions', function (Application $application) {
+        $application->lenderSubmissions()->save(
+            FactoryHelpers::factory('lender-submissions')->state('active-lender')->make()
         );
     });
 

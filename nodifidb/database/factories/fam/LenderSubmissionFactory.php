@@ -6,14 +6,12 @@ use App\Models\Application\Application;
 use App\Models\Application\Lender;
 use App\Models\Application\LenderSubmission;
 use Faker\Generator as Faker;
-use Illuminate\Support\Str;
 use Tests\Concerns\FactoryHelpers;
 
 $factory->define(LenderSubmission::class, function (Faker $faker) {
     return [
         'application_id' => factory(Application::class),
         'lender_id' => factory(Lender::class),
-        'active' => 0,
         'external_reference' => null,
         'external_data' => null,
     ];
@@ -25,7 +23,19 @@ $factory->state(LenderSubmission::class, 'with-application', function (Faker $fa
     ];
 });
 
-$factory->state(LenderSubmission::class, 'active-lender', ['active' => 1]);
+$factory->state(LenderSubmission::class, 'active-lender', function (Faker $faker) {
+    return [
+        'lender_id' => Lender::fromQuoteAlgorithmSlug('api-personal-now-finance')->id,
+        'active' => 1,
+    ];
+});
+
+$factory->state(LenderSubmission::class, 'inactive-lender', function (Faker $faker) {
+    return [
+        'lender_id' => Lender::fromQuoteAlgorithmSlug('api-personal-now-finance')->id,
+        'active' => 0,
+    ];
+});
 
 $factory
     ->state(LenderSubmission::class, 'null', [])
@@ -33,4 +43,4 @@ $factory
         foreach (array_keys($lenderSubmission->getAttributes()) as $attribute) {
             $lenderSubmission->setAttribute($attribute, null);
         }
-});
+    });

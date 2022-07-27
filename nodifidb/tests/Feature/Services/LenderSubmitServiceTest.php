@@ -3,9 +3,12 @@
 namespace Tests\Feature\Services;
 
 use App\Events\Services\TriggeredService;
-use App\Http\Helpers\LenderHelpers;
 use App\Jobs\LenderSubmitApplication;
-use App\Models\Application\Lender;
+use App\Models\Application\Application;
+use App\Nodifi\Enum\Values\ApplicationStage;
+use App\Nodifi\Enum\Values\ApplicationStatus;
+use App\Nodifi\Enum\Values\ApplicationTarget;
+use App\Nodifi\Lenders\NowFinance\SubmitApplication;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Event;
 use Tests\Concerns\FactoryHelpers;
@@ -23,8 +26,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         Event::fake(TriggeredService::class);
         Bus::fake(LenderSubmitApplication::class);
 
-        config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
-
+        /** @var Application $application */
         $application = FactoryHelpers::factory('applications')->state('target-lender')->create();
 
         $this
@@ -36,14 +38,19 @@ class LenderSubmitServiceTest extends TenantedTestCase
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk();
 
-        $this->assertTrue($application->lenderSubmissions()->where('active', 1)->exists());
+        $this->assertEquals(1, $application->lenderSubmissions()->active()->count());
 
         Event::assertDispatched(
             TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.lenderSubmit'
         );
 
         Bus::assertDispatched(LenderSubmitApplication::class, function (LenderSubmitApplication $job) use ($application) {
-            return $job->application->id === $application->id;
+            return $job->application->id === $application->id && $job->application->status === ApplicationStatus::draft()->value && $job->application->stage === ApplicationStage::submittingToTarget()->value;
+        });
+
+        tap($application->fresh(), function (Application $application) {
+            $this->assertSame(ApplicationStatus::draft()->value, $application->status);
+            $this->assertSame(ApplicationStage::submittingToTarget()->value, $application->stage);
         });
     }
 
@@ -53,13 +60,8 @@ class LenderSubmitServiceTest extends TenantedTestCase
         Event::fake(TriggeredService::class);
         Bus::fake(LenderSubmitApplication::class);
 
-        config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
-
-        $application = FactoryHelpers::factory('applications')->state('target-lender')->create();
-
-        FactoryHelpers::factory('lender-submissions')->create([
-            'lender_id' => Lender::fromQuoteAlgorithmSlug('api-personal-now-finance')->id,
-        ])->application()->associate($application)->save();
+        /** @var Application $application */
+        $application = FactoryHelpers::factory('applications')->states(['target-lender', 'with-inactive-lenderSubmissions'])->create();
 
         $this
             ->postJson(route('run-service', 'lender-submit'), [
@@ -70,12 +72,18 @@ class LenderSubmitServiceTest extends TenantedTestCase
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk();
 
-        $this->assertTrue($application->lenderSubmissions()->where('active', 1)->exists());
+        $this->assertEquals(1, $application->lenderSubmissions()->active()->count());
+
         Event::assertDispatched(
             TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.lenderSubmit'
         );
         Bus::assertDispatched(LenderSubmitApplication::class, function (LenderSubmitApplication $job) use ($application) {
-            return $job->application->id === $application->id;
+            return $job->application->id === $application->id && $job->application->status === ApplicationStatus::draft()->value && $job->application->stage === ApplicationStage::submittingToTarget()->value;
+        });
+
+        tap($application->fresh(), function (Application $application) {
+            $this->assertSame(ApplicationStatus::draft()->value, $application->status);
+            $this->assertSame(ApplicationStage::submittingToTarget()->value, $application->stage);
         });
     }
 
@@ -85,13 +93,8 @@ class LenderSubmitServiceTest extends TenantedTestCase
         Event::fake(TriggeredService::class);
         Bus::fake(LenderSubmitApplication::class);
 
-        config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
-
-        $application = FactoryHelpers::factory('applications')->state('target-lender')->create();
-
-        FactoryHelpers::factory('lender-submissions')->state('active-lender')->create([
-            'lender_id' => Lender::fromQuoteAlgorithmSlug('api-personal-now-finance')->id,
-        ])->application()->associate($application)->save();
+        /** @var Application $application */
+        $application = FactoryHelpers::factory('applications')->states(['target-lender', 'with-active-lenderSubmissions'])->create();
 
         $this
             ->postJson(route('run-service', 'lender-submit'), [
@@ -102,8 +105,8 @@ class LenderSubmitServiceTest extends TenantedTestCase
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertStatus(422);
 
-        $searchLenderSlug = LenderHelpers::getKeyToSearchLenderSlug('api-personal-now-finance');
-        $this->assertTrue($application->getActiveLenderSubmissionFromLenderSlug($searchLenderSlug)->isNotEmpty());
+        $this->assertTrue($application->getActiveLenderSubmissionFromLenderSlug('api-personal-now-finance')->isNotEmpty());
+        $this->assertEquals(1, $application->lenderSubmissions()->active()->count());
 
         Event::assertNotDispatched(TriggeredService::class);
         Bus::assertNotDispatched(LenderSubmitApplication::class);
@@ -115,8 +118,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         Event::fake(TriggeredService::class);
         Bus::fake(LenderSubmitApplication::class);
 
-        config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
-
+        /** @var Application $application */
         $application = FactoryHelpers::factory('applications')->state('target-lender')->create();
 
         $this
@@ -126,9 +128,12 @@ class LenderSubmitServiceTest extends TenantedTestCase
                     'lender' => 'api-personal-nezuko-money',
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertStatus(400);
+            ->assertJson([
+                'errors' => ['lender' => ['The selected lender is invalid.']],
+            ])
+            ->assertStatus(422);
 
-        $this->assertTrue($application->lenderSubmissions()->where('active', 1)->doesntExist());
+        $this->assertTrue($application->lenderSubmissions()->get()->isEmpty());
 
         Event::assertNotDispatched(TriggeredService::class);
         Bus::assertNotDispatched(LenderSubmitApplication::class);
@@ -140,8 +145,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         Event::fake(TriggeredService::class);
         Bus::fake(LenderSubmitApplication::class);
 
-        config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
-
+        /** @var Application $application */
         $application = FactoryHelpers::factory('applications')->state('target-lender')->create();
 
         $this
@@ -151,9 +155,12 @@ class LenderSubmitServiceTest extends TenantedTestCase
                     'lender' => 'api-personal-now-finance',
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertStatus(400);
+            ->assertJson([
+                'errors' => ['application' => ['The selected application is invalid.']],
+            ])
+            ->assertStatus(422);
 
-        $this->assertTrue($application->lenderSubmissions()->where('active', 1)->doesntExist());
+        $this->assertTrue($application->lenderSubmissions()->get()->isEmpty());
 
         Event::assertNotDispatched(TriggeredService::class);
         Bus::assertNotDispatched(LenderSubmitApplication::class);
@@ -165,8 +172,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         Event::fake(TriggeredService::class);
         Bus::fake(LenderSubmitApplication::class);
 
-        config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
-
+        /** @var Application $application */
         $application = FactoryHelpers::factory('applications')->state('target-lender')->create();
 
         $this
@@ -175,9 +181,12 @@ class LenderSubmitServiceTest extends TenantedTestCase
                     'application' => $application->guid,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertStatus(400);
+            ->assertJson([
+                'errors' => ['lender' => ['The lender field is required.']],
+            ])
+            ->assertStatus(422);
 
-        $this->assertTrue($application->lenderSubmissions()->where('active', 1)->doesntExist());
+        $this->assertTrue($application->lenderSubmissions()->get()->isEmpty());
 
         Event::assertNotDispatched(TriggeredService::class);
         Bus::assertNotDispatched(LenderSubmitApplication::class);
@@ -189,8 +198,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         Event::fake(TriggeredService::class);
         Bus::fake(LenderSubmitApplication::class);
 
-        config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
-
+        /** @var Application $application */
         $application = FactoryHelpers::factory('applications')->state('target-lender')->create();
 
         $this
@@ -199,9 +207,12 @@ class LenderSubmitServiceTest extends TenantedTestCase
                     'lender' => 'api-personal-now-finance',
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertStatus(400);
+            ->assertJson([
+                'errors' => ['application' => ['The application field is required.']],
+            ])
+            ->assertStatus(422);
 
-        $this->assertTrue($application->lenderSubmissions()->where('active', 1)->doesntExist());
+        $this->assertTrue($application->lenderSubmissions()->get()->isEmpty());
 
         Event::assertNotDispatched(TriggeredService::class);
         Bus::assertNotDispatched(LenderSubmitApplication::class);
@@ -213,8 +224,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         Event::fake(TriggeredService::class);
         Bus::fake(LenderSubmitApplication::class);
 
-        config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
-
+        /** @var Application $application */
         $application = FactoryHelpers::factory('applications')->state('target-lender')->create();
 
         $this
@@ -226,12 +236,20 @@ class LenderSubmitServiceTest extends TenantedTestCase
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk();
 
-        $this->assertTrue($application->lenderSubmissions()->where('active', 1)->exists());
+        $this->assertEquals(1, $application->lenderSubmissions()->active()->count());
+        $this->assertSame(ApplicationTarget::lender()->value, $application->fresh()->target);
+
         Event::assertDispatched(
             TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.lenderSubmit'
         );
+
         Bus::assertDispatched(LenderSubmitApplication::class, function (LenderSubmitApplication $job) use ($application) {
-            return $job->application->id === $application->id;
+            return $job->application->id === $application->id && $job->application->status === ApplicationStatus::draft()->value && $job->application->stage === ApplicationStage::submittingToTarget()->value;
+        });
+
+        tap($application->fresh(), function (Application $application) {
+            $this->assertSame(ApplicationStatus::draft()->value, $application->status);
+            $this->assertSame(ApplicationStage::submittingToTarget()->value, $application->stage);
         });
     }
 
@@ -241,8 +259,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         Event::fake(TriggeredService::class);
         Bus::fake(LenderSubmitApplication::class);
 
-        config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
-
+        /** @var Application $application */
         $application = FactoryHelpers::factory('applications')->state('target-lender')->create();
 
         $this
@@ -254,15 +271,14 @@ class LenderSubmitServiceTest extends TenantedTestCase
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk();
 
-        $searchLenderSlug = LenderHelpers::getKeyToSearchLenderSlug('api-personal-now-finance');
-        $this->assertTrue($application->getActiveLenderSubmissionFromLenderSlug($searchLenderSlug)->isNotEmpty());
+        $this->assertTrue($application->getActiveLenderSubmissionFromLenderSlug('api-personal-now-finance')->isNotEmpty());
 
         Event::assertDispatched(
             TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.lenderSubmit'
         );
 
         Bus::assertDispatched(LenderSubmitApplication::class, function (LenderSubmitApplication $job) use ($application) {
-            return $job->application->id === $application->id;
+            return $job->application->id === $application->id && $job->application->status === ApplicationStatus::draft()->value && $job->application->stage === ApplicationStage::submittingToTarget()->value;
         });
     }
 
@@ -272,8 +288,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         Event::fake(TriggeredService::class);
         Bus::fake(LenderSubmitApplication::class);
 
-        config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
-
+        /** @var Application $application */
         $application = FactoryHelpers::factory('applications')->state('target-lender')->create();
 
         $this
@@ -285,14 +300,14 @@ class LenderSubmitServiceTest extends TenantedTestCase
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk();
 
-        $this->assertTrue($application->where('stage', 'Submitting to Target')->exists());
+        $this->assertSame(ApplicationStage::submittingToTarget()->value, $application->fresh()->stage);
 
         Event::assertDispatched(
             TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.lenderSubmit'
         );
 
         Bus::assertDispatched(LenderSubmitApplication::class, function (LenderSubmitApplication $job) use ($application) {
-            return $job->application->id === $application->id;
+            return $job->application->id === $application->id && $job->application->status === ApplicationStatus::draft()->value && $job->application->stage === ApplicationStage::submittingToTarget()->value;
         });
     }
 
@@ -302,8 +317,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         Event::fake(TriggeredService::class);
         Bus::fake(LenderSubmitApplication::class);
 
-        config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
-
+        /** @var Application $application */
         $application = FactoryHelpers::factory('applications')->state('target-lender')->create();
 
         $this
@@ -313,11 +327,13 @@ class LenderSubmitServiceTest extends TenantedTestCase
                     'lender' => 'api-personal-money-bank',
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertStatus(400);
+            ->assertJson([
+                'errors' => ['lender' => ['The selected lender is invalid.']],
+            ])
+            ->assertStatus(422);
 
-        $searchLenderSlug = LenderHelpers::getKeyToSearchLenderSlug('api-personal-now-finance');
-
-        $this->assertTrue(($application->where('stage', 'Active')->exists() && $application->getActiveLenderSubmissionFromLenderSlug($searchLenderSlug)->isEmpty()));
+        $this->assertTrue($application->getActiveLenderSubmissionFromLenderSlug('api-personal-now-finance')->isEmpty());
+        $this->assertSame(ApplicationStage::active()->value, $application->fresh()->stage);
 
         Event::assertNotDispatched(TriggeredService::class);
         Bus::assertNotDispatched(LenderSubmitApplication::class);
@@ -329,8 +345,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         Event::fake(TriggeredService::class);
         Bus::fake(LenderSubmitApplication::class);
 
-        config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
-
+        /** @var Application $application */
         $application = FactoryHelpers::factory('applications')->states(['owned', 'target-lender'])->create();
 
         $this
@@ -342,7 +357,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
             ], $this->authenticateAs($this->resolveActor('user')))
             ->assertForbidden();
 
-        $this->assertTrue($application->lenderSubmissions()->where('active', 1)->doesntExist());
+        $this->assertTrue($application->lenderSubmissions()->get()->isEmpty());
 
         Event::assertNotDispatched(TriggeredService::class);
         Bus::assertNotDispatched(LenderSubmitApplication::class);
@@ -354,8 +369,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         Event::fake(TriggeredService::class);
         Bus::fake(LenderSubmitApplication::class);
 
-        config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
-
+        /** @var Application $application */
         $application = FactoryHelpers::factory('applications')->state('target-assister')->create();
 
         $this
@@ -367,7 +381,8 @@ class LenderSubmitServiceTest extends TenantedTestCase
              ], $this->authenticateAs($this->resolveActor('admin')))
              ->assertStatus(422);
 
-        $this->assertTrue($application->lenderSubmissions()->where('active', 1)->doesntExist());
+        $this->assertTrue($application->lenderSubmissions()->get()->isEmpty());
+
         Event::assertNotDispatched(TriggeredService::class);
         Bus::assertNotDispatched(LenderSubmitApplication::class);
     }

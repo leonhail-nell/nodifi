@@ -2,13 +2,14 @@
 
 namespace App\Nodifi\Services;
 
-use App\Exceptions\LenderSubmitException;
 use App\Http\Controllers\Api\LenderApiController;
-use App\Http\Helpers\LenderHelpers;
 use App\Models\Application\Application;
 use App\Models\Application\Lender;
 use App\Models\Application\LenderQuoteAlgorithm;
 use App\Models\Application\LenderSubmission;
+use App\Nodifi\Enum\Values\ApplicationStage;
+use App\Nodifi\Enum\Values\ApplicationStatus;
+use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Service;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Log;
@@ -20,27 +21,26 @@ class LenderSubmitService extends Service
     protected $name = 'lender-submit';
     protected $dispatchEvent = true;
 
-    const APP_DEFAULT_TARGET = 'Lender';
-    const APP_DEFAULT_STAGE = 'Submitting to Target';
-    const APP_DEFAULT_STATUS = 'Draft';
-
     protected function runService()
     {
         $this->validate();
 
         $this->application = Application::firstWhere('guid', $this->data('data.application'));
 
-        abort_if(! $this->application->accessible('update'), 403, 'Forbidden Access. You cannot submit this application to lender. You do not own nor have access to this application.');
+        abort_unless($this->application->accessible('update'), 403, 'Forbidden Access. You cannot submit this application to lender. You do not own nor have access to this application.');
 
         $lender = Lender::fromQuoteAlgorithmSlug($this->data('data.lender'));
 
-        abort_if($this->application->target != self::APP_DEFAULT_TARGET, 422, 'Cannot submit the application to lender. The application target must be Lender.');
+        abort_unless(ApplicationTarget::from($this->application->target)->isLender(), 422, 'Cannot submit the application to lender. The application target must be Lender.');
 
         $this->checkActiveLenderSubmission();
 
         $this->createLenderSubmission($lender);
 
-        $this->application->update(['status' => self::APP_DEFAULT_STATUS, 'stage' => self::APP_DEFAULT_STAGE]);
+        $this->application->update([
+            'status' => ApplicationStatus::draft()->value,
+            'stage' => ApplicationStage::submittingToTarget()->value,
+        ]);
 
         App::make(LenderApiController::class, [
             'lenderSlug' => $this->data('data.lender'),
@@ -53,7 +53,7 @@ class LenderSubmitService extends Service
 
     private function validate()
     {
-        $validator = Validator::make($this->data('data'), [
+        Validator::make($this->data('data'), [
             'application' => [
                 'required',
                 Rule::exists(Application::class, 'guid'),
@@ -62,11 +62,9 @@ class LenderSubmitService extends Service
                 'required',
                 Rule::exists(LenderQuoteAlgorithm::class, 'slug'),
             ],
-        ]);
+        ])->validate();
 
-        if ($validator->fails()) {
-            throw new LenderSubmitException($validator);
-        }
+        return $this;
     }
 
     private function createLenderSubmission($lender)
@@ -79,16 +77,12 @@ class LenderSubmitService extends Service
 
     private function checkActiveLenderSubmission()
     {
-        $searchLenderSlug = LenderHelpers::getKeyToSearchLenderSlug($this->data('data.lender'));
+        $lenderSubmission = $this->application->getActiveLenderSubmissionFromLenderSlug($this->data('data.lender'));
 
-        $lenderSubmission = $this->application->getActiveLenderSubmissionFromLenderSlug($searchLenderSlug);
+        $lenderName = $lenderSubmission->first()->lender->name ?? null;
 
-        if ($lenderSubmission->isNotEmpty()) {
-            abort(422, 'Cannot submit the application with existing active '.$lenderSubmission->first()->lender->name.' lender submission.');
-        } else {
-            $this->application->lenderSubmissions()
-                    ->where('active', 1)
-                    ->update(['active' => 0]);
-        }
+        abort_if($lenderSubmission->isNotEmpty(), 422, 'Cannot submit the application with existing active '.$lenderName.' lender submission.');
+
+        $this->application->lenderSubmissions()->active()->update(['active' => 0]);
     }
 }

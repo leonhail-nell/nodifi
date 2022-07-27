@@ -3,19 +3,20 @@
 namespace App\Events\Services;
 
 use Illuminate\Support\Facades\Auth;
+use App\Models\Application\Application;
 
 class TriggeredService
 {
     public $user;
     public $eventName;
-    public $application;
+    public ?Application $application;
 
     /**
      * Create a new event instance.
      *
      * @return void
      */
-    public function __construct($serviceEventName, $application = null)
+    public function __construct($serviceEventName, ?Application $application = null)
     {
         $this->user = Auth::user();
         $this->eventName = $serviceEventName;

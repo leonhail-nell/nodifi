@@ -4,7 +4,6 @@ namespace App\Models\Application;
 
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Flex\Step;
-use App\Models\Application\LenderSubmission;
 use App\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
@@ -30,7 +29,7 @@ class Application extends Model
         'closed_date',
         'approval_condition',
         'settlement_docs_req',
-        'source_external_reference'
+        'source_external_reference',
     ];
 
     /**
@@ -142,7 +141,7 @@ class Application extends Model
             'eventLogs'      => 'event-logs',
             'commitments'    => null,
             'assisterSubmissions' => 'assister-submissions',
-            'lenderSubmissions' => 'lender-submissions'
+            'lenderSubmissions' => 'lender-submissions',
         ];
     }
 
@@ -357,12 +356,11 @@ class Application extends Model
     {
         return $this->hasMany('\App\Models\Application\AssisterSubmission');
     }
-    
+
     public function lenderSubmissions()
     {
         return $this->hasMany('\App\Models\Application\LenderSubmission');
     }
-
 
     /**
      * Return all members as a Collection (or just those specified in filter).
@@ -893,7 +891,7 @@ class Application extends Model
 
         return $resource;
     }
-    
+
     /**
      * ! ATTENTION:
      * * This is used by other classes. Please be aware when updating this function.
@@ -902,10 +900,12 @@ class Application extends Model
      */
     public function getActiveLenderSubmissionFromLenderSlug(string $lenderSlug): Collection
     {
-        return $this->lenderSubmissions()
-                ->whereHas('lender', fn ($query) => $query->where('slug','like','%'.$lenderSlug.'%'))
+        $slug = str_replace(LenderQuoteAlgorithm::SLUG_PREFIXES, '', $lenderSlug);
+        $searchLenderSlug = current(explode('-', $slug));
+
+        return $this->lenderSubmissions()->active()
+                ->whereHas('lender', fn ($query) => $query->where('slug', 'like', '%'.$searchLenderSlug.'%'))
                 ->with('lender')
-                ->where('active', 1)
                 ->get();
     }
 }
