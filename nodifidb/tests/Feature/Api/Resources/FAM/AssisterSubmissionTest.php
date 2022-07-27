@@ -127,7 +127,16 @@ class AssisterSubmissionTest extends TenantedTestCase
         $this
             ->withResourceType('assister-submissions')
             ->doRead($assisterSubmission->getKey())
-            ->assertOk();
+            ->assertOk()
+            ->assertJson([
+                'data' => [
+                    'attributes' => [
+                        'external-data' => [
+                            'test' => 123,
+                        ],
+                    ],
+                ],
+            ]);
 
         $this->assertJson($assisterSubmission->getOriginal()['external_data'], $strict = false);
     }
