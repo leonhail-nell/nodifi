@@ -41,9 +41,6 @@ class Application extends Model
      */
     protected $keyType = 'bigInteger';
 
-    /**
-     *  Setup model event hooks for guid, status and stage.
-     */
     public static function boot()
     {
         parent::boot();
