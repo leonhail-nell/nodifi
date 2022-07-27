@@ -3,8 +3,8 @@
 namespace Tests\Unit;
 
 use App\Models\Application\Application;
-use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationStage;
+use App\Nodifi\Enum\Values\ApplicationStatus;
 use Illuminate\Support\Str;
 use Ramsey\Uuid\Uuid;
 use Spatie\Enum\Phpunit\EnumAssertions;
@@ -30,44 +30,43 @@ class ApplicationTest extends TenantedTestCase
 
         $this->assertSame($guid, $application->guid);
     }
-    
+
     /** @test */
     public function it_sets_the_status_into_draft_when_creating_a_new_application_record()
     {
         $application = Application::create();
 
         $this->assertNotNull($application->status);
-        EnumAssertions::assertSameEnumValue(ApplicationStatus::draft(),$application->status);
+        EnumAssertions::assertSameEnumValue(ApplicationStatus::draft(), $application->status);
     }
-    
+
     /** @test */
     public function it_sets_the_status_into_draft_when_creating_a_new_application_record_with_null()
     {
         $application = Application::create([
-            'status' => null
+            'status' => null,
         ]);
 
         $this->assertNotNull($application->status);
-        EnumAssertions::assertSameEnumValue(ApplicationStatus::draft(),$application->status);
+        EnumAssertions::assertSameEnumValue(ApplicationStatus::draft(), $application->status);
     }
-    
     /** @test */
     public function it_sets_the_stage_into_active_when_creating_a_new_application_record()
     {
         $application = Application::create();
 
         $this->assertNotNull($application->stage);
-        EnumAssertions::assertSameEnumValue(ApplicationStage::active(),$application->stage);
+        EnumAssertions::assertSameEnumValue(ApplicationStage::active(), $application->stage);
     }
-    
+
     /** @test */
     public function it_sets_the_stage_into_active_when_creating_a_new_application_record_with_null()
     {
         $application = Application::create([
-            'stage' => null
+            'stage' => null,
         ]);
 
         $this->assertNotNull($application->stage);
-        EnumAssertions::assertSameEnumValue(ApplicationStage::active(),$application->stage);
+        EnumAssertions::assertSameEnumValue(ApplicationStage::active(), $application->stage);
     }
 }
