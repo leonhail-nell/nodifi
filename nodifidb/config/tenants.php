@@ -43,13 +43,6 @@ return [
             "primary_color" => "#019ddd",
             "logo_url" => null
         ],
-    ],
-    "nectar" => [
-        "bid" => [
-            "document_name" => "Statement of Credit Assistance",
-            "primary_color" => "#019ddd",
-            "logo_url" => null
-        ],
-    ],
+    ]
 
 ];
