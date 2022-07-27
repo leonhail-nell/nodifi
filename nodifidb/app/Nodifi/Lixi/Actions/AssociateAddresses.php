@@ -3,7 +3,7 @@
 namespace App\Nodifi\Lixi\Actions;
 
 use App\Http\Helpers\JsonApi\Resources;
-use App\Nodifi\Lixi\Concerns\AssociatesPeople;
+use App\Nodifi\Lixi\Concerns\AssociatesOwnership;
 use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Contracts\UniquelyIdentifiable;
 use App\Nodifi\Lixi\Resources\Types\Address;
@@ -11,7 +11,7 @@ use Illuminate\Support\Arr;
 
 class AssociateAddresses extends LixiAction
 {
-    use AssociatesPeople;
+    use AssociatesOwnership;
 
     public function execute(): void
     {

@@ -5,7 +5,7 @@ $resource = 'assister-submissions';
 return [
     [
         'id' => '1',
-        'resource' => "$resource",
+        'resource' => $resource,
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -17,7 +17,7 @@ return [
     ],
     [
         'id' => '2',
-        'resource' => "$resource",
+        'resource' => $resource,
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -41,7 +41,7 @@ return [
     ],
     [
         'id' => '4',
-        'resource' => "$resource",
+        'resource' => $resource,
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -53,7 +53,7 @@ return [
     ],
     [
         'id' => '5',
-        'resource' => "$resource",
+        'resource' => $resource,
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -65,7 +65,7 @@ return [
     ],
     [
         'id' => '6',
-        'resource' => "$resource",
+        'resource' => $resource,
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -77,7 +77,7 @@ return [
     ],
     [
         'id' => '7',
-        'resource' => "$resource",
+        'resource' => $resource,
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
