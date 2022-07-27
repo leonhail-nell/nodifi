@@ -20,15 +20,21 @@ class UsersTableSeeder extends UserSeeder
 
             return [
 
-                // ON PRODUCTION !!! - we will only ever seed the 1 admin user.
+                // PRODUCTION
 
-                // We will then use that user to add other uses via the API (either via Postman or integration)
-
-                // This will create the admin (dave) user with a random password that we'll never know.
-
-                // Once seeded, we can use tha password reset API endpoints to set the password outside of the codebase.
-
-                // Note: Reseeding will not reset the password (this is intended behaviour).
+                /*
+                *
+                * Passwords
+                * --------------------------------------------------------------------------------------------------
+                * The password is generated at random with the intention of it being replaced (for security reasons). 
+                * To set the password, after this seeder runs, do the following in CLI:
+                * //// art tinker
+                * //// >>>  Hash::make('YOUR PASSWORD HERE');
+                * Manually copy the hashed output into the password field for this user in the central database
+                * Especially on PROD env, the password must be STRONG and UNIQUE against all other environments
+                * 
+                * Reseeding will not reset the password (this is intended behaviour).
+                */
 
                 // dave
 
@@ -49,8 +55,71 @@ class UsersTableSeeder extends UserSeeder
                         'attach_to_users_on_applications_updated' 		=> 0
                     ],
                 ],
+
+                // developer
+
+                [
+                    'active'			=> '1',
+                    'username' 			=> 'developer',
+                    'email'    			=> 'developer@nodifi.com.au',
+                    'password' 			=> TenantUserHelpers::randomPassword(),
+                    'roles'				=> ['5-1', '1-1'], // admin
+                    'user_settings'		=> [
+                        'bid'                                           => 0,
+                        'b2b'                                           => 1,
+                        'can_submit_app_own' 							=> 1,
+                        'can_submit_app_others' 						=> 1,
+                        'can_select_app_owner_own' 						=> 1,
+                        'can_select_app_owner_others' 					=> 1,
+                        'attach_to_users_on_applications_created' 		=> 0,
+                        'attach_to_users_on_applications_updated' 		=> 0
+                    ],
+                ],
+
+                // nodifidata.user1
+
+                [
+                    'active'			=> '1',
+                    'username' 			=> 'nodifidata.user1',
+                    'email'    			=> 'nodifidata.user1@nodifi.com.au',
+                    'password' 			=> TenantUserHelpers::randomPassword(),
+                    'roles'				=> ['5-1', '1-1'], // admin
+                    'user_settings'		=> [
+                        'bid'                                           => 0,
+                        'b2b'                                           => 1,
+                        'can_submit_app_own' 							=> 1,
+                        'can_submit_app_others' 						=> 1,
+                        'can_select_app_owner_own' 						=> 1,
+                        'can_select_app_owner_others' 					=> 1,
+                        'attach_to_users_on_applications_created' 		=> 0,
+                        'attach_to_users_on_applications_updated' 		=> 0
+                    ],
+                ],
+
+                // salesforce.user1
+
+                [
+                    'active'			=> '1',
+                    'username' 			=> 'salesforce.user1',
+                    'email'    			=> 'salesforce.user1@nodifi.com.au',
+                    'password' 			=> TenantUserHelpers::randomPassword(),
+                    'roles'				=> ['5-1', '1-1'], // admin
+                    'user_settings'		=> [
+                        'bid'                                           => 0,
+                        'b2b'                                           => 1,
+                        'can_submit_app_own' 							=> 1,
+                        'can_submit_app_others' 						=> 1,
+                        'can_select_app_owner_own' 						=> 1,
+                        'can_select_app_owner_others' 					=> 1,
+                        'attach_to_users_on_applications_created' 		=> 0,
+                        'attach_to_users_on_applications_updated' 		=> 0
+                    ],
+                ],
+
             ];
         } else {
+
+            // NOT PROD (dev, local, etc)
 
             /**
              *
