@@ -28,8 +28,11 @@ class AssisterSubmissionTest extends TenantedTestCase
      * @test
      * @dataProvider externalDataProvider
      */
-    public function it_requires_an_external_data_in_array_format_when_creating(?array $externalData, int $status)
-    {
+    public function it_requires_an_external_data_in_array_format_when_creating(
+        ?array $externalData,
+        int $status,
+        ?array $returnedExternalData
+    ) {
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->create();
 
@@ -58,7 +61,14 @@ class AssisterSubmissionTest extends TenantedTestCase
                     ],
                 ],
             ])
-            ->assertStatus($status);
+            ->assertStatus($status)
+            ->assertJson([
+                'data' => [
+                    'attributes' => [
+                        'external-data' => $returnedExternalData,
+                    ],
+                ],
+            ]);
     }
 
     /** @test */
@@ -125,9 +135,9 @@ class AssisterSubmissionTest extends TenantedTestCase
     public function externalDataProvider()
     {
         return [
-            'Array' => [['test' => '123'], 201],
-            'Empty Array' => [[], 201],
-            'Null' => [null, 201],
+            'Array' => [['test' => '123'], 201, ['test' => '123']],
+            'Empty Array' => [[], 201, null],
+            'Null' => [null, 201, null],
         ];
     }
 }
