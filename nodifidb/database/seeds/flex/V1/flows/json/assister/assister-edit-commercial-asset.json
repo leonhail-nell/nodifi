@@ -51,30 +51,7 @@
 										"name": "StepHeader3"
 									},
 									"subscriptions": [],
-									"settings": [
-										{
-											"name": "subComponents",
-											"value": [
-												{
-												"name": "EditButton1",
-												"label": "Edit",
-												"listeners": [
-													{
-														"event": {
-															"name": "components.click"
-														},
-														"method": {
-															"side": "client",
-															"name": "flexEditFlow",
-															"arguments": {"flagAsEdited": 0}
-														}
-													}
-												]
-												}
-											],
-											"context": "component"
-										}
-									]
+									"settings": []
 								},
 								{
 									"component": {
@@ -208,30 +185,7 @@
 										"name": "StepHeader3"
 									},
 									"subscriptions": [],
-									"settings": [
-										{
-											"name": "subComponents",
-											"value": [
-												{
-												"name": "EditButton1",
-												"label": "Edit",
-												"listeners": [
-													{
-														"event": {
-															"name": "components.click"
-														},
-														"method": {
-															"side": "client",
-															"name": "flexEditFlow",
-															"arguments": {"flagAsEdited": 0}
-														}
-													}
-												]
-												}
-											],
-											"context": "component"
-										}
-									]
+									"settings": []
 								},
 								{
 									"component": {
@@ -365,30 +319,7 @@
 										"name": "StepHeader3"
 									},
 									"subscriptions": [],
-									"settings": [
-										{
-											"name": "subComponents",
-											"value": [
-												{
-												"name": "EditButton1",
-												"label": "Edit",
-												"listeners": [
-													{
-														"event": {
-															"name": "components.click"
-														},
-														"method": {
-															"side": "client",
-															"name": "flexEditFlow",
-															"arguments": {"flagAsEdited": 0}
-														}
-													}
-												]
-												}
-											],
-											"context": "component"
-										}
-									]
+									"settings": []
 								},
 								{
 									"component": {
@@ -522,30 +453,7 @@
 										"name": "StepHeader3"
 									},
 									"subscriptions": [],
-									"settings": [
-										{
-											"name": "subComponents",
-											"value": [
-												{
-												"name": "EditButton1",
-												"label": "Edit",
-												"listeners": [
-													{
-														"event": {
-															"name": "components.click"
-														},
-														"method": {
-															"side": "client",
-															"name": "flexEditFlow",
-															"arguments": {"flagAsEdited": 0}
-														}
-													}
-												]
-												}
-											],
-											"context": "component"
-										}
-									]
+									"settings": []
 								},
 								{
 									"component": {
@@ -679,30 +587,7 @@
 										"name": "StepHeader3"
 									},
 									"subscriptions": [],
-									"settings": [
-										{
-											"name": "subComponents",
-											"value": [
-												{
-												"name": "EditButton1",
-												"label": "Edit",
-												"listeners": [
-													{
-														"event": {
-															"name": "components.click"
-														},
-														"method": {
-															"side": "client",
-															"name": "flexEditFlow",
-															"arguments": {"flagAsEdited": 0}
-														}
-													}
-												]
-												}
-											],
-											"context": "component"
-										}
-									]
+									"settings": []
 								},
 								{
 									"component": {
