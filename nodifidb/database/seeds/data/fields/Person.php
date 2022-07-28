@@ -152,4 +152,14 @@ return [
         'active'      => 1,
         'name'        => 'lender_plenti_residency',
     ],
+    [
+        'id'          => '31',
+        'active'      => 1,
+        'name'        => 'lender_society_one_visa_status',
+    ],
+    [
+        'id'          => '32',
+        'active'      => 1,
+        'name'        => 'position_on_card',
+    ],
 ];

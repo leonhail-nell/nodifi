@@ -1,0 +1,10 @@
+{
+    "@HousingStatus": "Renting",
+    "@StartDate": "2012-04-01",
+    "@x_MailingAddress": "Address_3726633",
+    "@x_ResidentialAddress": "Address_3726633",
+    "Duration": {
+        "@Length": 121,
+        "@Units": "Months"
+    }
+}

@@ -63,6 +63,11 @@ I think this is a standard Laravel `.htaccess` file, but it's not currently part
 2. You can then **migrate**, **seed**, run **flex** seeder there.
 3. You can also **refresh** (re-runs migrations) and **delete** the tenant
 
+> {info}
+> **Server Configuration**
+>
+> When deploying onto the server, there may be additional tasks/considerations for each new tenant. Such concerns are documented [here](/{{route}}/{{version}}/server/digital-pacific).
+
 ### 3. Create a method to access the API.
 
 This uses Laravel Passport. First you'll need to generate the keys:

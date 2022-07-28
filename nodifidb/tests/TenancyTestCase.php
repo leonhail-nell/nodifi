@@ -41,6 +41,8 @@ abstract class TenancyTestCase extends BaseTestCase
     {
         parent::setUp();
 
+        $this->markTestSkipped('Needs to be migrated to modern testing structure.');
+
         $this->domain = "{$this->subDomain}.".config('tenancy.central_domain');
 
         try {

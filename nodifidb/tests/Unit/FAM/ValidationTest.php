@@ -2,136 +2,68 @@
 
 namespace Tests\Unit\FAM;
 
-use App\Http\Helpers\Console;
 use App\Http\Helpers\JsonApi\Resources;
-use App\Http\Helpers\Tests\FactoryHelpers;
-use Tests\TenancyTestCase;
+use Tests\Concerns\FactoryHelpers;
+use Tests\TenantedTestCase;
 
-class ValidationTest extends TenancyTestCase
+/**
+ * I'm not certian that this test provides much value as it is ultimately
+ * justing Laravel's relationship methods in a somewhat convoluted way.
+ * Nonetheless, it's been ported across to the modern test structure.
+ */
+class ValidationTest extends TenantedTestCase
 {
-    // See other Variables in Parent Class
-
     /**
-     * Can be set to refresh / delete
-     * null - recreates database. basically cleans it up
-     * retain - retains data
-     * delete - deletes tenant and database.
+     * @test
+     * @dataProvider validationRelationshipProvider
      */
-    protected $databaseSetting;
-    // Sometimes there's an issue where there are too many db connections,
-    // Set this to true if you encouter it.
-    protected $persistentConnection = false;
-    // Add other seeders to be run on tenant here
-    protected $seeders = [];
-
-    protected $debug = false;
-
-    public function testStart()
+    public function it_validates_field_validation_rule_relationships(array $parentData, array $childData)
     {
-        $this->start();
-    }
-
-    // ****** Add your testFunctions here ******************************
-
-    public function testFieldValidationRuleRelationship()
-    {
-        $parentData = ['fields', 'hasMany', 'validationRules'];
-        $childData = ['validation-rules', 'belongsTo', 'field'];
-
-        $this->relationshipChecker($parentData, $childData);
-    }
-
-    public function testFieldValidationRelationship()
-    {
-        $parentData = ['fields', 'hasMany', 'validations'];
-        $childData = ['validations', 'belongsTo', 'field'];
-
-        $this->relationshipChecker($parentData, $childData);
-    }
-
-    public function testFieldFlowRelationship()
-    {
-        $parentData = ['fields', 'belongsToMany', 'flows'];
-        $childData = ['flows', 'belongsToMany', 'fields'];
-
-        $this->relationshipChecker($parentData, $childData);
-    }
-
-    public function testValidationRuleFlowRelationship()
-    {
-        $parentData = ['validation-rules', 'belongsToMany', 'flows'];
-        $childData = ['flows', 'belongsToMany', 'validationRules'];
-
-        $this->relationshipChecker($parentData, $childData);
-    }
-
-    //************************************************************
-
-    public function testEnd()
-    {
-        $this->end();
-    }
-
-    private function relationshipChecker($parentData, $childData)
-    {
-        [$parent, $parentRelationshipType, $relationshipToChild] = $parentData;
+        [$parent, , $relationshipToChild] = $parentData;
         [$child, $childRelationshipType, $relationshipToParent] = $childData;
 
-        $parents = FactoryHelpers::makeResource($parent, [], 2);
-        $children = FactoryHelpers::makeResource($child, [], 2);
+        $parents = FactoryHelpers::factory($parent)->times(2)->create();
+        $children = FactoryHelpers::factory($child)->times(2)->create();
 
         // relationship
-        $parents[0]->$relationshipToChild()->save($children[0]);
-
-        // regular approach
-        // $parentsChild = $parents[0]->$relationshipToChild()->first();
-        // $relationshipTest = $parentsChild->id == $children[0]->id;
-
-        // alternative approach
-        $parentClass = Resources::getClass($parent);
-        $parentData = $parentClass::with($relationshipToChild)->find($parents[0]->id);
-        $parentsChild = $parentData->$relationshipToChild->first();
-
-        $relationshipTest = $parentsChild->id == $children[0]->id;
-
-        // -----------------------------------------------------------------------------
+        $parentsChild = $parents->first()->$relationshipToChild()->save($children->first());
 
         // inverse-relationship
         if ($childRelationshipType == 'belongsToMany') {
-            $children[1]->$relationshipToParent()->save($parents[1]);
+            $children->last()->$relationshipToParent()->save($parents->last());
         } else {
-            $children[1]->$relationshipToParent()->associate($parents[1])->save();
+            $children->last()->$relationshipToParent()->associate($parents->last())->save();
         }
 
-        // regular approach
-        // $childsParent = $children[1]->$relationshipToParent()->first();
-        // $inverseRelationshipTest = $childsParent->id == $parents[1]->id;
+        $childData = Resources::getModel($child)::with($relationshipToParent)->find($children->last()->id);
+        $childsParent = $childRelationshipType === 'belongsTo'
+            ? $childData->{$relationshipToParent}
+            : $childData->{$relationshipToParent}->first();
 
-        // alternative approach
-        $childClass = Resources::getClass($child);
-        $childData = $childClass::with($relationshipToParent)->find($children[1]->id);
-        $childsParent = $childData->$relationshipToParent()->first();
+        $this->assertTrue($parentsChild->is($children->first()));
+        $this->assertTrue($childsParent->is($parents->last()));
+    }
 
-        $inverseRelationshipTest = $childsParent->id == $parents[1]->id;
-
-        // -----------------------------------------------------------------------------
-
-        $assertion = $relationshipTest && $inverseRelationshipTest;
-
-        // -----------------------------------------------------------------------------
-
-        $output = [
-            'relationship' => [
-                $parent => $parentData->toArray(),
-            ],
-            'inverse-relationship' => [
-                $child => $childData->toArray(),
-            ],
+    public function validationRelationshipProvider(): iterable
+    {
+        yield 'Validation rule' => [
+            ['fields', 'hasMany', 'validationRules'],
+            ['validation-rules', 'belongsTo', 'field'],
         ];
 
-        Console::assertion("$parent - $child relationship", $assertion, $this->debug);
-        Console::log(json_encode($output, JSON_PRETTY_PRINT), $this->debug);
+        yield 'Validation' => [
+            ['fields', 'hasMany', 'validations'],
+            ['validations', 'belongsTo', 'field'],
+        ];
 
-        $this->assertTrue($assertion);
+        yield 'Flow' => [
+            ['fields', 'belongsToMany', 'flows'],
+            ['flows', 'belongsToMany', 'fields'],
+        ];
+
+        yield 'Validation rule flow' => [
+            ['validation-rules', 'belongsToMany', 'flows'],
+            ['flows', 'belongsToMany', 'validationRules'],
+        ];
     }
 }

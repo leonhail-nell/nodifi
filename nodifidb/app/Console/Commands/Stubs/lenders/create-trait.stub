@@ -1,0 +1,10 @@
+<?php
+
+namespace App\Nodifi\Lenders\Traits;
+
+use App\Http\Helpers\LenderHelpers;
+
+trait DummyTrait
+{
+    // insert your methods here
+}

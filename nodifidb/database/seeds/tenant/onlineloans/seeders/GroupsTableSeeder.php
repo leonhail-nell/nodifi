@@ -11,10 +11,10 @@ class GroupsTableSeeder extends GroupSeeder
     {
         return [
             [
-                'active_theme_id'    => 5,
+                'active_theme_id'    => 7,
                 'name'               => 'Leads',
                 'slug'               => 'leads',
-                'themes'             => [1, 2, 3, 4, 5],
+                'themes'             => [1, 2, 3, 4, 5, 6, 7],
                 'organisation_id'    => Organisation::slug('onlineloans'),
                 'can_own_applications'  => 1,
             ],
@@ -24,6 +24,14 @@ class GroupsTableSeeder extends GroupSeeder
                 'slug'                  => 'pricemycar',
                 'themes'                => [1, 2, 3, 4, 5],
                 'organisation_id'       => Organisation::slug('pricemycar'),
+                'can_own_applications'  => 1,
+            ],
+            [
+                'active_theme_id'       => 5,
+                'name'                  => 'Car Buyers',
+                'slug'                  => 'carbuyers',
+                'themes'                => [1, 2, 3, 4, 5],
+                'organisation_id'       => Organisation::slug('carbuyers'),
                 'can_own_applications'  => 1,
             ],
         ];

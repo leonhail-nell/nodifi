@@ -1,0 +1,38 @@
+{
+    "type": "bids",
+    @unless (isset($attributes))
+    "attributes": {
+        "guid": "9ec54467-5c95-437f-9ba0-39b447813a45",
+        "recommendation-cost": "The overall upfront cost of $750 for an application and $9 monthly account keeping fee falls in line with most other consumer loan lenders. However, they do not charge the applicant.",
+        "recommendation-priorities": "The customer stated that they would like to have a competitive interest rate & not be charged any fees for making additional repayments or paying their consumer car loan out early than the loan term. ",
+        "recommendation-needs-objectives": "Plenti will allow Ben to refinance his current lease from St George which not all lenders will do. ",
+        "recommendation-circumstances": "The customer's personal circumstances have been considered, including their desire to refinance their current home loan which by reducing these repayments will help with the servicing when they lodge an application for their home loan.",
+        "recommendation-other": "In addition to the above considerations, I have considered who will give the best chance of approval. ",
+        "alternative-summary": "Liberty was not selected as the primary lender due to my experience and conversation with Plenti and their willingness to refinance consumer loans which most consumer lenders do not do. ",
+        "client-lender-preference": "Plenti",
+        "why-this-lender": "This is for a refinance and not all lenders refinance a vehicle for consumer finance. ",
+        "client-budgeted-monthly-repayment": 600,
+        "client-additional-payments": "They would like to",
+        "client-settlement": "As soon as possible",
+        "customer-priorities-ratings": "[Low Early Payout Fees,Lowest Repayments,Fast Settlement,Loan Flexibility,Maximum Pre-Approval Limit]",
+        "other-priorities": "Not at this time.",
+        "referral-partner-name": "Not Applicable",
+        "referral-fee-estimate": 0.0,
+        "client-found-asset": 0,
+        "asset-preference-type": "Mitsubishi Trito",
+        "tmd-client-fit": "Yes",
+        "tmd-client-recommendation-reason": "Client Best Interest",
+        "tmd-client-recommendation-reason-other": "Safe and Reliable"
+    },
+    @else
+    "attributes": @json($attributes),
+    @endunless
+    "relationships": {
+        "application": {
+            "data": {
+                "type": "applications",
+                "id": "{{ $applicationId }}"
+            }
+        }
+    }
+}

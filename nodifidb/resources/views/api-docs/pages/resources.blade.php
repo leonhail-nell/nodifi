@@ -11,6 +11,7 @@
             <li><a href="#relationship-data__excluded"> Excluded Relationship Data </a></li>
             <li><a href="#relationship-data__filtered"> Filtered Relationship Data </a></li>
         </ul>
+				<li><b><a href="#relationship-modification"> Modifying relationships </a></b></li>
         <li><b><a href="#relationship-update-strategies"> Relationship Update Strategies </a></b></li>
         <ul>
             <li><a href="#relationship-update-strategies__attach"> Attach </a></li>
@@ -174,11 +175,18 @@
 				There are times when a user doesn't have access to all related records because his role. He can determine this when the relationship has a <code>meta</code> property with a a key-value of <code>data-filtered-by-auth: 1</code>.
 			</p>
 
-            @include('api-docs.getting-started.meta-relationships-filtered')
+			@include('api-docs.getting-started.meta-relationships-filtered')
 
-            <p><span style="color:red">*</span> This <b>only</b> applies if a record <code>has-many</code> related records of a resource.</p>
+			<p><span style="color:red">*</span> This <b>only</b> applies if a record <code>has-many</code> related records of a resource.</p>
 
-            <a class="anchor" id="relationship-update-strategies"></a>
+			<a class="anchor" id="relationship-modification"></a>
+			<h3>Modifying relationships</h3>
+			<p>
+				This API deviates from the <a href="https://jsonapi.org/format/#crud-updating-relationships" target="_blank">JSON:API v1.0 specification</a> when modifying relationships.<br><br>
+				A <code>403 Forbidden</code> response will be returned, irrespective of the authenticated user's authorisation level, for all <code>POST</code>, <code>PATCH</code>, and <code>DELETE</code> requests to a URL from a to-one or to-many <a href="https://jsonapi.org/format/#document-resource-object-relationships" target="_blank">relationship link</a> i.e. <code>/api/v1/applications/{application}/relationships/assets</code>.
+			</p>
+
+			<a class="anchor" id="relationship-update-strategies"></a>
 			<h3>Relationship Update Strategies</h3>
 			<p>
 			When updating (patching) a resource, a strategy can be nominated to control how each relationship is updated. The 3 strategies are <code>attach</code>, <code>detach</code> or <code>replace</code>. If a strategy is not nominated, the <code>attach</code> strategy will be used by default. This functionality is a deviation from the json:api spec. It has been implemented for pragmatic purposes.

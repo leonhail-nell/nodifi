@@ -1,5 +1,6 @@
 <?php
 
+use GuzzleHttp\Psr7\Utils;
 use Illuminate\Support\Arr;
 
 /*
@@ -74,12 +75,11 @@ if (! function_exists('getNodifiCloudUrl')) {
     function getNodifiCloudUrl(string $path = null, array $queryParams = [])
     {
         $protocol = config('app.nodifi_cloud_protocol');
-        $subDomain = getCurrentTenantSubDomain();
-        $domain = config('app.nodifi_cloud_domain');
+        $cloudDomain = getNodifiCloudDomain();
         $path = ltrim($path, '/');
 
         // We trim trailing characters in the event we have no path, no query params, or neither.
-        return rtrim("{$protocol}://{$subDomain}.{$domain}/{$path}?".http_build_query($queryParams), '?/');
+        return rtrim("{$protocol}://{$cloudDomain}/{$path}?".http_build_query($queryParams), '?/');
     }
 }
 
@@ -91,5 +91,66 @@ if (! function_exists('getNodifiDataUrl')) {
         $domain = config('tenancy.central_domain');
 
         return "$protocol://$subDomain.$domain";
+    }
+}
+
+if (! function_exists('getNodifiCloudDomain')) {
+    function getNodifiCloudDomain(): string
+    {
+        return vsprintf('%s.%s', [
+            getCurrentTenantSubDomain(),
+            config('app.nodifi_cloud_domain'),
+        ]);
+    }
+}
+
+if (! function_exists('getTokenisedUrl')) {
+    function getTokenisedUrl(?string $url, string $token): ?string
+    {
+        if (blank($url)) {
+            return null;
+        }
+
+        $queryParams = tap([], fn (&$query) => parse_str(parse_url($url, PHP_URL_QUERY), $query));
+
+        return Utils::uriFor($url)->withQuery(http_build_query(array_merge($queryParams, [
+            'token' => $token,
+        ])))->__toString();
+    }
+}
+
+if (! function_exists('array_is_multidimensional')) {
+    function array_is_multidimensional(array $array): bool
+    {
+        return count($array) !== count($array, COUNT_RECURSIVE);
+    }
+}
+
+if (! function_exists('array_of_arrays')) {
+    function array_of_arrays(?array $array = []): array
+    {
+        if (empty($array)) {
+            return [];
+        }
+
+        if (! array_is_multidimensional($array)) {
+            $array = [$array];
+        }
+
+        return $array;
+    }
+}
+
+if (! function_exists('array_of')) {
+    /**
+     * Take an array, or array of arrays, and convert to an array of $type instances.
+     *
+     * @template TValue
+     * @param  class-string<TValue>  $type
+     * @return TValue[]|null
+     */
+    function array_of(string $type, ?array $array = []): array
+    {
+        return array_map(fn ($value) => new $type($value), array_of_arrays($array));
     }
 }

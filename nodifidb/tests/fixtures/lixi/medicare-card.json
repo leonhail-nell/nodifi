@@ -1,0 +1,7 @@
+{
+    "@DocumentNumber": "12345678",
+    "@DocumentType": "Medicare Card",
+    "MedicareCard": {
+        "@IndividualReferenceNumber": 1
+    }
+}

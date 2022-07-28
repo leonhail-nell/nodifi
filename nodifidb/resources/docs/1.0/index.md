@@ -6,6 +6,8 @@
     - [Console Commands](/{{route}}/{{version}}/commands)
     - [Validation Engine](/{{route}}/{{version}}/validation_engine)
     - [Postman](/{{route}}/{{version}}/postman)
+    - [Deployments](/{{route}}/{{version}}/deployments)
+    - [AWS Access](/{{route}}/{{version}}/aws_access)
 - ## Resources
     - [New Resource Setup](/{{route}}/{{version}}/resources/new)
     - [Reference Resources](/{{route}}/{{version}}/resources/reference)
@@ -13,10 +15,18 @@
 - ## Services
     - [Nodifi Services](/{{route}}/{{version}}/nodifi_services)
     - [Adding Roles/Permissions](/{{route}}/{{version}}/roles_permissions)
+    - [Lixi](/{{route}}/{{version}}/lixi)
+- ## Initialisers
+    - [Application](/{{route}}/{{version}}/initialisers/application)
 - ## External Services
     - [Simple KYC](/{{route}}/{{version}}/external-services/simple-kyc)
+- ## Lenders
+    - [Adding a New NOD Lender](/{{route}}/{{version}}/lenders/new-nod-lender)
+    - [Adding a New API Lender](/{{route}}/{{version}}/lenders/new-api-lender)
 - ## Tenants
-    - [Database](/{{route}}/{{version}}/tenants/database)
+    - [Adding a New Tenant](/{{route}}/{{version}}/tenants/new-tenant)
 - ## JSON API
     - [Resources](/{{route}}/{{version}}/json-api/resources)
     - [Relationships](/{{route}}/{{version}}/json-api/relationships)
+- ## Server
+    - [Digital Pacific](/{{route}}/{{version}}/server/digital-pacific)

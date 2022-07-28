@@ -39,11 +39,11 @@ class SendMail extends Mailable
 
         $body = $data->body;
 
-        ((isset($data->cc)) ? $this->cc($data->cc) : '');
-
         //get sender according to tenant
         $domain = tenant()->domains;
         $tenant = explode('.', array_pop($domain))[0];
+
+        if (in_array($tenant, ['loanmarket', 'fast', 'plan', 'choice']) ) $tenant = 'nodifi';
 
         $from = config('mail.from.'.$tenant.'.address');
         $from_name = config('mail.from.'.$tenant.'.name');

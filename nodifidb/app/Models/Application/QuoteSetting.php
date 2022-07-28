@@ -6,7 +6,7 @@ use App\Http\Helpers\JsonApi\Resources;
 use App\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
-use Webpatser\Uuid\Uuid;
+use Illuminate\Support\Str;
 
 class QuoteSetting extends Model
 {
@@ -73,7 +73,7 @@ class QuoteSetting extends Model
     {
         parent::boot();
         self::creating(function ($model) {
-            $model->guid = (string) Uuid::generate(4);
+            $model->guid = (string) Str::uuid();
         });
     }
 

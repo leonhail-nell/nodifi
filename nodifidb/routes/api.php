@@ -15,7 +15,6 @@
 //    return $request->user();
 //});
 
-use App\Http\Helpers\RouteHelpers as Helpers;
 use CloudCreativity\LaravelJsonApi\Facades\JsonApi;
 use Illuminate\Support\Facades\Route;
 
@@ -46,16 +45,15 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
         });
 
         // Proxies
-        Route::middleware(['auth.token', 'auth:api', 'nodifi.services'])->group(function () {
-            if (! Helpers::isCLI()) {
-                Route::prefix('run')->group(function () {
-                    Route::post('quote', 'Api\Proxies\Nodifi\QuoteController@run');
-                    Route::post('glasses-guide', 'Api\Proxies\Nodifi\GlassesGuideController@run');
-                    Route::post('abn-lookup', 'Api\Proxies\Nodifi\AbnController@run');
+        Route::middleware(['auth.token', 'auth:api', 'nodifi.services', 'request.identify'])->group(function () {
+            Route::prefix('run')->group(function () {
+                // These endpoints are proxied through to the Lightning platform API
+                Route::post('quote', 'Api\Proxies\Nodifi\QuoteController@run')->name('run-quote');
+                Route::post('glasses-guide', 'Api\Proxies\Nodifi\GlassesGuideController@run')->name('run-glasses-guide');
+                Route::post('abn-lookup', 'Api\Proxies\Nodifi\AbnController@run')->name('run-abn-lookup');
 
-                    Route::post('{serviceName}', 'Api\NodifiServicesController@run');
-                });
-            }
+                Route::post('{serviceName}', 'Api\NodifiServicesController@run')->name('run-service');
+            });
         });
     });
 
@@ -114,7 +112,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
             // FAM ------------------------------------------------------------------------------------------
 
             // FAM REFERENCE ------------------------------------------------------------------------------------------
-            $api->resource('visas');
+            $api->resource('visas')->readOnly();
 
             $api->resource('kinds')->relationships(function ($relation) {
                 $relation->hasMany('loans');
@@ -253,6 +251,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                     $relation->hasMany('expenses');
                     $relation->hasMany('occupancies');
                     $relation->hasMany('commitments');
+                    $relation->hasMany('flow-statuses', 'flowStatuses');
                     // ! [FLEX1-569]
                     // $relation->hasMany('parent-businesses', 'businesses');
                     // $relation->hasMany('parent-loans', 'loans');
@@ -269,6 +268,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                     $relation->hasMany('liabilities');
                     $relation->hasMany('expenses');
                     $relation->hasMany('commitments');
+                    $relation->hasMany('flow-statuses', 'flowStatuses');
                     // ! [FLEX1-569]
                     // $relation->hasMany('people');
                     // $relation->hasMany('businesses');
@@ -441,6 +441,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 $relation->hasOne('application');
                 $relation->hasOne('flow');
                 $relation->hasMany('step-statuses');
+                $relation->hasOne('entity');
             });
 
             $api->resource('layouts')->relationships(function ($relation) {

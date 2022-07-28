@@ -1,0 +1,132 @@
+<?php
+
+namespace App\Nodifi\Lenders\SocietyOne;
+
+use App\Http\Helpers\LenderHelpers;
+use App\Nodifi\Lenders\BaseApi;
+use App\Nodifi\Lenders\Traits\SocietyOne;
+use Illuminate\Support\Facades\Log;
+
+class SubmitApplication extends BaseApi
+{
+    use SocietyOne;
+
+    private $request;
+    private $endpoint = 'submit-application';
+
+
+    protected function runLender()
+    {
+        //* Call the SubmitQuoteApplication to get the applicationId
+        $quote = new SubmitQuoteApplication($this->application, $this->lenderKey);
+        $quoteResponse = $quote->runLender();
+
+        if (isset($quoteResponse['quoteRequest']['applicationId'])) {
+
+            $this->applicationId = $quoteResponse['quoteRequest']['applicationId'];
+
+            Log::info('Society One Application Id ' . $this->applicationId);
+
+        }else{
+
+            abort('400', 'Error in Get Quote. Unable to submit application.');
+        }
+
+        //* Run the SubmitApplication
+
+        $this->setPayload();
+
+        $this->setRequest();
+
+        $response = $this->post($this->request, $this->endpoint);
+
+        if (is_array($response)) {
+            abort('400', $response['message']);
+        }
+
+        $response = json_decode($response, true);
+
+        $this->saveReferenceId($response['application']['applicationId'] ?? null);
+
+    }
+
+    protected function setRequest()
+    {
+        $this->request = [
+            'headers' => [
+                'Content-Type' => 'application/json',
+                'Accept' => 'application/json',
+                'x-aggregator-id' => config('services.society-one.aggregator-id'),
+                'x-broker-id' => config('services.society-one.broker-id'),
+                'x-api-key' => config('services.society-one.api-key'),
+            ],
+            'body' => json_encode($this->payload),
+        ];
+    }
+
+    protected function setPayload()
+    {
+       // * Personal Data -------------------------------------
+        $application = $this->application;
+
+        $loan = $application->loan;
+        $people = $application->people;
+        $person = $application->getPrimaryPerson();
+
+        // * Terms and Conditions -------------------------------------
+
+        // $terms = LenderHelpers::getTermsPerLender(self::PLENTI_SLUG);
+        // $commitments = $application->commitments;
+        // $commitedTerms = LenderHelpers::getCommitedTermPerLender($commitments, $terms);
+
+        // * Spouse Income -------------------------------------
+
+        $spouse = $this->getNonBorrowerSpouse($people);
+
+        if (! is_null($spouse)) {
+            $spouseIncomes = $spouse->incomes;
+        }
+
+        // * Financial Objects -------------------------------------
+
+        $incomes = $person->incomes;
+        $expenses = $person->expenses;
+        $liabilities = $person->liabilities;
+
+        // * Calculate Variables -------------------------------------
+
+        $income = $this->getCurrentIncome($incomes);
+
+        $totalLivingExpenses = (int) $this->sumLivingExpenses($expenses) ?? 0;
+
+        $secondaryIncomes = $incomes->where('income_situation', 'Secondary');
+
+        $this->payload = [
+
+            'quote' => [
+                'applicationId' => $this->applicationId,
+                'amount' => (int) $loan->lead_loan_amount,
+                'term' => $this->mapTerms($loan->quoted_term_months),
+                'repaymentFrequency' => $loan->requested_payment_frequency ?? 'Monthly',
+                'loanType' => $this->enums['loan_type'][$loan->loan_type],
+                'brokerServiceFee' => (int) $loan->requested_broker_fee,
+            ],
+            'primaryIncome' => [
+                'type' => $this->enums['income_type'][$income->employment_job_status],
+                'name' => $income->employer_name ?? 'N/A',
+                'amount' => (int) $this->sumMonthlyNetIncome($incomes) ?? 0,
+                'frequency' => 'Monthly',
+                'partnerIncome' => ($spouse != null) ? (int) $this->sumMonthlyNetIncome($spouseIncomes) : 0,
+            ],
+            'additionalIncome' => $this->getSecondaryIncomes($secondaryIncomes, $this->enums),
+            'debts' => $this->mapDebts($liabilities, $this->enums),
+            'expenses' => [
+                'rentAmount' => (int) $this->sumRental($expenses) ?? 0,
+                'rentFrequency' => 'Monthly',
+                'livingExpenses' => (int) $totalLivingExpenses,
+            ],
+            // 'assets' => $this->mapAssets($assets, $this->enums)
+        ];
+        
+    }
+}

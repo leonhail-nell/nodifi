@@ -1,0 +1,11 @@
+{
+    "type": "bid-lenders",
+    "id": "{{ $id }}",
+    @unless (isset($attributes))
+    "attributes": {
+        "lender-name": "Testy Test"
+    }
+    @else
+    "attributes": @json($attributes)
+    @endunless
+}

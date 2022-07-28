@@ -1,11 +1,15 @@
+/coverage
 /node_modules
 /public/hot
+/public/release
 /public/storage
 /storage/*.key
-/storage/tenant
+/storage/tenant*
 /vendor
 .env
+.env.testing
 .phpunit.result.cache
+deploy.sh
 Homestead.json
 Homestead.yaml
 npm-debug.log
@@ -22,3 +26,4 @@ phpunit.xml
 /db/*
 !/db/readme.md
 .php_cs.cache
+.DS_Store

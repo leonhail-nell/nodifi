@@ -63,8 +63,8 @@
 
 
     // Default base color
-    $has_base_color = isset($pdfData['broker']['branding_color']) && $pdfData['broker']['branding_color'];
-    $base_color = $has_base_color ? $pdfData['broker']['branding_color'] :"#00AAE5";
+    // $has_base_color = isset($pdfData['broker']['branding_color']) && $pdfData['broker']['branding_color'];
+    $base_color = $pdfData['broker']['branding_color'];
 
     // $base_color = "#ff0000";
 
@@ -81,7 +81,6 @@
 
 
 <!-- Color Override -->
-@if($has_base_color)
 <style>
 
 .text-blue {
@@ -106,7 +105,6 @@
 }
 
 </style>
-@endif
 
 
 </head>
@@ -119,18 +117,14 @@
 
             @if( isset($pdfData['broker']['logo_url']) && $pdfData['broker']['logo_url'] )
 
-            <img src="{{ $pdfData['broker']['logo_url'] }}" width="160">
-
-            @else 
-
-            <img src="{{ url('assets/pdf/logo.png') }}" width="160">
+                <img src="{{ $pdfData['broker']['logo_url'] }}" width="160">
 
             @endif
 
         </div>
         <div class="wrap">
             <div class="overline">{{ substr($title, -1) == 's' ? $title."'" : $title . "'s"  }}</div>
-            <div class="title">Game <br>Plan</div>
+            <div class="title">{{ $pdfData['broker']['document_name'] }}</div>
         </div>
         <div class="mt-5 text-center">
 
@@ -161,7 +155,7 @@
 
             <P><strong class="body-2-title">What you can expect from me</strong>. I'm your personal negotiator with over 20 lenders. My focus is on finding and presenting you with options that meet your current needs, keeping the process simple, and importantly, helping you reach your financial goals.</P>
 
-            <p><strong class="body-2-title">Your personalised Game Plan</strong> features a range of competitive options for your new loan (based on your current financial situation). It outlines:</p>
+            <p><strong class="body-2-title">Your personalised {{ $pdfData['broker']['document_name'] }}</strong> features a range of competitive options for your new loan (based on your current financial situation). It outlines:</p>
 
             <ul>
                 <li>what we have discussed; the information provided by you on your requirements, objectives and goals</li>
@@ -169,7 +163,7 @@
                 <li>what it will cost you; we are transparent so any fees, commissions, interest or charges relating to the products and services are laid out for you to see</li>
             </ul>
 
-            <p><strong class="body-2-title">What's next?</strong> Please check all your information in this Game Plan is correct. Take some time to review your options, and understand what it means to proceed.</p>
+            <p><strong class="body-2-title">What's next?</strong> Please check all your information in this {{ $pdfData['broker']['document_name'] }} is correct. Take some time to review your options, and understand what it means to proceed.</p>
 
             <p>Once you are ready, I will make it happen.</p>
             <p>I'm just a phone call or email away for any questions you may have.</p>
@@ -316,7 +310,7 @@
                 <td>
                     <div class="px-1 text-gray">
                         <p><small>In some circumstances the final rate/repayment may be lower or higher than disclosed here. However, you will be fully informed. Please ensure you read the loan contract.</small></p>
-                        <p><small>The above details are correct at the time we have lodged your application with the lender. The final terms, conditions, and fees may differ from the information in this document. Before you accept your loan offer, you should check the offer carefully to ensure that the terms of the loan meet your requirements. If the lender changes we will issue a new Game Plan credit proposal document.</small></p>
+                        <p><small>The above details are correct at the time we have lodged your application with the lender. The final terms, conditions, and fees may differ from the information in this document. Before you accept your loan offer, you should check the offer carefully to ensure that the terms of the loan meet your requirements. If the lender changes we will issue a new {{ $pdfData['broker']['document_name'] }} credit proposal document.</small></p>
                     </div>
                 </td>
             </tr> 
@@ -629,7 +623,7 @@
 
             <p class="text-blue mb-0">An overview of the service a mortgage broker provides</p>
 
-            <p>The service a mortgage broker provides is called Credit Assistance. At the point of issuing you this Game Plan, I've undertaken extensive research, talked to you to understand your needs and objectives and collected information on your current financial circumstances. This has given me the information I need to make a recommendation that is aligned to your best interests.</p>
+            <p>The service a mortgage broker provides is called Credit Assistance. At the point of issuing you this {{ $pdfData['broker']['document_name'] }}, I've undertaken extensive research, talked to you to understand your needs and objectives and collected information on your current financial circumstances. This has given me the information I need to make a recommendation that is aligned to your best interests.</p>
             <p>I have many legislative obligations I must adhere to that ensure your needs and requirements are at the centre of my work. These laws, including but not limited to the <i>National Consumer Credit Protection Act 2009 (Responsible Lending), The Privacy Act 1988, Anti-Money Laundering and Counter Terrorism Financing Act 2006 (AML/CTF)</i>, are designed for your protection.</p>
 
             <p class="text-blue mb-0">How brokers get paid for the work they do</p>
@@ -1759,9 +1753,9 @@
 
         <div class="pa-2 pt-0 summary-appendix">
 
-            <p><strong class="title-2">This Game Plan* includes a recommendation for a lender and a specific product</strong></p>
+            <p><strong class="title-2">This {{ $pdfData['broker']['document_name'] }}* includes a recommendation for a lender and a specific product</strong></p>
 
-            <p>The recommendation in this Game Plan has been prepared by your Mortgage Broker under Responsible Lending laws as part of the National Consumer Credit Protection Act 2009 (the National Credit Act). The National Credit Act provides legal protection for consumers when seeking credit assistance, like receiving a product recommendation from a Mortgage Broker.</p> 
+            <p>The recommendation in this {{ $pdfData['broker']['document_name'] }} has been prepared by your Mortgage Broker under Responsible Lending laws as part of the National Consumer Credit Protection Act 2009 (the National Credit Act). The National Credit Act provides legal protection for consumers when seeking credit assistance, like receiving a product recommendation from a Mortgage Broker.</p> 
 
             <P>Responsible Lending requires your Mortgage Broker to make an assessment that any recommended loan is “not unsuitable”. In making this assessment Mortgage Brokers have an obligation to:</P>
 
@@ -1771,15 +1765,15 @@
                 <li>make a preliminary assessment on the suitability of this product for you and provide this in writing.</li>
             </ol>
 
-            <p>This Game Plan is your Mortgage Broker’s preliminary assessment of the suitability of the product for you.</p>
+            <p>This {{ $pdfData['broker']['document_name'] }} is your Mortgage Broker’s preliminary assessment of the suitability of the product for you.</p>
 
-            <p>* Note: this Game Plan is valid for 90 days from signature date. Information on loan products is supplied by lenders and is subject to frequent changes (ie as interest rates change). Any material changes will be raised with you by your Mortgage Broker and may result in a revised Game Plan.</p>
+            <p>* Note: this {{ $pdfData['broker']['document_name'] }} is valid for 90 days from signature date. Information on loan products is supplied by lenders and is subject to frequent changes (ie as interest rates change). Any material changes will be raised with you by your Mortgage Broker and may result in a revised {{ $pdfData['broker']['document_name'] }}.</p>
 
             <p><strong class="title-2">The information you have provided to your Mortgage Broker</strong></p>
 
-            <p class="body-1">By signing this Customer Acknowledgement and Declaration you are confirming that you have checked the information you provided is accurately represented in the Game Plan and as far as you know there are no omissions or inaccuracies.</p>
+            <p class="body-1">By signing this Customer Acknowledgement and Declaration you are confirming that you have checked the information you provided is accurately represented in the {{ $pdfData['broker']['document_name'] }} and as far as you know there are no omissions or inaccuracies.</p>
 
-            <p>The information used in the Game Plan has been recorded and used in accordance with information provided by you. You should check the information in your Game Plan for any inaccuracies and/or omissions (including any foreseeable changes) which may impact on your ability to meet loan repayments in the future and advise your broker immediately as this may alter the assessment and recommendation.</p>
+            <p>The information used in the {{ $pdfData['broker']['document_name'] }} has been recorded and used in accordance with information provided by you. You should check the information in your {{ $pdfData['broker']['document_name'] }} for any inaccuracies and/or omissions (including any foreseeable changes) which may impact on your ability to meet loan repayments in the future and advise your broker immediately as this may alter the assessment and recommendation.</p>
 
             <p><strong class="title-2">Agreeing to this recommendation instructs your Mortgage Broker to apply for the loan</strong></p>
 

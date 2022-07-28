@@ -98,6 +98,11 @@ class BidLender extends Model
         return $this->casts;
     }
 
+    public function application()
+    {
+        return $this->bid->application();
+    }
+
     public function bid()
     {
         return $this->belongsTo('\App\Models\Application\Bid');

@@ -1,0 +1,44 @@
+{
+    "type": "loans",
+    "attributes": {
+        "loan-type": "Asset Finance",
+        "lead-purpose": "Car Loan",
+        "lead-loan-amount": {{ $leadLoanAmount ?? 33.12 }},
+        "client-ideal-repayment": 40,
+        "requested-payment-frequency": "Weekly",
+        "quoted-lender-selected": null,
+        "quoted-term-months": "12",
+        "quoted-monthly-payments": 12.12,
+        "quoted-payment-terms": "blahblah",
+        "quoted-naf": 34.56,
+        "quoted-balloon": 87.36,
+        "quoted-base-rate": 11,
+        "quoted-customer-rate": 14,
+        "quoted-broker-commission-inc-gst": 0.45,
+        "quoted-bank-fees": 1.12,
+        "quoted-broker-fee": 20,
+        "quoted-account-fee": 30,
+        "submission-comments": "This is a submission.",
+        "sale-type": "Dealer",
+        "sum-purchase-price": 45.98,
+        "bank-bsb-number": "12321",
+        "bank-account-name": "Big Bux",
+        "bank-account-number": "123456",
+        "personal-loan-reason": "Debt Consolidation",
+        "finance-for-business-purposes": "No"
+    },
+    "relationships": {
+        "application": {
+            "data": {
+                "type": "applications",
+                "id": "{{ $applicationId }}"
+            }
+        },
+        "kind": {
+            "data": {
+                "type": "kinds",
+                "id": "{{ $kindId }}"
+            }
+        }
+    }
+}

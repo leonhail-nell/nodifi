@@ -1,0 +1,21 @@
+{
+    "type": "applications",
+    "attributes": {},
+    "relationships": {
+        "group": {
+            "data": {
+                "type": "groups",
+                "id": "{{ $group }}"
+            }
+        }
+        @isset ($owner)
+        ,
+        "owner": {
+            "data": {
+                "type": "users",
+                "id": "{{ $owner }}"
+            }
+        }
+        @endisset
+    }
+}

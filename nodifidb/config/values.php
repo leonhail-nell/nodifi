@@ -632,6 +632,7 @@ return [
         'Asset Finance',
         'Property Finance',
         'Unsecured',
+        'Novated Lease',
     ],
     'forms' => [
         'Start Quote',
@@ -641,6 +642,8 @@ return [
         'Tick n Flick',
         'Scenario',
         'Price My Car',
+        'Dealercell',
+        'Car Buyers',
     ],
     'loan_products' => [
         'Consumer Asset',
@@ -824,6 +827,38 @@ return [
                 'Refinance',
             ],
         ],
+        'society_one' => [
+            'occupation' => [
+                'Apprentice / Trainee',
+                'Architect / Engineer / Scientist',
+                'Clerk / Office Support Staff',
+                'Director (>10 Employees)',
+                'Driver / Transport Support',
+                'Government / Public Service Officer',
+                'Labourers & Related Worker',
+                'Machine Operator',
+                'Manager',
+                'Professional (Accounting / Finance)',
+                'Professional (Education)',
+                'Professional (IT)',
+                'Professional (Legal)',
+                'Professional (Medical)',
+                'Professional (Social / Welfare)',
+                'Professional (Other Degree_Qualified)',
+                'Protective Services (Police, Fire, Defence)',
+                'Sales / Hospitality Worker',
+                'Sports / Personal Service Worker',
+                'Technician',
+                'Tradesperson',
+                'Other',
+            ],
+            'visa_status' => [
+                'Australian Citizen',
+                'Permanent Resident',
+                '457 Visa or equivalent',
+                'Other'
+            ]
+        ]
     ],
     'sources' => [
         'seed',

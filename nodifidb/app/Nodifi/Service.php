@@ -2,9 +2,13 @@
 
 namespace App\Nodifi;
 
-use App\Http\Helpers\Tests\CommonHelpers;
+use App\Events\Services\TriggeredService;
+use App\Http\Helpers\CommonHelpers;
 use Exception;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Artisan;
 
 abstract class Service
 {
@@ -54,7 +58,7 @@ abstract class Service
      * @values = create, read, update, delete, index
      */
     protected $allowedActions = ['create', 'update'];
-    const ACTION_METHODS_ALIAS = [
+    public const ACTION_METHODS_ALIAS = [
         'create' => 'post',
         'read'   => 'get (read)',
         'update' => 'patch',
@@ -68,8 +72,19 @@ abstract class Service
 
     public $responseStatus = 200;
 
-    public function __construct($data, $isQueryService = true)
+    protected $dispatchEvent = false;
+
+    /**
+     * $data = default/legacy
+     * $isQueryService = default/legacy
+     * $name = added to set name instead of request payload and run service in other php class
+     */
+    public function __construct($data, $isQueryService = true, $name = null)
     {
+        if (!is_null($name)) {
+            $this->name = $name;
+        }
+
         $this->data = $data;
         $this->isQueryService = $isQueryService;
     }
@@ -77,12 +92,12 @@ abstract class Service
     public static function list()
     {
         $delimeter = CommonHelpers::isWindows() ? '\\' : '/';
-        $path = CommonHelpers::isWindows() ? SELF::SERVICES_CLASS_PATH : SELF::SERVICES_FILE_PATH_LINUX;
+        $path = CommonHelpers::isWindows() ? self::SERVICES_CLASS_PATH : self::SERVICES_FILE_PATH_LINUX;
 
         $classFiles = glob(base_path().$path.'*');
 
         $classes = array_map(function ($file) use ($delimeter) {
-            $class = SELF::SERVICES_CLASS_PATH.Str::before(Str::afterLast($file, $delimeter), '.php');
+            $class = self::SERVICES_CLASS_PATH.Str::before(Str::afterLast($file, $delimeter), '.php');
 
             return new $class([]);
         }, $classFiles);
@@ -91,9 +106,9 @@ abstract class Service
     }
 
     // * get your service data through this function
-    protected function data()
+    protected function data(string $key = null)
     {
-        return $this->data;
+        return Arr::get($this->data, $key);
     }
 
     protected function meta()
@@ -107,7 +122,7 @@ abstract class Service
     public function name()
     {
         if (! isset($this->name)) {
-            throw new Exception('Service Name not set in your Service Class.');
+            throw new Exception('Service Name not set in your Service Class ['.class_basename($this).']');
         }
 
         return $this->isQueryService() ? self::PARAM_PREFIX.$this->name : $this->name;
@@ -146,7 +161,6 @@ abstract class Service
          * *    ...
          * * ]
          */
-
         return $this->queryParams()[$this->name()] ?? null;
     }
 
@@ -203,6 +217,8 @@ abstract class Service
 
         $this->runService();
 
+        $this->serviceTriggered();
+
         return true;
     }
 
@@ -220,4 +236,20 @@ abstract class Service
      * @required in your service implementation. This is where your service logic will be located in.
      */
     abstract protected function runService();
+
+    protected function serviceTriggered(): void
+    {
+        if (! $this->dispatchEvent) {
+            return;
+        }
+
+        $service = Str::camel($this->name);
+
+        Event::dispatch(new TriggeredService("run.{$service}"));
+    }
+
+    protected function requestId(): string
+    {
+        return static::$request->header('X-Request-ID');
+    }
 }

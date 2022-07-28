@@ -3,26 +3,28 @@
 namespace App\Providers;
 
 use App\Http\Controllers\EmailController;
-use App\Http\Helpers\RouteHelpers;
-use App\Http\Helpers\Tests\CommonHelpers;
+use App\Http\Helpers\CommonHelpers;
+use App\Nodifi\NodifiData;
 use App\Nodifi\SimpleKyc\Contracts\Client;
 use App\Nodifi\SimpleKyc\SimpleKycClient;
+use App\Nodifi\SMS\SendSMS;
 use CloudCreativity\LaravelJsonApi\LaravelJsonApi;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Foundation\Application;
 use Illuminate\Queue\Events\JobFailed;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Passport\Passport;
-use Mail;
 use Queue;
 use Stancl\Tenancy\Middleware\PreventAccessFromTenantDomains;
+use Laravel\Telescope\TelescopeServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
-    const MODEL_PATH_WINDOWS = 'App\Models\Models.php';
-    const MODEL_PATH_LINUX = 'app/Models/models.php';
+    public const MODEL_PATH_WINDOWS = 'App\Models\Models.php';
+    public const MODEL_PATH_LINUX = 'app/Models/models.php';
 
     /**
      * Register any application services.
@@ -45,6 +47,13 @@ class AppServiceProvider extends ServiceProvider
                 $config['api']['token_timeout'],
             );
         });
+
+        $this->app->singleton('nodifi.data', fn () => new NodifiData());
+        $this->app->singleton('sms.sender', fn () => new SendSMS());
+
+        if ($this->app->isLocal()) {
+            $this->app->register(TelescopeServiceProvider::class);
+        }
     }
 
     /**
@@ -54,7 +63,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        // if (RouteHelpers::isCLI())
+        // if (App::runningInConsole())
         // {
         //     Log::debug('Boot from CLI');
         //     if(app()->runningInConsole()){
@@ -84,7 +93,7 @@ class AppServiceProvider extends ServiceProvider
                 $data = $this->getDataForQueueFailing($event);
                 $data['error'] = '';
             } catch (\Exception $e) {
-                $data['error'] = $e->getMessage();
+                $data['error'] = $event->exception->getMessage();
             }
 
             // send out an alert email
@@ -92,28 +101,22 @@ class AppServiceProvider extends ServiceProvider
             $tenant = explode('.', tenant()->domains[0])[0];
             $env = ucfirst(config('app.env'));
 
-            if ($env == 'Production') {
-                $to = config('mail.to.web_dev_support.address');
-            } else {
-                $to = config('mail.bcc.web_support.address');
+            if ($env == 'Production' || $env == 'Dev') {
+                $emailData = [
+                    'to' => config('mail.to.web_dev_support.address'),
+                    // 'cc' => $cc,
+                    'subject' => $env.' - Queue Failing',
+                    'body' =>  [
+                        'job_id' => $job_id,
+                        'tenant' => $tenant,
+                        'data'   => $data,
+                    ],
+                    'template' => 'emails.templates.bits.queue-failing',
+                ];
+
+                $email = new EmailController((object) $emailData);
+                $email->sendMail();
             }
-
-            // $cc = config('mail.bcc.web_support.address');
-
-            $emailData = [
-                'to' => $to,
-                // 'cc' => $cc,
-                'subject' => $env.' - Queue Failing',
-                'body' =>  [
-                    'job_id' => $job_id,
-                    'tenant' => $tenant,
-                    'data'   => $data,
-                ],
-                'template' => 'emails.templates.bits.queue-failing',
-            ];
-
-            $email = new EmailController((object) $emailData);
-            $email->sendMail();
         });
 
         // Shows an HTML 404 page, rather than the tenancy package's textual

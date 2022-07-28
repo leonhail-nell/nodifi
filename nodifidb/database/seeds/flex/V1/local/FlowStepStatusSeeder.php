@@ -1,26 +1,30 @@
 <?php
 
-use App\Http\Helpers\Tests\FactoryHelpers as Helper;
+use App\Models\Application\Application;
+use App\Models\Flex\Flow;
+use App\Models\Flex\FlowStatus;
+use App\Models\Flex\StepStatus;
 use Illuminate\Database\Seeder;
+use Tests\Concerns\FactoryHelpers;
 
 class FlowStepStatusSeeder extends Seeder
 {
     public function run()
     {
-        $application = new App\Models\Application\Application();
-        $application->group()->associate(Helper::makeResource('groups'))->save();
+        $application = new Application;
+        $application->group()->associate(FactoryHelpers::makeResource('groups'))->save();
 
-        $flow = App\Models\Flex\Flow::find(1);
-        $flow_status = new App\Models\Flex\FlowStatus();
+        $flow = Flow::firstWhere('slug', 'phpunit-test-1');
 
+        $flow_status = new FlowStatus;
         $flow_status->application()->associate($application);
         $flow_status->flow()->associate($flow);
         $flow_status->current_step = 1;
         $flow_status->save();
 
         $step = $flow->steps()->first();
-        $step_status = new App\Models\Flex\StepStatus();
 
+        $step_status = new StepStatus;
         $step_status->flowStatus()->associate($flow_status);
         $step_status->step()->associate($step);
         $step_status->value = 'dirty';

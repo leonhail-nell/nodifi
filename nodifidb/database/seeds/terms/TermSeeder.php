@@ -4,7 +4,7 @@ use Illuminate\Database\Seeder;
 use App\Http\Helpers\Console;
 use App\Http\Helpers\DataHelpers;
 use Illuminate\Support\Facades\DB;
-use App\Http\Helpers\Tests\CommonHelpers;
+use App\Http\Helpers\CommonHelpers;
 use Database\Seeds\Terms\Bits\TermsBaseData;
 use Database\Seeds\Terms\Bits\TermGroupsBaseData;
 use Illuminate\Support\Facades\Log;

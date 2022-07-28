@@ -4,9 +4,23 @@
 
 use App\Models\Application\Box;
 use Faker\Generator as Faker;
+use Tests\Concerns\FactoryHelpers;
 
 $factory->define(Box::class, function (Faker $faker) {
     return [
-        'folder_id' => $faker->randomDigit, // no folder relationshipt yet
+        'folder' => $faker->randomDigit(), // no folder relationship yet
+        'b2c_folder' => $faker->randomDigit(),
     ];
 });
+
+$factory->state(Box::class, 'with-application', fn () => [
+    'application_id' => FactoryHelpers::factory('applications'),
+]);
+
+$factory
+    ->state(Box::class, 'null', [])
+    ->afterMakingState(Box::class, 'null', function (Box $box) {
+        foreach (array_keys($box->getAttributes()) as $attribute) {
+            $box->setAttribute($attribute, null);
+        }
+    });

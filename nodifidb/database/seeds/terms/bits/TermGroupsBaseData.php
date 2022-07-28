@@ -47,6 +47,7 @@ class TermGroupsBaseData
             'description' => 'Used for Now Finance Personal Loan submissions for INDIVIDUAL applicants',
             'terms' => [
                 "now-accuracy-001",
+                "now-access-001",
                 "now-privacy-001",
                 "now-discretionary-expenses-001",
                 "now-electronic-communication-001",
@@ -58,10 +59,35 @@ class TermGroupsBaseData
             'description' => 'Used for Now Finance Personal Loan submissions for JOINT applicants',
             'terms' => [
                 "now-accuracy-002",
+                "now-access-002",
                 "now-privacy-002",
                 "now-discretionary-expenses-002",
                 "now-electronic-communication-002",
                 "now-equifax-verification-exchange-002",
+            ],
+        ],
+        [
+            'slug' => 'society-pl-submission',
+            'description' => 'Used for Society One Personal Loan submission',
+            'terms' => [
+                "society-credit-check-001",
+                "society-privacy-disclosure-001"
+            ],
+        ],
+        [
+            'slug' => 'b2c-summary-individual',
+            'description' => 'Used on b2c applications on the summary page',
+            'terms' => [
+                "b2c-summary-accuracy-001",
+                "b2c-summary-equifax-001",
+            ],
+        ],
+        [
+            'slug' => 'b2c-summary-joint',
+            'description' => 'Used on b2c applications on the summary page',
+            'terms' => [
+                "b2c-summary-accuracy-002",
+                "b2c-summary-equifax-002",
             ],
         ],
     ];

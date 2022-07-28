@@ -2,7 +2,9 @@
 
 namespace App\Http\Helpers;
 
+use App\Models\Application\Application;
 use App\Models\Application\Kind;
+use Illuminate\Database\Eloquent\Collection;
 
 class BidPDFHelpers
 {
@@ -73,5 +75,13 @@ class BidPDFHelpers
         }
 
         return $array;
+    }
+
+    public static function getResourceHasPeopleParentParts(Application $application, string $resource, array $relationships) : Collection
+    {
+        return $application->{$resource}()
+                    ->whereHas('people', fn ($query) => $query->has('parentParts'))
+                    ->with($relationships)
+                    ->get();
     }
 }

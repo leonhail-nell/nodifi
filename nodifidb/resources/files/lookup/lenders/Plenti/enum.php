@@ -106,7 +106,7 @@ return [
         'Other' => 'Other',
         'Solar Energy' => 'SolarBattery',
         'Tax Debt' => 'DebtConsolidation',
-        'Travel Vehicle' => 'Car',
+        'Travel' => 'Car',
         'Repairs' => 'Repairs',
         'Wedding' => 'Wedding'
     ],
@@ -120,6 +120,21 @@ return [
         'New Zealand' => 'NZ',
         'Northern Territory' => 'NT',
         'Australian Capital Territory' => 'ACT',
+    ],
+    'terms' => [
+
+        'personal' => [
+
+            'privacyAgreement' => 'plenti-privacy-001',
+            'creditReportingAgreement' => 'plenti-credit-reporting-001',
+            'creditGuideConfirmation' => 'plenti-credit-guide-001',
+        ],
+        'asset' => [
+
+            'balloonPaymentConsentConfirmation' => 'plenti-balloon-001'
+
+        ]
+
     ]
 
 ];

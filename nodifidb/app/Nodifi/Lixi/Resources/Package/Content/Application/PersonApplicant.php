@@ -1,0 +1,340 @@
+<?php
+
+namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
+
+use App\Nodifi\Enum\Kinds\Person;
+use App\Nodifi\Lixi\Concerns\ParsesDates;
+use App\Nodifi\Lixi\Concerns\Sequenced;
+use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
+use App\Nodifi\Lixi\Enum\ApplicantType;
+use App\Nodifi\Lixi\Enum\CountryCode;
+use App\Nodifi\Lixi\Enum\CreditStatus;
+use App\Nodifi\Lixi\Enum\Gender;
+use App\Nodifi\Lixi\Enum\KinRelationship;
+use App\Nodifi\Lixi\Enum\MaritalStatus;
+use App\Nodifi\Lixi\Enum\ResidencyStatus;
+use App\Nodifi\Lixi\Enum\YesNo;
+use App\Nodifi\Lixi\LixiDataTransferObject;
+use App\Nodifi\Lixi\Resources\Contracts\Applicant;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Contact;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\DocumentationInstructions;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\ExistingCustomer;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\MaritalStatusDetails;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\NextOfKin;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\NominatedBorrower;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\PowerOfAttorney;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\PreviousName;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Privacy;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\PropertySoldToRecoverDebt;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\SeekingAdditionalFinanceForSecurityPurchase;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\ShareholderOrOfficerOfACompanyInDifficulties;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\SubmittedPreviousApplicationToThisLender;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\SubmittedSimilarApplicationToOtherLenders;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\UnsatisfiedJudgmentInCourt;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Will;
+use App\Nodifi\Lixi\Resources\Types\ForeignTaxAssociation;
+use App\Nodifi\Lixi\Resources\Types\PersonName;
+use App\Nodifi\Lixi\Resources\Types\ResponsibleLending;
+use App\Nodifi\Lixi\Resources\Types\TaxDeclarationDetails;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Collection;
+use Resources;
+
+class PersonApplicant extends LixiDataTransferObject implements Applicant
+{
+    use ParsesDates;
+    use Sequenced;
+    use UniquelyIdentified;
+
+    public ?YesNo $aboriginalOrTorresStraitIslander;
+
+    public ?YesNo $accountsPreventedFromOverdraw;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\AdditionalCitizenship[]|null */
+    public ?array $additionalCitizenship;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\AdditionalForeignResidency[]|null */
+    public ?array $additionalForeignResidency;
+
+    public ?ApplicantType $applicantType;
+
+    public ?CountryCode $citizenship;
+
+    public ?YesNo $companyDirector;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\ConcessionCard[]|null */
+    public ?array $concessionCard;
+
+    public ?Contact $contact;
+
+    public ?CountryCode $countryOfBirth;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\CreditHistory[]|null */
+    public ?array $creditHistory;
+
+    public ?CreditStatus $creditStatus;
+
+    public ?string $CRMReferenceNumber;
+
+    public ?string $customerTypeCode;
+
+    public ?string $customerTypeDescription;
+
+    public ?Carbon $dateOfBirth;
+
+    public ?Carbon $dateOfCitizenship;
+
+    public ?YesNo $directorOfNonBorrowingCompany;
+
+    public ?YesNo $discussedWithBeneficiaries;
+
+    public ?DocumentationInstructions $documentationInstructions;
+
+    public ?YesNo $eligibleForFHOG;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment[]|null */
+    public ?array $employment;
+
+    public ?ExistingCustomer $existingCustomer;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\FinancialSituationCheck[]|null */
+    public ?array $financialSituationCheck;
+
+    public ?YesNo $firstHomeBuyer;
+
+    public ?YesNo $firstPropertyBuyer;
+
+    public ?ForeignTaxAssociation $foreignTaxAssociation;
+
+    public ?Gender $gender;
+
+    public ?YesNo $hasAdditionalCitizenship;
+
+    public ?YesNo $hasAppliedForAustralianCitizenship;
+
+    public ?YesNo $hasAppliedForPermanentResidencyVisa;
+
+    public ?YesNo $hasAWill;
+
+    public ?YesNo $hasPreviousName;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\IdentityCheck[]|null */
+    public ?array $identityCheck;
+
+    public ?YesNo $immigrant;
+
+    public ?Carbon $immigrationDate;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\IndependentAdvice[]|null */
+    public ?array $independentAdvice;
+
+    public ?YesNo $independentFinancialAdvice;
+
+    public ?YesNo $independentLegalAdvice;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Insurance[]|null */
+    public ?array $insurance;
+
+    public ?YesNo $isExistingCustomer;
+
+    public ?YesNo $isLenderStaff;
+
+    public ?YesNo $jointNomination;
+
+    public ?YesNo $jointStatementOfPosition;
+
+    public ?YesNo $localAgentOfForeignCompany;
+
+    public ?YesNo $localTaxResident;
+
+    public ?string $LOSReferenceNumber;
+
+    public ?MaritalStatus $maritalStatus;
+
+    public ?MaritalStatusDetails $maritalStatusDetails;
+
+    /** @var float|int|null */
+    public $monthsInCurrentProfession;
+
+    public ?string $mothersMaidenName;
+
+    public ?NextOfKin $nextOfKin;
+
+    public ?NominatedBorrower $nominatedBorrower;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\NonBorrowingCompany[]|null */
+    public ?array $nonBorrowingCompany;
+
+    public ?YesNo $onBehalfOfUnincorporatedAssociation;
+
+    public ?Carbon $permanentResidencyDate;
+
+    public ?PersonName $personName;
+
+    public ?string $placeOfBirth;
+
+    public ?YesNo $POAGranted;
+
+    public ?PowerOfAttorney $powerOfAttorney;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\PreviousName[]|null */
+    public ?array $previousName;
+
+    public ?YesNo $primaryApplicant;
+
+    public ?CountryCode $principalForeignResidence;
+
+    public ?Privacy $privacy;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\ProofOfIdentity[]|null */
+    public ?array $proofOfIdentity;
+
+    public ?PropertySoldToRecoverDebt $propertySoldToRecoverDebt;
+
+    public ?KinRelationship $relationshipToPrimaryApplicant;
+
+    public ?ResidencyStatus $residencyStatus;
+
+    public ?ResponsibleLending $responsibleLending;
+
+    public ?SeekingAdditionalFinanceForSecurityPurchase $seekingAdditionalFinanceForSecurityPurchase;
+
+    public ?ShareholderOrOfficerOfACompanyInDifficulties $shareholderOrOfficerOfACompanyInDifficulties;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\SourceOfFunds[]|null */
+    public ?array $sourceOfFunds;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\SourceOfWealth[]|null */
+    public ?array $sourceOfWealth;
+
+    public ?SubmittedPreviousApplicationToThisLender $submittedPreviousApplicationToThisLender;
+
+    public ?SubmittedSimilarApplicationToOtherLenders $submittedSimilarApplicationToOtherLenders;
+
+    public ?TaxDeclarationDetails $taxDeclarationDetails;
+
+    public ?Carbon $temporaryVisaExpiryDate;
+
+    public ?YesNo $underDuress;
+
+    public ?YesNo $understandApplication;
+
+    public ?UnsatisfiedJudgmentInCourt $unsatisfiedJudgmentInCourt;
+
+    public ?string $visaSubclassCode;
+
+    public ?Will $will;
+
+    /** @var float|int|null */
+    public $yearsInCurrentProfession;
+
+    public ?string $x_Accountant;
+
+    public ?string $x_Household;
+
+    public ?string $x_PersonalReference;
+
+    public ?string $x_Solicitor;
+
+    public function __construct(array $parameters = [])
+    {
+        $parameters = $this->normalise($parameters);
+
+        parent::__construct(array_merge($parameters, [
+            'POAGranted' => YesNo::tryFrom(data_get($parameters, 'POAGranted')),
+            'aboriginalOrTorresStraitIslander' => YesNo::tryFrom(data_get($parameters, 'aboriginalOrTorresStraitIslander')),
+            'accountsPreventedFromOverdraw' => YesNo::tryFrom(data_get($parameters, 'accountsPreventedFromOverdraw')),
+            'applicantType' => ApplicantType::tryFrom(data_get($parameters, 'applicantType')),
+            'citizenship' => CountryCode::tryFrom(data_get($parameters, 'citizenship')),
+            'companyDirector' => YesNo::tryFrom(data_get($parameters, 'companyDirector')),
+            'countryOfBirth' => CountryCode::tryFrom(data_get($parameters, 'countryOfBirth')),
+            'creditStatus' => CreditStatus::tryFrom(data_get($parameters, 'creditStatus')),
+            'dateOfBirth' => $this->parseDate(data_get($parameters, 'dateOfBirth')),
+            'dateOfCitizenship' => $this->parseDate(data_get($parameters, 'dateOfCitizenship')),
+            'directorOfNonBorrowingCompany' => YesNo::tryFrom(data_get($parameters, 'directorOfNonBorrowingCompany')),
+            'discussedWithBeneficiaries' => YesNo::tryFrom(data_get($parameters, 'discussedWithBeneficiaries')),
+            'eligibleForFHOG' => YesNo::tryFrom(data_get($parameters, 'eligibleForFHOG')),
+            'firstHomeBuyer' => YesNo::tryFrom(data_get($parameters, 'firstHomeBuyer')),
+            'firstPropertyBuyer' => YesNo::tryFrom(data_get($parameters, 'firstPropertyBuyer')),
+            'gender' => Gender::tryFrom(data_get($parameters, 'gender')),
+            'hasAWill' => YesNo::tryFrom(data_get($parameters, 'hasAWill')),
+            'hasAdditionalCitizenship' => YesNo::tryFrom(data_get($parameters, 'hasAdditionalCitizenship')),
+            'hasAppliedForAustralianCitizenship' => YesNo::tryFrom(data_get($parameters, 'hasAppliedForAustralianCitizenship')),
+            'hasAppliedForPermanentResidencyVisa' => YesNo::tryFrom(data_get($parameters, 'hasAppliedForPermanentResidencyVisa')),
+            'hasPreviousName' => YesNo::tryFrom(data_get($parameters, 'hasPreviousName')),
+            'immigrant' => YesNo::tryFrom(data_get($parameters, 'immigrant')),
+            'immigrationDate' => $this->parseDate(data_get($parameters, 'immigrationDate')),
+            'independentFinancialAdvice' => YesNo::tryFrom(data_get($parameters, 'independentFinancialAdvice')),
+            'independentLegalAdvice' => YesNo::tryFrom(data_get($parameters, 'independentLegalAdvice')),
+            'isExistingCustomer' => YesNo::tryFrom(data_get($parameters, 'isExistingCustomer')),
+            'isLenderStaff' => YesNo::tryFrom(data_get($parameters, 'isLenderStaff')),
+            'jointNomination' => YesNo::tryFrom(data_get($parameters, 'jointNomination')),
+            'jointStatementOfPosition' => YesNo::tryFrom(data_get($parameters, 'jointStatementOfPosition')),
+            'localAgentOfForeignCompany' => YesNo::tryFrom(data_get($parameters, 'localAgentOfForeignCompany')),
+            'localTaxResident' => YesNo::tryFrom(data_get($parameters, 'localTaxResident')),
+            'maritalStatus' => MaritalStatus::tryFrom(data_get($parameters, 'maritalStatus')),
+            'onBehalfOfUnincorporatedAssociation' => YesNo::tryFrom(data_get($parameters, 'onBehalfOfUnincorporatedAssociation')),
+            'permanentResidencyDate' => $this->parseDate(data_get($parameters, 'permanentResidencyDate')),
+            'previousName' => array_of(PreviousName::class, data_get($parameters, 'previousName')) ?: null,
+            'primaryApplicant' => YesNo::tryFrom(data_get($parameters, 'primaryApplicant')),
+            'principalForeignResidence' => CountryCode::tryFrom(data_get($parameters, 'principalForeignResidence')),
+            'relationshipToPrimaryApplicant' => KinRelationship::tryFrom(data_get($parameters, 'relationshipToPrimaryApplicant')),
+            'residencyStatus' => ResidencyStatus::tryFrom(data_get($parameters, 'residencyStatus')),
+            'temporaryVisaExpiryDate' => $this->parseDate(data_get($parameters, 'temporaryVisaExpiryDate')),
+            'underDuress' => YesNo::tryFrom(data_get($parameters, 'underDuress')),
+            'understandApplication' => YesNo::tryFrom(data_get($parameters, 'understandApplication')),
+        ]));
+    }
+
+    public function isPrimaryApplicant(): bool
+    {
+        return optional($this->primaryApplicant)->isYes() ?: false;
+    }
+
+    public function applicantType(): ApplicantType
+    {
+        return $this->applicantType;
+    }
+
+    public function toNodifi(): array
+    {
+        return [
+            'kind_id' => Person::individual()->value,
+            'first_name' => data_get($this, 'personName.firstName') ?: null,
+            'middle_name' => data_get($this, 'personName.middleNames') ?: null,
+            'last_name' => data_get($this, 'personName.surname') ?: null,
+            'date_of_birth' => optional($this->dateOfBirth)->toDateString(),
+            'primary_country_of_citizenship' => optional($this->citizenship)->toNodifi(),
+            'gender' => optional($this->gender)->toNodifi(),
+            'marital_status' => optional($this->maritalStatus)->toNodifi(),
+            'email' => data_get($this, 'contact.emailAddress.0.email'),
+            'mobile_phone' => optional($this->contact)->mobile->number ?? null,
+        ];
+    }
+
+    /**
+     * @return \Illuminate\Support\Collection<array-key, array-value>
+     */
+    public function income(): Collection
+    {
+        return collect($this->employment)
+            ->map->toNodifi()
+            ->flatten(1)
+            ->sortByDesc('start_date')
+            ->transform(fn ($income) => array_merge($income, [
+                'incomeable_type' => Resources::getModel('people')->getMorphClass(),
+                'incomeable_id' => $this->uniqueID,
+            ]))
+            ->values();
+    }
+
+    public function references(): array
+    {
+        return [
+            'x_Accountant',
+            'x_Household',
+            'x_PersonalReference',
+            'x_Solicitor',
+        ];
+    }
+}

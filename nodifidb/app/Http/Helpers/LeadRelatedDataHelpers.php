@@ -3,7 +3,7 @@
 namespace App\Http\Helpers;
 
 use App\Http\Controllers\SalesforceDataController;
-use App\Http\Helpers\Tests\CommonHelpers;
+use App\Http\Helpers\CommonHelpers;
 use App\Models\Application\Application;
 use Illuminate\Support\Facades\Log;
 
@@ -15,6 +15,9 @@ class LeadRelatedDataHelpers
     const TENANT_GROUP_MAPPING = [
                     'Nodifi' => 'NODIFI - NODI',
                     'Loan Market' => 'LOAN MARKET - LMAF',
+                    'Plan' => 'LOAN MARKET - PLAN',
+                    'Fast' => 'LOAN MARKET - FAST',
+                    'Choice' => 'LOAN MARKET - CHCE',
                 ];
 
     public static function getKindName($resource, $kindId)

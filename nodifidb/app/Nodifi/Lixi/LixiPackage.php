@@ -1,0 +1,119 @@
+<?php
+
+namespace App\Nodifi\Lixi;
+
+use App\Nodifi\Concerns\Makeable;
+use App\Nodifi\Lixi\Resources\Package;
+use App\Nodifi\Lixi\Resources\Package\Content\Application;
+use RecursiveArrayIterator;
+use RecursiveIteratorIterator;
+
+class LixiPackage
+{
+    use Makeable;
+
+    public Package $package;
+
+    public array $payload;
+
+    private array $references;
+
+    public function __construct(array $payload)
+    {
+        $this->payload = $payload;
+
+        $this->package = new Package(
+            data_get($this->payload, 'Package') ?: []
+        );
+    }
+
+    public function application(): Application
+    {
+        return $this->package->content->application;
+    }
+
+    /**
+     * @return \App\Nodifi\Lixi\Resources\Package\Attachment[]
+     */
+    public function attachments(): array
+    {
+        if (! $attachments = data_get($this->package, 'attachment')) {
+            return [];
+        }
+
+        return $attachments;
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    public function references(): array
+    {
+        if (! isset($this->references)) {
+            $this->references = collect($this->findResources('uniqueID'))
+                ->mapWithKeys(fn ($path, $key) => [$key => [
+                    'path' => $path,
+                    'fam_resource' => null,
+                ]])
+                ->toArray();
+        }
+
+        return $this->references;
+    }
+
+    /**
+     * Get the corresponding package resource for the given reference.
+     */
+    public function resource(?string $reference): ?LixiDataTransferObject
+    {
+        if (is_null($reference)) {
+            return null;
+        }
+
+        if (! $path = data_get($this->references(), "{$reference}.path")) {
+            return null;
+        }
+
+        return data_get($this->package->content, $path);
+    }
+
+    /**
+     * Determine whether or not the  given dot-notated key exists and is not empty.
+     */
+    public function has(string $key): bool
+    {
+        return ! blank(data_get($this->package, $key));
+    }
+
+    /**
+     * Recursively search the Lixi package content for an object identified by
+     * $needle. Returns an array of resource paths in dot-notation keyed by
+     * the needle, such that the corresponding resource can be returned.
+     *
+     * @return array<string, string>
+     */
+    private function findResources(string $needle): array
+    {
+        $references = [];
+
+        $recursor = new RecursiveIteratorIterator(
+            new RecursiveArrayIterator($this->package->content->toArray())
+        );
+
+        foreach ($recursor as $key => $value) {
+            if ($key === $needle) {
+                $keys = [];
+
+                for ($i = 0; $i < $recursor->getDepth(); $i++) {
+                    $keys[] = $recursor->getSubIterator($i)->key();
+                }
+
+                if (! isset($references[$value])) {
+                    $references[$value] = implode('.', $keys);
+                }
+            }
+        }
+
+        return $references;
+    }
+}

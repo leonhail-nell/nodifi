@@ -1,0 +1,14 @@
+{
+    "@ApplicantType": "Borrower",
+    "@BusinessName": "Trading Trust",
+    "@NumberOfBeneficiaries": 0,
+    "@NumberOfTrustees": 0,
+    "@TrustName": "Not Trading Trust",
+    "@UniqueID": "Family_238132",
+    "Contact": {
+        "@x_RegisteredAddress": "Address_3421327",
+        "OfficePhone": {
+            "@Number": "61400000000"
+        }
+    }
+}

@@ -65,7 +65,6 @@ return [
     'okta' => [
         'client_id' => env('OKTA_CLIENT_ID'),
         'client_secret' => env('OKTA_CLIENT_SECRET'),
-        'redirect' => env('OKTA_REDIRECT_URI'),
         'base_url' => env('OKTA_BASE_URL'),
     ],
 
@@ -76,6 +75,7 @@ return [
      */
 
     'society-one' => [
+        'url' => env('SOCIETYONE_URL'),
         'mode' => env('SOCIETYONE_MODE', 'development'),
         'url' => env('SOCIETYONE_URL'),
         'aggregator-id' => env('SOCIETYONE_AGGREGATOR_ID'),

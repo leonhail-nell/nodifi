@@ -12,6 +12,7 @@ class ClientSeeder extends PassportClientSeeder
             // add new clients (string) e.g. 'client29', 'client007'
             'onlineloans-com-au',
             'pricemycar',
+            'carbuyers'
         ];
     }
 }

@@ -487,6 +487,26 @@ return [
                         'label' => 'Init Statuses',
                         'url'   => 'service-init-statuses',
                     ],
+                    [
+                        'label' => 'Init Data',
+                        'url'   => 'service-init-data',
+                    ],
+                    [
+                        'label' => 'Lender Submit',
+                        'url'   => 'service-lender-submit',
+                    ],
+                    [
+                        'label' => 'Register User',
+                        'url'   => 'service-register-user',
+                    ],
+                    [
+                        'label' => 'Adopt Application',
+                        'url'   => 'service-adopt-application',
+                    ],
+                    [
+                        'label' => 'Lixi Transaction',
+                        'url'   => 'service-lixi-transaction',
+                    ],
                 ],
             ],
 
@@ -513,7 +533,7 @@ return [
             'Assets' => [
                 'financial_institution' => 'financial_institutions',
             ],
-            
+
             'Bids' => [
                 'tmd_client_fit' => 'boolean',
                 'tmd_client_recommendation_reason' => 'tmd_client_recommendation_reasons',
@@ -547,6 +567,7 @@ return [
                 'situation_casual_under_20_hours' => 'boolean',
                 'lender_plenti_industry' => 'lenders.plenti.industry',
                 'lender_plenti_occupation' => 'lenders.plenti.occupation',
+                'lender_society_one_occupation' => 'lenders.society_one.occupation',
             ],
 
             'Leads' => [
@@ -586,7 +607,8 @@ return [
                 'marital_status'                   => 'marital_statuses',
                 'primary_country_of_citizenship'   => 'countries',
                 'visa'							   => 'visas',
-                'lender_plenti_residency'   => 'lenders.plenti.residency',
+                'lender_plenti_residency'          => 'lenders.plenti.residency',
+                'lender_society_one_visa_status'   => 'lenders.society_one.visa_status',
             ],
 
             'Purchases' => [

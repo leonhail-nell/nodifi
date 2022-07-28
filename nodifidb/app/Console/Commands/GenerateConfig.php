@@ -43,12 +43,15 @@ class GenerateConfig extends Command
         $flowId = $this->option('id');
 
         $tenant = tenancy()->find($tenantId);
-        tenancy()->initialize($tenant);
 
-        $config = Flow::configuration($flowId);
+        $flow = $tenant->run(function () use ($flowId) {
+            $config = Flow::configuration($flowId);
 
-        $flow = Flow::find($flowId);
-        $flow->config = $config;
+            $flow = Flow::find($flowId);
+            $flow->config = $config;
+
+            return $flow;
+        });
 
         if ($flow->save()) {
             Console::success("Success: Config generated for tenant: {$tenantId} and saved in flows.config record with id: {$flowId}.");

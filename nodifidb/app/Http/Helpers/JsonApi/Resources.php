@@ -2,8 +2,9 @@
 
 namespace App\Http\Helpers\JsonApi;
 
+use App\Http\Helpers\CommonHelpers;
 use App\Http\Helpers\Console;
-use App\Http\Helpers\Tests\CommonHelpers;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 
@@ -41,7 +42,7 @@ class Resources
         $configPath = "models.tenants.$name";
         $config = config($configPath);
 
-        if (! isset($config)) {
+        if (! isset($config) && ! App::runningUnitTests()) {
             dd("Resource [$name] not found in config. Please check model.php file.");
         }
 
@@ -52,7 +53,7 @@ class Resources
     {
         $class = config(self::getConfig($name).'.class');
 
-        if (! isset($class)) {
+        if (! isset($class) && ! App::runningUnitTests()) {
             dd("Model Class for [$name] not found in config. Please check model.php file.");
         }
 
@@ -194,11 +195,11 @@ class Resources
 
     public static function getRandomRecords($resource, $filter = [], $count = 1, $min = 1)
     {
-        $resourceClass = self::getClass($resource);
+        $resourceClass = self::getClass($resource)::query()->when($filter, fn ($q) => $q->where($filter));
 
-        $randomIds = CommonHelpers::randomize($resourceClass::pluck('id')->toArray(), $count, null, $min);
+        $randomIds = CommonHelpers::randomize($resourceClass->pluck('id')->toArray(), $count, null, $min);
 
-        $records = $resourceClass::whereIn('id', $randomIds)->get()->all();
+        $records = $resourceClass->whereIn('id', $randomIds)->get()->all();
 
         return $count == 1 ? array_pop($records) : $records;
     }

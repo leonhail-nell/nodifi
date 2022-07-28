@@ -2,6 +2,7 @@
 
 namespace Tests\Concerns;
 
+use App\Http\Helpers\JsonApi\Resources;
 use App\User;
 use Illuminate\Support\Facades\App;
 use Laravel\Passport\Client;
@@ -9,9 +10,28 @@ use Laravel\Passport\ClientRepository;
 
 trait AuthenticatesApiUsers
 {
-    public function resolveActor(string $actor): ?User
+    public function resolveActor(string $actor, bool $testing = true): ?User
     {
-        return User::firstWhere('username', "testing.{$actor}");
+        if ($testing) {
+            $actor = "testing.{$actor}";
+        }
+
+        return Resources::getModel('users')->firstWhere('username', $actor);
+    }
+
+    public function b2cUser(array $attributes = []): ?User
+    {
+        return FactoryHelpers::factory('users')->states('active', 'b2c')->create($attributes);
+    }
+
+    /**
+     * Convenience method when running tests as a global `$actor`.
+     *
+     * Set a `protected User $actor` property on the consuming class.
+     */
+    public function authenticateAsActor(): array
+    {
+        return $this->authenticateAs($this->actor);
     }
 
     /**
@@ -63,12 +83,17 @@ trait AuthenticatesApiUsers
      * Create a new client credentials OAuth Client.
      *
      * @param  \App\User|null  $user  When supplied, returns a password grant client, else return a client credentials client.
+     * @param  bool  $personal  Whether or not to create a personal access client.
      * @return \Laravel\Passport\Client
      */
-    public function createClient(?User $user = null): Client
+    public function createClient(?User $user = null, bool $personal = false): Client
     {
+        if ($personal) {
+            return App::make(ClientRepository::class)->createPersonalAccessClient($user ? $user->id : null, 'Personal Access Client', '');
+        }
+
         if ($user) {
-            return App::make(ClientRepository::class)->createPasswordGrantClient($user->id, 'Testing', '');
+            return App::make(ClientRepository::class)->createPasswordGrantClient($user->id, 'Password grant client', '');
         }
 
         return App::make(ClientRepository::class)->create(null, 'Client credentials', '');

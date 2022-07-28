@@ -18,6 +18,7 @@ class ProxyHelpers
                 case 'app-quotes':
 
                     $dropdown = config('mapColumns.dropdown');
+                    $numericFields = config('numericFields');
 
                     foreach ($payloadData['attributes'] as $k => $v) {
                         $k = str_replace('-', '_', $k);
@@ -29,16 +30,17 @@ class ProxyHelpers
                                 $v = $v;
                             }
                         }
+                        
+                        if(in_array($k,$numericFields)){
+                            $v = DataHelpers::setZeroIfNull($v);
+                        }
 
                         $inputs[$k] = $v;
                     }
-
-                    if (isset($inputs['customer_discount_rate'])) {
-                        $inputs['customer_discount_rate'] = ($inputs['customer_discount_rate'] != null) ? $inputs['customer_discount_rate'] : 0.00;
-                    } else {
-                        $inputs['customer_discount_rate'] = 0.00;
-                    }
-
+                    
+                    $inputs['customer_discount_rate'] = isset($inputs['customer_discount_rate']) ? DataHelpers::setZeroIfNull($inputs['customer_discount_rate']) : 0;
+                    $inputs['vehicle_year'] = isset($inputs['vehicle_year']) ? $inputs['vehicle_year'] : 0;
+                    
                     if (isset($inputs['abn_registered_term'])) {
                         if (! is_numeric($inputs['abn_registered_term']) && $inputs['abn_registered_term'] != null) {
                             $inputs['abn_registered_term'] = floatval(self::diff_in_days_from_now($inputs['abn_registered_term'])) / 365;
@@ -49,9 +51,9 @@ class ProxyHelpers
                         if (! is_numeric($inputs['gst_registered_term']) && $inputs['gst_registered_term'] != null) {
                             $inputs['gst_registered_term'] = floatval(self::diff_in_days_from_now($inputs['gst_registered_term'])) / 365;
                         }
+                    } else {
+                        $inputs['gst_registered_term'] = (data_get($inputs, 'gst_registered_term') == 'Yes') ? null : 0;
                     }
-
-                    $inputs['vehicle_year'] = ($inputs['vehicle_year']) ?? 0;
 
                     $inputs['use_defaults'] = 'No';
 
@@ -239,27 +241,15 @@ class ProxyHelpers
                 break;
 
                 case 'requested_broker_fee':
-
-                    if ($is_unbounce) {
-                        $value = 495;
-                    } else {
-                        $value = ($value > 0) ? $value : 2500;
-                    }
-
+                    $value = is_numeric($value) ? $value : 2500;
                 break;
 
                 case 'requested_writing_rate':
-                    $value = ($value > 0) ? $value : 30;
+                    $value = is_numeric($value) ? $value : 30;
                 break;
 
                 case 'customer_discount_rate':
-
-                    if ($is_unbounce) {
-                        $value = 1.0;
-                    } else {
-                        $value = ($value != null) ? $value : 0;
-                    }
-
+                    $value = is_numeric($value) ? $value : 0;
                 break;
 
                 case 'lead_loan_amount':

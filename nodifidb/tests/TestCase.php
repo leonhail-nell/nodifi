@@ -2,12 +2,15 @@
 
 namespace Tests;
 
-use App\Nodifi\Facades\Flex;
+use App\Nodifi\Facades\NodifiData;
 use App\User;
+use Exception;
 use Illuminate\Foundation\Testing\Assert;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
 use Illuminate\Foundation\Testing\TestResponse;
 use Illuminate\Support\Str;
+use Tests\Concerns\CreatesApplication;
+use Tests\Concerns\FactoryHelpers;
 
 abstract class TestCase extends BaseTestCase
 {
@@ -15,7 +18,19 @@ abstract class TestCase extends BaseTestCase
 
     protected function setUp(): void
     {
+        if (file_exists(__DIR__.'/../bootstrap/cache/config.php')) {
+            throw new Exception('FATAL ERROR: Do not run tests while config is cached. Cached configs can potentially override testing configurations resulting in unexpected results and/or data corruption/deletion. Run command php artisan config:clear and then try testing again.');
+        }
+
         parent::setUp();
+
+        if (
+            ! app()->environment('testing')
+            || config('database.connections.central.database') === 'dat_central' // local env (not testing env)
+            || config('database.connections.central.database') === 'nodifidata_central' // prod env
+        ) {
+            throw new Exception("FATAL ERROR: Testing can only be run on 'testing' environment. This must be configured correctly through .env.testing or phpunit.xml. DO NOT change your .env APP_ENV to 'testing'. THIS MAY RESULT IN YOUR DATABASES BEING WIPED. DO NOT ever put a phpunit.xml file on production. Tests must never be run on production.");
+        }
 
         // This was added in Laravel 8.65.0, so can be removed later.
         TestResponse::macro('assertRedirectContains', function ($uri) {
@@ -28,10 +43,19 @@ abstract class TestCase extends BaseTestCase
         });
     }
 
+    protected function tearDown(): void
+    {
+        parent::tearDown();
+
+        gc_collect_cycles();
+    }
+
     public function centralUser(): User
     {
-        // Create a user without attaching any tenanted resources
-        return tap(factory(User::class)->make(), function (User $user): void {
+        return tap(FactoryHelpers::factory('users')->make(), function (User $user): void {
+            $user->setConnection('central');
+            $user->makeVisible('password');
+
             // Central user does not use updated_at; disable timestamps and set created_at manually
             $user->timestamps = false;
             $user->created_at = now();
@@ -43,27 +67,8 @@ abstract class TestCase extends BaseTestCase
         });
     }
 
-    public function payload(string $fixture, array $replacements = [])
-    {
-        $payload = [];
-
-        $path = base_path("tests/fixtures/payloads/{$fixture}.json");
-
-        if (file_exists($path)) {
-            $payload = file_get_contents($path);
-
-            foreach ($replacements as $key => $value) {
-                $payload = str_replace(sprintf('{%s}', $key), $value, $payload);
-            }
-
-            $payload = json_decode($payload);
-        }
-
-        return $payload;
-    }
-
     public function simulateProduction(): void
     {
-        Flex::shouldReceive('isInProduction')->andReturn(true);
+        NodifiData::shouldReceive('isInProduction')->andReturn(true);
     }
 }

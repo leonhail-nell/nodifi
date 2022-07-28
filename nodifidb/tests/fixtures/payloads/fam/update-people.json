@@ -1,0 +1,34 @@
+{
+    "type": "people",
+    "id": "{{ $id }}",
+    @unless (isset($attributes))
+    "attributes": {
+        "first-name": "Yeet",
+        "last-name": "Yeeter",
+        "date-of-birth": "1969-05-05",
+        "marital-status": "DeFacto",
+        "number-of-dependants": 3,
+        "age-of-dependants": "12, 13, 16",
+        "mobile-phone": "1412 345 678",
+        "other-phone": "08 8888 8888",
+        "email": "yeet@yeeter.com",
+        "primary-country-of-citizenship": "Australia",
+        "secondary-country-of-citizenship": null,
+        "visa": "100",
+        "previous-bankrupt": "Yes",
+        "bankruptcy-status": "No",
+        "bankruptcy-declared-date": "2019-05-01",
+        "bankruptcy-discharge-date": "2019-07-01",
+        "medicare-number": "1234 5678 1",
+        "drivers-licence-number": "C1001",
+        "drivers-licence-state": "South Australia",
+        "drivers-licence-card-number": "3",
+        "drivers-licence-expiry": "2027-05-01",
+        "passport-number": "PT89172346",
+        "passport-expiry": "2022-02-15",
+        "credit-status": "No Infringements"
+    }
+    @else
+    "attributes": @json($attributes)
+    @endif
+}

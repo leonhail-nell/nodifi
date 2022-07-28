@@ -116,11 +116,48 @@
 							<td><code>application.people[0].occupancies[0].address.country</code></td>
 							<td></td>
 						</tr>
+						<tr>
+							<td><code>purchase-1-kind</code></td>
+							<td><code>application.purchases[0].kind_id</code></td>
+							<td>If <strong>SET</strong> and is <strong>VALID</strong>, creates purchase record else all the other <code>leads.purchase-1-*</code> fields are <strong>IGNORE</strong>.</td>
+						</tr>
+						<tr>
+							<td><code>purchase-1-purchase-price</code></td>
+							<td><code>application.purchases[0].purchase-price</code></td>
+							<td>if <code>leads.purchase-1-kind</code> was <strong>SET</strong> and <strong>VALID</strong>, simply map to the purchase resource.</td>
+						</tr>
+						<tr>
+							<td><code>purchase-1-nvic</code></td>
+							<td><code>application.purchases[0].nvic</code></td>
+							<td>if <code>leads.purchase-1-kind</code> was <strong>SET</strong> and <strong>VALID</strong>, simply map to the purchase resource.</td>
+						</tr>
+						<tr>
+							<td><code>purchase-1-year-of-manufacture</code></td>
+							<td><code>application.purchases[0].year-of-manufacture</code></td>
+							<td>if <code>leads.purchase-1-kind</code> was <strong>SET</strong> and <strong>VALID</strong>, simply map to the purchase resource.</td>
+						</tr>
+						<tr>
+							<td><code>purchase-1-make</code></td>
+							<td><code>application.purchases[0].make</code></td>
+							<td>if <code>leads.purchase-1-kind</code> was <strong>SET</strong> and <strong>VALID</strong>, simply map to the purchase resource.</td>
+						</tr>
+						<tr>
+							<td><code>purchase-1-model</code></td>
+							<td><code>application.purchases[0].model</code></td>
+							<td>if <code>leads.purchase-1-kind</code> was <strong>SET</strong> and <strong>VALID</strong>, simply map to the purchase resource.</td>
+						</tr>
+						<tr>
+							<td><code>purchase-1-variant</code></td>
+							<td><code>application.purchases[0].variant</code></td>
+							<td>if <code>leads.purchase-1-kind</code> was <strong>SET</strong> and <strong>VALID</strong>, simply map to the purchase resource.</td>
+						</tr>
 					</tbody>
 				</table>
 			</div>
 
-			{{-- <h5 class="mb-4"><strong>Template:</strong> <code>Consumer - Individual - Non Borrowing Spouse</code></h5>
+			<h5 class="mb-4"><strong>Template:</strong> <code>Consumer - Individual - Non Borrowing Spouse</code></h5>
+			
+			<p> <strong>NOTE: </strong> <code>loans</code>, <code>people</code>, <code>purchases</code> (if any), <code>kinds</code> record for the NBS will be also created, but there are no fields mapped to the NBS' attributes.</p>
 
 			<div class="table-responsive mb-5">
 				<table class="table table-striped table-sm">
@@ -142,19 +179,120 @@
 							<td><code>application.loan.loan-type</code></td>
 							<td></td>
 						</tr>
+						
+						<tr>
+							<td><code>finance-for-business-purposes</code></td>
+							<td><code>application.loan.finance-for-business-purposes</code></td>
+							<td></td>
+						</tr>
 						<tr>
 							<td><code>person-1-first-name</code></td>
 							<td><code>application.people[0].first-name</code></td>
+							<td>Required.</td>
+						</tr>
+						<tr>
+							<td><code>person-1-middle-name</code></td>
+							<td><code>application.people[0].middle-name</code></td>
 							<td></td>
 						</tr>
 						<tr>
 							<td><code>person-1-last-name</code></td>
 							<td><code>application.people[0].last-name</code></td>
+							<td>Required.</td>
+						</tr>
+						<tr>
+							<td><code>person-1-email</code></td>
+							<td><code>application.people[0].email</code></td>
 							<td></td>
+						</tr>
+						<tr>
+							<td><code>person-1-mobile</code></td>
+							<td><code>application.people[0].mobile</code></td>
+							<td></td>
+						</tr>
+						<tr>
+							<td><code>person-1-other-phone</code></td>
+							<td><code>application.people[0].other-phone</code></td>
+							<td></td>
+						</tr>
+						<tr>
+							<td><code>n/a</code></td>
+							<td><code>application.people[0].occupancies[0].occupancy-situation</code></td>
+							<td>Conditionally set to <code>"Current"</code> if <strong>ALL</strong> <code>leads.person-1-address-1-*</code> fields are available and valid</td>
+						</tr>
+						<tr>
+							<td><code>person-1-address-1-street-number</code></td>
+							<td><code>application.people[0].occupancies[0].address.street-number</code></td>
+							<td></td>
+						</tr>
+						<tr>
+							<td><code>person-1-address-1-street-name</code></td>
+							<td><code>application.people[0].occupancies[0].address.street-name</code></td>
+							<td></td>
+						</tr>
+						<tr>
+							<td><code>person-1-address-1-street-type</code></td>
+							<td><code>application.people[0].occupancies[0].address.street-type</code></td>
+							<td></td>
+						</tr>
+						<tr>
+							<td><code>person-1-address-1-suburb</code></td>
+							<td><code>application.people[0].occupancies[0].address.suburb</code></td>
+							<td></td>
+						</tr>
+						<tr>
+							<td><code>person-1-address-1-state</code></td>
+							<td><code>application.people[0].occupancies[0].address.state</code></td>
+							<td></td>
+						</tr>
+						<tr>
+							<td><code>person-1-address-1-postcode</code></td>
+							<td><code>application.people[0].occupancies[0].address.postcode</code></td>
+							<td></td>
+						</tr>
+						<tr>
+							<td><code>person-1-address-1-country</code></td>
+							<td><code>application.people[0].occupancies[0].address.country</code></td>
+							<td></td>
+						</tr>
+						<tr>
+							<td><code>purchase-1-kind</code></td>
+							<td><code>application.purchases[0].kind_id</code></td>
+							<td>If <strong>SET</strong> and is <strong>VALID</strong>, creates purchase record else all the other <code>leads.purchase-1-*</code> fields are <strong>IGNORE</strong>.</td>
+						</tr>
+						<tr>
+							<td><code>purchase-1-purchase-price</code></td>
+							<td><code>application.purchases[0].purchase-price</code></td>
+							<td>if <code>leads.purchase-1-kind</code> was <strong>SET</strong> and <strong>VALID</strong>, simply map to the purchase resource.</td>
+						</tr>
+						<tr>
+							<td><code>purchase-1-nvic</code></td>
+							<td><code>application.purchases[0].nvic</code></td>
+							<td>if <code>leads.purchase-1-kind</code> was <strong>SET</strong> and <strong>VALID</strong>, simply map to the purchase resource.</td>
+						</tr>
+						<tr>
+							<td><code>purchase-1-year-of-manufacture</code></td>
+							<td><code>application.purchases[0].year-of-manufacture</code></td>
+							<td>if <code>leads.purchase-1-kind</code> was <strong>SET</strong> and <strong>VALID</strong>, simply map to the purchase resource.</td>
+						</tr>
+						<tr>
+							<td><code>purchase-1-make</code></td>
+							<td><code>application.purchases[0].make</code></td>
+							<td>if <code>leads.purchase-1-kind</code> was <strong>SET</strong> and <strong>VALID</strong>, simply map to the purchase resource.</td>
+						</tr>
+						<tr>
+							<td><code>purchase-1-model</code></td>
+							<td><code>application.purchases[0].model</code></td>
+							<td>if <code>leads.purchase-1-kind</code> was <strong>SET</strong> and <strong>VALID</strong>, simply map to the purchase resource.</td>
+						</tr>
+						<tr>
+							<td><code>purchase-1-variant</code></td>
+							<td><code>application.purchases[0].variant</code></td>
+							<td>if <code>leads.purchase-1-kind</code> was <strong>SET</strong> and <strong>VALID</strong>, simply map to the purchase resource.</td>
 						</tr>
 					</tbody>
 				</table>
-			</div> --}}
+			</div>
 
 			<h5 class="mb-4"><strong>Template:</strong> <code>Consumer - Joint</code></h5>
 
@@ -248,6 +386,41 @@
 							<td><code>person-1-address-1-country</code></td>
 							<td><code>application.people[0].occupancies[0].address.country</code></td>
 							<td></td>
+						</tr>
+						<tr>
+							<td><code>purchase-1-kind</code></td>
+							<td><code>application.purchases[0].kind_id</code></td>
+							<td>If <strong>SET</strong> and is <strong>VALID</strong>, creates purchase record else all the other <code>leads.purchase-1-*</code> fields are <strong>IGNORE</strong>.</td>
+						</tr>
+						<tr>
+							<td><code>purchase-1-purchase-price</code></td>
+							<td><code>application.purchases[0].purchase-price</code></td>
+							<td>if <code>leads.purchase-1-kind</code> was <strong>SET</strong> and <strong>VALID</strong>, simply map to the purchase resource.</td>
+						</tr>
+						<tr>
+							<td><code>purchase-1-nvic</code></td>
+							<td><code>application.purchases[0].nvic</code></td>
+							<td>if <code>leads.purchase-1-kind</code> was <strong>SET</strong> and <strong>VALID</strong>, simply map to the purchase resource.</td>
+						</tr>
+						<tr>
+							<td><code>purchase-1-year-of-manufacture</code></td>
+							<td><code>application.purchases[0].year-of-manufacture</code></td>
+							<td>if <code>leads.purchase-1-kind</code> was <strong>SET</strong> and <strong>VALID</strong>, simply map to the purchase resource.</td>
+						</tr>
+						<tr>
+							<td><code>purchase-1-make</code></td>
+							<td><code>application.purchases[0].make</code></td>
+							<td>if <code>leads.purchase-1-kind</code> was <strong>SET</strong> and <strong>VALID</strong>, simply map to the purchase resource.</td>
+						</tr>
+						<tr>
+							<td><code>purchase-1-model</code></td>
+							<td><code>application.purchases[0].model</code></td>
+							<td>if <code>leads.purchase-1-kind</code> was <strong>SET</strong> and <strong>VALID</strong>, simply map to the purchase resource.</td>
+						</tr>
+						<tr>
+							<td><code>purchase-1-variant</code></td>
+							<td><code>application.purchases[0].variant</code></td>
+							<td>if <code>leads.purchase-1-kind</code> was <strong>SET</strong> and <strong>VALID</strong>, simply map to the purchase resource.</td>
 						</tr>
 					</tbody>
 				</table>
@@ -349,6 +522,41 @@
 							<td><code>person-1-address-1-country</code></td>
 							<td><code>application.people[0].occupancies[0].address.country</code></td>
 							<td></td>
+						</tr>
+						<tr>
+							<td><code>purchase-1-kind</code></td>
+							<td><code>application.purchases[0].kind_id</code></td>
+							<td>If <strong>SET</strong> and is <strong>VALID</strong>, creates purchase record else all the other <code>leads.purchase-1-*</code> fields are <strong>IGNORE</strong>.</td>
+						</tr>
+						<tr>
+							<td><code>purchase-1-purchase-price</code></td>
+							<td><code>application.purchases[0].purchase-price</code></td>
+							<td>if <code>leads.purchase-1-kind</code> was <strong>SET</strong> and <strong>VALID</strong>, simply map to the purchase resource.</td>
+						</tr>
+						<tr>
+							<td><code>purchase-1-nvic</code></td>
+							<td><code>application.purchases[0].nvic</code></td>
+							<td>if <code>leads.purchase-1-kind</code> was <strong>SET</strong> and <strong>VALID</strong>, simply map to the purchase resource.</td>
+						</tr>
+						<tr>
+							<td><code>purchase-1-year-of-manufacture</code></td>
+							<td><code>application.purchases[0].year-of-manufacture</code></td>
+							<td>if <code>leads.purchase-1-kind</code> was <strong>SET</strong> and <strong>VALID</strong>, simply map to the purchase resource.</td>
+						</tr>
+						<tr>
+							<td><code>purchase-1-make</code></td>
+							<td><code>application.purchases[0].make</code></td>
+							<td>if <code>leads.purchase-1-kind</code> was <strong>SET</strong> and <strong>VALID</strong>, simply map to the purchase resource.</td>
+						</tr>
+						<tr>
+							<td><code>purchase-1-model</code></td>
+							<td><code>application.purchases[0].model</code></td>
+							<td>if <code>leads.purchase-1-kind</code> was <strong>SET</strong> and <strong>VALID</strong>, simply map to the purchase resource.</td>
+						</tr>
+						<tr>
+							<td><code>purchase-1-variant</code></td>
+							<td><code>application.purchases[0].variant</code></td>
+							<td>if <code>leads.purchase-1-kind</code> was <strong>SET</strong> and <strong>VALID</strong>, simply map to the purchase resource.</td>
 						</tr>
 					</tbody>
 				</table>
@@ -455,6 +663,41 @@
 							<td><code>person-1-address-1-country</code></td>
 							<td><code>application.people[0].occupancies[0].address.country</code></td>
 							<td></td>
+						</tr>
+						<tr>
+							<td><code>purchase-1-kind</code></td>
+							<td><code>application.purchases[0].kind_id</code></td>
+							<td>If <strong>SET</strong> and is <strong>VALID</strong>, creates purchase record else all the other <code>leads.purchase-1-*</code> fields are <strong>IGNORE</strong>.</td>
+						</tr>
+						<tr>
+							<td><code>purchase-1-purchase-price</code></td>
+							<td><code>application.purchases[0].purchase-price</code></td>
+							<td>if <code>leads.purchase-1-kind</code> was <strong>SET</strong> and <strong>VALID</strong>, simply map to the purchase resource.</td>
+						</tr>
+						<tr>
+							<td><code>purchase-1-nvic</code></td>
+							<td><code>application.purchases[0].nvic</code></td>
+							<td>if <code>leads.purchase-1-kind</code> was <strong>SET</strong> and <strong>VALID</strong>, simply map to the purchase resource.</td>
+						</tr>
+						<tr>
+							<td><code>purchase-1-year-of-manufacture</code></td>
+							<td><code>application.purchases[0].year-of-manufacture</code></td>
+							<td>if <code>leads.purchase-1-kind</code> was <strong>SET</strong> and <strong>VALID</strong>, simply map to the purchase resource.</td>
+						</tr>
+						<tr>
+							<td><code>purchase-1-make</code></td>
+							<td><code>application.purchases[0].make</code></td>
+							<td>if <code>leads.purchase-1-kind</code> was <strong>SET</strong> and <strong>VALID</strong>, simply map to the purchase resource.</td>
+						</tr>
+						<tr>
+							<td><code>purchase-1-model</code></td>
+							<td><code>application.purchases[0].model</code></td>
+							<td>if <code>leads.purchase-1-kind</code> was <strong>SET</strong> and <strong>VALID</strong>, simply map to the purchase resource.</td>
+						</tr>
+						<tr>
+							<td><code>purchase-1-variant</code></td>
+							<td><code>application.purchases[0].variant</code></td>
+							<td>if <code>leads.purchase-1-kind</code> was <strong>SET</strong> and <strong>VALID</strong>, simply map to the purchase resource.</td>
 						</tr>
 					</tbody>
 				</table>
@@ -567,6 +810,41 @@
 							<td><code>application.people[0].occupancies[0].address.country</code></td>
 							<td></td>
 						</tr>
+						<tr>
+							<td><code>purchase-1-kind</code></td>
+							<td><code>application.purchases[0].kind_id</code></td>
+							<td>If <strong>SET</strong> and is <strong>VALID</strong>, creates purchase record else all the other <code>leads.purchase-1-*</code> fields are <strong>IGNORE</strong>.</td>
+						</tr>
+						<tr>
+							<td><code>purchase-1-purchase-price</code></td>
+							<td><code>application.purchases[0].purchase-price</code></td>
+							<td>if <code>leads.purchase-1-kind</code> was <strong>SET</strong> and <strong>VALID</strong>, simply map to the purchase resource.</td>
+						</tr>
+						<tr>
+							<td><code>purchase-1-nvic</code></td>
+							<td><code>application.purchases[0].nvic</code></td>
+							<td>if <code>leads.purchase-1-kind</code> was <strong>SET</strong> and <strong>VALID</strong>, simply map to the purchase resource.</td>
+						</tr>
+						<tr>
+							<td><code>purchase-1-year-of-manufacture</code></td>
+							<td><code>application.purchases[0].year-of-manufacture</code></td>
+							<td>if <code>leads.purchase-1-kind</code> was <strong>SET</strong> and <strong>VALID</strong>, simply map to the purchase resource.</td>
+						</tr>
+						<tr>
+							<td><code>purchase-1-make</code></td>
+							<td><code>application.purchases[0].make</code></td>
+							<td>if <code>leads.purchase-1-kind</code> was <strong>SET</strong> and <strong>VALID</strong>, simply map to the purchase resource.</td>
+						</tr>
+						<tr>
+							<td><code>purchase-1-model</code></td>
+							<td><code>application.purchases[0].model</code></td>
+							<td>if <code>leads.purchase-1-kind</code> was <strong>SET</strong> and <strong>VALID</strong>, simply map to the purchase resource.</td>
+						</tr>
+						<tr>
+							<td><code>purchase-1-variant</code></td>
+							<td><code>application.purchases[0].variant</code></td>
+							<td>if <code>leads.purchase-1-kind</code> was <strong>SET</strong> and <strong>VALID</strong>, simply map to the purchase resource.</td>
+						</tr>
 					</tbody>
 				</table>
 			</div>
@@ -673,6 +951,41 @@
 							<td><code>application.people[0].occupancies[0].address.country</code></td>
 							<td></td>
 						</tr>
+						<tr>
+							<td><code>purchase-1-kind</code></td>
+							<td><code>application.purchases[0].kind_id</code></td>
+							<td>If <strong>SET</strong> and is <strong>VALID</strong>, creates purchase record else all the other <code>leads.purchase-1-*</code> fields are <strong>IGNORE</strong>.</td>
+						</tr>
+						<tr>
+							<td><code>purchase-1-purchase-price</code></td>
+							<td><code>application.purchases[0].purchase-price</code></td>
+							<td>if <code>leads.purchase-1-kind</code> was <strong>SET</strong> and <strong>VALID</strong>, simply map to the purchase resource.</td>
+						</tr>
+						<tr>
+							<td><code>purchase-1-nvic</code></td>
+							<td><code>application.purchases[0].nvic</code></td>
+							<td>if <code>leads.purchase-1-kind</code> was <strong>SET</strong> and <strong>VALID</strong>, simply map to the purchase resource.</td>
+						</tr>
+						<tr>
+							<td><code>purchase-1-year-of-manufacture</code></td>
+							<td><code>application.purchases[0].year-of-manufacture</code></td>
+							<td>if <code>leads.purchase-1-kind</code> was <strong>SET</strong> and <strong>VALID</strong>, simply map to the purchase resource.</td>
+						</tr>
+						<tr>
+							<td><code>purchase-1-make</code></td>
+							<td><code>application.purchases[0].make</code></td>
+							<td>if <code>leads.purchase-1-kind</code> was <strong>SET</strong> and <strong>VALID</strong>, simply map to the purchase resource.</td>
+						</tr>
+						<tr>
+							<td><code>purchase-1-model</code></td>
+							<td><code>application.purchases[0].model</code></td>
+							<td>if <code>leads.purchase-1-kind</code> was <strong>SET</strong> and <strong>VALID</strong>, simply map to the purchase resource.</td>
+						</tr>
+						<tr>
+							<td><code>purchase-1-variant</code></td>
+							<td><code>application.purchases[0].variant</code></td>
+							<td>if <code>leads.purchase-1-kind</code> was <strong>SET</strong> and <strong>VALID</strong>, simply map to the purchase resource.</td>
+						</tr>
 					</tbody>
 				</table>
 			</div>
@@ -769,6 +1082,41 @@
 							<td><code>application.people[0].occupancies[0].address.country</code></td>
 							<td></td>
 						</tr>
+						<tr>
+							<td><code>purchase-1-kind</code></td>
+							<td><code>application.purchases[0].kind_id</code></td>
+							<td>If <strong>SET</strong> and is <strong>VALID</strong>, creates purchase record else all the other <code>leads.purchase-1-*</code> fields are <strong>IGNORE</strong>.</td>
+						</tr>
+						<tr>
+							<td><code>purchase-1-purchase-price</code></td>
+							<td><code>application.purchases[0].purchase-price</code></td>
+							<td>if <code>leads.purchase-1-kind</code> was <strong>SET</strong> and <strong>VALID</strong>, simply map to the purchase resource.</td>
+						</tr>
+						<tr>
+							<td><code>purchase-1-nvic</code></td>
+							<td><code>application.purchases[0].nvic</code></td>
+							<td>if <code>leads.purchase-1-kind</code> was <strong>SET</strong> and <strong>VALID</strong>, simply map to the purchase resource.</td>
+						</tr>
+						<tr>
+							<td><code>purchase-1-year-of-manufacture</code></td>
+							<td><code>application.purchases[0].year-of-manufacture</code></td>
+							<td>if <code>leads.purchase-1-kind</code> was <strong>SET</strong> and <strong>VALID</strong>, simply map to the purchase resource.</td>
+						</tr>
+						<tr>
+							<td><code>purchase-1-make</code></td>
+							<td><code>application.purchases[0].make</code></td>
+							<td>if <code>leads.purchase-1-kind</code> was <strong>SET</strong> and <strong>VALID</strong>, simply map to the purchase resource.</td>
+						</tr>
+						<tr>
+							<td><code>purchase-1-model</code></td>
+							<td><code>application.purchases[0].model</code></td>
+							<td>if <code>leads.purchase-1-kind</code> was <strong>SET</strong> and <strong>VALID</strong>, simply map to the purchase resource.</td>
+						</tr>
+						<tr>
+							<td><code>purchase-1-variant</code></td>
+							<td><code>application.purchases[0].variant</code></td>
+							<td>if <code>leads.purchase-1-kind</code> was <strong>SET</strong> and <strong>VALID</strong>, simply map to the purchase resource.</td>
+						</tr>
 					</tbody>
 				</table>
 			</div>
@@ -864,6 +1212,41 @@
 							<td><code>person-1-address-1-country</code></td>
 							<td><code>application.people[0].occupancies[0].address.country</code></td>
 							<td></td>
+						</tr>
+						<tr>
+							<td><code>purchase-1-kind</code></td>
+							<td><code>application.purchases[0].kind_id</code></td>
+							<td>If <strong>SET</strong> and is <strong>VALID</strong>, creates purchase record else all the other <code>leads.purchase-1-*</code> fields are <strong>IGNORE</strong>.</td>
+						</tr>
+						<tr>
+							<td><code>purchase-1-purchase-price</code></td>
+							<td><code>application.purchases[0].purchase-price</code></td>
+							<td>if <code>leads.purchase-1-kind</code> was <strong>SET</strong> and <strong>VALID</strong>, simply map to the purchase resource.</td>
+						</tr>
+						<tr>
+							<td><code>purchase-1-nvic</code></td>
+							<td><code>application.purchases[0].nvic</code></td>
+							<td>if <code>leads.purchase-1-kind</code> was <strong>SET</strong> and <strong>VALID</strong>, simply map to the purchase resource.</td>
+						</tr>
+						<tr>
+							<td><code>purchase-1-year-of-manufacture</code></td>
+							<td><code>application.purchases[0].year-of-manufacture</code></td>
+							<td>if <code>leads.purchase-1-kind</code> was <strong>SET</strong> and <strong>VALID</strong>, simply map to the purchase resource.</td>
+						</tr>
+						<tr>
+							<td><code>purchase-1-make</code></td>
+							<td><code>application.purchases[0].make</code></td>
+							<td>if <code>leads.purchase-1-kind</code> was <strong>SET</strong> and <strong>VALID</strong>, simply map to the purchase resource.</td>
+						</tr>
+						<tr>
+							<td><code>purchase-1-model</code></td>
+							<td><code>application.purchases[0].model</code></td>
+							<td>if <code>leads.purchase-1-kind</code> was <strong>SET</strong> and <strong>VALID</strong>, simply map to the purchase resource.</td>
+						</tr>
+						<tr>
+							<td><code>purchase-1-variant</code></td>
+							<td><code>application.purchases[0].variant</code></td>
+							<td>if <code>leads.purchase-1-kind</code> was <strong>SET</strong> and <strong>VALID</strong>, simply map to the purchase resource.</td>
 						</tr>
 					</tbody>
 				</table>

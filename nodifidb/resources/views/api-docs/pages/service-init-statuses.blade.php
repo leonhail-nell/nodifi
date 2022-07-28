@@ -1,8 +1,4 @@
-
-
 <div class="section">
-
-<!-- 	<h2 class="section-title">Getting Started</h2> -->
 
 	<!-- item -->
 
@@ -13,8 +9,8 @@
 		<div class="item-content">
 
 			<h4>Description</h4>
-			<p>The init statuses service is a way to easily create the flow status and step statuses of the application, in a single request. This can be achieved via using the <code>run-init-statuses</code> query in a <strong>patch</strong> request e.g. <code>applications/{id}?run-init-statuses[flow]={slug}</code> where <code>{slug}</code> is the slug of the available flows.</p>
-			<p>This can be used in combination with the <code>include</code> query to retrieve the newly created (flow status and step statuses).
+			<p>The init statuses service is a way to easily create the flow statuses and step statuses of the application, in a single request. This can be achieved via using the <code>run-init-statuses</code> query in a <strong>patch</strong> request e.g. <code>applications/{id}?run-init-statuses[flow]={slug}</code> where <code>{slug}</code> is the slug of the available flows.</p>
+			<p>This can be used in combination with the <code>include</code> query to retrieve the newly created (flow statuses and step statuses).
 
 			<h4 id="resource-request">Sample Requests</h4>
 
@@ -34,6 +30,12 @@
 							<td><span class="resource-endpoint"><code>applications/{id}?run-init-statuses[flow]={flow-slug}&include=flow-statuses,step-statuses</code></span></td>
 							<td><span class="resource-description">Creates the flow status and step statuses of the flow specified by <code>{flow-slug}</code> for the application specified by <code>{id}</code> and includes the newly created related flow-statuses and step-statuses records.</span></td>
 							<td><a class="btn btn-tertiary" href="#example-1">Go to Example</a></td>
+						</tr>
+						<tr>
+							<td><span class="resource-method">Patch</span></td>
+							<td><span class="resource-endpoint"><code>applications/{id}?run-init-statuses[flow]={flow-slug}&include=flow-statuses,step-statuses</code></span></td>
+							<td><span class="resource-description">Creates the flow status and step statuses of the flow specified by <code>{flow-slug}</code> for the application specified by <code>{id}</code> and includes the newly created related flow-statuses and step-statuses records.</span></td>
+							<td><a class="btn btn-tertiary" href="#example-2">Go to Example with entity</a></td>
 						</tr>
 					</tbody>
 				</table>
@@ -58,6 +60,22 @@
 
 			</div>
 
+			<div class="example" id="example-2">
+				<h6><span class="example-method">Patch</span> <code>applications/1?run-init-statuses[flow]=my-example-flow&include=flow-statuses,step-statuses</code></span></h6>
+
+				Request body:
+
+				@include('api-docs.resources.services.init-statuses.request-with-entity')
+
+				<p>Response status: <code>200 OK</code></p>
+
+				<p>Response body:
+
+				@include('api-docs.resources.services.init-statuses.response-with-entity')
+
+				</p>
+
+			</div>
 
 		</div>
 

@@ -4,6 +4,7 @@ namespace App\Nodifi\Services;
 
 use App\Http\Controllers\Api\Proxies\Nodifi\QuoteController;
 use App\Nodifi\Service;
+use Illuminate\Support\Facades\App;
 
 class QuoteService extends Service
 {
@@ -17,7 +18,7 @@ class QuoteService extends Service
         $resource = $data['resource'];
         $record = $data['record'];
 
-        $quoteController = new QuoteController();
+        $quoteController = App::make(QuoteController::class);
 
         if ($resource == 'applications') {
             $quoteController->runFullApp($record, $meta);

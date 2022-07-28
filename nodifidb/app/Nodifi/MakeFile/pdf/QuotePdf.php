@@ -4,23 +4,20 @@ namespace App\Nodifi\MakeFile\pdf;
 
 use App\Http\Controllers\GeneratePDFController;
 use App\Models\Application\QuoteSetting;
+use App\Nodifi\MakeFile\pdf\Concerns\GeneratesPdfUrl;
 use App\Traits\AppPDF;
-
 use Carbon\Carbon;
-use URL;
 
 class QuotePdf
 {
     use AppPDF;
+    use GeneratesPdfUrl;
 
     public static function pdf($request)
     {
         $id = $request['quote-setting-id'];
         $file = $request['file'];
         $selectedLenders = $request['selected-lenders'];
-
-        $host = request()->getHost();
-        $tenant = tenancy()->findByDomain($host);
 
         $qs = QuoteSetting::find($id);
 
@@ -29,7 +26,7 @@ class QuotePdf
             abort(400, 'Unable to generate PDF. Quote record does not exist');
         }
 
-        $quoteResult = json_decode($qs->quote->results, true);
+        $quoteResult = self::sanitizeEmptyString(json_decode($qs->quote->results, true));
 
         $quoteLenders = [];
         foreach ($quoteResult['lenders'] as $key => $qr) {
@@ -85,16 +82,16 @@ class QuotePdf
             ];
         }
 
-        $fileName = "$file.pdf";
-        $blade = "pdf.$file";
-        $filePath = 'tenant/'.$tenant->id.'/files/'.$file."/$qs->guid/".$fileName;
+        $fileName = "{$file}.pdf";
+        $blade = "pdf.{$file}";
+        $filePath = "files/{$file}/{$qs->guid}/{$fileName}";
 
         GeneratePDFController::generatePDF($filePath, $blade, $pdfData, $qs);
 
         return [
             'status' => 200,
             'data'   => [
-                'file-url' => URL::to('/'.$filePath),
+                'file-url' => static::fileUrl($filePath),
             ],
         ];
     }

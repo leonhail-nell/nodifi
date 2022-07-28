@@ -49,10 +49,8 @@ trait BidPDF
     private static function getIncomeData($income)
     {
         $data = [];
-        $kind = $income->kind()->first();
 
-        if ($kind->id == '12-23') { // for No Income
-
+        if ($income->kind->id == '12-23') { // for No Income
             $data['type'] = Helpers::getKindNames($income);
             $data['situation'] = $income->no_income_reason;
             $data['amount'] = 0;
@@ -67,43 +65,41 @@ trait BidPDF
 
     public static function getIncomes($application)
     {
-        $people = $application->people()->has('parentParts')->get();
         $primaryPerson = $application->primaryApplicant()->first_name;
-        $total_income = 0;
-        foreach ($people as $key => $person) {
-            $applicantName = $person->first_name;
-            $return_data[$applicantName] = [];
-            $incomes = $person->incomes()
-                               ->where('income_situation', '!=', 'Previous')
-                               ->get();
-            foreach ($incomes as $income) {
-                if (Helpers::isNotShared($income, $return_data[$primaryPerson])) {
-                    $data = self::getIncomeData($income);
+        $resultData = [];
+        $totalIncome = 0;
+        $incomes = Helpers::getResourceHasPeopleParentParts($application, 'incomes', ['people', 'kind'])
+                    ->where('income_situation', '<>', 'Previous');
 
-                    // $amount = ($data['type'] == "Self-Employed") ? ($data['amount']/12) : $data['amount'];
-                    $amount = $data['amount'];
-
-                    $inc = [
-                        'Type'        => $data['type'],
-                        'Who'         => $applicantName,
-                        'Frequency'   => 'Monthly',
-                        'Amount'      => '$ '.number_format($amount, 2),
-                    ];
-                    $total_income += $amount;
-                    $return_data[$applicantName][$income->id] = $inc;
-                } else {
-                    $return_data[$primaryPerson][$income->id]['Who'] = $primaryPerson.', '.$applicantName;
+        foreach ($incomes as $income) {
+            $applicantName = $income->people->first()->first_name;
+            $data = self::getIncomeData($income);
+            $amount = $data['amount'];
+            if ($income->people->count() > 1) {
+                $resultData[$primaryPerson][$income->id] = [
+                    'Type'        => $data['type'],
+                    'Who'         => $income->people->pluck('first_name')->implode(', '),
+                    'Frequency'   => 'Monthly',
+                    'Amount'      => '$ '.number_format($amount, 2),
+                ];
+            } else {
+                if (isset($resultData[$primaryPerson][$income->id])) {
+                    continue;
                 }
-            }
 
-            if (empty($return_data[$applicantName])) {
-                unset($return_data[$applicantName]);
+                $resultData[$applicantName][$income->id] = [
+                    'Type'        => $data['type'],
+                    'Who'         => $applicantName,
+                    'Frequency'   => 'Monthly',
+                    'Amount'      => '$ '.number_format($amount, 2),
+                ];
             }
+            $totalIncome += $amount;
         }
 
-        $return_data['Monthly Total'] = '$ '.number_format($total_income, 2);
+        $resultData['Monthly Total'] = '$ '.number_format($totalIncome, 2);
 
-        return $return_data;
+        return $resultData;
     }
 
     public static function getExpenses($application)
@@ -136,10 +132,9 @@ trait BidPDF
     private static function getSumLivingExpensesData($expenses)
     {
         $data = [];
-        $excluded_field = ['id', 'created_at', 'updated_at', 'application_id', 'address_id', 'kind_id', 'expense_group', 'payment_amount', 'payment_frequency', 'financial_institution', 'other_institution', 'to_be_paid_out', 'pivot', 'expenseable_id', 'expense_id', 'expenseable_type'];
 
-        array_walk_recursive($expenses, function ($item, $key) use (&$data, &$excluded_field) {
-            if (! in_array($key, $excluded_field)) {
+        array_walk_recursive($expenses, function ($item, $key) use (&$data) {
+            if (substr($key, 0, 6) == 'living') {
                 $key = Helpers::sanitizeKeys($key, true);
                 $data[$key] = isset($data[$key]) ? $item + $data[$key] : $item;
             }
@@ -172,101 +167,109 @@ trait BidPDF
 
     public static function getAssets($application)
     {
-        $people = $application->people()->has('parentParts')->get();
         $primaryPerson = $application->primaryApplicant()->first_name;
-        $total_asset = 0;
-        foreach ($people as $person) {
-            $applicantName = $person->first_name;
-            $return_data[$applicantName] = [];
-            $assets = $person->assets()->get();
+        $resultData = [];
+        $totalAsset = 0;
+        $assets = Helpers::getResourceHasPeopleParentParts($application, 'assets', ['people', 'kind']);
 
-            foreach ($assets as $asset) {
-                if (Helpers::isNotShared($asset, $return_data[$primaryPerson])) {
-                    $ass = [
-                        'Type'      => Helpers::getKindNames($asset),
-                        'Who'       => $applicantName,
-                        'Value'     => '$ '.number_format($asset->asset_value, 2),
-                    ];
-                    $total_asset += $asset->asset_value;
-                    $return_data[$applicantName][$asset->id] = $ass;
-                } else {
-                    $return_data[$primaryPerson][$asset->id]['Who'] = $primaryPerson.', '.$applicantName;
+        foreach ($assets as $asset) {
+            $applicantName = $asset->people->first()->first_name;
+            if ($asset->people->count() > 1) {
+                $resultData[$primaryPerson][$asset->id] = [
+                    'Type'      => Helpers::getKindNames($asset),
+                    'Who'       => $asset->people->pluck('first_name')->implode(', '),
+                    'Value'     => '$ '.number_format($asset->asset_value, 2),
+                ];
+            } else {
+                if (isset($resultData[$primaryPerson][$asset->id])) {
+                    continue;
                 }
-            }
 
-            if (empty($return_data[$applicantName])) {
-                unset($return_data[$applicantName]);
+                $resultData[$applicantName][$asset->id] = [
+                    'Type'      => Helpers::getKindNames($asset),
+                    'Who'       => $applicantName,
+                    'Value'     => '$ '.number_format($asset->asset_value, 2),
+                ];
             }
+            $totalAsset += $asset->asset_value;
         }
+        $resultData['Total'] = '$ '.number_format($totalAsset, 2);
 
-        $return_data['Total'] = '$ '.number_format($total_asset, 2);
-
-        return $return_data;
+        return $resultData;
     }
 
     public static function getLiabilities($application)
     {
-        $people = $application->people()->has('parentParts')->get();
         $primaryPerson = $application->primaryApplicant()->first_name;
-        $total_amount_owing = 0;
-        $total_credit_limit = 0;
-        $total_monthly_payment = 0;
-
-        foreach ($people as $person) {
-            $applicantName = $person->first_name;
-            $return_data[$applicantName] = [];
-            $liabilities = $person->liabilities()->get();
-
-            foreach ($liabilities as $liability) {
-                if (Helpers::isNotShared($liability, $return_data[$applicantName])) {
-                    $monthly_expenses = self::getSumMonthlyTotalExpense($liability);
-
-                    $data = [
-                        'Type'                      => Helpers::getKindNames($liability),
-                        'Who'                       => $applicantName,
-                        'Financial Institution'     => $liability->financial_institution,
-                        'Amount Owing'              => '$ '.number_format($liability->amount_owing, 2),
-                        'Credit Limit'              => '$ '.number_format($liability->credit_limit, 2),
-                        'Monthly Payment'           => '$ '.number_format($monthly_expenses, 2),
-                        'TBPO'                      => $liability->to_be_paid_out,
-                    ];
-
-                    if ($liability->to_be_paid_out != 'Yes') {
-                        $total_amount_owing += $liability->amount_owing;
-                        $total_credit_limit += $liability->credit_limit;
-                        $total_monthly_payment += $monthly_expenses;
-                    }
-
-                    $return_data[$applicantName][$liability->id] = $data;
-                } else {
-                    $return_data[$primaryPerson][$liability->id]['Who'] = $primaryPerson.', '.$applicantName;
+        $resultData = [];
+        $totalAmountOwing = 0;
+        $totalCreditLimit = 0;
+        $totalMonthlyPayment = 0;
+        $liabilities = Helpers::getResourceHasPeopleParentParts($application, 'liabilities', ['people', 'kind', 'expenses']);
+        
+        foreach ($liabilities as $liability) {
+            $applicantName = $liability->people->first()->first_name;
+            $monthlyExpenses = self::getSumMonthlyTotalExpense($liability);
+            if ($liability->people->count() > 1) {
+                $resultData[$primaryPerson][$liability->id] = [
+                    'Type'                      => Helpers::getKindNames($liability),
+                    'Who'                       => $liability->people->pluck('first_name')->implode(', '),
+                    'Financial Institution'     => $liability->financial_institution,
+                    'Amount Owing'              => '$ '.number_format($liability->amount_owing, 2),
+                    'Credit Limit'              => '$ '.number_format($liability->credit_limit, 2),
+                    'Monthly Payment'           => '$ '.number_format($monthlyExpenses, 2),
+                    'TBPO'                      => $liability->to_be_paid_out,
+                ];
+            } else {
+                if (isset($resultData[$primaryPerson][$liability->id])) {
+                    continue;
                 }
+                
+                $resultData[$applicantName][$liability->id] = [
+                    'Type'                      => Helpers::getKindNames($liability),
+                    'Who'                       => $applicantName,
+                    'Financial Institution'     => $liability->financial_institution,
+                    'Amount Owing'              => '$ '.number_format($liability->amount_owing, 2),
+                    'Credit Limit'              => '$ '.number_format($liability->credit_limit, 2),
+                    'Monthly Payment'           => '$ '.number_format($monthlyExpenses, 2),
+                    'TBPO'                      => $liability->to_be_paid_out,
+                ];
             }
-
-            if (empty($return_data[$applicantName])) {
-                unset($return_data[$applicantName]);
+            
+            if ($liability->to_be_paid_out != 'Yes') {
+                $totalAmountOwing += $liability->amount_owing;
+                $totalCreditLimit += $liability->credit_limit;
+                $totalMonthlyPayment += $monthlyExpenses;
             }
         }
 
-        $return_data['Total Amount Owing'] = '$ '.number_format($total_amount_owing, 2);
-        $return_data['Total Credit Limit'] = '$ '.number_format($total_credit_limit, 2);
-        $return_data['Monthly Total Expense'] = '$ '.number_format($total_monthly_payment, 2);
+        $resultData['Total Amount Owing'] = '$ '.number_format($totalAmountOwing, 2);
+        $resultData['Total Credit Limit'] = '$ '.number_format($totalCreditLimit, 2);
+        $resultData['Monthly Total Expense'] = '$ '.number_format($totalMonthlyPayment, 2);
 
-        // dd($return_data);
-
-        return $return_data;
+        return $resultData;
     }
 
     private static function getSumMonthlyTotalExpense($liability)
     {
-        $expLiabilities = $liability->expenses()->get();
         $total = 0;
-
-        foreach ($expLiabilities as $expense) {
-            $total += $expense->payment_amount;
+        foreach ($liability->expenses as $expense) {
+            $total += self::getFrequencyValue($expense->payment_amount, $expense->payment_frequency);
         }
-
         return $total;
+    }
+
+    private static function getFrequencyValue($paymentAmount, $frequency)
+    {
+        $frequencyValue = [
+            'Annual' => 1,
+            'Fortnightly' => 26,
+            'Weekly' => 52,
+        ];
+        if ($frequency === 'Monthly') {
+            return $paymentAmount;
+        }
+        return ($paymentAmount * $frequencyValue[$frequency]) / 12;
     }
 
     public static function getBorrowerSummary($application)
@@ -385,6 +388,7 @@ trait BidPDF
         $brokerId = self::getBrokerId($application);
 
         $brokerData = $salesforce->fetchReferralCompanyContactById($brokerId);
+        $tenant = str_replace(' ', '', strtolower(getCurrentTenant()));
 
         if (! empty($brokerData)) {
             $accoutName = $brokerData[0]->Contact_First_Name__c.' '.$brokerData[0]->Contact_Last_Name__c;
@@ -437,8 +441,9 @@ trait BidPDF
                     ],
                     'licensee' => $licensee,
                     'legal_entity_name' => isset($legal_entity_name) ? $legal_entity_name[0]->Name : null,
-                    'branding_color' => isset($partner->BrandingColour_Primary__c) ? $partner->BrandingColour_Primary__c : null,
-                    'logo_url' => isset($partner->LogoURL__c) ? $partner->LogoURL__c : null,
+                    'branding_color' => isset($partner->BrandingColour_Primary__c) ? $partner->BrandingColour_Primary__c : config("tenants.$tenant.bid.primary_color"),
+                    'logo_url' => isset($partner->LogoURL__c) ? $partner->LogoURL__c : config("tenants.$tenant.bid.logo_url"),
+                    'document_name' => config("tenants.$tenant.bid.document_name") ?? null,
                 ];
             }
         }

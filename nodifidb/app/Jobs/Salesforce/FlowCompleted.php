@@ -13,6 +13,7 @@ use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Log;
+use App\Events\Application\Submitted as AppSubmitted;
 
 class FlowCompleted implements ShouldQueue
 {
@@ -30,10 +31,12 @@ class FlowCompleted implements ShouldQueue
      *
      * @return void
      */
-    public function __construct($application, $flow)
+    public function __construct($application, $flow, $auth = null, $ip = null)
     {
         $this->application = $application;
         $this->flow = $flow;
+        $this->auth = $auth;
+        $this->ip = $ip;
     }
 
     /**
@@ -64,6 +67,8 @@ class FlowCompleted implements ShouldQueue
         );*/
 
         $this->sub = $application->sub;
+
+        event(new AppSubmitted($application, $this->auth, ['ip' => $this->ip, 'flow' => $this->flow]));
 
         $mapping_ids = (strpos($this->flow->slug, 'flow-') !== false) ? ['1-1', '1-3', '1-4'] : ['1-1', '1-2'];
         $mappinggService = new MappingService([$application, $mapping_ids]);
@@ -102,31 +107,39 @@ class FlowCompleted implements ShouldQueue
             if (empty($lead) && empty($this->sub->sf_lead)) {
 
                 // * Insert Lead -------------------------------------------------------------------------------------------------------------------
+                $sf_object_id = null;
 
-                $sf_object_id = $salesforce->insertSalesforceObj('Lead', $leadDataJSON += $leadData, $this->application->id);
-                Log::info('Created Lead Record. Application ID: '.$this->application->id.', SF Object ID: '.$sf_object_id);
+                //* Customer shoud have at least LastName and Mobile or Email
+                if ($leadDataJSON['LastName'] != null && ($leadDataJSON['MobilePhone'] != null || $leadDataJSON['Email'] != null)) {
+
+                    $sf_object_id = $salesforce->insertSalesforceObj('Lead', $leadDataJSON += $leadData, $this->application->id);
+                    Log::info('Created Lead Record. Application ID: '.$this->application->id.', SF Object ID: '.$sf_object_id);
+
+                }
 
                 // $sf_object_id = "00Q2O000001TeSrUAK";
 
-                if ($sf_object_id) {
+                if ($sf_object_id != null) {
+
                     $this->sub->application_number = $salesforce->fetchLeadEnquiryNumber($sf_object_id);
                     $this->sub->sf_lead = $sf_object_id;
                     $this->sub->save();
 
                     Log::info('Updated Sub Record. Subs ID: '.$this->sub->id.', SF Object ID: '.$sf_object_id);
-                }
-
-                if (strpos($this->flow->slug, 'flow-') !== false) {
-                    $fileNoteData = [
+                
+                    if (strpos($this->flow->slug, 'flow-') !== false) {
+                        $fileNoteData = [
                         'Lead__c'          => $sf_object_id,
                         'Body__c'          => "$fileNoteBody",
                         'IsPublic__c'      => true,
                         'PathNotes__c'     => true,
                     ];
 
-                    $sf_file_note_id = $salesforce->insertSalesforceObj('File_Note__c', $fileNoteData, $this->application->id);
-                    Log::info('Created File Note in Salesforce. Application ID: '.$this->application->id.', SF Object ID: '.$sf_file_note_id);
+                        $sf_file_note_id = $salesforce->insertSalesforceObj('File_Note__c', $fileNoteData, $this->application->id);
+                        Log::info('Created File Note in Salesforce. Application ID: '.$this->application->id.', SF Object ID: '.$sf_file_note_id);
+                    }
                 }
+                
             } else {
                 $opportunityID = $salesforce->fetchConvertedOpportunityId($lead);
 
@@ -143,6 +156,7 @@ class FlowCompleted implements ShouldQueue
                             Log::error('Cannot update the lead. No Lead ID found. Lead Id: '.$this->leads->first()->id);
                         }
                     } else {
+
                         $this->sub->application_number = $salesforce->fetchLeadEnquiryNumber($lead);
                         $this->sub->sf_lead = $lead;
                         $this->sub->save();
@@ -216,6 +230,7 @@ class FlowCompleted implements ShouldQueue
             $feSubmissionData = $feSubmission->mapData();
             $sf_fe_submission_id = $salesforce->insertSalesforceObj('Frontend_Submission__c', $feSubmissionData, $this->application->id);
             Log::info('Created FE Submission Record. Application ID: '.$this->application->id.', SF Object ID: '.$sf_fe_submission_id);
+
         } catch (\Throwable $ex) {
             Log::error($ex);
             $path = explode('/', $ex->getFile());

@@ -8,7 +8,7 @@ use Tests\TenantDatabaseState;
 
 trait CleansUpTenants
 {
-    public function cleanupTenants(): void
+    protected function cleanupTenants(): void
     {
         Config::set([
             'tenancy.delete_database_after_tenant_deletion' => true,

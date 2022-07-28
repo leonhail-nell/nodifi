@@ -4,6 +4,7 @@
 
 use App\Models\Application\Purchase;
 use Faker\Generator as Faker;
+use Tests\Concerns\FactoryHelpers;
 
 $factory->define(Purchase::class, function (Faker $faker) {
     return [
@@ -38,3 +39,36 @@ $factory->define(Purchase::class, function (Faker $faker) {
         'vendor_phone'         => $faker->e164PhoneNumber,
     ];
 });
+
+$factory->state(Purchase::class, 'consumer-individual', function (Faker $faker) {
+    return [
+        'kind_id' => '9-2',
+        'purchase_price' => 55000,
+        'cash_deposit' => 10000,
+        'trade_in_amount' => 5000,
+        'trade_in_description' => 'Ford Ranger',
+        'payout_amount' => 2000,
+        'payout_to' => $faker->name(),
+        'required_loan_amount' => 42000,
+        'description' => $faker->sentence(),
+        'condition' => 'New',
+        'year_of_manufacture' => 2021,
+        'make' => 'HONDA',
+        'model' => 'CR-V',
+        'variant' => 'VTi (2WD) 5 SEATS',
+        'nvic' => '07T421',
+        'vendor_known' => 'No',
+    ];
+});
+
+$factory->state(Purchase::class, 'with-application', fn () => [
+    'application_id' => FactoryHelpers::factory('applications'),
+]);
+
+$factory
+    ->state(Purchase::class, 'null', [])
+    ->afterMakingState(Purchase::class, 'null', function (Purchase $purchase) {
+        foreach (array_keys($purchase->getAttributes()) as $attribute) {
+            $purchase->setAttribute($attribute, null);
+        }
+    });

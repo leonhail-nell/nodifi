@@ -73,6 +73,14 @@
                         "id": "1"
                     }
                 },
+                "entity": {
+                    "data": [
+                        {
+                            "type": "people",
+                            "id": "1"
+                        }
+                    ]
+                },
                 "flow": {
                     "data": {
                         "type": "flows",
