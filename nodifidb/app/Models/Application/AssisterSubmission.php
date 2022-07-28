@@ -66,4 +66,10 @@ class AssisterSubmission extends Model
         return Self::FOREIGN_KEY_NAME;
     }
 
+    public function setExternalDataAttribute($value)
+    {
+        $this->attributes['external_data'] = json_encode(
+            array_replace_recursive($this->external_data ?? [], $value ?: []) ?: null
+        );
+    }
 }

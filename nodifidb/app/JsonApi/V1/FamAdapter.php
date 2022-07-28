@@ -61,4 +61,5 @@ class FamAdapter extends BaseAdapter
             abort(403, "Forbidden action. You do not have authorisation to relate to this record (type: $type, id: $id).");
         }
     }
+ 
 }
