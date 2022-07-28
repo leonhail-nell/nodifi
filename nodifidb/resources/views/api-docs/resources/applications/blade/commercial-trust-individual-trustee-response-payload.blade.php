@@ -6,6 +6,8 @@
         "id": "1",
         "attributes": {
             "guid": "[auto_generated]",
+            "status": "[auto_generated]",
+            "stage": "[auto_generated]",
             "created-at": "[auto_generated]",
             "updated-at": "[auto_generated]"
             "archived-at": null
