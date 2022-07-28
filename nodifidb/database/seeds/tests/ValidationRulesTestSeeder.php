@@ -1,5 +1,8 @@
 <?php
 
+use App\Nodifi\Enum\Values\ApplicationStage;
+use App\Nodifi\Enum\Values\ApplicationStatus;
+use App\Nodifi\Enum\Values\ApplicationTarget;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
@@ -57,6 +60,48 @@ class ValidationRulesTestSeeder extends Seeder
                         'min' => 1,
                         'max' => 1,
                     ],
+                ]),
+            ],
+            [
+                'id'        => 'test-22',
+                'active'    => 1,
+                'field_id'  => '1-1',
+                'resource'  => 'applications',
+                'strict'    => 1,
+                'level'     => 'field',
+                'name'      => 'status_in',
+                'value'     => 'validator',
+                'validator' => 'Laravel',
+                'data'      => json_encode([
+                    'rule' => 'in:'.implode(',', ApplicationStatus::toValues()),
+                ]),
+            ],
+            [
+                'id'        => 'test-23',
+                'active'    => 1,
+                'field_id'  => '1-2',
+                'resource'  => 'applications',
+                'strict'    => 1,
+                'level'     => 'field',
+                'name'      => 'stage_in',
+                'value'     => 'validator',
+                'validator' => 'Laravel',
+                'data'      => json_encode([
+                    'rule' => 'in:'.implode(',', ApplicationStage::toValues()),
+                ]),
+            ],
+            [
+                'id'        => 'test-24',
+                'active'    => 1,
+                'field_id'  => '1-3',
+                'resource'  => 'applications',
+                'strict'    => 1,
+                'level'     => 'field',
+                'name'      => 'target_in',
+                'value'     => 'validator',
+                'validator' => 'Laravel',
+                'data'      => json_encode([
+                    'rule' => 'in:'.implode(',', ApplicationTarget::toValues()),
                 ]),
             ],
         ]);
