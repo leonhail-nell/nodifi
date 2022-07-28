@@ -4,6 +4,7 @@ namespace App\Nodifi\Services;
 
 use App\Http\Controllers\Api\LenderApiController;
 use App\Models\Application\Application;
+use App\Models\Application\Lender;
 use App\Models\Application\LenderQuoteAlgorithm;
 use App\Models\Application\LenderSubmission;
 use App\Nodifi\Enum\Values\ApplicationStage;
@@ -36,7 +37,7 @@ class LenderSubmitService extends Service
             'target' => ApplicationTarget::lender()->value,
         ]);
 
-        $this->createLenderSubmission($lender);
+        $this->createLenderSubmission();
 
         App::make(LenderApiController::class, [
             'lenderSlug' => $this->data('data.lender'),
@@ -65,11 +66,9 @@ class LenderSubmitService extends Service
 
     private function createLenderSubmission()
     {
-        $lender = Lender::fromQuoteAlgorithmSlug($this->data('data.lender'));
-
         LenderSubmission::make(['active' => 1])
                 ->application()->associate($this->application)
-                ->lender()->associate($lender)
+                ->lender()->associate(Lender::fromQuoteAlgorithmSlug($this->data('data.lender')))
                 ->save();
     }
 
