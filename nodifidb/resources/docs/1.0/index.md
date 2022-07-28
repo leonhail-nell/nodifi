@@ -22,10 +22,10 @@
 - ## External Services
     - [Simple KYC](/{{route}}/{{version}}/external-services/simple-kyc)
 - ## Lenders
-    - [Adding New NOD Lender](/{{route}}/{{version}}/lenders/new-nod-lender)
-    - [Adding New API Lender](/{{route}}/{{version}}/lenders/new-api-lender)
+    - [Adding a New NOD Lender](/{{route}}/{{version}}/lenders/new-nod-lender)
+    - [Adding a New API Lender](/{{route}}/{{version}}/lenders/new-api-lender)
 - ## Tenants
-    - [Database](/{{route}}/{{version}}/tenants/database)
+    - [Adding a New Tenant](/{{route}}/{{version}}/tenants/new-tenant)
 - ## JSON API
     - [Resources](/{{route}}/{{version}}/json-api/resources)
     - [Relationships](/{{route}}/{{version}}/json-api/relationships)

@@ -20,7 +20,7 @@ class PriorAddressTest extends MappingTest
             'residential_situation' => 'Renter - Agent',
             'occupancy_situation' => 'Previous',
             'start_date' => '2012-04-01',
-            'end_date' => '2020-03-25',
+            'end_date' => '2020-03-31',
         ], $address->toNodifi());
     }
 
