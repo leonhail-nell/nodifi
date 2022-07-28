@@ -32,6 +32,8 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         ], $this->authenticateAs($this->resolveActor('admin')))
         ->assertStatus(200);
 
+        $this->assertTrue($application->assisterSubmissions()->active()->exists());
+
         Event::assertDispatched(TriggeredService::class, function (TriggeredService $e) use ($application) {
             return $e->eventName === 'run.assisterSubmit' && $e->application->is($application);
         });    
@@ -84,28 +86,6 @@ class AssisterSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_disallows_submitting_to_assister_if_target_is_lender()
-    {
-        Bus::fake(FlowCompleted::class);
-        Event::fake(TriggeredService::class);
-
-        $application = FactoryHelpers::factory('applications')->states(['with-flowStatuses', 'target-lender'])->create();
-
-        $this
-        ->postJson(route('run-service', 'assister-submit'), [
-            'data' => [
-                'application' => $application->guid,
-                'assister' => "nodifi-referral-hub",
-                'flow' => $application->flowStatuses[0]->flow->slug
-            ],
-        ], $this->authenticateAs($this->resolveActor('admin')))
-        ->assertStatus(422);
-
-        Event::assertNotDispatched(TriggeredService::class);
-        Bus::assertNotDispatched(FlowCompleted::class);
-    }
-
-    /** @test */
     public function it_disallows_submitting_to_assister_with_existing_active_assister_submission()
     {
         Bus::fake(FlowCompleted::class);
@@ -127,7 +107,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         ], $this->authenticateAs($this->resolveActor('admin')))
         ->assertStatus(422);
 
-        $this->assertTrue($application->assisterSubmissions()->where('active', 1)->exists());
+        $this->assertTrue($application->assisterSubmissions()->active()->exists());
 
         Event::assertNotDispatched(TriggeredService::class);
         Bus::assertNotDispatched(FlowCompleted::class);
@@ -151,7 +131,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         ], $this->authenticateAs($this->resolveActor('admin')))
         ->assertStatus(200);
 
-        $this->assertTrue($application->assisterSubmissions()->where('active', 1)->exists());
+        $this->assertTrue($application->assisterSubmissions()->active()->exists());
 
         Event::assertDispatched(TriggeredService::class, function (TriggeredService $e) use ($application) {
             return $e->eventName === 'run.assisterSubmit' && $e->application->is($application);

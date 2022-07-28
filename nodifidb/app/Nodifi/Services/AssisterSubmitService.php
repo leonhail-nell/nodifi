@@ -35,8 +35,6 @@ class AssisterSubmitService extends Service
 
         abort_if(! $this->application->accessible('update'), 403, 'Forbidden Access. You cannot submit this application to assister. You do not own nor have access to this application.');
         
-        abort_if($this->application->target != self::APP_DEFAULT_TARGET || is_null($this->application->target), 422, 'Cannot submit the application. Target must be ' . self::APP_DEFAULT_TARGET);
-
         abort_if($this->hasActiveAssisterSub(), 422, 'Cannot re-submit the application with existing active '.$this->data('data.assister').' assister submission.');
         
         $this->createAssisterSub(Assister::firstWhere('slug', $this->data('data.assister')));
@@ -45,7 +43,7 @@ class AssisterSubmitService extends Service
 
         abort_if(is_null($flow), 422, 'Invalid related flow. Cannot submit the application to assister.');
 
-        $this->application->update(['stage' => self::APP_DEFAULT_STAGE]);
+        $this->application->update(['stage' => self::APP_DEFAULT_STAGE, 'target' => self::APP_DEFAULT_TARGET]);
 
         switch ($this->data('data.assister')) {
             case 'nodifi-referral-hub':

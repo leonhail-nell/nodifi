@@ -70,4 +70,9 @@ class AssisterSubmission extends Model
         return Self::FOREIGN_KEY_NAME;
     }
 
+    public function scopeActive($query)
+    {
+        return $query->where('active', 1);
+    }
+
 }

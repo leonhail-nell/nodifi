@@ -3,7 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Http\Helpers\DataHelpers;
+use App\Models\Application\Application;
 use App\Traits\EmailData;
+use Exception;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Log;
 
 ini_set('soap.wsdl_cache_enabled', 0);
@@ -13,20 +16,6 @@ use Salesforce;
 class SalesforceDataController extends Controller
 {
     use EmailData;
-
-    public static function insertSalesforceObj($sf_object, $lead_data, $application)
-    {
-        $query_input_data = DataHelpers::removeEmptyItemsFromArray($lead_data);
-
-        return self::handleCreateObject("$sf_object", $query_input_data, $application);
-    }
-
-    public static function updateSalesforceObj($sf_object, $lead_data, $application)
-    {
-        $query_input_data = DataHelpers::removeEmptyItemsFromArray($lead_data);
-
-        return self::handleUpdateObject("$sf_object", $query_input_data, $application);
-    }
 
     public static function fetchConvertedOpportunityId($lead_id)
     {
@@ -214,7 +203,7 @@ class SalesforceDataController extends Controller
                 'Registered_ABN__c'      => $abn,
             ];
 
-            $salesforce_abn_id = self::handleCreateObject('ABN__c', $query_insert_data, '', null);
+            $salesforce_abn_id = self::insertSalesforceObj('ABN__c', $query_insert_data);
 
             if ($salesforce_abn_id) {
                 return $salesforce_abn_id;
@@ -256,7 +245,7 @@ class SalesforceDataController extends Controller
 
         $query_input_data = DataHelpers::removeEmptyItemsFromArray($query_input_data);
 
-        $salesforce_address_id = self::handleCreateObject('Address__c', $query_input_data, '', null);
+        $salesforce_address_id = self::insertSalesforceObj('Address__c', $query_input_data);
 
         return $salesforce_address_id;
     }
@@ -631,88 +620,102 @@ class SalesforceDataController extends Controller
         // }
     }
 
-    public static function handleCreateObject($object_api, $data_array, $resource = null)
+    public static function insertSalesforceObj(string $sf_object, array $lead_data, ?Application $application = null)
     {
+        $data_array = DataHelpers::removeEmptyItemsFromArray($lead_data);
+
         try {
-            $data_array = DataHelpers::removeEmptyItemsFromArray($data_array);
-            $result = Salesforce::Create([$data_array], $object_api);
 
-            if (! empty($result) && $result[0]->success) {
-                Log::info("Success. Created Salesforce Record in $object_api", ['sf_object_id' => $result[0]->id, 'record' => $resource->id ?? null]);
+            $result = Salesforce::Create([$data_array], $sf_object);
 
-                return $result[0]->id;
-            } elseif (! $result[0]->success || $result[0]->id == null) {
+            if (! empty($result) && data_get($result, '0.success')) {
+
+                Log::info("Success. Created Salesforce Record in $sf_object", ['sf_object_id' => data_get($result, '0.id'), 'record' => $application->id ?? null]);
+
+                return data_get($result, '0.id');
+
+            } elseif (! data_get($result, '0.success') || data_get($result, '0.id') == null) {
+
                 $error = [
-                    'record'        =>      $resource->id ?? null,
-                    'message'       =>      $result[0]->errors[0]->{'message'},
-                    'objectAPI'     =>      $object_api,
-                    'statusCode'    =>      $result[0]->errors[0]->{'statusCode'},
+                    'record'        =>      $application->id ?? null,
+                    'message'       =>      data_get($result, '0.errors.0.message'),
+                    'objectAPI'     =>      $sf_object,
+                    'statusCode'    =>      data_get($result, '0.errors.0.statusCode'),
                 ];
 
                 self::sendEmailSFError($error, 'Create');
 
-                if ($object_api == 'Lead' && class_basename($resource) == 'Applications') {
+                if ($sf_object === 'Lead' && $application instanceof Application) {
                     
                     // update application target
-                    $resource->update(['stage' => 'Submission to Target Failed']);
+                    $application->update(['stage' => 'Submission to Target Failed']);
 
                     // reset the assister sub active into 0
-                    $resource->assisterSubmissions()->where('active',1)->update(['active' => 0]);
+                    $application->assisterSubmissions()->active()->update(['active' => 0]);
                    
                 }
 
-                Log::info('Exception Error: Create Salesforce Data Error (SF Object: '.$object_api.')', $error);
+                Log::error('Exception Error: Create Salesforce Data Error (SF Object: '.$sf_object.')', $error);
 
                 return $error;
+
             } else {
-                Log::info('Exception Error: No Response From Salesforce (SF Object: '.$object_api.')', ['Data ' => $data_array]);
+
+                Log::error('Exception Error: No Response From Salesforce (SF Object: '.$sf_object.')', ['Data ' => $data_array]);
             }
-        } catch (\Exception $e) {
-            Log::info('Exception Error: Create Salesforce Data Error (SF Object: '.$object_api.')'.$e->getMessage(), ['Data ' => $data_array]);
+
+        } catch (Exception $e) {
+
+            Log::error('Exception Error: Create Salesforce Data Error (SF Object: '.$sf_object.')'.$e->getMessage(), ['Data ' => $data_array]);
         }
     }
 
-    public static function handleUpdateObject($object_api, $data_array, $resource = null)
+    public static function updateSalesforceObj(string $sf_object, array $lead_data, ?Application $application = null)
     {
+        $data_array = DataHelpers::removeEmptyItemsFromArray($lead_data);
+
         try {
 
-            $data_array = DataHelpers::removeEmptyItemsFromArray($data_array);
-            $result = Salesforce::update([$data_array], $object_api);
+            $result = Salesforce::update([$data_array], $sf_object);
 
-            if (! empty($result) && $result[0]->success) {
-                Log::info("Success. Updated Salesforce Record in $object_api", ['sf_object_id' => $result[0]->id, 'record' => $resource->id ?? null]);
+            if (! empty($result) && data_get($result, '0.success') ) {
 
-                return $result[0]->id;
-            } elseif (! $result[0]->success || $result[0]->id == null) {
+                Log::info("Success. Updated Salesforce Record in $sf_object", ['sf_object_id' => data_get($result, '0.id'), 'record' => $application->id ?? null]);
 
-                $error = [
-                    'record'        =>      $resource->id ?? null,
-                    'message'       =>      $result[0]->errors[0]->{'message'},
-                    'objectAPI'     =>      $object_api,
-                    'statusCode'    =>      $result[0]->errors[0]->{'statusCode'},
+                return data_get($result, '0.id');
+
+            } elseif (! data_get($result, '0.success') || data_get($result, '0.id') == null) {
+
+                 $error = [
+                    'record'        =>      $application->id ?? null,
+                    'message'       =>      data_get($result, '0.errors.0.message'),
+                    'objectAPI'     =>      $sf_object,
+                    'statusCode'    =>      data_get($result, '0.errors.0.statusCode'),
                 ];
 
                 self::sendEmailSFError($error, 'Update');
 
-                if ($object_api == 'Lead' && class_basename($resource) == 'Applications') {
+                if ($sf_object === 'Lead' && $application instanceof Application) {
 
                     // update application target
-                    $resource->update(['stage' => 'Submission to Target Failed']);
+                    $application->update(['stage' => 'Submission to Target Failed']);
 
                     // reset the assister sub active into 0
-                    $resource->assisterSubmissions()->where('active',1)->update(['active' => 0]);
+                    $application->assisterSubmissions()->active()->update(['active' => 0]);
 
                 }
 
-                Log::info('Exception Error: Update Salesforce Data Error (SF Object: '.$object_api.')', $error);
+                Log::info('Exception Error: Update Salesforce Data Error (SF Object: '.$sf_object.')', $error);
 
                 return $error;
+
             } else {
-                Log::info('Exception Error: No Response From Salesforce (SF Object: '.$object_api.')', ['Data ' => $data_array]);
+
+                Log::error('Exception Error: No Response From Salesforce (SF Object: '.$sf_object.')', ['Data ' => $data_array]);
             }
         } catch (\Exception $e) {
 
-            Log::info('Exception Error: Update Salesforce Data Error (SF Object: '.$object_api.')'.$e->getMessage(), ['Data ' => $data_array]);
+            Log::error('Exception Error: Update Salesforce Data Error (SF Object: '.$sf_object.')'.$e->getMessage(), ['Data ' => $data_array]);
 
             return $e;
         }
