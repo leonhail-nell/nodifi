@@ -5,9 +5,10 @@ namespace App\Http\Controllers\Api\Proxies\Nodifi;
 use App\Events\Services\TriggeredService;
 use App\Http\Controllers\Api\LenderApiController;
 use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
+use Exception;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Validator;
 
 class QuoteController extends NodifiApiController
 {
@@ -134,16 +135,16 @@ class QuoteController extends NodifiApiController
         if ($validate->fails()) {
             abort(400, $validate->errors()->first());
         }
-        
-        try{
-            
+
+        try {
             $this->nodResponse = $this->nodAPICall();
-            
-        } catch (\Exception $exception) {
-            
-            Log::error('Quote Error. Application ID: '.$application->id.' | Payload: '.json_encode($this->post_params, JSON_PRETTY_PRINT));
-            
-            abort(500,$exception->getMessage());
+        } catch (Exception $exception) {
+            Log::error('Quote Error.', [
+                'applicaton_id' => $application->id,
+                'payload' => $this->post_params,
+            ]);
+
+            abort(500, $exception->getMessage());
         }
 
         //* Check if Settings is in the request
