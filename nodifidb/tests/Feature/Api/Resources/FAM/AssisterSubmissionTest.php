@@ -137,8 +137,6 @@ class AssisterSubmissionTest extends TenantedTestCase
                     ],
                 ],
             ]);
-
-        $this->assertJson($assisterSubmission->getOriginal()['external_data'], $strict = false);
     }
 
     public function externalDataProvider()

@@ -51,8 +51,8 @@ class AssisterSubmissionTest extends TenantedTestCase
         ]);
 
         $this->assertSame('pink', $assisterSubmission->fresh()->external_data['apple']['colour']);
-        $this->assertSame('sour', $assisterSubmission->fresh()->external_data['apple']['taste']);
-        $this->assertSame('yellow', $assisterSubmission->fresh()->external_data['banana']);
+        $this->assertSame('sour', $assisterSubmission->external_data['apple']['taste']);
+        $this->assertSame('yellow', $assisterSubmission->external_data['banana']);
     }
 
     /** @test */
@@ -67,7 +67,7 @@ class AssisterSubmissionTest extends TenantedTestCase
                 'banana' => 'yellow',
             ],
         ]);
-        
-        $this->assertJson($assisterSubmission->getOriginal()['external_data'], $strict = false);
+
+        $this->assertJson($assisterSubmission->getOriginal('external_data'));
     }
 }
