@@ -1,19 +1,20 @@
 @setup
 # The following may be passed via the envoy command i.e. vendor/bin/envoy --branch= --user= --env=
-$branch ??= 'master';
+$branch ??= $tag ?: 'master';
 $user ??= 'deploy';
 $repo ??= 'git@bitbucket.org:pgadevs/dat.git';
 $dummyDatabase ??= 'dummy';
 $centralDatabase ??= 'central';
 $environment ??= 'stg';
+$currentEnv ??= false;
 
 if (! in_array($environment, $validEnvironments = ['stg', 'prod', 'local'])) {
   die('Invalid environment. Choose one of `'.implode('`, `', $validEnvironments));
 }
 
-$PHP_VERSION='php74';
-$PHP="/usr/bin/{$PHP_VERSION}";
-$composerPath='$HOME/bin';
+$PHP_VERSION = $phpVersion ?: 'php74';
+$PHP = $php ?: "/usr/bin/{$PHP_VERSION}";
+$composerPath ??= '$HOME/bin';
 
 switch (true) {
   case $environment === 'local';
@@ -21,13 +22,11 @@ switch (true) {
       die('You must define --baseDir= for local deployment');
     }
     $application ??= 'nd';
-    $docRoot = "{$baseDir}/{$application}/current";
     break;
 
   case $environment === 'stg': 
     $baseDir = '/home/deploy';
     $application ??= '3nodifidata';
-    $docRoot = "{$baseDir}/{$application}";
     $servers = [
       'primary1.stg.nodifi-anchorbuild.com',
       'admin1.stg.nodifi-anchorbuild.com',
@@ -37,7 +36,6 @@ switch (true) {
   case $environment === 'prod': 
     $baseDir = '/home/deploy';
     $application ??= 'nodifidata';
-    $docRoot = "{$baseDir}/{$application}";
     $servers = [
       'primary1.prod.nodifi-anchorbuild.com',
       'primary2.prod.nodifi-anchorbuild.com',
@@ -45,6 +43,8 @@ switch (true) {
     ]; 
     break;
 }
+
+$docRoot ??= "{$baseDir}/{$application}";
 
 # Override remote server definition for local deployment
 $servers = $environment === 'local' 
@@ -59,9 +59,15 @@ $primaryServer = $servers[0];
 
 # Release configuration
 $releasesDir = "{$baseDir}/releases/{$application}";
-$releaseName = date('YmdHis');
+$releaseName = $tag ?: date('YmdHis');
 $releaseDir = "{$releasesDir}/{$releaseName}";
 $persistence = "{$baseDir}/persistent/{$application}";
+
+# Environment configuration
+$environmentDir = "{$persistence}/environment";
+$canonicalEnvPath = "{$environmentDir}/.env";
+$currentEnvPath = "{$docRoot}/.env";
+$environmentPath = "{$persistence}/environment/.env.{$releaseName}";
 
 # Commands that should be supervised by systemd
 $supervised = [
@@ -91,32 +97,38 @@ function logMessage($message) {
   configure app
   migrate central database
   passport keys
-  clean up
   mark release
-  link release
+  tag release
   bless release
+  clean up
+  link release
   setup workers
   reload fpm
   clean old releases
+  clean old environment files
+  display summary
 @endstory
 
 @story('deploy')
+  ensure environment config exists
   clone repo
   run composer
   configure app
   migrate central database
-  clean up
   mark release
-  link release
+  tag release
   bless release
+  clean up
+  link release
   reload fpm
   reload workers
   clean old releases
+  clean old environment files
+  display summary
 @endstory
 
 @story('rollback')
   prepare rollback
-  bless release
   reload fpm
   reload workers
 @endstory
@@ -125,14 +137,22 @@ function logMessage($message) {
   reload workers
 @endstory
 
+@story('env-push')
+  push environment
+  diff environment
+  sync environment
+  show environment warning
+@endstory
+
 @task('ensure directories exist', ['on' => 'remote', 'parallel' => true])
   {{ logMessage('Ensuring persistent data structure exists...') }}
 
   [ -d {{ $releasesDir }} ] || mkdir -pv {{ $releasesDir }}
   [ -d {{ $persistence }} ] || mkdir -pv {{ $persistence }}
+  [ -d {{ $environmentDir }} ] || mkdir -pv {{ $environmentDir }}
 
-  if [[ ! -f {{ $persistence }}/.env ]]; then
-    echo ".env file does not exist in {{ $persistence }}. Please remedy."
+  if [[ ! -f {{ $canonicalEnvPath }} ]]; then
+    echo ".env file does not exist at {{ $canonicalEnvPath }}. Please remedy."
     exit 1
   fi
 
@@ -210,7 +230,13 @@ function logMessage($message) {
 @task('clone repo', ['on' => 'remote', 'parallel' => true])
   {{ logMessage("Cloning branch {$branch} from {$repo}...") }}
 
-  git clone --depth 1 --single-branch -b {{ $branch }} {{ $repo }} {{ $releaseDir }}
+  # When deploying a tag, the release dir may already exist, so we can skip the clone
+  if [[ -d {{ $releaseDir }} ]]; then
+    echo "Release directory already exists. Skipping."
+    exit 0
+  fi
+
+  git clone --depth 1 --single-branch --branch {{ $branch }} {{ $repo }} {{ $releaseDir }}
 
   cd {{ $releaseDir }}
 
@@ -238,20 +264,35 @@ function logMessage($message) {
 
   cd {{ $releaseDir }}/nodifidb
 
+  if [[ -d vendor ]]; then
+    echo "Composer dependencies already exist. Skipping."
+    exit 0
+  fi
+
   {{ $PHP }} {{ $composerPath }}/composer install --no-interaction --no-scripts --no-progress --no-dev --prefer-dist -q -o
 @endtask
 
 @task('configure app', ['on' => 'remote', 'parallel' => true])
   {{ logMessage('Configuring application...') }}
 
-  cd {{ $releaseDir }}
+  if [[ -d $environmentPath ]]; then
+    echo "Application already configured. Skipping."
+    exit 0
+  fi
 
-  ln -sfn {{ $persistence }}/.env nodifidb/.env
-  ln -sfn {{ $persistence }}/box_private_key.pem nodifidb/box_private_key.pem
+  # Copy the canonical .env file from persistence to the release-tagged copy.
+  # This allows us to deploy any past release, with the environment as it
+  # was at the time of the release, within the given retention window.
+  cp {{ $canonicalEnvPath }} {{ $environmentPath }}
+
+  cd {{ $releaseDir }}/nodifidb
+
+  ln -sfn {{ $environmentPath }} .env
+  ln -sfn {{ $persistence }}/box_private_key.pem box_private_key.pem
 
   # Remove the versioned storage structure and replace it with a symlink to persistence
-  rm -rf nodifidb/storage
-  ln -sfn {{ $persistence }}/storage nodifidb
+  rm -rf storage
+  ln -sfn {{ $persistence }}/storage
 @endtask
 
 @task('migrate central database', ['on' => 'primary'])
@@ -279,20 +320,71 @@ function logMessage($message) {
   fi
 @endtask
 
+@task('mark release', ['on' => 'remote', 'parallel' => true])
+  {{ logMessage('Marking release...') }}
+
+  cd {{ $releaseDir }}
+
+  if [ -f nodifidb/public/release.txt ]; then
+    echo 'Release already exists. Skipping.'
+    exit 0
+  fi
+
+  commit=`git rev-parse HEAD | tr -d '\n'`
+  release="{{ $releaseName }}.$commit ({{ $branch }})"
+
+  echo "Release is $release"
+
+  echo "$release" > nodifidb/public/release.txt
+@endtask
+
+@task('tag release', ['on' => 'local'])
+  {{ logMessage('Tagging release...') }}
+
+  if [ $(git tag -l "{{ $releaseName }}") ]; then
+    echo "Tag for {{ $releaseName }} already exists. Skipping."
+    exit 0
+  fi
+
+  git tag {{ $releaseName }} -m "Release of branch {{ $branch }} deployed to {{ join(', ', $servers) }} by {{ get_current_user() }}"
+  git push --tags
+@endtask
+
+@task('bless release', ['on' => 'remote', 'parallel' => true])
+  {{ logMessage('Blessing release...') }}
+
+  cd {{ $releaseDir }}/nodifidb
+
+  if [ -f bootstrap/cache/config.php ]; then
+    echo "Application already blessed. Skipping."
+    exit 0
+  fi
+
+  {{ $PHP }} artisan optimize
+@endtask
+
 @task('clean up', ['on' => 'remote', 'parallel' => true])
   {{ logMessage('Cleaning up release...') }}
 
   # Remove files not needed in deployed application
   files=(
+    config
+    deploy
+    tests
+    .editorconfig
+    .env.example
+    .gitattributes
+    .gitignore
+    .php_cs
+    .rnd
+    .styleci.yml
+    Envoy.blade.php
     composer.lock
     composer_master.lock
-    deploy
-    Envoy.blade.php
     package.json
     phpunit.example.xml
     readme.md
     server.php
-    tests
     webpack.mix.js
     yarn.lock
   )
@@ -300,20 +392,10 @@ function logMessage($message) {
   for i in "${files[@]}"; do
     rm -rf "{{ $releaseDir }}/nodifidb/$i"
   done
-@endtask
 
-@task('mark release', ['on' => 'remote', 'parallel' => true])
-  {{ logMessage('Marking release...') }}
-
-  cd {{ $releaseDir }}
-
-  revision=`git rev-parse HEAD | tr -d '\n'`
-  branch=`git rev-parse --abbrev-ref HEAD | tr -d '\n'`
-  release="{{ $releaseName }}.$branch-$revision"
-
-  echo "Release is $release"
-
-  echo "$release" > nodifidb/public/release.txt
+  # No need to track git history in the release
+  rm -rf "{{ $releaseDir }}/.git"
+  rm -rf "{{ $releaseDir }}/.gitignore"
 @endtask
 
 @task('link release', ['on' => 'remote', 'parallel' => true])
@@ -328,19 +410,13 @@ function logMessage($message) {
   ln -sfn {{ $releaseDir }}/nodifidb {{ $docRoot }}
 @endtask
 
-@task('bless release', ['on' => 'remote', 'parallel' => true])
-  {{ logMessage('Blessing release...') }}
-
-  cd {{ $docRoot }}
-
-  {{ $PHP }} artisan optimize
-  
-  # Once the app is optimised, configuration is cached, and the config directory is no longer needed.
-  rm -rf config
-@endtask
-
 @task('reload fpm', ['on' => 'remote', 'parallel' => true])
   {{ logMessage("Reloading {$PHP_VERSION}-fpm...") }}
+
+  if ! command -v systemctl &> /dev/null; then
+    echo "systemd not present. Skipping."
+    exit 0
+  fi
 
   # Reload FPM to force nginx to pick up the new symlink
   sudo systemctl reload {{ $PHP_VERSION }}-php-fpm.service
@@ -350,6 +426,30 @@ function logMessage($message) {
     {{ logMessage('Cleaning old releases...') }}
 
     ls -dt {{ $releasesDir }}/* | tail -n +4 | xargs rm -rf
+@endtask
+
+@task('clean old environment files', ['on' => 'remote', 'parallel' => true])
+  {{ logMessage('Cleaning environment files older than 7 days...') }}
+
+  cd {{ $environmentDir }}
+
+  # Find .env.* files - to ensure we don't delete the canonical .env - older than 7 days
+  find . -maxdepth 1 -type f -name ".env.*" -mtime +7 -print | xargs rm -rf
+@endtask
+
+@task('display summary', ['on' => 'local'])
+  @php
+    $message = vsprintf("Deployment of release `%s` to %d `%s` %s successfully completed!", [
+      $releaseName,
+      count($servers),
+      $environment,
+      count($servers) != 1 ? 'servers' : 'server',
+    ]);
+  @endphp
+
+  {{ logMessage(str_repeat('-', strlen($message))) }}
+  {{ logMessage($message) }}
+  {{ logMessage(str_repeat('-', strlen($message))) }}
 @endtask
 
 @task('prepare rollback', ['on' => 'remote'])
@@ -411,3 +511,4 @@ function logMessage($message) {
 
 @import('deploy/tenants.blade.php')
 @import('deploy/workers.blade.php')
+@import('deploy/env.blade.php')

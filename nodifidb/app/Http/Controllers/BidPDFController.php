@@ -14,9 +14,8 @@ class BidPDFController extends Controller
 
     public static function generatePDF($application)
     {
+        $tenantName = str_replace(' ', '', strtolower(getCurrentTenant()));
         $bid = $application->bid()->first();
-
-        // dd($domain);
 
         // page 2
         $pdfData['your_broker'] = self::getYourBroker($application);
@@ -62,8 +61,8 @@ class BidPDFController extends Controller
 
         $applicant_firstname = $pdfData['applicants']['borrower'][0]['firstname'];
         $applicant_lastname = $pdfData['applicants']['borrower'][0]['lastname'];
-
-        $filename = 'GamePlan-'.$applicant_firstname.' '.$applicant_lastname.'-'.date('M-d-Y').'.pdf';
+        
+        $filename = config("tenants.$tenantName.bid.document_name").'-'.$applicant_firstname.' '.$applicant_lastname.'-'.date('M-d-Y').'.pdf';
         //  $filepath = storage_path() . "/app/bid/" . $request->route('guid') . "/".$filename;
         $filepath = "files/bids/{$application->guid}/{$filename}";
 
@@ -86,7 +85,7 @@ class BidPDFController extends Controller
         Storage::put($filepath, $pdf->output());
 
         // Only store a reference to the path, as a signed/temporary URL must be generated using this url as a path.
-        $bid->file_url = asset($filepath);
+        $bid->file_url = $filepath;
         $bid->save();
     }
 }

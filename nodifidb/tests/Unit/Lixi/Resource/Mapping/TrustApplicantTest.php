@@ -1,10 +1,11 @@
 <?php
 
-namespace Tests\Unit\Lixi\Resource;
+namespace Tests\Unit\Lixi\Resource\Mapping;
 
 use App\Nodifi\Lixi\Resources\Package\Content\Application\TrustApplicant;
 use Illuminate\Foundation\Testing\Assert;
 use Illuminate\Support\Arr;
+use Tests\Unit\Lixi\Resource\MappingTest;
 
 /**
  * @group Lixi
@@ -22,7 +23,7 @@ class TrustApplicantTest extends MappingTest
             'abn_number' => null,
             'business_legal_name' => 'Not Trading Trust',
             'registered_business_name' => 'Trading Trust',
-            'business_phone_number' => '61400000000',
+            'business_phone_number' => '0400000000',
         ], $applicant->toNodifi());
     }
 

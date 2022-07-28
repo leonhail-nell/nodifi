@@ -5,8 +5,13 @@
     - [Directory structure](#deploy-aws-directory-structure)
     - [Setup](#deploy-aws-setup)
     - [Deploy](#deploy-aws-deploy)
+      - [Deploying tags](#deploy-aws-deploy-tag)
     - [List Releases](#deploy-aws-list-releases)
     - [Rollback](#deploy-aws-rollback)
+    - [Environment](#deploy-aws-environment)
+      - [Pull](#deploy-aws-environment-pull)
+      - [Push](#deploy-aws-environment-push)
+        - [Dry Run](#deploy-aws-environment-dry-run)
     - [Tenants](#deploy-aws-tenants)
       - [Creating Tenants](#deploy-aws-create-tenants)
       - [Listing Tenants](#deploy-aws-list-tenants)
@@ -120,7 +125,12 @@ vendor/bin/envoy run <task>
   [--branch={master}]
   [--user={deploy}] 
   [--repo={git@bitbucket.org:pgadevs/dat.git}]
-  [--centralDatabase={dat_central}]
+  [--central-database={dat_central}]
+  [--current-env={false}]
+  [--php-version={php74}]
+  [--php={/usr/bin/<php-version>}]
+  [--composer-path={$HOME/bin}]
+  [--application={}]
 ```
 
 Deployment to AWS should take place from your local machine only. The application servers are only available via SSH key authentication via the Bastion server. The configuration of this is beyond the scope of this document. Please see [AWS access](/{{route}}/{{version}}/aws_access).
@@ -137,7 +147,9 @@ This folder structure also enables us to deploy different versions of the same -
 |-- 3nodifidata -> /home/deploy/releases/3nodifidata/20220621011848/nodifidb/
 |-- persistent
 |   `-- 3nodifidata
-|       |-- .env
+|       |-- environment
+|       |   |-- .env                # The canonical environment file
+|       |   `-- .env.20220620011848 # The release-tagged environment file for a previous release
 |       `-- storage
 |           |-- app
 |           |-- framework
@@ -167,6 +179,8 @@ Setup is used for configuration of new environments or servers, or to handle exe
 
 This story is responsible for ensuring the directory structure exists, SSH and git are configured, that composer is installed, and that our central (and `dummy`) databases are configured. This stage is non-destructive, that is to say if configuration or databases already exist, they will not be overridden.
 
+Tasks are idempotent, meaning that they can be run repeatedly without damaging the working state of a deployed application. This is imperative to be able to modify the environment of a deployed application, or to setup a new server in an environment pool
+
 If not present i.e. on the first run of the `setup` story, Passport keys are generated.
 
 > {info}
@@ -179,11 +193,49 @@ Once this occurs, the remaining steps are the same as for `deploy`.
 <a name="deploy-aws-deploy"></a>
 ### Deploy
 
-Once we have a baseline state, we clone the repository, configure our application (symlinking the `.env` file), setup storage by replacing the `storage` directory in our release with a symlink that points to the relevant storage directory within the `persistent` storage folder.
+Once we have a baseline state, we clone the repository, configure our application (symlinking the `.env` file from environment persistence), setup storage by replacing the `storage` directory in our release with a symlink that points to the relevant storage directory within the `persistent` storage folder.
 
 Any migrations against the `central` database _only_ are run automatically at this point.
 
-We then mark the release, joining the generated release ID (`YmdHis`) and the currently git SHA and writing it to `public/release.txt`. The release is then linked to the document root, and optimisation tasks take place, before reloading PHP-FPM.
+We then mark the release, joining the generated release ID (`YmdHis`) and the currently git SHA, along with the deployed branch and writing it to `public/release.txt`. 
+
+A new git tag is created, which allows for rolling back to a particular release - within the current seven (7) day retention window - and tracks the branch that was deployed, the servers it was deployed to, and the user that made the deployment. 
+
+```shell
+> git tag -l
+20220708031511
+20220708032016
+20220708034545
+20220708040400
+20220708040546
+20220708040628
+
+> git show 20220708040628
+tag 20220708040628
+Tagger: Michael Dyrynda <michael@dyrynda.com.au>
+Date:   Fri Jul 8 13:36:56 2022 +0930
+
+Release of branch master deployed to deploy@primary1.stg.nodifi-anchorbuild.com, deploy@admin1.stg.nodifi-anchorbuild.com by pgambpro03
+
+commit 0ef5b2d9a768350c3422117416e6aba7c1ac5f4c (tag: 20220708040628, origin/master, master)
+Merge: aac1fb751 6ca9a8c89
+Author: Michael Dyrynda <michael.dyrynda@nodifi.com.au>
+Date:   Fri Jul 8 02:16:57 2022 +0000
+
+    Add environment management to Envoy config
+```
+
+> {info}
+> The newly created tag is pushed _immediately_ after it is created.
+
+The release is then linked to the document root, and optimisation tasks take place, before reloading PHP-FPM.
+<br>
+
+```shell
+20220708040628.0ef5b2d9a768350c3422117416e6aba7c1ac5f4c (master)
+--------------|----------------------------------------|--------
+    Release   |             Commit SHA                 | Branch
+```
 
 > {info}
 > It is important to note that part of the deploy process is to optimise the application - clearing views, caching routes and config - and remove any files not critical to the production code.
@@ -194,7 +246,51 @@ We then mark the release, joining the generated release ID (`YmdHis`) and the cu
 >
 > When making configuration changes to `.env` values, you will need to run a new deploy in order to cache the values into the application.
 
-Lastly, a cleanup of old releases is carried out. This preserves all but the three most recent releases on the server, allowing for simple rollback, allowing for simple rollback.
+Next, a cleanup of old releases is carried out. This preserves all but the three most recent releases on the server, allowing for simple rollback.
+
+Lastly, a cleanup of `.env.<release>` files _older than seven (7) days_ is carried out.
+<br><br>
+
+<a name="deploy-aws-deploy-tag"></a>
+#### Deploying tags
+
+Within the retention window - seven (7) days - it is possible to deploy older tagged releases, even if they have been previously cleaned up.
+
+This is achieved using the `--tag=<tag>` argument of the `deploy` task.
+
+```shell
+vendor/bin/envoy run deploy --tag=20220621011848
+```
+
+This will ensure that the relevant `<persistence>/environment/.env.20220621011848` configuration file exists and proceed with the deploy.
+
+> {info}
+> When deploying a tag that is outside the retention period, the canonical environment file will be used.
+
+Note that you may use `--tag` or `--branch`, with the latter taking precedence, for example:
+<br>
+
+```shell
+# Will deploy the default branch (master)
+envoy run deploy
+
+# Will deploy the application tagged at 20220621011848, as long as the corresponding .env.20220621011848 file exists
+envoy run deploy --tag=20220621011848
+
+# Will deploy the chore/envoy-tag-support branch
+envoy run deploy --branch=chore/envoy-tag-support
+
+# Will deploy the chore/envoy-tag-support branch at its HEAD
+envoy run deploy --branch=chore/envoy-tag-support --tag=20220621011848
+```
+<br>
+
+For a tagged release within the retention window, deployment steps will be skipped as necessary to rollback the release.
+
+Deploying tags is also extremely useful to target specific releases that were deployed on staging for production at a later date, ensuring that we have version parity between environments, without unexpected surprises.
+
+> {info}
+> When deploying a tag to a new environment, the canonical environment file will be used, given that the `.env.<releaseName>` file will not exist.
 
 <a name="deploy-aws-list-releases"></a>
 ### Listing releases
@@ -237,6 +333,116 @@ Once the release has been identified, you may initiate a rollback by passing the
 ```
 
 The `rollback` story does not restrict the direction you roll, so you may roll forward if necessary.
+
+<a name="deploy-aws-environment"></a>
+## Environment
+
+As we deploy to AWS across multiple environments, and multiple servers per environment, managing environment files across them manually is a laborious task.
+
+The following commands simplify the process of managing environment files in a safe, and consistent manner across all servers for each environment.
+
+<a name="deploy-aws-environment-pull"></a>
+## `env-pull`
+
+This task is responsible for fetching the current _canonical_ `.env` file from the **primary** server in an environment pool.
+
+The task will fetch the environment file using `scp` and store it on your local machine suffixed with the `environment` name.
+
+```shell
+# Fetches the canonical environment file from the default environment (staging) and saves it as `.env.stg`
+vendor/bin/envoy run env-pull
+
+# Fetches the canonical environment file from the prod environment and saves it as `.env.prod`
+vendor/bin/envoy run env-pull --environment=prod
+```
+
+This will fetch the `.env` file from `<persistence>/.env` and save it locally as `.env.prod`.
+
+It is also possible to fetch the environment file of the currently deployed release using the `--current-env` switch.
+
+```shell
+vendor/bin/envoy run env-pull --environment=prod --current-env
+```
+
+This will fetch the `.env` file from `<doc_root>/.env` and save it locally as `.env.prod`.
+
+<a name="deploy-aws-environment-push"></a>
+## `env-push`
+
+This task allows you to push a local environment file to each server in an environment's pool as the _canonical_ `.env` file, which is stored in `<persistence>/.env`.
+
+```shell
+# Pushes `.env.stg` to each server in the stg server pool as `<persistence>/.env`
+vendor/bin/envoy run env-push
+
+# Pushes `.env.prod` to each server in the prod server pool as `<persistence>/.env`
+vendor/bin/envoy run env-push --environment=prod
+```
+
+Whenever an environment file is pushed, a unified diff will be displayed of the file that was pushed and the existing canonical `.env` file.
+
+> {info}
+> **Note**: Pushing the environment file does **not** update the configuration of the current release. A subsequent <a href="#deploy-aws-deploy">deployment</a> must be completed for this to occur.
+
+The combination of diff output and not overriding the current release's running config serves to mitigate against inadvertently breaking an en environment.
+
+> {danger}
+> After pushing an `.env.<environment>` file to the relevant environment, you will be warned to remove the local copy from your machine.
+
+<a name="deploy-aws-environment-dry-run"></a>
+### Dry run
+
+It is also possible to pass the `--dry-run` switch to the `env-push` task, which will copy your local `.env.<environment>` file to the relevant environment and run a diff _without_ overriding the canonical reference.
+
+Used in combination with the `--current-env` switch, you can quickly and easily compare differences between your local copy and the running and canonical environment configurations.
+
+```shell
+# Compare your local `.env.stg` file with the canonical version
+> vendor/bin/envoy run env-push --dry-run
+[127.0.0.1]: Pushing environment to stg servers...
+[127.0.0.1]: Pushing environment to deploy@primary1.stg.nodifi-anchorbuild.com...
+[127.0.0.1]: Pushing environment to deploy@admin1.stg.nodifi-anchorbuild.com...
+[deploy@primary1.stg.nodifi-anchorbuild.com]: Comparing with canonical environment in /home/deploy/persistent/3nodifidata/environment/.env...
+[deploy@primary1.stg.nodifi-anchorbuild.com]: --- /home/deploy/persistent/3nodifidata/environment/.env  2022-07-08 11:51:37.953880186 +1000
+[deploy@primary1.stg.nodifi-anchorbuild.com]: +++ /home/deploy/persistent/3nodifidata/environment/.env.pushed   2022-07-08 16:23:53.876412036 +1000
+[deploy@primary1.stg.nodifi-anchorbuild.com]: @@ -3,9 +3,9 @@
+[deploy@primary1.stg.nodifi-anchorbuild.com]: -APP_URL=https://3nodifidata.com/
+[deploy@primary1.stg.nodifi-anchorbuild.com]: +APP_URL=https://not.3nodifidata.com/
+[deploy@primary1.stg.nodifi-anchorbuild.com]: -APP_NODIFI_CLOUD_DOMAIN=3nodificloud.com
+[deploy@primary1.stg.nodifi-anchorbuild.com]: +APP_NODIFI_CLOUD_DOMAIN=not.3nodificloud.com
+[deploy@admin1.stg.nodifi-anchorbuild.com]: Comparing with canonical environment in /home/deploy/persistent/3nodifidata/environment/.env...
+[deploy@admin1.stg.nodifi-anchorbuild.com]: --- /home/deploy/persistent/3nodifidata/environment/.env    2022-07-08 11:51:38.683968222 +1000
+[deploy@admin1.stg.nodifi-anchorbuild.com]: +++ /home/deploy/persistent/3nodifidata/environment/.env.pushed     2022-07-08 16:23:54.600654401 +1000
+[deploy@admin1.stg.nodifi-anchorbuild.com]: @@ -3,9 +3,9 @@
+[deploy@admin1.stg.nodifi-anchorbuild.com]: -APP_URL=https://3nodifidata.com/
+[deploy@admin1.stg.nodifi-anchorbuild.com]: +APP_URL=https://not.3nodifidata.com/
+[deploy@admin1.stg.nodifi-anchorbuild.com]: -APP_NODIFI_CLOUD_DOMAIN=3nodificloud.com
+[deploy@admin1.stg.nodifi-anchorbuild.com]: +APP_NODIFI_CLOUD_DOMAIN=not.3nodificloud.com
+[127.0.0.1]: Done
+
+# Compare your local `.env.stg` file with the current version
+> vendor/bin/envoy run env-push --dry-run --current-env
+[127.0.0.1]: Pushing environment to stg servers...
+[127.0.0.1]: Pushing environment to deploy@primary1.stg.nodifi-anchorbuild.com...
+[127.0.0.1]: Pushing environment to deploy@admin1.stg.nodifi-anchorbuild.com...
+[deploy@primary1.stg.nodifi-anchorbuild.com]: Comparing with current environment in /home/deploy/3nodifidata/.env...
+[deploy@primary1.stg.nodifi-anchorbuild.com]: --- /home/deploy/3nodifidata/.env 2022-07-08 14:06:54.016339806 +1000
+[deploy@primary1.stg.nodifi-anchorbuild.com]: +++ /home/deploy/persistent/3nodifidata/environment/.env.pushed   2022-07-08 16:25:16.492036717 +1000
+[deploy@primary1.stg.nodifi-anchorbuild.com]: @@ -3,9 +3,9 @@
+[deploy@primary1.stg.nodifi-anchorbuild.com]: -APP_URL=https://3nodifidata.com/
+[deploy@primary1.stg.nodifi-anchorbuild.com]: +APP_URL=https://not.3nodifidata.com/
+[deploy@primary1.stg.nodifi-anchorbuild.com]: -APP_NODIFI_CLOUD_DOMAIN=3nodificloud.com
+[deploy@primary1.stg.nodifi-anchorbuild.com]: +APP_NODIFI_CLOUD_DOMAIN=not.3nodificloud.com
+[deploy@admin1.stg.nodifi-anchorbuild.com]: Comparing with current environment in /home/deploy/3nodifidata/.env...
+[deploy@admin1.stg.nodifi-anchorbuild.com]: --- /home/deploy/3nodifidata/.env   2022-07-08 14:06:54.011785825 +1000
+[deploy@admin1.stg.nodifi-anchorbuild.com]: +++ /home/deploy/persistent/3nodifidata/environment/.env.pushed     2022-07-08 16:25:17.239131661 +1000
+[deploy@admin1.stg.nodifi-anchorbuild.com]: @@ -3,9 +3,9 @@
+[deploy@admin1.stg.nodifi-anchorbuild.com]: -APP_URL=https://3nodifidata.com/
+[deploy@admin1.stg.nodifi-anchorbuild.com]: +APP_URL=https://not.3nodifidata.com/
+[deploy@admin1.stg.nodifi-anchorbuild.com]: -APP_NODIFI_CLOUD_DOMAIN=3nodificloud.com
+[deploy@admin1.stg.nodifi-anchorbuild.com]: +APP_NODIFI_CLOUD_DOMAIN=not.3nodificloud.com
+[127.0.0.1]: Done
+```
 
 <a name="deploy-aws-tenants"></a>
 ## Tenants

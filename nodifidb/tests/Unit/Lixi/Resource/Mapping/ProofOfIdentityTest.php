@@ -96,4 +96,31 @@ class ProofOfIdentityTest extends MappingTest
             'medicare_number' => '12345678',
         ], $proof->toNodifi());
     }
+
+    /** @test */
+    public function it_handles_missing_drivers_licence_expiry()
+    {
+        $proof = new ProofOfIdentity([
+            '@DocumentType' => 'Other',
+            '@OtherDescription' => 'Drivers Licence Australia',
+            '@PlaceOfIssue' => 'QLD',
+        ]);
+
+        Assert::assertArraySubset([
+            'drivers_licence_state' => 'Queensland',
+            'drivers_licence_expiry' => null,
+        ], $proof->toNodifi());
+    }
+
+    /** @test */
+    public function it_handles_missing_passport_expiry()
+    {
+        $proof = new ProofOfIdentity([
+            '@DocumentType' => 'Australian Passport',
+        ]);
+
+        Assert::assertArraySubset([
+            'passport_expiry' => null,
+        ], $proof->toNodifi());
+    }
 }

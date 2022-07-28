@@ -116,4 +116,53 @@ class AssociateNonRealEstateAssetsTest extends TenantedTestCase
                 ->exists()
         );
     }
+
+    /** @test */
+    public function it_correctly_associates_company_assets()
+    {
+        $traveler = LixiTraveler::make()->setApplication(
+            $application = FactoryHelpers::factory('applications')->create()
+        )->setLixiPackage(new LixiPackage($this->fixture('lixi/package/mycrm-company-asset-association')));
+
+        $traveler->setFamResource(
+            'Family_300624',
+            ($business = $application->businesses()->create())->getKey()
+        );
+
+        $traveler->setFamResource(
+            'Family_7635048',
+            ($person1 = $application->people()->create())->getKey()
+        );
+
+        $traveler->setFamResource(
+            'Family_7642234',
+            ($person2 = $application->people()->create())->getKey()
+        );
+
+        AssociateNonRealEstateAssets::make($traveler)->execute();
+
+        $this->assertTrue(
+            $application
+                ->assets()->where([
+                    'kind_id' => '10-26',
+                    'asset_description' => 'Machinery',
+                    'asset_value' => 100000,
+                ])
+                ->whereHas('businesses', fn ($q) => $q->whereIn('assetable_id', [$business->getKey()]), 1)
+                ->whereDoesntHave('people', fn ($q) => $q->whereIn('assetable_id', [$person1->getKey(), $person2->getKey()]), 2)
+                ->exists()
+        );
+
+        $this->assertTrue(
+            $application
+                ->assets()->where([
+                    'kind_id' => '10-31',
+                    'asset_description' => 'Tools',
+                    'asset_value' => 50000,
+                ])
+                ->whereHas('businesses', fn ($q) => $q->whereIn('assetable_id', [$business->getKey()]), 1)
+                ->whereDoesntHave('people', fn ($q) => $q->whereIn('assetable_id', [$person1->getKey(), $person2->getKey()]), 2)
+                ->exists()
+        );
+    }
 }

@@ -624,7 +624,7 @@
 						"methods" : [
 							{
 								"side": "server",
-								"name": "allPreviousStepsAreValid",
+								"name": "b2bEnableSubmit",
 								"arguments": null
 							}
 						]

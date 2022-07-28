@@ -1,0 +1,17 @@
+{
+    "@AustralianPostCode": "5037",
+    "@AustralianState": "SA",
+    "@City": "Netley",
+    "@Country": "AU",
+    "@Latitude": -34.9474087,
+    "@Longitude": 138.5523366,
+    "@Suburb": "Netley",
+    "@Type": "Standard",
+    "@UniqueID": "Address_3726633",
+    "Standard": {
+        "@StreetName": "",
+        "@StreetNumber": "262",
+        "@StreetType": "Road",
+        "@Unit": ""
+    }
+}

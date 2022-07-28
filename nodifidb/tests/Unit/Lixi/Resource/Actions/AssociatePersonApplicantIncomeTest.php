@@ -27,7 +27,7 @@ class AssociatePersonApplicantIncomeTest extends TenantedTestCase
         $this->assertTrue(
             $application->incomes()->where([
                 'address_id' => $address->getKey(),
-                'employment_contact_phone' => '61400000111',
+                'employment_contact_phone' => '0400000111',
                 'employer_name' => 'Nodifi Pty Ltd',
                 'employment_contact_person' => 'Nodifi Pty Ltd Mutton',
             ])->exists()
@@ -43,17 +43,18 @@ class AssociatePersonApplicantIncomeTest extends TenantedTestCase
 
         $traveler->setFamResource(
             'Address_6460337',
-            ($address = $application->addresses()->save(FactoryHelpers::factory('addresses')->make()))->getKey()
+            $application->addresses()->save(FactoryHelpers::factory('addresses')->make())->getKey()
         );
 
         AssociatePersonApplicantIncome::make($traveler)->execute();
 
         $this->assertTrue(
             $application->incomes()->where([
-                'address_id' => $address->getKey(),
+                // address_id is null because the standard address object is invalid
+                'address_id' => null,
                 'business_name' => 'Kick Butt Enterprises Pty Ltd',
                 'abn' => '82608769409',
-                'contact_person_direct_mobile' => '61400000000',
+                'contact_person_direct_mobile' => '0400000000',
                 'nature_of_business' => 'Kick Butt Enterprises Pty Ltd',
             ])->exists()
         );
