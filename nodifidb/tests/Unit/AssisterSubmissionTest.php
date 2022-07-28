@@ -46,11 +46,13 @@ class AssisterSubmissionTest extends TenantedTestCase
             'external_data' => [
                 'apple' => [
                     'colour' => 'pink',
-                ]
+                ],
             ],
         ]);
 
-        $this->assertSame('pink', $assisterSubmission->fresh()->external_data['apple']['colour']);
+        $assisterSubmission->fresh();
+
+        $this->assertSame('pink', $assisterSubmission->external_data['apple']['colour']);
         $this->assertSame('sour', $assisterSubmission->external_data['apple']['taste']);
         $this->assertSame('yellow', $assisterSubmission->external_data['banana']);
     }
