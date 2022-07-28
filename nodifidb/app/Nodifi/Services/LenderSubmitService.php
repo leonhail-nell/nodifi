@@ -4,7 +4,6 @@ namespace App\Nodifi\Services;
 
 use App\Http\Controllers\Api\LenderApiController;
 use App\Models\Application\Application;
-use App\Models\Application\Lender;
 use App\Models\Application\LenderQuoteAlgorithm;
 use App\Models\Application\LenderSubmission;
 use App\Nodifi\Enum\Values\ApplicationStage;
@@ -29,17 +28,15 @@ class LenderSubmitService extends Service
 
         abort_unless($this->application->accessible('update'), 403, 'Forbidden Access. You cannot submit this application to lender. You do not own nor have access to this application.');
 
-        $lender = Lender::fromQuoteAlgorithmSlug($this->data('data.lender'));
-
         $this->checkActiveLenderSubmission();
-
-        $this->createLenderSubmission($lender);
 
         $this->application->update([
             'status' => ApplicationStatus::draft()->value,
             'stage' => ApplicationStage::submittingToTarget()->value,
             'target' => ApplicationTarget::lender()->value,
         ]);
+
+        $this->createLenderSubmission($lender);
 
         App::make(LenderApiController::class, [
             'lenderSlug' => $this->data('data.lender'),
@@ -66,8 +63,10 @@ class LenderSubmitService extends Service
         return $this;
     }
 
-    private function createLenderSubmission($lender)
+    private function createLenderSubmission()
     {
+        $lender = Lender::fromQuoteAlgorithmSlug($this->data('data.lender'));
+
         LenderSubmission::make(['active' => 1])
                 ->application()->associate($this->application)
                 ->lender()->associate($lender)
