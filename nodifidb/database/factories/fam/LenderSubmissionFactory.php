@@ -23,14 +23,14 @@ $factory->state(LenderSubmission::class, 'with-application', function (Faker $fa
     ];
 });
 
-$factory->state(LenderSubmission::class, 'active-lender', function (Faker $faker) {
+$factory->state(LenderSubmission::class, 'active-lender-now-finance', function (Faker $faker) {
     return [
         'lender_id' => Lender::fromQuoteAlgorithmSlug('api-personal-now-finance')->id,
         'active' => 1,
     ];
 });
 
-$factory->state(LenderSubmission::class, 'inactive-lender', function (Faker $faker) {
+$factory->state(LenderSubmission::class, 'inactive-lender-now-finance', function (Faker $faker) {
     return [
         'lender_id' => Lender::fromQuoteAlgorithmSlug('api-personal-now-finance')->id,
         'active' => 0,

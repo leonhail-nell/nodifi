@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Jobs\LenderSubmitApplication as LenderSubmitApplicationJob;
 use App\Models\Application\Application;
 use App\Models\Application\Lender;
+use Illuminate\Support\Facades\App;
 
 class LenderApiController extends Controller
 {
@@ -44,8 +45,10 @@ class LenderApiController extends Controller
             return;
         }
 
-        $lender = new $lenderClass($this->application, $this->lenderSlug);
-        $lenderRes = $lender->run();
+        $lenderRes = App::make($lenderClass, [
+                        'application' => $this->application,
+                        'lenderSlug' => $this->lenderSlug,
+                    ])->run();
 
         if ($lenderRes) {
             $results[$this->lenderSlug] = $lenderRes;

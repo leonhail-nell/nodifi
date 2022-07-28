@@ -235,18 +235,18 @@ $factory
     });
 
 $factory
-    ->state(Application::class, 'with-inactive-lenderSubmissions', fn () => [])
-    ->afterCreatingState(Application::class, 'with-inactive-lenderSubmissions', function (Application $application) {
+    ->state(Application::class, 'with-inactive-lenderSubmissions-now-finance', fn () => [])
+    ->afterCreatingState(Application::class, 'with-inactive-lenderSubmissions-now-finance', function (Application $application) {
         $application->lenderSubmissions()->save(
-            FactoryHelpers::factory('lender-submissions')->state('inactive-lender')->make()
+            FactoryHelpers::factory('lender-submissions')->state('inactive-lender-now-finance')->make()
         );
     });
 
 $factory
-    ->state(Application::class, 'with-active-lenderSubmissions', fn () => [])
-    ->afterCreatingState(Application::class, 'with-active-lenderSubmissions', function (Application $application) {
+    ->state(Application::class, 'with-active-lenderSubmissions-now-finance', fn () => [])
+    ->afterCreatingState(Application::class, 'with-active-lenderSubmissions-now-finance', function (Application $application) {
         $application->lenderSubmissions()->save(
-            FactoryHelpers::factory('lender-submissions')->state('active-lender')->make()
+            FactoryHelpers::factory('lender-submissions')->state('active-lender-now-finance')->make()
         );
     });
 
@@ -255,6 +255,26 @@ $factory
     ->afterCreatingState(Application::class, 'with-assisterSubmissions', function (Application $application) {
         $application->assisterSubmissions()->save(
             FactoryHelpers::factory('assister-submissions')->make()
+        );
+    });
+
+$factory
+    ->state(Application::class, 'with-loan-selected-lender-now-finance', fn () => [])
+    ->afterCreatingState(Application::class, 'with-loan-selected-lender-now-finance', function (Application $application) {
+        $application->loan()->save(
+            FactoryHelpers::factory('loans')->make([
+                'selected_lender_quote_algorithm_slug' => 'api-personal-now-finance',
+            ])
+        );
+    });
+
+$factory
+    ->state(Application::class, 'with-loan-selected-lender-society-one', fn () => [])
+    ->afterCreatingState(Application::class, 'with-loan-selected-lender-society-one', function (Application $application) {
+        $application->loan()->save(
+            FactoryHelpers::factory('loans')->make([
+                'selected_lender_quote_algorithm_slug' => 'api-personal-society-one',
+            ])
         );
     });
 

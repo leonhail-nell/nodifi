@@ -25,13 +25,11 @@ class LenderSubmitService extends Service
     {
         $this->validate();
 
-        $this->application = Application::firstWhere('guid', $this->data('data.application'));
+        $this->application = Application::guid($this->data('data.application'));
 
         abort_unless($this->application->accessible('update'), 403, 'Forbidden Access. You cannot submit this application to lender. You do not own nor have access to this application.');
 
         $lender = Lender::fromQuoteAlgorithmSlug($this->data('data.lender'));
-
-        abort_unless(ApplicationTarget::from($this->application->target)->isLender(), 422, 'Cannot submit the application to lender. The application target must be Lender.');
 
         $this->checkActiveLenderSubmission();
 
@@ -40,6 +38,7 @@ class LenderSubmitService extends Service
         $this->application->update([
             'status' => ApplicationStatus::draft()->value,
             'stage' => ApplicationStage::submittingToTarget()->value,
+            'target' => ApplicationTarget::lender()->value,
         ]);
 
         App::make(LenderApiController::class, [
@@ -82,6 +81,10 @@ class LenderSubmitService extends Service
         $lenderName = $lenderSubmission->first()->lender->name ?? null;
 
         abort_if($lenderSubmission->isNotEmpty(), 422, 'Cannot submit the application with existing active '.$lenderName.' lender submission.');
+
+        $lenderSubmissionFromSelectedLender = $this->application->getActiveLenderSubmissionFromLenderSlug($this->application->loan->selected_lender_quote_algorithm_slug);
+
+        abort_if($lenderSubmissionFromSelectedLender->isNotEmpty(), 422, 'Cannot submit the application to lender. The lender field value must be equal to the selected lender.');
 
         $this->application->lenderSubmissions()->active()->update(['active' => 0]);
     }
