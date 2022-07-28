@@ -116,7 +116,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_cannot_submit_when_selected_lender_quote_algorithm_slug_matched_to_the_active_lender_submission()
+    public function it_cannot_submit_when_selected_lender_quote_algorithm_slug_did_not_matched_to_the_active_lender_submission()
     {
         Event::fake(TriggeredService::class);
         Bus::fake(LenderSubmitApplication::class);
