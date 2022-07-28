@@ -37,5 +37,6 @@
         <server name="CENTRAL_DOMAIN" value="localhost"/>
         <server name="TENANT_DATABASE_PREFIX" value="test_dat_"/>
         <server name="TESTING_SHOULD_TRUNCATE_FLEX" value="false"/>
+        <server name="TELESCOPE_ENABLED" value="false"/>
     </php>
 </phpunit>
