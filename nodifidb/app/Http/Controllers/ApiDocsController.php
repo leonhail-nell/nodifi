@@ -2,10 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Helpers\DataHelpers;
 use App\Http\Helpers\CommonHelpers;
-use App\Http\Helpers\LenderHelpers;
+use App\Http\Helpers\DataHelpers;
 use App\Http\Helpers\JsonApi\Resources;
+use App\Nodifi\Enum\Values\ApplicationStage;
+use App\Nodifi\Enum\Values\ApplicationStatus;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\URL;
 
@@ -20,7 +21,6 @@ class ApiDocsController extends Controller
     private static $PICKLIST;
     private static $PICKLIST_MAPPING;
     private static $SERVICES_FIELDS;
-    private static $REFERENCE_RESOURCE_VALUES;
 
     public function __construct()
     {
@@ -64,6 +64,7 @@ class ApiDocsController extends Controller
             if ($data['resource']['build-examples']) {
                 $data['examples'] = $this->getExamples($page, $data['resource']['build-examples']);
             }
+            $data['resource']['auto-set-fields'] = $this->getAutoSetFields($page);
         }
 
         return view('api-docs.index', compact(['data']));
@@ -196,6 +197,35 @@ class ApiDocsController extends Controller
         $resources = collect(self::$RESOURCES);
 
         return $resources->where('page', $page)->first();
+    }
+
+    /**
+     * NOTE: we can update this method whenever we'll have another auto set field values in other resources.
+     */
+    protected function getAutoSetFields(string $page): array
+    {
+        switch ($page) {
+            case 'resource-applications':
+                return [
+                    [
+                        'field-name' => 'guid',
+                        'value' => 'e89082c4-6297-4f49-ae14-dd8b2b61aa5d',
+                        'when' => 'Upon creation but <strong>CANNOT BE</strong> edited in all application process.',
+                    ],
+                    [
+                        'field-name' => 'status',
+                        'value' => ApplicationStatus::draft()->value,
+                        'when' => 'Upon creation but <strong>CAN BE</strong> edited throughout the application process.',
+                    ],
+                    [
+                        'field-name' => 'stage',
+                        'value' => ApplicationStage::active()->value,
+                        'when' => 'Upon creation but <strong>CAN BE</strong> edited throughout the application process.',
+                    ],
+                ];
+            default:
+                return [];
+        }
     }
 
     /*
@@ -392,15 +422,15 @@ class ApiDocsController extends Controller
         return [
             'mapping' 		  => self::$PICKLIST_MAPPING,
             'picklist' 		  => DataHelpers::flattenToEndNodeArrays(self::$PICKLIST, '.'),
-            'services-fields' => self::$SERVICES_FIELDS
+            'services-fields' => self::$SERVICES_FIELDS,
         ];
     }
-    
+
     public static function getReferenceResourceValues()
     {
         return [
             'lenders'           => Resources::getModel('lenders')->get(),
-            'lender-slugs'      => LenderHelpers::getAllLenderSlugs()
+            'lender-slugs'      => Resources::getModel('lender-quote-algorithms')->pluck('slug'),
         ];
     }
 }

@@ -6,8 +6,8 @@
             <thead>
                 <tr>
                     <th>Name</th>
-                    <th>Slug
-                    </th>
+                    <th>Slug</th>
+                    <th>Logo</th>
                 </tr>
             </thead>
             <tbody>
@@ -15,6 +15,7 @@
                     <tr>
                         <td><span class="lender-name"><code>{{ $lender->name }}</code></span></td>
                         <td><span class="lender-slug">{{ $lender->slug }}</span></td>
+                        <td><span class="lender-logo">{{ $lender->logo }}</span></td>
                     </tr>
                 @endforeach
             </tbody>

@@ -129,6 +129,125 @@ class StrictRulesTest extends TenantedTestCase
         $this->assertSame(0, $asset->validations()->count());
     }
 
+    /**
+     * @test
+     * @dataProvider applicationCreateStatusProvider
+     */
+    public function it_requires_valid_status_when_creating_an_application(?string $statusName, int $status)
+    {
+        /** @var \App\Models\Application\Group $group */
+        $group = FactoryHelpers::factory('groups')->state('can-own-applications')->create();
+
+        $this
+            ->withResourceType('applications')
+            ->doCreate([
+                'type' => 'applications',
+                'attributes' => [
+                    'status' => $statusName,
+                ],
+                'relationships' => [
+                    'group' => [
+                        'data' => [
+                            'type' => 'groups',
+                            'id' => (string) $group->getKey(),
+                        ],
+                    ],
+                ],
+            ])
+            ->assertStatus($status);
+    }
+
+    /**
+     * @test
+     * @dataProvider applicationUpdateStatusProvider
+     */
+    public function it_requires_valid_status_when_updating_an_application(?string $statusName, int $status)
+    {
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')->create();
+
+        $this
+            ->withResourceType('applications')
+            ->doUpdate([
+                'type' => 'applications',
+                'id' => (string) $application->getKey(),
+                'attributes' => [
+                    'status' => $statusName,
+                ],
+            ])
+            ->assertStatus($status);
+    }
+
+    /**
+     * @test
+     * @dataProvider applicationCreateStageProvider
+     */
+    public function it_requires_valid_stage_when_creating_an_application(?string $stage, int $status)
+    {
+        /** @var \App\Models\Application\Group $group */
+        $group = FactoryHelpers::factory('groups')->state('can-own-applications')->create();
+
+        $this
+            ->withResourceType('applications')
+            ->doCreate([
+                'type' => 'applications',
+                'attributes' => [
+                    'stage' => $stage,
+                ],
+                'relationships' => [
+                    'group' => [
+                        'data' => [
+                            'type' => 'groups',
+                            'id' => (string) $group->getKey(),
+                        ],
+                    ],
+                ],
+            ])
+            ->assertStatus($status);
+    }
+
+    /**
+     * @test
+     * @dataProvider applicationUpdateStageProvider
+     */
+    public function it_requires_valid_stage_when_updating_an_application(?string $stage, int $status)
+    {
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')->create();
+
+        $this
+            ->withResourceType('applications')
+            ->doUpdate([
+                'type' => 'applications',
+                'id' => (string) $application->getKey(),
+                'attributes' => [
+                    'stage' => $stage,
+                ],
+            ])
+            ->assertStatus($status);
+    }
+
+    /**
+     * @test
+     * @dataProvider applicationTargetProvider
+     */
+    public function it_requires_valid_target_when_updating_an_application(?string $target, int $status)
+    {
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')->create();
+
+        $this
+            ->withResourceType('applications')
+            ->doUpdate([
+                'type' => 'applications',
+                'id' => (string) $application->getKey(),
+                'attributes' => [
+                    'target' => $target,
+                ],
+            ])
+            ->assertStatus($status);
+    }
+
     public function assetDescriptionProvider()
     {
         return [
@@ -146,6 +265,51 @@ class StrictRulesTest extends TenantedTestCase
             'Security Bank' => ['Security Bank', 201],
             'Bank of Dyrynda' => ['Bank of Dyrynda', 422],
             'Null' => [null, 201],
+        ];
+    }
+
+    public function applicationCreateStatusProvider()
+    {
+        return [
+            'Draft' => ['Draft', 201],
+            'Status 1' => ['Status 1', 422],
+            'Null' => [null, 201],
+        ];
+    }
+
+    public function applicationUpdateStatusProvider()
+    {
+        return [
+            'Submitted' => ['Submitted', 200],
+            'Status 2' => ['Status 2', 422],
+            'Null' => [null, 200],
+        ];
+    }
+
+    public function applicationCreateStageProvider()
+    {
+        return [
+            'Active' => ['Active', 201],
+            'Stage 1' => ['Stage 1', 422],
+            'Null' => [null, 201],
+        ];
+    }
+
+    public function applicationUpdateStageProvider()
+    {
+        return [
+            'Submitting to Target' => ['Submitting to Target', 200],
+            'Stage 2' => ['Stage 2', 422],
+            'Null' => [null, 200],
+        ];
+    }
+
+    public function applicationTargetProvider()
+    {
+        return [
+            'Assister' => ['Assister', 200],
+            'Enemy Target Locked' => ['Enemy Target Locked', 422],
+            'Null' => [null, 200],
         ];
     }
 }
