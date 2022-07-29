@@ -5,6 +5,8 @@ namespace Tests\Unit;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
+use App\Nodifi\Enum\Values\ApplicationTarget;
+use BadMethodCallException;
 use Illuminate\Support\Str;
 use Ramsey\Uuid\Uuid;
 use Spatie\Enum\Phpunit\EnumAssertions;
@@ -36,8 +38,7 @@ class ApplicationTest extends TenantedTestCase
     {
         $application = Application::create();
 
-        $this->assertNotNull($application->status);
-        EnumAssertions::assertSameEnumValue(ApplicationStatus::draft(), $application->status);
+        EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
     }
 
     /** @test */
@@ -47,8 +48,7 @@ class ApplicationTest extends TenantedTestCase
             'status' => null,
         ]);
 
-        $this->assertNotNull($application->status);
-        EnumAssertions::assertSameEnumValue(ApplicationStatus::draft(), $application->status);
+        EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
     }
 
     /** @test */
@@ -58,7 +58,7 @@ class ApplicationTest extends TenantedTestCase
             'status' => 'Committed',
         ]);
 
-        EnumAssertions::assertSameEnumValue(ApplicationStatus::draft(), $application->status);
+        EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
     }
 
     /** @test */
@@ -66,8 +66,7 @@ class ApplicationTest extends TenantedTestCase
     {
         $application = Application::create();
 
-        $this->assertNotNull($application->stage);
-        EnumAssertions::assertSameEnumValue(ApplicationStage::active(), $application->stage);
+        EnumAssertions::assertSameEnum(ApplicationStage::active(), $application->stage);
     }
 
     /** @test */
@@ -77,8 +76,7 @@ class ApplicationTest extends TenantedTestCase
             'stage' => null,
         ]);
 
-        $this->assertNotNull($application->stage);
-        EnumAssertions::assertSameEnumValue(ApplicationStage::active(), $application->stage);
+        EnumAssertions::assertSameEnum(ApplicationStage::active(), $application->stage);
     }
 
     /** @test */
@@ -88,6 +86,7 @@ class ApplicationTest extends TenantedTestCase
             'stage' => 'Submitting to Target',
         ]);
 
-        EnumAssertions::assertSameEnumValue(ApplicationStage::active(), $application->stage);
+        EnumAssertions::assertSameEnum(ApplicationStage::active(), $application->stage);
     }
+
 }
