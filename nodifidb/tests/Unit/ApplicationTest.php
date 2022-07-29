@@ -172,4 +172,62 @@ class ApplicationTest extends TenantedTestCase
             ]);
         });
     }
+
+    /** @test */
+    public function it_sets_target_null()
+    {
+        $application = Application::create([
+            'target' => null,
+        ]);
+
+        $this->assertNull($application->target);
+    }
+
+    /** @test */
+    public function it_sets_target_from_string()
+    {
+        $application = tap(Application::create(), function (Application $application) {
+            $application->update([
+                'target' => 'Lender',
+            ]);
+        });
+
+        EnumAssertions::assertSameEnum(ApplicationTarget::lender(), $application->target);
+    }
+
+    /** @test */
+    public function it_sets_target_from_enum()
+    {
+        $application = tap(Application::create(), function (Application $application) {
+            $application->update([
+                'target' => ApplicationTarget::assister(),
+            ]);
+        });
+
+        EnumAssertions::assertSameEnum(ApplicationTarget::assister(), $application->target);
+    }
+
+    /** @test */
+    public function it_handles_null_target()
+    {
+        $application = tap(Application::create(), function (Application $application) {
+            $application->update([
+                'target' => null,
+            ]);
+        });
+
+        $this->assertNull($application->target);
+    }
+
+    /** @test */
+    public function it_handles_invalid_application_target()
+    {
+        $this->expectException(BadMethodCallException::class);
+
+        tap(Application::create(), function (Application $application) {
+            $application->update([
+                'target' => 'This is totally invalid',
+            ]);
+        });
+    }
 }
