@@ -12,6 +12,7 @@ use GuzzleHttp\Client;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
+use RuntimeException;
 
 abstract class BaseApi
 {
@@ -83,11 +84,16 @@ abstract class BaseApi
         $this->application->update([
             'stage' => ApplicationStage::submissionToTargetFailed()->value,
         ]);
+
         logger('Failed to submit application to lender', [
             'application' => $this->application->guid,
             'lender' => $this->lenderSlug,
             'reason' => $reason,
         ]);
+
+        throw new RuntimeException(
+            "Failed to submit application {$this->application->guid} to lender {$this->lenderSlug}. Reason: `{$reason}`."
+        );
     }
 
     protected function setDefaultQuoteResponse()

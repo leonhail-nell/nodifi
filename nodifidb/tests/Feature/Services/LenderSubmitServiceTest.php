@@ -500,17 +500,14 @@ class LenderSubmitServiceTest extends TenantedTestCase
                     'application' => $application->guid,
                     'lender' => 'api-personal-now-finance',
                 ],
-            ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertOk();
+            ], $this->authenticateAs($this->resolveActor('admin')));
 
         tap($application->fresh(), function (Application $application) {
             EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
             EnumAssertions::assertSameEnum(ApplicationStage::submissionToTargetFailed(), $application->stage);
         });
 
-        Event::assertDispatched(
-            TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.lenderSubmit'
-        );
+        Event::assertNotDispatched(TriggeredService::class);
     }
 
     /** @test */
