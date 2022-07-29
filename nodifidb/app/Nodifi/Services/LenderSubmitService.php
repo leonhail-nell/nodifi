@@ -3,44 +3,23 @@
 namespace App\Nodifi\Services;
 
 use App\Http\Controllers\Api\LenderApiController;
-use App\Models\Application\Application;
 use App\Models\Application\Lender;
-use App\Models\Application\LenderQuoteAlgorithm;
-use App\Nodifi\Enum\Values\ApplicationStage;
-use App\Nodifi\Enum\Values\ApplicationStatus;
-use App\Nodifi\Enum\Values\ApplicationTarget;
-use App\Nodifi\Service;
+use App\Nodifi\ApplicationSubmitService;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Validation\Rule;
 
-class LenderSubmitService extends Service
+class LenderSubmitService extends ApplicationSubmitService
 {
     protected $name = 'lender-submit';
     protected $dispatchEvent = true;
-    protected ?Application $application;
 
-    protected function runService()
+    protected function qualify()
     {
-        $this->validate();
-
-        $this->application = Application::guid($this->data('data.application'));
-
-        abort_unless(
-            $this->application->accessible('update'),
-            403,
-            'Forbidden Access. You cannot submit this application to lender. You do not have access to this application.'
-        );
-
         $this->checkActiveLenderSubmission();
+    }
 
-        $this->application->update([
-            'status' => ApplicationStatus::draft(),
-            'stage' => ApplicationStage::submittingToTarget(),
-            'target' => ApplicationTarget::lender(),
-        ]);
-
+    protected function submit()
+    {
         $this->createLenderSubmission();
 
         App::make(LenderApiController::class, [
@@ -53,22 +32,6 @@ class LenderSubmitService extends Service
             'application' => $this->application->id,
             'lender' => $this->data('data.lender'),
         ]);
-    }
-
-    private function validate()
-    {
-        Validator::make($this->data('data'), [
-            'application' => [
-                'required',
-                Rule::exists(Application::class, 'guid'),
-            ],
-            'lender' => [
-                'required',
-                Rule::exists(LenderQuoteAlgorithm::class, 'slug'),
-            ],
-        ])->validate();
-
-        return $this;
     }
 
     private function createLenderSubmission()
