@@ -114,14 +114,6 @@ class SalesforceEventSubscriber implements ShouldQueue
      */
     public function subscribe($events)
     {
-        // * JOY : Commenting this as I'm not sure yet what will happen to tick n flick in My Apps v2 (need to ask Dave). 
-        // * If we dont disable this listener, it will double the push to SF by calling the service and this listener.
-
-        // $events->listen(
-        //     FlowStatusCompleted::class,
-        //     'App\Listeners\SalesforceEventSubscriber@sendFlowCompletedToSalesforce'
-        // );
-
         $events->listen(
             LeadCreated::class,
             'App\Listeners\SalesforceEventSubscriber@sendLeadCreatedToSalesforce'
