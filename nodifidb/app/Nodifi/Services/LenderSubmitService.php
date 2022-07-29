@@ -3,28 +3,58 @@
 namespace App\Nodifi\Services;
 
 use App\Http\Controllers\Api\LenderApiController;
-use App\Nodifi\Service;
+use App\Models\Application\Lender;
+use App\Models\Application\LenderSubmission;
+use App\Nodifi\ApplicationSubmitService;
+use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\Log;
 
-class LenderSubmitService extends Service
+class LenderSubmitService extends ApplicationSubmitService
 {
     protected $name = 'lender-submit';
     protected $allowedActions = ['update'];
 
-    protected function runService()
+    protected function qualify()
     {
-        $data = $this->meta();
+        $this->checkActiveLenderSubmission();
+    }
 
-        if (! isset($data['lenders'])) {
-            abort('400', 'No Lenders Attribute');
-        }
+    protected function submit()
+    {
+        $this->createLenderSubmission();
 
-        $lenderSlug = $data['lenders']['name'];
+        App::make(LenderApiController::class, [
+            'lenderSlug' => $this->data('data.lender'),
+            'application' => $this->application,
+            'class' => 'SubmitApplication',
+        ])->run();
 
-        $request = $this->data();
-        $application = $request['record'];
+        Log::info('Application submitted to lender', [
+            'application' => $this->application->id, 
+            'lender' => $this->data('data.lender')
+        ]);
+    }
 
-        $lenderApiClass = new LenderApiController($lenderSlug, $application, 'SubmitApplication');
-        $lenderApiClass->run();
+    private function createLenderSubmission()
+    {
+        LenderSubmission::make(['active' => 1])
+                ->application()->associate($this->application)
+                ->lender()->associate(Lender::fromQuoteAlgorithmSlug($this->data('data.lender')))
+                ->save();
+    }
 
+    private function checkActiveLenderSubmission()
+    {
+        $lenderSubmission = $this->application->getActiveLenderSubmissionFromLenderSlug($this->data('data.lender'));
+
+        $lenderName = $lenderSubmission->first()->lender->name ?? null;
+
+        abort_if($lenderSubmission->isNotEmpty(), 422, 'Cannot submit the application with existing active '.$lenderName.' lender submission.');
+
+        $lenderSubmissionFromSelectedLender = $this->application->getActiveLenderSubmissionFromLenderSlug($this->application->loan->selected_lender_quote_algorithm_slug);
+
+        abort_if($lenderSubmissionFromSelectedLender->isNotEmpty(), 422, 'Cannot submit the application to lender. The lender field value must be equal to the selected lender.');
+
+        $this->application->lenderSubmissions()->active()->update(['active' => 0]);
     }
 }
