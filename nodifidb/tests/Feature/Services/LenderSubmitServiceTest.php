@@ -389,7 +389,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
             ], $this->authenticateAs($this->resolveActor('user')))
             ->assertForbidden();
 
-        $this->assertEmpty($application->lenderSubmissions()->get());
+        $this->assertTrue($application->lenderSubmissions()->doesntExist());
 
         Event::assertNotDispatched(TriggeredService::class);
         Bus::assertNotDispatched(LenderSubmitApplication::class);
