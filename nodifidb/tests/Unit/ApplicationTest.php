@@ -62,6 +62,42 @@ class ApplicationTest extends TenantedTestCase
     }
 
     /** @test */
+    public function it_sets_status_from_string()
+    {
+        $application = tap(Application::create(), function (Application $application) {
+            $application->update([
+                'status' => 'Closed - Won',
+            ]);
+        });
+
+        EnumAssertions::assertSameEnum(ApplicationStatus::closedWon(), $application->status);
+    }
+
+    /** @test */
+    public function it_handles_null_status()
+    {
+        $application = tap(Application::create(), function (Application $application) {
+            $application->update([
+                'status' => null,
+            ]);
+        });
+
+        $this->assertNull($application->status);
+    }
+
+    /** @test */
+    public function it_handles_invalid_application_status()
+    {
+        $this->expectException(BadMethodCallException::class);
+
+        tap(Application::create(), function (Application $application) {
+            $application->update([
+                'status' => 'This is totally invalid',
+            ]);
+        });
+    }
+
+    /** @test */
     public function it_sets_the_stage_into_active_when_creating_a_new_application_record()
     {
         $application = Application::create();
@@ -89,4 +125,51 @@ class ApplicationTest extends TenantedTestCase
         EnumAssertions::assertSameEnum(ApplicationStage::active(), $application->stage);
     }
 
+    /** @test */
+    public function it_sets_stage_from_string()
+    {
+        $application = tap(Application::create(), function (Application $application) {
+            $application->update([
+                'stage' => 'Application Review',
+            ]);
+        });
+
+        EnumAssertions::assertSameEnum(ApplicationStage::applicationReview(), $application->stage);
+    }
+
+    /** @test */
+    public function it_sets_stage_from_enum()
+    {
+        $application = tap(Application::create(), function (Application $application) {
+            $application->update([
+                'stage' => ApplicationStage::appDocsReceivedNotChecked(),
+            ]);
+        });
+
+        EnumAssertions::assertSameEnum(ApplicationStage::appDocsReceivedNotChecked(), $application->stage);
+    }
+
+    /** @test */
+    public function it_handles_null_stage()
+    {
+        $application = tap(Application::create(), function (Application $application) {
+            $application->update([
+                'stage' => null,
+            ]);
+        });
+
+        $this->assertNull($application->stage);
+    }
+
+    /** @test */
+    public function it_handles_invalid_application_stage()
+    {
+        $this->expectException(BadMethodCallException::class);
+
+        tap(Application::create(), function (Application $application) {
+            $application->update([
+                'stage' => 'This is totally invalid',
+            ]);
+        });
+    }
 }
