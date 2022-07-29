@@ -59,6 +59,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         tap($application->fresh(), function (Application $application) {
             $this->assertTrue($application->status->isDraft());
             $this->assertTrue($application->stage->isSubmittingToTarget());
+            $this->assertSame('api-personal-now-finance', $application->loan->selected_lender_quote_algorithm_slug);
         });
     }
 
