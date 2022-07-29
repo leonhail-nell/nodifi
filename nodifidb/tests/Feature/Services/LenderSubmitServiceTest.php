@@ -12,6 +12,7 @@ use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Lenders\NowFinance\SubmitApplication;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Event;
+use Spatie\Enum\Phpunit\EnumAssertions;
 use Tests\Concerns\FactoryHelpers;
 use Tests\Fakes\Nodifi\Lenders\SubmitApplication as FakeSubmitApplication;
 use Tests\TenantedTestCase;
@@ -47,12 +48,14 @@ class LenderSubmitServiceTest extends TenantedTestCase
         );
 
         Bus::assertDispatched(LenderSubmitApplication::class, function (LenderSubmitApplication $job) use ($application) {
-            return $job->application->id === $application->id && $job->application->status === ApplicationStatus::draft()->value && $job->application->stage === ApplicationStage::submittingToTarget()->value;
+            return $job->application->id === $application->id
+                && $job->application->status->isDraft()
+                && $job->application->stage->isSubmittingToTarget();
         });
 
         tap($application->fresh(), function (Application $application) {
-            $this->assertSame(ApplicationStatus::draft()->value, $application->status);
-            $this->assertSame(ApplicationStage::submittingToTarget()->value, $application->stage);
+            $this->assertTrue($application->status->isDraft());
+            $this->assertTrue($application->stage->isSubmittingToTarget());
         });
     }
 
@@ -81,12 +84,14 @@ class LenderSubmitServiceTest extends TenantedTestCase
             TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.lenderSubmit'
         );
         Bus::assertDispatched(LenderSubmitApplication::class, function (LenderSubmitApplication $job) use ($application) {
-            return $job->application->id === $application->id && $job->application->status === ApplicationStatus::draft()->value && $job->application->stage === ApplicationStage::submittingToTarget()->value;
+            return $job->application->id === $application->id
+                && $job->application->status->isDraft()
+                && $job->application->stage->isSubmittingToTarget();
         });
 
         tap($application->fresh(), function (Application $application) {
-            $this->assertSame(ApplicationStatus::draft()->value, $application->status);
-            $this->assertSame(ApplicationStage::submittingToTarget()->value, $application->stage);
+            $this->assertTrue($application->status->isDraft());
+            $this->assertTrue($application->stage->isSubmittingToTarget());
         });
     }
 
@@ -271,7 +276,9 @@ class LenderSubmitServiceTest extends TenantedTestCase
         );
 
         Bus::assertDispatched(LenderSubmitApplication::class, function (LenderSubmitApplication $job) use ($application) {
-            return $job->application->id === $application->id && $job->application->status === ApplicationStatus::draft()->value && $job->application->stage === ApplicationStage::submittingToTarget()->value;
+            return $job->application->id === $application->id
+                && $job->application->status->isDraft()
+                && $job->application->stage->isSubmittingToTarget();
         });
     }
 
@@ -293,14 +300,16 @@ class LenderSubmitServiceTest extends TenantedTestCase
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk();
 
-        $this->assertSame(ApplicationStage::submittingToTarget()->value, $application->fresh()->stage);
+        EnumAssertions::assertSameEnum(ApplicationStage::submittingToTarget(), $application->fresh()->stage);
 
         Event::assertDispatched(
             TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.lenderSubmit'
         );
 
         Bus::assertDispatched(LenderSubmitApplication::class, function (LenderSubmitApplication $job) use ($application) {
-            return $job->application->id === $application->id && $job->application->status === ApplicationStatus::draft()->value && $job->application->stage === ApplicationStage::submittingToTarget()->value;
+            return $job->application->id === $application->id
+                && $job->application->status->isDraft()
+                && $job->application->stage->isSubmittingToTarget();
         });
     }
 
@@ -355,8 +364,8 @@ class LenderSubmitServiceTest extends TenantedTestCase
             ])
             ->assertStatus(422);
 
-        $this->assertEmpty($application->lenderSubmissions()->get());
-        $this->assertSame(ApplicationStage::active()->value, $application->fresh()->stage);
+        $this->assertTrue($application->lenderSubmissions()->doesntExist());
+        EnumAssertions::assertSameEnum(ApplicationStage::active(), $application->fresh()->stage);
 
         Event::assertNotDispatched(TriggeredService::class);
         Bus::assertNotDispatched(LenderSubmitApplication::class);
@@ -411,11 +420,13 @@ class LenderSubmitServiceTest extends TenantedTestCase
         );
 
         Bus::assertDispatched(LenderSubmitApplication::class, function (LenderSubmitApplication $job) use ($application) {
-            return $job->application->id === $application->id && $job->application->status === ApplicationStatus::draft()->value && $job->application->stage === ApplicationStage::submittingToTarget()->value;
+            return $job->application->id === $application->id
+                && $job->application->status->isDraft()
+                && $job->application->stage->isSubmittingToTarget();
         });
 
         tap($application->fresh(), function (Application $application) {
-            $this->assertSame(ApplicationTarget::lender()->value, $application->target);
+            EnumAssertions::assertSameEnum(ApplicationTarget::lender(), $application->target);
         });
     }
 
@@ -441,8 +452,8 @@ class LenderSubmitServiceTest extends TenantedTestCase
             ->assertOk();
 
         tap($application->fresh(), function (Application $application) {
-            $this->assertSame(ApplicationStatus::draft()->value, $application->status);
-            $this->assertSame(ApplicationStage::submissionToTargetFailed()->value, $application->stage);
+            EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
+            EnumAssertions::assertSameEnum(ApplicationStage::submissionToTargetFailed(), $application->stage);
         });
 
         Event::assertDispatched(
@@ -474,12 +485,14 @@ class LenderSubmitServiceTest extends TenantedTestCase
             TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.lenderSubmit'
         );
         Bus::assertDispatched(LenderSubmitApplication::class, function (LenderSubmitApplication $job) use ($application) {
-            return $job->application->id === $application->id && $job->application->status === ApplicationStatus::draft()->value && $job->application->stage === ApplicationStage::submittingToTarget()->value;
+            return $job->application->id === $application->id
+                && $job->application->status->isDraft()
+                && $job->application->stage->isSubmittingToTarget();
         });
 
         tap($application->fresh(), function (Application $application) {
-            $this->assertSame(ApplicationStatus::draft()->value, $application->status);
-            $this->assertSame(ApplicationStage::submittingToTarget()->value, $application->stage);
+            EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
+            EnumAssertions::assertSameEnum(ApplicationStage::submittingToTarget(), $application->stage);
         });
 
         tap($application->lenderSubmissions()->first()->fresh(), function (LenderSubmission $lenderSubmission) {
