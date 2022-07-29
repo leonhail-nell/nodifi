@@ -905,7 +905,7 @@ class Application extends Model
         $searchLenderSlug = current(explode('-', $slug));
 
         return $this->lenderSubmissions()->active()
-                ->whereHas('lender', fn ($query) => $query->where('slug', 'like', '%'.$searchLenderSlug.'%'))
+                ->whereHas('lender', fn ($query) => $query->where('slug', 'like', "%{$searchLenderSlug}%"))
                 ->with('lender')
                 ->get();
     }
