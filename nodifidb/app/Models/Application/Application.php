@@ -3,6 +3,7 @@
 namespace App\Models\Application;
 
 use App\Http\Helpers\JsonApi\Resources;
+use App\Models\Concerns\CastsEnums;
 use App\Models\Flex\Step;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
@@ -14,6 +15,8 @@ use Illuminate\Support\Str;
 
 class Application extends Model
 {
+    use CastsEnums;
+
     protected $fillable = [
         'guid',
         'meta_data',
