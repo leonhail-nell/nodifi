@@ -36,9 +36,9 @@ class LenderSubmitService extends Service
         $this->checkActiveLenderSubmission();
 
         $this->application->update([
-            'status' => ApplicationStatus::draft()->value,
-            'stage' => ApplicationStage::submittingToTarget()->value,
-            'target' => ApplicationTarget::lender()->value,
+            'status' => ApplicationStatus::draft(),
+            'stage' => ApplicationStage::submittingToTarget(),
+            'target' => ApplicationTarget::lender(),
         ]);
 
         $this->createLenderSubmission();
