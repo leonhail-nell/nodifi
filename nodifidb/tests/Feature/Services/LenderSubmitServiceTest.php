@@ -338,7 +338,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
             TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.lenderSubmit'
         );
 
-        tap($application->getActiveLenderSubmissionFromLenderSlug('api-personal-now-finance')->first()->fresh(), function (LenderSubmission $lenderSubmission) {
+        tap($application->getActiveLenderSubmissionFromLenderSlug('api-personal-now-finance')->first(), function (LenderSubmission $lenderSubmission) {
             $this->assertNotEmpty($lenderSubmission->external_reference);
         });
     }
