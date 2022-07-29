@@ -179,11 +179,11 @@ Once you've done all of the above, there are some steps that need to be followed
 
 ## Nodifi Cloud
 
-WIP...
+WIP - Here is the [commit on GitHub](https://github.com/positivegroup/flex-app/commit/c2a18ae8cab2ccbf5a8df89102d630c714b50224) that contains all the updates that were made when we added the `nectar` tenant. We can later use this commit to turn this set of changes into documentation/automation.
 
 ## Salesforce
 
-WIP...
+WIP - I'm sure there are some necessary steps in Salesforce that need to be taken also. 
 
 ## Postman
 

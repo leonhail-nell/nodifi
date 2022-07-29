@@ -129,9 +129,11 @@
                                             "method":
                                             {
                                                 "side": "client",
-                                                "name": "flexRedirect",
+                                                "name": "flexSaveAndRedirectAndUpdateParentStepStatus",
                                                 "arguments": {
-                                                    "url": "/{route.group-slug}/flows/{config.flow.parent-flow.slug}/1/{route.application-guid}"
+                                                    "url": "/{route.group-slug}/flows/{config.flow.parent-flow.slug}/1/{route.application-guid}",
+                                                    "parent-step": 2,
+                                                    "click-type": "Back"
                                                 }
                                             }
                                         }
@@ -406,7 +408,8 @@
                                                 "name": "flexSaveAndRedirectAndUpdateParentStepStatus",
                                                 "arguments": {
                                                     "url": "/{route.group-slug}/flows/{config.flow.parent-flow.slug}/3/{route.application-guid}",
-                                                    "parent-step": 2
+                                                    "parent-step": 2,
+                                                    "click-type": "Next"
                                                 }
                                             }
                                         }
