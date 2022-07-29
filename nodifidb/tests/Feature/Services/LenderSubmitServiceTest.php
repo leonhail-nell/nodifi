@@ -377,7 +377,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         );
 
         tap($application->getActiveLenderSubmissionFromLenderSlug('api-personal-now-finance')->first(), function (LenderSubmission $lenderSubmission) {
-            $this->assertNotEmpty($lenderSubmission->external_reference);
+            $this->assertSame("reference-{$lenderSubmission->application->id}", $lenderSubmission->external_reference);
         });
     }
 
