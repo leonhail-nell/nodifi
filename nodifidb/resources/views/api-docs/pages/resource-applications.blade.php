@@ -41,8 +41,8 @@
 			    </table>
 			 </div>
 
-
-
+			@include('api-docs.bits.resource-auto-set-value', ['data' => $data])
+			
 			@include('api-docs.bits.resource-relationships', ['data' => $data])
 
 			@include('api-docs.bits.resource-examples', ['data' => $data])

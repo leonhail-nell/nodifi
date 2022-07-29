@@ -4,6 +4,8 @@ namespace App\Models\Application;
 
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Flex\Step;
+use App\Nodifi\Enum\Values\ApplicationStage;
+use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
@@ -39,15 +41,14 @@ class Application extends Model
      */
     protected $keyType = 'bigInteger';
 
-    /**
-     *  Setup model event hooks for guid.
-     */
     public static function boot()
     {
         parent::boot();
         self::creating(function ($model) {
             // Only generate a guid if one has not already been set
             $model->guid = blank($model->guid) ? (string) Str::uuid() : $model->guid;
+            $model->status = ApplicationStatus::draft()->value;
+            $model->stage = ApplicationStage::active()->value;
         });
     }
 
