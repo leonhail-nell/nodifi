@@ -8,7 +8,6 @@ use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
 use BadMethodCallException;
 use Illuminate\Support\Str;
-use Ramsey\Uuid\Uuid;
 use Spatie\Enum\Phpunit\EnumAssertions;
 use Tests\TenantedTestCase;
 
@@ -17,10 +16,13 @@ class ApplicationTest extends TenantedTestCase
     /** @test */
     public function it_generates_a_guid_when_creating_a_new_application_record()
     {
+        Str::createUuidsUsing(fn () => 'aaaa-bbbbbb-cccccc-dddd');
+
         $application = Application::create();
 
-        $this->assertNotNull($application->guid);
-        $this->assertTrue(Uuid::isValid($application->guid));
+        $this->assertSame('aaaa-bbbbbb-cccccc-dddd', $application->guid);
+
+        Str::createUuidsNormally();
     }
 
     /** @test */
