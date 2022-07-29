@@ -5,6 +5,9 @@
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
+use App\Nodifi\Enum\Values\ApplicationStage;
+use App\Nodifi\Enum\Values\ApplicationStatus;
+use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Service;
 use App\Nodifi\Services\CalculateService;
 use Faker\Generator as Faker;
@@ -42,15 +45,15 @@ $factory->state(Application::class, 'grouped', function () {
 });
 
 $factory->state(Application::class, 'target-lender', [
-    'target' => 'Lender',
-    'status' => 'Draft',
-    'stage'  => 'Active',
+    'target' => ApplicationTarget::lender(),
+    'status' => ApplicationStatus::draft(),
+    'stage'  => ApplicationStage::active(),
 ]);
 
 $factory->state(Application::class, 'target-assister', [
-    'target' => 'Assister',
-    'status' => 'Draft',
-    'stage'  => 'Active',
+    'target' => ApplicationTarget::assister(),
+    'status' => ApplicationStatus::draft(),
+    'stage'  => ApplicationStage::active(),
 ]);
 
 $factory
