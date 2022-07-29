@@ -6,7 +6,6 @@ use App\Http\Controllers\Api\LenderApiController;
 use App\Models\Application\Application;
 use App\Models\Application\Lender;
 use App\Models\Application\LenderQuoteAlgorithm;
-use App\Models\Application\LenderSubmission;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
@@ -20,6 +19,7 @@ class LenderSubmitService extends Service
 {
     protected $name = 'lender-submit';
     protected $dispatchEvent = true;
+    protected ?Application $application;
 
     protected function runService()
     {
@@ -73,10 +73,13 @@ class LenderSubmitService extends Service
 
     private function createLenderSubmission()
     {
-        LenderSubmission::make(['active' => 1])
-                ->application()->associate($this->application)
-                ->lender()->associate(Lender::fromQuoteAlgorithmSlug($this->data('data.lender')))
-                ->save();
+        $this
+            ->application
+            ->lenderSubmissions()->make([
+                'active' => 1,
+            ])
+            ->lender()->associate(Lender::fromQuoteAlgorithmSlug($this->data('data.lender')))
+            ->save();
     }
 
     private function checkActiveLenderSubmission()
