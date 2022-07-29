@@ -242,7 +242,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertJson([
-                'errors' => ['lender' => ['The lender field is required.']],
+                'errors' => ['lender' => ['The lender field is required when target is Lender.']],
             ])
             ->assertStatus(422);
 

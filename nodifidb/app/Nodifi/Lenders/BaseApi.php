@@ -195,10 +195,11 @@ abstract class BaseApi
     protected function saveResponse(array $response, string $responseId)
     {
         if (! empty($response)) {
-            $this->application->getActiveLenderSubmissionFromLenderSlug($this->lenderSlug)->first()->update([
-                    'external_reference' => $responseId,
-                    'external_data' => $response,
-                ]);
+            $lenderSubmission = $this->application->getActiveLenderSubmissionFromLenderSlug($this->lenderSlug)->first();
+            $lenderSubmission->update([
+                'external_reference' => $responseId,
+                'external_data' => $response,
+            ]);
         } else {
             Log::error('Unable to save external reference and external data', [
                 'lender' => $this->lenderSlug,

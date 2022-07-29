@@ -238,6 +238,14 @@ $factory
     });
 
 $factory
+    ->state(Application::class, 'with-lenderSubmissions', fn () => [])
+    ->afterCreatingState(Application::class, 'with-lenderSubmissions', function (Application $application) {
+        $application->lenderSubmissions()->save(
+            FactoryHelpers::factory('lender-submissions')->make()
+        );
+    });
+
+$factory
     ->state(Application::class, 'with-inactive-lenderSubmissions-now-finance', fn () => [])
     ->afterCreatingState(Application::class, 'with-inactive-lenderSubmissions-now-finance', function (Application $application) {
         $application->lenderSubmissions()->save(
