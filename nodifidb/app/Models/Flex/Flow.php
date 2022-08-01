@@ -138,6 +138,13 @@ class Flow extends FlexModel
                 'on-request-completed-flow'   => $redirect->on_request_completed_flow ?? null,
             ];
 
+            // if the on_event_flow has value it means this is the new implementation
+            // so we jus overwrite the values of redirects
+            if (!empty( $redirect->on_event_flow)) {
+                $config['flow']['redirect'] = $redirect->on_event_flow;
+            }
+    
+
             $steps = $flow->steps()->orderBy('index')->get();
 
             foreach ($steps as $step) {
