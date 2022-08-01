@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Http\Helpers\DataHelpers;
 use App\Models\Application\Application;
+use App\Nodifi\Enum\Values\ApplicationStage;
+use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Traits\EmailData;
 use Exception;
 use Illuminate\Support\Arr;
@@ -645,16 +647,6 @@ class SalesforceDataController extends Controller
 
                 self::sendEmailSFError($error, 'Create');
 
-                if ($sf_object === 'Lead' && $application instanceof Application) {
-                    
-                    // update application target
-                    $application->update(['stage' => 'Submission to Target Failed']);
-
-                    // reset the assister sub active into 0
-                    $application->assisterSubmissions()->active()->update(['active' => 0]);
-                   
-                }
-
                 Log::error('Exception Error: Create Salesforce Data Error (SF Object: '.$sf_object.')', $error);
 
                 return $error;
@@ -694,16 +686,6 @@ class SalesforceDataController extends Controller
                 ];
 
                 self::sendEmailSFError($error, 'Update');
-
-                if ($sf_object === 'Lead' && $application instanceof Application) {
-
-                    // update application target
-                    $application->update(['stage' => 'Submission to Target Failed']);
-
-                    // reset the assister sub active into 0
-                    $application->assisterSubmissions()->active()->update(['active' => 0]);
-
-                }
 
                 Log::info('Exception Error: Update Salesforce Data Error (SF Object: '.$sf_object.')', $error);
 

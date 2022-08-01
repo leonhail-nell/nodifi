@@ -23,7 +23,17 @@ $factory->state(AssisterSubmission::class, 'with-application', function (Faker $
     ];
 });
 
-$factory->state(AssisterSubmission::class, 'active-lender', ['active' => 1]);
+$factory->state(AssisterSubmission::class, 'active', function (Faker $faker) {
+    return [
+        'active' => 1,
+    ];
+});
+
+$factory->state(AssisterSubmission::class, 'inactive', function (Faker $faker) {
+    return [
+        'active' => 0,
+    ];
+});
 
 $factory
     ->state(AssisterSubmission::class, 'null', [])

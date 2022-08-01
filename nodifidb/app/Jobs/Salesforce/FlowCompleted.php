@@ -14,6 +14,8 @@ use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Log;
 use App\Events\Application\Submitted as AppSubmitted;
+use App\Nodifi\Enum\Values\ApplicationStage;
+use App\Nodifi\Enum\Values\ApplicationStatus;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Str;
@@ -123,18 +125,14 @@ class FlowCompleted implements ShouldQueue
 
         $sf_object_id = $this->salesforce->insertSalesforceObj('Lead', array_merge($leadDataJSON,$leadData), $this->application);
 
-        if (is_null($sf_object_id)) return;
+        if (is_array($sf_object_id)) $this->failed();
 
         Log::info('Created Lead Record in Salesforce. ', [
             'application_id' => $this->application->id, 
             'sf_lead_id' => $sf_object_id
         ]);
 
-        $this->externalData = ['sf-lead' => $sf_object_id, 'sf-application-number' => $this->salesforce->fetchLeadEnquiryNumber($sf_object_id)];
-
-        $this->assisterSub->update(['external_reference' => $sf_object_id, 'external_data' => $this->externalData ]);
-
-        $this->application->update(['status' => 'Review', 'stage' => 'Application Review']);
+        $this->success($sf_object_id);
 
         return $sf_object_id;
     }
@@ -153,8 +151,10 @@ class FlowCompleted implements ShouldQueue
             $sf_file_note_id = $this->salesforce->insertSalesforceObj('File_Note__c', $fileNoteData, $this->application);
 
             if (!blank($sf_file_note_id)) {
-                $this->externalData['sf-file-note'] = $sf_file_note_id;
-                $this->assisterSub->update(['external_data' => $this->externalData]);
+
+                $this->assisterSub->update([
+                    'external_data' => data_set($this->externalData, 'sf-file-note' , $sf_file_note_id) 
+                ]);
                 
                 Log::info('Created File Note in Salesforce. ', [
                     'application_id' => $this->application->id, 
@@ -174,8 +174,9 @@ class FlowCompleted implements ShouldQueue
         $sf_fe_submission_id = $this->salesforce->insertSalesforceObj('Frontend_Submission__c', $feSubmissionData, $this->application);
 
         if (!blank($sf_fe_submission_id)) {
-            $this->externalData['sf-frontend-submission'] = $sf_fe_submission_id;
-            $this->assisterSub->update(['external_data' => $this->externalData]);
+            $this->assisterSub->update([
+                'external_data' => data_set($this->externalData, 'sf-frontend-submission' , $sf_fe_submission_id) 
+            ]);
             
             Log::info('Created FE Submission Record. ', [
                 'application_id' => $this->application->id , 
@@ -202,9 +203,9 @@ class FlowCompleted implements ShouldQueue
 
         if (!blank($sf_file_note_id) && !is_array($sf_file_note_id)) {
 
-            $this->externalData['sf-file-note'] = $sf_file_note_id;
-
-            $this->assisterSub->update(['external_data' => $this->externalData ]);
+            $this->assisterSub->update([
+                'external_data' => data_set($this->externalData, 'sf-file-note' , $sf_file_note_id) 
+            ]);
 
             Log::info('Updated File Note in Salesforce.', [
                 'application_id' => $this->application->id, 
@@ -241,15 +242,11 @@ class FlowCompleted implements ShouldQueue
     {
         $leadDataJSON = Arr::except($leadDataJSON, ['Stage_c', 'Status']);
 
-        if (is_null(data_get($leadData, 'Id'))) return;
+        if (is_null(data_get($leadData, 'Id'))) $this->failed();
         
         $this->salesforce->updateSalesforceObj('Lead', array_merge($leadDataJSON,$leadData), $this->application);
 
-        $this->externalData = ['sf-lead' => data_get($leadData, 'Id'), 'sf-application-number' => $this->salesforce->fetchLeadEnquiryNumber(data_get($leadData, 'Id'))];
-
-        $this->assisterSub->update(['external_reference' => data_get($leadData, 'Id'), 'external_data' => $this->externalData ]);
-
-        if ( is_null($this->application->status) || ($this->application->status == 'Draft') ) $this->application->update(['status' => 'Review', 'stage' => 'Application Review']);
+        $this->success(data_get($leadData, 'Id'));
 
         Log::info('Updated Lead Record. ', [
             'application_id' => $this->application->id,
@@ -276,5 +273,31 @@ class FlowCompleted implements ShouldQueue
         }
 
         return [$leadDataJSON, $fileNoteBody ?? null, $finalJSONList];
+    }
+
+    public function success(string $sfObjectId)
+    {
+        $this->externalData = [
+            'sf-lead' => $sfObjectId, 
+            'sf-application-number' => $this->salesforce->fetchLeadEnquiryNumber($sfObjectId)
+        ];
+
+        $this->assisterSub->update([
+            'external_reference' => $sfObjectId, 
+            'external_data' => $this->externalData
+        ]);
+
+        $this->application->update([
+            'status' => ApplicationStatus::review()->value,
+            'stage' => ApplicationStage::applicationReview()->value
+        ]);
+    }
+
+    public function failed(): void
+    {
+       $this->application->update([
+            'status' => ApplicationStatus::draft()->value,
+            'stage' => ApplicationStage::submissionToTargetFailed()->value
+        ]);
     }
 }
