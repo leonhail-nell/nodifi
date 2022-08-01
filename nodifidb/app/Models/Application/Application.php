@@ -78,7 +78,8 @@ class Application extends Model
         'approval_date'             => 'integer',
         'closed_date'               => 'integer',
         'approval_condition'        => 'integer',
-        'settlement_docs_req'       => 'datetime',
+        'settlement_docs_req'       => 'string',
+        'created_at'                => 'datetime',
         'updated_at'                => 'datetime',
         'archived_at'               => 'datetime',
     ];
