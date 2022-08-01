@@ -118,9 +118,7 @@ class FlowSeeder extends Seeder
             // flow.redirect
 
             if (array_key_exists('redirect', $data['config']['flow'])) {
-                // * the properties on the redirect are fields on the redirect resource
-                // $redirect = $flow->redirect()->create(DataHelpers::arrayKeysToCase($data['config']['flow']['redirect'], 'snake'));
-                // * In the newimplementation value in redirect config will be save as json data in the new field
+                // Value in redirect config will be saved as json data in the new field
                 $flow->redirect()->create(['on_event_flow' => $data['config']['flow']['redirect']]);
             }
 
