@@ -643,9 +643,19 @@ class Application extends Model
                 (! is_null($this->primaryBusiness()) ? 'businesses' : null);
     }
 
+    public function primaryApplicantName()
+    {
+        return ! is_null($this->primaryApplicant()) ? $this->primaryApplicant()->first_name.' '.$this->primaryApplicant()->last_name : null;
+    }
+
     public function loanAmount()
     {
         return $this->loan->requested_required_loan_amount ?? 0;
+    }
+
+    public function appLoanType()
+    {
+        return $this->loan->loan_type ?? null;
     }
 
     public function getlastFlowStep()
