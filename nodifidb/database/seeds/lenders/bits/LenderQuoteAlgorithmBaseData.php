@@ -6,10 +6,12 @@
  *
  * IMPORTANT!
  *
- * DO NOT change 'slug' once records are seeded on production
+ * slug
+ * - DO NOT change 'slug' once records are seeded on production
  * - Changing 'slug' value WILL BREAK references in the seeding and in API client consumption).
  *
- *
+ * lender_slug
+ * - The lender-quote-algorithm record will be related to the lender where lenders.slug == lender_slug
  *
  */
 
