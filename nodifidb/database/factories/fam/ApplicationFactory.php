@@ -262,6 +262,22 @@ $factory
     });
 
 $factory
+    ->state(Application::class, 'with-active-lenderSubmissions-not-now-finance', fn () => [])
+    ->afterCreatingState(Application::class, 'with-active-lenderSubmissions-not-now-finance', function (Application $application) {
+        $application->lenderSubmissions()->save(
+            FactoryHelpers::factory('lender-submissions')->state('active-lender-not-now-finance')->make()
+        );
+    });
+
+$factory
+    ->state(Application::class, 'with-active-lenderSubmissions-snow-capital', fn () => [])
+    ->afterCreatingState(Application::class, 'with-active-lenderSubmissions-snow-capital', function (Application $application) {
+        $application->lenderSubmissions()->save(
+            FactoryHelpers::factory('lender-submissions')->state('active-lender-snow-capital')->make()
+        );
+    });
+
+$factory
     ->state(Application::class, 'with-assisterSubmissions', fn () => [])
     ->afterCreatingState(Application::class, 'with-assisterSubmissions', function (Application $application) {
         $application->assisterSubmissions()->save(

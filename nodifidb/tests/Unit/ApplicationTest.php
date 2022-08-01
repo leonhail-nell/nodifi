@@ -9,6 +9,7 @@ use App\Nodifi\Enum\Values\ApplicationTarget;
 use BadMethodCallException;
 use Illuminate\Support\Str;
 use Spatie\Enum\Phpunit\EnumAssertions;
+use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class ApplicationTest extends TenantedTestCase
@@ -231,5 +232,40 @@ class ApplicationTest extends TenantedTestCase
                 'target' => 'This is totally invalid',
             ]);
         });
+    }
+
+    /**
+     * @test
+     * @dataProvider lenderProvider
+     */
+    public function it_gets_active_corresponding_lender_submission(string $lenderSlug, string $state, int $assertion, array $lenderData)
+    {
+        if (! empty($lenderData)) {
+            $lender = FactoryHelpers::factory('lenders')->create($lenderData);
+            FactoryHelpers::factory('lender-quote-algorithms')->create([
+                'slug' => $lenderSlug,
+            ])->lender()->associate($lender)->save();
+        }
+
+        $application = FactoryHelpers::factory('applications')->state($state)->create();
+
+        $this->assertEquals($assertion, $application->getActiveLenderSubmissionFromLenderSlug($lenderSlug)->count());
+    }
+
+    public function lenderProvider(): iterable
+    {
+        yield 'Not Now Finance' => ['api-personal-not-now-finance', 'with-active-lenderSubmissions-not-now-finance', 1, [
+                                        'name' => 'Not Now Finance',
+                                        'slug' => 'not-now-finance',
+                                        'logo' => 'lender-logo-not-nowfinance',
+                                    ]];
+
+        yield 'Snow Capital'    => ['api-personal-snow-capital', 'with-active-lenderSubmissions-snow-capital', 1, [
+                                        'name' => 'Snow Capital',
+                                        'slug' => 'snow-capital',
+                                        'logo' => 'lender-logo-snow-capital',
+                                    ]];
+
+        yield 'Now Finance'     => ['api-personal-now-finance', 'with-active-lenderSubmissions-now-finance', 1, []];
     }
 }

@@ -49,6 +49,20 @@ $factory->state(LenderSubmission::class, 'inactive-lender-now-finance', function
     ];
 });
 
+$factory->state(LenderSubmission::class, 'active-lender-not-now-finance', function (Faker $faker) {
+    return [
+        'lender_id' => Lender::fromQuoteAlgorithmSlug('api-personal-not-now-finance')->id,
+        'active' => 1,
+    ];
+});
+
+$factory->state(LenderSubmission::class, 'active-lender-snow-capital', function (Faker $faker) {
+    return [
+        'lender_id' => Lender::fromQuoteAlgorithmSlug('api-personal-snow-capital')->id,
+        'active' => 1,
+    ];
+});
+
 $factory
     ->state(LenderSubmission::class, 'null', [])
     ->afterMakingState(LenderSubmission::class, 'null', function (LenderSubmission $lenderSubmission) {

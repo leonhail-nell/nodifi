@@ -956,11 +956,8 @@ class Application extends Model
      */
     public function getActiveLenderSubmissionFromLenderSlug(string $lenderSlug): Collection
     {
-        $slug = str_replace(LenderQuoteAlgorithm::SLUG_PREFIXES, '', $lenderSlug);
-        $searchLenderSlug = current(explode('-', $slug));
-
         return $this->lenderSubmissions()->active()
-            ->whereHas('lender', fn ($query) => $query->where('slug', 'like', "%{$searchLenderSlug}%"))
+            ->where('lender_id',Lender::fromQuoteAlgorithmSlug($lenderSlug)->id)
             ->with('lender')
             ->get();
     }
