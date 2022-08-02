@@ -238,7 +238,7 @@ class ApplicationTest extends TenantedTestCase
      * @test
      * @dataProvider lenderProvider
      */
-    public function it_gets_active_corresponding_lender_submission(string $lenderSlug, string $state, int $assertion, array $lenderData)
+    public function it_gets_active_corresponding_lender_submission(string $lenderSlug, string $state, array $lenderData, array $assertion)
     {
         if (! empty($lenderData)) {
             $lender = FactoryHelpers::factory('lenders')->create($lenderData);
@@ -249,23 +249,42 @@ class ApplicationTest extends TenantedTestCase
 
         $application = FactoryHelpers::factory('applications')->state($state)->create();
 
-        $this->assertEquals($assertion, $application->getActiveLenderSubmissionFromLenderSlug($lenderSlug)->count());
+        $this->assertEquals($assertion['active-count'], $application->getActiveLenderSubmissionFromLenderSlug($lenderSlug)->count());
+        $this->assertSame($assertion['lender-name'], $application->getActiveLenderSubmissionFromLenderSlug($lenderSlug)->first()->lender->name);
     }
 
     public function lenderProvider(): iterable
     {
-        yield 'Not Now Finance' => ['api-personal-not-now-finance', 'with-active-lenderSubmissions-not-now-finance', 1, [
-                                        'name' => 'Not Now Finance',
-                                        'slug' => 'not-now-finance',
-                                        'logo' => 'lender-logo-not-nowfinance',
-                                    ]];
+        yield 'Not Now Finance' => ['api-personal-not-now-finance', 'with-active-lenderSubmissions-not-now-finance',
+                                        [
+                                            'name' => 'Not Now Finance',
+                                            'slug' => 'not-now-finance',
+                                            'logo' => 'lender-logo-not-nowfinance',
+                                        ],
+                                        [
+                                            'active-count' => 1,
+                                            'lender-name' => 'Not Now Finance',
+                                        ],
+                                    ];
 
-        yield 'Snow Capital'    => ['api-personal-snow-capital', 'with-active-lenderSubmissions-snow-capital', 1, [
-                                        'name' => 'Snow Capital',
-                                        'slug' => 'snow-capital',
-                                        'logo' => 'lender-logo-snow-capital',
-                                    ]];
+        yield 'Snow Capital'    => ['api-personal-snow-capital', 'with-active-lenderSubmissions-snow-capital',
+                                        [
+                                            'name' => 'Snow Capital',
+                                            'slug' => 'snow-capital',
+                                            'logo' => 'lender-logo-snow-capital',
+                                        ],
+                                        [
+                                            'active-count' => 1,
+                                            'lender-name' => 'Snow Capital',
+                                        ],
+                                    ];
 
-        yield 'Now Finance'     => ['api-personal-now-finance', 'with-active-lenderSubmissions-now-finance', 1, []];
+        yield 'Now Finance'     => ['api-personal-now-finance', 'with-active-lenderSubmissions-now-finance',
+                                        [],
+                                        [
+                                            'active-count' => 1,
+                                            'lender-name' => 'Now Finance',
+                                        ],
+                                    ];
     }
 }

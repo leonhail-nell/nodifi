@@ -957,7 +957,9 @@ class Application extends Model
     public function getActiveLenderSubmissionFromLenderSlug(string $lenderSlug): Collection
     {
         return $this->lenderSubmissions()->active()
-            ->where('lender_id',Lender::fromQuoteAlgorithmSlug($lenderSlug)->id)
+            ->join('lender_quote_algorithms as lqa', 'lqa.lender_id', '=', 'lender_submissions.lender_id')
+            ->where('lqa.slug', $lenderSlug)
+            ->select('lender_submissions.*')
             ->with('lender')
             ->get();
     }
