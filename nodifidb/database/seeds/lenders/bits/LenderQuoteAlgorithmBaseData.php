@@ -19,7 +19,7 @@ namespace Database\Seeds\Lenders\Bits;
 
 class LenderQuoteAlgorithmBaseData
 {
-    const LENDER_SLUG = [
+    const DATA = [
         [
             'slug' => 'nod-asset-angle',
             'lender_slug' => 'angle',
@@ -130,8 +130,8 @@ class LenderQuoteAlgorithmBaseData
         ],
     ];
 
-    public static function lenderSlugs()
+    public static function data()
     {
-        return self::LENDER_SLUG;
+        return self::DATA;
     }
 }
