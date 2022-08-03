@@ -3,9 +3,9 @@
 namespace App\Http\Helpers;
 
 use App\Http\Controllers\EmailController;
+use App\Models\Application\Application;
 use App\Models\Application\Lender;
 use App\Models\Application\Term;
-use App\Models\Flex\FlowStatus;
 
 class LenderHelpers
 {
@@ -77,10 +77,9 @@ class LenderHelpers
         return false;
     }
 
-    public static function getApplicationURL($application)
+    public static function getApplicationURL(Application $application)
     {
-        $flowStatus = FlowStatus::where('application_id', $application->id)
-        ->latest()->first();
+        $flowStatus = $application->flowStatuses()->latest()->first();
 
         // https://medezi.nodificloud.com/medezi/flows/lender-submission-plenti-2/2/2510543e-baf6-0ffb-62aa-ed347f01f325
 
