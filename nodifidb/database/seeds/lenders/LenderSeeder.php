@@ -13,10 +13,10 @@ class LenderSeeder extends Seeder
     {
         Log::debug('LenderSeeder: Start seed.');
 
-        $configLenders = LendersBaseData::lenders();
+        $configLenders = LendersBaseData::data();
         $this->seedLenders($configLenders);
 
-        $configLenderQuoteAlgo = LenderQuoteAlgorithmBaseData::lenderSlugs();
+        $configLenderQuoteAlgo = LenderQuoteAlgorithmBaseData::data();
         $this->seedLenderQuoteAlgorithms($configLenderQuoteAlgo);
 
         Log::debug('LenderSeeder: Seed complete.');
@@ -35,7 +35,7 @@ class LenderSeeder extends Seeder
 
     /**
      * This will seed the data in db. Update on exist and create if none
-     * This will associate lenders to lender quote algorithms.
+     * This will associate data to lender quote algorithms.
      */
     private function seedLenderQuoteAlgorithms($lenderQuoteAlgoData)
     {
