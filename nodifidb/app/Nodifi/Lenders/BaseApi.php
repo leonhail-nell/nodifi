@@ -145,7 +145,12 @@ abstract class BaseApi
                 $this->sendNotification($endpoint, $exception, $request);
             }
 
-            Log::error('Application ID: '.$this->application->id.' | '.$this->lender->name.' unable to run POST method: '.$exception->getMessage().' | Payload : '.$request['body']);
+            Log::error('Unable to submit to lender', [
+                'application' => $this->application->id,
+                'lender' => $this->lender->name,
+                'message' => $exception->getMessage(),
+                'payload' => $request['body'],
+            ]);
 
             return [
                 'code' => 500,
