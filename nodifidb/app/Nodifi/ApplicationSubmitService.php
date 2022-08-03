@@ -73,15 +73,15 @@ abstract class ApplicationSubmitService extends Service
                 'rule' => 'in:'.implode(',', ApplicationTarget::toValues()),
             ],
             'assister' => [
-                'required_if:target,Assister',
+                'required_if:target,'.ApplicationTarget::assister()->value,
                 Rule::exists(Assister::class, 'slug'),
             ],
             'flow' => [
-                'required_if:target,Assister',
+                'required_if:target,'.ApplicationTarget::assister()->value,
                 Rule::exists(Flow::class, 'slug'),
             ],
             'lender' => [
-                'required_if:target,Lender',
+                'required_if:target,'.ApplicationTarget::lender()->value,
                 Rule::exists(LenderQuoteAlgorithm::class, 'slug'),
             ],
         ])->validate();
