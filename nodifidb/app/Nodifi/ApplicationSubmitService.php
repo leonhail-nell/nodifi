@@ -30,7 +30,11 @@ abstract class ApplicationSubmitService extends Service
 
         $this->application = Resources::getClass('applications')::guid($this->data('data.application'));
 
-        abort_unless($this->application->accessible('update'), 403, 'Forbidden Access. You cannot submit this application to assister. You do not own nor have access to this application.');
+        abort_unless(
+            $this->application->accessible('update'),
+            403,
+            'Forbidden Access. You cannot submit this application to assister. You do not own nor have access to this application.'
+        );
 
         $this->qualify();
 
