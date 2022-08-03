@@ -10,7 +10,7 @@ class LenderSubmission extends Model
         'other_lender_name',
         'external_reference',
         'active',
-        'external_data'
+        'external_data',
     ];
 
     /**
@@ -37,6 +37,10 @@ class LenderSubmission extends Model
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'lender_submission_id';
 
+    const EVENTS = [
+        'submitted'   => 'run.lenderSubmit',
+    ];
+
     /*
     * ****************************************
     ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
@@ -48,7 +52,7 @@ class LenderSubmission extends Model
         return [
             'application'       => null,
             'lender'            => null,
-            'validations'       => null
+            'validations'       => null,
         ];
     }
 
@@ -58,7 +62,7 @@ class LenderSubmission extends Model
     {
         return $this->belongsTo('\App\Models\Application\Application');
     }
-    
+
     public function lender()
     {
         return $this->belongsTo('\App\Models\Application\Lender');
@@ -82,5 +86,10 @@ class LenderSubmission extends Model
     public function validations()
     {
         return $this->morphMany('\App\Models\Application\Validation', 'validatable');
+    }
+
+    public function scopeActive($query)
+    {
+        return $query->where('active', 1);
     }
 }

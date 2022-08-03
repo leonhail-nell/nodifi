@@ -3,9 +3,11 @@
 namespace App\Models\Application;
 
 use App\Http\Helpers\JsonApi\Resources;
+use App\Models\Concerns\CastsEnums;
 use App\Models\Flex\Step;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
+use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
@@ -14,6 +16,8 @@ use Illuminate\Support\Str;
 
 class Application extends Model
 {
+    use CastsEnums;
+
     protected $fillable = [
         'guid',
         'meta_data',
@@ -31,7 +35,7 @@ class Application extends Model
         'closed_date',
         'approval_condition',
         'settlement_docs_req',
-        'source_external_reference'
+        'source_external_reference',
     ];
 
     /**
@@ -47,8 +51,8 @@ class Application extends Model
         self::creating(function ($model) {
             // Only generate a guid if one has not already been set
             $model->guid = blank($model->guid) ? (string) Str::uuid() : $model->guid;
-            $model->status = ApplicationStatus::draft()->value;
-            $model->stage = ApplicationStage::active()->value;
+            $model->status = ApplicationStatus::draft();
+            $model->stage = ApplicationStage::active();
         });
     }
 
@@ -68,11 +72,8 @@ class Application extends Model
         'tnf'                       => 'integer',
         'hybrid_tnf'                => 'integer',
         'source_external_reference' => 'string',
-        'target'                    => 'string',
         'edited'                    => 'integer',
         'locked'                    => 'integer',
-        'status'                    => 'string',
-        'stage'                     => 'string',
         'credit_office_name'        => 'integer',
         'settlement_officer_name'   => 'integer',
         'settlement_date'           => 'integer',
@@ -142,7 +143,7 @@ class Application extends Model
             'eventLogs'      => 'event-logs',
             'commitments'    => null,
             'assisterSubmissions' => 'assister-submissions',
-            'lenderSubmissions' => 'lender-submissions'
+            'lenderSubmissions' => 'lender-submissions',
         ];
     }
 
@@ -160,6 +161,60 @@ class Application extends Model
     public function setMetaDataAttribute($value)
     {
         $this->attributes['meta_data'] = json_encode(json_encode($value));
+    }
+
+    /**
+     * @param  \App\Nodifi\Enum\Values\ApplicationStage|string|null  $stage
+     *
+     * @throws \BadMethodCallException
+     */
+    public function setStageAttribute($stage)
+    {
+        $this->attributes['stage'] = $this->setEnum(ApplicationStage::class, $stage);
+    }
+
+    /**
+     * @throws \BadMethodCallException
+     */
+    public function getStageAttribute(): ?ApplicationStage
+    {
+        return $this->getEnum(ApplicationStage::class, $this->attributes['stage']);
+    }
+
+    /**
+     * @param  \App\Nodifi\Enum\Values\ApplicationStatus|string|null  $status
+     *
+     * @throws \BadMethodCallException
+     */
+    public function setStatusAttribute($status)
+    {
+        $this->attributes['status'] = $this->setEnum(ApplicationStatus::class, $status);
+    }
+
+    /**
+     * @throws \BadMethodCallException
+     */
+    public function getStatusAttribute(): ?ApplicationStatus
+    {
+        return $this->getEnum(ApplicationStatus::class, $this->attributes['status']);
+    }
+
+    /**
+     * @param  \App\Nodifi\Enum\Values\ApplicationTarget|string|null  $target
+     *
+     * @throws \BadMethodCallException
+     */
+    public function setTargetAttribute($target)
+    {
+        $this->attributes['target'] = $this->setEnum(ApplicationTarget::class, $target);
+    }
+
+    /**
+     * @throws \BadMethodCallException
+     */
+    public function getTargetAttribute(): ?ApplicationTarget
+    {
+        return $this->getEnum(ApplicationTarget::class, $this->attributes['target']);
     }
 
     /**
@@ -357,12 +412,11 @@ class Application extends Model
     {
         return $this->hasMany('\App\Models\Application\AssisterSubmission');
     }
-    
+
     public function lenderSubmissions()
     {
         return $this->hasMany('\App\Models\Application\LenderSubmission');
     }
-
 
     /**
      * Return all members as a Collection (or just those specified in filter).
@@ -892,5 +946,21 @@ class Application extends Model
         }
 
         return $resource;
+    }
+
+    /**
+     * ! ATTENTION:
+     * * This is used by other classes. Please be aware when updating this function.
+     *
+     * * Please search for any other uses of this function.
+     */
+    public function getActiveLenderSubmissionFromLenderSlug(string $lenderSlug): ?LenderSubmission
+    {
+        return $this->lenderSubmissions()->active()
+            ->join('lender_quote_algorithms as lqa', 'lqa.lender_id', '=', 'lender_submissions.lender_id')
+            ->where('lqa.slug', $lenderSlug)
+            ->select('lender_submissions.*')
+            ->with('lender')
+            ->first();
     }
 }

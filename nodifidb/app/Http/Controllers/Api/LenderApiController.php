@@ -3,13 +3,22 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Jobs\LenderSubmitApplication as LenderSubmitApplicationJob;
+use App\Models\Application\Application;
 use App\Models\Application\Lender;
+use Illuminate\Support\Facades\App;
 
 class LenderApiController extends Controller
 {
     private const LENDERS_PATH = 'App\Nodifi\Lenders\\';
 
-    public function __construct($lenderSlug, $application, $class = 'RunQuote')
+    protected string $lenderSlug;
+
+    protected Application $application;
+
+    protected string $class;
+
+    public function __construct(string $lenderSlug, Application $application, string $class = 'RunQuote')
     {
         $this->lenderSlug = $lenderSlug;
         $this->application = $application;
@@ -30,9 +39,16 @@ class LenderApiController extends Controller
             return false;
         }
 
-        $lender = new $lenderClass($this->application, $this->lenderSlug);
+        if ($this->class == 'SubmitApplication') {
+            dispatch(new LenderSubmitApplicationJob($this->application, $this->lenderSlug, $lenderClass));
 
-        $lenderRes = $lender->run();
+            return;
+        }
+
+        $lenderRes = App::make($lenderClass, [
+            'application' => $this->application,
+            'lenderSlug' => $this->lenderSlug,
+        ])->run();
 
         if ($lenderRes) {
             $results[$this->lenderSlug] = $lenderRes;

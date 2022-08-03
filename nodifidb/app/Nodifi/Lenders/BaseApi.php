@@ -6,12 +6,14 @@ use App\Http\Controllers\EmailController;
 use App\Http\Helpers\LenderHelpers;
 use App\Models\Application\Application;
 use App\Models\Application\Lender;
-use App\Models\Application\LenderSubmission;
+use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Facades\NodifiData;
+use Exception;
 use GuzzleHttp\Client;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
+use RuntimeException;
 
 abstract class BaseApi
 {
@@ -30,7 +32,7 @@ abstract class BaseApi
     /**
      * List of endpoints you want to send a notification.
      */
-    protected array $notifEndpoints = [
+    protected array $notifyEndpoints = [
         'lenderApplication',
         'lenderApplication?version=v2',
         'get-quote',
@@ -78,6 +80,26 @@ abstract class BaseApi
 
     abstract protected function setPayload();
 
+    /**
+     * @throws \RuntimeException
+     */
+    protected function failed(string $reason): void
+    {
+        $this->application->update([
+            'stage' => ApplicationStage::submissionToTargetFailed()->value,
+        ]);
+
+        logger('Failed to submit application to lender', [
+            'application' => $this->application->guid,
+            'lender' => $this->lenderSlug,
+            'reason' => $reason,
+        ]);
+
+        throw new RuntimeException(
+            "Failed to submit application {$this->application->guid} to lender {$this->lenderSlug}. Reason: `{$reason}`."
+        );
+    }
+
     protected function setDefaultQuoteResponse()
     {
         $this->quoteResponse = [
@@ -103,7 +125,7 @@ abstract class BaseApi
         $url = $this->url.'/'.$endpoint;
 
         // * email sent to chris
-        if (config('app.env') == 'dev' && in_array($endpoint, $this->notifEndpoints)) {
+        if (app()->environment('dev') && in_array($endpoint, $this->notifyEndpoints)) {
             $nodifiURL = LenderHelpers::getApplicationURL($this->application);
 
             $emailData = [
@@ -121,16 +143,21 @@ abstract class BaseApi
         try {
             $response = $client->request('POST', $url, $request);
             $response = $response->getBody()->getContents();
-        } catch (\Exception $exception) {
-            if (config('app.env') != 'local' && in_array($endpoint, $this->notifEndpoints)) {
+        } catch (Exception $exception) {
+            if (! app()->isLocal() && in_array($endpoint, $this->notifyEndpoints)) {
                 $this->sendNotification($endpoint, $exception, $request);
             }
 
-            Log::error('Application ID: '.$this->application->id.' | '.$this->lender->name.' unable to run POST method: '.$exception->getMessage().' | Payload : '.$request['body']);
+            Log::error('Unable to submit to lender', [
+                'application' => $this->application->id,
+                'lender' => $this->lender->name,
+                'message' => $exception->getMessage(),
+                'payload' => $request['body'],
+            ]);
 
             return [
                 'code' => 500,
-                'message' => $this->lender->name.' unable to run. '.$exception->getMessage(),
+                'message' => "{$this->lender->name} unable to run. {$exception->getMessage()}",
             ];
         }
 
@@ -174,17 +201,16 @@ abstract class BaseApi
         return Validator::make($validatablePayload, $rules);
     }
 
-    protected function saveReferenceId($responseId)
+    protected function saveResponse(array $response, string $responseId)
     {
-        if (! empty($responseId)) {
-            $LenderSubmission = new LenderSubmission;
-            $LenderSubmission->application()->associate($this->application);
-            $LenderSubmission->lender()->associate($this->lender);
-            $LenderSubmission->active = 1;
-            $LenderSubmission->external_reference = $responseId ?? null;
-            $LenderSubmission->save();
+        if (! empty($response)) {
+            $lenderSubmission = $this->application->getActiveLenderSubmissionFromLenderSlug($this->lenderSlug);
+            $lenderSubmission->update([
+                'external_reference' => $responseId,
+                'external_data' => $response,
+            ]);
         } else {
-            Log::error('Unable to save external reference ID', [
+            Log::error('Unable to save external reference and external data', [
                 'lender' => $this->lenderSlug,
                 'application' => $this->application->id,
               ]);

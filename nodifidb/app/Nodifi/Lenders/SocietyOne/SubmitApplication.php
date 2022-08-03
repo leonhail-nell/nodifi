@@ -41,12 +41,12 @@ class SubmitApplication extends BaseApi
         $response = $this->post($this->request, $this->endpoint);
 
         if (is_array($response)) {
-            abort('400', $response['message']);
+            $this->failed($response['message']);
         }
 
         $response = json_decode($response, true);
 
-        $this->saveReferenceId($response['application']['applicationId'] ?? null);
+        $this->saveResponse($response, data_get($response, 'application.applicationId'));
 
     }
 

@@ -39,7 +39,7 @@ class SubmitApplication extends BaseApi
         $response = $this->post($this->request, $accessSeeker->endpoint);
         
         if (is_array($response)) {
-            abort('400', $response['message']);
+            $this->failed($response['message']);
         }
 
         $accessSeeker = json_decode($response, true);
@@ -53,16 +53,12 @@ class SubmitApplication extends BaseApi
         $response = $this->post($this->request, $this->endpoint);
 
         if (is_array($response)) {
-            abort('400', $response['message']);
-        } else {
-            $response = json_decode($response, true);
-            if (isset($response['message'])) {
-                abort('400', $response['message']);
-            } else {
-                $this->saveReferenceId($response['data']['pcr_id'] ?? null);
-            }
+            return $this->failed($response['message']);
         }
-
+        
+        $response = json_decode($response, true);
+        
+        $this->saveResponse($response, data_get($response, 'data.pcr_id'));
     }
 
     protected function setPayload()
@@ -90,7 +86,8 @@ class SubmitApplication extends BaseApi
             "privacy_consent_provided"=> $this->commit($this->commitments, $this->enums['privacy_consent_provided'][$this->appType]),
             "discretionary_expenses_acknowledgement"=> $this->commit($this->commitments, $this->enums['discretionary_expenses_acknowledgement'][$this->appType]),
             "electronic_communication_acknowledgement"=> $this->commit($this->commitments, $this->enums['electronic_communication_acknowledgement'][$this->appType]),
-            "equifax_ve_acknowledgement"=> $this->commit($this->commitments, $this->enums['equifax_ve_acknowledgement'][$this->appType]),
+            // "equifax_ve_acknowledgement"=> $this->commit($this->commitments, $this->enums['equifax_ve_acknowledgement'][$this->appType]),
+            "equifax_ve_acknowledgement"=> false,
 
             'partner_employed'=> $primaryApplicantInc->lender_now_finance_partner_employed,
             'accommodations_payed_by_partner'=> $accommodationPayedByPartner,
