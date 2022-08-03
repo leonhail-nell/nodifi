@@ -80,6 +80,9 @@ abstract class BaseApi
 
     abstract protected function setPayload();
 
+    /**
+     * @throws \RuntimeException
+     */
     protected function failed(string $reason): void
     {
         $this->application->update([
