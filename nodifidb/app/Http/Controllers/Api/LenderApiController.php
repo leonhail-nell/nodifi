@@ -46,9 +46,9 @@ class LenderApiController extends Controller
         }
 
         $lenderRes = App::make($lenderClass, [
-                        'application' => $this->application,
-                        'lenderSlug' => $this->lenderSlug,
-                    ])->run();
+            'application' => $this->application,
+            'lenderSlug' => $this->lenderSlug,
+        ])->run();
 
         if ($lenderRes) {
             $results[$this->lenderSlug] = $lenderRes;
