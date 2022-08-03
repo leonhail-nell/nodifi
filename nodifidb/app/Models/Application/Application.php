@@ -29,7 +29,8 @@ class Application extends Model
         'closed_date',
         'approval_condition',
         'settlement_docs_req',
-        'source_external_reference'
+        'source_external_reference',
+        'settlement_officer_name'
     ];
 
     /**
@@ -64,12 +65,12 @@ class Application extends Model
         'clone'                     => 'integer',
         'source_application_id'     => 'integer',
         'meta_data'                 => 'string',
-        'tnf'                       => 'integer',
-        'hybrid_tnf'                => 'integer',
+        'tnf'                       => 'boolean',
+        'hybrid_tnf'                => 'boolean',
         'source_external_reference' => 'string',
         'target'                    => 'string',
-        'edited'                    => 'integer',
-        'locked'                    => 'integer',
+        'edited'                    => 'boolean',
+        'locked'                    => 'boolean',
         'status'                    => 'string',
         'stage'                     => 'string',
         'credit_office_name'        => 'string',

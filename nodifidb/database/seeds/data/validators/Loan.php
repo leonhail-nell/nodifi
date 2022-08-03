@@ -1279,7 +1279,7 @@ return [
         'field_id' => '2-43', // actual_monthly_payments
         'validator' => 'Laravel',
         'data' => [
-            'rule' => 'integer',
+            'rule' => 'numeric',
         ],
     ],
     [
@@ -1532,6 +1532,42 @@ return [
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '125',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '2-38', // requested_payment_terms
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'max:50',
+        ],
+    ],
+    [
+        'id' => '126',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '2-44', // actual_payment_terms
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'max:50',
+        ],
+    ],
+    [
+        'id' => '127',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '2-41', // actual_payment_frequency
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'in:'.implode(',', config('values.limited_frequencies')),
         ],
     ],
 ];
