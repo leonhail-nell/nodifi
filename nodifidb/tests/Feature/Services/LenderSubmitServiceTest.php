@@ -442,6 +442,34 @@ class LenderSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
+    public function it_disallows_submitting_a_lender_application_when_the_user_is_guest()
+    {
+        Event::fake(TriggeredService::class);
+        Bus::fake(LenderSubmitApplication::class);
+
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')->states([
+            'owned',
+            'target-lender',
+            'with-loan-selected-lender-now-finance',
+        ])->create();
+
+        $this
+            ->postJson(route('run-service', 'lender-submit'), [
+                'data' => [
+                    'application' => $application->guid,
+                    'lender' => 'api-personal-now-finance',
+                ],
+            ], $this->authenticateAsGuest())
+            ->assertForbidden();
+
+        $this->assertTrue($application->lenderSubmissions()->doesntExist());
+
+        Event::assertNotDispatched(TriggeredService::class);
+        Bus::assertNotDispatched(LenderSubmitApplication::class);
+    }
+
+    /** @test */
     public function it_sets_application_target_to_lender_when_submitting_a_lender_application()
     {
         Event::fake(TriggeredService::class);
