@@ -32,7 +32,10 @@ class LenderQuoteAlgorithm extends Model
      * @var array
      */
     public const SLUG_PREFIXES = [
-        'nod-asset-', 'nod-personal-', 'api-asset-', 'api-personal-',
+        'nod-asset-',
+        'nod-personal-',
+        'api-asset-',
+        'api-personal-',
     ];
 
     /*
