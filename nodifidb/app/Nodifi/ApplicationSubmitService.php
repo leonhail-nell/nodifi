@@ -39,8 +39,8 @@ abstract class ApplicationSubmitService extends Service
         $this->qualify();
 
         $this->application->update([
-            'status' => ApplicationStatus::draft()->value,
-            'stage' => ApplicationStage::submittingToTarget()->value,
+            'status' => ApplicationStatus::draft(),
+            'stage' => ApplicationStage::submittingToTarget(),
             'target' => data_get($this->data, 'target'),
         ]);
 
