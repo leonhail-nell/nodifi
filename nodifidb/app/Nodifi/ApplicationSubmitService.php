@@ -52,14 +52,7 @@ abstract class ApplicationSubmitService extends Service
         ]);
     }
 
-    private function setTarget()
-    {
-        $this->data = $this->data('data');
-
-        return data_set($this->data, 'target', ucfirst(current(explode('-', $this->name))));
-    }
-
-    private function validate()
+    protected function validate()
     {
         $this->setTarget();
 
@@ -87,5 +80,12 @@ abstract class ApplicationSubmitService extends Service
         ])->validate();
 
         return $this;
+    }
+
+    private function setTarget()
+    {
+        $this->data = $this->data('data');
+
+        return data_set($this->data, 'target', ucfirst(current(explode('-', $this->name))));
     }
 }
