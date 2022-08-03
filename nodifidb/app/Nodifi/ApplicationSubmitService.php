@@ -20,6 +20,10 @@ abstract class ApplicationSubmitService extends Service
 
     public array $data;
 
+    abstract protected function qualify();
+
+    abstract protected function submit();
+
     protected function runService()
     {
         $this->validate();
@@ -79,8 +83,4 @@ abstract class ApplicationSubmitService extends Service
 
         return $this;
     }
-
-    abstract protected function qualify();
-
-    abstract protected function submit();
 }
