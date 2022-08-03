@@ -22,16 +22,25 @@ use App\Models\Application\Application;
  */
 class AssisterSubmitServiceTest extends TenantedTestCase
 {
-    // /** @test */
+    /** @test */
     public function it_can_submit_assister_to_an_application()
     {   
-        Bus::fake(FlowCompleted::class);
         Event::fake(TriggeredService::class);
 
         $application = FactoryHelpers::factory('applications')->states([
             'with-flowStatuses', 
-            'target-assister'
+            'target-assister', 
+            'consumer-individual'
         ])->create();
+
+        $data = [
+            'data' => [
+                'type' => 'application', 'id' => $application->id   
+            ]];
+        
+        $this->app->bind(MappingService::class, fn ($app, $data) => new FakeMappingService($data));
+
+        $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
 
         $this
         ->postJson(route('run-service', 'assister-submit'), [
@@ -47,22 +56,31 @@ class AssisterSubmitServiceTest extends TenantedTestCase
 
         Event::assertDispatched(TriggeredService::class, function (TriggeredService $e) use ($application) {
             return $e->eventName === 'run.assisterSubmit' && $e->application->is($application);
-        });    
-
-        Bus::assertDispatched(FlowCompleted::class, function (FlowCompleted $job) use ($application) {
-            return $job->application->id === $application->id;
-                // && $job->application->status == 'Review'
-                // && $job->application->stage == 'Application Review';
         });
+
+        tap($application->assisterSubmissions()->active()->first(), function (AssisterSubmission $assisterSubmission) {
+            $this->assertSame("fake-sf-id", $assisterSubmission->external_reference);
+            $this->assertArrayHasKey('sf-lead',$assisterSubmission->external_data);
+            $this->assertArrayHasKey('sf-application-number',$assisterSubmission->external_data);
+        });
+
+        tap($application->fresh(), function (Application $application) {
+            $this->assertSame(ApplicationStatus::review()->value, $application->status);
+            $this->assertSame(ApplicationStage::applicationReview()->value, $application->stage);
+        });
+
     }
 
-    // /** @test */
+    /** @test */
     public function it_disallows_submitting_to_assister_with_non_existing_assister_slug()
     {
         Bus::fake(FlowCompleted::class);
         Event::fake([TriggeredService::class]);
         
-        $application = FactoryHelpers::factory('applications')->states(['with-flowStatuses', 'target-assister'])->create();
+        $application = FactoryHelpers::factory('applications')->states([
+            'with-flowStatuses', 
+            'target-assister'
+        ])->create();
 
         $this
         ->postJson(route('run-service', 'assister-submit'), [
@@ -78,7 +96,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         Bus::assertNotDispatched(FlowCompleted::class);
     }
 
-    // /** @test */
+    /** @test */
     public function it_disallows_submitting_to_assister_with_non_existing_application()
     {
         Bus::fake(FlowCompleted::class);
@@ -98,13 +116,16 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         Bus::assertNotDispatched(FlowCompleted::class);
     }
 
-    // /** @test */
+    /** @test */
     public function it_disallows_submitting_to_assister_with_existing_active_assister_submission()
     {
         Bus::fake(FlowCompleted::class);
         Event::fake(TriggeredService::class);
 
-        $application = FactoryHelpers::factory('applications')->states(['with-flowStatuses', 'target-assister'])->create();
+        $application = FactoryHelpers::factory('applications')->states([
+            'with-flowStatuses', 
+            'target-assister'
+        ])->create();
 
         FactoryHelpers::factory('assister-submissions')->state('active')->create([
             'assister_id' => 1
@@ -126,13 +147,16 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         Bus::assertNotDispatched(FlowCompleted::class);
     }
 
-    // /** @test */
+    /** @test */
     public function it_does_create_a_new_assister_submission()
     {
         Bus::fake(FlowCompleted::class);
         Event::fake(TriggeredService::class);
 
-        $application = FactoryHelpers::factory('applications')->states(['with-flowStatuses', 'target-assister'])->create();
+        $application = FactoryHelpers::factory('applications')->states([
+            'with-flowStatuses', 
+            'target-assister'
+        ])->create();
 
         $this
         ->postJson(route('run-service', 'assister-submit'), [
@@ -144,7 +168,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         ], $this->authenticateAs($this->resolveActor('admin')))
         ->assertStatus(200);
 
-        $this->assertTrue($application->assisterSubmissions()->active()->exists());   
+        $this->assertEquals(1, $application->assisterSubmissions()->active()->count());
 
         Event::assertDispatched(TriggeredService::class, function (TriggeredService $e) use ($application) {
             return $e->eventName === 'run.assisterSubmit' && $e->application->is($application);
@@ -152,18 +176,19 @@ class AssisterSubmitServiceTest extends TenantedTestCase
 
         Bus::assertDispatched(FlowCompleted::class, function (FlowCompleted $job) use ($application) {
             return $job->application->id === $application->id;
-                // && $job->application->status->isDraft()
-                // && $job->application->stage->isSubmittingToTarget();
         });
     }
 
-    // /** @test */
-    public function it_does_updates_stage_of_the_application_upon_submission()
+    /** @test */
+    public function it_will_update_status_and_stage_while_service_is_running()
     {
         Bus::fake(FlowCompleted::class);
         Event::fake(TriggeredService::class);
 
-        $application = FactoryHelpers::factory('applications')->states(['with-flowStatuses', 'target-assister'])->create();
+        $application = FactoryHelpers::factory('applications')->states([
+            'with-flowStatuses', 
+            'target-assister'
+        ])->create();
 
         $this
         ->postJson(route('run-service', 'assister-submit'), [
@@ -182,19 +207,23 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         });    
 
         Bus::assertDispatched(FlowCompleted::class, function (FlowCompleted $job) use ($application) {
-            return $job->application->id === $application->id;
-                // && $job->application->status == 'Review'
-                // && $job->application->stage == 'Application Review';
+            return $job->application->id === $application->id
+                && $job->application->status == ApplicationStatus::draft()->value
+                && $job->application->stage == ApplicationStage::submittingToTarget()->value;
         });
     }
 
-    // /** @test */
-    public function it_disallows_submitting_to_assister_the_user_cannot_access()
+    /** @test */
+    public function it_disallows_submitting_to_assister_if_guest_user()
     {
         Bus::fake(FlowCompleted::class);
         Event::fake(TriggeredService::class);
 
-        $application = FactoryHelpers::factory('applications')->states(['with-flowStatuses','target-assister', 'owned'])->create();
+        $application = FactoryHelpers::factory('applications')->states([
+            'with-flowStatuses',
+            'target-assister', 
+            'owned'
+        ])->create();
 
         $this
         ->postJson(route('run-service', 'assister-submit'), [
@@ -203,15 +232,15 @@ class AssisterSubmitServiceTest extends TenantedTestCase
                 'assister' => "nodifi-referral-hub",
                 'flow' => $application->flowStatuses[0]->flow->slug
             ],
-        ], $this->authenticateAs($this->resolveActor('user')))
+        ], $this->authenticateAsGuest())
         ->assertForbidden();
 
         Event::assertNotDispatched(TriggeredService::class);
         Bus::assertNotDispatched(FlowCompleted::class);
     }
 
-    // /** @test */
-    public function it_will_not_update_status_and_stage_if_invalid_application()
+    /** @test */
+    public function it_will_not_update_status_and_stage_if_applications_target_is_not_set()
     {
         Bus::fake(FlowCompleted::class);
         Event::fake(TriggeredService::class);
@@ -228,20 +257,23 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         ], $this->authenticateAs($this->resolveActor('admin')))
         ->assertStatus(422);
 
-        $this->assertFalse($application->where('status', 'Draft')->where('stage', 'Submitting to Target')->exists());
+        $this->assertFalse($application->where('status',  ApplicationStatus::draft()->value)->where('stage', ApplicationStage::submittingToTarget()->value)->exists());
 
         Event::assertNotDispatched(TriggeredService::class);
         Bus::assertNotDispatched(FlowCompleted::class);
 
     }
 
-    // /** @test */
+    /** @test */
     public function it_disallows_submitting_to_assister_with_non_related_flow()
     {
         Bus::fake(FlowCompleted::class);
         Event::fake(TriggeredService::class);
 
-        $application = FactoryHelpers::factory('applications')->states(['with-flowStatuses', 'target-assister'])->create();
+        $application = FactoryHelpers::factory('applications')->states([
+            'with-flowStatuses', 
+            'target-assister'
+        ])->create();
 
         $this
         ->postJson(route('run-service', 'assister-submit'), [
@@ -257,13 +289,16 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         Bus::assertNotDispatched(FlowCompleted::class);
     }
 
-    // /** @test */
+    /** @test */
     public function it_requires_an_assister_to_submit_the_assister()
     {
         Bus::fake(FlowCompleted::class);
         Event::fake(TriggeredService::class);
 
-        $application = FactoryHelpers::factory('applications')->states(['with-flowStatuses', 'target-assister'])->create();
+        $application = FactoryHelpers::factory('applications')->states([
+            'with-flowStatuses', 
+            'target-assister'
+        ])->create();
 
         $this
         ->postJson(route('run-service', 'assister-submit'), [
@@ -278,13 +313,16 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         Bus::assertNotDispatched(FlowCompleted::class);
     }
 
-    // /** @test */
+    /** @test */
     public function it_requires_a_flow_to_submit_the_assister()
     {
         Bus::fake(FlowCompleted::class);
         Event::fake(TriggeredService::class);
 
-        $application = FactoryHelpers::factory('applications')->states(['with-flowStatuses', 'target-assister'])->create();
+        $application = FactoryHelpers::factory('applications')->states([
+            'with-flowStatuses', 
+            'target-assister'
+        ])->create();
 
         $this
         ->postJson(route('run-service', 'assister-submit'), [
@@ -299,13 +337,16 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         Bus::assertNotDispatched(FlowCompleted::class);
     }
 
-    // /** @test */
+    /** @test */
     public function it_requires_an_application_to_submit_the_assister()
     {
         Bus::fake(FlowCompleted::class);
         Event::fake(TriggeredService::class);
 
-        $application = FactoryHelpers::factory('applications')->states(['with-flowStatuses', 'target-assister'])->create();
+        $application = FactoryHelpers::factory('applications')->states([
+            'with-flowStatuses', 
+            'target-assister'
+        ])->create();
 
         $this
         ->postJson(route('run-service', 'assister-submit'), [
@@ -325,13 +366,17 @@ class AssisterSubmitServiceTest extends TenantedTestCase
     {   
         Event::fake(TriggeredService::class);
 
-        $application = FactoryHelpers::factory('applications')->states(['with-flowStatuses', 'target-assister', 'consumer-individual'])->create();
+        $application = FactoryHelpers::factory('applications')->states([
+            'with-flowStatuses', 
+            'target-assister', 
+            'consumer-individual'
+        ])->create();
 
         $data = ['data' => ['type' => 'application', 'id' => $application->id]];
         
         $this->app->bind(MappingService::class, fn ($app, $data) => new FakeMappingService($data));
 
-        $this->app->bind(SalesforceDataController::class, fn ($app, $data) => new FakeSalesforceController(true));
+        $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
 
         $this
         ->postJson(route('run-service', 'assister-submit'), [
@@ -367,13 +412,17 @@ class AssisterSubmitServiceTest extends TenantedTestCase
     {   
         Event::fake(TriggeredService::class);
 
-        $application = FactoryHelpers::factory('applications')->states(['with-flowStatuses', 'target-assister', 'consumer-individual'])->create();
+        $application = FactoryHelpers::factory('applications')->states([
+            'with-flowStatuses', 
+            'target-assister', 
+            'consumer-individual'
+        ])->create();
 
         $data = ['data' => ['type' => 'application', 'id' => $application->id]];
         
         $this->app->bind(MappingService::class, fn ($app, $data) => new FakeMappingService($data));
 
-        $this->app->bind(SalesforceDataController::class, fn ($app) => new FakeSalesforceController(false));
+        $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(false));
 
         $this
         ->postJson(route('run-service', 'assister-submit'), [
