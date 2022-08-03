@@ -46,7 +46,8 @@ abstract class ApplicationSubmitService extends Service
 
         $this->submit();
 
-        Log::info('Application submitted to '.data_get($this->data, 'target'), [
+        Log::info('Application submitted', [
+            'target' => data_get($this->data, 'target'),
             'request' => $this->data,
         ]);
     }
