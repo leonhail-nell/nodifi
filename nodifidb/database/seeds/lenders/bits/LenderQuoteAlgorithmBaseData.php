@@ -98,7 +98,7 @@ class LenderQuoteAlgorithmBaseData
         ],
         [
             'slug' => 'nod-asset-morris',
-            'lender_slug' => 'resimac',
+            'lender_slug' => 'morris',
         ],
         [
             'slug' => 'nod-personal-wisr',
