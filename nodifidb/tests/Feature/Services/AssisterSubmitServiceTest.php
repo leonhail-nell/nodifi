@@ -7,11 +7,15 @@ use App\Jobs\Salesforce\FlowCompleted;
 use App\Models\Application\AssisterSubmission;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
+use App\Nodifi\Services\MappingService;
 use Illuminate\Support\Facades\Event;
 use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 use Illuminate\Support\Facades\Bus;
-use Tests\Fakes\Nodifi\Assisters\MappingService as FakeMappingService;
+use Tests\Fakes\Nodifi\Salesforce\FakeSalesforceController;
+use Tests\Fakes\Nodifi\Salesforce\FakeMappingService;
+use App\Http\Controllers\SalesforceDataController;
+use App\Models\Application\Application;
 
 /**
  * @group Services
@@ -317,15 +321,17 @@ class AssisterSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_should_not_call_the_orig_mapping_service()
-    {
+    public function it_will_update_the_status_and_target_if_submission_is_successful()
+    {   
         Event::fake(TriggeredService::class);
-        
-        $this->app->bind(MappingService::class, function ($application) {
-            return new FakeMappingService(['data' => ['type' => $application, 'id' => 46]]);
-        });
 
-        $application = FactoryHelpers::factory('applications')->states(['with-flowStatuses', 'target-assister'])->create();
+        $application = FactoryHelpers::factory('applications')->states(['with-flowStatuses', 'target-assister', 'consumer-individual'])->create();
+
+        $data = ['data' => ['type' => 'application', 'id' => $application->id]];
+        
+        $this->app->bind(MappingService::class, fn ($app, $data) => new FakeMappingService($data));
+
+        $this->app->bind(SalesforceDataController::class, fn ($app, $data) => new FakeSalesforceController(true));
 
         $this
         ->postJson(route('run-service', 'assister-submit'), [
@@ -337,7 +343,58 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         ], $this->authenticateAs($this->resolveActor('admin')))
         ->assertOk();
 
-        //assert the status and stages here
+        Event::assertDispatched(
+            TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.assisterSubmit'
+        );
+
+        $this->assertEquals(1, $application->assisterSubmissions()->active()->count());
+
+        tap($application->assisterSubmissions()->active()->first(), function (AssisterSubmission $assisterSubmission) {
+            $this->assertSame("fake-sf-id", $assisterSubmission->external_reference);
+            $this->assertArrayHasKey('sf-lead',$assisterSubmission->external_data);
+            $this->assertArrayHasKey('sf-application-number',$assisterSubmission->external_data);
+        });
+
+        tap($application->fresh(), function (Application $application) {
+            $this->assertSame(ApplicationStatus::review()->value, $application->status);
+            $this->assertSame(ApplicationStage::applicationReview()->value, $application->stage);
+        });
+
+    }
+
+    /** @test */
+    public function it_will_update_the_status_and_stage_if_submission_is_failed()
+    {   
+        Event::fake(TriggeredService::class);
+
+        $application = FactoryHelpers::factory('applications')->states(['with-flowStatuses', 'target-assister', 'consumer-individual'])->create();
+
+        $data = ['data' => ['type' => 'application', 'id' => $application->id]];
+        
+        $this->app->bind(MappingService::class, fn ($app, $data) => new FakeMappingService($data));
+
+        $this->app->bind(SalesforceDataController::class, fn ($app) => new FakeSalesforceController(false));
+
+        $this
+        ->postJson(route('run-service', 'assister-submit'), [
+            'data' => [
+                'application' => $application->guid,
+                'assister' => 'nodifi-referral-hub',
+                'flow' => $application->flowStatuses[0]->flow->slug
+            ],
+        ], $this->authenticateAs($this->resolveActor('admin')))
+        ->assertOk();
+
+        Event::assertDispatched(
+            TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.assisterSubmit'
+        );
+
+        $this->assertEquals(0, $application->assisterSubmissions()->active()->count());
+
+        tap($application->fresh(), function (Application $application) {
+            $this->assertSame(ApplicationStatus::draft()->value, $application->status);
+            $this->assertSame(ApplicationStage::submissionToTargetFailed()->value, $application->stage);
+        });
 
     }
   

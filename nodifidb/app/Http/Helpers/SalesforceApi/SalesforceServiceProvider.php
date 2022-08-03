@@ -3,6 +3,8 @@
 namespace App\Http\Helpers\SalesforceApi;
 
 use App\Http\Helpers\SalesforceApi\Davispeixoto\ForceDotComToolkitForPhp\SforceEnterpriseClient as Client;
+use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\ServiceProvider;
 
 /**
@@ -30,10 +32,12 @@ class SalesforceServiceProvider extends ServiceProvider
     public function register()
     {
         $this->app->singleton('salesforce', function ($app) {
-            $sf = new Salesforce(new Client());
+        
+            $sf = App::make(Salesforce::class, [ 'sfh' =>  App::make(Client::class) ]);
             $sf->connect($app['config']->get('salesforce'));
 
             return $sf;
+        
         });
     }
 

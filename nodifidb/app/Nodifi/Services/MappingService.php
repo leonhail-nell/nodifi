@@ -45,7 +45,7 @@ class MappingService extends Service
         }
     }
 
-    private function createOrUpdate($application, $mapping, $result)
+    public function createOrUpdate($application, $mapping, $result)
     {
         $mapping_result = $application->mappingResults()->where('mapping_id', $mapping->id)->first();
 

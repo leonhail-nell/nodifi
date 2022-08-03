@@ -19,6 +19,7 @@ use App\Nodifi\Enum\Values\ApplicationStatus;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Str;
+use RuntimeException;
 use Throwable;
 
 class FlowCompleted implements ShouldQueue
@@ -61,13 +62,21 @@ class FlowCompleted implements ShouldQueue
      */
     public function handle()
     {
-        event(new AppSubmitted($this->application, $this->auth, ['ip' => $this->ip, 'flow' => $this->flow, 'client' => $this->client]));
+
+        Log::info("Running handle method");
+
+        // event(new AppSubmitted($this->application, $this->auth, ['ip' => $this->ip, 'flow' => $this->flow, 'client' => $this->client]));
 
         App::make(MappingService::class, [
             'data' => [$this->application, (Str::contains($this->flow->slug, 'flow-'))  ? ['1-1', '1-3', '1-4'] : ['1-1', '1-2']],
         ])->runProcess();
+        
 
         list($leadDataJSON, $fileNoteBody, $finalJSONList) = $this->mappingResult($this->application->mappingResults()->get());
+
+        Log::info('FlowCompleted $leadDataJSON ', [$leadDataJSON]);
+        Log::info('FlowCompleted $fileNoteBody ', [$fileNoteBody]);
+        Log::info('FlowCompleted $finalJSONList ', [$finalJSONList]);
 
         try {
 
@@ -295,9 +304,17 @@ class FlowCompleted implements ShouldQueue
 
     public function failed(): void
     {
-       $this->application->update([
+        $this->application->update([
             'status' => ApplicationStatus::draft()->value,
             'stage' => ApplicationStage::submissionToTargetFailed()->value
         ]);
+
+        $this->application->assisterSubmissions()->active()->first()->update([
+            'active' => 0
+        ]);
+
+        throw new RuntimeException(
+            "Failed to submit application"
+        );
     }
 }
