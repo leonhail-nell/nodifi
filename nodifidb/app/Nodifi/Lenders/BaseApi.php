@@ -8,6 +8,7 @@ use App\Models\Application\Application;
 use App\Models\Application\Lender;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Facades\NodifiData;
+use Exception;
 use GuzzleHttp\Client;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Log;
@@ -31,7 +32,7 @@ abstract class BaseApi
     /**
      * List of endpoints you want to send a notification.
      */
-    protected array $notifEndpoints = [
+    protected array $notifyEndpoints = [
         'lenderApplication',
         'lenderApplication?version=v2',
         'get-quote',
@@ -121,7 +122,7 @@ abstract class BaseApi
         $url = $this->url.'/'.$endpoint;
 
         // * email sent to chris
-        if (config('app.env') == 'dev' && in_array($endpoint, $this->notifEndpoints)) {
+        if (app()->environment('dev') && in_array($endpoint, $this->notifyEndpoints)) {
             $nodifiURL = LenderHelpers::getApplicationURL($this->application);
 
             $emailData = [
@@ -139,8 +140,8 @@ abstract class BaseApi
         try {
             $response = $client->request('POST', $url, $request);
             $response = $response->getBody()->getContents();
-        } catch (\Exception $exception) {
-            if (config('app.env') != 'local' && in_array($endpoint, $this->notifEndpoints)) {
+        } catch (Exception $exception) {
+            if (! app()->isLocal() && in_array($endpoint, $this->notifyEndpoints)) {
                 $this->sendNotification($endpoint, $exception, $request);
             }
 
