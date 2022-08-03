@@ -20,6 +20,10 @@ class LenderSubmitService extends ApplicationSubmitService
 
     protected function submit()
     {
+        $this->application->lenderSubmissions()->active()->update([
+            'active' => 0,
+        ]);
+
         $this->createLenderSubmission();
 
         App::make(LenderApiController::class, [
@@ -64,9 +68,5 @@ class LenderSubmitService extends ApplicationSubmitService
             422,
             'Cannot submit the application to lender. The lender field value must be equal to the selected lender.'
         );
-
-        $this->application->lenderSubmissions()->active()->update([
-            'active' => 0,
-        ]);
     }
 }
