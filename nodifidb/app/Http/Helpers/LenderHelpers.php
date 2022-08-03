@@ -83,7 +83,7 @@ class LenderHelpers
 
         // https://medezi.nodificloud.com/medezi/flows/lender-submission-plenti-2/2/2510543e-baf6-0ffb-62aa-ed347f01f325
 
-        return getNodifiCloudUrl().'/'.$application->group->slug.'/flows/'.$flowStatus->flow->slug.'/'.$flowStatus->current_step.'/'.$application->guid;
+        return getNodifiCloudUrl("{$application->group->slug}/flows/{$flowStatus->flow->slug}/{$flowStatus->current_step}/{$application->guid}");
     }
 
     public static function sendErrorEmailNotif($data, $lenderName)
