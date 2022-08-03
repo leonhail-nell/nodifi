@@ -116,6 +116,8 @@ class LenderSubmitServiceTest extends TenantedTestCase
             'with-active-lenderSubmissions-now-finance',
         ])->create();
 
+        $existingLenderSubmission = $application->lenderSubmissions()->first();
+
         $this
             ->postJson(route('run-service', 'lender-submit'), [
                 'data' => [
@@ -125,7 +127,9 @@ class LenderSubmitServiceTest extends TenantedTestCase
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertStatus(422);
 
-        $this->assertNotEmpty($application->getActiveLenderSubmissionFromLenderSlug('api-personal-now-finance'));
+        $this->assertTrue(
+            $application->getActiveLenderSubmissionFromLenderSlug('api-personal-now-finance')->is($existingLenderSubmission)
+        );
         $this->assertEquals(1, $application->lenderSubmissions()->active()->count());
 
         Event::assertNotDispatched(TriggeredService::class);
