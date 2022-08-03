@@ -250,7 +250,7 @@ class ApplicationTest extends TenantedTestCase
         $application = FactoryHelpers::factory('applications')->state($state)->create();
 
         $this->assertEquals($assertion['active-count'], $application->getActiveLenderSubmissionFromLenderSlug($lenderSlug)->count());
-        $this->assertSame($assertion['lender-name'], $application->getActiveLenderSubmissionFromLenderSlug($lenderSlug)->first()->lender->name);
+        $this->assertSame($assertion['lender-name'], $application->getActiveLenderSubmissionFromLenderSlug($lenderSlug)->lender->name);
     }
 
     public function lenderProvider(): iterable

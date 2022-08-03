@@ -195,7 +195,7 @@ abstract class BaseApi
     protected function saveResponse(array $response, string $responseId)
     {
         if (! empty($response)) {
-            $lenderSubmission = $this->application->getActiveLenderSubmissionFromLenderSlug($this->lenderSlug)->first();
+            $lenderSubmission = $this->application->getActiveLenderSubmissionFromLenderSlug($this->lenderSlug);
             $lenderSubmission->update([
                 'external_reference' => $responseId,
                 'external_data' => $response,

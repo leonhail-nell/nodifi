@@ -49,18 +49,18 @@ class LenderSubmitService extends ApplicationSubmitService
     {
         $lenderSubmission = $this->application->getActiveLenderSubmissionFromLenderSlug($this->data('data.lender'));
 
-        $lenderName = $lenderSubmission->first()->lender->name ?? null;
+        $lenderName = $lenderSubmission->lender->name ?? null;
 
-        abort_if(
-            $lenderSubmission->isNotEmpty(),
+        abort_unless(
+            is_null($lenderSubmission),
             422,
             "Cannot submit the application with existing active {$lenderName} lender submission."
         );
 
         $lenderSubmissionFromSelectedLender = $this->application->getActiveLenderSubmissionFromLenderSlug($this->application->loan->selected_lender_quote_algorithm_slug);
 
-        abort_if(
-            $lenderSubmissionFromSelectedLender->isNotEmpty(),
+        abort_unless(
+            is_null($lenderSubmissionFromSelectedLender),
             422,
             'Cannot submit the application to lender. The lender field value must be equal to the selected lender.'
         );

@@ -954,13 +954,13 @@ class Application extends Model
      *
      * * Please search for any other uses of this function.
      */
-    public function getActiveLenderSubmissionFromLenderSlug(string $lenderSlug): Collection
+    public function getActiveLenderSubmissionFromLenderSlug(string $lenderSlug)
     {
         return $this->lenderSubmissions()->active()
             ->join('lender_quote_algorithms as lqa', 'lqa.lender_id', '=', 'lender_submissions.lender_id')
             ->where('lqa.slug', $lenderSlug)
             ->select('lender_submissions.*')
             ->with('lender')
-            ->get();
+            ->first();
     }
 }
