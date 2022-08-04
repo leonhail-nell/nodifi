@@ -16,7 +16,7 @@ namespace Database\Seeds\Lenders\Bits;
 
 class LendersBaseData
 {
-    const LENDERS = [
+    const DATA = [
         [
             'name' => 'Other',
             'slug' => 'other',
@@ -134,8 +134,8 @@ class LendersBaseData
         ]
     ];
 
-    public static function lenders()
+    public static function data()
     {
-        return self::LENDERS;
+        return self::DATA;
     }
 }
