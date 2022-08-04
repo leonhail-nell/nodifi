@@ -31,15 +31,15 @@ class PatchModel extends Model
     use PatchesJsonAttribute;
 
     protected $fillable = [
-        'external_data',
+        'patched_field',
     ];
 
     protected $casts = [
-        'external_data'  => 'array',
+        'patched_field' => 'array',
     ];
 
-    public function setExternalDataAttribute($value)
+    public function setPatchedFieldAttribute($value)
     {
-        $this->attributes['external_data'] = $this->patchField($this->external_data, $value);
+        $this->attributes['patched_field'] = $this->patchField('patched_field', $value);
     }
 }
