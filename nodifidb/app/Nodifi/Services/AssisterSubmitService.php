@@ -36,12 +36,16 @@ class AssisterSubmitService extends ApplicationSubmitService
     {
         $this->createAssisterSub(Assister::firstWhere('slug', $this->data('data.assister')));
 
-        switch ($this->data('data.assister')) {
-            case 'nodifi-referral-hub':
-                dispatch(new FlowCompleted($this->application, $this->flow, Auth::user(), request()->server('REMOTE_ADDR'), Auth::User()->token()->client->id ?? null )) ;
-                break;
-            default:
-            break;
+        if ($this->data('data.assister') === 'nodifi-referral-hub') {
+            FlowCompleted::dispatch(
+                $this->application,
+                $this->flow,
+                Auth::user(),
+                request()->ip(),
+                Auth::User()->token()->client->id ?? null
+            );
+
+            return;
         }
     }
 
