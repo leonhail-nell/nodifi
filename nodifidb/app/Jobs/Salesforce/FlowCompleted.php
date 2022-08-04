@@ -301,16 +301,16 @@ class FlowCompleted implements ShouldQueue
         ]);
 
         $this->application->update([
-            'status' => ApplicationStatus::review()->value,
-            'stage' => ApplicationStage::applicationReview()->value
+            'status' => ApplicationStatus::review(),
+            'stage' => ApplicationStage::applicationReview(),
         ]);
     }
 
     public function failed(): void
     {
         $this->application->update([
-            'status' => ApplicationStatus::draft()->value,
-            'stage' => ApplicationStage::submissionToTargetFailed()->value
+            'status' => ApplicationStatus::draft(),
+            'stage' => ApplicationStage::submissionToTargetFailed(),
         ]);
 
         $this->application->assisterSubmissions()->active()->first()->update([
