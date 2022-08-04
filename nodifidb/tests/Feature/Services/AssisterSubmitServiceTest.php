@@ -144,7 +144,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertStatus(422);
 
-        $this->assertTrue($application->assisterSubmissions()->active()->exists());
+        $this->assertEquals(1, $application->assisterSubmissions()->active()->count());
 
         Event::assertNotDispatched(TriggeredService::class);
         Bus::assertNotDispatched(FlowCompleted::class);
