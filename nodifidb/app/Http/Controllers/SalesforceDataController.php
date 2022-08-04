@@ -5,11 +5,8 @@ namespace App\Http\Controllers;
 use App\Http\Helpers\DataHelpers;
 use App\Http\Helpers\SalesforceApi\Salesforce;
 use App\Models\Application\Application;
-use App\Nodifi\Enum\Values\ApplicationStage;
-use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Traits\EmailData;
 use Exception;
-use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Log;
 
 ini_set('soap.wsdl_cache_enabled', 0);
