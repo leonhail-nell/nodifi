@@ -4,6 +4,7 @@ namespace App\Nodifi\Services;
 
 use App\Jobs\Salesforce\FlowCompleted;
 use App\Models\Application\AssisterSubmission;
+use App\Models\Flex\Flow;
 use App\Nodifi\ApplicationSubmitService;
 use App\Models\Application\Assister;
 use Illuminate\Support\Facades\Auth;
@@ -14,13 +15,16 @@ class AssisterSubmitService extends ApplicationSubmitService
 
     protected $dispatchEvent = true;
 
-    protected $flow;
+    protected ?Flow $flow;
 
     protected function qualify()
     {
-        $this->flow = $this->checkIfRelatedFlowExist($this->application);
+        abort_if(
+            is_null($this->getApplicableFlow($this->application)),
+            422,
+            'Invalid related flow. Cannot submit the application to assister.'
+        );
 
-        abort_if(is_null($this->flow), 422, 'Invalid related flow. Cannot submit the application to assister.');
 
         abort_if($this->hasActiveAssisterSub(), 422, 'Cannot re-submit the application with existing active '.$this->data('data.assister').' assister submission.');
     }
@@ -38,15 +42,15 @@ class AssisterSubmitService extends ApplicationSubmitService
         }
     }
 
-    private function checkIfRelatedFlowExist()
+    private function getApplicableFlow(): ?Flow
     {
-        $flowStatuses = $this->application->flowStatuses;
+        $this->flow = $this
+            ->application
+            ->flowStatuses
+            ->firstWhere('flow.slug', $this->data('data.flow'))
+            ->flow ?? null;
 
-        foreach ($flowStatuses as $flowStatus) {
-            if ($flowStatus->flow->slug == $this->data('data.flow')) {
-                return $flowStatus->flow;
-            }
-        }
+        return $this->flow;
     }
 
     private function createAssisterSub($assister)
