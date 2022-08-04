@@ -2,14 +2,17 @@
 
 namespace App\Models\Application;
 
+use App\Traits\PatchesJsonAttribute;
 use Illuminate\Database\Eloquent\Model;
 
 class AssisterSubmission extends Model
 {
+    use PatchesJsonAttribute;
+
     protected $fillable = [
         'active',
         'external_reference',
-        'external_data'
+        'external_data',
     ];
 
     /**
@@ -28,7 +31,6 @@ class AssisterSubmission extends Model
         'updated_at'         => 'datetime',
     ];
 
-    
     protected const FOREIGN_KEY_NAME = 'assister_submission_id';
 
     /*
@@ -45,7 +47,7 @@ class AssisterSubmission extends Model
         ];
     }
 
-    public function application() 
+    public function application()
     {
         return $this->belongsTo('\App\Models\Application\Application');
     }
@@ -54,7 +56,6 @@ class AssisterSubmission extends Model
     {
         return $this->belongsTo('\App\Models\Application\Assister');
     }
-
 
     public function getCasts()
     {
@@ -68,8 +69,6 @@ class AssisterSubmission extends Model
 
     public function setExternalDataAttribute($value)
     {
-        $this->attributes['external_data'] = json_encode(
-            array_replace_recursive($this->external_data ?? [], $value ?: []) ?: null
-        );
+        $this->attributes['external_data'] = $this->patchField('external_data', $value);
     }
 }
