@@ -868,7 +868,7 @@ class LeadRelatedDataHelpers
         }
     }
 
-    public static function getRefferalType($application)
+    public static function getReferralType(Application $application): string
     {
         if($application->leads()->where('form', 'Tick n Flick')->exists()) return 'Tick n Flick';
         

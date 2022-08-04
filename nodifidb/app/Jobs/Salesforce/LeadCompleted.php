@@ -190,7 +190,7 @@ class LeadCompleted implements ShouldQueue
             'Is_FullApp__c'                     =>      false,
             'LeadSource'                        =>      $isPMC ? 'Price My Car' : null,
             'Is_Hybrid_TnF__c'                  =>      self::$application->hybrid_tnf ? true : false,
-            'Referral_Type__c'                  =>      Helpers::getRefferalType(self::$application)
+            'Referral_Type__c'                  =>      Helpers::getReferralType(self::$application),
         ];
 
         // * Set Introducer / Introducer Support -------------------------
