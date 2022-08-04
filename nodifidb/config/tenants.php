@@ -43,6 +43,6 @@ return [
             "primary_color" => "#019ddd",
             "logo_url" => null
         ],
-    ],
+    ]
 
 ];

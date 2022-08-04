@@ -2,10 +2,13 @@
 
 namespace App\Models\Application;
 
+use App\Traits\PatchesJsonAttribute;
 use Illuminate\Database\Eloquent\Model;
 
 class LenderSubmission extends Model
 {
+    use PatchesJsonAttribute;
+
     protected $fillable = [
         'other_lender_name',
         'external_reference',
@@ -25,7 +28,7 @@ class LenderSubmission extends Model
        'other_lender_name'     => 'string',
        'active'                => 'integer',
        'external_reference'    => 'string',
-       'external_data'         => 'json',
+       'external_data'         => 'array',
        'created_at'            => 'datetime',
        'updated_at'            => 'datetime',
    ];
@@ -78,6 +81,11 @@ class LenderSubmission extends Model
     public static function foreignKeyName()
     {
         return SELF::FOREIGN_KEY_NAME;
+    }
+
+    public function setExternalDataAttribute($value)
+    {
+        $this->attributes['external_data'] = $this->patchField('external_data', $value);
     }
 
     /**

@@ -71,14 +71,9 @@ return [
 
     'from' => [
 
-        'onlineloans' => [
-            'address' => env('MAIL_FROM_OL_ADDRESS', 'onlineloans@nodifi.com'),
-            'name' => env('MAIL_FROM_OL_NAME', 'Online Loans'),
-        ],
-
-        'loanmarket' => [
-            'address' => env('MAIL_FROM_LM_ADDRESS', 'loanmarket@nodifi.com'),
-            'name' => env('MAIL_FROM_LM_NAME', 'Loan Market'),
+        'anchor' => [
+            'address' => env('MAIL_FROM_ADDRESS', 'anchor@nodifi.com'),
+            'name' => env('MAIL_FROM_NAME', 'Anchor Nodifi'),
         ],
 
         'choice' => [
@@ -91,21 +86,6 @@ return [
             'name' => env('MAIL_FROM_FAST_NAME', 'Fast'),
         ],
 
-        'plan' => [
-            'address' => env('MAIL_FROM_PLAN_ADDRESS', 'plan@nodifi.com'),
-            'name' => env('MAIL_FROM_PLAN_NAME', 'Plan'),
-        ],
-
-        'loanmarket1' => [
-            'address' => env('MAIL_FROM_LM1_ADDRESS', 'loanmarket@nodifi.com'),
-            'name' => env('MAIL_FROM_LM1_NAME', 'Loan Market'),
-        ],
-
-        'nodifi' => [
-            'address' => env('MAIL_FROM_ADDRESS', 'nodifi@nodifi.com'),
-            'name' => env('MAIL_FROM_NAME', 'Nodifi'),
-        ],
-
         'iselect1' => [
             'address' => env('MAIL_FROM_IS_ADDRESS', 'iselect1@nodifi.com'),
             'name' => env('MAIL_FROM_IS_NAME', 'iSelect'),
@@ -116,14 +96,14 @@ return [
             'name' => env('MAIL_FROM_IS1_NAME', 'iSelect1'),
         ],
 
-        'money3' => [
-            'address' => env('MAIL_FROM_M3_ADDRESS', 'money3@nodifi.com'),
-            'name' => env('MAIL_FROM_M3_NAME', 'Money3'),
+        'loanmarket' => [
+            'address' => env('MAIL_FROM_LM_ADDRESS', 'loanmarket@nodifi.com'),
+            'name' => env('MAIL_FROM_LM_NAME', 'Loan Market'),
         ],
 
-        'pls' => [
-            'address' => env('MAIL_FROM_ADDRESS', 'positivelendingsolutions@nodifi.com'),
-            'name' => env('MAIL_FROM_NAME', 'Positive Lending Solutions'),
+        'loanmarket1' => [
+            'address' => env('MAIL_FROM_LM1_ADDRESS', 'loanmarket@nodifi.com'),
+            'name' => env('MAIL_FROM_LM1_NAME', 'Loan Market'),
         ],
 
         'medezi' => [
@@ -131,9 +111,34 @@ return [
             'name' => env('MAIL_FROM_NAME', 'Medezi'),
         ],
 
-        'anchor' => [
-            'address' => env('MAIL_FROM_ADDRESS', 'anchor@nodifi.com'),
-            'name' => env('MAIL_FROM_NAME', 'Anchor Nodifi'),
+        'money3' => [
+            'address' => env('MAIL_FROM_M3_ADDRESS', 'money3@nodifi.com'),
+            'name' => env('MAIL_FROM_M3_NAME', 'Money3'),
+        ],
+
+        'nectar' => [
+            'address' => env('MAIL_FROM_ADDRESS', 'nectar@nodifi.com'),
+            'name' => env('MAIL_FROM_NAME', 'Nectar'),
+        ],
+
+        'nodifi' => [
+            'address' => env('MAIL_FROM_ADDRESS', 'nodifi@nodifi.com'),
+            'name' => env('MAIL_FROM_NAME', 'Nodifi'),
+        ],
+
+        'onlineloans' => [
+            'address' => env('MAIL_FROM_OL_ADDRESS', 'onlineloans@nodifi.com'),
+            'name' => env('MAIL_FROM_OL_NAME', 'Online Loans'),
+        ],
+
+        'plan' => [
+            'address' => env('MAIL_FROM_PLAN_ADDRESS', 'plan@nodifi.com'),
+            'name' => env('MAIL_FROM_PLAN_NAME', 'Plan'),
+        ],
+
+        'pls' => [
+            'address' => env('MAIL_FROM_ADDRESS', 'positivelendingsolutions@nodifi.com'),
+            'name' => env('MAIL_FROM_NAME', 'Positive Lending Solutions'),
         ],
 
     ],
