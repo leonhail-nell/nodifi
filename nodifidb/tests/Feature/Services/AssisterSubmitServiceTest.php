@@ -179,7 +179,9 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         });
 
         Bus::assertDispatched(FlowCompleted::class, function (FlowCompleted $job) use ($application) {
-            return $job->application->id === $application->id;
+            return $job->application->is($application)
+                && $job->application->status->isDraft()
+                && $job->application->stage->isSubmittingToTarget();
         });
     }
 
