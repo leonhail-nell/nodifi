@@ -11,3 +11,9 @@ $factory->define(Flow::class, function (Faker $faker) {
         // 'config' => 'N/A' // not fillable.
     ];
 });
+
+$factory->state(Flow::class, 'flow-marketing', function (Faker $faker) {
+    return [
+        'slug' => 'flow-marketing',
+    ];
+});

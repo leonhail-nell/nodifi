@@ -34,7 +34,6 @@ class FlowCompleted implements ShouldQueue
     public $auth;
     public $ip;
     public $client;
-    public $externalData = [];
     public $salesforce;
 
     /**
@@ -65,10 +64,9 @@ class FlowCompleted implements ShouldQueue
         event(new AppSubmitted($this->application, $this->auth, ['ip' => $this->ip, 'flow' => $this->flow, 'client' => $this->client]));
 
         App::make(MappingService::class, [
-            'data' => [$this->application, (Str::contains($this->flow->slug, 'flow-'))  ? ['1-1', '1-3', '1-4'] : ['1-1', '1-2']],
+            'data' => [$this->application,  (Str::contains($this->flow->slug, 'flow-'))  ? ['1-1', '1-3', '1-4'] : ['1-1', '1-2']],
         ])->runProcess();
         
-
         [$leadDataJSON, $fileNoteBody, $finalJSONList] = $this->mappingResult($this->application->mappingResults()->get());
 
         Log::info('FlowCompleted', [
@@ -91,8 +89,6 @@ class FlowCompleted implements ShouldQueue
 
                 $this->createFileNoteToSalesforce($sfLeadId, $fileNoteBody);
 
-                $this->externalData = $this->assisterSub->external_data;
-
                 $this->createFrontendSubmission();
                 
             } else {
@@ -114,8 +110,6 @@ class FlowCompleted implements ShouldQueue
                 }
 
                 $this->updateLeadToSalesforce($leadDataJSON, $leadData);
-
-                $this->externalData = $this->assisterSub->external_data;
 
                 $this->updateFileNoteToSalesforce($leadData, $fileNoteBody);
 
@@ -162,15 +156,21 @@ class FlowCompleted implements ShouldQueue
         $sf_file_note_id = $this->salesforce->insertSalesforceObj('File_Note__c', $fileNoteData, $this->application);
 
         if (! blank($sf_file_note_id)) {
+            
+            $this->assisterSub->fresh();
             $this->assisterSub->update([
-                'external_data' => data_set($this->externalData, 'sf-file-note', $sf_file_note_id),
+                'external_data' => [
+                    'sf-file-note' => $sf_file_note_id,
+                ],
             ]);
-        }
 
-        Log::info('Created File Note in Salesforce. ', [
-            'application_id' => $this->application->id,
-            'sf_file_note_id' => $sf_file_note_id,
-        ]);
+            Log::info('Created File Note in Salesforce. ', [
+                'application_id' => $this->application->id, 
+                'sf_file_note_id' => $sf_file_note_id
+            ]);
+
+        }
+                  
     }
 
     private function createFrontendSubmission()
@@ -184,8 +184,12 @@ class FlowCompleted implements ShouldQueue
         $sf_fe_submission_id = $this->salesforce->insertSalesforceObj('Frontend_Submission__c', $feSubmissionData, $this->application);
 
         if (!blank($sf_fe_submission_id)) {
+            
+            $this->assisterSub->fresh();
             $this->assisterSub->update([
-                'external_data' => data_set($this->externalData, 'sf-frontend-submission' , $sf_fe_submission_id) 
+                'external_data' => [
+                    'sf-frontend-submission' => $sf_fe_submission_id,
+                ],
             ]);
             
             Log::info('Created FE Submission Record. ', [
@@ -213,8 +217,9 @@ class FlowCompleted implements ShouldQueue
 
         if (!blank($sf_file_note_id) && !is_array($sf_file_note_id)) {
 
+            $this->assisterSub->fresh();
             $this->assisterSub->update([
-                'external_data' => data_set($this->externalData, 'sf-file-note' , $sf_file_note_id) 
+                'external_data' => data_set( $this->assisterSub->external_data, 'sf-file-note' , $sf_file_note_id) 
             ]);
 
             Log::info('Updated File Note in Salesforce.', [
@@ -242,7 +247,7 @@ class FlowCompleted implements ShouldQueue
         ])->sendMail();
 
         Log::info('File note error sent', [
-            'subject' => $subject,
+            'subject' => ucfirst(config('app.env')).' - File Note Error',
             'sales_support' => config('mail.to.sales_support.0.address'),
             'salesforce_support' => config('mail.to.salesforce_support.0.address'),
         ]);
@@ -287,14 +292,12 @@ class FlowCompleted implements ShouldQueue
 
     public function success(string $sfObjectId)
     {
-        $this->externalData = [
-            'sf-lead' => $sfObjectId, 
-            'sf-application-number' => $this->salesforce->fetchLeadEnquiryNumber($sfObjectId)
-        ];
-
         $this->assisterSub->update([
             'external_reference' => $sfObjectId, 
-            'external_data' => $this->externalData
+            'external_data' =>  [
+                'sf-lead' => $sfObjectId, 
+                'sf-application-number' => $this->salesforce->fetchLeadEnquiryNumber($sfObjectId)
+            ]
         ]);
 
         $this->application->update([
@@ -313,9 +316,5 @@ class FlowCompleted implements ShouldQueue
         $this->application->assisterSubmissions()->active()->first()->update([
             'active' => 0
         ]);
-
-        throw new RuntimeException(
-            "Failed to submit application"
-        );
     }
 }

@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Helpers\DataHelpers;
-use App\Http\Helpers\SalesforceApi\Salesforce;
+use Salesforce;
 use App\Models\Application\Application;
 use App\Traits\EmailData;
 use Exception;

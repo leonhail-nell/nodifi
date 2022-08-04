@@ -314,6 +314,17 @@ $factory
     });
 
 $factory
+ ->state(Application::class, 'with-flowStatuses-marketing-flow', fn () => [])
+    ->afterCreatingState(Application::class, 'with-flowStatuses-marketing-flow', function (Application $application) {
+        $flowStatus = $application->flowStatuses()->save(
+            FactoryHelpers::factory('flow-statuses')->make()
+        );
+        $flowStatus->flow()->associate(
+            FactoryHelpers::factory('flows')->states('flow-marketing')->create() 
+        )->save();
+    });
+
+$factory
     ->state(Application::class, 'where-is-barney', fn () => [
         'archived_at' => null,
     ])
