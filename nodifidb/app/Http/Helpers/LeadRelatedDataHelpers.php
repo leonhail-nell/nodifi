@@ -867,4 +867,13 @@ class LeadRelatedDataHelpers
             return $submissionType;
         }
     }
+
+    public static function getRefferalType($application)
+    {
+        if($application->leads()->where('form', 'Tick n Flick')->exists()) return 'Tick n Flick';
+        
+        if($application->hybrid_tnf == 1) return 'Hybrid';
+        
+        return 'Co-Pilot';
+    }
 }
