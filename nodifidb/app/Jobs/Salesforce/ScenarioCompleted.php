@@ -67,19 +67,18 @@ class ScenarioCompleted implements ShouldQueue
                 $sf_object_id = $salesforce->insertSalesforceObj('Case', $caseDataJSON, $this->application);
 
                 if (! is_array($sf_object_id)) {
-
-                    Log::info('Created Case Record ', [
+                    Log::info('Created Case Record.', [
                         'lead_id' => $this->lead->id,
-                        'sf_case_id' => $sf_object_id
+                        'sf_case_id' => $sf_object_id,
                     ]);
 
                     $sub->application_number = $salesforce->fetchCaseApplicationNumber($sf_object_id);
                     $sub->sf_scenario = $sf_object_id;
                     $sub->save();
 
-                    Log::info('Updated Sub Record. ', [
+                    Log::info('Updated Sub Record.', [
                         'sub_id' => $sub->id,
-                        'sf_case_id' => $sf_object_id
+                        'sf_case_id' => $sf_object_id,
                     ]);
 
                     // * Insert Frontend Submission -------------------------------------------------------------------------------------------------------------------
@@ -91,12 +90,14 @@ class ScenarioCompleted implements ShouldQueue
 
                     if ($feSubmissionData) {
                         $sf_fe_submission_id = $salesforce->insertSalesforceObj('Frontend_Submission__c', $feSubmissionData, $this->application);
-                        Log::info('Created FE Submission Record. ', [
+                        Log::info('Created FE Submission Record.', [
                             'lead_id' => $this->lead->id,
-                            'sf_frontend_submission_id' => $sf_fe_submission_id
+                            'sf_frontend_submission_id' => $sf_fe_submission_id,
                         ]);
                     } else {
-                        Log::error('Error. Frontend Submission Data is empty. Lead Id: '.$this->lead->id);
+                        Log::error('Error. Frontend Submission Data is empty.', [
+                            'sf_lead_id' => $this->lead->id,
+                        ]);
                     }
 
                     return [
@@ -117,29 +118,33 @@ class ScenarioCompleted implements ShouldQueue
                     if (! empty($sub->sf_scenario)) {
                         $caseDataJSON['Id'] = $sub->sf_scenario;
                     } else {
-                        Log::error('Cannot update the case. No Case ID found. Lead Id: '.$this->lead->id);
+                        Log::error('Cannot update the case. No Case ID found.', [
+                            'sf_lead_id' => $this->lead->id,
+                        ]);
                     }
                 } else {
                     $sub->application_number = $salesforce->fetchCaseApplicationNumber($caseSalesforce);
                     $sub->sf_scenario = $caseSalesforce;
                     $sub->save();
 
-                    Log::info('Updated Sub Record. ', [
+                    Log::info('Updated Sub Record.', [
                         'sub_id' => $sub->id,
-                        'sf_case_id' => $caseSalesforce
+                        'sf_case_id' => $caseSalesforce,
                     ]);
 
                     $caseDataJSON['Id'] = $caseSalesforce;
                 }
 
                 $case_id = $salesforce->updateSalesforceObj('Case', $caseDataJSON, $this->application);
-                Log::info('Updated Lead Record. ',[
-                        'application_id' => $this->application->id,
-                        'sf_case_id' => $case_id
+                Log::info('Updated Lead Record.', [
+                    'application_id' => $this->application->id,
+                    'sf_case_id' => $case_id,
                 ]);
             }
         } catch (Throwable $e) {
-           Log::error('Salesforce data push failed. ' . $e->getMessage());
+            Log::error('Salesforce data push failed.', [
+                'error' => $e->getMessage(),
+            ]);
         }
     }
 

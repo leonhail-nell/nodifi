@@ -3,10 +3,10 @@
 namespace App\Nodifi\Services;
 
 use App\Jobs\Salesforce\FlowCompleted;
-use App\Models\Application\Application;
-use App\Models\Application\AssisterSubmission;
-use App\Nodifi\ApplicationSubmitService;
 use App\Models\Application\Assister;
+use App\Models\Application\AssisterSubmission;
+use App\Models\Flex\Flow;
+use App\Nodifi\ApplicationSubmitService;
 use Illuminate\Support\Facades\Auth;
 
 class AssisterSubmitService extends ApplicationSubmitService
@@ -15,42 +15,52 @@ class AssisterSubmitService extends ApplicationSubmitService
 
     protected $dispatchEvent = true;
 
-    protected $flow;
+    protected ?Flow $flow;
 
     protected function qualify()
     {
-        $this->flow = $this->checkIfRelatedFlowExist($this->application);
+        abort_if(
+            is_null($this->getApplicableFlow($this->application)),
+            422,
+            'Invalid related flow. Cannot submit the application to assister.'
+        );
 
-        abort_if(is_null($this->flow), 422, 'Invalid related flow. Cannot submit the application to assister.');
-
-        abort_if($this->hasActiveAssisterSub(), 422, 'Cannot re-submit the application with existing active '.$this->data('data.assister').' assister submission.');
+        abort_if(
+            $this->hasActiveAssisterSub(),
+            422,
+            'Cannot re-submit the application with existing active '.$this->data('data.assister').' assister submission.'
+        );
     }
 
-    protected function submit()
+    protected function submit(): void
     {
         $this->createAssisterSub(Assister::firstWhere('slug', $this->data('data.assister')));
 
-        switch ($this->data('data.assister')) {
-            case 'nodifi-referral-hub':
-                dispatch(new FlowCompleted($this->application, $this->flow, Auth::user(), request()->server('REMOTE_ADDR'), Auth::User()->token()->client->id ?? null )) ;
-                break;
-            default:
-            break;
+        if ($this->data('data.assister') === 'nodifi-referral-hub') {
+            FlowCompleted::dispatch(
+                $this->application,
+                $this->flow,
+                Auth::user(),
+                request()->ip(),
+                Auth::User()->token()->client->id ?? null
+            );
+
+            return;
         }
     }
 
-    private function checkIfRelatedFlowExist()
+    private function getApplicableFlow(): ?Flow
     {
-        $flowStatuses = $this->application->flowStatuses;
+        $this->flow = $this
+            ->application
+            ->flowStatuses
+            ->firstWhere('flow.slug', $this->data('data.flow'))
+            ->flow ?? null;
 
-        foreach ($flowStatuses as $flowStatus) {
-            if ($flowStatus->flow->slug == $this->data('data.flow')) {
-                return $flowStatus->flow;
-            }
-        }
+        return $this->flow;
     }
 
-    private function createAssisterSub($assister)
+    private function createAssisterSub($assister): void
     {
         AssisterSubmission::make(['active' => 1])
             ->application()->associate($this->application)
@@ -58,11 +68,8 @@ class AssisterSubmitService extends ApplicationSubmitService
             ->save();
     }
 
-    private function hasActiveAssisterSub()
+    private function hasActiveAssisterSub(): bool
     {
-        return $this->application->assisterSubmissions()
-        ->with('assister')
-        ->where('active', 1)
-        ->exists();
+        return $this->application->assisterSubmissions()->active()->exists();
     }
 }
