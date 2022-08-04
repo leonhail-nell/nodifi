@@ -2,8 +2,8 @@
 
 namespace Tests\Unit;
 
+use App\Traits\PatchesJsonAttribute;
 use Illuminate\Database\Eloquent\Model;
-use Tests\Concerns\PatchesJsonAttribute;
 use Tests\TestCase;
 
 class PatchedModelFieldTest extends TestCase

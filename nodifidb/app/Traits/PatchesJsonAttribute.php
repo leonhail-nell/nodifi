@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Concerns;
+namespace App\Traits;
 
 trait PatchesJsonAttribute
 {
