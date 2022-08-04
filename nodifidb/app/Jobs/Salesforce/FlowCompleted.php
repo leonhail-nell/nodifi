@@ -2,8 +2,11 @@
 
 namespace App\Jobs\Salesforce;
 
+use App\Events\Application\Submitted as AppSubmitted;
 use App\Http\Controllers\EmailController;
 use App\Http\Controllers\SalesforceDataController;
+use App\Nodifi\Enum\Values\ApplicationStage;
+use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Mapping\Salesforce\FrontendSubmission;
 use App\Nodifi\Services\MappingService;
 use App\Traits\EmailData;
@@ -12,12 +15,9 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
-use Illuminate\Support\Facades\Log;
-use App\Events\Application\Submitted as AppSubmitted;
-use App\Nodifi\Enum\Values\ApplicationStage;
-use App\Nodifi\Enum\Values\ApplicationStatus;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use RuntimeException;
 use Throwable;
