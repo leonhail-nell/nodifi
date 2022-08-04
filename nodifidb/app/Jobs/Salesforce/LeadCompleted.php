@@ -165,7 +165,6 @@ class LeadCompleted implements ShouldQueue
     public function leadData()
     {
         $loanType = $this->getLeadLoanType();
-        $posPath = ($loanType == 'Unsecured Personal Loan' || $loanType == 'Business Funding' || $loanType == 'Property') ? 'LPA - Loan' : 'LPA - Roles';
         $isPMC = $this->lead->where('form', 'Price My Car')->exists();
         $nod_submission_type = Helpers::setSubmissionType($this->application);
 
@@ -185,7 +184,7 @@ class LeadCompleted implements ShouldQueue
             'From_Positive_Path__c'             =>      false,
             'Latest_Comment__c'                 =>      null,
             'Lead_Creation_Method__c'           =>      'Frontend Load',
-            'Positive_Path_Latest_Screen__c'    =>      $posPath,
+            'Positive_Path_Latest_Screen__c'    =>      'LPA - Roles',
             'Selected_Path__c'                  =>      'Lead Preliminary Assessment',
             'Stage__c'                          =>      'Open',
             'Status'                            =>      'New',

@@ -247,25 +247,25 @@ class UsersTableSeeder extends UserSeeder
                 ],
 
                 // valid bid user in SF
-                // [
-                //     'active'			=> '1',
-                //     'username' 			=> 'bidbroker.',
-                //     'email'    			=> 'bidbroker@nodifi.com.au',
-                //     'password' 			=> '',
-                //     'roles'				=> ['5-1'], // registered
-                //     'user_settings'		=> [
-                //         'bid'                                           => 1,
-                //         'b2b'                                           => 1,
-                //         'can_submit_app_own' 							=> 1,
-                //         'can_submit_app_others' 						=> 0,
-                //         'can_select_app_owner_own' 						=> 1,
-                //         'can_select_app_owner_others' 					=> 0,
-                //         'attach_to_users_on_applications_created' 		=> 0,
-                //         'attach_to_users_on_applications_updated' 		=> 0
-                //     ],
-                //     'groups'			=> $groupIds['nectar'],
+                [
+                    'active'			=> '1',
+                    'username' 			=> 'bidbroker.065767',
+                    'email'    			=> 'bidbroker@nodifi.com.au',
+                    'password' 			=> 'b!@9-(&-*O1?yTva',
+                    'roles'				=> ['5-1'], // registered
+                    'user_settings'		=> [
+                        'bid'                                           => 1,
+                        'b2b'                                           => 1,
+                        'can_submit_app_own' 							=> 1,
+                        'can_submit_app_others' 						=> 0,
+                        'can_select_app_owner_own' 						=> 1,
+                        'can_select_app_owner_others' 					=> 0,
+                        'attach_to_users_on_applications_created' 		=> 0,
+                        'attach_to_users_on_applications_updated' 		=> 0
+                    ],
+                    'groups'			=> $groupIds['nectar'],
                     
-                // ],
+                ],
             ];
         }
     }
