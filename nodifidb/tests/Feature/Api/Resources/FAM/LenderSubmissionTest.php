@@ -3,23 +3,14 @@
 namespace Tests\Feature\Api\Resources\FAM;
 
 use Illuminate\Database\Eloquent\Model;
-use Laravel\Passport\Passport;
 use Tests\Concerns\PatchesJsonAttribute;
-use Tests\TenantedTestCase;
-use ValidationRulesTestSeeder;
+use Tests\TestCase;
 
-class LenderSubmissionTest extends TenantedTestCase
+class LenderSubmissionTest extends TestCase
 {
-    /** @var class-string[] */
-    protected array $seeders = [
-        ValidationRulesTestSeeder::class,
-    ];
 
-    protected function setUp(): void
     {
-        parent::setUp();
 
-        Passport::actingAs($this->resolveActor('admin'));
     }
 
     /** @test */
