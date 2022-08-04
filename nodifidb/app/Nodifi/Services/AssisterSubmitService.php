@@ -32,7 +32,7 @@ class AssisterSubmitService extends ApplicationSubmitService
         );
     }
 
-    protected function submit()
+    protected function submit(): void
     {
         $this->createAssisterSub(Assister::firstWhere('slug', $this->data('data.assister')));
 
@@ -56,7 +56,7 @@ class AssisterSubmitService extends ApplicationSubmitService
         return $this->flow;
     }
 
-    private function createAssisterSub($assister)
+    private function createAssisterSub($assister): void
     {
         AssisterSubmission::make(['active' => 1])
             ->application()->associate($this->application)
@@ -64,7 +64,7 @@ class AssisterSubmitService extends ApplicationSubmitService
             ->save();
     }
 
-    private function hasActiveAssisterSub()
+    private function hasActiveAssisterSub(): bool
     {
         return $this->application->assisterSubmissions()
         ->with('assister')
