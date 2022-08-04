@@ -78,19 +78,18 @@ class LeadCompleted implements ShouldQueue
                 // $sf_object_id = "00Q2O000001U2xuUAC";
 
                 if (! is_array($sf_object_id) && $sf_object_id != null) {
-
-                    Log::info('Created Lead Record ', [
+                    Log::info('Created Lead Record.', [
                         'lead_id' => $this->lead->id,
-                        'sf_lead_id' => $sf_object_id
+                        'sf_lead_id' => $sf_object_id,
                     ]);
 
                     $sub->application_number = $salesforce->fetchLeadEnquiryNumber($sf_object_id);
                     $sub->sf_lead = $sf_object_id;
                     $sub->save();
 
-                    Log::info('Updated Sub Record. ', [
+                    Log::info('Updated Sub Record.', [
                         'sub_id' => $sub->id,
-                        'sf_lead_id' => $sf_object_id
+                        'sf_lead_id' => $sf_object_id,
                     ]);
 
                     // * Insert Frontend Submission -------------------------------------------------------------------------------------------------------------------
@@ -101,12 +100,14 @@ class LeadCompleted implements ShouldQueue
 
                     if ($feSubmissionData) {
                         $sf_fe_submission_id = $salesforce->insertSalesforceObj('Frontend_Submission__c', $feSubmissionData, $this->application);
-                        Log::info('Created FE Submission Record. ', [
+                        Log::info('Created FE Submission Record.', [
                             'lead_id' => $this->lead->id,
-                            'sf_frontend_submission_id' => $sf_fe_submission_id
+                            'sf_frontend_submission_id' => $sf_fe_submission_id,
                         ]);
                     } else {
-                        Log::error('Error. Frontend Submission Data is empty. Lead Id: '.$this->lead->id);
+                        Log::error('Error. Frontend Submission Data is empty.', [
+                            'sf_lead_id' => $this->lead->id,
+                        ]);
                     }
 
                     return [
@@ -132,33 +133,38 @@ class LeadCompleted implements ShouldQueue
                         if (! empty($sub->sf_lead)) {
                             $leadData['Id'] = $sub->sf_lead;
                         } else {
-                            Log::error('Cannot update the lead. No Lead ID found. Lead Id: '.$this->lead->id);
+                            Log::error('Cannot update the lead. No Lead ID found.', [
+                                'sf_lead_id' => $this->lead->id,
+                            ]);
                         }
                     } else {
                         $sub->application_number = $salesforce->fetchLeadEnquiryNumber($leadSalesforce);
                         $sub->sf_lead = $leadSalesforce;
                         $sub->save();
 
-                        Log::info('Updated Sub Record. ', [
+                        Log::info('Updated Sub Record.', [
                             'sub_id' => $sub->id,
-                            'sf_lead_id' => $leadSalesforce
+                            'sf_lead_id' => $leadSalesforce,
                         ]);
 
                         $leadData['Id'] = $leadSalesforce;
                     }
 
                     $lead_id = $salesforce->updateSalesforceObj('Lead', array_merge($leadDataJSON,$leadData), $this->application);
-                    Log::info('Updated Lead Record. ',[
+                    Log::info('Updated Lead Record.', [
                         'application_id' => $this->application->id,
-                        'lead_id' => $lead_id
+                        'lead_id' => $lead_id,
                     ]);
                 } else {
-                    Log::error('Cannot update the lead. Lead already converted to an Opportunity. '.$opportunityID);
+                    Log::error('Cannot update the lead. Lead already converted to an Opportunity.', [
+                        'opportunity_id' => $opportunityID,
+                    ]);
                 }
             }
         } catch (Throwable $e) {
-
-            Log::error('Salesforce data push failed. ' . $e->getMessage());
+            Log::error('Salesforce data push failed.', [
+                'error' => $e->getMessage(),
+            ]);
         }
     }
 
