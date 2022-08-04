@@ -69,6 +69,17 @@ trait YieldsResources
             yield $resource => [$resource];
         }
     }
+    
+    /**
+     * @return iterable<string, string[]>
+     */
+    public function famSubmissionResourceProvider(): iterable
+    {
+        foreach (Resources::FAM as $resource) {
+            if(in_array($resource,['assister-submissions','lender-submissions']))
+                yield $resource => [$resource];
+        }
+    }
 
     protected function relationshipMethod(string $resource): string
     {

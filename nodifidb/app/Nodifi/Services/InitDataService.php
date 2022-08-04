@@ -11,7 +11,6 @@ use App\Models\Application\Lender;
 use App\Models\Application\Loan;
 use App\Models\Flex\Flow;
 use App\Models\Flex\FlowStatus;
-use App\Models\Flex\StepStatus;
 use App\Nodifi\Service;
 use App\Nodifi\Services\EvaluateStepStatesService as EvaluateService;
 use App\Role;
@@ -121,10 +120,10 @@ class InitDataService extends Service
         // process flow status
         $this->application->load('flowStatuses', 'stepStatuses');
         if (! empty($entityType) && ! empty($entityId)) {
-            $flowStatusData = collect([$this->application->flowStatuses->first(function (FlowStatus $status) use ($entityType, $entityId) {
+            $flowStatusData = $this->application->flowStatuses->filter(function (FlowStatus $status) use ($entityType, $entityId) {
                 return $status->entity_type === $entityType
                     && $status->entity_id == $entityId;
-            })]);
+            });
         } else {
             $flowStatusData = $this->application->flowStatuses;
         }
@@ -140,7 +139,7 @@ class InitDataService extends Service
         // get the included loan
         $loan_resource = $this->application->loan;
         $loan = $this->attributesToFields($loan_resource, ['application_id', 'created_at', 'updated_at'], 'loans');
-        $loan['relationships'] = $this->getLoanRelationships($loan_resource);
+        $loan['relationships'] = $this->getModelRelationship($loan_resource, 'loans');
         $logTime['loan'] = $this->getExecutionTime(true);
 
         $this->getExecutionTime();
@@ -149,11 +148,7 @@ class InitDataService extends Service
         if (count($flowStatusData) < 1) {
             $step_statuses = 'error: No flow statuses created';
         } else {
-            if (! empty($entityType) && ! empty($entityId)) {
-                $stepStatusData = $this->application->stepStatuses->filter(fn (StepStatus $status) => $status->flow_status_id === $flowStatusData[0]->id);
-            } else {
-                $stepStatusData = $this->application->stepStatuses;
-            }
+            $stepStatusData = $this->application->stepStatuses;
             foreach ($stepStatusData as $ss) {
                 $step_statuses[] = $this->attributesToFields($ss, ['application_id', 'created_at', 'updated_at'], 'step-statuses');
             }
@@ -162,6 +157,24 @@ class InitDataService extends Service
 
         $lenderSelected = $loan['attributes']['selected-lender-quote-algorithm-slug'] ?? '';
         $term_group = $this->getTermGroupSlug($lenderSelected);
+
+        $this->getExecutionTime();
+        // get the commitments per lender (per term group)
+        $commitments = null;
+        $lenderCommitment = $this->application->commitments()->whereHas('terms', function ($query) use ($term_group) {
+            $query->whereHas('termGroups', function ($query2) use ($term_group) {
+                $query2->where('term_groups.slug', $term_group);
+            });
+        })->first();
+
+        if (! blank($lenderCommitment)) {
+            $commitments = $this->attributesToFields($lenderCommitment, ['application_id', 'created_at', 'updated_at'], 'commitments');
+
+            if (isset($commitments['relationships'])) {
+                $commitments['relationships'] = $this->getModelRelationship($lenderCommitment, 'commitments');
+            }
+        }
+        $logTime['commitments'] = $this->getExecutionTime(true);
 
         $this->getExecutionTime();
         $attr = $this->attributesToFields($this->application, [], 'applications');
@@ -183,6 +196,7 @@ class InitDataService extends Service
         // lets construct the response
         $response = [];
         data_set($response, 'type', 'init-flow');
+        data_set($response, 'output.application.data.type', 'applications');
         data_set($response, 'output.application.data.id', $id);
         data_set($response, 'output.application.data.type', 'applications');
         data_set($response, 'output.application.data.attributes', $attributes);
@@ -190,47 +204,13 @@ class InitDataService extends Service
         data_set($response, 'output.application.included', $included);
         data_set($response, 'output.flow.data', $flow);
         data_set($response, 'output.term-group', $term_group);
+        data_set($response, 'output.commitment', $commitments);
 
         if ($this->displayExecutionTime) {
             data_set($response, 'execution', $logTime);
         }
 
         return $response;
-    }
-
-    /**
-     * This will get the relationships of the loan resource.
-     */
-    private function getLoanRelationships(Loan $loanResource): array
-    {
-        $loanRelationships = Resources::getRelatedAliases('loans');
-        $loanResource->load(...array_values($loanRelationships));
-
-        foreach ($loanRelationships as $loanRelationship) {
-            if (blank($loanResource->{$loanRelationship})) {
-                continue;
-            }
-
-            if ($loanRelationship === Str::plural($loanRelationship)) {
-                $data = [[
-                    'type' => $this->getRelationshipType(get_class($loanResource->{$loanRelationship}->first())),
-                    'id' => $loanResource->{$loanRelationship}->first()->id,
-                ]];
-            } else {
-                $data = [
-                    'type' => $this->getRelationshipType(get_class($loanResource->{$loanRelationship})),
-                    'id' => $loanResource->{$loanRelationship}->id,
-                ];
-            }
-
-            $loanRelArr[] = [
-                "$loanRelationship" => [
-                    'data' => $data,
-                ],
-            ];
-        }
-
-        return $loanRelArr;
     }
 
     private function getRelationshipType($relationshipClass)
@@ -329,6 +309,7 @@ class InitDataService extends Service
             'quote '          => 'remove',
             'sub'             => 'remove',
             'users'           => 'remove',
+            'commitments'     => 'remove',  // will remove in application relationships response because we will format this per lender
             'validations'     => 'remove',
             'flow-statuses'   => 'remove',
             'step-statuses'   => 'remove',
@@ -614,6 +595,41 @@ class InitDataService extends Service
                 'id'   => $group->id,
             ])->toArray(),
         ];
+    }
+
+    /**
+     * This will get relationship date for the model.
+     */
+    private function getModelRelationship($resourceModel, $resourceName)
+    {
+        $resourceRelationships = Resources::getRelatedAliases($resourceName);
+        $resourceModel->load(...array_values($resourceRelationships));
+
+        foreach ($resourceRelationships as $relationship) {
+            if (blank($resourceModel->{$relationship})) {
+                continue;
+            }
+
+            if ($relationship === Str::plural($relationship)) {
+                $data = [[
+                    'type' => $this->getRelationshipType(get_class($resourceModel->{$relationship}->first())),
+                    'id' => $resourceModel->{$relationship}->first()->id,
+                ]];
+            } else {
+                $data = [
+                    'type' => $this->getRelationshipType(get_class($resourceModel->{$relationship})),
+                    'id' => $resourceModel->{$relationship}->id,
+                ];
+            }
+
+            $result[] = [
+                "$relationship" => [
+                    'data' => $data,
+                ],
+            ];
+        }
+
+        return $result;
     }
 
     private function getExecutionTime($returnResult = false)

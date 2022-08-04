@@ -6,7 +6,9 @@ use App\Events\Services\TriggeredService;
 use App\Http\Controllers\Api\LenderApiController;
 use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
 use App\Models\Application\LenderQuoteAlgorithm;
+use Exception;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 
 class QuoteController extends NodifiApiController
@@ -135,7 +137,16 @@ class QuoteController extends NodifiApiController
             abort(400, $validate->errors()->first());
         }
 
-        $this->nodResponse = $this->nodAPICall();
+        try {
+            $this->nodResponse = $this->nodAPICall();
+        } catch (Exception $exception) {
+            Log::error('Quote Error.', [
+                'applicaton_id' => $application->id,
+                'payload' => $this->post_params,
+            ]);
+
+            abort(500, $exception->getMessage());
+        }
 
         //* Check if Settings is in the request
         $this->lendersSelected = $meta['lenders'];

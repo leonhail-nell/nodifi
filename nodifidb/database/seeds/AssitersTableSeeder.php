@@ -13,7 +13,10 @@ class AssitersTableSeeder extends Seeder
     public function run()
     {
         foreach ($this->data() as $record) {
-            Assister::firstOrCreate($record);
+            Assister::updateOrCreate(
+                ["slug" => $record['slug']],
+                $record
+            );
         }
     }
 
