@@ -25,7 +25,10 @@ class AssisterSubmitServiceTest extends TenantedTestCase
 {
     /** @test */
     public function it_can_submit_assister_to_an_application()
-    {   
+    {
+        $this->app->bind(MappingService::class, fn ($app, $data) => new FakeMappingService($data));
+        $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
+
         Event::fake(TriggeredService::class);
 
         $application = FactoryHelpers::factory('applications')->states([
@@ -38,10 +41,6 @@ class AssisterSubmitServiceTest extends TenantedTestCase
             'data' => [
                 'type' => 'application', 'id' => $application->id   
             ]];
-        
-        $this->app->bind(MappingService::class, fn ($app, $data) => new FakeMappingService($data));
-
-        $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
 
         $this
         ->postJson(route('run-service', 'assister-submit'), [
@@ -364,7 +363,10 @@ class AssisterSubmitServiceTest extends TenantedTestCase
 
     /** @test */
     public function it_will_update_the_status_and_target_if_submission_is_successful()
-    {   
+    {
+        $this->app->bind(MappingService::class, fn ($app, $data) => new FakeMappingService($data));
+        $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
+
         Event::fake(TriggeredService::class);
 
         $application = FactoryHelpers::factory('applications')->states([
@@ -374,10 +376,6 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         ])->create();
 
         $data = ['data' => ['type' => 'application', 'id' => $application->id]];
-        
-        $this->app->bind(MappingService::class, fn ($app, $data) => new FakeMappingService($data));
-
-        $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
 
         $this
         ->postJson(route('run-service', 'assister-submit'), [
@@ -410,7 +408,10 @@ class AssisterSubmitServiceTest extends TenantedTestCase
 
     /** @test */
     public function it_will_update_the_status_and_stage_if_submission_is_failed()
-    {   
+    {
+        $this->app->bind(MappingService::class, fn ($app, $data) => new FakeMappingService($data));
+        $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(false));
+
         Event::fake(TriggeredService::class);
 
         $application = FactoryHelpers::factory('applications')->states([
@@ -420,10 +421,6 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         ])->create();
 
         $data = ['data' => ['type' => 'application', 'id' => $application->id]];
-        
-        $this->app->bind(MappingService::class, fn ($app, $data) => new FakeMappingService($data));
-
-        $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(false));
 
         $this
         ->postJson(route('run-service', 'assister-submit'), [
