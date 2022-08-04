@@ -159,30 +159,27 @@ class FlowCompleted implements ShouldQueue
                 'PathNotes__c' => true,
             ];
 
-            $sf_file_note_id = $this->salesforce->insertSalesforceObj('File_Note__c', $fileNoteData, $this->application);
+        $sf_file_note_id = $this->salesforce->insertSalesforceObj('File_Note__c', $fileNoteData, $this->application);
 
-            if (!blank($sf_file_note_id)) {
-
-                $this->assisterSub->update([
-                    'external_data' => data_set($this->externalData, 'sf-file-note' , $sf_file_note_id) 
-                ]);
-                
-                ]);
-            }
-
-            Log::info('Created File Note in Salesforce. ', [
-                'application_id' => $this->application->id,
-                'sf_file_note_id' => $sf_file_note_id,
+        if (! blank($sf_file_note_id)) {
+            $this->assisterSub->update([
+                'external_data' => data_set($this->externalData, 'sf-file-note', $sf_file_note_id),
             ]);
+        }
+
+        Log::info('Created File Note in Salesforce. ', [
+            'application_id' => $this->application->id,
+            'sf_file_note_id' => $sf_file_note_id,
+        ]);
     }
 
     private function createFrontendSubmission()
     {
-        $feSubmissionData = App::make(FrontendSubmission::class,[
-                        'application' => $this->application, 
-                        'leads' => $this->application->leads->first() ?? null,
-                        'flow'  => $this->flow
-                    ])->mapData();
+        $feSubmissionData = App::make(FrontendSubmission::class, [
+            'application' => $this->application,
+            'leads' => $this->application->leads->first() ?? null,
+            'flow'  => $this->flow,
+        ])->mapData();
 
         $sf_fe_submission_id = $this->salesforce->insertSalesforceObj('Frontend_Submission__c', $feSubmissionData, $this->application);
 
