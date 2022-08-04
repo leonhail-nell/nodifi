@@ -369,50 +369,6 @@ class AssisterSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_will_update_the_status_and_target_if_submission_is_successful()
-    {
-        $this->app->bind(MappingService::class, fn ($app, $data) => new FakeMappingService($data));
-        $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
-
-        Event::fake(TriggeredService::class);
-
-        $application = FactoryHelpers::factory('applications')->states([
-            'with-flowStatuses',
-            'target-assister',
-            'consumer-individual',
-        ])->create();
-
-        $data = ['data' => ['type' => 'application', 'id' => $application->id]];
-
-        $this
-            ->postJson(route('run-service', 'assister-submit'), [
-                'data' => [
-                    'application' => $application->guid,
-                    'assister' => 'nodifi-referral-hub',
-                    'flow' => $application->flowStatuses[0]->flow->slug,
-                ],
-            ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertOk();
-
-        Event::assertDispatched(
-            TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.assisterSubmit'
-        );
-
-        $this->assertEquals(1, $application->assisterSubmissions()->active()->count());
-
-        tap($application->assisterSubmissions()->active()->first(), function (AssisterSubmission $assisterSubmission) {
-            $this->assertSame('fake-sf-id', $assisterSubmission->external_reference);
-            $this->assertArrayHasKey('sf-lead', $assisterSubmission->external_data);
-            $this->assertArrayHasKey('sf-application-number', $assisterSubmission->external_data);
-        });
-
-        tap($application->fresh(), function (Application $application) {
-            EnumAssertions::assertSameEnum(ApplicationStatus::review(), $application->status);
-            EnumAssertions::assertSameEnum(ApplicationStage::applicationReview(), $application->stage);
-        });
-    }
-
-    /** @test */
     public function it_will_update_the_status_and_stage_if_submission_is_failed()
     {
         $this->app->bind(MappingService::class, fn ($app, $data) => new FakeMappingService($data));
