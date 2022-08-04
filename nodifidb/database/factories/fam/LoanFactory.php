@@ -41,6 +41,9 @@ $factory->define(Loan::class, function (Faker $faker) {
         'quoted_results'                   => $faker->text,
         'budgeted_payment_amount'          => $faker->randomFloat(),
         'finance_for_business_purposes'    => $faker->randomElement(config('values.boolean')),
+        'actual_payment_frequency'         => $faker->randomElement(config('values.limited_frequencies')),
+        'actual_payment_terms'             => $faker->randomElement(config('values.payment_terms')),
+        'selected_lender_quote_algorithm_slug'    => 'nod-asset-angle',
     ];
 });
 
