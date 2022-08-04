@@ -25,8 +25,11 @@ class AssisterSubmitService extends ApplicationSubmitService
             'Invalid related flow. Cannot submit the application to assister.'
         );
 
-
-        abort_if($this->hasActiveAssisterSub(), 422, 'Cannot re-submit the application with existing active '.$this->data('data.assister').' assister submission.');
+        abort_if(
+            $this->hasActiveAssisterSub(),
+            422,
+            'Cannot re-submit the application with existing active '.$this->data('data.assister').' assister submission.'
+        );
     }
 
     protected function submit()
