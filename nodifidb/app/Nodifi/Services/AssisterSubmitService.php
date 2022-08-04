@@ -70,9 +70,6 @@ class AssisterSubmitService extends ApplicationSubmitService
 
     private function hasActiveAssisterSub(): bool
     {
-        return $this->application->assisterSubmissions()
-        ->with('assister')
-        ->where('active', 1)
-        ->exists();
+        return $this->application->assisterSubmissions()->active()->exists();
     }
 }
