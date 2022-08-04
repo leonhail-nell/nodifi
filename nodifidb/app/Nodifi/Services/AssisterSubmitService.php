@@ -3,10 +3,10 @@
 namespace App\Nodifi\Services;
 
 use App\Jobs\Salesforce\FlowCompleted;
+use App\Models\Application\Assister;
 use App\Models\Application\AssisterSubmission;
 use App\Models\Flex\Flow;
 use App\Nodifi\ApplicationSubmitService;
-use App\Models\Application\Assister;
 use Illuminate\Support\Facades\Auth;
 
 class AssisterSubmitService extends ApplicationSubmitService
