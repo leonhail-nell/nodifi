@@ -11,7 +11,7 @@ use Tests\Concerns\FactoryHelpers;
 $factory->define(AssisterSubmission::class, function (Faker $faker) {
     return [
         'application_id' => factory(Application::class),
-        'active' =>$faker->randomElement([0,1]),
+        'active' => $faker->randomElement([0, 1]),
         'external_reference' => $faker->uuid,
         'assister_id' => factory(Assister::class),
     ];
@@ -41,4 +41,4 @@ $factory
         foreach (array_keys($assisterSubmission->getAttributes()) as $attribute) {
             $assisterSubmission->setAttribute($attribute, null);
         }
-});
+    });
