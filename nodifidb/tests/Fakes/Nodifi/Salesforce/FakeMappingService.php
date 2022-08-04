@@ -3,7 +3,6 @@
 namespace Tests\Fakes\Nodifi\Salesforce;
 
 use App\Models\Application\Mapping;
-use Illuminate\Support\Facades\Log;
 use App\Nodifi\Services\MappingService;
 
 class FakeMappingService extends MappingService

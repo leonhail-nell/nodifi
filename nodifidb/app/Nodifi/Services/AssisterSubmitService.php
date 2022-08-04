@@ -3,7 +3,6 @@
 namespace App\Nodifi\Services;
 
 use App\Jobs\Salesforce\FlowCompleted;
-use App\Models\Application\Application;
 use App\Models\Application\AssisterSubmission;
 use App\Nodifi\ApplicationSubmitService;
 use App\Models\Application\Assister;

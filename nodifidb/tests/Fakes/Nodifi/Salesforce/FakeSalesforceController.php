@@ -4,10 +4,7 @@ namespace Tests\Fakes\Nodifi\Salesforce;
 
 use App\Jobs\Salesforce\FlowCompleted;
 use App\Models\Application\Application;
-use App\Nodifi\Enum\Values\ApplicationStage;
-use App\Nodifi\Enum\Values\ApplicationStatus;
 use Illuminate\Support\Facades\App;
-use Illuminate\Support\Facades\Log;
 
 class FakeSalesforceController extends FlowCompleted
 {
