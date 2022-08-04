@@ -581,8 +581,11 @@ class SalesforceDataController extends Controller
             $result = Salesforce::create([$data_array], $sf_object);
 
             if (! empty($result) && data_get($result, '0.success')) {
-
-                Log::info("Success. Created Salesforce Record in $sf_object", ['sf_object_id' => data_get($result, '0.id'), 'record' => $application->id ?? null]);
+                Log::info('Success. Created Salesforce Record', [
+                    'sf_object' => $sf_object,
+                    'sf_object_id' => data_get($result, '0.id'),
+                    'record' => $application->id ?? null,
+                ]);
 
                 return data_get($result, '0.id');
 
@@ -597,18 +600,27 @@ class SalesforceDataController extends Controller
 
                 self::sendEmailSFError($error, 'Create');
 
-                Log::error('Exception Error: Create Salesforce Data Error (SF Object: '.$sf_object.')', $error);
+                Log::error('Exception Error: Create Salesforce Data Error', [
+                    'sf_object' => $sf_object,
+                    'error' => $error,
+                ]);
 
                 return $error;
 
             } else {
-
-                Log::error('Exception Error: No Response From Salesforce (SF Object: '.$sf_object.')', ['Data ' => $data_array]);
+                Log::error('Exception Error: No Response From Salesforce', [
+                    'sf_object' => $sf_object,
+                    'data ' => $data_array,
+                ]);
             }
 
         } catch (Exception $e) {
 
-            Log::error('Exception Error: Create Salesforce Data Error (SF Object: '.$sf_object.')'.$e->getMessage(), ['Data ' => $data_array]);
+            Log::error('Exception Error: Create Salesforce Data Error', [
+                'sf_object' => $sf_object,
+                'error' => $e->getMessage(),
+                'data ' => $data_array,
+            ]);
         }
     }
 
@@ -620,9 +632,12 @@ class SalesforceDataController extends Controller
 
             $result = Salesforce::update([$data_array], $sf_object);
 
-            if (! empty($result) && data_get($result, '0.success') ) {
-
-                Log::info("Success. Updated Salesforce Record in $sf_object", ['sf_object_id' => data_get($result, '0.id'), 'record' => $application->id ?? null]);
+            if (! empty($result) && data_get($result, '0.success')) {
+                Log::info('Success. Updated Salesforce Record.', [
+                    'sf_object' => $sf_object,
+                    'sf_object_id' => data_get($result, '0.id'),
+                    'record' => $application->id ?? null,
+                ]);
 
                 return data_get($result, '0.id');
 
@@ -637,17 +652,26 @@ class SalesforceDataController extends Controller
 
                 self::sendEmailSFError($error, 'Update');
 
-                Log::info('Exception Error: Update Salesforce Data Error (SF Object: '.$sf_object.')', $error);
+                Log::info('Exception Error: Update Salesforce Data Error', [
+                    'sf_object' => $sf_object,
+                    'error' => $error,
+                ]);
 
                 return $error;
 
             } else {
 
-                Log::error('Exception Error: No Response From Salesforce (SF Object: '.$sf_object.')', ['Data ' => $data_array]);
+                Log::error('Exception Error: No Response From Salesforce', [
+                    'sf_object' => $sf_object,
+                    'data ' => $data_array,
+                ]);
             }
-        } catch (\Exception $e) {
-
-            Log::error('Exception Error: Update Salesforce Data Error (SF Object: '.$sf_object.')'.$e->getMessage(), ['Data ' => $data_array]);
+        } catch (Exception $e) {
+            Log::error('Exception Error: Update Salesforce Data Error', [
+                'sf_object' => $sf_object,
+                'error' => $e->getMessage(),
+                'data ' => $data_array,
+            ]);
 
             return $e;
         }
