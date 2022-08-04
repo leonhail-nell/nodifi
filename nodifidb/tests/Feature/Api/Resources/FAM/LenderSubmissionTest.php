@@ -61,9 +61,47 @@ class LenderSubmissionTest extends TestCase
     }
 
     /** @test */
+    public function it_can_empty_a_patched_field()
     {
         $patchModel = PatchModel::make([
+            'patched_field' => [
+                'apple' => [
+                    'taste' => 'sour',
+                    'colour' => 'red',
                 ],
+                'banana' => 'yellow',
+            ],
+        ]);
+
+        $patchModel->fill([
+            'patched_field' => null,
+        ]);
+
+        $this->assertNull($patchModel->patched_field);
+    }
+
+    /** @test */
+    public function it_can_set_a_single_property_null()
+    {
+        $patchModel = PatchModel::make([
+            'patched_field' => [
+                'apple' => [
+                    'taste' => 'sour',
+                    'colour' => 'red',
+                ],
+                'banana' => 'yellow',
+            ],
+        ]);
+
+        $patchModel->fill([
+            'patched_field' => [
+                'apple' => [
+                    'taste' => null,
+                ],
+            ],
+        ]);
+
+        $this->assertNull(data_get($patchModel->patched_field, 'apple.taste'));
     }
 }
 
