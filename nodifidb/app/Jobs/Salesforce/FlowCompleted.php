@@ -62,10 +62,7 @@ class FlowCompleted implements ShouldQueue
      */
     public function handle()
     {
-
-        Log::info("Running handle method");
-
-        // event(new AppSubmitted($this->application, $this->auth, ['ip' => $this->ip, 'flow' => $this->flow, 'client' => $this->client]));
+        event(new AppSubmitted($this->application, $this->auth, ['ip' => $this->ip, 'flow' => $this->flow, 'client' => $this->client]));
 
         App::make(MappingService::class, [
             'data' => [$this->application, (Str::contains($this->flow->slug, 'flow-'))  ? ['1-1', '1-3', '1-4'] : ['1-1', '1-2']],

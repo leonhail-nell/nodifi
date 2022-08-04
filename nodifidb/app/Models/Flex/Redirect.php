@@ -25,6 +25,7 @@ class Redirect extends FlexModel
         'on_request_completed_flow' => 'string',
         'created_at'             => 'datetime',
         'updated_at'             => 'datetime',
+        'on_event_flow'          => 'array',
     ];
 
     protected const FOREIGN_KEY_NAME = 'redirect_id';

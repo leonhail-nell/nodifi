@@ -1,8 +1,8 @@
 {
 	"flow": {
 	    "redirect": {
-	      "on-complete-flow": "completed-flows/b2b/on-complete/{flow}/{application}",
-	      "on-request-completed-flow": "completed-flows/b2b/completed/{flow}/{application}"
+			"on-complete-flow": "completed-flows/b2c/on-complete/{flow}/{application}?lender-submission=1",
+			"on-request-completed-flow": "completed-flows/b2c/completed/{flow}/{application}"
 	    },
 		"steps": [
 			{

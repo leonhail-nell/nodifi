@@ -5,6 +5,9 @@
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
+use App\Nodifi\Enum\Values\ApplicationStage;
+use App\Nodifi\Enum\Values\ApplicationStatus;
+use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Service;
 use App\Nodifi\Services\CalculateService;
 use Faker\Generator as Faker;
@@ -43,9 +46,17 @@ $factory->state(Application::class, 'grouped', function () {
     ];
 });
 
-$factory->state(Application::class, 'target-assister', ['target' => 'Assister']);
+$factory->state(Application::class, 'target-lender', [
+    'target' => ApplicationTarget::lender(),
+    'status' => ApplicationStatus::draft(),
+    'stage'  => ApplicationStage::active(),
+]);
 
-$factory->state(Application::class, 'target-lender', ['target' => 'Lender']);
+$factory->state(Application::class, 'target-assister', [
+    'target' => ApplicationTarget::assister(),
+    'status' => ApplicationStatus::draft(),
+    'stage'  => ApplicationStage::active(),
+]);
 
 $factory
     ->state(Application::class, 'draft', fn () => [
@@ -237,6 +248,38 @@ $factory
     });
 
 $factory
+    ->state(Application::class, 'with-inactive-lenderSubmissions-now-finance', fn () => [])
+    ->afterCreatingState(Application::class, 'with-inactive-lenderSubmissions-now-finance', function (Application $application) {
+        $application->lenderSubmissions()->save(
+            FactoryHelpers::factory('lender-submissions')->state('inactive-lender-now-finance')->make()
+        );
+    });
+
+$factory
+    ->state(Application::class, 'with-active-lenderSubmissions-now-finance', fn () => [])
+    ->afterCreatingState(Application::class, 'with-active-lenderSubmissions-now-finance', function (Application $application) {
+        $application->lenderSubmissions()->save(
+            FactoryHelpers::factory('lender-submissions')->state('active-lender-now-finance')->make()
+        );
+    });
+
+$factory
+    ->state(Application::class, 'with-active-lenderSubmissions-not-now-finance', fn () => [])
+    ->afterCreatingState(Application::class, 'with-active-lenderSubmissions-not-now-finance', function (Application $application) {
+        $application->lenderSubmissions()->save(
+            FactoryHelpers::factory('lender-submissions')->state('active-lender-not-now-finance')->make()
+        );
+    });
+
+$factory
+    ->state(Application::class, 'with-active-lenderSubmissions-snow-capital', fn () => [])
+    ->afterCreatingState(Application::class, 'with-active-lenderSubmissions-snow-capital', function (Application $application) {
+        $application->lenderSubmissions()->save(
+            FactoryHelpers::factory('lender-submissions')->state('active-lender-snow-capital')->make()
+        );
+    });
+
+$factory
     ->state(Application::class, 'with-assisterSubmissions', fn () => [])
     ->afterCreatingState(Application::class, 'with-assisterSubmissions', function (Application $application) {
         $application->assisterSubmissions()->save(
@@ -245,7 +288,27 @@ $factory
     });
 
 $factory
-    ->state(Application::class, 'with-flowStatuses', fn () => [])
+    ->state(Application::class, 'with-loan-selected-lender-now-finance', fn () => [])
+    ->afterCreatingState(Application::class, 'with-loan-selected-lender-now-finance', function (Application $application) {
+        $application->loan()->save(
+            FactoryHelpers::factory('loans')->make([
+                'selected_lender_quote_algorithm_slug' => 'api-personal-now-finance',
+            ])
+        );
+    });
+
+$factory
+    ->state(Application::class, 'with-loan-selected-lender-society-one', fn () => [])
+    ->afterCreatingState(Application::class, 'with-loan-selected-lender-society-one', function (Application $application) {
+        $application->loan()->save(
+            FactoryHelpers::factory('loans')->make([
+                'selected_lender_quote_algorithm_slug' => 'api-personal-society-one',
+            ])
+        );
+    });
+
+$factory
+ ->state(Application::class, 'with-flowStatuses', fn () => [])
     ->afterCreatingState(Application::class, 'with-flowStatuses', function (Application $application) {
         $application->flowStatuses()->save(
             FactoryHelpers::factory('flow-statuses')->make()

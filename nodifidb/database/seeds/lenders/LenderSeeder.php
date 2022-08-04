@@ -9,6 +9,7 @@ use Database\Seeds\Lenders\Bits\LendersBaseData;
 use Database\Seeds\Lenders\Bits\LenderQuoteAlgorithmBaseData;
 use Illuminate\Support\Facades\Log;
 use App\Models\Application\Lender;
+use App\Models\Application\LenderQuoteAlgorithm;
 
 class LenderSeeder extends Seeder
 {
@@ -63,7 +64,7 @@ class LenderSeeder extends Seeder
      */
     private function getLender($lenderQuoteAlgoSlug)
     {
-        $slug = str_replace(self::SLUG_PREFIXES,'',$lenderQuoteAlgoSlug);
+        $slug = str_replace(LenderQuoteAlgorithm::SLUG_PREFIXES,'',$lenderQuoteAlgoSlug);
         $slugExp = explode("-",$slug);
         $searchLenderSlug = $slugExp[0];
         

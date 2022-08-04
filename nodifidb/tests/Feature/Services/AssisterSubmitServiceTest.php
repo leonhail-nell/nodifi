@@ -52,7 +52,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         ], $this->authenticateAs($this->resolveActor('admin')))
         ->assertOk();
 
-        $this->assertTrue($application->assisterSubmissions()->active()->exists());
+        $this->assertEquals(1, $application->assisterSubmissions()->active()->count());
 
         Event::assertDispatched(TriggeredService::class, function (TriggeredService $e) use ($application) {
             return $e->eventName === 'run.assisterSubmit' && $e->application->is($application);
@@ -65,8 +65,8 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         });
 
         tap($application->fresh(), function (Application $application) {
-            $this->assertSame(ApplicationStatus::review()->value, $application->status);
-            $this->assertSame(ApplicationStage::applicationReview()->value, $application->stage);
+            $this->assertSame(ApplicationStatus::review()->value, (string) $application->status);
+            $this->assertSame(ApplicationStage::applicationReview()->value, (string) $application->stage);
         });
 
     }
@@ -401,8 +401,8 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         });
 
         tap($application->fresh(), function (Application $application) {
-            $this->assertSame(ApplicationStatus::review()->value, $application->status);
-            $this->assertSame(ApplicationStage::applicationReview()->value, $application->stage);
+            $this->assertSame(ApplicationStatus::review()->value, (string) $application->status);
+            $this->assertSame(ApplicationStage::applicationReview()->value, (string) $application->stage);
         });
 
     }
@@ -441,8 +441,8 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         $this->assertEquals(0, $application->assisterSubmissions()->active()->count());
 
         tap($application->fresh(), function (Application $application) {
-            $this->assertSame(ApplicationStatus::draft()->value, $application->status);
-            $this->assertSame(ApplicationStage::submissionToTargetFailed()->value, $application->stage);
+            $this->assertSame(ApplicationStatus::draft()->value, (string) $application->status);
+            $this->assertSame(ApplicationStage::submissionToTargetFailed()->value, (string) $application->stage);
         });
 
     }
