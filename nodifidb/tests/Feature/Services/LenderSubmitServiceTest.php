@@ -8,7 +8,6 @@ use App\Models\Application\Application;
 use App\Models\Application\LenderSubmission;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
-use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Lenders\NowFinance\SubmitApplication;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Event;
@@ -29,10 +28,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         Bus::fake(LenderSubmitApplication::class);
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->states([
-            'target-lender',
-            'with-loan-selected-lender-now-finance',
-        ])->create();
+        $application = FactoryHelpers::factory('applications')->state('with-loan-selected-lender-now-finance')->create();
 
         $this
             ->postJson(route('run-service', 'lender-submit'), [
@@ -71,7 +67,6 @@ class LenderSubmitServiceTest extends TenantedTestCase
 
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->states([
-            'target-lender',
             'with-loan-selected-lender-now-finance',
             'with-inactive-lenderSubmissions-now-finance',
         ])->create();
@@ -111,7 +106,6 @@ class LenderSubmitServiceTest extends TenantedTestCase
 
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->states([
-            'target-lender',
             'with-loan-selected-lender-now-finance',
             'with-active-lenderSubmissions-now-finance',
         ])->create();
@@ -144,7 +138,6 @@ class LenderSubmitServiceTest extends TenantedTestCase
 
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->states([
-            'target-lender',
             'with-loan-selected-lender-now-finance',
             'with-active-lenderSubmissions-now-finance',
         ])->create();
@@ -174,10 +167,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         Bus::fake(LenderSubmitApplication::class);
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->states([
-            'target-lender',
-            'with-loan-selected-lender-now-finance',
-        ])->create();
+        $application = FactoryHelpers::factory('applications')->state('with-loan-selected-lender-now-finance')->create();
 
         $this
             ->postJson(route('run-service', 'lender-submit'), [
@@ -204,10 +194,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         Bus::fake(LenderSubmitApplication::class);
 
         /** @var Application $application */
-        $application = FactoryHelpers::factory('applications')->states([
-            'target-lender',
-            'with-loan-selected-lender-now-finance',
-        ])->create();
+        $application = FactoryHelpers::factory('applications')->state('with-loan-selected-lender-now-finance')->create();
 
         $this
             ->postJson(route('run-service', 'lender-submit'), [
@@ -234,10 +221,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         Bus::fake(LenderSubmitApplication::class);
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->states([
-            'target-lender',
-            'with-loan-selected-lender-now-finance',
-        ])->create();
+        $application = FactoryHelpers::factory('applications')->state('with-loan-selected-lender-now-finance')->create();
 
         $this
             ->postJson(route('run-service', 'lender-submit'), [
@@ -263,10 +247,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         Bus::fake(LenderSubmitApplication::class);
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->states([
-            'target-lender',
-            'with-loan-selected-lender-now-finance',
-        ])->create();
+        $application = FactoryHelpers::factory('applications')->state('with-loan-selected-lender-now-finance')->create();
 
         $this
             ->postJson(route('run-service', 'lender-submit'), [
@@ -292,10 +273,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         Bus::fake(LenderSubmitApplication::class);
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->states([
-            'target-lender',
-            'with-loan-selected-lender-now-finance',
-        ])->create();
+        $application = FactoryHelpers::factory('applications')->state('with-loan-selected-lender-now-finance')->create();
 
         $this
             ->postJson(route('run-service', 'lender-submit'), [
@@ -326,10 +304,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         Bus::fake(LenderSubmitApplication::class);
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->states([
-            'target-lender',
-            'with-loan-selected-lender-now-finance',
-        ])->create();
+        $application = FactoryHelpers::factory('applications')->state('with-loan-selected-lender-now-finance')->create();
 
         $this
             ->postJson(route('run-service', 'lender-submit'), [
@@ -363,10 +338,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         });
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->states([
-            'target-lender',
-            'with-loan-selected-lender-now-finance',
-        ])->create();
+        $application = FactoryHelpers::factory('applications')->state('with-loan-selected-lender-now-finance')->create();
 
         $this
             ->postJson(route('run-service', 'lender-submit'), [
@@ -393,10 +365,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         Bus::fake(LenderSubmitApplication::class);
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->states([
-            'target-lender',
-            'with-loan-selected-lender-now-finance',
-        ])->create();
+        $application = FactoryHelpers::factory('applications')->state('with-loan-selected-lender-now-finance')->create();
 
         $this
             ->postJson(route('run-service', 'lender-submit'), [
@@ -426,7 +395,6 @@ class LenderSubmitServiceTest extends TenantedTestCase
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->states([
             'owned',
-            'target-lender',
             'with-loan-selected-lender-now-finance',
         ])->create();
 
@@ -454,7 +422,6 @@ class LenderSubmitServiceTest extends TenantedTestCase
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->states([
             'owned',
-            'target-lender',
             'with-loan-selected-lender-now-finance',
         ])->create();
 
@@ -474,44 +441,6 @@ class LenderSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_sets_application_target_to_lender_when_submitting_a_lender_application()
-    {
-        Event::fake(TriggeredService::class);
-        Bus::fake(LenderSubmitApplication::class);
-
-        /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->states([
-            'target-assister',
-            'with-loan-selected-lender-now-finance',
-        ])->create();
-
-        $this
-             ->postJson(route('run-service', 'lender-submit'), [
-                 'data' => [
-                     'application' => $application->guid,
-                     'lender' => 'api-personal-now-finance',
-                 ],
-             ], $this->authenticateAs($this->resolveActor('admin')))
-             ->assertOk();
-
-        $this->assertNotEmpty($application->getActiveLenderSubmissionFromLenderSlug('api-personal-now-finance'));
-
-        Event::assertDispatched(
-            TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.lenderSubmit'
-        );
-
-        Bus::assertDispatched(LenderSubmitApplication::class, function (LenderSubmitApplication $job) use ($application) {
-            return $job->application->id === $application->id
-                && $job->application->status->isDraft()
-                && $job->application->stage->isSubmittingToTarget();
-        });
-
-        tap($application->fresh(), function (Application $application) {
-            EnumAssertions::assertSameEnum(ApplicationTarget::lender(), $application->target);
-        });
-    }
-
-    /** @test */
     public function it_restores_application_state_on_failed_lender_submission()
     {
         Event::fake(TriggeredService::class);
@@ -521,10 +450,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         });
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->states([
-            'target-lender',
-            'with-loan-selected-lender-now-finance',
-        ])->create();
+        $application = FactoryHelpers::factory('applications')->state('with-loan-selected-lender-now-finance')->create();
 
         $this
             ->postJson(route('run-service', 'lender-submit'), [
@@ -550,7 +476,6 @@ class LenderSubmitServiceTest extends TenantedTestCase
 
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->states([
-            'target-lender',
             'with-loan-selected-lender-society-one',
             'with-active-lenderSubmissions-now-finance',
         ])->create();

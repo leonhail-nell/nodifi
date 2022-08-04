@@ -33,7 +33,7 @@ abstract class ApplicationSubmitService extends Service
         abort_unless(
             $this->application->accessible('update'),
             403,
-            'Forbidden Access. You cannot submit this application to assister. You do not own nor have access to this application.'
+            'Forbidden Access. You cannot submit this application to '.data_get($this->data, 'target').'. You do not own nor have access to this application.'
         );
 
         $this->qualify();
@@ -41,7 +41,6 @@ abstract class ApplicationSubmitService extends Service
         $this->application->update([
             'status' => ApplicationStatus::draft(),
             'stage' => ApplicationStage::submittingToTarget(),
-            'target' => data_get($this->data, 'target'),
         ]);
 
         $this->submit();
