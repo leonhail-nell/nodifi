@@ -8,9 +8,56 @@ use Tests\TestCase;
 
 class LenderSubmissionTest extends TestCase
 {
-
+    /** @test */
+    public function it_patches_a_single_property_in_a_patched_field()
     {
+        $patchModel = PatchModel::make([
+            'patched_field' => [
+                'test' => '123',
+                'hello' => 'world',
+            ],
+        ]);
 
+        $patchModel->fill([
+            'patched_field' => [
+                'test' => '456',
+            ],
+        ]);
+
+        $this->assertSame([
+            'test' => '456',
+            'hello' => 'world',
+        ], $patchModel->patched_field);
+    }
+
+    /** @test */
+    public function it_patches_a_single_property_in_a_nested_patched_field()
+    {
+        $patchModel = PatchModel::make([
+            'patched_field' => [
+                'apple' => [
+                    'taste' => 'sour',
+                    'colour' => 'red',
+                ],
+                'banana' => 'yellow',
+            ],
+        ]);
+
+        $patchModel->fill([
+            'patched_field' => [
+                'apple' => [
+                    'colour' => 'pink',
+                ],
+            ],
+        ]);
+
+        $this->assertSame([
+            'apple' => [
+                'taste' => 'sour',
+                'colour' => 'pink',
+            ],
+            'banana' => 'yellow',
+        ], $patchModel->patched_field);
     }
 
     /** @test */
