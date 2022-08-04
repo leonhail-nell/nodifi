@@ -646,7 +646,19 @@ class Application extends Model
 
     public function primaryApplicantName()
     {
-        return ! is_null($this->primaryApplicant()) ? $this->primaryApplicant()->first_name.' '.$this->primaryApplicant()->last_name : null;
+        $first_name = is_null($this->primaryApplicant()->first_name) || ctype_space($this->primaryApplicant()->first_name) ? null : $this->primaryApplicant()->first_name;
+        $last_name = is_null($this->primaryApplicant()->last_name) || ctype_space($this->primaryApplicant()->last_name) ? null : $this->primaryApplicant()->last_name;
+        $name = '';
+
+        if (is_null($first_name)) {
+            $name = $last_name;
+        } elseif (is_null($last_name)) {
+            $name = $first_name;
+        } else {
+            $name = $first_name.' '.$last_name;
+        }
+
+        return ! is_null($this->primaryApplicant()) ? $name : null;
     }
 
     public function loanAmount()
