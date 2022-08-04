@@ -9,6 +9,7 @@ use App\Models\Application\Application;
 use App\Models\Application\AssisterSubmission;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
+use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Services\MappingService;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Event;
@@ -33,7 +34,6 @@ class AssisterSubmitServiceTest extends TenantedTestCase
 
         $application = FactoryHelpers::factory('applications')->states([
             'with-flowStatuses',
-            'target-assister',
             'consumer-individual',
         ])->create();
 
@@ -67,6 +67,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         });
 
         tap($application->fresh(), function (Application $application) {
+            EnumAssertions::assertSameEnum(ApplicationTarget::assister(), $application->target);
             EnumAssertions::assertSameEnum(ApplicationStatus::review(), $application->status);
             EnumAssertions::assertSameEnum(ApplicationStage::applicationReview(), $application->stage);
         });
@@ -420,7 +421,6 @@ class AssisterSubmitServiceTest extends TenantedTestCase
 
         $application = FactoryHelpers::factory('applications')->states([
             'with-flowStatuses',
-            'target-assister',
             'consumer-individual',
         ])->create();
 
@@ -443,6 +443,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         $this->assertEquals(0, $application->assisterSubmissions()->active()->count());
 
         tap($application->fresh(), function (Application $application) {
+            EnumAssertions::assertSameEnum(ApplicationTarget::assister(), $application->target);
             EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
             EnumAssertions::assertSameEnum(ApplicationStage::submissionToTargetFailed(), $application->stage);
         });
