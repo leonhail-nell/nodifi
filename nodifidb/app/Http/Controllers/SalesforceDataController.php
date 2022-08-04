@@ -573,51 +573,6 @@ class SalesforceDataController extends Controller
         return $user_data;
     }
 
-    private function go($data, $title)
-    {
-
-        // if (Auth::user()->hasRole("admin")) {
-
-        $title = explode('->', $title);
-        $title = implode('<span style="color:#22c0f1; font-weight:bold; letter-spacing:-0.15em; display:inline-block; padding:0 5px;">-></span>', $title);
-
-        echo '<html><head><link rel="stylesheet" type="text/css" href="'.URL::asset(config('settings.style')).'" /></head>';
-
-        echo '<body><div class="container">';
-
-        echo '<div class="row">';
-        echo '<div class="col-xs-12 col-md-8">';
-        echo '<h3>Salesforce API Test</h3>';
-        echo 'API User: <strong>'.Config('salesforce.username').'</strong>';
-        echo '<br>';
-        echo 'Processing Platform: <strong>'.Config('app.processing_platform').'</strong>';
-        echo '</div>';
-
-        echo '<div class="row">';
-        echo '<div class="col-xs-12 col-md-8">';
-
-        echo '<h4><strong>'.$title.'</strong></h4>';
-        echo '<pre><code style="color:#aaa;">';
-        echo implode('</span>[<span style="color:black;" >', explode('[', implode('</span>] =><span style="color:#0599d6;">', explode('] =>', print_r($data, true))))).'</span>';
-        echo '</code></pre>';
-
-        echo '</div><div class="col-xs-12 col-md-4">';
-        echo '<h4><strong>Test Routes</strong></h4>';
-        echo '<pre><code style="color:#aaa;">';
-        echo '<ol style="margin-top:10px;">';
-        echo "<li style='margin-top:10px;'><a href='/salesforce-api-test/'>home (no test)</a></li>";
-        echo '';
-        echo '</ol>';
-        echo '</code></pre>';
-        echo '</div>';
-        echo '</div></div></div></body></html>';
-
-        // } else {
-
-        // 	dd("Error: authenticated user '".Auth::user()->name."' does not have permissions to access this url");
-        // }
-    }
-
     public static function insertSalesforceObj(string $sf_object, array $lead_data, ?Application $application = null)
     {
         $data_array = DataHelpers::removeEmptyItemsFromArray($lead_data);
