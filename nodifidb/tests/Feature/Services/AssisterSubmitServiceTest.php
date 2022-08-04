@@ -65,10 +65,9 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         });
 
         tap($application->fresh(), function (Application $application) {
-            $this->assertSame(ApplicationStatus::review()->value, (string) $application->status);
-            $this->assertSame(ApplicationStage::applicationReview()->value, (string) $application->stage);
+            EnumAssertions::assertSameEnum(ApplicationStatus::review(), $application->status);
+            EnumAssertions::assertSameEnum(ApplicationStage::applicationReview(), $application->stage);
         });
-
     }
 
     /** @test */
@@ -208,8 +207,8 @@ class AssisterSubmitServiceTest extends TenantedTestCase
 
         Bus::assertDispatched(FlowCompleted::class, function (FlowCompleted $job) use ($application) {
             return $job->application->id === $application->id
-                && $job->application->status == ApplicationStatus::draft()->value
-                && $job->application->stage == ApplicationStage::submittingToTarget()->value;
+                && $job->application->status->isDraft()
+                && $job->application->stage->isSubmittingToTarget();
         });
     }
 
@@ -257,11 +256,13 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         ], $this->authenticateAs($this->resolveActor('admin')))
         ->assertStatus(422);
 
-        $this->assertFalse($application->where('status',  ApplicationStatus::draft()->value)->where('stage', ApplicationStage::submittingToTarget()->value)->exists());
+        $this->assertFalse($application->where([
+            'status' => ApplicationStatus::draft(),
+            'stage' => ApplicationStage::submittingToTarget(),
+        ])->exists());
 
         Event::assertNotDispatched(TriggeredService::class);
         Bus::assertNotDispatched(FlowCompleted::class);
-
     }
 
     /** @test */
@@ -400,10 +401,9 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         });
 
         tap($application->fresh(), function (Application $application) {
-            $this->assertSame(ApplicationStatus::review()->value, (string) $application->status);
-            $this->assertSame(ApplicationStage::applicationReview()->value, (string) $application->stage);
+            EnumAssertions::assertSameEnum(ApplicationStatus::review(), $application->status);
+            EnumAssertions::assertSameEnum(ApplicationStage::applicationReview(), $application->stage);
         });
-
     }
 
     /** @test */
@@ -439,10 +439,8 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         $this->assertEquals(0, $application->assisterSubmissions()->active()->count());
 
         tap($application->fresh(), function (Application $application) {
-            $this->assertSame(ApplicationStatus::draft()->value, (string) $application->status);
-            $this->assertSame(ApplicationStage::submissionToTargetFailed()->value, (string) $application->stage);
+            EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
+            EnumAssertions::assertSameEnum(ApplicationStage::submissionToTargetFailed(), $application->stage);
         });
-
     }
-  
 }
