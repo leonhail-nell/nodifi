@@ -6,6 +6,7 @@ use App\Events\Services\TriggeredService;
 use App\Http\Controllers\SalesforceDataController;
 use App\Jobs\Salesforce\FlowCompleted;
 use App\Models\Application\Application;
+use App\Models\Application\Assister;
 use App\Models\Application\AssisterSubmission;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
@@ -130,7 +131,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         ])->create();
 
         FactoryHelpers::factory('assister-submissions')->state('active')->create([
-            'assister_id' => 1,
+            'assister_id' => Assister::where('slug', 'nodifi-referral-hub')->value('id'),
         ])->application()->associate($application)->save();
 
         $this
