@@ -57,6 +57,13 @@ $factory->state(Application::class, 'target-assister', [
 ]);
 
 $factory
+    ->state(Application::class, 'review', fn () => [])
+    ->afterCreatingState(Application::class, 'review', function (Application $application) {
+        $application->status = ApplicationStatus::review();
+        $application->save();
+    });
+
+$factory
     ->state(Application::class, 'draft', fn () => [
         'archived_at' => null,
     ])

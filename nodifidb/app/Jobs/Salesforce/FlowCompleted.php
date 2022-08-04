@@ -89,7 +89,7 @@ class FlowCompleted implements ShouldQueue
 
                 $this->createFileNoteToSalesforce($sfLeadId, $fileNoteBody);
 
-                $this->createFrontendSubmission();
+                $this->createFrontendSubmission($sfLeadId);
                 
             } else {
 
@@ -113,13 +113,15 @@ class FlowCompleted implements ShouldQueue
 
                 $this->updateFileNoteToSalesforce($leadData, $fileNoteBody);
 
-                $this->createFrontendSubmission();
+                $this->createFrontendSubmission($sfLead);
                 
             }
 
         } catch (Throwable $e) {
+
             Log::error('Salesforce data push failed', [
                 'error' => $e->getMessage(),
+                'application' => $this->application,
             ]);
         }
     }
@@ -130,7 +132,7 @@ class FlowCompleted implements ShouldQueue
 
         $sf_object_id = $this->salesforce->insertSalesforceObj('Lead', array_merge($leadDataJSON,$leadData), $this->application);
 
-        if (is_array($sf_object_id)) $this->failed();
+        if (is_array($sf_object_id)) return $this->failed(); 
 
         Log::info('Created Lead Record in Salesforce. ', [
             'application_id' => $this->application->id,
@@ -144,7 +146,7 @@ class FlowCompleted implements ShouldQueue
 
     private function createFileNoteToSalesforce($sfLeadId, $fileNoteBody)
     {
-        if(!Str::contains($this->flow->slug, 'flow-')) return;
+        if(!Str::contains($this->flow->slug, 'flow-') && blank($sfLeadId) )  return;
 
             $fileNoteData = [
                 'Lead__c' => $sfLeadId,
@@ -173,8 +175,10 @@ class FlowCompleted implements ShouldQueue
                   
     }
 
-    private function createFrontendSubmission()
+    private function createFrontendSubmission($sfLeadId)
     {
+        if (blank($sfLeadId)) return;
+
         $feSubmissionData = App::make(FrontendSubmission::class, [
             'application' => $this->application,
             'leads' => $this->application->leads->first() ?? null,
@@ -257,7 +261,7 @@ class FlowCompleted implements ShouldQueue
     {
         $leadDataJSON = Arr::except($leadDataJSON, ['Stage_c', 'Status']);
 
-        if (is_null(data_get($leadData, 'Id'))) $this->failed();
+        if (is_null(data_get($leadData, 'Id'))) return $this->failed();
         
         $this->salesforce->updateSalesforceObj('Lead', array_merge($leadDataJSON,$leadData), $this->application);
 

@@ -5,7 +5,6 @@ namespace Tests\Fakes\Nodifi\Salesforce;
 use App\Jobs\Salesforce\FlowCompleted;
 use App\Models\Application\Application;
 use Illuminate\Support\Facades\App;
-use RuntimeException;
 
 class FakeSalesforceController extends FlowCompleted
 {
@@ -19,10 +18,7 @@ class FakeSalesforceController extends FlowCompleted
     public static function insertSalesforceObj(string $sf_object, array $lead_data, ?Application $application = null)
     {
         if (! self::$success) {
-
-            throw new RuntimeException(
-                "Failed to submit application in " . $sf_object
-            );
+            return ['error' => "Failed to submit the {$sf_object} application." ];
         }
 
         return "fake-sf-{$sf_object}-id";

@@ -455,4 +455,29 @@ class AssisterSubmitServiceTest extends TenantedTestCase
 
     }
 
+    /** @test */
+    public function it_disallows_submitting_to_assister_if_status_is_not_draft()
+    {
+        Bus::fake(FlowCompleted::class);
+        Event::fake(TriggeredService::class);
+
+        $application = FactoryHelpers::factory('applications')->states([
+            'with-flowStatuses',
+            'review'
+        ])->create();
+
+        $this
+            ->postJson(route('run-service', 'assister-submit'), [
+                'data' => [
+                    'application' => $application->guid,
+                    'assister' => 'nodifi-referral-hub',
+                    'flow' => $application->flowStatuses[0]->flow->slug
+                ],
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertStatus(422);
+
+        Event::assertNotDispatched(TriggeredService::class);
+        Bus::assertNotDispatched(FlowCompleted::class);
+    }
+
 }
