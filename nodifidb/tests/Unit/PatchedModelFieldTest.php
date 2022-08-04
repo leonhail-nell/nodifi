@@ -1,12 +1,12 @@
 <?php
 
-namespace Tests\Feature\Api\Resources\FAM;
+namespace Tests\Unit;
 
 use Illuminate\Database\Eloquent\Model;
 use Tests\Concerns\PatchesJsonAttribute;
 use Tests\TestCase;
 
-class LenderSubmissionTest extends TestCase
+class PatchedModelFieldTest extends TestCase
 {
     /** @test */
     public function it_patches_a_single_property_in_a_patched_field()
