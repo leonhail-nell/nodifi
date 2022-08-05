@@ -10,7 +10,9 @@ class CreateApplication extends LixiAction
     public function execute(): void
     {
         $application = tap(Resources::getModel('applications'), function (Application $application) {
-            $application->source_external_reference = $this->getPackage()->application()->uniqueID;
+            $application->source_external_reference = ! blank($id = $this->getPackage()->application()->uniqueID)
+                ? $id
+                : null;
 
             $application->group()->associate($this->request->input('groups.id'));
             $application->owner()->associate($this->request->input('users.id'));
