@@ -37,13 +37,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
             'with-flowStatuses',
             'consumer-individual',
         ])->create();
-
-        $data = [
-            'data' => [
-                'type' => 'application', 'id' => $application->id,
-            ],
-        ];
-
+        
         $this
             ->postJson(route('run-service', 'assister-submit'), [
                 'data' => [
@@ -384,8 +378,6 @@ class AssisterSubmitServiceTest extends TenantedTestCase
             'consumer-individual',
         ])->create();
 
-        $data = ['data' => ['type' => 'application', 'id' => $application->id]];
-
         $this
             ->postJson(route('run-service', 'assister-submit'), [
                 'data' => [
@@ -454,5 +446,4 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         });
 
     }
-
 }

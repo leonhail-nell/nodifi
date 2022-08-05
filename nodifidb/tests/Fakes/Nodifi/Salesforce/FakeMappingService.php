@@ -7,10 +7,6 @@ use App\Nodifi\Services\MappingService;
 
 class FakeMappingService extends MappingService
 {
-    public function __construct($data)
-    {
-        parent::__construct($data); 
-    }
 
     public function runProcess()
     {
