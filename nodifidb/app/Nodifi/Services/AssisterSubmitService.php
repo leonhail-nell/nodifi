@@ -7,6 +7,7 @@ use App\Models\Application\Assister;
 use App\Models\Application\AssisterSubmission;
 use App\Models\Flex\Flow;
 use App\Nodifi\ApplicationSubmitService;
+use App\Nodifi\Enum\Values\ApplicationTarget;
 use Illuminate\Support\Facades\Auth;
 
 class AssisterSubmitService extends ApplicationSubmitService
@@ -34,6 +35,10 @@ class AssisterSubmitService extends ApplicationSubmitService
 
     protected function submit(): void
     {
+        $this->application->update([
+            'target' => ApplicationTarget::assister()
+        ]);
+
         $this->createAssisterSub(Assister::firstWhere('slug', $this->data('data.assister')));
 
         if ($this->data('data.assister') === 'nodifi-referral-hub') {
