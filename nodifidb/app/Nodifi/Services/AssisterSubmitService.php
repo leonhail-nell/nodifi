@@ -30,12 +30,6 @@ class AssisterSubmitService extends ApplicationSubmitService
             422,
             'Cannot re-submit the application with existing active '.$this->data('data.assister').' assister submission.'
         );
-
-        abort_if(
-            !$this->application->status->isDraft(),
-            422,
-            'Cannot submit the application with '.$this->application->status.' status.'
-        );
     }
 
     protected function submit(): void
