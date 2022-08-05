@@ -18,7 +18,6 @@ class Application extends Model
         'archived_at',
         'tnf',
         'hybrid_tnf',
-        'target',
         'edited',
         'locked',
         'status',
