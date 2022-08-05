@@ -23,6 +23,10 @@ class LenderSubmitService extends ApplicationSubmitService
         $this->application->lenderSubmissions()->active()->update([
             'active' => 0,
         ]);
+        
+        $this->application->update([
+            'target' => $this->application->target ?? ApplicationTarget::lender(),
+        ]);
 
         $this->createLenderSubmission();
 
