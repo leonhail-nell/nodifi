@@ -120,6 +120,7 @@ class ValidationRulesTestSeeder extends Seeder
             ],
             [
                 'id'        => 'test-26',
+                'active'    => 1,
                 'field_id'  => '60-4',
                 'resource'  => 'lender-submissions',
                 'strict'    => 1,
