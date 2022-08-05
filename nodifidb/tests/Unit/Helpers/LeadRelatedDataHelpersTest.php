@@ -41,4 +41,26 @@ class LeadRelatedDataHelpersTest extends TenantedTestCase
 
         $this->assertSame('Co-Pilot', LeadRelatedDataHelpers::getReferralType($application));
     }
+
+    /**
+     * @test
+     * @dataProvider leadChannelDataProvider
+     */
+    public function it_correctly_identifies_the_lead_channel(string $tenant, string $channel)
+    {
+        tenant()->clearDomains()->addDomains("{$tenant}.localhost");
+
+        $this->assertSame($channel, LeadRelatedDataHelpers::getChannel());
+    }
+
+    public function leadChannelDataProvider(): iterable
+    {
+        yield 'Online Loans' => ['onlineloans', 'OLOANS'];
+        yield 'Loan Market' => ['loanmarket', 'LMAF'];
+        yield 'Plan' => ['plan', 'LMAF'];
+        yield 'Choice' => ['choice', 'LMAF'];
+        yield 'Fast' => ['fast', 'LMAF'];
+        yield 'Nodifi' => ['nodifi', 'NODIFI'];
+        yield 'Totally Random' => ['totallyrandom', 'NODIFI'];
+    }
 }
