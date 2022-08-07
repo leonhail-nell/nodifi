@@ -154,6 +154,9 @@ class EventLogController extends Controller
         $client = Passport::client()->find($client);
         $eventLogs->client()->associate($client);
 
+        // token
+        $eventLogs->token_name = config('auth.token.name');
+
         $eventLogs->save();
     }
 }

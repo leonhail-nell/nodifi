@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use Carbon\Carbon;
 use Closure;
+use Log;
 
 /**
  * note:
@@ -33,11 +34,14 @@ class AuthToken
 
         $passportClient = $passportToken->client()->first();
 
+        Log::debug('$passportToken', [$passportToken]);
+
         setMiddlewareData(self::class, $passportClient->id ?? null, 'auth.client');
 
         config([
             'auth.token.active'  => $passportToken && $this->isTokenActive($passportToken->expires_at),
             'auth.token.invalid' => is_null($passportToken),
+            'auth.token.name' => $passportToken->name
         ]);
 
         return $next($request);
