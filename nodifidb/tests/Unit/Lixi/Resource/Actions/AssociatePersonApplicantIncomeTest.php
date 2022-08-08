@@ -59,4 +59,21 @@ class AssociatePersonApplicantIncomeTest extends TenantedTestCase
             ])->exists()
         );
     }
+
+    /** @test */
+    public function it_does_not_associate_income_with_no_kind()
+    {
+        $traveler = LixiTraveler::make()->setApplication(
+            $application = FactoryHelpers::factory('applications')->create()
+        )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521457-no-income-kind')));
+
+        $traveler->setFamResource(
+            'Family_5163105',
+            ($person = $application->people()->save(FactoryHelpers::factory('people')->make()))->getKey()
+        );
+
+        AssociatePersonApplicantIncome::make($traveler)->execute();
+
+        $this->assertSame(0, $person->incomes()->count());
+    }
 }
