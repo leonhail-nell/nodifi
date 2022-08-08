@@ -646,19 +646,31 @@ class Application extends Model
 
     public function primaryApplicantName()
     {
-        $first_name = is_null($this->primaryApplicant()->first_name) || ctype_space($this->primaryApplicant()->first_name) ? null : $this->primaryApplicant()->first_name;
-        $last_name = is_null($this->primaryApplicant()->last_name) || ctype_space($this->primaryApplicant()->last_name) ? null : $this->primaryApplicant()->last_name;
-        $name = '';
+        if ($this->primaryApplicantType() == 'people') {
 
-        if (is_null($first_name)) {
-            $name = $last_name;
-        } elseif (is_null($last_name)) {
-            $name = $first_name;
+            $primaryApplicant = $this->primaryApplicant();
+
+            $first_name = is_null($primaryApplicant->first_name) || ctype_space($primaryApplicant->first_name) ? null : $primaryApplicant->first_name;
+            $last_name = is_null($primaryApplicant->last_name) || ctype_space($primaryApplicant->last_name) ? null : $primaryApplicant->last_name;
+            $name = '';
+
+            if (is_null($first_name)) {
+                $name = $last_name;
+            } elseif (is_null($last_name)) {
+                $name = $first_name;
+            } else {
+                $name = $first_name.' '.$last_name;
+            }
+
+            return ! is_null($primaryApplicant) ? $name : null;
+
         } else {
-            $name = $first_name.' '.$last_name;
-        }
 
-        return ! is_null($this->primaryApplicant()) ? $name : null;
+            // businesses
+            
+            return $this->primaryBusiness()->business_legal_name ?? null;
+            
+        }
     }
 
     public function loanAmount()
