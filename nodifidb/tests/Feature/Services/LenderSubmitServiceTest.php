@@ -48,7 +48,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         );
 
         Bus::assertDispatched(LenderSubmitApplication::class, function (LenderSubmitApplication $job) use ($application) {
-            return $job->application->id === $application->id
+            return $job->application->is($application)
                 && $job->application->status->isDraft()
                 && $job->application->stage->isSubmittingToTarget();
         });
@@ -59,7 +59,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
             $this->assertSame('api-personal-now-finance', $application->loan->selected_lender_quote_algorithm_slug);
         });
     }
-    
+
     /** @test */
     public function it_can_submit_lender_application_when_application_target_is_assister()
     {
@@ -69,7 +69,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->states([
             'target-assister',
-            'with-loan-selected-lender-now-finance'
+            'with-loan-selected-lender-now-finance',
         ])->create();
 
         $this
@@ -89,7 +89,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         );
 
         Bus::assertDispatched(LenderSubmitApplication::class, function (LenderSubmitApplication $job) use ($application) {
-            return $job->application->id === $application->id
+            return $job->application->is($application)
                 && $job->application->status->isDraft()
                 && $job->application->stage->isSubmittingToTarget();
         });
@@ -129,7 +129,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
             TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.lenderSubmit'
         );
         Bus::assertDispatched(LenderSubmitApplication::class, function (LenderSubmitApplication $job) use ($application) {
-            return $job->application->id === $application->id
+            return $job->application->is($application)
                 && $job->application->status->isDraft()
                 && $job->application->stage->isSubmittingToTarget();
         });
@@ -333,7 +333,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         );
 
         Bus::assertDispatched(LenderSubmitApplication::class, function (LenderSubmitApplication $job) use ($application) {
-            return $job->application->id === $application->id
+            return $job->application->is($application)
                 && $job->application->status->isDraft()
                 && $job->application->stage->isSubmittingToTarget();
         });
@@ -364,7 +364,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         );
 
         Bus::assertDispatched(LenderSubmitApplication::class, function (LenderSubmitApplication $job) use ($application) {
-            return $job->application->id === $application->id
+            return $job->application->is($application)
                 && $job->application->status->isDraft()
                 && $job->application->stage->isSubmittingToTarget();
         });
@@ -399,7 +399,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
             $this->assertSame("reference-{$lenderSubmission->application->id}", $lenderSubmission->external_reference);
         });
     }
-    
+
     /** @test */
     public function it_will_update_application_target_to_lender_when_target_is_null()
     {
@@ -427,7 +427,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         );
 
         Bus::assertDispatched(LenderSubmitApplication::class, function (LenderSubmitApplication $job) use ($application) {
-            return $job->application->id === $application->id
+            return $job->application->is($application)
                 && $job->application->status->isDraft()
                 && $job->application->stage->isSubmittingToTarget();
         });
@@ -574,7 +574,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
             TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.lenderSubmit'
         );
         Bus::assertDispatched(LenderSubmitApplication::class, function (LenderSubmitApplication $job) use ($application) {
-            return $job->application->id === $application->id
+            return $job->application->is($application)
                 && $job->application->status->isDraft()
                 && $job->application->stage->isSubmittingToTarget();
         });
@@ -617,7 +617,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         );
 
         Bus::assertDispatched(LenderSubmitApplication::class, function (LenderSubmitApplication $job) use ($application) {
-            return $job->application->id === $application->id
+            return $job->application->is($application)
                 && $job->application->status->isDraft()
                 && $job->application->stage->isSubmittingToTarget();
         });
