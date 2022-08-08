@@ -1,0 +1,58 @@
+{
+    "$id": "meta/pagination",
+    "title": "Pagination",
+    "type": "object",
+    "required": ["page"],
+    "additionalProperties": false,
+    "properties": {
+        "page": {
+            "required": [
+                "current-page",
+                "per-page",
+                "from",
+                "to",
+                "total",
+                "last-page"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "current-page": {
+                    "type": "integer",
+                    "format": "int64",
+                    "readOnly": true,
+                    "example": 2
+                },
+                "per-page": {
+                    "type": "integer",
+                    "format": "int64",
+                    "readOnly": true,
+                    "example": 15
+                },
+                "from": {
+                    "type": "integer",
+                    "format": "int64",
+                    "readOnly": true,
+                    "example": 16
+                },
+                "to": {
+                    "type": "integer",
+                    "format": "int64",
+                    "readOnly": true,
+                    "example": 30
+                },
+                "total": {
+                    "type": "integer",
+                    "format": "int64",
+                    "readOnly": true,
+                    "example": 41
+                },
+                "last-page": {
+                    "type": "integer",
+                    "format": "int64",
+                    "readOnly": true,
+                    "example": 3
+                }
+            }
+        }
+    }
+}

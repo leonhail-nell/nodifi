@@ -19,7 +19,7 @@ class ApplicationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_adheres_to_the_correct_response_structure()
+    public function it_returns_an_individual_application()
     {
         /* @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->create();
@@ -29,133 +29,20 @@ class ApplicationTest extends TenantedTestCase
             ->doRead($application->getKey())
             ->assertOk()
             ->assertFetchedOne($application)
-            ->assertJsonStructure([
-                'data' => [
-                    'type',
-                    'id',
-                    'attributes' => [
-                        'guid',
-                        'clone',
-                        'meta-data',
-                        'tnf',
-                        'hybrid-tnf',
-                        'source-external-reference',
-                        'target',
-                        'edited',
-                        'locked',
-                        'status',
-                        'stage',
-                        'credit-office-name',
-                        'settlement-officer-name',
-                        'settlement-date',
-                        'approval-date',
-                        'closed-date',
-                        'approval-condition',
-                        'settlement-docs-req',
-                        'created-at',
-                        'updated-at',
-                        'archived-at',
-                    ],
-                    'relationships' => [
-                        'addresses' => [
-                            'data' => [],
-                        ],
-                        'assets' => [
-                            'data' => [],
-                        ],
-                        'bid' => [
-                            'data',
-                        ],
-                        'bid-lenders' => [
-                            'data' => [],
-                        ],
-                        'box' => [
-                            'data',
-                        ],
-                        'businesses' => [
-                            'data' => [],
-                        ],
-                        'calculation' => [
-                            'data',
-                        ],
-                        'expenses' => [
-                            'data' => [],
-                        ],
-                        'group' => [
-                            'data' => [],
-                        ],
-                        'incomes' => [
-                            'data' => [],
-                        ],
-                        'leads' => [
-                            'data' => [],
-                        ],
-                        'liabilities' => [
-                            'data' => [],
-                        ],
-                        'loan' => [
-                            'data',
-                        ],
-                        'occupancies' => [
-                            'data' => [],
-                        ],
-                        'people' => [
-                            'data' => [],
-                        ],
-                        'purchases' => [
-                            'data' => [],
-                        ],
-                        'references' => [
-                            'data' => [],
-                        ],
-                        'sub' => [
-                            'data',
-                        ],
-                        'owner' => [
-                            'data',
-                        ],
-                        'users' => [
-                            'meta' => [],
-                            'links' => [],
-                        ],
-                        'flow-statuses' => [
-                            'data' => [],
-                        ],
-                        'step-statuses' => [
-                            'data' => [],
-                        ],
-                        'parts' => [
-                            'data' => [],
-                        ],
-                        'validations' => [
-                            'meta' => [],
-                            'links' => [],
-                        ],
-                        'quote' => [
-                            'data',
-                        ],
-                        'mapping-results' => [
-                            'meta' => [],
-                            'links' => [],
-                        ],
-                        'file-notes' => [
-                            'data' => [],
-                        ],
-                        'commitments' => [
-                            'data' => [],
-                        ],
-                        'event-logs' => [
-                            'meta' => [],
-                            'links' => [],
-                        ],
-                        'assister-submissions' => [
-                            'data' => [],
-                        ],
-                        'lender-submissions' => [
-                            'data' => [],
-                        ],
-                    ],
-                ],
-            ]);
+            ->assertJsonSchema('schemas/application.show.json');
+    }
+
+    /** @test */
+    public function it_returns_the_paginated_list_of_applications()
+    {
+        /* @var \Illuminate\Database\Collection<array-key, \App\Models\Application\Application> $applications */
+        $applications = FactoryHelpers::factory('applications', 2)->create();
+
+        $this
+            ->withResourceType('applications')
+            ->doSearch()
+            ->assertOk()
+            ->assertFetchedMany($applications)
+            ->assertJsonSchema('schemas/application.index.json');
     }
 }

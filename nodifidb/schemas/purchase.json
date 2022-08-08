@@ -1,0 +1,5 @@
+{
+    "$id": "purchase",
+    "type": "object",
+    "properties": {}
+}
