@@ -6,8 +6,6 @@ use Illuminate\Database\Seeder;
 use Laravel\Passport\ClientRepository;
 use Laravel\Passport\Passport;
 
-// hello1
-
 abstract class PassportClientSeeder extends Seeder
 {
     const DEFAULT_PASSWORD_GRANT_CLIENTS = [
@@ -18,12 +16,12 @@ abstract class PassportClientSeeder extends Seeder
         'salesforce',
         'process-pga-shared-com-au',
         'postman',
+        'forms-nodifi',
+        'nodifi-com-au',
         [
-            'name' => 'salesforce-pat',
+            'name' => 'personal-access-client',
             'personal_access_client' => 1
         ],
-        'forms-nodifi',
-        'nodifi-com-au'
     ];
 
     protected $redirect = 'http://localhost';

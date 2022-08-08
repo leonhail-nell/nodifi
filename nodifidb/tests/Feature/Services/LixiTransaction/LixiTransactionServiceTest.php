@@ -56,6 +56,7 @@ class LixiTransactionServiceTest extends TenantedTestCase
         tap(
             Resources::getModel('applications')->with('owner.groups')->firstWhere('guid', $response->json('application.guid')),
             function (Application $application) use ($actor, $user) {
+                $this->assertSame('LoanScenario-2521439-', $application->source_external_reference);
                 $this->assertTrue($application->owner->is($user));
                 $this->assertTrue($application->group->is($user->groups->first()));
 
