@@ -8,7 +8,8 @@ use Exception;
 /**
  * Class Salesforce.
  *
- * @method  static  \SaveResult create(array $sObjects, string $type)
+ * @method  static  \SaveResult  create(array $sObjects, string $type)
+ * @method  static  \QueryResult  query(string $query)
  * @method  static  \UpdateResult  update(array $sObjects, string $type, \App\Http\Helpers\SalesforceApi\Davispeixoto\ForceDotComToolkitForPhp\AssignmentRuleHeader|null $assignment_header, \App\Http\Helpers\SalesforceApi\Davispeixoto\ForceDotComToolkitForPhp\MruHeader|null $mru_header)
  */
 class Salesforce
