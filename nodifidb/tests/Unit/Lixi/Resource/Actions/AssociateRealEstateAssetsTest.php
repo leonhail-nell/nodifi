@@ -55,4 +55,34 @@ class AssociateRealEstateAssetsTest extends TenantedTestCase
             ->exists()
         );
     }
+
+    /** @test */
+    public function it_does_not_associate_a_real_estate_asset_with_no_kind()
+    {
+        $traveler = LixiTraveler::make()->setApplication(
+            $application = FactoryHelpers::factory('applications')->create()
+        )->setLixiPackage(new LixiPackage($this->fixture('lixi/package/mycrm-2521439-kindless-real-estate-asset')));
+
+        $traveler->setFamResource(
+            'Family_5163091',
+            ($personOne = $application->people()->create())->getKey()
+        );
+
+        $traveler->setFamResource(
+            'Family_5163092',
+            ($personTwo = $application->people()->create())->getKey()
+        );
+
+        AssociateRealEstateAssets::make($traveler)->execute();
+
+        // Owner occupied asset with no kind
+        $this->assertTrue(
+            $application->assets()->where([
+                'asset_description' => 'Owner Primary',
+                'asset_value' => 2000000.00,
+                'description_other' => 'Owns',
+            ])
+            ->doesntExist()
+        );
+    }
 }
