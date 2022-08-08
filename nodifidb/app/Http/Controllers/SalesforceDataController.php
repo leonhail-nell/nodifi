@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Helpers\DataHelpers;
-use App\Http\Helpers\SalesforceApi\Salesforce;
+use App\Http\Helpers\SalesforceApi\SalesforceFacade;
 use App\Models\Application\Application;
 use App\Traits\EmailData;
 use Exception;
@@ -524,7 +524,7 @@ class SalesforceDataController extends Controller
         $query_string = self::generateQueryString($query_input_data);
 
         try {
-            $result = Salesforce::Query(sprintf($query_string));
+            $result = SalesforceFacade::query(sprintf($query_string));
             if (! empty($result->records[0])) {
                 Log::info('Complete Fetch Data From Salesforce: '.$query_string);
 
@@ -578,7 +578,7 @@ class SalesforceDataController extends Controller
         $data_array = DataHelpers::removeEmptyItemsFromArray($lead_data);
 
         try {
-            $result = Salesforce::create([$data_array], $sf_object);
+            $result = SalesforceFacade::create([$data_array], $sf_object);
 
             if (! empty($result) && data_get($result, '0.success')) {
                 Log::info('Success. Created Salesforce Record', [
@@ -629,8 +629,7 @@ class SalesforceDataController extends Controller
         $data_array = DataHelpers::removeEmptyItemsFromArray($lead_data);
 
         try {
-
-            $result = Salesforce::update([$data_array], $sf_object);
+            $result = SalesforceFacade::update([$data_array], $sf_object);
 
             if (! empty($result) && data_get($result, '0.success')) {
                 Log::info('Success. Updated Salesforce Record.', [
