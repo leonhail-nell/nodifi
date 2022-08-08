@@ -909,5 +909,10 @@ return [
         'Referred Out',
         'Committed Rework Required'
     ],
-    
+    'app_loan_types' => [
+        'Commercial Asset',
+        'Consumer Asset',
+        'Business Funding',
+        'Personal Loan'
+    ]
 ];
