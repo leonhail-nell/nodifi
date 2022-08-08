@@ -54,8 +54,8 @@ class LenderSubmitServiceTest extends TenantedTestCase
         });
 
         tap($application->fresh(), function (Application $application) {
-            $this->assertTrue($application->status->isDraft());
-            $this->assertTrue($application->stage->isSubmittingToTarget());
+            EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
+            EnumAssertions::assertSameEnum(ApplicationStage::submittingToTarget(), $application->stage);
             $this->assertSame('api-personal-now-finance', $application->loan->selected_lender_quote_algorithm_slug);
         });
     }
@@ -95,8 +95,8 @@ class LenderSubmitServiceTest extends TenantedTestCase
         });
 
         tap($application->fresh(), function (Application $application) {
-            $this->assertTrue($application->status->isDraft());
-            $this->assertTrue($application->stage->isSubmittingToTarget());
+            EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
+            EnumAssertions::assertSameEnum(ApplicationStage::submittingToTarget(), $application->stage);
             $this->assertSame('api-personal-now-finance', $application->loan->selected_lender_quote_algorithm_slug);
         });
     }
@@ -135,8 +135,8 @@ class LenderSubmitServiceTest extends TenantedTestCase
         });
 
         tap($application->fresh(), function (Application $application) {
-            $this->assertTrue($application->status->isDraft());
-            $this->assertTrue($application->stage->isSubmittingToTarget());
+            EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
+            EnumAssertions::assertSameEnum(ApplicationStage::submittingToTarget(), $application->stage);
         });
     }
 
@@ -433,7 +433,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         });
 
         tap($application->fresh(), function (Application $application) {
-            $this->assertTrue($application->target->isLender());
+            EnumAssertions::assertSameEnum(ApplicationTarget::lender(), $application->target);
         });
     }
 
