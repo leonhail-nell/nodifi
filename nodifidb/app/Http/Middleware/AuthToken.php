@@ -38,6 +38,7 @@ class AuthToken
         config([
             'auth.token.active'  => $passportToken && $this->isTokenActive($passportToken->expires_at),
             'auth.token.invalid' => is_null($passportToken),
+            'auth.token.name' => $passportToken->name
         ]);
 
         return $next($request);
