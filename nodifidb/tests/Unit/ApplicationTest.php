@@ -5,6 +5,7 @@ namespace Tests\Unit;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
+use App\Nodifi\Services\CalculateService;
 use Illuminate\Support\Str;
 use Ramsey\Uuid\Uuid;
 use Tests\TenantedTestCase;
@@ -87,12 +88,88 @@ class ApplicationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_will_return_the_correct_value_of_loan_type()
+    public function it_will_return_the_correct_value_of_app_loan_type()
     {
-        $application = Application::create();
-        $loan = tap($application->loan()->create(['loan_type' => 'Asset Finance']));
+        // Note: 
+        // Loan types 'Property Finance' and 'Novated Lease' aren't really used 
+        // so they just return the same app loan type as 'Asset Finance'
+        // because there is no accurate corresponding app-loan-type available.
+        // This may change in future, in which case, the expected values can be updated here.
 
-        $this->assertEquals('Asset Finance', $application->appLoanType());
+        $arr = [
+
+            // consumer
+
+            [
+                'input' => [
+                    'loan_type' => 'Asset Finance',
+                    'finance_for_business_purposes' => 'No'
+                ],
+                'assert' => 'Consumer Asset'
+            ],
+            [
+                'input' => [
+                    'loan_type' => 'Unsecured',
+                    'finance_for_business_purposes' => 'No'
+                ],
+                'assert' => 'Personal Loan'
+            ],
+            [
+                'input' => [
+                    'loan_type' => 'Property Finance',
+                    'finance_for_business_purposes' => 'No'
+                ],
+                'assert' => 'Consumer Asset'
+            ],
+            [
+                'input' => [
+                    'loan_type' => 'Novated Lease',
+                    'finance_for_business_purposes' => 'No'
+                ],
+                'assert' => 'Consumer Asset'
+            ],
+
+            // commercial
+
+            [
+                'input' => [
+                    'loan_type' => 'Asset Finance',
+                    'finance_for_business_purposes' => 'Yes'
+                ],
+                'assert' => 'Commercial Asset'
+            ],
+            [
+                'input' => [
+                    'loan_type' => 'Unsecured',
+                    'finance_for_business_purposes' => 'Yes'
+                ],
+                'assert' => 'Business Funding'
+            ],
+            [
+                'input' => [
+                    'loan_type' => 'Property Finance',
+                    'finance_for_business_purposes' => 'Yes'
+                ],
+                'assert' => 'Commercial Asset'
+            ],
+            [
+                'input' => [
+                    'loan_type' => 'Novated Lease',
+                    'finance_for_business_purposes' => 'Yes'
+                ],
+                'assert' => 'Commercial Asset'
+            ]
+        ];
+
+        foreach ($arr as $item) {
+            $application = Application::create();
+            $loan = tap($application->loan()->create([
+                'loan_type' => $item['input']['loan_type'],
+                'finance_for_business_purposes' => $item['input']['finance_for_business_purposes']
+            ]));
+            $this->assertEquals($item['assert'], $application->appLoanType());
+        }
+
     }
 
     /** @test */
@@ -103,4 +180,5 @@ class ApplicationTest extends TenantedTestCase
 
         $this->assertEquals(Null, $application->appLoanType());
     }
+
 }
