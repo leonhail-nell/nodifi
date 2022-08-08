@@ -566,7 +566,7 @@ class Application extends Model
             return $this->commercialAppType();
         }
     }
-
+    
     public function isCommercial()
     {
         // ! will return false if no loan is present
@@ -668,7 +668,28 @@ class Application extends Model
 
     public function appLoanType()
     {
-        return $this->loan->loan_type ?? null;
+        if ($this->isCommercial()) {
+
+            switch ($this->loan->loan_type) {
+                case "Asset Finance":
+                case "Novated Lease":
+                case "Property Finance":
+                    return "Commercial Asset";
+                case "Unsecured":
+                    return "Business Funding";           
+            }
+            
+        } else {
+
+            switch ($this->loan->loan_type) {
+                case "Asset Finance":
+                case "Novated Lease":
+                case "Property Finance":
+                    return "Consumer Asset";
+                case "Unsecured":
+                    return "Personal Loan";           
+            }
+        }
     }
 
     public function getlastFlowStep()
