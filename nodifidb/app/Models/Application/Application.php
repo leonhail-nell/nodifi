@@ -650,24 +650,12 @@ class Application extends Model
 
             $primaryApplicant = $this->primaryApplicant();
 
-            $first_name = is_null($primaryApplicant->first_name) || ctype_space($primaryApplicant->first_name) ? null : $primaryApplicant->first_name;
-            $last_name = is_null($primaryApplicant->last_name) || ctype_space($primaryApplicant->last_name) ? null : $primaryApplicant->last_name;
-            $name = '';
+            $name = trim("$primaryApplicant->first_name $primaryApplicant->last_name");
 
-            if (is_null($first_name)) {
-                $name = $last_name;
-            } elseif (is_null($last_name)) {
-                $name = $first_name;
-            } else {
-                $name = $first_name.' '.$last_name;
-            }
-
-            return ! is_null($primaryApplicant) ? $name : null;
+            return strlen($name) ? $name : null;
 
         } else {
 
-            // businesses
-            
             return $this->primaryBusiness()->business_legal_name ?? null;
             
         }
