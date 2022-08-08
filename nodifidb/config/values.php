@@ -634,6 +634,12 @@ return [
         'Unsecured',
         'Novated Lease',
     ],
+    'app_loan_types' => [
+        'Commercial Asset',
+        'Consumer Asset',
+        'Business Funding',
+        'Personal Loan'
+    ],
     'forms' => [
         'Start Quote',
         // 'Quick Quote',
@@ -908,11 +914,5 @@ return [
         'Lost',
         'Referred Out',
         'Committed Rework Required'
-    ],
-    'app_loan_types' => [
-        'Commercial Asset',
-        'Consumer Asset',
-        'Business Funding',
-        'Personal Loan'
     ]
 ];
