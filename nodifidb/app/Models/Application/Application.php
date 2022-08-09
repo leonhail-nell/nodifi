@@ -644,7 +644,7 @@ class Application extends Model
                 (! is_null($this->primaryBusiness()) ? 'businesses' : null);
     }
 
-    public function primaryApplicantName()
+    public function applicationName()
     {
         if ($this->primaryApplicantType() == 'people') {
 
@@ -654,11 +654,11 @@ class Application extends Model
 
             return strlen($name) ? $name : null;
 
-        } else {
+        } 
 
-            return $this->primaryBusiness()->business_legal_name ?? null;
+        return $this->primaryBusiness()->business_legal_name ?? null;
             
-        }
+        
     }
 
     public function loanAmount()

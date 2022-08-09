@@ -15,7 +15,7 @@ class ApplicationTest extends TenantedTestCase
     /** @test */
     public function it_generates_a_guid_when_creating_a_new_application_record()
     {
-        $application = Application::create();
+        $application = FactoryHelpers::factory('applications')->create();
 
         $this->assertNotNull($application->guid);
         $this->assertTrue(Uuid::isValid($application->guid));
@@ -24,7 +24,7 @@ class ApplicationTest extends TenantedTestCase
     /** @test */
     public function it_uses_an_existing_guid_if_it_has_been_specified()
     {
-        $application = Application::create([
+        $application = FactoryHelpers::factory('applications')->create([
             'guid' => $guid = (string) Str::uuid(),
         ]);
 
@@ -34,7 +34,7 @@ class ApplicationTest extends TenantedTestCase
     /** @test */
     public function it_can_accept_null_primary_applicant_first_name()
     {
-        $application = Application::create();
+        $application = FactoryHelpers::factory('applications')->create();
         $kind = Resources::getModel('kinds')->find('3-2');
         $primary = tap($application->people()->create(['last_name' => 'Doe']), function (Person $person) use ($kind) {
             /** @var \App\Models\Application\Part $part */
@@ -42,13 +42,13 @@ class ApplicationTest extends TenantedTestCase
             $part->kind()->associate($kind)->save();
         });
 
-        $this->assertEquals('Doe', $application->primaryApplicantName());
+        $this->assertEquals('Doe', $application->applicationName());
     }
 
     /** @test */
     public function it_can_accept_null_primary_applicant_last_name()
     {
-        $application = Application::create();
+        $application = FactoryHelpers::factory('applications')->create();
         $kind = Resources::getModel('kinds')->find('3-2');
         $primary = tap($application->people()->create(['first_name' => 'John']), function (Person $person) use ($kind) {
             /** @var \App\Models\Application\Part $part */
@@ -56,13 +56,13 @@ class ApplicationTest extends TenantedTestCase
             $part->kind()->associate($kind)->save();
         });
 
-        $this->assertEquals('John', $application->primaryApplicantName());
+        $this->assertEquals('John', $application->applicationName());
     }
 
     /** @test */
     public function it_can_accept_blank_primary_applicant_last_name_and_first_name()
     {
-        $application = Application::create();
+        $application = FactoryHelpers::factory('applications')->create();
         $kind = Resources::getModel('kinds')->find('3-2');
         $primary = tap($application->people()->create(['first_name' => ' ', 'last_name' => ' ']), function (Person $person) use ($kind) {
             /** @var \App\Models\Application\Part $part */
@@ -70,13 +70,13 @@ class ApplicationTest extends TenantedTestCase
             $part->kind()->associate($kind)->save();
         });
 
-        $this->assertEquals(Null, $application->primaryApplicantName());
+        $this->assertNull($application->applicationName());
     }
 
     /** @test */
     public function it_can_accept_null_primary_applicant_last_name_and_first_name()
     {
-        $application = Application::create();
+        $application = FactoryHelpers::factory('applications')->create();
         $kind = Resources::getModel('kinds')->find('3-2');
         $primary = tap($application->people()->create(['first_name' => null, 'last_name' => null]), function (Person $person) use ($kind) {
             /** @var \App\Models\Application\Part $part */
@@ -84,7 +84,7 @@ class ApplicationTest extends TenantedTestCase
             $part->kind()->associate($kind)->save();
         });
 
-        $this->assertEquals(Null, $application->primaryApplicantName());
+        $this->assertNull($application->applicationName());
     }
 
     /**
@@ -109,7 +109,7 @@ class ApplicationTest extends TenantedTestCase
     /** @test */
     public function it_will_return_null_if_loan_type_is_null()
     {
-        $application = Application::create();
+        $application = FactoryHelpers::factory('applications')->create();
         $loan = tap($application->loan()->create(['loan_type' => null]));
 
         $this->assertEquals(Null, $application->appLoanType());

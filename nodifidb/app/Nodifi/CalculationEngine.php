@@ -79,7 +79,7 @@ abstract class CalculationEngine
             'primary_applicant_id' => $record->primaryApplicantId(),
             'primary_applicant_type' => $record->primaryApplicantType(),
             'app_loan_type' => $record->appLoanType(),
-            'primary_applicant_name' => $record->primaryApplicantName(),
+            'application_name' => $record->applicationName(),
         ]), fn (Calculation $calculation) => $calculation->save());
     }
 

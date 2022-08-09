@@ -14,8 +14,8 @@ class AddAppLoanTypeAndPrimaryApplicantNameInCalculationsTable extends Migration
     public function up()
     {
         Schema::table('calculations', function (Blueprint $table) {
-            $table->string('app_loan_type', 255)->after('primary_applicant_type')->nullable();
-            $table->string('primary_applicant_name', 255)->after('app_loan_type')->nullable();
+            $table->string('app_loan_type', 255)->after('application_type')->nullable();
+            $table->string('application_name', 255)->after('application_id')->nullable();
         });
     }
 
@@ -27,7 +27,7 @@ class AddAppLoanTypeAndPrimaryApplicantNameInCalculationsTable extends Migration
     public function down()
     {
         Schema::table('calculations', function (Blueprint $table) {
-            $table->dropColumn(['app_loan_type', 'primary_applicant_name']);
+            $table->dropColumn(['app_loan_type', 'application_name']);
         });
     }
 }
