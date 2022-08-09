@@ -218,7 +218,7 @@ class Application extends Model
      */
     public function getTargetAttribute(): ?ApplicationTarget
     {
-        return $this->getEnum(ApplicationTarget::class, $this->attributes['target'] ?? null);
+        return $this->getEnum(ApplicationTarget::class, data_get($this->attributes, 'target'));
     }
 
     /**

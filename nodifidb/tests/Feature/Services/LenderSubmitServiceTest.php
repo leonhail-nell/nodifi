@@ -29,8 +29,47 @@ class LenderSubmitServiceTest extends TenantedTestCase
         Bus::fake(LenderSubmitApplication::class);
 
         /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')->state('with-loan-selected-lender-now-finance')->create();
+
+        $this
+            ->postJson(route('run-service', 'lender-submit'), [
+                'data' => [
+                    'application' => $application->guid,
+                    'lender' => 'api-personal-now-finance',
+                ],
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertOk();
+
+        $this->assertEquals(1, $application->lenderSubmissions()->active()->count());
+        $this->assertNotEmpty($application->getActiveLenderSubmissionFromLenderSlug('api-personal-now-finance'));
+
+        Event::assertDispatched(
+            TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.lenderSubmit'
+        );
+
+        Bus::assertDispatched(LenderSubmitApplication::class, function (LenderSubmitApplication $job) use ($application) {
+            return $job->application->is($application)
+                && $job->application->status->isDraft()
+                && $job->application->stage->isSubmittingToTarget();
+        });
+
+        tap($application->fresh(), function (Application $application) {
+            EnumAssertions::assertSameEnum(ApplicationTarget::lender(), $application->target);
+            EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
+            EnumAssertions::assertSameEnum(ApplicationStage::submittingToTarget(), $application->stage);
+            $this->assertSame('api-personal-now-finance', $application->loan->selected_lender_quote_algorithm_slug);
+        });
+    }
+
+    /** @test */
+    public function it_can_submit_lender_application_when_application_target_is_assister()
+    {
+        Event::fake(TriggeredService::class);
+        Bus::fake(LenderSubmitApplication::class);
+
+        /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->states([
-            'target-lender',
+            'target-assister',
             'with-loan-selected-lender-now-finance',
         ])->create();
 
@@ -51,14 +90,15 @@ class LenderSubmitServiceTest extends TenantedTestCase
         );
 
         Bus::assertDispatched(LenderSubmitApplication::class, function (LenderSubmitApplication $job) use ($application) {
-            return $job->application->id === $application->id
+            return $job->application->is($application)
                 && $job->application->status->isDraft()
                 && $job->application->stage->isSubmittingToTarget();
         });
 
         tap($application->fresh(), function (Application $application) {
-            $this->assertTrue($application->status->isDraft());
-            $this->assertTrue($application->stage->isSubmittingToTarget());
+            EnumAssertions::assertSameEnum(ApplicationTarget::assister(), $application->target);
+            EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
+            EnumAssertions::assertSameEnum(ApplicationStage::submittingToTarget(), $application->stage);
             $this->assertSame('api-personal-now-finance', $application->loan->selected_lender_quote_algorithm_slug);
         });
     }
@@ -71,7 +111,6 @@ class LenderSubmitServiceTest extends TenantedTestCase
 
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->states([
-            'target-lender',
             'with-loan-selected-lender-now-finance',
             'with-inactive-lenderSubmissions-now-finance',
         ])->create();
@@ -92,14 +131,15 @@ class LenderSubmitServiceTest extends TenantedTestCase
             TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.lenderSubmit'
         );
         Bus::assertDispatched(LenderSubmitApplication::class, function (LenderSubmitApplication $job) use ($application) {
-            return $job->application->id === $application->id
+            return $job->application->is($application)
                 && $job->application->status->isDraft()
                 && $job->application->stage->isSubmittingToTarget();
         });
 
         tap($application->fresh(), function (Application $application) {
-            $this->assertTrue($application->status->isDraft());
-            $this->assertTrue($application->stage->isSubmittingToTarget());
+            EnumAssertions::assertSameEnum(ApplicationTarget::lender(), $application->target);
+            EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
+            EnumAssertions::assertSameEnum(ApplicationStage::submittingToTarget(), $application->stage);
         });
     }
 
@@ -111,7 +151,6 @@ class LenderSubmitServiceTest extends TenantedTestCase
 
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->states([
-            'target-lender',
             'with-loan-selected-lender-now-finance',
             'with-active-lenderSubmissions-now-finance',
         ])->create();
@@ -144,7 +183,6 @@ class LenderSubmitServiceTest extends TenantedTestCase
 
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->states([
-            'target-lender',
             'with-loan-selected-lender-now-finance',
             'with-active-lenderSubmissions-now-finance',
         ])->create();
@@ -174,10 +212,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         Bus::fake(LenderSubmitApplication::class);
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->states([
-            'target-lender',
-            'with-loan-selected-lender-now-finance',
-        ])->create();
+        $application = FactoryHelpers::factory('applications')->state('with-loan-selected-lender-now-finance')->create();
 
         $this
             ->postJson(route('run-service', 'lender-submit'), [
@@ -204,10 +239,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         Bus::fake(LenderSubmitApplication::class);
 
         /** @var Application $application */
-        $application = FactoryHelpers::factory('applications')->states([
-            'target-lender',
-            'with-loan-selected-lender-now-finance',
-        ])->create();
+        $application = FactoryHelpers::factory('applications')->state('with-loan-selected-lender-now-finance')->create();
 
         $this
             ->postJson(route('run-service', 'lender-submit'), [
@@ -234,10 +266,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         Bus::fake(LenderSubmitApplication::class);
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->states([
-            'target-lender',
-            'with-loan-selected-lender-now-finance',
-        ])->create();
+        $application = FactoryHelpers::factory('applications')->state('with-loan-selected-lender-now-finance')->create();
 
         $this
             ->postJson(route('run-service', 'lender-submit'), [
@@ -263,10 +292,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         Bus::fake(LenderSubmitApplication::class);
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->states([
-            'target-lender',
-            'with-loan-selected-lender-now-finance',
-        ])->create();
+        $application = FactoryHelpers::factory('applications')->state('with-loan-selected-lender-now-finance')->create();
 
         $this
             ->postJson(route('run-service', 'lender-submit'), [
@@ -292,10 +318,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         Bus::fake(LenderSubmitApplication::class);
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->states([
-            'target-lender',
-            'with-loan-selected-lender-now-finance',
-        ])->create();
+        $application = FactoryHelpers::factory('applications')->state('with-loan-selected-lender-now-finance')->create();
 
         $this
             ->postJson(route('run-service', 'lender-submit'), [
@@ -313,7 +336,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         );
 
         Bus::assertDispatched(LenderSubmitApplication::class, function (LenderSubmitApplication $job) use ($application) {
-            return $job->application->id === $application->id
+            return $job->application->is($application)
                 && $job->application->status->isDraft()
                 && $job->application->stage->isSubmittingToTarget();
         });
@@ -326,10 +349,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         Bus::fake(LenderSubmitApplication::class);
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->states([
-            'target-lender',
-            'with-loan-selected-lender-now-finance',
-        ])->create();
+        $application = FactoryHelpers::factory('applications')->state('with-loan-selected-lender-now-finance')->create();
 
         $this
             ->postJson(route('run-service', 'lender-submit'), [
@@ -347,7 +367,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         );
 
         Bus::assertDispatched(LenderSubmitApplication::class, function (LenderSubmitApplication $job) use ($application) {
-            return $job->application->id === $application->id
+            return $job->application->is($application)
                 && $job->application->status->isDraft()
                 && $job->application->stage->isSubmittingToTarget();
         });
@@ -363,10 +383,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         });
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->states([
-            'target-lender',
-            'with-loan-selected-lender-now-finance',
-        ])->create();
+        $application = FactoryHelpers::factory('applications')->state('with-loan-selected-lender-now-finance')->create();
 
         $this
             ->postJson(route('run-service', 'lender-submit'), [
@@ -387,16 +404,50 @@ class LenderSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_will_not_update_stage_of_the_application_if_invalid_submission()
+    public function it_will_update_application_target_to_lender_when_target_is_null()
     {
         Event::fake(TriggeredService::class);
         Bus::fake(LenderSubmitApplication::class);
 
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->states([
-            'target-lender',
             'with-loan-selected-lender-now-finance',
         ])->create();
+
+        $this
+             ->postJson(route('run-service', 'lender-submit'), [
+                 'data' => [
+                     'application' => $application->guid,
+                     'lender' => 'api-personal-now-finance',
+                 ],
+             ], $this->authenticateAs($this->resolveActor('admin')))
+             ->assertOk();
+
+        $this->assertNotEmpty($application->getActiveLenderSubmissionFromLenderSlug('api-personal-now-finance'));
+
+        Event::assertDispatched(
+            TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.lenderSubmit'
+        );
+
+        Bus::assertDispatched(LenderSubmitApplication::class, function (LenderSubmitApplication $job) use ($application) {
+            return $job->application->is($application)
+                && $job->application->status->isDraft()
+                && $job->application->stage->isSubmittingToTarget();
+        });
+
+        tap($application->fresh(), function (Application $application) {
+            EnumAssertions::assertSameEnum(ApplicationTarget::lender(), $application->target);
+        });
+    }
+
+    /** @test */
+    public function it_will_not_update_stage_of_the_application_if_invalid_submission()
+    {
+        Event::fake(TriggeredService::class);
+        Bus::fake(LenderSubmitApplication::class);
+
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')->state('with-loan-selected-lender-now-finance')->create();
 
         $this
             ->postJson(route('run-service', 'lender-submit'), [
@@ -426,7 +477,6 @@ class LenderSubmitServiceTest extends TenantedTestCase
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->states([
             'owned',
-            'target-lender',
             'with-loan-selected-lender-now-finance',
         ])->create();
 
@@ -454,7 +504,6 @@ class LenderSubmitServiceTest extends TenantedTestCase
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->states([
             'owned',
-            'target-lender',
             'with-loan-selected-lender-now-finance',
         ])->create();
 
@@ -474,7 +523,79 @@ class LenderSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_sets_application_target_to_lender_when_submitting_a_lender_application()
+    public function it_restores_application_state_on_failed_lender_submission()
+    {
+        Event::fake(TriggeredService::class);
+
+        $this->app->bind(SubmitApplication::class, function ($app, $parameters) {
+            return new FakeSubmitApplication($parameters['application'], $parameters['lenderSlug'], false);
+        });
+
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')->state('with-loan-selected-lender-now-finance')->create();
+
+        $this
+            ->postJson(route('run-service', 'lender-submit'), [
+                'data' => [
+                    'application' => $application->guid,
+                    'lender' => 'api-personal-now-finance',
+                ],
+            ], $this->authenticateAs($this->resolveActor('admin')));
+
+        tap($application->fresh(), function (Application $application) {
+            EnumAssertions::assertSameEnum(ApplicationTarget::lender(), $application->target);
+            EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
+            EnumAssertions::assertSameEnum(ApplicationStage::submissionToTargetFailed(), $application->stage);
+        });
+
+        Event::assertNotDispatched(TriggeredService::class);
+    }
+
+    /** @test */
+    public function it_marks_active_lender_submission_into_inactive_when_submitting_to_different_lender()
+    {
+        Event::fake(TriggeredService::class);
+        Bus::fake(LenderSubmitApplication::class);
+
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')->states([
+            'with-loan-selected-lender-society-one',
+            'with-active-lenderSubmissions-now-finance',
+        ])->create();
+
+        $this
+            ->postJson(route('run-service', 'lender-submit'), [
+                'data' => [
+                    'application' => $application->guid,
+                    'lender' => 'api-personal-society-one',
+                ],
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertOk();
+
+        $this->assertEquals(1, $application->lenderSubmissions()->active()->count());
+
+        Event::assertDispatched(
+            TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.lenderSubmit'
+        );
+        Bus::assertDispatched(LenderSubmitApplication::class, function (LenderSubmitApplication $job) use ($application) {
+            return $job->application->is($application)
+                && $job->application->status->isDraft()
+                && $job->application->stage->isSubmittingToTarget();
+        });
+
+        tap($application->fresh(), function (Application $application) {
+            EnumAssertions::assertSameEnum(ApplicationTarget::lender(), $application->target);
+            EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
+            EnumAssertions::assertSameEnum(ApplicationStage::submittingToTarget(), $application->stage);
+        });
+
+        tap($application->lenderSubmissions()->first()->fresh(), function (LenderSubmission $lenderSubmission) {
+            $this->assertSame(0, $lenderSubmission->active);
+        });
+    }
+
+    /** @test */
+    public function it_does_not_update_application_target_when_target_is_assister()
     {
         Event::fake(TriggeredService::class);
         Bus::fake(LenderSubmitApplication::class);
@@ -501,87 +622,13 @@ class LenderSubmitServiceTest extends TenantedTestCase
         );
 
         Bus::assertDispatched(LenderSubmitApplication::class, function (LenderSubmitApplication $job) use ($application) {
-            return $job->application->id === $application->id
+            return $job->application->is($application)
                 && $job->application->status->isDraft()
                 && $job->application->stage->isSubmittingToTarget();
         });
 
         tap($application->fresh(), function (Application $application) {
-            EnumAssertions::assertSameEnum(ApplicationTarget::lender(), $application->target);
-        });
-    }
-
-    /** @test */
-    public function it_restores_application_state_on_failed_lender_submission()
-    {
-        Event::fake(TriggeredService::class);
-
-        $this->app->bind(SubmitApplication::class, function ($app, $parameters) {
-            return new FakeSubmitApplication($parameters['application'], $parameters['lenderSlug'], false);
-        });
-
-        /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->states([
-            'target-lender',
-            'with-loan-selected-lender-now-finance',
-        ])->create();
-
-        $this
-            ->postJson(route('run-service', 'lender-submit'), [
-                'data' => [
-                    'application' => $application->guid,
-                    'lender' => 'api-personal-now-finance',
-                ],
-            ], $this->authenticateAs($this->resolveActor('admin')));
-
-        tap($application->fresh(), function (Application $application) {
-            EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
-            EnumAssertions::assertSameEnum(ApplicationStage::submissionToTargetFailed(), $application->stage);
-        });
-
-        Event::assertNotDispatched(TriggeredService::class);
-    }
-
-    /** @test */
-    public function it_marks_active_lender_submission_into_inactive_when_submitting_to_different_lender()
-    {
-        Event::fake(TriggeredService::class);
-        Bus::fake(LenderSubmitApplication::class);
-
-        /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->states([
-            'target-lender',
-            'with-loan-selected-lender-society-one',
-            'with-active-lenderSubmissions-now-finance',
-        ])->create();
-
-        $this
-            ->postJson(route('run-service', 'lender-submit'), [
-                'data' => [
-                    'application' => $application->guid,
-                    'lender' => 'api-personal-society-one',
-                ],
-            ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertOk();
-
-        $this->assertEquals(1, $application->lenderSubmissions()->active()->count());
-
-        Event::assertDispatched(
-            TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.lenderSubmit'
-        );
-        Bus::assertDispatched(LenderSubmitApplication::class, function (LenderSubmitApplication $job) use ($application) {
-            return $job->application->id === $application->id
-                && $job->application->status->isDraft()
-                && $job->application->stage->isSubmittingToTarget();
-        });
-
-        tap($application->fresh(), function (Application $application) {
-            EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
-            EnumAssertions::assertSameEnum(ApplicationStage::submittingToTarget(), $application->stage);
-        });
-
-        tap($application->lenderSubmissions()->first()->fresh(), function (LenderSubmission $lenderSubmission) {
-            $this->assertSame(0, $lenderSubmission->active);
+            EnumAssertions::assertSameEnum(ApplicationTarget::assister(), $application->target);
         });
     }
 }

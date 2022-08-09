@@ -2,11 +2,12 @@
 
 namespace App\Nodifi\Services;
 
-use App\Http\Controllers\Api\LenderApiController;
-use App\Models\Application\Lender;
-use App\Nodifi\ApplicationSubmitService;
-use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\App;
+use App\Nodifi\Enum\Values\ApplicationTarget;
+use App\Nodifi\ApplicationSubmitService;
+use App\Models\Application\Lender;
+use App\Http\Controllers\Api\LenderApiController;
 
 class LenderSubmitService extends ApplicationSubmitService
 {
@@ -22,6 +23,10 @@ class LenderSubmitService extends ApplicationSubmitService
     {
         $this->application->lenderSubmissions()->active()->update([
             'active' => 0,
+        ]);
+        
+        $this->application->update([
+            'target' => $this->application->target ?? ApplicationTarget::lender(),
         ]);
 
         $this->createLenderSubmission();
