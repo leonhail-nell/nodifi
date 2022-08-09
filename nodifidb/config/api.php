@@ -597,6 +597,7 @@ return [
 
             'Calculations' => [
                 'application_type' => 'application_types',
+                'app_loan_types' => 'app_loan_types',
             ],
 
             'Businesses' => [
