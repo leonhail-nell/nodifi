@@ -678,18 +678,18 @@ class Application extends Model
                 case "Unsecured":
                     return "Business Funding";           
             }
-            
-        } else {
 
-            switch ($this->loan->loan_type) {
-                case "Asset Finance":
-                case "Novated Lease":
-                case "Property Finance":
-                    return "Consumer Asset";
-                case "Unsecured":
-                    return "Personal Loan";           
-            }
         }
+        
+        switch ($this->loan->loan_type) {
+            case "Asset Finance":
+            case "Novated Lease":
+            case "Property Finance":
+                return "Consumer Asset";
+            case "Unsecured":
+                return "Personal Loan";           
+        }
+        
     }
 
     public function getlastFlowStep()

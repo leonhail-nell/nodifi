@@ -112,7 +112,7 @@ class ApplicationTest extends TenantedTestCase
         $application = FactoryHelpers::factory('applications')->create();
         $loan = tap($application->loan()->create(['loan_type' => null]));
 
-        $this->assertEquals(Null, $application->appLoanType());
+        $this->assertNull($application->appLoanType());
     }
 
     /**
