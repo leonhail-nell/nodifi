@@ -217,4 +217,32 @@ class AssociateLiabilitiesTest extends TenantedTestCase
             ])->has('expenses')->doesntExist()
         );
     }
+
+    /** @test */
+    public function it_does_not_associate_liabilities_without_kind()
+    {
+        $traveler = LixiTraveler::make()->setApplication(
+            /** @var \App\Models\Application\Application $application */
+            $application = FactoryHelpers::factory('applications')->create()
+        )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521439-liability-no-kind')));
+
+        $traveler->setFamResource(
+            'Family_5163091',
+            FactoryHelpers::factory('people')->create()->getKey()
+        );
+
+        $traveler->setFamResource(
+            'Family_5163092',
+            FactoryHelpers::factory('people')->create()->getKey()
+        );
+
+        AssociateLiabilities::make($traveler)->execute();
+
+        $this->assertTrue(
+            $application->liabilities()->where([
+                'amount_financed' => 6000.00,
+                'amount_owing' => 4000.00,
+            ])->doesntExist()
+        );
+    }
 }

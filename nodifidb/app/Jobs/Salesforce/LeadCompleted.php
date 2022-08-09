@@ -46,8 +46,10 @@ class LeadCompleted implements ShouldQueue
      */
     public function handle()
     {
-        if (blank($this->lead)) return;
-        
+        if (blank($this->lead)) {
+            return;
+        }
+
         $sub = $this->application->sub;
 
         $leadDataJSON = $this->leadData();
@@ -58,7 +60,6 @@ class LeadCompleted implements ShouldQueue
         ];
 
         try {
-
             $leadDataJSON = json_decode($leadDataJSON, true);
 
             $salesforce = App::make(SalesforceDataController::class);
@@ -67,14 +68,14 @@ class LeadCompleted implements ShouldQueue
             if (blank($leadSalesforce)) {
 
                 // * Insert Lead -------------------------------------------------------------------------------------------------------------------
-                
+
                 $sf_object_id = null;
 
                 //* Customer shoud have at least LastName and Mobile or Email
-                if($leadDataJSON['LastName'] != null && ($leadDataJSON['MobilePhone'] != null || $leadDataJSON['Email'] != null)){
+                if ($leadDataJSON['LastName'] != null && ($leadDataJSON['MobilePhone'] != null || $leadDataJSON['Email'] != null)) {
                     $sf_object_id = $salesforce->insertSalesforceObj('Lead', array_merge($leadDataJSON, $leadData), $this->application);
                 }
-                
+
                 // $sf_object_id = "00Q2O000001U2xuUAC";
 
                 if (! is_array($sf_object_id) && $sf_object_id != null) {
@@ -93,9 +94,9 @@ class LeadCompleted implements ShouldQueue
                     ]);
 
                     // * Insert Frontend Submission -------------------------------------------------------------------------------------------------------------------
-                    $feSubmissionData = App::make(FrontendSubmission::class,[
-                        'application' => $this->application, 
-                        'leads' => $this->lead
+                    $feSubmissionData = App::make(FrontendSubmission::class, [
+                        'application' => $this->application,
+                        'leads' => $this->lead,
                     ])->mapData();
 
                     if ($feSubmissionData) {
@@ -150,7 +151,7 @@ class LeadCompleted implements ShouldQueue
                         $leadData['Id'] = $leadSalesforce;
                     }
 
-                    $lead_id = $salesforce->updateSalesforceObj('Lead', array_merge($leadDataJSON,$leadData), $this->application);
+                    $lead_id = $salesforce->updateSalesforceObj('Lead', array_merge($leadDataJSON, $leadData), $this->application);
                     Log::info('Updated Lead Record.', [
                         'application_id' => $this->application->id,
                         'lead_id' => $lead_id,
@@ -196,13 +197,13 @@ class LeadCompleted implements ShouldQueue
             'Status'                            =>      'New',
             'Channel__c'                        =>      $this->channel,
             'Partition__c'                      =>      $this->partition,
-            'NODIFI_Submission_Type__c'         =>      ($this->partition == 'Nodifi' && !$isPMC) ? $nod_submission_type : null,
+            'NODIFI_Submission_Type__c'         =>      ($this->partition == 'Nodifi' && ! $isPMC) ? $nod_submission_type : null,
             'Lead_Loan_Amount__c'               =>      $this->lead->purchase_1_purchase_price ?? null,
             'Purchase_Price__c'                 =>      $this->lead->purchase_1_purchase_price ?? null,
             'Is_FullApp__c'                     =>      false,
             'LeadSource'                        =>      $isPMC ? 'Price My Car' : null,
-            'Is_Hybrid_TnF__c'                  =>      $this->application->hybrid_tnf ? true : false,
-
+            'Is_Hybrid_TnF__c'                  =>      self::$application->hybrid_tnf ? true : false,
+            'Referral_Type__c'                  =>      Helpers::getReferralType(self::$application),
         ];
 
         // * Set Introducer / Introducer Support -------------------------

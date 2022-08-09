@@ -3,7 +3,6 @@
 namespace App\Http\Helpers;
 
 use App\Http\Controllers\SalesforceDataController;
-use App\Http\Helpers\CommonHelpers;
 use App\Models\Application\Application;
 use Illuminate\Support\Facades\Log;
 
@@ -272,7 +271,6 @@ class LeadRelatedDataHelpers
                 return $address_list[$key]['sf_address_id'];
             }
         }
-
     }
 
     public static function getLoanType($loans)
@@ -499,6 +497,9 @@ class LeadRelatedDataHelpers
                 return 'OLOANS';
                 break;
             case 'loanmarket':
+            case 'plan':
+            case 'choice':
+            case 'fast':
                 return 'LMAF';
                 break;
             default:
@@ -539,7 +540,6 @@ class LeadRelatedDataHelpers
                 }
             }
         }
-
     }
 
     public static function getRelFoLinks($relationships, $fo_resource)
@@ -709,7 +709,6 @@ class LeadRelatedDataHelpers
 
             return $array;
         }
-
     }
 
     public static function getAssetSubAssetType($parent_kind, $child_kind, $mostParent)
@@ -853,7 +852,6 @@ class LeadRelatedDataHelpers
                 return $val['Account__c'];
             }
         }
-
     }
 
     public static function setSubmissionType($application)
@@ -866,5 +864,18 @@ class LeadRelatedDataHelpers
         } else {
             return $submissionType;
         }
+    }
+
+    public static function getReferralType(Application $application): string
+    {
+        if ($application->leads()->where('form', 'Tick n Flick')->exists()) {
+            return 'Tick n Flick';
+        }
+
+        if ($application->hybrid_tnf == 1) {
+            return 'Hybrid';
+        }
+
+        return 'Co-Pilot';
     }
 }

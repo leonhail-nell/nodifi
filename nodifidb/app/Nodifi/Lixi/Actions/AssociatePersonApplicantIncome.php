@@ -19,6 +19,7 @@ class AssociatePersonApplicantIncome extends LixiAction
         collect($this->getPackage()->application()->personApplicant)
             ->map->income()
             ->flatten(1)
+            ->reject(fn ($income) => blank(data_get($income, 'kind_id')))
             ->transform(function ($income) {
                 $kind = Income::tryFrom(Arr::get($income, 'kind_id'));
 

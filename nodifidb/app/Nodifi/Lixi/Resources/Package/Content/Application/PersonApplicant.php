@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
+use App\Http\Helpers\JsonApi\Resources;
 use App\Nodifi\Enum\Kinds\Person;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
@@ -38,7 +39,6 @@ use App\Nodifi\Lixi\Resources\Types\ResponsibleLending;
 use App\Nodifi\Lixi\Resources\Types\TaxDeclarationDetails;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
-use Resources;
 
 class PersonApplicant extends LixiDataTransferObject implements Applicant
 {
