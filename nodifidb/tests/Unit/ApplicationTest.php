@@ -8,6 +8,7 @@ use App\Models\Application\Person;
 use App\Nodifi\Services\CalculateService;
 use Illuminate\Support\Str;
 use Ramsey\Uuid\Uuid;
+use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class ApplicationTest extends TenantedTestCase
@@ -87,89 +88,23 @@ class ApplicationTest extends TenantedTestCase
         $this->assertEquals(Null, $application->primaryApplicantName());
     }
 
-    /** @test */
-    public function it_will_return_the_correct_value_of_app_loan_type()
-    {
-        // Note: 
-        // Loan types 'Property Finance' and 'Novated Lease' aren't really used 
-        // so they just return the same app loan type as 'Asset Finance'
-        // because there is no accurate corresponding app-loan-type available.
-        // This may change in future, in which case, the expected values can be updated here.
+    /**
+     * @test
+     * @dataProvider applicationLoanTypeProvider
+     */
+    public function it_will_return_the_correct_value_of_app_loan_type(
+        string $loanType,
+        string $businessPurposes,
+        string $expected
+    ) {
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')->create();
+        $application->loan()->create([
+            'loan_type' => $loanType,
+            'finance_for_business_purposes' => $businessPurposes,
+        ]);
 
-        $arr = [
-
-            // consumer
-
-            [
-                'input' => [
-                    'loan_type' => 'Asset Finance',
-                    'finance_for_business_purposes' => 'No'
-                ],
-                'assert' => 'Consumer Asset'
-            ],
-            [
-                'input' => [
-                    'loan_type' => 'Unsecured',
-                    'finance_for_business_purposes' => 'No'
-                ],
-                'assert' => 'Personal Loan'
-            ],
-            [
-                'input' => [
-                    'loan_type' => 'Property Finance',
-                    'finance_for_business_purposes' => 'No'
-                ],
-                'assert' => 'Consumer Asset'
-            ],
-            [
-                'input' => [
-                    'loan_type' => 'Novated Lease',
-                    'finance_for_business_purposes' => 'No'
-                ],
-                'assert' => 'Consumer Asset'
-            ],
-
-            // commercial
-
-            [
-                'input' => [
-                    'loan_type' => 'Asset Finance',
-                    'finance_for_business_purposes' => 'Yes'
-                ],
-                'assert' => 'Commercial Asset'
-            ],
-            [
-                'input' => [
-                    'loan_type' => 'Unsecured',
-                    'finance_for_business_purposes' => 'Yes'
-                ],
-                'assert' => 'Business Funding'
-            ],
-            [
-                'input' => [
-                    'loan_type' => 'Property Finance',
-                    'finance_for_business_purposes' => 'Yes'
-                ],
-                'assert' => 'Commercial Asset'
-            ],
-            [
-                'input' => [
-                    'loan_type' => 'Novated Lease',
-                    'finance_for_business_purposes' => 'Yes'
-                ],
-                'assert' => 'Commercial Asset'
-            ]
-        ];
-
-        foreach ($arr as $item) {
-            $application = Application::create();
-            $loan = tap($application->loan()->create([
-                'loan_type' => $item['input']['loan_type'],
-                'finance_for_business_purposes' => $item['input']['finance_for_business_purposes']
-            ]));
-            $this->assertEquals($item['assert'], $application->appLoanType());
-        }
-
+        $this->assertEquals($expected, $application->appLoanType());
     }
 
     /** @test */
@@ -181,4 +116,27 @@ class ApplicationTest extends TenantedTestCase
         $this->assertEquals(Null, $application->appLoanType());
     }
 
+    /**
+     * Note:
+     * Loan types 'Property Finance' and 'Novated Lease' aren't really used
+     * so they just return the same app loan type as 'Asset Finance'
+     * because there is no accurate corresponding app-loan-type available.
+     * This may change in future, in which case, the expected values can be updated here.
+     */
+    public function applicationLoanTypeProvider(): array
+    {
+        return [
+            // Consumer
+            'Consumer - Asset' => ['Asset Finance', 'No', 'Consumer Asset'],
+            'Consumer - Unsecured' => ['Unsecured', 'No', 'Personal Loan'],
+            'Consumer - Property' => ['Property Finance', 'No', 'Consumer Asset'],
+            'Consumer - Novated Lease' => ['Novated Lease', 'No', 'Consumer Asset'],
+
+            // Commercial
+            'Commercial - Asset' => ['Asset Finance', 'Yes', 'Commercial Asset'],
+            'Commercial - Unsecured' => ['Unsecured', 'Yes', 'Business Funding'],
+            'Commercial - Property' => ['Property Finance', 'Yes', 'Commercial Asset'],
+            'Commercial - Novated Lease' => ['Novated Lease', 'Yes', 'Commercial Asset'],
+        ];
+    }
 }
