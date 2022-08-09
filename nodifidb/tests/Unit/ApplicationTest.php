@@ -5,6 +5,7 @@ namespace Tests\Unit;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
+use App\Models\Application\Business;
 use Illuminate\Support\Str;
 use Ramsey\Uuid\Uuid;
 use Tests\Concerns\FactoryHelpers;
@@ -12,6 +13,11 @@ use Tests\TenantedTestCase;
 
 class ApplicationTest extends TenantedTestCase
 {
+
+    /**
+     * guid tests
+     */
+
     /** @test */
     public function it_generates_a_guid_when_creating_a_new_application_record()
     {
@@ -30,6 +36,10 @@ class ApplicationTest extends TenantedTestCase
 
         $this->assertSame($guid, $application->guid);
     }
+
+    /**
+     * applicationName tests
+     */
 
     /** @test */
     public function it_can_accept_null_primary_applicant_first_name()
@@ -68,8 +78,8 @@ class ApplicationTest extends TenantedTestCase
             /** @var \App\Models\Application\Part $part */
             $part = $person->parentParts()->create(['priority' => 1]);
             $part->kind()->associate($kind)->save();
+            
         });
-
         $this->assertNull($application->applicationName());
     }
 
@@ -86,6 +96,144 @@ class ApplicationTest extends TenantedTestCase
 
         $this->assertNull($application->applicationName());
     }
+
+    /** @test */
+    public function it_can_accept_primary_applicant_last_name_and_first_name()
+    {
+        $application = FactoryHelpers::factory('applications')->create();
+        $kind = Resources::getModel('kinds')->find('3-2');
+        $primary = tap($application->people()->create(['first_name' => 'John', 'last_name' => 'Smith']), function (Person $person) use ($kind) {
+            /** @var \App\Models\Application\Part $part */
+            $part = $person->parentParts()->create(['priority' => 1]);
+            $part->kind()->associate($kind)->save();
+        });
+
+        $this->assertEquals('John Smith', $application->applicationName());
+    }
+
+    /** @test */
+    public function it_can_accept_primary_applicant_and_non_primary_applicant()
+    {
+        $application = FactoryHelpers::factory('applications')->create();
+        $kind = Resources::getModel('kinds')->find('3-2');
+        $primary = tap($application->people()->create(['first_name' => 'John', 'last_name' => 'Smith']), function (Person $person) use ($kind) {
+            /** @var \App\Models\Application\Part $part */
+            $part = $person->parentParts()->create(['priority' => 1]);
+            $part->kind()->associate($kind)->save();
+        });
+        $nonPrimary = tap($application->people()->create(['first_name' => 'Jane', 'last_name' => 'Doe']), function (Person $person) use ($kind) {
+            /** @var \App\Models\Application\Part $part */
+            $part = $person->parentParts()->create(['priority' => 2]);
+            $part->kind()->associate($kind)->save();
+        });
+
+        $this->assertEquals('John Smith and Jane Doe', $application->applicationName());
+    }
+
+    /** @test */
+    public function it_can_accept_null_primary_applicant_name_even_with_non_primary_applicant()
+    {
+        $application = FactoryHelpers::factory('applications')->create();
+        $kind = Resources::getModel('kinds')->find('3-2');
+        $primary = tap($application->people()->create(['first_name' => null, 'last_name' => null]), function (Person $person) use ($kind) {
+            /** @var \App\Models\Application\Part $part */
+            $part = $person->parentParts()->create(['priority' => 1]);
+            $part->kind()->associate($kind)->save();
+        });
+        $nonPrimary = tap($application->people()->create(['first_name' => 'Jane', 'last_name' => 'Doe']), function (Person $person) use ($kind) {
+            /** @var \App\Models\Application\Part $part */
+            $part = $person->parentParts()->create(['priority' => 2]);
+            $part->kind()->associate($kind)->save();
+        });
+
+        $this->assertNull($application->applicationName());
+    }
+
+    /** @test */
+    public function it_can_accept_primary_applicant_and_non_borrowing_spouse()
+    {
+        $application = FactoryHelpers::factory('applications')->create();
+        $kind = Resources::getModel('kinds')->find('3-2');
+        $primary = tap($application->people()->create(['first_name' => 'John', 'last_name' => 'Smith']), function (Person $person) use ($kind) {
+            /** @var \App\Models\Application\Part $part */
+            $part = $person->parentParts()->create(['priority' => 1]);
+            $part->kind()->associate($kind)->save();
+        });
+        $kind = Resources::getModel('kinds')->find('3-6');
+        $nonBorrowingSpouse = tap($application->people()->create(['first_name' => 'Jane', 'last_name' => 'Doe']), function (Person $person) use ($kind) {
+            /** @var \App\Models\Application\Part $part */
+            $part = $person->parentParts()->create(['priority' => 2]);
+            $part->kind()->associate($kind)->save();
+        });
+
+        $this->assertEquals('John Smith and Jane Doe', $application->applicationName());
+    }
+
+    /** @test */
+    public function it_can_accept_null_primary_applicant_name_even_with_non_borrowing_spouse()
+    {
+        $application = FactoryHelpers::factory('applications')->create();
+        $kind = Resources::getModel('kinds')->find('3-2');
+        $primary = tap($application->people()->create(['first_name' => null, 'last_name' => null]), function (Person $person) use ($kind) {
+            /** @var \App\Models\Application\Part $part */
+            $part = $person->parentParts()->create(['priority' => 1]);
+            $part->kind()->associate($kind)->save();
+        });
+        $kind = Resources::getModel('kinds')->find('3-6');
+        $nonBorrowingSpouse = tap($application->people()->create(['first_name' => 'Jane', 'last_name' => 'Doe']), function (Person $person) use ($kind) {
+            /** @var \App\Models\Application\Part $part */
+            $part = $person->parentParts()->create(['priority' => 2]);
+            $part->kind()->associate($kind)->save();
+        });
+
+        $this->assertNull($application->applicationName());
+    }
+
+    /** @test */
+    public function it_can_accept_primary_applicant_business_name()
+    {
+        $application = FactoryHelpers::factory('applications')->create();
+        $kind = Resources::getModel('kinds')->find('3-2');
+        $primary = tap($application->businesses()->create(['business_legal_name' => 'ABC Company']), function (Business $business) use ($kind) {
+            /** @var \App\Models\Application\Part $part */
+            $part = $business->parentParts()->create(['priority' => 1]);
+            $part->kind()->associate($kind)->save();
+        });
+
+        $this->assertEquals('ABC Company', $application->applicationName());
+    }
+
+    /** @test */
+    public function it_can_accept_null_primary_applicant_business_name()
+    {
+        $application = FactoryHelpers::factory('applications')->create();
+        $kind = Resources::getModel('kinds')->find('3-2');
+        $primary = tap($application->businesses()->create(['business_legal_name' => null]), function (Business $business) use ($kind) {
+            /** @var \App\Models\Application\Part $part */
+            $part = $business->parentParts()->create(['priority' => 1]);
+            $part->kind()->associate($kind)->save();
+        });
+
+        $this->assertNull($application->applicationName());
+    }
+
+    /** @test */
+    public function it_can_accept_blank_primary_applicant_business_name()
+    {
+        $application = FactoryHelpers::factory('applications')->create();
+        $kind = Resources::getModel('kinds')->find('3-2');
+        $primary = tap($application->businesses()->create(['business_legal_name' => ' ']), function (Business $business) use ($kind) {
+            /** @var \App\Models\Application\Part $part */
+            $part = $business->parentParts()->create(['priority' => 1]);
+            $part->kind()->associate($kind)->save();
+        });
+
+        $this->assertNull($application->applicationName());
+    }
+    
+    /**
+     * appLoanType tests
+     */
 
     /**
      * @test
@@ -114,6 +262,10 @@ class ApplicationTest extends TenantedTestCase
 
         $this->assertNull($application->appLoanType());
     }
+    
+    /**
+     * dataProviders
+     */
 
     /**
      * Note:

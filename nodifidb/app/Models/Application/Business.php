@@ -240,7 +240,9 @@ class Business extends Model
 
     public function name() {
 
-        return $this->business_legal_name ?? null;
+        $name = trim($this->business_legal_name);
+
+        return strlen($name) ? $name : null;
 
     }
 }
