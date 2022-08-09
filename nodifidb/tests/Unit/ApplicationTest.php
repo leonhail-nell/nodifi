@@ -5,7 +5,6 @@ namespace Tests\Unit;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
-use App\Nodifi\Services\CalculateService;
 use Illuminate\Support\Str;
 use Ramsey\Uuid\Uuid;
 use Tests\Concerns\FactoryHelpers;
@@ -46,7 +45,7 @@ class ApplicationTest extends TenantedTestCase
         $this->assertEquals('Doe', $application->primaryApplicantName());
     }
 
-     /** @test */
+    /** @test */
     public function it_can_accept_null_primary_applicant_last_name()
     {
         $application = Application::create();
@@ -60,7 +59,7 @@ class ApplicationTest extends TenantedTestCase
         $this->assertEquals('John', $application->primaryApplicantName());
     }
 
-     /** @test */
+    /** @test */
     public function it_can_accept_blank_primary_applicant_last_name_and_first_name()
     {
         $application = Application::create();
@@ -79,7 +78,7 @@ class ApplicationTest extends TenantedTestCase
     {
         $application = Application::create();
         $kind = Resources::getModel('kinds')->find('3-2');
-        $primary = tap($application->people()->create(['first_name' => Null, 'last_name' => Null]), function (Person $person) use ($kind) {
+        $primary = tap($application->people()->create(['first_name' => null, 'last_name' => null]), function (Person $person) use ($kind) {
             /** @var \App\Models\Application\Part $part */
             $part = $person->parentParts()->create(['priority' => 1]);
             $part->kind()->associate($kind)->save();
@@ -111,7 +110,7 @@ class ApplicationTest extends TenantedTestCase
     public function it_will_return_null_if_loan_type_is_null()
     {
         $application = Application::create();
-        $loan = tap($application->loan()->create(['loan_type' => Null]));
+        $loan = tap($application->loan()->create(['loan_type' => null]));
 
         $this->assertEquals(Null, $application->appLoanType());
     }
