@@ -237,4 +237,10 @@ class Business extends Model
     {
         return Business::FOREIGN_KEY_NAME;
     }
+
+    public function name() {
+
+        return $this->business_legal_name ?? null;
+
+    }
 }

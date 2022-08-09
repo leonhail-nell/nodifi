@@ -644,21 +644,39 @@ class Application extends Model
                 (! is_null($this->primaryBusiness()) ? 'businesses' : null);
     }
 
+    public function getNonBorrorwer() {
+
+        $people = $this->people()->get();
+        foreach($people as $person) {
+            if ($person->isNonBorrorwer()) {
+                return $person;
+            }
+        }
+        return null;
+    }
+
     public function applicationName()
     {
         if ($this->primaryApplicantType() == 'people') {
 
-            $primaryApplicant = $this->primaryApplicant();
+            $name = $this->primaryApplicant()->name();
 
-            $name = trim("$primaryApplicant->first_name $primaryApplicant->last_name");
+            // non-primary applicants and non-borrowing-spouses are only appended if primary applicant is found
 
+            if ($name) {
+                $people = $this->people()->with('parentParts')->get();
+                foreach ($people as $person) {
+                    if (($person->isNonPrimaryApplicant() || $person->isNonBorrorwer()) && $person->name()) {
+                        $name .= ' and '.$person->name();
+                    }
+                }
+            }
+            
             return strlen($name) ? $name : null;
 
         } 
-
-        return $this->primaryBusiness()->business_legal_name ?? null;
-            
-        
+        return $this->primaryBusiness()->name();
+           
     }
 
     public function loanAmount()
