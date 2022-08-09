@@ -12,29 +12,32 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Log;
+use Throwable;
 
 class ScenarioCompleted implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
-    protected $sub;
-    protected $leads;
-
-    public static $lead;
-    public static $levin;
-    public static $partition;
-    public static $channel;
-    public static $application;
+    public $lead;
+    public $levin;
+    public $partition;
+    public $channel;
+    public $application;
 
     /**
      * Create a new job instance.
      *
      * @return void
      */
-    public function __construct($leads)
+    public function __construct($lead)
     {
-        $this->leads = $leads;
+        $this->lead = $lead;
+        $this->levin = time();
+        $this->application = $lead->application;
+        $this->partition = $this->application->getPartition();
+        $this->channel = $this->application->getChannel();
     }
 
     /**
@@ -44,59 +47,57 @@ class ScenarioCompleted implements ShouldQueue
      */
     public function handle()
     {
-        self::pushToSalesforce($this->leads);
-    }
+        if (blank($this->lead)) return;
 
-    public static function pushToSalesforce($lead)
-    {
-        if (empty($lead)) {
-            abort(400, 'Lead data is empty.');
-        }
+        $sub = $this->application->sub;
 
-        self::$levin = time();
-        self::$application = $lead->application;
-        self::$partition = self::$application->getPartition();
-        self::$channel = self::$application->getChannel();
-
-        $sub = self::$application->sub;
-
-        $caseDataJSON = self::leadData($lead);
+        $caseDataJSON = $this->leadData();
 
         try {
+
             $caseDataJSON = json_decode($caseDataJSON, true);
 
-            $salesforce = new SalesforceDataController();
+            $salesforce = App::make(SalesforceDataController::class);
             $caseSalesforce = $salesforce->fetchCase($caseDataJSON);
 
-            // dd($caseSalesforce);
-
-            if (empty($caseSalesforce) && empty($sub->sf_lead)) {
+            if (blank($caseSalesforce)) {
 
                 // * Insert Lead -------------------------------------------------------------------------------------------------------------------
 
-                $sf_object_id = $salesforce->insertSalesforceObj('Case', $caseDataJSON, self::$application->id);
-
-                // $sf_object_id = "00Q2O000001TvCkUAK";
+                $sf_object_id = $salesforce->insertSalesforceObj('Case', $caseDataJSON, $this->application);
 
                 if (! is_array($sf_object_id)) {
-                    Log::info('Created Case Record. Lead Id: '.$lead->id.', SF Object ID: '.$sf_object_id);
+                    Log::info('Created Case Record.', [
+                        'lead_id' => $this->lead->id,
+                        'sf_case_id' => $sf_object_id,
+                    ]);
 
                     $sub->application_number = $salesforce->fetchCaseApplicationNumber($sf_object_id);
                     $sub->sf_scenario = $sf_object_id;
                     $sub->save();
 
-                    Log::info('Updated Sub Record. Subs ID: '.$sub->id.', SF Object ID: '.$sf_object_id);
+                    Log::info('Updated Sub Record.', [
+                        'sub_id' => $sub->id,
+                        'sf_case_id' => $sf_object_id,
+                    ]);
 
                     // * Insert Frontend Submission -------------------------------------------------------------------------------------------------------------------
 
-                    $feSubmission = new FrontendSubmission(self::$application, $lead);
-                    $feSubmissionData = $feSubmission->mapData();
+                    $feSubmissionData = App::make(FrontendSubmission::class,[
+                        'application' => $this->application, 
+                        'leads' => $this->lead
+                    ])->mapData();
 
                     if ($feSubmissionData) {
-                        $sf_fe_submission_id = $salesforce->insertSalesforceObj('Frontend_Submission__c', $feSubmissionData, self::$application->id);
-                        Log::info('Created FE Submission Record. Lead Id: '.$lead->id.', SF Object ID: '.$sf_fe_submission_id);
+                        $sf_fe_submission_id = $salesforce->insertSalesforceObj('Frontend_Submission__c', $feSubmissionData, $this->application);
+                        Log::info('Created FE Submission Record.', [
+                            'lead_id' => $this->lead->id,
+                            'sf_frontend_submission_id' => $sf_fe_submission_id,
+                        ]);
                     } else {
-                        Log::error('Error. Frontend Submission Data is empty. Lead Id: '.$lead->id);
+                        Log::error('Error. Frontend Submission Data is empty.', [
+                            'sf_lead_id' => $this->lead->id,
+                        ]);
                     }
 
                     return [
@@ -104,7 +105,7 @@ class ScenarioCompleted implements ShouldQueue
                         'status' => 200,
                         'data'   => [
                             'message'               => 'Case Record Created in Salesforce.',
-                            'lead-id'               => $lead->id,
+                            'lead-id'               => $this->lead->id,
                             'Salesforce Object Id'  => $sf_object_id,
                         ],
                     ];
@@ -117,51 +118,58 @@ class ScenarioCompleted implements ShouldQueue
                     if (! empty($sub->sf_scenario)) {
                         $caseDataJSON['Id'] = $sub->sf_scenario;
                     } else {
-                        Log::error('Cannot update the case. No Case ID found. Lead Id: '.$lead->id);
+                        Log::error('Cannot update the case. No Case ID found.', [
+                            'sf_lead_id' => $this->lead->id,
+                        ]);
                     }
                 } else {
                     $sub->application_number = $salesforce->fetchCaseApplicationNumber($caseSalesforce);
                     $sub->sf_scenario = $caseSalesforce;
                     $sub->save();
 
-                    Log::info('Updated Sub Record. Subs ID: '.$sub->id.', SF Object ID: '.$caseSalesforce);
+                    Log::info('Updated Sub Record.', [
+                        'sub_id' => $sub->id,
+                        'sf_case_id' => $caseSalesforce,
+                    ]);
 
                     $caseDataJSON['Id'] = $caseSalesforce;
                 }
 
-                $case_id = $salesforce->updateSalesforceObj('Case', $caseDataJSON, self::$application->id);
-                Log::info('Updated Case Record. Application ID: '.self::$application->id.', SF Object ID: '.$case_id);
+                $case_id = $salesforce->updateSalesforceObj('Case', $caseDataJSON, $this->application);
+                Log::info('Updated Lead Record.', [
+                    'application_id' => $this->application->id,
+                    'sf_case_id' => $case_id,
+                ]);
             }
-        } catch (\Throwable $ex) {
-            Log::error($ex);
-            $path = explode('/', $ex->getFile());
-            $message = 'Error: "'.$ex->getMessage().' ('.end($path).':'.$ex->getLine().')". Please contact support.';
-            abort(400, $message);
+        } catch (Throwable $e) {
+            Log::error('Salesforce data push failed.', [
+                'error' => $e->getMessage(),
+            ]);
         }
     }
 
-    public static function leadData($lead)
+    public function leadData()
     {
         $finalJSONList = [
 
-            'Finance_For_Business_Purposes__c' => $lead->finance_for_business_purposes,
-            'Additional_Information__c'        => $lead->notes,
-            'Subject'                          => 'Scenario - '.DataHelpers::sanitizeNames($lead->name),
-            'Description'                      => $lead->description,
-            'Strengths__c'                     => $lead->strengths,
-            'Concerns__c'                      => $lead->concerns,
-            'ABN__c'                           => $lead->business_1_abn_number ?? null,
-            'GST_Registered__c'                => (strtolower($lead->business_1_gst_registered) == 'yes' ? true : false) ?? null,
-            'Financials_Available__c'          => $lead->financials_available,
-            'Partition__c'                     => self::$partition,
-            'Channel__c'                       => self::$channel,
+            'Finance_For_Business_Purposes__c' => $this->lead->finance_for_business_purposes ?? null,
+            'Additional_Information__c'        => $this->lead->notes,
+            'Subject'                          => 'Scenario - '.DataHelpers::sanitizeNames($this->lead->name),
+            'Description'                      => $this->lead->description,
+            'Strengths__c'                     => $this->lead->strengths,
+            'Concerns__c'                      => $this->lead->concerns,
+            'ABN__c'                           => $this->lead->business_1_abn_number ?? null,
+            'GST_Registered__c'                => (strtolower($this->lead->business_1_gst_registered) == 'yes' ? true : false) ?? null,
+            'Financials_Available__c'          => $this->lead->financials_available,
+            'Partition__c'                     => $this->partition,
+            'Channel__c'                       => $this->channel,
             'RecordTypeID'                     => '0128w0000004HV2AAM',
 
         ];
 
         // * Set Introducer / Introducer Support -------------------------
 
-        $introducer = Helpers::setIntroducerAndSupport(self::$application, 'Case', Lead::EVENTS['created']);
+        $introducer = Helpers::setIntroducerAndSupport($this->application, 'Case', Lead::EVENTS['created']);
 
         if (! empty($introducer)) {
             $finalJSONList = array_merge($finalJSONList, $introducer);

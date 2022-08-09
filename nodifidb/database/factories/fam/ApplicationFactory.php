@@ -57,6 +57,13 @@ $factory->state(Application::class, 'target-assister', [
 ]);
 
 $factory
+    ->state(Application::class, 'review', fn () => [])
+    ->afterCreatingState(Application::class, 'review', function (Application $application) {
+        $application->status = ApplicationStatus::review();
+        $application->save();
+    });
+
+$factory
     ->state(Application::class, 'draft', fn () => [
         'archived_at' => null,
     ])
@@ -303,6 +310,25 @@ $factory
                 'selected_lender_quote_algorithm_slug' => 'api-personal-society-one',
             ])
         );
+    });
+
+$factory
+ ->state(Application::class, 'with-flowStatuses', fn () => [])
+    ->afterCreatingState(Application::class, 'with-flowStatuses', function (Application $application) {
+        $application->flowStatuses()->save(
+            FactoryHelpers::factory('flow-statuses')->make()
+        );
+    });
+
+$factory
+ ->state(Application::class, 'with-flowStatuses-marketing-flow', fn () => [])
+    ->afterCreatingState(Application::class, 'with-flowStatuses-marketing-flow', function (Application $application) {
+        $flowStatus = $application->flowStatuses()->save(
+            FactoryHelpers::factory('flow-statuses')->make()
+        );
+        $flowStatus->flow()->associate(
+            FactoryHelpers::factory('flows')->states('flow-marketing')->create() 
+        )->save();
     });
 
 $factory

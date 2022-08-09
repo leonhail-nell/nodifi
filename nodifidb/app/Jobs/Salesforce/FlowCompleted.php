@@ -2,8 +2,11 @@
 
 namespace App\Jobs\Salesforce;
 
+use App\Events\Application\Submitted as AppSubmitted;
 use App\Http\Controllers\EmailController;
 use App\Http\Controllers\SalesforceDataController;
+use App\Nodifi\Enum\Values\ApplicationStage;
+use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Mapping\Salesforce\FrontendSubmission;
 use App\Nodifi\Services\MappingService;
 use App\Traits\EmailData;
@@ -12,31 +15,42 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Log;
-use App\Events\Application\Submitted as AppSubmitted;
+use Illuminate\Support\Str;
+use Throwable;
 
 class FlowCompleted implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels
     ,EmailData;
 
-    protected $application;
-    protected $flow;
-    protected $unbounce;
-    protected $sub;
-    protected $leads;
+    public $application;
+    public $flow;
+    public $leads;
+    public $assisterSub;
+    public $auth;
+    public $ip;
+    public $client;
+    public $salesforce;
 
     /**
      * Create a new job instance.
      *
      * @return void
      */
-    public function __construct($application, $flow, $auth = null, $ip = null)
+    public function __construct($application, $flow, $auth = null, $ip = null, $client = null)
     {
         $this->application = $application;
         $this->flow = $flow;
         $this->auth = $auth;
         $this->ip = $ip;
+        $this->client = $client;
+        $this->leads = $this->application->leads;
+        $this->assisterSub = $this->application->assisterSubmissions()->active()->first();
+        $this->salesforce = App::make(SalesforceDataController::class);
+
     }
 
     /**
@@ -46,38 +60,223 @@ class FlowCompleted implements ShouldQueue
      */
     public function handle()
     {
-        $application = $this->application;
+        event(new AppSubmitted($this->application, $this->auth, ['ip' => $this->ip, 'flow' => $this->flow, 'client' => $this->client]));
 
-        $this->leads = $this->application->leads;
+        App::make(MappingService::class, [
+            'data' => [$this->application,  (Str::contains($this->flow->slug, 'flow-'))  ? ['1-1', '1-3', '1-4'] : ['1-1', '1-2']],
+        ])->runProcess();
+        
+        [$leadDataJSON, $fileNoteBody, $finalJSONList] = $this->mappingResult($this->application->mappingResults()->get());
 
-        /*
-         * Upsert the subs resource
-         */
+        Log::info('FlowCompleted', [
+            'lead_data' => $leadDataJSON,
+            'file_note_body' => $fileNoteBody,
+            'final_json_list' => $finalJSONList,
+        ]);
 
-        $calculations = $application->calculation;
+        try {
 
-        // * Commenting this as subs is created in POST application
-        /*$application->sub()->updateOrCreate(
-            [
-                'application_id'   => $application->id,
-                'application_type' => $calculations->application_type,
-                'status'           => "New",
-                'stage'            => "Open",
-            ]
-        );*/
+            $leadData = ['Lead_Data__c' => $leadDataJSON, 'Lead_Related_Data__c' => $finalJSONList];
 
-        $this->sub = $application->sub;
+            $leadDataJSON = json_decode($leadDataJSON, true);
 
-        event(new AppSubmitted($application, $this->auth, ['ip' => $this->ip, 'flow' => $this->flow]));
+            $sfLead = $this->salesforce->fetchLead($leadDataJSON);
 
-        $mapping_ids = (strpos($this->flow->slug, 'flow-') !== false) ? ['1-1', '1-3', '1-4'] : ['1-1', '1-2'];
-        $mappinggService = new MappingService([$application, $mapping_ids]);
-        $mappinggService->runProcess();
+            if (blank($sfLead)) {
 
-        $mappingResults = $this->application->mappingResults()->get();
-        // $application_id = (strpos($this->flow->slug, 'flow-') !== false) ? $this->application->id : null;
+                $sfLeadId = $this->createLeadToSalesforce($leadDataJSON, $leadData);
 
+                $this->createFileNoteToSalesforce($sfLeadId, $fileNoteBody);
+
+                $this->createFrontendSubmission($sfLeadId);
+                
+            } else {
+
+                $leadData['Id'] = $sfLead;
+
+                Log::info('Lead Id found in Salesforce', [
+                    'sf_lead_id' => data_get($leadData, 'Id'),
+                ]);
+
+                $opportunityID = $this->salesforce->fetchConvertedOpportunityId(data_get($leadData, 'Id'));
+
+                if (!blank($opportunityID)) {
+                    Log::error('Cannot update the lead. Lead already converted to an Opportunity. ', [
+                        'opportunity_id' => $opportunityID,
+                    ]);
+
+                    return;
+                }
+
+                $this->updateLeadToSalesforce($leadDataJSON, $leadData);
+
+                $this->updateFileNoteToSalesforce($leadData, $fileNoteBody);
+
+                $this->createFrontendSubmission($sfLead);
+                
+            }
+
+        } catch (Throwable $e) {
+
+            Log::error('Salesforce data push failed', [
+                'error' => $e->getMessage(),
+                'application' => $this->application,
+            ]);
+        }
+    }
+
+    private function createLeadToSalesforce($leadDataJSON, $leadData)
+    {
+        if (blank($leadDataJSON['LastName']) ) return;
+
+        $sf_object_id = $this->salesforce->insertSalesforceObj('Lead', array_merge($leadDataJSON,$leadData), $this->application);
+
+        if (is_array($sf_object_id)) return $this->failed(); 
+
+        Log::info('Created Lead Record in Salesforce. ', [
+            'application_id' => $this->application->id,
+            'sf_lead_id' => $sf_object_id,
+        ]);
+
+        $this->success($sf_object_id);
+
+        return $sf_object_id;
+    }
+
+    private function createFileNoteToSalesforce($sfLeadId, $fileNoteBody)
+    {
+        if(!Str::contains($this->flow->slug, 'flow-') && blank($sfLeadId) )  return;
+
+            $fileNoteData = [
+                'Lead__c' => $sfLeadId,
+                'Body__c' => "$fileNoteBody",
+                'IsPublic__c' => true,
+                'PathNotes__c' => true,
+            ];
+
+        $sf_file_note_id = $this->salesforce->insertSalesforceObj('File_Note__c', $fileNoteData, $this->application);
+
+        if (! blank($sf_file_note_id)) {
+            
+            $this->assisterSub->fresh();
+            $this->assisterSub->update([
+                'external_data' => [
+                    'sf-file-note' => $sf_file_note_id,
+                ],
+            ]);
+
+            Log::info('Created File Note in Salesforce. ', [
+                'application_id' => $this->application->id, 
+                'sf_file_note_id' => $sf_file_note_id
+            ]);
+
+        }
+                  
+    }
+
+    private function createFrontendSubmission($sfLeadId)
+    {
+        if (blank($sfLeadId)) return;
+
+        $feSubmissionData = App::make(FrontendSubmission::class, [
+            'application' => $this->application,
+            'leads' => $this->application->leads->first() ?? null,
+            'flow'  => $this->flow,
+        ])->mapData();
+
+        $sf_fe_submission_id = $this->salesforce->insertSalesforceObj('Frontend_Submission__c', $feSubmissionData, $this->application);
+
+        if (!blank($sf_fe_submission_id)) {
+            
+            $this->assisterSub->fresh();
+            $this->assisterSub->update([
+                'external_data' => [
+                    'sf-frontend-submission' => $sf_fe_submission_id,
+                ],
+            ]);
+            
+            Log::info('Created FE Submission Record. ', [
+                'application_id' => $this->application->id,
+                'sf_frontend_submission' => $sf_fe_submission_id,
+            ]);
+        }
+    }
+
+    private function updateFileNoteToSalesforce($leadData, $fileNoteBody)
+    {
+        if(!Str::contains($this->flow->slug, 'flow-')) return;
+        
+        $sfFileNote = $this->salesforce->fetchFileNoteBody(data_get($leadData, 'Id'));
+
+        $fileNoteData = [
+            'Id' => $sfFileNote->Id,
+            'Lead__c' => data_get($leadData, 'Id'),
+            'Body__c' => ''.$fileNoteBody.'<hr><br>'.$sfFileNote->Body__c,
+            'IsPublic__c' => true,
+            'PathNotes__c' => true,
+        ];
+
+        $sf_file_note_id = $this->salesforce->updateSalesforceObj('File_Note__c', $fileNoteData, $this->application);
+
+        if (!blank($sf_file_note_id) && !is_array($sf_file_note_id)) {
+
+            $this->assisterSub->fresh();
+            $this->assisterSub->update([
+                'external_data' => data_set( $this->assisterSub->external_data, 'sf-file-note' , $sf_file_note_id) 
+            ]);
+
+            Log::info('Updated File Note in Salesforce.', [
+                'application_id' => $this->application->id,
+                'sf_file_note_id' => $sf_file_note_id,
+            ]);
+        }
+
+        if( !Str::contains( strtolower( data_get($sf_file_note_id, 'message') ), 'data value too large')) return;
+
+        $fileNoteData['Application_Id'] = $this->application->id;
+
+        $emailData = [
+            'to' =>  [
+                config('mail.to.sales_support.0.address'),
+                config('mail.to.salesforce_support.0.address'),
+            ],
+            'subject' => ucfirst(config('app.env')).' - File Note Error',
+            'body' =>  $this->getErrorFileNoteBody((object) $fileNoteData),
+            'template' => 'emails/templates/bits/error-file-note',
+        ];
+
+        App::make(EmailController::class, [
+            'data' => (object) $emailData
+        ])->sendMail();
+
+        Log::info('File note error sent', [
+            'subject' => ucfirst(config('app.env')).' - File Note Error',
+            'sales_support' => config('mail.to.sales_support.0.address'),
+            'salesforce_support' => config('mail.to.salesforce_support.0.address'),
+        ]);
+    }
+
+    private function updateLeadToSalesforce($leadDataJSON, $leadData)
+    {
+        $leadDataJSON = Arr::except($leadDataJSON, ['Stage_c', 'Status']);
+
+        if (is_null(data_get($leadData, 'Id'))) return $this->failed();
+        
+        $this->salesforce->updateSalesforceObj('Lead', array_merge($leadDataJSON,$leadData), $this->application);
+
+        $this->success(data_get($leadData, 'Id'));
+
+        Log::info('Updated Lead Record. ', [
+            'application_id' => $this->application->id,
+            'sf_lead_id' => data_get($leadData, 'Id'),
+        ]);
+
+    }
+
+    private function mappingResult($mappingResults)
+    {
         foreach ($mappingResults as $result) {
+
             if ($result->mapping_id == '1-1') {
                 $leadDataJSON = $result->output;
             }
@@ -91,150 +290,34 @@ class FlowCompleted implements ShouldQueue
             }
         }
 
-        try {
-            $leadData = [
+        return [$leadDataJSON, $fileNoteBody ?? null, $finalJSONList];
+    }
 
-                'Lead_Data__c'         =>   $leadDataJSON,
-                'Lead_Related_Data__c' =>   $finalJSONList,
+    public function success(string $sfObjectId)
+    {
+        $this->assisterSub->update([
+            'external_reference' => $sfObjectId, 
+            'external_data' =>  [
+                'sf-lead' => $sfObjectId, 
+                'sf-application-number' => $this->salesforce->fetchLeadEnquiryNumber($sfObjectId)
+            ]
+        ]);
 
-            ];
+        $this->application->update([
+            'status' => ApplicationStatus::review(),
+            'stage' => ApplicationStage::applicationReview(),
+        ]);
+    }
 
-            $leadDataJSON = json_decode($leadDataJSON, true);
+    public function failed(): void
+    {
+        $this->application->update([
+            'status' => ApplicationStatus::draft(),
+            'stage' => ApplicationStage::submissionToTargetFailed(),
+        ]);
 
-            $salesforce = new SalesforceDataController();
-            $lead = $salesforce->fetchLead($leadDataJSON);
-
-            if (empty($lead) && empty($this->sub->sf_lead)) {
-
-                // * Insert Lead -------------------------------------------------------------------------------------------------------------------
-                $sf_object_id = null;
-
-                //* Customer shoud have at least LastName and Mobile or Email
-                if ($leadDataJSON['LastName'] != null && ($leadDataJSON['MobilePhone'] != null || $leadDataJSON['Email'] != null)) {
-
-                    $sf_object_id = $salesforce->insertSalesforceObj('Lead', $leadDataJSON += $leadData, $this->application->id);
-                    Log::info('Created Lead Record. Application ID: '.$this->application->id.', SF Object ID: '.$sf_object_id);
-
-                }
-
-                // $sf_object_id = "00Q2O000001TeSrUAK";
-
-                if ($sf_object_id != null) {
-
-                    $this->sub->application_number = $salesforce->fetchLeadEnquiryNumber($sf_object_id);
-                    $this->sub->sf_lead = $sf_object_id;
-                    $this->sub->save();
-
-                    Log::info('Updated Sub Record. Subs ID: '.$this->sub->id.', SF Object ID: '.$sf_object_id);
-                
-                    if (strpos($this->flow->slug, 'flow-') !== false) {
-                        $fileNoteData = [
-                        'Lead__c'          => $sf_object_id,
-                        'Body__c'          => "$fileNoteBody",
-                        'IsPublic__c'      => true,
-                        'PathNotes__c'     => true,
-                    ];
-
-                        $sf_file_note_id = $salesforce->insertSalesforceObj('File_Note__c', $fileNoteData, $this->application->id);
-                        Log::info('Created File Note in Salesforce. Application ID: '.$this->application->id.', SF Object ID: '.$sf_file_note_id);
-                    }
-                }
-                
-            } else {
-                $opportunityID = $salesforce->fetchConvertedOpportunityId($lead);
-
-                if (empty($opportunityID)) {
-                    unset($leadDataJSON['Stage__c']);
-                    unset($leadDataJSON['Status']);
-
-                    // * Update Lead -------------------------------------------------------------------------------------------------------------------
-
-                    if (empty($lead)) {
-                        if (! empty($this->sub->sf_lead)) {
-                            $leadData['Id'] = $this->sub->sf_lead;
-                        } else {
-                            Log::error('Cannot update the lead. No Lead ID found. Lead Id: '.$this->leads->first()->id);
-                        }
-                    } else {
-
-                        $this->sub->application_number = $salesforce->fetchLeadEnquiryNumber($lead);
-                        $this->sub->sf_lead = $lead;
-                        $this->sub->save();
-
-                        Log::info('Updated Sub Record. Subs ID: '.$this->sub->id.', SF Object ID: '.$lead);
-
-                        $leadData['Id'] = $lead;
-                    }
-
-                    $lead_id = $salesforce->updateSalesforceObj('Lead', $leadDataJSON += $leadData, $this->application->id);
-                    Log::info('Updated Lead Record. Application ID: '.$this->application->id.', SF Object ID: '.$lead_id);
-
-                    // * Update FileNote -------------------------------------------------------------------------------------------------------------------
-                    if (strpos($this->flow->slug, 'flow-') !== false) {
-                        $sfFileNote = $salesforce->fetchFileNoteBody($leadData['Id']);
-
-                        $sfFileNoteId = $sfFileNote->Id;
-                        $sfFileNoteBody = $sfFileNote->Body__c;
-
-                        $fileNoteData = [
-                            'Id'               => $sfFileNoteId,
-                            'Lead__c'          => $leadData['Id'],
-                            'Body__c'          => ''.$fileNoteBody.'<hr><br>'.$sfFileNoteBody,
-                            'IsPublic__c'      => true,
-                            'PathNotes__c'     => true,
-                        ];
-
-                        $sf_file_note_id = $salesforce->updateSalesforceObj('File_Note__c', $fileNoteData, $this->application->id);
-
-                        // $sf_file_note_id = [
-                        //     'message' => 'Error. Data value too large'
-                        // ];
-
-                        if (is_array($sf_file_note_id)) {
-                            $error_message = strtolower($sf_file_note_id['message']);
-
-                            if (strpos($error_message, 'data value too large') !== false) {
-                                $to = [
-                                    config('mail.to.sales_support')[0]['address'],
-                                    config('mail.to.salesforce_support')[0]['address'],
-                                ];
-
-                                $fileNoteData['Application_Id'] = $this->application->id;
-
-                                $env = ucfirst(config('app.env'));
-
-                                $emailData = [
-                                    'to' => $to,
-                                    'subject' => $env.' - File Note Error',
-                                    'body' =>  $this->getErrorFileNoteBody((object) $fileNoteData),
-                                    'template' => 'emails/templates/bits/error-file-note',
-                                ];
-
-                                $email = new EmailController((object) $emailData);
-                                $email->sendMail();
-
-                                Log::info('Email sent with subject: '.$env.' - File Note Error. Sent To: ', [$to]);
-                            }
-                        } else {
-                            Log::info('Updated File Note in Salesforce. Application ID: '.$this->application->id.', SF Object ID: '.$sf_file_note_id);
-                        }
-                    }
-                } else {
-                    Log::error('Cannot update the lead. Lead already converted to an Opportunity. '.$opportunityID);
-                }
-            }
-
-            // * Insert Frontend Submission -------------------------------------------------------------------------------------------------------------------
-            $leads = ! empty($this->leads->first()) ? $this->leads->first() : null;
-            $feSubmission = new FrontendSubmission($this->application, $leads, $this->flow);
-            $feSubmissionData = $feSubmission->mapData();
-            $sf_fe_submission_id = $salesforce->insertSalesforceObj('Frontend_Submission__c', $feSubmissionData, $this->application->id);
-            Log::info('Created FE Submission Record. Application ID: '.$this->application->id.', SF Object ID: '.$sf_fe_submission_id);
-
-        } catch (\Throwable $ex) {
-            Log::error($ex);
-            $path = explode('/', $ex->getFile());
-            $message = 'Error: "'.$ex->getMessage().' ('.end($path).':'.$ex->getLine().')". Please contact support.';
-        }
+        $this->application->assisterSubmissions()->active()->first()->update([
+            'active' => 0
+        ]);
     }
 }

@@ -33,6 +33,10 @@ class AssisterSubmission extends Model
 
     protected const FOREIGN_KEY_NAME = 'assister_submission_id';
 
+    const EVENTS = [
+        'submitted'   => 'run.assisterSubmit',
+    ];
+
     /*
      * ****************************************
      ! ADD RELATIONSHIPS IN getRelated Function
@@ -65,6 +69,11 @@ class AssisterSubmission extends Model
     public static function foreignKeyName()
     {
         return Self::FOREIGN_KEY_NAME;
+    }
+
+    public function scopeActive($query)
+    {
+        return $query->where('active', 1);
     }
 
     public function setExternalDataAttribute($value)

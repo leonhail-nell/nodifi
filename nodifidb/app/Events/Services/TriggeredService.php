@@ -2,8 +2,8 @@
 
 namespace App\Events\Services;
 
-use Illuminate\Support\Facades\Auth;
 use App\Models\Application\Application;
+use Illuminate\Support\Facades\Auth;
 
 class TriggeredService
 {
