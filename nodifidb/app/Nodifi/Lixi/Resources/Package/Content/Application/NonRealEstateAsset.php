@@ -158,9 +158,7 @@ class NonRealEstateAsset extends LixiDataTransferObject implements IdentifiesOwn
     public function toNodifi(): array
     {
         return collect([
-            'kind_id' => $this->isMotorcycle()
-                ? Asset::motorBike()->value
-                : optional(data_get($this->asset(), 'type'))->assetKind(),
+            'kind_id' => $this->resolveKind(),
             'asset_description' => data_get($this->asset(), 'description'),
             'asset_value' => $this->estimatedValue(),
             'description_other' => optional($this->asset())->description ?: null,
@@ -238,5 +236,12 @@ class NonRealEstateAsset extends LixiDataTransferObject implements IdentifiesOwn
             'x_CustomerTransactionAnalysis',
             'x_VendorTaxInvoice',
         ];
+    }
+
+    public function resolveKind(): ?string
+    {
+        return $this->isMotorcycle()
+            ? Asset::motorBike()->value
+            : optional(data_get($this->asset(), 'type'))->assetKind();
     }
 }

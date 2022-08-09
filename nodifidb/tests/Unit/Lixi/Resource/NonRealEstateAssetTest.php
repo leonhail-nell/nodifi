@@ -274,6 +274,59 @@ class NonRealEstateAssetTest extends TestCase
         ], $asset->toNodifi());
     }
 
+    /** @test */
+    public function it_correctly_resolves_the_kind_for_motorcycle()
+    {
+        $asset = new NonRealEstateAsset([
+            '@Type' => 'Motor Vehicle and Transport',
+            'MotorVehicle' => [
+                '@Type' => 'Motorcycle',
+            ],
+        ]);
+
+        $this->assertSame('10-44', $asset->resolveKind());
+    }
+
+    /** @test */
+    public function it_correctly_resolves_the_kind_for_lixi_motorcycle()
+    {
+        $asset = new NonRealEstateAsset([
+            '@Type' => 'Motor Vehicle and Transport',
+            'MotorVehicle' => [
+                '@Type' => 'Car',
+                '@Description' => 'Not really a (Bike)',
+            ],
+        ]);
+
+        $this->assertSame('10-44', $asset->resolveKind());
+    }
+
+    /** @test */
+    public function it_correctly_resolves_a_car()
+    {
+        $asset = new NonRealEstateAsset([
+            '@Type' => 'Motor Vehicle and Transport',
+            'MotorVehicle' => [
+                '@Type' => 'Car',
+                '@Description' => 'Tesla Model 3 Long Range (2022)',
+            ],
+        ]);
+
+        $this->assertSame('10-33', $asset->resolveKind());
+    }
+
+    /** @test */
+    public function it_resolve_kind_when_not_set()
+    {
+        $asset = new NonRealEstateAsset([
+            '@Type' => 'Motor Vehicle and Transport',
+            'MotorVehicle' => [
+            ],
+        ]);
+
+        $this->assertNull($asset->resolveKind());
+    }
+
     public function assetTypeProvider(): iterable
     {
         foreach (NonRealEstateAssetType::toArray() as $label => $value) {
