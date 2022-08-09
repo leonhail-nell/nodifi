@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Mail\SendMail;
+use Illuminate\Mail\Mailable;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
@@ -213,6 +214,8 @@ class ForgotPasswordTest extends TenantedTestCase
     /** @test */
     public function it_disallows_poisoning_of_the_reset_url()
     {
+        Mail::fake();
+
         /** @var \App\User $user */
         $user = FactoryHelpers::factory('users')->state('active')->create();
 
@@ -239,5 +242,7 @@ class ForgotPasswordTest extends TenantedTestCase
                 ],
             ], $this->authenticateAsGuest())
             ->assertOk();
+
+        Mail::assertSent(SendMail::class, fn (Mailable $mailable) => $mailable->hasTo($user->email));
     }
 }
