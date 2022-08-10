@@ -48,9 +48,13 @@ class LeadRelatedDataHelpersTest extends TenantedTestCase
      */
     public function it_correctly_identifies_the_lead_channel(string $tenant, string $channel)
     {
+        $originalDomains = tenant()->domains;
+
         tenant()->clearDomains()->addDomains("{$tenant}.localhost");
 
         $this->assertSame($channel, LeadRelatedDataHelpers::getChannel());
+
+        tenant()->clearDomains()->addDomains($originalDomains);
     }
 
     public function leadChannelDataProvider(): iterable

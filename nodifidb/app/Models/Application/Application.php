@@ -566,7 +566,7 @@ class Application extends Model
             return $this->commercialAppType();
         }
     }
-
+    
     public function isCommercial()
     {
         // ! will return false if no loan is present
@@ -644,9 +644,70 @@ class Application extends Model
                 (! is_null($this->primaryBusiness()) ? 'businesses' : null);
     }
 
+    public function getNonBorrorwer() {
+
+        $people = $this->people()->get();
+        foreach($people as $person) {
+            if ($person->isNonBorrorwer()) {
+                return $person;
+            }
+        }
+        return null;
+    }
+
+    public function applicationName()
+    {
+        if ($this->primaryApplicantType() == 'people') {
+
+            $name = $this->primaryApplicant()->name();
+
+            // non-primary applicants and non-borrowing-spouses are only appended if primary applicant is found
+
+            if ($name) {
+                $people = $this->people()->with('parentParts')->get();
+                foreach ($people as $person) {
+                    if (($person->isNonPrimaryApplicant() || $person->isNonBorrorwer()) && $person->name()) {
+                        $name .= ' and '.$person->name();
+                    }
+                }
+            }
+            
+            return strlen($name) ? $name : null;
+
+        } 
+        return $this->primaryBusiness()->name();
+           
+    }
+
     public function loanAmount()
     {
         return $this->loan->requested_required_loan_amount ?? 0;
+    }
+
+    public function appLoanType()
+    {
+        if ($this->isCommercial()) {
+
+            switch ($this->loan->loan_type) {
+                case "Asset Finance":
+                case "Novated Lease":
+                case "Property Finance":
+                    return "Commercial Asset";
+                case "Unsecured":
+                    return "Business Funding";           
+            }
+
+        }
+        
+        switch ($this->loan->loan_type) {
+            case "Asset Finance":
+            case "Novated Lease":
+            case "Property Finance":
+                return "Consumer Asset";
+            case "Unsecured":
+                return "Personal Loan";           
+        }
+        
     }
 
     public function getlastFlowStep()
