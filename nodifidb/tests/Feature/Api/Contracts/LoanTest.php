@@ -70,6 +70,25 @@ class LoanTest extends TenantedTestCase
             ->assertJsonSchema('schemas/loan.show.json');
     }
 
+    /**
+     * @test
+     * @dataProvider loanLeadPurposeProvider
+     */
+    public function it_sets_valid_lead_purpose_enum_values(?string $leadPurpose)
+    {
+        /* @var \App\Models\Application\Loan $loan */
+        $loan = FactoryHelpers::factory('loans')->state('with-application')->create([
+            'lead_purpose' => $leadPurpose
+        ]);
+
+        $this
+            ->withResourceType('loans')
+            ->doRead($loan->getKey())
+            ->assertOk()
+            ->assertFetchedOne($loan)
+            ->assertJsonSchema('schemas/loan.show.json');
+    }
+
     public function loanLoanTypesProvider(): iterable
     {
         yield 'Asset Finance' => ['Asset Finance'];
@@ -83,6 +102,35 @@ class LoanTest extends TenantedTestCase
     {
         yield 'Yes' => ['Yes'];
         yield 'No' => ['No'];
+        yield 'Null' => [null];
+    }
+
+    public function loanLeadPurposeProvider(): iterable
+    {
+        yield 'Car Loan' => ['Car Loan'];
+        yield 'Bike Loan' => ['Bike Loan'];
+        yield 'Agricultural Machinery Loan' => ['Agricultural Machinery Loan'];
+        yield 'Boat Loan' => ['Boat Loan'];
+        yield 'Business Funding' => ['Business Funding'];
+        yield 'Caravan Loan' => ['Caravan Loan'];
+        yield 'Equipment Loan' => ['Equipment Loan'];
+        yield 'Heavy Vehicle Loan' => ['Heavy Vehicle Loan'];
+        yield 'Other Loan' => ['Other Loan'];
+        yield 'Personal Loan' => ['Personal Loan'];
+        yield 'Property Loan' => ['Property Loan'];
+        yield 'Yellow Goods Loan' => ['Yellow Goods Loan'];
+        yield 'Superannuation' => ['Superannuation'];
+        yield 'Self-Managed Super' => ['Self-Managed Super'];
+        yield 'Risk Insurance' => ['Risk Insurance'];
+        yield 'Share Trading' => ['Share Trading'];
+        yield 'WorkCover' => ['WorkCover'];
+        yield 'Age Care' => ['Age Care'];
+        yield 'Retirement Planning' => ['Retirement Planning'];
+        yield 'Investment Strategies' => ['Investment Strategies'];
+        yield 'Company Establishment/Structuring' => ['Company Establishment/Structuring'];
+        yield 'Social Security (Centrelink)' => ['Social Security (Centrelink)'];
+        yield 'Other' => ['Other'];
+        yield 'Manual Clone' => ['Manual Clone'];
         yield 'Null' => [null];
     }
     
