@@ -165,4 +165,33 @@ class AssociateNonRealEstateAssetsTest extends TenantedTestCase
                 ->exists()
         );
     }
+
+    /** @test */
+    public function it_does_not_resolve_non_real_estate_assets_without_a_kind()
+    {
+        $traveler = LixiTraveler::make()->setApplication(
+            $application = FactoryHelpers::factory('applications')->create()
+        )->setLixiPackage(new LixiPackage($this->fixture('lixi/package/mycrm-2521439-kindless-non-real-estate-asset')));
+
+        $traveler->setFamResource(
+            'Family_5163091',
+            $application->people()->create()->getKey()
+        );
+
+        $traveler->setFamResource(
+            'Family_5163092',
+            $application->people()->create()->getKey()
+        );
+
+        AssociateNonRealEstateAssets::make($traveler)->execute();
+
+        $this->assertTrue(
+            $application
+                ->assets()->where([
+                    'asset_description' => 'Super Speed Turbo',
+                    'asset_value' => 50000,
+                ])
+                ->doesntExist()
+        );
+    }
 }

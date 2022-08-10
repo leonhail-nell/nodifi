@@ -39,6 +39,10 @@ $factory->state(Lead::class, 'with-application', fn () => [
     'application_id' => FactoryHelpers::factory('applications'),
 ]);
 
+$factory->state(Lead::class, 'tick-n-flick', fn () => [
+    'form' => 'Tick n Flick',
+]);
+
 $factory
     ->state(Lead::class, 'null', [])
     ->afterMakingState(Lead::class, 'null', function (Lead $lead) {
