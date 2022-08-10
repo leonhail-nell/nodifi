@@ -36,11 +36,30 @@ class LoanTest extends TenantedTestCase
      * @test
      * @dataProvider loanLoanTypesProvider
      */
-    public function it_sets_valid_target_enum_values(?string $loanType)
+    public function it_sets_valid_loan_type_enum_values(?string $loanType)
     {
         /* @var \App\Models\Application\Loan $loan */
         $loan = FactoryHelpers::factory('loans')->state('with-application')->create([
             'loan_type' => $loanType
+        ]);
+
+        $this
+            ->withResourceType('loans')
+            ->doRead($loan->getKey())
+            ->assertOk()
+            ->assertFetchedOne($loan)
+            ->assertJsonSchema('schemas/loan.show.json');
+    }
+
+    /**
+     * @test
+     * @dataProvider loanFinanceForBusinessPurposesProvider
+     */
+    public function it_sets_valid_finance_for_business_purposes_enum_values(?string $ffbp)
+    {
+        /* @var \App\Models\Application\Loan $loan */
+        $loan = FactoryHelpers::factory('loans')->state('with-application')->create([
+            'finance_for_business_purposes' => $ffbp
         ]);
 
         $this
@@ -60,4 +79,11 @@ class LoanTest extends TenantedTestCase
         yield 'Null' => [null];
     }
 
+    public function loanFinanceForBusinessPurposesProvider(): iterable
+    {
+        yield 'Yes' => ['Yes'];
+        yield 'No' => ['No'];
+        yield 'Null' => [null];
+    }
+    
 }
