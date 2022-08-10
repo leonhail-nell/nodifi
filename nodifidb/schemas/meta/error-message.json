@@ -1,0 +1,13 @@
+{
+  "title": "error",
+  "x-stoplight": {
+    "id": "pukblmrirdj5p"
+  },
+  "type": "object",
+  "properties": {
+    "message": {
+      "type": "string",
+      "example": "Resource {resource} with id {id} does not exist."
+    }
+  }
+}
