@@ -4,6 +4,7 @@ namespace App\Http\Helpers;
 
 use App\Http\Controllers\SalesforceDataController;
 use App\Models\Application\Application;
+use App\Models\Application\Lead;
 use Illuminate\Support\Facades\Log;
 
 class LeadRelatedDataHelpers
@@ -878,4 +879,19 @@ class LeadRelatedDataHelpers
 
         return 'Co-Pilot';
     }
+
+    public static function getLeadLoanType(Lead $lead) : string
+    {
+        if ($lead->loan_type == 'Unsecured') {
+            
+            if ($lead->finance_for_business_purposes == 'Yes') {
+                return 'Business Funding';
+            } else {
+                return 'Unsecured Personal Loan';
+            }
+        }
+            
+        return $lead->loan_type;
+    }
+  
 }

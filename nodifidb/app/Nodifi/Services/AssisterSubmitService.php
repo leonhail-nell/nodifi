@@ -44,6 +44,7 @@ class AssisterSubmitService extends ApplicationSubmitService
         if ($this->data('data.assister') === 'nodifi-referral-hub') {
             FlowCompleted::dispatch(
                 $this->application,
+                $this->application->leads->first(),
                 $this->flow,
                 Auth::user(),
                 request()->ip(),

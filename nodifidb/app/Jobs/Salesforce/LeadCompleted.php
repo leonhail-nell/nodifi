@@ -2,56 +2,32 @@
 
 namespace App\Jobs\Salesforce;
 
-use App\Http\Controllers\SalesforceDataController;
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 use App\Models\Application\Lead;
-use App\Nodifi\Mapping\Salesforce\FrontendSubmission;
+use App\Nodifi\SalesforcePush;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
-use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Log;
 use Throwable;
 
-class LeadCompleted implements ShouldQueue
+class LeadCompleted extends SalesforcePush implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
-
-    public $lead;
-    public $levin;
-    public $partition;
-    public $channel;
-    public $application;
-
-    /**
-     * Create a new job instance.
-     *
-     * @return void
-     */
-    public function __construct($lead)
-    {
-        $this->lead = $lead;
-        $this->levin = time();
-        $this->application = $lead->application;
-        $this->partition = $this->application->getPartition();
-        $this->channel = $this->application->getChannel();
-    }
+    
 
     /**
      * Execute the job.
      *
      * @return void
      */
+
     public function handle()
     {
-        if (blank($this->lead)) {
-            return;
-        }
-
-        $sub = $this->application->sub;
-
+        if (blank($this->lead)) return $this->failed();
+            
         $leadDataJSON = $this->leadData();
         $RelatedDataJSON = $this->leadRelatedData();
         $leadData = [
@@ -60,125 +36,42 @@ class LeadCompleted implements ShouldQueue
         ];
 
         try {
+
             $leadDataJSON = json_decode($leadDataJSON, true);
 
-            $salesforce = App::make(SalesforceDataController::class);
-            $leadSalesforce = $salesforce->fetchLead($leadDataJSON);
+            $leadSalesforce = $this->salesforce->fetchLead($leadDataJSON);
 
             if (blank($leadSalesforce)) {
 
-                // * Insert Lead -------------------------------------------------------------------------------------------------------------------
-
-                $sf_object_id = null;
-
-                //* Customer shoud have at least LastName and Mobile or Email
-                if ($leadDataJSON['LastName'] != null && ($leadDataJSON['MobilePhone'] != null || $leadDataJSON['Email'] != null)) {
-                    $sf_object_id = $salesforce->insertSalesforceObj('Lead', array_merge($leadDataJSON, $leadData), $this->application);
-                }
-
-                // $sf_object_id = "00Q2O000001U2xuUAC";
-
-                if (! is_array($sf_object_id) && $sf_object_id != null) {
-                    Log::info('Created Lead Record.', [
-                        'lead_id' => $this->lead->id,
-                        'sf_lead_id' => $sf_object_id,
-                    ]);
-
-                    $sub->application_number = $salesforce->fetchLeadEnquiryNumber($sf_object_id);
-                    $sub->sf_lead = $sf_object_id;
-                    $sub->save();
-
-                    Log::info('Updated Sub Record.', [
-                        'sub_id' => $sub->id,
-                        'sf_lead_id' => $sf_object_id,
-                    ]);
-
-                    // * Insert Frontend Submission -------------------------------------------------------------------------------------------------------------------
-                    $feSubmissionData = App::make(FrontendSubmission::class, [
-                        'application' => $this->application,
-                        'leads' => $this->lead,
-                    ])->mapData();
-
-                    if ($feSubmissionData) {
-                        $sf_fe_submission_id = $salesforce->insertSalesforceObj('Frontend_Submission__c', $feSubmissionData, $this->application);
-                        Log::info('Created FE Submission Record.', [
-                            'lead_id' => $this->lead->id,
-                            'sf_frontend_submission_id' => $sf_fe_submission_id,
-                        ]);
-                    } else {
-                        Log::error('Error. Frontend Submission Data is empty.', [
-                            'sf_lead_id' => $this->lead->id,
-                        ]);
-                    }
-
-                    return [
-
-                        'status' => 200,
-                        'data'   => [
-                            'message'               => 'Lead Record Created in Salesforce.',
-                            'lead-id'               => $this->lead->id,
-                            'Salesforce Object Id'  => $sf_object_id,
-                        ],
-                    ];
-                }
+                $this->createLeadToSalesforce($leadDataJSON, $leadData, $this->application);
+                $this->createFrontendSubmission();
+               
             } else {
-                $opportunityID = $salesforce->fetchConvertedOpportunityId($leadSalesforce);
 
-                if (empty($opportunityID)) {
-                    unset($leadDataJSON['Stage__c']);
-                    unset($leadDataJSON['Status']);
+                data_set($leadData, 'Id', $leadSalesforce);
 
-                    // * Update Lead -------------------------------------------------------------------------------------------------------------------
+                Log::info('Lead Id found in Salesforce', [
+                    'sf_lead_id' => data_get($leadData, 'Id'),
+                ]);
 
-                    if (empty($leadSalesforce)) {
-                        if (! empty($sub->sf_lead)) {
-                            $leadData['Id'] = $sub->sf_lead;
-                        } else {
-                            Log::error('Cannot update the lead. No Lead ID found.', [
-                                'sf_lead_id' => $this->lead->id,
-                            ]);
-                        }
-                    } else {
-                        $sub->application_number = $salesforce->fetchLeadEnquiryNumber($leadSalesforce);
-                        $sub->sf_lead = $leadSalesforce;
-                        $sub->save();
-
-                        Log::info('Updated Sub Record.', [
-                            'sub_id' => $sub->id,
-                            'sf_lead_id' => $leadSalesforce,
-                        ]);
-
-                        $leadData['Id'] = $leadSalesforce;
-                    }
-
-                    $lead_id = $salesforce->updateSalesforceObj('Lead', array_merge($leadDataJSON, $leadData), $this->application);
-                    Log::info('Updated Lead Record.', [
-                        'application_id' => $this->application->id,
-                        'lead_id' => $lead_id,
-                    ]);
-                } else {
-                    Log::error('Cannot update the lead. Lead already converted to an Opportunity.', [
-                        'opportunity_id' => $opportunityID,
-                    ]);
-                }
+                $this->updateLeadToSalesforce($leadDataJSON, $leadData, $this->application);
             }
+
         } catch (Throwable $e) {
-            Log::error('Salesforce data push failed.', [
+
+            Log::error('Salesforce data push failed', [
                 'error' => $e->getMessage(),
+                'application' => $this->application->id,
             ]);
         }
     }
 
     public function leadData()
     {
-        $loanType = $this->getLeadLoanType();
-        $isPMC = $this->lead->where('form', 'Price My Car')->exists();
-        $nod_submission_type = Helpers::setSubmissionType($this->application);
-
         $finalJSONList = [
 
             'Finance_For_Business_Purposes__c'  =>      $this->lead->finance_for_business_purposes ?? null,
-            'Loan_Type__c'                      =>      $loanType ?? null,
+            'Loan_Type__c'                      =>      Helpers::getLeadLoanType($this->lead),
             'Bypass_Dupecheck__c'               =>      true,
             'Email'                             =>      $this->lead->person_1_email,
             'FirstName'                         =>      $this->lead->person_1_first_name,
@@ -197,20 +90,20 @@ class LeadCompleted implements ShouldQueue
             'Status'                            =>      'New',
             'Channel__c'                        =>      $this->channel,
             'Partition__c'                      =>      $this->partition,
-            'NODIFI_Submission_Type__c'         =>      ($this->partition == 'Nodifi' && ! $isPMC) ? $nod_submission_type : null,
-            'Lead_Loan_Amount__c'               =>      $this->lead->purchase_1_purchase_price ?? null,
+            'NODIFI_Submission_Type__c'         =>      ($this->partition == 'Nodifi' && ! ($this->lead->where('form', 'Price My Car')->exists()) ) ? Helpers::setSubmissionType($this->application) : null,
+            'Lead_Loan_Amount__c'               =>      $this->lead->purchase_1_purchase_price ?? 0,
             'Purchase_Price__c'                 =>      $this->lead->purchase_1_purchase_price ?? null,
             'Is_FullApp__c'                     =>      false,
-            'LeadSource'                        =>      $isPMC ? 'Price My Car' : null,
-            'Is_Hybrid_TnF__c'                  =>      self::$application->hybrid_tnf ? true : false,
-            'Referral_Type__c'                  =>      Helpers::getReferralType(self::$application),
+            'LeadSource'                        =>      $this->lead->where('form', 'Price My Car')->exists() ? 'Price My Car' : null,
+            'Is_Hybrid_TnF__c'                  =>      $this->application->hybrid_tnf ? true : false,
+            'Referral_Type__c'                  =>      Helpers::getReferralType($this->application),
         ];
 
         // * Set Introducer / Introducer Support -------------------------
 
         $introducer = Helpers::setIntroducerAndSupport($this->application, 'Lead', Lead::EVENTS['created']);
 
-        if (! empty($introducer)) {
+        if (! blank($introducer)) {
             $finalJSONList = array_merge($finalJSONList, $introducer);
         }
 
@@ -273,19 +166,5 @@ class LeadCompleted implements ShouldQueue
 
         return json_encode($finalJSONList);
     }
-
-    public function getLeadLoanType()
-    {
-        if ($this->lead->loan_type == 'Unsecured') {
-            if ($this->lead->finance_for_business_purposes == 'Yes') {
-                $loan_type = 'Business Funding';
-            } else {
-                $loan_type = 'Unsecured Personal Loan';
-            }
-        } else {
-            $loan_type = $this->lead->loan_type;
-        }
-
-        return $loan_type;
-    }
+    
 }
