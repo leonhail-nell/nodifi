@@ -155,29 +155,7 @@
                     "pattern": "\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}",
                     "readOnly": true
                 }
-            },
-            "required": [
-                "guid",
-                "clone",
-                "meta-data",
-                "tnf",
-                "hybrid-tnf",
-                "source-external-reference",
-                "edited",
-                "locked",
-                "status",
-                "stage",
-                "credit-office-name",
-                "settlement-officer-name",
-                "settlement-date",
-                "approval-date",
-                "closed-date",
-                "approval-condition",
-                "settlement-docs-req",
-                "created-at",
-                "updated-at",
-                "archived-at"
-            ]
+            }
         },
         "relationships": {
             "type": "object"
