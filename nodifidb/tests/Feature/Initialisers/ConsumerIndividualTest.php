@@ -33,7 +33,7 @@ class ConsumerIndividualTest extends TenantedTestCase
         $this->assertTrue($application->users->isEmpty());
         $this->assertSame(1, $application->people->count());
         $this->assertTrue($application->primaryApplicant()->exists());
-dd($application->calculation()->count());
+
         $this->assertTrue($application->has('calculation')->exists());
         $this->assertTrue($application->has('loan')->exists());
     }
