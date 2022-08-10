@@ -41,6 +41,9 @@ $factory->define(Loan::class, function (Faker $faker) {
         'quoted_results'                   => $faker->text,
         'budgeted_payment_amount'          => $faker->randomFloat(),
         'finance_for_business_purposes'    => $faker->randomElement(config('values.boolean')),
+        'actual_payment_frequency'         => $faker->randomElement(config('values.limited_frequencies')),
+        'actual_payment_terms'             => $faker->randomElement(config('values.payment_terms')),
+        'selected_lender_quote_algorithm_slug'    => 'nod-asset-angle',
     ];
 });
 
@@ -50,8 +53,8 @@ $factory->state(Loan::class, 'consumer-individual', fn () => [
     'loan_type' => 'Asset Finance',
     'requested_payment_frequency' => 'Monthly',
     'quoted_lender_selected' => 'First Mac',
-    'quoted_term_months' => '36',
-    'requested_term_months' => '36',
+    'quoted_term_months' => 36,
+    'requested_term_months' => 36,
     'quoted_payment_terms' => 'In Arrears',
     'quoted_balloon' => 1,
     'submission_comments' => 'Factory consumer application',

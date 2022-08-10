@@ -1,0 +1,99 @@
+{
+  "openapi": "3.1.0",
+  "x-stoplight": {
+    "id": "6pktqq8gjdno3"
+  },
+  "info": {
+    "title": "api.schema",
+    "version": "1.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000"
+    }
+  ],
+  "paths": {
+    "/applications": {
+      "get": {
+        "summary": "Fetch a paginated list of application resources",
+        "tags": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./schemas/application.index.json"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-applications"
+      }
+    },
+    "/applications/{application}": {
+      "parameters": [
+        {
+          "schema": {
+            "type": "integer"
+          },
+          "name": "application",
+          "in": "path",
+          "required": true,
+          "description": "The unique application identifier"
+        }
+      ],
+      "get": {
+        "summary": "Get an application",
+        "tags": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "headers": {},
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./schemas/application.show.json"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "./schemas/meta/error-detail.json"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "$ref": "./schemas/meta/error-message.json"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-applications-application",
+        "description": "Fetch an individual application resource"
+      }
+    }
+  },
+  "components": {
+    "schemas": {}
+  }
+}

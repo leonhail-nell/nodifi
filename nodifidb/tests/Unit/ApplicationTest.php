@@ -4,8 +4,8 @@ namespace Tests\Unit;
 
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Application;
-use App\Models\Application\Person;
 use App\Models\Application\Business;
+use App\Models\Application\Person;
 use Illuminate\Support\Str;
 use Ramsey\Uuid\Uuid;
 use Tests\Concerns\FactoryHelpers;
@@ -13,9 +13,8 @@ use Tests\TenantedTestCase;
 
 class ApplicationTest extends TenantedTestCase
 {
-
     /**
-     * guid tests
+     * guid tests.
      */
 
     /** @test */
@@ -37,8 +36,22 @@ class ApplicationTest extends TenantedTestCase
         $this->assertSame($guid, $application->guid);
     }
 
+    /** @test */
+    public function it_can_patch_when_all_attributes_are_omitted()
+    {
+        $application = Application::create([
+            'guid' => $guid = (string) Str::uuid(),
+        ]);
+
+        $application->update([
+            'settlement_officer_name' => 'test',
+        ]);
+
+        $this->assertSame('test', $application->settlement_officer_name);
+    }
+
     /**
-     * applicationName tests
+     * applicationName tests.
      */
 
     /** @test */
@@ -78,7 +91,6 @@ class ApplicationTest extends TenantedTestCase
             /** @var \App\Models\Application\Part $part */
             $part = $person->parentParts()->create(['priority' => 1]);
             $part->kind()->associate($kind)->save();
-            
         });
         $this->assertNull($application->applicationName());
     }
@@ -230,9 +242,9 @@ class ApplicationTest extends TenantedTestCase
 
         $this->assertNull($application->applicationName());
     }
-    
+
     /**
-     * appLoanType tests
+     * appLoanType tests.
      */
 
     /**
@@ -262,9 +274,9 @@ class ApplicationTest extends TenantedTestCase
 
         $this->assertNull($application->appLoanType());
     }
-    
+
     /**
-     * dataProviders
+     * dataProviders.
      */
 
     /**

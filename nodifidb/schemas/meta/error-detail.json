@@ -1,0 +1,29 @@
+{
+  "title": "error-detail",
+  "x-stoplight": {
+    "id": "zphpqg5l45zmf"
+  },
+  "type": "object",
+  "properties": {
+    "status": {
+      "type": "string",
+      "example": "403",
+      "readOnly": true
+    },
+    "title": {
+      "type": "string",
+      "example": "Forbidden",
+      "readOnly": true
+    },
+    "detail": {
+      "type": "string",
+      "example": "Forbidden Access",
+      "readOnly": true
+    }
+  },
+  "required": [
+    "status",
+    "title",
+    "detail"
+  ]
+}
