@@ -161,6 +161,7 @@ class LeadDataList
             'Primary_Purchase_Asset_Sub_Type__c'        =>      $this->purchase_list[0]['Asset_Sub_Type__c'] ?? null,
             'Primary_Employment_Start_Date__c'          =>      $this->primary_income['attributes']['start-date'] ?? null,
             'Primary_Employment_Situation__c'           =>      $this->primary_income['attributes']['income-situation'] ?? null,
+            'Referral_Type__c'                          =>      Helpers::getReferralType($this->app)
 
         ];
     }

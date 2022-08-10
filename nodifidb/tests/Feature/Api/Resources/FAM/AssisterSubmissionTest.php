@@ -2,28 +2,12 @@
 
 namespace Tests\Feature\Api\Resources\FAM;
 
-use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
-use Laravel\Passport\Passport;
+use Tests\Feature\Api\Resources\FAM\SubmissionResourcesTest;
 use Tests\Concerns\FactoryHelpers;
-use Tests\TenantedTestCase;
-use ValidationRulesTestSeeder;
 
-class AssisterSubmissionTest extends TenantedTestCase
+final class AssisterSubmissionTest extends SubmissionResourcesTest
 {
-    use MakesJsonApiRequests;
-
-    /** @var class-string[] */
-    protected array $seeders = [
-        ValidationRulesTestSeeder::class,
-    ];
-
-    protected function setUp(): void
-    {
-        parent::setUp();
-
-        Passport::actingAs($this->resolveActor('admin'));
-    }
-
+    public string $submissionResource = "assister-submissions";
     /**
      * @test
      * @dataProvider externalDataProvider
@@ -74,77 +58,13 @@ class AssisterSubmissionTest extends TenantedTestCase
     /** @test */
     public function it_can_update_a_single_property_in_nested_object_in_external_data()
     {
-        /** @var \App\Models\Application\AssisterSubmission $assisterSubmission */
-        $assisterSubmission = FactoryHelpers::factory('assister-submissions')->create([
-            'external_data' => [
-                'apple' => [
-                    'taste' => 'sour',
-                    'colour' => 'red',
-                ],
-                'banana' => 'yellow',
-                'pear' => 'green',
-            ],
-        ]);
-
-        $this
-            ->withResourceType('assister-submissions')
-            ->doUpdate([
-                'type' => 'assister-submissions',
-                'id' => (string) $assisterSubmission->getKey(),
-                'attributes' => [
-                    'external-data' => [
-                        'apple' => [
-                            'colour' => 'pink',
-                        ],
-                        'banana' => 'black',
-                    ],
-                ],
-            ])
-            ->assertOk()
-            ->assertJson([
-                'data' => [
-                    'attributes' => [
-                        'external-data' => [
-                            'apple' => [
-                                'taste' => 'sour',
-                                'colour' => 'pink',
-                            ],
-                            'banana' => 'black',
-                            'pear' => 'green',
-                        ],
-                    ],
-                ],
-            ]);
+        parent::it_can_update_a_single_property_in_nested_object_in_external_data();
     }
 
     /** @test */
     public function it_can_return_a_json_object_from_external_data()
     {
-        /** @var \App\Models\Application\AssisterSubmission $assisterSubmission */
-        $assisterSubmission = FactoryHelpers::factory('assister-submissions')->create([
-            'external_data' => ['test' => '123'],
-        ]);
-        $this
-            ->withResourceType('assister-submissions')
-            ->doRead($assisterSubmission->getKey())
-            ->assertOk()
-            ->assertJson([
-                'data' => [
-                    'attributes' => [
-                        'external-data' => [
-                            'test' => 123,
-                        ],
-                    ],
-                ],
-            ]);
+        parent::it_can_return_a_json_object_from_external_data();
     }
 
-    public function externalDataProvider()
-    {
-        return [
-            'Array' => [['test' => '123'], 201, ['test' => '123']],
-            'Empty Array' => [[], 201, null],
-            'Null' => [null, 201, null],
-        ];
-    }
 }
