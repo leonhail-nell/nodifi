@@ -123,44 +123,7 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
                     'Application_External_Id__c'    => 'levin-'.$this->levin.'-Application__c-0',
                     'Primary_Applicant__c'          =>  $this->lead->person_1_first_name.' '.$this->lead->person_1_last_name,
                 ],
-            ],
-            /*[
-                'accountList' => [
-                    [
-
-                        "attributes" => [
-                            "type" => "Account"
-                        ],
-                        "Account_External_Id__c" => "levin-" . self::$levin . "-Account-0",
-                        "RecordTypeId" => Helpers::getRecordTypeId('Account', 'nm: Individual'),
-                        "Partition__c" => self::$partition,
-                        "FirstName" => $lead->person_1_first_name,
-                        "MiddleName" => $lead->person_1_middle_name,
-                        "LastName" => $lead->person_1_last_name,
-                        "PersonEmail" => $lead->person_1_email,
-                    ]
-                ]
-            ],
-            [
-                'roleList' => [
-                    [
-
-                        "attributes" => [
-                            "type" => "Role__c"
-                        ],
-                        "Role_External_Id__c" => "levin-" . self::$levin . "-Role__c-0",
-                        "Application__c" => "levin-" . self::$levin . "-Application__c-0",
-                        "RecordTypeId" => Helpers::getPeopleRoleRecordType('Applicant'),
-                        "Account__c" => "levin-" . self::$levin . "-Account-0",
-                        "Role_Type__c" => "Primary Applicant",
-                        "Mobile_Phone__c" => $lead->person_1_mobile,
-                        "Other_Phone__c" => $lead->person_1_other_phone,
-                        "Email__c" => $lead->person_1_email,
-                        "Partition__c" => self::$partition,
-                        "Primary_Contact_for_Application__c" => true
-                    ]
-                ]
-            ]*/
+            ]
 
         ];
 
