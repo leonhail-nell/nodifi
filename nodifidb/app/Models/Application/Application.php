@@ -825,11 +825,12 @@ class Application extends Model
         return $query->where('guid', $guid)->first();
     }
 
-    /**
+    /**************************************************
      * ! ATTENTION:
-     * * This is used by other classes. Please be aware when updating this function.
+     * * These functions are used by other classes.
+     * * Please be aware when updating these functions.
      *
-     * * Please search for any other uses of this function.
+     * * Please search for any other uses of these.
      */
     public static function allAccessible($user): Collection
     {
@@ -952,12 +953,7 @@ class Application extends Model
         return $resource;
     }
 
-    /**
-     * ! ATTENTION:
-     * * This is used by other classes. Please be aware when updating this function.
-     *
-     * * Please search for any other uses of this function.
-     */
+    
     public function getActiveLenderSubmissionFromLenderSlug(string $lenderSlug): ?LenderSubmission
     {
         return $this->lenderSubmissions()->active()
@@ -967,4 +963,14 @@ class Application extends Model
             ->with('lender')
             ->first();
     }
+
+    public function getResourceHasPeopleParentParts(string $resource, array $relationships): Collection
+    {
+        return $this->{$resource}()
+                    ->whereHas('people', fn ($query) => $query->has('parentParts'))
+                    ->with($relationships)
+                    ->get();
+    }
+    
+    /**************************************************/
 }
