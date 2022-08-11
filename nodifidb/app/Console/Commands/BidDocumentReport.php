@@ -51,6 +51,7 @@ class BidDocumentReport extends Command
                 function (Message $message) use ($recipient) {
                     $message
                         ->to($recipient)
+                        ->from('noreply+reporting@nodifi.com.au')
                         ->subject('Loan Market bid document report')
                         ->attach($this->path, [
                             'as' => basename($this->path),
