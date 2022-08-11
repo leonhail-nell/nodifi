@@ -37,7 +37,7 @@ class BidDocumentReport extends Command
             foreach ($this->report($tenant, $start, $end) as $record) {
                 $this->writeCsv(array_merge([
                     $tenant->name,
-                ], array_values($record)));
+                ], array_values((array) $record)));
             }
         }
 
