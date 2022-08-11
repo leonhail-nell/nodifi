@@ -25,6 +25,21 @@ $factory->define(Asset::class, function (Faker $faker) {
     ];
 });
 
+$factory->state(Asset::class, 'investment-property', fn () => [
+    'kind_id' => '10-14',
+    'asset_value' => 123456
+]);
+
+$factory->state(Asset::class, 'personal-account', fn () => [
+    'kind_id' => '10-4',
+    'asset_value' => 54321
+]);
+
+$factory->state(Asset::class, 'owner-occupied', fn () => [
+    'kind_id' => '10-16',
+    'asset_value' => 4321
+]);
+
 $factory->state(Asset::class, 'with-application', function (Faker $faker) {
     return [
         'application_id' => FactoryHelpers::factory('applications'),

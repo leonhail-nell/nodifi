@@ -27,6 +27,18 @@ $factory->state(Liability::class, 'with-application', fn () => [
     'application_id' => FactoryHelpers::factory('applications'),
 ]);
 
+$factory->state(Liability::class, 'mortgage-investment', fn () => [
+    'kind_id' => '13-20',
+    'amount_owing' => 99000,
+    'to_be_paid_out' => 'No'
+]);
+
+$factory->state(Liability::class, 'credit-card', fn () => [
+    'kind_id' => '13-3',
+    'amount_owing' => 10000,
+    'to_be_paid_out' => 'No'
+]);
+
 $factory
     ->state(Liability::class, 'null', [])
     ->afterMakingState(Liability::class, 'null', function (Liability $liability) {
