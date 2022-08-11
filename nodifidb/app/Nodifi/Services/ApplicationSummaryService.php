@@ -46,7 +46,7 @@ class ApplicationSummaryService extends Service
             'total-surplus' => $this->application->loan->actual_monthly_payments,
             'total-assets' => $totalAssets,
             'total-liabilities' => $totalLiabilities,
-            'total-net-position' => ($totalAssets + $totalLiabilities)
+            'total-net-position' => ($totalAssets - $totalLiabilities)
         ];
     }
 
