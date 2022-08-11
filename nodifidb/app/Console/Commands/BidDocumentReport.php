@@ -47,7 +47,7 @@ class BidDocumentReport extends Command
 
         foreach (config('reporting.bid-documents.recipients') ?: [] as $recipient) {
             Mail::raw(
-                "Hello! Please see the attached report of bid documents generated between {$start->toFormattedDateString()} and {$start->toFormattedDateString()}",
+                "Hello! Please see the attached report of bid documents generated between {$start->toFormattedDateString()} and {$end->toFormattedDateString()}",
                 function (Message $message) use ($recipient) {
                     $message
                         ->to($recipient)
