@@ -18,6 +18,21 @@ $factory->state(Part::class, 'consumer-individual', fn () => [
     'priority' => 1,
 ]);
 
+$factory->state(Part::class, 'individual-priority-1', fn () => [
+    'kind_id' => '3-2',
+    'priority' => 1,
+]);
+
+$factory->state(Part::class, 'individual-priority-2', fn () => [
+    'kind_id' => '3-2',
+    'priority' => 2,
+]);
+
+$factory->state(Part::class, 'director', fn () => [
+    'kind_id' => '3-4',
+    'priority' => 0,
+]);
+
 $factory->state(Part::class, 'with-application', fn () => [
     'application_id' => FactoryHelpers::factory('applications'),
 ]);
