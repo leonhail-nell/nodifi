@@ -4,9 +4,11 @@ namespace App\Console\Commands;
 
 use Exception;
 use Illuminate\Console\Command;
+use Illuminate\Mail\Message;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
 use Stancl\Tenancy\Tenant;
 
 class BidDocumentReport extends Command
@@ -42,6 +44,25 @@ class BidDocumentReport extends Command
         }
 
         fclose($this->fh);
+
+        foreach (config('reporting.bid-documents.recipients') ?: [] as $recipient) {
+            Mail::raw(
+                "Hello! Please see the attached report of bid documents generated between {$start->toFormattedDateString()} and {$start->toFormattedDateString()}",
+                function (Message $message) use ($recipient) {
+                    $message
+                        ->to($recipient)
+                        ->subject('Loan Market bid document report')
+                        ->attach($this->path, [
+                            'as' => basename($this->path),
+                            'mime' => 'text/csv',
+                        ]);
+                }
+            );
+        }
+
+        unlink($this->path);
+
+        return 0;
     }
 
     /**
@@ -62,9 +83,10 @@ class BidDocumentReport extends Command
         $start = $this->option('start') ?: Date::now()->startOfWeek()->subWeek();
         $end = $this->option('end') ?: $start->clone()->endOfWeek();
 
-        $this->path = storage_path("bid-documents-{$start->toDateString()}-{$end->toDateString()}.csv");
-
-        $this->fh = fopen($this->path, 'a');
+        $this->fh = fopen(
+            $this->path = storage_path("bid-documents-{$start->toDateString()}-{$end->toDateString()}.csv"),
+            'a'
+        );
 
         $this->writeHeader();
 
