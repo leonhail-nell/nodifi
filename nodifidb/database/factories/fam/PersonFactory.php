@@ -63,6 +63,19 @@ $factory->state(Person::class, 'consumer-individual', fn () => [
     'comprehensive_credit_score' => '999',
 ]);
 
+
+$factory->state(Person::class, 'primary-person', fn () => [
+        'kind_id' => '4-2',
+        'first_name' => 'Jane',
+        'last_name' => 'Smith'
+]);
+
+$factory->state(Person::class, 'secondary-person', fn () => [
+    'kind_id' => '4-2',
+    'first_name' => 'John',
+    'last_name' => 'Smith'
+]);
+
 $factory->state(Person::class, 'unsure-credit', function (Faker $faker) {
     return [
         'credit_status' => 'Unsure',
