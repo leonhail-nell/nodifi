@@ -65,7 +65,7 @@ trait FinancialObjectsTotalCalculation
     public static function getTotalExpenses(Collection $expenses): float
     {
         return $expenses->map(function ($item, $key) {
-            return self::getMonthlyValue(floatval($item->payment_amount), $item->payment_frequency);
+            return self::getMonthlyValue($item->payment_amount, $item->payment_frequency);
         })->sum();
     }
 
