@@ -93,6 +93,20 @@
             "Composer\\Config::disableProcessTimeout",
             "vendor/bin/phpunit"
         ],
+        "test-chunk": [
+            "Composer\\Config::disableProcessTimeout",
+            "vendor/bin/phpunit tests/Unit",
+            "vendor/bin/phpunit tests/Feature/*.php",
+            "vendor/bin/phpunit tests/Feature/Api",
+            "vendor/bin/phpunit tests/Feature/Filtering",
+            "vendor/bin/phpunit tests/Feature/Initialisers",
+            "vendor/bin/phpunit tests/Feature/Permissions",
+            "vendor/bin/phpunit tests/Feature/Postman",
+            "vendor/bin/phpunit tests/Feature/Quotes",
+            "vendor/bin/phpunit tests/Feature/Regression",
+            "vendor/bin/phpunit tests/Feature/Services",
+            "vendor/bin/phpunit tests/Feature/SimpleKyc"
+        ],
         "helpers": [
             "@php artisan ide-helper:generate",
             "@php artisan ide-helper:models -N"
