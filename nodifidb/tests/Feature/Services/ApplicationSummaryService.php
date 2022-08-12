@@ -143,18 +143,22 @@ class ApplicationSummaryService extends TenantedTestCase
                 });
 
                 $expectedTotalIncomes = $this->getTotalIncome($application->getResourceHasPeopleParentParts('incomes', ['people']));
+
+                $this->assertEquals(data_get($expectedTotalIncomes, $people->first()), data_get($json, 'total-income.'.$people->first()));
+                $this->assertEquals(data_get($expectedTotalIncomes, $people->last()), data_get($json, 'total-income.'.$people->last()));
+
                 $expectedGeneralExpense = $this->getTotalExpenses($application->expenses()->has('kind')->doesnthave('liabilities')->get());
                 $expectedFinancialExpense = $this->getTotalExpenses($application->expenses()->has('kind')
                                                                                             ->whereHas('liabilities', fn ($query) => $query->has('kind'))
                                                                                             ->get());
+
+                $this->assertEquals($expectedGeneralExpense, data_get($json, 'total-expenses.general-expense'));
+                $this->assertEquals($expectedFinancialExpense, data_get($json, 'total-expenses.financial-expense'));
+
                 $expectedTotalAssets = $this->getTotalAssets($application->assets()->has('kind')->get());
                 $expectedTotalLiabilities = $this->getTotalLiabilities($application->liabilities()->has('kind')->get());
                 $expectedTotalNetPosition = ($expectedTotalAssets - $expectedTotalLiabilities);
 
-                $this->assertEquals(data_get($expectedTotalIncomes, $people->first()), data_get($json, 'total-income.'.$people->first()));
-                $this->assertEquals(data_get($expectedTotalIncomes, $people->last()), data_get($json, 'total-income.'.$people->last()));
-                $this->assertEquals($expectedGeneralExpense, data_get($json, 'total-expenses.general-expense'));
-                $this->assertEquals($expectedFinancialExpense, data_get($json, 'total-expenses.financial-expense'));
                 $this->assertEquals($application->loan->actual_monthly_payments, data_get($json, 'total-surplus'));
                 $this->assertEquals($expectedTotalAssets, data_get($json, 'total-assets'));
                 $this->assertEquals($expectedTotalLiabilities, data_get($json, 'total-liabilities'));
@@ -282,7 +286,7 @@ class ApplicationSummaryService extends TenantedTestCase
     {
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->state('with-financial-objects-without-related-kinds')->create();
-        
+
         /**
          * Since all financial objects have no related kinds, we expect the return of all total fields (except: total-surplus) are empty and zero.
          */
@@ -294,9 +298,9 @@ class ApplicationSummaryService extends TenantedTestCase
             ],
             'total-assets' => 0,
             'total-liabilities' => 0,
-            'total-net-position' => 0
+            'total-net-position' => 0,
         ];
-        
+
         $this
             ->postJson(route('run-service', 'application-summary'), [
                 'data' => [
@@ -305,9 +309,8 @@ class ApplicationSummaryService extends TenantedTestCase
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()
             ->tap(function (TestResponse $response) use ($application, $expectedReturn) {
-                
                 $data = $response->json();
-                
+
                 $response->assertJsonStructure([
                     'total-income' => [],
                     'total-expenses' => [
@@ -319,14 +322,14 @@ class ApplicationSummaryService extends TenantedTestCase
                     'total-net-position',
                 ]);
 
-                $this->assertEquals($application->loan->actual_monthly_payments, data_get($data,'total-surplus'));
+                $this->assertEquals($application->loan->actual_monthly_payments, data_get($data, 'total-surplus'));
                 unset($data['total-surplus']);
                 $this->assertEqualsCanonicalizing($expectedReturn, $data);
             });
     }
-    
+
     /** @test */
-    public function its_return_values_should_be_numeric()
+    public function its_return_values_should_be_always_numeric()
     {
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->state('consumer-joint')->create();
@@ -341,7 +344,7 @@ class ApplicationSummaryService extends TenantedTestCase
             ->tap(function (TestResponse $response) {
                 $this->assertContainsOnly('numeric', $response->json('total-income'));
                 $this->assertContainsOnly('numeric', $response->json('total-expenses'));
-                $this->assertContainsOnly('numeric', array_slice($response->json(),2));
+                $this->assertContainsOnly('numeric', array_slice($response->json(), 2));
             });
     }
 }
