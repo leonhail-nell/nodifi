@@ -17,7 +17,9 @@ The `composer test` script runs some composer configuration then runs phpunit.
     "vendor/bin/phpunit"
 ],
 ```
-You can pass `phpunit` options through the `composer test` command using the double dash `--`. Below are some examples of some common options you may want to use.
+### Test Options
+You can pass `phpunit` options through the `composer test` command using the double dash `--`. 
+The full list of options for phpunit can be found in the [phpunit docs](https://phpunit.readthedocs.io/en/8.5/textui.html). Below are some examples of common options you may want to use.
 
 ### Option: Show Test Names
 Add phpunit's `--testdox` option e.g.
@@ -34,6 +36,29 @@ Or using one of our existing tests (and combining with the above `--testdox` opt
 ```bash
 composer test -- --filter it_handles_getting_bare_nodifi_cloud_url tests/Unit/GlobalHelpersTest.php --testdox
 ```
+### Memory Limits
+You may experience issues with hitting memory limits when running the `composer test` command. If this happens, you can run the full test suite using the `composer test-chunk` command. You'll see in `composer.josn` that this breaks the tests up into their indiviudal directories and runs each as a seperate process, allowing the memory accumulation to reset between each one.
+```bash
+"test-chunk": [
+    "Composer\\Config::disableProcessTimeout",
+    "vendor/bin/phpunit tests/Unit",
+    "vendor/bin/phpunit tests/Feature/*.php",
+    "vendor/bin/phpunit tests/Feature/Api",
+    "vendor/bin/phpunit tests/Feature/Filtering",
+    "vendor/bin/phpunit tests/Feature/Initialisers",
+    "vendor/bin/phpunit tests/Feature/Permissions",
+    "vendor/bin/phpunit tests/Feature/Postman",
+    "vendor/bin/phpunit tests/Feature/Quotes",
+    "vendor/bin/phpunit tests/Feature/Regression",
+    "vendor/bin/phpunit tests/Feature/Services",
+    "vendor/bin/phpunit tests/Feature/SimpleKyc"
+],
+```
+>{info}
+>**Add any new directories to composer's `test-chunk` command**
+>
+>If new top-level directories are added to Feature testsuite ( `tests/Feature/` ), they also need to be addd to this composer script.
+>If you can't see a test running when using `test-chunk` the `composer.json` file is the first place you should look.
 
 ### Configuration
 
