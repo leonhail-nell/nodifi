@@ -47,6 +47,19 @@ $factory->state(Lead::class, 'scenario', fn () => [
     'form' => 'Scenario',
 ]);
 
+$factory->state(Lead::class, 'quick-quote', fn () => [
+    'form' => 'Quick Quote',
+]);
+
+$factory->state(Lead::class, 'price-my-car', fn () => [
+    'form' => 'Price My Car',
+    'person_1_mobile' => '0484371494',
+]);
+
+$factory->state(Lead::class, 'start-quote', fn () => [
+    'form' => 'Start Quote',
+]);
+
 $factory
     ->state(Lead::class, 'null', [])
     ->afterMakingState(Lead::class, 'null', function (Lead $lead) {

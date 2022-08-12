@@ -34,6 +34,15 @@ class FakeSalesforceController extends SalesforcePush
         return 'fake-enquiry-number';
     }
 
+    public static function fetchCaseApplicationNumber()
+    {
+        return 'fake-case-number';
+    }
+
+    public static function fetchCase($data)
+    {
+    }
+
     public static function fetchLead($data)
     {
     }
