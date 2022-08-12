@@ -953,7 +953,6 @@ class Application extends Model
         return $resource;
     }
 
-    
     public function getActiveLenderSubmissionFromLenderSlug(string $lenderSlug): ?LenderSubmission
     {
         return $this->lenderSubmissions()->active()
@@ -967,10 +966,11 @@ class Application extends Model
     public function getResourceHasPeopleParentParts(string $resource, array $relationships): Collection
     {
         return $this->{$resource}()
+                    ->has('kind')
                     ->whereHas('people', fn ($query) => $query->has('parentParts'))
                     ->with($relationships)
                     ->get();
     }
-    
+
     /**************************************************/
 }

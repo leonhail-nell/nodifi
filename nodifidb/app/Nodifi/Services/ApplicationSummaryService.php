@@ -34,19 +34,21 @@ class ApplicationSummaryService extends Service
             'Forbidden Access. You cannot run this service. You do not own nor have access to this application.'
         );
 
-        $totalAssets = $this->getTotalAssets($this->application->assets);
-        $totalLiabilities = $this->getTotalLiabilities($this->application->liabilities);
-        
+        $totalAssets = $this->getTotalAssets($this->application->assets()->has('kind')->get());
+        $totalLiabilities = $this->getTotalLiabilities($this->application->liabilities()->has('kind')->get());
+
         $this->responseData = [
-            'total-income' => $this->getTotalIncome($this->application->getResourceHasPeopleParentParts('incomes',['people'])),
+            'total-income' => $this->getTotalIncome($this->application->getResourceHasPeopleParentParts('incomes', ['people'])),
             'total-expenses' => [
-                'general-expense' => $this->getTotalExpenses($this->application->expenses()->doesnthave('liabilities')->get()),
-                'financial-expense' => $this->getTotalExpenses($this->application->expenses()->has('liabilities')->get())
+                'general-expense' => $this->getTotalExpenses($this->application->expenses()->has('kind')->doesnthave('liabilities')->get()),
+                'financial-expense' => $this->getTotalExpenses($this->application->expenses()->has('kind')
+                                                                                             ->whereHas('liabilities', fn ($query) => $query->has('kind'))
+                                                                                             ->get()),
             ],
             'total-surplus' => $this->application->loan->actual_monthly_payments,
             'total-assets' => $totalAssets,
             'total-liabilities' => $totalLiabilities,
-            'total-net-position' => ($totalAssets - $totalLiabilities)
+            'total-net-position' => ($totalAssets - $totalLiabilities),
         ];
     }
 
