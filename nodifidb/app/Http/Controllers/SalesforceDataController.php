@@ -40,7 +40,6 @@ class SalesforceDataController extends Controller
 
         $data = DataHelpers::sanitizeNames($data);
 
-        $data['Lead_Loan_Amount__c'] = $data['Lead_Loan_Amount__c'] ?? 0;
 
         if (isset($data['Introducer__c'])) {
             $condition = [
@@ -51,7 +50,6 @@ class SalesforceDataController extends Controller
                 "Channel__c     = '".$data['Channel__c']."'",
                 "Status        != 'Closed'",
                 "Introducer__c  = '".$data['Introducer__c']."'",
-                "Lead_Loan_Amount__c  = ".$data['Lead_Loan_Amount__c']."",
             ];
         } else {
             $condition = [
@@ -61,7 +59,6 @@ class SalesforceDataController extends Controller
                 "Email          = '".$data['Email']."'",
                 "Channel__c     = '".$data['Channel__c']."'",
                 "Status        != 'Closed'",
-                "Lead_Loan_Amount__c  = ".$data['Lead_Loan_Amount__c']."",
             ];
         }
 

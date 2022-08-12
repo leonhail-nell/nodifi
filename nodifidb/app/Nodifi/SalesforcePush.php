@@ -181,11 +181,13 @@ abstract class SalesforcePush
             'external_reference' => $sfObjectId, 
             'external_data' =>  [
                 'sf-'. strtolower($salesforceObj) => $sfObjectId, 
-                'sf-application-number' => ($salesforceObj == 'Case') ? $this->salesforce->fetchCaseApplicationNumber($sfObjectId) : $this->salesforce->fetchLeadEnquiryNumber($sfObjectId) 
+                'sf-application-number' => ($salesforceObj == 'Case') ? 
+                $this->salesforce->fetchCaseApplicationNumber($sfObjectId) : 
+                $this->salesforce->fetchLeadEnquiryNumber($sfObjectId) 
             ]
         ]);
 
-        if($salesforceObj = 'Case') return;
+        if($salesforceObj == 'Case') return;
 
         $this->application->update([
             'status' => ApplicationStatus::review(),

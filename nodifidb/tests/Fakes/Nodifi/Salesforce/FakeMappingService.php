@@ -17,6 +17,8 @@ class FakeMappingService extends MappingService
             $jsonData = json_encode([
                 'FirstName' => 'This is Joy Test',
                 'LastName' => 'PGATEST',
+                'MobilePhone' => '0484371494',
+                'Email' => 'joy.tapar@test.com',
             ]);
 
             $this->createOrUpdate($this->data('data.0'), $mapping, $jsonData);

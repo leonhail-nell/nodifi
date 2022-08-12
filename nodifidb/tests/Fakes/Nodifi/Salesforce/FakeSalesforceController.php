@@ -2,11 +2,11 @@
 
 namespace Tests\Fakes\Nodifi\Salesforce;
 
-use App\Jobs\Salesforce\FlowCompleted;
 use App\Models\Application\Application;
 use Illuminate\Support\Facades\App;
+use App\Nodifi\SalesforcePush;
 
-class FakeSalesforceController extends FlowCompleted
+class FakeSalesforceController extends SalesforcePush
 {
     public static bool $success;
 

@@ -332,6 +332,17 @@ $factory
     });
 
 $factory
+ ->state(Application::class, 'with-flowStatuses-invite-flow-tag', fn () => [])
+    ->afterCreatingState(Application::class, 'with-flowStatuses-invite-flow-tag', function (Application $application) {
+        $flowStatus = $application->flowStatuses()->save(
+            FactoryHelpers::factory('flow-statuses')->make()
+        );
+        $flowStatus->flow()->associate(
+            FactoryHelpers::factory('flows')->states('b2c-consumer-flow-with-tag')->create() 
+        )->save();
+    });
+
+$factory
     ->state(Application::class, 'where-is-barney', fn () => [
         'archived_at' => null,
     ])

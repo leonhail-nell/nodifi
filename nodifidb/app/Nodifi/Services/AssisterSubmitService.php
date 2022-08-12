@@ -7,8 +7,11 @@ use App\Models\Application\Assister;
 use App\Models\Application\AssisterSubmission;
 use App\Models\Flex\Flow;
 use App\Nodifi\ApplicationSubmitService;
+use App\Nodifi\Enum\Values\ApplicationStage;
+use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 
 class AssisterSubmitService extends ApplicationSubmitService
 {
@@ -33,8 +36,40 @@ class AssisterSubmitService extends ApplicationSubmitService
         );
     }
 
+    private function IsPushApplication(): bool
+    {
+        if($this->flow->tags()->where('name', 'invite')->exists())
+        {
+            if($this->application->leads()->where('form', 'Tick n Flick')->exists()){
+                return true;
+            }
+            return false;
+        }
+
+        return true;
+    }
+
+
     protected function submit(): void
     {
+        if ( !$this->IsPushApplication() ) {
+
+            if ($this->application->leads()->where('form', 'Scenario')->exists() ) {
+
+                $this->application->update([
+                    'stage' => ApplicationStage::active(),
+                ]);
+
+            }else{
+
+                $this->application->update([
+                    'stage' => ApplicationStage::applicationReview(),
+                ]);
+            }
+
+            return;
+        }
+
         $this->application->update([
             'target' => ApplicationTarget::assister()
         ]);
@@ -68,6 +103,8 @@ class AssisterSubmitService extends ApplicationSubmitService
 
     private function createAssisterSub($assister): void
     {
+        if($this->application->assisterSubmissions()->active()->exists()) return;
+
         AssisterSubmission::make(['active' => 1])
             ->application()->associate($this->application)
             ->assister()->associate($assister)
@@ -76,6 +113,8 @@ class AssisterSubmitService extends ApplicationSubmitService
 
     private function hasActiveAssisterSub(): bool
     {
+        if($this->application->leads()->exists()) return false;
+
         return $this->application->assisterSubmissions()->active()->exists();
     }
 }

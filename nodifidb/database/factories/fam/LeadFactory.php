@@ -43,6 +43,10 @@ $factory->state(Lead::class, 'tick-n-flick', fn () => [
     'form' => 'Tick n Flick',
 ]);
 
+$factory->state(Lead::class, 'scenario', fn () => [
+    'form' => 'Scenario',
+]);
+
 $factory
     ->state(Lead::class, 'null', [])
     ->afterMakingState(Lead::class, 'null', function (Lead $lead) {
