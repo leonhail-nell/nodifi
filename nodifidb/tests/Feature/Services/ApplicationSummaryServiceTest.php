@@ -11,7 +11,7 @@ use Tests\TenantedTestCase;
 /**
  * @group Services
  */
-class ApplicationSummaryService extends TenantedTestCase
+class ApplicationSummaryServiceTest extends TenantedTestCase
 {
     use FinancialObjectsTotalCalculation;
 
