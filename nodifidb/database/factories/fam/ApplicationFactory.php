@@ -498,9 +498,32 @@ $factory
         $income5->people()->attach($secondaryPerson);
         $income5->save();
         
-        $application->assets()->save(
-            FactoryHelpers::factory('assets')->states(['investment-property','personal-account','owner-occupied'])->make()
+        /** @var \App\Models\Application\Asset $asset1 */
+        $asset1 = $application->assets()->save(
+            FactoryHelpers::factory('assets')->state('investment-property')->make()
         );
+        
+        $asset1->people()->attach($primaryPerson);
+        $asset1->people()->attach($secondaryPerson);
+        $asset1->save();
+        
+        
+        /** @var \App\Models\Application\Asset $asset2 */
+        $asset2 = $application->assets()->save(
+            FactoryHelpers::factory('assets')->state('personal-account')->make()
+        );
+        
+        $asset2->people()->attach($primaryPerson);
+        $asset2->save();
+        
+        /** @var \App\Models\Application\Asset $asset3 */
+        $asset3 = $application->assets()->save(
+            FactoryHelpers::factory('assets')->state('owner-occupied')->make()
+        );
+        
+        $asset3->people()->attach($primaryPerson);
+        $asset3->save();
+        
         
         /** @var \App\Models\Application\Liability $liability1 */
         $liability1 = $application->liabilities()->save(
@@ -640,6 +663,120 @@ $factory
 
         $application->purchases()->save(
             FactoryHelpers::factory('purchases')->make()
+        );
+
+        $application->box()->save(
+            FactoryHelpers::factory('boxes')->make()
+        );
+
+        Service::$routeName = 'calculate';
+
+        (new CalculateService([
+            'data' => [
+                'application-id' => $application->id,
+            ],
+        ], false))->run();
+    });
+
+    $factory
+    ->state(Application::class, 'with-financial-objects-without-related-kinds', function () {
+        return [
+            'group_id' => Resources::getModel('groups')->first(),
+        ];
+    })
+    ->afterCreatingState(Application::class, 'with-financial-objects-without-related-kinds', function (Application $application, Faker $faker) {
+        /** @var \App\Models\Application\Loan $loan */
+        $loan = $application->loan()->save(
+            FactoryHelpers::factory('loans')->state('consumer-individual')->make([
+                'kind_id' => null
+            ])
+        );
+
+        /** @var \App\Models\Application\Person $person */
+        $person = $application->people()->save(
+            FactoryHelpers::factory('people')->state('primary-person')->make()
+        );
+
+        $part = $application->parts()->save(
+            FactoryHelpers::factory('parts')->state('individual-priority-1')->make()
+        );
+
+        $part->parent()->associate($loan);
+        $part->child()->associate($person);
+        $part->save();
+
+        /** @var \App\Models\Application\Income $income */
+        $income = $application->incomes()->save(
+            FactoryHelpers::factory('incomes')->make([
+                'kind_id' => null,
+                'income_situation' => 'Secondary', 
+                'net_monthly_amount' => 654
+            ])
+        );
+
+        $income->people()->attach($person);
+        $income->save();
+        
+        /** @var \App\Models\Application\Asset $asset */
+        $asset = $application->assets()->save(
+            FactoryHelpers::factory('assets')->make([
+                'kind_id' => null,
+                'asset_value' => 4321
+            ])
+        );
+        
+        $asset->people()->attach($person);
+        $asset->save();
+        
+        /** @var \App\Models\Application\Liability $liability1 */
+        $liability = $application->liabilities()->save(
+            FactoryHelpers::factory('liabilities')->make([
+                'kind_id' => null,
+                'amount_owing' => 65432,
+                'to_be_paid_out' => 'No'
+            ])
+        );
+
+        $liability->people()->attach($person);
+        $liability->save();
+        
+        /** @var \App\Models\Application\Expense $expense1 */
+        $expense1 = $application->expenses()->save(
+            FactoryHelpers::factory('expenses')->make([
+                'kind_id' => null,
+                'payment_frequency' => 'Monthly',
+                'payment_amount' => 1000,
+                'living_food_and_clothing'     => 100,
+                'living_transport'             => 100,
+                'living_utilities_and_rates'   => 100,
+                'living_lifestyle'             => 100,
+                'living_tv_and_communications' => 100,
+                'living_child_care_fees'       => 100,
+                'living_family_maintenance'    => 100,
+                'living_insurance'             => 100,
+                'living_education'             => 100,
+                'living_other_living_expenses' => 100
+            ])
+        );
+        
+        $expense1->people()->attach($person);
+        $expense1->save();
+        
+        /** @var \App\Models\Application\Expense $expense2 */
+        $expense2 = $application->expenses()->save(
+            FactoryHelpers::factory('expenses')->make([
+                'kind_id' => '11-11',
+                'payment_frequency' => 'Fortnightly',
+                'payment_amount' => 2000
+            ])
+        );
+        
+        $expense2->people()->attach($person);
+        $expense2->liabilities()->attach($liability);
+        $expense2->save();
+        
+        $application->purchases()->save(
+            FactoryHelpers::factory('purchases')->state('consumer-individual')->make()
         );
 
         $application->box()->save(

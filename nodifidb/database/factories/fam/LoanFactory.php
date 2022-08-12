@@ -61,6 +61,7 @@ $factory->state(Loan::class, 'consumer-individual', fn () => [
     'bank_account_number' => 7890123,
     'budgeted_payment_amount' => 29000,
     'finance_for_business_purposes' => 'No',
+    'actual_monthly_payments' => 29000,
     'personal_loan_reason' => 'Motor or Leisure Vehicle',
 ]);
 

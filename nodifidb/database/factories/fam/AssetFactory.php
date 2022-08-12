@@ -37,7 +37,7 @@ $factory->state(Asset::class, 'personal-account', fn () => [
 
 $factory->state(Asset::class, 'owner-occupied', fn () => [
     'kind_id' => '10-16',
-    'asset_value' => 4321
+    'asset_value' => 4321.40
 ]);
 
 $factory->state(Asset::class, 'with-application', function (Faker $faker) {
