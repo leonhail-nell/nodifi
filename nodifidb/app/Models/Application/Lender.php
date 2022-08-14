@@ -6,11 +6,10 @@ use Illuminate\Database\Eloquent\Model;
 
 class Lender extends Model
 {
-    
     protected $fillable = [
         'name',
         'slug',
-        'logo'
+        'logo',
     ];
 
     protected $table = 'lenders';
@@ -65,9 +64,14 @@ class Lender extends Model
     {
         return $this->hasMany('\App\Models\Application\LenderQuoteAlgorithm');
     }
-    
+
     public function lenderSubmissions()
     {
         return $this->hasMany('\App\Models\Application\LenderSubmission');
+    }
+
+    public function scopeSlug($query, $slug)
+    {
+        return $query->firstWhere('slug', $slug);
     }
 }

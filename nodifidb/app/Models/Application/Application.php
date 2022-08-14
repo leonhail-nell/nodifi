@@ -18,7 +18,6 @@ class Application extends Model
         'archived_at',
         'tnf',
         'hybrid_tnf',
-        'target',
         'edited',
         'locked',
         'status',
@@ -29,7 +28,8 @@ class Application extends Model
         'closed_date',
         'approval_condition',
         'settlement_docs_req',
-        'source_external_reference'
+        'source_external_reference',
+        'settlement_officer_name'
     ];
 
     /**
@@ -72,13 +72,14 @@ class Application extends Model
         'locked'                    => 'integer',
         'status'                    => 'string',
         'stage'                     => 'string',
-        'credit_office_name'        => 'integer',
-        'settlement_officer_name'   => 'integer',
-        'settlement_date'           => 'integer',
-        'approval_date'             => 'integer',
-        'closed_date'               => 'integer',
-        'approval_condition'        => 'integer',
-        'settlement_docs_req'       => 'datetime',
+        'credit_office_name'        => 'string',
+        'settlement_officer_name'   => 'string',
+        'settlement_date'           => 'date',
+        'approval_date'             => 'date',
+        'closed_date'               => 'date',
+        'approval_condition'        => 'string',
+        'settlement_docs_req'       => 'string',
+        'created_at'                => 'datetime',
         'updated_at'                => 'datetime',
         'archived_at'               => 'datetime',
     ];
@@ -565,7 +566,7 @@ class Application extends Model
             return $this->commercialAppType();
         }
     }
-
+    
     public function isCommercial()
     {
         // ! will return false if no loan is present
@@ -643,9 +644,70 @@ class Application extends Model
                 (! is_null($this->primaryBusiness()) ? 'businesses' : null);
     }
 
+    public function getNonBorrorwer() {
+
+        $people = $this->people()->get();
+        foreach($people as $person) {
+            if ($person->isNonBorrorwer()) {
+                return $person;
+            }
+        }
+        return null;
+    }
+
+    public function applicationName()
+    {
+        if ($this->primaryApplicantType() == 'people') {
+
+            $name = $this->primaryApplicant()->name();
+
+            // non-primary applicants and non-borrowing-spouses are only appended if primary applicant is found
+
+            if ($name) {
+                $people = $this->people()->with('parentParts')->get();
+                foreach ($people as $person) {
+                    if (($person->isNonPrimaryApplicant() || $person->isNonBorrorwer()) && $person->name()) {
+                        $name .= ' and '.$person->name();
+                    }
+                }
+            }
+            
+            return strlen($name) ? $name : null;
+
+        } 
+        return $this->primaryBusiness()->name();
+           
+    }
+
     public function loanAmount()
     {
         return $this->loan->requested_required_loan_amount ?? 0;
+    }
+
+    public function appLoanType()
+    {
+        if ($this->isCommercial()) {
+
+            switch ($this->loan->loan_type) {
+                case "Asset Finance":
+                case "Novated Lease":
+                case "Property Finance":
+                    return "Commercial Asset";
+                case "Unsecured":
+                    return "Business Funding";           
+            }
+
+        }
+        
+        switch ($this->loan->loan_type) {
+            case "Asset Finance":
+            case "Novated Lease":
+            case "Property Finance":
+                return "Consumer Asset";
+            case "Unsecured":
+                return "Personal Loan";           
+        }
+        
     }
 
     public function getlastFlowStep()

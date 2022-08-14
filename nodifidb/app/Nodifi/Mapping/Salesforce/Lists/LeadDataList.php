@@ -161,6 +161,7 @@ class LeadDataList
             'Primary_Purchase_Asset_Sub_Type__c'        =>      $this->purchase_list[0]['Asset_Sub_Type__c'] ?? null,
             'Primary_Employment_Start_Date__c'          =>      $this->primary_income['attributes']['start-date'] ?? null,
             'Primary_Employment_Situation__c'           =>      $this->primary_income['attributes']['income-situation'] ?? null,
+            'Referral_Type__c'                          =>      Helpers::getReferralType($this->app)
 
         ];
     }
@@ -209,7 +210,6 @@ class LeadDataList
         $required_loan_amunt = isset($this->purchase_list[0]['Required_Loan_Amount__c']) ? $this->purchase_list[0]['Required_Loan_Amount__c'] : null;
         $purchase_price = isset($this->purchase_list[0]['Purchase_Price__c']) ? $this->purchase_list[0]['Purchase_Price__c'] : null;
         $loan_type = $this->getLeadLoanType($attributes);
-        $pos_path = ($loan_type == 'Unsecured Personal Loan' || $loan_type == 'Business Funding' || $loan_type == 'Property') ? 'LPA - Loan' : 'LPA - Roles';
 
         // $isTickNFlick = $this->app->leads()->where('form', "Tick n Flick")->exists();
         // $nod_submission_type = ($isTickNFlick) ? "Lead" : "Full Application";
@@ -240,13 +240,13 @@ class LeadDataList
             'From_Positive_Path__c'             =>      false,
             'Latest_Comment__c'                 =>      null,
             'Lead_Creation_Method__c'           =>      'Frontend Load',
-            'Positive_Path_Latest_Screen__c'    =>      $pos_path,
+            'Positive_Path_Latest_Screen__c'    =>      'LPA - Roles',
             'Selected_Path__c'                  =>      'Lead Preliminary Assessment',
             'Stage__c'                          =>      'Open',
             'Status'                            =>      'New',
             'Inbound_Submission_Comments__c'    =>      $attributes['submission-comments'],
             'Client_Ideal_Repayment__c'         =>      number_format((float) $attributes['quoted-monthly-payments'], 2, '.', ''),
-            'Term_Requested__c'                 =>      $attributes['quoted-term-months'] . ' months',
+            'Term_Requested__c'                 =>      $attributes['quoted-term-months'] ? $attributes['quoted-term-months'] . ' months' : null,
             'Payment_Terms__c'                  =>      $attributes['quoted-payment-terms'],
             'Balloon_Requested__c'              =>      $attributes['quoted-balloon'],
             'Mentioned_Rate__c'                 =>      $attributes['quoted-customer-rate'],

@@ -73,6 +73,20 @@ class ValidationRulesTestSeeder extends Seeder
                     'rule' => 'array',
                 ]),
             ],
+            [
+                'id'        => 'test-23',
+                'active'    => 1,
+                'field_id'  => '60-4',
+                'resource'  => 'lender-submissions',
+                'strict'    => 1,
+                'level'     => 'field',
+                'name'      => 'external_data',
+                'value'     => 'validator',
+                'validator' => 'Laravel',
+                'data'      => json_encode([
+                    'rule' => 'array',
+                ]),
+            ],
         ]);
     }
 }

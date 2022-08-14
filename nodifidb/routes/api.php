@@ -198,6 +198,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
             
             $api->resource('lenders')->relationships(function ($relation) {
                 $relation->hasMany('lender-quote-algorithms');
+                $relation->hasMany('lender-submissions');
             })->readOnly();
             
             $api->resource('lender-quote-algorithms')->relationships(function ($relation) {
