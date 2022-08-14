@@ -34,13 +34,11 @@
                 },
                 "tnf": {
                     "type": ["integer", "null"],
-                    "enum": [null, 0, 1],
-                    "readOnly": true
+                    "enum": [null, 0, 1]
                 },
                 "hybrid-tnf": {
                     "type": ["integer", "null"],
-                    "enum": [null, 0, 1],
-                    "readOnly": true
+                    "enum": [null, 0, 1]
                 },
                 "source-external-reference": {
                     "type": ["string", "null"]
