@@ -33,7 +33,7 @@ class LeadDataList
         $resources = ApplicationData::$resources;
         $application = ApplicationData::$application;
         $this->app = Application::find($application['id']);
-        $this->sub = $this->app->sub;
+        $this->sub = $this->app->assistersubmissions()->active()->first();
 
         $channel = Helpers::getChannel();
         $partition = Helpers::getPartition($channel);
@@ -250,7 +250,7 @@ class LeadDataList
             'Payment_Terms__c'                  =>      $attributes['quoted-payment-terms'],
             'Balloon_Requested__c'              =>      $attributes['quoted-balloon'],
             'Mentioned_Rate__c'                 =>      $attributes['quoted-customer-rate'],
-            'Scenario__c'                       =>      $this->sub->sf_scenario ?? null,
+            'Scenario__c'                       =>      data_get($this->sub->external_data, 'sf-scenario'),
             'LeadSource'                        =>      $isPMC ? 'Price My Car' : null,
             'Accepted_Nodifi_Terms__c'          =>      $terms,
 
