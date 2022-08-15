@@ -660,7 +660,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_will_submit_to_sf_if_application_is_not_b2c_and_has_related_scenario()
+    public function it_will_submit_to_sf_if_application_is_b2b_and_expanded_scenario()
     {
         $this->app->bind(MappingService::class, fn ($app, $data) => new FakeMappingService($data));
         $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
@@ -678,6 +678,9 @@ class AssisterSubmitServiceTest extends TenantedTestCase
 
         FactoryHelpers::factory('assister-submissions')->state('active')->create([
             'assister_id' => Assister::where('slug', 'nodifi-referral-hub')->value('id'),
+            'external_data' => [
+                'sf-case' => 'test-case-id'
+            ],
         ])->application()->associate($application)->save();
 
         $this
@@ -700,6 +703,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         tap($application->assisterSubmissions()->active()->first(), function (AssisterSubmission $assisterSubmission) {
             $this->assertSame('fake-sf-Lead-id', $assisterSubmission->external_reference);
             $this->assertArrayHasKey('sf-lead', $assisterSubmission->external_data);
+            $this->assertArrayHasKey('sf-case', $assisterSubmission->external_data);
             $this->assertArrayHasKey('sf-application-number', $assisterSubmission->external_data);
         });
 
