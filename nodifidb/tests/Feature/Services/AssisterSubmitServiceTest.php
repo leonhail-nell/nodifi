@@ -536,6 +536,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         Event::fake(TriggeredService::class);
 
         $application = FactoryHelpers::factory('applications')->states([
+            'target-assister',
             'with-flowStatuses-invite-flow-tag',
             'consumer-individual', 
         ])->create();
@@ -585,6 +586,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         Event::fake(TriggeredService::class);
 
         $application = FactoryHelpers::factory('applications')->states([
+            'target-assister',
             'with-flowStatuses-invite-flow-tag',
             'consumer-individual', 
         ])->create();
@@ -616,7 +618,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         Bus::assertNotDispatched(FlowCompleted::class);
 
         tap($application->fresh(), function (Application $application) {
-            $this->assertSame(null, $application->target);
+            EnumAssertions::assertSameEnum(ApplicationTarget::assister(), $application->target);
             EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
             EnumAssertions::assertSameEnum(ApplicationStage::active(), $application->stage);
         });
@@ -629,6 +631,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         Event::fake(TriggeredService::class);
 
         $application = FactoryHelpers::factory('applications')->states([
+            'target-assister',
             'with-flowStatuses-invite-flow-tag',
             'consumer-individual', 
         ])->create();
@@ -652,7 +655,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         Bus::assertNotDispatched(FlowCompleted::class);
 
         tap($application->fresh(), function (Application $application) {
-            $this->assertSame(null, $application->target);
+            EnumAssertions::assertSameEnum(ApplicationTarget::assister(), $application->target);
             EnumAssertions::assertSameEnum(ApplicationStage::applicationReview(), $application->stage);
             EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
         });
@@ -660,7 +663,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_will_submit_to_sf_if_application_is_b2b_and_expanded_scenario()
+    public function it_will_push_to_sf_if_application_is_b2b_and_expanded_scenario()
     {
         $this->app->bind(MappingService::class, fn ($app, $data) => new FakeMappingService($data));
         $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
@@ -668,6 +671,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         Event::fake(TriggeredService::class);
 
         $application = FactoryHelpers::factory('applications')->states([
+            'target-assister',
             'with-flowStatuses',
             'consumer-individual', 
         ])->create();

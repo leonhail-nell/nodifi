@@ -13,6 +13,7 @@ use Tests\Fakes\Nodifi\Salesforce\FakeSalesforceController;
 use Tests\TenantedTestCase;
 use App\Events\Lead\Created as LeadCreated;
 use App\Models\Mail\SendMail;
+use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Facades\SmsSender;
 use Illuminate\Support\Facades\Mail;
 
@@ -58,6 +59,7 @@ class LeadCompletedTest extends TenantedTestCase
         });
 
         tap($application->fresh(), function (Application $application) {
+            EnumAssertions::assertSameEnum(ApplicationTarget::assister(), $application->target);
             EnumAssertions::assertSameEnum(ApplicationStatus::review(), $application->status);
             EnumAssertions::assertSameEnum(ApplicationStage::applicationReview(), $application->stage);
         });

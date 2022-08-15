@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\App;
 use App\Http\Controllers\SalesforceDataController;
 use App\Models\Application\Lead;
 use App\Models\Flex\Flow;
+use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Mapping\Salesforce\FrontendSubmission;
 use Illuminate\Support\Arr;
 
@@ -198,6 +199,7 @@ abstract class SalesforcePush
         };
 
         $this->application->update([
+            'target' => ApplicationTarget::assister(),
             'status' => ApplicationStatus::review(),
             'stage' => ApplicationStage::applicationReview(),
         ]);
