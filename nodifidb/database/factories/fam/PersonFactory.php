@@ -3,6 +3,7 @@
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 
 use App\Models\Application\Person;
+use App\Nodifi\Enum\Kinds\Person as PersonEnum;
 use Faker\Generator as Faker;
 use Tests\Concerns\FactoryHelpers;
 
@@ -39,7 +40,7 @@ $factory->define(Person::class, function (Faker $faker) {
 });
 
 $factory->state(Person::class, 'consumer-individual', fn () => [
-    'kind_id' => '4-2',
+    'kind_id' => PersonEnum::individual()->value,
     'first_name' => 'Jane',
     'last_name' => 'Smith',
     'date_of_birth' => '1990_05_05',
@@ -63,17 +64,16 @@ $factory->state(Person::class, 'consumer-individual', fn () => [
     'comprehensive_credit_score' => '999',
 ]);
 
-
 $factory->state(Person::class, 'primary-person', fn () => [
-        'kind_id' => '4-2',
+        'kind_id' => PersonEnum::individual()->value,
         'first_name' => 'Jane',
-        'last_name' => 'Smith'
+        'last_name' => 'Smith',
 ]);
 
 $factory->state(Person::class, 'secondary-person', fn () => [
-    'kind_id' => '4-2',
+    'kind_id' => PersonEnum::individual()->value,
     'first_name' => 'John',
-    'last_name' => 'Smith'
+    'last_name' => 'Smith',
 ]);
 
 $factory->state(Person::class, 'unsure-credit', function (Faker $faker) {
