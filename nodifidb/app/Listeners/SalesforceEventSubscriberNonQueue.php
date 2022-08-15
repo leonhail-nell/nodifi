@@ -15,27 +15,27 @@ class SalesforceEventSubscriberNonQueue
         $fileNote = $event->fileNote;
 
         $application = $fileNote->application;
-        $sub = $application->sub;
+        $sub = $application->assisterSubmissions()->active()->first();
 
         if (is_null($sub) && ! $LOCAL_ENV) {
             abort(404, "Application[$application->id] does not have Sub");
         }
 
-        $objectId = $sub->sf_lead;
+        $objectId = data_get($sub->external_data, 'sf-lead');
         if ($LOCAL_ENV) {
             // $objectId = '00Q2e000001TJwKEAW'; //with Opp
             $objectId = '00Q2O000001SzUMUA0'; //without Opp
         }
 
-        if ((is_null($objectId) && is_null($sub->sf_scenario)) && ! $LOCAL_ENV) {
+        if ((is_null($objectId) && is_null(data_get($sub->external_data, 'sf-scenario'))) && ! $LOCAL_ENV) {
             abort(404, "Application[$application->id] - Sub[$sub->id] doesn't contain sf_lead or sf_scenario");
         }
 
         // * Get SF Opp ID
 
-        $SalesforceOppId = $sub->sf_opportunity;
+        $SalesforceOppId = data_get($sub->external_data, 'sf-opportunity');
 
-        if ($objectId != null && empty($sub->sf_opportunity)) {
+        if ($objectId != null && blank($SalesforceOppId)) {
             $SalesforceOppId = SalesforceDataController::fetchConvertedOpportunityId($objectId);
 
             Log::info('Fetch Opportunity ID. Application ID: '.$application->id.', SF Object ID: '.$SalesforceOppId);
@@ -43,7 +43,7 @@ class SalesforceEventSubscriberNonQueue
 
         $fileNoteData = [
             'Lead__c'          => $objectId ?? null,
-            'Case__c'          => $sub->sf_scenario ?? null,
+            'Case__c'          => data_get($sub->external_data, 'sf-scenario'),
             'Opportunity__c'   => $SalesforceOppId ?? null,
             'Body__c'          => $fileNote->sf_comment_body,
             'IsPublic__c'      => true,
