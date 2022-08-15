@@ -187,7 +187,15 @@ abstract class SalesforcePush
             ]
         ]);
 
-        if($salesforceObj == 'Case') return;
+        if($salesforceObj === 'Case') {
+            
+            $this->application->update([
+                'status' => null,
+                'stage' => null,
+            ]);
+
+            return;
+        };
 
         $this->application->update([
             'status' => ApplicationStatus::review(),

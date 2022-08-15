@@ -46,8 +46,8 @@ class FrontendSubmission
             'Frontend_Record_ID__c'     =>      $this->application->id,
             'Frontend_Created_At__c'    =>      $this->getSalesforceDate($this->application->getCreatedAttribute()),
             'Frontend_Updated_At__c'    =>      $this->getSalesforceDate($this->application->getUpdatedAttribute()),
-            'Lead__c'                   =>      !$this->isScenario() ? $this->assisterSub->external_reference : null,
-            'Case__c'                   =>      $this->isScenario() ? $this->assisterSub->external_reference : null,
+            'Lead__c'                   =>      data_get($this->assisterSub->external_data,'sf-lead'),
+            'Case__c'                   =>      data_get($this->assisterSub->external_data,'sf-case'),
             'OwnerId'                   =>      self::OWNER_ID,
             'RecordTypeId'              =>      self::RECORDTYPE_ID,
             'Lead_Form_Name__c'         =>      $this->lead->form ?? null,
@@ -85,14 +85,5 @@ class FrontendSubmission
         $meta_data = json_decode($this->application->meta_data, true);
 
         return data_get(json_decode($meta_data, true) , 'source');
-    }
-
-    private function isScenario() : bool
-    {
-        if(blank($this->lead)) return false;
-
-        if($this->lead->form === 'Scenario') return true;
-
-        return false;
     }
 }

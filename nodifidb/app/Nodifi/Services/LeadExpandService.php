@@ -6,6 +6,8 @@ use App\Events\Lead\Expand;
 use App\Http\Helpers\Business\TemplateHelpers;
 use App\Nodifi\Service;
 use App\Http\Helpers\JsonApi\Resources;
+use App\Nodifi\Enum\Values\ApplicationStage;
+use App\Nodifi\Enum\Values\ApplicationStatus;
 
 class LeadExpandService extends Service
 {
@@ -117,7 +119,14 @@ class LeadExpandService extends Service
 
     private function mapLeadDataToFam($lead, $application, $appType)
     {
-
+       // * Update Application Status and Stage if Scenario --------------------------------------------------------
+        if($lead->form == 'Scenario'){
+            $application->update([
+                'status' => ApplicationStatus::draft(),
+                'stage' => ApplicationStage::active(),
+            ]);
+        }
+       
         // * Update Loan --------------------------------------------------------------------------------
 
         $loan = $application->loan()->first();

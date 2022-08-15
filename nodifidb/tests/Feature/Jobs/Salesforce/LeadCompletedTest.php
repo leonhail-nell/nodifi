@@ -26,7 +26,7 @@ class LeadCompletedTest extends TenantedTestCase
      * @test
      * @dataProvider leadFormTypeProvider
      */
-    public function it_will_push_to_salesforce_if_tick_n_flick_is_created(string $formType)
+    public function it_will_push_to_salesforce_if_lead_is_created(string $formType)
     {
         SmsSender::fake();
         Mail::fake();
@@ -111,10 +111,8 @@ class LeadCompletedTest extends TenantedTestCase
         });
 
         tap($application->fresh(), function (Application $application) {
-            EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
-            EnumAssertions::assertSameEnum(ApplicationStage::active(), $application->stage);
+            $this->assertSame(null, $application->status);
+            $this->assertSame(null, $application->stage);
         });
     }
-
-
 }
