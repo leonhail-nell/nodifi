@@ -28,8 +28,7 @@ class NodifiDBHelperCommand
      */
     public function getConfig()
     {
-        // lets make sure to clear cache to always get env values
-        Artisan::call('config:clear');
+        
         $this->config = [
             'environment'    => config('nodifi-export-import.environment'),
             'db_prefix'       => config('nodifi-export-import.db_prefix'),

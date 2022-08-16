@@ -407,7 +407,6 @@ class InitDataService extends Service
 
     private function getUrlFlowSlug(string $slug): string
     {
-        // Artisan::call('config:clear');  //its not needed, it will rely on deployment process
         $config = config('nodifi-api-service-init-data');
 
         if ($this->isAsset()) {
@@ -521,7 +520,6 @@ class InitDataService extends Service
 
     private function getTermGroupSlug(string $lender): ?string
     {
-        // Artisan::call('config:clear');  //its not needed, it will rely on deployment process
         $config = config('nodifi-api-service-init-data');
 
         if ($this->isIndividual()) {
