@@ -246,7 +246,7 @@ class LeadDataList
             'Status'                            =>      'New',
             'Inbound_Submission_Comments__c'    =>      $attributes['submission-comments'],
             'Client_Ideal_Repayment__c'         =>      number_format((float) $attributes['quoted-monthly-payments'], 2, '.', ''),
-            'Term_Requested__c'                 =>      $attributes['quoted-term-months'] . ' months',
+            'Term_Requested__c'                 =>      $attributes['quoted-term-months'] ? $attributes['quoted-term-months'] . ' months' : null,
             'Payment_Terms__c'                  =>      $attributes['quoted-payment-terms'],
             'Balloon_Requested__c'              =>      $attributes['quoted-balloon'],
             'Mentioned_Rate__c'                 =>      $attributes['quoted-customer-rate'],

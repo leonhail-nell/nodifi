@@ -1,7 +1,9 @@
 {
     "type": "applications",
     "id": "{{ $applicationId }}",
-    "attributes": {},
+    "attributes": {
+        "target": "Assister"
+    },
     @unless (isset($relationships))
     "relationships": {
         "people": {

@@ -3,6 +3,7 @@
 namespace Tests\Feature\Permissions\Applications;
 
 use App\Http\Helpers\JsonApi\Resources;
+use App\Models\Application\Application;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\FactoryHelpers;
@@ -27,6 +28,7 @@ class GuestTest extends TenantedTestCase
             ->assertStatus(201);
 
         $this->assertSame(1, Resources::getModel('applications')->count());
+        $this->assertNull(Resources::getModel('applications')->value('target'));
     }
 
     /** @test */
@@ -47,7 +49,9 @@ class GuestTest extends TenantedTestCase
     /** @test */
     public function can_update_a_guest_application_with_guid()
     {
-        $application = FactoryHelpers::factory('applications')->state('guest')->create();
+        $application = FactoryHelpers::factory('applications')->state('guest')->create([
+            'target' => null,
+        ]);
         $person = FactoryHelpers::factory('people')->create();
 
         $this
@@ -62,9 +66,10 @@ class GuestTest extends TenantedTestCase
             ], $this->authenticateAsGuest())
             ->assertOk();
 
-        $this->assertTrue(
-            $application->whereHas('people', fn ($q) => $q->where('id', $person->id))->exists()
-        );
+        tap($application->fresh(), function (Application $application) use ($person) {
+            $this->assertNull($application->target);
+            $this->assertTrue($application->people->contains('id', $person->id));
+        });
     }
 
     /** @test */

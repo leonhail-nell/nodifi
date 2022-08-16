@@ -8,6 +8,7 @@ use App\Http\Requests\Api\Auth\ForgotPasswordRequest;
 use App\Traits\EmailData;
 use App\User;
 use Illuminate\Foundation\Auth\SendsPasswordResetEmails;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Password;
 
 class ForgotPasswordController extends Controller
@@ -45,15 +46,17 @@ class ForgotPasswordController extends Controller
 
         $token = Password::broker()->getRepository()->create($user);
 
-        (new EmailController((object) [
-            'to' => $user->email,
-            'subject' => 'Nodifi Password Setup',
-            'body' =>  $this->getForgotPasswordUserEmailBody((object) [
-                'token' => $token,
-                'user' => $user,
-                'url' => getTokenisedUrl(data_get($input, 'data.attributes.reset-url'), $token),
-            ]),
-            'template' => 'emails/templates/bits/forgot-password',
-        ]))->sendMail();
+        App::make(EmailController::class, [
+            'data' => (object) [
+                'to' => $user->email,
+                'subject' => 'Nodifi Password Setup',
+                'body' =>  $this->getForgotPasswordUserEmailBody((object) [
+                    'token' => $token,
+                    'user' => $user,
+                    'url' => getTokenisedUrl(data_get($input, 'data.attributes.reset-url'), $token),
+                ]),
+                'template' => 'emails/templates/bits/forgot-password',
+            ],
+        ])->sendMail();
     }
 }

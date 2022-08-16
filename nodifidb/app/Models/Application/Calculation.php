@@ -15,6 +15,8 @@ class Calculation extends Model
         'loan_amount'            => 'double',
         'primary_applicant_id'   => 'integer',
         'primary_applicant_type' => 'string',
+        'app_loan_type'          => 'string',
+        'application_name'       => 'string',
         'created_at'             => 'datetime',
         'updated_at'             => 'datetime',
     ];

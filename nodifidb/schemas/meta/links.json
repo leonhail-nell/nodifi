@@ -1,0 +1,33 @@
+{
+    "$id": "meta/links",
+    "title": "Pagination links",
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["first", "last"],
+    "properties": {
+        "first": {
+            "type": "string",
+            "format": "uri",
+            "readOnly": true,
+            "example": "http://example.com/api/v1/resource?page[number]=1&page[size]=15"
+        },
+        "prev": {
+            "type": "string",
+            "format": "uri",
+            "readOnly": true,
+            "example": "http://example.com/api/v1/resource?page[number]=1&page[size]=15"
+        },
+        "next": {
+            "type": "string",
+            "format": "uri",
+            "readOnly": true,
+            "example": "http://example.com/api/v1/resource?page[number]=3&page[size]=15"
+        },
+        "last": {
+            "type": "string",
+            "format": "uri",
+            "readOnly": true,
+            "example": "http://example.com/api/v1/resource?page[number]=4&page[size]=15"
+        }
+    }
+}
