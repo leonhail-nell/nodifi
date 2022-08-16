@@ -56,8 +56,8 @@ class OpportunityList
 
         [$has_owner_occupied, $has_investment_prop] = $this->getProp($asset_list, $residential_situation);
 
-        $lender = Lender::fromQuoteAlgorithmSlug($attributes['selected-lender-quote-algorithm-slug']);
-
+        $lender = $attributes['selected-lender-quote-algorithm-slug'] ? Lender::fromQuoteAlgorithmSlug($attributes['selected-lender-quote-algorithm-slug']) : null;
+        
         return [
             'opportunity' => [
                 'attributes' => [
