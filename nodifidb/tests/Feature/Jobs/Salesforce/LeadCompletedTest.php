@@ -15,26 +15,37 @@ use App\Events\Lead\Created as LeadCreated;
 use App\Models\Mail\SendMail;
 use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Facades\SmsSender;
+use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Mail;
+use App\Jobs\Salesforce\LeadCompleted;
+use App\Jobs\Salesforce\ScenarioCompleted;
+use Illuminate\Support\Facades\Event;
+use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
+use Laravel\Passport\Passport;
 
 /**
  * @group Services
  */
 class LeadCompletedTest extends TenantedTestCase
 {
+    use MakesJsonApiRequests;
 
-     /**
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        Passport::actingAs($this->resolveActor('admin'));
+    }
+     
+    /**
      * @test
      * @dataProvider leadFormTypeProvider
      */
     public function it_will_push_to_salesforce_if_lead_is_created(string $formType)
     {
-        SmsSender::fake();
-        Mail::fake();
-
         $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
 
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = FactoryHelpers::factory('applications')->state('target-assister')->create();
 
         $application->leads()->save(
             FactoryHelpers::factory('leads')->state($formType)->make()
@@ -63,25 +74,16 @@ class LeadCompletedTest extends TenantedTestCase
             EnumAssertions::assertSameEnum(ApplicationStatus::review(), $application->status);
             EnumAssertions::assertSameEnum(ApplicationStage::applicationReview(), $application->stage);
         });
-
-        if($formType == 'price-my-car'){
-             SmsSender::assertSent([
-                'mobile_number' => '0484371494',
-            ]);
-        }
-
-        Mail::assertNotSent(SendMail::class);
     }
 
     public function leadFormTypeProvider(): iterable
     {
         yield 'Tick N Flick' => ['tick-n-flick'];
         yield 'Quick Quote' => ['quick-quote'];
-        yield 'Price My Car' => ['price-my-car'];
         yield 'Start Quote' => ['start-quote'];
     }
 
-     /**
+    /**
      * @test
      */
     public function it_will_push_to_salesforce_if_scenario_is_created()
@@ -117,4 +119,191 @@ class LeadCompletedTest extends TenantedTestCase
             $this->assertSame(null, $application->stage);
         });
     }
+
+    /**
+     * @test
+     */
+    public function it_will_dispatch_the_correct_job_upon_lead_creation()
+    {
+        Bus::fake(LeadCompleted::class);
+
+        $application = FactoryHelpers::factory('applications')->create();
+
+        $application->leads()->save(
+            FactoryHelpers::factory('leads')->state('tick-n-flick')->make()
+        );
+
+        event(new LeadCreated($application->leads->first()));
+
+        $this->assertEquals(1, $application->eventlogs()->where('event_id', 4)->count());
+
+        Bus::assertDispatched(LeadCompleted::class, function (LeadCompleted $job) use ($application) {
+           return $job->application->is($application);
+        });
+
+    }
+
+    /**
+     * @test
+     */
+    public function it_will_trigger_the_lead_completed_job()
+    {
+        $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
+
+        Bus::fake(LeadCompleted::class);
+
+        $application = FactoryHelpers::factory('applications')->create();
+
+        $this
+            ->withResourceType('leads')
+            ->doCreate([
+                'type' => 'leads',
+                'attributes' => [
+                    'application-type' => '',
+                    'form' => 'Tick n Flick',
+                    'loan-type' => 'Asset Finance',
+                    'finance-for-business-purposes' => 'No',
+                    'person-1-first-name' => 'Joy Test',
+                    'person-1-last-name' => 'PGATEST',
+                    'person-1-email' => 'joytapar@test.com.au',
+                    'person-1-mobile' => '0484371494',
+                ],
+                'relationships' => [
+                    'application' => [
+                        'data' => [
+                            'type' => 'applications',
+                            'id' => (string) $application->getKey(),
+                        ],
+                    ]
+                ],
+            ])->assertStatus(201);
+
+        Bus::assertDispatched(LeadCompleted::class, function (LeadCompleted $job) use ($application) {
+           return $job->application->is($application);
+        });
+
+    }
+
+    /**
+     * @test
+     */
+    public function it_will_trigger_the_scenario_completed_job()
+    {
+        $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
+
+        Bus::fake(ScenarioCompleted::class);
+
+        $application = FactoryHelpers::factory('applications')->create();
+
+        $this
+            ->withResourceType('leads')
+            ->doCreate([
+                'type' => 'leads',
+                'attributes' => [
+                    'form' => 'Scenario',
+                    'description' => 'This is test description',
+                    'strengths' => 'This is test strengths',
+                    'concerns' => 'This is test concerns',
+                    'notes' => 'This lead is created.',
+                    'finance-for-business-purposes' => 'No',
+                ],
+                'relationships' => [
+                    'application' => [
+                        'data' => [
+                            'type' => 'applications',
+                            'id' => (string) $application->getKey(),
+                        ],
+                    ]
+                ],
+            ])->assertStatus(201);
+
+        Bus::assertDispatched(ScenarioCompleted::class, function (ScenarioCompleted $job) use ($application) {
+           return $job->application->is($application);
+        });
+
+    }
+
+    /**
+     * @test
+     */
+    public function it_will_trigger_lead_created_event()
+    {
+        Event::fake(LeadCreated::class);
+
+        $application = FactoryHelpers::factory('applications')->create();
+
+        $this
+            ->withResourceType('leads')
+            ->doCreate([
+                'type' => 'leads',
+                'attributes' => [
+                    'application-type' => '',
+                    'form' => 'Tick n Flick',
+                    'loan-type' => 'Asset Finance',
+                    'finance-for-business-purposes' => 'No',
+                    'person-1-first-name' => 'Joy Test',
+                    'person-1-last-name' => 'PGATEST',
+                    'person-1-email' => 'joytapar@test.com.au',
+                    'person-1-mobile' => '0484371494',
+                ],
+                'relationships' => [
+                    'application' => [
+                        'data' => [
+                            'type' => 'applications',
+                            'id' => (string) $application->getKey(),
+                        ],
+                    ]
+                ],
+            ])->assertStatus(201);
+
+        Event::assertDispatched(LeadCreated::class, function (LeadCreated $e) use ($application) {
+            return $e->eventName === 'leads.created'
+                && $e->application->is($application);
+        });
+    }
+
+    /**
+     * @test
+     */
+    public function it_will_send_sms_if_lead_is_price_my_car()
+    {
+        $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
+
+        SmsSender::fake();
+        Mail::fake();
+
+        $application = FactoryHelpers::factory('applications')->create();
+
+        $this
+            ->withResourceType('leads')
+            ->doCreate([
+                'type' => 'leads',
+                'attributes' => [
+                    'application-type' => '',
+                    'form' => 'Price My Car',
+                    'loan-type' => 'Asset Finance',
+                    'finance-for-business-purposes' => 'No',
+                    'person-1-first-name' => 'Joy Test',
+                    'person-1-last-name' => 'PGATEST',
+                    'person-1-email' => 'joytapar@test.com.au',
+                    'person-1-mobile' => '0484371494',
+                ],
+                'relationships' => [
+                    'application' => [
+                        'data' => [
+                            'type' => 'applications',
+                            'id' => (string) $application->getKey(),
+                        ],
+                    ]
+                ],
+            ])->assertStatus(201);
+
+
+        SmsSender::assertSent([
+            'mobile_number' => '0484371494',
+        ]);
+
+        Mail::assertNotSent(SendMail::class);
+    }
+    
 }

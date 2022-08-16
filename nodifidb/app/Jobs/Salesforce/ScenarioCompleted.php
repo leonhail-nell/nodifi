@@ -18,7 +18,13 @@ class ScenarioCompleted extends SalesforcePush implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
-    const RECORDTYPE_ID = '0128w0000004HV2AAM';
+    public function __construct($event)
+    {
+        $lead = $event->lead;
+        $application = $event->application;
+
+        parent::__construct($application, $lead);
+    }
 
     /**
      * Execute the job.
@@ -43,10 +49,6 @@ class ScenarioCompleted extends SalesforcePush implements ShouldQueue
             } else {
 
                 data_set($caseDataJSON, 'Id', $caseSalesforce);
-
-                Log::info('Case Id found in Salesforce', [
-                    'sf_case_id' => data_get($caseDataJSON, 'Id'),
-                ]);
 
                 $this->updateCaseToSalesforce($caseDataJSON);
             }
@@ -75,7 +77,7 @@ class ScenarioCompleted extends SalesforcePush implements ShouldQueue
             'Financials_Available__c'          => $this->lead->financials_available,
             'Partition__c'                     => $this->partition,
             'Channel__c'                       => $this->channel,
-            'RecordTypeID'                     => self::RECORDTYPE_ID,
+            'RecordTypeID'                     => config('salesforce.recordtypes.scenario'),
 
         ];
 

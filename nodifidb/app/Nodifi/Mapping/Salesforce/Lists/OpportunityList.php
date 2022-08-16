@@ -39,7 +39,7 @@ class OpportunityList
         $addresses = ($resources['addresses']) ?? null;
         $application = ApplicationData::$application;
         $app = Application::find($application['id']);
-        $this->sub = $this->app->assistersubmissions()->active()->first();
+        $this->sub = $this->app->assistersubmissions->where('active',1)->first();
 
         if (isset($resources['people'])) {
             $person = Helpers::getLeadPrimaryPerson($resources['calculations'], $resources['people']);

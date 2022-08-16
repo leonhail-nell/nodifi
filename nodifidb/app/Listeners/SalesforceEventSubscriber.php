@@ -92,17 +92,11 @@ class SalesforceEventSubscriber implements ShouldQueue
             case 'Quick Quote':
             case 'Price My Car':
             case 'Start Quote':
-                LeadCompleted::dispatch(
-                    $event->application, 
-                    $event->lead
-                );
+                LeadCompleted::dispatch($event);
                 break;
 
             case 'Scenario':
-                ScenarioCompleted::dispatch(
-                    $event->application, 
-                    $event->lead
-                );
+                ScenarioCompleted::dispatch($event);
                 break;
 
             default:

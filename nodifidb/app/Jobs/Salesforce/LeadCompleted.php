@@ -17,7 +17,13 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
     
+    public function __construct($event)
+    {
+        $lead = $event->lead;
+        $application = $event->application;
 
+        parent::__construct($application, $lead);
+    }
     /**
      * Execute the job.
      *
@@ -50,17 +56,13 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
 
                 data_set($leadData, 'Id', $leadSalesforce);
 
-                Log::info('Lead Id found in Salesforce', [
-                    'sf_lead_id' => data_get($leadData, 'Id'),
-                ]);
-
                 $this->updateLeadToSalesforce($leadDataJSON, $leadData, $this->application);
             }
 
         } catch (Throwable $e) {
 
             Log::error('Salesforce data push failed', [
-                'error' => $e->getMessage(),
+                'error' => $e,
                 'application' => $this->application->id,
             ]);
         }
@@ -68,10 +70,11 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
 
     public function leadData()
     {
+
         $finalJSONList = [
 
             'Finance_For_Business_Purposes__c'  =>      $this->lead->finance_for_business_purposes ?? null,
-            'Loan_Type__c'                      =>      Helpers::getLeadLoanType($this->lead),
+            'Loan_Type__c'                      =>      $this->lead->salesforce_loan_type,
             'Bypass_Dupecheck__c'               =>      true,
             'Email'                             =>      $this->lead->person_1_email,
             'FirstName'                         =>      $this->lead->person_1_first_name,
@@ -90,13 +93,13 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
             'Status'                            =>      'New',
             'Channel__c'                        =>      $this->channel,
             'Partition__c'                      =>      $this->partition,
-            'NODIFI_Submission_Type__c'         =>      ($this->partition == 'Nodifi' && ! ($this->lead->where('form', 'Price My Car')->exists()) ) ? Helpers::setSubmissionType($this->application) : null,
+            'NODIFI_Submission_Type__c'         =>      ($this->partition == 'Nodifi' && ! ($this->lead->form == 'Price My Car') ) ? Helpers::setSubmissionType($this->application) : null,
             'Lead_Loan_Amount__c'               =>      $this->lead->purchase_1_purchase_price ?? 0,
             'Purchase_Price__c'                 =>      $this->lead->purchase_1_purchase_price ?? null,
             'Is_FullApp__c'                     =>      false,
-            'LeadSource'                        =>      $this->lead->where('form', 'Price My Car')->exists() ? 'Price My Car' : null,
+            'LeadSource'                        =>      $this->lead->form == 'Price My Car' ? 'Price My Car' : null,
             'Is_Hybrid_TnF__c'                  =>      $this->application->hybrid_tnf ? true : false,
-            'Referral_Type__c'                  =>      Helpers::getReferralType($this->application),
+            'Referral_Type__c'                  =>      $this->lead->salesforce_referral_type,
         ];
 
         // * Set Introducer / Introducer Support -------------------------

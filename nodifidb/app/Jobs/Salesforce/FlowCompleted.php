@@ -57,10 +57,6 @@ class FlowCompleted extends SalesforcePush implements ShouldQueue
 
                 $leadData['Id'] = $sfLead;
 
-                Log::info('Lead Id found in Salesforce', [
-                    'sf_lead_id' => data_get($leadData, 'Id'),
-                ]);
-
                 $this->updateLeadToSalesforce($leadDataJSON, $leadData);
 
                 $this->updateFileNoteToSalesforce($leadData, $fileNoteBody);

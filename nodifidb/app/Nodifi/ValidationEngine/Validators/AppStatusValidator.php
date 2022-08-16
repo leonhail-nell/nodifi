@@ -45,7 +45,7 @@ class AppStatusValidator extends Validator
 
     private function isSubmitted($resource, $app)
     {
-        $this->passed = $app->assisterSubmissions()->active()->exists();
+        $this->passed = $app->assisterSubmissions->where('active', 1)->exists();
 
         $this->message = $this->makeMessage($this->passed, "Can't proceed. Application isn't submitted.");
     }
@@ -54,7 +54,7 @@ class AppStatusValidator extends Validator
     {
         $this->isSubmitted($resource, $app);
 
-        $sub = $app->assisterSubmissions()->active()->first();
+        $sub = $app->assisterSubmissions->where('active', 1)->first();
 
         if (! $this->passed) {
             return;

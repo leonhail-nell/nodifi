@@ -15,7 +15,11 @@ class Adapter extends FamAdapter
 
         // * will only run if api is called from the FrontEnd. will not run if called by salesforce
         if (empty($fileNote->sf_created_date)) {
-            event(new Created($fileNote));
+
+            $application = $fileNote->application;
+            $assisterSub = $application->assisterSubmissions->where('active', 1)->first();
+
+            event(new Created($fileNote, $application, $assisterSub));
         }
     }
 

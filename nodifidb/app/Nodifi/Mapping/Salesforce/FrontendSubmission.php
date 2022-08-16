@@ -6,6 +6,7 @@ use App\Models\Application\Application;
 use App\Models\Application\AssisterSubmission;
 use App\Models\Application\Lead;
 use App\Models\Flex\Flow;
+use Illuminate\Support\Facades\Date;
 
 class FrontendSubmission
 {
@@ -14,9 +15,6 @@ class FrontendSubmission
     public ?Lead $lead;
     public ?AssisterSubmission $assisterSub;
     public array $meta;
-
-    const OWNER_ID = '0056F000005zVKZQA2';
-    const RECORDTYPE_ID = '0126F000000vOIVQA2';
 
     public function __construct(?Application $application, ?AssisterSubmission $assisterSub, ?Lead $lead = null, ?Flow $flow = null)
     {
@@ -48,8 +46,8 @@ class FrontendSubmission
             'Frontend_Updated_At__c'    =>      $this->getSalesforceDate($this->application->getUpdatedAttribute()),
             'Lead__c'                   =>      data_get($this->assisterSub->external_data,'sf-lead'),
             'Case__c'                   =>      data_get($this->assisterSub->external_data,'sf-case'),
-            'OwnerId'                   =>      self::OWNER_ID,
-            'RecordTypeId'              =>      self::RECORDTYPE_ID,
+            'OwnerId'                   =>      config('salesforce.owner_id'),
+            'RecordTypeId'              =>      config('salesforce.recordtypes.frontend_submission'),
             'Lead_Form_Name__c'         =>      $this->lead->form ?? null,
             'Lead_Form_Version__c'      =>      $this->lead->form_version ?? null,
             'NV2_User_ID__c'            =>      $this->application->owner->id ?? null,
@@ -74,8 +72,11 @@ class FrontendSubmission
 
     private function getSalesforceDate($date)
     {
-        date_default_timezone_set('Australia/Adelaide');
-        return (! blank($date)) ? date('Y-m-d\TH:i:sP', strtotime($date)) : null;
+        if (blank($date)) {
+            return null;
+        }
+        Date::parse($date, 'Australia/Adelaide')->toDateTimeString();
+        return date('Y-m-d\TH:i:sP', strtotime($date));
     }
 
     private function decodeMetaData()
@@ -84,6 +85,6 @@ class FrontendSubmission
 
         $meta_data = json_decode($this->application->meta_data, true);
 
-        return data_get(json_decode($meta_data, true) , 'source');
+        return data_get(json_decode($meta_data, true) , 'source') ?: [];
     }
 }

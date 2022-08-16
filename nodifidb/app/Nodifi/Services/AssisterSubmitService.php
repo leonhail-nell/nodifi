@@ -10,6 +10,7 @@ use App\Nodifi\ApplicationSubmitService;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
+use App\Nodifi\Enum\Values\Form;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 
@@ -36,23 +37,20 @@ class AssisterSubmitService extends ApplicationSubmitService
         );
     }
 
-    private function IsPushApplication(): bool
+    private function isPushApplication(): bool
     {
-        if($this->flow->tags()->where('name', 'invite')->exists())
-        {
-            if($this->application->leads()->where('form', 'Tick n Flick')->exists()){
-                return true;
-            }
-            return false;
+        if ($this->flow->tags()->where('name', 'invite')->doesntExist()) {
+            return true;
         }
 
-        return true;
+        return $this->application->leads()->form(Form::tickNFlick())->exists();
     }
 
 
     protected function submit(): void
     {
-        if ( !$this->IsPushApplication() ) {
+        if ( !$this->isPushApplication() ) {
+
 
             if ($this->application->leads()->where('form', 'Scenario')->exists() ) {
 

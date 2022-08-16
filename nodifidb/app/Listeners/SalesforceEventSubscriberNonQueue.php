@@ -10,26 +10,19 @@ class SalesforceEventSubscriberNonQueue
 {
     public function sendFileNoteToSalesforce($event)
     {
-        $LOCAL_ENV = config('app.env') == 'local';
-
         $fileNote = $event->fileNote;
+        $application = $event->application;
+        $sub = $event->assisterSub;
 
-        $application = $fileNote->application;
-        $sub = $application->assisterSubmissions()->active()->first();
-
-        if (is_null($sub) && ! $LOCAL_ENV) {
+        if (blank($sub) && !app()->isLocal() ) {
             abort(404, "Application[$application->id] does not have Sub");
         }
 
         $objectId = data_get($sub->external_data, 'sf-lead');
-        if ($LOCAL_ENV) {
-            // $objectId = '00Q2e000001TJwKEAW'; //with Opp
-            $objectId = '00Q2O000001SzUMUA0'; //without Opp
-        }
 
-        if ((is_null($objectId) && is_null(data_get($sub->external_data, 'sf-scenario'))) && ! $LOCAL_ENV) {
+        if ((is_null($objectId) && is_null(data_get($sub->external_data, 'sf-scenario'))) && !app()->isLocal() ) {
             abort(404, "Application[$application->id] - Sub[$sub->id] doesn't contain sf_lead or sf_scenario");
-        }
+        }    
 
         // * Get SF Opp ID
 
@@ -55,7 +48,7 @@ class SalesforceEventSubscriberNonQueue
         if (! is_array($fileNoteId)) {
             Log::info('Created File Note Record. Application ID: '.$application->id.', SF Object ID: '.$fileNoteId);
         } else {
-            Log::debug('Error. No File Note Created. Application ID: '.$application->id, $fileNoteId);
+            Log::error('No File Note Created. Application ID: '.$application->id, [$fileNoteId]);
         }
 
         $fileNote->sf_file_note = $fileNoteId ?? null;
