@@ -480,7 +480,7 @@ trait Plenti
     {
         $excludeMonths = ['12', '24', '48', '72'];
 
-        if (in_array($loan->quoted_term_months, $excludeMonths) || is_null($loan->quoted_term_months)) {
+        if (in_array($loan->requested_term_months, $excludeMonths) || is_null($loan->requested_term_months)) {
             return 'Term Selected Not Acceptable';
         }
 
@@ -546,7 +546,7 @@ trait Plenti
                 $totalLoanAmount += $purchase->required_loan_amount;
             }
         } else {
-            $totalLoanAmount = $loan->lead_loan_amount;
+            $totalLoanAmount = $loan->requested_required_loan_amount;
         }
 
         return (int) $totalLoanAmount;

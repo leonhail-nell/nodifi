@@ -173,7 +173,7 @@ class RolesTableSeeder extends Seeder
         $crudResources = array_merge(Resources::FAM, Resources::FAM_SYSTEM, Resources::FAM_FIXED, [
             'organisations', 'users', 'user-preferences',
             'applications', 'flow-statuses', 'step-statuses', 'validations',
-            'quote-settings', 'quotes', 'groups', 'term-groups',
+            'quote-settings', 'quotes', 'groups', 'term-groups','assisters'
         ]);
 
         $permissions = $this->ids([
@@ -233,7 +233,7 @@ class RolesTableSeeder extends Seeder
             $this->permissions::search(self::CRUD, 'guest', Resources::FAM),
             $this->permissions::search('read', 'guest', Resources::FAM_SYSTEM),
             $this->permissions::search(['create', 'read'], 'guest', array_merge(Resources::FAM_FIXED)),
-            $this->permissions::search(['read'], 'all', ['terms', 'term-groups']),
+            $this->permissions::search(['read'], 'all', ['terms', 'term-groups','assisters']),
         ]);
 
         return $permissions;

@@ -16,6 +16,9 @@ $factory->define(Application::class, function (Faker $faker) {
         'guid' => $faker->uuid,
         'group_id' => factory(Group::class),
         'owner_user_id' => null,
+        'target' => $faker->randomElement(config('values.application_targets')),
+        'status' => $faker->randomElement(config('values.application_statuses')),
+        'stage' => $faker->randomElement(config('values.application_stages')),
     ];
 });
 
@@ -223,10 +226,18 @@ $factory
     });
 
 $factory
-    ->state(Application::class, 'with-lenderSubs', fn () => [])
-    ->afterCreatingState(Application::class, 'with-lenderSubs', function (Application $application) {
-        $application->lenderSubs()->save(
-            FactoryHelpers::factory('lender-subs')->make()
+    ->state(Application::class, 'with-lenderSubmissions', fn () => [])
+    ->afterCreatingState(Application::class, 'with-lenderSubmissions', function (Application $application) {
+        $application->lenderSubmissions()->save(
+            FactoryHelpers::factory('lender-submissions')->make()
+        );
+    });
+
+$factory
+    ->state(Application::class, 'with-assisterSubmissions', fn () => [])
+    ->afterCreatingState(Application::class, 'with-assisterSubmissions', function (Application $application) {
+        $application->assisterSubmissions()->save(
+            FactoryHelpers::factory('assister-submissions')->make()
         );
     });
 

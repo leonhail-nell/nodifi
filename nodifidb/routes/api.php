@@ -195,6 +195,22 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 $relation->hasMany('committed-users');
                 $relation->hasOne('committer');
             });
+            
+            $api->resource('lenders')->relationships(function ($relation) {
+                $relation->hasMany('lender-quote-algorithms');
+                $relation->hasMany('lender-submissions');
+            })->readOnly();
+            
+            $api->resource('lender-quote-algorithms')->relationships(function ($relation) {
+                $relation->hasOne('lender');
+            })->readOnly();
+
+            $api->resource('assisters')->relationships(function ($relation) {
+                $relation->hasMany('assister-submissions');
+            })->readOnly();
+
+            
+
             // Primary Objects
             // Only allow validation for FAM resources
             // NOTE: Unsure of how this will  affect the relationship routes
@@ -230,6 +246,8 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                     $relation->hasMany('file-notes');
                     $relation->hasMany('commitments');
                     $relation->hasMany('event-logs');
+                    $relation->hasMany('assister-submissions');
+                    $relation->hasMany('lender-submissions');
                 });
 
                 $api->resource('loans')->relationships(function ($relation) {
@@ -409,9 +427,16 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                     $relation->hasOne('application');
                     $relation->hasOne('flow');
                 });
-
-                $api->resource('lender-subs')->relationships(function ($relation) {
+                
+                $api->resource('lender-submissions')->relationships(function ($relation) {
                     $relation->hasOne('application');
+                    $relation->hasOne('lender');
+                    $relation->hasMany('validations');
+                });
+
+                $api->resource('assister-submissions')->relationships(function ($relation) {
+                    $relation->hasOne('application');
+                    $relation->hasOne('assister');
                 });
             });
 

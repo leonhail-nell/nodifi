@@ -14,11 +14,11 @@ trait YieldsResources
     {
         foreach (Resources::FAM as $resource) {
             // Resources that are not related to the application
-            if (in_array($resource, ['locations'])) {
+            if (in_array($resource, ['locations', 'assister-submissions'])) {
                 continue;
             }
 
-            yield $resource => [$resource, $this->normaliseResource($resource)];
+            yield $resource => [$resource, $this->relationshipMethod($resource), $this->relationshipName($resource)];
         }
     }
 
@@ -28,11 +28,11 @@ trait YieldsResources
     public function famRelatedResourceProvider(): iterable
     {
         foreach (Resources::FAM as $resource) {
-            if (in_array($resource, ['boxes', 'loans', 'locations', 'bids', 'lender-subs'])) {
+            if (in_array($resource, ['locations'])) {
                 continue;
             }
 
-            yield $resource => [$resource, $this->normaliseResource($resource)];
+            yield $resource => [$resource, $this->relationshipMethod($resource), $this->relationshipName($resource)];
         }
     }
 
@@ -42,11 +42,11 @@ trait YieldsResources
     public function validatableFamResourceProvider(): iterable
     {
         foreach (Resources::FAM as $resource) {
-            if (in_array($resource, ['boxes', 'parts', 'locations', 'leads', 'lender-subs'])) {
+            if (in_array($resource, ['boxes', 'parts', 'locations', 'leads', 'lender-submissions', 'assister-submissions'])) {
                 continue;
             }
 
-            yield $resource => [$resource, $this->normaliseResource($resource)];
+            yield $resource => [$resource, $this->relationshipMethod($resource)];
         }
     }
 
@@ -69,10 +69,30 @@ trait YieldsResources
             yield $resource => [$resource];
         }
     }
+    
+    /**
+     * @return iterable<string, string[]>
+     */
+    public function famSubmissionResourceProvider(): iterable
+    {
+        foreach (Resources::FAM as $resource) {
+            if(in_array($resource,['assister-submissions','lender-submissions']))
+                yield $resource => [$resource];
+        }
+    }
 
-    protected function normaliseResource(string $resource): string
+    protected function relationshipMethod(string $resource): string
     {
         return Str::camel([
+            'bids' => 'bid',
+            'boxes' => 'box',
+            'loans' => 'loan',
+        ][$resource] ?? $resource);
+    }
+
+    protected function relationshipName(string $resource): string
+    {
+        return Str::kebab([
             'bids' => 'bid',
             'boxes' => 'box',
             'loans' => 'loan',

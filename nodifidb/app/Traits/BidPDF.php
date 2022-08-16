@@ -485,7 +485,7 @@ trait BidPDF
 
         if ($kind->name == 'Individual' && $loan->personal_loan_reason != null) {
             $return_data['What are you looking to do?'] = 'Obtain an unsecured personal loan';
-            $return_data['Immediate Goals and Objectives'] = 'Borrow $ '.number_format($loan->lead_loan_amount, 2).' for '.$loan->personal_loan_reason.', without any security being provided.';
+            $return_data['Immediate Goals and Objectives'] = 'Borrow $ '.number_format($loan->requested_required_loan_amount, 2).' for '.$loan->personal_loan_reason.', without any security being provided.';
         } else {
             if ($kind->name == 'Individual') {
                 $purchases = $application->purchases()->first();
@@ -495,7 +495,7 @@ trait BidPDF
                     $model = $purchases->model;
                 }
                 $return_data['What are you looking to do?'] = 'Obtain a secured loan for personal use';
-                $return_data['Immediate Goals and Objectives'] = 'Borrow $ '.number_format($loan->lead_loan_amount, 2).' to purchase a '.$year.' '.$make.' '.$model;
+                $return_data['Immediate Goals and Objectives'] = 'Borrow $ '.number_format($loan->requested_required_loan_amount, 2).' to purchase a '.$year.' '.$make.' '.$model;
             }
         }
 
@@ -555,8 +555,8 @@ trait BidPDF
         $return_data['Why this Lender?'] = $bid->why_this_lender;
         $return_data['Budgeted Payment Amount'] = '$ '.number_format($loan->budgeted_payment_amount, 2);
         $return_data['Repayment Frequency'] = $loan->requested_payment_frequency;
-        $return_data['Preferred Loan Term'] = $loan->quoted_term_months.' months';
-        $return_data['Balloon Amount'] = '$ '.number_format($loan->quoted_balloon, 2);
+        $return_data['Preferred Loan Term'] = $loan->requested_term_months.' months';
+        $return_data['Balloon Amount'] = '$ '.number_format($loan->requested_balloon, 2);
         $return_data['Additional Payments'] = $bid->client_additional_payments;
         $return_data['When do you need the money/vehicle'] = $bid->client_settlement;
         $return_data['Private sale/dealership sale'] = $loan->sale_type;

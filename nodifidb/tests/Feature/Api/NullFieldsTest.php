@@ -33,11 +33,14 @@ class NullFieldsTest extends TenantedTestCase
         if ($resource === 'bid-lenders') {
             $attributes = $this->createBidLender($resource);
         } else {
+
             $this
                 ->withResourceType($resource)
                 ->doCreate($this->payload("fam/create-{$resource}", [
                     'attributes' => ($attributes = FactoryHelpers::apiFactory($resource, [], ['null']))->toArray(),
                     'applicationId' => FactoryHelpers::factory('applications')->create()->getKey(),
+                    'assisterId' => FactoryHelpers::factory('assisters')->create()->getKey(),
+                    'lenderId' => FactoryHelpers::factory('lenders')->create()->getKey(),
                 ]))
                 ->assertStatus(201);
         }

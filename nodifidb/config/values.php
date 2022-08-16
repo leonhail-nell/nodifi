@@ -634,6 +634,12 @@ return [
         'Unsecured',
         'Novated Lease',
     ],
+    'app_loan_types' => [
+        'Commercial Asset',
+        'Consumer Asset',
+        'Business Funding',
+        'Personal Loan'
+    ],
     'forms' => [
         'Start Quote',
         // 'Quick Quote',
@@ -651,13 +657,13 @@ return [
         'Commercial Asset',
     ],
     'preferred_loan_terms' => [
-        '12',
-        '24',
-        '36',
-        '48',
-        '60',
-        '72',
-        '84',
+        12,
+        24,
+        36,
+        48,
+        60,
+        72,
+        84,
     ],
     'payment_terms' => [
         'In Arrears',
@@ -864,4 +870,49 @@ return [
         'seed',
         'api',
     ],
+    'application_targets' => [
+        'Lender',
+        'Assister',
+        'Other'
+    ],
+    'application_statuses' => [
+        'Draft',
+        'Review',
+        'Submitted',
+        'Approved',
+        'Committed',
+        'Closed - Lost',
+        'Closed - Won'
+    ],
+    'application_stages' => [
+        'Active',
+        'Submitting to Target',
+        'Submission to Target Failed',
+        'Open',
+        'Owner Assigned',
+        'Application Review',
+        'Application Forms Sent',
+        'Waiting on Docs',
+        'App Docs Received - Not Checked',
+        'Ready for Submission',
+        'Submitted to Lender',
+        'Deferred by Lender',
+        'Referred by Lender',
+        'Approved with Conditions',
+        'Tax Invoice Requested',
+        'Insurance Offering Sent',
+        'Final Modifications - RFS',
+        'Final Modifications - WOAA',
+        'Final Modifications - Approved',
+        'Loan Docs Requested',
+        'Documents Sent to Client',
+        'Part Docs Received',
+        'Docs Received - Not Checked',
+        'Sent for Settlement',
+        'Suspended Settlement',
+        'Won',
+        'Lost',
+        'Referred Out',
+        'Committed Rework Required'
+    ]
 ];

@@ -18,7 +18,18 @@ class Application extends Model
         'archived_at',
         'tnf',
         'hybrid_tnf',
-        'source_external_reference'
+        'edited',
+        'locked',
+        'status',
+        'stage',
+        'credit_office_name',
+        'settlement_date',
+        'approval_date',
+        'closed_date',
+        'approval_condition',
+        'settlement_docs_req',
+        'source_external_reference',
+        'settlement_officer_name'
     ];
 
     /**
@@ -46,19 +57,31 @@ class Application extends Model
      * @var array
      */
     protected $casts = [
-        'id'                    => 'integer',
-        'guid'                  => 'string',
-        'group_id'              => 'integer',
-        'owner_user_id'         => 'integer',
-        'clone'                 => 'integer',
-        'source_application_id' => 'integer',
-        'meta_data'             => 'string',
-        'tnf'                   => 'integer',
-        'hybrid_tnf'            => 'integer',
+        'id'                        => 'integer',
+        'guid'                      => 'string',
+        'group_id'                  => 'integer',
+        'owner_user_id'             => 'integer',
+        'clone'                     => 'integer',
+        'source_application_id'     => 'integer',
+        'meta_data'                 => 'string',
+        'tnf'                       => 'integer',
+        'hybrid_tnf'                => 'integer',
         'source_external_reference' => 'string',
-        'created_at'            => 'datetime',
-        'updated_at'            => 'datetime',
-        'archived_at'           => 'datetime',
+        'target'                    => 'string',
+        'edited'                    => 'integer',
+        'locked'                    => 'integer',
+        'status'                    => 'string',
+        'stage'                     => 'string',
+        'credit_office_name'        => 'string',
+        'settlement_officer_name'   => 'string',
+        'settlement_date'           => 'date',
+        'approval_date'             => 'date',
+        'closed_date'               => 'date',
+        'approval_condition'        => 'string',
+        'settlement_docs_req'       => 'string',
+        'created_at'                => 'datetime',
+        'updated_at'                => 'datetime',
+        'archived_at'               => 'datetime',
     ];
 
     // default `type`
@@ -118,7 +141,8 @@ class Application extends Model
             'fileNotes'      => 'file-notes',
             'eventLogs'      => 'event-logs',
             'commitments'    => null,
-            'lenderSubs'     => 'lender-subs',
+            'assisterSubmissions' => 'assister-submissions',
+            'lenderSubmissions' => 'lender-submissions'
         ];
     }
 
@@ -324,15 +348,21 @@ class Application extends Model
         return $this->hasMany('\App\Models\Application\FileNote');
     }
 
-    public function lenderSubs()
-    {
-        return $this->hasMany('\App\Models\Application\LenderSub');
-    }
-
     public function commitments()
     {
         return $this->hasMany('\App\Models\Application\Commitment');
     }
+
+    public function assisterSubmissions()
+    {
+        return $this->hasMany('\App\Models\Application\AssisterSubmission');
+    }
+    
+    public function lenderSubmissions()
+    {
+        return $this->hasMany('\App\Models\Application\LenderSubmission');
+    }
+
 
     /**
      * Return all members as a Collection (or just those specified in filter).
@@ -536,7 +566,7 @@ class Application extends Model
             return $this->commercialAppType();
         }
     }
-
+    
     public function isCommercial()
     {
         // ! will return false if no loan is present
@@ -614,19 +644,70 @@ class Application extends Model
                 (! is_null($this->primaryBusiness()) ? 'businesses' : null);
     }
 
+    public function getNonBorrorwer() {
+
+        $people = $this->people()->get();
+        foreach($people as $person) {
+            if ($person->isNonBorrorwer()) {
+                return $person;
+            }
+        }
+        return null;
+    }
+
+    public function applicationName()
+    {
+        if ($this->primaryApplicantType() == 'people') {
+
+            $name = $this->primaryApplicant()->name();
+
+            // non-primary applicants and non-borrowing-spouses are only appended if primary applicant is found
+
+            if ($name) {
+                $people = $this->people()->with('parentParts')->get();
+                foreach ($people as $person) {
+                    if (($person->isNonPrimaryApplicant() || $person->isNonBorrorwer()) && $person->name()) {
+                        $name .= ' and '.$person->name();
+                    }
+                }
+            }
+            
+            return strlen($name) ? $name : null;
+
+        } 
+        return $this->primaryBusiness()->name();
+           
+    }
+
     public function loanAmount()
     {
-        $total_loan_amount = 0;
+        return $this->loan->requested_required_loan_amount ?? 0;
+    }
 
-        if ($this->purchases()->count() != 0) {
-            foreach ($this->purchases()->get() as $purchase) {
-                $total_loan_amount += $purchase->required_loan_amount;
+    public function appLoanType()
+    {
+        if ($this->isCommercial()) {
+
+            switch ($this->loan->loan_type) {
+                case "Asset Finance":
+                case "Novated Lease":
+                case "Property Finance":
+                    return "Commercial Asset";
+                case "Unsecured":
+                    return "Business Funding";           
             }
-        } else {
-            $total_loan_amount = $this->loan()->exists() ? $this->loan()->first()->lead_loan_amount : null;
-        }
 
-        return $total_loan_amount;
+        }
+        
+        switch ($this->loan->loan_type) {
+            case "Asset Finance":
+            case "Novated Lease":
+            case "Property Finance":
+                return "Consumer Asset";
+            case "Unsecured":
+                return "Personal Loan";           
+        }
+        
     }
 
     public function getlastFlowStep()

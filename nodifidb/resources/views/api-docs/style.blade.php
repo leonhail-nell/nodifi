@@ -252,30 +252,36 @@
 	}
 
 		
-	.resource-description ul {
+	.resource-description ul,
+	.filter-example-description ul {
 		list-style: none;
 		margin: 10px 10px 10px 0px;
 		padding-left: 0;
 		display: block;
 	}
-	.resource-description ul li {
+	.resource-description ul li,
+	.filter-example-description ul li {
 		width: auto;
 		background: rgb(227 231 239 / 25%);
 		padding: 4px 12px;
 		margin: 0;
 	}
-	.resource-description ul li:nth-child(odd) {
+	.resource-description ul li:nth-child(odd),
+	.filter-example-description ul li:nth-child(odd) {
 		background: rgb(199 207 222 / 25%);
 	}
-	.resource-description ul li:first-child {
+	.resource-description ul li:first-child,
+	.filter-example-description ul li:first-child {
 		border-top-left-radius: 6px;
 		border-top-right-radius: 6px;
 	}
-	.resource-description ul li:last-child {
+	.resource-description ul li:last-child,
+	.filter-example-description ul li:last-child {
 		border-bottom-left-radius: 6px;
 		border-bottom-right-radius: 6px;
 	}
-	.resource-description pre {
+	.resource-description pre,
+	.filter-example-description pre {
 		background: #e2e6ec;
 		padding-bottom: 20px;
 		margin-top: 10px;

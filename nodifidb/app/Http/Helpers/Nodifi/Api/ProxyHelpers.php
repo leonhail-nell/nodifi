@@ -252,17 +252,6 @@ class ProxyHelpers
                     $value = is_numeric($value) ? $value : 0;
                 break;
 
-                case 'lead_loan_amount':
-
-                    if (empty($value)) {
-                        $purchases = $resource->application->purchases()->get();
-                        $value = self::getSumOfPurchases($purchases);
-                    } else {
-                        $value = $value;
-                    }
-
-                break;
-
                 default:
                     $value = $value;
                 break;

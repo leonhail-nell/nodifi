@@ -8,6 +8,10 @@ use FlowSeeder;
 use FlowStepStatusSeeder;
 use Tests\TenantedTestCase;
 
+/**
+ * @group Flex
+ * @group Slow
+ */
 class StatusRelationshipTest extends TenantedTestCase
 {
     /** @var class-string[] */

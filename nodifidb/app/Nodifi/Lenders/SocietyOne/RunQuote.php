@@ -79,9 +79,9 @@ class RunQuote extends BaseApi
 
         $this->payload = [
             'loan' => [
-                'amount' => $loan->lead_loan_amount,
+                'amount' => $loan->requested_required_loan_amount,
                 'purpose' => $this->enums['purpose'][$loan->personal_loan_reason],
-                'term' => $this->enums['term'][$loan->quoted_term_months] ?? null,
+                'term' => $this->enums['term'][$loan->requested_term_months] ?? null,
                 'repaymentFrequency' => 'Monthly',
                 'brokerServiceFee' => $brokerServiceFee,
             ],

@@ -1,0 +1,30 @@
+{
+	"data": {
+		"type": "lenders",
+		"id": "4",
+		"attributes": {
+			"name": "Macquarie",
+			"slug": "macquarie",
+			"logo": "lender-logo-mcquarie"
+		},
+		"relationships": {
+			"lender-quote-algorithms": {
+				"data": [
+					{
+						"type": "lender-quote-algorithms",
+						"id": "4"
+					}
+				]
+			},
+			"lender-submissions": {
+				"meta": {
+					"data-excluded": 1
+				},
+				"links": {
+					"self": "http://nodifi.dat.test/api/v1/lenders/4/relationships/lender-submissions",
+					"related": "http://nodifi.dat.test/api/v1/lenders/4/lender-submissions"
+				}
+			}
+		}
+	}
+}

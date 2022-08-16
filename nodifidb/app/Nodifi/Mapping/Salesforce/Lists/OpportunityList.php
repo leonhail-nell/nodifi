@@ -4,6 +4,7 @@ namespace App\Nodifi\Mapping\Salesforce\Lists;
 
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 use App\Models\Application\Application;
+use App\Models\Application\Lender;
 use App\Nodifi\Mapping\Salesforce\ApplicationData;
 
 class OpportunityList
@@ -55,6 +56,8 @@ class OpportunityList
 
         [$has_owner_occupied, $has_investment_prop] = $this->getProp($asset_list, $residential_situation);
 
+        $lender = Lender::fromQuoteAlgorithmSlug($attributes['selected-lender-quote-algorithm-slug']);
+
         return [
             'opportunity' => [
                 'attributes' => [
@@ -62,8 +65,8 @@ class OpportunityList
                 ],
                 'Has_Investment_Prop__c'            =>      $has_investment_prop,
                 'Has_Owner_Occupied__c'             =>      $has_owner_occupied,
-                'Required_Loan_Amount__c'           =>      $attributes['lead-loan-amount'],
-                'Hub_Lender_Selected__c'            =>      $attributes['quoted-lender-selected'],
+                'Required_Loan_Amount__c'           =>      $attributes['requested-required-loan-amount'],
+                'Hub_Lender_Selected__c'            =>      $lender ? $lender->name : null,
                 'Client_Ideal_Repayment__c'         =>      $attributes['budgeted-payment-amount'],
                 'Requested_Payment_Frequency__c'    =>      $attributes['requested-payment-frequency'],
                 'Hub_Term_months__c'                =>      $attributes['quoted-term-months'],

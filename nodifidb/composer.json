@@ -40,6 +40,7 @@
         "mockery/mockery": "^1.0",
         "nunomaduro/collision": "^3.0",
         "phpunit/phpunit": "^8.5",
+        "sixlive/laravel-json-schema-assertions": "^2.0",
         "spatie/phpunit-snapshot-assertions": "^4.2",
         "wpb/string-blade-compiler": "^6.0"
     },

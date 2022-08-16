@@ -3,7 +3,7 @@
 namespace App\Http\Helpers;
 
 use App\Http\Controllers\EmailController;
-use App\Http\Helpers\CommonHelpers;
+use App\Models\Application\Lender;
 use App\Models\Application\Term;
 use App\Models\Flex\FlowStatus;
 
@@ -61,7 +61,6 @@ class LenderHelpers
                             $termList[] = $t->slug;
                         }
                     }
-                   
                 }
             }
 

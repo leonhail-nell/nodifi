@@ -120,6 +120,24 @@ return [
                 'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
             ],
             [
+                'page'           => 'resource-lenders',
+                'plural'         => 'lenders',
+                'singular'       => 'lender',
+                'build-examples' => ['get-all', 'get-one'],
+            ],
+            [
+                'page'           => 'resource-lender-quote-algorithms',
+                'plural'         => 'lender-quote-algorithms',
+                'singular'       => 'lender-quote-algorithm',
+                'build-examples' => ['get-all', 'get-one'],
+            ],
+            [
+                'page'           => 'resource-lender-submissions',
+                'plural'         => 'lender-submissions',
+                'singular'       => 'lender-submission',
+                'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
+            ],
+            [
                 'page'           => 'resource-liabilities',
                 'plural'         => 'liabilities',
                 'singular'       => 'liability',
@@ -221,6 +239,18 @@ return [
                 'singular'       => 'file-note',
                 'build-examples' => ['post', 'get-all', 'get-one'],
             ],
+            [
+                'page'           => 'resource-assisters',
+                'plural'         => 'assisters',
+                'singular'       => 'assister',
+                'build-examples' => ['post', 'get-all', 'get-one'],
+            ],
+            [
+                'page'           => 'resource-assister-submissions',
+                'plural'         => 'assister-submissions',
+                'singular'       => 'assister-submission',
+                'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
+            ],
         ],
 
         'menu' => [
@@ -292,6 +322,14 @@ return [
                         'url'   => 'resource-assets',
                     ],
                     [
+                        'label' => 'Assisters',
+                        'url'   => 'resource-assisters',
+                    ],
+                    [
+                        'label' => 'Assister Submissions',
+                        'url'   => 'resource-assister-submissions',
+                    ],
+                    [
                         'label' => 'Bids',
                         'url'   => 'resource-bids',
                     ],
@@ -342,6 +380,18 @@ return [
                     [
                         'label' => 'Leads',
                         'url'   => 'resource-leads',
+                    ],
+                    [
+                        'label' => 'Lenders',
+                        'url'   => 'resource-lenders',
+                    ],
+                    [
+                        'label' => 'Lender Quote Algorithms',
+                        'url'   => 'resource-lender-quote-algorithms',
+                    ],
+                    [
+                        'label' => 'Lender Submissions',
+                        'url'   => 'resource-lender-submissions',
                     ],
                     [
                         'label' => 'Liabilities',
@@ -525,6 +575,12 @@ return [
 
         'picklist-mapping' => [
 
+            'Application' => [
+                'target' => 'application_targets',
+                'status' => 'application_statuses',
+                'stage'  => 'application_stages'
+            ],
+            
             'Addresses' => [
                 'state'   => 'states',
                 'country' => 'countries',
@@ -541,6 +597,7 @@ return [
 
             'Calculations' => [
                 'application_type' => 'application_types',
+                'app_loan_types' => 'app_loan_types',
             ],
 
             'Businesses' => [
@@ -591,6 +648,10 @@ return [
                 'finance_for_business_purposes' => 'boolean',
                 'lender_plenti_customer_reason'               => 'lenders.plenti.customer_reason',
                 'lender_plenti_customer_paid_method_when_loan_due' => 'lenders.plenti.customer_paid_method_when_loan_due',
+                'actual_payment_frequency'   => 'limited_frequencies',
+                'requested_payment_terms'   => 'payment_terms',
+                'actual_payment_terms'   => 'payment_terms',
+                'quoted_payment_terms'   => 'payment_terms',
             ],
 
             'Occupancies' => [

@@ -162,7 +162,7 @@ class ApplicationToUnbounceFileNote extends ApplicationData
             ],
 
             'QUOTED LENDER INFORMATION' => [
-                'quoted-lender-selected'        => 'Lender Selected',
+                'selected-lender-quote-algorithm-slug' => 'Lender Selected',
                 'quoted-term-months'            => 'Term',
                 'quoted-monthly-payments'       => 'Monthly Payments',
                 'quoted-payment-terms'          => 'Payment Terms',

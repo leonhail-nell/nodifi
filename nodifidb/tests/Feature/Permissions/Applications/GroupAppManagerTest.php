@@ -3,6 +3,7 @@
 namespace Tests\Feature\Permissions\Applications;
 
 use App\Http\Helpers\JsonApi\Resources;
+use App\Models\Application\Application;
 use App\User;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
@@ -40,6 +41,7 @@ class GroupAppManagerTest extends TenantedTestCase
             ->assertStatus(201);
 
         $this->assertSame(1, Resources::getModel('applications')->count());
+        $this->assertNull(Resources::getModel('applications')->value('target'));
     }
 
     /** @test */
@@ -77,6 +79,7 @@ class GroupAppManagerTest extends TenantedTestCase
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->state('guest')->create([
             'group_id' => $this->actor->groups()->value('id'),
+            'target' => null,
         ]);
 
         $this
@@ -87,9 +90,10 @@ class GroupAppManagerTest extends TenantedTestCase
             ]))
             ->assertOk();
 
-        $this->assertTrue(
-            $application->whereHas('people', fn ($q) => $q->where('id', $person->id))->exists()
-        );
+        tap($application->fresh(), function (Application $application) use ($person) {
+            $this->assertNull($application->target);
+            $this->assertTrue($application->people->contains('id', $person->id));
+        });
     }
 
     /** @test */
@@ -101,6 +105,7 @@ class GroupAppManagerTest extends TenantedTestCase
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->state('owned')->create([
             'group_id' => $this->actor->groups()->value('id'),
+            'target' => null,
         ]);
 
         $this
@@ -111,9 +116,10 @@ class GroupAppManagerTest extends TenantedTestCase
             ]))
             ->assertOk();
 
-        $this->assertTrue(
-            $application->whereHas('people', fn ($q) => $q->where('id', $person->id))->exists()
-        );
+        tap($application->fresh(), function (Application $application) use ($person) {
+            $this->assertNull($application->target);
+            $this->assertTrue($application->people->contains('id', $person->id));
+        });
     }
 
     /** @test */

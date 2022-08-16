@@ -173,8 +173,14 @@ class Adapter extends BaseAdapter
         return $this->hasMany();
     }
 
-    protected function lenderSubs()
+    protected function assisterSubmissions()
     {
         return $this->hasMany();
     }
+    
+    protected function lenderSubmissions()
+    {
+        return $this->hasMany();
+    }
+
 }
