@@ -23,8 +23,6 @@ class MyAppsPhaseOneTest extends TenantedTestCase
             'requested_balloon' => null,
             'lead_loan_amount' => 35000.00,
             'requested_required_loan_amount' => null,
-            'quoted_broker_fee' => 1333.00,
-            'requested_broker_fee' => null 
         ]);
 
         $this->seed(MyAppsPhaseOnePatch::class);
@@ -34,7 +32,6 @@ class MyAppsPhaseOneTest extends TenantedTestCase
             $this->assertEquals('In Arrears', $loan->requested_payment_terms);
             $this->assertEquals(5000.00, $loan->requested_balloon);
             $this->assertEquals(35000.00, $loan->requested_required_loan_amount);
-            $this->assertEquals(1333.00, $loan->requested_broker_fee);
         });
     }
 
