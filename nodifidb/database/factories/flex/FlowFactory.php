@@ -19,9 +19,10 @@ $factory->state(Flow::class, 'flow-marketing', function (Faker $faker) {
     ];
 });
 
-$factory->state(Flow::class, 'b2c-consumer-flow-with-tag', fn () => [
-    'slug' => 'b2c-consumer-asset-4',
-])
+$factory
+    ->state(Flow::class, 'b2c-consumer-flow-with-tag', fn () => [
+        'slug' => 'b2c-consumer-asset-4',
+    ])
     ->afterCreatingState(Flow::class, 'b2c-consumer-flow-with-tag', function (Flow $flow) {
         $flow->tags()->save(
             FactoryHelpers::factory('tags')->state('invite')->make()
