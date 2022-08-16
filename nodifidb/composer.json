@@ -40,6 +40,7 @@
         "mockery/mockery": "^1.0",
         "nunomaduro/collision": "^3.0",
         "phpunit/phpunit": "^8.5",
+        "sixlive/laravel-json-schema-assertions": "^2.0",
         "spatie/phpunit-snapshot-assertions": "^4.2",
         "wpb/string-blade-compiler": "^6.0"
     },
@@ -91,6 +92,20 @@
         "test": [
             "Composer\\Config::disableProcessTimeout",
             "vendor/bin/phpunit"
+        ],
+        "test-chunk": [
+            "Composer\\Config::disableProcessTimeout",
+            "vendor/bin/phpunit tests/Unit",
+            "vendor/bin/phpunit tests/Feature/*.php",
+            "vendor/bin/phpunit tests/Feature/Api",
+            "vendor/bin/phpunit tests/Feature/Filtering",
+            "vendor/bin/phpunit tests/Feature/Initialisers",
+            "vendor/bin/phpunit tests/Feature/Permissions",
+            "vendor/bin/phpunit tests/Feature/Postman",
+            "vendor/bin/phpunit tests/Feature/Quotes",
+            "vendor/bin/phpunit tests/Feature/Regression",
+            "vendor/bin/phpunit tests/Feature/Services",
+            "vendor/bin/phpunit tests/Feature/SimpleKyc"
         ],
         "helpers": [
             "@php artisan ide-helper:generate",

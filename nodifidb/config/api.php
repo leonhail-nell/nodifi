@@ -597,6 +597,7 @@ return [
 
             'Calculations' => [
                 'application_type' => 'application_types',
+                'app_loan_types' => 'app_loan_types',
             ],
 
             'Businesses' => [
@@ -647,6 +648,10 @@ return [
                 'finance_for_business_purposes' => 'boolean',
                 'lender_plenti_customer_reason'               => 'lenders.plenti.customer_reason',
                 'lender_plenti_customer_paid_method_when_loan_due' => 'lenders.plenti.customer_paid_method_when_loan_due',
+                'actual_payment_frequency'   => 'limited_frequencies',
+                'requested_payment_terms'   => 'payment_terms',
+                'actual_payment_terms'   => 'payment_terms',
+                'quoted_payment_terms'   => 'payment_terms',
             ],
 
             'Occupancies' => [

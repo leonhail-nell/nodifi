@@ -4,7 +4,7 @@ namespace App\Models\Flex;
 
 use Illuminate\Database\Eloquent\Model;
 
-class FlexModel extends Model
+abstract class FlexModel extends Model
 {
     const PREFIX = 'flx';
 

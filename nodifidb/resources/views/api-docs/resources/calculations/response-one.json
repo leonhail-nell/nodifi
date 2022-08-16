@@ -6,7 +6,9 @@
             "application-type": "Consumer - Individual",
             "loan-amount": "55000",
             "primary-applicant-id": "1",
-            "primary-applicant-type": "people"
+            "primary-applicant-type": "people",
+            "primary-applicant-name": "John Smith and Jayne Doe",
+            "app-loan-type": "Consumer Asset"
         },
         "relationships": {
             "application": {

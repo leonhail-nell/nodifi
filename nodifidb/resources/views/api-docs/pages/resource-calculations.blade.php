@@ -8,7 +8,7 @@
 		<div class="item-content">
 
 			<h4>Description</h4>
-			<p>CRUD operations for the read-only {{ $data['resource']['plural'] }} resource. The values for this resource are populated from the application's data after the user runs the <code>calculate</code> service. Read more about that on the <a href="<?php echo url(config('api.docs.path').'/service-calculate') ?>">Calculate</a> page.</p>
+			<p>Read operations for the read-only {{ $data['resource']['plural'] }} resource. The values for this resource are populated from the application's data after the user runs the <code>calculate</code> service. Read more about that on the <a href="<?php echo url(config('api.docs.path').'/service-calculate') ?>">Calculate</a> page.</p>
 
 
 			<h4 class="pb-3">Attributes</h4>
@@ -38,16 +38,20 @@
 				         <td><span class="filter-example-request"><code>primary-applicant-type</code></span></td>
 				         <td><span class="filter-example-description">The type (resource) of the application's primary applicant</span></td>
 				      </tr>
-				      {{--
 					  <tr>
-				         <td><span class="filter-example-request"><code>primary-applicant-current-income-id</code></span></td>
-				         <td><span class="filter-example-description">The <code>incomes</code> record id of the application's primary applicant's current income</span></td>
+				         <td><span class="filter-example-request"><code>primary-applicant-name</code></span></td>
+				         <td><span class="filter-example-description">The name of the application's primary applicant. This is calculated from the primary person or primary business, depending on the application type</span></td>
 				      </tr>
 					  <tr>
-				         <td><span class="filter-example-request"><code>primary-applicant-secondary-income-id</code></span></td>
-				         <td><span class="filter-example-description">The <code>incomes</code>  record id of the application's secondary applicant's current income</span></td>
+				         <td><span class="filter-example-request"><code>app-loan-type</code></span></td>
+				         <td><span class="filter-example-description">Combined summary of the application type and loan type.
+						 <span class="resource-description">		
+						 <br>
+								Possible values are:
+
+								@include('api-docs.bits.resource-enum-list', ['enumValues' => config('values.app_loan_types')])
+						 </span></td>
 				      </tr>
-				      --}}
 					</tbody>
 			    </table>
 			 </div>

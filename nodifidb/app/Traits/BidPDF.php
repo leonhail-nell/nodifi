@@ -555,8 +555,8 @@ trait BidPDF
         $return_data['Why this Lender?'] = $bid->why_this_lender;
         $return_data['Budgeted Payment Amount'] = '$ '.number_format($loan->budgeted_payment_amount, 2);
         $return_data['Repayment Frequency'] = $loan->requested_payment_frequency;
-        $return_data['Preferred Loan Term'] = $loan->quoted_term_months.' months';
-        $return_data['Balloon Amount'] = '$ '.number_format($loan->quoted_balloon, 2);
+        $return_data['Preferred Loan Term'] = $loan->requested_term_months.' months';
+        $return_data['Balloon Amount'] = '$ '.number_format($loan->requested_balloon, 2);
         $return_data['Additional Payments'] = $bid->client_additional_payments;
         $return_data['When do you need the money/vehicle'] = $bid->client_settlement;
         $return_data['Private sale/dealership sale'] = $loan->sale_type;

@@ -634,6 +634,12 @@ return [
         'Unsecured',
         'Novated Lease',
     ],
+    'app_loan_types' => [
+        'Commercial Asset',
+        'Consumer Asset',
+        'Business Funding',
+        'Personal Loan'
+    ],
     'forms' => [
         'Start Quote',
         // 'Quick Quote',
@@ -651,13 +657,13 @@ return [
         'Commercial Asset',
     ],
     'preferred_loan_terms' => [
-        '12',
-        '24',
-        '36',
-        '48',
-        '60',
-        '72',
-        '84',
+        12,
+        24,
+        36,
+        48,
+        60,
+        72,
+        84,
     ],
     'payment_terms' => [
         'In Arrears',
@@ -908,6 +914,5 @@ return [
         'Lost',
         'Referred Out',
         'Committed Rework Required'
-    ],
-    
+    ]
 ];
