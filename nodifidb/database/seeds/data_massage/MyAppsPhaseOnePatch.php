@@ -59,6 +59,7 @@ class MyAppsPhaseOnePatch extends Seeder
             'requested_payment_terms'               => DB::raw('quoted_payment_terms'),
             'requested_balloon'                     => DB::raw('quoted_balloon'),
             'requested_required_loan_amount'        => DB::raw('lead_loan_amount'),
+            'requested_broker_fee'                  => DB::raw('quoted_broker_fee'),
         ]);
 
         $loans = Loan::whereIn('quoted_lender_selected', array_keys($this->map))->get();
