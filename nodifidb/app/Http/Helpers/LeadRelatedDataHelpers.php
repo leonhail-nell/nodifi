@@ -866,32 +866,5 @@ class LeadRelatedDataHelpers
             return $submissionType;
         }
     }
-
-    public static function getReferralType(Application $application): string
-    {
-        if ($application->leads()->where('form', 'Tick n Flick')->exists()) {
-            return 'Tick n Flick';
-        }
-
-        if ($application->hybrid_tnf == 1) {
-            return 'Hybrid';
-        }
-
-        return 'Co-Pilot';
-    }
-
-    public static function getLeadLoanType(Lead $lead) : string
-    {
-        if ($lead->loan_type == 'Unsecured') {
-            
-            if ($lead->finance_for_business_purposes == 'Yes') {
-                return 'Business Funding';
-            } else {
-                return 'Unsecured Personal Loan';
-            }
-        }
-            
-        return $lead->loan_type;
-    }
   
 }
