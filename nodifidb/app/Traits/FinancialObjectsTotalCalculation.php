@@ -17,7 +17,7 @@ trait FinancialObjectsTotalCalculation
      * Frequency value in years then divide into 12 to get the monthly value.
      * see getMonthlyValue function.
      */
-    protected static array $frequencyValue = [
+    protected array $frequencies = [
         'Annual' => 1,
         'Fortnightly' => 26,
         'Weekly' => 52,
@@ -25,74 +25,39 @@ trait FinancialObjectsTotalCalculation
 
     /**
      * Convert the payment into Monthly.
-     *
-     * @param $paymentAmount - decimal
-     * @param $frequency - string
-     * @return float
      */
-    private static function getMonthlyValue(float $paymentAmount, string $frequency): float
+    private function getMonthlyValue(float $paymentAmount, string $frequency): float
     {
-        return ($frequency === 'Monthly') ? $paymentAmount : ($paymentAmount * self::$frequencyValue[$frequency]) / 12;
+        if($frequency === 'Monthly'){
+            return $paymentAmount;
+        }
+        
+        return ($paymentAmount * $this->frequencies[$frequency]) / 12;
     }
 
     /**
-     * Total current/secondary income of each App\Models\Application\Person.
-     *
-     * @param $incomes - Collection of App\Models\Application\Income
-     * @return array
+     * Total current/secondary income.
      */
-    public static function getTotalIncome(Collection $incomes): array
+    public function getTotalIncome(Collection $incomes): float
     {
-        return $incomes->where('income_situation', '<>', 'Previous')
-                    ->mapToGroups(function ($item, $key) {
-                        $personName = $item->people()->first()->first_name.' '.$item->people()->first()->last_name;
-
-                        return [
-                           $personName.' Income' => $item->net_monthly_amount,
-                       ];
-                    })
-                    ->map(function ($item, $key) {
-                        return $item->sum();
-                    })->toArray();
+        return $incomes->where('income_situation', '<>', 'Previous')->sum('net_monthly_amount');
     }
 
     /**
      * Total monthly expenses.
-     *
-     * @param $expenses - Collection of App\Models\Application\Expense
-     * @return float
      */
-    public static function getTotalExpenses(Collection $expenses): float
+    public function getTotalExpenses(Collection $expenses): float
     {
-        return $expenses->map(function ($item, $key) {
-            return self::getMonthlyValue($item->payment_amount, $item->payment_frequency);
-        })->sum();
+        return $expenses->sum(fn ($item) => $this->getMonthlyValue($item->payment_amount, $item->payment_frequency));
     }
 
-    /**
-     * Total assets.
-     *
-     * @param $assets - Collection of App\Models\Application\Asset
-     * @return float
-     */
-    public static function getTotalAssets(Collection $assets): float
+    public function getTotalAssets(Collection $assets): float
     {
-        return $assets->map(function ($item, $key) {
-            return $item->asset_value;
-        })->sum();
+        return $assets->sum('asset_value');
     }
 
-    /**
-     * Total liabilities.
-     *
-     * @param $liabilities - Collection of App\Models\Application\Liability
-     * @return float
-     */
-    public static function getTotalLiabilities(Collection $liabilities): float
+    public function getTotalLiabilities(Collection $liabilities): float
     {
-        return $liabilities->where('to_be_paid_out', 'No')
-                           ->map(function ($item, $key) {
-                               return $item->amount_owing;
-                           })->sum();
+        return $liabilities->where('to_be_paid_out', 'No')->sum('amount_owing');
     }
 }
