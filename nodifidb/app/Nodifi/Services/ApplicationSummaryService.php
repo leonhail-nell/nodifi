@@ -5,8 +5,6 @@ namespace App\Nodifi\Services;
 use App\Models\Application\Application;
 use App\Nodifi\Service;
 use App\Traits\FinancialObjectsTotalCalculation;
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Validation\Rule;
 
 class ApplicationSummaryService extends Service
 {
@@ -18,9 +16,7 @@ class ApplicationSummaryService extends Service
 
     protected function runService()
     {
-        $this->validate();
-
-        $this->application = Application::find($this->data('data.application-id'));
+        $this->application = Application::findOrFail($this->data('data.application-id'));
 
         abort_if(
             $this->application->isCommercial(),
@@ -36,31 +32,33 @@ class ApplicationSummaryService extends Service
 
         $totalAssets = $this->getTotalAssets($this->application->assets()->has('kind')->get());
         $totalLiabilities = $this->getTotalLiabilities($this->application->liabilities()->has('kind')->get());
-
+        
+        $totalIncome = $this->application->people()->get()->mapWithKeys(function ($item) {
+            return [$item->first_name.' '.$item->last_name => $this->getTotalIncome($item->incomes()->has('kind')->get())];
+        })->toArray();
+        
         $this->responseData = [
-            'total-income' => $this->getTotalIncome($this->application->getResourceHasPeopleParentParts('incomes', ['people'])),
+            'total-income' => $totalIncome,
             'total-expenses' => [
-                'general-expense' => $this->getTotalExpenses($this->application->expenses()->has('kind')->doesnthave('liabilities')->get()),
-                'financial-expense' => $this->getTotalExpenses($this->application->expenses()->has('kind')
-                                                                                             ->whereHas('liabilities', fn ($query) => $query->has('kind'))
-                                                                                             ->get()),
+                'general-expense' => $this->totalGeneralExpenses(),
+                'financial-expense' => $this->totalFinancialExpenses(),
             ],
-            'total-surplus' => $this->application->loan->actual_monthly_payments ?? 0,
+            'total-surplus' => data_get($this->application, 'loan.actual_monthly_payments') ?: 0,
             'total-assets' => $totalAssets,
             'total-liabilities' => $totalLiabilities,
             'total-net-position' => ($totalAssets - $totalLiabilities),
         ];
     }
-
-    private function validate()
+    
+    private function totalGeneralExpenses()
     {
-        Validator::make($this->data('data'), [
-            'application-id' => [
-                'required',
-                Rule::exists(Application::class, 'id'),
-            ],
-        ])->validate();
-
-        return $this;
+        return $this->getTotalExpenses($this->application->expenses()->has('kind')->doesnthave('liabilities')->get());
+    }
+    
+    private function totalFinancialExpenses()
+    {
+        return $this->getTotalExpenses($this->application->expenses()->has('kind')
+                                            ->whereHas('liabilities', fn ($query) => $query->has('kind'))
+                                            ->get());
     }
 }
