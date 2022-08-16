@@ -28,7 +28,7 @@ $factory->state(Liability::class, 'with-application', fn () => [
     'application_id' => FactoryHelpers::factory('applications'),
 ]);
 
-$factory->state(Liability::class, 'credit-card', fn () => [
+$factory->state(Liability::class, 'mortgage-investment', fn () => [
     'kind_id' => LiabilityEnum::mortgageInvestment()->value,
     'amount_owing' => 99000,
     'to_be_paid_out' => 'No',

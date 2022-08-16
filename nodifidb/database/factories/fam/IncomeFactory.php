@@ -31,7 +31,6 @@ $factory->define(Income::class, function (Faker $faker) {
         'job_title'                         => $faker->name,
         'nature_of_business'                => $faker->name,
         'net_income'                        => $faker->randomFloat(),
-        'net_monthly_amount'                => $faker->randomFloat(),
         'net_standard_pay'                  => $faker->randomFloat(),
         'no_income_reason'                  => $faker->randomElement(config('values.no_income_reasons')),
         'other_benefit_description'         => $faker->sentence(),
@@ -55,7 +54,13 @@ $factory->state(Income::class, 'with-application', fn () => [
 ]);
 
 $factory->state(Income::class, 'consumer-individual', fn () => [
-    'kind_id' => '12-28',
+    'kind_id' => IncomeEnum::paygEmployment()->value,
+    'income_situation' => 'Current',
+    'net_monthly_amount' => 12345,
+]);
+
+$factory->state(Income::class, 'current-payg-employment', fn () => [
+    'kind_id' => IncomeEnum::paygEmployment()->value,
     'income_situation' => 'Current',
     'net_monthly_amount' => 12345,
 ]);

@@ -547,6 +547,23 @@ $factory
         $expense2->people()->attach($primaryPerson);
         $expense2->liabilities()->attach($liability2);
         $expense2->save();
+        
+        /** @var \App\Models\Application\Expense $expense3 */
+        $expense3 = $application->expenses()->save(
+            FactoryHelpers::factory('expenses')->state('living-expenses')->make()
+        );
+
+        $expense3->people()->attach($primaryPerson);
+        $expense3->people()->attach($secondaryPerson);
+        $expense3->save();
+        
+        /** @var \App\Models\Application\Expense $expense4 */
+        $expense4 = $application->expenses()->save(
+            FactoryHelpers::factory('expenses')->state('fuel-card')->make()
+        );
+
+        $expense4->people()->attach($primaryPerson);
+        $expense4->save();
 
         $application->purchases()->save(
             FactoryHelpers::factory('purchases')->make()
@@ -642,12 +659,8 @@ $factory
         ], false))->run();
     });
 
-    $factory
-    ->state(Application::class, 'with-financial-objects-without-related-kinds', function () {
-        return [
-            'group_id' => Resources::getModel('groups')->first(),
-        ];
-    })
+$factory
+    ->state(Application::class, 'with-financial-objects-without-related-kinds', fn () => [])
     ->afterCreatingState(Application::class, 'with-financial-objects-without-related-kinds', function (Application $application, Faker $faker) {
         /** @var \App\Models\Application\Loan $loan */
         $loan = $application->loan()->save(
