@@ -4,7 +4,6 @@ namespace App\Http\Helpers;
 
 use App\Http\Controllers\SalesforceDataController;
 use App\Models\Application\Application;
-use App\Models\Application\Lead;
 use Illuminate\Support\Facades\Log;
 
 class LeadRelatedDataHelpers
@@ -866,5 +865,4 @@ class LeadRelatedDataHelpers
             return $submissionType;
         }
     }
-  
 }
