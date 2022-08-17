@@ -8,6 +8,7 @@ use App\Nodifi\Service;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
+use App\Nodifi\Enum\Values\Form;
 
 class LeadExpandService extends Service
 {
@@ -115,8 +116,8 @@ class LeadExpandService extends Service
 
     private function mapLeadDataToFam($lead, $application, $appType)
     {
-       // * Update Application Status and Stage if Scenario --------------------------------------------------------
-        if($lead->form == 'Scenario'){
+        // * Update Application Status and Stage if Scenario --------------------------------------------------------
+        if (optional(Form::tryFrom($lead->form))->isScenario()) {
             $application->update([
                 'status' => ApplicationStatus::draft(),
                 'stage' => ApplicationStage::active(),
