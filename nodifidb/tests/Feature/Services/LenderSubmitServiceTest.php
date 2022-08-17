@@ -468,10 +468,16 @@ class LenderSubmitServiceTest extends TenantedTestCase
             ->assertStatus(422);
 
         $this->assertTrue($application->lenderSubmissions()->doesntExist());
+
         EnumAssertions::assertSameEnum(ApplicationStage::active(), $application->fresh()->stage);
 
         Event::assertNotDispatched(TriggeredService::class);
         Bus::assertNotDispatched(LenderSubmitApplication::class);
+
+        tap($application->fresh(), function (Application $application) {
+            EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
+            EnumAssertions::assertSameEnum(ApplicationStage::active(), $application->stage);
+        });
     }
 
     /** @test */
