@@ -207,7 +207,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_cannot_submit_lender_application_when_lender_does_not_exists()
+    public function it_cannot_submit_lender_application_when_lender_does_not_exist()
     {
         Event::fake(TriggeredService::class);
         Bus::fake(LenderSubmitApplication::class);
