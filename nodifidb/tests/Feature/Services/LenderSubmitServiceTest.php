@@ -350,7 +350,10 @@ class LenderSubmitServiceTest extends TenantedTestCase
         Bus::fake(LenderSubmitApplication::class);
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->state('with-loan-selected-lender-now-finance')->create();
+        $application = FactoryHelpers::factory('applications')->state('with-loan-selected-lender-now-finance')->create([
+            'status' => null,
+            'stage' => null,
+        ]);
 
         $this
             ->postJson(route('run-service', 'lender-submit'), [
