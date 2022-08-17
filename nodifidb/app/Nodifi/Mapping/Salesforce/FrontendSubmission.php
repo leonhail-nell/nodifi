@@ -75,8 +75,8 @@ class FrontendSubmission
         if (blank($date)) {
             return null;
         }
-        Date::parse($date, 'Australia/Adelaide')->toDateTimeString();
-        return date('Y-m-d\TH:i:sP', strtotime($date));
+
+        return Date::parse($date, 'Australia/Adelaide')->format('Y-m-d\TH:i:sP');
     }
 
     private function decodeMetaData()
