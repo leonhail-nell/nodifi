@@ -79,8 +79,6 @@ class AssisterSubmitService extends ApplicationSubmitService
                 request()->ip(),
                 $user->token()->client->id ?? null
             );
-
-            return;
         }
     }
 
