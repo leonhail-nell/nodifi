@@ -49,7 +49,7 @@ class AssisterSubmitService extends ApplicationSubmitService
 
     protected function submit(): void
     {
-        $this->application->target = ApplicationTarget::assister()->value;
+        $this->application->target = ApplicationTarget::assister();
         $this->application->save();
         $this->application->fresh();
 
