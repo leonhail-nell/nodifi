@@ -15,6 +15,7 @@ use App\Events\Lead\Created as LeadCreated;
 use App\Models\Mail\SendMail;
 use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Facades\SmsSender;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Mail;
 use App\Jobs\Salesforce\LeadCompleted;
@@ -43,17 +44,29 @@ class LeadCompletedTest extends TenantedTestCase
      * @test
      * @dataProvider leadFormTypeProvider
      */
-    public function it_will_push_to_salesforce_if_lead_is_created(string $formTye)
+    public function it_will_push_to_salesforce_if_lead_is_created(string $formType)
     {
         $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
 
         $application = FactoryHelpers::factory('applications')->state('target-assister')->create();
 
-        $application->leads()->save(
-            FactoryHelpers::factory('leads')->state($formTye)->make()
-        );
-
-        event(new LeadCreated($application->leads->first()));
+        $this
+            ->withResourceType('leads')
+            ->doCreate([
+                'type' => 'leads',
+                'attributes' => [
+                    'form' => $formType,
+                ],
+                'relationships' => [
+                    'application' => [
+                        'data' => [
+                            'type' => 'applications',
+                            'id' => (string) $application->getKey(),
+                        ],
+                    ],
+                ],
+            ])
+            ->assertStatus(Response::HTTP_CREATED);
 
         $this->assertEquals(1, $application->eventlogs()->where('event_id', EventModel::where('name', 'leads.created')->value('id'))->count());
 
@@ -80,9 +93,8 @@ class LeadCompletedTest extends TenantedTestCase
 
     public function leadFormTypeProvider(): iterable
     {
-        yield 'Tick N Flick' => ['tick-n-flick'];
-        yield 'Quick Quote' => ['quick-quote'];
-        yield 'Start Quote' => ['start-quote'];
+        yield 'Start Quote' => ['Start Quote'];
+        yield 'Tick N Flick' => ['Tick n Flick'];
     }
 
     /**
@@ -94,11 +106,23 @@ class LeadCompletedTest extends TenantedTestCase
 
         $application = FactoryHelpers::factory('applications')->create();
 
-        $application->leads()->save(
-            FactoryHelpers::factory('leads')->state('scenario')->make()
-        );
-
-        event(new LeadCreated($application->leads->first()));
+        $this
+            ->withResourceType('leads')
+            ->doCreate([
+                'type' => 'leads',
+                'attributes' => [
+                    'form' => Form::scenario(),
+                ],
+                'relationships' => [
+                    'application' => [
+                        'data' => [
+                            'type' => 'applications',
+                            'id' => (string) $application->getKey(),
+                        ],
+                    ],
+                ],
+            ])
+            ->assertStatus(Response::HTTP_CREATED);
 
         $this->assertEquals(1, $application->eventlogs()->where('event_id', EventModel::where('name', 'leads.created')->value('id') )->count());
 
@@ -126,22 +150,34 @@ class LeadCompletedTest extends TenantedTestCase
      * @test
      * @dataProvider leadFormTypeProvider
      */
-    public function it_will_dispatch_the_correct_job_if_lead_is_created(string $formTye)
+    public function it_will_dispatch_the_correct_job_if_lead_is_created(string $formType)
     {
         Bus::fake(LeadCompleted::class);
 
         $application = FactoryHelpers::factory('applications')->create();
 
-        $application->leads()->save(
-            FactoryHelpers::factory('leads')->state($formTye)->make()
-        );
-
-        event(new LeadCreated($application->leads->first()));
+        $this
+            ->withResourceType('leads')
+            ->doCreate([
+                'type' => 'leads',
+                'attributes' => [
+                    'form' => $formType,
+                ],
+                'relationships' => [
+                    'application' => [
+                        'data' => [
+                            'type' => 'applications',
+                            'id' => (string) $application->getKey(),
+                        ],
+                    ],
+                ],
+            ])
+            ->assertStatus(Response::HTTP_CREATED);
 
         $this->assertEquals(1, $application->eventlogs()->where('event_id', 4)->count());
 
         Bus::assertDispatched(LeadCompleted::class, function (LeadCompleted $job) use ($application) {
-           return $job->application->is($application);
+            return $job->application->is($application);
         });
 
     }
