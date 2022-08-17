@@ -172,8 +172,8 @@ class Lead extends Model
         return 'Co-Pilot';
     }
 
-    public function scopeForm($query, Form $form): void
+    public function scopeForm($query, ?Form $form): void
     {
-        $query->where('form', $form->value);
+        $query->unless(is_null($form), fn ($q) => $q->where('form', $form->value));
     }
 }

@@ -2,6 +2,7 @@
 
 namespace Tests\Unit;
 
+use App\Http\Helpers\JsonApi\Resources;
 use App\Nodifi\Enum\Values\Form;
 use Spatie\Enum\Phpunit\EnumAssertions;
 use Tests\Concerns\FactoryHelpers;
@@ -80,8 +81,21 @@ class LeadTest extends TenantedTestCase
     */
     public function it_identifies_lead_forms()
     {
-        $lead = FactoryHelpers::factory('leads')->state('tick-n-flick')->create();
+        FactoryHelpers::factory('leads')->state('tick-n-flick')->create();
 
-        EnumAssertions::assertSameEnumValue(Form::tickNFlick(), $lead->form(Form::tickNFlick())->first()->form);
+        EnumAssertions::assertSameEnumValue(
+            Form::tickNFlick(),
+            Resources::getModel('leads')->form(Form::tickNFlick())->first()->form
+        );
+    }
+
+    /** @test */
+    public function it_handles_empty_form_state()
+    {
+        $lead = FactoryHelpers::factory('leads')->create([
+            'form' => null,
+        ]);
+
+        $this->assertSame(1, Resources::getModel('leads')->form($lead->form)->count());
     }
 }
