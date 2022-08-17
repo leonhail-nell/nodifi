@@ -3,6 +3,7 @@
 namespace Tests\Unit;
 
 use App\Nodifi\Enum\Values\Form;
+use Spatie\Enum\Phpunit\EnumAssertions;
 use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
@@ -81,6 +82,6 @@ class LeadTest extends TenantedTestCase
     {
         $lead = FactoryHelpers::factory('leads')->state('tick-n-flick')->create();
 
-        return $this->assertSame(Form::tickNFlick()->value, $lead->form(Form::tickNFlick())->first()->form);
+        EnumAssertions::assertSameEnumValue(Form::tickNFlick(), $lead->form(Form::tickNFlick())->first()->form);
     }
 }
