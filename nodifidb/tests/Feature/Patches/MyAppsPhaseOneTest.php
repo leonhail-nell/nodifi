@@ -23,7 +23,6 @@ class MyAppsPhaseOneTest extends TenantedTestCase
             'requested_balloon' => null,
             'lead_loan_amount' => 35000.00,
             'requested_required_loan_amount' => null,
-            'quoted_lender_selected' => 'Liberty'
         ]);
 
         $this->seed(MyAppsPhaseOnePatch::class);
