@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Api\Contracts;
 
+use App\Models\Application\Application;
 use BadMethodCallException;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
@@ -57,20 +58,16 @@ class ApplicationTest extends TenantedTestCase
     public function it_identifies_invalid_target_enum_value()
     {
         /* @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->create([
+        $application = tap(FactoryHelpers::factory('applications')->make()->setRawAttributes([
             'target' => 'Invalid',
-        ]);
+        ]), fn (Application $application) => $application->save());
 
         $this->expectException(BadMethodCallException::class);
 
-        // $this->withoutExceptionHandling();
-
         $this
+            ->withoutExceptionHandling()
             ->withResourceType('applications')
-            ->doRead($application->getKey())
-            ->assertOk()
-            ->assertFetchedOne($application)
-            ->assertJsonSchema('schemas/application.show.json');
+            ->doRead($application->getKey());
     }
 
     /**
