@@ -106,7 +106,7 @@
                         null
                     ]
                 },
-                "credit-office-name": {
+                "credit-officer-name": {
                     "type": ["string", "null"]
                 },
                 "settlement-officer-name": {

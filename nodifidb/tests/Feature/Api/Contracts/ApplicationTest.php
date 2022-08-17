@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Api\Contracts;
 
+use BadMethodCallException;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
 use PHPUnit\Framework\AssertionFailedError;
@@ -60,7 +61,9 @@ class ApplicationTest extends TenantedTestCase
             'target' => 'Invalid',
         ]);
 
-        $this->expectException(AssertionFailedError::class);
+        $this->expectException(BadMethodCallException::class);
+
+        // $this->withoutExceptionHandling();
 
         $this
             ->withResourceType('applications')
