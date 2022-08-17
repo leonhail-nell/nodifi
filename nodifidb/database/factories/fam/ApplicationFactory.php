@@ -19,7 +19,7 @@ $factory->define(Application::class, function (Faker $faker) {
         'guid' => $faker->uuid,
         'group_id' => factory(Group::class),
         'owner_user_id' => null,
-        'target' => $faker->randomElement(config('values.application_targets')),
+        'target' => null,
         'status' => $faker->randomElement(config('values.application_statuses')),
         'stage' => $faker->randomElement(config('values.application_stages')),
     ];
