@@ -6,7 +6,6 @@ use App\Models\Application\Application;
 use BadMethodCallException;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
-use PHPUnit\Framework\AssertionFailedError;
 use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
@@ -93,18 +92,19 @@ class ApplicationTest extends TenantedTestCase
     public function it_identifies_invalid_status_enum_value()
     {
         /* @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->create([
-            'status' => 'Invalid',
-        ]);
+        $application = tap(
+            FactoryHelpers::factory('applications')->create(),
+            fn (Application $application) => $application->setRawAttributes([
+                'status' => 'Invalid',
+            ])->save()
+        );
 
-        $this->expectException(AssertionFailedError::class);
+        $this->expectException(BadMethodCallException::class);
 
         $this
+            ->withoutExceptionHandling()
             ->withResourceType('applications')
-            ->doRead($application->getKey())
-            ->assertOk()
-            ->assertFetchedOne($application)
-            ->assertJsonSchema('schemas/application.show.json');
+            ->doRead($application->getKey());
     }
 
     /**
@@ -130,18 +130,19 @@ class ApplicationTest extends TenantedTestCase
     public function it_identifies_invalid_stage_enum_value()
     {
         /* @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->create([
-            'stage' => 'Invalid',
-        ]);
+        $application = tap(
+            FactoryHelpers::factory('applications')->create(),
+            fn (Application $application) => $application->setRawAttributes([
+                'stage' => 'Invalid',
+            ])->save()
+        );
 
-        $this->expectException(AssertionFailedError::class);
+        $this->expectException(BadMethodCallException::class);
 
         $this
+            ->withoutExceptionHandling()
             ->withResourceType('applications')
-            ->doRead($application->getKey())
-            ->assertOk()
-            ->assertFetchedOne($application)
-            ->assertJsonSchema('schemas/application.show.json');
+            ->doRead($application->getKey());
     }
 
     /** @test */
