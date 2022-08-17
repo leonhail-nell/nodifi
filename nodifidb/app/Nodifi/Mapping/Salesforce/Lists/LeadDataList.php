@@ -5,6 +5,7 @@ namespace App\Nodifi\Mapping\Salesforce\Lists;
 use App\Http\Controllers\SalesforceDataController;
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 use App\Models\Application\Application;
+use App\Nodifi\Enum\Values\Form;
 use App\Nodifi\Mapping\Salesforce\ApplicationData;
 
 class LeadDataList
@@ -213,7 +214,7 @@ class LeadDataList
 
         // $isTickNFlick = $this->app->leads()->where('form', "Tick n Flick")->exists();
         // $nod_submission_type = ($isTickNFlick) ? "Lead" : "Full Application";
-        $isPMC = $this->app->leads()->where('form', 'Price My Car')->exists();
+        $isPMC = $this->app->leads()->form(Form::priceMyCar())->exists();
         $nod_submission_type = Helpers::setSubmissionType($this->app);
 
         $commitments = $this->app->commitments()->get();
