@@ -13,10 +13,6 @@ class LeadExpandService extends Service
 {
     protected $name = 'expand';
 
-    // templates path
-    const TEMPLATE_PATH_WINDOWS = 'App\Http\Templates';
-    const TEMPLATE_PATH_LINUX = 'app/Http/Templates';
-
     const LEAD_REQUIRED_FIELDS = [
         'application_type',
         'loan_type',
