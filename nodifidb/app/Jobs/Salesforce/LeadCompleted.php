@@ -62,7 +62,7 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
         } catch (Throwable $e) {
 
             Log::error('Salesforce data push failed', [
-                'error' => $e,
+                'error' => $e->getMessage(),
                 'application' => $this->application->id,
             ]);
         }
