@@ -2,29 +2,29 @@
 
 namespace Tests\Feature\Jobs\Salesforce;
 
+use App\Events\Lead\Created as LeadCreated;
 use App\Http\Controllers\SalesforceDataController;
+use App\Jobs\Salesforce\LeadCompleted;
+use App\Jobs\Salesforce\ScenarioCompleted;
 use App\Models\Application\Application;
 use App\Models\Application\AssisterSubmission;
+use App\Models\Application\Event as EventModel;
+use App\Models\Mail\SendMail;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
+use App\Nodifi\Enum\Values\ApplicationTarget;
+use App\Nodifi\Enum\Values\Form;
+use App\Nodifi\Facades\SmsSender;
+use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
+use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Bus;
+use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Mail;
+use Laravel\Passport\Passport;
 use Spatie\Enum\Phpunit\EnumAssertions;
 use Tests\Concerns\FactoryHelpers;
 use Tests\Fakes\Nodifi\Salesforce\FakeSalesforceController;
 use Tests\TenantedTestCase;
-use App\Events\Lead\Created as LeadCreated;
-use App\Models\Mail\SendMail;
-use App\Nodifi\Enum\Values\ApplicationTarget;
-use App\Nodifi\Facades\SmsSender;
-use Illuminate\Http\Response;
-use Illuminate\Support\Facades\Bus;
-use Illuminate\Support\Facades\Mail;
-use App\Jobs\Salesforce\LeadCompleted;
-use App\Jobs\Salesforce\ScenarioCompleted;
-use Illuminate\Support\Facades\Event;
-use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
-use Laravel\Passport\Passport;
-use App\Models\Application\Event as EventModel;
-use App\Nodifi\Enum\Values\Form;
 
 /**
  * @group Services
@@ -39,7 +39,7 @@ class LeadCompletedTest extends TenantedTestCase
 
         Passport::actingAs($this->resolveActor('admin'));
     }
-     
+
     /**
      * @test
      * @dataProvider leadFormTypeProvider
@@ -73,15 +73,13 @@ class LeadCompletedTest extends TenantedTestCase
         $this->assertEquals(1, $application->assisterSubmissions()->active()->count());
 
         tap($application->assisterSubmissions()->active()->first(), function (AssisterSubmission $assisterSubmission) {
-            
             $this->assertSame('fake-sf-Lead-id', $assisterSubmission->external_reference);
 
             $this->assertEqualsCanonicalizing([
                 'sf-lead' => 'fake-sf-Lead-id',
                 'sf-application-number' => 'fake-enquiry-number',
                 'sf-frontend-submission' => 'fake-sf-Frontend_Submission__c-id',
-            ],$assisterSubmission->external_data);
-
+            ], $assisterSubmission->external_data);
         });
 
         tap($application->fresh(), function (Application $application) {
@@ -124,20 +122,18 @@ class LeadCompletedTest extends TenantedTestCase
             ])
             ->assertStatus(Response::HTTP_CREATED);
 
-        $this->assertEquals(1, $application->eventlogs()->where('event_id', EventModel::where('name', 'leads.created')->value('id') )->count());
+        $this->assertEquals(1, $application->eventlogs()->where('event_id', EventModel::where('name', 'leads.created')->value('id'))->count());
 
         $this->assertEquals(1, $application->assisterSubmissions()->active()->count());
 
         tap($application->assisterSubmissions()->active()->first(), function (AssisterSubmission $assisterSubmission) {
-
             $this->assertSame('fake-sf-Case-id', $assisterSubmission->external_reference);
 
             $this->assertEqualsCanonicalizing([
                 'sf-case' => 'fake-sf-Case-id',
                 'sf-application-number' => 'fake-case-number',
                 'sf-frontend-submission' => 'fake-sf-Frontend_Submission__c-id',
-            ],$assisterSubmission->external_data);
-
+            ], $assisterSubmission->external_data);
         });
 
         tap($application->fresh(), function (Application $application) {
@@ -179,7 +175,6 @@ class LeadCompletedTest extends TenantedTestCase
         Bus::assertDispatched(LeadCompleted::class, function (LeadCompleted $job) use ($application) {
             return $job->application->is($application);
         });
-
     }
 
     /**
@@ -213,14 +208,13 @@ class LeadCompletedTest extends TenantedTestCase
                             'type' => 'applications',
                             'id' => (string) $application->getKey(),
                         ],
-                    ]
+                    ],
                 ],
             ])->assertStatus(201);
 
         Bus::assertDispatched(LeadCompleted::class, function (LeadCompleted $job) use ($application) {
-           return $job->application->is($application);
+            return $job->application->is($application);
         });
-
     }
 
     /**
@@ -252,14 +246,13 @@ class LeadCompletedTest extends TenantedTestCase
                             'type' => 'applications',
                             'id' => (string) $application->getKey(),
                         ],
-                    ]
+                    ],
                 ],
             ])->assertStatus(201);
 
         Bus::assertDispatched(ScenarioCompleted::class, function (ScenarioCompleted $job) use ($application) {
-           return $job->application->is($application);
+            return $job->application->is($application);
         });
-
     }
 
     /**
@@ -291,7 +284,7 @@ class LeadCompletedTest extends TenantedTestCase
                             'type' => 'applications',
                             'id' => (string) $application->getKey(),
                         ],
-                    ]
+                    ],
                 ],
             ])->assertStatus(201);
 
@@ -333,10 +326,9 @@ class LeadCompletedTest extends TenantedTestCase
                             'type' => 'applications',
                             'id' => (string) $application->getKey(),
                         ],
-                    ]
+                    ],
                 ],
             ])->assertStatus(201);
-
 
         SmsSender::assertSent([
             'mobile_number' => '0484371494',
@@ -344,5 +336,4 @@ class LeadCompletedTest extends TenantedTestCase
 
         Mail::assertNotSent(SendMail::class);
     }
-    
 }

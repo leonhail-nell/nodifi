@@ -16,8 +16,12 @@ class FrontendSubmission
     public ?AssisterSubmission $assisterSub;
     public array $meta;
 
-    public function __construct(?Application $application, ?AssisterSubmission $assisterSub, ?Lead $lead = null, ?Flow $flow = null)
-    {
+    public function __construct(
+        ?Application $application,
+        ?AssisterSubmission $assisterSub,
+        ?Lead $lead = null,
+        ?Flow $flow = null
+    ) {
         $this->application = $application;
         $this->flow = $flow;
         $this->lead = $lead;
@@ -44,8 +48,8 @@ class FrontendSubmission
             'Frontend_Record_ID__c'     =>      $this->application->id,
             'Frontend_Created_At__c'    =>      $this->getSalesforceDate($this->application->getCreatedAttribute()),
             'Frontend_Updated_At__c'    =>      $this->getSalesforceDate($this->application->getUpdatedAttribute()),
-            'Lead__c'                   =>      data_get($this->assisterSub->external_data,'sf-lead'),
-            'Case__c'                   =>      data_get($this->assisterSub->external_data,'sf-case'),
+            'Lead__c'                   =>      data_get($this->assisterSub->external_data, 'sf-lead'),
+            'Case__c'                   =>      data_get($this->assisterSub->external_data, 'sf-case'),
             'OwnerId'                   =>      config('salesforce.owner_id'),
             'RecordTypeId'              =>      config('salesforce.recordtypes.frontend_submission'),
             'Lead_Form_Name__c'         =>      $this->lead->form ?? null,
@@ -61,9 +65,11 @@ class FrontendSubmission
 
     private function getFlow()
     {
-        if (blank($this->flow) ) return;
+        if (blank($this->flow)) {
+            return;
+        }
 
-        if (!blank($this->flow->source_name)) {
+        if (! blank($this->flow->source_name)) {
             return $this->flow->slug.'-'.$this->flow->source_name;
         }
 
@@ -73,7 +79,7 @@ class FrontendSubmission
     private function getSalesforceDate($date)
     {
         if (blank($date)) {
-            return null;
+            return;
         }
 
         return Date::parse($date, 'Australia/Adelaide')->format('Y-m-d\TH:i:sP');
@@ -81,10 +87,12 @@ class FrontendSubmission
 
     private function decodeMetaData()
     {
-        if(blank($this->application->meta_data)) return [];
+        if (blank($this->application->meta_data)) {
+            return [];
+        }
 
         $meta_data = json_decode($this->application->meta_data, true);
 
-        return data_get(json_decode($meta_data, true) , 'source') ?: [];
+        return data_get(json_decode($meta_data, true), 'source') ?: [];
     }
 }

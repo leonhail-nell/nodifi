@@ -61,7 +61,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
                 'sf-lead' => 'fake-sf-Lead-id',
                 'sf-application-number' => 'fake-enquiry-number',
                 'sf-frontend-submission' => 'fake-sf-Frontend_Submission__c-id',
-            ],$assisterSubmission->external_data);
+            ], $assisterSubmission->external_data);
         });
 
         tap($application->fresh(), function (Application $application) {
@@ -445,7 +445,6 @@ class AssisterSubmitServiceTest extends TenantedTestCase
             EnumAssertions::assertSameEnum(ApplicationStatus::review(), $application->status);
             EnumAssertions::assertSameEnum(ApplicationStage::applicationReview(), $application->stage);
         });
-
     }
 
     /** @test */
@@ -489,7 +488,6 @@ class AssisterSubmitServiceTest extends TenantedTestCase
             EnumAssertions::assertSameEnum(ApplicationStatus::review(), $application->status);
             EnumAssertions::assertSameEnum(ApplicationStage::applicationReview(), $application->stage);
         });
-
     }
 
     /** @test */
@@ -499,7 +497,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         Event::fake(TriggeredService::class);
 
         $application = FactoryHelpers::factory('applications')->states([
-            'with-flowStatuses'
+            'with-flowStatuses',
         ])->create();
 
         $this
@@ -539,7 +537,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         $application = FactoryHelpers::factory('applications')->states([
             'target-assister',
             'with-flowStatuses-invite-flow-tag',
-            'consumer-individual', 
+            'consumer-individual',
         ])->create();
 
         $application->leads()->save(
@@ -559,7 +557,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk();
-        
+
         $this->assertEquals(1, $application->assisterSubmissions()->active()->count());
 
         Event::assertDispatched(TriggeredService::class, function (TriggeredService $e) use ($application) {
@@ -589,7 +587,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         $application = FactoryHelpers::factory('applications')->states([
             'target-assister',
             'with-flowStatuses-invite-flow-tag',
-            'consumer-individual', 
+            'consumer-individual',
         ])->create();
 
         $application->leads()->save(
@@ -609,7 +607,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk();
-        
+
         $this->assertEquals(1, $application->assisterSubmissions()->active()->count());
 
         Event::assertDispatched(TriggeredService::class, function (TriggeredService $e) use ($application) {
@@ -623,8 +621,8 @@ class AssisterSubmitServiceTest extends TenantedTestCase
             EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
             EnumAssertions::assertSameEnum(ApplicationStage::active(), $application->stage);
         });
-
     }
+
     /** @test */
     public function it_will_not_push_to_sf_if_application_is_b2c_and_no_related_lead()
     {
@@ -634,7 +632,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         $application = FactoryHelpers::factory('applications')->states([
             'target-assister',
             'with-flowStatuses-invite-flow-tag',
-            'consumer-individual', 
+            'consumer-individual',
         ])->create();
 
         $this
@@ -646,7 +644,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk();
-        
+
         $this->assertTrue($application->assisterSubmissions()->active()->doesntExist());
 
         Event::assertDispatched(TriggeredService::class, function (TriggeredService $e) use ($application) {
@@ -660,7 +658,6 @@ class AssisterSubmitServiceTest extends TenantedTestCase
             EnumAssertions::assertSameEnum(ApplicationStage::applicationReview(), $application->stage);
             EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
         });
-
     }
 
     /** @test */
@@ -674,7 +671,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         $application = FactoryHelpers::factory('applications')->states([
             'target-assister',
             'with-flowStatuses',
-            'consumer-individual', 
+            'consumer-individual',
         ])->create();
 
         $application->leads()->save(
@@ -684,7 +681,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         FactoryHelpers::factory('assister-submissions')->state('active')->create([
             'assister_id' => Assister::where('slug', 'nodifi-referral-hub')->value('id'),
             'external_data' => [
-                'sf-case' => 'test-case-id'
+                'sf-case' => 'test-case-id',
             ],
         ])->application()->associate($application)->save();
 
@@ -697,7 +694,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk();
-        
+
         $this->assertEquals(1, $application->assisterSubmissions()->active()->count());
 
         Event::assertDispatched(TriggeredService::class, function (TriggeredService $e) use ($application) {
@@ -707,12 +704,12 @@ class AssisterSubmitServiceTest extends TenantedTestCase
 
         tap($application->assisterSubmissions()->active()->first(), function (AssisterSubmission $assisterSubmission) {
             $this->assertSame('fake-sf-Lead-id', $assisterSubmission->external_reference);
-            $this->assertEqualsCanonicalizing( [
-                "sf-case" => "test-case-id",
-                "sf-lead" => "fake-sf-Lead-id",
-                "sf-application-number" => "fake-enquiry-number",
-                "sf-frontend-submission" => "fake-sf-Frontend_Submission__c-id"
-            ],$assisterSubmission->external_data);
+            $this->assertEqualsCanonicalizing([
+                'sf-case' => 'test-case-id',
+                'sf-lead' => 'fake-sf-Lead-id',
+                'sf-application-number' => 'fake-enquiry-number',
+                'sf-frontend-submission' => 'fake-sf-Frontend_Submission__c-id',
+            ], $assisterSubmission->external_data);
         });
 
         tap($application->fresh(), function (Application $application) {

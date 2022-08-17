@@ -16,7 +16,7 @@ use Throwable;
 class LeadCompleted extends SalesforcePush implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
-    
+
     public function __construct($event)
     {
         $lead = $event->lead;
@@ -24,16 +24,18 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
 
         parent::__construct($application, $lead);
     }
+
     /**
      * Execute the job.
      *
      * @return void
      */
-
     public function handle()
     {
-        if (blank($this->lead)) return $this->failed();
-            
+        if (blank($this->lead)) {
+            return $this->failed();
+        }
+
         $leadDataJSON = $this->leadData();
         $RelatedDataJSON = $this->leadRelatedData();
         $leadData = [
@@ -42,25 +44,19 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
         ];
 
         try {
-
             $leadDataJSON = json_decode($leadDataJSON, true);
 
             $leadSalesforce = $this->salesforce->fetchLead($leadDataJSON);
 
             if (blank($leadSalesforce)) {
-
                 $this->createLeadToSalesforce($leadDataJSON, $leadData, $this->application);
                 $this->createFrontendSubmission();
-               
             } else {
-
                 data_set($leadData, 'Id', $leadSalesforce);
 
                 $this->updateLeadToSalesforce($leadDataJSON, $leadData, $this->application);
             }
-
         } catch (Throwable $e) {
-
             Log::error('Salesforce data push failed', [
                 'error' => $e->getMessage(),
                 'application' => $this->application->id,
@@ -70,7 +66,6 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
 
     public function leadData()
     {
-
         $finalJSONList = [
 
             'Finance_For_Business_Purposes__c'  =>      $this->lead->finance_for_business_purposes ?? null,
@@ -93,7 +88,7 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
             'Status'                            =>      'New',
             'Channel__c'                        =>      $this->channel,
             'Partition__c'                      =>      $this->partition,
-            'NODIFI_Submission_Type__c'         =>      ($this->partition == 'Nodifi' && ! ($this->lead->form == 'Price My Car') ) ? Helpers::setSubmissionType($this->application) : null,
+            'NODIFI_Submission_Type__c'         =>      ($this->partition == 'Nodifi' && ! ($this->lead->form == 'Price My Car')) ? Helpers::setSubmissionType($this->application) : null,
             'Lead_Loan_Amount__c'               =>      $this->lead->purchase_1_purchase_price ?? 0,
             'Purchase_Price__c'                 =>      $this->lead->purchase_1_purchase_price ?? null,
             'Is_FullApp__c'                     =>      false,
@@ -126,11 +121,10 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
                     'Application_External_Id__c'    => 'levin-'.$this->levin.'-Application__c-0',
                     'Primary_Applicant__c'          =>  $this->lead->person_1_first_name.' '.$this->lead->person_1_last_name,
                 ],
-            ]
+            ],
 
         ];
 
         return json_encode($finalJSONList);
     }
-    
 }

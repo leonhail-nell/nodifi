@@ -4,8 +4,8 @@ namespace App\Jobs\Salesforce;
 
 use App\Events\Application\Submitted as AppSubmitted;
 use App\Http\Controllers\EmailController;
-use App\Nodifi\Services\MappingService;
 use App\Nodifi\SalesforcePush;
+use App\Nodifi\Services\MappingService;
 use App\Traits\EmailData;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -19,8 +19,7 @@ use Throwable;
 
 class FlowCompleted extends SalesforcePush implements ShouldQueue
 {
-    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels
-    ,EmailData;
+    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels, EmailData;
 
     /**
      * Execute the job.
@@ -32,13 +31,12 @@ class FlowCompleted extends SalesforcePush implements ShouldQueue
         event(new AppSubmitted($this->application, $this->auth, ['ip' => $this->ip, 'flow' => $this->flow, 'client' => $this->client]));
 
         App::make(MappingService::class, [
-            'data' => [$this->application,  (Str::contains($this->flow->slug, 'flow-'))  ? ['1-1', '1-3', '1-4'] : ['1-1', '1-2']],
+            'data' => [$this->application,  (Str::contains($this->flow->slug, 'flow-')) ? ['1-1', '1-3', '1-4'] : ['1-1', '1-2']],
         ])->runProcess();
-        
+
         [$leadDataJSON, $fileNoteBody, $finalJSONList] = $this->mappingResult($this->application->mappingResults()->get());
 
         try {
-
             $leadData = ['Lead_Data__c' => $leadDataJSON, 'Lead_Related_Data__c' => $finalJSONList];
 
             $leadDataJSON = json_decode($leadDataJSON, true);
@@ -46,25 +44,19 @@ class FlowCompleted extends SalesforcePush implements ShouldQueue
             $sfLead = $this->salesforce->fetchLead($leadDataJSON);
 
             if (blank($sfLead)) {
-
                 $sfLeadId = $this->createLeadToSalesforce($leadDataJSON, $leadData);
 
                 $this->createFileNoteToSalesforce($sfLeadId, $fileNoteBody);
 
                 $this->createFrontendSubmission();
-                
             } else {
-
                 $leadData['Id'] = $sfLead;
 
                 $this->updateLeadToSalesforce($leadDataJSON, $leadData);
 
                 $this->updateFileNoteToSalesforce($leadData, $fileNoteBody);
-                
             }
-
         } catch (Throwable $e) {
-
             Log::error('Salesforce data push failed', [
                 'error' => $e->getMessage(),
                 'application' => $this->application->id,
@@ -74,9 +66,11 @@ class FlowCompleted extends SalesforcePush implements ShouldQueue
 
     private function createFileNoteToSalesforce($sfLeadId, $fileNoteBody)
     {
-        if(!Str::contains($this->flow->slug, 'flow-') && !blank($sfLeadId) )  return;
+        if (! Str::contains($this->flow->slug, 'flow-') && ! blank($sfLeadId)) {
+            return;
+        }
 
-            $fileNoteData = [
+        $fileNoteData = [
                 'Lead__c' => $sfLeadId,
                 'Body__c' => "$fileNoteBody",
                 'IsPublic__c' => true,
@@ -86,7 +80,6 @@ class FlowCompleted extends SalesforcePush implements ShouldQueue
         $sf_file_note_id = $this->salesforce->insertSalesforceObj('File_Note__c', $fileNoteData, $this->application);
 
         if (! blank($sf_file_note_id)) {
-            
             $this->assisterSub->fresh();
             $this->assisterSub->update([
                 'external_data' => [
@@ -95,18 +88,18 @@ class FlowCompleted extends SalesforcePush implements ShouldQueue
             ]);
 
             Log::info('Created File Note in Salesforce. ', [
-                'application_id' => $this->application->id, 
-                'sf_file_note_id' => $sf_file_note_id
+                'application_id' => $this->application->id,
+                'sf_file_note_id' => $sf_file_note_id,
             ]);
-
         }
-                  
     }
 
     private function updateFileNoteToSalesforce($leadData, $fileNoteBody)
     {
-        if(!Str::contains($this->flow->slug, 'flow-')) return;
-        
+        if (! Str::contains($this->flow->slug, 'flow-')) {
+            return;
+        }
+
         $sfFileNote = $this->salesforce->fetchFileNoteBody(data_get($leadData, 'Id'));
 
         $fileNoteData = [
@@ -119,11 +112,10 @@ class FlowCompleted extends SalesforcePush implements ShouldQueue
 
         $sf_file_note_id = $this->salesforce->updateSalesforceObj('File_Note__c', $fileNoteData, $this->application);
 
-        if (!blank($sf_file_note_id) && !is_array($sf_file_note_id)) {
-
+        if (! blank($sf_file_note_id) && ! is_array($sf_file_note_id)) {
             $this->assisterSub->fresh();
             $this->assisterSub->update([
-                'external_data' => data_set( $this->assisterSub->external_data, 'sf-file-note' , $sf_file_note_id) 
+                'external_data' => data_set($this->assisterSub->external_data, 'sf-file-note', $sf_file_note_id),
             ]);
 
             Log::info('Updated File Note in Salesforce.', [
@@ -132,7 +124,9 @@ class FlowCompleted extends SalesforcePush implements ShouldQueue
             ]);
         }
 
-        if( !Str::contains( strtolower( data_get($sf_file_note_id, 'message') ), 'data value too large')) return;
+        if (! Str::contains(strtolower(data_get($sf_file_note_id, 'message')), 'data value too large')) {
+            return;
+        }
 
         $fileNoteData['Application_Id'] = $this->application->id;
 
@@ -147,7 +141,7 @@ class FlowCompleted extends SalesforcePush implements ShouldQueue
         ];
 
         App::make(EmailController::class, [
-            'data' => (object) $emailData
+            'data' => (object) $emailData,
         ])->sendMail();
 
         Log::info('File note error sent', [
@@ -160,7 +154,6 @@ class FlowCompleted extends SalesforcePush implements ShouldQueue
     private function mappingResult($mappingResults)
     {
         foreach ($mappingResults as $result) {
-
             if ($result->mapping_id == '1-1') {
                 $leadDataJSON = $result->output;
             }

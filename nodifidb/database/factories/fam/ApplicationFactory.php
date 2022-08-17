@@ -316,7 +316,7 @@ $factory
     });
 
 $factory
- ->state(Application::class, 'with-flowStatuses', fn () => [])
+    ->state(Application::class, 'with-flowStatuses', fn () => [])
     ->afterCreatingState(Application::class, 'with-flowStatuses', function (Application $application) {
         $application->flowStatuses()->save(
             FactoryHelpers::factory('flow-statuses')->make()
@@ -324,24 +324,24 @@ $factory
     });
 
 $factory
- ->state(Application::class, 'with-flowStatuses-marketing-flow', fn () => [])
+    ->state(Application::class, 'with-flowStatuses-marketing-flow', fn () => [])
     ->afterCreatingState(Application::class, 'with-flowStatuses-marketing-flow', function (Application $application) {
         $flowStatus = $application->flowStatuses()->save(
             FactoryHelpers::factory('flow-statuses')->make()
         );
         $flowStatus->flow()->associate(
-            FactoryHelpers::factory('flows')->states('flow-marketing')->create() 
+            FactoryHelpers::factory('flows')->states('flow-marketing')->create()
         )->save();
     });
 
 $factory
- ->state(Application::class, 'with-flowStatuses-invite-flow-tag', fn () => [])
+    ->state(Application::class, 'with-flowStatuses-invite-flow-tag', fn () => [])
     ->afterCreatingState(Application::class, 'with-flowStatuses-invite-flow-tag', function (Application $application) {
         $flowStatus = $application->flowStatuses()->save(
             FactoryHelpers::factory('flow-statuses')->make()
         );
         $flowStatus->flow()->associate(
-            FactoryHelpers::factory('flows')->states('b2c-consumer-flow-with-tag')->create() 
+            FactoryHelpers::factory('flows')->states('b2c-consumer-flow-with-tag')->create()
         )->save();
     });
 

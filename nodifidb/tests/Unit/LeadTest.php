@@ -10,10 +10,10 @@ use Tests\TenantedTestCase;
 
 class LeadTest extends TenantedTestCase
 {
-
-    /** @test 
+    /**
+     * @test
      * @dataProvider leadLoanTypeProvider
-    */
+     */
     public function it_correctly_identifies_the_loan_type(
         ?string $loanType,
         ?string $forBusinessPurposes,
@@ -25,7 +25,6 @@ class LeadTest extends TenantedTestCase
         ])->salesforce_loan_type);
     }
 
-   
     public function leadLoanTypeProvider(): array
     {
         return [
@@ -41,27 +40,26 @@ class LeadTest extends TenantedTestCase
         ];
     }
 
-    /** @test 
+    /**
+     * @test
      * @dataProvider referralTypeProvider
-    */
+     */
     public function it_correctly_identifies_the_referral_type(
         ?string $form,
         $hybrid_tnf,
         string $expected
     ) {
-
         $application = FactoryHelpers::factory('applications')->create([
-            'hybrid_tnf' => $hybrid_tnf
+            'hybrid_tnf' => $hybrid_tnf,
         ]);
 
         $application->leads()->save(
             FactoryHelpers::factory('leads')->make([
-                'form' => $form
+                'form' => $form,
             ])
         );
 
         $this->assertSame($expected, $application->leads->first()->salesforce_referral_type);
-      
     }
 
     public function referralTypeProvider(): array
@@ -76,9 +74,7 @@ class LeadTest extends TenantedTestCase
         ];
     }
 
-
-    /** @test 
-    */
+    /** @test */
     public function it_identifies_lead_forms()
     {
         FactoryHelpers::factory('leads')->state('tick-n-flick')->create();

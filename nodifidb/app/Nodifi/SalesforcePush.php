@@ -2,19 +2,19 @@
 
 namespace App\Nodifi;
 
+use App\Http\Controllers\SalesforceDataController;
 use App\Models\Application\Application;
 use App\Models\Application\Assister;
 use App\Models\Application\AssisterSubmission;
-use App\Nodifi\Enum\Values\ApplicationStage;
-use App\Nodifi\Enum\Values\ApplicationStatus;
-use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\App;
-use App\Http\Controllers\SalesforceDataController;
 use App\Models\Application\Lead;
 use App\Models\Flex\Flow;
+use App\Nodifi\Enum\Values\ApplicationStage;
+use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Mapping\Salesforce\FrontendSubmission;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\Log;
 
 abstract class SalesforcePush
 {
@@ -37,10 +37,10 @@ abstract class SalesforcePush
         $this->application = $application;
         $this->flow = $flow;
         $this->lead = $lead;
-        $this->levin = time();       
+        $this->levin = time();
         $this->partition = $this->application->getPartition();
         $this->channel = $this->application->getChannel();
-        
+
         $this->salesforce = App::make(SalesforceDataController::class);
         $this->auth = $auth;
         $this->ip = $ip;
@@ -52,11 +52,13 @@ abstract class SalesforcePush
 
     public function createAssisterSub()
     {
-        if($this->hasActiveAssisterSub()) return;  
+        if ($this->hasActiveAssisterSub()) {
+            return;
+        }
 
         AssisterSubmission::make(['active' => 1])
             ->application()->associate($this->application)
-            ->assister()->associate( Assister::firstWhere('slug', self::ASSISTER) )
+            ->assister()->associate(Assister::firstWhere('slug', self::ASSISTER))
             ->save();
     }
 
@@ -67,14 +69,18 @@ abstract class SalesforcePush
 
     public function createLeadToSalesforce($leadDataJSON, $leadData)
     {
-        if(blank (data_get($leadDataJSON, 'LastName')) &&
-            blank ((data_get($leadDataJSON, 'MobilePhone'))||
-            blank (data_get($leadDataJSON, 'Email')))
-        ) return;
+        if (blank(data_get($leadDataJSON, 'LastName')) &&
+            blank((data_get($leadDataJSON, 'MobilePhone')) ||
+            blank(data_get($leadDataJSON, 'Email')))
+        ) {
+            return;
+        }
 
-        $sf_object_id = $this->salesforce->insertSalesforceObj('Lead', array_merge($leadDataJSON,$leadData), $this->application);
+        $sf_object_id = $this->salesforce->insertSalesforceObj('Lead', array_merge($leadDataJSON, $leadData), $this->application);
 
-        if (is_array($sf_object_id)) return $this->failed(); 
+        if (is_array($sf_object_id)) {
+            return $this->failed();
+        }
 
         Log::info('Created Lead Record in Salesforce. ', [
             'application_id' => $this->application->id,
@@ -90,7 +96,9 @@ abstract class SalesforcePush
     {
         $sf_object_id = $this->salesforce->insertSalesforceObj('Case', $caseDataJSON, $this->application);
 
-        if (is_array($sf_object_id)) return $this->failed(); 
+        if (is_array($sf_object_id)) {
+            return $this->failed();
+        }
 
         Log::info('Created Case Record in Salesforce. ', [
             'application_id' => $this->application->id,
@@ -106,7 +114,9 @@ abstract class SalesforcePush
     {
         $sf_object_id = $this->salesforce->updateSalesforceObj('Case', $caseDataJSON, $this->application);
 
-        if (is_array($sf_object_id)) return $this->failed('Case'); 
+        if (is_array($sf_object_id)) {
+            return $this->failed('Case');
+        }
 
         Log::info('Updated Case Record in Salesforce. ', [
             'application_id' => $this->application->id,
@@ -122,19 +132,21 @@ abstract class SalesforcePush
     {
         $opportunityID = $this->salesforce->fetchConvertedOpportunityId(data_get($leadData, 'Id'));
 
-        if (!blank($opportunityID)) {
+        if (! blank($opportunityID)) {
             Log::error('Cannot update the lead. Lead already converted to an Opportunity. ', [
                 'opportunity_id' => $opportunityID,
             ]);
 
             return;
         }
-        
+
         $leadDataJSON = Arr::except($leadDataJSON, ['Stage_c', 'Status']);
 
-        if (is_null(data_get($leadData, 'Id'))) return $this->failed();
-        
-        $this->salesforce->updateSalesforceObj('Lead', array_merge($leadDataJSON,$leadData), $this->application);
+        if (is_null(data_get($leadData, 'Id'))) {
+            return $this->failed();
+        }
+
+        $this->salesforce->updateSalesforceObj('Lead', array_merge($leadDataJSON, $leadData), $this->application);
 
         $this->success(data_get($leadData, 'Id'));
 
@@ -142,13 +154,14 @@ abstract class SalesforcePush
             'application_id' => $this->application->id,
             'sf_lead_id' => data_get($leadData, 'Id'),
         ]);
-
     }
 
     public function createFrontendSubmission()
     {
         $this->assisterSub->fresh();
-        if (is_null($this->assisterSub->external_reference) ) return;
+        if (is_null($this->assisterSub->external_reference)) {
+            return;
+        }
 
         $feSubmissionData = App::make(FrontendSubmission::class, [
             'application' => $this->application,
@@ -158,8 +171,10 @@ abstract class SalesforcePush
 
         ])->mapData();
 
-        if (blank($feSubmissionData) ) return;
-            
+        if (blank($feSubmissionData)) {
+            return;
+        }
+
         $sf_fe_submission_id = $this->salesforce->insertSalesforceObj('Frontend_Submission__c', $feSubmissionData, $this->application);
 
         $this->assisterSub->fresh();
@@ -173,34 +188,32 @@ abstract class SalesforcePush
             'application_id' => $this->application->id,
             'sf_frontend_submission' => $sf_fe_submission_id,
         ]);
-        
     }
 
     public function success(string $sfObjectId, string $salesforceObj = 'Lead')
     {
         $this->assisterSub->update([
-            'external_reference' => $sfObjectId, 
+            'external_reference' => $sfObjectId,
             'external_data' =>  [
-                'sf-'. strtolower($salesforceObj) => $sfObjectId, 
-                'sf-application-number' => ($salesforceObj == 'Case') ? 
-                $this->salesforce->fetchCaseApplicationNumber($sfObjectId) : 
-                $this->salesforce->fetchLeadEnquiryNumber($sfObjectId) 
-            ]
+                'sf-'.strtolower($salesforceObj) => $sfObjectId,
+                'sf-application-number' => ($salesforceObj == 'Case')
+                    ? $this->salesforce->fetchCaseApplicationNumber($sfObjectId)
+                    : $this->salesforce->fetchLeadEnquiryNumber($sfObjectId),
+            ],
         ]);
 
-        if($salesforceObj === 'Case') {
-            
+        if ($salesforceObj === 'Case') {
             $this->application->update([
                 'status' => null,
                 'stage' => null,
             ]);
 
             return;
-        };
+        }
 
         $this->application->target = ApplicationTarget::assister()->value;
         $this->application->save();
-        
+
         $this->application->fresh();
         $this->application->update([
             'status' => ApplicationStatus::review(),
@@ -208,17 +221,17 @@ abstract class SalesforcePush
         ]);
     }
 
-    public function failed( string $salesforceObj = 'Lead' ): void
+    public function failed(string $salesforceObj = 'Lead'): void
     {
-        if($salesforceObj == 'Lead'){
+        if ($salesforceObj == 'Lead') {
             $this->application->update([
                 'status' => ApplicationStatus::draft(),
                 'stage' => ApplicationStage::submissionToTargetFailed(),
             ]);
         }
-    
+
         $this->application->assisterSubmissions()->active()->first()->update([
-            'active' => 0
+            'active' => 0,
         ]);
     }
 }

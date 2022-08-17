@@ -3,7 +3,6 @@
 namespace Tests\Fakes\Nodifi\Salesforce;
 
 use App\Models\Application\Application;
-use Illuminate\Support\Facades\App;
 use App\Nodifi\SalesforcePush;
 
 class FakeSalesforceController extends SalesforcePush
@@ -18,7 +17,7 @@ class FakeSalesforceController extends SalesforcePush
     public static function insertSalesforceObj(string $sf_object, array $lead_data, ?Application $application = null)
     {
         if (! self::$success) {
-            return ['error' => "Failed to submit the {$sf_object} application." ];
+            return ['error' => "Failed to submit the {$sf_object} application."];
         }
 
         return "fake-sf-{$sf_object}-id";

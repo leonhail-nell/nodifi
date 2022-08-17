@@ -9,7 +9,6 @@ $factory->define(Flow::class, function (Faker $faker) {
         'slug' => $faker->slug,
         'description' => $faker->sentence,
         'controller' => $faker->word,
-        // 'config' => 'N/A' // not fillable.
     ];
 });
 

@@ -2,12 +2,12 @@
 
 namespace App\Nodifi\Services;
 
-use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\App;
-use App\Nodifi\Enum\Values\ApplicationTarget;
-use App\Nodifi\ApplicationSubmitService;
-use App\Models\Application\Lender;
 use App\Http\Controllers\Api\LenderApiController;
+use App\Models\Application\Lender;
+use App\Nodifi\ApplicationSubmitService;
+use App\Nodifi\Enum\Values\ApplicationTarget;
+use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\Log;
 
 class LenderSubmitService extends ApplicationSubmitService
 {

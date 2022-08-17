@@ -8,10 +8,8 @@ use App\Models\Application\AssisterSubmission;
 use App\Models\Flex\Flow;
 use App\Nodifi\ApplicationSubmitService;
 use App\Nodifi\Enum\Values\ApplicationStage;
-use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Enum\Values\Form;
-use Illuminate\Support\Facades\Log;
 
 class AssisterSubmitService extends ApplicationSubmitService
 {
@@ -45,21 +43,18 @@ class AssisterSubmitService extends ApplicationSubmitService
         return $this->application->leads()->form(Form::tickNFlick())->exists();
     }
 
-
     protected function submit(): void
     {
         $this->application->target = ApplicationTarget::assister();
         $this->application->save();
         $this->application->fresh();
 
-        if ( !$this->isPushApplication() ) {
+        if (! $this->isPushApplication()) {
             if ($this->application->leads->contains('form', Form::scenario()->value)) {
                 $this->application->update([
                     'stage' => ApplicationStage::active(),
                 ]);
-
-            }else{
-
+            } else {
                 $this->application->update([
                     'stage' => ApplicationStage::applicationReview(),
                 ]);

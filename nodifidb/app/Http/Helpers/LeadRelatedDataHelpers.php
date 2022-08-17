@@ -12,18 +12,19 @@ class LeadRelatedDataHelpers
     const CONFIG_PATH_LINUX = 'resources/files/lookup';
 
     const TENANT_GROUP_MAPPING = [
-                    'Nodifi' => 'NODIFI - NODI',
-                    'Loan Market' => 'LOAN MARKET - LMAF',
-                    'Plan' => 'LOAN MARKET - PLAN',
-                    'Fast' => 'LOAN MARKET - FAST',
-                    'Choice' => 'LOAN MARKET - CHCE',
-                ];
+        'Nodifi' => 'NODIFI - NODI',
+        'Loan Market' => 'LOAN MARKET - LMAF',
+        'Plan' => 'LOAN MARKET - PLAN',
+        'Fast' => 'LOAN MARKET - FAST',
+        'Choice' => 'LOAN MARKET - CHCE',
+    ];
 
     public static function getKindName($resource, $kindId)
     {
         $path = CommonHelpers::isWindows() ? self::CONFIG_PATH_WINDOWS.'\kinds.json' : self::CONFIG_PATH_LINUX.'/kinds.json';
         $kindsPath = base_path($path);
         $kinds = json_decode(file_get_contents($kindsPath), true);
+        $name = '';
 
         array_walk($kinds, function ($item, $key) use (&$name, &$kindId, &$resource) {
             if ($item['name'] == ucfirst($resource)) {

@@ -4,11 +4,11 @@ namespace App\Nodifi\Services;
 
 use App\Events\Lead\Expand;
 use App\Http\Helpers\Business\TemplateHelpers;
-use App\Nodifi\Service;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\Form;
+use App\Nodifi\Service;
 
 class LeadExpandService extends Service
 {
@@ -43,14 +43,14 @@ class LeadExpandService extends Service
         'person_1_address_1_postcode'      => 'postcode',
         'person_1_address_1_country'       => 'country',
     ];
-    
+
     const LEAD_PURCHASE_FIELDS = [
         'purchase_1_purchase_price'         => 'purchase_price',
         'purchase_1_nvic'                   => 'nvic',
         'purchase_1_year_of_manufacture'    => 'year_of_manufacture',
         'purchase_1_make'                   => 'make',
         'purchase_1_model'                  => 'model',
-        'purchase_1_variant'                => 'variant'
+        'purchase_1_variant'                => 'variant',
     ];
 
     // loans resource kinds
@@ -68,7 +68,7 @@ class LeadExpandService extends Service
 
     // people resource kinds
     const INDIVIDUAL_PEOPLE_RESOURCE_KIND = '4-2';
-    
+
     // purchase resource kinds
     const MOTOR_VEHICLE_PURCHASE_RESOURCE_KIND = '9-2';
 
@@ -123,7 +123,7 @@ class LeadExpandService extends Service
                 'stage' => ApplicationStage::active(),
             ]);
         }
-       
+
         // * Update Loan --------------------------------------------------------------------------------
 
         $loan = $application->loan()->first();
@@ -199,23 +199,23 @@ class LeadExpandService extends Service
             $person->occupancies()->save($occupancy);
             $address->occupancies()->save($occupancy);
         }
-        
+
         // * Conditionally Create Purchase ------------------------------------------------------------
         $kind = Resources::getClass('kinds')::firstWhere([
             'id' => $lead->purchase_1_kind,
-            'resource' => "purchases",
+            'resource' => 'purchases',
         ]);
-        
+
         if ($this->hasLeadPurchaseFields($lead, $kind)) {
             $purchase = $application->purchases()->make();
             foreach (self::LEAD_PURCHASE_FIELDS as $leadField => $field) {
                 $purchase->$field = $lead->$leadField;
             }
-            
+
             $purchase->kind()->associate($kind);
             $purchase->save();
         }
-        
+
         $lead->expanded = 1;
         $lead->save();
 
@@ -253,17 +253,17 @@ class LeadExpandService extends Service
 
         $resource->save();
     }
-    
+
     private function hasLeadAddressFields($lead)
-    {   
+    {
         return $this->checkAvailableFields(self::LEAD_PURCHASE_FIELDS, $lead) == count(self::LEAD_ADDRESS_FIELDS);
     }
-    
+
     private function hasLeadPurchaseFields($lead, $kind)
     {
-        return $this->checkAvailableFields(self::LEAD_PURCHASE_FIELDS, $lead) > 0 && !empty($kind);
+        return $this->checkAvailableFields(self::LEAD_PURCHASE_FIELDS, $lead) > 0 && ! empty($kind);
     }
-    
+
     private function checkAvailableFields($attributes, $lead)
     {
         return count(array_filter(array_keys($attributes), function ($field) use ($lead) {
