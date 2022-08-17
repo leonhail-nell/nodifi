@@ -222,8 +222,8 @@ class LenderSubmitServiceTest extends TenantedTestCase
                     'lender' => 'api-personal-nezuko-money',
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertJson([
-                'errors' => ['lender' => ['The selected lender is invalid.']],
+            ->assertJsonValidationErrors([
+                'lender',
             ])
             ->assertStatus(422);
 
@@ -249,8 +249,8 @@ class LenderSubmitServiceTest extends TenantedTestCase
                     'lender' => 'api-personal-now-finance',
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertJson([
-                'errors' => ['application' => ['The selected application is invalid.']],
+            ->assertJsonValidationErrors([
+                'application',
             ])
             ->assertStatus(422);
 
@@ -275,8 +275,8 @@ class LenderSubmitServiceTest extends TenantedTestCase
                     'application' => $application->guid,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertJson([
-                'errors' => ['lender' => ['The lender field is required when target is Lender.']],
+            ->assertJsonValidationErrors([
+                'lender',
             ])
             ->assertStatus(422);
 
@@ -301,8 +301,8 @@ class LenderSubmitServiceTest extends TenantedTestCase
                     'lender' => 'api-personal-now-finance',
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertJson([
-                'errors' => ['application' => ['The application field is required.']],
+            ->assertJsonValidationErrors([
+                'application',
             ])
             ->assertStatus(422);
 
@@ -457,8 +457,8 @@ class LenderSubmitServiceTest extends TenantedTestCase
                     'lender' => 'api-personal-money-bank',
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertJson([
-                'errors' => ['lender' => ['The selected lender is invalid.']],
+            ->assertJsonValidationErrors([
+                'lender',
             ])
             ->assertStatus(422);
 
