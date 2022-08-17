@@ -148,7 +148,7 @@ class Lead extends Model
 
     public function getSalesforceLoanTypeAttribute(): string
     {
-        if ($this->loan_type !== 'Unsecured') {
+        if (! is_null($this->loan_type) && $this->loan_type !== 'Unsecured') {
             return $this->loan_type;
         }
 
@@ -161,7 +161,7 @@ class Lead extends Model
 
     public function getSalesforceReferralTypeAttribute(): string
     {
-        if ($this->form  === 'Tick n Flick') {
+        if (optional(Form::tryFrom($this->form))->isTickNFlick()) {
             return 'Tick n Flick';
         }
 

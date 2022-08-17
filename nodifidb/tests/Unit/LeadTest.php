@@ -13,8 +13,8 @@ class LeadTest extends TenantedTestCase
      * @dataProvider leadLoanTypeProvider
     */
     public function it_correctly_identifies_the_loan_type(
-        string $loanType,
-        string $forBusinessPurposes,
+        ?string $loanType,
+        ?string $forBusinessPurposes,
         string $expected
     ) {
         $this->assertSame($expected, FactoryHelpers::factory('leads')->make([
@@ -33,6 +33,9 @@ class LeadTest extends TenantedTestCase
             'Unsecured with Business' => ['Unsecured', 'Yes', 'Business Funding'],
             'Unsecured without Business' => ['Unsecured', 'No', 'Unsecured Personal Loan'],
             'Novated Lease' => ['Novated Lease', 'No', 'Novated Lease'],
+            'Empty state' => [null, null, 'Unsecured Personal Loan'],
+            'Empty loan type with business' => [null, 'Yes', 'Business Funding'],
+            'Empty loan type without business' => [null, 'No', 'Unsecured Personal Loan'],
         ];
     }
 
@@ -40,7 +43,7 @@ class LeadTest extends TenantedTestCase
      * @dataProvider referralTypeProvider
     */
     public function it_correctly_identifies_the_referral_type(
-        string $form,
+        ?string $form,
         $hybrid_tnf,
         string $expected
     ) {
@@ -65,6 +68,9 @@ class LeadTest extends TenantedTestCase
             'Hybrid' => ['Scenario', 1, 'Hybrid'],
             'Tick n Flick' => ['Tick n Flick', null, 'Tick n Flick'],
             'Co-Pilot' => ['', null, 'Co-Pilot'],
+            'Empty state' => [null, null, 'Co-Pilot'],
+            'Empty hybrid' => [null, 1, 'Hybrid'],
+            'Empty Co-Pilot' => [null, 0, 'Co-Pilot'],
         ];
     }
 
