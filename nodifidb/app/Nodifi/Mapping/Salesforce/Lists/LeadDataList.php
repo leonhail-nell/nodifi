@@ -33,7 +33,7 @@ class LeadDataList
         $resources = ApplicationData::$resources;
         $application = ApplicationData::$application;
         $this->app = Application::find($application['id']);
-        $this->sub = $this->app->assistersubmissions->where('active', 1)->first();
+        $this->sub = $this->app->assistersubmissions->firstWhere('active', 1);
 
         $channel = Helpers::getChannel();
         $partition = Helpers::getPartition($channel);
