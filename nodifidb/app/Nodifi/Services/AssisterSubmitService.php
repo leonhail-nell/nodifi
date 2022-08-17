@@ -11,7 +11,6 @@ use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Enum\Values\Form;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 
 class AssisterSubmitService extends ApplicationSubmitService
@@ -76,9 +75,9 @@ class AssisterSubmitService extends ApplicationSubmitService
                 $this->application,
                 $this->application->leads->first(),
                 $this->flow,
-                Auth::user(),
+                ($user = request()->user()),
                 request()->ip(),
-                Auth::User()->token()->client->id ?? null
+                $user->token()->client->id ?? null
             );
 
             return;
