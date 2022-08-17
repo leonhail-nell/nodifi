@@ -416,7 +416,9 @@ class LenderSubmitServiceTest extends TenantedTestCase
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->states([
             'with-loan-selected-lender-now-finance',
-        ])->create();
+        ])->create([
+            'target' => null,
+        ]);
 
         $this
              ->postJson(route('run-service', 'lender-submit'), [
