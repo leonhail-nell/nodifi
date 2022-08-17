@@ -29,7 +29,7 @@ class FrontendSubmission
     {
         return  [
             'Channel__c'                =>      $this->application->getChannel(),
-            'FE_Integration_Error__c'   =>      blank($this->assisterSub->external_reference) ? true : false,
+            'FE_Integration_Error__c'   =>      blank($this->assisterSub->external_reference),
             'GUID__c'                   =>      $this->application->guid,
             'FB_Utm_Campaign__c'        =>      data_get($this->meta, 'utm-campaign'),
             'FB_Utm_Content__c'         =>      data_get($this->meta, 'utm-content'),
