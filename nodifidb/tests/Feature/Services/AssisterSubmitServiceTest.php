@@ -43,7 +43,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
                 'data' => [
                     'application' => $application->guid,
                     'assister' => 'nodifi-referral-hub',
-                    'flow' => $application->flowStatuses[0]->flow->slug,
+                    'flow' => $application->flowStatuses->first()->flow->slug,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk();
@@ -57,8 +57,11 @@ class AssisterSubmitServiceTest extends TenantedTestCase
 
         tap($application->assisterSubmissions()->active()->first(), function (AssisterSubmission $assisterSubmission) {
             $this->assertSame('fake-sf-Lead-id', $assisterSubmission->external_reference);
-            $this->assertArrayHasKey('sf-lead', $assisterSubmission->external_data);
-            $this->assertArrayHasKey('sf-application-number', $assisterSubmission->external_data);
+            $this->assertEqualsCanonicalizing([
+                'sf-lead' => 'fake-sf-Lead-id',
+                'sf-application-number' => 'fake-enquiry-number',
+                'sf-frontend-submission' => 'fake-sf-Frontend_Submission__c-id',
+            ],$assisterSubmission->external_data);
         });
 
         tap($application->fresh(), function (Application $application) {
@@ -84,7 +87,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
                 'data' => [
                     'application' => $application->guid,
                     'assister' => 'test-hub',
-                    'flow' => $application->flowStatuses[0]->flow->slug,
+                    'flow' => $application->flowStatuses->first()->flow->slug,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertStatus(422);
@@ -133,7 +136,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
                 'data' => [
                     'application' => $application->guid,
                     'assister' => 'nodifi-referral-hub',
-                    'flow' => $application->flowStatuses[0]->flow->slug,
+                    'flow' => $application->flowStatuses->first()->flow->slug,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertStatus(422);
@@ -160,7 +163,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
                 'data' => [
                     'application' => $application->guid,
                     'assister' => 'nodifi-referral-hub',
-                    'flow' => $application->flowStatuses[0]->flow->slug,
+                    'flow' => $application->flowStatuses->first()->flow->slug,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk();
@@ -195,7 +198,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
                 'data' => [
                     'application' => $application->guid,
                     'assister' => 'nodifi-referral-hub',
-                    'flow' => $application->flowStatuses[0]->flow->slug,
+                    'flow' => $application->flowStatuses->first()->flow->slug,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertStatus(200);
@@ -231,7 +234,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
                 'data' => [
                     'application' => $application->guid,
                     'assister' => 'nodifi-referral-hub',
-                    'flow' => $application->flowStatuses[0]->flow->slug,
+                    'flow' => $application->flowStatuses->first()->flow->slug,
                 ],
             ], $this->authenticateAsGuest())
             ->assertForbidden();
@@ -253,7 +256,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
                 'data' => [
                     'application' => $application->id,
                     'assister' => 'nodifi-referral-hub',
-                    'flow' => $application->flowStatuses[0]->flow->slug,
+                    'flow' => $application->flowStatuses->first()->flow->slug,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertStatus(422);
@@ -307,7 +310,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
             ->postJson(route('run-service', 'assister-submit'), [
                 'data' => [
                     'application' => $application->guid,
-                    'flow' => $application->flowStatuses[0]->flow->slug,
+                    'flow' => $application->flowStatuses->first()->flow->slug,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertStatus(422);
@@ -354,7 +357,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         $this
             ->postJson(route('run-service', 'assister-submit'), [
                 'data' => [
-                    'flow' => $application->flowStatuses[0]->flow->slug,
+                    'flow' => $application->flowStatuses->first()->flow->slug,
                     'assister' => 'nodifi-referral-hub',
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
@@ -383,7 +386,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
                 'data' => [
                     'application' => $application->guid,
                     'assister' => 'nodifi-referral-hub',
-                    'flow' => $application->flowStatuses[0]->flow->slug,
+                    'flow' => $application->flowStatuses->first()->flow->slug,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk();
@@ -392,7 +395,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
             TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.assisterSubmit'
         );
 
-        $this->assertEquals(0, $application->assisterSubmissions()->active()->count());
+        $this->assertTrue($application->assisterSubmissions()->active()->doesntExist());
 
         tap($application->fresh(), function (Application $application) {
             EnumAssertions::assertSameEnum(ApplicationTarget::assister(), $application->target);
@@ -415,14 +418,12 @@ class AssisterSubmitServiceTest extends TenantedTestCase
             'consumer-individual',
         ])->create();
 
-        $data = ['data' => ['type' => 'application', 'id' => $application->id]];
-
         $this
             ->postJson(route('run-service', 'assister-submit'), [
                 'data' => [
                     'application' => $application->guid,
                     'assister' => 'nodifi-referral-hub',
-                    'flow' => $application->flowStatuses[0]->flow->slug,
+                    'flow' => $application->flowStatuses->first()->flow->slug,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk();
@@ -436,7 +437,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
 
         tap($application->assisterSubmissions()->active()->first(), function (AssisterSubmission $assisterSubmission) {
             $this->assertSame('fake-sf-Lead-id', $assisterSubmission->external_reference);
-            $this->assertArrayHasKey('sf-file-note', $assisterSubmission->external_data);
+            $this->assertSame('fake-sf-File_Note__c-id', data_get($assisterSubmission->external_data, 'sf-file-note'));
         });
 
         tap($application->fresh(), function (Application $application) {
@@ -466,7 +467,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
                 'data' => [
                     'application' => $application->guid,
                     'assister' => 'nodifi-referral-hub',
-                    'flow' => $application->flowStatuses[0]->flow->slug,
+                    'flow' => $application->flowStatuses->first()->flow->slug,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk();
@@ -480,7 +481,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
 
         tap($application->assisterSubmissions()->active()->first(), function (AssisterSubmission $assisterSubmission) {
             $this->assertSame('fake-sf-Lead-id', $assisterSubmission->external_reference);
-            $this->assertArrayHasKey('sf-frontend-submission', $assisterSubmission->external_data);
+            $this->assertSame('fake-sf-Frontend_Submission__c-id', data_get($assisterSubmission->external_data, 'sf-frontend-submission'));
         });
 
         tap($application->fresh(), function (Application $application) {
@@ -506,7 +507,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
                 'data' => [
                     'application' => $application->guid,
                     'assister' => 'nodifi-referral-hub',
-                    'flow' => $application->flowStatuses[0]->flow->slug,
+                    'flow' => $application->flowStatuses->first()->flow->slug,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk();
@@ -554,7 +555,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
                 'data' => [
                     'application' => $application->guid,
                     'assister' => 'nodifi-referral-hub',
-                    'flow' => $application->flowStatuses[0]->flow->slug,
+                    'flow' => $application->flowStatuses->first()->flow->slug,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk();
@@ -568,8 +569,8 @@ class AssisterSubmitServiceTest extends TenantedTestCase
 
         tap($application->assisterSubmissions()->active()->first(), function (AssisterSubmission $assisterSubmission) {
             $this->assertSame('fake-sf-Lead-id', $assisterSubmission->external_reference);
-            $this->assertArrayHasKey('sf-lead', $assisterSubmission->external_data);
-            $this->assertArrayHasKey('sf-application-number', $assisterSubmission->external_data);
+            $this->assertSame('fake-sf-Lead-id', data_get($assisterSubmission->external_data, 'sf-lead'));
+            $this->assertSame('fake-enquiry-number', data_get($assisterSubmission->external_data, 'sf-application-number'));
         });
 
         tap($application->fresh(), function (Application $application) {
@@ -604,7 +605,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
                 'data' => [
                     'application' => $application->guid,
                     'assister' => 'nodifi-referral-hub',
-                    'flow' => $application->flowStatuses[0]->flow->slug,
+                    'flow' => $application->flowStatuses->first()->flow->slug,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk();
@@ -641,12 +642,12 @@ class AssisterSubmitServiceTest extends TenantedTestCase
                 'data' => [
                     'application' => $application->guid,
                     'assister' => 'nodifi-referral-hub',
-                    'flow' => $application->flowStatuses[0]->flow->slug,
+                    'flow' => $application->flowStatuses->first()->flow->slug,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk();
         
-        $this->assertEquals(0, $application->assisterSubmissions()->active()->count());
+        $this->assertTrue($application->assisterSubmissions()->active()->doesntExist());
 
         Event::assertDispatched(TriggeredService::class, function (TriggeredService $e) use ($application) {
             return $e->eventName === 'run.assisterSubmit'
@@ -692,7 +693,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
                 'data' => [
                     'application' => $application->guid,
                     'assister' => 'nodifi-referral-hub',
-                    'flow' => $application->flowStatuses[0]->flow->slug,
+                    'flow' => $application->flowStatuses->first()->flow->slug,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk();
@@ -706,9 +707,12 @@ class AssisterSubmitServiceTest extends TenantedTestCase
 
         tap($application->assisterSubmissions()->active()->first(), function (AssisterSubmission $assisterSubmission) {
             $this->assertSame('fake-sf-Lead-id', $assisterSubmission->external_reference);
-            $this->assertArrayHasKey('sf-lead', $assisterSubmission->external_data);
-            $this->assertArrayHasKey('sf-case', $assisterSubmission->external_data);
-            $this->assertArrayHasKey('sf-application-number', $assisterSubmission->external_data);
+            $this->assertEqualsCanonicalizing( [
+                "sf-case" => "test-case-id",
+                "sf-lead" => "fake-sf-Lead-id",
+                "sf-application-number" => "fake-enquiry-number",
+                "sf-frontend-submission" => "fake-sf-Frontend_Submission__c-id"
+            ],$assisterSubmission->external_data);
         });
 
         tap($application->fresh(), function (Application $application) {

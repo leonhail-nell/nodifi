@@ -198,8 +198,11 @@ abstract class SalesforcePush
             return;
         };
 
+        $this->application->target = ApplicationTarget::assister()->value;
+        $this->application->save();
+        
+        $this->application->fresh();
         $this->application->update([
-            'target' => ApplicationTarget::assister(),
             'status' => ApplicationStatus::review(),
             'stage' => ApplicationStage::applicationReview(),
         ]);

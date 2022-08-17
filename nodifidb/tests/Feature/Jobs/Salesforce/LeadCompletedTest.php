@@ -22,6 +22,8 @@ use App\Jobs\Salesforce\ScenarioCompleted;
 use Illuminate\Support\Facades\Event;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
+use App\Models\Application\Event as EventModel;
+use App\Nodifi\Enum\Values\Form;
 
 /**
  * @group Services
@@ -41,19 +43,19 @@ class LeadCompletedTest extends TenantedTestCase
      * @test
      * @dataProvider leadFormTypeProvider
      */
-    public function it_will_push_to_salesforce_if_lead_is_created(string $formType)
+    public function it_will_push_to_salesforce_if_lead_is_created(string $formTye)
     {
         $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
 
         $application = FactoryHelpers::factory('applications')->state('target-assister')->create();
 
         $application->leads()->save(
-            FactoryHelpers::factory('leads')->state($formType)->make()
+            FactoryHelpers::factory('leads')->state($formTye)->make()
         );
 
         event(new LeadCreated($application->leads->first()));
 
-        $this->assertEquals(1, $application->eventlogs()->where('event_id', 4)->count());
+        $this->assertEquals(1, $application->eventlogs()->where('event_id', EventModel::where('name', 'leads.created')->value('id'))->count());
 
         $this->assertEquals(1, $application->assisterSubmissions()->active()->count());
 
@@ -98,7 +100,7 @@ class LeadCompletedTest extends TenantedTestCase
 
         event(new LeadCreated($application->leads->first()));
 
-        $this->assertEquals(1, $application->eventlogs()->where('event_id', 4)->count());
+        $this->assertEquals(1, $application->eventlogs()->where('event_id', EventModel::where('name', 'leads.created')->value('id') )->count());
 
         $this->assertEquals(1, $application->assisterSubmissions()->active()->count());
 
@@ -122,15 +124,16 @@ class LeadCompletedTest extends TenantedTestCase
 
     /**
      * @test
+     * @dataProvider leadFormTypeProvider
      */
-    public function it_will_dispatch_the_correct_job_upon_lead_creation()
+    public function it_will_dispatch_the_correct_job_if_lead_is_created(string $formTye)
     {
         Bus::fake(LeadCompleted::class);
 
         $application = FactoryHelpers::factory('applications')->create();
 
         $application->leads()->save(
-            FactoryHelpers::factory('leads')->state('tick-n-flick')->make()
+            FactoryHelpers::factory('leads')->state($formTye)->make()
         );
 
         event(new LeadCreated($application->leads->first()));
@@ -160,7 +163,7 @@ class LeadCompletedTest extends TenantedTestCase
                 'type' => 'leads',
                 'attributes' => [
                     'application-type' => '',
-                    'form' => 'Tick n Flick',
+                    'form' => Form::tickNFlick()->value,
                     'loan-type' => 'Asset Finance',
                     'finance-for-business-purposes' => 'No',
                     'person-1-first-name' => 'Joy Test',
@@ -200,7 +203,7 @@ class LeadCompletedTest extends TenantedTestCase
             ->doCreate([
                 'type' => 'leads',
                 'attributes' => [
-                    'form' => 'Scenario',
+                    'form' => Form::scenario()->value,
                     'description' => 'This is test description',
                     'strengths' => 'This is test strengths',
                     'concerns' => 'This is test concerns',
@@ -238,7 +241,7 @@ class LeadCompletedTest extends TenantedTestCase
                 'type' => 'leads',
                 'attributes' => [
                     'application-type' => '',
-                    'form' => 'Tick n Flick',
+                    'form' => Form::tickNFlick()->value,
                     'loan-type' => 'Asset Finance',
                     'finance-for-business-purposes' => 'No',
                     'person-1-first-name' => 'Joy Test',
@@ -280,7 +283,7 @@ class LeadCompletedTest extends TenantedTestCase
                 'type' => 'leads',
                 'attributes' => [
                     'application-type' => '',
-                    'form' => 'Price My Car',
+                    'form' => Form::priceMyCar()->value,
                     'loan-type' => 'Asset Finance',
                     'finance-for-business-purposes' => 'No',
                     'person-1-first-name' => 'Joy Test',

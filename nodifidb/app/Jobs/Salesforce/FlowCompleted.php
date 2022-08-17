@@ -74,7 +74,7 @@ class FlowCompleted extends SalesforcePush implements ShouldQueue
 
     private function createFileNoteToSalesforce($sfLeadId, $fileNoteBody)
     {
-        if(!Str::contains($this->flow->slug, 'flow-') && blank($sfLeadId) )  return;
+        if(!Str::contains($this->flow->slug, 'flow-') && !blank($sfLeadId) )  return;
 
             $fileNoteData = [
                 'Lead__c' => $sfLeadId,

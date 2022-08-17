@@ -49,10 +49,13 @@ class AssisterSubmitService extends ApplicationSubmitService
 
     protected function submit(): void
     {
+        $this->application->target = ApplicationTarget::assister()->value;
+        $this->application->save();
+        $this->application->fresh();
+
         if ( !$this->isPushApplication() ) {
 
-
-            if ($this->application->leads()->where('form', 'Scenario')->exists() ) {
+            if ($this->application->leads()->form(Form::scenario())->exists() ) {
 
                 $this->application->update([
                     'stage' => ApplicationStage::active(),
@@ -67,10 +70,6 @@ class AssisterSubmitService extends ApplicationSubmitService
 
             return;
         }
-
-        $this->application->update([
-            'target' => ApplicationTarget::assister()
-        ]);
 
         $this->createAssisterSub(Assister::firstWhere('slug', $this->data('data.assister')));
 
