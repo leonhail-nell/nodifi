@@ -29,7 +29,7 @@ abstract class ApplicationSubmitService extends Service
         $this->validate();
 
         $this->application = Resources::getModel('applications')
-             ->with('assisterSubmissions')
+             ->with('assisterSubmissions', 'leads')
              ->guid($this->data('data.application'));
 
         abort_unless(

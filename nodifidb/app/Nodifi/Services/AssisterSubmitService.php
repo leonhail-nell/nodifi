@@ -54,9 +54,7 @@ class AssisterSubmitService extends ApplicationSubmitService
         $this->application->fresh();
 
         if ( !$this->isPushApplication() ) {
-
-            if ($this->application->leads()->form(Form::scenario())->exists() ) {
-
+            if ($this->application->leads->contains('form', Form::scenario()->value)) {
                 $this->application->update([
                     'stage' => ApplicationStage::active(),
                 ]);
@@ -112,7 +110,9 @@ class AssisterSubmitService extends ApplicationSubmitService
 
     private function hasActiveAssisterSub(): bool
     {
-        if($this->application->leads()->exists()) return false;
+        if ($this->application->leads->isNotEmpty()) {
+            return false;
+        }
 
         return $this->application->assisterSubmissions->contains('active', 1);
     }
