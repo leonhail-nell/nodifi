@@ -100,7 +100,9 @@ class AssisterSubmitService extends ApplicationSubmitService
 
     private function createAssisterSub($assister): void
     {
-        if($this->application->assisterSubmissions()->active()->exists()) return;
+        if ($this->application->assisterSubmissions->contains('active', 1)) {
+            return;
+        }
 
         AssisterSubmission::make(['active' => 1])
             ->application()->associate($this->application)
@@ -112,6 +114,6 @@ class AssisterSubmitService extends ApplicationSubmitService
     {
         if($this->application->leads()->exists()) return false;
 
-        return $this->application->assisterSubmissions()->active()->exists();
+        return $this->application->assisterSubmissions->contains('active', 1);
     }
 }
