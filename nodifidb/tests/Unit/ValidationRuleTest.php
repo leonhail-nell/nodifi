@@ -18,4 +18,17 @@ class ValidationRuleTest extends TenantedTestCase
             FactoryHelpers::factory('validation-rules')->state('related-required')->make()->isLaravel()
         );
     }
+
+    /** @test */
+    public function it_identifies_the_field_rule_name()
+    {
+        /** @var \App\Models\Application\ValidationRule $rule */
+        $rule = FactoryHelpers::factory('validation-rules')->create([
+            'field_id' => FactoryHelpers::factory('fields')->create([
+                'name' => 'some_kind_of_rule',
+            ])->id,
+        ]);
+
+        $this->assertSame('some-kind-of-rule', $rule->validation_field_name);
+    }
 }
