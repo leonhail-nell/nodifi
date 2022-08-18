@@ -9,6 +9,7 @@ use App\Models\Flex\Flow;
 use App\Nodifi\ApplicationSubmitService;
 use App\Nodifi\Enum\Values\ApplicationTarget;
 use Illuminate\Support\Facades\Auth;
+use Log;
 
 class AssisterSubmitService extends ApplicationSubmitService
 {
@@ -35,9 +36,9 @@ class AssisterSubmitService extends ApplicationSubmitService
 
     protected function submit(): void
     {
-        $this->application->update([
+        $this->application->forceFill([
             'target' => ApplicationTarget::assister()
-        ]);
+        ])->save();
 
         $this->createAssisterSub(Assister::firstWhere('slug', $this->data('data.assister')));
 
@@ -49,7 +50,6 @@ class AssisterSubmitService extends ApplicationSubmitService
                 request()->ip(),
                 Auth::User()->token()->client->id ?? null
             );
-
             return;
         }
     }

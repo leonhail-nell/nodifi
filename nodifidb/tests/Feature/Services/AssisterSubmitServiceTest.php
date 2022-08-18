@@ -19,6 +19,7 @@ use Tests\Concerns\FactoryHelpers;
 use Tests\Fakes\Nodifi\Salesforce\FakeMappingService;
 use Tests\Fakes\Nodifi\Salesforce\FakeSalesforceController;
 use Tests\TenantedTestCase;
+use Log;
 
 /**
  * @group Services
@@ -26,7 +27,7 @@ use Tests\TenantedTestCase;
 class AssisterSubmitServiceTest extends TenantedTestCase
 {
     /** @test */
-    public function it_can_submit_assister_to_an_application()
+    public function it_can_submit_an_application_to_an_assister()
     {
         $this->app->bind(MappingService::class, fn ($app, $data) => new FakeMappingService($data));
         $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
@@ -60,7 +61,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
             $this->assertArrayHasKey('sf-lead', $assisterSubmission->external_data);
             $this->assertArrayHasKey('sf-application-number', $assisterSubmission->external_data);
         });
-
+        
         tap($application->fresh(), function (Application $application) {
             EnumAssertions::assertSameEnum(ApplicationTarget::assister(), $application->target);
             EnumAssertions::assertSameEnum(ApplicationStatus::review(), $application->status);
