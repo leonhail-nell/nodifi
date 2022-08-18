@@ -12,6 +12,7 @@ $factory->define(LenderSubmission::class, function (Faker $faker) {
     return [
         'application_id' => factory(Application::class),
         'lender_id' => factory(Lender::class),
+        'other_lender_name' => $faker->company(),
         'external_reference' => null,
         'external_data' => null,
     ];
