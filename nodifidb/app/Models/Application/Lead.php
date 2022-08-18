@@ -2,6 +2,7 @@
 
 namespace App\Models\Application;
 
+use App\Nodifi\Enum\Values\Form;
 use Illuminate\Database\Eloquent\Model;
 
 class Lead extends Model
@@ -143,5 +144,36 @@ class Lead extends Model
     public static function createdEvent()
     {
         return 'leads.created';
+    }
+
+    public function getSalesforceLoanTypeAttribute(): string
+    {
+        if (! is_null($this->loan_type) && $this->loan_type !== 'Unsecured') {
+            return $this->loan_type;
+        }
+
+        if ($this->finance_for_business_purposes === 'Yes') {
+            return 'Business Funding';
+        }
+
+        return 'Unsecured Personal Loan';
+    }
+
+    public function getSalesforceReferralTypeAttribute(): string
+    {
+        if (optional(Form::tryFrom($this->form))->isTickNFlick()) {
+            return 'Tick n Flick';
+        }
+
+        if ($this->application->hybrid_tnf == 1) {
+            return 'Hybrid';
+        }
+
+        return 'Co-Pilot';
+    }
+
+    public function scopeForm($query, ?Form $form): void
+    {
+        $query->unless(is_null($form), fn ($q) => $q->where('form', $form->value));
     }
 }

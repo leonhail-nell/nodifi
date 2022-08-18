@@ -37,10 +37,7 @@ class SalesforceDataController extends Controller
 
     public static function fetchLead($data)
     {
-
         $data = DataHelpers::sanitizeNames($data);
-
-        $data['Lead_Loan_Amount__c'] = $data['Lead_Loan_Amount__c'] ?? 0;
 
         if (isset($data['Introducer__c'])) {
             $condition = [
@@ -51,7 +48,6 @@ class SalesforceDataController extends Controller
                 "Channel__c     = '".$data['Channel__c']."'",
                 "Status        != 'Closed'",
                 "Introducer__c  = '".$data['Introducer__c']."'",
-                "Lead_Loan_Amount__c  = ".$data['Lead_Loan_Amount__c']."",
             ];
         } else {
             $condition = [
@@ -61,7 +57,6 @@ class SalesforceDataController extends Controller
                 "Email          = '".$data['Email']."'",
                 "Channel__c     = '".$data['Channel__c']."'",
                 "Status        != 'Closed'",
-                "Lead_Loan_Amount__c  = ".$data['Lead_Loan_Amount__c']."",
             ];
         }
 
@@ -229,7 +224,7 @@ class SalesforceDataController extends Controller
         }
 
         $suburb = strtoupper($suburb);
-        
+
         $query_input_data = [
             'Street_Number__c' => $street_number,
             'Street_Name__c' => $street_name,
@@ -239,7 +234,6 @@ class SalesforceDataController extends Controller
             'Postcode__c' => $postcode,
             'Country__c' => $country,
         ];
-
 
         $query_input_data = DataHelpers::removeEmptyItemsFromArray($query_input_data);
 
@@ -588,9 +582,7 @@ class SalesforceDataController extends Controller
                 ]);
 
                 return data_get($result, '0.id');
-
             } elseif (! data_get($result, '0.success') || data_get($result, '0.id') == null) {
-
                 $error = [
                     'record'        =>      $application->id ?? null,
                     'message'       =>      data_get($result, '0.errors.0.message'),
@@ -606,16 +598,13 @@ class SalesforceDataController extends Controller
                 ]);
 
                 return $error;
-
             } else {
                 Log::error('Exception Error: No Response From Salesforce', [
                     'sf_object' => $sf_object,
                     'data ' => $data_array,
                 ]);
             }
-
         } catch (Exception $e) {
-
             Log::error('Exception Error: Create Salesforce Data Error', [
                 'sf_object' => $sf_object,
                 'error' => $e->getMessage(),
@@ -639,10 +628,8 @@ class SalesforceDataController extends Controller
                 ]);
 
                 return data_get($result, '0.id');
-
             } elseif (! data_get($result, '0.success') || data_get($result, '0.id') == null) {
-
-                 $error = [
+                $error = [
                     'record'        =>      $application->id ?? null,
                     'message'       =>      data_get($result, '0.errors.0.message'),
                     'objectAPI'     =>      $sf_object,
@@ -657,9 +644,7 @@ class SalesforceDataController extends Controller
                 ]);
 
                 return $error;
-
             } else {
-
                 Log::error('Exception Error: No Response From Salesforce', [
                     'sf_object' => $sf_object,
                     'data ' => $data_array,
