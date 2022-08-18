@@ -64,6 +64,7 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
                     'financial-expense',
                 ],
                 'total-surplus',
+                'total-assets',
                 'total-liabilities',
                 'total-net-position',
             ]);
