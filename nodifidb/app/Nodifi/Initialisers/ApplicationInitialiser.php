@@ -2,14 +2,15 @@
 
 namespace App\Nodifi\Initialisers;
 
-use App\Events\Application\Created;
-use App\Models\Application\Application;
-use App\Models\Application\Group;
-use App\Models\Application\Occupancy;
-use App\Nodifi\Service;
-use App\Nodifi\Services\AppTemplateService;
-use App\Nodifi\Services\CalculateService;
 use Illuminate\Support\Facades\Event;
+use App\Nodifi\Services\CalculateService;
+use App\Nodifi\Services\AppTemplateService;
+use App\Nodifi\Service;
+use App\Models\Application\Occupancy;
+use App\Models\Application\Group;
+use App\Models\Application\Assister;
+use App\Models\Application\Application;
+use App\Events\Application\Created;
 
 abstract class ApplicationInitialiser
 {
@@ -27,7 +28,7 @@ abstract class ApplicationInitialiser
     protected array $loan = [];
 
     /** @var array<string, mixed> */
-    protected array $sub = [];
+    protected array $assisterSub = [];
 
     public static function make(Application $application): self
     {
@@ -92,14 +93,14 @@ abstract class ApplicationInitialiser
     }
 
     /**
-     * Should you need to pass additional parameters to the sub resource,
+     * Should you need to pass additional parameters to the assister-submissions resource,
      * you may do so by passing a key/value array of attributes.
      *
      * @param  array<string, mixed>  $attributes
      */
-    public function withSub(array $attributes = []): self
+    public function withAssisterSub(array $attributes = []): self
     {
-        $this->sub = $attributes;
+        $this->assisterSub = $attributes;
 
         return $this;
     }
@@ -171,8 +172,10 @@ abstract class ApplicationInitialiser
      */
     protected function afterCreated():void
     {
-        if (! empty($this->sub)) {
-            $this->application->sub()->update($this->sub);
+        if (! empty($this->assisterSub)) {
+            $this->application->assisterSubmissions()->make($this->assisterSub)
+                                ->assister()->associate(Assister::firstWhere('slug', 'nodifi-referral-hub'))
+                                ->save();
         }
 
         if (! empty($this->currentOccupancy)) {
