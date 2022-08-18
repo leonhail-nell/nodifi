@@ -94,7 +94,7 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
             'Is_FullApp__c'                     =>      false,
             'LeadSource'                        =>      $this->lead->form == 'Price My Car' ? 'Price My Car' : null,
             'Is_Hybrid_TnF__c'                  =>      $this->application->hybrid_tnf ? true : false,
-            'Referral_Type__c'                  =>      $this->lead->salesforce_referral_type,
+            'Referral_Type__c'                  =>      $this->application->salesforce_referral_type,
         ];
 
         // * Set Introducer / Introducer Support -------------------------

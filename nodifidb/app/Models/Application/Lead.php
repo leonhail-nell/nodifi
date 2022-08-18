@@ -159,19 +159,6 @@ class Lead extends Model
         return 'Unsecured Personal Loan';
     }
 
-    public function getSalesforceReferralTypeAttribute(): string
-    {
-        if (optional(Form::tryFrom($this->form))->isTickNFlick()) {
-            return 'Tick n Flick';
-        }
-
-        if ($this->application->hybrid_tnf == 1) {
-            return 'Hybrid';
-        }
-
-        return 'Co-Pilot';
-    }
-
     public function scopeForm($query, ?Form $form): void
     {
         $query->unless(is_null($form), fn ($q) => $q->where('form', $form->value));
