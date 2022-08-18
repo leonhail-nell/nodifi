@@ -191,8 +191,11 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
                 $this->assertArrayHasKey('total-expenses', $response->json());
                 $this->assertArrayHasKey('general-expense', $response->json('total-expenses'));
                 $this->assertArrayHasKey('financial-expense', $response->json('total-expenses'));
-                
-                $this->assertEqualsCanonicalizing($expectedTotalExpenses, $response->json('total-expenses'));
+
+                $this->assertEqualsCanonicalizing([
+                    'general-expense'   => 6860,
+                    'financial-expense' => 13000,
+                ], $response->json('total-expenses'));
             });
     }
 
