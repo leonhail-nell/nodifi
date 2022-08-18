@@ -69,6 +69,10 @@ class ValidationRule extends Model
         return ValidationRule::FOREIGN_KEY_NAME;
     }
 
+    public function isLaravel(): bool
+    {
+        return $this->validator === 'Laravel';
+    }
     public function scopeStrictRules($query, $resourceType)
     {
         $query

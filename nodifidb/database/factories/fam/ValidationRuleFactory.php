@@ -32,3 +32,11 @@ $factory->state(ValidationRule::class, 'lenient', fn () => [
 $factory->state(ValidationRule::class, 'record', fn () => [
     'level' => 'record',
 ]);
+
+$factory->state(ValidationRule::class, 'laravel', fn () => [
+    'validator' => 'Laravel',
+]);
+
+$factory->state(ValidationRule::class, 'related-required', fn () => [
+    'validator' => 'RelatedRequired',
+]);
