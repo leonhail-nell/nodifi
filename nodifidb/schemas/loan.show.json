@@ -1,0 +1,14 @@
+{
+  "$id": "loan.show",
+  "type": "object",
+  "properties": {
+    "data": {
+      "$ref": "loan.json"
+    }
+  },
+  "required": [
+    "data"
+  ],
+  "title": "Individual loan resource",
+  "description": "Describes the format of a loan resource."
+}

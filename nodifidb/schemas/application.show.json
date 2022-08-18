@@ -1,0 +1,14 @@
+{
+  "$id": "application.show",
+  "type": "object",
+  "properties": {
+    "data": {
+      "$ref": "application.json"
+    }
+  },
+  "required": [
+    "data"
+  ],
+  "title": "Individual application resource",
+  "description": "Describes the format of an application resource."
+}

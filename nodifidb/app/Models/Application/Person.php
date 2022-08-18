@@ -245,6 +245,17 @@ class Person extends Model
         return $part->kind->name == 'Applicant' && $part->priority == 1;
     }
 
+    public function isNonPrimaryApplicant()
+    {
+        $parts = $this->parentParts()->get();
+        foreach($parts as $part) {
+            if ($part->kind->name == 'Applicant' && $part->priority != 1) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public function isNonBorrorwer()
     {
         $part = $this->parentParts()->first();
@@ -263,5 +274,13 @@ class Person extends Model
                 ->whereHas('kind', fn ($q) => $q->where('name', 'Applicant'))
                 ->where('priority', 1);
         });
+    }
+
+    public function name() {
+
+        $name = trim("$this->first_name $this->last_name");
+
+        return strlen($name) ? $name : null;
+
     }
 }

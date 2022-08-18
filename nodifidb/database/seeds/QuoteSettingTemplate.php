@@ -14,9 +14,6 @@ class QuoteSettingTemplate extends Seeder
      */
     public function run()
     {
-        // lets make sure we get the fresh config data
-        Artisan::call('config:clear');
-
         // lets pull the default values in config
         $defaultValues = config('quotesetting.templates');
         $cnt = 0;

@@ -12,11 +12,6 @@ class StrictRulesTest extends TenantedTestCase
 {
     use MakesJsonApiRequests;
 
-    /** @var class-string[] */
-    protected array $seeders = [
-        ValidationRulesTestSeeder::class,
-    ];
-
     protected function setUp(): void
     {
         parent::setUp();
@@ -68,6 +63,8 @@ class StrictRulesTest extends TenantedTestCase
      */
     public function it_requires_valid_bank_account_name_when_creating_an_asset(?string $name, int $status)
     {
+        $this->seed(ValidationRulesTestSeeder::class);
+
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->create();
 

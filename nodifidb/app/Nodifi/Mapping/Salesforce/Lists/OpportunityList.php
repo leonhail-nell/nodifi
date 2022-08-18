@@ -4,6 +4,7 @@ namespace App\Nodifi\Mapping\Salesforce\Lists;
 
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 use App\Models\Application\Application;
+use App\Models\Application\Lender;
 use App\Nodifi\Mapping\Salesforce\ApplicationData;
 
 class OpportunityList
@@ -38,7 +39,7 @@ class OpportunityList
         $addresses = ($resources['addresses']) ?? null;
         $application = ApplicationData::$application;
         $app = Application::find($application['id']);
-        $this->sub = $app->sub;
+        $this->sub = $app->assistersubmissions->firstWhere('active', 1);
 
         if (isset($resources['people'])) {
             $person = Helpers::getLeadPrimaryPerson($resources['calculations'], $resources['people']);
@@ -55,6 +56,8 @@ class OpportunityList
 
         [$has_owner_occupied, $has_investment_prop] = $this->getProp($asset_list, $residential_situation);
 
+        $lender = $attributes['selected-lender-quote-algorithm-slug'] ? Lender::fromQuoteAlgorithmSlug($attributes['selected-lender-quote-algorithm-slug']) : null;
+        
         return [
             'opportunity' => [
                 'attributes' => [
@@ -63,7 +66,7 @@ class OpportunityList
                 'Has_Investment_Prop__c'            =>      $has_investment_prop,
                 'Has_Owner_Occupied__c'             =>      $has_owner_occupied,
                 'Required_Loan_Amount__c'           =>      $attributes['requested-required-loan-amount'],
-                'Hub_Lender_Selected__c'            =>      $attributes['selected-lender-quote-algorithm-slug'],
+                'Hub_Lender_Selected__c'            =>      $lender ? $lender->name : null,
                 'Client_Ideal_Repayment__c'         =>      $attributes['budgeted-payment-amount'],
                 'Requested_Payment_Frequency__c'    =>      $attributes['requested-payment-frequency'],
                 'Hub_Term_months__c'                =>      $attributes['quoted-term-months'],
@@ -84,7 +87,7 @@ class OpportunityList
                 'Bank_Account_Name__c'              =>      $attributes['bank-account-name'],
                 'Bank_Account_Number__c'            =>      $attributes['bank-account-number'],
                 'Personal_Loan_Reason__c'           =>      $attributes['personal-loan-reason'],
-                'Scenario__c'                       =>      $this->sub->sf_scenario ?? null,
+                'Scenario__c'                       =>      data_get($this->sub->external_data, 'sf-scenario'),
 
             ],
         ];
