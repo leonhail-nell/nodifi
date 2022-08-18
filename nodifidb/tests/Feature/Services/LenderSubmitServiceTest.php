@@ -557,7 +557,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_marks_active_lender_submission_into_inactive_when_submitting_to_different_lender()
+    public function it_marks_active_lender_submission_into_inactive_when_submitting_to_different_lender_and_does_not_change_existing_target()
     {
         Event::fake(TriggeredService::class);
         Bus::fake(LenderSubmitApplication::class);
@@ -567,6 +567,8 @@ class LenderSubmitServiceTest extends TenantedTestCase
             'with-loan-selected-lender-society-one',
             'with-active-lenderSubmissions-now-finance',
         ])->create();
+
+        $preSubmissionTarget = $application->target;
 
         $this
             ->postJson(route('run-service', 'lender-submit'), [
@@ -588,8 +590,8 @@ class LenderSubmitServiceTest extends TenantedTestCase
                 && $job->application->stage->isSubmittingToTarget();
         });
 
-        tap($application->fresh(), function (Application $application) {
-            EnumAssertions::assertSameEnum(ApplicationTarget::lender(), $application->target);
+        tap($application->fresh(), function (Application $application) use ($preSubmissionTarget) {
+            EnumAssertions::assertSameEnum($preSubmissionTarget, $application->target);
             EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
             EnumAssertions::assertSameEnum(ApplicationStage::submittingToTarget(), $application->stage);
         });
