@@ -173,12 +173,6 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
     {
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->states(['grouped', 'consumer-joint'])->create();
-        
-        $expectedTotalExpenses = [
-            'general-expense'   => 6860,
-            'financial-expense' => 13000,
-        ];
-        
         $this
             ->postJson(route('run-service', 'application-summary'), [
                 'data' => [
@@ -186,8 +180,7 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()
-            ->tap(function (TestResponse $response) use ($expectedTotalExpenses){
-                
+            ->tap(function (TestResponse $response) {
                 $this->assertArrayHasKey('total-expenses', $response->json());
                 $this->assertArrayHasKey('general-expense', $response->json('total-expenses'));
                 $this->assertArrayHasKey('financial-expense', $response->json('total-expenses'));
@@ -223,23 +216,6 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
     public function it_does_not_include_in_the_total_if_the_financial_object_has_no_related_kind()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->states(['grouped', 'with-financial-objects-without-related-kinds'])->create();
-
-        /**
-         * Since all financial objects have no related kinds, we expect the return of all total fields (except: total-surplus) are zero.
-         */
-        $expectedReturn = [
-            'total-income' => [
-                'Jane Smith' => 0.0
-            ],
-            'total-expenses' => [
-                'general-expense' => 0.0,
-                'financial-expense' => 0.0,
-            ],
-            'total-assets' => 0.0,
-            'total-liabilities' => 0.0,
-            'total-net-position' => 0.0,
-        ];
 
         $this
             ->postJson(route('run-service', 'application-summary'), [
@@ -248,12 +224,23 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()
-            ->tap(function (TestResponse $response) use ($expectedReturn) {
-                $data = $response->json();
+            ->tap(function (TestResponse $response) {
+                $this->assertEquals(29000, $response->json('total-surplus'));
 
-                $this->assertEquals(29000, data_get($data, 'total-surplus'));
-                unset($data['total-surplus']);
-                $this->assertEqualsCanonicalizing($expectedReturn, $data);
+                // Since all financial objects have no related kinds, we expect the
+                // return of total fields - except for total-surplus - to be zero.
+                $this->assertEqualsCanonicalizing([
+                    'total-income' => [
+                        'Jane Smith' => 0.0,
+                    ],
+                    'total-expenses' => [
+                        'general-expense' => 0.0,
+                        'financial-expense' => 0.0,
+                    ],
+                    'total-assets' => 0.0,
+                    'total-liabilities' => 0.0,
+                    'total-net-position' => 0.0,
+                ], Arr::except($response->json(), 'total-surplus'));
             });
     }
 
