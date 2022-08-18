@@ -2,22 +2,23 @@
 
 namespace Tests\Feature\Services;
 
-use Tests\TenantedTestCase;
-use Tests\Concerns\FactoryHelpers;
 use Illuminate\Foundation\Testing\TestResponse;
-use App\Models\Application\Application;
+use Illuminate\Support\Arr;
+use Tests\Concerns\FactoryHelpers;
+use Tests\TenantedTestCase;
 
 /**
  * @group Services
  */
 class ApplicationSummaryServiceTest extends TenantedTestCase
 {
-
     /** @test */
     public function it_can_run_the_application_summary_service()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->states(['grouped', 'consumer-joint'])->create();
+        $application = FactoryHelpers::factory('applications')
+            ->states('grouped', 'consumer-joint')
+            ->create();
 
         $this
             ->postJson(route('run-service', 'application-summary'), [
@@ -45,7 +46,9 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
     public function it_can_get_the_summary_for_a_consumer_loan_app()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->states(['grouped', 'consumer-joint'])->create();
+        $application = FactoryHelpers::factory('applications')
+            ->states('grouped', 'consumer-joint')
+            ->create();
 
         $this
             ->postJson(route('run-service', 'application-summary'), [
@@ -74,7 +77,9 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
     public function it_cannot_get_a_summary_for_a_commercial_loan_app()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->states(['grouped', 'commercial-entity'])->create();
+        $application = FactoryHelpers::factory('applications')
+            ->states('grouped', 'commercial-entity')
+            ->create();
 
         $this
             ->postJson(route('run-service', 'application-summary'), [
@@ -89,7 +94,9 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
     public function it_cannot_run_the_service_when_application_id_is_invalid()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->states(['grouped', 'consumer-joint'])->create();
+        $application = FactoryHelpers::factory('applications')
+            ->states('grouped', 'consumer-joint')
+            ->create();
 
         $this
             ->postJson(route('run-service', 'application-summary'), [
@@ -104,7 +111,9 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
     public function it_matches_the_total_field_calculation_of_financial_objects()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->states(['grouped', 'consumer-joint'])->create();
+        $application = FactoryHelpers::factory('applications')
+            ->states('grouped', 'consumer-joint')
+            ->create();
 
         $this
             ->postJson(route('run-service', 'application-summary'), [
@@ -114,7 +123,6 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()
             ->tap(function (TestResponse $response) use ($application) {
-                
                 $this->assertSame(12611.5, $response->json('total-income.Jane Smith'));
                 $this->assertSame(66932.5, $response->json('total-income.John Smith'));
 
@@ -132,7 +140,9 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
     public function total_income_has_a_maximum_of_two_people()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->states(['grouped', 'consumer-joint'])->create();
+        $application = FactoryHelpers::factory('applications')
+            ->states('grouped', 'consumer-joint')
+            ->create();
 
         $this
             ->postJson(route('run-service', 'application-summary'), [
@@ -142,7 +152,6 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()
             ->tap(function (TestResponse $response) {
-                
                 $this->assertSame(2, count($response->json('total-income')));
             });
     }
@@ -151,7 +160,9 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
     public function total_income_returns_a_json_object_contains_income_per_role_related_to_the_application()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->states(['grouped', 'consumer-joint'])->create();
+        $application = FactoryHelpers::factory('applications')
+            ->states('grouped', 'consumer-joint')
+            ->create();
 
         $this
             ->postJson(route('run-service', 'application-summary'), [
@@ -172,7 +183,10 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
     public function total_expenses_contains_general_expense_and_financial_expense()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->states(['grouped', 'consumer-joint'])->create();
+        $application = FactoryHelpers::factory('applications')
+            ->states('grouped', 'consumer-joint')
+            ->create();
+
         $this
             ->postJson(route('run-service', 'application-summary'), [
                 'data' => [
@@ -196,7 +210,9 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
     public function total_expenses_general_expenses_does_not_contain_expenses_with_related_liabilities()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->states(['grouped', 'consumer-joint'])->create();
+        $application = FactoryHelpers::factory('applications')
+            ->states('grouped', 'consumer-joint')
+            ->create();
 
         $this
             ->postJson(route('run-service', 'application-summary'), [
@@ -205,8 +221,7 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()
-            ->tap(function (TestResponse $response){
-                
+            ->tap(function (TestResponse $response) {
                 $this->assertSame(6860, $response->json('total-expenses.general-expense'));
                 $this->assertNotSame(6860, $response->json('total-expenses.financial-expense'));
             });
@@ -216,6 +231,9 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
     public function it_does_not_include_in_the_total_if_the_financial_object_has_no_related_kind()
     {
         /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')
+            ->states('grouped', 'with-financial-objects-without-related-kinds')
+            ->create();
 
         $this
             ->postJson(route('run-service', 'application-summary'), [
@@ -248,7 +266,9 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
     public function total_field_calculation_return_values_should_be_always_numeric()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->states(['grouped', 'consumer-joint'])->create();
+        $application = FactoryHelpers::factory('applications')
+            ->states('grouped', 'consumer-joint')
+            ->create();
 
         $this
             ->postJson(route('run-service', 'application-summary'), [
