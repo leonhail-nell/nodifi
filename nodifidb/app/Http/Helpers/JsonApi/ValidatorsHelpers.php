@@ -58,7 +58,7 @@ class ValidatorsHelpers
             // 	$rules[$fieldName][] = $rule->data['rule'];
             // }
             if ($rule->validator == 'Laravel') {
-                $field = $rule->field()->first();
+                $field = $rule->field->first();
                 $fieldName = str_replace('_', '-', $field->name);
                 $rules[$fieldName][] = $rule->data['rule'];
             }
