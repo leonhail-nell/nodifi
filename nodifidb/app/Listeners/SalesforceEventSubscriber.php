@@ -2,8 +2,6 @@
 
 namespace App\Listeners;
 
-use App\Events\Application\Submitted as AppSubmitted;
-use App\Events\FlowStatus\Completed as FlowStatusCompleted;
 use App\Events\Lead\Created as LeadCreated;
 use App\Jobs\Jitterbit\JitterbitFlowCompleted;
 use App\Jobs\Salesforce\FlowCompleted;
@@ -73,7 +71,6 @@ class SalesforceEventSubscriber implements ShouldQueue
             Log::info('LISTEN sendFlowCompletedToSalesforce ', ['application : '.$application->id, 'flow : '.$flow->slug]);
 
             if (Config::get('app.processing_platform') == 'salesforce') {
-                
                 $job = new FlowCompleted($application, $flow, $authUser, $event->ip);
                 $job->handle();
             } else {
@@ -92,17 +89,14 @@ class SalesforceEventSubscriber implements ShouldQueue
             case 'Quick Quote':
             case 'Price My Car':
             case 'Start Quote':
-                $job = new LeadCompleted($event->lead);
-                $job->handle();
+                LeadCompleted::dispatch($event);
                 break;
 
             case 'Scenario':
-                $job = new ScenarioCompleted($event->lead);
-                $job->handle();
+                ScenarioCompleted::dispatch($event);
                 break;
 
             default:
-                // code...
                 break;
         }
     }

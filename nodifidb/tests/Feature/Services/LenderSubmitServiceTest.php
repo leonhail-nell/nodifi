@@ -140,6 +140,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
             EnumAssertions::assertSameEnum(ApplicationTarget::lender(), $application->target);
             EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
             EnumAssertions::assertSameEnum(ApplicationStage::submittingToTarget(), $application->stage);
+            $this->assertSame('api-personal-now-finance', $application->loan->selected_lender_quote_algorithm_slug);
         });
     }
 
@@ -206,7 +207,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_cannot_submit_lender_application_when_lender_does_not_exists()
+    public function it_cannot_submit_lender_application_when_lender_does_not_exist()
     {
         Event::fake(TriggeredService::class);
         Bus::fake(LenderSubmitApplication::class);
@@ -221,8 +222,8 @@ class LenderSubmitServiceTest extends TenantedTestCase
                     'lender' => 'api-personal-nezuko-money',
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertJson([
-                'errors' => ['lender' => ['The selected lender is invalid.']],
+            ->assertJsonValidationErrors([
+                'lender',
             ])
             ->assertStatus(422);
 
@@ -248,8 +249,8 @@ class LenderSubmitServiceTest extends TenantedTestCase
                     'lender' => 'api-personal-now-finance',
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertJson([
-                'errors' => ['application' => ['The selected application is invalid.']],
+            ->assertJsonValidationErrors([
+                'application',
             ])
             ->assertStatus(422);
 
@@ -274,8 +275,8 @@ class LenderSubmitServiceTest extends TenantedTestCase
                     'application' => $application->guid,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertJson([
-                'errors' => ['lender' => ['The lender field is required when target is Lender.']],
+            ->assertJsonValidationErrors([
+                'lender',
             ])
             ->assertStatus(422);
 
@@ -300,8 +301,8 @@ class LenderSubmitServiceTest extends TenantedTestCase
                     'lender' => 'api-personal-now-finance',
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertJson([
-                'errors' => ['application' => ['The application field is required.']],
+            ->assertJsonValidationErrors([
+                'application',
             ])
             ->assertStatus(422);
 
@@ -349,7 +350,10 @@ class LenderSubmitServiceTest extends TenantedTestCase
         Bus::fake(LenderSubmitApplication::class);
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->state('with-loan-selected-lender-now-finance')->create();
+        $application = FactoryHelpers::factory('applications')->state('with-loan-selected-lender-now-finance')->create([
+            'status' => null,
+            'stage' => null,
+        ]);
 
         $this
             ->postJson(route('run-service', 'lender-submit'), [
@@ -412,7 +416,9 @@ class LenderSubmitServiceTest extends TenantedTestCase
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->states([
             'with-loan-selected-lender-now-finance',
-        ])->create();
+        ])->create([
+            'target' => null,
+        ]);
 
         $this
              ->postJson(route('run-service', 'lender-submit'), [
@@ -456,16 +462,22 @@ class LenderSubmitServiceTest extends TenantedTestCase
                     'lender' => 'api-personal-money-bank',
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertJson([
-                'errors' => ['lender' => ['The selected lender is invalid.']],
+            ->assertJsonValidationErrors([
+                'lender',
             ])
             ->assertStatus(422);
 
         $this->assertTrue($application->lenderSubmissions()->doesntExist());
+
         EnumAssertions::assertSameEnum(ApplicationStage::active(), $application->fresh()->stage);
 
         Event::assertNotDispatched(TriggeredService::class);
         Bus::assertNotDispatched(LenderSubmitApplication::class);
+
+        tap($application->fresh(), function (Application $application) {
+            EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
+            EnumAssertions::assertSameEnum(ApplicationStage::active(), $application->stage);
+        });
     }
 
     /** @test */

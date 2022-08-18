@@ -45,7 +45,7 @@ class AppStatusValidator extends Validator
 
     private function isSubmitted($resource, $app)
     {
-        $this->passed = $app->sub()->exists();
+        $this->passed = $app->assisterSubmissions->contains('active', 1);
 
         $this->message = $this->makeMessage($this->passed, "Can't proceed. Application isn't submitted.");
     }
@@ -54,14 +54,16 @@ class AppStatusValidator extends Validator
     {
         $this->isSubmitted($resource, $app);
 
+        $sub = $app->assisterSubmissions->firstWhere('active', 1);
+
         if (! $this->passed) {
             return;
         }
 
         if (
-        is_null($app->sub->sf_lead) &&
-        is_null($app->sub->sf_opportunity) &&
-        is_null($app->sub->sf_scenario)
+        is_null( data_get($sub->external_data, 'sf-lead') ) &&
+        is_null( data_get($sub->external_data, 'sf-opportunity') ) &&
+        is_null( data_get($sub->external_data, 'sf-scenario') )
         ) {
             $this->passed = false;
         } else {

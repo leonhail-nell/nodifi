@@ -43,7 +43,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
                 'data' => [
                     'application' => $application->guid,
                     'assister' => 'nodifi-referral-hub',
-                    'flow' => $application->flowStatuses[0]->flow->slug,
+                    'flow' => $application->flowStatuses->first()->flow->slug,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk();
@@ -57,8 +57,11 @@ class AssisterSubmitServiceTest extends TenantedTestCase
 
         tap($application->assisterSubmissions()->active()->first(), function (AssisterSubmission $assisterSubmission) {
             $this->assertSame('fake-sf-Lead-id', $assisterSubmission->external_reference);
-            $this->assertArrayHasKey('sf-lead', $assisterSubmission->external_data);
-            $this->assertArrayHasKey('sf-application-number', $assisterSubmission->external_data);
+            $this->assertEqualsCanonicalizing([
+                'sf-lead' => 'fake-sf-Lead-id',
+                'sf-application-number' => 'fake-enquiry-number',
+                'sf-frontend-submission' => 'fake-sf-Frontend_Submission__c-id',
+            ], $assisterSubmission->external_data);
         });
 
         tap($application->fresh(), function (Application $application) {
@@ -84,7 +87,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
                 'data' => [
                     'application' => $application->guid,
                     'assister' => 'test-hub',
-                    'flow' => $application->flowStatuses[0]->flow->slug,
+                    'flow' => $application->flowStatuses->first()->flow->slug,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertStatus(422);
@@ -133,7 +136,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
                 'data' => [
                     'application' => $application->guid,
                     'assister' => 'nodifi-referral-hub',
-                    'flow' => $application->flowStatuses[0]->flow->slug,
+                    'flow' => $application->flowStatuses->first()->flow->slug,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertStatus(422);
@@ -160,7 +163,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
                 'data' => [
                     'application' => $application->guid,
                     'assister' => 'nodifi-referral-hub',
-                    'flow' => $application->flowStatuses[0]->flow->slug,
+                    'flow' => $application->flowStatuses->first()->flow->slug,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk();
@@ -195,7 +198,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
                 'data' => [
                     'application' => $application->guid,
                     'assister' => 'nodifi-referral-hub',
-                    'flow' => $application->flowStatuses[0]->flow->slug,
+                    'flow' => $application->flowStatuses->first()->flow->slug,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertStatus(200);
@@ -231,7 +234,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
                 'data' => [
                     'application' => $application->guid,
                     'assister' => 'nodifi-referral-hub',
-                    'flow' => $application->flowStatuses[0]->flow->slug,
+                    'flow' => $application->flowStatuses->first()->flow->slug,
                 ],
             ], $this->authenticateAsGuest())
             ->assertForbidden();
@@ -253,7 +256,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
                 'data' => [
                     'application' => $application->id,
                     'assister' => 'nodifi-referral-hub',
-                    'flow' => $application->flowStatuses[0]->flow->slug,
+                    'flow' => $application->flowStatuses->first()->flow->slug,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertStatus(422);
@@ -307,7 +310,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
             ->postJson(route('run-service', 'assister-submit'), [
                 'data' => [
                     'application' => $application->guid,
-                    'flow' => $application->flowStatuses[0]->flow->slug,
+                    'flow' => $application->flowStatuses->first()->flow->slug,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertStatus(422);
@@ -354,7 +357,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         $this
             ->postJson(route('run-service', 'assister-submit'), [
                 'data' => [
-                    'flow' => $application->flowStatuses[0]->flow->slug,
+                    'flow' => $application->flowStatuses->first()->flow->slug,
                     'assister' => 'nodifi-referral-hub',
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
@@ -383,7 +386,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
                 'data' => [
                     'application' => $application->guid,
                     'assister' => 'nodifi-referral-hub',
-                    'flow' => $application->flowStatuses[0]->flow->slug,
+                    'flow' => $application->flowStatuses->first()->flow->slug,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk();
@@ -392,7 +395,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
             TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.assisterSubmit'
         );
 
-        $this->assertEquals(0, $application->assisterSubmissions()->active()->count());
+        $this->assertTrue($application->assisterSubmissions()->active()->doesntExist());
 
         tap($application->fresh(), function (Application $application) {
             EnumAssertions::assertSameEnum(ApplicationTarget::assister(), $application->target);
@@ -415,14 +418,12 @@ class AssisterSubmitServiceTest extends TenantedTestCase
             'consumer-individual',
         ])->create();
 
-        $data = ['data' => ['type' => 'application', 'id' => $application->id]];
-
         $this
             ->postJson(route('run-service', 'assister-submit'), [
                 'data' => [
                     'application' => $application->guid,
                     'assister' => 'nodifi-referral-hub',
-                    'flow' => $application->flowStatuses[0]->flow->slug,
+                    'flow' => $application->flowStatuses->first()->flow->slug,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk();
@@ -436,7 +437,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
 
         tap($application->assisterSubmissions()->active()->first(), function (AssisterSubmission $assisterSubmission) {
             $this->assertSame('fake-sf-Lead-id', $assisterSubmission->external_reference);
-            $this->assertArrayHasKey('sf-file-note', $assisterSubmission->external_data);
+            $this->assertSame('fake-sf-File_Note__c-id', data_get($assisterSubmission->external_data, 'sf-file-note'));
         });
 
         tap($application->fresh(), function (Application $application) {
@@ -444,7 +445,6 @@ class AssisterSubmitServiceTest extends TenantedTestCase
             EnumAssertions::assertSameEnum(ApplicationStatus::review(), $application->status);
             EnumAssertions::assertSameEnum(ApplicationStage::applicationReview(), $application->stage);
         });
-
     }
 
     /** @test */
@@ -466,7 +466,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
                 'data' => [
                     'application' => $application->guid,
                     'assister' => 'nodifi-referral-hub',
-                    'flow' => $application->flowStatuses[0]->flow->slug,
+                    'flow' => $application->flowStatuses->first()->flow->slug,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk();
@@ -480,7 +480,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
 
         tap($application->assisterSubmissions()->active()->first(), function (AssisterSubmission $assisterSubmission) {
             $this->assertSame('fake-sf-Lead-id', $assisterSubmission->external_reference);
-            $this->assertArrayHasKey('sf-frontend-submission', $assisterSubmission->external_data);
+            $this->assertSame('fake-sf-Frontend_Submission__c-id', data_get($assisterSubmission->external_data, 'sf-frontend-submission'));
         });
 
         tap($application->fresh(), function (Application $application) {
@@ -488,7 +488,6 @@ class AssisterSubmitServiceTest extends TenantedTestCase
             EnumAssertions::assertSameEnum(ApplicationStatus::review(), $application->status);
             EnumAssertions::assertSameEnum(ApplicationStage::applicationReview(), $application->stage);
         });
-
     }
 
     /** @test */
@@ -498,7 +497,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         Event::fake(TriggeredService::class);
 
         $application = FactoryHelpers::factory('applications')->states([
-            'with-flowStatuses'
+            'with-flowStatuses',
         ])->create();
 
         $this
@@ -506,7 +505,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
                 'data' => [
                     'application' => $application->guid,
                     'assister' => 'nodifi-referral-hub',
-                    'flow' => $application->flowStatuses[0]->flow->slug,
+                    'flow' => $application->flowStatuses->first()->flow->slug,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk();
@@ -524,6 +523,199 @@ class AssisterSubmitServiceTest extends TenantedTestCase
             return $job->application->is($application)
                 && $job->application->status->isDraft()
                 && $job->application->stage->isSubmittingToTarget();
+        });
+    }
+
+    /** @test */
+    public function it_will_push_to_sf_if_application_is_b2c_and_has_related_tick_n_flick()
+    {
+        $this->app->bind(MappingService::class, fn ($app, $data) => new FakeMappingService($data));
+        $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
+
+        Event::fake(TriggeredService::class);
+
+        $application = FactoryHelpers::factory('applications')->states([
+            'target-assister',
+            'with-flowStatuses-invite-flow-tag',
+            'consumer-individual',
+        ])->create();
+
+        $application->leads()->save(
+            FactoryHelpers::factory('leads')->state('tick-n-flick')->make()
+        );
+
+        FactoryHelpers::factory('assister-submissions')->state('active')->create([
+            'assister_id' => Assister::where('slug', 'nodifi-referral-hub')->value('id'),
+        ])->application()->associate($application)->save();
+
+        $this
+            ->postJson(route('run-service', 'assister-submit'), [
+                'data' => [
+                    'application' => $application->guid,
+                    'assister' => 'nodifi-referral-hub',
+                    'flow' => $application->flowStatuses->first()->flow->slug,
+                ],
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertOk();
+
+        $this->assertEquals(1, $application->assisterSubmissions()->active()->count());
+
+        Event::assertDispatched(TriggeredService::class, function (TriggeredService $e) use ($application) {
+            return $e->eventName === 'run.assisterSubmit'
+                && $e->application->is($application);
+        });
+
+        tap($application->assisterSubmissions()->active()->first(), function (AssisterSubmission $assisterSubmission) {
+            $this->assertSame('fake-sf-Lead-id', $assisterSubmission->external_reference);
+            $this->assertSame('fake-sf-Lead-id', data_get($assisterSubmission->external_data, 'sf-lead'));
+            $this->assertSame('fake-enquiry-number', data_get($assisterSubmission->external_data, 'sf-application-number'));
+        });
+
+        tap($application->fresh(), function (Application $application) {
+            EnumAssertions::assertSameEnum(ApplicationTarget::assister(), $application->target);
+            EnumAssertions::assertSameEnum(ApplicationStatus::review(), $application->status);
+            EnumAssertions::assertSameEnum(ApplicationStage::applicationReview(), $application->stage);
+        });
+    }
+
+    /** @test */
+    public function it_will_not_push_to_sf_if_application_is_b2c_and_has_related_scenario()
+    {
+        Bus::fake(FlowCompleted::class);
+        Event::fake(TriggeredService::class);
+
+        $application = FactoryHelpers::factory('applications')->states([
+            'target-assister',
+            'with-flowStatuses-invite-flow-tag',
+            'consumer-individual',
+        ])->create();
+
+        $application->leads()->save(
+            FactoryHelpers::factory('leads')->state('scenario')->make()
+        );
+
+        FactoryHelpers::factory('assister-submissions')->state('active')->create([
+            'assister_id' => Assister::where('slug', 'nodifi-referral-hub')->value('id'),
+        ])->application()->associate($application)->save();
+
+        $this
+            ->postJson(route('run-service', 'assister-submit'), [
+                'data' => [
+                    'application' => $application->guid,
+                    'assister' => 'nodifi-referral-hub',
+                    'flow' => $application->flowStatuses->first()->flow->slug,
+                ],
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertOk();
+
+        $this->assertEquals(1, $application->assisterSubmissions()->active()->count());
+
+        Event::assertDispatched(TriggeredService::class, function (TriggeredService $e) use ($application) {
+            return $e->eventName === 'run.assisterSubmit'
+                && $e->application->is($application);
+        });
+        Bus::assertNotDispatched(FlowCompleted::class);
+
+        tap($application->fresh(), function (Application $application) {
+            EnumAssertions::assertSameEnum(ApplicationTarget::assister(), $application->target);
+            EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
+            EnumAssertions::assertSameEnum(ApplicationStage::active(), $application->stage);
+        });
+    }
+
+    /** @test */
+    public function it_will_not_push_to_sf_if_application_is_b2c_and_no_related_lead()
+    {
+        Bus::fake(FlowCompleted::class);
+        Event::fake(TriggeredService::class);
+
+        $application = FactoryHelpers::factory('applications')->states([
+            'target-assister',
+            'with-flowStatuses-invite-flow-tag',
+            'consumer-individual',
+        ])->create();
+
+        $this
+            ->postJson(route('run-service', 'assister-submit'), [
+                'data' => [
+                    'application' => $application->guid,
+                    'assister' => 'nodifi-referral-hub',
+                    'flow' => $application->flowStatuses->first()->flow->slug,
+                ],
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertOk();
+
+        $this->assertTrue($application->assisterSubmissions()->active()->doesntExist());
+
+        Event::assertDispatched(TriggeredService::class, function (TriggeredService $e) use ($application) {
+            return $e->eventName === 'run.assisterSubmit'
+                && $e->application->is($application);
+        });
+        Bus::assertNotDispatched(FlowCompleted::class);
+
+        tap($application->fresh(), function (Application $application) {
+            EnumAssertions::assertSameEnum(ApplicationTarget::assister(), $application->target);
+            EnumAssertions::assertSameEnum(ApplicationStage::applicationReview(), $application->stage);
+            EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
+        });
+    }
+
+    /** @test */
+    public function it_will_push_to_sf_if_application_is_b2b_and_expanded_scenario()
+    {
+        $this->app->bind(MappingService::class, fn ($app, $data) => new FakeMappingService($data));
+        $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
+
+        Event::fake(TriggeredService::class);
+
+        $application = FactoryHelpers::factory('applications')->states([
+            'target-assister',
+            'with-flowStatuses',
+            'consumer-individual',
+        ])->create();
+
+        $application->leads()->save(
+            FactoryHelpers::factory('leads')->state('scenario')->make()
+        );
+
+        FactoryHelpers::factory('assister-submissions')->state('active')->create([
+            'assister_id' => Assister::where('slug', 'nodifi-referral-hub')->value('id'),
+            'external_data' => [
+                'sf-case' => 'test-case-id',
+            ],
+        ])->application()->associate($application)->save();
+
+        $this
+            ->postJson(route('run-service', 'assister-submit'), [
+                'data' => [
+                    'application' => $application->guid,
+                    'assister' => 'nodifi-referral-hub',
+                    'flow' => $application->flowStatuses->first()->flow->slug,
+                ],
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertOk();
+
+        $this->assertEquals(1, $application->assisterSubmissions()->active()->count());
+
+        Event::assertDispatched(TriggeredService::class, function (TriggeredService $e) use ($application) {
+            return $e->eventName === 'run.assisterSubmit'
+                && $e->application->is($application);
+        });
+
+        tap($application->assisterSubmissions()->active()->first(), function (AssisterSubmission $assisterSubmission) {
+            $this->assertSame('fake-sf-Lead-id', $assisterSubmission->external_reference);
+            $this->assertEqualsCanonicalizing([
+                'sf-case' => 'test-case-id',
+                'sf-lead' => 'fake-sf-Lead-id',
+                'sf-application-number' => 'fake-enquiry-number',
+                'sf-frontend-submission' => 'fake-sf-Frontend_Submission__c-id',
+            ], $assisterSubmission->external_data);
+        });
+
+        tap($application->fresh(), function (Application $application) {
+            EnumAssertions::assertSameEnum(ApplicationTarget::assister(), $application->target);
+            EnumAssertions::assertSameEnum(ApplicationStatus::review(), $application->status);
+            EnumAssertions::assertSameEnum(ApplicationStage::applicationReview(), $application->stage);
         });
     }
 }

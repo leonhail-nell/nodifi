@@ -39,7 +39,7 @@ class OpportunityList
         $addresses = ($resources['addresses']) ?? null;
         $application = ApplicationData::$application;
         $app = Application::find($application['id']);
-        $this->sub = $app->sub;
+        $this->sub = $this->app->assistersubmissions->firstWhere('active', 1);
 
         if (isset($resources['people'])) {
             $person = Helpers::getLeadPrimaryPerson($resources['calculations'], $resources['people']);
@@ -87,7 +87,7 @@ class OpportunityList
                 'Bank_Account_Name__c'              =>      $attributes['bank-account-name'],
                 'Bank_Account_Number__c'            =>      $attributes['bank-account-number'],
                 'Personal_Loan_Reason__c'           =>      $attributes['personal-loan-reason'],
-                'Scenario__c'                       =>      $this->sub->sf_scenario ?? null,
+                'Scenario__c'                       =>      data_get($this->sub->external_data, 'sf-scenario'),
 
             ],
         ];
