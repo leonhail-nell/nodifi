@@ -21,13 +21,17 @@ class LenderSubmitService extends ApplicationSubmitService
 
     protected function submit()
     {
+        // dd($this->application->with('lenderSubmissions')->toArray());
+        
+        // Log::info('LS', $this->application->lenderSubmissions());
+
         $this->application->lenderSubmissions()->active()->update([
             'active' => 0,
         ]);
         
-        $this->application->update([
+        $this->application->forceFill([
             'target' => $this->application->target ?? ApplicationTarget::lender(),
-        ]);
+        ])->save();
 
         $this->createLenderSubmission();
 

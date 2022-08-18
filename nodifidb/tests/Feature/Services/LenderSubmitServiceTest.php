@@ -16,6 +16,7 @@ use Spatie\Enum\Phpunit\EnumAssertions;
 use Tests\Concerns\FactoryHelpers;
 use Tests\Fakes\Nodifi\Lenders\SubmitApplication as FakeSubmitApplication;
 use Tests\TenantedTestCase;
+use Log;
 
 /**
  * @group Services
@@ -523,7 +524,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_restores_application_state_on_failed_lender_submission()
+    public function it_restores_application_state_on_failed_lender_submission_and_does_not_change_exisiting_target()
     {
         Event::fake(TriggeredService::class);
 
@@ -534,6 +535,8 @@ class LenderSubmitServiceTest extends TenantedTestCase
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->state('with-loan-selected-lender-now-finance')->create();
 
+        $preSubmissionTarget = $application->target;
+
         $this
             ->postJson(route('run-service', 'lender-submit'), [
                 'data' => [
@@ -542,8 +545,8 @@ class LenderSubmitServiceTest extends TenantedTestCase
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')));
 
-        tap($application->fresh(), function (Application $application) {
-            EnumAssertions::assertSameEnum(ApplicationTarget::lender(), $application->target);
+        tap($application->fresh(), function (Application $application) use ($preSubmissionTarget) {
+            EnumAssertions::assertSameEnum($preSubmissionTarget, $application->target);
             EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
             EnumAssertions::assertSameEnum(ApplicationStage::submissionToTargetFailed(), $application->stage);
         });
