@@ -4,6 +4,7 @@ namespace App\Http\Helpers\JsonApi;
 
 use App\Http\Helpers\CommonHelpers;
 use App\Models\Application\ValidationRule;
+use Illuminate\Support\Collection;
 
 class ValidatorsHelpers
 {
@@ -44,30 +45,14 @@ class ValidatorsHelpers
         return CommonHelpers::dasherizeArr($fields, 'values');
     }
 
-    public static function getStrictRules($resourceType)
+    public static function getStrictRules($resourceType): array
     {
-        $rulesRecords = ValidationRule::strictRules($resourceType)->get();
-
-        $rules = [];
-        foreach ($rulesRecords as $rule) {
-            // if ($rule->validator != "Laravel") {
-            //     throw new \Exception('Error: Database misconfiguration. Validation rules that do not use the Laravel validator can not be strict (feature not supported yet).');
-            // } else {
-            //     $field = $rule->field()->first();
-            //     $fieldName = str_replace('_', '-', $field->name);
-            // 	$rules[$fieldName][] = $rule->data['rule'];
-            // }
-            if ($rule->validator == 'Laravel') {
-                $field = $rule->field()->first();
-                $fieldName = str_replace('_', '-', $field->name);
-                $rules[$fieldName][] = $rule->data['rule'];
-            }
-        }
-
-        foreach ($rules as $field => $rulesArr) {
-            $rules[$field] = implode('|', $rulesArr);
-        }
-
-        return $rules;
+        return ValidationRule::strictRules($resourceType)->get()
+            ->filter->isLaravel()
+            ->groupBy->validation_field_name
+            ->mapWithKeys(fn (Collection $rules, string $field) => [
+                $field => $rules->pluck('data.rule')->implode('|'),
+            ])
+            ->toArray();
     }
 }

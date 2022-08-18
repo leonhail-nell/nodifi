@@ -85,10 +85,10 @@ return [
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
-        'field_id' => '1-1', // status
+        'field_id' => '1-7', // tnf
         'validator' => 'Laravel',
         'data' => [
-            'rule' => 'in:'.implode(',', ApplicationStatus::toValues()),
+            'rule' => 'in:1,0',
         ],
     ],
     [
@@ -97,10 +97,10 @@ return [
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
-        'field_id' => '1-1', // status
+        'field_id' => '1-8', // hybrid_tnf
         'validator' => 'Laravel',
         'data' => [
-            'rule' => 'nullable',
+            'rule' => 'in:1,0',
         ],
     ],
     [
@@ -109,10 +109,10 @@ return [
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
-        'field_id' => '1-2', // stage
+        'field_id' => '1-11', // edited
         'validator' => 'Laravel',
         'data' => [
-            'rule' => 'nullable',
+            'rule' => 'in:1,0',
         ],
     ],
     [
@@ -121,10 +121,10 @@ return [
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
-        'field_id' => '1-2', // stage
+        'field_id' => '1-12', // locked
         'validator' => 'Laravel',
         'data' => [
-            'rule' => 'in:'.implode(',', ApplicationStage::toValues()),
+            'rule' => 'in:1,0',
         ],
     ],
     [
@@ -133,10 +133,10 @@ return [
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
-        'field_id' => '1-3', // target
+        'field_id' => '1-10', // target
         'validator' => 'Laravel',
         'data' => [
-            'rule' => 'nullable',
+            'rule' => 'in:'.implode(',', ApplicationTarget::toValues()),
         ],
     ],
     [
@@ -145,10 +145,106 @@ return [
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
-        'field_id' => '1-3', // target
+        'field_id' => '1-13', // status
         'validator' => 'Laravel',
         'data' => [
-            'rule' => 'in:'.implode(',', ApplicationTarget::toValues()),
+            'rule' => 'in:'.implode(',', ApplicationStatus::toValues()),
         ],
     ],
+    [
+        'id' => '13',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '1-14', // stage
+        'validator' => 'Laravel',
+        'data' => [
+             'rule' => 'in:'.implode(',', ApplicationStage::toValues()),
+        ],
+    ],
+    [
+        'id' => '14',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '1-7', // tnf
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '15',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '1-8', // hybrid_tnf
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '16',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '1-11', // edited
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '17',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '1-12', // locked
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '18',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '1-10', // target
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '19',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '1-13', // status
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '20',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '1-14', // stage
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ]
 ];

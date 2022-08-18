@@ -3,6 +3,7 @@
 namespace Tests\Feature\Permissions\Applications;
 
 use App\Http\Helpers\JsonApi\Resources;
+use App\Models\Application\Application;
 use App\User;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
@@ -40,6 +41,7 @@ class RegisteredTest extends TenantedTestCase
             ->assertStatus(201);
 
         $this->assertSame(1, $this->actor->applications()->count());
+        $this->assertNull(Resources::getModel('applications')->value('target'));
     }
 
     /** @test */
@@ -68,6 +70,7 @@ class RegisteredTest extends TenantedTestCase
         $application = $this->actor->applications()->save(
             FactoryHelpers::factory('applications')->make([
                 'owner_user_id' => $this->actor->getKey(),
+                'target' => null,
             ])
         );
 
@@ -79,9 +82,10 @@ class RegisteredTest extends TenantedTestCase
             ]))
             ->assertOk();
 
-        $this->assertTrue(
-            $application->whereHas('people', fn ($q) => $q->where('id', $person->id))->exists()
-        );
+        tap($application->fresh(), function (Application $application) use ($person) {
+            $this->assertNull($application->target);
+            $this->assertTrue($application->people->contains('id', $person->id));
+        });
     }
 
     /** @test */

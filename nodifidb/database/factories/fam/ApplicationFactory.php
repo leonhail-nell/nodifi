@@ -18,6 +18,9 @@ $factory->define(Application::class, function (Faker $faker) {
         'guid' => $faker->uuid,
         'group_id' => factory(Group::class),
         'owner_user_id' => null,
+        'target' => null,
+        'status' => $faker->randomElement(config('values.application_statuses')),
+        'stage' => $faker->randomElement(config('values.application_stages')),
     ];
 });
 
@@ -312,7 +315,7 @@ $factory
     });
 
 $factory
- ->state(Application::class, 'with-flowStatuses', fn () => [])
+    ->state(Application::class, 'with-flowStatuses', fn () => [])
     ->afterCreatingState(Application::class, 'with-flowStatuses', function (Application $application) {
         $application->flowStatuses()->save(
             FactoryHelpers::factory('flow-statuses')->make()
@@ -320,13 +323,24 @@ $factory
     });
 
 $factory
- ->state(Application::class, 'with-flowStatuses-marketing-flow', fn () => [])
+    ->state(Application::class, 'with-flowStatuses-marketing-flow', fn () => [])
     ->afterCreatingState(Application::class, 'with-flowStatuses-marketing-flow', function (Application $application) {
         $flowStatus = $application->flowStatuses()->save(
             FactoryHelpers::factory('flow-statuses')->make()
         );
         $flowStatus->flow()->associate(
             FactoryHelpers::factory('flows')->states('flow-marketing')->create()
+        )->save();
+    });
+
+$factory
+    ->state(Application::class, 'with-flowStatuses-invite-flow-tag', fn () => [])
+    ->afterCreatingState(Application::class, 'with-flowStatuses-invite-flow-tag', function (Application $application) {
+        $flowStatus = $application->flowStatuses()->save(
+            FactoryHelpers::factory('flow-statuses')->make()
+        );
+        $flowStatus->flow()->associate(
+            FactoryHelpers::factory('flows')->states('b2c-consumer-flow-with-tag')->create()
         )->save();
     });
 
@@ -547,7 +561,7 @@ $factory
         $expense2->people()->attach($primaryPerson);
         $expense2->liabilities()->attach($liability2);
         $expense2->save();
-        
+
         /** @var \App\Models\Application\Expense $expense3 */
         $expense3 = $application->expenses()->save(
             FactoryHelpers::factory('expenses')->state('living-expenses')->make()
@@ -556,7 +570,7 @@ $factory
         $expense3->people()->attach($primaryPerson);
         $expense3->people()->attach($secondaryPerson);
         $expense3->save();
-        
+
         /** @var \App\Models\Application\Expense $expense4 */
         $expense4 = $application->expenses()->save(
             FactoryHelpers::factory('expenses')->state('fuel-card')->make()

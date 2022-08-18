@@ -1,6 +1,8 @@
 {
     "type": "applications",
-    "attributes": {},
+    "attributes": {
+        "target": "Assister"
+    },
     "relationships": {
         "group": {
             "data": {

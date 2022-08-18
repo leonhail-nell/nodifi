@@ -85,7 +85,7 @@ class Loan extends Model
         'requested_payment_frequency'                      => 'string',
         'budgeted_payment_amount'                          => 'double',
         'quoted_lender_selected'                           => 'string',
-        'quoted_term_months'                               => 'string',
+        'quoted_term_months'                               => 'integer',
         'quoted_monthly_payments'                          => 'double',
         'quoted_payment_terms'                             => 'string',
         'quoted_naf'                                       => 'double',
