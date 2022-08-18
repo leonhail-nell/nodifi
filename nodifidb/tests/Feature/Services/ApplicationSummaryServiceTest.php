@@ -160,9 +160,11 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()
-            ->tap(function (TestResponse $response){
-                
-                $this->assertEqualsCanonicalizing(['Jane Smith', 'John Smith'], array_keys($response->json('total-income')));
+            ->tap(function (TestResponse $response) {
+                $this->assertEqualsCanonicalizing(
+                    ['Jane Smith', 'John Smith'],
+                    array_keys($response->json('total-income'))
+                );
             });
     }
 
