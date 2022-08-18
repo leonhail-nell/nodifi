@@ -9,38 +9,6 @@ use Tests\TenantedTestCase;
 
 class LeadRelatedDataHelpersTest extends TenantedTestCase
 {
-    /** @test */
-    public function it_correctly_identifies_tick_n_flick_apps()
-    {
-        /** @var \App\Models\Application\Application $application */
-        $application = tap(FactoryHelpers::factory('applications')->create(), function (Application $application) {
-            $application->leads()->save(
-                FactoryHelpers::factory('leads')->state('tick-n-flick')->make()
-            );
-        });
-
-        $this->assertSame('Tick n Flick', LeadRelatedDataHelpers::getReferralType($application));
-    }
-
-    /** @test */
-    public function it_correctly_identifies_hybrid_apps()
-    {
-        /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->create([
-            'hybrid_tnf' => 1,
-        ]);
-
-        $this->assertSame('Hybrid', LeadRelatedDataHelpers::getReferralType($application));
-    }
-
-    /** @test */
-    public function it_identifies_other_app_types()
-    {
-        /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->create();
-
-        $this->assertSame('Co-Pilot', LeadRelatedDataHelpers::getReferralType($application));
-    }
 
     /**
      * @test

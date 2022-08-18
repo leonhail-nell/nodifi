@@ -45,10 +45,9 @@ class AssisterSubmitService extends ApplicationSubmitService
 
     protected function submit(): void
     {
-        $this->application->target = ApplicationTarget::assister();
-        $this->application->save();
-        $this->application->fresh();
-
+        $this->application->forceFill([
+            'target' => ApplicationTarget::assister()
+        ])->save();
         if (! $this->isPushApplication()) {
             if ($this->application->leads->contains('form', Form::scenario()->value)) {
                 $this->application->update([
@@ -59,7 +58,6 @@ class AssisterSubmitService extends ApplicationSubmitService
                     'stage' => ApplicationStage::applicationReview(),
                 ]);
             }
-
             return;
         }
 
