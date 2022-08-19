@@ -36,7 +36,7 @@ class Application extends Model
         'approval_condition',
         'settlement_docs_req',
         'source_external_reference',
-        'settlement_officer_name'
+        'settlement_officer_name',
     ];
 
     /**
@@ -625,7 +625,7 @@ class Application extends Model
             return $this->commercialAppType();
         }
     }
-    
+
     public function isCommercial()
     {
         // ! will return false if no loan is present
@@ -703,21 +703,20 @@ class Application extends Model
                 (! is_null($this->primaryBusiness()) ? 'businesses' : null);
     }
 
-    public function getNonBorrorwer() {
-
+    public function getNonBorrorwer()
+    {
         $people = $this->people()->get();
-        foreach($people as $person) {
+        foreach ($people as $person) {
             if ($person->isNonBorrorwer()) {
                 return $person;
             }
         }
-        return null;
+
     }
 
     public function applicationName()
     {
         if ($this->primaryApplicantType() == 'people') {
-
             $name = $this->primaryApplicant()->name();
 
             // non-primary applicants and non-borrowing-spouses are only appended if primary applicant is found
@@ -730,12 +729,11 @@ class Application extends Model
                     }
                 }
             }
-            
-            return strlen($name) ? $name : null;
 
-        } 
+            return strlen($name) ? $name : null;
+        }
+
         return $this->primaryBusiness()->name();
-           
     }
 
     public function loanAmount()
@@ -746,27 +744,24 @@ class Application extends Model
     public function appLoanType()
     {
         if ($this->isCommercial()) {
-
             switch ($this->loan->loan_type) {
-                case "Asset Finance":
-                case "Novated Lease":
-                case "Property Finance":
-                    return "Commercial Asset";
-                case "Unsecured":
-                    return "Business Funding";           
+                case 'Asset Finance':
+                case 'Novated Lease':
+                case 'Property Finance':
+                    return 'Commercial Asset';
+                case 'Unsecured':
+                    return 'Business Funding';
             }
+        }
 
-        }
-        
         switch ($this->loan->loan_type) {
-            case "Asset Finance":
-            case "Novated Lease":
-            case "Property Finance":
-                return "Consumer Asset";
-            case "Unsecured":
-                return "Personal Loan";           
+            case 'Asset Finance':
+            case 'Novated Lease':
+            case 'Property Finance':
+                return 'Consumer Asset';
+            case 'Unsecured':
+                return 'Personal Loan';
         }
-        
     }
 
     public function getlastFlowStep()
@@ -1027,7 +1022,7 @@ class Application extends Model
 
     public function getSalesforceReferralTypeAttribute(): string
     {
-        if( $this->leads()->form(Form::tickNFlick())->exists() ) {
+        if ($this->leads()->form(Form::tickNFlick())->exists()) {
             return 'Tick n Flick';
         }
 
@@ -1036,15 +1031,6 @@ class Application extends Model
         }
 
         return 'Co-Pilot';
-    }
-
-    public function getResourceHasPeopleParentParts(string $resource, array $relationships): Collection
-    {
-        return $this->{$resource}()
-                    ->has('kind')
-                    ->whereHas('people', fn ($query) => $query->has('parentParts'))
-                    ->with($relationships)
-                    ->get();
     }
 
     /**************************************************/
