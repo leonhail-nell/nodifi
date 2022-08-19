@@ -28,11 +28,15 @@ trait FinancialObjectsTotalCalculation
      */
     private function getMonthlyValue(float $paymentAmount, string $frequency): float
     {
-        if($frequency === 'Monthly'){
+        if ($frequency === 'Monthly') {
             return $paymentAmount;
         }
-        
-        return ($paymentAmount * $this->frequencies[$frequency]) / 12;
+
+        if (in_array($frequency, array_keys($this->frequencies))) {
+            return ($paymentAmount * $this->frequencies[$frequency]) / 12;
+        }
+
+        return 0;
     }
 
     /**
