@@ -77,7 +77,7 @@ class ConsumerIndividualTest extends TenantedTestCase
     {
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->create();
-        
+
         ConsumerIndividual::make($application)->withAssisterSub([
             'active' => 1,
             'external_data' => [
@@ -85,7 +85,7 @@ class ConsumerIndividualTest extends TenantedTestCase
             ],
         ])->handle();
 
-        $this->assertEquals('the-sf-opportunity', data_get($application->assisterSubmissions->first()->external_data,'sf-opportunity'));
+        $this->assertEquals('the-sf-opportunity', data_get($application->assisterSubmissions->first()->external_data, 'sf-opportunity'));
     }
 
     /** @test */

@@ -173,9 +173,10 @@ abstract class ApplicationInitialiser
     protected function afterCreated():void
     {
         if (! empty($this->assisterSub)) {
-            $this->application->assisterSubmissions()->make($this->assisterSub)
-                                ->assister()->associate(Assister::firstWhere('slug', 'nodifi-referral-hub'))
-                                ->save();
+            $this
+                ->application->assisterSubmissions()->make($this->assisterSub)
+                ->assister()->associate(Assister::firstWhere('slug', 'nodifi-referral-hub'))
+                ->save();
         }
 
         if (! empty($this->currentOccupancy)) {
