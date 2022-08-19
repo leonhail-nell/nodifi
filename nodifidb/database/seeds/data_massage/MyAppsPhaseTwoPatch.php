@@ -1,10 +1,7 @@
 <?php
 
-use App\Http\Helpers\DataHelpers;
-use App\Http\Helpers\JsonApi\Resources;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
-use App\Models\Application\Loan;
 
 /**
  *  Seeder to update current records into new table schema
