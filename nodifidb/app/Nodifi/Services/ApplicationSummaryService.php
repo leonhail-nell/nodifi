@@ -32,11 +32,11 @@ class ApplicationSummaryService extends Service
 
         $totalAssets = $this->getTotalAssets($this->application->assets()->has('kind')->get());
         $totalLiabilities = $this->getTotalLiabilities($this->application->liabilities()->has('kind')->get());
-        
+
         $totalIncome = $this->application->people()->get()->mapWithKeys(function ($item) {
             return [$item->first_name.' '.$item->last_name => $this->getTotalIncome($item->incomes()->has('kind')->get())];
-        })->toArray();
-        
+        })->slice(0, 2)->toArray();
+
         $this->responseData = [
             'total-income' => $totalIncome,
             'total-expenses' => [
@@ -49,12 +49,12 @@ class ApplicationSummaryService extends Service
             'total-net-position' => ($totalAssets - $totalLiabilities),
         ];
     }
-    
+
     private function totalGeneralExpenses()
     {
         return $this->getTotalExpenses($this->application->expenses()->has('kind')->doesnthave('liabilities')->get());
     }
-    
+
     private function totalFinancialExpenses()
     {
         return $this->getTotalExpenses($this->application->expenses()->has('kind')

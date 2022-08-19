@@ -9,6 +9,7 @@ use Tests\Concerns\FactoryHelpers;
 
 $factory->define(Person::class, function (Faker $faker) {
     return [
+        'kind_id'                          => PersonEnum::individual()->value,
         'first_name'                       => $faker->firstName,
         'middle_name'                      => $faker->lastName,
         'last_name'                        => $faker->lastName,

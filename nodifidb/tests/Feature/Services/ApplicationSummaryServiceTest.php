@@ -144,6 +144,8 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
             ->states('grouped', 'consumer-joint')
             ->create();
 
+        $application->people()->save(FactoryHelpers::factory('people')->make());
+
         $this
             ->postJson(route('run-service', 'application-summary'), [
                 'data' => [
@@ -281,6 +283,30 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
                 $this->assertContainsOnly('numeric', $response->json('total-income'));
                 $this->assertContainsOnly('numeric', $response->json('total-expenses'));
                 $this->assertContainsOnly('numeric', array_slice($response->json(), 2));
+            });
+    }
+
+    /** @test */
+    public function total_expense_excluded_daily_frequency_expenses()
+    {
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')
+            ->states('grouped', 'consumer-joint')
+            ->create();
+
+        $application->expenses()->save(FactoryHelpers::factory('expenses')
+                                ->state('fuel-card-daily-frequency')
+                                ->make());
+        $this
+            ->postJson(route('run-service', 'application-summary'), [
+                'data' => [
+                    'application-id' => $application->id,
+                ],
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertOk()
+            ->tap(function (TestResponse $response) use ($application) {
+                $this->assertSame(6860, $response->json('total-expenses.general-expense'));
+                $this->assertSame(13000, $response->json('total-expenses.financial-expense'));
             });
     }
 }

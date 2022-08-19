@@ -52,6 +52,12 @@ $factory->state(Expense::class, 'fuel-card', fn () => [
     'payment_amount' => 5860,
 ]);
 
+$factory->state(Expense::class, 'fuel-card-daily-frequency', fn () => [
+    'kind_id' => ExpenseEnum::fuelCard()->value,
+    'payment_frequency' => 'Daily',
+    'payment_amount' => 1234,
+]);
+
 $factory
     ->state(Expense::class, 'null', [])
     ->afterMakingState(Expense::class, 'null', function (Expense $expense) {
