@@ -2,15 +2,15 @@
 
 namespace App\Nodifi\Initialisers;
 
-use Illuminate\Support\Facades\Event;
-use App\Nodifi\Services\CalculateService;
-use App\Nodifi\Services\AppTemplateService;
-use App\Nodifi\Service;
-use App\Models\Application\Occupancy;
-use App\Models\Application\Group;
-use App\Models\Application\Assister;
-use App\Models\Application\Application;
 use App\Events\Application\Created;
+use App\Models\Application\Application;
+use App\Models\Application\Assister;
+use App\Models\Application\Group;
+use App\Models\Application\Occupancy;
+use App\Nodifi\Service;
+use App\Nodifi\Services\AppTemplateService;
+use App\Nodifi\Services\CalculateService;
+use Illuminate\Support\Facades\Event;
 
 abstract class ApplicationInitialiser
 {
