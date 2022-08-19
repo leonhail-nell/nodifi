@@ -7,8 +7,9 @@ use App\Models\Application\Assister;
 use App\Models\Application\AssisterSubmission;
 use App\Models\Flex\Flow;
 use App\Nodifi\ApplicationSubmitService;
+use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationTarget;
-use Illuminate\Support\Facades\Auth;
+use App\Nodifi\Enum\Values\Form;
 
 class AssisterSubmitService extends ApplicationSubmitService
 {
@@ -33,24 +34,44 @@ class AssisterSubmitService extends ApplicationSubmitService
         );
     }
 
+    private function isPushApplication(): bool
+    {
+        if ($this->flow->tags()->where('name', 'invite')->doesntExist()) {
+            return true;
+        }
+
+        return $this->application->leads()->form(Form::tickNFlick())->exists();
+    }
+
     protected function submit(): void
     {
-        $this->application->update([
+        $this->application->forceFill([
             'target' => ApplicationTarget::assister()
-        ]);
+        ])->save();
+        if (! $this->isPushApplication()) {
+            if ($this->application->leads->contains('form', Form::scenario()->value)) {
+                $this->application->update([
+                    'stage' => ApplicationStage::active(),
+                ]);
+            } else {
+                $this->application->update([
+                    'stage' => ApplicationStage::applicationReview(),
+                ]);
+            }
+            return;
+        }
 
         $this->createAssisterSub(Assister::firstWhere('slug', $this->data('data.assister')));
 
         if ($this->data('data.assister') === 'nodifi-referral-hub') {
             FlowCompleted::dispatch(
                 $this->application,
+                $this->application->leads->first(),
                 $this->flow,
-                Auth::user(),
+                ($user = request()->user()),
                 request()->ip(),
-                Auth::User()->token()->client->id ?? null
+                $user->token()->client->id ?? null
             );
-
-            return;
         }
     }
 
@@ -67,6 +88,10 @@ class AssisterSubmitService extends ApplicationSubmitService
 
     private function createAssisterSub($assister): void
     {
+        if ($this->application->assisterSubmissions->contains('active', 1)) {
+            return;
+        }
+
         AssisterSubmission::make(['active' => 1])
             ->application()->associate($this->application)
             ->assister()->associate($assister)
@@ -75,6 +100,10 @@ class AssisterSubmitService extends ApplicationSubmitService
 
     private function hasActiveAssisterSub(): bool
     {
-        return $this->application->assisterSubmissions()->active()->exists();
+        if ($this->application->leads->isNotEmpty()) {
+            return false;
+        }
+
+        return $this->application->assisterSubmissions->contains('active', 1);
     }
 }

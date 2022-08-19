@@ -8,6 +8,7 @@ use App\Models\Flex\Step;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
+use App\Nodifi\Enum\Values\Form;
 use App\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
@@ -1027,5 +1028,18 @@ class Application extends Model
             ->select('lender_submissions.*')
             ->with('lender')
             ->first();
+    }
+
+    public function getSalesforceReferralTypeAttribute(): string
+    {
+        if( $this->leads()->form(Form::tickNFlick())->exists() ) {
+            return 'Tick n Flick';
+        }
+
+        if ($this->hybrid_tnf == 1) {
+            return 'Hybrid';
+        }
+
+        return 'Co-Pilot';
     }
 }

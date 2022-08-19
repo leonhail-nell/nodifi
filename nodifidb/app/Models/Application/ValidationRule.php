@@ -69,12 +69,24 @@ class ValidationRule extends Model
         return ValidationRule::FOREIGN_KEY_NAME;
     }
 
+    public function isLaravel(): bool
+    {
+        return $this->validator === 'Laravel';
+    }
+
+    public function getValidationFieldNameAttribute(): ?string
+    {
+        return str_replace('_', '-', $this->field->name ?? null);
+    }
+
     public function scopeStrictRules($query, $resourceType)
     {
-        return self::where([
-            'resource' => $resourceType,
-            'strict' => 1,
-            'active' => 1,
-        ]);
+        $query
+            ->with('field')
+            ->where([
+                'resource' => $resourceType,
+                'strict' => 1,
+                'active' => 1,
+            ]);
     }
 }
