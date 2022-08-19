@@ -168,7 +168,7 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
          $assister = AssisterSubmission::first();
         
         $this->assertNotNull($assister->external_data);
-        $this->assertEqualsCanonicalizing($sf, $assister->external_data);
+        $this->assertEmpty(array_merge(array_diff($sf, $assister->external_data), array_diff($assister->external_data, $sf)));
         $this->assertSame(1, $assister->assister_id);
         $this->assertSame(1, $assister->active);
 
