@@ -8,12 +8,6 @@ use Illuminate\Support\Facades\Auth;
 
 class ApplicationEventSubscriber
 {
-    public function createSubResource($event)
-    {
-        $application = $event->application;
-        $application->sub()->create([]);
-    }
-
     public function attachOwner($event)
     {
         $authUser = Auth::user();
@@ -60,7 +54,6 @@ class ApplicationEventSubscriber
      */
     public function subscribe($events)
     {
-        $events->listen(Created::class, self::class.'@createSubResource');
         $events->listen(Created::class, self::class.'@attachOwner');
         $events->listen(Created::class, self::class.'@attachOwnerToUser');
         $events->listen(Created::class, self::class.'@attachAuthUserToUsers');

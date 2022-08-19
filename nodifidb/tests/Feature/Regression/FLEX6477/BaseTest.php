@@ -74,11 +74,10 @@ abstract class BaseTest extends TenantedTestCase
             $this->assertNotNull($applicationId);
 
             /** @var \App\Models\Application\Application $application */
-            $application = Resources::getModel('applications')->with('owner', 'group', 'loan', 'parts', 'sub')->find($applicationId);
+            $application = Resources::getModel('applications')->with('owner', 'group', 'loan', 'parts')->find($applicationId);
 
             $this->assertTrue($application->owner->is($owner));
             $this->assertTrue($application->group->is($group));
-            $this->assertNotNull($application->sub);
             $this->assertNotEmpty($application->parts);
             $this->assertTrue($application->parts->contains('kind_id', '3-2'));
 
