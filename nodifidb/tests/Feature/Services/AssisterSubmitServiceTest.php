@@ -499,7 +499,9 @@ class AssisterSubmitServiceTest extends TenantedTestCase
 
         $application = FactoryHelpers::factory('applications')->states([
             'with-flowStatuses',
-        ])->create();
+        ])->create([
+            'target' => ApplicationTarget::lender()
+        ]);
 
         $this
             ->postJson(route('run-service', 'assister-submit'), [
