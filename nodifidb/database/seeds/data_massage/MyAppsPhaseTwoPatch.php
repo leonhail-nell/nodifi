@@ -69,7 +69,11 @@ class MyAppsPhaseTwoPatch extends Seeder
                 DB::raw("CONCAT( '{\"sf-lead\":\"', IFNULL(sf_lead, ''), '\",\"sf-case\": \"', IFNULL(sf_scenario, '') ,'\",\"sf-opportunity\": \"', IFNULL(sf_opportunity, ''), '\",\"sf-application-number\": \"', IFNULL(application_number, ''), '\"}') AS 'external_data'"),
                 DB::raw('NOW() as created_at'),
                 DB::raw('NOW() as updated_at')
-            );
+            )
+            ->whereNotIn('application_id',function($sql) {
+                    $sql->select('application_id')->from('assister_submissions');
+            });
+
         DB::table('assister_submissions')->insertUsing(
                 ['application_id', 'assister_id', 'active', 'external_data', 'created_at', 'updated_at'], $subsQuery);
 
@@ -92,13 +96,14 @@ class MyAppsPhaseTwoPatch extends Seeder
                 'l.sale_type' => DB::raw('s.sale_type'),
                 'l.actual_bank_fees' => DB::raw('s.quoted_bank_fees'),
                 'l.personal_loan_reason' => DB::raw('s.unsecured_loan_reason'),
-                'l.actual_term_months' => DB::raw('s.loan_term'),
+                'l.actual_term_months' => DB::raw('REPLACE(s.loan_term, "months", "")'),
                 'l.actual_naf' => DB::raw('s.total_amount_financed'),
                 'l.actual_bank_fees' => DB::raw('s.total_bank_fees'),
             ]);
 
         return $this;
     }
+
 
     private function setStatusStageQuery($field) {
       $closedLost = [
