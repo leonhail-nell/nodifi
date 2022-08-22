@@ -72,14 +72,20 @@ return [
         ],
 
         // LENDER SUBMISSION
-        'lender-submission-nowfinance' => [
+        'lender-submission-now-finance' => [
             'default' => 'lender-submission-nowfinance-2',
             'asset'   => 'lender-submission-nowfinance-1',
+            'non-borrowing-spouse'  => 'lender-submission-nowfinance-1',
         ],
 
-        'lender-submission-societyone' => [
-            'default' => 'lender-submission-societyone-4',
-            'asset'   => 'lender-submission-societyone-3',
+        'lender-submission-society-one' => [
+            'default' => 'lender-submission-societyone-1',
+            'medezi' => 'lender-submission-societyone-2',
+        ],
+
+        'lender-submission-plenti' => [
+            'default' => 'lender-submission-plenti-1',
+            'medezi' => 'lender-submission-plenti-2',
         ],
     ],
 

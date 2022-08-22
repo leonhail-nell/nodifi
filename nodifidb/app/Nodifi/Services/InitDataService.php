@@ -19,6 +19,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Str;
 
 //use Illuminate\Support\Arr;
@@ -399,8 +400,16 @@ class InitDataService extends Service
     {
         $config = config('nodifi-api-service-init-data');
 
+        if ($this->getCurrentTenant() == 'medezi') {
+            return $config['flow_group'][$slug]['medezi'] ?? $config['flow_group'][$slug]['default'] ?? $slug;
+        }
+
         if ($this->isAsset()) {
             return $config['flow_group'][$slug]['asset'] ?? $config['flow_group'][$slug]['default'] ?? $slug;
+        }
+
+        if ($this->isNonBorrowingSpouse()) {
+            return $config['flow_group'][$slug]['non-borrowing-spouse'] ?? $config['flow_group'][$slug]['default'] ?? $slug;
         }
 
         return $config['flow_group'][$slug]['default'] ?? $slug;
@@ -505,6 +514,11 @@ class InitDataService extends Service
     private function isAsset(): bool
     {
         return optional($this->application->loan)->loan_type === 'Asset Finance';
+    }
+
+    private function isNonBorrowingSpouse(): bool
+    {
+        return optional($this->application->calculation)->application_type === 'Consumer - Individual - Non Borrowing Spouse';
     }
 
     private function getTermGroupSlug(string $lenderSlug): ?string
@@ -643,5 +657,12 @@ class InitDataService extends Service
         $time_end = microtime(true);
 
         return round(($time_end - $this->logTime), 4);
+    }
+
+    private function getCurrentTenant()
+    {
+        $domain = Arr::first(tenant()->domains);
+
+        return Arr::first(explode('.', $domain));
     }
 }
