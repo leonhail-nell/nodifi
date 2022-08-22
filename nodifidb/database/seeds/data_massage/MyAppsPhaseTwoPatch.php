@@ -32,32 +32,8 @@ class MyAppsPhaseTwoPatch extends Seeder
             ->leftjoin('subs as s', 'a.id', '=', 's.application_id')
             ->leftJoin('leads as l', 'a.id', '=', 'l.application_id')
             ->update([
-                'a.status' => DB::raw('(CASE WHEN s.status IS NOT NULL OR s.status != "" THEN 
-                s.status 
-                ELSE
-                    (CASE WHEN s.sf_lead IS NOT NULL OR s.sf_lead != "" THEN 
-                    "Review" 
-                    ELSE 
-                        (CASE WHEN l.expanded != 1 AND l.form = "Scenario" THEN 
-                        NULL 
-                        ELSE
-                            "Draft" 
-                            END) 
-                            END) 
-                            END)'),
-                'a.stage' =>  DB::raw('(CASE WHEN s.stage IS NOT NULL OR s.stage != "" THEN 
-                s.stage 
-                ELSE
-                    (CASE WHEN s.sf_lead IS NOT NULL OR s.sf_lead != "" THEN 
-                    "Application Review" 
-                    ELSE 
-                        (CASE WHEN l.expanded != 1 AND l.form = "Scenario" THEN 
-                        NULL 
-                        ELSE
-                            "Active" 
-                            END) 
-                            END) 
-                            END)'),
+                'a.status' => DB::raw($this->setStatusStageQuery('status')),
+                'a.stage' =>  DB::raw($this->setStatusStageQuery('stage')),
                 'a.credit_officer_name' => DB::raw('s.credit_officer_name'),
                 'a.settlement_officer_name' => DB::raw('s.settlement_officer_name'),
                 'a.settlement_date' => DB::raw('s.settlement_date'),
@@ -122,5 +98,53 @@ class MyAppsPhaseTwoPatch extends Seeder
             ]);
 
         return $this;
+    }
+
+    private function setStatusStageQuery($field) {
+      $closedLost = [
+        'status' => "Closed - Lost",
+        'stage'=> "Lost"
+      ];
+
+      $closedWon = [
+        'status' => "Closed - Won",
+        'stage'=> "Won"
+      ];
+
+      $newOpen = [
+        'status' => "Review",
+        'stage'=> "Application Review" 
+      ];
+
+      $default = [
+        'status' => "s.status",
+        'stage'=> "s.stage" 
+      ];
+
+      $draft = [
+        'status' => "Draft",
+        'stage'=> "Active" 
+      ];
+
+
+      return  '(CASE 
+                WHEN s.status = "Closed" AND s.stage = "Lost" THEN "'.$closedLost[$field].'"
+                WHEN s.status = "Closed" AND s.stage = "Won" THEN "'.$closedWon[$field].'"
+                WHEN s.status = "NEW" OR s.stage = "Open" THEN "'.$newOpen[$field].'"
+                ELSE
+                    (CASE WHEN (s.status IS NOT NULL OR s.status != "") AND  (s.stage IS NOT NULL OR s.stage != "") THEN 
+                    '.$default[$field].'
+                    ELSE
+                        (CASE WHEN s.sf_lead IS NOT NULL OR s.sf_lead != "" THEN 
+                        "'.$newOpen[$field].'"
+                        ELSE 
+                            (CASE WHEN l.expanded != 1 AND l.form = "Scenario" THEN 
+                            NULL 
+                            ELSE
+                                "'.$draft[$field].'"
+                            END) 
+                        END) 
+                    END) 
+                END)';
     }
 }

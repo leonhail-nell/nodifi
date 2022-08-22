@@ -17,7 +17,7 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
     public function it_maps_subs_to_application_with_status_correctly()
     {
         DB::table('applications')->insert([
-            ['id' => 1], ['id' => 2], ['id' => 3], ['id' => 4],
+            ['id' => 1], ['id' => 2], ['id' => 3], ['id' => 4],['id' => 5],['id' => 6],['id' => 7],['id' => 8],
         ]);
 
         // setup status="Review" and stage = "Application Review" using id 1
@@ -59,6 +59,38 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
             'application_id' => 4,
             'sf_lead'        => null,
             'status'         => 'Submitted',
+            'stage'          => 'Active',
+        ]);
+
+        // setup status="Closed - Lost" and stage = "Closed" using app id 5
+        DB::table('subs')->insert([
+            'application_id' => 5,
+            'sf_lead'        => '5009p00000160snAAA',
+            'status'         => 'Closed',
+            'stage'          => 'Lost',
+        ]);
+
+        // setup status="Closed - Won" and stage = "Won" using app id 6
+        DB::table('subs')->insert([
+            'application_id' => 6,
+            'sf_lead'        => '5009p00000160snAAA',
+            'status'         => 'Closed',
+            'stage'          => 'Won',
+        ]);
+
+         // setup status="New" || stage = "Open" using app id 7
+         DB::table('subs')->insert([
+            'application_id' => 7,
+            'sf_lead'        => null,
+            'status'         => 'New',
+            'stage'          => 'Won',
+        ]);
+
+         // setup status="New" || stage = "Open" using app id 8 
+         DB::table('subs')->insert([
+            'application_id' => 8,
+            'sf_lead'        => null,
+            'status'         => null,
             'stage'          => 'Open',
         ]);
 
@@ -82,7 +114,29 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
         // setup direct mapping of status and stage using app id 4
         $application = Application::find(4);
         $this->assertSame('Submitted', $application->status->value);
-        $this->assertSame('Open', $application->stage->value);
+        $this->assertSame('Active', $application->stage->value);
+
+        // setup status="Closed - Lost" and stage = "Closed" using app id 5
+        $application = Application::find(5);
+        $this->assertSame('Closed - Lost', $application->status->value);
+        $this->assertSame('Lost', $application->stage->value);
+
+        // setup status="Closed - Won" and stage = "Won" using app id 6
+        $application = Application::find(6);
+        $this->assertSame('Closed - Won', $application->status->value);
+        $this->assertSame('Won', $application->stage->value);
+        
+        // setup status="New" || stage = "Open" using app id 7
+        $application = Application::find(7);
+        $this->assertSame('Review', $application->status->value);
+        $this->assertSame('Application Review', $application->stage->value);
+
+        // setup status="New" || stage = "Open" using app id 8 
+        $application = Application::find(8);
+        $this->assertSame('Review', $application->status->value);
+        $this->assertSame('Application Review', $application->stage->value);
+
+        
     }
 
     /** @test */
