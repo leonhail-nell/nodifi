@@ -232,7 +232,7 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
               'sale_type' => 'Dealer',
               'quoted_bank_fees' => null,
               'unsecured_loan_reason' => null,
-              'loan_term' => 60,
+              'loan_term' => '60 months',
               'total_amount_financed' => 145,
               'total_bank_fees' => 1500.0,
           ]);
@@ -252,7 +252,7 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
         $this->assertEquals($subs->sale_type, $loan->sale_type);
         $this->assertEquals($subs->quoted_bank_fees, $loan->quoted_bank_fees);
         $this->assertEquals($subs->unsecured_loan_reason, $loan->personal_loan_reason);
-        $this->assertEquals($subs->loan_term, $loan->actual_term_months);
+        $this->assertSame(60, $loan->actual_term_months);
         $this->assertEquals($subs->total_amount_financed, $loan->actual_naf);
         $this->assertEquals($subs->total_bank_fees, $loan->actual_bank_fees);
     }
