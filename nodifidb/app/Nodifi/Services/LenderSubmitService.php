@@ -18,6 +18,12 @@ class LenderSubmitService extends ApplicationSubmitService
 
     protected function qualify()
     {
+        abort_unless(
+            ($this->application->loan->selected_lender_quote_algorithm_slug == $this->data('data.lender')),
+            422,
+            'Cannot submit the application to lender. The lender field value must be equal to the selected lender.'
+        );
+        
         $this->checkActiveLenderSubmission();
     }
 
@@ -93,18 +99,6 @@ class LenderSubmitService extends ApplicationSubmitService
             $lenderSubmission->status->isLenderSubmissionFailed() ?? false,
             400,
             "Cannot submit the application with existing active {$lenderName} lender submission."
-        );
-
-        $lenderSubmissionFromSelectedLender = $this->application->getActiveLenderSubmissionFromLenderSlug($this->application->loan->selected_lender_quote_algorithm_slug);
-
-        if(empty($lenderSubmissionFromSelectedLender)){
-            return;
-        }
-        
-        abort_unless(
-            $lenderSubmissionFromSelectedLender->status->isLenderSubmissionFailed() ?? false,
-            422,
-            'Cannot submit the application to lender. The lender field value must be equal to the selected lender.'
         );
     }
 }

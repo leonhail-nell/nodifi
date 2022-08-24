@@ -46,12 +46,12 @@ class LenderApiController extends Controller
                 return;
             }
             
-            LenderSubmitApplicationJob::dispatch($this->application, $this->lenderSlug, $lenderClass);
             $lenderSubmission = $this->application->getActiveLenderSubmissionFromLenderSlug($this->lenderSlug);
             
             $lenderSubmission->update([
                 'status' => LenderSubmissionStatus::lenderSubmissionDispatched()->value,
             ]);
+            LenderSubmitApplicationJob::dispatch($this->application, $this->lenderSlug, $lenderClass);
             
             return;
         }

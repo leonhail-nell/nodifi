@@ -221,6 +221,10 @@ abstract class BaseApi
                     'stage' => ApplicationStage::submittedToLender()->value,
                 ]);
             }
+            
+            $this->application->update([
+                'submitted_to_lender_date' => now()->format('Y-m-d'),
+            ]);
         } else {
             Log::error('Unable to save external reference and external data', [
                 'lender' => $this->lenderSlug,
