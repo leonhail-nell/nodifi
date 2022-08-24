@@ -119,7 +119,7 @@ class MyAppsPhaseTwoPatch extends Seeder
                 CONCAT('{' , IF(sf_lead IS NOT NULL AND sf_lead <> '', CONCAT('\"sf-lead\":\"', sf_lead, '\"',   IF(sf_scenario IS NOT NULL AND sf_scenario <> '', ',', '')),''),
                              IF(sf_scenario IS NOT NULL AND sf_scenario <> '', CONCAT( '\"sf-case\":\"', sf_scenario, '\"'), ''),
                              IF(sf_opportunity IS NOT NULL AND sf_opportunity <> '', CONCAT(',', '\"sf-opportunity\":\"', sf_opportunity, '\"'), ''),
-                             IF(application_number IS NOT NULL AND application_number <> '', CONCAT(',', '\"sf--application-number\":\"', application_number, '\"'), '')
+                             IF(application_number IS NOT NULL AND application_number <> '', CONCAT(',', '\"sf-application-number\":\"', application_number, '\"'), '')
                         , '}')
             , NULL)";
     }
