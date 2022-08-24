@@ -28,8 +28,7 @@ class SubmitApplication extends BaseApi
             Log::info('Society One Application Id ' . $this->applicationId);
 
         }else{
-
-            abort('400', 'Error in Get Quote. Unable to submit application.');
+            return;
         }
 
         //* Run the SubmitApplication
@@ -42,6 +41,7 @@ class SubmitApplication extends BaseApi
 
         if (is_array($response)) {
             $this->failed($response['message']);
+            return;
         }
 
         $response = json_decode($response, true);

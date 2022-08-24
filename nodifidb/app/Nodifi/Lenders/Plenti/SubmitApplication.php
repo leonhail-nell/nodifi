@@ -24,6 +24,7 @@ class SubmitApplication extends BaseApi
 
         if (is_array($response)) {
             $this->failed($response['message']);
+            return;
         }
 
         $response = json_decode($response, true);

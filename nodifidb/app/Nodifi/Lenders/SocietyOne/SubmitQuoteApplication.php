@@ -24,7 +24,8 @@ class SubmitQuoteApplication extends BaseApi
         $response = $this->post($this->request, $this->endpoint);
 
         if (is_array($response)) {
-            abort('400', $response['message']);
+            $this->failed($response['message']);
+            return;
         }
 
         $response = json_decode($response, true);
