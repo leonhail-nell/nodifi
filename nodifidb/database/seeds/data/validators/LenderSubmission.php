@@ -1,5 +1,7 @@
 <?php
 
+use App\Nodifi\Enum\Values\LenderSubmissionStatus;
+
 $resource = 'lender-submissions';
 
 return [
@@ -120,5 +122,41 @@ return [
         'data' => [
             'rule' => 'array',
         ],
-    ]
+    ],
+    [
+        'id' => '10',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => 1,
+        'level' => 'field',
+        'field_id' => '60-5', // status
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '11',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => 1,
+        'level' => 'field',
+        'field_id' => '60-5', // status
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'string',
+        ],
+    ],
+    [
+        'id' => '12',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => 1,
+        'level' => 'field',
+        'field_id' => '60-5', // status
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'in:'.implode(',', LenderSubmissionStatus::toValues()),
+        ],
+    ],
 ];
