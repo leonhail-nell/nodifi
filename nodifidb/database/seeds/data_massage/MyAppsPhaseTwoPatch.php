@@ -75,7 +75,7 @@ class MyAppsPhaseTwoPatch extends Seeder
                     $sql->select('application_id')->from('assister_submissions');
             })
             ->where(function($query){
-                $query->whereNotNull('sf_lead') ||  $query->whereNotNull('sf_scenario');
+                $query->whereNotNull('sf_lead')->orWhereNotNull('sf_scenario');
             })
             ;
 
