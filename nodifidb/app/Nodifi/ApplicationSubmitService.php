@@ -40,11 +40,6 @@ abstract class ApplicationSubmitService extends Service
 
         $this->qualify();
 
-        $this->application->update([
-            'status' => ApplicationStatus::draft(),
-            'stage' => ApplicationStage::submittingToTarget(),
-        ]);
-
         $this->submit();
 
         Log::info('Application submitted', [
@@ -81,6 +76,14 @@ abstract class ApplicationSubmitService extends Service
         ])->validate();
 
         return $this;
+    }
+    
+    public function setApplicationStatusStage()
+    {
+        $this->application->update([
+            'status' => ApplicationStatus::draft(),
+            'stage' => ApplicationStage::submittingToTarget(),
+        ]);
     }
 
     private function setTarget()

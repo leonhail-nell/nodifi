@@ -45,6 +45,8 @@ class AssisterSubmitService extends ApplicationSubmitService
 
     protected function submit(): void
     {
+        $this->setApplicationStatusStage();
+        
         $this->application->forceFill([
             'target' => ApplicationTarget::assister()
         ])->save();
