@@ -66,16 +66,19 @@ class MyAppsPhaseTwoPatch extends Seeder
                 's.application_id',
                 DB::raw('1 as assister_id'), // for now id is 1 since all assister for now is nodifi and id of nodifi is 1
                 DB::raw('1 as active'), // set default active
-                DB::raw("CONCAT( '{\"sf-lead\":\"', IFNULL(sf_lead, ''), '\",\"sf-case\": \"', IFNULL(sf_scenario, '') ,'\",\"sf-opportunity\": \"', IFNULL(sf_opportunity, ''), '\",\"sf-application-number\": \"', IFNULL(application_number, ''), '\"}') AS 'external_data'"),
+                DB::raw('(CASE WHEN sf_lead IS NOT NULL THEN sf_lead ELSE sf_scenario END) as "external_reference"'),
+                DB::raw($this->setExternalData() . ' as "external_data"'),
                 DB::raw('NOW() as created_at'),
                 DB::raw('NOW() as updated_at')
             )
+            ->whereNotNull('sf_lead')
+            ->orWhereNotNull('sf_scenario')
             ->whereNotIn('application_id',function($sql) {
                     $sql->select('application_id')->from('assister_submissions');
             });
 
         DB::table('assister_submissions')->insertUsing(
-                ['application_id', 'assister_id', 'active', 'external_data', 'created_at', 'updated_at'], $subsQuery);
+                ['application_id', 'assister_id', 'active', 'external_reference', 'external_data', 'created_at', 'updated_at'], $subsQuery);
 
         return $this;
     }
@@ -104,8 +107,24 @@ class MyAppsPhaseTwoPatch extends Seeder
         return $this;
     }
 
+    private function setExternalData(): string 
+    {
+        return "
+        IF((sf_lead IS NOT NULL AND sf_lead <> '') OR
+           (sf_scenario IS NOT NULL AND sf_scenario <> '') OR
+           (sf_opportunity IS NOT NULL AND sf_opportunity <> '') OR
+           (application_number IS NOT NULL AND application_number <> ''), 
+                CONCAT('{' , IF(sf_lead IS NOT NULL AND sf_lead <> '', CONCAT('\"sf-lead\":\"', sf_lead, '\"',   IF(sf_scenario IS NOT NULL AND sf_scenario <> '', ',', '')),''),
+                             IF(sf_scenario IS NOT NULL AND sf_scenario <> '', CONCAT( '\"sf-case\":\"', sf_scenario, '\"'), ''),
+                             IF(sf_opportunity IS NOT NULL AND sf_opportunity <> '', CONCAT(',', '\"sf-opportunity\":\"', sf_opportunity, '\"'), ''),
+                             IF(application_number IS NOT NULL AND application_number <> '', CONCAT(',', '\"sf--application-number\":\"', application_number, '\"'), '')
+                        , '}')
+            , NULL)";
+    }
 
-    private function setStatusStageQuery($field) {
+
+    private function setStatusStageQuery($field): string
+    {
       $closedLost = [
         'status' => "Closed - Lost",
         'stage'=> "Lost"

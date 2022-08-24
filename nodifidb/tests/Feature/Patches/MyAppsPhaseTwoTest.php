@@ -196,14 +196,13 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
             'sf-lead'              => '00Q9p000001QesVEAS',
             'sf-case'              => '5009p00000160snAAA',
             'sf-application-number' => '00563739',
-            'sf-opportunity'       => null,
          ];
         FactoryHelpers::factory('subs')->create([
             'application_id'       => $application->id,
             'sf_lead'              => $sf['sf-lead'],
             'sf_scenario'          => $sf['sf-case'],
             'application_number'   => $sf['sf-application-number'],
-            'sf_opportunity'       => $sf['sf-opportunity'],
+            'sf_opportunity'       => null,
          ]);
 
         $this->seed(MyAppsPhaseTwoPatch::class);
