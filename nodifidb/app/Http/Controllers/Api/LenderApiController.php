@@ -2,11 +2,12 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Http\Controllers\Controller;
-use App\Jobs\LenderSubmitApplication as LenderSubmitApplicationJob;
-use App\Models\Application\Application;
-use App\Models\Application\Lender;
 use Illuminate\Support\Facades\App;
+use App\Nodifi\Enum\Values\LenderSubmissionStatus;
+use App\Models\Application\Lender;
+use App\Models\Application\Application;
+use App\Jobs\LenderSubmitApplication as LenderSubmitApplicationJob;
+use App\Http\Controllers\Controller;
 
 class LenderApiController extends Controller
 {
@@ -40,8 +41,18 @@ class LenderApiController extends Controller
         }
 
         if ($this->class == 'SubmitApplication') {
-            dispatch(new LenderSubmitApplicationJob($this->application, $this->lenderSlug, $lenderClass));
-
+            if ($this->application->target->isAssister()) {
+                LenderSubmitApplicationJob::dispatchNow($this->application, $this->lenderSlug, $lenderClass);
+                return;
+            }
+            
+            LenderSubmitApplicationJob::dispatch($this->application, $this->lenderSlug, $lenderClass);
+            $lenderSubmission = $this->application->getActiveLenderSubmissionFromLenderSlug($this->lenderSlug);
+            
+            $lenderSubmission->update([
+                'status' => LenderSubmissionStatus::lenderSubmissionDispatched()->value,
+            ]);
+            
             return;
         }
 

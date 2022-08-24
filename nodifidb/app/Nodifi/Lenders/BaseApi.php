@@ -6,7 +6,10 @@ use App\Http\Controllers\EmailController;
 use App\Http\Helpers\LenderHelpers;
 use App\Models\Application\Application;
 use App\Models\Application\Lender;
+use App\Models\Application\LenderSubmission;
 use App\Nodifi\Enum\Values\ApplicationStage;
+use App\Nodifi\Enum\Values\ApplicationStatus;
+use App\Nodifi\Enum\Values\LenderSubmissionStatus;
 use App\Nodifi\Facades\NodifiData;
 use Exception;
 use GuzzleHttp\Client;
@@ -18,6 +21,7 @@ use RuntimeException;
 abstract class BaseApi
 {
     protected Application $application;
+    protected LenderSubmission $lenderSubmission;
 
     protected array $enums;
 
@@ -54,6 +58,7 @@ abstract class BaseApi
 
         $this->lender = Lender::fromQuoteAlgorithmSlug($lenderSlug);
 
+        $this->lenderSubmission = $this->application->getActiveLenderSubmissionFromLenderSlug($this->lenderSlug);
         //* Load all the enums
         $this->enums = LenderHelpers::getEnumValues(str_replace(' ', '', $this->lender->name));
 
@@ -80,24 +85,24 @@ abstract class BaseApi
 
     abstract protected function setPayload();
 
-    /**
-     * @throws \RuntimeException
-     */
-    protected function failed(string $reason): void
+    protected function failed(string $reason)
     {
-        $this->application->update([
-            'stage' => ApplicationStage::submissionToTargetFailed()->value,
+        $this->lenderSubmission->update([
+            'status' => LenderSubmissionStatus::lenderSubmissionFailed()->value,
         ]);
+        
+        if($this->application->target->isLender()){
+            $this->application->update([
+                'status' => ApplicationStatus::draft()->value,
+                'stage' => ApplicationStage::submissionToTargetFailed()->value,
+            ]);
+        }
 
         logger('Failed to submit application to lender', [
             'application' => $this->application->guid,
             'lender' => $this->lenderSlug,
             'reason' => $reason,
         ]);
-
-        throw new RuntimeException(
-            "Failed to submit application {$this->application->guid} to lender {$this->lenderSlug}. Reason: `{$reason}`."
-        );
     }
 
     protected function setDefaultQuoteResponse()
@@ -204,11 +209,18 @@ abstract class BaseApi
     protected function saveResponse(array $response, string $responseId)
     {
         if (! empty($response)) {
-            $lenderSubmission = $this->application->getActiveLenderSubmissionFromLenderSlug($this->lenderSlug);
-            $lenderSubmission->update([
+            $this->lenderSubmission->update([
+                'status' => LenderSubmissionStatus::lenderSubmissionSuccessful()->value,
                 'external_reference' => $responseId,
                 'external_data' => $response,
             ]);
+            
+            if ($this->application->target->isLender()) {
+                $this->application->update([
+                    'status' => ApplicationStatus::submitted()->value,
+                    'stage' => ApplicationStage::submittedToLender()->value,
+                ]);
+            }
         } else {
             Log::error('Unable to save external reference and external data', [
                 'lender' => $this->lenderSlug,
