@@ -2,11 +2,12 @@
 
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 
-use App\Models\Application\Application;
-use App\Models\Application\Lender;
-use App\Models\Application\LenderSubmission;
-use Faker\Generator as Faker;
 use Tests\Concerns\FactoryHelpers;
+use Faker\Generator as Faker;
+use App\Nodifi\Enum\Values\LenderSubmissionStatus;
+use App\Models\Application\LenderSubmission;
+use App\Models\Application\Lender;
+use App\Models\Application\Application;
 
 $factory->define(LenderSubmission::class, function (Faker $faker) {
     return [
@@ -40,6 +41,7 @@ $factory->state(LenderSubmission::class, 'active-lender-now-finance', function (
     return [
         'lender_id' => Lender::fromQuoteAlgorithmSlug('api-personal-now-finance')->id,
         'active' => 1,
+        'status' => LenderSubmissionStatus::lenderSubmissionSuccessful(),
     ];
 });
 
