@@ -71,11 +71,13 @@ class MyAppsPhaseTwoPatch extends Seeder
                 DB::raw('NOW() as created_at'),
                 DB::raw('NOW() as updated_at')
             )
-            ->whereNotNull('sf_lead')
-            ->orWhereNotNull('sf_scenario')
             ->whereNotIn('application_id',function($sql) {
                     $sql->select('application_id')->from('assister_submissions');
-            });
+            })
+            ->where(function($query){
+                $query->whereNotNull('sf_lead') ||  $query->whereNotNull('sf_scenario');
+            })
+            ;
 
         DB::table('assister_submissions')->insertUsing(
                 ['application_id', 'assister_id', 'active', 'external_reference', 'external_data', 'created_at', 'updated_at'], $subsQuery);
