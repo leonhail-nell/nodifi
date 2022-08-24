@@ -246,5 +246,53 @@ return [
         'data' => [
             'rule' => 'nullable',
         ],
+    ],
+    [
+        'id' => '21',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '1-22', // submitted_to_assister_date
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'date_format:Y-m-d',
+        ],
+    ],
+    [
+        'id' => '22',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '1-23', // submitted_to_lender_date
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'date_format:Y-m-d',
+        ],
+    ],
+    [
+        'id' => '23',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '1-22', // submitted_to_assister_date
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '24',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '1-23', // submitted_to_lender_date
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
     ]
 ];

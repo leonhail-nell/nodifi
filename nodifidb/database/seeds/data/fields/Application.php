@@ -107,4 +107,14 @@ return [
         'active'      => 1,
         'name'        => 'settlement_docs_req',
     ],
+    [
+        'id'          => '22',
+        'active'      => 1,
+        'name'        => 'submitted_to_assister_date',
+    ],
+    [
+        'id'          => '23',
+        'active'      => 1,
+        'name'        => 'submitted_to_lender_date',
+    ],
 ];
