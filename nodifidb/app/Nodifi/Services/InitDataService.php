@@ -400,19 +400,17 @@ class InitDataService extends Service
     {
         $config = config('nodifi-api-service-init-data');
 
-        if ($this->getCurrentTenant() == 'medezi') {
-            return $config['flow_group'][$slug]['medezi'] ?? $config['flow_group'][$slug]['default'] ?? $slug;
-        }
-
         if ($this->isAsset()) {
-            return $config['flow_group'][$slug]['asset'] ?? $config['flow_group'][$slug]['default'] ?? $slug;
+            return $config['flow_group'][$slug]['asset'] ?? $this->getDefaultFlow($slug, $config);
         }
 
-        if ($this->isNonBorrowingSpouse()) {
-            return $config['flow_group'][$slug]['non-borrowing-spouse'] ?? $config['flow_group'][$slug]['default'] ?? $slug;
-        }
+        return $this->getDefaultFlow($slug, $config);
+    }
 
-        return $config['flow_group'][$slug]['default'] ?? $slug;
+    private function getDefaultFlow(string $slug, array $config): ?string
+    {
+        $tenant = $this->getCurrentTenant();
+        return $config['flow_group'][$slug][$tenant] ?? $config['flow_group'][$slug]['default'] ?? $slug;
     }
 
     private function getFlowConfig(string $flowSlug): ?Flow
@@ -514,11 +512,6 @@ class InitDataService extends Service
     private function isAsset(): bool
     {
         return optional($this->application->loan)->loan_type === 'Asset Finance';
-    }
-
-    private function isNonBorrowingSpouse(): bool
-    {
-        return optional($this->application->calculation)->application_type === 'Consumer - Individual - Non Borrowing Spouse';
     }
 
     private function getTermGroupSlug(string $lenderSlug): ?string
