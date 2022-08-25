@@ -2,13 +2,14 @@
 
 namespace App\Nodifi\Services;
 
-use App\Models\Application\Application;
+use App\Traits\ApplicationSummaryDetails;
 use App\Nodifi\Service;
-use App\Traits\FinancialObjectsTotalCalculation;
+use App\Models\Application\Lender;
+use App\Models\Application\Application;
 
 class ApplicationSummaryService extends Service
 {
-    use FinancialObjectsTotalCalculation;
+    use ApplicationSummaryDetails;
 
     protected $name = 'application-summary';
 
@@ -30,6 +31,36 @@ class ApplicationSummaryService extends Service
             'Forbidden Access. You cannot run this service. You do not own nor have access to this application.'
         );
 
+        $keyInfo = $this->getSummary($this->application,[
+            'submitted-to-assister-date',
+            'approval-date',
+            'settlement-date',
+            'updated-at',
+            'credit-officer-name',
+            'settlement-officer-name',
+        ]);
+        
+        $keyInfo = array_merge($keyInfo,['total-commission' => $this->getTotalCommission($this->application->loan)]);
+        
+        $loanDetails = $this->getSummary($this->application->loan,[
+                'actual-required-loan-amount',
+                'actual-base-rate',
+                'actual-payment-frequency',
+                'actual-broker-fee',
+                'actual-customer-rate',
+                'budgeted-payment-amount',
+                'actual-term-months',
+                'actual-bank-fees',
+                'actual-broker-commission-inc-gst',
+                'actual-monthly-payments',
+                'actual-balloon',
+                'actual-payment-terms',
+        ]);
+            
+        $lender = Lender::fromQuoteAlgorithmSlug(data_get($this->application, 'loan.selected_lender_quote_algorithm_slug'));
+        
+        $loanDetails = array_merge(['selected-lender-logo' => data_get($lender, 'logo')],$loanDetails);
+        
         $totalAssets = $this->getTotalAssets($this->application->assets()->has('kind')->get());
         $totalLiabilities = $this->getTotalLiabilities($this->application->liabilities()->has('kind')->get());
 
@@ -38,15 +69,23 @@ class ApplicationSummaryService extends Service
         })->slice(0, 2)->toArray();
 
         $this->responseData = [
-            'total-income' => $totalIncome,
-            'total-expenses' => [
-                'general-expense' => $this->totalGeneralExpenses(),
-                'financial-expense' => $this->totalFinancialExpenses(),
-            ],
-            'total-surplus' => data_get($this->application, 'loan.actual_monthly_payments') ?: 0,
-            'total-assets' => $totalAssets,
-            'total-liabilities' => $totalLiabilities,
-            'total-net-position' => ($totalAssets - $totalLiabilities),
+            'key-information' => $keyInfo,
+            'loan-details' => $loanDetails,
+            'finance-position' => [
+                'servicing' => [
+                    'total-income' => $totalIncome,
+                    'total-expenses' => [
+                        'general-expense' => $this->totalGeneralExpenses(),
+                        'financial-expense' => $this->totalFinancialExpenses(),
+                    ],
+                    'total-surplus' => data_get($this->application, 'loan.actual_monthly_payments') ?: 0,
+                ],
+                'asset-position' => [
+                    'total-assets' => $totalAssets,
+                    'total-liabilities' => $totalLiabilities,
+                    'total-net-position' => ($totalAssets - $totalLiabilities),
+                ],
+            ]
         ];
     }
 
