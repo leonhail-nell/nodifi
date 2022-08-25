@@ -3,7 +3,6 @@
 namespace Tests\Feature\Services;
 
 use App\Events\Services\TriggeredService;
-use App\Models\Application\Loan;
 use App\Models\Flex\Flow;
 use App\Nodifi\Services\InitDataService;
 use Illuminate\Support\Facades\Event;
@@ -13,7 +12,6 @@ use Tests\Concerns\MocksGuzzle;
 use FlexSeeder;
 use FlowSeeder;
 use FlowStepStatusSeeder;
-use Illuminate\Support\Arr;
 use Tests\TenantedTestCase;
 
 class InitDataServiceTest extends TenantedTestCase
@@ -28,25 +26,15 @@ class InitDataServiceTest extends TenantedTestCase
         FlowStepStatusSeeder::class,
     ];
 
-    /**
-     * @test
-     * @dataProvider slugDataProvider
-     */
-    public function it_will_return_the_correct_flow_slug($slugDataProvider)
+    /** @test */
+    public function it_will_return_the_default_flow_slug()
     {
         Event::fake([TriggeredService::class, InitDataService::class]);
 
         $application = FactoryHelpers::factory('applications')->state('consumer-individual')->create();
 
-        /** @var \App\Models\Application\Loan $loan */
-        $loan = Loan::where('application_id', $application->id)->first();
-        $loan->update(['loan_type' => 'Unsecured']);
-
-        $config = config('nodifi-api-service-init-data');
-        $slug = $config['flow_group'][$slugDataProvider][$this->getCurrentTenant()] ?? $config['flow_group'][$slugDataProvider]['default'];
-
         /** @var \App\Models\Flex\Flow $flow */
-        $flow = Flow::where('slug', $slug)->first();
+        $flow = Flow::where('slug', 'lender-submission-societyone-3')->first();
         $flowConfig = $flow->configuration($flow->id);
         $flow->update(['config' => $flowConfig]);
 
@@ -57,7 +45,7 @@ class InitDataServiceTest extends TenantedTestCase
                                     'type' => 'init-flow',
                                     'input' => [
                                         'guid' => $application->guid,
-                                        'slug' => $slugDataProvider,
+                                        'slug' => 'lender-submission-society-one',
                                     ],
                                 ]
                             ]
@@ -65,7 +53,7 @@ class InitDataServiceTest extends TenantedTestCase
                         ->assertOk();
         $returnDataSlug = $returnData['data'][0]['output']['flow']['data']['attributes']['slug'];
 
-        $this->assertSame($returnDataSlug, $slug);
+        $this->assertSame($returnDataSlug, 'lender-submission-societyone-3');
     }
 
     /** @test */
@@ -98,16 +86,64 @@ class InitDataServiceTest extends TenantedTestCase
         $this->assertSame($returnDataSlug, 'lender-submission-nowfinance-1');
     }
 
-    private function getCurrentTenant()
+    /** @test */
+    public function it_will_return_the_define_flow_slug_if_does_not_exist_in_the_config()
     {
-        $domain = Arr::first(tenant()->domains);
-        return Arr::first(explode('.', $domain));
+        Event::fake([TriggeredService::class, InitDataService::class]);
+
+        $application = FactoryHelpers::factory('applications')->state('consumer-individual')->create();
+
+        /** @var \App\Models\Flex\Flow $flow */
+        $flow = Flow::where('slug', 'b2b-consumer-personal-5')->first();
+        $flowConfig = $flow->configuration($flow->id);
+        $flow->update(['config' => $flowConfig]);
+
+        $returnData = $this
+                        ->post(route('run-service', 'init-data'), [
+                            'data' => [
+                                [
+                                    'type' => 'init-flow',
+                                    'input' => [
+                                        'guid' => $application->guid,
+                                        'slug' => 'b2b-consumer-personal-5',
+                                    ],
+                                ]
+                            ]
+                        ], $this->authenticateAs($this->resolveActor('admin')))
+                        ->assertOk();
+        $returnDataSlug = $returnData['data'][0]['output']['flow']['data']['attributes']['slug'];
+
+        $this->assertSame($returnDataSlug, 'b2b-consumer-personal-5');
     }
 
-    public function slugDataProvider(): iterable
+    /** @test */
+    public function it_will_return_the_correct_flow_slug_if_the_tenant_is_medezi()
     {
-        yield 'Now Finance' => ['lender-submission-now-finance'];
-        yield 'Society One' => ['lender-submission-society-one'];
-        yield 'Plenti' => ['lender-submission-plenti'];
+        tenant()->clearDomains()->addDomains("medezi.localhost");
+        Event::fake([TriggeredService::class, InitDataService::class]);
+
+        $application = FactoryHelpers::factory('applications')->state('consumer-individual')->create();
+
+        /** @var \App\Models\Flex\Flow $flow */
+        $flow = Flow::where('slug', 'lender-submission-plenti-2')->first();
+        $flowConfig = $flow->configuration($flow->id);
+        $flow->update(['config' => $flowConfig]);
+
+        $returnData = $this
+                        ->post(route('run-service', 'init-data'), [
+                            'data' => [
+                                [
+                                    'type' => 'init-flow',
+                                    'input' => [
+                                        'guid' => $application->guid,
+                                        'slug' => 'lender-submission-plenti',
+                                    ],
+                                ]
+                            ]
+                        ], $this->authenticateAs($this->resolveActor('admin')))
+                        ->assertOk();
+        $returnDataSlug = $returnData['data'][0]['output']['flow']['data']['attributes']['slug'];
+
+        $this->assertSame($returnDataSlug, 'lender-submission-plenti-2');
     }
 }
