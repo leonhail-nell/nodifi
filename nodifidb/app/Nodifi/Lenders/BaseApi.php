@@ -20,7 +20,7 @@ use Illuminate\Support\Facades\Validator;
 abstract class BaseApi
 {
     protected Application $application;
-    protected LenderSubmission $lenderSubmission;
+    protected ?LenderSubmission $lenderSubmission;
 
     protected array $enums;
 
@@ -213,7 +213,7 @@ abstract class BaseApi
                 'external_reference' => $responseId,
                 'external_data' => $response,
             ]);
-            
+
             $this->updateApplication();
         } else {
             Log::error('Unable to save external reference and external data', [
