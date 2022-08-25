@@ -13,41 +13,11 @@ use Tests\TenantedTestCase;
 class ApplicationSummaryServiceTest extends TenantedTestCase
 {
     /** @test */
-    public function it_can_run_the_application_summary_service()
-    {
-        /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')
-            ->states('grouped', 'consumer-joint')
-            ->create();
-
-        $this
-            ->postJson(route('run-service', 'application-summary'), [
-                'data' => [
-                    'application-id' => $application->id,
-                ],
-            ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertOk()
-            ->assertJsonStructure([
-                'total-income' => [
-                    'Jane Smith',
-                    'John Smith',
-                ],
-                'total-expenses' => [
-                    'general-expense',
-                    'financial-expense',
-                ],
-                'total-surplus',
-                'total-liabilities',
-                'total-net-position',
-            ]);
-    }
-
-    /** @test */
     public function it_can_get_the_summary_for_a_consumer_loan_app()
     {
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')
-            ->states('grouped', 'consumer-joint')
+            ->states('grouped', 'consumer-joint', 'app-summary')
             ->create();
 
         $this
@@ -58,18 +28,48 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()
             ->assertJsonStructure([
-                'total-income' => [
-                    'Jane Smith',
-                    'John Smith',
+                'key-information' => [
+                    'credit-officer-name',
+                    'settlement-officer-name',
+                    'settlement-date',
+                    'approval-date',
+                    'submitted-to-assister-date',
+                    'updated-at',
+                    'total-commission',
                 ],
-                'total-expenses' => [
-                    'general-expense',
-                    'financial-expense',
+                'loan-details' => [
+                    'selected-lender-logo',
+                    'budgeted-payment-amount',
+                    'actual-required-loan-amount',
+                    'actual-payment-frequency',
+                    'actual-term-months',
+                    'actual-monthly-payments',
+                    'actual-payment-terms',
+                    'actual-balloon',
+                    'actual-base-rate',
+                    'actual-customer-rate',
+                    'actual-broker-commission-inc-gst',
+                    'actual-bank-fees',
+                    'actual-broker-fee',
                 ],
-                'total-surplus',
-                'total-assets',
-                'total-liabilities',
-                'total-net-position',
+                'finance-position' => [
+                    'servicing' => [
+                        'total-income' => [
+                            'Jane Smith',
+                            'John Smith',
+                        ],
+                        'total-expenses' => [
+                            'general-expense',
+                            'financial-expense',
+                        ],
+                        'total-surplus',
+                    ],
+                    'asset-position' => [
+                        'total-assets',
+                        'total-liabilities',
+                        'total-net-position',
+                    ]
+                ]
             ]);
     }
 
@@ -123,16 +123,20 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()
             ->tap(function (TestResponse $response) use ($application) {
-                $this->assertSame(12611.5, $response->json('total-income.Jane Smith'));
-                $this->assertSame(66932.5, $response->json('total-income.John Smith'));
+                
+                $servicing = $response->json('finance-position.servicing');
+                $assetPosition = $response->json('finance-position.asset-position');
+                
+                $this->assertSame(12611.5, data_get($servicing,'total-income.Jane Smith'));
+                $this->assertSame(66932.5, data_get($servicing,'total-income.John Smith'));
 
-                $this->assertSame(6860, $response->json('total-expenses.general-expense'));
-                $this->assertSame(13000, $response->json('total-expenses.financial-expense'));
+                $this->assertSame(6860, data_get($servicing,'total-expenses.general-expense'));
+                $this->assertSame(13000, data_get($servicing,'total-expenses.financial-expense'));
 
-                $this->assertSame(29000, $response->json('total-surplus'));
-                $this->assertSame(182098, $response->json('total-assets'));
-                $this->assertSame(109000, $response->json('total-liabilities'));
-                $this->assertSame(73098, $response->json('total-net-position'));
+                $this->assertSame(29000, data_get($servicing,'total-surplus'));
+                $this->assertSame(182098, data_get($assetPosition,'total-assets'));
+                $this->assertSame(109000, data_get($assetPosition,'total-liabilities'));
+                $this->assertSame(73098, data_get($assetPosition,'total-net-position'));
             });
     }
 
@@ -154,7 +158,7 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()
             ->tap(function (TestResponse $response) {
-                $this->assertSame(2, count($response->json('total-income')));
+                $this->assertSame(2, count($response->json('finance-position.servicing.total-income')));
             });
     }
 
@@ -176,7 +180,7 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
             ->tap(function (TestResponse $response) {
                 $this->assertEqualsCanonicalizing(
                     ['Jane Smith', 'John Smith'],
-                    array_keys($response->json('total-income'))
+                    array_keys($response->json('finance-position.servicing.total-income'))
                 );
             });
     }
@@ -197,14 +201,16 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()
             ->tap(function (TestResponse $response) {
-                $this->assertArrayHasKey('total-expenses', $response->json());
-                $this->assertArrayHasKey('general-expense', $response->json('total-expenses'));
-                $this->assertArrayHasKey('financial-expense', $response->json('total-expenses'));
+                $totalExpenses = $response->json('finance-position.servicing.total-expenses');
+                
+                $this->assertArrayHasKey('total-expenses', $response->json('finance-position.servicing'));
+                $this->assertArrayHasKey('general-expense', $totalExpenses);
+                $this->assertArrayHasKey('financial-expense', $totalExpenses);
 
                 $this->assertEqualsCanonicalizing([
                     'general-expense'   => 6860,
                     'financial-expense' => 13000,
-                ], $response->json('total-expenses'));
+                ], $totalExpenses);
             });
     }
 
@@ -224,8 +230,10 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()
             ->tap(function (TestResponse $response) {
-                $this->assertSame(6860, $response->json('total-expenses.general-expense'));
-                $this->assertNotSame(6860, $response->json('total-expenses.financial-expense'));
+                $totalExpenses = $response->json('finance-position.servicing.total-expenses');
+                
+                $this->assertSame(6860, data_get($totalExpenses,'general-expense'));
+                $this->assertNotSame(6860, data_get($totalExpenses,'financial-expense'));
             });
     }
 
@@ -245,7 +253,10 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()
             ->tap(function (TestResponse $response) {
-                $this->assertEquals(29000, $response->json('total-surplus'));
+                $servicing = $response->json('finance-position.servicing');
+                $assetPosition = $response->json('finance-position.asset-position');
+                
+                $this->assertEquals(29000, data_get($servicing,'total-surplus'));
 
                 // Since all financial objects have no related kinds, we expect the
                 // return of total fields - except for total-surplus - to be zero.
@@ -257,10 +268,13 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
                         'general-expense' => 0.0,
                         'financial-expense' => 0.0,
                     ],
+                ], Arr::except($servicing, 'total-surplus'));
+                
+                $this->assertEqualsCanonicalizing([
                     'total-assets' => 0.0,
                     'total-liabilities' => 0.0,
                     'total-net-position' => 0.0,
-                ], Arr::except($response->json(), 'total-surplus'));
+                ],$assetPosition);
             });
     }
 
@@ -280,9 +294,13 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()
             ->tap(function (TestResponse $response) {
-                $this->assertContainsOnly('numeric', $response->json('total-income'));
-                $this->assertContainsOnly('numeric', $response->json('total-expenses'));
-                $this->assertContainsOnly('numeric', array_slice($response->json(), 2));
+                $servicing = $response->json('finance-position.servicing');
+                $assetPosition = $response->json('finance-position.asset-position');
+                
+                $this->assertContainsOnly('numeric', data_get($servicing,'total-income'));
+                $this->assertContainsOnly('numeric', data_get($servicing,'total-expenses'));
+                $this->assertContainsOnly('numeric', array_slice($servicing, 2));
+                $this->assertContainsOnly('numeric', $assetPosition);
             });
     }
 
@@ -305,8 +323,58 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()
             ->tap(function (TestResponse $response) use ($application) {
-                $this->assertSame(6860, $response->json('total-expenses.general-expense'));
-                $this->assertSame(13000, $response->json('total-expenses.financial-expense'));
+                $totalExpenses = $response->json('finance-position.servicing.total-expenses');
+                
+                $this->assertSame(6860, data_get($totalExpenses,'general-expense'));
+                $this->assertSame(13000, data_get($totalExpenses,'financial-expense'));
+            });
+    }
+    
+    /** @test */
+    public function it_returns_key_information_and_loan_details_with_matched_data()
+    {
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')
+            ->states('grouped', 'consumer-joint', 'app-summary')
+            ->create();
+
+        $this
+            ->postJson(route('run-service', 'application-summary'), [
+                'data' => [
+                    'application-id' => $application->id,
+                ],
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertOk()
+            ->tap(function (TestResponse $response) use ($application) {
+                
+                $this->assertArrayHasKey('key-information', $response->json());
+                $this->assertArrayHasKey('loan-details', $response->json());
+                
+                $this->assertEqualsCanonicalizing([
+                    'credit-officer-name' => 'Test Credit Officer Name',
+                    'settlement-officer-name' => 'Test Settlement Officer Name',
+                    'settlement-date' => '2022-07-23 00:00:00',
+                    'approval-date' => '2022-08-23 00:00:00',
+                    'submitted-to-assister-date' => '2022-08-23 00:00:00',
+                    'updated-at' => '2022-08-25 00:00:00',
+                    'total-commission' => 2644,
+                ], $response->json('key-information'));
+                
+                $this->assertEqualsCanonicalizing([
+                    'selected-lender-logo' => 'lender-logo-angle',
+                    'budgeted-payment-amount' => 100,
+                    'actual-required-loan-amount' => 35000,
+                    'actual-payment-frequency' => 'Monthly',
+                    'actual-term-months' => 60,
+                    'actual-monthly-payments' => 29000,
+                    'actual-payment-terms' => 'In Arrears',
+                    'actual-balloon' => 2000,
+                    'actual-base-rate' => 6.53,
+                    'actual-customer-rate' => 9.36,
+                    'actual-broker-commission-inc-gst' => 1654,
+                    'actual-bank-fees' => 123,
+                    'actual-broker-fee' => 990,
+                ], $response->json('loan-details'));
             });
     }
 }
