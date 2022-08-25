@@ -3,6 +3,7 @@
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 
 use App\Models\Application\Business;
+use App\Nodifi\Enum\Kinds\Business as BusinessEnum;
 use Faker\Generator as Faker;
 use Tests\Concerns\FactoryHelpers;
 
@@ -25,6 +26,10 @@ $factory->define(Business::class, function (Faker $faker) {
 
 $factory->state(Business::class, 'with-application', fn () => [
     'application_id' => FactoryHelpers::factory('applications'),
+]);
+
+$factory->state(Business::class, 'primary-company-business', fn () => [
+    'kind_id' => BusinessEnum::company()->value,
 ]);
 
 $factory
