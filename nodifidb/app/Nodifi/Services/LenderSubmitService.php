@@ -50,8 +50,6 @@ class LenderSubmitService extends ApplicationSubmitService
         
         $lenderSubmission = $this->application->lenderSubmissions->last();
 
-        $this->responseStatus = 200;
-        
         if($lenderSubmission->status->isLenderSubmissionSuccessful()){
             $this->responseData = [
                 "message" => $lenderSubmission->status,
@@ -67,6 +65,8 @@ class LenderSubmitService extends ApplicationSubmitService
                 "message" => $lenderSubmission->status,
             ];
         }
+        
+        $this->responseStatus = 200;
         
         Log::info('Application submitted to lender', [
             'application' => $this->application->id,
@@ -93,12 +93,10 @@ class LenderSubmitService extends ApplicationSubmitService
             return;
         }
 
-        $lenderName = $lenderSubmission->lender->name ?? null;
-
         abort_unless(
-            $lenderSubmission->status->isLenderSubmissionFailed() ?? false,
+            $lenderSubmission->status->isLenderSubmissionFailed(),
             400,
-            "Cannot submit the application with existing active {$lenderName} lender submission."
+            "Cannot submit the application with existing active ".data_get($lenderSubmission, 'lender.name')." lender submission."
         );
     }
 }

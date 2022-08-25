@@ -46,6 +46,14 @@ $factory->state(LenderSubmission::class, 'active-lender-now-finance', function (
     ];
 });
 
+$factory->state(LenderSubmission::class, 'submission-failed-active-lender-now-finance', function (Faker $faker) {
+    return [
+        'lender_id' => Lender::fromQuoteAlgorithmSlug('api-personal-now-finance')->id,
+        'active' => 1,
+        'status' => LenderSubmissionStatus::lenderSubmissionFailed(),
+    ];
+});
+
 $factory->state(LenderSubmission::class, 'inactive-lender-now-finance', function (Faker $faker) {
     return [
         'lender_id' => Lender::fromQuoteAlgorithmSlug('api-personal-now-finance')->id,
