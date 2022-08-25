@@ -64,6 +64,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
             EnumAssertions::assertSameEnum(ApplicationStage::active(), $application->stage);
             EnumAssertions::assertSameEnum(LenderSubmissionStatus::lenderSubmissionSuccessful(), $application->lenderSubmissions->last()->status);
             $this->assertSame('api-personal-now-finance', $application->loan->selected_lender_quote_algorithm_slug);
+            $this->assertSame(now()->format('Y-m-d'), $application->submitted_to_lender_date->toDateString());
         });
     }
 
@@ -109,6 +110,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
             EnumAssertions::assertSameEnum(ApplicationStage::submittingToTarget(), $application->stage);
             EnumAssertions::assertSameEnum(LenderSubmissionStatus::lenderSubmissionDispatched(), $application->lenderSubmissions->last()->status);
             $this->assertSame('api-personal-now-finance', $application->loan->selected_lender_quote_algorithm_slug);
+            $this->assertNull($application->submitted_to_lender_date);
         });
     }
 
@@ -150,6 +152,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
             EnumAssertions::assertSameEnum(ApplicationStage::submittingToTarget(), $application->stage);
             EnumAssertions::assertSameEnum(LenderSubmissionStatus::lenderSubmissionDispatched(), $application->lenderSubmissions->last()->status);
             $this->assertSame('api-personal-now-finance', $application->loan->selected_lender_quote_algorithm_slug);
+            $this->assertNull($application->submitted_to_lender_date);
         });
     }
 
@@ -180,6 +183,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
             $application->getActiveLenderSubmissionFromLenderSlug('api-personal-now-finance')->is($existingLenderSubmission)
         );
         $this->assertEquals(1, $application->lenderSubmissions()->active()->count());
+        $this->assertNull($application->submitted_to_lender_date);
 
         Event::assertNotDispatched(TriggeredService::class);
         Bus::assertNotDispatched(LenderSubmitApplication::class);
@@ -210,6 +214,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         $this->assertNotEmpty(
             $application->getActiveLenderSubmissionFromLenderSlug($application->loan->selected_lender_quote_algorithm_slug)
         );
+        $this->assertNull($application->submitted_to_lender_date);
 
         Event::assertNotDispatched(TriggeredService::class);
         Bus::assertNotDispatched(LenderSubmitApplication::class);
@@ -237,6 +242,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
             ->assertStatus(422);
 
         $this->assertEmpty($application->lenderSubmissions()->get());
+        $this->assertNull($application->submitted_to_lender_date);
 
         Event::assertNotDispatched(TriggeredService::class);
         Bus::assertNotDispatched(LenderSubmitApplication::class);
@@ -264,6 +270,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
             ->assertStatus(422);
 
         $this->assertEmpty($application->lenderSubmissions()->get());
+        $this->assertNull($application->submitted_to_lender_date);
 
         Event::assertNotDispatched(TriggeredService::class);
         Bus::assertNotDispatched(LenderSubmitApplication::class);
@@ -290,6 +297,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
             ->assertStatus(422);
 
         $this->assertEmpty($application->lenderSubmissions()->get());
+        $this->assertNull($application->submitted_to_lender_date);
 
         Event::assertNotDispatched(TriggeredService::class);
         Bus::assertNotDispatched(LenderSubmitApplication::class);
@@ -316,6 +324,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
             ->assertStatus(422);
 
         $this->assertEmpty($application->lenderSubmissions()->get());
+        $this->assertNull($application->submitted_to_lender_date);
 
         Event::assertNotDispatched(TriggeredService::class);
         Bus::assertNotDispatched(LenderSubmitApplication::class);
@@ -340,6 +349,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
             ->assertOk();
 
         $this->assertNotEmpty($application->getActiveLenderSubmissionFromLenderSlug('api-personal-now-finance'));
+        $this->assertSame(now()->format('Y-m-d'), $application->submitted_to_lender_date->toDateString());
 
         Event::assertDispatched(
             TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.lenderSubmit'
@@ -374,6 +384,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
             ->assertOk();
 
         EnumAssertions::assertSameEnum(ApplicationStage::submittingToTarget(), $application->fresh()->stage);
+        $this->assertNull($application->submitted_to_lender_date);
 
         Event::assertDispatched(
             TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.lenderSubmit'
@@ -413,6 +424,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
 
         tap($application->getActiveLenderSubmissionFromLenderSlug('api-personal-now-finance'), function (LenderSubmission $lenderSubmission) {
             $this->assertSame("reference-{$lenderSubmission->application->id}", $lenderSubmission->external_reference);
+            $this->assertSame(now()->format('Y-m-d'), $application->submitted_to_lender_date->toDateString());
         });
     }
 
@@ -452,6 +464,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
 
         tap($application->fresh(), function (Application $application) {
             EnumAssertions::assertSameEnum(ApplicationTarget::lender(), $application->target);
+            $this->assertNull($application->submitted_to_lender_date);
         });
     }
 
@@ -477,8 +490,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
             ->assertStatus(422);
 
         $this->assertTrue($application->lenderSubmissions()->doesntExist());
-
-        EnumAssertions::assertSameEnum(ApplicationStage::active(), $application->fresh()->stage);
+        $this->assertNull($application->submitted_to_lender_date);
 
         Event::assertNotDispatched(TriggeredService::class);
         Bus::assertNotDispatched(LenderSubmitApplication::class);
@@ -567,6 +579,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
             EnumAssertions::assertSameEnum(ApplicationTarget::lender(), $application->target);
             EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
             EnumAssertions::assertSameEnum(ApplicationStage::submissionToTargetFailed(), $application->stage);
+            $this->assertNull($application->submitted_to_lender_date);
         });
 
         Event::assertDispatched(
@@ -610,6 +623,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
             EnumAssertions::assertSameEnum(ApplicationTarget::lender(), $application->target);
             EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
             EnumAssertions::assertSameEnum(ApplicationStage::submittingToTarget(), $application->stage);
+            $this->assertNull($application->submitted_to_lender_date);
         });
 
         tap($application->lenderSubmissions()->first()->fresh(), function (LenderSubmission $lenderSubmission) {
@@ -656,6 +670,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
             EnumAssertions::assertSameEnum(ApplicationStage::active(), $application->stage);
             EnumAssertions::assertSameEnum(LenderSubmissionStatus::lenderSubmissionSuccessful(), $application->lenderSubmissions->last()->status);
             $this->assertSame('api-personal-now-finance', $application->loan->selected_lender_quote_algorithm_slug);
+            $this->assertSame(now()->format('Y-m-d'), $application->submitted_to_lender_date->toDateString());
         });
     }
 
@@ -706,6 +721,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
             EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
             EnumAssertions::assertSameEnum(ApplicationStage::active(), $application->stage);
             EnumAssertions::assertSameEnum(LenderSubmissionStatus::lenderSubmissionSuccessful(), $application->lenderSubmissions->last()->status);
+            $this->assertSame(now()->format('Y-m-d'), $application->submitted_to_lender_date->toDateString());
         });
     }
 
@@ -747,6 +763,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
             EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
             EnumAssertions::assertSameEnum(ApplicationStage::active(), $application->stage);
             EnumAssertions::assertSameEnum(LenderSubmissionStatus::lenderSubmissionFailed(), $application->lenderSubmissions->last()->status);
+            $this->assertNull($application->submitted_to_lender_date);
         });
     }
 
@@ -791,6 +808,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
             EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
             EnumAssertions::assertSameEnum(ApplicationStage::submittingToTarget(), $application->stage);
             EnumAssertions::assertSameEnum(LenderSubmissionStatus::lenderSubmissionDispatched(), $application->lenderSubmissions->last()->status);
+            $this->assertNull($application->submitted_to_lender_date);
         });
     }
 
@@ -832,98 +850,10 @@ class LenderSubmitServiceTest extends TenantedTestCase
             EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
             EnumAssertions::assertSameEnum(ApplicationStage::active(), $application->stage);
             EnumAssertions::assertSameEnum(LenderSubmissionStatus::lenderSubmissionFailed(), $application->lenderSubmissions->last()->status);
-        });
-    }
-
-    /** @test */
-    public function it_does_set_submitted_to_lender_date_upon_successful_submission()
-    {
-        Date::setTestNow('2020-08-16');
-        Event::fake(TriggeredService::class);
-
-        $this->app->bind(SubmitApplication::class, function ($app, $parameters) {
-            return new FakeSubmitApplication($parameters['application'], $parameters['lenderSlug']);
-        });
-
-        /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->states([
-            'target-assister',
-            'with-loan-selected-lender-now-finance',
-        ])->create();
-
-        $message = $this
-                    ->postJson(route('run-service', 'lender-submit'), [
-                        'data' => [
-                            'application' => $application->guid,
-                            'lender' => 'api-personal-now-finance',
-                        ],
-                    ], $this->authenticateAs($this->resolveActor('admin')))
-                    ->assertOk()
-                    ->json('message');
-
-        $this->assertEquals(1, $application->lenderSubmissions()->active()->count());
-        $this->assertSame('Lender Submission Successful', $message);
-
-        Event::assertDispatched(
-            TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.lenderSubmit'
-        );
-
-        tap($application->fresh(), function (Application $application) {
-            EnumAssertions::assertSameEnum(ApplicationTarget::assister(), $application->target);
-            EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
-            EnumAssertions::assertSameEnum(ApplicationStage::active(), $application->stage);
-            EnumAssertions::assertSameEnum(LenderSubmissionStatus::lenderSubmissionSuccessful(), $application->lenderSubmissions->last()->status);
-            $this->assertSame('2020-08-16', $application->submitted_to_lender_date->format('Y-m-d'));
-        });
-    }
-    
-    /** @test */
-    public function it_does_not_set_submitted_to_lender_date_upon_dispatched_submission()
-    {
-        Date::setTestNow('2020-08-16');
-        Event::fake(TriggeredService::class);
-        Bus::fake(LenderSubmitApplication::class);
-
-        /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->states([
-            'target-lender',
-            'with-loan-selected-lender-now-finance',
-        ])->create();
-
-        $message = $this
-                    ->postJson(route('run-service', 'lender-submit'), [
-                        'data' => [
-                            'application' => $application->guid,
-                            'lender' => 'api-personal-now-finance',
-                        ],
-                    ], $this->authenticateAs($this->resolveActor('admin')))
-                    ->assertOk()
-                    ->json('message');
-
-        $this->assertEquals(1, $application->lenderSubmissions()->active()->count());
-        $this->assertNotEmpty($application->getActiveLenderSubmissionFromLenderSlug('api-personal-now-finance'));
-        $this->assertSame('Lender Submission Dispatched', $message);
-
-        Event::assertDispatched(
-            TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.lenderSubmit'
-        );
-
-        Bus::assertDispatched(LenderSubmitApplication::class, function (LenderSubmitApplication $job) use ($application) {
-            return $job->application->is($application)
-                && $job->application->status->isDraft()
-                && $job->application->stage->isSubmittingToTarget();
-        });
-
-        tap($application->fresh(), function (Application $application) {
-            EnumAssertions::assertSameEnum(ApplicationTarget::lender(), $application->target);
-            EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
-            EnumAssertions::assertSameEnum(ApplicationStage::submittingToTarget(), $application->stage);
-            EnumAssertions::assertSameEnum(LenderSubmissionStatus::lenderSubmissionDispatched(), $application->lenderSubmissions->last()->status);
             $this->assertNull($application->submitted_to_lender_date);
-            
         });
     }
-    
+
     /** @test */
     public function it_allows_to_resubmit_same_lender_when_the_previous_lender_submission_is_failed()
     {
@@ -966,6 +896,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
             EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
             EnumAssertions::assertSameEnum(ApplicationStage::active(), $application->stage);
             EnumAssertions::assertSameEnum(LenderSubmissionStatus::lenderSubmissionSuccessful(), $application->lenderSubmissions->last()->status);
+            $this->assertSame(now()->format('Y-m-d'), $application->submitted_to_lender_date->toDateString());
         });
     }
 }
