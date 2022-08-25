@@ -38,7 +38,7 @@ class Application extends Model
         'source_external_reference',
         'settlement_officer_name',
         'submitted_to_assister_date',
-        'submitted_to_lender_date'
+        'submitted_to_lender_date',
     ];
 
     /**

@@ -6,16 +6,11 @@ use Illuminate\Support\Facades\Schema;
 
 class AddSubmittedTargetDateInApplicationsTable extends Migration
 {
-    /**
-     * Run the migrations.
-     *
-     * @return void
-     */
     public function up()
     {
         Schema::table('applications', function (Blueprint $table) {
             $table->date('submitted_to_assister_date')->after('closed_date')->nullable();
-            $table->date('submitted_to_lender_date')->after('closed_date')->nullable();
+            $table->date('submitted_to_lender_date')->after('submitted_to_assister_date')->nullable();
         });
     }
 }

@@ -19,7 +19,6 @@ use Tests\Concerns\FactoryHelpers;
 use Tests\Fakes\Nodifi\Salesforce\FakeMappingService;
 use Tests\Fakes\Nodifi\Salesforce\FakeSalesforceController;
 use Tests\TenantedTestCase;
-use Log;
 
 /**
  * @group Services
@@ -64,8 +63,9 @@ class AssisterSubmitServiceTest extends TenantedTestCase
                 'sf-frontend-submission' => 'fake-sf-Frontend_Submission__c-id',
             ], $assisterSubmission->external_data);
         });
-        
+
         tap($application->fresh(), function (Application $application) {
+            $this->assertEquals(now()->format('Y-m-d'), $application->submitted_to_assister_date->toDateString());
             EnumAssertions::assertSameEnum(ApplicationTarget::assister(), $application->target);
             EnumAssertions::assertSameEnum(ApplicationStatus::review(), $application->status);
             EnumAssertions::assertSameEnum(ApplicationStage::applicationReview(), $application->stage);
@@ -442,6 +442,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         });
 
         tap($application->fresh(), function (Application $application) {
+            $this->assertEquals(now()->format('Y-m-d'), $application->submitted_to_assister_date->toDateString());
             EnumAssertions::assertSameEnum(ApplicationTarget::assister(), $application->target);
             EnumAssertions::assertSameEnum(ApplicationStatus::review(), $application->status);
             EnumAssertions::assertSameEnum(ApplicationStage::applicationReview(), $application->stage);
@@ -485,6 +486,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         });
 
         tap($application->fresh(), function (Application $application) {
+            $this->assertEquals(now()->format('Y-m-d'), $application->submitted_to_assister_date->toDateString());
             EnumAssertions::assertSameEnum(ApplicationTarget::assister(), $application->target);
             EnumAssertions::assertSameEnum(ApplicationStatus::review(), $application->status);
             EnumAssertions::assertSameEnum(ApplicationStage::applicationReview(), $application->stage);
@@ -500,7 +502,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         $application = FactoryHelpers::factory('applications')->states([
             'with-flowStatuses',
         ])->create([
-            'target' => ApplicationTarget::lender()
+            'target' => ApplicationTarget::lender(),
         ]);
 
         $this
@@ -575,6 +577,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         });
 
         tap($application->fresh(), function (Application $application) {
+            $this->assertEquals(now()->format('Y-m-d'), $application->submitted_to_assister_date->toDateString());
             EnumAssertions::assertSameEnum(ApplicationTarget::assister(), $application->target);
             EnumAssertions::assertSameEnum(ApplicationStatus::review(), $application->status);
             EnumAssertions::assertSameEnum(ApplicationStage::applicationReview(), $application->stage);
@@ -716,6 +719,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         });
 
         tap($application->fresh(), function (Application $application) {
+            $this->assertEquals(now()->format('Y-m-d'), $application->submitted_to_assister_date->toDateString());
             EnumAssertions::assertSameEnum(ApplicationTarget::assister(), $application->target);
             EnumAssertions::assertSameEnum(ApplicationStatus::review(), $application->status);
             EnumAssertions::assertSameEnum(ApplicationStage::applicationReview(), $application->stage);
