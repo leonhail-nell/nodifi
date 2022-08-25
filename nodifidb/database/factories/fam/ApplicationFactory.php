@@ -46,6 +46,15 @@ $factory->state(Application::class, 'grouped', function () {
     ];
 });
 
+$factory->state(Application::class, 'app-summary', [
+    'credit_officer_name' => 'Test Credit Officer Name',
+    'settlement_officer_name' => 'Test Settlement Officer Name',
+    'settlement_date' => '2022-07-23',
+    'approval_date' => '2022-08-23',
+    'submitted_to_assister_date' => '2022-08-23',
+    'updated_at' => '2022-08-25',
+]);
+
 $factory->state(Application::class, 'target-lender', [
     'target' => ApplicationTarget::lender(),
     'status' => ApplicationStatus::draft(),
