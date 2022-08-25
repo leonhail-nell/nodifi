@@ -60,6 +60,7 @@ class FrontendSubmission
             'NV2_Flow_Name__c'          =>      $this->getFlow(),
             'NV2_Flow_Description__c'   =>      $this->flow->description ?? null,
             'NV2_Sub_ID__c'             =>      $this->assisterSub->id ?? null,
+            'NV2_Relationship_JSON__c'  =>      $this->application->loan()->exists() ? json_encode( ['loans' => $this->application->loan->id] ) : null
         ];
     }
 

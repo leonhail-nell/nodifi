@@ -337,8 +337,8 @@ class SalesForceCanvasTest extends TenantedTestCase
 
         $this->assertSame(1, $user->tokens()->count());
         $this->assertTrue(Resources::getModel('applications')::where('guid', $guid)->exists());
-        $this->assertTrue(Resources::getModel('applications')::whereHas('sub', function ($query) {
-            $query->where('sf_opportunity', 'thisistheoppid');
+        $this->assertTrue(Resources::getModel('applications')::whereHas('assisterSubmissions', function ($query) {
+            $query->active()->whereJsonContains('external_data->sf-opportunity', 'thisistheoppid');
         })->exists());
     }
 
@@ -350,10 +350,7 @@ class SalesForceCanvasTest extends TenantedTestCase
         $this->createClient(null, true);
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->create();
-        $application->sub()->create([
-            'sf_opportunity' => 'alreadyset',
-        ]);
+        $application = FactoryHelpers::factory('applications')->state('with-set-opportunity-id-active-assisterSubmissions')->create();
 
         $payload = $this->payload('salesforce-canvas-context', [
             'tenant' => 'some tenant',
@@ -371,8 +368,8 @@ class SalesForceCanvasTest extends TenantedTestCase
 
         $this->assertSame(1, $user->tokens()->count());
         $this->assertTrue(Resources::getModel('applications')::where('guid', $application->guid)->exists());
-        $this->assertTrue(Resources::getModel('applications')::whereHas('sub', function ($query) {
-            $query->where('sf_opportunity', 'alreadyset');
+        $this->assertTrue(Resources::getModel('applications')::whereHas('assisterSubmissions', function ($query) {
+            $query->active()->whereJsonContains('external_data->sf-opportunity', 'alreadyset');
         })->exists());
     }
 

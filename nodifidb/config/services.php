@@ -58,6 +58,18 @@ return [
 
     /*
      *
+     * box
+     * 
+     * box has it's own config at config/boxapi.php
+     * but it can be enabled/disabled globally via the service setting here
+     */
+
+    'box' => [
+        'enabled' => env('BOX_ENABLED', true)
+    ],
+
+    /*
+     *
      * Identity Providers
      *
      */
