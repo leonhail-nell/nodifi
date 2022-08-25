@@ -78,7 +78,7 @@ class LenderSubmission extends Model
      */
     public function getStatusAttribute(): ?LenderSubmissionStatus
     {
-        return $this->getEnum(LenderSubmissionStatus::class, $this->attributes['status']);
+        return $this->getEnum(LenderSubmissionStatus::class, data_get($this->attributes, 'status'));
     }
 
     // Relationships
