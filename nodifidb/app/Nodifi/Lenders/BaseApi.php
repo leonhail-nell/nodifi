@@ -16,7 +16,6 @@ use GuzzleHttp\Client;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
-use RuntimeException;
 
 abstract class BaseApi
 {
@@ -90,8 +89,8 @@ abstract class BaseApi
         $this->lenderSubmission->update([
             'status' => LenderSubmissionStatus::lenderSubmissionFailed()->value,
         ]);
-        
-        if($this->application->target->isLender()){
+
+        if ($this->application->target->isLender()) {
             $this->application->update([
                 'status' => ApplicationStatus::draft()->value,
                 'stage' => ApplicationStage::submissionToTargetFailed()->value,
@@ -215,16 +214,7 @@ abstract class BaseApi
                 'external_data' => $response,
             ]);
             
-            if ($this->application->target->isLender()) {
-                $this->application->update([
-                    'status' => ApplicationStatus::submitted()->value,
-                    'stage' => ApplicationStage::submittedToLender()->value,
-                ]);
-            }
-            
-            $this->application->update([
-                'submitted_to_lender_date' => now()->format('Y-m-d'),
-            ]);
+            $this->updateApplication();
         } else {
             Log::error('Unable to save external reference and external data', [
                 'lender' => $this->lenderSlug,
@@ -260,5 +250,21 @@ abstract class BaseApi
         }
 
         return false;
+    }
+
+    private function updateApplication()
+    {
+        $fieldsToUpdate = [
+            'submitted_to_lender_date' => now()->format('Y-m-d'),
+        ];
+
+        if ($this->application->target->isLender()) {
+            $fieldsToUpdate = array_merge($fieldsToUpdate, [
+                'status' => ApplicationStatus::submitted()->value,
+                'stage' => ApplicationStage::submittedToLender()->value,
+            ]);
+        }
+
+        $this->application->update($fieldsToUpdate);
     }
 }
