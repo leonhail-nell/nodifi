@@ -153,7 +153,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_cannot_submit_lender_application_when_selected_lender_is_active_and_status_is_not_failed_in_lender_submissions()
+    public function it_cannot_submit_lender_application_when_selected_lender_is_active()
     {
         Event::fake(TriggeredService::class);
         Bus::fake(LenderSubmitApplication::class);
