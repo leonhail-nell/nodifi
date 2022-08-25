@@ -14,130 +14,169 @@ use Tests\TenantedTestCase;
 class MyAppsPhaseTwoTest extends TenantedTestCase
 {
     /** @test */
-    public function it_maps_subs_to_application_with_status_correctly()
+    public function checks_when_status_is_NULL_or_stage_is_NULL_and_sflead_is_NOT_NULL()
     {
-        DB::table('applications')->insert([
-            ['id' => 1], ['id' => 2], ['id' => 3], ['id' => 4],['id' => 5],['id' => 6],['id' => 7],['id' => 8],
-        ]);
-
-        // setup status="Review" and stage = "Application Review" using id 1
+         // setup status="Review" and stage = "Application Review" 
+        $application = FactoryHelpers::factory('applications')->create();
         DB::table('subs')->insert([
-            'application_id' => 1,
+            'application_id' => $application->getKey(),
             'sf_lead'        => '5009p00000160snAAA',
             'status'         => null,
             'stage'          => null,
         ]);
 
-        // setup status="Draft" and stage = "Active" using app id 2
-        DB::table('subs')->insert([
-            'application_id' => 2,
-            'sf_lead'        => null,
-            'status'         => null,
-            'stage'          => null,
-        ]);
+        $this->seed(MyAppsPhaseTwoPatch::class);
 
-        DB::table('leads')->insert([
-            'application_id' => 2,
-            'expanded' => 1,
-        ]);
+        $this->assertSame('Review', $application->fresh()->status->value);
+        $this->assertSame('Application Review', $application->fresh()->stage->value);
+    }
 
-        // setup status="null" and stage = "null" using app id 3
+
+    /** @test */
+    public function checks_when_lead_expanded_is_NOT_1_and_lead_form_is_SCENARIO_and_sflead_is_NULL()
+    {
+        // setup status="Draft" and stage = "Active" 
+        $application = FactoryHelpers::factory('applications')->create();
         DB::table('subs')->insert([
-            'application_id' => 3,
+            'application_id' => $application->getKey(),
             'sf_lead'        => null,
             'status'         => null,
             'stage'          => null,
         ]);
         DB::table('leads')->insert([
-            'application_id' => 3,
+            'application_id' => $application->getKey(),
             'expanded' => 0,
-            'form' => 'Scenario',
+            'form' => 'Scenario'
         ]);
 
-        // setup direct mapping of status and stage using app id 4
+        $application2 = FactoryHelpers::factory('applications')->create();
         DB::table('subs')->insert([
-            'application_id' => 4,
+            'application_id' => $application2->getKey(),
+            'sf_lead'        => null,
+            'status'         => null,
+            'stage'          => null,
+        ]);
+        DB::table('leads')->insert([
+            'application_id' => $application2->getKey(),
+            'expanded' => null,
+            'form' => 'Scenario'
+        ]);
+
+
+        $this->seed(MyAppsPhaseTwoPatch::class);
+
+        $this->assertNull($application->refresh()->status);
+        $this->assertNull($application->refresh()->stage);
+        $this->assertNull($application2->refresh()->status);
+        $this->assertNull($application2->refresh()->stage);
+    }
+
+     /** @test */
+     public function checks_when_lead_expanded_is_1_and_lead_form_is_SCENARIO_and_sflead_is_NULL()
+     {
+         // setup status="Draft" and stage = "Active" 
+         $application = FactoryHelpers::factory('applications')->create();
+         DB::table('subs')->insert([
+             'application_id' => $application->getKey(),
+             'sf_lead'        => null,
+             'status'         => null,
+             'stage'          => null,
+         ]);
+         DB::table('leads')->insert([
+             'application_id' => $application->getKey(),
+             'expanded' => 1,
+             'form' => 'Scenario'
+         ]);
+ 
+         $this->seed(MyAppsPhaseTwoPatch::class);
+ 
+         $this->assertSame('Draft', $application->refresh()->status->value);
+         $this->assertSame('Active', $application->refresh()->stage->value);
+     }
+
+     /** @test */
+     public function checks_when_status_has_value_and_stage_has_value_should_retain_the_same_value()
+     {
+         $application = FactoryHelpers::factory('applications')->create();
+         DB::table('subs')->insert([
+            'application_id' => $application->getKey(),
             'sf_lead'        => null,
             'status'         => 'Submitted',
             'stage'          => 'Active',
         ]);
 
-        // setup status="Closed - Lost" and stage = "Closed" using app id 5
-        DB::table('subs')->insert([
-            'application_id' => 5,
-            'sf_lead'        => '5009p00000160snAAA',
-            'status'         => 'Closed',
-            'stage'          => 'Lost',
-        ]);
+ 
+         $this->seed(MyAppsPhaseTwoPatch::class);
+ 
+         $this->assertSame('Submitted', $application->refresh()->status->value);
+        $this->assertSame('Active', $application->refresh()->stage->value);
+     }
 
-        // setup status="Closed - Won" and stage = "Won" using app id 6
-        DB::table('subs')->insert([
-            'application_id' => 6,
-            'sf_lead'        => '5009p00000160snAAA',
-            'status'         => 'Closed',
-            'stage'          => 'Won',
-        ]);
-
-         // setup status="New" || stage = "Open" using app id 7
-         DB::table('subs')->insert([
-            'application_id' => 7,
-            'sf_lead'        => null,
-            'status'         => 'New',
-            'stage'          => 'Won',
-        ]);
-
-         // setup status="New" || stage = "Open" using app id 8 
-         DB::table('subs')->insert([
-            'application_id' => 8,
-            'sf_lead'        => null,
-            'status'         => null,
-            'stage'          => 'Open',
-        ]);
+      /** @test */
+      public function checks_when_status_is_CLOSED_and_stage_is_LOST()
+      {
+          $application = FactoryHelpers::factory('applications')->create();
+          DB::table('subs')->insert([
+             'application_id' => $application->getKey(),
+             'sf_lead'        => '5009p00000160snAAA',
+             'status'         => 'Closed',
+             'stage'          => 'Lost',
+         ]);
+ 
 
         $this->seed(MyAppsPhaseTwoPatch::class);
 
-        // setup status="Review" and stage = "Application Review" using id 1
-        $application = Application::find(1);
-        $this->assertSame('Review', $application->status->value);
-        $this->assertSame('Application Review', $application->stage->value);
+        $this->assertSame('Closed - Lost', $application->refresh()->status->value);
+        $this->assertSame('Lost', $application->refresh()->stage->value);
+      }
+      
+       /** @test */
+       public function checks_when_status_is_CLOSED_and_stage_is_WON()
+       {
+           $application = FactoryHelpers::factory('applications')->create();
+           DB::table('subs')->insert([
+              'application_id' => $application->getKey(),
+              'sf_lead'        => '5009p00000160snAAA',
+              'status'         => 'Closed',
+              'stage'          => 'Won',
+          ]);
+  
+ 
+         $this->seed(MyAppsPhaseTwoPatch::class);
+ 
+         $this->assertSame('Closed - Won', $application->refresh()->status->value);
+         $this->assertSame('Won', $application->refresh()->stage->value);
+       }
 
-        // setup status="Draft" and stage = "Active" using app id 2
-        $application = Application::find(2);
-        $this->assertSame('Draft', $application->status->value);
-        $this->assertSame('Active', $application->stage->value);
+       /** @test */
+       public function checks_when_status_is_NEW_OR_stage_is_OPEN()
+       {
+           $application = FactoryHelpers::factory('applications')->create();
+           DB::table('subs')->insert([
+              'application_id' => $application->getKey(),
+              'sf_lead'        => '5009p00000160snAAA',
+              'status'         => 'New',
+              'stage'          => 'Won',
+          ]);
 
-        // setup status="null" and stage = "null" using app id 3
-        $application = Application::find(3);
-        $this->assertNull($application->status);
-        $this->assertNull($application->stage);
+          $application2 = FactoryHelpers::factory('applications')->create();
+           DB::table('subs')->insert([
+              'application_id' => $application2->getKey(),
+              'sf_lead'        => '5009p00000160snAAA',
+              'status'         => null,
+              'stage'          => 'Open',
+          ]);
+  
+ 
+         $this->seed(MyAppsPhaseTwoPatch::class);
+ 
+         $this->assertSame('Review', $application->refresh()->status->value);
+         $this->assertSame('Application Review', $application->refresh()->stage->value);
 
-        // setup direct mapping of status and stage using app id 4
-        $application = Application::find(4);
-        $this->assertSame('Submitted', $application->status->value);
-        $this->assertSame('Active', $application->stage->value);
+         $this->assertSame('Review', $application2->refresh()->status->value);
+         $this->assertSame('Application Review', $application2->refresh()->stage->value);
+       }
 
-        // setup status="Closed - Lost" and stage = "Closed" using app id 5
-        $application = Application::find(5);
-        $this->assertSame('Closed - Lost', $application->status->value);
-        $this->assertSame('Lost', $application->stage->value);
-
-        // setup status="Closed - Won" and stage = "Won" using app id 6
-        $application = Application::find(6);
-        $this->assertSame('Closed - Won', $application->status->value);
-        $this->assertSame('Won', $application->stage->value);
-        
-        // setup status="New" || stage = "Open" using app id 7
-        $application = Application::find(7);
-        $this->assertSame('Review', $application->status->value);
-        $this->assertSame('Application Review', $application->stage->value);
-
-        // setup status="New" || stage = "Open" using app id 8 
-        $application = Application::find(8);
-        $this->assertSame('Review', $application->status->value);
-        $this->assertSame('Application Review', $application->stage->value);
-
-        
-    }
 
     /** @test */
     public function it_maps_subs_to_application_fields_correctly()

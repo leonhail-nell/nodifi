@@ -164,7 +164,7 @@ class MyAppsPhaseTwoPatch extends Seeder
                         (CASE WHEN s.sf_lead IS NOT NULL OR s.sf_lead != "" THEN 
                         "'.$newOpen[$field].'"
                         ELSE 
-                            (CASE WHEN (l.expanded != 1 OR l.expanded IS NOT NULL ) AND l.form = "Scenario" AND (s.sf_lead IS NOT NULL OR s.sf_lead != "") THEN 
+                            (CASE WHEN (l.expanded != 1 OR l.expanded IS NULL ) AND l.form = "Scenario" AND (s.sf_lead IS NULL OR s.sf_lead = "") THEN 
                             NULL 
                             ELSE
                                 "'.$draft[$field].'"
