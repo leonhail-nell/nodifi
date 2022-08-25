@@ -55,6 +55,8 @@ class FlowCompleted extends SalesforcePush implements ShouldQueue
                 $this->updateLeadToSalesforce($leadDataJSON, $leadData);
 
                 $this->updateFileNoteToSalesforce($leadData, $fileNoteBody);
+
+                $this->createFrontendSubmission();
             }
         } catch (Throwable $e) {
             Log::error('Salesforce data push failed', [

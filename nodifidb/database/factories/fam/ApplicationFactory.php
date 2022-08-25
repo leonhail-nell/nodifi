@@ -293,6 +293,14 @@ $factory
             FactoryHelpers::factory('assister-submissions')->make()
         );
     });
+    
+$factory
+    ->state(Application::class, 'with-set-opportunity-id-active-assisterSubmissions', fn () => [])
+    ->afterCreatingState(Application::class, 'with-set-opportunity-id-active-assisterSubmissions', function (Application $application) {
+        $application->assisterSubmissions()->save(
+            FactoryHelpers::factory('assister-submissions')->states(['active','set-sf-opportunity-id'])->make()
+        );
+    });
 
 $factory
     ->state(Application::class, 'with-loan-selected-lender-now-finance', fn () => [])

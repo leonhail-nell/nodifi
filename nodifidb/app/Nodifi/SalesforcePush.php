@@ -14,6 +14,7 @@ use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Mapping\Salesforce\FrontendSubmission;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Log;
 
 abstract class SalesforcePush
@@ -211,14 +212,12 @@ abstract class SalesforcePush
             return;
         }
 
-        $this->application->target = ApplicationTarget::assister()->value;
-        $this->application->save();
-
-        $this->application->fresh();
-        $this->application->update([
+        $this->application->forceFill([
+            'target' => ApplicationTarget::assister(),
             'status' => ApplicationStatus::review(),
             'stage' => ApplicationStage::applicationReview(),
-        ]);
+            'submitted_to_assister_date' => Date::now()->toDateString(),
+        ])->save();
     }
 
     public function failed(string $salesforceObj = 'Lead'): void
