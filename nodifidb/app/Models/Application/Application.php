@@ -36,7 +36,9 @@ class Application extends Model
         'approval_condition',
         'settlement_docs_req',
         'source_external_reference',
-        'settlement_officer_name'
+        'settlement_officer_name',
+        'submitted_to_assister_date',
+        'submitted_to_lender_date',
     ];
 
     /**
@@ -85,6 +87,8 @@ class Application extends Model
         'closed_date'               => 'date',
         'approval_condition'        => 'string',
         'settlement_docs_req'       => 'string',
+        'submitted_to_assister_date'=> 'date',
+        'submitted_to_lender_date'  => 'date',
         'created_at'                => 'datetime',
         'updated_at'                => 'datetime',
         'archived_at'               => 'datetime',
