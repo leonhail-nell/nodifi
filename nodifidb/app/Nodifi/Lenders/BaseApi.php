@@ -2,20 +2,21 @@
 
 namespace App\Nodifi\Lenders;
 
-use App\Http\Controllers\EmailController;
-use App\Http\Helpers\LenderHelpers;
-use App\Models\Application\Application;
-use App\Models\Application\Lender;
-use App\Models\Application\LenderSubmission;
-use App\Nodifi\Enum\Values\ApplicationStage;
-use App\Nodifi\Enum\Values\ApplicationStatus;
-use App\Nodifi\Enum\Values\LenderSubmissionStatus;
-use App\Nodifi\Facades\NodifiData;
-use Exception;
-use GuzzleHttp\Client;
-use Illuminate\Support\Facades\App;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Date;
+use Illuminate\Support\Facades\App;
+use GuzzleHttp\Client;
+use Exception;
+use App\Nodifi\Facades\NodifiData;
+use App\Nodifi\Enum\Values\LenderSubmissionStatus;
+use App\Nodifi\Enum\Values\ApplicationStatus;
+use App\Nodifi\Enum\Values\ApplicationStage;
+use App\Models\Application\LenderSubmission;
+use App\Models\Application\Lender;
+use App\Models\Application\Application;
+use App\Http\Helpers\LenderHelpers;
+use App\Http\Controllers\EmailController;
 
 abstract class BaseApi
 {
@@ -255,7 +256,7 @@ abstract class BaseApi
     private function updateApplication()
     {
         $fieldsToUpdate = [
-            'submitted_to_lender_date' => now()->format('Y-m-d'),
+            'submitted_to_lender_date' => Date::now()->toDateString(),
         ];
 
         if ($this->application->target->isLender()) {
