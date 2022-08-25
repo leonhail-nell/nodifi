@@ -2,16 +2,18 @@
 
 namespace App\Traits;
 
+use Illuminate\Support\Str;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Collection;
+use App\Models\Application\Loan;
 
 /**
- * This trait is consists of all the Financial Objects (e.g. incomes, assets, liabilities, expenses) total field calculations.
- *
+ * 
  * ! ATTENTION:
  * All functions are re-usable. Please be aware when updating.
  * Please global search for any other uses this trait.
  */
-trait FinancialObjectsTotalCalculation
+trait ApplicationSummaryDetails
 {
     /**
      * Frequency value in years then divide into 12 to get the monthly value.
@@ -22,21 +24,15 @@ trait FinancialObjectsTotalCalculation
         'Fortnightly' => 26,
         'Weekly' => 52,
     ];
-
+    
     /**
-     * Convert the payment into Monthly.
+     * Attribute list of a resource with kebab-case field keys. 
      */
-    private function getMonthlyValue(float $paymentAmount, string $frequency): float
+    public function getSummary(Model $resource, array $fieldsToFetch): array
     {
-        if ($frequency === 'Monthly') {
-            return $paymentAmount;
-        }
-
-        if (in_array($frequency, array_keys($this->frequencies))) {
-            return ($paymentAmount * $this->frequencies[$frequency]) / 12;
-        }
-
-        return 0;
+        return collect($resource)->mapWithKeys(fn ($value, $key) => [Str::kebab(Str::camel($key)) => $value])
+                        ->only($fieldsToFetch)
+                        ->toArray();
     }
 
     /**
@@ -64,4 +60,27 @@ trait FinancialObjectsTotalCalculation
     {
         return $liabilities->where('to_be_paid_out', 'No')->sum('amount_owing');
     }
+    
+    public function getTotalCommission(Loan $loan): float
+    {
+        return ($loan->actual_broker_fee + $loan->actual_broker_commission_inc_gst);
+    }
+    
+    
+    /**
+     * Convert the payment into Monthly.
+     */
+    private function getMonthlyValue(float $paymentAmount, string $frequency): float
+    {
+        if ($frequency === 'Monthly') {
+            return $paymentAmount;
+        }
+
+        if (in_array($frequency, array_keys($this->frequencies))) {
+            return ($paymentAmount * $this->frequencies[$frequency]) / 12;
+        }
+
+        return 0;
+    }
+
 }
