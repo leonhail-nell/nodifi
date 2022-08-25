@@ -26,7 +26,7 @@ use Tests\TenantedTestCase;
 class LenderSubmitServiceTest extends TenantedTestCase
 {
     /** @test */
-    public function submit_lender_application_is_sync_when_target_is_assister()
+    public function submit_is_sync_when_target_is_assister()
     {
         Event::fake(TriggeredService::class);
 
@@ -68,7 +68,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function submit_lender_application_is_async_when_target_is_lender()
+    public function submit_is_async_when_target_is_lender()
     {
         Event::fake(TriggeredService::class);
         Bus::fake(LenderSubmitApplication::class);
