@@ -28,7 +28,7 @@ trait ApplicationSummaryDetails
     /**
      * Attribute list of a resource with kebab-case field keys. 
      */
-    public function getSummary(Model $resource, array $fieldsToFetch): array
+    public function getResourceSummary(Model $resource, array $fieldsToFetch): array
     {
         return collect($resource)->mapWithKeys(fn ($value, $key) => [Str::kebab(Str::camel($key)) => $value])
                         ->only($fieldsToFetch)
