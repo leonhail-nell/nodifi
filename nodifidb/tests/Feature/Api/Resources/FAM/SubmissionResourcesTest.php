@@ -7,6 +7,7 @@ use Tests\TenantedTestCase;
 use Tests\Concerns\FactoryHelpers;
 use Laravel\Passport\Passport;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
+use App\Http\Helpers\JsonApi\Resources;
 
 abstract class SubmissionResourcesTest extends TenantedTestCase
 {
@@ -102,6 +103,16 @@ abstract class SubmissionResourcesTest extends TenantedTestCase
                     ],
                 ],
             ]);
+    }
+    
+    /** @test */
+    public function it_identifies_active_submissions()
+    {
+        $active = FactoryHelpers::factory($this->submissionResource)->state('active')->create();
+        $inactive = FactoryHelpers::factory($this->submissionResource)->state('inactive')->create();
+        
+        $this->assertSame(1, Resources::getModel($this->submissionResource)->active()->count());
+        $this->assertSame($active->id, Resources::getModel($this->submissionResource)->active()->first()->id);
     }
 
     public function externalDataProvider()

@@ -66,5 +66,11 @@ final class AssisterSubmissionTest extends SubmissionResourcesTest
     {
         parent::it_can_return_a_json_object_from_external_data();
     }
+    
+    /** @test */
+    public function it_identifies_active_submissions()
+    {
+        parent::it_identifies_active_submissions();
+    }
 
 }
