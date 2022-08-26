@@ -67,7 +67,6 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
                     'asset-position' => [
                         'total-assets',
                         'total-liabilities',
-                        'total-net-position',
                     ],
                 ],
             ]);
@@ -135,7 +134,6 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
                 $this->assertSame(29000, data_get($servicing, 'total-surplus'));
                 $this->assertSame(182098, data_get($assetPosition, 'total-assets'));
                 $this->assertSame(109000, data_get($assetPosition, 'total-liabilities'));
-                $this->assertSame(73098, data_get($assetPosition, 'total-net-position'));
             });
     }
 
@@ -272,7 +270,6 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
                 $this->assertEqualsCanonicalizing([
                     'total-assets' => 0.0,
                     'total-liabilities' => 0.0,
-                    'total-net-position' => 0.0,
                 ], $assetPosition);
             });
     }

@@ -60,9 +60,6 @@ class ApplicationSummaryService extends Service
         $lender = Lender::fromQuoteAlgorithmSlug(data_get($this->application, 'loan.selected_lender_quote_algorithm_slug'));
         
         $loanDetails = array_merge(['selected-lender-logo' => data_get($lender, 'logo')],$loanDetails);
-        
-        $totalAssets = $this->getTotalAssets($this->application->assets()->has('kind')->get());
-        $totalLiabilities = $this->getTotalLiabilities($this->application->liabilities()->has('kind')->get());
 
         $totalIncome = $this->application->people()->get()->mapWithKeys(function ($item) {
             return [$item->first_name.' '.$item->last_name => $this->getTotalIncome($item->incomes()->has('kind')->get())];
@@ -81,9 +78,8 @@ class ApplicationSummaryService extends Service
                     'total-surplus' => data_get($this->application, 'loan.actual_monthly_payments') ?: 0,
                 ],
                 'asset-position' => [
-                    'total-assets' => $totalAssets,
-                    'total-liabilities' => $totalLiabilities,
-                    'total-net-position' => ($totalAssets - $totalLiabilities),
+                    'total-assets' => $this->getTotalAssets($this->application->assets()->has('kind')->get()),
+                    'total-liabilities' => $this->getTotalLiabilities($this->application->liabilities()->has('kind')->get()),
                 ],
             ]
         ];
