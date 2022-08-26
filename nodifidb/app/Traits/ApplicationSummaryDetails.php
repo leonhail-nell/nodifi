@@ -2,13 +2,12 @@
 
 namespace App\Traits;
 
-use Illuminate\Support\Str;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Collection;
 use App\Models\Application\Loan;
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Str;
 
 /**
- * 
  * ! ATTENTION:
  * All functions are re-usable. Please be aware when updating.
  * Please global search for any other uses this trait.
@@ -24,9 +23,9 @@ trait ApplicationSummaryDetails
         'Fortnightly' => 26,
         'Weekly' => 52,
     ];
-    
+
     /**
-     * Attribute list of a resource with kebab-case field keys. 
+     * Attribute list of a resource with kebab-case field keys.
      */
     public function getResourceSummary(Model $resource, array $fieldsToFetch): array
     {
@@ -60,13 +59,12 @@ trait ApplicationSummaryDetails
     {
         return $liabilities->where('to_be_paid_out', 'No')->sum('amount_owing');
     }
-    
+
     public function getTotalCommission(Loan $loan): float
     {
-        return ($loan->actual_broker_fee + $loan->actual_broker_commission_inc_gst);
+        return $loan->actual_broker_fee + $loan->actual_broker_commission_inc_gst;
     }
-    
-    
+
     /**
      * Convert the payment into Monthly.
      */
@@ -82,5 +80,4 @@ trait ApplicationSummaryDetails
 
         return 0;
     }
-
 }
