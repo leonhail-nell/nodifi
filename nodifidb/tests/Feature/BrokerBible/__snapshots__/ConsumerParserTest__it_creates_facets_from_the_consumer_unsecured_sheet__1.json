@@ -1,0 +1,121 @@
+[
+    [
+        "Consumer",
+        "Unsecured",
+        "bank-statement-conduct",
+        "Not checked",
+        "Not usually required"
+    ],
+    [
+        "Consumer",
+        "Unsecured",
+        "bankruptcy-full-and-part-9",
+        "NO",
+        null
+    ],
+    [
+        "Consumer",
+        "Unsecured",
+        "credit-enquiries",
+        "<7",
+        "No guide, But Ideally no more than 7 recent"
+    ],
+    [
+        "Consumer",
+        "Unsecured",
+        "credit-score",
+        ">500",
+        "Veda 1.1 credit score.  For AAA customer needs to be employed for min of 12mths, property owner & score of 770 min to qualify. Client credit score ideally has to be over 500 (can be just under) unless confirmable credit, asset backing or strong enough client."
+    ],
+    [
+        "Consumer",
+        "Unsecured",
+        "debt-to-income-ratio",
+        "N\/A",
+        "N\/A"
+    ],
+    [
+        "Consumer",
+        "Unsecured",
+        "defaults",
+        "Paid Financial Only",
+        "Customer can have paid defaults up to $1500 (utility and telco only). Credit score will need to be 550-600 with the paid default. If below this, it will usually auto knock out"
+    ],
+    [
+        "Consumer",
+        "Unsecured",
+        "employment",
+        "Yes",
+        "FT & PT 3M - SE & Casual 12M"
+    ],
+    [
+        "Consumer",
+        "Unsecured",
+        "first-time-lend",
+        "Yes",
+        "Over 18 years old"
+    ],
+    [
+        "Consumer",
+        "Unsecured",
+        "joint-applications",
+        "Yes",
+        "YES"
+    ],
+    [
+        "Consumer",
+        "Unsecured",
+        "lend-amounts",
+        "Minimum $4,000\nMaximum $70,000",
+        "Unsecured - $4,000 - $35,000                           Secured - Up to $70,000"
+    ],
+    [
+        "Consumer",
+        "Unsecured",
+        "loan-reason",
+        "See More",
+        "Debt consolidation, refinance, vehicles including recreational, holidays, weddings and other life events, renovations, furniture, surgery (will not assist if it requires general anaesthetic)"
+    ],
+    [
+        "Consumer",
+        "Unsecured",
+        "loan-terms",
+        "Minimum 12 Months\nMaximum 84 Months",
+        "12M - 84M"
+    ],
+    [
+        "Consumer",
+        "Unsecured",
+        "pay-day-lender",
+        "Yes",
+        "Will consolidate them, and lend again when client has existing payday loan - Will consolidate up to 4 pay day lends (maximum of 7 debts)"
+    ],
+    [
+        "Consumer",
+        "Unsecured",
+        "payout-fees",
+        "$300",
+        "$300 within the first half of the loan.\n $0 in the second half of the loan"
+    ],
+    [
+        "Consumer",
+        "Unsecured",
+        "repayment-history",
+        "up to two missed repayments",
+        "Any more than two 1's within 12 months Or one 2 within 12 months is a knock out"
+    ],
+    [
+        "Consumer",
+        "Unsecured",
+        "security",
+        "Yes",
+        "YES - Can use up to 2 assets"
+    ],
+    [
+        "Consumer",
+        "Unsecured",
+        "visas",
+        "No",
+        "NO"
+    ]
+]

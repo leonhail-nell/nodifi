@@ -1,0 +1,37 @@
+{
+    "data": [
+        {
+            "name": "The Prime Lender",
+            "logo": "lender-logo-theprimelender",
+            "categories": [
+                "prime"
+            ],
+            "applicant-types": [
+                "Consumer"
+            ],
+            "loan-types": [
+                "Secured"
+            ],
+            "facets": {
+                "age-of-vehicle": {
+                    "applicant-type": null,
+                    "loan-type": null,
+                    "label": "20 Years",
+                    "summary": "20 years is an old car"
+                },
+                "asset-types": {
+                    "applicant-type": null,
+                    "loan-type": null,
+                    "label": "Cars",
+                    "summary": null
+                },
+                "payment-frequency": {
+                    "applicant-type": null,
+                    "loan-type": null,
+                    "label": "Monthly",
+                    "summary": "Or fortnightly, you choose"
+                }
+            }
+        }
+    ]
+}

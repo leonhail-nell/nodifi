@@ -1,0 +1,198 @@
+[
+    [
+        "Consumer",
+        "Secured",
+        "age-of-vehicle",
+        "20 Years",
+        "12 Years end of Term (Bike)\n\n20 Years end of term (Boat)"
+    ],
+    [
+        "Consumer",
+        "Secured",
+        "asset-types",
+        "Other Vehicles\nWatercraft",
+        "Boats, Bike, Jetskis"
+    ],
+    [
+        "Consumer",
+        "Secured",
+        "balloon",
+        "Yes",
+        "Balloons are available on a 24-60 month loan term. \nMotorcycle:\n24M - 45%, 36M - 40%, 48M - 35%, 60M - 25%"
+    ],
+    [
+        "Consumer",
+        "Secured",
+        "bank-statement-conduct",
+        "Clean",
+        "CLEAN"
+    ],
+    [
+        "Consumer",
+        "Secured",
+        "bankruptcy-full-and-part-9",
+        "Yes",
+        "Day 1 Discharged - 50% deposit Will not check Bankruptcy register"
+    ],
+    [
+        "Consumer",
+        "Secured",
+        "centrelink-only",
+        "No",
+        null
+    ],
+    [
+        "Consumer",
+        "Secured",
+        "certificate-of-currency",
+        null,
+        "AMMF or Australian Motorcycle and Marine Finance"
+    ],
+    [
+        "Consumer",
+        "Secured",
+        "court-actions",
+        "Yes",
+        "must be paid - see Paid Defaults"
+    ],
+    [
+        "Consumer",
+        "Secured",
+        "credit-enquiries",
+        "Maximum 10",
+        "Will require reasons if enquiries are excessive"
+    ],
+    [
+        "Consumer",
+        "Secured",
+        "credit-score",
+        "400+",
+        "Prime Plus 800+\n\nPrime 600-799\n\nStandard 400-599"
+    ],
+    [
+        "Consumer",
+        "Secured",
+        "defaults",
+        "Paid Only",
+        "Paid Defaults ONLY\n\nCase by case with 20% deposit (unless asset backed then no deposit)"
+    ],
+    [
+        "Consumer",
+        "Secured",
+        "employment",
+        "\u2022Full time employed 1 Month\n\u2022Part time employed 1 Month\n\u2022casually employed 6 Months",
+        "Full time - 1M\n\nPart time - 1M (min 20 hour week)\n\nCasual - 6M (min 20 hour week)"
+    ],
+    [
+        "Consumer",
+        "Secured",
+        "income",
+        "Many",
+        "Aged Pension\nBonus\/Commission\nCarers Allowance\nDepartment of Veteran's Affairs\nDisability Support Pension\nEnergy Supplement A&B\nFamily Tax A\nFamily Tax B\nIncome Protection\nOverseas Income\nOvertime\nPartnered Parenting Payment\nPension Supplement\nPharmaceutical Allowance\nRent Assistance\nRental Income\nSelf Funded Retirees\nSickness Allowance\nSingle Parenting Payment\nSuperannuation\nWidow Allowance\nWork Cover"
+    ],
+    [
+        "Consumer",
+        "Secured",
+        "lend-amounts",
+        "Min $1,500\nMax: $1,000,000",
+        "$1,500 - No Limit"
+    ],
+    [
+        "Consumer",
+        "Secured",
+        "loan-terms",
+        "Minimum 12\nMaximum 60",
+        "12-60M"
+    ],
+    [
+        "Consumer",
+        "Secured",
+        "ltvlvr",
+        "110%",
+        "Accepts: \n\u2022 Up to 110% of Retail value"
+    ],
+    [
+        "Consumer",
+        "Secured",
+        "negative-equity",
+        "Yes",
+        "YES - Must fit within LVR"
+    ],
+    [
+        "Consumer",
+        "Secured",
+        "pay-advance",
+        "Yes",
+        "Case by case and with good reason will consider. If Reliance on Pay advance evident on banks, not likely."
+    ],
+    [
+        "Consumer",
+        "Secured",
+        "pay-day-lender",
+        "No",
+        "No Rule, need full explanation"
+    ],
+    [
+        "Consumer",
+        "Secured",
+        "payment-frequency",
+        "F \/ M",
+        "Fortnightly\nMonthly"
+    ],
+    [
+        "Consumer",
+        "Secured",
+        "payout-fees",
+        "$350",
+        "$350 pro-rata, min $50"
+    ],
+    [
+        "Consumer",
+        "Secured",
+        "private-sale",
+        "Yes",
+        "VERIMOTO"
+    ],
+    [
+        "Consumer",
+        "Secured",
+        "refinance",
+        "Yes",
+        "YES \n\nCase by case"
+    ],
+    [
+        "Consumer",
+        "Secured",
+        "remote-location",
+        "Urban",
+        null
+    ],
+    [
+        "Consumer",
+        "Secured",
+        "supplemental-income",
+        "Yes",
+        "Aged Pension, Bonuses, Commissions, Carers Allowance, Veterans Pension, DIsability Pension, Energy Suppliment, Family Tax A & B, GST, Income Protection, Overseas Income,  Overtime, Parenting Payment - Single & Partnered, Pension Suppliment, Pharmaceutical Allowance, Rent Assistance, Rental Income, Self funded Retiree, Sickness Allowance,  Superannuation Payments, Widow Allowance, Work Cover"
+    ],
+    [
+        "Consumer",
+        "Secured",
+        "tiering",
+        "Tier 1\nTier 2\nTier 3",
+        "Prime Plus\n\nPrime\n\nStandard"
+    ],
+    [
+        "Consumer",
+        "Secured",
+        "upgrades",
+        "Yes",
+        "1 Tier Upgrade Only\n\n20% deposit or Good Credit Reference\n\nProof required upfront. WILL NOT BE ACCEPTED AFTER SUBMISSION"
+    ],
+    [
+        "Consumer",
+        "Secured",
+        "visas",
+        "Skilled Visa Only",
+        "457 - Loan term must expire prior to visa expiry"
+    ]
+]
