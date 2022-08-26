@@ -3,6 +3,7 @@
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 
 use App\Models\Application\Liability;
+use App\Nodifi\Enum\Kinds\Liability as LiabilityEnum;
 use Faker\Generator as Faker;
 use Tests\Concerns\FactoryHelpers;
 
@@ -25,6 +26,18 @@ $factory->define(Liability::class, function (Faker $faker) {
 
 $factory->state(Liability::class, 'with-application', fn () => [
     'application_id' => FactoryHelpers::factory('applications'),
+]);
+
+$factory->state(Liability::class, 'mortgage-investment', fn () => [
+    'kind_id' => LiabilityEnum::mortgageInvestment()->value,
+    'amount_owing' => 99000,
+    'to_be_paid_out' => 'No',
+]);
+
+$factory->state(Liability::class, 'credit-card', fn () => [
+    'kind_id' => LiabilityEnum::creditCard()->value,
+    'amount_owing' => 10000,
+    'to_be_paid_out' => 'No',
 ]);
 
 $factory

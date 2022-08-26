@@ -5,6 +5,8 @@ namespace App\Http\Helpers\Nodifi\Api;
 use App\Http\Helpers\DataHelpers;
 use App\Models\Application\Kind;
 use Carbon\Carbon;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Str;
 
 class ProxyHelpers
 {
@@ -113,6 +115,14 @@ class ProxyHelpers
                     $payload = $payloadData['attributes']['input'];
 
                     $inputs = DataHelpers::sanitizeKeys($payload, 'camel');
+                    $creditAuthorityType = Arr::get($inputs, 'business.creditAuthorityType');
+
+                    if (stristr($creditAuthorityType, 'icense') !== false) {
+                        Arr::set($inputs, 'business.creditAuthorityType', str_replace('icense', 'icence', $creditAuthorityType));
+                    }
+
+                    Arr::set($inputs, 'business.legalBusinessName', Str::limit(Arr::get($inputs, 'business.legalBusinessName'), 80, ''));
+                    Arr::set($inputs, 'business.partnerName', Str::limit(Arr::get($inputs, 'business.partnerName'), 80, ''));
 
                     return $inputs;
                 break;

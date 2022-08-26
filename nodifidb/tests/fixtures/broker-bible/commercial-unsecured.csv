@@ -1,0 +1,151 @@
+Lender,Moula,OnDeck,Prospa,Shift,Zip
+Bank Statement Conduct,Clean,TBA,Clean,Clean,Clean
+,"Maximum Rate:
+Some dishonours / overdrawn considered but will hugely increase applicants rate
+
+High Rate:
+No dishonours or overdrawn in thelast 3 months, max 4 in last 6 months
+
+Premium to Mid Rate:
+No dishonours or overdrawn in last 6 months",,"Bank account scraping technology (Pefer XML or XME format otherwise assessed manually)
+
+Total Credits to calculate (ATM Transactions, Deposits, Payments from otther Businesses) Min3-4 per month to be considered Continuous (They will validate this based on convo with the client and the Bank Statements Provided)",No existing loans with cashflow lenders,Bank account scraping technology - please see attached information circular
+Bankruptcy (Full and Part 9),Discharged Bankruptcy,No,No,No,No
+,"Maximum Rate:
+Current and Previous Bankrupts/insolvents are considered on a case by case basis, but not usually approved
+
+High Rate:
+No insolvency within last 3 years
+
+Premium to Mid Rate:
+No bankruptcy or insolvency",Must have no prior or recent bankruptcy,Current and Previous Bankrupts are not considered,Current and Previous Bankrupts are not considered,Current and Previous Bankrupts are not considered
+Defaults,Paid Defaults,,Any,None,
+,"Maximum Rate:
+Paid defaults and settled court actions are considered on a case by case basis, but will greatly affect Rate 
+
+High Rate:
+No material defaults or court actions for last 3 years
+
+Premium to Mid Rate:
+None",Call nodifi Sceanrio Team,"Considered CASE by CASE, speak to BDM
+
+Overdrawns and Dishonours can be considered, but they will look at trends and explantion will be required ",No dishonour payments or overdrawn bank accounts on bank statements,Yes. If several years prior and current financal performance strong
+Credit Enquiries,TBA,TBA,Minimal,Minimal,Minimal
+,,No information online,"Overall Credit Score, Multipe enquries will need commentary",,As final measure in scoring. Request can be lodged by broker to hold off equiry for conditional offer
+Credit Score,500+,400+,0+,500+,
+,600+ preferred but under 600 credit score will be considered based on other conditions,Must have a minimum business credit score of 400,"No Minimum Credit Score, but as mentioned above overall score and history will be reviewed ","Business Overdraft and Term Loan requires credit score of 600+
+
+Working Capital (new business) requires credit score of 500+",300. Scoring more concerned with bank account
+Documents Required,,,,,
+,"3 month of Xero data or 6 months of linked Bank Data
+
+Loans over 100k also require:
+• 12 months ATO ICA
+•Financial  statements (Balance sheet, P&L – not older than 3 months)
+•Aged AR & AP (If professional services,latest ITR)","• Business financial statements
+• Personal bank statements
+• You may also need to provide details of your personal financial circumstances, i.e. assets, debts, income, expenses","Up to $100k
+Drivers Licence
+ABN Details
+3months bank Statements
+
+Over $100k (Inc Above)
+Most Recent Financial Statements
+Profit & Loss Statements
+Aged Payables and Receivables
+
+NOTE: +$100k Requires electronic statements 6months worth. Previous 2 years Financial Statements, ATO Portals/ICA Statement", 6-months of bank statements,"DL, Australian Passport"
+Time in Business,6 Months,1 Year,6 Months,1 Year,18 Months
+,"Max Rate:
+> 6 Months 
+
+High Rate:
+> 12 Months
+
+Medium Rate:
+>18 months for profressional services 
+> 2 years for all other businesses
+
+Low Rate:
+>18 months for profressional services 
+> 2 years for all other businesses
+
+Premium Rate:
+>18 months for profressional services 
+> 5 years for all other businesses",Minimum of 1 year in Business,"Min 6 months (New Business)
+Min 3 Months (Current Trading)","Business Overdraft and Term Loan require business to be > 3 years old
+
+Working Capital (new business) requires business to be > 1 year old","N/A. Company Director
+
+Trading for at least 18 months"
+Lend Amounts,"Min: $5,000
+Max: $250,000","Min: $10,000
+Max: $250,000","Min: $5,000
+Max: $300,000","Min: $5,000
+Max: $750,000","Min: $10,000
+Max: $500,000"
+,,"No Policy Docs on FIle, Website shows Minimum 10k and mak 250k for unsecured business loans","Prospa Express:
+Min 5k
+Max 150k
+
+Prospa Plus:
+Min 150k 
+Max 300k",,"$10,000 - N/A"
+Loan Reason,N/A,Most Business needs,Most Business Needs,TBA,
+,Loans can be used for any business purpose,"• Renovations to business
+• Expanding business premises
+• Buying or upgrading equipment
+• Sourcing company vehicles
+• Hiring or training staff
+• Marketing campaigns and advertisements
+• Creating or overhauling websites","Basic Guide below, always call BDM to discuss further if requried
+
+- ATO Debts ot meet BAS Payments
+- Hire Staff
+- Invest in New Equipment
+- Acquire Tools or Machinery
+- Run Marketing Campaigns
+- Build a New Website
+- Manage Cashflow of Business
+- Expand or Renocate Premises
+- Update Technology
+- Purchase Stock or Inventory",,"Working or growth capital: manage expesnes, manage cash flow, purchase inventory, undertake renovations, open new locations, initiate marketing campaigns, hire employees"
+Loan Terms,"Min: 12 Months
+Max: 24 Months","Min: 6 Months
+Max: 24 Months","Min: 3 Months
+Max: 36 Months","Min: 36 Months
+Max: 36 Months","Min: 12 Months
+Max: 60 Months"
+,,"No Policy Docs on FIle, Website shows Minimum loan terms between 6 and 24 Months","Prospa Express:
+3 - 24 Months
+
+Prospa Plus:
+6 - 36 Months",,"Either 1- 6 mths, or 6- 12 mths (can go to 15 mths for larger lines)
+
+Follow up - Online info shows up to 5 year terms for unsecured business capital loans"
+Payment Frequency,F,D / W,D / W,W / M,W / F / M
+,Fortnightly via direct debit,"Weekly direct debit usually, Daily can be negotiated",Daily or Weekly,Weekly or monthly P&I repayments,"Weekly, Fortnighty or Monthly"
+Payout Fees,No,Yes,Yes,TBA,Yes?
+,Early Payout available without penalties,Minimum of 6 Months Deposits (repayments?),Payout Early Discounts,,"No penalty for early repayment
+
+will provide an early payout amount. This will include the principal outstanding and only the interest outstanding for your current payment period. No early break fees
+
+"
+Security,No,No,Yes,No,No
+,Property Security is not required,Property Security is not required,"Over $100k will be required
+
+Will lodge a Charge against the Compnay over its Assets",Property Security is not required,Nil. Unsecured. Currently nor personal or director's guarantees.
+Low DOC,Yes,Yes,Yes,Yes,Yes
+,Loans under 100k only require 3 months or Xero data or 6 Months of bank statements ,• Business financial statements,"Under $100k
+12 months bank statements", 6-months of bank statements,Yes. Just bank account connection required for 'appl Lite' - up to $50K
+Full Doc,Yes,Yes,Yes,Yes,Yes
+," • 3 months or Xero data or 6 Months of bank statements 
+• 12 months of ATO Integrated Client Account data
+• Current Financial Statements (cannot be older than 3 months)
+• Aged Accounts Received and Accounts Payable statements (ITR if professional Services)","• Business financial statements
+• Personal bank statements
+• You may also need to provide details of your personal financial circumstances, i.e. assets, debts, income, expenses","$100k to $300k 
+• 12 months bank statements
+• Last 2 years finalised company financials, plus interim current FY financials
+• Aged Payables and Aged Receivables summaries
+• Copy of ATO Tax Portal",6-months of bank statements,"Above $50K: BAS statements, cloud accoutning connection, bank account connection"

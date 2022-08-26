@@ -61,7 +61,7 @@ abstract class Enum extends BaseEnum
 
         $definition = static::definitions()
             ->mapWithKeys(function ($name, $id) {
-                $methodName = Str::camel(str_replace(['-', '/', ',', "'", '(', ')'], '', $name));
+                $methodName = Str::camel(str_replace(['-', '/', ',', "'", '(', ')', '.', '>'], '', $name));
 
                 return [$methodName => new EnumDefinition($methodName, $id, $name)];
             })
