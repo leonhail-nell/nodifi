@@ -82,16 +82,16 @@ class Application extends Model
         'stage'                     => 'string',
         'credit_officer_name'       => 'string',
         'settlement_officer_name'   => 'string',
-        'settlement_date'           => 'date',
-        'approval_date'             => 'date',
-        'closed_date'               => 'date',
+        'settlement_date'           => 'date:Y-m-d',
+        'approval_date'             => 'date:Y-m-d',
+        'closed_date'               => 'date:Y-m-d',
         'approval_condition'        => 'string',
         'settlement_docs_req'       => 'string',
-        'submitted_to_assister_date'=> 'date',
-        'submitted_to_lender_date'  => 'date',
-        'created_at'                => 'datetime',
-        'updated_at'                => 'datetime',
-        'archived_at'               => 'datetime',
+        'submitted_to_assister_date'=> 'date:Y-m-d',
+        'submitted_to_lender_date'  => 'date:Y-m-d',
+        'created_at'                => 'datetime:Y-m-d',
+        'updated_at'                => 'datetime:Y-m-d',
+        'archived_at'               => 'datetime:Y-m-d',
     ];
 
     // default `type`
@@ -715,7 +715,6 @@ class Application extends Model
                 return $person;
             }
         }
-
     }
 
     public function applicationName()
