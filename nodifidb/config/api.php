@@ -557,6 +557,10 @@ return [
                         'label' => 'Lixi Transaction',
                         'url'   => 'service-lixi-transaction',
                     ],
+                    [
+                        'label' => 'Application Summary',
+                        'url'   => 'service-application-summary',
+                    ],
                 ],
             ],
 
