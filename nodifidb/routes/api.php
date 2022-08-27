@@ -52,6 +52,10 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 Route::post('glasses-guide', 'Api\Proxies\Nodifi\GlassesGuideController@run')->name('run-glasses-guide');
                 Route::post('abn-lookup', 'Api\Proxies\Nodifi\AbnController@run')->name('run-abn-lookup');
 
+                Route::get('broker-bible', 'Api\BrokerBibleController')
+                    ->name('run-broker-bible')
+                    ->middleware('feature:broker_bible');
+
                 Route::post('{serviceName}', 'Api\NodifiServicesController@run')->name('run-service');
             });
         });
@@ -195,12 +199,12 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 $relation->hasMany('committed-users');
                 $relation->hasOne('committer');
             });
-            
+
             $api->resource('lenders')->relationships(function ($relation) {
                 $relation->hasMany('lender-quote-algorithms');
                 $relation->hasMany('lender-submissions');
             })->readOnly();
-            
+
             $api->resource('lender-quote-algorithms')->relationships(function ($relation) {
                 $relation->hasOne('lender');
             })->readOnly();
@@ -208,8 +212,6 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
             $api->resource('assisters')->relationships(function ($relation) {
                 $relation->hasMany('assister-submissions');
             })->readOnly();
-
-            
 
             // Primary Objects
             // Only allow validation for FAM resources
@@ -427,7 +429,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                     $relation->hasOne('application');
                     $relation->hasOne('flow');
                 });
-                
+
                 $api->resource('lender-submissions')->relationships(function ($relation) {
                     $relation->hasOne('application');
                     $relation->hasOne('lender');

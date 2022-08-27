@@ -1,0 +1,248 @@
+"Lender","AMMF","Liberty","Finance 1","i do not exist"
+"Prime","TRUE","TRUE","FALSE",""
+"Mid Prime ","","TRUE","",""
+"Sub Prime","FALSE","TRUE","TRUE",""
+"Age of Vehicle","20 Years","20 Years","25 Years",""
+"","12 Years end of Term (Bike)
+
+20 Years end of term (Boat)","20yrs end of term","25yrs end of term (can go outside guidelines on strong clients)
+Petrol - Max KMs 250,000
+Diesel - Max KMs 350,000",""
+"Asset Types","Other Vehicles 
+Watercraft","Cars
+Other Vehicles ","Cars
+Other Vehicles ",""
+"","Boats, Bike, Jetskis","Cars, Caravans","Cars, Bike, Caravans",""
+"Balloon","Yes","1","No",""
+"","Balloons are available on a 24-60 month loan term. 
+Motorcycle:
+24M - 45%, 36M - 40%, 48M - 35%, 60M - 25%","YES on Drive and AA ONLY, <2 year old cars, 3 yrs 50%, 4 yrs, 40%, 5 yrs 30%. >2 years 3 year term 30%, 4yrs 20%","NO",""
+"Bank Statement Conduct","Clean","<2 Dishonors","<6 Dishonors",""
+"","CLEAN","More than 1 credit related dishonour over 3 months, a dishonour on a payday loan payment, undisclosed payday loan, overdrawn amount greater than 2 days and over $50, evidence of problem gambling will all result in a DECLINE. More than 3 overdraws greater than 2 days and over $50, or more than 1 dishonour to scheduled non-credit providers MAY be DECLINED","Tiered 
+
+
+Up to 15 days overdrawn is acceptable. More acceptable if an overdraft is evident. Will accept up to 6 non financial dishonours and 2 financial dishonours.
+
+Economy
+
+Overdrawn 0-30% Okay, 30-40% Marginal, 40%+ Generally Declined, 2 Finance related direct debit dishonours in 3 mths will be declined. 7 accumulative direct debit dishonours within 3 mths will be declined
+
+
+",""
+"Bankruptcy (Full and Part 9)","Yes","Yes","Yes",""
+"","Day 1 Discharged - 50% deposit Will not check Bankruptcy register","YES, Discharged 6 months
+
+Disacharged Day 1, Part IX)","YES, must be discharged 
+
+Part IX, will do in term if more than 50% the way through",""
+"Certificate of Currency","","","",""
+"","AMMF or Australian Motorcycle and Marine Finance","Secure Funding Pty Ltd","Finance One or Fin One Pty Ltd",""
+"Court Actions","Yes","Yes","Yes",""
+"","must be paid - see Paid Defaults","YES- NO SPECIFIC $ AMOUNT, WILL LOOK AT PAID AND UNPAID - RATE QUOTE FOR FINAL ANSWER","YES- NO SPECIFIC $ AMOUNT, WILL LOOK AT PAID AND UNPAID - APPROVAL BASED ON CLIENT OVERALL PROFILE",""
+"Credit Enquiries","Maximum 10","Maximum 10","Maximum 8",""
+"","Will require reasons if enquiries are excessive","Inquiry in last 7 days will result in a verbal reference being done","More than 8 enquiries may not be assessed as Gold Profile and may be downgraded in profile, more than 8 payday lender enquiries in 6mths prior to application will be declined",""
+"Credit Score","400+","0+","0+",""
+"","Prime Plus 800+
+
+Prime 600-799
+
+Standard 400-599","No minimum credit score - Will use Equifax 1.1 score. Score may however affect scoring.","No minimum credit score",""
+"Defaults","Paid Only","Any","Any",""
+"","Paid Defaults ONLY
+
+Case by case with 20% deposit (unless asset backed then no deposit)","YES
+
+Paid - Unlimited
+
+Unpaid under 2 years old - Max $4000
+
+Unpaid over 2 years - Max $7000 (total)","YES
+
+No UNPAID financial defaults within 6 months.",""
+"Centrelink Only","No","No","Yes",""
+"","","","Yes 
+
+Under Economy Product",""
+"Employment","•Full time employed 1 Month
+•Part time employed 1 Month
+•casually employed 6 Months","•Full time employed 3 Months
+•Part time employed 6 Months
+•casually employed 6 Months","•Full time employed 1 Month
+•Part time employed 1 Month
+•casually employed 3 Months",""
+"","Full time - 1M
+
+Part time - 1M (min 20 hour week)
+
+Casual - 6M (min 20 hour week)","Full time - 3M
+
+Part time - 6M
+
+Casual - 6M","Full time - 1M
+
+Part time - 1M
+
+Casual - 3M",""
+"Supplemental Income","Yes","Yes","Yes",""
+"","Aged Pension, Bonuses, Commissions, Carers Allowance, Veterans Pension, DIsability Pension, Energy Suppliment, Family Tax A & B, GST, Income Protection, Overseas Income,  Overtime, Parenting Payment - Single & Partnered, Pension Suppliment, Pharmaceutical Allowance, Rent Assistance, Rental Income, Self funded Retiree, Sickness Allowance,  Superannuation Payments, Widow Allowance, Work Cover","Aged Pension, Bonuses, Carers Allowance, Centrelink Carers Allowance, Commissions, Carers Allowance, Veterans Pension, DIsability Pension, Energy Suppliment, Family Tax A & B, Maternity Leave, Overtime, Parenting Payment - Single & Partnered, Pension Suppliment, Pharmaceutical Allowance, Rent Assistance, Rental Income, Salary Sacrifice, Sickness Allowance, Widow Allowance","Aged Pension, Bonuses, Carers Allowance, Child Support, Commissions, Veterans Pension, DIsability Pension, Energy Suppliment, Family Tax A & B, Foster Care Payments, Interest and Dividends, Large Family Suppliment, Maternity Leave, Overseas Income, Overtime, Parenting Payment - Single & Partnered, Pension Suppliment, Rent Assistance, Rental Income, Salary Sacrifice, Self Funded Retirees, Superannuation Payments, Widow Allowance",""
+"Lend Amounts","Min $1,500
+Max: $1,000,000","Min $10,000
+Max: $100,000","Min $5,000
+Max: $75,000",""
+"","$1,500 - No Limit"," Minimum $10,000
+Drive - $100,000
+AA - $75,000
+A,B,C - $50,000 
+< 23 YRS: DRIVE - 35K, AA - 30K, A,B,C - 25K "," $5,000 - $75,000",""
+"Loan Terms"," Minimum 12
+Maximum 60"," Minimum 24
+Maximum 84"," Minimum 36
+Maximum 84",""
+""," 12-60M"," DRIVE & AA = 24 -84M A,B,C = 24 -60M"," GOLD: 36 - 84M SILVER: 36 - 72M BRONZE: 36 - 60M",""
+"LTV/LVR","110%","150%","160%",""
+"","Accepts: 
+• Up to 110% of Retail value ","Vehicle < 10YRS - 150% Retail 
+
+Vehicle > 10 YRS = 150% Trade Average
+
+< $10K = 120% (EXCL DRIVE)
+
+(inclusive of all fees and charges)","160% Retail - Motor Vehicles, Motorcycles (Road Registered)",""
+"Negative Equity","Yes","Yes","Yes",""
+"","YES - Must fit within LVR","YES - AAA unlimited up to 150%
+AA max 20% or 10k which ever is lower","YES - $5000 maximum, need 12 months of confirmable credit from that loan",""
+"Pay Day Lender","No","Yes","Yes",""
+"","No Rule, need full explanation","YES, existing payday lend or within 6 months inquiry then bankstatements will be required (can't have more than 2 paydays)","No more than 2 Pay Day loans in a 3 mth period, Gold - 1(if clean credit), Silver - 1.Economy- 2 Will take repayments into account for any loan see they regardless of it being paid out",""
+"Pay Advance","Yes","No","Yes",""
+"","Case by case and with good reason will consider. If Reliance on Pay advance evident on banks, not likely.","Knockout","No cut and dry policy. take into account the overall financial management/bank statement conduct to ascertain if there is reliance on the pre-pay facilities. E.G. Is there also a reliance on payday loans, commitments being met without dishonours and overdraws and what is the general fund retention",""
+"Payout Fees","$350","Variable","$0 Consumer 
+$995 Commerical",""
+"","$350 pro-rata, min $50","$125 discharge fee, $245 predetermination fee. PLEASE NOTE: There may be an unascertainable termination fee, is provided by Liberty at the time of requesting payout letter and cant be determined, figures could range from 0 - $3K","NIL for Consumer, $995 if paid out in the first 2 years for Commercial",""
+"Payment Frequency","F / M","W / F / M","W / F / M",""
+"","Fortnightly
+Monthly","Weekly
+Fortnightly
+Monthly","Weekly
+Fortnightly
+Monthly",""
+"Private Sale","Yes","Yes","Yes",""
+"","VERIMOTO","VERIMOTO
+
+Or their own process","VERIMOTO",""
+"Refinance","Yes","Yes","Yes",""
+"","YES 
+
+Case by case","YES - Perfect payment history in last 6 months, everything else as per normal criteria","Minimum 18 months
+
+Max 50K",""
+"Remote Location","Urban","Semi-Remote","Remote",""
+"","","Call Liberty for confirmation of Post Code","Yes, must meet Gold profile",""
+"Tiering","Tier 1
+Tier 2
+Tier 3","Tier 1
+Tier 2
+Tier 3
+Tier 4
+Tier 5","Tier 1
+Tier 2
+Tier 3
+Teir 4",""
+"","Prime Plus
+
+Prime
+
+Standard","Can be rate quoted in Liberty Loannet System - Drive, AA, A, B, C - Profiling based on Residential Status, Credit History and Employment. Credit Enquiries will also impact qualifying for Drive (3+ ""CREDIT"" enquiries within 12 months would not qualify)","Platinum - Home Owner /Long Term Renting, 2 years in employment
+
+Gold - Home Owner / Long Term Renting, 2 years in employment
+
+Silver - 12 months at current address, 12 months in employment
+
+Bronze - 3 months at address, 3 months full time, 6 months casual",""
+"Upgrades","Yes","Yes","Yes",""
+"","1 Tier Upgrade Only
+
+20% deposit or Good Credit Reference
+
+Proof required upfront. WILL NOT BE ACCEPTED AFTER SUBMISSION","Confirmable credit","Confirmable credit",""
+"Visa's","Skilled Visa Only","Skilled Visa Only","Skilled Visa Only",""
+"","457 - Loan term must expire prior to visa expiry","457 - But need to be professional, eg Engineer, Surgeon, Doctor etc","Visas on a case by case. Bridging and Student visas not accepted- contact your local BDM",""
+"Income ","Many","Many","Many",""
+"","Aged Pension
+Bonus/Commission
+Carers Allowance
+Department of Veteran's Affairs
+Disability Support Pension
+Energy Supplement A&B
+Family Tax A
+Family Tax B
+Income Protection
+Overseas Income
+Overtime
+Partnered Parenting Payment
+Pension Supplement
+Pharmaceutical Allowance
+Rent Assistance
+Rental Income
+Self Funded Retirees
+Sickness Allowance
+Single Parenting Payment
+Superannuation
+Widow Allowance
+Work Cover
+
+","Aged Pension
+Bonus/Commission
+Carers Allowance
+Child Support (CSA)
+Department of Veteran's Affairs
+Disability Support Pension
+Energy Supplement A&B
+Family Tax A
+Family Tax B
+Income Protection
+Interest/Dividends
+Large Family Supplement
+Maternity Leave
+Overseas Income
+Overseas Pension
+Overtime
+Parental Leave
+Partnered Parenting Payment
+Pension Supplement
+Pharmaceutical Allowance
+Rent Assistance
+Rental Income
+Salary Sacrifice
+Self Funded Retirees
+Sickness Allowance
+Single Parenting Payment
+Superannuation
+Widow Allowance
+","Aged Pension
+Bonus/Commission
+Carers Allowance
+Child Support (Private)
+Child Support (CSA)
+Department of Veteran's Affairs
+Disability Support Pension
+Energy Supplement A&B
+Foster Care Payments
+Family Tax A
+Family Tax B
+Interest/Dividends
+Large Family Supplement
+Maternity Leave
+Overseas Income
+Overseas Pension
+Overtime
+Partnered Parenting Payment
+Pension Supplement
+Pharmaceutical Allowance
+Rent Assistance
+Rental Income
+Salary Sacrifice
+Self Funded Retirees
+Single Parenting Payment
+Superannuation
+Widow Allowance
+",""
