@@ -1,0 +1,107 @@
+[
+    [
+        "Commercial",
+        "Unsecured",
+        "bank-statement-conduct",
+        "Clean",
+        "Maximum Rate:\nSome dishonours \/ overdrawn considered but will hugely increase applicants rate\n\nHigh Rate:\nNo dishonours or overdrawn in thelast 3 months, max 4 in last 6 months\n\nPremium to Mid Rate:\nNo dishonours or overdrawn in last 6 months"
+    ],
+    [
+        "Commercial",
+        "Unsecured",
+        "bankruptcy-full-and-part-9",
+        "Discharged Bankruptcy",
+        "Maximum Rate:\nCurrent and Previous Bankrupts\/insolvents are considered on a case by case basis, but not usually approved\n\nHigh Rate:\nNo insolvency within last 3 years\n\nPremium to Mid Rate:\nNo bankruptcy or insolvency"
+    ],
+    [
+        "Commercial",
+        "Unsecured",
+        "credit-enquiries",
+        "TBA",
+        null
+    ],
+    [
+        "Commercial",
+        "Unsecured",
+        "credit-score",
+        "500+",
+        "600+ preferred but under 600 credit score will be considered based on other conditions"
+    ],
+    [
+        "Commercial",
+        "Unsecured",
+        "defaults",
+        "Paid Defaults",
+        "Maximum Rate:\nPaid defaults and settled court actions are considered on a case by case basis, but will greatly affect Rate \n\nHigh Rate:\nNo material defaults or court actions for last 3 years\n\nPremium to Mid Rate:\nNone"
+    ],
+    [
+        "Commercial",
+        "Unsecured",
+        "documents-required",
+        null,
+        "3 month of Xero data or 6 months of linked Bank Data\n\nLoans over 100k also require:\n\u2022 12 months ATO ICA\n\u2022Financial  statements (Balance sheet, P&L \u2013 not older than 3 months)\n\u2022Aged AR & AP (If professional services,latest ITR)"
+    ],
+    [
+        "Commercial",
+        "Unsecured",
+        "full-doc",
+        "Yes",
+        "\u2022 3 months or Xero data or 6 Months of bank statements \n\u2022 12 months of ATO Integrated Client Account data\n\u2022 Current Financial Statements (cannot be older than 3 months)\n\u2022 Aged Accounts Received and Accounts Payable statements (ITR if professional Services)"
+    ],
+    [
+        "Commercial",
+        "Unsecured",
+        "lend-amounts",
+        "Min: $5,000\nMax: $250,000",
+        null
+    ],
+    [
+        "Commercial",
+        "Unsecured",
+        "loan-reason",
+        "N\/A",
+        "Loans can be used for any business purpose"
+    ],
+    [
+        "Commercial",
+        "Unsecured",
+        "loan-terms",
+        "Min: 12 Months\nMax: 24 Months",
+        null
+    ],
+    [
+        "Commercial",
+        "Unsecured",
+        "low-doc",
+        "Yes",
+        "Loans under 100k only require 3 months or Xero data or 6 Months of bank statements"
+    ],
+    [
+        "Commercial",
+        "Unsecured",
+        "payment-frequency",
+        "F",
+        "Fortnightly via direct debit"
+    ],
+    [
+        "Commercial",
+        "Unsecured",
+        "payout-fees",
+        "No",
+        "Early Payout available without penalties"
+    ],
+    [
+        "Commercial",
+        "Unsecured",
+        "security",
+        "No",
+        "Property Security is not required"
+    ],
+    [
+        "Commercial",
+        "Unsecured",
+        "time-in-business",
+        "6 Months",
+        "Max Rate:\n> 6 Months \n\nHigh Rate:\n> 12 Months\n\nMedium Rate:\n>18 months for profressional services \n> 2 years for all other businesses\n\nLow Rate:\n>18 months for profressional services \n> 2 years for all other businesses\n\nPremium Rate:\n>18 months for profressional services \n> 5 years for all other businesses"
+    ]
+]

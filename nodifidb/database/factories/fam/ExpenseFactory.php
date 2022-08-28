@@ -3,6 +3,7 @@
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 
 use App\Models\Application\Expense;
+use App\Nodifi\Enum\Kinds\Expense as ExpenseEnum;
 use Faker\Generator as Faker;
 use Tests\Concerns\FactoryHelpers;
 
@@ -29,6 +30,34 @@ $factory->define(Expense::class, function (Faker $faker) {
 
 $factory->state(Expense::class, 'with-application', fn () => [
     'application_id' => FactoryHelpers::factory('applications'),
+]);
+
+$factory->state(Expense::class, 'living-expenses', fn () => [
+    'kind_id' => ExpenseEnum::livingExpenses()->value,
+    'payment_frequency' => 'Monthly',
+    'payment_amount' => 1000,
+    'living_food_and_clothing'     => 100,
+    'living_transport'             => 100,
+    'living_utilities_and_rates'   => 100,
+    'living_lifestyle'             => 100,
+    'living_tv_and_communications' => 100,
+    'living_child_care_fees'       => 100,
+    'living_family_maintenance'    => 100,
+    'living_insurance'             => 100,
+    'living_education'             => 100,
+    'living_other_living_expenses' => 100,
+]);
+
+$factory->state(Expense::class, 'mortgage-investment', fn () => [
+    'kind_id' => ExpenseEnum::mortgageInvestment()->value,
+    'payment_frequency' => 'Weekly',
+    'payment_amount' => 2000,
+]);
+
+$factory->state(Expense::class, 'credit-card', fn () => [
+    'kind_id' => ExpenseEnum::creditCard()->value,
+    'payment_frequency' => 'Fortnightly',
+    'payment_amount' => 2000,
 ]);
 
 $factory

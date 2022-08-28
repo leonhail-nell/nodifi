@@ -117,7 +117,7 @@ class AppCloneService extends Service
 
         try {
             $this->cloneRelationships($this->app, $this->clone, $relationships);
-            
+
             $this->clone->refresh();
 
             $this->createNewRelated();
@@ -152,7 +152,11 @@ class AppCloneService extends Service
             //     dd([get_class($parent), get_class($clone), $source, collect($clone->$relationship)->isNotEmpty()]);
             // }
 
-            if (collect($parent->$relationship)->isEmpty() || collect($clone->$relationship)->isNotEmpty()) {
+            if (collect($parent->$relationship)->isEmpty()) {
+                continue;
+            }
+
+            if (collect($clone->$relationship)->isNotEmpty() && $relationship !== 'parts') {
                 continue;
             }
 

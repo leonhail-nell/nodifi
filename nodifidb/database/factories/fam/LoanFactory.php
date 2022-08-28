@@ -3,6 +3,7 @@
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 
 use App\Models\Application\Loan;
+use App\Nodifi\Enum\Kinds\Loan as LoanEnum;
 use Faker\Generator as Faker;
 use Tests\Concerns\FactoryHelpers;
 
@@ -65,6 +66,38 @@ $factory->state(Loan::class, 'consumer-individual', fn () => [
     'budgeted_payment_amount' => 29000,
     'finance_for_business_purposes' => 'No',
     'personal_loan_reason' => 'Motor or Leisure Vehicle',
+]);
+
+$factory->state(Loan::class, 'consumer-joint', fn () => [
+    'kind_id' => LoanEnum::individual()->value,
+    'requested_required_loan_amount' => 32000,
+    'loan_type' => 'Asset Finance',
+    'requested_payment_frequency' => 'Monthly',
+    'quoted_lender_selected' => 'First Mac',
+    'quoted_term_months' => 36,
+    'requested_term_months' => 36,
+    'quoted_payment_terms' => 'In Arrears',
+    'quoted_balloon' => 1,
+    'submission_comments' => 'Factory consumer joint application',
+    'sale_type' => 'Dealer',
+    'actual_monthly_payments' => 29000,
+    'finance_for_business_purposes' => 'No',
+    'personal_loan_reason' => 'Motor or Leisure Vehicle',
+]);
+
+$factory->state(Loan::class, 'commercial-entity', fn () => [
+    'kind_id' => LoanEnum::individual()->value,
+    'requested_required_loan_amount' => 32000,
+    'loan_type' => 'Asset Finance',
+    'requested_payment_frequency' => 'Monthly',
+    'quoted_lender_selected' => 'First Mac',
+    'quoted_term_months' => 36,
+    'requested_term_months' => 36,
+    'quoted_payment_terms' => 'In Arrears',
+    'quoted_balloon' => 1,
+    'submission_comments' => 'Factory commercial entity application',
+    'sale_type' => 'Dealer',
+    'finance_for_business_purposes' => 'Yes',
 ]);
 
 $factory->state(Loan::class, 'with-application', fn () => [
