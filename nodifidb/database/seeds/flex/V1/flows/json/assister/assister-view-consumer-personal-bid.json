@@ -24,11 +24,6 @@
 										"name": "showLeftSideBarToggleButton",
 										"value": 1,
 										"context": "component"
-									},
-									{
-										"name": "onClickLogo",
-										"value": "b2bClickHeaderLogo",
-										"context": "component"
 									}
 								]
 							}]
@@ -186,11 +181,6 @@
 									{
 										"name": "showLeftSideBarToggleButton",
 										"value": 1,
-										"context": "component"
-									},
-									{
-										"name": "onClickLogo",
-										"value": "b2bClickHeaderLogo",
 										"context": "component"
 									}
 								]
@@ -350,11 +340,6 @@
 										"name": "showLeftSideBarToggleButton",
 										"value": 1,
 										"context": "component"
-									},
-									{
-										"name": "onClickLogo",
-										"value": "b2bClickHeaderLogo",
-										"context": "component"
 									}
 								]
 							}]
@@ -512,11 +497,6 @@
 									{
 										"name": "showLeftSideBarToggleButton",
 										"value": 1,
-										"context": "component"
-									},
-									{
-										"name": "onClickLogo",
-										"value": "b2bClickHeaderLogo",
 										"context": "component"
 									}
 								]

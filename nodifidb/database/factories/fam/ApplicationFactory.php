@@ -302,12 +302,12 @@ $factory
             FactoryHelpers::factory('assister-submissions')->make()
         );
     });
-    
+
 $factory
     ->state(Application::class, 'with-set-opportunity-id-active-assisterSubmissions', fn () => [])
     ->afterCreatingState(Application::class, 'with-set-opportunity-id-active-assisterSubmissions', function (Application $application) {
         $application->assisterSubmissions()->save(
-            FactoryHelpers::factory('assister-submissions')->states(['active','set-sf-opportunity-id'])->make()
+            FactoryHelpers::factory('assister-submissions')->states(['active', 'set-sf-opportunity-id'])->make()
         );
     });
 
@@ -396,11 +396,6 @@ $factory
             FactoryHelpers::factory('people')->state('consumer-individual')->make()
         );
 
-        /** @var \App\Models\Application\Address $address */
-        $address = $application->addresses()->save(
-            FactoryHelpers::factory('addresses')->make()
-        );
-
         $part = $application->parts()->save(
             FactoryHelpers::factory('parts')->state('consumer-individual')->make()
         );
@@ -408,6 +403,11 @@ $factory
         $part->parent()->associate($loan);
         $part->child()->associate($person);
         $part->save();
+
+        /** @var \App\Models\Application\Address $address */
+        $address = $application->addresses()->save(
+            FactoryHelpers::factory('addresses')->make()
+        );
 
         /** @var \App\Models\Application\Occupancy $occupancy */
         $occupancy = $application->occupancies()->save(
@@ -417,6 +417,20 @@ $factory
         $occupancy->address()->associate($address);
         $occupancy->person()->associate($person);
         $occupancy->save();
+
+        /** @var \App\Models\Application\Address $address2 */
+        $address2 = $application->addresses()->save(
+            FactoryHelpers::factory('addresses')->make()
+        );
+
+        /** @var \App\Models\Application\Occupancy $occupancy2 */
+        $occupancy2 = $application->occupancies()->save(
+            FactoryHelpers::factory('occupancies')->state('previous')->make()
+        );
+
+        $occupancy2->address()->associate($address2);
+        $occupancy2->person()->associate($person);
+        $occupancy2->save();
 
         /** @var \App\Models\Application\Income $income */
         $income = $application->incomes()->save(
