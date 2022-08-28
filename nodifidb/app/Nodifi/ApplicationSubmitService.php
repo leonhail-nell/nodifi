@@ -7,8 +7,6 @@ use App\Models\Application\Application;
 use App\Models\Application\Assister;
 use App\Models\Application\LenderQuoteAlgorithm;
 use App\Models\Flex\Flow;
-use App\Nodifi\Enum\Values\ApplicationStage;
-use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
@@ -76,14 +74,6 @@ abstract class ApplicationSubmitService extends Service
         ])->validate();
 
         return $this;
-    }
-    
-    public function setApplicationStatusStage()
-    {
-        $this->application->update([
-            'status' => ApplicationStatus::draft(),
-            'stage' => ApplicationStage::submittingToTarget(),
-        ]);
     }
 
     private function setTarget()

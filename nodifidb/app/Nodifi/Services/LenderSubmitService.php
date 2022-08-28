@@ -2,14 +2,12 @@
 
 namespace App\Nodifi\Services;
 
-use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\App;
-use App\Nodifi\Enum\Values\LenderSubmissionStatus;
-use App\Nodifi\Enum\Values\ApplicationTarget;
-use App\Nodifi\ApplicationSubmitService;
-use App\Models\Application\LenderSubmission;
-use App\Models\Application\Lender;
 use App\Http\Controllers\Api\LenderApiController;
+use App\Models\Application\Lender;
+use App\Nodifi\ApplicationSubmitService;
+use App\Nodifi\Enum\Values\ApplicationTarget;
+use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\Log;
 
 class LenderSubmitService extends ApplicationSubmitService
 {
@@ -23,7 +21,7 @@ class LenderSubmitService extends ApplicationSubmitService
             422,
             'Cannot submit the application to lender. The lender field value must be equal to the selected lender.'
         );
-        
+
         $this->checkActiveLenderSubmission();
     }
 
@@ -35,9 +33,12 @@ class LenderSubmitService extends ApplicationSubmitService
         $this->application->forceFill([
             'target' => $this->application->target ?? ApplicationTarget::lender(),
         ])->save();
-        
-        if($this->application->target->isLender()){
-            $this->setApplicationStatusStage();
+
+        if ($this->application->target->isLender()) {
+            $this->application->update([
+                'status' => ApplicationStatus::draft(),
+                'stage' => ApplicationStage::submittingToTarget(),
+            ]);
         }
 
         $this->createLenderSubmission();
@@ -47,27 +48,27 @@ class LenderSubmitService extends ApplicationSubmitService
             'application' => $this->application,
             'class' => 'SubmitApplication',
         ])->run();
-        
+
         $lenderSubmission = $this->application->lenderSubmissions->last();
 
-        if($lenderSubmission->status->isLenderSubmissionSuccessful()){
+        if ($lenderSubmission->status->isLenderSubmissionSuccessful()) {
             $this->responseData = [
-                "message" => $lenderSubmission->status,
-                "data" => [
-                    "lender-submission-id"=> $lenderSubmission->id,
-                    "application-id"=> $this->application->id,
-                    "lender-id"=> $lenderSubmission->lender->id,
-                    "external-reference"=> $lenderSubmission->external_reference,
-                ]
+                'message' => $lenderSubmission->status,
+                'data' => [
+                    'lender-submission-id'=> $lenderSubmission->id,
+                    'application-id'=> $this->application->id,
+                    'lender-id'=> $lenderSubmission->lender->id,
+                    'external-reference'=> $lenderSubmission->external_reference,
+                ],
             ];
         } else {
             $this->responseData = [
-                "message" => $lenderSubmission->status,
+                'message' => $lenderSubmission->status,
             ];
         }
-        
+
         $this->responseStatus = 200;
-        
+
         Log::info('Application submitted to lender', [
             'application' => $this->application->id,
             'lender' => $this->data('data.lender'),
@@ -88,15 +89,15 @@ class LenderSubmitService extends ApplicationSubmitService
     private function checkActiveLenderSubmission()
     {
         $lenderSubmission = $this->application->getActiveLenderSubmissionFromLenderSlug($this->data('data.lender'));
-        
-        if(empty($lenderSubmission)){
+
+        if (empty($lenderSubmission)) {
             return;
         }
 
         abort_unless(
             $lenderSubmission->status->isLenderSubmissionFailed(),
             400,
-            "Cannot submit the application with existing active ".data_get($lenderSubmission, 'lender.name')." lender submission."
+            'Cannot submit the application with existing active '.data_get($lenderSubmission, 'lender.name').' lender submission.'
         );
     }
 }

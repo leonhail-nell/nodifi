@@ -8,6 +8,7 @@ use App\Models\Application\AssisterSubmission;
 use App\Models\Flex\Flow;
 use App\Nodifi\ApplicationSubmitService;
 use App\Nodifi\Enum\Values\ApplicationStage;
+use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Enum\Values\Form;
 
@@ -45,10 +46,10 @@ class AssisterSubmitService extends ApplicationSubmitService
 
     protected function submit(): void
     {
-        $this->setApplicationStatusStage();
-        
         $this->application->forceFill([
-            'target' => ApplicationTarget::assister()
+            'target' => ApplicationTarget::assister(),
+            'status' => ApplicationStatus::draft(),
+            'stage' => ApplicationStage::submittingToTarget(),
         ])->save();
         if (! $this->isPushApplication()) {
             if ($this->application->leads->contains('form', Form::scenario()->value)) {
@@ -60,6 +61,7 @@ class AssisterSubmitService extends ApplicationSubmitService
                     'stage' => ApplicationStage::applicationReview(),
                 ]);
             }
+
             return;
         }
 
