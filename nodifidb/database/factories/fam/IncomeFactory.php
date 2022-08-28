@@ -3,6 +3,7 @@
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 
 use App\Models\Application\Income;
+use App\Nodifi\Enum\Kinds\Income as IncomeEnum;
 use Faker\Generator as Faker;
 use Tests\Concerns\FactoryHelpers;
 
@@ -54,8 +55,58 @@ $factory->state(Income::class, 'with-application', fn () => [
 ]);
 
 $factory->state(Income::class, 'consumer-individual', fn () => [
-    'kind_id' => '12-28',
+    'kind_id' => IncomeEnum::paygEmployment()->value,
     'income_situation' => 'Current',
+]);
+
+$factory->state(Income::class, 'current-payg-employment', fn () => [
+    'kind_id' => IncomeEnum::paygEmployment()->value,
+    'income_period' => 'Monthly',
+    'net_monthly_amount' => 119442.00,
+]);
+
+$factory->state(Income::class, 'secondary-payg-employment', fn () => [
+    'kind_id' => IncomeEnum::paygEmployment()->value,
+    'income_period' => 'Monthly',
+    'income_situation' => 'Secondary',
+    'net_monthly_amount' => 119442.00,
+]);
+
+$factory->state(Income::class, 'current-self-employed', fn () => [
+    'kind_id' => IncomeEnum::selfEmployed()->value,
+    'income_situation' => 'Current',
+    'net_monthly_amount' => 12345,
+]);
+
+$factory->state(Income::class, 'secondary-self-employed', fn () => [
+    'kind_id' => IncomeEnum::selfEmployed()->value,
+    'income_situation' => 'Secondary',
+    'net_monthly_amount' => 12345,
+]);
+
+$factory->state(Income::class, 'secondary-age-pension', fn () => [
+    'kind_id' => IncomeEnum::agePension()->value,
+    'income_period' => 'Monthly',
+    'income_situation' => 'Secondary',
+    'benefit_amount' => 54321.00,
+    'net_monthly_amount' => 54321.00,
+
+]);
+
+$factory->state(Income::class, 'secondary-workers-compensations', fn () => [
+    'kind_id' => IncomeEnum::workersCompensation()->value,
+    'income_period' => 'Fortnightly',
+    'income_situation' => 'Secondary',
+    'net_income' => 123.00,
+    'net_monthly_amount' => 266.50,
+]);
+
+$factory->state(Income::class, 'secondary-superannuation', fn () => [
+    'kind_id' => IncomeEnum::superannuation()->value,
+    'income_period' => 'Weekly',
+    'income_situation' => 'Secondary',
+    'investment_income' => 123.00,
+    'net_monthly_amount' => 266.50,
 ]);
 
 $factory

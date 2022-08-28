@@ -3,6 +3,7 @@
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 
 use App\Models\Application\Person;
+use App\Nodifi\Enum\Kinds\Person as PersonEnum;
 use Faker\Generator as Faker;
 use Tests\Concerns\FactoryHelpers;
 
@@ -77,6 +78,18 @@ $factory->state(Person::class, 'paid-infringements', function (Faker $faker) {
 
 $factory->state(Person::class, 'with-application', fn () => [
     'application_id' => FactoryHelpers::factory('applications'),
+]);
+
+$factory->state(Person::class, 'primary-person', fn () => [
+        'kind_id' => PersonEnum::individual()->value,
+        'first_name' => 'Jane',
+        'last_name' => 'Smith',
+]);
+
+$factory->state(Person::class, 'secondary-person', fn () => [
+    'kind_id' => PersonEnum::individual()->value,
+    'first_name' => 'John',
+    'last_name' => 'Smith',
 ]);
 
 $factory
