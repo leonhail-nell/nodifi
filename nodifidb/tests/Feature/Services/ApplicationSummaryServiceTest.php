@@ -125,7 +125,7 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
                 $servicing = $response->json('finance-position.servicing');
                 $assetPosition = $response->json('finance-position.asset-position');
 
-                $this->assertSame(12611.5, data_get($servicing, 'total-income.Jane Smith'));
+                $this->assertSame(119708.5, data_get($servicing, 'total-income.Jane Smith'));
                 $this->assertSame(66932.5, data_get($servicing, 'total-income.John Smith'));
 
                 $this->assertSame(6860, data_get($servicing, 'total-expenses.general-expense'));
