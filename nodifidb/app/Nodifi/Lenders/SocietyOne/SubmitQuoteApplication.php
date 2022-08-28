@@ -30,8 +30,6 @@ class SubmitQuoteApplication extends BaseApi
 
         $response = json_decode($response, true);
 
-        // $this->saveReferenceId($response['quoteRequest']['applicationId'] ?? null);
-
         return $response;
 
     }
