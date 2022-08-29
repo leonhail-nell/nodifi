@@ -9,10 +9,10 @@
 			<h4>Description</h4>
 			<p>The Lender Submit service can submit an application directly to the lender. </p>
 			<p style="margin-bottom: 20px;">
-				<strong>NOTE :</strong> This service have two ways to submit:
+				<strong>NOTE :</strong> This service will submit applications to lenders in one of two ways:
 				<ul>
-					<li>Sync - when the <code>applications.target</code> is <strong>SET</strong> to Assister.</li>
-					<li>Async - when the <code>applications.target</code> is <strong>NOT SET</strong> to Assister.</li>
+					<li>Synchronously - when the <code>applications.target</code> is <strong>SET</strong> to Assister.</li>
+					<li>Asynchronously - when the <code>applications.target</code> is <strong>NOT SET</strong> to Assister.</li>
 				</ul>
 			</p>
 			@include('api-docs.bits.resource-headers', ['data' => $data])
