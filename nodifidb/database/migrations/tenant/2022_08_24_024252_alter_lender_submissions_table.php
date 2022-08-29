@@ -14,7 +14,7 @@ class AlterLenderSubmissionsTable extends Migration
     public function up()
     {
         Schema::table('lender_submissions', function (Blueprint $table) {
-            $table->string('status', 255)->after('active')->nullable();
+            $table->string('status')->after('active')->nullable();
         });
     }
 }
