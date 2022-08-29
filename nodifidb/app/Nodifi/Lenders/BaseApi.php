@@ -85,16 +85,16 @@ abstract class BaseApi
 
     abstract protected function setPayload();
 
-    protected function failed(string $reason)
+    protected function failed(string $reason): void
     {
         $this->lenderSubmission->update([
-            'status' => LenderSubmissionStatus::lenderSubmissionFailed()->value,
+            'status' => LenderSubmissionStatus::lenderSubmissionFailed(),
         ]);
 
         if ($this->application->target->isLender()) {
             $this->application->update([
-                'status' => ApplicationStatus::draft()->value,
-                'stage' => ApplicationStage::submissionToTargetFailed()->value,
+                'status' => ApplicationStatus::draft(),
+                'stage' => ApplicationStage::submissionToTargetFailed(),
             ]);
         }
 
@@ -210,7 +210,7 @@ abstract class BaseApi
     {
         if (! empty($response)) {
             $this->lenderSubmission->update([
-                'status' => LenderSubmissionStatus::lenderSubmissionSuccessful()->value,
+                'status' => LenderSubmissionStatus::lenderSubmissionSuccessful(),
                 'external_reference' => $responseId,
                 'external_data' => $response,
             ]);
@@ -261,8 +261,8 @@ abstract class BaseApi
 
         if ($this->application->target->isLender()) {
             $fieldsToUpdate = array_merge($fieldsToUpdate, [
-                'status' => ApplicationStatus::submitted()->value,
-                'stage' => ApplicationStage::submittedToLender()->value,
+                'status' => ApplicationStatus::submitted(),
+                'stage' => ApplicationStage::submittedToLender(),
             ]);
         }
 
