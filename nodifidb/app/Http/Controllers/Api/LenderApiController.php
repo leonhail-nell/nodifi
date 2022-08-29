@@ -31,7 +31,7 @@ class LenderApiController extends Controller
     {
         $results = [];
 
-        if (blank($lenderName = Lender::fromQuoteAlgorithmSlug($this->lenderSlug)->name ?? null)) {
+        if (blank($lenderName = $this->identifyLender())) {
             return;
         }
 
@@ -74,5 +74,10 @@ class LenderApiController extends Controller
         ]);
 
         LenderSubmitApplicationJob::dispatch($this->application, $this->lenderSlug, $lenderClass);
+    }
+
+    private function identifyLender(): ?string
+    {
+        return Lender::fromQuoteAlgorithmSlug($this->lenderSlug)->name ?? null;
     }
 }
