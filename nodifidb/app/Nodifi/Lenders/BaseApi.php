@@ -177,7 +177,7 @@ abstract class BaseApi
         try {
             $response = $client->request('GET', $url, $request);
             $response = $response->getBody()->getContents();
-        } catch (\Exception $exception) {
+        } catch (Exception $exception) {
             Log::error('Application ID: '.$this->application->id.' | '.$this->lender->name.' unable to run GET method: '.$exception->getMessage());
 
             return [
