@@ -50,20 +50,25 @@ class AssisterSubmitService extends ApplicationSubmitService
             'target' => ApplicationTarget::assister(),
             'status' => ApplicationStatus::draft(),
             'stage' => ApplicationStage::submittingToTarget(),
-        ])->save();
+        ]);
+
         if (! $this->isPushApplication()) {
             if ($this->application->leads->contains('form', Form::scenario()->value)) {
-                $this->application->update([
+                $this->application->fill([
                     'stage' => ApplicationStage::active(),
                 ]);
             } else {
-                $this->application->update([
+                $this->application->fill([
                     'stage' => ApplicationStage::applicationReview(),
                 ]);
             }
 
+            $this->application->save();
+
             return;
         }
+
+        $this->application->save();
 
         $this->createAssisterSub(Assister::firstWhere('slug', $this->data('data.assister')));
 
