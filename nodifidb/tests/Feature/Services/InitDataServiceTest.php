@@ -143,6 +143,6 @@ class InitDataServiceTest extends TenantedTestCase
                 'slug' => 'lender-submission-plenti-2',
             ]);
         
-        tenant()->clearDomains()->addDomains($originalDomains);    
+        tenant()->clearDomains()->addDomains($originalDomains);
     }
 }

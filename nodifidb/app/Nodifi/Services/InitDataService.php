@@ -405,6 +405,7 @@ class InitDataService extends Service
 
     private function getDefaultFlow(string $slug, array $config): ?string
     {
+
         $tenant = getCurrentTenantSubDomain();
         $flow = $config['flow_group'];
 
