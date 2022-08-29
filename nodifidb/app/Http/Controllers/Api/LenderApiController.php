@@ -27,10 +27,8 @@ class LenderApiController extends Controller
         $this->class = $class;
     }
 
-    public function run()
+    public function run(): void
     {
-        $results = [];
-
         if (blank($lenderName = $this->identifyLender())) {
             return;
         }
@@ -38,7 +36,7 @@ class LenderApiController extends Controller
         $lenderClass = self::LENDERS_PATH.str_replace(' ', '', $lenderName).'\\'.$this->class;
 
         if (! class_exists($lenderClass)) {
-            return false;
+            return;
         }
 
         if (in_array(SubmitsApplications::class, class_implements(($lenderClass)))) {
@@ -47,16 +45,10 @@ class LenderApiController extends Controller
             return;
         }
 
-        $lenderRes = App::make($lenderClass, [
+        App::make($lenderClass, [
             'application' => $this->application,
             'lenderSlug' => $this->lenderSlug,
         ])->run();
-
-        if ($lenderRes) {
-            $results[$this->lenderSlug] = $lenderRes;
-        }
-
-        return $results;
     }
 
     private function submitLenderApplication($lenderClass): void
