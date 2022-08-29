@@ -4,10 +4,11 @@ namespace App\Nodifi\Lenders\SocietyOne;
 
 use App\Http\Helpers\LenderHelpers;
 use App\Nodifi\Lenders\BaseApi;
+use App\Nodifi\Lenders\Contracts\SubmitsApplications;
 use App\Nodifi\Lenders\Traits\SocietyOne;
 use Illuminate\Support\Facades\Log;
 
-class SubmitApplication extends BaseApi
+class SubmitApplication extends BaseApi implements SubmitsApplications
 {
     use SocietyOne;
 

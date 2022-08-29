@@ -3,9 +3,10 @@
 namespace App\Nodifi\Lenders\Plenti;
 
 use App\Nodifi\Lenders\BaseApi;
+use App\Nodifi\Lenders\Contracts\SubmitsApplications;
 use App\Nodifi\Lenders\Traits\Plenti;
 
-class SubmitApplication extends BaseApi
+class SubmitApplication extends BaseApi implements SubmitsApplications
 {
     use Plenti;
 

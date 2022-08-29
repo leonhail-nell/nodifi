@@ -8,6 +8,7 @@ use App\Models\Application\Lender;
 use App\Models\Application\Application;
 use App\Jobs\LenderSubmitApplication as LenderSubmitApplicationJob;
 use App\Http\Controllers\Controller;
+use App\Nodifi\Lenders\Contracts\SubmitsApplications;
 
 class LenderApiController extends Controller
 {
@@ -40,19 +41,9 @@ class LenderApiController extends Controller
             return false;
         }
 
-        if ($this->class == 'SubmitApplication') {
-            if ($this->application->target->isAssister()) {
-                LenderSubmitApplicationJob::dispatchNow($this->application, $this->lenderSlug, $lenderClass);
-                return;
-            }
-            
-            $lenderSubmission = $this->application->getActiveLenderSubmissionFromLenderSlug($this->lenderSlug);
-            
-            $lenderSubmission->update([
-                'status' => LenderSubmissionStatus::lenderSubmissionDispatched()->value,
-            ]);
-            LenderSubmitApplicationJob::dispatch($this->application, $this->lenderSlug, $lenderClass);
-            
+        if (in_array(SubmitsApplications::class, class_implements(($lenderClass)))) {
+            $this->submitLenderApplication($lenderClass);
+
             return;
         }
 
@@ -66,5 +57,22 @@ class LenderApiController extends Controller
         }
 
         return $results;
+    }
+
+    private function submitLenderApplication($lenderClass): void
+    {
+        if ($this->application->target->isAssister()) {
+            LenderSubmitApplicationJob::dispatchNow($this->application, $this->lenderSlug, $lenderClass);
+
+            return;
+        }
+
+        $lenderSubmission = $this->application->getActiveLenderSubmissionFromLenderSlug($this->lenderSlug);
+
+        $lenderSubmission->update([
+            'status' => LenderSubmissionStatus::lenderSubmissionDispatched()->value,
+        ]);
+
+        LenderSubmitApplicationJob::dispatch($this->application, $this->lenderSlug, $lenderClass);
     }
 }

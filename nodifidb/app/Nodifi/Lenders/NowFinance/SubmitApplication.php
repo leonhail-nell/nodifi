@@ -5,10 +5,11 @@ namespace App\Nodifi\Lenders\NowFinance;
 use App\Http\Helpers\LenderHelpers;
 use App\Models\Application\LenderSub;
 use App\Nodifi\Lenders\BaseApi;
+use App\Nodifi\Lenders\Contracts\SubmitsApplications;
 use App\Nodifi\Lenders\Traits\NowFinance;
 use App\Nodifi\Lenders\NowFinance\AccessSeeker;
 
-class SubmitApplication extends BaseApi
+class SubmitApplication extends BaseApi implements SubmitsApplications
 {
     use NowFinance;
 
