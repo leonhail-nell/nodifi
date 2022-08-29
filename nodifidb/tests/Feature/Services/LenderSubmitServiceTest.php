@@ -13,7 +13,6 @@ use App\Nodifi\Enum\Values\LenderSubmissionStatus;
 use App\Nodifi\Lenders\NowFinance\SubmitApplication;
 use Illuminate\Foundation\Testing\TestResponse;
 use Illuminate\Support\Facades\Bus;
-use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Event;
 use Spatie\Enum\Phpunit\EnumAssertions;
 use Tests\Concerns\FactoryHelpers;
@@ -349,7 +348,6 @@ class LenderSubmitServiceTest extends TenantedTestCase
             ->assertOk();
 
         $this->assertNotEmpty($application->getActiveLenderSubmissionFromLenderSlug('api-personal-now-finance'));
-        $this->assertSame(now()->format('Y-m-d'), $application->submitted_to_lender_date->toDateString());
 
         Event::assertDispatched(
             TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.lenderSubmit'
@@ -424,7 +422,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
 
         tap($application->getActiveLenderSubmissionFromLenderSlug('api-personal-now-finance'), function (LenderSubmission $lenderSubmission) {
             $this->assertSame("reference-{$lenderSubmission->application->id}", $lenderSubmission->external_reference);
-            $this->assertSame(now()->format('Y-m-d'), $application->submitted_to_lender_date->toDateString());
+            $this->assertSame(now()->format('Y-m-d'), $lenderSubmission->application->submitted_to_lender_date->toDateString());
         });
     }
 
@@ -868,7 +866,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
             'target-assister',
             'with-loan-selected-lender-now-finance',
         ])->create();
-        
+
         /** @var \App\Models\Application\LenderSubmission $previousLenderSubmission */
         $previousLenderSubmission = FactoryHelpers::factory('lender-submissions')->state('submission-failed-active-lender-now-finance')->create();
         $previousLenderSubmission->application()->associate($application)->save();
@@ -882,7 +880,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
                     ], $this->authenticateAs($this->resolveActor('admin')))
                     ->assertOk()
                     ->json('message');
-                    
+
         $this->assertEquals(1, $application->lenderSubmissions()->active()->count());
         $this->assertSame(0, $previousLenderSubmission->fresh()->active);
         $this->assertSame('Lender Submission Successful', $message);

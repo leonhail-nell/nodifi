@@ -5,6 +5,8 @@ namespace App\Nodifi\Services;
 use App\Http\Controllers\Api\LenderApiController;
 use App\Models\Application\Lender;
 use App\Nodifi\ApplicationSubmitService;
+use App\Nodifi\Enum\Values\ApplicationStage;
+use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Log;
