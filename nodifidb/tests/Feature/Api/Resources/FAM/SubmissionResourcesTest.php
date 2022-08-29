@@ -112,7 +112,9 @@ abstract class SubmissionResourcesTest extends TenantedTestCase
         $inactive = FactoryHelpers::factory($this->submissionResource)->state('inactive')->create();
         
         $this->assertSame(1, Resources::getModel($this->submissionResource)->active()->count());
-        $this->assertSame($active->id, Resources::getModel($this->submissionResource)->active()->first()->id);
+
+        $this->assertTrue(Resources::getModel($this->submissionResource)->active()->where('id', $active->id)->exists());
+        $this->assertTrue(Resources::getModel($this->submissionResource)->active()->where('id', $inactive->id)->doesntExist());
     }
 
     public function externalDataProvider()
