@@ -255,17 +255,11 @@ abstract class BaseApi
 
     private function updateApplication()
     {
-        $fieldsToUpdate = [
-            'submitted_to_lender_date' => Date::now()->toDateString(),
-        ];
-
-        if ($this->application->target->isLender()) {
-            $fieldsToUpdate = array_merge($fieldsToUpdate, [
-                'status' => ApplicationStatus::submitted(),
-                'stage' => ApplicationStage::submittedToLender(),
-            ]);
-        }
-
-        $this->application->update($fieldsToUpdate);
+        $this->application->update(collect([
+            'submitted_to_lender_date' => Date::now(),
+        ])->when($this->application->target->isLender(), fn (Collection $fields) => $fields->merge([
+            'status' => ApplicationStatus::submitted(),
+            'stage' => ApplicationStage::submittedToLender(),
+        ]))->toArray());
     }
 }
