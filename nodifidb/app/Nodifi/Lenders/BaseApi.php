@@ -2,21 +2,23 @@
 
 namespace App\Nodifi\Lenders;
 
-use App\Http\Controllers\EmailController;
-use App\Http\Helpers\LenderHelpers;
-use App\Models\Application\Application;
-use App\Models\Application\Lender;
-use App\Models\Application\LenderSubmission;
-use App\Nodifi\Enum\Values\ApplicationStage;
-use App\Nodifi\Enum\Values\ApplicationStatus;
-use App\Nodifi\Enum\Values\LenderSubmissionStatus;
-use App\Nodifi\Facades\NodifiData;
-use Exception;
-use GuzzleHttp\Client;
-use Illuminate\Support\Facades\App;
-use Illuminate\Support\Facades\Date;
-use Illuminate\Support\Facades\Log;
+use RuntimeException;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Date;
+use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Facades\App;
+use GuzzleHttp\Client;
+use Exception;
+use App\Nodifi\Facades\NodifiData;
+use App\Nodifi\Enum\Values\LenderSubmissionStatus;
+use App\Nodifi\Enum\Values\ApplicationStatus;
+use App\Nodifi\Enum\Values\ApplicationStage;
+use App\Models\Application\LenderSubmission;
+use App\Models\Application\Lender;
+use App\Models\Application\Application;
+use App\Http\Helpers\LenderHelpers;
+use App\Http\Controllers\EmailController;
 
 abstract class BaseApi
 {
@@ -62,8 +64,7 @@ abstract class BaseApi
         //* Load all the enums
         $this->enums = LenderHelpers::getEnumValues(str_replace(' ', '', $this->lender->name));
 
-        //* API URL
-        $this->url = config('services.'.strtolower(str_replace(' ', '-', $this->lender->name)).'.url');
+        $this->setApiUrl();
 
         //* Loan Type
         $this->loanType = strtok(substr($this->lenderSlug, strpos($this->lenderSlug, '-') + 1), '-');
@@ -124,6 +125,21 @@ abstract class BaseApi
         return $this->runLender();
     }
 
+    /**
+     * @throws \RuntimeException
+     */
+    private function setApiUrl(): void
+    {
+        if(blank($this->url = Config::get('services.'.strtolower(str_replace(' ', '-', $this->lender->name)).'.url'))){
+            
+            $this->failed("API URL is not yet configured.");
+            
+            throw new RuntimeException(
+                "Failed to submit application {$this->application->guid} to lender {$this->lenderSlug}. Reason: `API URL is not yet configured`."
+            );
+        }
+    }
+    
     protected function post($request, $endpoint)
     {
         $client = App::make(Client::class);
