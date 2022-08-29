@@ -61,6 +61,7 @@ $factory->state(Income::class, 'consumer-individual', fn () => [
 
 $factory->state(Income::class, 'current-payg-employment', fn () => [
     'kind_id' => IncomeEnum::paygEmployment()->value,
+    'income_situation' => 'Current',
     'income_period' => 'Monthly',
     'net_monthly_amount' => 119442.00,
 ]);
