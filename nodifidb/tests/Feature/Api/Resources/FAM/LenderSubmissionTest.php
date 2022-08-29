@@ -116,7 +116,7 @@ final class LenderSubmissionTest extends SubmissionResourcesTest
             'Lender Submission Successful' => ['Lender Submission Successful', 201],
             'Lender Submission Failed' => ['Lender Submission Failed', 201],
             'Lender Submission Dispatched' => ['Lender Submission Dispatched', 201],
-            'It`s Complicated' => ['It`s Complicated', 422],
+            "It's Complicated" => ["It's Complicated", 422],
             'Null' => [null, 201],
         ];
     }
