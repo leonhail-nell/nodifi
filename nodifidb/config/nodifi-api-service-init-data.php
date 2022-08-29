@@ -74,7 +74,6 @@ return [
         // LENDER SUBMISSION
         'lender-submission-now-finance' => [
             'default' => 'lender-submission-nowfinance-3',
-            'asset'   => 'lender-submission-nowfinance-3',
             'medezi' => 'lender-submission-nowfinance-2',
         ],
 

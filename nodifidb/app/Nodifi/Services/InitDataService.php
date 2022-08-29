@@ -8,18 +8,14 @@ use App\Jobs\CreateBox as BoxJob;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
 use App\Models\Application\Lender;
-use App\Models\Application\Loan;
 use App\Models\Flex\Flow;
 use App\Models\Flex\FlowStatus;
 use App\Nodifi\Service;
 use App\Nodifi\Services\EvaluateStepStatesService as EvaluateService;
 use App\Role;
-use App\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\App;
-use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Str;
 
 //use Illuminate\Support\Arr;
@@ -409,8 +405,10 @@ class InitDataService extends Service
 
     private function getDefaultFlow(string $slug, array $config): ?string
     {
-        $tenant = $this->getCurrentTenant();
-        return $config['flow_group'][$slug][$tenant] ?? $config['flow_group'][$slug]['default'] ?? $slug;
+        $tenant = getCurrentTenantSubDomain();
+        $flow = $config['flow_group'];
+
+        return data_get($flow, "{$slug}.{$tenant}") ?: data_get($flow, "{$slug}.default") ?: $slug;
     }
 
     private function getFlowConfig(string $flowSlug): ?Flow
@@ -650,12 +648,5 @@ class InitDataService extends Service
         $time_end = microtime(true);
 
         return round(($time_end - $this->logTime), 4);
-    }
-
-    private function getCurrentTenant()
-    {
-        $domain = Arr::first(tenant()->domains);
-
-        return Arr::first(explode('.', $domain));
     }
 }

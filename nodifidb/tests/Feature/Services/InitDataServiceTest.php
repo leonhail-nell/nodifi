@@ -34,26 +34,25 @@ class InitDataServiceTest extends TenantedTestCase
         $application = FactoryHelpers::factory('applications')->state('consumer-individual')->create();
 
         /** @var \App\Models\Flex\Flow $flow */
-        $flow = Flow::where('slug', 'lender-submission-societyone-3')->first();
+        $flow = Flow::firstWhere('slug', 'lender-submission-societyone-3');
         $flowConfig = $flow->configuration($flow->id);
         $flow->update(['config' => $flowConfig]);
 
-        $returnData = $this
-                        ->post(route('run-service', 'init-data'), [
-                            'data' => [
-                                [
-                                    'type' => 'init-flow',
-                                    'input' => [
-                                        'guid' => $application->guid,
-                                        'slug' => 'lender-submission-society-one',
-                                    ],
-                                ]
-                            ]
-                        ], $this->authenticateAs($this->resolveActor('admin')))
-                        ->assertOk();
-        $returnDataSlug = $returnData['data'][0]['output']['flow']['data']['attributes']['slug'];
-
-        $this->assertSame($returnDataSlug, 'lender-submission-societyone-3');
+        $this
+            ->post(route('run-service', 'init-data'), [
+                'data' => [
+                    [
+                        'type' => 'init-flow',
+                        'input' => [
+                            'guid' => $application->guid,
+                            'slug' => 'lender-submission-society-one',
+                        ],
+                    ]
+                ]
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertJsonFragment([
+                'slug' => 'lender-submission-societyone-3',
+            ]);
     }
 
     /** @test */
@@ -64,26 +63,25 @@ class InitDataServiceTest extends TenantedTestCase
         $application = FactoryHelpers::factory('applications')->state('consumer-individual')->create();
 
         /** @var \App\Models\Flex\Flow $flow */
-        $flow = Flow::where('slug', 'lender-submission-nowfinance-1')->first();
+        $flow = Flow::firstWhere('slug', 'lender-submission-nowfinance-3');
         $flowConfig = $flow->configuration($flow->id);
         $flow->update(['config' => $flowConfig]);
-
-        $returnData = $this
-                        ->post(route('run-service', 'init-data'), [
-                            'data' => [
-                                [
-                                    'type' => 'init-flow',
-                                    'input' => [
-                                        'guid' => $application->guid,
-                                        'slug' => 'lender-submission-now-finance',
-                                    ],
-                                ]
-                            ]
-                        ], $this->authenticateAs($this->resolveActor('admin')))
-                        ->assertOk();
-        $returnDataSlug = $returnData['data'][0]['output']['flow']['data']['attributes']['slug'];
-
-        $this->assertSame($returnDataSlug, 'lender-submission-nowfinance-1');
+        
+        $this
+            ->post(route('run-service', 'init-data'), [
+                'data' => [
+                    [
+                        'type' => 'init-flow',
+                        'input' => [
+                            'guid' => $application->guid,
+                            'slug' => 'lender-submission-now-finance',
+                        ],
+                    ]
+                ]
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertJsonFragment([
+                'slug' => 'lender-submission-nowfinance-3',
+            ]);
     }
 
     /** @test */
@@ -94,56 +92,57 @@ class InitDataServiceTest extends TenantedTestCase
         $application = FactoryHelpers::factory('applications')->state('consumer-individual')->create();
 
         /** @var \App\Models\Flex\Flow $flow */
-        $flow = Flow::where('slug', 'b2b-consumer-personal-5')->first();
+        $flow = Flow::firstWhere('slug', 'b2b-consumer-personal-5');
         $flowConfig = $flow->configuration($flow->id);
         $flow->update(['config' => $flowConfig]);
 
-        $returnData = $this
-                        ->post(route('run-service', 'init-data'), [
-                            'data' => [
-                                [
-                                    'type' => 'init-flow',
-                                    'input' => [
-                                        'guid' => $application->guid,
-                                        'slug' => 'b2b-consumer-personal-5',
-                                    ],
-                                ]
-                            ]
-                        ], $this->authenticateAs($this->resolveActor('admin')))
-                        ->assertOk();
-        $returnDataSlug = $returnData['data'][0]['output']['flow']['data']['attributes']['slug'];
-
-        $this->assertSame($returnDataSlug, 'b2b-consumer-personal-5');
+        $this
+            ->post(route('run-service', 'init-data'), [
+                'data' => [
+                    [
+                        'type' => 'init-flow',
+                        'input' => [
+                            'guid' => $application->guid,
+                            'slug' => 'b2b-consumer-personal-5',
+                        ],
+                    ]
+                ]
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertJsonFragment([
+                'slug' => 'b2b-consumer-personal-5',
+            ]);
     }
 
     /** @test */
     public function it_will_return_the_correct_flow_slug_if_the_tenant_is_medezi()
     {
+        $originalDomains = tenant()->domains;
         tenant()->clearDomains()->addDomains("medezi.localhost");
         Event::fake([TriggeredService::class, InitDataService::class]);
 
         $application = FactoryHelpers::factory('applications')->state('consumer-individual')->create();
 
         /** @var \App\Models\Flex\Flow $flow */
-        $flow = Flow::where('slug', 'lender-submission-plenti-2')->first();
+        $flow = Flow::firstWhere('slug', 'lender-submission-plenti-2');
         $flowConfig = $flow->configuration($flow->id);
         $flow->update(['config' => $flowConfig]);
 
-        $returnData = $this
-                        ->post(route('run-service', 'init-data'), [
-                            'data' => [
-                                [
-                                    'type' => 'init-flow',
-                                    'input' => [
-                                        'guid' => $application->guid,
-                                        'slug' => 'lender-submission-plenti',
-                                    ],
-                                ]
-                            ]
-                        ], $this->authenticateAs($this->resolveActor('admin')))
-                        ->assertOk();
-        $returnDataSlug = $returnData['data'][0]['output']['flow']['data']['attributes']['slug'];
-
-        $this->assertSame($returnDataSlug, 'lender-submission-plenti-2');
+        $this
+            ->post(route('run-service', 'init-data'), [
+                'data' => [
+                    [
+                        'type' => 'init-flow',
+                        'input' => [
+                            'guid' => $application->guid,
+                            'slug' => 'lender-submission-plenti',
+                        ],
+                    ]
+                ]
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertJsonFragment([
+                'slug' => 'lender-submission-plenti-2',
+            ]);
+        
+        tenant()->clearDomains()->addDomains($originalDomains);    
     }
 }
