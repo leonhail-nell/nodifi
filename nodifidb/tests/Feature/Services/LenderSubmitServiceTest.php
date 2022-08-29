@@ -13,6 +13,7 @@ use App\Nodifi\Enum\Values\LenderSubmissionStatus;
 use App\Nodifi\Lenders\NowFinance\SubmitApplication;
 use Illuminate\Foundation\Testing\TestResponse;
 use Illuminate\Support\Facades\Bus;
+use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Event;
 use Spatie\Enum\Phpunit\EnumAssertions;
 use Tests\Concerns\FactoryHelpers;
@@ -27,6 +28,8 @@ class LenderSubmitServiceTest extends TenantedTestCase
     /** @test */
     public function submit_is_sync_when_target_is_assister()
     {
+        Date::setTestNow('2022-08-29');
+
         Event::fake(TriggeredService::class);
 
         $this->app->bind(SubmitApplication::class, function ($app, $parameters) {
@@ -62,8 +65,9 @@ class LenderSubmitServiceTest extends TenantedTestCase
             EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
             EnumAssertions::assertSameEnum(ApplicationStage::active(), $application->stage);
             EnumAssertions::assertSameEnum(LenderSubmissionStatus::lenderSubmissionSuccessful(), $application->lenderSubmissions->last()->status);
+
             $this->assertSame('api-personal-now-finance', $application->loan->selected_lender_quote_algorithm_slug);
-            $this->assertSame(now()->format('Y-m-d'), $application->submitted_to_lender_date->toDateString());
+            $this->assertTrue(Date::today()->isSameDay($application->submitted_to_lender_date));
         });
     }
 
@@ -398,6 +402,8 @@ class LenderSubmitServiceTest extends TenantedTestCase
     /** @test */
     public function it_will_update_external_reference_when_lender_submission_succeeded()
     {
+        Date::setTestNow('2022-08-29');
+
         Event::fake(TriggeredService::class);
 
         $this->app->bind(SubmitApplication::class, function ($app, $parameters) {
@@ -422,7 +428,8 @@ class LenderSubmitServiceTest extends TenantedTestCase
 
         tap($application->getActiveLenderSubmissionFromLenderSlug('api-personal-now-finance'), function (LenderSubmission $lenderSubmission) {
             $this->assertSame("reference-{$lenderSubmission->application->id}", $lenderSubmission->external_reference);
-            $this->assertSame(now()->format('Y-m-d'), $lenderSubmission->application->submitted_to_lender_date->toDateString());
+
+            $this->assertTrue(Date::today()->isSameDay($lenderSubmission->application->submitted_to_lender_date));
         });
     }
 
@@ -632,6 +639,8 @@ class LenderSubmitServiceTest extends TenantedTestCase
     /** @test */
     public function it_does_not_update_application_target_status_stage_when_target_is_assister()
     {
+        Date::setTestNow('2022-08-29');
+
         Event::fake(TriggeredService::class);
 
         $this->app->bind(SubmitApplication::class, function ($app, $parameters) {
@@ -667,14 +676,17 @@ class LenderSubmitServiceTest extends TenantedTestCase
             EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
             EnumAssertions::assertSameEnum(ApplicationStage::active(), $application->stage);
             EnumAssertions::assertSameEnum(LenderSubmissionStatus::lenderSubmissionSuccessful(), $application->lenderSubmissions->last()->status);
+
             $this->assertSame('api-personal-now-finance', $application->loan->selected_lender_quote_algorithm_slug);
-            $this->assertSame(now()->format('Y-m-d'), $application->submitted_to_lender_date->toDateString());
+            $this->assertTrue(Date::today()->isSameDay($application->submitted_to_lender_date));
         });
     }
 
     /** @test */
     public function it_restore_lender_submission_state_on_successful_and_return_data_when_submission_is_sync()
     {
+        Date::setTestNow('2022-08-29');
+
         Event::fake(TriggeredService::class);
 
         $this->app->bind(SubmitApplication::class, function ($app, $parameters) {
@@ -719,7 +731,8 @@ class LenderSubmitServiceTest extends TenantedTestCase
             EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
             EnumAssertions::assertSameEnum(ApplicationStage::active(), $application->stage);
             EnumAssertions::assertSameEnum(LenderSubmissionStatus::lenderSubmissionSuccessful(), $application->lenderSubmissions->last()->status);
-            $this->assertSame(now()->format('Y-m-d'), $application->submitted_to_lender_date->toDateString());
+
+            $this->assertTrue(Date::today()->isSameDay($application->submitted_to_lender_date));
         });
     }
 
@@ -855,6 +868,8 @@ class LenderSubmitServiceTest extends TenantedTestCase
     /** @test */
     public function it_allows_to_resubmit_same_lender_when_the_previous_lender_submission_is_failed()
     {
+        Date::setTestNow('2022-08-29');
+
         Event::fake(TriggeredService::class);
 
         $this->app->bind(SubmitApplication::class, function ($app, $parameters) {
@@ -894,7 +909,8 @@ class LenderSubmitServiceTest extends TenantedTestCase
             EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
             EnumAssertions::assertSameEnum(ApplicationStage::active(), $application->stage);
             EnumAssertions::assertSameEnum(LenderSubmissionStatus::lenderSubmissionSuccessful(), $application->lenderSubmissions->last()->status);
-            $this->assertSame(now()->format('Y-m-d'), $application->submitted_to_lender_date->toDateString());
+
+            $this->assertTrue(Date::today()->isSameDay($application->submitted_to_lender_date));
         });
     }
 }
