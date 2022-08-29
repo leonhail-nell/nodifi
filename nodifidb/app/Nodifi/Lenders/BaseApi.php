@@ -49,7 +49,7 @@ abstract class BaseApi
 
     protected array $quoteResponse;
 
-    protected string $url;
+    protected ?string $url;
 
     public function __construct(Application $application, string $lenderSlug)
     {
