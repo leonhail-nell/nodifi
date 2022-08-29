@@ -2,13 +2,13 @@
 
 namespace App\Http\Controllers\Api;
 
-use Illuminate\Support\Facades\App;
-use App\Nodifi\Enum\Values\LenderSubmissionStatus;
-use App\Models\Application\Lender;
-use App\Models\Application\Application;
-use App\Jobs\LenderSubmitApplication as LenderSubmitApplicationJob;
 use App\Http\Controllers\Controller;
+use App\Jobs\LenderSubmitApplication as LenderSubmitApplicationJob;
+use App\Models\Application\Application;
+use App\Models\Application\Lender;
+use App\Nodifi\Enum\Values\LenderSubmissionStatus;
 use App\Nodifi\Lenders\Contracts\SubmitsApplications;
+use Illuminate\Support\Facades\App;
 
 class LenderApiController extends Controller
 {

@@ -15,7 +15,6 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
     private $request;
     private $endpoint = 'submit-application';
 
-
     protected function runLender()
     {
         //* Call the SubmitQuoteApplication to get the applicationId
@@ -23,12 +22,10 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
         $quoteResponse = $quote->runLender();
 
         if (isset($quoteResponse['quoteRequest']['applicationId'])) {
-
             $this->applicationId = $quoteResponse['quoteRequest']['applicationId'];
 
-            Log::info('Society One Application Id ' . $this->applicationId);
-
-        }else{
+            Log::info('Society One Application Id '.$this->applicationId);
+        } else {
             return;
         }
 
@@ -42,13 +39,13 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
 
         if (is_array($response)) {
             $this->failed($response['message']);
+
             return;
         }
 
         $response = json_decode($response, true);
 
         $this->saveResponse($response, data_get($response, 'application.applicationId'));
-
     }
 
     protected function setRequest()
@@ -67,7 +64,7 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
 
     protected function setPayload()
     {
-       // * Personal Data -------------------------------------
+        // * Personal Data -------------------------------------
         $application = $this->application;
 
         $loan = $application->loan;
@@ -128,6 +125,5 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
             ],
             // 'assets' => $this->mapAssets($assets, $this->enums)
         ];
-        
     }
 }

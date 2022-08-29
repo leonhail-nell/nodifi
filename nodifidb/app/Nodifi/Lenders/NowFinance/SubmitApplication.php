@@ -2,12 +2,9 @@
 
 namespace App\Nodifi\Lenders\NowFinance;
 
-use App\Http\Helpers\LenderHelpers;
-use App\Models\Application\LenderSub;
 use App\Nodifi\Lenders\BaseApi;
 use App\Nodifi\Lenders\Contracts\SubmitsApplications;
 use App\Nodifi\Lenders\Traits\NowFinance;
-use App\Nodifi\Lenders\NowFinance\AccessSeeker;
 
 class SubmitApplication extends BaseApi implements SubmitsApplications
 {
@@ -17,7 +14,17 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
     const NOW_FINANCE_JOINT_SLUG = 'now-pl-submission-joint';
 
     private $endpoint = 'customerApplicationSubmission';
-    private $income, $loan, $primaryApplicant, $occupancies, $liabilities, $expenses, $isJointApplication, $customerId, $hash,$commitments,$appType;
+    private $income;
+    private $loan;
+    private $primaryApplicant;
+    private $occupancies;
+    private $liabilities;
+    private $expenses;
+    private $isJointApplication;
+    private $customerId;
+    private $hash;
+    private $commitments;
+    private $appType;
 
     protected function runLender()
     {
@@ -30,17 +37,18 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
         $this->expenses = $application->expenses()->get();
         $this->commitments = $application->commitments;
         $this->appType = ($this->calculation->application_type == 'Consumer - Joint') ? 'joint' : 'individual';
-        
+
         //run access Seeker
-        $accessSeeker = new AccessSeeker($application,$this->enums);
+        $accessSeeker = new AccessSeeker($application, $this->enums);
         $this->payload = $accessSeeker->setPayload();
-        $this->payload["access_seeker_authorisation"] = $this->commit($this->commitments, $this->enums['access_seeker_authorisation'][$this->appType]);
+        $this->payload['access_seeker_authorisation'] = $this->commit($this->commitments, $this->enums['access_seeker_authorisation'][$this->appType]);
         $this->setRequest();
-        
+
         $response = $this->post($this->request, $accessSeeker->endpoint);
-        
+
         if (is_array($response)) {
             $this->failed($response['message']);
+
             return;
         }
 
@@ -56,12 +64,12 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
 
         if (is_array($response)) {
             $this->failed($response['message']);
-            
+
             return;
         }
-        
+
         $response = json_decode($response, true);
-        
+
         $this->saveResponse($response, data_get($response, 'data.pcr_id'));
     }
 
@@ -74,7 +82,7 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
 
         $livingExpensesDetails = $this->getLivingExpensesDetails($this->expenses, $this->enums);
         $accomodationExpensesDetails = $this->getAccommodationExpensesDetails($this->liabilities, $this->enums);
-        
+
         $primaryApplicantExp = $this->primaryApplicant->expenses()->first();
         $primaryApplicantInc = $this->primaryApplicant->incomes()->first();
 
@@ -82,16 +90,16 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
 
         $livingExpensesPayedByPartner = (! empty($primaryApplicantExp->lender_now_finance_living_expenses_payed_by_partner)) ? $primaryApplicantExp->lender_now_finance_living_expenses_payed_by_partner : 0;
 
-        $this->payload = array_merge($applicantEmployerDetails, $livingExpensesDetails, $accomodationExpensesDetails,[
-            'customer_id'=> "".$this->customerId,
-            'hash'=> "".$this->hash,
-            
-            "accuracy_acknowledgement"=> $this->commit($this->commitments, $this->enums['accuracy_acknowledgement'][$this->appType]),
-            "privacy_consent_provided"=> $this->commit($this->commitments, $this->enums['privacy_consent_provided'][$this->appType]),
-            "discretionary_expenses_acknowledgement"=> $this->commit($this->commitments, $this->enums['discretionary_expenses_acknowledgement'][$this->appType]),
-            "electronic_communication_acknowledgement"=> $this->commit($this->commitments, $this->enums['electronic_communication_acknowledgement'][$this->appType]),
+        $this->payload = array_merge($applicantEmployerDetails, $livingExpensesDetails, $accomodationExpensesDetails, [
+            'customer_id'=> ''.$this->customerId,
+            'hash'=> ''.$this->hash,
+
+            'accuracy_acknowledgement'=> $this->commit($this->commitments, $this->enums['accuracy_acknowledgement'][$this->appType]),
+            'privacy_consent_provided'=> $this->commit($this->commitments, $this->enums['privacy_consent_provided'][$this->appType]),
+            'discretionary_expenses_acknowledgement'=> $this->commit($this->commitments, $this->enums['discretionary_expenses_acknowledgement'][$this->appType]),
+            'electronic_communication_acknowledgement'=> $this->commit($this->commitments, $this->enums['electronic_communication_acknowledgement'][$this->appType]),
             // "equifax_ve_acknowledgement"=> $this->commit($this->commitments, $this->enums['equifax_ve_acknowledgement'][$this->appType]),
-            "equifax_ve_acknowledgement"=> false,
+            'equifax_ve_acknowledgement'=> false,
 
             'partner_employed'=> $primaryApplicantInc->lender_now_finance_partner_employed,
             'accommodations_payed_by_partner'=> $accommodationPayedByPartner,

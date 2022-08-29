@@ -25,12 +25,13 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
 
         if (is_array($response)) {
             $this->failed($response['message']);
+
             return;
         }
 
         $response = json_decode($response, true);
 
-        $this->saveResponse($response, data_get($response,'Id'));
+        $this->saveResponse($response, data_get($response, 'Id'));
     }
 
     protected function setRequest()

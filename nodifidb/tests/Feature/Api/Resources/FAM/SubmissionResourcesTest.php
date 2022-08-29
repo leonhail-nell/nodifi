@@ -2,12 +2,12 @@
 
 namespace Tests\Feature\Api\Resources\FAM;
 
-use ValidationRulesTestSeeder;
-use Tests\TenantedTestCase;
-use Tests\Concerns\FactoryHelpers;
-use Laravel\Passport\Passport;
-use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use App\Http\Helpers\JsonApi\Resources;
+use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
+use Laravel\Passport\Passport;
+use Tests\Concerns\FactoryHelpers;
+use Tests\TenantedTestCase;
+use ValidationRulesTestSeeder;
 
 abstract class SubmissionResourcesTest extends TenantedTestCase
 {
@@ -17,7 +17,7 @@ abstract class SubmissionResourcesTest extends TenantedTestCase
     protected array $seeders = [
         ValidationRulesTestSeeder::class,
     ];
-    
+
     public string $submissionResource;
 
     protected function setUp(): void
@@ -26,7 +26,7 @@ abstract class SubmissionResourcesTest extends TenantedTestCase
 
         Passport::actingAs($this->resolveActor('admin'));
     }
-    
+
     /**
      * @test
      * @dataProvider externalDataProvider
@@ -40,7 +40,6 @@ abstract class SubmissionResourcesTest extends TenantedTestCase
     /** @test */
     public function it_can_update_a_single_property_in_nested_object_in_external_data()
     {
-        
         $submission = FactoryHelpers::factory($this->submissionResource)->create([
             'external_data' => [
                 'apple' => [
@@ -86,7 +85,6 @@ abstract class SubmissionResourcesTest extends TenantedTestCase
     /** @test */
     public function it_can_return_a_json_object_from_external_data()
     {
-        
         $submission = FactoryHelpers::factory($this->submissionResource)->create([
             'external_data' => ['test' => '123'],
         ]);
@@ -104,13 +102,13 @@ abstract class SubmissionResourcesTest extends TenantedTestCase
                 ],
             ]);
     }
-    
+
     /** @test */
     public function it_identifies_active_submissions()
     {
         $active = FactoryHelpers::factory($this->submissionResource)->state('active')->create();
         $inactive = FactoryHelpers::factory($this->submissionResource)->state('inactive')->create();
-        
+
         $this->assertSame(1, Resources::getModel($this->submissionResource)->active()->count());
 
         $this->assertTrue(Resources::getModel($this->submissionResource)->active()->where('id', $active->id)->exists());

@@ -2,13 +2,13 @@
 
 namespace Tests\Feature\Api\Resources\FAM;
 
-use Tests\Feature\Api\Resources\FAM\SubmissionResourcesTest;
-use Tests\Concerns\FactoryHelpers;
 use App\Models\Application\Lender;
+use Tests\Concerns\FactoryHelpers;
 
 final class LenderSubmissionTest extends SubmissionResourcesTest
 {
-    public string $submissionResource = "lender-submissions";
+    public string $submissionResource = 'lender-submissions';
+
     /**
      * @test
      * @dataProvider externalDataProvider
@@ -23,7 +23,7 @@ final class LenderSubmissionTest extends SubmissionResourcesTest
 
         /** @var \App\Models\Application\Lender $lender */
         $lender = Lender::fromQuoteAlgorithmSlug('api-personal-now-finance');
-        
+
         $this
             ->withResourceType('lender-submissions')
             ->doCreate([
@@ -67,7 +67,7 @@ final class LenderSubmissionTest extends SubmissionResourcesTest
     {
         parent::it_can_return_a_json_object_from_external_data();
     }
-    
+
     /** @test */
     public function it_identifies_active_submissions()
     {
@@ -81,7 +81,7 @@ final class LenderSubmissionTest extends SubmissionResourcesTest
     {
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->create();
-        
+
         /** @var \App\Models\Application\Lender $lender */
         $lender = Lender::fromQuoteAlgorithmSlug('api-personal-now-finance');
 
@@ -109,7 +109,7 @@ final class LenderSubmissionTest extends SubmissionResourcesTest
             ])
             ->assertStatus($status);
     }
-    
+
     public function statusMessageProvider()
     {
         return [
@@ -120,5 +120,4 @@ final class LenderSubmissionTest extends SubmissionResourcesTest
             'Null' => [null, 201],
         ];
     }
-
 }
