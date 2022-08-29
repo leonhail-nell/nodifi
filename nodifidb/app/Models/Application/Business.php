@@ -245,4 +245,13 @@ class Business extends Model
         return strlen($name) ? $name : null;
 
     }
+
+    public function scopePrimaryBusiness($query)
+    {
+        $query->whereHas('parentParts', function ($query) {
+            $query
+                ->whereHas('kind', fn ($q) => $q->where('name', 'Applicant'))
+                ->where('priority', 1);
+        });
+    }
 }
