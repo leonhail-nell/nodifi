@@ -54,9 +54,9 @@
 						<!-- Required Attributes -->
 
 						<tr>
-							<td><span class="resource-attribute"><code>application-id</code></span></td>
+							<td><span class="resource-attribute"><code>application</code></span></td>
 							<td><span class="resource-value"><code>string</code></span></td>
-							<td><span class="resource-description">Required. Must be the <code>id</code> of an existing application that the user can access.</span></td>
+							<td><span class="resource-description">Required. Must be the <code>guid</code> of an existing application that the user can access.</span></td>
 						</tr>
 					</tbody>
 				</table>
@@ -199,7 +199,11 @@
 			</div>
 			
 			<h5 id="finance-position"><strong>Finance Position</strong></h5>
-			<p>Consist of <code>servicing</code> and <code>asset-position</code> json object with total calculation of all financial objects.</p>
+			<p>
+				Consist of <code>servicing</code> and <code>asset-position</code> json object with total calculation of all financial objects.
+				<br>
+				<strong>NOTE: </strong> This is only available when the application is <strong>Consumer</strong>.
+			</p>
 			<div class="attributes" id="attributes">
 				<table class="table table-striped table-sm v-align-top">
 					<thead>
@@ -273,15 +277,21 @@
 			 
 			 <div class="example" id="example-post">
 				<h6><span class="example-method">Post</span> <code>run/application-summary</code></span></h6>
-				Request body:
+				Request body: ( for both Consumer and Commercial App )
 
 				@include('api-docs.resources.services.application-summary.request')
 
 				<p>Response status: <code>200 Ok</code></p>
 
-				<p>Response body:
+				<p>Response body: ( for Consumer App )
 
-					@include('api-docs.resources.services.application-summary.response')
+					@include('api-docs.resources.services.application-summary.response-consumer')
+
+				</p>
+				
+				<p>Response body: ( for Commercial App )
+
+					@include('api-docs.resources.services.application-summary.response-commercial')
 
 				</p>
 
