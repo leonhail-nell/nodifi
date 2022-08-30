@@ -19,11 +19,11 @@ class LenderFacet extends JsonResource
     public function label(): ?string
     {
         if ($this->type === 'asset-types') {
-            return collect(explode(PHP_EOL, $this->label))
+            return collect(explode("\n", $this->label))
                 ->map(fn ($value) => trim($value))
                 ->unique(fn ($label) => strtolower($label))
                 ->sort()
-                ->implode(PHP_EOL);
+                ->implode("\n");
         }
 
         return $this->label;
