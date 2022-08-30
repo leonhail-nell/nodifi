@@ -26,15 +26,18 @@ class InitDataServiceTest extends TenantedTestCase
         FlowStepStatusSeeder::class,
     ];
 
-    /** @test */
-    public function it_will_return_the_default_flow_slug()
+    /**
+     * @test
+     * @dataProvider defaultFlowProvider
+     */
+    public function it_will_return_the_default_flow_slug(string $lenderSlug, string $flowConfigSlug)
     {
         Event::fake([TriggeredService::class, InitDataService::class]);
 
         $application = FactoryHelpers::factory('applications')->state('consumer-individual')->create();
 
         /** @var \App\Models\Flex\Flow $flow */
-        $flow = Flow::firstWhere('slug', 'lender-submission-societyone-3');
+        $flow = Flow::firstWhere('slug', $flowConfigSlug);
         $flowConfig = $flow->configuration($flow->id);
         $flow->update(['config' => $flowConfig]);
 
@@ -45,13 +48,13 @@ class InitDataServiceTest extends TenantedTestCase
                         'type' => 'init-flow',
                         'input' => [
                             'guid' => $application->guid,
-                            'slug' => 'lender-submission-society-one',
+                            'slug' => $lenderSlug,
                         ],
-                    ]
-                ]
+                    ],
+                ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertJsonFragment([
-                'slug' => 'lender-submission-societyone-3',
+                'slug' => $flowConfigSlug,
             ]);
     }
 
@@ -144,5 +147,12 @@ class InitDataServiceTest extends TenantedTestCase
             ]);
         
         tenant()->clearDomains()->addDomains($originalDomains);
+    }
+
+    public function defaultFlowProvider(): iterable
+    {
+        yield 'Now Finance' => ['lender-submission-now-finance', 'lender-submission-nowfinance-3'];
+        yield 'Plenti' => ['lender-submission-plenti', 'lender-submission-plenti-3'];
+        yield 'Society One' => ['lender-submission-society-one', 'lender-submission-societyone-3'];
     }
 }
