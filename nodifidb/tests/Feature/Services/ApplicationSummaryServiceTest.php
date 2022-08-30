@@ -379,7 +379,7 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
                     'settlement-date' => '2022-07-23',
                     'approval-date' => '2022-08-23',
                     'submitted-to-assister-date' => '2022-08-23',
-                    'updated-at' => '2022-08-25',
+                    'updated-at' => '2022-08-25 06:05:38',
                     'total-commission' => 2644,
                 ], $response->json('key-information'));
 

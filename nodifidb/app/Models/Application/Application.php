@@ -89,9 +89,9 @@ class Application extends Model
         'settlement_docs_req'       => 'string',
         'submitted_to_assister_date'=> 'date:Y-m-d',
         'submitted_to_lender_date'  => 'date:Y-m-d',
-        'created_at'                => 'datetime:Y-m-d',
-        'updated_at'                => 'datetime:Y-m-d',
-        'archived_at'               => 'datetime:Y-m-d',
+        'created_at'                => 'datetime',
+        'updated_at'                => 'datetime',
+        'archived_at'               => 'datetime',
     ];
 
     // default `type`
