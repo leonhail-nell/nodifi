@@ -13,7 +13,7 @@ use Tests\TenantedTestCase;
 class ApplicationSummaryServiceTest extends TenantedTestCase
 {
     /** @test */
-    public function it_can_get_the_summary_for_a_consumer_loan_app()
+    public function it_can_get_the_summary_with_finance_position_for_a_consumer_loan_app()
     {
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')
@@ -23,7 +23,7 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
         $this
             ->postJson(route('run-service', 'application-summary'), [
                 'data' => [
-                    'application-id' => $application->id,
+                    'application' => $application->guid,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()
@@ -73,20 +73,48 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_cannot_get_a_summary_for_a_commercial_loan_app()
+    public function it_can_get_the_summary_without_finance_position_for_a_commercial_loan_app()
     {
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')
-            ->states('grouped', 'commercial-entity')
+            ->states('grouped', 'commercial-entity', 'app-summary')
             ->create();
 
-        $this
+        $financePosition = $this
             ->postJson(route('run-service', 'application-summary'), [
                 'data' => [
-                    'application-id' => $application->id,
+                    'application' => $application->guid,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertStatus(400);
+            ->assertOk()
+            ->assertJsonStructure([
+                'key-information' => [
+                    'credit-officer-name',
+                    'settlement-officer-name',
+                    'settlement-date',
+                    'approval-date',
+                    'submitted-to-assister-date',
+                    'updated-at',
+                    'total-commission',
+                ],
+                'loan-details' => [
+                    'selected-lender-logo',
+                    'budgeted-payment-amount',
+                    'actual-required-loan-amount',
+                    'actual-payment-frequency',
+                    'actual-term-months',
+                    'actual-monthly-payments',
+                    'actual-payment-terms',
+                    'actual-balloon',
+                    'actual-base-rate',
+                    'actual-customer-rate',
+                    'actual-broker-commission-inc-gst',
+                    'actual-bank-fees',
+                    'actual-broker-fee',
+                ],
+            ])->json('finance-position');
+
+        $this->assertEmpty($financePosition);
     }
 
     /** @test */
@@ -100,7 +128,7 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
         $this
             ->postJson(route('run-service', 'application-summary'), [
                 'data' => [
-                    'application-id' => 'test-id-'.$application->id,
+                    'application' => 'test-id-'.$application->guid,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertNotFound();
@@ -117,7 +145,7 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
         $this
             ->postJson(route('run-service', 'application-summary'), [
                 'data' => [
-                    'application-id' => $application->id,
+                    'application' => $application->guid,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()
@@ -150,7 +178,7 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
         $this
             ->postJson(route('run-service', 'application-summary'), [
                 'data' => [
-                    'application-id' => $application->id,
+                    'application' => $application->guid,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()
@@ -170,7 +198,7 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
         $this
             ->postJson(route('run-service', 'application-summary'), [
                 'data' => [
-                    'application-id' => $application->id,
+                    'application' => $application->guid,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()
@@ -193,7 +221,7 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
         $this
             ->postJson(route('run-service', 'application-summary'), [
                 'data' => [
-                    'application-id' => $application->id,
+                    'application' => $application->guid,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()
@@ -222,7 +250,7 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
         $this
             ->postJson(route('run-service', 'application-summary'), [
                 'data' => [
-                    'application-id' => $application->id,
+                    'application' => $application->guid,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()
@@ -245,7 +273,7 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
         $this
             ->postJson(route('run-service', 'application-summary'), [
                 'data' => [
-                    'application-id' => $application->id,
+                    'application' => $application->guid,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()
@@ -285,7 +313,7 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
         $this
             ->postJson(route('run-service', 'application-summary'), [
                 'data' => [
-                    'application-id' => $application->id,
+                    'application' => $application->guid,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()
@@ -314,7 +342,7 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
         $this
             ->postJson(route('run-service', 'application-summary'), [
                 'data' => [
-                    'application-id' => $application->id,
+                    'application' => $application->guid,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()
@@ -337,7 +365,7 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
         $this
             ->postJson(route('run-service', 'application-summary'), [
                 'data' => [
-                    'application-id' => $application->id,
+                    'application' => $application->guid,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()

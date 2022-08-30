@@ -121,6 +121,19 @@ $factory->state(Loan::class, 'commercial-entity', fn () => [
     'submission_comments' => 'Factory commercial entity application',
     'sale_type' => 'Dealer',
     'finance_for_business_purposes' => 'Yes',
+    'actual_monthly_payments' => 29000,
+    'personal_loan_reason' => 'Motor or Leisure Vehicle',
+    'budgeted_payment_amount' => 100,
+    'actual_required_loan_amount' => 35000,
+    'actual_payment_frequency' => 'Monthly',
+    'actual_term_months' => 60,
+    'actual_payment_terms' => 'In Arrears',
+    'actual_balloon' => 2000,
+    'actual_base_rate' => 6.53,
+    'actual_customer_rate' => 9.36,
+    'actual_broker_commission_inc_gst' => 1654,
+    'actual_bank_fees' => 123,
+    'actual_broker_fee' => 990,
 ]);
 
 $factory->state(Loan::class, 'with-application', fn () => [
