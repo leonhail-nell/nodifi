@@ -58,18 +58,21 @@ class InitDataServiceTest extends TenantedTestCase
             ]);
     }
 
-    /** @test */
-    public function it_will_return_the_correct_flow_slug_if_the_loan_type_is_asset()
+    /**
+     * @test
+     * @dataProvider defaultFlowProvider
+     */
+    public function it_will_return_the_correct_flow_slug_if_the_loan_type_is_asset(string $lenderSlug, string $flowConfigSlug)
     {
         Event::fake([TriggeredService::class, InitDataService::class]);
 
         $application = FactoryHelpers::factory('applications')->state('consumer-individual')->create();
 
         /** @var \App\Models\Flex\Flow $flow */
-        $flow = Flow::firstWhere('slug', 'lender-submission-nowfinance-3');
+        $flow = Flow::firstWhere('slug', $flowConfigSlug);
         $flowConfig = $flow->configuration($flow->id);
         $flow->update(['config' => $flowConfig]);
-        
+
         $this
             ->post(route('run-service', 'init-data'), [
                 'data' => [
@@ -77,13 +80,13 @@ class InitDataServiceTest extends TenantedTestCase
                         'type' => 'init-flow',
                         'input' => [
                             'guid' => $application->guid,
-                            'slug' => 'lender-submission-now-finance',
+                            'slug' => $lenderSlug,
                         ],
                     ]
                 ]
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertJsonFragment([
-                'slug' => 'lender-submission-nowfinance-3',
+                'slug' => $flowConfigSlug,
             ]);
     }
 
