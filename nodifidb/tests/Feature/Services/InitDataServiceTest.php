@@ -42,7 +42,7 @@ class InitDataServiceTest extends TenantedTestCase
         $flow->update(['config' => $flowConfig]);
 
         $this
-            ->post(route('run-service', 'init-data'), [
+            ->postJson(route('run-service', 'init-data'), [
                 'data' => [
                     [
                         'type' => 'init-flow',
@@ -74,7 +74,7 @@ class InitDataServiceTest extends TenantedTestCase
         $flow->update(['config' => $flowConfig]);
 
         $this
-            ->post(route('run-service', 'init-data'), [
+            ->postJson(route('run-service', 'init-data'), [
                 'data' => [
                     [
                         'type' => 'init-flow',
@@ -103,7 +103,7 @@ class InitDataServiceTest extends TenantedTestCase
         $flow->update(['config' => $flowConfig]);
 
         $this
-            ->post(route('run-service', 'init-data'), [
+            ->postJson(route('run-service', 'init-data'), [
                 'data' => [
                     [
                         'type' => 'init-flow',
@@ -141,7 +141,7 @@ class InitDataServiceTest extends TenantedTestCase
         $flow->update(['config' => $flowConfig]);
 
         $this
-            ->post(route('run-service', 'init-data'), [
+            ->postJson(route('run-service', 'init-data'), [
                 'data' => [
                     [
                         'type' => 'init-flow',
