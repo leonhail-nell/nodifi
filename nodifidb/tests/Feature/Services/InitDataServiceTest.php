@@ -119,17 +119,24 @@ class InitDataServiceTest extends TenantedTestCase
             ]);
     }
 
-    /** @test */
-    public function it_will_return_the_correct_flow_slug_if_the_tenant_is_medezi()
-    {
+    /**
+     * @test
+     * @dataProvider medeziFlowProvider
+     */
+    public function it_will_return_the_correct_flow_slug_if_the_tenant_is_medezi(
+        string $lenderSlug,
+        string $flowConfigSlug
+    ) {
         $originalDomains = tenant()->domains;
-        tenant()->clearDomains()->addDomains("medezi.localhost");
+
+        tenant()->clearDomains()->addDomains('medezi.localhost');
+
         Event::fake([TriggeredService::class, InitDataService::class]);
 
         $application = FactoryHelpers::factory('applications')->state('consumer-individual')->create();
 
         /** @var \App\Models\Flex\Flow $flow */
-        $flow = Flow::firstWhere('slug', 'lender-submission-plenti-2');
+        $flow = Flow::firstWhere('slug', $flowConfigSlug);
         $flowConfig = $flow->configuration($flow->id);
         $flow->update(['config' => $flowConfig]);
 
@@ -140,13 +147,13 @@ class InitDataServiceTest extends TenantedTestCase
                         'type' => 'init-flow',
                         'input' => [
                             'guid' => $application->guid,
-                            'slug' => 'lender-submission-plenti',
+                            'slug' => $lenderSlug,
                         ],
                     ]
                 ]
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertJsonFragment([
-                'slug' => 'lender-submission-plenti-2',
+                'slug' => $flowConfigSlug,
             ]);
         
         tenant()->clearDomains()->addDomains($originalDomains);
@@ -157,5 +164,12 @@ class InitDataServiceTest extends TenantedTestCase
         yield 'Now Finance' => ['lender-submission-now-finance', 'lender-submission-nowfinance-3'];
         yield 'Plenti' => ['lender-submission-plenti', 'lender-submission-plenti-3'];
         yield 'Society One' => ['lender-submission-society-one', 'lender-submission-societyone-3'];
+    }
+
+    public function medeziFlowProvider(): iterable
+    {
+        yield 'Now Finance' => ['lender-submission-now-finance', 'lender-submission-nowfinance-2'];
+        yield 'Plenti' => ['lender-submission-plenti', 'lender-submission-plenti-2'];
+        yield 'Society One' => ['lender-submission-society-one', 'lender-submission-societyone-2'];
     }
 }
