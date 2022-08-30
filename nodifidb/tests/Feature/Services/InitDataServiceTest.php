@@ -5,13 +5,13 @@ namespace Tests\Feature\Services;
 use App\Events\Services\TriggeredService;
 use App\Models\Flex\Flow;
 use App\Nodifi\Services\InitDataService;
+use FlexSeeder;
+use FlowSeeder;
+use FlowStepStatusSeeder;
 use Illuminate\Support\Facades\Event;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\FactoryHelpers;
 use Tests\Concerns\MocksGuzzle;
-use FlexSeeder;
-use FlowSeeder;
-use FlowStepStatusSeeder;
 use Tests\TenantedTestCase;
 
 class InitDataServiceTest extends TenantedTestCase
@@ -82,8 +82,8 @@ class InitDataServiceTest extends TenantedTestCase
                             'guid' => $application->guid,
                             'slug' => $lenderSlug,
                         ],
-                    ]
-                ]
+                    ],
+                ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertJsonFragment([
                 'slug' => $flowConfigSlug,
@@ -109,10 +109,10 @@ class InitDataServiceTest extends TenantedTestCase
                         'type' => 'init-flow',
                         'input' => [
                             'guid' => $application->guid,
-                            'slug' => 'b2b-consumer-personal-5',
+                            'slug' => 'i-do-not-exist',
                         ],
-                    ]
-                ]
+                    ],
+                ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertJsonFragment([
                 'slug' => 'b2b-consumer-personal-5',
@@ -149,13 +149,13 @@ class InitDataServiceTest extends TenantedTestCase
                             'guid' => $application->guid,
                             'slug' => $lenderSlug,
                         ],
-                    ]
-                ]
+                    ],
+                ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertJsonFragment([
                 'slug' => $flowConfigSlug,
             ]);
-        
+
         tenant()->clearDomains()->addDomains($originalDomains);
     }
 
