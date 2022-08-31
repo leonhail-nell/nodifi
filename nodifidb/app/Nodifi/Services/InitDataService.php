@@ -406,9 +406,12 @@ class InitDataService extends Service
     private function getDefaultFlow(string $slug, array $config): ?string
     {
         $tenant = getCurrentTenantSubDomain();
-        $flow = $config['flow_group'];
+        $defaultFlow = data_get($config['flow_group'], "{$slug}.default");
+        $flow = data_get($config['flow_group'], "{$slug}.{$tenant}", $defaultFlow);
 
-        return data_get($flow, "{$slug}.{$tenant}") ?: data_get($flow, "{$slug}.default") ?: $slug;
+        if (!$flow) abort('422');
+
+        return $flow;
     }
 
     private function getFlowConfig(string $flowSlug): ?Flow

@@ -91,7 +91,7 @@ class InitDataServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_will_return_the_define_flow_slug_if_does_not_exist_in_the_config()
+    public function it_identifies_invalid_flow_slug()
     {
         Event::fake([TriggeredService::class, InitDataService::class]);
 
@@ -114,9 +114,7 @@ class InitDataServiceTest extends TenantedTestCase
                     ],
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertJsonFragment([
-                'slug' => 'b2b-consumer-personal-5',
-            ]);
+            ->assertStatus(422);
     }
 
     /**
