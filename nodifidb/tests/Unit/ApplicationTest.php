@@ -275,6 +275,21 @@ class ApplicationTest extends TenantedTestCase
         $this->assertNull($application->appLoanType());
     }
 
+    /** @test */
+    public function it_will_return_the_correct_primary_applicant_if_the_loan_kind_is_sole_trader()
+    {
+        $application = FactoryHelpers::factory('applications')->create();
+        $loan = tap($application->loan()->create(['loan_type' => 'Asset Finance', 'kind_id' => '2-6']));
+        $kind = Resources::getModel('kinds')->find('3-2');
+        $primary = tap($application->people()->create(['first_name' => 'John', 'last_name' => 'Smith']), function (Person $person) use ($kind) {
+            /** @var \App\Models\Application\Part $part */
+            $part = $person->parentParts()->create(['priority' => 1]);
+            $part->kind()->associate($kind)->save();
+        });
+
+        $this->assertEquals('John Smith', $application->applicationName());
+    }
+
     /**
      * dataProviders.
      */
