@@ -96,12 +96,6 @@ class InitDataServiceTest extends TenantedTestCase
         Event::fake([TriggeredService::class, InitDataService::class]);
 
         $application = FactoryHelpers::factory('applications')->state('consumer-individual')->create();
-
-        /** @var \App\Models\Flex\Flow $flow */
-        $flow = Flow::firstWhere('slug', 'b2b-consumer-personal-5');
-        $flowConfig = $flow->configuration($flow->id);
-        $flow->update(['config' => $flowConfig]);
-
         $this
             ->postJson(route('run-service', 'init-data'), [
                 'data' => [
