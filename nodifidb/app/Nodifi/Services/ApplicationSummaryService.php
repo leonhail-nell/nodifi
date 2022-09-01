@@ -19,7 +19,7 @@ class ApplicationSummaryService extends Service
 
     protected function runService()
     {
-        $this->application = Application::where('guid', $this->data('data.application'))->firstOrFail();
+        $this->application = Application::with('loan')->where('guid', $this->data('data.application'))->firstOrFail();
         $this->loan = $this->application->loan;
 
         abort_unless(
