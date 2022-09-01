@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Services;
 
+use App\Nodifi\Enum\Kinds\Expense;
 use Illuminate\Foundation\Testing\TestResponse;
 use Illuminate\Support\Arr;
 use Tests\Concerns\FactoryHelpers;
@@ -399,5 +400,44 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
                     'actual-broker-fee' => 990,
                 ], $response->json('loan-details'));
             });
+    }
+
+    /** @test */
+    public function it_handles_invalid_monthly_frequency()
+    {
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')
+            ->states('grouped', 'consumer-joint', 'app-summary')
+            ->create();
+
+        $application->expenses()->create([
+            'kind_id' => Expense::livingExpenses()->value,
+            'payment_frequency' => 'Testingly',
+            'payment_amount' => 1000,
+        ]);
+
+        $response = $this
+            ->postJson(route('run-service', 'application-summary'), [
+                'data' => [
+                    'application' => $application->guid,
+                ],
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertOk();
+
+        $this->assertEqualsCanonicalizing([
+            'selected-lender-logo' => 'lender-logo-angle',
+            'budgeted-payment-amount' => 100,
+            'actual-required-loan-amount' => 35000,
+            'actual-payment-frequency' => 'Monthly',
+            'actual-term-months' => 60,
+            'actual-monthly-payments' => 29000,
+            'actual-payment-terms' => 'In Arrears',
+            'actual-balloon' => 2000,
+            'actual-base-rate' => 6.53,
+            'actual-customer-rate' => 9.36,
+            'actual-broker-commission-inc-gst' => 1654,
+            'actual-bank-fees' => 123,
+            'actual-broker-fee' => 990,
+        ], $response->json('loan-details'));
     }
 }
