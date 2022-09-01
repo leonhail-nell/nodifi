@@ -55,7 +55,7 @@ trait SocietyOne
     public function getNonBorrowerSpouse($people)
     {
         foreach ($people as $person) {
-            if ($person->isNonBorrorwer()) {
+            if ($person->isNonBorrower()) {
                 return $person;
             }
         }
@@ -200,8 +200,7 @@ trait SocietyOne
                             
                             foreach ($liability->people as $key => $person) {
                                 
-                                if ($person->isNonBorrorwer()) {
-
+                                if ($person->isNonBorrower()) {
                                     $jointMortgage = true;
                                 } 
                             }

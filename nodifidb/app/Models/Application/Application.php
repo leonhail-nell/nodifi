@@ -707,7 +707,7 @@ class Application extends Model
                 (! is_null($this->primaryBusiness()) ? 'businesses' : null);
     }
 
-    public function getNonBorrorwer()
+    public function getNonBorrower(): ?Person
     {
         $people = $this->people()->get();
         foreach ($people as $person) {
@@ -727,7 +727,7 @@ class Application extends Model
             if ($name) {
                 $people = $this->people()->with('parentParts')->get();
                 foreach ($people as $person) {
-                    if (($person->isNonPrimaryApplicant() || $person->isNonBorrorwer()) && $person->name()) {
+                    if (($person->isNonPrimaryApplicant() || $person->isNonBorrower()) && $person->name()) {
                         $name .= ' and '.$person->name();
                     }
                 }
