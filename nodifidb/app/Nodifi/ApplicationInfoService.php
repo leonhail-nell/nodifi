@@ -53,12 +53,12 @@ abstract class ApplicationInfoService extends Service
         return ['total-commission' => number_format($totalCommission, 2, '.', '')];
     }
     
-    public function totalGeneralExpenses(): array
+    public function totalGeneralExpenses(): float
     {
         return $this->getTotalExpenses($this->application->expenses()->has('kind')->doesnthave('liabilities')->get());
     }
 
-    public function totalFinancialExpenses(): array
+    public function totalFinancialExpenses(): float
     {
         return $this->getTotalExpenses($this->application->expenses()->has('kind')
                                             ->whereHas('liabilities', fn ($query) => $query->has('kind'))
