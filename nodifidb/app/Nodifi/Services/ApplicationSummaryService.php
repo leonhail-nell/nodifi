@@ -19,13 +19,13 @@ class ApplicationSummaryService extends Service
 
     protected function runService()
     {
-        $this->application = Application::where('guid', $this->data('data.application'))->firstOrFail();
+        $this->application = Application::with('loan')->where('guid', $this->data('data.application'))->firstOrFail();
         $this->loan = $this->application->loan;
 
         abort_unless(
             $this->application->accessible('update'),
             403,
-            'Forbidden Access. You cannot run this service. You do not own nor have access to this application.'
+            'Forbidden Access. You cannot run this service. You do not have access to this application.'
         );
 
         $keyInfo = $this->getResourceSummary($this->application, [
@@ -40,18 +40,18 @@ class ApplicationSummaryService extends Service
         $keyInfo = array_merge($keyInfo, ['total-commission' => $this->getTotalCommission($this->loan)]);
 
         $loanDetails = $this->getResourceSummary($this->loan, [
-                'actual-required-loan-amount',
-                'actual-base-rate',
-                'actual-payment-frequency',
-                'actual-broker-fee',
-                'actual-customer-rate',
-                'budgeted-payment-amount',
-                'actual-term-months',
-                'actual-bank-fees',
-                'actual-broker-commission-inc-gst',
-                'actual-monthly-payments',
-                'actual-balloon',
-                'actual-payment-terms',
+            'actual-required-loan-amount',
+            'actual-base-rate',
+            'actual-payment-frequency',
+            'actual-broker-fee',
+            'actual-customer-rate',
+            'budgeted-payment-amount',
+            'actual-term-months',
+            'actual-bank-fees',
+            'actual-broker-commission-inc-gst',
+            'actual-monthly-payments',
+            'actual-balloon',
+            'actual-payment-terms',
         ]);
 
         $lender = Lender::fromQuoteAlgorithmSlug(data_get($this->loan, 'selected_lender_quote_algorithm_slug'));
