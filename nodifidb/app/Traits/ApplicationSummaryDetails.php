@@ -29,9 +29,10 @@ trait ApplicationSummaryDetails
      */
     public function getResourceSummary(Model $resource, array $fieldsToFetch): array
     {
-        return collect($resource)->mapWithKeys(fn ($value, $key) => [Str::kebab(Str::camel($key)) => $value])
-                        ->only($fieldsToFetch)
-                        ->toArray();
+        return collect($resource)
+            ->mapWithKeys(fn ($value, $key) => [Str::kebab(Str::camel($key)) => $value])
+            ->only($fieldsToFetch)
+            ->toArray();
     }
 
     /**
