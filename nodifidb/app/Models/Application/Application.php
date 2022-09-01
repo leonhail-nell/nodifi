@@ -709,12 +709,7 @@ class Application extends Model
 
     public function getNonBorrower(): ?Person
     {
-        $people = $this->people()->get();
-        foreach ($people as $person) {
-            if ($person->isNonBorrorwer()) {
-                return $person;
-            }
-        }
+        return $this->people->first->isNonBorrower();
     }
 
     public function applicationName()
