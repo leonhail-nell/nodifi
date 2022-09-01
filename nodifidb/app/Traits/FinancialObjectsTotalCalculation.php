@@ -4,7 +4,6 @@ namespace App\Traits;
 
 use App\Models\Application\Loan;
 use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 
 /**
@@ -12,7 +11,7 @@ use Illuminate\Support\Str;
  * All functions are re-usable. Please be aware when updating.
  * Please global search for any other uses this trait.
  */
-trait ApplicationSummaryDetails
+trait FinancialObjectsTotalCalculation
 {
     /**
      * Frequency value in years then divide into 12 to get the monthly value.
@@ -23,16 +22,6 @@ trait ApplicationSummaryDetails
         'Fortnightly' => 26,
         'Weekly' => 52,
     ];
-
-    /**
-     * Attribute list of a resource with kebab-case field keys.
-     */
-    public function getResourceSummary(Model $resource, array $fieldsToFetch): array
-    {
-        return collect($resource)->mapWithKeys(fn ($value, $key) => [Str::kebab(Str::camel($key)) => $value])
-                        ->only($fieldsToFetch)
-                        ->toArray();
-    }
 
     /**
      * Total current/secondary income.
@@ -74,7 +63,7 @@ trait ApplicationSummaryDetails
             return $paymentAmount;
         }
 
-        if (in_array($frequency, array_keys($this->frequencies))) {
+        if (isset($this->frequencies[$frequency])) {
             return ($paymentAmount * $this->frequencies[$frequency]) / 12;
         }
 

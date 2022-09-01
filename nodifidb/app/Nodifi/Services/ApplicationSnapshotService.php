@@ -5,7 +5,7 @@ namespace App\Nodifi\Services;
 use Illuminate\Support\Str;
 use Illuminate\Support\Collection;
 use Illuminate\Database\Eloquent\Model;
-use App\Traits\ApplicationSummaryDetails;
+use App\Traits\FinancialObjectsTotalCalculation;
 use App\Nodifi\Service;
 use App\Models\Application\Loan;
 use App\Models\Application\Lender;
@@ -14,7 +14,7 @@ use App\Http\Helpers\LeadRelatedDataHelpers;
 
 class ApplicationSnapshotService extends Service
 {
-    use ApplicationSummaryDetails;
+    use FinancialObjectsTotalCalculation;
 
     protected $name = 'application-snapshot';
 

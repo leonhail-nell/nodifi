@@ -2,32 +2,16 @@
 
 namespace App\Nodifi\Services;
 
-use App\Models\Application\Application;
+use App\Nodifi\ApplicationInfoService;
 use App\Models\Application\Lender;
-use App\Models\Application\Loan;
-use App\Nodifi\Service;
-use App\Traits\ApplicationSummaryDetails;
+use App\Models\Application\Application;
 
-class ApplicationSummaryService extends Service
+class ApplicationSummaryService extends ApplicationInfoService
 {
-    use ApplicationSummaryDetails;
-
     protected $name = 'application-summary';
 
-    public ?Application $application;
-    public ?Loan $loan;
-
-    protected function runService()
+    protected function setResponseData()
     {
-        $this->application = Application::where('guid', $this->data('data.application'))->firstOrFail();
-        $this->loan = $this->application->loan;
-
-        abort_unless(
-            $this->application->accessible('update'),
-            403,
-            'Forbidden Access. You cannot run this service. You do not own nor have access to this application.'
-        );
-
         $keyInfo = $this->getResourceSummary($this->application, [
             'submitted-to-assister-date',
             'approval-date',
@@ -64,36 +48,7 @@ class ApplicationSummaryService extends Service
         ];
 
         if ($this->application->isConsumer()) {
-            $totalIncome = $this->application->people()->get()->mapWithKeys(function ($item) {
-                return [$item->first_name.' '.$item->last_name => $this->getTotalIncome($item->incomes()->has('kind')->get())];
-            })->slice(0, 2)->toArray();
-
-            $this->responseData['finance-position'] = [
-                    'servicing' => [
-                        'total-income' => $totalIncome,
-                        'total-expenses' => [
-                            'general-expense' => $this->totalGeneralExpenses(),
-                            'financial-expense' => $this->totalFinancialExpenses(),
-                        ],
-                        'total-surplus' => data_get($this->application, 'loan.actual_monthly_payments') ?: 0,
-                    ],
-                    'asset-position' => [
-                        'total-assets' => $this->getTotalAssets($this->application->assets()->has('kind')->get()),
-                        'total-liabilities' => $this->getTotalLiabilities($this->application->liabilities()->has('kind')->get()),
-                    ],
-                ];
+            $this->responseData['finance-position'] = $this->getFinancePosition();
         }
-    }
-
-    private function totalGeneralExpenses()
-    {
-        return $this->getTotalExpenses($this->application->expenses()->has('kind')->doesnthave('liabilities')->get());
-    }
-
-    private function totalFinancialExpenses()
-    {
-        return $this->getTotalExpenses($this->application->expenses()->has('kind')
-                                            ->whereHas('liabilities', fn ($query) => $query->has('kind'))
-                                            ->get());
     }
 }
