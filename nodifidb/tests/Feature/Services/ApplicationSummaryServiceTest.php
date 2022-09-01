@@ -174,6 +174,8 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
 
         $application->people()->save(FactoryHelpers::factory('people')->make());
 
+        $this->assertSame(3, $application->people()->count());
+
         $response = $this
             ->postJson(route('run-service', 'application-summary'), [
                 'data' => [
