@@ -2,28 +2,28 @@
 <code>
 {
 	"key-information": {
-		"credit-officer-name": "Test Credit Officer Name",
-		"settlement-officer-name": "Test Settlement Officer Name",
-		"settlement-date": "2022-07-23",
-		"approval-date": "2022-08-23",
-		"submitted-to-assister-date": "2022-08-23",
-		"updated-at": "2022-08-25",
-		"total-commission": 2644
+		"credit-officer-name": "Test Commercial Officer Name",
+		"settlement-officer-name": "Test Commercial Settlement Name",
+		"settlement-date": "2021-04-26",
+		"approval-date": "2021-06-20",
+		"submitted-to-assister-date": "2021-05-26",
+		"updated-at": "2022-08-17 09:58:37",
+		"total-commission": "2229.00"
 	},
 	"loan-details": {
-		"selected-lender-logo": "lender-logo-nowfinance",
-		"budgeted-payment-amount": 100,
-		"actual-required-loan-amount": 35000,
+		"selected-lender-logo": "lender-logo-latitude",
+		"budgeted-payment-amount": null,
+		"actual-required-loan-amount": "64000.00",
 		"actual-payment-frequency": "Monthly",
 		"actual-term-months": 60,
-		"actual-monthly-payments": 43033.33,
+		"actual-monthly-payments": "4321.00",
 		"actual-payment-terms": "In Arrears",
-		"actual-balloon": 2000,
-		"actual-base-rate": 6.53,
-		"actual-customer-rate": 9.36,
-		"actual-broker-commission-inc-gst": 1654,
-		"actual-bank-fees": 0,
-		"actual-broker-fee": 990
+		"actual-balloon": "10000.00",
+		"actual-base-rate": "5.62",
+		"actual-customer-rate": "1.30",
+		"actual-broker-commission-inc-gst": "1234.00",
+		"actual-bank-fees": "542.00",
+		"actual-broker-fee": "995.00"
 	}
 }
 </code>
