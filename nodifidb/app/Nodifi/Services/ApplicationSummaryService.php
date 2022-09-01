@@ -25,7 +25,7 @@ class ApplicationSummaryService extends Service
         abort_unless(
             $this->application->accessible('update'),
             403,
-            'Forbidden Access. You cannot run this service. You do not own nor have access to this application.'
+            'Forbidden Access. You cannot run this service. You do not have access to this application.'
         );
 
         $keyInfo = $this->getResourceSummary($this->application, [
