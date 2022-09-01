@@ -30,7 +30,12 @@ trait ApplicationSummaryDetails
     public function getResourceSummary(Model $resource, array $fieldsToFetch): array
     {
         return collect($resource)
-            ->mapWithKeys(fn ($value, $key) => [Str::kebab(Str::camel($key)) => $value])
+            ->mapWithKeys(function ($value, $key){
+                if(is_double($value)){
+                    $value = number_format($value, 2, '.', '');
+                }
+                return [Str::kebab(Str::camel($key)) => $value];
+            })
             ->only($fieldsToFetch)
             ->toArray();
     }

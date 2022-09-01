@@ -36,8 +36,10 @@ class ApplicationSummaryService extends Service
             'credit-officer-name',
             'settlement-officer-name',
         ]);
+        
+        $totalCommission = $this->getTotalCommission($this->loan);
 
-        $keyInfo = array_merge($keyInfo, ['total-commission' => $this->getTotalCommission($this->loan)]);
+        $keyInfo = array_merge($keyInfo, ['total-commission' => number_format($totalCommission, 2, '.', '')]);
 
         $loanDetails = $this->getResourceSummary($this->loan, [
             'actual-required-loan-amount',
@@ -65,21 +67,28 @@ class ApplicationSummaryService extends Service
 
         if ($this->application->isConsumer()) {
             $totalIncome = $this->application->people()->get()->mapWithKeys(function ($item) {
-                return [$item->first_name.' '.$item->last_name => $this->getTotalIncome($item->incomes()->has('kind')->get())];
+                $income = $this->getTotalIncome($item->incomes()->has('kind')->get());
+                return [$item->first_name.' '.$item->last_name => number_format($income, 2, '.', '')];
             })->slice(0, 2)->toArray();
+            
+            $totalAssets = $this->getTotalAssets($this->application->assets()->has('kind')->get());
+            $totalLiabilities = $this->getTotalLiabilities($this->application->liabilities()->has('kind')->get());
+            $totalNetPosition = ($totalAssets - $totalLiabilities);
+            $totalSurplus = data_get($this->application, 'loan.actual_monthly_payments') ?: 0;
 
             $this->responseData['finance-position'] = [
                     'servicing' => [
                         'total-income' => $totalIncome,
                         'total-expenses' => [
-                            'general-expense' => $this->totalGeneralExpenses(),
-                            'financial-expense' => $this->totalFinancialExpenses(),
+                            'general-expense' => number_format($this->totalGeneralExpenses(), 2, '.', ''),
+                            'financial-expense' => number_format($this->totalFinancialExpenses(), 2, '.', ''),
                         ],
-                        'total-surplus' => data_get($this->application, 'loan.actual_monthly_payments') ?: 0,
+                        'total-surplus' => number_format($totalSurplus, 2, '.', ''),
                     ],
                     'asset-position' => [
-                        'total-assets' => $this->getTotalAssets($this->application->assets()->has('kind')->get()),
-                        'total-liabilities' => $this->getTotalLiabilities($this->application->liabilities()->has('kind')->get()),
+                        'total-assets' => number_format($totalAssets, 2, '.', ''),
+                        'total-liabilities' => number_format($totalLiabilities, 2, '.', ''),
+                        'total-net-position' => number_format($totalNetPosition, 2, '.', ''),
                     ],
                 ];
         }
