@@ -115,7 +115,7 @@
 						</tr>
 						<tr>
 							<td><span class="resource-attribute"><code>actual-total-commission</code></span></td>
-							<td><span class="resource-value"><code>double</code></span></td>
+							<td><span class="resource-value"><code>string</code></span></td>
 							<td><span class="resource-description">Combination of <code>loans.actual_broker_fee</code> and <code>loans.actual_broker_commission_inc_gst</code>.</span></td>
 						</tr>
 					</tbody>
@@ -141,12 +141,12 @@
 						</tr>
 						<tr>
 							<td><span class="resource-attribute"><code>actual-required-loan-amount</code></span></td>
-							<td><span class="resource-value"><code>double</code></span></td>
+							<td><span class="resource-value"><code>string</code></span></td>
 							<td><span class="resource-description">Actual required loan amount.</span></td>
 						</tr>
 						<tr>
 							<td><span class="resource-attribute"><code>actual-base-rate</code></span></td>
-							<td><span class="resource-value"><code>double</code></span></td>
+							<td><span class="resource-value"><code>string</code></span></td>
 							<td><span class="resource-description">Actual base rate.</span></td>
 						</tr>
 						<tr>
@@ -156,17 +156,17 @@
 						</tr>
 						<tr>
 							<td><span class="resource-attribute"><code>actual-broker-fee</code></span></td>
-							<td><span class="resource-value"><code>double</code></span></td>
+							<td><span class="resource-value"><code>string</code></span></td>
 							<td><span class="resource-description">Actual broker fee.</span></td>
 						</tr>
 						<tr>
 							<td><span class="resource-attribute"><code>actual-customer-rate</code></span></td>
-							<td><span class="resource-value"><code>double</code></span></td>
+							<td><span class="resource-value"><code>string</code></span></td>
 							<td><span class="resource-description">Actual customer rate.</span></td>
 						</tr>
 						<tr>
 							<td><span class="resource-attribute"><code>budgeted-payment-amount</code></span></td>
-							<td><span class="resource-value"><code>double</code></span></td>
+							<td><span class="resource-value"><code>string</code></span></td>
 							<td><span class="resource-description">Budgeted payment amount.</span></td>
 						</tr>
 						<tr>
@@ -176,22 +176,22 @@
 						</tr>
 						<tr>
 							<td><span class="resource-attribute"><code>actual-bank-fees</code></span></td>
-							<td><span class="resource-value"><code>double</code></span></td>
+							<td><span class="resource-value"><code>string</code></span></td>
 							<td><span class="resource-description">Actual bank fees.</span></td>
 						</tr>
 						<tr>
 							<td><span class="resource-attribute"><code>actual-broker-commission-inc-gst</code></span></td>
-							<td><span class="resource-value"><code>double</code></span></td>
+							<td><span class="resource-value"><code>string</code></span></td>
 							<td><span class="resource-description">Actual broker commission.</span></td>
 						</tr>
 						<tr>
 							<td><span class="resource-attribute"><code>actual-monthly-payments</code></span></td>
-							<td><span class="resource-value"><code>double</code></span></td>
+							<td><span class="resource-value"><code>string</code></span></td>
 							<td><span class="resource-description">Actual monthly payments.</span></td>
 						</tr>
 						<tr>
 							<td><span class="resource-attribute"><code>actual-balloon</code></span></td>
-							<td><span class="resource-value"><code>double</code></span></td>
+							<td><span class="resource-value"><code>string</code></span></td>
 							<td><span class="resource-description">Actual balloon amount.</span></td>
 						</tr>
 					</tbody>
@@ -226,12 +226,12 @@
 						</tr>
 						<tr>
 							<td><span class="resource-attribute"><code>{Primary Applicant's name}</code></span></td>
-							<td><span class="resource-value"><code>double</code></span></td>
+							<td><span class="resource-value"><code>string</code></span></td>
 							<td><span class="resource-description">Sum of all current and secondary <code>incomes</code> of primay applicant.</span></td>
 						</tr>
 						<tr>
 							<td><span class="resource-attribute"><code>{Secondary/Spouse Applicant's name}</code></span></td>
-							<td><span class="resource-value"><code>double</code></span></td>
+							<td><span class="resource-value"><code>string</code></span></td>
 							<td><span class="resource-description">Sum of all current and secondary <code>incomes</code> of secondary/spouse applicant.</span></td>
 						</tr>
 						<tr>
@@ -241,17 +241,17 @@
 						</tr>
 						<tr>
 							<td><span class="resource-attribute"><code>general-expenses</code></span></td>
-							<td><span class="resource-value"><code>double</code></span></td>
+							<td><span class="resource-value"><code>string</code></span></td>
 							<td><span class="resource-description">Sum of all living expenses and <strong>monthly</strong> <code>expenses</code> <strong>without</strong> related <code>liabilities</code>.</span></td>
 						</tr>
 						<tr>
 							<td><span class="resource-attribute"><code>financial-expenses</code></span></td>
-							<td><span class="resource-value"><code>double</code></span></td>
+							<td><span class="resource-value"><code>string</code></span></td>
 							<td><span class="resource-description">Sum of all <code>expenses</code> <strong>with</strong> related <code>liabilities</code>.</span></td>
 						</tr>
 						<tr>
 							<td><span class="resource-attribute"><code>total-surplus</code></span></td>
-							<td><span class="resource-value"><code>double</code></span></td>
+							<td><span class="resource-value"><code>string</code></span></td>
 							<td><span class="resource-description">Total incomes of both primary and secondary/spouse applicant.</span></td>
 						</tr>
 						<tr>
@@ -261,13 +261,18 @@
 						</tr>
 						<tr>
 							<td><span class="resource-attribute"><code>total-assets</code></span></td>
-							<td><span class="resource-value"><code>double</code></span></td>
+							<td><span class="resource-value"><code>string</code></span></td>
 							<td><span class="resource-description">Sum of all <code>assets</code> value.</span></td>
 						</tr>
 						<tr>
 							<td><span class="resource-attribute"><code>total-liabilities</code></span></td>
-							<td><span class="resource-value"><code>double</code></span></td>
+							<td><span class="resource-value"><code>string</code></span></td>
 							<td><span class="resource-description">Sum of all <code>liabilities</code> amount owing <strong>with no</strong> to be paid out.</span></td>
+						</tr>
+						<tr>
+							<td><span class="resource-attribute"><code>total-net-position</code></span></td>
+							<td><span class="resource-value"><code>string</code></span></td>
+							<td><span class="resource-description">Difference of <code>total-assets</code> and <code>total-liabilities</code>.</span></td>
 						</tr>
 					</tbody>
 				</table>
