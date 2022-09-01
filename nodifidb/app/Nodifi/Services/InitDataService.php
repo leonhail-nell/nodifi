@@ -395,23 +395,22 @@ class InitDataService extends Service
     private function getUrlFlowSlug(string $slug): string
     {
         $config = config('nodifi-api-service-init-data');
+        $default = $this->getDefaultFlow($slug, $config);
+
+        abort_unless(data_get($config, "flow_group.{$slug}"), 422);
 
         if ($this->isAsset()) {
-            return $config['flow_group'][$slug]['asset'] ?? $this->getDefaultFlow($slug, $config);
+            return data_get($config, "flow_group.{$slug}.asset", $default);
         }
 
-        return $this->getDefaultFlow($slug, $config);
+        return $default;
     }
 
     private function getDefaultFlow(string $slug, array $config): ?string
     {
-        $tenant = getCurrentTenantSubDomain();
-        $defaultFlow = data_get($config['flow_group'], "{$slug}.default");
-        $flow = data_get($config['flow_group'], "{$slug}.{$tenant}", $defaultFlow);
-
-        if (!$flow) abort('422');
-
-        return $flow;
+        return with(getCurrentTenantSubDomain(), function (string $tenant) use ($config, $slug): ?string {
+            return data_get($config, "flow_group.{$slug}.{$tenant}") ?: data_get($config, "flow_group.{$slug}.default");
+        });
     }
 
     private function getFlowConfig(string $flowSlug): ?Flow
