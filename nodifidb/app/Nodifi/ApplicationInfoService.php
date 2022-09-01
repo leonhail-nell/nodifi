@@ -17,8 +17,6 @@ abstract class ApplicationInfoService extends Service
     public ?Application $application;
     public ?Loan $loan;
 
-    public array $data;
-
     abstract protected function setResponseData();
 
     protected function runService()
@@ -38,17 +36,29 @@ abstract class ApplicationInfoService extends Service
     
     public function getResourceSummary(Model $resource, array $fieldsToFetch): array
     {
-        return collect($resource)->mapWithKeys(fn ($value, $key) => [Str::kebab(Str::camel($key)) => $value])
-                        ->only($fieldsToFetch)
-                        ->toArray();
+        return collect($resource)
+                ->mapWithKeys(function ($value, $key){
+                    if(is_double($value)){
+                        $value = number_format($value, 2, '.', '');
+                    }
+                    return [Str::kebab(Str::camel($key)) => $value];
+                })
+                ->only($fieldsToFetch)
+                ->toArray();
     }
     
-    public function totalGeneralExpenses()
+    public function totalCommission(): array
+    {
+        $totalCommission = $this->getTotalCommission($this->loan);
+        return ['total-commission' => number_format($totalCommission, 2, '.', '')];
+    }
+    
+    public function totalGeneralExpenses(): array
     {
         return $this->getTotalExpenses($this->application->expenses()->has('kind')->doesnthave('liabilities')->get());
     }
 
-    public function totalFinancialExpenses()
+    public function totalFinancialExpenses(): array
     {
         return $this->getTotalExpenses($this->application->expenses()->has('kind')
                                             ->whereHas('liabilities', fn ($query) => $query->has('kind'))
@@ -58,22 +68,35 @@ abstract class ApplicationInfoService extends Service
     public function getFinancePosition(): array
     {
         $totalIncome = $this->application->people()->get()->mapWithKeys(function ($item) {
-            return [$item->first_name.' '.$item->last_name => $this->getTotalIncome($item->incomes()->has('kind')->get())];
+            $income = $this->getTotalIncome($item->incomes()->has('kind')->get());
+            return [$item->first_name.' '.$item->last_name => number_format($income, 2, '.', '')];
         })->slice(0, 2)->toArray();
+        
+        $totalAssets = $this->getTotalAssets($this->application->assets()->has('kind')->get());
+        $totalLiabilities = $this->getTotalLiabilities($this->application->liabilities()->has('kind')->get());
+        $totalNetPosition = ($totalAssets - $totalLiabilities);
+        $totalSurplus = data_get($this->application, 'loan.actual_monthly_payments') ?: 0;    
         
         return [
             'servicing' => [
                 'total-income' => $totalIncome,
                 'total-expenses' => [
-                    'general-expense' => $this->totalGeneralExpenses(),
-                    'financial-expense' => $this->totalFinancialExpenses(),
+                    'general-expense' => number_format($this->totalGeneralExpenses(), 2, '.', ''),
+                    'financial-expense' => number_format($this->totalFinancialExpenses(), 2, '.', ''),
                 ],
-                'total-surplus' => data_get($this->application, 'loan.actual_monthly_payments') ?: 0,
+                'total-surplus' => number_format($totalSurplus, 2, '.', ''),
             ],
             'asset-position' => [
-                'total-assets' => $this->getTotalAssets($this->application->assets()->has('kind')->get()),
-                'total-liabilities' => $this->getTotalLiabilities($this->application->liabilities()->has('kind')->get()),
+                'total-assets' => number_format($totalAssets, 2, '.', ''),
+                'total-liabilities' => number_format($totalLiabilities, 2, '.', ''),
+                'total-net-position' => number_format($totalNetPosition, 2, '.', ''),
             ],
         ];
+    }
+    
+    public function selectedLenderLogo(): array
+    {
+        $lender = Lender::fromQuoteAlgorithmSlug(data_get($this->loan, 'selected_lender_quote_algorithm_slug'));
+        return ['selected-lender-logo' => data_get($lender, 'logo')];
     }
 }

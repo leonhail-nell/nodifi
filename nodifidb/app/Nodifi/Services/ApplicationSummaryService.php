@@ -3,7 +3,6 @@
 namespace App\Nodifi\Services;
 
 use App\Nodifi\ApplicationInfoService;
-use App\Models\Application\Lender;
 use App\Models\Application\Application;
 
 class ApplicationSummaryService extends ApplicationInfoService
@@ -21,9 +20,7 @@ class ApplicationSummaryService extends ApplicationInfoService
             'settlement-officer-name',
         ]);
         
-        $totalCommission = $this->getTotalCommission($this->loan);
-
-        $keyInfo = array_merge($keyInfo, ['total-commission' => number_format($totalCommission, 2, '.', '')]);
+        $keyInfo = array_merge($keyInfo, $this->totalCommission());
 
         $loanDetails = $this->getResourceSummary($this->loan, [
             'actual-required-loan-amount',
@@ -40,9 +37,7 @@ class ApplicationSummaryService extends ApplicationInfoService
             'actual-payment-terms',
         ]);
 
-        $lender = Lender::fromQuoteAlgorithmSlug(data_get($this->loan, 'selected_lender_quote_algorithm_slug'));
-
-        $loanDetails = array_merge(['selected-lender-logo' => data_get($lender, 'logo')], $loanDetails);
+        $loanDetails = array_merge($this->selectedLenderLogo(), $loanDetails);
 
         $this->responseData = [
             'key-information' => $keyInfo,

@@ -5,33 +5,15 @@ namespace App\Nodifi\Services;
 use Illuminate\Support\Str;
 use Illuminate\Support\Collection;
 use Illuminate\Database\Eloquent\Model;
-use App\Traits\FinancialObjectsTotalCalculation;
-use App\Nodifi\Service;
-use App\Models\Application\Loan;
-use App\Models\Application\Lender;
-use App\Models\Application\Application;
+use App\Nodifi\ApplicationInfoService;
 use App\Http\Helpers\LeadRelatedDataHelpers;
 
-class ApplicationSnapshotService extends Service
+class ApplicationSnapshotService extends ApplicationInfoService
 {
-    use FinancialObjectsTotalCalculation;
-
     protected $name = 'application-snapshot';
 
-    public ?Application $application;
-    public ?Loan $loan;
-
-    protected function runService()
+    protected function setResponseData()
     {
-        $this->application = Application::where('guid', $this->data('data.application'))->firstOrFail();
-        $this->loan = $this->application->loan;
-
-        abort_unless(
-            $this->application->accessible('update'),
-            403,
-            'Forbidden Access. You cannot run this service. You do not own nor have access to this application.'
-        );
-
         $this->responseData = $this->otherDetails();
 
         $partnerSelection = $this->getResourceSummary($this->loan, [
@@ -43,8 +25,8 @@ class ApplicationSnapshotService extends Service
             'quoted-monthly-payments',
             'quoted-balloon',
         ]);
-
-        $partnerSelection = array_merge($partnerSelection, ['total-commission' => $this->getTotalCommission($this->loan)]);
+        
+        $partnerSelection = array_merge($partnerSelection, $this->totalCommission());
 
         $actualSelection = $this->getResourceSummary($this->loan, [
                 'actual-required-loan-amount',
@@ -55,9 +37,7 @@ class ApplicationSnapshotService extends Service
                 'actual-balloon',
         ]);
 
-        $lender = Lender::fromQuoteAlgorithmSlug(data_get($this->loan, 'selected_lender_quote_algorithm_slug'));
-
-        $actualSelection = array_merge(['selected-lender-logo' => data_get($lender, 'logo')], $actualSelection);
+        $actualSelection = array_merge($this->selectedLenderLogo(), $actualSelection);
 
         $this->responseData = array_merge($this->responseData, [
             'partner-selection' => $partnerSelection,
@@ -70,19 +50,7 @@ class ApplicationSnapshotService extends Service
             $this->responseData['role-tree'] = $this->getRoleTree();
         }
     }
-
-    private function totalGeneralExpenses()
-    {
-        return $this->getTotalExpenses($this->application->expenses()->has('kind')->doesnthave('liabilities')->get());
-    }
-
-    private function totalFinancialExpenses()
-    {
-        return $this->getTotalExpenses($this->application->expenses()->has('kind')
-                                            ->whereHas('liabilities', fn ($query) => $query->has('kind'))
-                                            ->get());
-    }
-
+    
     private function otherDetails(): array
     {
         return[
@@ -93,28 +61,6 @@ class ApplicationSnapshotService extends Service
         ];
     }
     
-    private function getFinancePosition(): array
-    {
-        $totalIncome = $this->application->people()->get()->mapWithKeys(function ($item) {
-            return [$item->first_name.' '.$item->last_name => $this->getTotalIncome($item->incomes()->has('kind')->get())];
-        })->slice(0, 2)->toArray();
-        
-        return [
-            'servicing' => [
-                'total-income' => $totalIncome,
-                'total-expenses' => [
-                    'general-expense' => $this->totalGeneralExpenses(),
-                    'financial-expense' => $this->totalFinancialExpenses(),
-                ],
-                'total-surplus' => data_get($this->application, 'loan.actual_monthly_payments') ?: 0,
-            ],
-            'asset-position' => [
-                'total-assets' => $this->getTotalAssets($this->application->assets()->has('kind')->get()),
-                'total-liabilities' => $this->getTotalLiabilities($this->application->liabilities()->has('kind')->get()),
-            ],
-        ];
-    }
-
     private function getRoleTree(): array
     {
         $primaryApplicant = data_get($this->application, 'calculation.primary_applicant_type');
