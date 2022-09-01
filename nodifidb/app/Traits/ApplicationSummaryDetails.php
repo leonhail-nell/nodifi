@@ -74,7 +74,7 @@ trait ApplicationSummaryDetails
             return $paymentAmount;
         }
 
-        if (in_array($frequency, array_keys($this->frequencies))) {
+        if (isset($this->frequencies[$frequency])) {
             return ($paymentAmount * $this->frequencies[$frequency]) / 12;
         }
 
