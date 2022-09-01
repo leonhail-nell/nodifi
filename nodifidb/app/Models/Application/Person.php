@@ -256,7 +256,7 @@ class Person extends Model
         return false;
     }
 
-    public function isNonBorrorwer()
+    public function isNonBorrower()
     {
         $part = $this->parentParts()->first();
         if (! $part) { // added checking if part is existing

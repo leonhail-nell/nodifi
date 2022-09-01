@@ -20,22 +20,24 @@ class ApplicationSummaryService extends ApplicationInfoService
             'credit-officer-name',
             'settlement-officer-name',
         ]);
+        
+        $totalCommission = $this->getTotalCommission($this->loan);
 
-        $keyInfo = array_merge($keyInfo, ['total-commission' => $this->getTotalCommission($this->loan)]);
+        $keyInfo = array_merge($keyInfo, ['total-commission' => number_format($totalCommission, 2, '.', '')]);
 
         $loanDetails = $this->getResourceSummary($this->loan, [
-                'actual-required-loan-amount',
-                'actual-base-rate',
-                'actual-payment-frequency',
-                'actual-broker-fee',
-                'actual-customer-rate',
-                'budgeted-payment-amount',
-                'actual-term-months',
-                'actual-bank-fees',
-                'actual-broker-commission-inc-gst',
-                'actual-monthly-payments',
-                'actual-balloon',
-                'actual-payment-terms',
+            'actual-required-loan-amount',
+            'actual-base-rate',
+            'actual-payment-frequency',
+            'actual-broker-fee',
+            'actual-customer-rate',
+            'budgeted-payment-amount',
+            'actual-term-months',
+            'actual-bank-fees',
+            'actual-broker-commission-inc-gst',
+            'actual-monthly-payments',
+            'actual-balloon',
+            'actual-payment-terms',
         ]);
 
         $lender = Lender::fromQuoteAlgorithmSlug(data_get($this->loan, 'selected_lender_quote_algorithm_slug'));

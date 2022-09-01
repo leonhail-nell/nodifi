@@ -24,6 +24,7 @@ trait FinancialObjectsTotalCalculation
     ];
 
     /**
+>>>>>>> aee930f5a3794e1c349fe18e90584bcdb251ecc5:nodifidb/app/Traits/ApplicationSummaryDetails.php
      * Total current/secondary income.
      */
     public function getTotalIncome(Collection $incomes): float

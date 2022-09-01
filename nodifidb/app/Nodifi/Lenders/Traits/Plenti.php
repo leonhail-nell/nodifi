@@ -342,7 +342,7 @@ trait Plenti
     public function getNonBorrowerSpouse($people)
     {
         foreach ($people as $person) {
-            if ($person->isNonBorrorwer()) {
+            if ($person->isNonBorrower()) {
                 return $person;
             }
         }

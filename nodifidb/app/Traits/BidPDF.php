@@ -28,7 +28,7 @@ trait BidPDF
                                         ->where('occupancy_situation', 'Current')
                                         ->first()->address()->first();
 
-            if ($person->isNonBorrorwer()) {
+            if ($person->isNonBorrower()) {
                 $borrower['non-borrower'][] = [
                             'firstname' => $person->first_name,
                             'lastname' => $person->last_name,
@@ -277,13 +277,13 @@ trait BidPDF
         $people = $application->people()->has('parentParts')->get();
 
         foreach ($people as $person) {
-            if (! $person->isNonBorrorwer()) {
+            if (! $person->isNonBorrower()) {
                 $occupancies = $person->occupancies()
                                   ->orderBy('start_date', 'desc')->get();
                 $incomes = $person->incomes()->get();
                 $name = $person->first_name.' '.$person->last_name;
 
-                $borrower[$name]['is_nonBorrower'] = $person->isNonBorrorwer();
+                $borrower[$name]['is_nonBorrower'] = $person->isNonBorrower();
                 $borrower[$name]['personal_details'] = [
                     'name' => $name,
                     'dob' => Helpers::getDateFormat($person->date_of_birth),
@@ -457,7 +457,7 @@ trait BidPDF
         $clients = [];
 
         foreach ($people as $person) {
-            if (! $person->isNonBorrorwer()) {
+            if (! $person->isNonBorrower()) {
                 array_push($clients, $person->first_name);
             }
         }
