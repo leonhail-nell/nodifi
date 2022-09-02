@@ -39,7 +39,7 @@ class ApplicationSummaryService extends Service
         
         $totalCommission = $this->getTotalCommission($this->loan);
 
-        $keyInfo = array_merge($keyInfo, ['total-commission' => number_format($totalCommission, 2, '.', '')]);
+        $keyInfo = array_merge($keyInfo, ['total-commission' => bcmul(1, $totalCommission, 2)]);
 
         $loanDetails = $this->summarise($this->loan, [
             'actual-required-loan-amount',
@@ -67,8 +67,9 @@ class ApplicationSummaryService extends Service
 
         if ($this->application->isConsumer()) {
             $totalIncome = $this->application->people()->get()->mapWithKeys(function ($item) {
-                $income = $this->getTotalIncome($item->incomes()->has('kind')->get());
-                return [$item->first_name.' '.$item->last_name => number_format($income, 2, '.', '')];
+                $income = $this->getTotalMonthlyIncome($item->incomes()->has('kind')->get());
+
+                return [$item->first_name.' '.$item->last_name => bcmul(1, $income, 2)];
             })->slice(0, 2)->toArray();
             
             $totalAssets = $this->getTotalAssets($this->application->assets()->has('kind')->get());
@@ -77,22 +78,20 @@ class ApplicationSummaryService extends Service
             $totalSurplus = data_get($this->application, 'loan.actual_monthly_payments') ?: 0;
 
             $this->responseData['finance-position'] = [
-                    'servicing' => [
-                        'total-income' => $totalIncome,
-                        'total-expenses' => [
-                            'general-expense' => number_format($this->totalGeneralExpenses(), 2, '.', ''),
-                            'financial-expense' => number_format($this->totalFinancialExpenses(), 2, '.', ''),
-                        ],
-                        'total-surplus' => number_format($totalSurplus, 2, '.', ''),
+                'servicing' => [
+                    'total-income' => $totalIncome,
+                    'total-expenses' => [
                         'general-expense' => bcmul(1, $this->totalMonthlyGeneralExpenses(), 2),
                         'financial-expense' => bcmul(1, $this->totalMonthlyFinancialExpenses(), 2),
                     ],
-                    'asset-position' => [
-                        'total-assets' => number_format($totalAssets, 2, '.', ''),
-                        'total-liabilities' => number_format($totalLiabilities, 2, '.', ''),
-                        'total-net-position' => number_format($totalNetPosition, 2, '.', ''),
-                    ],
-                ];
+                    'total-surplus' => bcmul(1, $totalSurplus, 2),
+                ],
+                'asset-position' => [
+                    'total-assets' => bcmul(1, $totalAssets, 2),
+                    'total-liabilities' => bcmul(1, $totalLiabilities, 2),
+                    'total-net-position' => bcmul(1, $totalNetPosition, 2),
+                ],
+            ];
         }
     }
 
