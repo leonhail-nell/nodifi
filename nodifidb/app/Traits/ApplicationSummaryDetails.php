@@ -5,6 +5,7 @@ namespace App\Traits;
 use App\Models\Application\Loan;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
+use App\Nodifi\Enum\Values\Frequency;
 use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Support\Collection;
 
@@ -15,16 +16,6 @@ use Illuminate\Support\Collection;
  */
 trait ApplicationSummaryDetails
 {
-    /**
-     * Frequency value in years then divide into 12 to get the monthly value.
-     * see getMonthlyValue function.
-     */
-    protected array $frequencies = [
-        'Annual' => 1,
-        'Fortnightly' => 26,
-        'Weekly' => 52,
-    ];
-
     /**
      * Attribute list of a resource with kebab-case field keys.
      */
@@ -68,19 +59,17 @@ trait ApplicationSummaryDetails
         return $loan->actual_broker_fee + $loan->actual_broker_commission_inc_gst;
     }
 
-    /**
-     * Convert the payment into Monthly.
-     */
-    private function getMonthlyValue(float $paymentAmount, string $frequency): float
+    private function getMonthlyValue(float $amount, string $frequency): float
     {
-        if ($frequency === 'Monthly') {
-            return $paymentAmount;
+        if (is_null($frequency = Frequency::tryFrom($frequency))) {
+            return 0;
         }
 
-        if (isset($this->frequencies[$frequency])) {
-            return ($paymentAmount * $this->frequencies[$frequency]) / 12;
+        // Daily values should be omitted
+        if ($frequency->isDaily()) {
+            return 0;
         }
 
-        return 0;
+        return ($amount * $frequency->annualMultiplier()) / 12;
     }
 }
