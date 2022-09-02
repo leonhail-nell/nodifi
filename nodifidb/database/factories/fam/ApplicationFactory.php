@@ -7,6 +7,8 @@ use App\Models\Application\Group;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
+use App\Nodifi\Enum\Values\Frequency;
+use App\Nodifi\Enum\Values\IncomeSituation;
 use App\Nodifi\Service;
 use App\Nodifi\Services\CalculateService;
 use Faker\Generator as Faker;
@@ -731,7 +733,7 @@ $factory
         $income = $application->incomes()->save(
             FactoryHelpers::factory('incomes')->make([
                 'kind_id' => null,
-                'income_situation' => 'Secondary',
+                'income_situation' => IncomeSituation::secondary()->value,
                 'net_monthly_amount' => 654,
             ])
         );
@@ -766,7 +768,7 @@ $factory
         $expense1 = $application->expenses()->save(
             FactoryHelpers::factory('expenses')->make([
                 'kind_id' => null,
-                'payment_frequency' => 'Monthly',
+                'payment_frequency' => Frequency::monthly()->value,
                 'payment_amount' => 1000,
                 'living_food_and_clothing'     => 100,
                 'living_transport'             => 100,
@@ -788,7 +790,7 @@ $factory
         $expense2 = $application->expenses()->save(
             FactoryHelpers::factory('expenses')->make([
                 'kind_id' => '11-11',
-                'payment_frequency' => 'Fortnightly',
+                'payment_frequency' => Frequency::fortnightly()->value,
                 'payment_amount' => 2000,
             ])
         );

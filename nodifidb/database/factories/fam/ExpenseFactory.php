@@ -4,6 +4,7 @@
 
 use App\Models\Application\Expense;
 use App\Nodifi\Enum\Kinds\Expense as ExpenseEnum;
+use App\Nodifi\Enum\Values\Frequency;
 use Faker\Generator as Faker;
 use Tests\Concerns\FactoryHelpers;
 
@@ -20,7 +21,7 @@ $factory->state(Expense::class, 'with-application', fn () => [
 
 $factory->state(Expense::class, 'living-expenses', fn () => [
     'kind_id' => ExpenseEnum::livingExpenses()->value,
-    'payment_frequency' => 'Monthly',
+    'payment_frequency' => Frequency::monthly()->value,
     'payment_amount' => 1000,
     'living_food_and_clothing'     => 100,
     'living_transport'             => 100,
@@ -36,25 +37,25 @@ $factory->state(Expense::class, 'living-expenses', fn () => [
 
 $factory->state(Expense::class, 'mortgage-investment', fn () => [
     'kind_id' => ExpenseEnum::mortgageInvestment()->value,
-    'payment_frequency' => 'Weekly',
+    'payment_frequency' => Frequency::weekly()->value,
     'payment_amount' => 2000,
 ]);
 
 $factory->state(Expense::class, 'credit-card', fn () => [
     'kind_id' => ExpenseEnum::creditCard()->value,
-    'payment_frequency' => 'Fortnightly',
+    'payment_frequency' => Frequency::fortnightly()->value,
     'payment_amount' => 2000,
 ]);
 
 $factory->state(Expense::class, 'fuel-card', fn () => [
     'kind_id' => ExpenseEnum::fuelCard()->value,
-    'payment_frequency' => 'Monthly',
+    'payment_frequency' => Frequency::monthly()->value,
     'payment_amount' => 5860,
 ]);
 
 $factory->state(Expense::class, 'fuel-card-daily-frequency', fn () => [
     'kind_id' => ExpenseEnum::fuelCard()->value,
-    'payment_frequency' => 'Daily',
+    'payment_frequency' => Frequency::daily()->value,
     'payment_amount' => 1234,
 ]);
 
