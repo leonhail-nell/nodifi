@@ -26,7 +26,7 @@ class ApplicationSnapshotService extends ApplicationInfoService
             'quoted-balloon',
         ]);
 
-        $partnerSelection = array_merge($partnerSelection, $this->totalCommission());
+        $partnerSelection = array_merge($partnerSelection, $this->totalCommission(['quoted_broker_fee','quoted_broker_commission_inc_gst']));
 
         $actualSelection = $this->summarise($this->loan, [
                 'actual-required-loan-amount',

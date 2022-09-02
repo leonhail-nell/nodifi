@@ -39,9 +39,11 @@ trait FinancialObjectsTotalCalculation
             ->sum('amount_owing');
     }
 
-    public function getTotalCommission(Loan $loan): float
+    public function getTotalCommission(Loan $loan, array $fieldsToSum): float
     {
-        return $loan->actual_broker_fee + $loan->actual_broker_commission_inc_gst;
+        return collect($loan->toArray())
+                ->when(! empty($fieldsToSum), fn (Collection $fields) => $fields->only($fieldsToSum))
+                ->sum();
     }
 
     private function getMonthlyValue(float $amount, string $frequency): float
