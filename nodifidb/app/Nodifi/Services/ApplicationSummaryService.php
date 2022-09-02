@@ -28,7 +28,7 @@ class ApplicationSummaryService extends Service
             'Forbidden Access. You cannot run this service. You do not have access to this application.'
         );
 
-        $keyInfo = $this->getResourceSummary($this->application, [
+        $keyInfo = $this->summarise($this->application, [
             'submitted-to-assister-date',
             'approval-date',
             'settlement-date',
@@ -41,7 +41,7 @@ class ApplicationSummaryService extends Service
 
         $keyInfo = array_merge($keyInfo, ['total-commission' => number_format($totalCommission, 2, '.', '')]);
 
-        $loanDetails = $this->getResourceSummary($this->loan, [
+        $loanDetails = $this->summarise($this->loan, [
             'actual-required-loan-amount',
             'actual-base-rate',
             'actual-payment-frequency',

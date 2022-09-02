@@ -6,6 +6,7 @@ use App\Models\Application\Loan;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
+use Illuminate\Contracts\Support\Arrayable;
 
 /**
  * ! ATTENTION:
@@ -27,16 +28,12 @@ trait ApplicationSummaryDetails
     /**
      * Attribute list of a resource with kebab-case field keys.
      */
-    public function getResourceSummary(Model $resource, array $fieldsToFetch): array
+    public function summarise(Arrayable $resource, array $fieldsToFetch = []): array
     {
-        return collect($resource)
-            ->mapWithKeys(function ($value, $key){
-                if(is_double($value)){
-                    $value = number_format($value, 2, '.', '');
-                }
-                return [Str::kebab(Str::camel($key)) => $value];
-            })
-            ->only($fieldsToFetch)
+        return collect($resource->toArray())
+            ->kebabKeys()
+            ->map(fn ($value) => is_double($value) ? sprintf('%.2f', $value) : $value)
+            ->when(! empty($fieldsToFetch), fn (Collection $fields) => $fields->only($fieldsToFetch))
             ->toArray();
     }
 
