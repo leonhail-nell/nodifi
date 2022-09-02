@@ -43,7 +43,7 @@ final class ApplicationSnapshotServiceTest extends SummariseApplicationTest
                     'quoted-broker-commission-inc-gst',
                     'quoted-broker-fee',
                     'requested-required-loan-amount',
-                    'total-commission',
+                    'quoted-total-commission',
                 ],
                 'actual-selection' => [
                     'selected-lender-logo',
@@ -53,6 +53,7 @@ final class ApplicationSnapshotServiceTest extends SummariseApplicationTest
                     'actual-balloon',
                     'actual-broker-commission-inc-gst',
                     'actual-broker-fee',
+                    'actual-total-commission',
                 ],
                 'finance-position' => [
                     'servicing' => [
@@ -104,7 +105,7 @@ final class ApplicationSnapshotServiceTest extends SummariseApplicationTest
                     'quoted-broker-commission-inc-gst',
                     'quoted-broker-fee',
                     'requested-required-loan-amount',
-                    'total-commission',
+                    'quoted-total-commission',
                 ],
                 'actual-selection' => [
                     'selected-lender-logo',
@@ -114,6 +115,7 @@ final class ApplicationSnapshotServiceTest extends SummariseApplicationTest
                     'actual-balloon',
                     'actual-broker-commission-inc-gst',
                     'actual-broker-fee',
+                    'actual-total-commission',
                 ],
                 'role-tree',
             ])->json('finance-position');
@@ -205,6 +207,7 @@ final class ApplicationSnapshotServiceTest extends SummariseApplicationTest
             'actual-balloon' => '2000.00',
             'actual-broker-commission-inc-gst' => '1654.00',
             'actual-broker-fee' => '990.00',
+            'actual-total-commission' => '2644.00',
         ], $response->json('actual-selection'));
     }
 
@@ -243,7 +246,7 @@ final class ApplicationSnapshotServiceTest extends SummariseApplicationTest
             'quoted-broker-commission-inc-gst' => '500.00',
             'quoted-broker-fee' => '452.20',
             'requested-required-loan-amount' => '32000.00',
-            'total-commission' => '952.20',
+            'quoted-total-commission' => '952.20',
         ], $response->json('partner-selection'));
 
         $this->assertEqualsCanonicalizing([
@@ -254,6 +257,7 @@ final class ApplicationSnapshotServiceTest extends SummariseApplicationTest
             'actual-balloon' => '2000.00',
             'actual-broker-commission-inc-gst' => '1654.00',
             'actual-broker-fee' => '990.00',
+            'actual-total-commission' => '2644.00',
           ], $response->json('actual-selection'));
     }
 

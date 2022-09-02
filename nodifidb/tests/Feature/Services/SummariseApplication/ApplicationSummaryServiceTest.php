@@ -36,7 +36,7 @@ final class ApplicationSummaryServiceTest extends SummariseApplicationTest
                     'approval-date',
                     'submitted-to-assister-date',
                     'updated-at',
-                    'total-commission',
+                    'actual-total-commission',
                 ],
                 'loan-details' => [
                     'selected-lender-logo',
@@ -97,7 +97,7 @@ final class ApplicationSummaryServiceTest extends SummariseApplicationTest
                     'approval-date',
                     'submitted-to-assister-date',
                     'updated-at',
-                    'total-commission',
+                    'actual-total-commission',
                 ],
                 'loan-details' => [
                     'selected-lender-logo',
@@ -238,7 +238,7 @@ final class ApplicationSummaryServiceTest extends SummariseApplicationTest
             'approval-date' => '2022-08-23',
             'submitted-to-assister-date' => '2022-08-23',
             'updated-at' => '2022-08-25 06:05:38',
-            'total-commission' => '2644.00',
+            'actual-total-commission' => '2644.00',
         ], $response->json('key-information'));
 
         $this->assertEqualsCanonicalizing([

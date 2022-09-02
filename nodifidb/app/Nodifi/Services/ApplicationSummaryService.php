@@ -19,7 +19,7 @@ class ApplicationSummaryService extends ApplicationInfoService
             'settlement-officer-name',
         ]);
 
-        $keyInfo = array_merge($keyInfo, $this->totalCommission(['actual_broker_fee','actual_broker_commission_inc_gst']));
+        $keyInfo = array_merge($keyInfo, $this->totalCommission(['actual_broker_fee', 'actual_broker_commission_inc_gst'], 'actual'));
 
         $loanDetails = $this->summarise($this->loan, [
             'actual-required-loan-amount',

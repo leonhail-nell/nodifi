@@ -41,11 +41,11 @@ abstract class ApplicationInfoService extends Service
             ->toArray();
     }
 
-    public function totalCommission(array $fieldsToSum): array
+    public function totalCommission(array $fieldsToSum, string $prefix): array
     {
         $totalCommission = $this->getTotalCommission($this->loan, $fieldsToSum);
 
-        return ['total-commission' => bcmul(1, $totalCommission, 2)];
+        return [$prefix.'-total-commission' => bcmul(1, $totalCommission, 2)];
     }
 
     private function totalMonthlyGeneralExpenses(): float

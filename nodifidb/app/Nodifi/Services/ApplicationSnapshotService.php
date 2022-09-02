@@ -2,11 +2,12 @@
 
 namespace App\Nodifi\Services;
 
-use App\Http\Helpers\LeadRelatedDataHelpers;
-use App\Nodifi\ApplicationInfoService;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Arr;
+use Illuminate\Database\Eloquent\Model;
+use App\Nodifi\ApplicationInfoService;
+use App\Http\Helpers\LeadRelatedDataHelpers;
 
 class ApplicationSnapshotService extends ApplicationInfoService
 {
@@ -14,35 +15,12 @@ class ApplicationSnapshotService extends ApplicationInfoService
 
     protected function setResponseData()
     {
-        $this->responseData = $this->otherDetails();
-
-        $partnerSelection = $this->summarise($this->loan, [
-            'quoted-lender-selected',
-            'requested-required-loan-amount',
-            'quoted-broker-fee',
-            'quoted-term-months',
-            'quoted-broker-commission-inc-gst',
-            'quoted-monthly-payments',
-            'quoted-balloon',
-        ]);
-
-        $partnerSelection = array_merge($partnerSelection, $this->totalCommission(['quoted_broker_fee','quoted_broker_commission_inc_gst']));
-
-        $actualSelection = $this->summarise($this->loan, [
-                'actual-required-loan-amount',
-                'actual-broker-fee',
-                'actual-term-months',
-                'actual-broker-commission-inc-gst',
-                'actual-monthly-payments',
-                'actual-balloon',
-        ]);
-
-        $actualSelection = array_merge($this->selectedLenderLogo(), $actualSelection);
-
-        $this->responseData = array_merge($this->responseData, [
-            'partner-selection' => $partnerSelection,
-            'actual-selection' => $actualSelection,
-        ]);
+        $this->responseData = array_merge(
+            $this->otherDetails(),[
+                'partner-selection' => $this->getSelectionInfo('quoted'),
+                'actual-selection' => $this->getSelectionInfo('actual'),
+            ]
+        );
 
         if ($this->application->isConsumer()) {
             $this->responseData['finance-position'] = $this->getFinancePosition();
@@ -60,6 +38,34 @@ class ApplicationSnapshotService extends ApplicationInfoService
             'app-loan-type' => data_get($this->application, 'calculation.app_loan_type'),
             'app-submission-type' => LeadRelatedDataHelpers::setSubmissionType($this->application),
         ];
+    }
+
+    private function getSelectionInfo(string $prefix): array
+    {
+        $fields = [
+            $prefix.'-required-loan-amount',
+            $prefix.'-broker-fee',
+            $prefix.'-term-months',
+            $prefix.'-broker-commission-inc-gst',
+            $prefix.'-monthly-payments',
+            $prefix.'-balloon',
+        ];
+
+        if ($prefix == 'quoted') {
+            array_shift($fields);
+            $fields = array_merge(['quoted-lender-selected', 'requested-required-loan-amount'],$fields);
+            $selectionSummary = $this->summarise($this->loan, $fields);
+        } else {
+            $selectionSummary = array_merge(
+                $this->selectedLenderLogo(),
+                $this->summarise($this->loan, $fields)
+            );
+        }
+        
+        return array_merge(
+            $selectionSummary,
+            $this->totalCommission([$prefix.'_broker_fee', $prefix.'_broker_commission_inc_gst'], $prefix)
+        );
     }
 
     private function getRoleTree(): array
