@@ -23,7 +23,7 @@ trait ApplicationSummaryDetails
     {
         return collect($resource->toArray())
             ->kebabKeys()
-            ->map(fn ($value) => is_double($value) ? sprintf('%.2f', $value) : $value)
+            ->map(fn ($value) => is_double($value) ? bcmul(1, $value, 2) : $value)
             ->when(! empty($fieldsToFetch), fn (Collection $fields) => $fields->only($fieldsToFetch))
             ->toArray();
     }
