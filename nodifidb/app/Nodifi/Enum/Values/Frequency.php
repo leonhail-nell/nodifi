@@ -13,13 +13,13 @@ use App\Nodifi\Contracts\AnnualisedFrequency;
  * @method static self halfYearly()
  * @method static self annual()
  *
- * @method static self isDaily(int|string $value = null)
- * @method static self isWeekly(int|string $value = null)
- * @method static self isFortnightly(int|string $value = null)
- * @method static self isMonthly(int|string $value = null)
- * @method static self isQuarterly(int|string $value = null)
- * @method static self isHalfYearly(int|string $value = null)
- * @method static self isAnnual(int|string $value = null)
+ * @method static bool isDaily(int|string $value = null)
+ * @method static bool isWeekly(int|string $value = null)
+ * @method static bool isFortnightly(int|string $value = null)
+ * @method static bool isMonthly(int|string $value = null)
+ * @method static bool isQuarterly(int|string $value = null)
+ * @method static bool isHalfYearly(int|string $value = null)
+ * @method static bool isAnnual(int|string $value = null)
  */
 class Frequency extends Value implements AnnualisedFrequency
 {
