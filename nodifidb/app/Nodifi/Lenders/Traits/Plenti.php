@@ -74,7 +74,7 @@ trait Plenti
     {
         $payloadAddress['residentialAddress'] = [
             'streetNumber' => $address['Current Address']->street_number,
-            'street' => $address['Current Address']->street_name. ' ' . $address['Current Address']->street_type,
+            'street' => $address['Current Address']->street_name.' '.$address['Current Address']->street_type,
             'suburb' => $address['Current Address']->suburb,
             'postCode' => $address['Current Address']->postcode,
             'state' => $this->enums['state'][$address['Current Address']->state] ?? $address['Current Address']->state,
@@ -84,7 +84,7 @@ trait Plenti
         if (isset($address['Previous Address'])) {
             $payloadAddress['previousAddress'] = [
                 'streetNumber' => $address['Previous Address']->street_number,
-                'street' => $address['Previous Address']->street_name . ' '. $address['Previous Address']->street_type,
+                'street' => $address['Previous Address']->street_name.' '.$address['Previous Address']->street_type,
                 'suburb' => $address['Previous Address']->suburb,
                 'postCode' => $address['Previous Address']->postcode,
                 'state' => $this->enums['state'][$address['Previous Address']->state] ?? $address['Previous Address']->state,
@@ -360,7 +360,7 @@ trait Plenti
             $secIncome[] = [
                 'type' => $enum['income_type'][$kind] ?? null,
                 'amount' => (int) $income->net_monthly_amount ?? 0,
-                'frequency' => 'Monthly'
+                'frequency' => 'Monthly',
             ];
         }
 
@@ -568,9 +568,7 @@ trait Plenti
 
         if ($incomes != null) {
             foreach ($incomes as $income) {
-
                 if ($income->income_situation == 'Current' /*|| $income->income_situation == 'Secondary'*/) {
-
                     $sum += $income->net_monthly_amount;
                 }
             }

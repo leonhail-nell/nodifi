@@ -3,8 +3,9 @@
 namespace App\Traits;
 
 use App\Models\Application\Loan;
-use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Support\Str;
+use App\Nodifi\Enum\Values\Frequency;
+use Illuminate\Contracts\Support\Arrayable;
+use Illuminate\Support\Collection;
 
 /**
  * ! ATTENTION:
@@ -13,40 +14,39 @@ use Illuminate\Support\Str;
  */
 trait FinancialObjectsTotalCalculation
 {
-    /**
-     * Frequency value in years then divide into 12 to get the monthly value.
-     * see getMonthlyValue function.
-     */
-    protected array $frequencies = [
-        'Annual' => 1,
-        'Fortnightly' => 26,
-        'Weekly' => 52,
-    ];
-
-    /**
-     * Total current/secondary income.
-     */
-    public function getTotalIncome(Collection $incomes): float
+    public function summarise(Arrayable $resource, array $fieldsToFetch = []): array
     {
-        return $incomes->where('income_situation', '<>', 'Previous')->sum('net_monthly_amount');
+        return collect($resource->toArray())
+            ->kebabKeys()
+            ->map(fn ($value) => is_double($value) ? bcmul(1, $value, 2) : $value)
+            ->when(! empty($fieldsToFetch), fn (Collection $fields) => $fields->only($fieldsToFetch))
+            ->toArray();
     }
 
-    /**
-     * Total monthly expenses.
-     */
-    public function getTotalExpenses(Collection $expenses): float
+    public function getTotalMonthlyIncome(Collection $incomes): float
     {
-        return $expenses->sum(fn ($item) => $this->getMonthlyValue($item->payment_amount, $item->payment_frequency));
+        return $incomes
+            ->where('income_situation', '<>', 'Previous')
+            ->sum('net_monthly_amount');
     }
 
-    public function getTotalAssets(Collection $assets): float
+    public function getTotalMonthlyExpenses(Collection $expenses): float
+    {
+        return $expenses->sum(
+            fn ($item) => $this->getMonthlyValue($item->payment_amount, $item->payment_frequency)
+        );
+    }
+
+    public function getTotalAssetValue(Collection $assets): float
     {
         return $assets->sum('asset_value');
     }
 
     public function getTotalLiabilities(Collection $liabilities): float
     {
-        return $liabilities->where('to_be_paid_out', 'No')->sum('amount_owing');
+        return $liabilities
+            ->where('to_be_paid_out', 'No')
+            ->sum('amount_owing');
     }
 
     public function getTotalCommission(Loan $loan): float
@@ -54,19 +54,17 @@ trait FinancialObjectsTotalCalculation
         return $loan->actual_broker_fee + $loan->actual_broker_commission_inc_gst;
     }
 
-    /**
-     * Convert the payment into Monthly.
-     */
-    private function getMonthlyValue(float $paymentAmount, string $frequency): float
+    private function getMonthlyValue(float $amount, string $frequency): float
     {
-        if ($frequency === 'Monthly') {
-            return $paymentAmount;
+        if (is_null($frequency = Frequency::tryFrom($frequency))) {
+            return 0;
         }
 
-        if (isset($this->frequencies[$frequency])) {
-            return ($paymentAmount * $this->frequencies[$frequency]) / 12;
+        // Daily values should be omitted
+        if ($frequency->isDaily()) {
+            return 0;
         }
 
-        return 0;
+        return ($amount * $frequency->annualMultiplier()) / 12;
     }
 }

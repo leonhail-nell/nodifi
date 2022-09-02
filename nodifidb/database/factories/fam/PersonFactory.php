@@ -4,6 +4,11 @@
 
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds\Person as PersonEnum;
+use App\Nodifi\Enum\Values\Country;
+use App\Nodifi\Enum\Values\CreditStatus;
+use App\Nodifi\Enum\Values\State;
+use App\Nodifi\Lixi\Enum\Gender;
+use App\Nodifi\Lixi\Enum\MaritalStatus;
 use Faker\Generator as Faker;
 use Tests\Concerns\FactoryHelpers;
 
@@ -20,22 +25,22 @@ $factory->define(Person::class, function (Faker $faker) {
         'mobile_phone'                     => $faker->phoneNumber,
         'other_phone'                      => $faker->phoneNumber,
         'email'                            => $faker->unique()->safeEmail,
-        'primary_country_of_citizenship'   => 'Australia',
-        'secondary_country_of_citizenship' => 'New Zealand',
+        'primary_country_of_citizenship'   => Country::australia()->value,
+        'secondary_country_of_citizenship' => Country::newZealand()->value,
         'visa_expiry_date'                 => $faker->date(),
         'previous_bankrupt'                => $faker->randomElement(config('values.boolean')),
         'bankruptcy_status'                => $faker->randomElement(['n/a', 'in progress']),
         'bankruptcy_declared_date'         => $faker->date(),
         'bankruptcy_discharge_date'        => $faker->date(),
         'medicare_number'                  => $faker->ean13,
-        'drivers_licence_state'            => 'South Australia',
+        'drivers_licence_state'            => State::southAustralia()->value,
         'drivers_licence_number'           => $faker->ean8,
         'drivers_licence_card_number'      => $faker->isbn13,
         'drivers_licence_expiry'           => $faker->date(),
         'passport_number'                  => $faker->isbn13,
         'passport_expiry'                  => $faker->date(),
         'gender'                           => $faker->randomElement(config('values.genders')),
-        'credit_status'                    => 'No Infringements',
+        'credit_status'                    => CreditStatus::noInfringements()->value,
         'visa'                             => '010',
     ];
 });
@@ -45,23 +50,23 @@ $factory->state(Person::class, 'consumer-individual', fn () => [
     'first_name' => 'Jane',
     'last_name' => 'Smith',
     'date_of_birth' => '1990_05_05',
-    'marital_status' => 'Single',
+    'marital_status' => MaritalStatus::single()->value,
     'number_of_dependants' => '0',
     'mobile_phone' => '0413688492',
     'other_phone' => '0413688492',
     'email' => 'johnsmith@emailaddress.com',
-    'primary_country_of_citizenship' => 'Australia',
-    'secondary_country_of_citizenship' => 'Australia',
+    'primary_country_of_citizenship' => Country::australia()->value,
+    'secondary_country_of_citizenship' => Country::australia()->value,
     'previous_bankrupt' => 'No',
     'medicare_number' => '1234567890',
     'drivers_licence_number' => 'C1001',
-    'drivers_licence_state' => 'Tasmania',
+    'drivers_licence_state' => State::tasmania()->value,
     'drivers_licence_card_number' => '3',
     'drivers_licence_expiry' => '2027_05_01',
     'passport_number' => 'PT89172346',
     'passport_expiry' => '2022_02_15',
-    'gender' => 'Male',
-    'credit_status' => 'No Infringements',
+    'gender' => Gender::male()->value,
+    'credit_status' => CreditStatus::noInfringements()->value,
     'comprehensive_credit_score' => '999',
 ]);
 
@@ -79,13 +84,13 @@ $factory->state(Person::class, 'secondary-person', fn () => [
 
 $factory->state(Person::class, 'unsure-credit', function (Faker $faker) {
     return [
-        'credit_status' => 'Unsure',
+        'credit_status' => CreditStatus::unsure()->value,
     ];
 });
 
 $factory->state(Person::class, 'paid-infringements', function (Faker $faker) {
     return [
-        'credit_status' => 'Paid Infringements',
+        'credit_status' => CreditStatus::paidInfringements()->value,
     ];
 });
 

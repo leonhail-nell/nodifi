@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Nodifi\Lixi\Enum\Contracts;
+namespace App\Nodifi\Contracts;
 
 interface AnnualisedFrequency
 {

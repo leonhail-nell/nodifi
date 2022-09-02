@@ -586,9 +586,9 @@ return [
             'Application' => [
                 'target' => 'application_targets',
                 'status' => 'application_statuses',
-                'stage'  => 'application_stages'
+                'stage'  => 'application_stages',
             ],
-            
+
             'Addresses' => [
                 'state'   => 'states',
                 'country' => 'countries',

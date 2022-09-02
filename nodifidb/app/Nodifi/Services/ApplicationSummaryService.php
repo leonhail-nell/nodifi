@@ -22,7 +22,7 @@ class ApplicationSummaryService extends ApplicationInfoService
         
         $keyInfo = array_merge($keyInfo, $this->totalCommission());
 
-        $loanDetails = $this->getResourceSummary($this->loan, [
+        $loanDetails = $this->summarise($this->loan, [
             'actual-required-loan-amount',
             'actual-base-rate',
             'actual-payment-frequency',
@@ -48,4 +48,5 @@ class ApplicationSummaryService extends ApplicationInfoService
             $this->responseData['finance-position'] = $this->getFinancePosition();
         }
     }
+>>>>>>> bac7d371d2fe6e482c50cbe14fde7ff21757d5b8
 }

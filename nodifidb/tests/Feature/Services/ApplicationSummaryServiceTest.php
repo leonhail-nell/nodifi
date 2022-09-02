@@ -154,16 +154,16 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
         $servicing = $response->json('finance-position.servicing');
         $assetPosition = $response->json('finance-position.asset-position');
 
-        $this->assertSame("119708.50", data_get($servicing, 'total-income.Jane Smith'));
-        $this->assertSame("66932.50", data_get($servicing, 'total-income.John Smith'));
+        $this->assertSame('119708.50', data_get($servicing, 'total-income.Jane Smith'));
+        $this->assertSame('66932.50', data_get($servicing, 'total-income.John Smith'));
 
-        $this->assertSame("6860.00", data_get($servicing, 'total-expenses.general-expense'));
-        $this->assertSame("13000.00", data_get($servicing, 'total-expenses.financial-expense'));
+        $this->assertSame('6860.00', data_get($servicing, 'total-expenses.general-expense'));
+        $this->assertSame('13000.00', data_get($servicing, 'total-expenses.financial-expense'));
 
-        $this->assertSame("29000.00", data_get($servicing, 'total-surplus'));
-        $this->assertSame("182098.00", data_get($assetPosition, 'total-assets'));
-        $this->assertSame("109000.00", data_get($assetPosition, 'total-liabilities'));
-        $this->assertSame("73098.00", data_get($assetPosition, 'total-net-position'));
+        $this->assertSame('29000.00', data_get($servicing, 'total-surplus'));
+        $this->assertSame('182098.00', data_get($assetPosition, 'total-assets'));
+        $this->assertSame('109000.00', data_get($assetPosition, 'total-liabilities'));
+        $this->assertSame('73098.00', data_get($assetPosition, 'total-net-position'));
     }
 
     /** @test */
@@ -234,8 +234,8 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
         $this->assertArrayHasKey('financial-expense', $totalExpenses);
 
         $this->assertEqualsCanonicalizing([
-            'general-expense'   => "6860.00",
-            'financial-expense' => "13000.00",
+            'general-expense'   => '6860.00',
+            'financial-expense' => '13000.00',
         ], $totalExpenses);
     }
 
@@ -257,8 +257,8 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
 
         $totalExpenses = $response->json('finance-position.servicing.total-expenses');
 
-        $this->assertSame("6860.00", data_get($totalExpenses, 'general-expense'));
-        $this->assertNotSame("6860.00", data_get($totalExpenses, 'financial-expense'));
+        $this->assertSame('6860.00', data_get($totalExpenses, 'general-expense'));
+        $this->assertNotSame('6860.00', data_get($totalExpenses, 'financial-expense'));
     }
 
     /** @test */
@@ -280,24 +280,24 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
         $servicing = $response->json('finance-position.servicing');
         $assetPosition = $response->json('finance-position.asset-position');
 
-        $this->assertEquals("29000.00", data_get($servicing, 'total-surplus'));
+        $this->assertEquals('29000.00', data_get($servicing, 'total-surplus'));
 
         // Since all financial objects have no related kinds, we expect the
         // return of total fields - except for total-surplus - to be zero.
         $this->assertEqualsCanonicalizing([
             'total-income' => [
-                'Jane Smith' => "0.00",
+                'Jane Smith' => '0.00',
             ],
             'total-expenses' => [
-                'general-expense' => "0.00",
-                'financial-expense' => "0.00",
+                'general-expense' => '0.00',
+                'financial-expense' => '0.00',
             ],
         ], Arr::except($servicing, 'total-surplus'));
 
         $this->assertEqualsCanonicalizing([
-            'total-assets' => "0.00",
-            'total-liabilities' => "0.00",
-            'total-net-position' => "0.00",
+            'total-assets' => '0.00',
+            'total-liabilities' => '0.00',
+            'total-net-position' => '0.00',
         ], $assetPosition);
     }
 
@@ -323,14 +323,14 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
         $this->assertContainsOnly('string', data_get($servicing, 'total-income'));
         $this->assertDecimalLength(data_get($servicing, 'total-income.Jane Smith'), 2);
         $this->assertDecimalLength(data_get($servicing, 'total-income.John Smith'), 2);
-        
+
         $this->assertContainsOnly('string', data_get($servicing, 'total-expenses'));
         $this->assertDecimalLength(data_get($servicing, 'total-expenses.general-expense'), 2);
         $this->assertDecimalLength(data_get($servicing, 'total-expenses.financial-expense'), 2);
-        
+
         $this->assertDecimalLength(data_get($servicing, 'total-surplus'), 2);
         $this->assertContainsOnly('string', array_slice($servicing, 2));
-        
+
         $this->assertContainsOnly('string', $assetPosition);
         $this->assertDecimalLength(data_get($assetPosition, 'total-assets'), 2);
         $this->assertDecimalLength(data_get($assetPosition, 'total-liabilities'), 2);
@@ -359,8 +359,8 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
 
         $totalExpenses = $response->json('finance-position.servicing.total-expenses');
 
-        $this->assertSame("6860.00", data_get($totalExpenses, 'general-expense'));
-        $this->assertSame("13000.00", data_get($totalExpenses, 'financial-expense'));
+        $this->assertSame('6860.00', data_get($totalExpenses, 'general-expense'));
+        $this->assertSame('13000.00', data_get($totalExpenses, 'financial-expense'));
     }
 
     /** @test */
@@ -389,23 +389,23 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
             'approval-date' => '2022-08-23',
             'submitted-to-assister-date' => '2022-08-23',
             'updated-at' => '2022-08-25 06:05:38',
-            'total-commission' => "2644.00",
+            'total-commission' => '2644.00',
         ], $response->json('key-information'));
 
         $this->assertEqualsCanonicalizing([
             'selected-lender-logo' => 'lender-logo-angle',
-            'budgeted-payment-amount' => "100.00",
-            'actual-required-loan-amount' => "35000.00",
+            'budgeted-payment-amount' => '100.00',
+            'actual-required-loan-amount' => '35000.00',
             'actual-payment-frequency' => 'Monthly',
             'actual-term-months' => 60,
-            'actual-monthly-payments' => "29000.00",
+            'actual-monthly-payments' => '29000.00',
             'actual-payment-terms' => 'In Arrears',
-            'actual-balloon' => "2000.00",
-            'actual-base-rate' => "6.53",
-            'actual-customer-rate' => "9.36",
-            'actual-broker-commission-inc-gst' => "1654.00",
-            'actual-bank-fees' => "123.00",
-            'actual-broker-fee' => "990.00",
+            'actual-balloon' => '2000.00',
+            'actual-base-rate' => '6.53',
+            'actual-customer-rate' => '9.36',
+            'actual-broker-commission-inc-gst' => '1654.00',
+            'actual-bank-fees' => '123.00',
+            'actual-broker-fee' => '990.00',
         ], $response->json('loan-details'));
     }
 
@@ -433,24 +433,24 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
 
         $this->assertEqualsCanonicalizing([
             'selected-lender-logo' => 'lender-logo-angle',
-            'budgeted-payment-amount' => "100.00",
-            'actual-required-loan-amount' => "35000.00",
+            'budgeted-payment-amount' => '100.00',
+            'actual-required-loan-amount' => '35000.00',
             'actual-payment-frequency' => 'Monthly',
             'actual-term-months' => 60,
-            'actual-monthly-payments' => "29000.00",
+            'actual-monthly-payments' => '29000.00',
             'actual-payment-terms' => 'In Arrears',
-            'actual-balloon' => "2000.00",
-            'actual-base-rate' => "6.53",
-            'actual-customer-rate' => "9.36",
-            'actual-broker-commission-inc-gst' => "1654.00",
-            'actual-bank-fees' => "123.00",
-            'actual-broker-fee' => "990.00",
+            'actual-balloon' => '2000.00',
+            'actual-base-rate' => '6.53',
+            'actual-customer-rate' => '9.36',
+            'actual-broker-commission-inc-gst' => '1654.00',
+            'actual-bank-fees' => '123.00',
+            'actual-broker-fee' => '990.00',
         ], $response->json('loan-details'));
     }
-    
-    private function assertDecimalLength(string $value ,int $length)
+
+    private function assertDecimalLength(string $value, int $length)
     {
-        $value = strlen(substr(strrchr($value, "."), 1));
+        $value = strlen(substr(strrchr($value, '.'), 1));
         $this->assertSame($length, $value);
     }
 }

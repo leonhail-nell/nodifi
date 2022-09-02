@@ -2,9 +2,8 @@
 
 namespace App\Nodifi\Lenders\Traits;
 
-use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
-use App\Http\Helpers\LenderHelpers;
+use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
 
 trait SocietyOne
 {
@@ -118,7 +117,6 @@ trait SocietyOne
 
             foreach ($attributes as $keys => $value) {
                 if (strpos($value, 'living_') !== false) {
-
                     if ($expense->$value != null) {
                         $totalExpenses += $expense->$value;
                     }
@@ -127,7 +125,6 @@ trait SocietyOne
         }
 
         return $totalExpenses;
-
     }
 
     public function sumMonthlyNetIncome($incomes)
@@ -150,20 +147,20 @@ trait SocietyOne
         $secIncome = [];
 
         foreach ($secondaryIncomes as $income) {
-            
+
             // echo $income->employment_job_status; echo "<br>";
 
             $secIncome[] = [
                 'type' =>  $enum['income_type'][$income->employment_job_status] ?? 'Other',
                 'name' => $income->employer_name ?? 'N/A',
-                'amount' => !empty($income->net_standard_pay) ? (int) $income->net_standard_pay : (int) $income->investment_income,
+                'amount' => ! empty($income->net_standard_pay) ? (int) $income->net_standard_pay : (int) $income->investment_income,
                 'frequency' => 'Monthly',
             ];
         }
 
         return $secIncome;
     }
-    
+
     public function getOriginationFee($requestedBrokerFee)
     {
         return min(990, $requestedBrokerFee);
@@ -174,9 +171,7 @@ trait SocietyOne
         $debts = [];
 
         if ($liabilities) {
-
             foreach ($liabilities as $key => $liability) {
-
                 $jointMortgage = false;
 
                 $kind = Helpers::getMostParentKindName('Liability', $liability->kind->id);
@@ -195,16 +190,13 @@ trait SocietyOne
                     //* If mortgage belongs to Non borrower spouse and main applicant then set jointMortgage to true
 
                     if ($type == 'Mortgage') {
-
                         if (count($liability->people) > 1) {
-                            
                             foreach ($liability->people as $key => $person) {
-                                
                                 if ($person->isNonBorrower()) {
                                     $jointMortgage = true;
-                                } 
+                                }
                             }
-                        }                        
+                        }
                     }
 
                     $debts[] = [
@@ -228,15 +220,12 @@ trait SocietyOne
     {
         $amount = 0;
 
-        if (!empty($expenses)) {
-
+        if (! empty($expenses)) {
             foreach ($expenses as $key => $expense) {
-
                 $related_kind = Helpers::getKindName('Expense', $expense->kind->id);
 
                 if (strpos($related_kind, 'Renter') !== false) {
-
-                    $amount += $this->getMonthlyPayment($expense->payment_frequency , $expense->payment_amount);
+                    $amount += $this->getMonthlyPayment($expense->payment_frequency, $expense->payment_amount);
                 }
             }
 
@@ -250,19 +239,17 @@ trait SocietyOne
             return ($repaymentAmount * 52) / 12;
         } elseif ($repaymentFrequency == 'Fortnightly') {
             return ($repaymentAmount * 26) / 12;
-        }else{
+        } else {
             return $repaymentAmount;
         }
     }
 
     public function mapAssets($assets, $enum)
     {
-        if (!empty($assets)) {
-
-        $assetsArr = [];
+        if (! empty($assets)) {
+            $assetsArr = [];
 
             foreach ($assets as $key => $asset) {
-
                 $address = $asset->address;
                 if ($address) {
                     $state = $enum['state'][$address->state] ?? $address->state;
@@ -270,13 +257,13 @@ trait SocietyOne
 
                 $kind = Helpers::getMostParentKindName('Asset', $asset->kind->id);
 
-                $assetsArr[] =  [
+                $assetsArr[] = [
                     'ownership' => 'Dealer sale', // * dont know where to map this
                     'assetType' => 'Motor vehicle', // * need to map this
                     'make' => $asset->make ?? null,
                     'model' => $asset->model ?? null,
                     'registrationNumber' => null,
-                    'state' => $state ?? null
+                    'state' => $state ?? null,
                 ];
             }
 
@@ -303,24 +290,18 @@ trait SocietyOne
                 return 3;
                 break;
         }
-
     }
 
     public function getVisaStatus($person)
     {
-        if (!empty($person->lender_society_one_visa_status)) {
-            
+        if (! empty($person->lender_society_one_visa_status)) {
             return $person->lender_society_one_visa_status;
         }
 
-        if ($person->primary_country_of_citizenship == 'Australia' || $person->secondary_country_of_citizenship == 'Australia' ) {
-            
+        if ($person->primary_country_of_citizenship == 'Australia' || $person->secondary_country_of_citizenship == 'Australia') {
             return 'Australian Citizen';
-
         }
 
         return 'Permanent Resident';
-
     }
-
 }
