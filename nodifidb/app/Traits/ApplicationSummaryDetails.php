@@ -3,10 +3,10 @@
 namespace App\Traits;
 
 use App\Models\Application\Loan;
-use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 use Illuminate\Contracts\Support\Arrayable;
+use Illuminate\Support\Collection;
 
 /**
  * ! ATTENTION:
