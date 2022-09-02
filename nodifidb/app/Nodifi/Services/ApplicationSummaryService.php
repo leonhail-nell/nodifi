@@ -84,6 +84,8 @@ class ApplicationSummaryService extends Service
                             'financial-expense' => number_format($this->totalFinancialExpenses(), 2, '.', ''),
                         ],
                         'total-surplus' => number_format($totalSurplus, 2, '.', ''),
+                        'general-expense' => bcmul(1, $this->totalMonthlyGeneralExpenses(), 2),
+                        'financial-expense' => bcmul(1, $this->totalMonthlyFinancialExpenses(), 2),
                     ],
                     'asset-position' => [
                         'total-assets' => number_format($totalAssets, 2, '.', ''),
@@ -94,15 +96,23 @@ class ApplicationSummaryService extends Service
         }
     }
 
-    private function totalGeneralExpenses()
+    private function totalMonthlyGeneralExpenses(): float
     {
-        return $this->getTotalExpenses($this->application->expenses()->has('kind')->doesnthave('liabilities')->get());
+        return $this->getTotalMonthlyExpenses(
+            $this->application->expenses()
+                ->has('kind')
+                ->doesnthave('liabilities')
+                ->get()
+        );
     }
 
-    private function totalFinancialExpenses()
+    private function totalMonthlyFinancialExpenses(): float
     {
-        return $this->getTotalExpenses($this->application->expenses()->has('kind')
-                                            ->whereHas('liabilities', fn ($query) => $query->has('kind'))
-                                            ->get());
+        return $this->getTotalMonthlyExpenses(
+            $this->application->expenses()
+                ->has('kind')
+                ->whereHas('liabilities', fn ($query) => $query->has('kind'))
+                ->get()
+        );
     }
 }
