@@ -7,16 +7,8 @@ use App\Nodifi\Enum\Values\Frequency;
 use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Support\Collection;
 
-/**
- * ! ATTENTION:
- * All functions are re-usable. Please be aware when updating.
- * Please global search for any other uses this trait.
- */
 trait ApplicationSummaryDetails
 {
-    /**
-     * Attribute list of a resource with kebab-case field keys.
-     */
     public function summarise(Arrayable $resource, array $fieldsToFetch = []): array
     {
         return collect($resource->toArray())
