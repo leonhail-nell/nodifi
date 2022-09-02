@@ -81,11 +81,11 @@ class ApplicationSnapshotService extends ApplicationInfoService
     {
         return $resource->map(function ($item) use ($relations) {
             return [
-                            'type' => $item->type,
-                            'id' => $item->id,
-                            'attributes' => $this->getAttributes($item),
-                            'relationships' => $this->getRelationships($item, $relations),
-                        ];
+                'type' => $item->type,
+                'id' => $item->id,
+                'attributes' => $this->getAttributes($item),
+                'relationships' => $this->getRelationships($item, $relations),
+            ];
         })->toArray();
     }
 
