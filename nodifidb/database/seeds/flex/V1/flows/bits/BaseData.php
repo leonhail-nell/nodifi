@@ -841,6 +841,16 @@ class BaseData
         ],
 
 
+        // lender submission 3 flows
+
+        [
+            'slug' => 'lender-submission-societyone-3',
+            'description' => 'Lender submission flows for societyone lender. Navigation agnostic to user type (supports sequences originating from assister, b2b, or any b2c flows).',
+            'config' => 'common/lender-submission-societyone-3.json',
+        ],
+
+
+
         // FLX-7138
         // [
         //     'slug' => 'b2c-consumer-asset-5-person-1',

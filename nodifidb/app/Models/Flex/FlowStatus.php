@@ -2,8 +2,12 @@
 
 namespace App\Models\Flex;
 
+use App\Traits\PatchesJsonAttribute;
+
 class FlowStatus extends FlexModel
 {
+    use PatchesJsonAttribute;
+
     /**
      * The table associated with the model.
      *
@@ -15,7 +19,8 @@ class FlowStatus extends FlexModel
         'entity_id',
         'entity_type',
         'current_step',
-        'completed'
+        'completed',
+        'data',
     ];
 
     protected $casts = [
@@ -27,6 +32,7 @@ class FlowStatus extends FlexModel
         'current_step'             => 'integer',
         'highest_step'             => 'integer',
         'completed'                => 'integer',
+        'data'                     => 'array',
         'created_at'               => 'datetime',
         'updated_at'               => 'datetime',
     ];
@@ -91,5 +97,9 @@ class FlowStatus extends FlexModel
     public static function completedEvent()
     {
         return 'flows.completed';
+    }    
+    public function setDataAttribute($value)
+    {
+        $this->attributes['data'] = $this->patchField('data', $value);
     }
 }

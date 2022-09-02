@@ -81,7 +81,7 @@ return [
         ],
 
         'lender-submission-societyone' => [
-            'default' => 'lender-submission-societyone-2'
+            'default' => 'lender-submission-societyone-3'
         ],
 
         // ASSISTER FLOW
