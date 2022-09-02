@@ -18,23 +18,17 @@ trait ApplicationSummaryDetails
             ->toArray();
     }
 
-    /**
-     * Total current/secondary income.
-     */
-    public function getTotalIncome(Collection $incomes): float
+    public function getTotalMonthlyIncome(Collection $incomes): float
     {
         return $incomes->where('income_situation', '<>', 'Previous')->sum('net_monthly_amount');
     }
 
-    /**
-     * Total monthly expenses.
-     */
-    public function getTotalExpenses(Collection $expenses): float
+    public function getTotalMonthlyExpenses(Collection $expenses): float
     {
         return $expenses->sum(fn ($item) => $this->getMonthlyValue($item->payment_amount, $item->payment_frequency));
     }
 
-    public function getTotalAssets(Collection $assets): float
+    public function getTotalAssetValue(Collection $assets): float
     {
         return $assets->sum('asset_value');
     }
