@@ -3,8 +3,6 @@
 namespace App\Traits;
 
 use App\Models\Application\Loan;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Str;
 use App\Nodifi\Enum\Values\Frequency;
 use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Support\Collection;
