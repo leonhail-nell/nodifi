@@ -99,6 +99,7 @@ abstract class ApplicationInfoService extends Service
     {
         abort_if(
             is_null(data_get($this->loan, 'selected_lender_quote_algorithm_slug')),
+            400,
             'Unable to get the summary of this application. There are no selected lender.'
         );
 
