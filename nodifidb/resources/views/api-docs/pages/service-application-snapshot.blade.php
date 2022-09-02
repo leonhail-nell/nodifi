@@ -66,6 +66,7 @@
 			<p>
 				The service returns a json object consisting these key:
 				<a href="#calculations-info"><code>primary-applicant</code></a>,
+				<a href="#calculations-info"><code>partner-name</code></a>,
 				<a href="#calculations-info"><code>application-type</code></a>,
 				<a href="#calculations-info"><code>app-loan-type</code></a>,
 				<a href="#calculations-info"><code>app-submission-type</code></a>, 
@@ -75,8 +76,8 @@
 				<a href="#role-tree"><code>role-tree</code>.</a>
 			</p>
 			
-			<h5 id="calculations-info"><strong>Calculations Info</strong></h5>
-			<p>These keys are application info that can be get in the <code>calculations</code> resource.</p>
+			<h5 id="calculations-info"><strong>Other Applications Info</strong></h5>
+			<p>These keys are other application info.</p>
 			<div class="attributes" id="attributes">
 				<table class="table table-striped table-sm v-align-top">
 					<thead>
@@ -91,6 +92,11 @@
 							<td><span class="resource-attribute"><code>primary-applicant</code></span></td>
 							<td><span class="resource-value"><code>string</code></span></td>
 							<td><span class="resource-description">Application name.</span></td>
+						</tr>
+						<tr>
+							<td><span class="resource-attribute"><code>partner-name</code></span></td>
+							<td><span class="resource-value"><code>string</code></span></td>
+							<td><span class="resource-description">Application group name.</span></td>
 						</tr>
 						<tr>
 							<td><span class="resource-attribute"><code>application-type</code></span></td>

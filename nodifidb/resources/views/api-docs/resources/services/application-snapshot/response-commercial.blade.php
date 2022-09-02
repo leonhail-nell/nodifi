@@ -3,6 +3,7 @@
 <code>
 {
 	"primary-applicant": "The Trustee for Panuccio Family Trust",
+	"partner-name": "Nodifi",
 	"application-type": "Commercial - Partnership",
 	"app-loan-type": "Commercial Asset",
 	"app-submission-type": "Full Application",

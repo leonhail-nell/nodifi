@@ -55,6 +55,7 @@ class ApplicationSnapshotService extends ApplicationInfoService
     {
         return[
             'primary-applicant' => data_get($this->application, 'calculation.application_name'),
+            'partner-name' => data_get($this->application, 'group.name'),
             'application-type' => data_get($this->application, 'calculation.application_type'),
             'app-loan-type' => data_get($this->application, 'calculation.app_loan_type'),
             'app-submission-type' => LeadRelatedDataHelpers::setSubmissionType($this->application),

@@ -2,6 +2,7 @@
 <code>
 {
 	"primary-applicant": "John Smith and Mary Smith",
+	"partner-name": "Nodifi",
 	"application-type": "Consumer - Joint",
 	"app-loan-type": "Personal Loan",
 	"app-submission-type": "Full Application",

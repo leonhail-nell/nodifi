@@ -3,6 +3,7 @@
 <code>
 {
 	"primary-applicant": "Commercial App - Sole Trader Test",
+	"partner-name": "Nodifi",
 	"application-type": "Commercial - Sole Trader",
 	"app-loan-type": "Commercial Asset",
 	"app-submission-type": "Full Application",
