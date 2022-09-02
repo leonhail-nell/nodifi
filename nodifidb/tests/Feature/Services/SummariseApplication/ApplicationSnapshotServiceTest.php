@@ -2,9 +2,9 @@
 
 namespace Tests\Feature\Services\SummariseApplication;
 
-use Tests\Concerns\FactoryHelpers;
-use Illuminate\Support\Arr;
 use App\Nodifi\Enum\Kinds\Expense;
+use Illuminate\Support\Arr;
+use Tests\Concerns\FactoryHelpers;
 
 /**
  * @group SummariseApplication
@@ -223,40 +223,40 @@ final class ApplicationSnapshotServiceTest extends SummariseApplicationTest
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk();
-            
+
         $this->assertEqualsCanonicalizing([
-            "primary-applicant" => "Jane Smith and John Smith",
-            "partner-name" => "Nodifi",
-            "application-type" => "Consumer - Joint",
-            "app-loan-type" => "Consumer Asset",
-            "app-submission-type" => "Full Application"
-        ], Arr::except($response->json(), ['partner-selection','actual-selection','finance-position']));
-            
+            'primary-applicant' => 'Jane Smith and John Smith',
+            'partner-name' => 'Nodifi',
+            'application-type' => 'Consumer - Joint',
+            'app-loan-type' => 'Consumer Asset',
+            'app-submission-type' => 'Full Application',
+        ], Arr::except($response->json(), ['partner-selection', 'actual-selection', 'finance-position']));
+
         $this->assertArrayHasKey('partner-selection', $response->json());
         $this->assertArrayHasKey('actual-selection', $response->json());
-        
+
         $this->assertEqualsCanonicalizing([
-            'quoted-lender-selected' => 'nod-asset-angle', 
+            'quoted-lender-selected' => 'nod-asset-angle',
             'quoted-term-months' => 36,
-            'quoted-monthly-payments' => '191800.41',    
+            'quoted-monthly-payments' => '191800.41',
             'quoted-balloon' => '100.00',
-            'quoted-broker-commission-inc-gst' => '500.00',  
+            'quoted-broker-commission-inc-gst' => '500.00',
             'quoted-broker-fee' => '452.20',
-            'requested-required-loan-amount' => '32000.00',  
+            'requested-required-loan-amount' => '32000.00',
             'total-commission' => '952.20',
         ], $response->json('partner-selection'));
 
         $this->assertEqualsCanonicalizing([
-            'selected-lender-logo' => 'lender-logo-angle', 
-            'actual-required-loan-amount' => '35000.00',     
+            'selected-lender-logo' => 'lender-logo-angle',
+            'actual-required-loan-amount' => '35000.00',
             'actual-term-months' => 60,
             'actual-monthly-payments' => '29000.00',
             'actual-balloon' => '2000.00',
-            'actual-broker-commission-inc-gst' => '1654.00', 
+            'actual-broker-commission-inc-gst' => '1654.00',
             'actual-broker-fee' => '990.00',
           ], $response->json('actual-selection'));
     }
-    
+
     /** @test */
     public function it_returns_role_tree_businesses_with_included_parent_parts_and_child_parts_relationships()
     {
@@ -272,32 +272,30 @@ final class ApplicationSnapshotServiceTest extends SummariseApplicationTest
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk();
-        
+
         $this->assertArrayHasKey('role-tree', $response->json());
         $this->assertArrayHasKey('data', $response->json('role-tree'));
         $this->assertArrayHasKey('included', $response->json('role-tree'));
-        
+
         $this->assertEquals(1, count($response->json('role-tree.data')));
-        
+
         $data = $response->json('role-tree.data.0');
-        
+
         $this->assertSame('businesses', data_get($data, 'type'));
         $this->assertSame('Vianca`s Corporation', data_get($data, 'attributes.business_legal_name'));
         $this->assertEquals(3, count(data_get($data, 'relationships')));
-        
+
         $relationships = Arr::collapse(data_get($data, 'relationships'));
-        
+
         $parentParts = data_get($relationships, 'parent-parts.data');
         $childParts = data_get($relationships, 'child-parts.data');
-        
+
         $this->assertEquals(1, count($parentParts));
         $this->assertEquals(3, count($childParts));
-        
-        $this->assertEquals(4, count($response->json('role-tree.included')));
-        
 
+        $this->assertEquals(4, count($response->json('role-tree.included')));
     }
-    
+
     /** @test */
     public function role_tree_has_people_with_included_parent_parts_when_the_application_type_is_commercial_sole_trader()
     {
@@ -313,23 +311,22 @@ final class ApplicationSnapshotServiceTest extends SummariseApplicationTest
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk();
-        
+
         $data = $response->json('role-tree.data.0');
-        
+
         $this->assertSame('people', data_get($data, 'type'));
         $this->assertSame('Jane', data_get($data, 'attributes.first_name'));
         $this->assertSame('Smith', data_get($data, 'attributes.last_name'));
         $this->assertEquals(2, count(data_get($data, 'relationships')));
-        
+
         $relationships = Arr::collapse(data_get($data, 'relationships'));
-        
+
         $this->assertEquals(1, count(data_get($relationships, 'parent-parts.data')));
         $this->assertEmpty(data_get($relationships, 'child-parts'));
-        
-        $this->assertEquals(1, count($response->json('role-tree.included')));
 
+        $this->assertEquals(1, count($response->json('role-tree.included')));
     }
-    
+
     /** @test */
     public function it_can_summarise_without_role_tree_for_a_consumer_loan_app()
     {
@@ -346,9 +343,8 @@ final class ApplicationSnapshotServiceTest extends SummariseApplicationTest
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()
             ->json('role-tree');
-            
-        $this->assertEmpty($roleTree);
 
+        $this->assertEmpty($roleTree);
     }
 
     private function assertDecimalLength(string $value, int $length)
