@@ -15,7 +15,7 @@
 		"quoted-broker-commission-inc-gst": "1234.00",
 		"quoted-broker-fee": "580.00",
 		"requested-required-loan-amount": "45000.00",
-		"total-commission": "4064.00"
+		"quoted-total-commission": "1814.00"
 	},
 	"actual-selection": {
 		"selected-lender-logo": "lender-logo-latitude",
@@ -25,6 +25,7 @@
 		"actual-balloon": "325.00",
 		"actual-broker-commission-inc-gst": "3214.00",
 		"actual-broker-fee": "850.00"
+		"actual-total-commission": "4064.00"
 	},
 	"role-tree": {
 		"data": [

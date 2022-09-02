@@ -166,9 +166,9 @@
 							<td><span class="resource-description">Quoted balloon amount.</span></td>
 						</tr>
 						<tr>
-							<td><span class="resource-attribute"><code>total-commission</code></span></td>
+							<td><span class="resource-attribute"><code>quoted-total-commission</code></span></td>
 							<td><span class="resource-value"><code>string</code></span></td>
-							<td><span class="resource-description">Combination of <code>loans.actual_broker_fee</code> and <code>loans.actual_broker_commission_inc_gst</code>.</span></td>
+							<td><span class="resource-description">Sum of <code>loans.quoted_broker_fee</code> and <code>loans.quoted_broker_commission_inc_gst</code>.</span></td>
 						</tr>
 					</tbody>
 				</table>
@@ -221,6 +221,11 @@
 							<td><span class="resource-attribute"><code>actual-balloon</code></span></td>
 							<td><span class="resource-value"><code>string</code></span></td>
 							<td><span class="resource-description">Actual balloon amount.</span></td>
+						</tr>
+						<tr>
+							<td><span class="resource-attribute"><code>actual-total-commission</code></span></td>
+							<td><span class="resource-value"><code>string</code></span></td>
+							<td><span class="resource-description">Sum of <code>loans.actual_broker_fee</code> and <code>loans.actual_broker_commission_inc_gst</code>.</span></td>
 						</tr>
 					</tbody>
 				</table>

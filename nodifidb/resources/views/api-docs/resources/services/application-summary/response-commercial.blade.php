@@ -8,7 +8,7 @@
 		"approval-date": "2021-06-20",
 		"submitted-to-assister-date": "2021-05-26",
 		"updated-at": "2022-08-17 09:58:37",
-		"total-commission": "2229.00"
+		"actual-total-commission": "2229.00"
 	},
 	"loan-details": {
 		"selected-lender-logo": "lender-logo-latitude",

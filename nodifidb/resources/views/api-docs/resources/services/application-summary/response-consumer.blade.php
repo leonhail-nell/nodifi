@@ -8,7 +8,7 @@
 		"approval-date": "2022-08-23",
 		"submitted-to-assister-date": "2021-05-26",
 		"updated-at": "2022-08-29 04:28:12",
-		"total-commission": "2644.00"
+		"actual-total-commission": "2644.00"
 	},
 	"loan-details": {
 		"selected-lender-logo": "lender-logo-nowfinance",

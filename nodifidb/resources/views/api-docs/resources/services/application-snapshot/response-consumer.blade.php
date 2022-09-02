@@ -14,7 +14,7 @@
 		"quoted-broker-commission-inc-gst": "0.00",
 		"quoted-broker-fee": "0.00",
 		"requested-required-loan-amount": "35000.00",
-		"total-commission": "2644.00"
+		"quoted-total-commission": "0.00"
 	},
 	"actual-selection": {
 		"selected-lender-logo": "lender-logo-nowfinance",
@@ -23,7 +23,8 @@
 		"actual-monthly-payments": "43033.33",
 		"actual-balloon": "2000.00",
 		"actual-broker-commission-inc-gst": "1654.00",
-		"actual-broker-fee": "990.00"
+		"actual-broker-fee": "990.00",
+		"actual-total-commission": "2644.00"
 	},
 	"finance-position": {
 		"servicing": {

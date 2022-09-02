@@ -116,7 +116,7 @@
 						<tr>
 							<td><span class="resource-attribute"><code>actual-total-commission</code></span></td>
 							<td><span class="resource-value"><code>string</code></span></td>
-							<td><span class="resource-description">Combination of <code>loans.actual_broker_fee</code> and <code>loans.actual_broker_commission_inc_gst</code>.</span></td>
+							<td><span class="resource-description">Sum of <code>loans.actual_broker_fee</code> and <code>loans.actual_broker_commission_inc_gst</code>.</span></td>
 						</tr>
 					</tbody>
 				</table>
