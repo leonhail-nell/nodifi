@@ -206,7 +206,7 @@ trait BidPDF
         $totalCreditLimit = 0;
         $totalMonthlyPayment = 0;
         $liabilities = Helpers::getResourceHasPeopleParentParts($application, 'liabilities', ['people', 'kind', 'expenses']);
-        
+
         foreach ($liabilities as $liability) {
             $applicantName = $liability->people->first()->first_name;
             $monthlyExpenses = self::getSumMonthlyTotalExpense($liability);
@@ -224,7 +224,7 @@ trait BidPDF
                 if (isset($resultData[$primaryPerson][$liability->id])) {
                     continue;
                 }
-                
+
                 $resultData[$applicantName][$liability->id] = [
                     'Type'                      => Helpers::getKindNames($liability),
                     'Who'                       => $applicantName,
@@ -235,7 +235,7 @@ trait BidPDF
                     'TBPO'                      => $liability->to_be_paid_out,
                 ];
             }
-            
+
             if ($liability->to_be_paid_out != 'Yes') {
                 $totalAmountOwing += $liability->amount_owing;
                 $totalCreditLimit += $liability->credit_limit;
@@ -256,6 +256,7 @@ trait BidPDF
         foreach ($liability->expenses as $expense) {
             $total += self::getFrequencyValue($expense->payment_amount, $expense->payment_frequency);
         }
+
         return $total;
     }
 
@@ -269,6 +270,7 @@ trait BidPDF
         if ($frequency === 'Monthly') {
             return $paymentAmount;
         }
+
         return ($paymentAmount * $frequencyValue[$frequency]) / 12;
     }
 

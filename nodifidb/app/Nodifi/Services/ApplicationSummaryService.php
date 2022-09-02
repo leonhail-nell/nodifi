@@ -36,7 +36,7 @@ class ApplicationSummaryService extends Service
             'credit-officer-name',
             'settlement-officer-name',
         ]);
-        
+
         $totalCommission = $this->getTotalCommission($this->loan);
 
         $keyInfo = array_merge($keyInfo, ['total-commission' => bcmul(1, $totalCommission, 2)]);
@@ -71,8 +71,8 @@ class ApplicationSummaryService extends Service
 
                 return [$item->first_name.' '.$item->last_name => bcmul(1, $income, 2)];
             })->slice(0, 2)->toArray();
-            
-            $totalAssets = $this->getTotalAssets($this->application->assets()->has('kind')->get());
+
+            $totalAssets = $this->getTotalAssetValue($this->application->assets()->has('kind')->get());
             $totalLiabilities = $this->getTotalLiabilities($this->application->liabilities()->has('kind')->get());
             $totalNetPosition = ($totalAssets - $totalLiabilities);
             $totalSurplus = data_get($this->application, 'loan.actual_monthly_payments') ?: 0;

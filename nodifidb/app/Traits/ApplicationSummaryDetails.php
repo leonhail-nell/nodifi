@@ -20,12 +20,16 @@ trait ApplicationSummaryDetails
 
     public function getTotalMonthlyIncome(Collection $incomes): float
     {
-        return $incomes->where('income_situation', '<>', 'Previous')->sum('net_monthly_amount');
+        return $incomes
+            ->where('income_situation', '<>', 'Previous')
+            ->sum('net_monthly_amount');
     }
 
     public function getTotalMonthlyExpenses(Collection $expenses): float
     {
-        return $expenses->sum(fn ($item) => $this->getMonthlyValue($item->payment_amount, $item->payment_frequency));
+        return $expenses->sum(
+            fn ($item) => $this->getMonthlyValue($item->payment_amount, $item->payment_frequency)
+        );
     }
 
     public function getTotalAssetValue(Collection $assets): float
@@ -35,7 +39,9 @@ trait ApplicationSummaryDetails
 
     public function getTotalLiabilities(Collection $liabilities): float
     {
-        return $liabilities->where('to_be_paid_out', 'No')->sum('amount_owing');
+        return $liabilities
+            ->where('to_be_paid_out', 'No')
+            ->sum('amount_owing');
     }
 
     public function getTotalCommission(Loan $loan): float
