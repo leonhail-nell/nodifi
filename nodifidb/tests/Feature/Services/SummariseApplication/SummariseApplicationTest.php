@@ -1,122 +1,21 @@
 <?php
 
-namespace Tests\Feature\Services;
+namespace Tests\Feature\Services\SummariseApplication;
 
-use App\Nodifi\Enum\Kinds\Expense;
 use Illuminate\Support\Arr;
 use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
-/**
- * @group Services
- */
-class ApplicationSummaryServiceTest extends TenantedTestCase
+abstract class SummariseApplicationTest extends TenantedTestCase
 {
-    /** @test */
-    public function it_can_get_the_summary_with_finance_position_for_a_consumer_loan_app()
-    {
-        /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')
-            ->states('grouped', 'consumer-joint', 'app-summary')
-            ->create();
-
-        $this
-            ->postJson(route('run-service', 'application-summary'), [
-                'data' => [
-                    'application' => $application->guid,
-                ],
-            ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertOk()
-            ->assertJsonStructure([
-                'key-information' => [
-                    'credit-officer-name',
-                    'settlement-officer-name',
-                    'settlement-date',
-                    'approval-date',
-                    'submitted-to-assister-date',
-                    'updated-at',
-                    'total-commission',
-                ],
-                'loan-details' => [
-                    'selected-lender-logo',
-                    'budgeted-payment-amount',
-                    'actual-required-loan-amount',
-                    'actual-payment-frequency',
-                    'actual-term-months',
-                    'actual-monthly-payments',
-                    'actual-payment-terms',
-                    'actual-balloon',
-                    'actual-base-rate',
-                    'actual-customer-rate',
-                    'actual-broker-commission-inc-gst',
-                    'actual-bank-fees',
-                    'actual-broker-fee',
-                ],
-                'finance-position' => [
-                    'servicing' => [
-                        'total-income' => [
-                            'Jane Smith',
-                            'John Smith',
-                        ],
-                        'total-expenses' => [
-                            'general-expense',
-                            'financial-expense',
-                        ],
-                        'total-surplus',
-                    ],
-                    'asset-position' => [
-                        'total-assets',
-                        'total-liabilities',
-                        'total-net-position',
-                    ],
-                ],
-            ]);
-    }
+    public string $summariseService;
+    public array $expectedResultStructure = [];
 
     /** @test */
-    public function it_can_get_the_summary_without_finance_position_for_a_commercial_loan_app()
-    {
-        /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')
-            ->states('grouped', 'commercial-entity', 'app-summary')
-            ->create();
+    abstract public function it_can_summarise_with_finance_position_for_a_consumer_loan_app();
 
-        $financePosition = $this
-            ->postJson(route('run-service', 'application-summary'), [
-                'data' => [
-                    'application' => $application->guid,
-                ],
-            ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertOk()
-            ->assertJsonStructure([
-                'key-information' => [
-                    'credit-officer-name',
-                    'settlement-officer-name',
-                    'settlement-date',
-                    'approval-date',
-                    'submitted-to-assister-date',
-                    'updated-at',
-                    'total-commission',
-                ],
-                'loan-details' => [
-                    'selected-lender-logo',
-                    'budgeted-payment-amount',
-                    'actual-required-loan-amount',
-                    'actual-payment-frequency',
-                    'actual-term-months',
-                    'actual-monthly-payments',
-                    'actual-payment-terms',
-                    'actual-balloon',
-                    'actual-base-rate',
-                    'actual-customer-rate',
-                    'actual-broker-commission-inc-gst',
-                    'actual-bank-fees',
-                    'actual-broker-fee',
-                ],
-            ])->json('finance-position');
-
-        $this->assertEmpty($financePosition);
-    }
+    /** @test */
+    abstract public function it_can_summarise_without_finance_position_for_a_commercial_loan_app();
 
     /** @test */
     public function it_cannot_run_the_service_when_application_id_is_invalid()
@@ -127,7 +26,7 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
             ->create();
 
         $this
-            ->postJson(route('run-service', 'application-summary'), [
+            ->postJson(route('run-service', $this->summariseService), [
                 'data' => [
                     'application' => 'test-id-'.$application->guid,
                 ],
@@ -144,7 +43,7 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
             ->create();
 
         $response = $this
-            ->postJson(route('run-service', 'application-summary'), [
+            ->postJson(route('run-service', $this->summariseService), [
                 'data' => [
                     'application' => $application->guid,
                 ],
@@ -179,7 +78,7 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
         $this->assertSame(3, $application->people()->count());
 
         $response = $this
-            ->postJson(route('run-service', 'application-summary'), [
+            ->postJson(route('run-service', $this->summariseService), [
                 'data' => [
                     'application' => $application->guid,
                 ],
@@ -198,7 +97,7 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
             ->create();
 
         $response = $this
-            ->postJson(route('run-service', 'application-summary'), [
+            ->postJson(route('run-service', $this->summariseService), [
                 'data' => [
                     'application' => $application->guid,
                 ],
@@ -220,7 +119,7 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
             ->create();
 
         $response = $this
-            ->postJson(route('run-service', 'application-summary'), [
+            ->postJson(route('run-service', $this->summariseService), [
                 'data' => [
                     'application' => $application->guid,
                 ],
@@ -248,7 +147,7 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
             ->create();
 
         $response = $this
-            ->postJson(route('run-service', 'application-summary'), [
+            ->postJson(route('run-service', $this->summariseService), [
                 'data' => [
                     'application' => $application->guid,
                 ],
@@ -270,7 +169,7 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
             ->create();
 
         $response = $this
-            ->postJson(route('run-service', 'application-summary'), [
+            ->postJson(route('run-service', $this->summariseService), [
                 'data' => [
                     'application' => $application->guid,
                 ],
@@ -310,7 +209,7 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
             ->create();
 
         $response = $this
-            ->postJson(route('run-service', 'application-summary'), [
+            ->postJson(route('run-service', $this->summariseService), [
                 'data' => [
                     'application' => $application->guid,
                 ],
@@ -350,7 +249,7 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
         );
 
         $response = $this
-            ->postJson(route('run-service', 'application-summary'), [
+            ->postJson(route('run-service', $this->summariseService), [
                 'data' => [
                     'application' => $application->guid,
                 ],
@@ -364,89 +263,7 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_returns_key_information_and_loan_details_with_matched_data()
-    {
-        /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')
-            ->states('grouped', 'consumer-joint', 'app-summary')
-            ->create();
-
-        $response = $this
-            ->postJson(route('run-service', 'application-summary'), [
-                'data' => [
-                    'application' => $application->guid,
-                ],
-            ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertOk();
-
-        $this->assertArrayHasKey('key-information', $response->json());
-        $this->assertArrayHasKey('loan-details', $response->json());
-
-        $this->assertEqualsCanonicalizing([
-            'credit-officer-name' => 'Test Credit Officer Name',
-            'settlement-officer-name' => 'Test Settlement Officer Name',
-            'settlement-date' => '2022-07-23',
-            'approval-date' => '2022-08-23',
-            'submitted-to-assister-date' => '2022-08-23',
-            'updated-at' => '2022-08-25 06:05:38',
-            'total-commission' => '2644.00',
-        ], $response->json('key-information'));
-
-        $this->assertEqualsCanonicalizing([
-            'selected-lender-logo' => 'lender-logo-angle',
-            'budgeted-payment-amount' => '100.00',
-            'actual-required-loan-amount' => '35000.00',
-            'actual-payment-frequency' => 'Monthly',
-            'actual-term-months' => 60,
-            'actual-monthly-payments' => '29000.00',
-            'actual-payment-terms' => 'In Arrears',
-            'actual-balloon' => '2000.00',
-            'actual-base-rate' => '6.53',
-            'actual-customer-rate' => '9.36',
-            'actual-broker-commission-inc-gst' => '1654.00',
-            'actual-bank-fees' => '123.00',
-            'actual-broker-fee' => '990.00',
-        ], $response->json('loan-details'));
-    }
-
-    /** @test */
-    public function it_handles_invalid_monthly_frequency()
-    {
-        /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')
-            ->states('grouped', 'consumer-joint', 'app-summary')
-            ->create();
-
-        $application->expenses()->create([
-            'kind_id' => Expense::livingExpenses()->value,
-            'payment_frequency' => 'Testingly',
-            'payment_amount' => 1000,
-        ]);
-
-        $response = $this
-            ->postJson(route('run-service', 'application-summary'), [
-                'data' => [
-                    'application' => $application->guid,
-                ],
-            ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertOk();
-
-        $this->assertEqualsCanonicalizing([
-            'selected-lender-logo' => 'lender-logo-angle',
-            'budgeted-payment-amount' => '100.00',
-            'actual-required-loan-amount' => '35000.00',
-            'actual-payment-frequency' => 'Monthly',
-            'actual-term-months' => 60,
-            'actual-monthly-payments' => '29000.00',
-            'actual-payment-terms' => 'In Arrears',
-            'actual-balloon' => '2000.00',
-            'actual-base-rate' => '6.53',
-            'actual-customer-rate' => '9.36',
-            'actual-broker-commission-inc-gst' => '1654.00',
-            'actual-bank-fees' => '123.00',
-            'actual-broker-fee' => '990.00',
-        ], $response->json('loan-details'));
-    }
+    abstract public function it_handles_invalid_monthly_frequency();
 
     private function assertDecimalLength(string $value, int $length)
     {
