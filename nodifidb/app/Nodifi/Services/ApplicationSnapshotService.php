@@ -2,11 +2,11 @@
 
 namespace App\Nodifi\Services;
 
-use Illuminate\Support\Str;
-use Illuminate\Support\Collection;
-use Illuminate\Database\Eloquent\Model;
-use App\Nodifi\ApplicationInfoService;
 use App\Http\Helpers\LeadRelatedDataHelpers;
+use App\Nodifi\ApplicationInfoService;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Str;
 
 class ApplicationSnapshotService extends ApplicationInfoService
 {
@@ -16,7 +16,7 @@ class ApplicationSnapshotService extends ApplicationInfoService
     {
         $this->responseData = $this->otherDetails();
 
-        $partnerSelection = $this->getResourceSummary($this->loan, [
+        $partnerSelection = $this->summarise($this->loan, [
             'quoted-lender-selected',
             'requested-required-loan-amount',
             'quoted-broker-fee',
@@ -25,10 +25,10 @@ class ApplicationSnapshotService extends ApplicationInfoService
             'quoted-monthly-payments',
             'quoted-balloon',
         ]);
-        
+
         $partnerSelection = array_merge($partnerSelection, $this->totalCommission());
 
-        $actualSelection = $this->getResourceSummary($this->loan, [
+        $actualSelection = $this->summarise($this->loan, [
                 'actual-required-loan-amount',
                 'actual-broker-fee',
                 'actual-term-months',
@@ -50,7 +50,7 @@ class ApplicationSnapshotService extends ApplicationInfoService
             $this->responseData['role-tree'] = $this->getRoleTree();
         }
     }
-    
+
     private function otherDetails(): array
     {
         return[
@@ -60,32 +60,32 @@ class ApplicationSnapshotService extends ApplicationInfoService
             'app-submission-type' => LeadRelatedDataHelpers::setSubmissionType($this->application),
         ];
     }
-    
+
     private function getRoleTree(): array
     {
         $primaryApplicant = data_get($this->application, 'calculation.primary_applicant_type');
         $relations = ['kind', 'parentParts', 'childParts'];
-        
-        if($primaryApplicant == "people"){
+
+        if ($primaryApplicant == 'people') {
             array_pop($relations);
         }
-        
+
         return [
             'data' => $this->getResourceData($this->application->{$primaryApplicant}, $relations),
-            'included' => $this->getResourceData($this->application->parts, ['kind', 'parent', 'child'])
+            'included' => $this->getResourceData($this->application->parts, ['kind', 'parent', 'child']),
         ];
     }
-    
+
     private function getResourceData(Collection $resource, array $relations): array
     {
         return $resource->map(function ($item) use ($relations) {
-                        return [
+            return [
                             'type' => $item->type,
                             'id' => $item->id,
                             'attributes' => $this->getAttributes($item),
                             'relationships' => $this->getRelationships($item, $relations),
                         ];
-                    })->toArray();
+        })->toArray();
     }
 
     private function getRelationships(Model $resource, array $relations): array
@@ -118,14 +118,14 @@ class ApplicationSnapshotService extends ApplicationInfoService
             'id' => $relation->id,
         ];
     }
-    
+
     private function getAttributes(Model $resource): array
     {
-        switch($resource->type){
+        switch ($resource->type) {
             case 'people':
                 return [
                     'first_name' => $resource->first_name,
-                    'last_name' => $resource->last_name
+                    'last_name' => $resource->last_name,
                 ];
             break;
             case 'parts':

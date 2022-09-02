@@ -6,8 +6,8 @@ use App\Models\Application\Application;
 use App\Models\Application\Lender;
 use App\Models\Application\Loan;
 use App\Traits\FinancialObjectsTotalCalculation;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Str;
+use Illuminate\Contracts\Support\Arrayable;
+use Illuminate\Support\Collection;
 
 abstract class ApplicationInfoService extends Service
 {
@@ -32,48 +32,51 @@ abstract class ApplicationInfoService extends Service
         $this->setResponseData();
     }
 
-    public function getResourceSummary(Model $resource, array $fieldsToFetch): array
+    public function summarise(Arrayable $resource, array $fieldsToFetch = []): array
     {
-        return collect($resource)
-                ->mapWithKeys(function ($value, $key) {
-                    if (is_double($value)) {
-                        $value = number_format($value, 2, '.', '');
-                    }
-
-                    return [Str::kebab(Str::camel($key)) => $value];
-                })
-                ->only($fieldsToFetch)
-                ->toArray();
+        return collect($resource->toArray())
+            ->kebabKeys()
+            ->map(fn ($value) => is_double($value) ? bcmul(1, $value, 2) : $value)
+            ->when(! empty($fieldsToFetch), fn (Collection $fields) => $fields->only($fieldsToFetch))
+            ->toArray();
     }
 
     public function totalCommission(): array
     {
         $totalCommission = $this->getTotalCommission($this->loan);
 
-        return ['total-commission' => number_format($totalCommission, 2, '.', '')];
+        return ['total-commission' => bcmul(1, $totalCommission, 2)];
     }
 
-    public function totalGeneralExpenses(): float
+    private function totalMonthlyGeneralExpenses(): float
     {
-        return $this->getTotalExpenses($this->application->expenses()->has('kind')->doesnthave('liabilities')->get());
+        return $this->getTotalMonthlyExpenses(
+            $this->application->expenses()
+                ->has('kind')
+                ->doesnthave('liabilities')
+                ->get()
+        );
     }
 
-    public function totalFinancialExpenses(): float
+    private function totalMonthlyFinancialExpenses(): float
     {
-        return $this->getTotalExpenses($this->application->expenses()->has('kind')
-                                            ->whereHas('liabilities', fn ($query) => $query->has('kind'))
-                                            ->get());
+        return $this->getTotalMonthlyExpenses(
+            $this->application->expenses()
+                ->has('kind')
+                ->whereHas('liabilities', fn ($query) => $query->has('kind'))
+                ->get()
+        );
     }
 
     public function getFinancePosition(): array
     {
         $totalIncome = $this->application->people()->get()->mapWithKeys(function ($item) {
-            $income = $this->getTotalIncome($item->incomes()->has('kind')->get());
+            $income = $this->getTotalMonthlyIncome($item->incomes()->has('kind')->get());
 
-            return [$item->first_name.' '.$item->last_name => number_format($income, 2, '.', '')];
+            return [$item->first_name.' '.$item->last_name => bcmul(1, $income, 2)];
         })->slice(0, 2)->toArray();
 
-        $totalAssets = $this->getTotalAssets($this->application->assets()->has('kind')->get());
+        $totalAssets = $this->getTotalAssetValue($this->application->assets()->has('kind')->get());
         $totalLiabilities = $this->getTotalLiabilities($this->application->liabilities()->has('kind')->get());
         $totalNetPosition = ($totalAssets - $totalLiabilities);
         $totalSurplus = data_get($this->application, 'loan.actual_monthly_payments') ?: 0;
@@ -82,15 +85,15 @@ abstract class ApplicationInfoService extends Service
             'servicing' => [
                 'total-income' => $totalIncome,
                 'total-expenses' => [
-                    'general-expense' => number_format($this->totalGeneralExpenses(), 2, '.', ''),
-                    'financial-expense' => number_format($this->totalFinancialExpenses(), 2, '.', ''),
+                    'general-expense' => bcmul(1, $this->totalMonthlyGeneralExpenses(), 2),
+                    'financial-expense' => bcmul(1, $this->totalMonthlyFinancialExpenses(), 2),
                 ],
-                'total-surplus' => number_format($totalSurplus, 2, '.', ''),
+                'total-surplus' => bcmul(1, $totalSurplus, 2),
             ],
             'asset-position' => [
-                'total-assets' => number_format($totalAssets, 2, '.', ''),
-                'total-liabilities' => number_format($totalLiabilities, 2, '.', ''),
-                'total-net-position' => number_format($totalNetPosition, 2, '.', ''),
+                'total-assets' => bcmul(1, $totalAssets, 2),
+                'total-liabilities' => bcmul(1, $totalLiabilities, 2),
+                'total-net-position' => bcmul(1, $totalNetPosition, 2),
             ],
         ];
     }

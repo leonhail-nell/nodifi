@@ -3,7 +3,6 @@
 namespace App\Nodifi\Services;
 
 use App\Nodifi\ApplicationInfoService;
-use App\Models\Application\Application;
 
 class ApplicationSummaryService extends ApplicationInfoService
 {
@@ -11,7 +10,7 @@ class ApplicationSummaryService extends ApplicationInfoService
 
     protected function setResponseData()
     {
-        $keyInfo = $this->getResourceSummary($this->application, [
+        $keyInfo = $this->summarise($this->application, [
             'submitted-to-assister-date',
             'approval-date',
             'settlement-date',
@@ -19,7 +18,7 @@ class ApplicationSummaryService extends ApplicationInfoService
             'credit-officer-name',
             'settlement-officer-name',
         ]);
-        
+
         $keyInfo = array_merge($keyInfo, $this->totalCommission());
 
         $loanDetails = $this->summarise($this->loan, [
@@ -48,5 +47,4 @@ class ApplicationSummaryService extends ApplicationInfoService
             $this->responseData['finance-position'] = $this->getFinancePosition();
         }
     }
->>>>>>> bac7d371d2fe6e482c50cbe14fde7ff21757d5b8
 }

@@ -4,7 +4,6 @@ namespace App\Traits;
 
 use App\Models\Application\Loan;
 use App\Nodifi\Enum\Values\Frequency;
-use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Support\Collection;
 
 /**
@@ -14,15 +13,6 @@ use Illuminate\Support\Collection;
  */
 trait FinancialObjectsTotalCalculation
 {
-    public function summarise(Arrayable $resource, array $fieldsToFetch = []): array
-    {
-        return collect($resource->toArray())
-            ->kebabKeys()
-            ->map(fn ($value) => is_double($value) ? bcmul(1, $value, 2) : $value)
-            ->when(! empty($fieldsToFetch), fn (Collection $fields) => $fields->only($fieldsToFetch))
-            ->toArray();
-    }
-
     public function getTotalMonthlyIncome(Collection $incomes): float
     {
         return $incomes
