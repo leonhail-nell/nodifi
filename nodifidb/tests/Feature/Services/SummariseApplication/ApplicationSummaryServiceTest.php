@@ -257,10 +257,4 @@ final class ApplicationSummaryServiceTest extends SummariseApplicationTest
             'actual-broker-fee' => '990.00',
         ], $response->json('loan-details'));
     }
-
-    private function assertDecimalLength(string $value, int $length)
-    {
-        $value = strlen(substr(strrchr($value, '.'), 1));
-        $this->assertSame($length, $value);
-    }
 }

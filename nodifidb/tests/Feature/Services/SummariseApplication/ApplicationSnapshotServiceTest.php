@@ -350,10 +350,4 @@ final class ApplicationSnapshotServiceTest extends SummariseApplicationTest
 
         $this->assertEmpty($roleTree);
     }
-
-    private function assertDecimalLength(string $value, int $length)
-    {
-        $value = strlen(substr(strrchr($value, '.'), 1));
-        $this->assertSame($length, $value);
-    }
 }
