@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use Illuminate\Support\Collection;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Str;
 use LengthException;
 
 class CollectionServiceProvider extends ServiceProvider
@@ -56,6 +57,10 @@ class CollectionServiceProvider extends ServiceProvider
             }, array_values($this->items)));
 
             return new static($items);
+        });
+
+        Collection::macro('kebabKeys', function () {
+            return $this->mapWithKeys(fn ($value, $key) => [Str::kebab(Str::camel($key)) => $value]);
         });
     }
 }

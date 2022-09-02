@@ -89,7 +89,7 @@ class Person extends Model
         'lender_society_one_visa_status'        => 'string',
         'created_at'                            => 'datetime',
         'updated_at'                            => 'datetime',
-        'position_on_card'                      => 'integer'
+        'position_on_card'                      => 'integer',
     ];
 
     // default `type`
@@ -121,7 +121,7 @@ class Person extends Model
             'kind'             => null,
             'parentParts'      => 'parent-parts',
             'commitments'      => null,
-            'flowStatuses'     => 'flow-statuses'
+            'flowStatuses'     => 'flow-statuses',
         ];
     }
 
@@ -248,15 +248,16 @@ class Person extends Model
     public function isNonPrimaryApplicant()
     {
         $parts = $this->parentParts()->get();
-        foreach($parts as $part) {
+        foreach ($parts as $part) {
             if ($part->kind->name == 'Applicant' && $part->priority != 1) {
                 return true;
             }
         }
+
         return false;
     }
 
-    public function isNonBorrorwer()
+    public function isNonBorrower()
     {
         $part = $this->parentParts()->first();
         if (! $part) { // added checking if part is existing
@@ -276,11 +277,10 @@ class Person extends Model
         });
     }
 
-    public function name() {
-
+    public function name()
+    {
         $name = trim("$this->first_name $this->last_name");
 
         return strlen($name) ? $name : null;
-
     }
 }

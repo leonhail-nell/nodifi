@@ -4,6 +4,8 @@
 
 use App\Models\Application\Income;
 use App\Nodifi\Enum\Kinds\Income as IncomeEnum;
+use App\Nodifi\Enum\Values\Frequency;
+use App\Nodifi\Enum\Values\IncomeSituation;
 use Faker\Generator as Faker;
 use Tests\Concerns\FactoryHelpers;
 
@@ -31,7 +33,6 @@ $factory->define(Income::class, function (Faker $faker) {
         'job_title'                         => $faker->name,
         'nature_of_business'                => $faker->name,
         'net_income'                        => $faker->randomFloat(),
-        'net_monthly_amount'                => $faker->randomFloat(),
         'net_standard_pay'                  => $faker->randomFloat(),
         'no_income_reason'                  => $faker->randomElement(config('values.no_income_reasons')),
         'other_benefit_description'         => $faker->sentence(),
@@ -56,38 +57,40 @@ $factory->state(Income::class, 'with-application', fn () => [
 
 $factory->state(Income::class, 'consumer-individual', fn () => [
     'kind_id' => IncomeEnum::paygEmployment()->value,
-    'income_situation' => 'Current',
+    'income_situation' => IncomeSituation::current()->value,
+    'net_monthly_amount' => 12345,
 ]);
 
 $factory->state(Income::class, 'current-payg-employment', fn () => [
     'kind_id' => IncomeEnum::paygEmployment()->value,
-    'income_period' => 'Monthly',
+    'income_situation' => IncomeSituation::current()->value,
+    'income_period' => Frequency::monthly()->value,
     'net_monthly_amount' => 119442.00,
 ]);
 
 $factory->state(Income::class, 'secondary-payg-employment', fn () => [
     'kind_id' => IncomeEnum::paygEmployment()->value,
-    'income_period' => 'Monthly',
-    'income_situation' => 'Secondary',
+    'income_period' => Frequency::monthly()->value,
+    'income_situation' => IncomeSituation::secondary()->value,
     'net_monthly_amount' => 119442.00,
 ]);
 
 $factory->state(Income::class, 'current-self-employed', fn () => [
     'kind_id' => IncomeEnum::selfEmployed()->value,
-    'income_situation' => 'Current',
+    'income_situation' => IncomeSituation::current()->value,
     'net_monthly_amount' => 12345,
 ]);
 
 $factory->state(Income::class, 'secondary-self-employed', fn () => [
     'kind_id' => IncomeEnum::selfEmployed()->value,
-    'income_situation' => 'Secondary',
+    'income_situation' => IncomeSituation::secondary()->value,
     'net_monthly_amount' => 12345,
 ]);
 
 $factory->state(Income::class, 'secondary-age-pension', fn () => [
     'kind_id' => IncomeEnum::agePension()->value,
-    'income_period' => 'Monthly',
-    'income_situation' => 'Secondary',
+    'income_period' => Frequency::monthly()->value,
+    'income_situation' => IncomeSituation::secondary()->value,
     'benefit_amount' => 54321.00,
     'net_monthly_amount' => 54321.00,
 
@@ -95,16 +98,16 @@ $factory->state(Income::class, 'secondary-age-pension', fn () => [
 
 $factory->state(Income::class, 'secondary-workers-compensations', fn () => [
     'kind_id' => IncomeEnum::workersCompensation()->value,
-    'income_period' => 'Fortnightly',
-    'income_situation' => 'Secondary',
+    'income_period' => Frequency::fortnightly()->value,
+    'income_situation' => IncomeSituation::secondary()->value,
     'net_income' => 123.00,
     'net_monthly_amount' => 266.50,
 ]);
 
 $factory->state(Income::class, 'secondary-superannuation', fn () => [
     'kind_id' => IncomeEnum::superannuation()->value,
-    'income_period' => 'Weekly',
-    'income_situation' => 'Secondary',
+    'income_period' => Frequency::weekly()->value,
+    'income_situation' => IncomeSituation::secondary()->value,
     'investment_income' => 123.00,
     'net_monthly_amount' => 266.50,
 ]);

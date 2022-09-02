@@ -557,6 +557,10 @@ return [
                         'label' => 'Lixi Transaction',
                         'url'   => 'service-lixi-transaction',
                     ],
+                    [
+                        'label' => 'Application Summary',
+                        'url'   => 'service-application-summary',
+                    ],
                 ],
             ],
 
@@ -578,9 +582,9 @@ return [
             'Application' => [
                 'target' => 'application_targets',
                 'status' => 'application_statuses',
-                'stage'  => 'application_stages'
+                'stage'  => 'application_stages',
             ],
-            
+
             'Addresses' => [
                 'state'   => 'states',
                 'country' => 'countries',
