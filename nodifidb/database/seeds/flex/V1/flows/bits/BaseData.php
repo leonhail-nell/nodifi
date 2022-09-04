@@ -698,6 +698,23 @@ class BaseData
             'config' => 'common/lender-submission-societyone-2.json',
         ],
 
+        // lender submission 3 flows
+        [
+            'slug' => 'lender-submission-plenti-3',
+            'description' => 'Lender submission flows for plenti lender w/ theme support. Added states on last step',
+            'config' => 'common/lender-submission-plenti-3.json',
+        ],
+        [
+            'slug' => 'lender-submission-nowfinance-3',
+            'description' => 'Lender submission flows for nowfinance lender w/ theme support. Added states on last step',
+            'config' => 'common/lender-submission-nowfinance-3.json',
+        ],
+        [
+            'slug' => 'lender-submission-societyone-3',
+            'description' => 'Lender submission flows for societyone lender w/ theme support. Added states on last step',
+            'config' => 'common/lender-submission-societyone-3.json',
+        ],
+
         // version 5 flows
         [
             'slug' => 'b2c-consumer-asset-5',

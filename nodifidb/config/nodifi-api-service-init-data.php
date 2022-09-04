@@ -72,16 +72,21 @@ return [
         ],
 
         // LENDER SUBMISSION
-        'lender-submission-nowfinance' => [
-            'default' => 'lender-submission-nowfinance-2',
-        ],
-        
-        'lender-submission-plenti' => [
-            'default' => 'lender-submission-plenti-2'
+
+        'lender-submission-now-finance' => [
+            'default' => 'lender-submission-nowfinance-3',
+            'medezi' => 'lender-submission-nowfinance-2',
         ],
 
-        'lender-submission-societyone' => [
-            'default' => 'lender-submission-societyone-3'
+        'lender-submission-society-one' => [
+            'default' => 'lender-submission-societyone-3',
+            'medezi' => 'lender-submission-societyone-2',
+        ],
+
+        'lender-submission-plenti' => [
+            'default' => 'lender-submission-plenti-3',
+            'medezi' => 'lender-submission-plenti-2',
+
         ],
 
         // ASSISTER FLOW
