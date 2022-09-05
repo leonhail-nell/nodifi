@@ -40,10 +40,28 @@ return [
 
         'b2c-consumer-personal' => [
             'default' => 'b2c-consumer-personal-4',
+            'medezi' => 'b2c-consumer-personal-5',
         ],
 
+        'b2c-consumer-personal-people' => [
+            'medezi' => 'b2c-consumer-personal-5-people-1',
+        ],
+
+        'b2c-consumer-personal-finances' => [
+            'medezi' => 'b2c-consumer-personal-5-finances-1',
+        ],
+        
         'b2c-consumer-asset' => [
             'default' => 'b2c-consumer-asset-4',
+            'medezi' => 'b2c-consumer-asset-5',
+        ],
+
+        'b2c-consumer-asset-people' => [
+            'medezi' => 'b2c-consumer-asset-5-people-1',
+        ],
+
+        'b2c-consumer-asset-finances' => [
+            'medezi' => 'b2c-consumer-asset-5-finances-1',
         ],
 
         // B2B

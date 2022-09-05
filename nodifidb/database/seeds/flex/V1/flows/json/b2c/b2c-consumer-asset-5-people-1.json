@@ -2,7 +2,7 @@
     "flow": {
       "tags": ["b2c"],
       "parent-flow": {
-        "slug": "b2c-consumer-asset-5"
+        "slug": "b2c-consumer-asset"
       },
       "redirect": {
         "on-complete-flow": "/{route.group-slug}/completed-flows/b2c/on-complete/{route.flow-slug}/{route.application-guid}",
