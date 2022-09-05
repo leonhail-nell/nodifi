@@ -7,10 +7,13 @@
 		"settlement-date": "2021-04-26",
 		"approval-date": "2021-06-20",
 		"submitted-to-assister-date": "2021-05-26",
+		"approval-condition": null,
+		"settlement-docs-req": null,
 		"updated-at": "2022-08-17 09:58:37",
 		"total-commission": "2229.00"
 	},
 	"loan-details": {
+		"loans-id": 10,
 		"selected-lender-logo": "lender-logo-latitude",
 		"budgeted-payment-amount": null,
 		"actual-required-loan-amount": "64000.00",

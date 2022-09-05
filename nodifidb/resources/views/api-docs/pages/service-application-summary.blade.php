@@ -94,9 +94,19 @@
 							<td><span class="resource-description">Date when the application has been approved.</span></td>
 						</tr>
 						<tr>
+							<td><span class="resource-attribute"><code>approval-condition</code></span></td>
+							<td><span class="resource-value"><code>string</code></span></td>
+							<td><span class="resource-description">Approval conditions.</span></td>
+						</tr>
+						<tr>
 							<td><span class="resource-attribute"><code>settlement-date</code></span></td>
 							<td><span class="resource-value"><code>date</code></span></td>
 							<td><span class="resource-description">Date when the application has been settled.</span></td>
+						</tr>
+						<tr>
+							<td><span class="resource-attribute"><code>settlement-docs-req</code></span></td>
+							<td><span class="resource-value"><code>string</code></span></td>
+							<td><span class="resource-description">Settlment document requirement.</span></td>
 						</tr>
 						<tr>
 							<td><span class="resource-attribute"><code>updated-at</code></span></td>
