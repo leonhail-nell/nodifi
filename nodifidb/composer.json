@@ -42,6 +42,7 @@
         "phpunit/phpunit": "^8.5",
         "sixlive/laravel-json-schema-assertions": "^2.0",
         "spatie/phpunit-snapshot-assertions": "^4.2",
+        "tightenco/tlint": "^6.3",
         "wpb/string-blade-compiler": "^6.0"
     },
     "config": {
@@ -110,6 +111,9 @@
         "helpers": [
             "@php artisan ide-helper:generate",
             "@php artisan ide-helper:models -N"
+        ],
+        "lint": [
+            "vendor/bin/tlint"
         ]
     }
 }
