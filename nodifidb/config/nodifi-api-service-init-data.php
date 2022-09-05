@@ -74,13 +74,13 @@ return [
         // LENDER SUBMISSION
 
         'lender-submission-now-finance' => [
-            'default' => 'lender-submission-nowfinance-3',
-            'medezi' => 'lender-submission-nowfinance-2',
+            'default' => 'lender-submission-now-finance-3',
+            'medezi' => 'lender-submission-now-finance-2',
         ],
 
         'lender-submission-society-one' => [
-            'default' => 'lender-submission-societyone-3',
-            'medezi' => 'lender-submission-societyone-2',
+            'default' => 'lender-submission-society-one-3',
+            'medezi' => 'lender-submission-society-one-2',
         ],
 
         'lender-submission-plenti' => [

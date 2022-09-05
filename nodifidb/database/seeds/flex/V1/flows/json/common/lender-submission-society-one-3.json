@@ -9,7 +9,7 @@
 				"name": "Customisations",
 				"icon": "mdi-file-document-edit-outline",
 				"can-bypass": 0,
-				"css-class": "lender-nowfinance",
+				"css-class": "lender-societyone",
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [
@@ -96,13 +96,24 @@
 										},
 										{
 											"context": "component",
-											"name": "onClick",
-											"value": "flexRedirect"
-										},
+											"name": "icon",
+											"value": "mdi-arrow-left-circle"
+										}
+									],
+									"listeners": [
 										{
-											"context": "component",
-											"name": "url",
-											"value": "/{route.group-slug}/assister/applications/{route.application-guid}/snapshot"
+											"event": {
+												"name": "components.click"
+											},
+											"method":
+											{
+												"side": "client",
+												"name": "flexRedirect",
+												"arguments": {
+													"url": "/{route.group-slug}/assister/applications/{route.application-guid}/snapshot"
+													
+												}
+											}
 										}
 									]
 								},
@@ -114,7 +125,7 @@
 									"settings": [
 										{
                                             "name": "name",
-                                            "value": "lender-submission-logo-nowfinance",
+                                            "value": "lender-submission-logo-societyone",
                                             "context": "component"
                                         }
 									]
@@ -134,21 +145,10 @@
 				}
 			},
 			{
-				"name": "Spouse",
+				"name": "People",
 				"icon": "mdi-account-group",
 				"can-bypass": 0,
-				"css-class": "lender-nowfinance",
-				"states" : {
-					"included": {
-						"methods" : [
-							{
-								"side": "server",
-								"name": "isApplicationTypeConsumerIndividualNonBorrowingSpouse",
-								"arguments": null
-							}
-						]
-					}
-				},
+				"css-class": "lender-societyone",
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [{
@@ -200,7 +200,7 @@
 							},
 							{
 								"component": {
-									"name": "LenderNowFinanceSpouse1"
+									"name": "LenderSocietyOnePeople1"
 								},
 								"subscriptions": [
 									"Stepable"
@@ -234,13 +234,24 @@
 									},
 									{
 										"context": "component",
-										"name": "onClick",
-										"value": "flexRedirect"
-									},
+										"name": "icon",
+										"value": "mdi-arrow-left-circle"
+									}
+								],
+								"listeners": [
 									{
-										"context": "component",
-										"name": "url",
-										"value": "/{route.group-slug}/assister/applications/{route.application-guid}/snapshot"
+										"event": {
+											"name": "components.click"
+										},
+										"method":
+										{
+											"side": "client",
+											"name": "flexRedirect",
+											"arguments": {
+												"url": "/{route.group-slug}/assister/applications/{route.application-guid}/snapshot"
+												
+											}
+										}
 									}
 								]
 							},
@@ -252,7 +263,7 @@
 								"settings": [
 									{
 										"name": "name",
-										"value": "lender-submission-logo-nowfinance",
+										"value": "lender-submission-logo-societyone",
 										"context": "component"
 									}
 								]
@@ -271,10 +282,10 @@
 				}
 			},
 			{
-				"name": "Disclaimers",
+				"name": "Terms",
 				"icon": "mdi-map-marker",
 				"can-bypass": 0,
-				"css-class": "lender-nowfinance",
+				"css-class": "lender-societyone",
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [{
@@ -326,7 +337,7 @@
 							},
 							{
 								"component": {
-									"name": "LenderNowFinanceDisclaimers1"
+									"name": "LenderSocietyOneDisclaimers1"
 								},
 								"subscriptions": [
 									"Stepable"
@@ -360,13 +371,24 @@
 									},
 									{
 										"context": "component",
-										"name": "onClick",
-										"value": "flexRedirect"
-									},
+										"name": "icon",
+										"value": "mdi-arrow-left-circle"
+									}
+								],
+								"listeners": [
 									{
-										"context": "component",
-										"name": "url",
-										"value": "/{route.group-slug}/assister/applications/{route.application-guid}/snapshot"
+										"event": {
+											"name": "components.click"
+										},
+										"method":
+										{
+											"side": "client",
+											"name": "flexRedirect",
+											"arguments": {
+												"url": "/{route.group-slug}/assister/applications/{route.application-guid}/snapshot"
+												
+											}
+										}
 									}
 								]
 							},
@@ -378,7 +400,7 @@
 								"settings": [
 									{
 										"name": "name",
-										"value": "lender-submission-logo-nowfinance",
+										"value": "lender-submission-logo-societyone",
 										"context": "component"
 									}
 								]
@@ -400,7 +422,7 @@
 				"name": "Submit",
 				"icon": "mdi-widgets",
 				"can-bypass": 0,
-				"css-class": "lender-nowfinance",
+				"css-class": "lender-societyone",
 				"states": {
 					"enabled": {
 						"methods": [
@@ -515,7 +537,7 @@
 								"settings": [
 									{
 										"name": "name",
-										"value": "lender-submission-logo-nowfinance",
+										"value": "lender-submission-logo-societyone",
 										"context": "component"
 									}
 								]

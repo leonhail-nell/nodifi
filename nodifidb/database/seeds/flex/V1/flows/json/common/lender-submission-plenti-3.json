@@ -96,13 +96,24 @@
 										},
 										{
 											"context": "component",
-											"name": "onClick",
-											"value": "flexRedirect"
-										},
+											"name": "icon",
+											"value": "mdi-arrow-left-circle"
+										}
+									],
+									"listeners": [
 										{
-											"context": "component",
-											"name": "url",
-											"value": "/{route.group-slug}/assister/applications/{route.application-guid}/snapshot"
+											"event": {
+												"name": "components.click"
+											},
+											"method":
+											{
+												"side": "client",
+												"name": "flexRedirect",
+												"arguments": {
+													"url": "/{route.group-slug}/assister/applications/{route.application-guid}/snapshot"
+													
+												}
+											}
 										}
 									]
 								},
@@ -223,13 +234,24 @@
 									},
 									{
 										"context": "component",
-										"name": "onClick",
-										"value": "flexRedirect"
-									},
+										"name": "icon",
+										"value": "mdi-arrow-left-circle"
+									}
+								],
+								"listeners": [
 									{
-										"context": "component",
-										"name": "url",
-										"value": "/{route.group-slug}/assister/applications/{route.application-guid}/snapshot"
+										"event": {
+											"name": "components.click"
+										},
+										"method":
+										{
+											"side": "client",
+											"name": "flexRedirect",
+											"arguments": {
+												"url": "/{route.group-slug}/assister/applications/{route.application-guid}/snapshot"
+												
+											}
+										}
 									}
 								]
 							},
@@ -349,13 +371,24 @@
 									},
 									{
 										"context": "component",
-										"name": "onClick",
-										"value": "flexRedirect"
-									},
+										"name": "icon",
+										"value": "mdi-arrow-left-circle"
+									}
+								],
+								"listeners": [
 									{
-										"context": "component",
-										"name": "url",
-										"value": "/{route.group-slug}/assister/applications/{route.application-guid}/snapshot"
+										"event": {
+											"name": "components.click"
+										},
+										"method":
+										{
+											"side": "client",
+											"name": "flexRedirect",
+											"arguments": {
+												"url": "/{route.group-slug}/assister/applications/{route.application-guid}/snapshot"
+												
+											}
+										}
 									}
 								]
 							},
@@ -486,13 +519,24 @@
 									},
 									{
 										"context": "component",
-										"name": "onClick",
-										"value": "flexRedirect"
-									},
+										"name": "icon",
+										"value": "mdi-arrow-left-circle"
+									}
+								],
+								"listeners": [
 									{
-										"context": "component",
-										"name": "url",
-										"value": "/{route.group-slug}/assister/applications/{route.application-guid}/snapshot"
+										"event": {
+											"name": "components.click"
+										},
+										"method":
+										{
+											"side": "client",
+											"name": "flexRedirect",
+											"arguments": {
+												"url": "/{route.group-slug}/assister/applications/{route.application-guid}/snapshot"
+												
+											}
+										}
 									}
 								]
 							},
