@@ -671,14 +671,14 @@ class BaseData
             'config' => 'common/lender-submission-plenti-1.json',
         ],
         [
-            'slug' => 'lender-submission-nowfinance-1',
-            'description' => 'Lender submission flows for nowfinance lender w/ theme support.',
-            'config' => 'common/lender-submission-nowfinance-1.json',
+            'slug' => 'lender-submission-now-finance-1',
+            'description' => 'Lender submission flows for now-finance lender w/ theme support.',
+            'config' => 'common/lender-submission-now-finance-1.json',
         ],
         [
-            'slug' => 'lender-submission-societyone-1',
-            'description' => 'Lender submission flows for societyone lender w/ theme support.',
-            'config' => 'common/lender-submission-societyone-1.json',
+            'slug' => 'lender-submission-society-one-1',
+            'description' => 'Lender submission flows for society-one lender w/ theme support.',
+            'config' => 'common/lender-submission-society-one-1.json',
         ],
 
         // lender submission 2 flows
@@ -688,14 +688,14 @@ class BaseData
             'config' => 'common/lender-submission-plenti-2.json',
         ],
         [
-            'slug' => 'lender-submission-nowfinance-2',
-            'description' => 'Lender submission flows for nowfinance lender w/ theme support and fewer steps than the original. Originally created for Medezi.',
-            'config' => 'common/lender-submission-nowfinance-2.json',
+            'slug' => 'lender-submission-now-finance-2',
+            'description' => 'Lender submission flows for now-finance lender w/ theme support and fewer steps than the original. Originally created for Medezi.',
+            'config' => 'common/lender-submission-now-finance-2.json',
         ],
         [
-            'slug' => 'lender-submission-societyone-2',
-            'description' => 'Lender submission flows for societyone lender w/ theme support and fewer steps than the original. Originally created for Medezi.',
-            'config' => 'common/lender-submission-societyone-2.json',
+            'slug' => 'lender-submission-society-one-2',
+            'description' => 'Lender submission flows for society-one lender w/ theme support and fewer steps than the original. Originally created for Medezi.',
+            'config' => 'common/lender-submission-society-one-2.json',
         ],
 
         // lender submission 3 flows
@@ -705,14 +705,14 @@ class BaseData
             'config' => 'common/lender-submission-plenti-3.json',
         ],
         [
-            'slug' => 'lender-submission-nowfinance-3',
-            'description' => 'Lender submission flows for nowfinance lender w/ theme support. Added states on last step',
-            'config' => 'common/lender-submission-nowfinance-3.json',
+            'slug' => 'lender-submission-now-finance-3',
+            'description' => 'Lender submission flows for now-finance lender w/ theme support. Added states on last step',
+            'config' => 'common/lender-submission-now-finance-3.json',
         ],
         [
-            'slug' => 'lender-submission-societyone-3',
-            'description' => 'Lender submission flows for societyone lender w/ theme support. Added states on last step',
-            'config' => 'common/lender-submission-societyone-3.json',
+            'slug' => 'lender-submission-society-one-3',
+            'description' => 'Lender submission flows for society-one lender w/ theme support. Added states on last step',
+            'config' => 'common/lender-submission-society-one-3.json',
         ],
 
         // version 5 flows
@@ -868,17 +868,17 @@ class BaseData
         // branch: FLX-8568-lender-submission-flows
         // I have merged that branch in, I will now work through as a finished feature branch and make any
         // further corrections, if needed. 
-        // In short, we wont use my version of the lender-submission-societyone-3 flow, but I am leaving it here 
+        // In short, we wont use my version of the lender-submission-society-one-3 flow, but I am leaving it here 
         // commented out for context, and possibly somethign I will past code from and from Paul and Felxix' version
         // of the -3 lender flows into a resovled -4 lender flow set. Once all inconcisistencies are resolved, 
         // I will come back and clean this up.
-        // For now, my version of the flow has been renamed to "lender-submission-societyone-3-rename-for-merge-conflict-prevention"
+        // For now, my version of the flow has been renamed to "lender-submission-society-one-3-rename-for-merge-conflict-prevention"
         // and is no longer being seeded (although NC will have the functionality for the string parsing and dynamic Button2 component)
         // anyway, as mentioned, I'll clean this all up when I have resovled the 2 contributions (bother have now been merged into this branch (my-apps-p2-epic))
         // [
-        //     'slug' => 'lender-submission-societyone-3',
-        //     'description' => 'Lender submission flows for societyone lender. Navigation agnostic to user type (supports sequences originating from assister, b2b, or any b2c flows).',
-        //     'config' => 'common/lender-submission-societyone-3.json',
+        //     'slug' => 'lender-submission-society-one-3',
+        //     'description' => 'Lender submission flows for society-one lender. Navigation agnostic to user type (supports sequences originating from assister, b2b, or any b2c flows).',
+        //     'config' => 'common/lender-submission-society-one-3.json',
         // ],
 
 
@@ -897,4 +897,3 @@ class BaseData
         return self::FLOWS;
     }
 }
-                       
