@@ -54,6 +54,8 @@ $factory->state(Application::class, 'app-summary', [
     'settlement_date' => '2022-07-23',
     'approval_date' => '2022-08-23',
     'submitted_to_assister_date' => '2022-08-23',
+    'approval_condition' => 'Approved',
+    'settlement_docs_req'=> 'Documents Settled',
     'updated_at' => '2022-08-25 06:05:38',
 ]);
 

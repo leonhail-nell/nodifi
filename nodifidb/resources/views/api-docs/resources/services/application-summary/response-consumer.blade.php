@@ -7,10 +7,13 @@
 		"settlement-date": "2022-07-23",
 		"approval-date": "2022-08-23",
 		"submitted-to-assister-date": "2021-05-26",
+		"approval-condition": null,
+		"settlement-docs-req": null,
 		"updated-at": "2022-08-29 04:28:12",
 		"actual-total-commission": "2644.00"
 	},
 	"loan-details": {
+		"loans-id": 9,
 		"selected-lender-logo": "lender-logo-nowfinance",
 		"budgeted-payment-amount": "100.00",
 		"actual-required-loan-amount": "35000.00",

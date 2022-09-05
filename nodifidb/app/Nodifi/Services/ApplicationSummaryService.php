@@ -12,8 +12,10 @@ class ApplicationSummaryService extends ApplicationInfoService
     {
         $keyInfo = $this->summarise($this->application, [
             'submitted-to-assister-date',
+            'approval-condition',
             'approval-date',
             'settlement-date',
+            'settlement-docs-req',
             'updated-at',
             'credit-officer-name',
             'settlement-officer-name',
