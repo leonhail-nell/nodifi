@@ -44,6 +44,7 @@ class ApplicationSummaryService extends Service
         $keyInfo = array_merge($keyInfo, ['total-commission' => bcmul(1, $totalCommission, 2)]);
 
         $loanDetails = $this->summarise($this->loan, [
+            'selected-lender-quote-algorithm-slug',
             'actual-required-loan-amount',
             'actual-base-rate',
             'actual-payment-frequency',
@@ -58,12 +59,7 @@ class ApplicationSummaryService extends Service
             'actual-payment-terms',
         ]);
 
-        $lender = Lender::fromQuoteAlgorithmSlug(data_get($this->loan, 'selected_lender_quote_algorithm_slug'));
-
-        $loanDetails = array_merge([
-            'loans-id' => data_get($this->loan, 'id'),
-            'selected-lender-logo' => data_get($lender, 'logo'),
-        ], $loanDetails);
+        $loanDetails = array_merge(['loans-id' => data_get($this->loan, 'id')], $loanDetails);
 
         $this->responseData = [
             'key-information' => $keyInfo,
