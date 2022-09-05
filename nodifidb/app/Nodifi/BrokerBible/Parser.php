@@ -103,11 +103,11 @@ abstract class Parser
 
     protected function parseAssetTypes($facet)
     {
-        return collect(explode(PHP_EOL, Arr::get($facet, '0')))
+        return collect(explode("\n", Arr::get($facet, '0')))
             ->map(fn ($value) => trim($value))
             ->unique(fn ($value) => strtolower($value))
             ->sort()
-            ->implode(PHP_EOL);
+            ->implode("\n");
     }
 
     protected function parseFacets(array $record): Collection

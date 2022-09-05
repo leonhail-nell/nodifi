@@ -1,8 +1,9 @@
 {
 	"flow": {
+		"tags": ["assister"],
 	    "redirect": {
-			"on-complete-flow": "{route.group-slug}/assister/applications/{app-guid}/snapshot",
-  		  	"on-save-and-exit-flow": "{route.group-slug}/assister/applications/{app-guid}/snapshot"
+			"on-complete-flow": "/{route.group-slug}/assister/applications/{route.application-guid}/snapshot",
+  		  	"on-save-and-exit-flow": "/{route.group-slug}/assister/applications/{route.application-guid}/snapshot"
 	    },
 		"steps": [
 			{

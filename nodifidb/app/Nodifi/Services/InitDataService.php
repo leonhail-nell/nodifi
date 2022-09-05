@@ -8,17 +8,14 @@ use App\Jobs\CreateBox as BoxJob;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
 use App\Models\Application\Lender;
-use App\Models\Application\Loan;
 use App\Models\Flex\Flow;
 use App\Models\Flex\FlowStatus;
 use App\Nodifi\Service;
 use App\Nodifi\Services\EvaluateStepStatesService as EvaluateService;
 use App\Role;
-use App\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\App;
 use Illuminate\Support\Str;
 
 //use Illuminate\Support\Arr;
@@ -401,12 +398,22 @@ class InitDataService extends Service
     private function getUrlFlowSlug(string $slug): string
     {
         $config = config('nodifi-api-service-init-data');
+        $default = $this->getDefaultFlow($slug, $config);
+
+        abort_unless(data_get($config, "flow_group.{$slug}"), 422);
 
         if ($this->isAsset()) {
-            return $config['flow_group'][$slug]['asset'] ?? $config['flow_group'][$slug]['default'] ?? $slug;
+            return data_get($config, "flow_group.{$slug}.asset", $default);
         }
 
-        return $config['flow_group'][$slug]['default'] ?? $slug;
+        return $default;
+    }
+
+    private function getDefaultFlow(string $slug, array $config): ?string
+    {
+        return with(getCurrentTenantSubDomain(), function (string $tenant) use ($config, $slug): ?string {
+            return data_get($config, "flow_group.{$slug}.{$tenant}") ?: data_get($config, "flow_group.{$slug}.default");
+        });
     }
 
     private function getFlowConfig(string $flowSlug): ?Flow
