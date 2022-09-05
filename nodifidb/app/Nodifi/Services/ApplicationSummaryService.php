@@ -38,7 +38,7 @@ class ApplicationSummaryService extends ApplicationInfoService
             'actual-payment-terms',
         ]);
 
-        $loanDetails = array_merge($this->selectedLenderLogo(), $loanDetails);
+        $loanDetails = array_merge($this->selectedLenderLogoWithLoanId(), $loanDetails);
 
         $this->responseData = [
             'key-information' => $keyInfo,

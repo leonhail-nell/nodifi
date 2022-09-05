@@ -2,12 +2,11 @@
 
 namespace App\Nodifi\Services;
 
-use Illuminate\Support\Str;
-use Illuminate\Support\Collection;
-use Illuminate\Support\Arr;
-use Illuminate\Database\Eloquent\Model;
-use App\Nodifi\ApplicationInfoService;
 use App\Http\Helpers\LeadRelatedDataHelpers;
+use App\Nodifi\ApplicationInfoService;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Str;
 
 class ApplicationSnapshotService extends ApplicationInfoService
 {
@@ -16,7 +15,7 @@ class ApplicationSnapshotService extends ApplicationInfoService
     protected function setResponseData()
     {
         $this->responseData = array_merge(
-            $this->otherDetails(),[
+            $this->otherDetails(), [
                 'partner-selection' => $this->getSelectionInfo('quoted'),
                 'actual-selection' => $this->getSelectionInfo('actual'),
             ]
@@ -53,15 +52,15 @@ class ApplicationSnapshotService extends ApplicationInfoService
 
         if ($prefix == 'quoted') {
             array_shift($fields);
-            $fields = array_merge(['quoted-lender-selected', 'requested-required-loan-amount'],$fields);
+            $fields = array_merge(['quoted-lender-selected', 'requested-required-loan-amount'], $fields);
             $selectionSummary = $this->summarise($this->loan, $fields);
         } else {
             $selectionSummary = array_merge(
-                $this->selectedLenderLogo(),
+                $this->selectedLenderLogoWithLoanId(),
                 $this->summarise($this->loan, $fields)
             );
         }
-        
+
         return array_merge(
             $selectionSummary,
             $this->totalCommission([$prefix.'_broker_fee', $prefix.'_broker_commission_inc_gst'], $prefix)

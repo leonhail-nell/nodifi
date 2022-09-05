@@ -46,6 +46,7 @@ final class ApplicationSnapshotServiceTest extends SummariseApplicationTest
                     'quoted-total-commission',
                 ],
                 'actual-selection' => [
+                    'loans-id',
                     'selected-lender-logo',
                     'actual-required-loan-amount',
                     'actual-term-months',
@@ -108,6 +109,7 @@ final class ApplicationSnapshotServiceTest extends SummariseApplicationTest
                     'quoted-total-commission',
                 ],
                 'actual-selection' => [
+                    'loans-id',
                     'selected-lender-logo',
                     'actual-required-loan-amount',
                     'actual-term-months',
@@ -200,6 +202,7 @@ final class ApplicationSnapshotServiceTest extends SummariseApplicationTest
             ->assertOk();
 
         $this->assertEqualsCanonicalizing([
+            'loans-id' => data_get($application, 'loan.id'),
             'selected-lender-logo' => 'lender-logo-angle',
             'actual-required-loan-amount' => '35000.00',
             'actual-term-months' => 60,
@@ -250,6 +253,7 @@ final class ApplicationSnapshotServiceTest extends SummariseApplicationTest
         ], $response->json('partner-selection'));
 
         $this->assertEqualsCanonicalizing([
+            'loans-id' => data_get($application, 'loan.id'),
             'selected-lender-logo' => 'lender-logo-angle',
             'actual-required-loan-amount' => '35000.00',
             'actual-term-months' => 60,

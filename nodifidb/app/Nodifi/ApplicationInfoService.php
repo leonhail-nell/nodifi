@@ -98,7 +98,7 @@ abstract class ApplicationInfoService extends Service
         ];
     }
 
-    public function selectedLenderLogo(): array
+    public function selectedLenderLogoWithLoanId(): array
     {
         abort_if(
             is_null(data_get($this->loan, 'selected_lender_quote_algorithm_slug')),
@@ -108,6 +108,9 @@ abstract class ApplicationInfoService extends Service
 
         $lender = Lender::fromQuoteAlgorithmSlug(data_get($this->loan, 'selected_lender_quote_algorithm_slug'));
 
-        return ['selected-lender-logo' => data_get($lender, 'logo')];
+        return [
+            'loans-id' => data_get($this->application, 'loan.id'),
+            'selected-lender-logo' => data_get($lender, 'logo'),
+        ];
     }
 }

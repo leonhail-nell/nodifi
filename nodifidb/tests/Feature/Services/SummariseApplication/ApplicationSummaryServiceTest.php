@@ -35,10 +35,13 @@ final class ApplicationSummaryServiceTest extends SummariseApplicationTest
                     'settlement-date',
                     'approval-date',
                     'submitted-to-assister-date',
+                    'approval-condition',
+                    'settlement-docs-req',
                     'updated-at',
                     'actual-total-commission',
                 ],
                 'loan-details' => [
+                    'loans-id',
                     'selected-lender-logo',
                     'budgeted-payment-amount',
                     'actual-required-loan-amount',
@@ -96,10 +99,13 @@ final class ApplicationSummaryServiceTest extends SummariseApplicationTest
                     'settlement-date',
                     'approval-date',
                     'submitted-to-assister-date',
+                    'approval-condition',
+                    'settlement-docs-req',
                     'updated-at',
                     'actual-total-commission',
                 ],
                 'loan-details' => [
+                    'loans-id',
                     'selected-lender-logo',
                     'budgeted-payment-amount',
                     'actual-required-loan-amount',
@@ -196,6 +202,7 @@ final class ApplicationSummaryServiceTest extends SummariseApplicationTest
             ->assertOk();
 
         $this->assertEqualsCanonicalizing([
+            'loans-id' => data_get($application, 'loan.id'),
             'selected-lender-logo' => 'lender-logo-angle',
             'budgeted-payment-amount' => '100.00',
             'actual-required-loan-amount' => '35000.00',
@@ -237,11 +244,14 @@ final class ApplicationSummaryServiceTest extends SummariseApplicationTest
             'settlement-date' => '2022-07-23',
             'approval-date' => '2022-08-23',
             'submitted-to-assister-date' => '2022-08-23',
+            'approval_condition' => 'Approved',
+            'settlement_docs_req'=> 'Documents Settled',
             'updated-at' => '2022-08-25 06:05:38',
             'actual-total-commission' => '2644.00',
         ], $response->json('key-information'));
 
         $this->assertEqualsCanonicalizing([
+            'loans-id' => data_get($application, 'loan.id'),
             'selected-lender-logo' => 'lender-logo-angle',
             'budgeted-payment-amount' => '100.00',
             'actual-required-loan-amount' => '35000.00',
