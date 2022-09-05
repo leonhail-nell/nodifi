@@ -30,8 +30,10 @@ class ApplicationSummaryService extends Service
 
         $keyInfo = $this->summarise($this->application, [
             'submitted-to-assister-date',
+            'approval-condition',
             'approval-date',
             'settlement-date',
+            'settlement-docs-req',
             'updated-at',
             'credit-officer-name',
             'settlement-officer-name',
@@ -58,7 +60,10 @@ class ApplicationSummaryService extends Service
 
         $lender = Lender::fromQuoteAlgorithmSlug(data_get($this->loan, 'selected_lender_quote_algorithm_slug'));
 
-        $loanDetails = array_merge(['selected-lender-logo' => data_get($lender, 'logo')], $loanDetails);
+        $loanDetails = array_merge([
+            'loans-id' => data_get($this->loan, 'id'),
+            'selected-lender-logo' => data_get($lender, 'logo'),
+        ], $loanDetails);
 
         $this->responseData = [
             'key-information' => $keyInfo,

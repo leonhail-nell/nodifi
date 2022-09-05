@@ -34,10 +34,13 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
                     'settlement-date',
                     'approval-date',
                     'submitted-to-assister-date',
+                    'approval-condition',
+                    'settlement-docs-req',
                     'updated-at',
                     'total-commission',
                 ],
                 'loan-details' => [
+                    'loans-id',
                     'selected-lender-logo',
                     'budgeted-payment-amount',
                     'actual-required-loan-amount',
@@ -95,10 +98,13 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
                     'settlement-date',
                     'approval-date',
                     'submitted-to-assister-date',
+                    'approval-condition',
+                    'settlement-docs-req',
                     'updated-at',
                     'total-commission',
                 ],
                 'loan-details' => [
+                    'loans-id',
                     'selected-lender-logo',
                     'budgeted-payment-amount',
                     'actual-required-loan-amount',
@@ -388,11 +394,14 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
             'settlement-date' => '2022-07-23',
             'approval-date' => '2022-08-23',
             'submitted-to-assister-date' => '2022-08-23',
+            'approval-condition' => 'Approved',
+            'settlement-docs-req'=> 'Documents Settled',
             'updated-at' => '2022-08-25 06:05:38',
             'total-commission' => '2644.00',
         ], $response->json('key-information'));
 
         $this->assertEqualsCanonicalizing([
+            'loans-id' => data_get($application, 'loan.id'),
             'selected-lender-logo' => 'lender-logo-angle',
             'budgeted-payment-amount' => '100.00',
             'actual-required-loan-amount' => '35000.00',
@@ -432,6 +441,7 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
             ->assertOk();
 
         $this->assertEqualsCanonicalizing([
+            'loans-id' => data_get($application, 'loan.id'),
             'selected-lender-logo' => 'lender-logo-angle',
             'budgeted-payment-amount' => '100.00',
             'actual-required-loan-amount' => '35000.00',
