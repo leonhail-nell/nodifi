@@ -90,11 +90,11 @@
 									"subscriptions": [],
 									"settings": [
 										{
-                                            "context": "component",
-                                            "name": "label",
-                                            "value": "Back to Indicative Quote"
-                                        },
-                                        {
+											"context": "component",
+											"name": "label",
+											"value": "Back to Snapshot"
+										},
+										{
 											"context": "component",
 											"name": "onClick",
 											"value": "flexRedirect"
@@ -102,7 +102,7 @@
 										{
 											"context": "component",
 											"name": "url",
-											"value": "/{route.group-slug}/flows/b2b-consumer-personal-7/last/{route.application-guid}"
+											"value": "/{route.group-slug}/assister/applications/{route.application-guid}/snapshot"
 										}
 									]
 								},
@@ -230,7 +230,7 @@
 									{
 										"context": "component",
 										"name": "label",
-										"value": "Back to Indicative Quote"
+										"value": "Back to Snapshot"
 									},
 									{
 										"context": "component",
@@ -240,7 +240,7 @@
 									{
 										"context": "component",
 										"name": "url",
-										"value": "/{route.group-slug}/flows/b2b-consumer-personal-7/last/{route.application-guid}"
+										"value": "/{route.group-slug}/assister/applications/{route.application-guid}/snapshot"
 									}
 								]
 							},
@@ -356,7 +356,7 @@
 									{
 										"context": "component",
 										"name": "label",
-										"value": "Back to Indicative Quote"
+										"value": "Back to Snapshot"
 									},
 									{
 										"context": "component",
@@ -366,7 +366,7 @@
 									{
 										"context": "component",
 										"name": "url",
-										"value": "/{route.group-slug}/flows/b2b-consumer-personal-7/last/{route.application-guid}"
+										"value": "/{route.group-slug}/assister/applications/{route.application-guid}/snapshot"
 									}
 								]
 							},
@@ -493,7 +493,7 @@
 									{
 										"context": "component",
 										"name": "label",
-										"value": "Back to Indicative Quote"
+										"value": "Back to Snapshot"
 									},
 									{
 										"context": "component",
@@ -503,7 +503,7 @@
 									{
 										"context": "component",
 										"name": "url",
-										"value": "/{route.group-slug}/flows/b2b-consumer-personal-7/last/{route.application-guid}"
+										"value": "/{route.group-slug}/assister/applications/{route.application-guid}/snapshot"
 									}
 								]
 							},
