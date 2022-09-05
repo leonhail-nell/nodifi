@@ -18,7 +18,7 @@
 		"quoted-total-commission": "1814.00"
 	},
 	"actual-selection": {
-		"selected-lender-logo": "lender-logo-latitude",
+		"selected-lender-quote-algorithm-slug": "nod-asset-latitude",
 		"actual-required-loan-amount": "45000.00",
 		"actual-term-months": 60,
 		"actual-monthly-payments": "2315.00",

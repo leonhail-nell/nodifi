@@ -53,16 +53,12 @@ class ApplicationSnapshotService extends ApplicationInfoService
         if ($prefix == 'quoted') {
             array_shift($fields);
             $fields = array_merge(['quoted-lender-selected', 'requested-required-loan-amount'], $fields);
-            $selectionSummary = $this->summarise($this->loan, $fields);
         } else {
-            $selectionSummary = array_merge(
-                $this->selectedLenderLogoWithLoanId(),
-                $this->summarise($this->loan, $fields)
-            );
+            $fields = array_merge(['selected-lender-quote-algorithm-slug'], $fields);
         }
 
         return array_merge(
-            $selectionSummary,
+            $this->summarise($this->loan, $fields),
             $this->totalCommission([$prefix.'_broker_fee', $prefix.'_broker_commission_inc_gst'], $prefix)
         );
     }

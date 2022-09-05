@@ -17,7 +17,7 @@
 		"quoted-total-commission": "0.00"
 	},
 	"actual-selection": {
-		"selected-lender-logo": "lender-logo-nowfinance",
+		"selected-lender-quote-algorithm-slug": "api-personal-now-finance",
 		"actual-required-loan-amount": "35000.00",
 		"actual-term-months": 60,
 		"actual-monthly-payments": "43033.33",

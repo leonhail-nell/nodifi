@@ -42,8 +42,8 @@ final class ApplicationSummaryServiceTest extends SummariseApplicationTest
                 ],
                 'loan-details' => [
                     'loans-id',
-                    'selected-lender-logo',
                     'budgeted-payment-amount',
+                    'selected-lender-quote-algorithm-slug',
                     'actual-required-loan-amount',
                     'actual-payment-frequency',
                     'actual-term-months',
@@ -106,8 +106,8 @@ final class ApplicationSummaryServiceTest extends SummariseApplicationTest
                 ],
                 'loan-details' => [
                     'loans-id',
-                    'selected-lender-logo',
                     'budgeted-payment-amount',
+                    'selected-lender-quote-algorithm-slug',
                     'actual-required-loan-amount',
                     'actual-payment-frequency',
                     'actual-term-months',
@@ -203,8 +203,8 @@ final class ApplicationSummaryServiceTest extends SummariseApplicationTest
 
         $this->assertEqualsCanonicalizing([
             'loans-id' => data_get($application, 'loan.id'),
-            'selected-lender-logo' => 'lender-logo-angle',
             'budgeted-payment-amount' => '100.00',
+            'selected-lender-quote-algorithm-slug' => 'nod-asset-angle',
             'actual-required-loan-amount' => '35000.00',
             'actual-payment-frequency' => 'Monthly',
             'actual-term-months' => 60,
@@ -252,8 +252,8 @@ final class ApplicationSummaryServiceTest extends SummariseApplicationTest
 
         $this->assertEqualsCanonicalizing([
             'loans-id' => data_get($application, 'loan.id'),
-            'selected-lender-logo' => 'lender-logo-angle',
             'budgeted-payment-amount' => '100.00',
+            'selected-lender-quote-algorithm-slug' => 'nod-asset-angle',
             'actual-required-loan-amount' => '35000.00',
             'actual-payment-frequency' => 'Monthly',
             'actual-term-months' => 60,
