@@ -859,12 +859,27 @@ class BaseData
 
 
         // lender submission 3 flows
-
-        [
-            'slug' => 'lender-submission-societyone-3',
-            'description' => 'Lender submission flows for societyone lender. Navigation agnostic to user type (supports sequences originating from assister, b2b, or any b2c flows).',
-            'config' => 'common/lender-submission-societyone-3.json',
-        ],
+        // this flow was added as part of a refactoring after NC was corrected url parsing logic
+        // and the Button2 update that made this button's method and aruguments dynamic done in this PR
+        // https://bitbucket.org/pgadevs/dat/pull-requests/148/flx-8633-lender-flows
+        // branch: FLX-8633-lender-flows
+        // BUT this may not work with some of the work Paul and Felix have done on in this PR
+        // PR https://bitbucket.org/pgadevs/dat/pull-requests/144/flx-8568-lender-submission-flows
+        // branch: FLX-8568-lender-submission-flows
+        // I have merged that branch in, I will now work through as a finished feature branch and make any
+        // further corrections, if needed. 
+        // In short, we wont use my version of the lender-submission-societyone-3 flow, but I am leaving it here 
+        // commented out for context, and possibly somethign I will past code from and from Paul and Felxix' version
+        // of the -3 lender flows into a resovled -4 lender flow set. Once all inconcisistencies are resolved, 
+        // I will come back and clean this up.
+        // For now, my version of the flow has been renamed to "lender-submission-societyone-3-rename-for-merge-conflict-prevention"
+        // and is no longer being seeded (although NC will have the functionality for the string parsing and dynamic Button2 component)
+        // anyway, as mentioned, I'll clean this all up when I have resovled the 2 contributions (bother have now been merged into this branch (my-apps-p2-epic))
+        // [
+        //     'slug' => 'lender-submission-societyone-3',
+        //     'description' => 'Lender submission flows for societyone lender. Navigation agnostic to user type (supports sequences originating from assister, b2b, or any b2c flows).',
+        //     'config' => 'common/lender-submission-societyone-3.json',
+        // ],
 
 
 
