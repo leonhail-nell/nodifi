@@ -684,17 +684,17 @@ class BaseData
         // lender submission 2 flows
         [
             'slug' => 'lender-submission-plenti-2',
-            'description' => 'Lender submission flows for plenti lender w/ theme support and fewer steps than the original.',
+            'description' => 'Flow Lender submission flows for plenti lender w/ theme support and fewer steps than the original. Originally created for Medezi.',
             'config' => 'common/lender-submission-plenti-2.json',
         ],
         [
             'slug' => 'lender-submission-nowfinance-2',
-            'description' => 'Lender submission flows for nowfinance lender w/ theme support and fewer steps than the original.',
+            'description' => 'Lender submission flows for nowfinance lender w/ theme support and fewer steps than the original. Originally created for Medezi.',
             'config' => 'common/lender-submission-nowfinance-2.json',
         ],
         [
             'slug' => 'lender-submission-societyone-2',
-            'description' => 'Lender submission flows for societyone lender w/ theme support and fewer steps than the original.',
+            'description' => 'Lender submission flows for societyone lender w/ theme support and fewer steps than the original. Originally created for Medezi.',
             'config' => 'common/lender-submission-societyone-2.json',
         ],
 
