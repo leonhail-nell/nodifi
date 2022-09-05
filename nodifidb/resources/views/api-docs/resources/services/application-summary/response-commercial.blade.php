@@ -14,8 +14,8 @@
 	},
 	"loan-details": {
 		"loans-id": 10,
-		"selected-lender-logo": "lender-logo-latitude",
 		"budgeted-payment-amount": null,
+		"selected-lender-quote-algorithm-slug": "nod-asset-latitude",
 		"actual-required-loan-amount": "64000.00",
 		"actual-payment-frequency": "Monthly",
 		"actual-term-months": 60,

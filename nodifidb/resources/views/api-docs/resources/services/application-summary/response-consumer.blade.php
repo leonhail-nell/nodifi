@@ -14,8 +14,8 @@
 	},
 	"loan-details": {
 		"loans-id": 9,
-		"selected-lender-logo": "lender-logo-nowfinance",
 		"budgeted-payment-amount": "100.00",
+		"selected-lender-quote-algorithm-slug": "api-personal-now-finance",
 		"actual-required-loan-amount": "35000.00",
 		"actual-payment-frequency": "Monthly",
 		"actual-term-months": 60,

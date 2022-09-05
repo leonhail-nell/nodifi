@@ -145,9 +145,14 @@
 					</thead>
 					<tbody>
 						<tr>
-							<td><span class="resource-attribute"><code>selected-lender-logo</code></span></td>
+							<td><span class="resource-attribute"><code>loans-id</code></span></td>
+							<td><span class="resource-value"><code>integer</code></span></td>
+							<td><span class="resource-description"><code>loan</code>'s <code>id</code>.</span></td>
+						</tr>
+						<tr>
+							<td><span class="resource-attribute"><code>selected-lender-quote-algorithm-slug</code></span></td>
 							<td><span class="resource-value"><code>string</code></span></td>
-							<td><span class="resource-description">Lender's logo. See sample lender logo value <a href="resource-lenders" target="_blank">here.</a></span></td>
+							<td><span class="resource-description">Lender's slug. See sample lender slug <a href="resource-lender-quote-algorithms" target="_blank">here.</a></span></td>
 						</tr>
 						<tr>
 							<td><span class="resource-attribute"><code>actual-required-loan-amount</code></span></td>

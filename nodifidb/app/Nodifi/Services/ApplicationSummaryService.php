@@ -24,6 +24,7 @@ class ApplicationSummaryService extends ApplicationInfoService
         $keyInfo = array_merge($keyInfo, $this->totalCommission(['actual_broker_fee', 'actual_broker_commission_inc_gst'], 'actual'));
 
         $loanDetails = $this->summarise($this->loan, [
+            'selected-lender-quote-algorithm-slug',
             'actual-required-loan-amount',
             'actual-base-rate',
             'actual-payment-frequency',
@@ -38,7 +39,7 @@ class ApplicationSummaryService extends ApplicationInfoService
             'actual-payment-terms',
         ]);
 
-        $loanDetails = array_merge($this->selectedLenderLogoWithLoanId(), $loanDetails);
+        $loanDetails = array_merge(['loans-id' => data_get($this->loan, 'id')], $loanDetails);
 
         $this->responseData = [
             'key-information' => $keyInfo,
