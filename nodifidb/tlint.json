@@ -1,0 +1,4 @@
+{
+    "preset": "App\\Support\\Linting\\Preset",
+    "excluded": ["tests/"]
+}

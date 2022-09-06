@@ -84,7 +84,7 @@ class LixiTransactionService extends Service
                 && ! blank($recipients = Config::get('debug.lixi.email_request_recipient'))
             ) {
                 Mail::raw(
-                    static::$request->user()->toJson(JSON_PRETTY_PRINT).PHP_EOL.static::$request->getContent(),
+                    static::$request->user()->toJson(JSON_PRETTY_PRINT)."\n".static::$request->getContent(),
                     function (Message $message) use ($recipients) {
                         $message
                             ->from('lixi.package@nodifi.test')

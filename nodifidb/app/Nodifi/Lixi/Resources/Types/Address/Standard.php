@@ -50,11 +50,11 @@ class Standard extends AddressDetails
         $result = '';
 
         if (! blank($this->buildingName)) {
-            $result .= $this->buildingName.PHP_EOL;
+            $result .= $this->buildingName."\n";
         }
 
         if (! blank($this->lotSection)) {
-            $result .= $this->lotSection.PHP_EOL;
+            $result .= $this->lotSection."\n";
         }
 
         $result .= $this->level();
@@ -74,7 +74,7 @@ class Standard extends AddressDetails
         }
 
         if (! blank($this->level)) {
-            $result .= $this->level.PHP_EOL;
+            $result .= $this->level."\n";
         }
 
         return ! blank($result) ? $result : null;

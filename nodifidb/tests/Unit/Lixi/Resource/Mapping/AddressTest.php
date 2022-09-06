@@ -106,7 +106,7 @@ class AddressTest extends MappingTest
         ]);
 
         Assert::assertArraySubset([
-            'street_number' => '1'.PHP_EOL.'262',
+            'street_number' => "1\n262",
         ], $address->toNodifi());
     }
 }
