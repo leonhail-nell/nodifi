@@ -131,7 +131,7 @@ class BrokerBibleServiceTest extends TenantedTestCase
             ->create()
             ->facets()->create([
                 'type' => 'asset-types',
-                'label' => implode(PHP_EOL, [
+                'label' => implode("\n", [
                     'Watercraft',
                     'Other',
                     'Cars',
@@ -148,7 +148,7 @@ class BrokerBibleServiceTest extends TenantedTestCase
                     [
                         'facets' => [
                             'asset-types' => [
-                                'label' => implode(PHP_EOL, [
+                                'label' => implode("\n", [
                                     'Cars',
                                     'Other',
                                     'Other Vehicles',
@@ -170,7 +170,7 @@ class BrokerBibleServiceTest extends TenantedTestCase
             ->create()
             ->facets()->create([
                 'type' => 'asset-types',
-                'label' => implode(PHP_EOL, [
+                'label' => implode("\n", [
                     'Cars',
                     'Watercraft',
                     'Other',
@@ -189,7 +189,7 @@ class BrokerBibleServiceTest extends TenantedTestCase
                     [
                         'facets' => [
                             'asset-types' => [
-                                'label' => implode(PHP_EOL, [
+                                'label' => implode("\n", [
                                     'Cars',
                                     'Other',
                                     'Other Vehicles',

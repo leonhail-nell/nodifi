@@ -1,8 +1,9 @@
 {
   "flow": {
+		"tags": ["b2c"],
     "redirect": {
-      "on-complete-flow": "completed-flows/b2c/on-complete/{flow}/{application}",
-      "on-request-completed-flow": "completed-flows/b2c/completed/{flow}/{application}"
+      "on-complete-flow": "/{route.group-slug}/completed-flows/b2c/on-complete/{route.flow-slug}/{route.application-guid}",
+      "on-request-completed-flow": "/{route.group-slug}/completed-flows/b2c/completed/{route.flow-slug}/{route.application-guid}"
     },
     "steps": [
       {
@@ -73,7 +74,7 @@
                             "side": "client",
                             "name": "flexRedirect",
                             "arguments": {
-                                "url": "/{route.group-slug}/flows/b2c-consumer-personal-5-people-1/1/{route.application-guid}/people/{this.target.props.person.id}"
+                                "url": "/{route.group-slug}/flows/b2c-consumer-personal-people/1/{route.application-guid}/people/{data.person.id}"
                             }
                         }
                     }
@@ -194,7 +195,7 @@
               "side": "client",
               "name": "flexRedirect",
               "arguments": {
-                "url": "/{route.group-slug}/flows/b2c-consumer-personal-5-finances-1/1/{route.application-guid}"
+                "url": "/{route.group-slug}/flows/b2c-consumer-personal-finances/1/{route.application-guid}"
               }
             }
           }

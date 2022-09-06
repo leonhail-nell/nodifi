@@ -206,6 +206,8 @@ class BaseData
         ['name' => 'b2b'],
         ['name' => 'b2c'],
         ['name' => 'invite'],
+        ['name' => 'lender-submission'],
+        ['name' => 'assister'],
     ];
 
     public static function getConstants()

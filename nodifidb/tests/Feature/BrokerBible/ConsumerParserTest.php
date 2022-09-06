@@ -53,7 +53,7 @@ class ConsumerParserTest extends TestCase
 
         $this->assertNotEmpty($lender->facets);
         $this->assertSame(
-            implode(PHP_EOL, $assetTypes),
+            implode("\n", $assetTypes),
             $lender->facets->firstWhere('type', 'asset-types')->label
         );
     }

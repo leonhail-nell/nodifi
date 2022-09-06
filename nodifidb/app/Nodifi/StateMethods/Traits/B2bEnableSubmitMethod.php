@@ -24,13 +24,6 @@ trait B2bEnableSubmitMethod
 
         $result = !$hasHybridOptions && $allPreviousStepsAreValid;
 
-        Log::debug('b2bEnableSubmit', [
-            'result' => $result,
-            'tenant'=> $tenant,
-            'hasHybridOptions'=> $hasHybridOptions, 
-            'allPreviousStepsAreValid'=> $allPreviousStepsAreValid
-        ]);
-
         return $result;
         
     }
