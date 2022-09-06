@@ -177,20 +177,16 @@ class DataHelpers
         return $string;
     }
 
-    public static function removeEmptyItemsFromArray($arr)
+    public static function removeEmptyItemsFromArray($array)
     {
-        if (is_array($arr)) {
-            $new_arr = [];
-            foreach ($arr as $key => $item) {
-                if (isset($item) && $item !== '') {
-                    $new_arr[$key] = $item;
-                }
-            }
-
-            return $new_arr;
+        if (! is_array($array)) {
+            return $array;
         }
 
-        return $arr;
+        return collect($array)
+            ->map(fn ($value) => trim($value))
+            ->filter()
+            ->toArray();
     }
 
     public static function removeItemByKeyFromArray($keys, $arr)

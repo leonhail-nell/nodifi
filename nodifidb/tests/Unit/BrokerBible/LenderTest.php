@@ -1,0 +1,220 @@
+<?php
+
+namespace Tests\Unit\BrokerBible;
+
+use App\Models\Central\Lender;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Date;
+use Tests\TestCase;
+
+/**
+ * @group BrokerBible
+ */
+class LenderTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected $connectionsToTransact = [
+        'central',
+    ];
+
+    /**
+     * @test
+     * @dataProvider loanCategoryProvider
+     */
+    public function it_identifies_lender_category(string $category, string $assertion)
+    {
+        $lender = factory(Lender::class)->state($category)->create();
+
+        $this->assertJson($lender->getOriginal('categories'));
+
+        $this->assertContains([$category => true], $lender->categories);
+        $this->assertTrue($lender->{$assertion}());
+    }
+
+    /** @test */
+    public function it_identifies_a_lender_with_multiple_categories()
+    {
+        $lender = factory(Lender::class)->create([
+            'categories' => [
+                'prime' => true,
+                'midprime' => true,
+                'subprime' => true,
+            ],
+        ]);
+
+        $this->assertTrue($lender->isPrime());
+        $this->assertTrue($lender->isMidPrime());
+        $this->assertTrue($lender->isSubPrime());
+    }
+
+    /** @test */
+    public function it_handles_unsupported_categories()
+    {
+        $lender = factory(Lender::class)->create([
+            'categories' => [
+                'prime' => false,
+                'midprime' => false,
+                'subprime' => false,
+            ],
+        ]);
+
+        $this->assertFalse($lender->isPrime());
+        $this->assertFalse($lender->isMidPrime());
+        $this->assertFalse($lender->isSubPrime());
+    }
+
+    /** @test */
+    public function it_handles_no_lender_categories()
+    {
+        $lender = factory(Lender::class)->create(['categories' => null]);
+
+        $this->assertFalse($lender->isPrime());
+        $this->assertFalse($lender->isMidPrime());
+        $this->assertFalse($lender->isSubPrime());
+    }
+
+    /** @test */
+    public function it_handles_lender_for_centrelink()
+    {
+        $lender = factory(Lender::class)->state('centrelink-only')->create();
+
+        $this->assertTrue($lender->centrelink_only);
+
+        $lender->update(['centrelink_only' => 0]);
+
+        $this->assertFalse($lender->centrelink_only);
+    }
+
+    /** @test */
+    public function it_identifies_an_active_lender()
+    {
+        $lender = factory(Lender::class)->state('active')->create();
+
+        $this->assertTrue($lender->isActive());
+        $this->assertFalse($lender->isInactive());
+
+        $this->assertTrue(Lender::active()->where('id', $lender->id)->exists());
+    }
+
+    /** @test */
+    public function it_identifies_an_inactive_lender_with_no_dates()
+    {
+        $lender = factory(Lender::class)->create([
+            'active_from' => null,
+            'active_to' => null,
+        ]);
+
+        $this->assertFalse($lender->isActive());
+        $this->assertTrue($lender->isInactive());
+
+        $this->assertTrue(Lender::active()->where('id', $lender->id)->doesntExist());
+    }
+
+    /** @test */
+    public function it_identifies_an_inactive_lender_with_no_start_date()
+    {
+        $lender = factory(Lender::class)->create([
+            'active_from' => null,
+            'active_to' => Date::now()->addMinute(),
+        ]);
+
+        $this->assertFalse($lender->isActive());
+        $this->assertTrue(Lender::active()->where('id', $lender->id)->doesntExist());
+    }
+
+    /** @test */
+    public function it_identifies_a_future_active_lender()
+    {
+        Date::setTestNow('2022-08-09 13:52:00');
+
+        $lender = factory(Lender::class)->create([
+            'active_from' => '2022-08-09 13:52:05',
+        ]);
+
+        $this->assertFalse($lender->isActive());
+        $this->assertTrue(Lender::active()->where('id', $lender->id)->doesntExist());
+
+        Date::setTestNow(Date::now()->addSeconds(5));
+
+        $this->assertFalse($lender->isActive());
+        $this->assertTrue(Lender::active()->where('id', $lender->id)->doesntExist());
+
+        Date::setTestNow(Date::now()->addSeconds(1));
+
+        $this->assertTrue($lender->isActive());
+        $this->assertTrue(Lender::active()->where('id', $lender->id)->exists());
+    }
+
+    /** @test */
+    public function it_identifies_a_past_active_lender()
+    {
+        Date::setTestNow('2022-08-09 14:06:01');
+
+        $lender = factory(Lender::class)->create([
+            'active_from' => '2022-08-09 14:06:00',
+            'active_to' => '2022-08-09 14:06:05',
+        ]);
+
+        $this->assertTrue($lender->isActive());
+        $this->assertTrue(Lender::active()->where('id', $lender->id)->exists());
+
+        Date::setTestNow(Date::now()->addSeconds(4));
+
+        $this->assertTrue($lender->isActive());
+        $this->assertTrue(Lender::active()->where('id', $lender->id)->exists());
+
+        Date::setTestNow(Date::now()->addSeconds(1));
+
+        $this->assertFalse($lender->isActive());
+        $this->assertTrue(Lender::active()->where('id', $lender->id)->doesntExist());
+    }
+
+    /** @test */
+    public function it_always_sorts_facets_alphabetically()
+    {
+        $lender = factory(Lender::class)->create();
+
+        $lender->facets()->createMany([
+            ['type' => 'payment-frequency'],
+            ['type' => 'age-of-vehicle'],
+        ]);
+
+        tap($lender->facets, function (Collection $facets) {
+            $this->assertSame('age-of-vehicle', $facets->first()->type);
+            $this->assertSame('payment-frequency', $facets->last()->type);
+        });
+    }
+
+    /** @test */
+    public function it_identifies_lender_applicant_types()
+    {
+        $lender = factory(Lender::class)->create([
+            'applicant_types' => ['Consumer'],
+        ]);
+
+        $this->assertJson($lender->getOriginal('applicant_types'));
+        $this->assertContains('Consumer', $lender->applicant_types);
+        $this->assertIsArray($lender->applicant_types);
+    }
+
+    /** @test */
+    public function it_identifies_lender_loan_types()
+    {
+        $lender = factory(Lender::class)->create([
+            'loan_types' => ['Secured'],
+        ]);
+
+        $this->assertJson($lender->getOriginal('loan_types'));
+        $this->assertContains('Secured', $lender->loan_types);
+        $this->assertIsArray($lender->loan_types);
+    }
+
+    public function loanCategoryProvider(): iterable
+    {
+        yield 'prime' => ['prime', 'isPrime'];
+        yield 'midprime' => ['midprime', 'isMidPrime'];
+        yield 'subprime' => ['subprime', 'isSubPrime'];
+    }
+}

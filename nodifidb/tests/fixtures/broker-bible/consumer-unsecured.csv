@@ -1,0 +1,47 @@
+"Lender","LATITUDE","GEDDA"
+"Prime ","TRUE","FALSE"
+"Sub Prime","FALSE","TRUE"
+"Bank Statement Conduct","Not checked","Not checked"
+"","Not usually required",""
+"Bankruptcy (Full and Part 9)","NO","NO"
+"","",""
+"Credit Enquiries","<7","<10"
+"","No guide, But Ideally no more than 7 recent",""
+"Credit Score",">500 ","Not checked"
+"","Veda 1.1 credit score.  For AAA customer needs to be employed for min of 12mths, property owner & score of 770 min to qualify. Client credit score ideally has to be over 500 (can be just under) unless confirmable credit, asset backing or strong enough client.",""
+"Debt to Income Ratio","N/A","N/A"
+"","N/A",""
+"Defaults","Paid Financial Only","Allowed"
+"","Customer can have paid defaults up to $1500 (utility and telco only). Credit score will need to be 550-600 with the paid default. If below this, it will usually auto knock out","Defaults allowed, unless after Bankruptcy"
+"Employment","Yes","Yes"
+"","FT & PT 3M - SE & Casual 12M","Min 12 months employment history
+FT > 3 months, 
+Casual > 6 months - 
+No more than 3 months unemployed 
+No self-employed applicants
+"
+"First Time Lend","Yes","Yes"
+"","Over 18 years old",""
+"Joint Applications","Yes","No"
+"","YES",""
+"Loan Reason","See More","See More"
+"","Debt consolidation, refinance, vehicles including recreational, holidays, weddings and other life events, renovations, furniture, surgery (will not assist if it requires general anaesthetic)","Holiday, Debt Consolidation"
+"Loan Terms","Minimum 12 Months
+Maximum 84 Months","Minimum 24 Months
+Maximum 48 Months"
+"","12M - 84M",""
+"Lend Amounts","Minimum $4,000
+Maximum $70,000","Minimum $5,000
+Maximum $12,000"
+"","Unsecured - $4,000 - $35,000                           Secured - Up to $70,000","$5,000 - $12,000"
+"Pay Day Lender","Yes","Yes"
+"","Will consolidate them, and lend again when client has existing payday loan - Will consolidate up to 4 pay day lends (maximum of 7 debts)",""
+"Payout Fees","$300","$0"
+"","$300 within the first half of the loan.
+ $0 in the second half of the loan",""
+"Repayment History","up to two missed repayments","No Guidelines"
+"","Any more than two 1's within 12 months Or one 2 within 12 months is a knock out","Reference but no set rules"
+"Security","Yes","Yes"
+"","YES - Can use up to 2 assets",""
+"Visa's","No","No"
+"","NO","Policy Documents are unclear"

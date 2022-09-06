@@ -1,0 +1,80 @@
+<?php
+
+namespace App\Models\Central;
+
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Date;
+
+class Lender extends Model
+{
+    protected $connection = 'central';
+
+    protected $guarded = [];
+
+    protected $casts = [
+        'categories' => 'array',
+        'centrelink_only' => 'boolean',
+        'applicant_types' => 'array',
+        'loan_types' => 'array',
+        'active_from' => 'datetime',
+        'active_to' => 'datetime',
+    ];
+
+    public function facets(): HasMany
+    {
+        return $this->hasMany(LenderFacet::class)->orderBy('type');
+    }
+
+    public function isActive(): bool
+    {
+        if (is_null($this->active_from)) {
+            return false;
+        }
+
+        if (is_null($this->active_to)) {
+            return $this->active_from->isPast();
+        }
+
+        return Date::now()->between($this->active_from, $this->active_to);
+    }
+
+    public function isInactive(): bool
+    {
+        return ! $this->isActive();
+    }
+
+    public function isMidPrime(): bool
+    {
+        return Arr::get($this->categories, 'midprime') === true;
+    }
+
+    public function isPrime(): bool
+    {
+        return Arr::get($this->categories, 'prime') === true;
+    }
+
+    public function isSubPrime(): bool
+    {
+        return Arr::get($this->categories, 'subprime') === true;
+    }
+
+    public function scopeActive(Builder $query): void
+    {
+        $query
+            ->whereNotNull('active_from')
+            ->where(function (Builder $query) {
+                $query
+                    ->where(function (Builder $query) {
+                        $query
+                            ->where('active_from', '<', Date::now())
+                            ->whereNull('active_to');
+                    })
+                    ->orWhere(function (Builder $query) {
+                        $query->whereRaw('? between `active_from` and `active_to`', [Date::now()]);
+                    });
+            });
+    }
+}

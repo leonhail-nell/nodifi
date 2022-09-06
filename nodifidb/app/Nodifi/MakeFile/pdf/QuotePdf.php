@@ -26,12 +26,14 @@ class QuotePdf
             abort(400, 'Unable to generate PDF. Quote record does not exist');
         }
 
-        $quoteResult = self::sanitizeEmptyString(json_decode($qs->quote->results, true));
+        $quoteResult = ($qs->quote->results) ? self::sanitizeEmptyString(json_decode($qs->quote->results, true)) : '';
 
         $quoteLenders = [];
-        foreach ($quoteResult['lenders'] as $key => $qr) {
-            if (in_array($qr['name'], $selectedLenders)) {
-                $quoteLenders[] = $qr;
+        if ($quoteResult) {
+            foreach ($quoteResult['lenders'] as $key => $qr) {
+                if (in_array($qr['name'], $selectedLenders)) {
+                    $quoteLenders[] = $qr;
+                }
             }
         }
 
@@ -45,8 +47,7 @@ class QuotePdf
             foreach ($fields['Quote PDF'][$lb] as $key => $field) {
                 switch ($field['type']) {
                     case 'date':
-                        $date = Carbon::parse(strtotime($qs->$key));
-                        $val = self::formatDate($date);
+                        $val = ! blank($qs->$key) ? self::formatDate(Carbon::parse($qs->key)) : $qs->key;
                         break;
                     case 'money':
                         $val = self::formatMoney($qs->$key);
@@ -67,6 +68,10 @@ class QuotePdf
 
                 if ($key == 'payout_amount') {
                     $val = (($qs->deposit + $qs->trade_value) - $qs->$key);
+                }
+
+                if (in_array($key, ['abn_registered_term', 'gst_registered_term']) && $qs->loan_product == 'Consumer Asset') {
+                    $val = null;
                 }
 
                 $pdfData[$lb][$field['label']] = $val;
