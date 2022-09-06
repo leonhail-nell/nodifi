@@ -153,15 +153,15 @@ class InitDataServiceTest extends TenantedTestCase
 
     public function defaultFlowProvider(): iterable
     {
-        yield 'Now Finance' => ['lender-submission-now-finance', 'lender-submission-nowfinance-3'];
+        yield 'Now Finance' => ['lender-submission-now-finance', 'lender-submission-now-finance-3'];
         yield 'Plenti' => ['lender-submission-plenti', 'lender-submission-plenti-3'];
-        yield 'Society One' => ['lender-submission-society-one', 'lender-submission-societyone-3'];
+        yield 'Society One' => ['lender-submission-society-one', 'lender-submission-society-one-3'];
     }
 
     public function medeziFlowProvider(): iterable
     {
-        yield 'Now Finance' => ['lender-submission-now-finance', 'lender-submission-nowfinance-2'];
+        yield 'Now Finance' => ['lender-submission-now-finance', 'lender-submission-now-finance-2'];
         yield 'Plenti' => ['lender-submission-plenti', 'lender-submission-plenti-2'];
-        yield 'Society One' => ['lender-submission-society-one', 'lender-submission-societyone-2'];
+        yield 'Society One' => ['lender-submission-society-one', 'lender-submission-society-one-2'];
     }
 }
