@@ -2,10 +2,11 @@
 
 namespace App\Traits;
 
-use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 use App\Http\Helpers\CommonHelpers;
+use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 use App\Models\Application\Business;
 use App\Models\Application\Person;
+use DateTime;
 use Schema;
 
 // use Faker\Provider\Person;
@@ -42,10 +43,9 @@ trait AppPDF
 
         if ($ownerType == 'All') {
             return implode(',', array_merge($busArr, $peopleArr));
-        }else{
+        } else {
             return ($ownerType == 'Business') ? $busArr : implode(',', $peopleArr);
         }
-        
     }
 
     public static function getIncomes($role, $roleName, $fields)
@@ -156,11 +156,9 @@ trait AppPDF
     public static function assets($assets) : array
     {
         foreach ($assets as $asset) {
-
-           if ( $asset->kind()->exists()) {
-
+            if ($asset->kind()->exists()) {
                 $liability = $asset->liabilities[0] ?? null;
-                
+
                 if ($asset->businesses()->exists()) {
                     $arr['Business'][] = self::mapAsetsLiabilities($asset, $liability, $asset, 'Business');
                 }
@@ -168,32 +166,27 @@ trait AppPDF
                 if ($asset->people()->exists()) {
                     $arr['Person'][] = self::mapAsetsLiabilities($asset, $liability, $asset, 'Person');
                 }
-           }
-
+            }
         }
 
         return $arr ?? [];
-
     }
 
     public static function liabilitiesWithNoAsset($liabilities) : array
     {
         foreach ($liabilities as $liability) {
-
-           if ( !$liability->assets()->exists() && $liability->kind()->exists()) {
-                
+            if (! $liability->assets()->exists() && $liability->kind()->exists()) {
                 if ($liability->businesses()->exists()) {
-                    $arr['Business'][] = self::mapAsetsLiabilities(null, $liability, $liability, 'Business', 'Liability' );
+                    $arr['Business'][] = self::mapAsetsLiabilities(null, $liability, $liability, 'Business', 'Liability');
                 }
 
                 if ($liability->people()->exists()) {
                     $arr['Person'][] = self::mapAsetsLiabilities(null, $liability, $liability, 'Person', 'Liability');
                 }
-           }
+            }
         }
 
         return $arr ?? [];
-
     }
 
     public static function mapAsetsLiabilities($asset, $liability, $resource, $ownerType, $model = 'Asset') : array
@@ -208,16 +201,14 @@ trait AppPDF
             'Address' => self::getAddress($asset->address ?? null),
             'Financial Institution' => $resource->financial_institution ?? null,
             'Monthly Payment' => self::getLiabilityMonthlyPayment($liability) ?? 0,
-            "Credit Limit" => $liability->credit_limit ?? 0,
-            "Year Make Model" => self::getCarDetails($asset ?? null),
+            'Credit Limit' => $liability->credit_limit ?? 0,
+            'Year Make Model' => self::getCarDetails($asset ?? null),
 
         ];
-
     }
 
     public static function getAssetsandLiabilities($assets, $liabilities)
     {
-
         $assetsArr = self::assets($assets);
         $liabilitiesArr = self::liabilitiesWithNoAsset($liabilities);
 
@@ -225,35 +216,36 @@ trait AppPDF
         $owners = ['Person', 'Business'];
 
         foreach ($owners as $owner) {
-
-            if (array_key_exists($owner, $arr) ) {
-
+            if (array_key_exists($owner, $arr)) {
                 $arr['Combined Values'][$owner] = [
-                    'Combined Asset Values' => self::formatMoney(array_sum( array_column($arr[$owner] ?? [], 'Asset Value') )),
-                    'Combined Credit Limits' => self::formatMoney(array_sum( array_column($arr[$owner] ?? [], 'Credit Limit') )),
-                    'Combined Amount Owing' => self::formatMoney(array_sum( array_column($arr[$owner] ?? [], 'Amount Owing') )),
-                    'Combined Monthly Payment' => self::formatMoney(array_sum( array_column($arr[$owner] ?? [], 'Monthly Payment') )),
+                    'Combined Asset Values' => self::formatMoney(array_sum(array_column($arr[$owner] ?? [], 'Asset Value'))),
+                    'Combined Credit Limits' => self::formatMoney(array_sum(array_column($arr[$owner] ?? [], 'Credit Limit'))),
+                    'Combined Amount Owing' => self::formatMoney(array_sum(array_column($arr[$owner] ?? [], 'Amount Owing'))),
+                    'Combined Monthly Payment' => self::formatMoney(array_sum(array_column($arr[$owner] ?? [], 'Monthly Payment'))),
                 ];
             }
         }
 
         return $arr ?? [];
-
     }
 
     public static function getCarDetails($asset)
     {
-        if (blank($asset)) return;
+        if (blank($asset)) {
+            return;
+        }
 
-        $car = $asset->year_of_manufacture. ' ' . $asset->make . ' ' .$asset->model;
+        $car = $asset->year_of_manufacture.' '.$asset->make.' '.$asset->model;
 
-        return ($car !== "  ") ? $car : null;
+        return ($car !== '  ') ? $car : null;
     }
 
     public static function getLiabilityMonthlyPayment($liability)
     {
         $expensesSum = 0;
-        if(blank($liability)) return;
+        if (blank($liability)) {
+            return;
+        }
 
         if ($liability->expenses()->exists()) {
             $expenses = $liability->expenses;
@@ -283,18 +275,16 @@ trait AppPDF
 
     public static function formatMoney($amount)
     {
-        
         return (blank($amount)) ? 0 : '$'.number_format((int) $amount);
-        
     }
 
     public static function formatDate($date)
     {
-        if ($date != null) {
+        if ($date instanceof DateTime) {
             return $date->format('d M Y');
-        } else {
-            return $date;
         }
+
+        return $date;
     }
 
     public static function getAddress($address)
@@ -304,7 +294,6 @@ trait AppPDF
                 $address->street_type.' '.$address->suburb.', '.$address->state.', '.
                 $address->postcode;
         }
-
     }
 
     public static function getRoles($resource)
@@ -381,14 +370,13 @@ trait AppPDF
     }
 
     public static function getBusinessStructure($parts)
-    {   
-        
-        list($mostParentArr, $mostParentArrKey, $mostParentName, $mostParentKind) = self::getMostParentPart($parts);
-        
+    {
+        [$mostParentArr, $mostParentArrKey, $mostParentName, $mostParentKind] = self::getMostParentPart($parts);
+
         $busArr[$mostParentArrKey]['Row'] = $mostParentArr;
-        
-        $childArr = ($mostParentKind != "Individual") ? self::getChildrenPartHierarchy($parts,$mostParentName) : [];
-        
+
+        $childArr = ($mostParentKind != 'Individual') ? self::getChildrenPartHierarchy($parts, $mostParentName) : [];
+
         $busArr[$mostParentArrKey]['Children'] = [$childArr];
 
         // * Add the most parent to children
@@ -407,45 +395,45 @@ trait AppPDF
 
         return $busArr;
     }
-    
+
     public static function getMostParentPart($parts)
     {
-        $mostParentPart = $parts->where('kind_id','3-2')->first();
+        $mostParentPart = $parts->where('kind_id', '3-2')->first();
         $partKind = Helpers::getKindName('Part', $mostParentPart->kind->id);
         [$mostParentKind, $mostParentName] = self::getPartNameAndKind($mostParentPart->child);
-        
+
         $mostParentArr = [
             'Id' => $mostParentPart->child->id,
             'Part' => $partKind.' - '.$mostParentName,
             'Resource' => $mostParentKind,
         ];
-        
+
         $mostParentArrKey = $partKind.' - '.$mostParentName;
-        
-        return array($mostParentArr,$mostParentArrKey,$mostParentName,$mostParentKind);
+
+        return [$mostParentArr, $mostParentArrKey, $mostParentName, $mostParentKind];
     }
-    
+
     public static function getChildrenPartHierarchy($parts, $mostParentName)
     {
         $childArr = [];
-        
+
         foreach ($parts as $key => $part) {
             if (! empty($part->kind)) {
                 $partKind = Helpers::getKindName('Part', $part->kind->id);
-                
+
                 if ($part->parent->type == 'businesses' || $part->parent->type == 'people') {
                     [$childKind, $childName] = self::getPartNameAndKind($part->child);
 
                     [$parentKind, $parentName] = self::getPartNameAndKind($part->parent);
-                    
-                    if ($parentName == $mostParentName) {    
+
+                    if ($parentName == $mostParentName) {
                         $childArr[$childName]['Row'] = [
                                 'Id' => $part->child->id,
                                 'Part' => $partKind.' - '.$childName,
                                 'Resource' => $childKind,
                             ];
                         krsort($childArr[$childName]);
-                    } else {                    
+                    } else {
                         $childArr[$parentName]['Children'][$partKind.' - '.$childName][] = [
                                 'Row' => [
                                     'Id' => $part->child->id,
@@ -456,10 +444,9 @@ trait AppPDF
                 }
             }
         }
-        
+
         return $childArr;
     }
-    
 
     public static function getLoanData($application)
     {
@@ -562,7 +549,6 @@ trait AppPDF
 
             return $purchase_pdfs;
         }
-
     }
 
     public static function getReferencesData($application)
@@ -599,7 +585,6 @@ trait AppPDF
 
             return $referencesArr;
         }
-
     }
 
     public static function getRoleDetailedInfoToMap()
@@ -773,14 +758,13 @@ trait AppPDF
 
         return include $basePath;
     }
-    
+
     public static function sanitizeEmptyString($data) : array
     {
-        array_walk_recursive($data,function(&$item, $key) {
+        array_walk_recursive($data, function (&$item, $key) {
             $item = blank($item) ? 0 : $item;
         });
 
         return $data;
     }
-    
 }
