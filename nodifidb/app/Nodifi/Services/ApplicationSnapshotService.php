@@ -31,7 +31,7 @@ class ApplicationSnapshotService extends ApplicationInfoService
     private function otherDetails(): array
     {
         return[
-            'primary-applicant' => data_get($this->application, 'calculation.application_name'),
+            'primary-applicant' => $this->application->applicationName(),
             'partner-name' => data_get($this->application, 'group.name'),
             'application-type' => data_get($this->application, 'calculation.application_type'),
             'app-loan-type' => data_get($this->application, 'calculation.app_loan_type'),
@@ -92,13 +92,10 @@ class ApplicationSnapshotService extends ApplicationInfoService
 
     private function getRelationships(Model $resource, array $relations): array
     {
-        $relationships = [];
         foreach ($relations as $relation) {
-            array_push($relationships, [
-                Str::kebab($relation) => [
-                    'data' => $this->getRelationData($resource->{$relation}),
-                ],
-            ]);
+            $relationships[Str::kebab($relation)] = [
+                'data' => $this->getRelationData($resource->{$relation}),
+            ];
         }
 
         return $relationships;

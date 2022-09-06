@@ -1,16 +1,16 @@
 <?php
 
-namespace Tests\Feature\Services\SummariseApplication;
+namespace Tests\Feature\Services\ApplicationInfo;
 
 use App\Nodifi\Enum\Kinds\Expense;
 use Illuminate\Support\Arr;
 use Tests\Concerns\FactoryHelpers;
 
 /**
- * @group SummariseApplication
+ * @group ApplicationInfo
  * @group Services
  */
-final class ApplicationSnapshotServiceTest extends SummariseApplicationTest
+final class ApplicationSnapshotServiceTest extends ApplicationInfoServiceTest
 {
     public string $summariseService = 'application-snapshot';
 

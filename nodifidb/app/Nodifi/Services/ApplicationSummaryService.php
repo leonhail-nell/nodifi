@@ -3,6 +3,7 @@
 namespace App\Nodifi\Services;
 
 use App\Nodifi\ApplicationInfoService;
+use Illuminate\Support\Str;
 
 class ApplicationSummaryService extends ApplicationInfoService
 {
@@ -10,8 +11,9 @@ class ApplicationSummaryService extends ApplicationInfoService
 
     protected function setResponseData()
     {
-        $keyInfo = $this->summarise($this->application, [
-            'submitted-to-assister-date',
+        $keyInfo = array_merge(
+            $this->getSubmittedDate(),
+            $this->summarise($this->application, [
             'approval-condition',
             'approval-date',
             'settlement-date',
@@ -19,7 +21,8 @@ class ApplicationSummaryService extends ApplicationInfoService
             'updated-at',
             'credit-officer-name',
             'settlement-officer-name',
-        ]);
+            ])
+        );
 
         $keyInfo = array_merge($keyInfo, $this->totalCommission(['actual_broker_fee', 'actual_broker_commission_inc_gst'], 'actual'));
 
@@ -49,5 +52,13 @@ class ApplicationSummaryService extends ApplicationInfoService
         if ($this->application->isConsumer()) {
             $this->responseData['finance-position'] = $this->getFinancePosition();
         }
+    }
+
+    private function getSubmittedDate()
+    {
+        $target = data_get($this->application, 'target');
+        $fieldName = 'submitted_to_'.Str::lower($target).'_date';
+
+        return ['submitted-date' => data_get($this->application, $fieldName)->format('Y-m-d')];
     }
 }

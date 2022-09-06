@@ -1,12 +1,12 @@
 <?php
 
-namespace Tests\Feature\Services\SummariseApplication;
+namespace Tests\Feature\Services\ApplicationInfo;
 
 use Illuminate\Support\Arr;
 use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
-abstract class SummariseApplicationTest extends TenantedTestCase
+abstract class ApplicationInfoServiceTest extends TenantedTestCase
 {
     public string $summariseService;
     public array $expectedResultStructure = [];
