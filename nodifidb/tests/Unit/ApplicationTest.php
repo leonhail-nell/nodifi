@@ -6,6 +6,7 @@ use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\Person;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 use Ramsey\Uuid\Uuid;
 use Tests\Concerns\FactoryHelpers;
@@ -16,6 +17,12 @@ class ApplicationTest extends TenantedTestCase
     /**
      * guid tests.
      */
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        Model::unguard();
+    }
 
     /** @test */
     public function it_generates_a_guid_when_creating_a_new_application_record()
@@ -62,7 +69,7 @@ class ApplicationTest extends TenantedTestCase
         tap($application->people()->create(['last_name' => 'Doe']), function (Person $person) {
             /** @var \App\Models\Application\Part $part */
             $part = $person->parentParts()->create(['priority' => 1]);
-            $part->kind()->associate(Resources::getModel('kinds')->find('3-2'))->save();
+            $part->kind()->associate(Resources::getModel('kinds')->make(['id' => '3-2']))->save();
         });
 
         $this->assertEquals('Doe', $application->applicationName());
@@ -76,7 +83,7 @@ class ApplicationTest extends TenantedTestCase
         tap($application->people()->create(['first_name' => 'John']), function (Person $person) {
             /** @var \App\Models\Application\Part $part */
             $part = $person->parentParts()->create(['priority' => 1]);
-            $part->kind()->associate(Resources::getModel('kinds')->find('3-2'))->save();
+            $part->kind()->associate(Resources::getModel('kinds')->make(['id' => '3-2']))->save();
         });
 
         $this->assertEquals('John', $application->applicationName());
@@ -90,7 +97,7 @@ class ApplicationTest extends TenantedTestCase
         tap($application->people()->create(['first_name' => ' ', 'last_name' => ' ']), function (Person $person) {
             /** @var \App\Models\Application\Part $part */
             $part = $person->parentParts()->create(['priority' => 1]);
-            $part->kind()->associate(Resources::getModel('kinds')->find('3-2'))->save();
+            $part->kind()->associate(Resources::getModel('kinds')->make(['id' => '3-2']))->save();
         });
         $this->assertNull($application->applicationName());
     }
@@ -103,7 +110,7 @@ class ApplicationTest extends TenantedTestCase
         tap($application->people()->create(['first_name' => null, 'last_name' => null]), function (Person $person) {
             /** @var \App\Models\Application\Part $part */
             $part = $person->parentParts()->create(['priority' => 1]);
-            $part->kind()->associate(Resources::getModel('kinds')->find('3-2'))->save();
+            $part->kind()->associate(Resources::getModel('kinds')->make(['id' => '3-2']))->save();
         });
 
         $this->assertNull($application->applicationName());
@@ -117,7 +124,7 @@ class ApplicationTest extends TenantedTestCase
         tap($application->people()->create(['first_name' => 'John', 'last_name' => 'Smith']), function (Person $person) {
             /** @var \App\Models\Application\Part $part */
             $part = $person->parentParts()->create(['priority' => 1]);
-            $part->kind()->associate(Resources::getModel('kinds')->find('3-2'))->save();
+            $part->kind()->associate(Resources::getModel('kinds')->make(['id' => '3-2']))->save();
         });
 
         $this->assertEquals('John Smith', $application->applicationName());
@@ -131,13 +138,13 @@ class ApplicationTest extends TenantedTestCase
         tap($application->people()->create(['first_name' => 'John', 'last_name' => 'Smith']), function (Person $person) {
             /** @var \App\Models\Application\Part $part */
             $part = $person->parentParts()->create(['priority' => 1]);
-            $part->kind()->associate(Resources::getModel('kinds')->find('3-2'))->save();
+            $part->kind()->associate(Resources::getModel('kinds')->make(['id' => '3-2']))->save();
         });
 
         tap($application->people()->create(['first_name' => 'Jane', 'last_name' => 'Doe']), function (Person $person) {
             /** @var \App\Models\Application\Part $part */
             $part = $person->parentParts()->create(['priority' => 2]);
-            $part->kind()->associate(Resources::getModel('kinds')->find('3-2'))->save();
+            $part->kind()->associate(Resources::getModel('kinds')->make(['id' => '3-2']))->save();
         });
 
         $this->assertEquals('John Smith and Jane Doe', $application->applicationName());
@@ -151,13 +158,13 @@ class ApplicationTest extends TenantedTestCase
         tap($application->people()->create(['first_name' => null, 'last_name' => null]), function (Person $person) {
             /** @var \App\Models\Application\Part $part */
             $part = $person->parentParts()->create(['priority' => 1]);
-            $part->kind()->associate(Resources::getModel('kinds')->find('3-2'))->save();
+            $part->kind()->associate(Resources::getModel('kinds')->make(['id' => '3-2']))->save();
         });
 
         tap($application->people()->create(['first_name' => 'Jane', 'last_name' => 'Doe']), function (Person $person) {
             /** @var \App\Models\Application\Part $part */
             $part = $person->parentParts()->create(['priority' => 2]);
-            $part->kind()->associate(Resources::getModel('kinds')->find('3-2'))->save();
+            $part->kind()->associate(Resources::getModel('kinds')->make(['id' => '3-2']))->save();
         });
 
         $this->assertNull($application->applicationName());
@@ -171,13 +178,13 @@ class ApplicationTest extends TenantedTestCase
         tap($application->people()->create(['first_name' => 'John', 'last_name' => 'Smith']), function (Person $person) {
             /** @var \App\Models\Application\Part $part */
             $part = $person->parentParts()->create(['priority' => 1]);
-            $part->kind()->associate(Resources::getModel('kinds')->find('3-2'))->save();
+            $part->kind()->associate(Resources::getModel('kinds')->make(['id' => '3-2']))->save();
         });
 
         tap($application->people()->create(['first_name' => 'Jane', 'last_name' => 'Doe']), function (Person $person) {
             /** @var \App\Models\Application\Part $part */
             $part = $person->parentParts()->create(['priority' => 2]);
-            $part->kind()->associate(Resources::getModel('kinds')->find('3-6'))->save();
+            $part->kind()->associate(Resources::getModel('kinds')->make(['id' => '3-6']))->save();
         });
 
         $this->assertEquals('John Smith and Jane Doe', $application->applicationName());
@@ -191,13 +198,13 @@ class ApplicationTest extends TenantedTestCase
         tap($application->people()->create(['first_name' => null, 'last_name' => null]), function (Person $person) {
             /** @var \App\Models\Application\Part $part */
             $part = $person->parentParts()->create(['priority' => 1]);
-            $part->kind()->associate(Resources::getModel('kinds')->find('3-2'))->save();
+            $part->kind()->associate(Resources::getModel('kinds')->make(['id' => '3-2']))->save();
         });
 
         tap($application->people()->create(['first_name' => 'Jane', 'last_name' => 'Doe']), function (Person $person) {
             /** @var \App\Models\Application\Part $part */
             $part = $person->parentParts()->create(['priority' => 2]);
-            $part->kind()->associate(Resources::getModel('kinds')->find('3-6'))->save();
+            $part->kind()->associate(Resources::getModel('kinds')->make(['id' => '3-2']))->save();
         });
 
         $this->assertNull($application->applicationName());
@@ -211,7 +218,7 @@ class ApplicationTest extends TenantedTestCase
         tap($application->businesses()->create(['business_legal_name' => 'ABC Company']), function (Business $business) {
             /** @var \App\Models\Application\Part $part */
             $part = $business->parentParts()->create(['priority' => 1]);
-            $part->kind()->associate(Resources::getModel('kinds')->find('3-2'))->save();
+            $part->kind()->associate(Resources::getModel('kinds')->make(['id' => '3-2']))->save();
         });
 
         $this->assertEquals('ABC Company', $application->applicationName());
@@ -225,7 +232,7 @@ class ApplicationTest extends TenantedTestCase
         tap($application->businesses()->create(['business_legal_name' => null]), function (Business $business) {
             /** @var \App\Models\Application\Part $part */
             $part = $business->parentParts()->create(['priority' => 1]);
-            $part->kind()->associate(Resources::getModel('kinds')->find('3-2'))->save();
+            $part->kind()->associate(Resources::getModel('kinds')->make(['id' => '3-2']))->save();
         });
 
         $this->assertNull($application->applicationName());
@@ -239,7 +246,7 @@ class ApplicationTest extends TenantedTestCase
         tap($application->businesses()->create(['business_legal_name' => ' ']), function (Business $business) {
             /** @var \App\Models\Application\Part $part */
             $part = $business->parentParts()->create(['priority' => 1]);
-            $part->kind()->associate(Resources::getModel('kinds')->find('3-2'))->save();
+            $part->kind()->associate(Resources::getModel('kinds')->make(['id' => '3-2']))->save();
         });
 
         $this->assertNull($application->applicationName());
@@ -286,7 +293,7 @@ class ApplicationTest extends TenantedTestCase
         tap($application->people()->create(['first_name' => 'John', 'last_name' => 'Smith']), function (Person $person) {
             /** @var \App\Models\Application\Part $part */
             $part = $person->parentParts()->create(['priority' => 1]);
-            $part->kind()->associate(Resources::getModel('kinds')->find('3-2'))->save();
+            $part->kind()->associate(Resources::getModel('kinds')->make(['id' => '3-2']))->save();
         });
 
         $this->assertEquals('John Smith', $application->applicationName());
