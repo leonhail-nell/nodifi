@@ -47,7 +47,7 @@ abstract class TenantedTestCase extends TestCase
         parent::setUp();
 
         Config::set([
-            'tenancy.database.prefix' => 'test_dat_',
+            'tenancy.database.prefix' => config('tenancy.database.prefix') ?: 'test_dat_',
         ]);
 
         App::bind(BoxAppUser::class, FakeBoxAppUser::class);

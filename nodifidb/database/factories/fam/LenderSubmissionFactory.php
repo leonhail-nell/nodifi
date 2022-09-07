@@ -5,6 +5,7 @@
 use App\Models\Application\Application;
 use App\Models\Application\Lender;
 use App\Models\Application\LenderSubmission;
+use App\Nodifi\Enum\Values\LenderSubmissionStatus;
 use Faker\Generator as Faker;
 use Tests\Concerns\FactoryHelpers;
 
@@ -13,6 +14,7 @@ $factory->define(LenderSubmission::class, function (Faker $faker) {
         'application_id' => factory(Application::class),
         'lender_id' => factory(Lender::class),
         'other_lender_name' => $faker->company(),
+        'status' => null,
         'external_reference' => null,
         'external_data' => null,
     ];
@@ -40,6 +42,15 @@ $factory->state(LenderSubmission::class, 'active-lender-now-finance', function (
     return [
         'lender_id' => Lender::fromQuoteAlgorithmSlug('api-personal-now-finance')->id,
         'active' => 1,
+        'status' => LenderSubmissionStatus::lenderSubmissionSuccessful(),
+    ];
+});
+
+$factory->state(LenderSubmission::class, 'submission-failed-active-lender-now-finance', function (Faker $faker) {
+    return [
+        'lender_id' => Lender::fromQuoteAlgorithmSlug('api-personal-now-finance')->id,
+        'active' => 1,
+        'status' => LenderSubmissionStatus::lenderSubmissionFailed(),
     ];
 });
 

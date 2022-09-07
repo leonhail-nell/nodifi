@@ -4,6 +4,7 @@
         "attributes": {
             "other-lender-name": "Lender",
             "active": 1,
+            "status": "Lender Submission Successful",
             "external-reference": "6cd7d9b9-ebbe-4b37-9f38-d2b049f4338d",
             "external-data" : {
                 "message": "this is a test json string"
