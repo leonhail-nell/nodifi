@@ -318,10 +318,10 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
               'balloon' => 0,
               'base_rate' => 23,
               'loan_rate' => 25,
-              'brokerage_inc_gst' => null,
+              'brokerage_inc_gst' => 123.45,
               'sale_type' => 'Dealer',
-              'quoted_bank_fees' => null,
-              'unsecured_loan_reason' => null,
+              'total_bank_fees' => 234.45,
+              'unsecured_loan_reason' => 'Vehicle Repairs',
               'loan_term' => '60 months',
               'total_amount_financed' => 145,
               'total_bank_fees' => 1500.0,
@@ -330,7 +330,7 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
 
         $this->seed(MyAppsPhaseTwoPatch::class);
         $loan = Loan::find(1);
-
+        
         $this->assertEquals($subs->required_loan_amount, $loan->actual_required_loan_amount);
         $this->assertEquals($subs->payment_frequency, $loan->actual_payment_frequency);
         $this->assertEquals($subs->regular_monthly_payment, $loan->actual_monthly_payments);
@@ -338,12 +338,43 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
         $this->assertEquals($subs->balloon, $loan->actual_balloon);
         $this->assertEquals($subs->base_rate, $loan->actual_base_rate);
         $this->assertEquals($subs->loan_rate, $loan->actual_customer_rate);
-        $this->assertEquals($subs->appbrokerage_inc_gstlication_type, $loan->actual_broker_commission_inc_gst);
+        $this->assertEquals($subs->brokerage_inc_gst, $loan->actual_broker_commission_inc_gst);
         $this->assertEquals($subs->sale_type, $loan->sale_type);
-        $this->assertEquals($subs->quoted_bank_fees, $loan->quoted_bank_fees);
         $this->assertEquals($subs->unsecured_loan_reason, $loan->personal_loan_reason);
         $this->assertSame(60, $loan->actual_term_months);
         $this->assertEquals($subs->total_amount_financed, $loan->actual_naf);
         $this->assertEquals($subs->total_bank_fees, $loan->actual_bank_fees);
     }
+
+    /** @test */
+    public function it_does_not_overwrite_existing_loan_fields_with_null_subs_values()
+    {
+        $application = FactoryHelpers::factory('applications')->create([
+
+        ]);
+        $loan = FactoryHelpers::factory('loans')->create([
+              'application_id' => $application->id,
+              'sale_type' => 'Dealer',
+              'quoted_bank_fees' => 123.45,
+              'personal_loan_reason' => 'Education',
+              'actual_term_months' => 24,
+        ]);
+        $subs = FactoryHelpers::factory('subs')->create([
+              'application_id' => $application->id,
+              'sale_type' => null,
+              'quoted_bank_fees' => null,
+              'unsecured_loan_reason' => null,
+              'loan_term' => null
+        ]);
+        
+        $this->seed(MyAppsPhaseTwoPatch::class);
+
+        $this->assertEquals('Dealer', $loan->fresh()->sale_type);
+        $this->assertEquals(123.45, $loan->fresh()->quoted_bank_fees);
+        $this->assertEquals('Education', $loan->fresh()->personal_loan_reason);
+        $this->assertEquals(24, $loan->fresh()->actual_term_months);
+
+    }
 }
+
+

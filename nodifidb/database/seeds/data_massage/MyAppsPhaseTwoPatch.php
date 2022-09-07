@@ -105,24 +105,37 @@ class MyAppsPhaseTwoPatch extends Seeder
 
     private function updateLoans(): self
     {
-        DB::table('loans as l')
-            ->leftjoin('subs as s', 'l.application_id', '=', 's.application_id')
-            ->update([
-                'l.actual_required_loan_amount' => DB::raw('s.required_loan_amount'),
-                'l.actual_payment_frequency' => DB::raw('s.payment_frequency'),
-                'l.actual_monthly_payments' => DB::raw('s.regular_monthly_payment'),
-                'l.actual_payment_terms' => DB::raw('s.payment_terms'),
-                'l.actual_balloon' => DB::raw('s.balloon'),
-                'l.actual_base_rate' => DB::raw('s.base_rate'),
-                'l.actual_customer_rate' => DB::raw('s.loan_rate'),
-                'l.actual_broker_commission_inc_gst' => DB::raw('s.brokerage_inc_gst'),
-                'l.sale_type' => DB::raw('s.sale_type'),
-                'l.actual_bank_fees' => DB::raw('s.quoted_bank_fees'),
-                'l.personal_loan_reason' => DB::raw('s.unsecured_loan_reason'),
-                'l.actual_term_months' => DB::raw('REPLACE(s.loan_term, "months", "")'),
-                'l.actual_naf' => DB::raw('s.total_amount_financed'),
-                'l.actual_bank_fees' => DB::raw('s.total_bank_fees'),
-            ]);
+        $subs = Sub::with('application')->get();
+
+        foreach($subs as $sub) {
+            
+            $loan = $sub->application()->with('loan')->first()->loan()->first();
+
+            if ($loan !== null) {
+
+                $actualTermMonths = $sub->loan_term ? str_replace(' months','',$sub->loan_term) : $loan->actual_term_months;
+                $personalLoanReason = $sub->unsecured_loan_reason ?? $loan->personal_loan_reason;
+                $saleType = $sub->sale_type ?? $loan->sale_type;
+
+                $loan->update([
+                    'actual_required_loan_amount' => $sub->required_loan_amount,
+                    'actual_payment_frequency' => $sub->payment_frequency,
+                    'actual_monthly_payments' => $sub->regular_monthly_payment,
+                    'actual_payment_terms' => $sub->payment_terms,
+                    'actual_balloon' => $sub->balloon,
+                    'actual_base_rate' => $sub->base_rate,
+                    'actual_customer_rate' => $sub->loan_rate,
+                    'actual_broker_commission_inc_gst' => $sub->brokerage_inc_gst,
+                    'actual_term_months' => $actualTermMonths,
+                    'actual_naf' => $sub->total_amount_financed,
+                    'actual_bank_fees' => $sub->total_bank_fees,
+                    'personal_loan_reason' => $personalLoanReason,
+                    'sale_type' => $saleType,
+                ]);
+
+            }
+        }
+
 
         return $this;
     }
