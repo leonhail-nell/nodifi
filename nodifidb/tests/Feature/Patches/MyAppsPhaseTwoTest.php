@@ -16,6 +16,7 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
     /** @test */
     public function checks_when_status_is_NULL_or_stage_is_NULL_and_sflead_is_NOT_NULL()
     {
+
          // setup status="Review" and stage = "Application Review" 
         $application = FactoryHelpers::factory('applications')->create();
         DB::table('subs')->insert([
@@ -24,9 +25,9 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
             'status'         => null,
             'stage'          => null,
         ]);
-
+        
         $this->seed(MyAppsPhaseTwoPatch::class);
-
+        
         $this->assertSame('Review', $application->fresh()->status->value);
         $this->assertSame('Application Review', $application->fresh()->stage->value);
     }
@@ -177,6 +178,23 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
          $this->assertSame('Application Review', $application2->refresh()->stage->value);
        }
 
+    /** @test */
+    public function it_maps_application_to_application_fields_correctly()
+    {
+        $application1 = FactoryHelpers::factory('applications')->create([
+            'created_at' => "2021-05-27 23:58:45"
+        ]);
+
+        $application2 = FactoryHelpers::factory('applications')->create([
+            'created_at' => null
+        ]);
+
+        $this->seed(MyAppsPhaseTwoPatch::class);
+
+        $this->assertSame('2021-05-27', $application1->refresh()->submitted_to_assister_date->format('Y-m-d'));
+        $this->assertNull($application2->submitted_to_assister_date);
+        
+    }
 
     /** @test */
     public function it_maps_subs_to_application_fields_correctly()
@@ -185,7 +203,7 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
         $subs = FactoryHelpers::factory('subs')->create([
             'application_id'           => $application->id,
             'credit_officer_name'      => 'John Doe',
-            'settlement_officer_name'  => 'John Doe',
+            'settlement_officer_name'  => 'Jane Doe',
             'settlement_date'          => '2022-01-20',
             'application_created_date' => '2022-01-21',
             'approval_date'            => '2022-01-22',
@@ -199,7 +217,6 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
         $this->assertEquals($subs->fresh()->credit_officer_name, $application->fresh()->credit_officer_name);
         $this->assertEquals($subs->fresh()->settlement_officer_name, $application->fresh()->settlement_officer_name);
         $this->assertEquals($subs->fresh()->settlement_date, $application->fresh()->settlement_date);
-        $this->assertEquals($subs->fresh()->application_created_date, $application->fresh()->created_at);
         $this->assertEquals($subs->fresh()->approval_date, $application->fresh()->approval_date);
         $this->assertEquals($subs->fresh()->closed_date, $application->fresh()->closed_date);
         $this->assertEquals($subs->fresh()->approval_conditions, $application->fresh()->approval_condition);

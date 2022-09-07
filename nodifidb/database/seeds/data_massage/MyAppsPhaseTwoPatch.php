@@ -32,16 +32,22 @@ class MyAppsPhaseTwoPatch extends Seeder
             ->leftjoin('subs as s', 'a.id', '=', 's.application_id')
             ->leftJoin('leads as l', 'a.id', '=', 'l.application_id')
             ->update([
+
+                // subs field to applications field
+
                 'a.status' => DB::raw($this->setStatusStageQuery('status')),
                 'a.stage' =>  DB::raw($this->setStatusStageQuery('stage')),
                 'a.credit_officer_name' => DB::raw('s.credit_officer_name'),
                 'a.settlement_officer_name' => DB::raw('s.settlement_officer_name'),
                 'a.settlement_date' => DB::raw('s.settlement_date'),
-                'a.created_at' => DB::raw('s.application_created_date'),
                 'a.approval_date' => DB::raw('s.approval_date'),
                 'a.closed_date' => DB::raw('s.closed_date'),
                 'a.approval_condition' => DB::raw('s.approval_conditions'), // included but not tag in P2
                 'a.settlement_docs_req' => DB::raw('s.settlement_docs_req'), // included but not tag in P2
+
+                // applications field to applications field
+
+                'a.submitted_to_assister_date' => DB::raw('a.created_at'),
             ]);
 
         return $this;
