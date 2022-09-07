@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\App;
+use Illuminate\Contracts\Support\Arrayable;
 use GuzzleHttp\Client;
 use Exception;
 use App\Nodifi\Facades\NodifiData;
@@ -273,7 +274,7 @@ abstract class BaseApi
     {
         $this->application->update(collect([
             'submitted_to_lender_date' => Date::now(),
-        ])->when($this->application->target->isLender(), fn (Collection $fields) => $fields->merge([
+        ])->when($this->application->target->isLender(), fn (Arrayable $fields) => $fields->merge([
             'status' => ApplicationStatus::submitted(),
             'stage' => ApplicationStage::submittedToLender(),
         ]))->toArray());
