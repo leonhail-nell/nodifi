@@ -2,12 +2,12 @@
 
 namespace Tests\Feature\Api\Resources\FAM;
 
-use Tests\Feature\Api\Resources\FAM\SubmissionResourcesTest;
 use Tests\Concerns\FactoryHelpers;
 
 final class AssisterSubmissionTest extends SubmissionResourcesTest
 {
-    public string $submissionResource = "assister-submissions";
+    public string $submissionResource = 'assister-submissions';
+
     /**
      * @test
      * @dataProvider externalDataProvider
@@ -67,4 +67,9 @@ final class AssisterSubmissionTest extends SubmissionResourcesTest
         parent::it_can_return_a_json_object_from_external_data();
     }
 
+    /** @test */
+    public function it_identifies_active_submissions()
+    {
+        parent::it_identifies_active_submissions();
+    }
 }

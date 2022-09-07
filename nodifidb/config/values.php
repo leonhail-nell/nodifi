@@ -638,7 +638,7 @@ return [
         'Commercial Asset',
         'Consumer Asset',
         'Business Funding',
-        'Personal Loan'
+        'Personal Loan',
     ],
     'forms' => [
         'Start Quote',
@@ -862,9 +862,9 @@ return [
                 'Australian Citizen',
                 'Permanent Resident',
                 '457 Visa or equivalent',
-                'Other'
-            ]
-        ]
+                'Other',
+            ],
+        ],
     ],
     'sources' => [
         'seed',
@@ -873,7 +873,7 @@ return [
     'application_targets' => [
         'Lender',
         'Assister',
-        'Other'
+        'Other',
     ],
     'application_statuses' => [
         'Draft',
@@ -882,7 +882,7 @@ return [
         'Approved',
         'Committed',
         'Closed - Lost',
-        'Closed - Won'
+        'Closed - Won',
     ],
     'application_stages' => [
         'Active',
@@ -913,6 +913,11 @@ return [
         'Won',
         'Lost',
         'Referred Out',
-        'Committed Rework Required'
-    ]
+        'Committed Rework Required',
+    ],
+    'lender_submission_statuses' => [
+        'Lender Submission Dispatched',
+        'Lender Submission Successful',
+        'Lender Submission Failed',
+    ],
 ];

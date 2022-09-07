@@ -217,6 +217,7 @@ abstract class SalesforcePush
             'status' => ApplicationStatus::review(),
             'stage' => ApplicationStage::applicationReview(),
             'submitted_to_assister_date' => Date::now()->toDateString(),
+            'locked' => 1
         ])->save();
     }
 
