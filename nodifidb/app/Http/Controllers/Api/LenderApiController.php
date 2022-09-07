@@ -27,7 +27,7 @@ class LenderApiController extends Controller
         $this->class = $class;
     }
 
-    public function run(): void
+    public function run()
     {
         if (blank($lenderName = $this->identifyLender())) {
             return;
@@ -45,10 +45,15 @@ class LenderApiController extends Controller
             return;
         }
 
-        App::make($lenderClass, [
+        $lenderRes = App::make($lenderClass, [
             'application' => $this->application,
             'lenderSlug' => $this->lenderSlug,
         ])->run();
+
+        if ($lenderRes) {
+            return array($this->lenderSlug => $lenderRes);
+        }
+
     }
 
     private function submitLenderApplication($lenderClass): void
