@@ -578,9 +578,9 @@ return [
             'Application' => [
                 'target' => 'application_targets',
                 'status' => 'application_statuses',
-                'stage'  => 'application_stages'
+                'stage'  => 'application_stages',
             ],
-            
+
             'Addresses' => [
                 'state'   => 'states',
                 'country' => 'countries',
@@ -632,6 +632,10 @@ return [
                 'form' 			            => 'forms',
                 'loan_type'			 	    => 'loan_types',
                 'business_1_gst_registered' => 'boolean',
+            ],
+
+            'Lender Submissions' => [
+                'status'                    => 'lender_submission_statuses',
             ],
 
             'Liabilities' => [

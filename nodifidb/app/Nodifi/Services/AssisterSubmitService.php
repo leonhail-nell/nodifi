@@ -8,6 +8,7 @@ use App\Models\Application\AssisterSubmission;
 use App\Models\Flex\Flow;
 use App\Nodifi\ApplicationSubmitService;
 use App\Nodifi\Enum\Values\ApplicationStage;
+use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Enum\Values\Form;
 
@@ -46,20 +47,28 @@ class AssisterSubmitService extends ApplicationSubmitService
     protected function submit(): void
     {
         $this->application->forceFill([
-            'target' => ApplicationTarget::assister()
-        ])->save();
+            'target' => ApplicationTarget::assister(),
+            'status' => ApplicationStatus::draft(),
+            'stage' => ApplicationStage::submittingToTarget(),
+        ]);
+
         if (! $this->isPushApplication()) {
             if ($this->application->leads->contains('form', Form::scenario()->value)) {
-                $this->application->update([
+                $this->application->fill([
                     'stage' => ApplicationStage::active(),
                 ]);
             } else {
-                $this->application->update([
+                $this->application->fill([
                     'stage' => ApplicationStage::applicationReview(),
                 ]);
             }
+
+            $this->application->save();
+
             return;
         }
+
+        $this->application->save();
 
         $this->createAssisterSub(Assister::firstWhere('slug', $this->data('data.assister')));
 

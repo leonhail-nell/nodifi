@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Jobs\LenderSubmitApplication as LenderSubmitApplicationJob;
 use App\Models\Application\Application;
 use App\Models\Application\Lender;
+use App\Nodifi\Enum\Values\LenderSubmissionStatus;
+use App\Nodifi\Lenders\Contracts\SubmitsApplications;
 use Illuminate\Support\Facades\App;
 
 class LenderApiController extends Controller
@@ -27,20 +29,18 @@ class LenderApiController extends Controller
 
     public function run()
     {
-        $results = [];
-
-        if (blank($lenderName = Lender::fromQuoteAlgorithmSlug($this->lenderSlug)->name ?? null)) {
+        if (blank($lenderName = $this->identifyLender())) {
             return;
         }
 
         $lenderClass = self::LENDERS_PATH.str_replace(' ', '', $lenderName).'\\'.$this->class;
 
         if (! class_exists($lenderClass)) {
-            return false;
+            return;
         }
 
-        if ($this->class == 'SubmitApplication') {
-            dispatch(new LenderSubmitApplicationJob($this->application, $this->lenderSlug, $lenderClass));
+        if (in_array(SubmitsApplications::class, class_implements(($lenderClass)))) {
+            $this->submitLenderApplication($lenderClass);
 
             return;
         }
@@ -51,9 +51,30 @@ class LenderApiController extends Controller
         ])->run();
 
         if ($lenderRes) {
-            $results[$this->lenderSlug] = $lenderRes;
+            return array($this->lenderSlug => $lenderRes);
         }
 
-        return $results;
+    }
+
+    private function submitLenderApplication($lenderClass): void
+    {
+        if ($this->application->target->isAssister()) {
+            LenderSubmitApplicationJob::dispatchNow($this->application, $this->lenderSlug, $lenderClass);
+
+            return;
+        }
+
+        $lenderSubmission = $this->application->getActiveLenderSubmissionFromLenderSlug($this->lenderSlug);
+
+        $lenderSubmission->update([
+            'status' => LenderSubmissionStatus::lenderSubmissionDispatched()->value,
+        ]);
+
+        LenderSubmitApplicationJob::dispatch($this->application, $this->lenderSlug, $lenderClass);
+    }
+
+    private function identifyLender(): ?string
+    {
+        return Lender::fromQuoteAlgorithmSlug($this->lenderSlug)->name ?? null;
     }
 }
