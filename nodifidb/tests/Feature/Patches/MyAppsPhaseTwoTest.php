@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\DB;
 use MyAppsPhaseTwoPatch;
 use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
+use App\Nodifi\Enum\Values\ApplicationTarget;
 
 class MyAppsPhaseTwoTest extends TenantedTestCase
 {
@@ -210,6 +211,20 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
             'closed_date'              => '2022-01-23',
             'approval_conditions'      => 'Approval conditions',
             'settlement_docs_req'      => 'Settlement document required',
+            'sf_lead'                  => null,
+            'sf_scenario'              => null,
+        ]);
+
+        $applicationWithLead = FactoryHelpers::factory('applications')->create();
+        $subsWithLead = FactoryHelpers::factory('subs')->create([
+            'application_id'           => $applicationWithLead->id,
+            'sf_lead'                  => 'Any Value'
+        ]);
+
+        $applicationWithScenario = FactoryHelpers::factory('applications')->create();
+        $subsWithScenario = FactoryHelpers::factory('subs')->create([
+            'application_id'           => $applicationWithScenario->id,
+            'sf_scenario'              => 'Any Value'
         ]);
 
         $this->seed(MyAppsPhaseTwoPatch::class);
@@ -221,6 +236,18 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
         $this->assertEquals($subs->fresh()->closed_date, $application->fresh()->closed_date);
         $this->assertEquals($subs->fresh()->approval_conditions, $application->fresh()->approval_condition);
         $this->assertEquals($subs->fresh()->settlement_docs_req, $application->fresh()->settlement_docs_req);
+
+        // target
+
+        $this->assertNull($application->fresh()->target);
+        $this->assertTrue($applicationWithLead->fresh()->target->isAssister());
+        $this->assertTrue($applicationWithScenario->fresh()->target->isAssister());
+
+        // locked
+
+        $this->assertSame(0, $application->fresh()->locked);
+        $this->assertSame(1, $applicationWithLead->fresh()->locked);
+        $this->assertSame(1, $applicationWithScenario->fresh()->locked);
     }
 
     /** @test */

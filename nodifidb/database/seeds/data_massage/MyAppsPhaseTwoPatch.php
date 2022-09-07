@@ -2,6 +2,8 @@
 
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
+use App\Models\Application\Sub;
+use App\Nodifi\Enum\Values\ApplicationTarget;
 
 /**
  *  Seeder to update current records into new table schema
@@ -49,6 +51,17 @@ class MyAppsPhaseTwoPatch extends Seeder
 
                 'a.submitted_to_assister_date' => DB::raw('a.created_at'),
             ]);
+
+            // update fields for submitted applications
+
+            $subs = Sub::with('application')->whereNotNull('sf_lead')->orWhereNotNull('sf_scenario')->get();
+
+            foreach($subs as $sub) {
+                $sub->application()->first()->forceFill([
+                    'target' => ApplicationTarget::assister(),
+                    'locked' => 1
+                ])->save();
+            }
 
         return $this;
     }
