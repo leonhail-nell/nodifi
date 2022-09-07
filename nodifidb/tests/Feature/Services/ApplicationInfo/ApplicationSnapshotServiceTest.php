@@ -287,9 +287,8 @@ final class ApplicationSnapshotServiceTest extends ApplicationInfoServiceTest
 
         $this->assertSame('businesses', data_get($data, 'type'));
         $this->assertSame('Vianca`s Corporation', data_get($data, 'attributes.business_legal_name'));
-        $this->assertEquals(3, count(data_get($data, 'relationships')));
 
-        $relationships = Arr::collapse(data_get($data, 'relationships'));
+        $relationships = data_get($data, 'relationships');
 
         $parentParts = data_get($relationships, 'parent-parts.data');
         $childParts = data_get($relationships, 'child-parts.data');
@@ -321,9 +320,8 @@ final class ApplicationSnapshotServiceTest extends ApplicationInfoServiceTest
         $this->assertSame('people', data_get($data, 'type'));
         $this->assertSame('Jane', data_get($data, 'attributes.first_name'));
         $this->assertSame('Smith', data_get($data, 'attributes.last_name'));
-        $this->assertEquals(2, count(data_get($data, 'relationships')));
 
-        $relationships = Arr::collapse(data_get($data, 'relationships'));
+        $relationships = data_get($data, 'relationships');
 
         $this->assertEquals(1, count(data_get($relationships, 'parent-parts.data')));
         $this->assertEmpty(data_get($relationships, 'child-parts'));

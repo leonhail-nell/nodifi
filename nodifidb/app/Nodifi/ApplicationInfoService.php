@@ -2,12 +2,14 @@
 
 namespace App\Nodifi;
 
-use App\Models\Application\Application;
-use App\Models\Application\Lender;
-use App\Models\Application\Loan;
-use App\Traits\FinancialObjectsTotalCalculation;
-use Illuminate\Contracts\Support\Arrayable;
+use Illuminate\Support\Str;
 use Illuminate\Support\Collection;
+use Illuminate\Http\Resources\Json\Resource;
+use Illuminate\Contracts\Support\Arrayable;
+use App\Traits\FinancialObjectsTotalCalculation;
+use App\Models\Application\Loan;
+use App\Models\Application\Lender;
+use App\Models\Application\Application;
 
 abstract class ApplicationInfoService extends Service
 {
@@ -30,6 +32,22 @@ abstract class ApplicationInfoService extends Service
         );
 
         $this->setResponseData();
+    }
+    
+    public function setMetaDataLinks(array $resources): array
+    {
+        $links = [];
+        foreach ($resources as $type => $id) {
+            $plural = Str::plural($type);
+            $links[$type] = [
+                'href' => getNodifiDataUrl()."/api/v1/".$plural."/".$id,
+                'meta' => [
+                    'description' => "Update the ".$plural." resource",
+                ]
+            ];
+        }
+        
+        return $links;
     }
 
     public function summarise(Arrayable $resource, array $fieldsToFetch = []): array

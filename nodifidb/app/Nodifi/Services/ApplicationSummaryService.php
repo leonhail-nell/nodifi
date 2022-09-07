@@ -42,15 +42,20 @@ class ApplicationSummaryService extends ApplicationInfoService
             'actual-payment-terms',
         ]);
 
-        $loanDetails = array_merge(['loans-id' => data_get($this->loan, 'id')], $loanDetails);
-
         $this->responseData = [
-            'key-information' => $keyInfo,
-            'loan-details' => $loanDetails,
+            'data' => [
+                'key-information' => $keyInfo,
+                'loan-details' => $loanDetails,
+            ],
+            'links' => $this->setMetaDataLinks([
+                'application' => $this->application->getKey(),
+                'loan' => $this->loan->getKey(),
+            ])
+            
         ];
 
         if ($this->application->isConsumer()) {
-            $this->responseData['finance-position'] = $this->getFinancePosition();
+            data_fill($this->responseData, 'data.finance-position', $this->getFinancePosition());
         }
     }
 
