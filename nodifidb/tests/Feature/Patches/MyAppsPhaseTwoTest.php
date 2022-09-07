@@ -253,7 +253,7 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
     /** @test */
     public function it_maps_subs_to_calculations_fields_correctly()
     {
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = FactoryHelpers::factory('applications')->create([]);
         $subs = FactoryHelpers::factory('subs')->create([
              'application_id'         => $application->id,
              'application_type'       => 'Consumer - Individual - Non Borrowing Spouse',
@@ -261,14 +261,22 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
              'loan_product'           => 'Commercial Asset',
          ]);
 
-        DB::table('calculations')->insert(['id'=>1, 'application_id'=> $application->id]);
+        DB::table('calculations')->insert([
+            'id'=>1, 
+            'application_id'=> $application->id,
+            'application_type' => 'Commercial - Company',
+        ]);
 
         $this->seed(MyAppsPhaseTwoPatch::class);
         $calcs = Calculation::find(1);
 
-        $this->assertEquals($subs->application_type, $calcs->application_type);
         $this->assertEquals($subs->primary_applicant_name, $calcs->application_name);
         $this->assertEquals($subs->loan_product, $calcs->app_loan_type);
+
+        // application_type should not change
+        // this valueis already calculated and populated on PROD records 
+        // (excluding a few records, but none that aren't tests or older than a month, so probably not active)
+        $this->assertEquals('Commercial - Company', $calcs->application_type); 
     }
 
     /** @test */

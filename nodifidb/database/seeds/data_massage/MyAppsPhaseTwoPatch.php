@@ -71,7 +71,6 @@ class MyAppsPhaseTwoPatch extends Seeder
         DB::table('calculations as c')
             ->leftjoin('subs as s', 'c.application_id', '=', 's.application_id')
             ->update([
-                'c.application_type' => DB::raw('s.application_type'),
                 'c.application_name' => DB::raw('s.primary_applicant_name'), // included but not tag in P2
                 'c.app_loan_type' => DB::raw('s.loan_product'), // included but not tag in P2
             ]);
