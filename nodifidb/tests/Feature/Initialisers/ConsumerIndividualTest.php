@@ -23,7 +23,7 @@ class ConsumerIndividualTest extends TenantedTestCase
 
         $this->assertTrue($application->relationLoaded('calculation'));
         $this->assertTrue($application->relationLoaded('loan'));
-        $this->assertTrue($application->relationLoaded('sub'));
+        $this->assertTrue($application->relationLoaded('assisterSubmissions'));
         $this->assertTrue($application->relationLoaded('people'));
         $this->assertTrue($application->relationLoaded('occupancies'));
         $this->assertTrue($application->relationLoaded('group'));
@@ -78,11 +78,14 @@ class ConsumerIndividualTest extends TenantedTestCase
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->create();
 
-        ConsumerIndividual::make($application)->withSub([
-            'sf_opportunity' => 'the-sf-opportunity',
+        ConsumerIndividual::make($application)->withAssisterSub([
+            'active' => 1,
+            'external_data' => [
+                'sf-opportunity' => 'the-sf-opportunity',
+            ],
         ])->handle();
 
-        $this->assertEquals('the-sf-opportunity', $application->sub->sf_opportunity);
+        $this->assertEquals('the-sf-opportunity', data_get($application->assisterSubmissions->first()->external_data, 'sf-opportunity'));
     }
 
     /** @test */

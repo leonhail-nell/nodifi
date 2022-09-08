@@ -1,154 +1,17 @@
 {
 	"flow": {
+		"tags": ["lender-submission"],
 	    "redirect": {
-	      "on-complete-flow": "completed-flows/b2b/on-complete/{flow}/{application}",
-	      "on-request-completed-flow": "completed-flows/b2b/completed/{flow}/{application}"
+			"on-complete-flow": "/{route.group-slug}/completed-flows/lender-submission/on-complete/{route.flow-slug}/{route.application-guid}",
+			"on-request-completed-flow": "/{route.group-slug}/completed-flows/lender-submission/completed/{route.flow-slug}/{route.application-guid}",
+			"on-exit-lender-submission-flow": "/{route.group-slug}/completed-flows/lender-submission/on-exit/{route.flow-slug}/{route.application-guid}"
 	    },
 		"steps": [
 			{
-				"name": "Customisations",
-				"icon": "mdi-file-document-edit-outline",
-				"can-bypass": 0,
-				"css-class": "lender-nowfinance",
-				"layout": {
-					"name": "LeftSideBar1",
-					"spaces": [
-						{
-							"name": "Header",
-							"blocks": [{
-								"component": {
-									"name": "Header1"
-								},
-								"subscriptions": [],
-								"settings": [
-									{
-										"name": "showLeftSideBarToggleButton",
-										"value": 1,
-										"context": "component"
-									},
-									{
-										"name": "onClickLogo",
-										"value": "b2bClickHeaderLogo",
-										"context": "component"
-									}
-								]
-							}]
-						},
-						{
-							"name": "Footer",
-							"blocks": [{
-								"component": {
-									"name": "Footer1"
-								},
-								"subscriptions": [],
-								"settings": []
-							}]
-						},
-						{
-							"name": "Page",
-							"blocks": [
-								{
-									"component": {
-										"name": "StepHeader1"
-									},
-									"subscriptions": [],
-									"settings": [
-										{
-											"value": "0",
-											"name": "showInviteApplicantButton",
-											"context": "component"
-										}
-									]
-								},
-								{
-									"component": {
-										"name": "Customisations1"
-									},
-									"subscriptions": [
-										"Stepable"
-									],
-									"settings": []
-								},
-								{
-									"component": {
-										"name": "StepIncrementer1"
-									},
-									"subscriptions": [
-										"Navable"
-									],
-									"settings": []
-								}
-							]
-						},
-						{
-							"name": "LeftSideBar",
-							"blocks": [
-								{
-									"component": {
-										"name": "Button2"
-									},
-									"subscriptions": [],
-									"settings": [
-										{
-                                            "context": "component",
-                                            "name": "label",
-                                            "value": "Back to Indicative Quote"
-                                        },
-                                        {
-											"context": "component",
-											"name": "onClick",
-											"value": "flexRedirect"
-										},
-										{
-											"context": "component",
-											"name": "url",
-											"value": "/{route.group-slug}/flows/b2b-consumer-personal-7/last/{route.application-guid}"
-										}
-									]
-								},
-								{
-									"component": {
-										"name": "Image1"
-									},
-									"subscriptions": [],
-									"settings": [
-										{
-                                            "name": "name",
-                                            "value": "lender-submission-logo-nowfinance",
-                                            "context": "component"
-                                        }
-									]
-								},
-								{
-									"component": {
-										"name": "StepSelector1"
-									},
-									"subscriptions": [
-										"Navable"
-									],
-									"settings": []
-								}
-							]
-						}
-					]
-				}
-			},
-			{
-				"name": "Spouse",
+				"name": "People",
 				"icon": "mdi-account-group",
 				"can-bypass": 0,
-				"css-class": "lender-nowfinance",
-				"states" : {
-					"included": {
-						"methods" : [
-							{
-								"side": "server",
-								"name": "isApplicationTypeConsumerIndividualNonBorrowingSpouse",
-								"arguments": null
-							}
-						]
-					}
-				},
+				"css-class": "lender-societyone",
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [{
@@ -200,12 +63,18 @@
 							},
 							{
 								"component": {
-									"name": "LenderNowFinanceSpouse1"
+									"name": "LenderSocietyOnePeople1"
 								},
 								"subscriptions": [
 									"Stepable"
 								],
-								"settings": []
+								"settings": [
+                                    {
+                                        "name": "originationFee",
+                                        "value": "1000",
+                                        "context": "component"
+                                    }
+                                ]
 							},
 							{
 								"component": {
@@ -230,17 +99,28 @@
 									{
 										"context": "component",
 										"name": "label",
-										"value": "Back to Indicative Quote"
+										"value": "Exit Lender Submission"
 									},
 									{
 										"context": "component",
-										"name": "onClick",
-										"value": "flexRedirect"
-									},
+										"name": "icon",
+										"value": "mdi-arrow-left-circle"
+									}
+								],
+								"listeners": [
 									{
-										"context": "component",
-										"name": "url",
-										"value": "/{route.group-slug}/flows/b2b-consumer-personal-7/last/{route.application-guid}"
+										"event": {
+											"name": "components.click"
+										},
+										"method":
+										{
+											"side": "client",
+											"name": "flexSaveAndRedirect",
+											"arguments": {
+												"url": "{config.flow.redirect.on-exit-lender-submission-flow}"
+												
+											}
+										}
 									}
 								]
 							},
@@ -252,7 +132,7 @@
 								"settings": [
 									{
 										"name": "name",
-										"value": "lender-submission-logo-nowfinance",
+										"value": "lender-submission-logo-societyone",
 										"context": "component"
 									}
 								]
@@ -271,10 +151,10 @@
 				}
 			},
 			{
-				"name": "Disclaimers",
+				"name": "Terms",
 				"icon": "mdi-map-marker",
 				"can-bypass": 0,
-				"css-class": "lender-nowfinance",
+				"css-class": "lender-societyone",
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [{
@@ -326,7 +206,7 @@
 							},
 							{
 								"component": {
-									"name": "LenderNowFinanceDisclaimers1"
+									"name": "LenderSocietyOneDisclaimers1"
 								},
 								"subscriptions": [
 									"Stepable"
@@ -356,17 +236,28 @@
 									{
 										"context": "component",
 										"name": "label",
-										"value": "Back to Indicative Quote"
+										"value": "Exit Lender Submission"
 									},
 									{
 										"context": "component",
-										"name": "onClick",
-										"value": "flexRedirect"
-									},
+										"name": "icon",
+										"value": "mdi-arrow-left-circle"
+									}
+								],
+								"listeners": [
 									{
-										"context": "component",
-										"name": "url",
-										"value": "/{route.group-slug}/flows/b2b-consumer-personal-7/last/{route.application-guid}"
+										"event": {
+											"name": "components.click"
+										},
+										"method":
+										{
+											"side": "client",
+											"name": "flexSaveAndRedirect",
+											"arguments": {
+												"url": "{config.flow.redirect.on-exit-lender-submission-flow}"
+												
+											}
+										}
 									}
 								]
 							},
@@ -378,7 +269,7 @@
 								"settings": [
 									{
 										"name": "name",
-										"value": "lender-submission-logo-nowfinance",
+										"value": "lender-submission-logo-societyone",
 										"context": "component"
 									}
 								]
@@ -400,7 +291,18 @@
 				"name": "Submit",
 				"icon": "mdi-widgets",
 				"can-bypass": 0,
-				"css-class": "lender-nowfinance",
+				"css-class": "lender-societyone",
+				"states": {
+                    "enabled": {
+                        "methods": [
+                            {
+                                "side": "server",
+                                "name": "allPreviousStepsAreValid",
+                                "arguments": null
+                            }
+                        ]
+                    }
+                },
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [{
@@ -482,17 +384,28 @@
 									{
 										"context": "component",
 										"name": "label",
-										"value": "Back to Indicative Quote"
+										"value": "Exit Lender Submission"
 									},
 									{
 										"context": "component",
-										"name": "onClick",
-										"value": "flexRedirect"
-									},
+										"name": "icon",
+										"value": "mdi-arrow-left-circle"
+									}
+								],
+								"listeners": [
 									{
-										"context": "component",
-										"name": "url",
-										"value": "/{route.group-slug}/flows/b2b-consumer-personal-7/last/{route.application-guid}"
+										"event": {
+											"name": "components.click"
+										},
+										"method":
+										{
+											"side": "client",
+											"name": "flexSaveAndRedirect",
+											"arguments": {
+												"url": "{config.flow.redirect.on-exit-lender-submission-flow}"
+												
+											}
+										}
 									}
 								]
 							},
@@ -504,7 +417,7 @@
 								"settings": [
 									{
 										"name": "name",
-										"value": "lender-submission-logo-nowfinance",
+										"value": "lender-submission-logo-societyone",
 										"context": "component"
 									}
 								]

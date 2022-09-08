@@ -3,7 +3,12 @@
 namespace App\Models\Application;
 
 use App\Http\Helpers\JsonApi\Resources;
+use App\Models\Concerns\CastsEnums;
 use App\Models\Flex\Step;
+use App\Nodifi\Enum\Values\ApplicationStage;
+use App\Nodifi\Enum\Values\ApplicationStatus;
+use App\Nodifi\Enum\Values\ApplicationTarget;
+use App\Nodifi\Enum\Values\Form;
 use App\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
@@ -12,6 +17,8 @@ use Illuminate\Support\Str;
 
 class Application extends Model
 {
+    use CastsEnums;
+
     protected $fillable = [
         'guid',
         'meta_data',
@@ -22,14 +29,16 @@ class Application extends Model
         'locked',
         'status',
         'stage',
-        'credit_office_name',
+        'credit_officer_name',
         'settlement_date',
         'approval_date',
         'closed_date',
         'approval_condition',
         'settlement_docs_req',
         'source_external_reference',
-        'settlement_officer_name'
+        'settlement_officer_name',
+        'submitted_to_assister_date',
+        'submitted_to_lender_date',
     ];
 
     /**
@@ -39,15 +48,14 @@ class Application extends Model
      */
     protected $keyType = 'bigInteger';
 
-    /**
-     *  Setup model event hooks for guid.
-     */
     public static function boot()
     {
         parent::boot();
         self::creating(function ($model) {
             // Only generate a guid if one has not already been set
             $model->guid = blank($model->guid) ? (string) Str::uuid() : $model->guid;
+            $model->status = ApplicationStatus::draft();
+            $model->stage = ApplicationStage::active();
         });
     }
 
@@ -66,19 +74,21 @@ class Application extends Model
         'meta_data'                 => 'string',
         'tnf'                       => 'integer',
         'hybrid_tnf'                => 'integer',
-        'source_external_reference' => 'string',
         'target'                    => 'string',
+        'source_external_reference' => 'string',
         'edited'                    => 'integer',
         'locked'                    => 'integer',
         'status'                    => 'string',
         'stage'                     => 'string',
-        'credit_office_name'        => 'string',
+        'credit_officer_name'       => 'string',
         'settlement_officer_name'   => 'string',
         'settlement_date'           => 'date',
         'approval_date'             => 'date',
         'closed_date'               => 'date',
         'approval_condition'        => 'string',
         'settlement_docs_req'       => 'string',
+        'submitted_to_assister_date'=> 'date',
+        'submitted_to_lender_date'  => 'date',
         'created_at'                => 'datetime',
         'updated_at'                => 'datetime',
         'archived_at'               => 'datetime',
@@ -142,7 +152,7 @@ class Application extends Model
             'eventLogs'      => 'event-logs',
             'commitments'    => null,
             'assisterSubmissions' => 'assister-submissions',
-            'lenderSubmissions' => 'lender-submissions'
+            'lenderSubmissions' => 'lender-submissions',
         ];
     }
 
@@ -160,6 +170,60 @@ class Application extends Model
     public function setMetaDataAttribute($value)
     {
         $this->attributes['meta_data'] = json_encode(json_encode($value));
+    }
+
+    /**
+     * @param  \App\Nodifi\Enum\Values\ApplicationStage|string|null  $stage
+     *
+     * @throws \BadMethodCallException
+     */
+    public function setStageAttribute($stage)
+    {
+        $this->attributes['stage'] = $this->setEnum(ApplicationStage::class, $stage);
+    }
+
+    /**
+     * @throws \BadMethodCallException
+     */
+    public function getStageAttribute(): ?ApplicationStage
+    {
+        return $this->getEnum(ApplicationStage::class, $this->attributes['stage']);
+    }
+
+    /**
+     * @param  \App\Nodifi\Enum\Values\ApplicationStatus|string|null  $status
+     *
+     * @throws \BadMethodCallException
+     */
+    public function setStatusAttribute($status)
+    {
+        $this->attributes['status'] = $this->setEnum(ApplicationStatus::class, $status);
+    }
+
+    /**
+     * @throws \BadMethodCallException
+     */
+    public function getStatusAttribute(): ?ApplicationStatus
+    {
+        return $this->getEnum(ApplicationStatus::class, $this->attributes['status']);
+    }
+
+    /**
+     * @param  \App\Nodifi\Enum\Values\ApplicationTarget|string|null  $target
+     *
+     * @throws \BadMethodCallException
+     */
+    public function setTargetAttribute($target)
+    {
+        $this->attributes['target'] = $this->setEnum(ApplicationTarget::class, $target);
+    }
+
+    /**
+     * @throws \BadMethodCallException
+     */
+    public function getTargetAttribute(): ?ApplicationTarget
+    {
+        return $this->getEnum(ApplicationTarget::class, data_get($this->attributes, 'target'));
     }
 
     /**
@@ -357,12 +421,11 @@ class Application extends Model
     {
         return $this->hasMany('\App\Models\Application\AssisterSubmission');
     }
-    
+
     public function lenderSubmissions()
     {
         return $this->hasMany('\App\Models\Application\LenderSubmission');
     }
-
 
     /**
      * Return all members as a Collection (or just those specified in filter).
@@ -953,5 +1016,34 @@ class Application extends Model
         }
 
         return $resource;
+    }
+
+    /**
+     * ! ATTENTION:
+     * * This is used by other classes. Please be aware when updating this function.
+     *
+     * * Please search for any other uses of this function.
+     */
+    public function getActiveLenderSubmissionFromLenderSlug(string $lenderSlug): ?LenderSubmission
+    {
+        return $this->lenderSubmissions()->active()
+            ->join('lender_quote_algorithms as lqa', 'lqa.lender_id', '=', 'lender_submissions.lender_id')
+            ->where('lqa.slug', $lenderSlug)
+            ->select('lender_submissions.*')
+            ->with('lender')
+            ->first();
+    }
+
+    public function getSalesforceReferralTypeAttribute(): string
+    {
+        if( $this->leads()->form(Form::tickNFlick())->exists() ) {
+            return 'Tick n Flick';
+        }
+
+        if ($this->hybrid_tnf == 1) {
+            return 'Hybrid';
+        }
+
+        return 'Co-Pilot';
     }
 }

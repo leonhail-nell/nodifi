@@ -10,32 +10,25 @@ class SalesforceEventSubscriberNonQueue
 {
     public function sendFileNoteToSalesforce($event)
     {
-        $LOCAL_ENV = config('app.env') == 'local';
-
         $fileNote = $event->fileNote;
+        $application = $event->application;
+        $sub = $event->assisterSub;
 
-        $application = $fileNote->application;
-        $sub = $application->sub;
-
-        if (is_null($sub) && ! $LOCAL_ENV) {
+        if (blank($sub) && ! app()->isLocal()) {
             abort(404, "Application[$application->id] does not have Sub");
         }
 
-        $objectId = $sub->sf_lead;
-        if ($LOCAL_ENV) {
-            // $objectId = '00Q2e000001TJwKEAW'; //with Opp
-            $objectId = '00Q2O000001SzUMUA0'; //without Opp
-        }
+        $objectId = data_get($sub->external_data, 'sf-lead');
 
-        if ((is_null($objectId) && is_null($sub->sf_scenario)) && ! $LOCAL_ENV) {
+        if ((is_null($objectId) && is_null(data_get($sub->external_data, 'sf-scenario'))) && ! app()->isLocal()) {
             abort(404, "Application[$application->id] - Sub[$sub->id] doesn't contain sf_lead or sf_scenario");
         }
 
         // * Get SF Opp ID
 
-        $SalesforceOppId = $sub->sf_opportunity;
+        $SalesforceOppId = data_get($sub->external_data, 'sf-opportunity');
 
-        if ($objectId != null && empty($sub->sf_opportunity)) {
+        if ($objectId != null && blank($SalesforceOppId)) {
             $SalesforceOppId = SalesforceDataController::fetchConvertedOpportunityId($objectId);
 
             Log::info('Fetch Opportunity ID. Application ID: '.$application->id.', SF Object ID: '.$SalesforceOppId);
@@ -43,19 +36,19 @@ class SalesforceEventSubscriberNonQueue
 
         $fileNoteData = [
             'Lead__c'          => $objectId ?? null,
-            'Case__c'          => $sub->sf_scenario ?? null,
+            'Case__c'          => data_get($sub->external_data, 'sf-scenario'),
             'Opportunity__c'   => $SalesforceOppId ?? null,
             'Body__c'          => $fileNote->sf_comment_body,
             'IsPublic__c'      => true,
             'PathNotes__c'     => true,
         ];
 
-        $fileNoteId = SalesforceDataController::insertSalesforceObj('File_Note__c', $fileNoteData, $application->id);
+        $fileNoteId = SalesforceDataController::insertSalesforceObj('File_Note__c', $fileNoteData, $application);
 
         if (! is_array($fileNoteId)) {
             Log::info('Created File Note Record. Application ID: '.$application->id.', SF Object ID: '.$fileNoteId);
         } else {
-            Log::debug('Error. No File Note Created. Application ID: '.$application->id, $fileNoteId);
+            Log::error('No File Note Created. Application ID: '.$application->id, [$fileNoteId]);
         }
 
         $fileNote->sf_file_note = $fileNoteId ?? null;

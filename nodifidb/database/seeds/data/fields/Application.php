@@ -75,7 +75,7 @@ return [
     [
         'id'          => '15',
         'active'      => 1,
-        'name'        => 'credit_office_name',
+        'name'        => 'credit_officer_name',
     ],
     [
         'id'          => '16',
@@ -106,5 +106,15 @@ return [
         'id'          => '21',
         'active'      => 1,
         'name'        => 'settlement_docs_req',
+    ],
+    [
+        'id'          => '22',
+        'active'      => 1,
+        'name'        => 'submitted_to_assister_date',
+    ],
+    [
+        'id'          => '23',
+        'active'      => 1,
+        'name'        => 'submitted_to_lender_date',
     ],
 ];

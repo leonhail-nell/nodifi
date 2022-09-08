@@ -1,5 +1,9 @@
 <?php
 
+use App\Nodifi\Enum\Values\ApplicationStage;
+use App\Nodifi\Enum\Values\ApplicationStatus;
+use App\Nodifi\Enum\Values\ApplicationTarget;
+
 $resource = 'applications';
 
 return [
@@ -132,7 +136,7 @@ return [
         'field_id' => '1-10', // target
         'validator' => 'Laravel',
         'data' => [
-            'rule' => 'in:'.implode(',', config('values.application_targets')),
+            'rule' => 'in:'.implode(',', ApplicationTarget::toValues()),
         ],
     ],
     [
@@ -144,7 +148,7 @@ return [
         'field_id' => '1-13', // status
         'validator' => 'Laravel',
         'data' => [
-            'rule' => 'in:'.implode(',', config('values.application_statuses')),
+            'rule' => 'in:'.implode(',', ApplicationStatus::toValues()),
         ],
     ],
     [
@@ -156,7 +160,7 @@ return [
         'field_id' => '1-14', // stage
         'validator' => 'Laravel',
         'data' => [
-            'rule' => 'in:'.implode(',', config('values.application_stages')),
+             'rule' => 'in:'.implode(',', ApplicationStage::toValues()),
         ],
     ],
     [
@@ -243,4 +247,52 @@ return [
             'rule' => 'nullable',
         ],
     ],
+    [
+        'id' => '21',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '1-22', // submitted_to_assister_date
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'date_format:Y-m-d',
+        ],
+    ],
+    [
+        'id' => '22',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '1-23', // submitted_to_lender_date
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'date_format:Y-m-d',
+        ],
+    ],
+    [
+        'id' => '23',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '1-22', // submitted_to_assister_date
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '24',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '1-23', // submitted_to_lender_date
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ]
 ];

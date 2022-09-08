@@ -11,6 +11,7 @@ use Ramsey\Uuid\Uuid;
 use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
+
 class ApplicationTest extends TenantedTestCase
 {
     /**
@@ -300,6 +301,40 @@ class ApplicationTest extends TenantedTestCase
             'Commercial - Unsecured' => ['Unsecured', 'Yes', 'Business Funding'],
             'Commercial - Property' => ['Property Finance', 'Yes', 'Commercial Asset'],
             'Commercial - Novated Lease' => ['Novated Lease', 'Yes', 'Commercial Asset'],
+        ];
+    }
+
+     /**
+     * @test
+     * @dataProvider referralTypeProvider
+     */
+    public function it_correctly_identifies_the_referral_type(
+        ?string $form,
+        $hybrid_tnf,
+        string $expected
+    ) {
+        $application = FactoryHelpers::factory('applications')->create([
+            'hybrid_tnf' => $hybrid_tnf,
+        ]);
+
+        $application->leads()->save(
+            FactoryHelpers::factory('leads')->make([
+                'form' => $form,
+            ])
+        );
+
+        $this->assertSame($expected, $application->salesforce_referral_type);
+    }
+
+    public function referralTypeProvider(): array
+    {
+        return [
+            'Hybrid' => ['Scenario', 1, 'Hybrid'],
+            'Tick n Flick' => ['Tick n Flick', null, 'Tick n Flick'],
+            'Co-Pilot' => ['', null, 'Co-Pilot'],
+            'Empty state' => [null, null, 'Co-Pilot'],
+            'Empty hybrid' => [null, 1, 'Hybrid'],
+            'Empty Co-Pilot' => [null, 0, 'Co-Pilot'],
         ];
     }
 }

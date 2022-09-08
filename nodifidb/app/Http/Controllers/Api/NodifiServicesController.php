@@ -30,6 +30,7 @@ class NodifiServicesController extends Controller
         'AdoptApplicationService',
         'InitDataService',
         'LixiTransactionService',
+        'AssisterSubmitService',
     ];
 
     public function run(Request $request, $serviceName)

@@ -85,6 +85,12 @@ class UsersTableSeeder extends UserSeeder
                     'user_settings'		=> [
                         'bid' => 0,
                         'b2b' => 1,
+                        'can_submit_app_own' 							=> 1,
+                        'can_submit_app_others' 						=> 1,
+                        'can_select_app_owner_own' 						=> 1,
+                        'can_select_app_owner_others' 					=> 1,
+                        'attach_to_users_on_applications_created' 		=> 0,
+                        'attach_to_users_on_applications_updated' 		=> 0,
                     ],
                 ],
 
@@ -113,6 +119,12 @@ class UsersTableSeeder extends UserSeeder
                     'user_settings'		=> [
                         'bid' => 0,
                         'b2b' => 1,
+                        'can_submit_app_own' 							=> 1,
+                        'can_submit_app_others' 						=> 1,
+                        'can_select_app_owner_own' 						=> 1,
+                        'can_select_app_owner_others' 					=> 1,
+                        'attach_to_users_on_applications_created' 		=> 0,
+                        'attach_to_users_on_applications_updated' 		=> 0,
                     ],
                 ],
 
@@ -151,6 +163,12 @@ class UsersTableSeeder extends UserSeeder
                     'user_settings'		=> [
                         'bid' => 0,
                         'b2b' => 1,
+                        'can_submit_app_own' 							=> 1,
+                        'can_submit_app_others' 						=> 1,
+                        'can_select_app_owner_own' 						=> 1,
+                        'can_select_app_owner_others' 					=> 1,
+                        'attach_to_users_on_applications_created' 		=> 0,
+                        'attach_to_users_on_applications_updated' 		=> 0,
                     ],
                 ],
                 [
@@ -222,6 +240,12 @@ class UsersTableSeeder extends UserSeeder
                     'user_settings'		=> [
                         'bid' => 1,
                         'b2b' => 1,
+                        'can_submit_app_own' 							=> 1,
+                        'can_submit_app_others' 						=> 1,
+                        'can_select_app_owner_own' 						=> 1,
+                        'can_select_app_owner_others' 					=> 1,
+                        'attach_to_users_on_applications_created' 		=> 0,
+                        'attach_to_users_on_applications_updated' 		=> 0,
                     ],
                 ],
                 [
@@ -233,6 +257,12 @@ class UsersTableSeeder extends UserSeeder
                     'user_settings'		=> [
                         'bid' => 1,
                         'b2b' => 1,
+                        'can_submit_app_own' 							=> 1,
+                        'can_submit_app_others' 						=> 0,
+                        'can_select_app_owner_own' 						=> 1,
+                        'can_select_app_owner_others' 					=> 0,
+                        'attach_to_users_on_applications_created' 		=> 0,
+                        'attach_to_users_on_applications_updated' 		=> 0,
                     ],
                     'groups'			=> $groupIds['loanmarket'],
                 ],
@@ -245,6 +275,12 @@ class UsersTableSeeder extends UserSeeder
                     'user_settings'		=> [
                         'bid' => 1,
                         'b2b' => 1,
+                        'can_submit_app_own' 							=> 1,
+                        'can_submit_app_others' 						=> 0,
+                        'can_select_app_owner_own' 						=> 1,
+                        'can_select_app_owner_others' 					=> 0,
+                        'attach_to_users_on_applications_created' 		=> 0,
+                        'attach_to_users_on_applications_updated' 		=> 0,
                     ],
                     'groups'			=> $groupIds['loanmarket'],
                 ],
@@ -318,6 +354,12 @@ class UsersTableSeeder extends UserSeeder
                     'user_settings'		=> [
                         'bid' => 0,
                         'b2b' => 1,
+                        'can_submit_app_own' 							=> 1,
+                        'can_submit_app_others' 						=> 0,
+                        'can_select_app_owner_own' 						=> 1,
+                        'can_select_app_owner_others' 					=> 0,
+                        'attach_to_users_on_applications_created' 		=> 0,
+                        'attach_to_users_on_applications_updated' 		=> 0,
                     ],
                     'groups'			=> $groupIds['nodifi'],
                 ],

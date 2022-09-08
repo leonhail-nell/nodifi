@@ -26,6 +26,18 @@ class LenderQuoteAlgorithm extends Model
         'slug'        => 'string',
     ];
 
+    /**
+     * These are the lender slug prefixes.
+     *
+     * @var array
+     */
+    public const SLUG_PREFIXES = [
+        'nod-asset-',
+        'nod-personal-',
+        'api-asset-',
+        'api-personal-',
+    ];
+
     /*
      * ****************************************
      ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function

@@ -90,19 +90,30 @@
 									"subscriptions": [],
 									"settings": [
 										{
-                                            "context": "component",
-                                            "name": "label",
-                                            "value": "Back to Indicative Quote"
-                                        },
-										{
 											"context": "component",
-											"name": "onClick",
-											"value": "flexRedirect"
+											"name": "label",
+											"value": "Back to Snapshot"
 										},
 										{
 											"context": "component",
-											"name": "url",
-											"value": "/{route.group-slug}/flows/b2b-consumer-personal-7/last/{route.application-guid}"
+											"name": "icon",
+											"value": "mdi-arrow-left-circle"
+										}
+									],
+									"listeners": [
+										{
+											"event": {
+												"name": "components.click"
+											},
+											"method":
+											{
+												"side": "client",
+												"name": "flexRedirect",
+												"arguments": {
+													"url": "/{route.group-slug}/assister/applications/{route.application-guid}/snapshot"
+													
+												}
+											}
 										}
 									]
 								},
@@ -219,17 +230,28 @@
 									{
 										"context": "component",
 										"name": "label",
-										"value": "Back to Indicative Quote"
+										"value": "Back to Snapshot"
 									},
 									{
 										"context": "component",
-										"name": "onClick",
-										"value": "flexRedirect"
-									},
+										"name": "icon",
+										"value": "mdi-arrow-left-circle"
+									}
+								],
+								"listeners": [
 									{
-										"context": "component",
-										"name": "url",
-										"value": "/{route.group-slug}/flows/b2b-consumer-personal-7/last/{route.application-guid}"
+										"event": {
+											"name": "components.click"
+										},
+										"method":
+										{
+											"side": "client",
+											"name": "flexRedirect",
+											"arguments": {
+												"url": "/{route.group-slug}/assister/applications/{route.application-guid}/snapshot"
+												
+											}
+										}
 									}
 								]
 							},
@@ -345,17 +367,28 @@
 									{
 										"context": "component",
 										"name": "label",
-										"value": "Back to Indicative Quote"
+										"value": "Back to Snapshot"
 									},
 									{
 										"context": "component",
-										"name": "onClick",
-										"value": "flexRedirect"
-									},
+										"name": "icon",
+										"value": "mdi-arrow-left-circle"
+									}
+								],
+								"listeners": [
 									{
-										"context": "component",
-										"name": "url",
-										"value": "/{route.group-slug}/flows/b2b-consumer-personal-7/last/{route.application-guid}"
+										"event": {
+											"name": "components.click"
+										},
+										"method":
+										{
+											"side": "client",
+											"name": "flexRedirect",
+											"arguments": {
+												"url": "/{route.group-slug}/assister/applications/{route.application-guid}/snapshot"
+												
+											}
+										}
 									}
 								]
 							},
@@ -390,6 +423,17 @@
 				"icon": "mdi-widgets",
 				"can-bypass": 0,
 				"css-class": "lender-societyone",
+				"states": {
+					"enabled": {
+						"methods": [
+							{
+								"side": "server",
+								"name": "allPreviousStepsAreValid",
+								"arguments": null
+							}
+						]
+					}
+				},
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [{
@@ -471,7 +515,7 @@
 									{
 										"context": "component",
 										"name": "label",
-										"value": "Back to Indicative Quote"
+										"value": "Back to Snapshot"
 									},
 									{
 										"context": "component",
@@ -481,7 +525,7 @@
 									{
 										"context": "component",
 										"name": "url",
-										"value": "/{route.group-slug}/flows/b2b-consumer-personal-7/last/{route.application-guid}"
+										"value": "/{route.group-slug}/assister/applications/{route.application-guid}/snapshot"
 									}
 								]
 							},

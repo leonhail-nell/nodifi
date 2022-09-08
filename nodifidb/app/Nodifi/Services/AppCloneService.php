@@ -196,8 +196,6 @@ class AppCloneService extends Service
 
     private function createNewRelated()
     {
-        $this->clone->sub()->create([]);
-
         CalculationEngine::calculateValuesInApplication($this->clone);
     }
 

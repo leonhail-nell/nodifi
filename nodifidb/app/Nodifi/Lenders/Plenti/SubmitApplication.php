@@ -3,9 +3,10 @@
 namespace App\Nodifi\Lenders\Plenti;
 
 use App\Nodifi\Lenders\BaseApi;
+use App\Nodifi\Lenders\Contracts\SubmitsApplications;
 use App\Nodifi\Lenders\Traits\Plenti;
 
-class SubmitApplication extends BaseApi
+class SubmitApplication extends BaseApi implements SubmitsApplications
 {
     use Plenti;
 
@@ -23,12 +24,14 @@ class SubmitApplication extends BaseApi
         $response = $this->post($this->request, $this->endpoint);
 
         if (is_array($response)) {
-            abort('400', $response['message']);
+            $this->failed($response['message']);
+
+            return;
         }
 
         $response = json_decode($response, true);
 
-        $this->saveReferenceId($response['Id'] ?? null);
+        $this->saveResponse($response, data_get($response, 'Id'));
     }
 
     protected function setRequest()

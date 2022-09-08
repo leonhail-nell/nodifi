@@ -4,11 +4,11 @@ namespace App\Nodifi;
 
 use App\Events\Services\TriggeredService;
 use App\Http\Helpers\CommonHelpers;
+use App\Http\Helpers\JsonApi\Resources;
 use Exception;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Str;
-use Illuminate\Support\Facades\Artisan;
 
 abstract class Service
 {
@@ -77,11 +77,11 @@ abstract class Service
     /**
      * $data = default/legacy
      * $isQueryService = default/legacy
-     * $name = added to set name instead of request payload and run service in other php class
+     * $name = added to set name instead of request payload and run service in other php class.
      */
     public function __construct($data, $isQueryService = true, $name = null)
     {
-        if (!is_null($name)) {
+        if (! is_null($name)) {
             $this->name = $name;
         }
 
@@ -243,9 +243,11 @@ abstract class Service
             return;
         }
 
+        $application = Resources::getClass('applications')::firstWhere('guid', $this->data('data.application'));
+
         $service = Str::camel($this->name);
 
-        Event::dispatch(new TriggeredService("run.{$service}"));
+        Event::dispatch(new TriggeredService("run.{$service}", $application));
     }
 
     protected function requestId(): string

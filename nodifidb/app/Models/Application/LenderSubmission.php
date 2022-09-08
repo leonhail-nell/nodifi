@@ -2,17 +2,20 @@
 
 namespace App\Models\Application;
 
+use App\Models\Concerns\CastsEnums;
+use App\Nodifi\Enum\Values\LenderSubmissionStatus;
 use App\Traits\PatchesJsonAttribute;
 use Illuminate\Database\Eloquent\Model;
 
 class LenderSubmission extends Model
 {
-    use PatchesJsonAttribute;
+    use PatchesJsonAttribute, CastsEnums;
 
     protected $fillable = [
         'other_lender_name',
         'external_reference',
         'active',
+        'status',
         'external_data',
     ];
 
@@ -27,6 +30,7 @@ class LenderSubmission extends Model
        'lender_id'             => 'integer',
        'other_lender_name'     => 'string',
        'active'                => 'integer',
+       'status'                => 'string',
        'external_reference'    => 'string',
        'external_data'         => 'array',
        'created_at'            => 'datetime',
@@ -39,6 +43,10 @@ class LenderSubmission extends Model
     public $baseRoute = 'lender_submissions';
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'lender_submission_id';
+
+    const EVENTS = [
+        'submitted'   => 'run.lenderSubmit',
+    ];
 
     /*
     * ****************************************
@@ -53,6 +61,24 @@ class LenderSubmission extends Model
             'lender'            => null,
             'validations'       => null,
         ];
+    }
+
+    /**
+     * @param  \App\Nodifi\Enum\Values\LenderSubmissionStatus|string|null  $status
+     *
+     * @throws \BadMethodCallException
+     */
+    public function setStatusAttribute($status)
+    {
+        $this->attributes['status'] = $this->setEnum(LenderSubmissionStatus::class, $status);
+    }
+
+    /**
+     * @throws \BadMethodCallException
+     */
+    public function getStatusAttribute(): ?LenderSubmissionStatus
+    {
+        return $this->getEnum(LenderSubmissionStatus::class, data_get($this->attributes, 'status'));
     }
 
     // Relationships
@@ -90,5 +116,10 @@ class LenderSubmission extends Model
     public function validations()
     {
         return $this->morphMany('\App\Models\Application\Validation', 'validatable');
+    }
+
+    public function scopeActive($query)
+    {
+        return $query->where('active', 1);
     }
 }

@@ -30,7 +30,7 @@ class SalesforceServiceProvider extends ServiceProvider
     public function register()
     {
         $this->app->singleton('salesforce', function ($app) {
-            $sf = new Salesforce(new Client());
+            $sf = new Salesforce(new Client);
             $sf->connect($app['config']->get('salesforce'));
 
             return $sf;
