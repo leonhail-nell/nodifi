@@ -14,118 +14,6 @@ final class ApplicationSummaryServiceTest extends ApplicationInfoServiceTest
     public string $summariseService = 'application-summary';
 
     /** @test */
-    public function it_can_summarise_with_finance_position_for_a_consumer_loan_app()
-    {
-        /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')
-            ->states('grouped', 'consumer-joint', 'app-summary')
-            ->create();
-
-        $this
-            ->postJson(route('run-service', $this->summariseService), [
-                'data' => [
-                    'application' => $application->guid,
-                ],
-            ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertOk()
-            ->assertJsonStructure([
-                'key-information' => [
-                    'credit-officer-name',
-                    'settlement-officer-name',
-                    'settlement-date',
-                    'approval-date',
-                    'submitted-to-assister-date',
-                    'approval-condition',
-                    'settlement-docs-req',
-                    'updated-at',
-                    'actual-total-commission',
-                ],
-                'loan-details' => [
-                    'loans-id',
-                    'budgeted-payment-amount',
-                    'selected-lender-quote-algorithm-slug',
-                    'actual-required-loan-amount',
-                    'actual-payment-frequency',
-                    'actual-term-months',
-                    'actual-monthly-payments',
-                    'actual-payment-terms',
-                    'actual-balloon',
-                    'actual-base-rate',
-                    'actual-customer-rate',
-                    'actual-broker-commission-inc-gst',
-                    'actual-bank-fees',
-                    'actual-broker-fee',
-                ],
-                'finance-position' => [
-                    'servicing' => [
-                        'total-income' => [
-                            'Jane Smith',
-                            'John Smith',
-                        ],
-                        'total-expenses' => [
-                            'general-expense',
-                            'financial-expense',
-                        ],
-                        'total-surplus',
-                    ],
-                    'asset-position' => [
-                        'total-assets',
-                        'total-liabilities',
-                        'total-net-position',
-                    ],
-                ],
-            ]);
-    }
-
-    /** @test */
-    public function it_can_summarise_without_finance_position_for_a_commercial_loan_app()
-    {
-        /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')
-            ->states('grouped', 'commercial-entity', 'app-summary')
-            ->create();
-
-        $financePosition = $this
-            ->postJson(route('run-service', $this->summariseService), [
-                'data' => [
-                    'application' => $application->guid,
-                ],
-            ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertOk()
-            ->assertJsonStructure([
-                'key-information' => [
-                    'credit-officer-name',
-                    'settlement-officer-name',
-                    'settlement-date',
-                    'approval-date',
-                    'submitted-to-assister-date',
-                    'approval-condition',
-                    'settlement-docs-req',
-                    'updated-at',
-                    'actual-total-commission',
-                ],
-                'loan-details' => [
-                    'loans-id',
-                    'budgeted-payment-amount',
-                    'selected-lender-quote-algorithm-slug',
-                    'actual-required-loan-amount',
-                    'actual-payment-frequency',
-                    'actual-term-months',
-                    'actual-monthly-payments',
-                    'actual-payment-terms',
-                    'actual-balloon',
-                    'actual-base-rate',
-                    'actual-customer-rate',
-                    'actual-broker-commission-inc-gst',
-                    'actual-bank-fees',
-                    'actual-broker-fee',
-                ],
-            ])->json('finance-position');
-
-        $this->assertEmpty($financePosition);
-    }
-
-    /** @test */
     public function it_cannot_run_the_service_when_application_id_is_invalid()
     {
         parent::it_cannot_run_the_service_when_application_id_is_invalid();
@@ -184,7 +72,7 @@ final class ApplicationSummaryServiceTest extends ApplicationInfoServiceTest
     {
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')
-            ->states('grouped', 'consumer-joint', 'app-summary')
+            ->states('grouped', 'consumer-joint', 'app-summary','target-assister')
             ->create();
 
         $application->expenses()->create([
@@ -199,10 +87,10 @@ final class ApplicationSummaryServiceTest extends ApplicationInfoServiceTest
                     'application' => $application->guid,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertOk();
+            ->assertOk()
+            ->json('data');
 
         $this->assertEqualsCanonicalizing([
-            'loans-id' => data_get($application, 'loan.id'),
             'budgeted-payment-amount' => '100.00',
             'selected-lender-quote-algorithm-slug' => 'nod-asset-angle',
             'actual-required-loan-amount' => '35000.00',
@@ -216,7 +104,7 @@ final class ApplicationSummaryServiceTest extends ApplicationInfoServiceTest
             'actual-broker-commission-inc-gst' => '1654.00',
             'actual-bank-fees' => '123.00',
             'actual-broker-fee' => '990.00',
-        ], $response->json('loan-details'));
+        ], data_get($response, 'loan-details'));
     }
 
     /** @test */
@@ -224,7 +112,7 @@ final class ApplicationSummaryServiceTest extends ApplicationInfoServiceTest
     {
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')
-            ->states('grouped', 'consumer-joint', 'app-summary')
+            ->states('grouped', 'consumer-joint', 'app-summary','target-assister')
             ->create();
 
         $response = $this
@@ -233,25 +121,26 @@ final class ApplicationSummaryServiceTest extends ApplicationInfoServiceTest
                     'application' => $application->guid,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertOk();
+            ->assertOk()
+            ->json('data');
 
-        $this->assertArrayHasKey('key-information', $response->json());
-        $this->assertArrayHasKey('loan-details', $response->json());
+        $this->assertArrayHasKey('key-information', $response);
+        $this->assertArrayHasKey('loan-details', $response);
 
         $this->assertEqualsCanonicalizing([
+            'submitted-date' => '2022-08-23',
+            'target' => 'Assister',
             'credit-officer-name' => 'Test Credit Officer Name',
             'settlement-officer-name' => 'Test Settlement Officer Name',
             'settlement-date' => '2022-07-23',
             'approval-date' => '2022-08-23',
-            'submitted-to-assister-date' => '2022-08-23',
             'approval_condition' => 'Approved',
             'settlement_docs_req'=> 'Documents Settled',
             'updated-at' => '2022-08-25 06:05:38',
             'actual-total-commission' => '2644.00',
-        ], $response->json('key-information'));
+        ], data_get($response, 'key-information'));
 
         $this->assertEqualsCanonicalizing([
-            'loans-id' => data_get($application, 'loan.id'),
             'budgeted-payment-amount' => '100.00',
             'selected-lender-quote-algorithm-slug' => 'nod-asset-angle',
             'actual-required-loan-amount' => '35000.00',
@@ -265,6 +154,28 @@ final class ApplicationSummaryServiceTest extends ApplicationInfoServiceTest
             'actual-broker-commission-inc-gst' => '1654.00',
             'actual-bank-fees' => '123.00',
             'actual-broker-fee' => '990.00',
-        ], $response->json('loan-details'));
+        ], data_get($response, 'loan-details'));
+    }
+    
+    /** @test */
+    public function submitted_date_will_be_lender_submitted_date_when_target_is_lender()
+    {
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')
+            ->states('grouped', 'consumer-joint', 'app-summary','target-lender')
+            ->create();
+        
+        $this->assertTrue($application->target->isLender());
+
+        $keyInformation = $this
+            ->postJson(route('run-service', $this->summariseService), [
+                'data' => [
+                    'application' => $application->guid,
+                ],
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertOk()
+            ->json('data.key-information');
+        
+        $this->assertSame('2022-08-19', data_get($keyInformation, 'submitted-date'));
     }
 }
