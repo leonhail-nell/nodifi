@@ -12,12 +12,6 @@ abstract class ApplicationInfoServiceTest extends TenantedTestCase
     public array $expectedResultStructure = [];
 
     /** @test */
-    abstract public function it_can_summarise_with_finance_position_for_a_consumer_loan_app();
-
-    /** @test */
-    abstract public function it_can_summarise_without_finance_position_for_a_commercial_loan_app();
-
-    /** @test */
     public function it_cannot_run_the_service_when_application_id_is_invalid()
     {
         /** @var \App\Models\Application\Application $application */
@@ -48,10 +42,11 @@ abstract class ApplicationInfoServiceTest extends TenantedTestCase
                     'application' => $application->guid,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertOk();
+            ->assertOk()
+            ->json('data');
 
-        $servicing = $response->json('finance-position.servicing');
-        $assetPosition = $response->json('finance-position.asset-position');
+        $servicing = data_get($response, 'finance-position.servicing');
+        $assetPosition = data_get($response, 'finance-position.asset-position');
 
         $this->assertSame('119708.50', data_get($servicing, 'total-income.Jane Smith'));
         $this->assertSame('66932.50', data_get($servicing, 'total-income.John Smith'));
@@ -83,9 +78,10 @@ abstract class ApplicationInfoServiceTest extends TenantedTestCase
                     'application' => $application->guid,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertOk();
+            ->assertOk()
+            ->json('data');
 
-        $this->assertSame(2, count($response->json('finance-position.servicing.total-income')));
+        $this->assertSame(2, count(data_get($response, 'finance-position.servicing.total-income')));
     }
 
     /** @test */
@@ -102,11 +98,12 @@ abstract class ApplicationInfoServiceTest extends TenantedTestCase
                     'application' => $application->guid,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertOk();
+            ->assertOk()
+            ->json('data');
 
         $this->assertEqualsCanonicalizing(
             ['Jane Smith', 'John Smith'],
-            array_keys($response->json('finance-position.servicing.total-income'))
+            array_keys(data_get($response, 'finance-position.servicing.total-income'))
         );
     }
 
@@ -124,11 +121,12 @@ abstract class ApplicationInfoServiceTest extends TenantedTestCase
                     'application' => $application->guid,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertOk();
+            ->assertOk()
+            ->json('data');
 
-        $totalExpenses = $response->json('finance-position.servicing.total-expenses');
+        $totalExpenses = data_get($response, 'finance-position.servicing.total-expenses');
 
-        $this->assertArrayHasKey('total-expenses', $response->json('finance-position.servicing'));
+        $this->assertArrayHasKey('total-expenses', data_get($response, 'finance-position.servicing'));
         $this->assertArrayHasKey('general-expense', $totalExpenses);
         $this->assertArrayHasKey('financial-expense', $totalExpenses);
 
@@ -152,9 +150,10 @@ abstract class ApplicationInfoServiceTest extends TenantedTestCase
                     'application' => $application->guid,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertOk();
+            ->assertOk()
+            ->json('data');
 
-        $totalExpenses = $response->json('finance-position.servicing.total-expenses');
+        $totalExpenses = data_get($response, 'finance-position.servicing.total-expenses');
 
         $this->assertSame('6860.00', data_get($totalExpenses, 'general-expense'));
         $this->assertNotSame('6860.00', data_get($totalExpenses, 'financial-expense'));
@@ -174,10 +173,11 @@ abstract class ApplicationInfoServiceTest extends TenantedTestCase
                     'application' => $application->guid,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertOk();
+            ->assertOk()
+            ->json('data');
 
-        $servicing = $response->json('finance-position.servicing');
-        $assetPosition = $response->json('finance-position.asset-position');
+        $servicing = data_get($response, 'finance-position.servicing');
+        $assetPosition = data_get($response, 'finance-position.asset-position');
 
         $this->assertEquals('29000.00', data_get($servicing, 'total-surplus'));
 
@@ -214,10 +214,11 @@ abstract class ApplicationInfoServiceTest extends TenantedTestCase
                     'application' => $application->guid,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertOk();
+            ->assertOk()
+            ->json('data');
 
-        $servicing = $response->json('finance-position.servicing');
-        $assetPosition = $response->json('finance-position.asset-position');
+        $servicing = data_get($response, 'finance-position.servicing');
+        $assetPosition = data_get($response, 'finance-position.asset-position');
 
         $this->assertContainsOnly('string', data_get($servicing, 'total-income'));
         $this->assertDecimalLength(data_get($servicing, 'total-income.Jane Smith'), 2);
@@ -254,9 +255,10 @@ abstract class ApplicationInfoServiceTest extends TenantedTestCase
                     'application' => $application->guid,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertOk();
+            ->assertOk()
+            ->json('data');
 
-        $totalExpenses = $response->json('finance-position.servicing.total-expenses');
+        $totalExpenses = data_get($response, 'finance-position.servicing.total-expenses');
 
         $this->assertSame('6860.00', data_get($totalExpenses, 'general-expense'));
         $this->assertSame('13000.00', data_get($totalExpenses, 'financial-expense'));
