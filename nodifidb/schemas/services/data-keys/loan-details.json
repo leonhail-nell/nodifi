@@ -5,7 +5,8 @@
     "additionalProperties": false,
     "properties": {
         "budgeted-payment-amount": {
-            "type": ["string", "null"]
+            "type": ["string", "null"],
+            "readOnly": true
         },
         "selected-lender-quote-algorithm-slug": {
             "type": ["string", "null"],
@@ -38,7 +39,8 @@
                 "nod-asset-flexi-commercial",
                 "nod-asset-selfco-leasing",
                 null
-            ]
+            ],
+            "readOnly": true
         },
         "actual-required-loan-amount": {
             "type": ["string", "null"]
@@ -51,7 +53,8 @@
                 "Monthly",
                 "Annual",
                 null
-            ]
+            ],
+            "readOnly": true
         },
         "actual-term-months": {
             "type": "integer",
@@ -64,10 +67,12 @@
                 72,
                 84,
                 null
-            ]
+            ],
+            "readOnly": true
         },
         "actual-monthly-payments": {
-            "type": ["string", "null"]
+            "type": ["string", "null"],
+            "readOnly": true
         },
         "actual-payment-terms": {
             "type": ["string", "null"],
@@ -75,25 +80,32 @@
                 "In Arrears",
                 "In Advance",
                 null
-            ]
+            ],
+            "readOnly": true
         },
         "actual-balloon": {
-            "type": ["string", "null"]
+            "type": ["string", "null"],
+            "readOnly": true
         },
         "actual-base-rate": {
-            "type": ["string", "null"]
+            "type": ["string", "null"],
+            "readOnly": true
         },
         "actual-customer-rate": {
-            "type": ["string", "null"]
+            "type": ["string", "null"],
+            "readOnly": true
         },
         "actual-broker-commission-inc-gst": {
-            "type": ["string", "null"]
+            "type": ["string", "null"],
+            "readOnly": true
         },
         "actual-bank-fees": {
-            "type": ["string", "null"]
+            "type": ["string", "null"],
+            "readOnly": true
         },
         "actual-broker-fee": {
-            "type": ["string", "null"]
+            "type": ["string", "null"],
+            "readOnly": true
         }
     }
 }

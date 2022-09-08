@@ -12,13 +12,16 @@
         },
         "target": {
             "type": ["string", "null"],
-            "enum": ["Assister", "Lender", "Other"]
+            "enum": ["Assister", "Lender", "Other"],
+            "readOnly": true
         },
         "credit-officer-name": {
-            "type": ["string", "null"]
+            "type": ["string", "null"],
+            "readOnly": true
         },
         "settlement-officer-name": {
-            "type": ["string", "null"]
+            "type": ["string", "null"],
+            "readOnly": true
         },
         "settlement-date": {
             "type": ["string", "null"],
@@ -33,10 +36,12 @@
             "readOnly": true
         },
         "approval-condition": {
-            "type": ["string", "null"]
+            "type": ["string", "null"],
+            "readOnly": true
         },
         "settlement-docs-req": {
-            "type": ["string", "null"]
+            "type": ["string", "null"],
+            "readOnly": true
         },
         "updated-at": {
             "type": ["string", "null"],
