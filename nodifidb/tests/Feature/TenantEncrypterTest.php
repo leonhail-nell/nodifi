@@ -25,6 +25,12 @@ class TenantEncrypterTest extends TenantedTestCase
         $this->assertNotNull($tenant->tenant_key);
 
         $this->assertInstanceOf(IlluminateEncrypter::class, App::make(Encrypter::class));
+
+        $input = 'string to encrypt';
+        $encrypted = App::make(Encrypter::class)->encrypt($input);
+
+        $this->assertNotSame($encrypted, $input);
+        $this->assertSame($input, App::make(Encrypter::class)->decrypt($encrypted));
     }
 
     /** @test */
