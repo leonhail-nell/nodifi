@@ -21,6 +21,7 @@ class ApplicationSummaryService extends ApplicationInfoService
             'updated-at',
             'credit-officer-name',
             'settlement-officer-name',
+            'target',
             ])
         );
 
@@ -50,8 +51,8 @@ class ApplicationSummaryService extends ApplicationInfoService
             'links' => $this->setMetaDataLinks([
                 'application' => $this->application->getKey(),
                 'loan' => $this->loan->getKey(),
-            ])
-            
+            ]),
+
         ];
 
         if ($this->application->isConsumer()) {
@@ -62,8 +63,8 @@ class ApplicationSummaryService extends ApplicationInfoService
     private function getSubmittedDate()
     {
         $target = data_get($this->application, 'target');
-        $fieldName = 'submitted_to_'.Str::lower($target).'_date';
+        $date = data_get($this->application, 'submitted_to_'.Str::lower($target).'_date');
 
-        return ['submitted-date' => data_get($this->application, $fieldName)->format('Y-m-d')];
+        return ['submitted-date' => is_null($date) ? $date : $date->format('Y-m-d')];
     }
 }
