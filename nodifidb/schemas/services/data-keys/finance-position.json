@@ -11,7 +11,8 @@
             "required": ["total-income", "total-expenses", "total-surplus"],
             "properties": {
                 "total-income": {
-                    "type": "object"
+                    "type": "object",
+                    "readOnly": true
                 },
                 "total-expenses": {
                     "type": "object",
@@ -19,15 +20,18 @@
                     "required": ["general-expense", "financial-expense"],
                     "properties": {
                         "general-expense": {
-                            "type": ["string", "null"]
+                            "type": ["string", "null"],
+                            "readOnly": true
                         },
                         "financial-expense": {
-                            "type": ["string", "null"]
+                            "type": ["string", "null"],
+                            "readOnly": true
                         }
                     }
                 },
                 "total-surplus": {
-                    "type": ["string", "null"]
+                    "type": ["string", "null"],
+                    "readOnly": true
                 }
             }
         },
@@ -37,13 +41,16 @@
             "required": ["total-assets", "total-liabilities", "total-net-position"],
             "properties": {
                 "total-assets": {
-                    "type": ["string", "null"]
+                    "type": ["string", "null"],
+                    "readOnly": true
                 },
                 "total-liabilities": {
-                    "type": ["string", "null"]
+                    "type": ["string", "null"],
+                    "readOnly": true
                 },
                 "total-net-position": {
-                    "type": ["string", "null"]
+                    "type": ["string", "null"],
+                    "readOnly": true
                 }
             } 
         }
