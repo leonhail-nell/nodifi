@@ -1,0 +1,100 @@
+{
+    "$id": "data-keys/role-tree-people",
+    "title": "Role Tree - Primary Applicant is People",
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["data","included"],
+    "properties": {
+        "data": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["type", "id", "attributes","relationships"],
+                "properties": {
+                    "type": {
+                        "type": "string",
+                        "default": "people",
+                        "readOnly": true
+                    },
+                    "id": {
+                        "type": "integer"
+                    },
+                    "attributes": {
+                        "type": "object",
+                        "properties":{
+                            "first_name": {
+                                "type": "string"
+                            },
+                            "last_name": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    "relationships": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": ["kind", "parent-parts"],
+                        "properties": {
+                            "kind": {
+                                "type": "object"
+                            },
+                            "parent-parts": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "data": {
+                                        "type": "array"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "included": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["type", "id", "attributes","relationships"],
+                "properties": {
+                    "type": {
+                        "type": "string",
+                        "default": "parts",
+                        "readOnly": true
+                    },
+                    "id": {
+                        "type": "integer"
+                    },
+                    "attributes": {
+                        "type": "object",
+                        "properties":{
+                            "priority": {
+                                "type": "integer",
+                                "enum": [0,1]
+                            }
+                        }
+                    },
+                    "relationships": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": ["kind", "parent", "child"],
+                        "properties": {
+                            "kind": {
+                                "type": "object"
+                            },
+                            "parent": {
+                                "type": "object"
+                            },
+                            "child": {
+                                "type": "object"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

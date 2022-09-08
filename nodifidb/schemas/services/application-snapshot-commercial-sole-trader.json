@@ -1,0 +1,53 @@
+{
+    "title": "Application Snapshot for Commercial Sole Trader App",
+    "description": "Application Snapshot service definition.",
+    "type": "object",
+    "required": ["data"],
+    "properties": {
+        "data": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "primary-applicant",
+                "partner-name",
+                "application-type",
+                "app-loan-type",
+                "app-submission-type",
+                "partner-selection",
+                "actual-selection",
+                "role-tree"
+            ],
+            "properties": {
+                "primary-applicant": {
+                    "type": "string"
+                },
+                "partner-name": {
+                    "type": "string"
+                },
+                "application-type": {
+                    "type": "string",
+                    "default": "Commercial - Sole Trader"
+                },
+                "app-loan-type": {
+                    "type": "string",
+                    "enum": [
+                        "Commercial Asset",
+                        "Business Funding"
+                    ]
+                },
+                "app-submission-type": {
+                    "type": "string"
+                },
+                "partner-selection": {
+                    "$ref": "./data-keys/partner-selection.json"
+                },
+                "actual-selection": {
+                    "$ref": "./data-keys/actual-selection.json"
+                },
+                "role-tree": {
+                    "$ref": "./data-keys/role-tree-people.json"
+                }
+            }
+        }
+    }
+}
