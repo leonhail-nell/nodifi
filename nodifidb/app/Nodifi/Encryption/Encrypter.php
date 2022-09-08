@@ -22,7 +22,7 @@ class Encrypter extends BaseEncrypter
     /**
      * Parse the tenant encryption key.
      */
-    private function parseKey(array $config): string
+    protected function parseKey(array $config): string
     {
         if (Str::startsWith($key = $this->key($config), $prefix = 'base64:')) {
             $key = base64_decode(Str::after($key, $prefix));
