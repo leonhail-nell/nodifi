@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Nodifi\Encryption\Encrypter;
 use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Encryption\Encrypter as IlluminateEncrypter;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Str;
@@ -48,7 +49,7 @@ class TenantEncrypterTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_throws_exception_when_tenant_does_not_have_tenant_key_set()
+    public function it_throws_an_exception_when_tenant_key_is_null()
     {
         config(['tenancy.create_database' => true]);
 
@@ -56,6 +57,19 @@ class TenantEncrypterTest extends TenantedTestCase
 
         tap(Tenant::create('encryption.testing.localhost'), function (Tenant $tenant) {
             $tenant->tenant_key = null;
+            $tenant->save();
+        })->run(fn () => App::make(Encrypter::class));
+    }
+
+    /** @test */
+    public function it_throws_an_exception_when_tenant_key_does_not_exist()
+    {
+        config(['tenancy.create_database' => true]);
+
+        $this->expectException(RuntimeException::class);
+
+        tap(Tenant::create('encryption.testing.localhost'), function (Tenant $tenant) {
+            $tenant->data = Arr::except($tenant->data, ['tenant_key']);
             $tenant->save();
         })->run(fn () => App::make(Encrypter::class));
     }
