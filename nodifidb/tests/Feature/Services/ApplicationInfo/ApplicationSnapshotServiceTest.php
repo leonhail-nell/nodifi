@@ -15,115 +15,6 @@ final class ApplicationSnapshotServiceTest extends ApplicationInfoServiceTest
     public string $summariseService = 'application-snapshot';
 
     /** @test */
-    public function it_can_summarise_with_finance_position_for_a_consumer_loan_app()
-    {
-        /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')
-            ->states('grouped', 'consumer-joint', 'app-summary')
-            ->create();
-
-        $this
-            ->postJson(route('run-service', $this->summariseService), [
-                'data' => [
-                    'application' => $application->guid,
-                ],
-            ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertOk()
-            ->assertJsonStructure([
-                'primary-applicant',
-                'partner-name',
-                'application-type',
-                'app-loan-type',
-                'app-submission-type',
-                'partner-selection' => [
-                    'quoted-lender-selected',
-                    'quoted-term-months',
-                    'quoted-monthly-payments',
-                    'quoted-balloon',
-                    'quoted-broker-commission-inc-gst',
-                    'quoted-broker-fee',
-                    'requested-required-loan-amount',
-                    'quoted-total-commission',
-                ],
-                'actual-selection' => [
-                    'selected-lender-quote-algorithm-slug',
-                    'actual-required-loan-amount',
-                    'actual-term-months',
-                    'actual-monthly-payments',
-                    'actual-balloon',
-                    'actual-broker-commission-inc-gst',
-                    'actual-broker-fee',
-                    'actual-total-commission',
-                ],
-                'finance-position' => [
-                    'servicing' => [
-                        'total-income' => [
-                            'Jane Smith',
-                            'John Smith',
-                        ],
-                        'total-expenses' => [
-                            'general-expense',
-                            'financial-expense',
-                        ],
-                        'total-surplus',
-                    ],
-                    'asset-position' => [
-                        'total-assets',
-                        'total-liabilities',
-                        'total-net-position',
-                    ],
-                ],
-            ]);
-    }
-
-    /** @test */
-    public function it_can_summarise_without_finance_position_for_a_commercial_loan_app()
-    {
-        /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')
-            ->states('grouped', 'commercial-entity', 'app-summary')
-            ->create();
-
-        $financePosition = $this
-            ->postJson(route('run-service', $this->summariseService), [
-                'data' => [
-                    'application' => $application->guid,
-                ],
-            ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertOk()
-            ->assertJsonStructure([
-                'primary-applicant',
-                'partner-name',
-                'application-type',
-                'app-loan-type',
-                'app-submission-type',
-                'partner-selection' => [
-                    'quoted-lender-selected',
-                    'quoted-term-months',
-                    'quoted-monthly-payments',
-                    'quoted-balloon',
-                    'quoted-broker-commission-inc-gst',
-                    'quoted-broker-fee',
-                    'requested-required-loan-amount',
-                    'quoted-total-commission',
-                ],
-                'actual-selection' => [
-                    'selected-lender-quote-algorithm-slug',
-                    'actual-required-loan-amount',
-                    'actual-term-months',
-                    'actual-monthly-payments',
-                    'actual-balloon',
-                    'actual-broker-commission-inc-gst',
-                    'actual-broker-fee',
-                    'actual-total-commission',
-                ],
-                'role-tree',
-            ])->json('finance-position');
-
-        $this->assertEmpty($financePosition);
-    }
-
-    /** @test */
     public function it_cannot_run_the_service_when_application_id_is_invalid()
     {
         parent::it_cannot_run_the_service_when_application_id_is_invalid();
@@ -191,13 +82,14 @@ final class ApplicationSnapshotServiceTest extends ApplicationInfoServiceTest
             'payment_amount' => 1000,
         ]);
 
-        $response = $this
+        $actualSelection = $this
             ->postJson(route('run-service', $this->summariseService), [
                 'data' => [
                     'application' => $application->guid,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertOk();
+            ->assertOk()
+            ->json('data.actual-selection');
 
         $this->assertEqualsCanonicalizing([
             'selected-lender-quote-algorithm-slug' => 'nod-asset-angle',
@@ -208,7 +100,7 @@ final class ApplicationSnapshotServiceTest extends ApplicationInfoServiceTest
             'actual-broker-commission-inc-gst' => '1654.00',
             'actual-broker-fee' => '990.00',
             'actual-total-commission' => '2644.00',
-        ], $response->json('actual-selection'));
+        ], $actualSelection);
     }
 
     /** @test */
@@ -225,7 +117,8 @@ final class ApplicationSnapshotServiceTest extends ApplicationInfoServiceTest
                     'application' => $application->guid,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertOk();
+            ->assertOk()
+            ->json('data');
 
         $this->assertEqualsCanonicalizing([
             'primary-applicant' => 'Jane Smith and John Smith',
@@ -233,10 +126,10 @@ final class ApplicationSnapshotServiceTest extends ApplicationInfoServiceTest
             'application-type' => 'Consumer - Joint',
             'app-loan-type' => 'Consumer Asset',
             'app-submission-type' => 'Full Application',
-        ], Arr::except($response->json(), ['partner-selection', 'actual-selection', 'finance-position']));
+        ], Arr::except($response, ['partner-selection', 'actual-selection', 'finance-position']));
 
-        $this->assertArrayHasKey('partner-selection', $response->json());
-        $this->assertArrayHasKey('actual-selection', $response->json());
+        $this->assertArrayHasKey('partner-selection', $response);
+        $this->assertArrayHasKey('actual-selection', $response);
 
         $this->assertEqualsCanonicalizing([
             'quoted-lender-selected' => 'nod-asset-angle',
@@ -247,7 +140,7 @@ final class ApplicationSnapshotServiceTest extends ApplicationInfoServiceTest
             'quoted-broker-fee' => '452.20',
             'requested-required-loan-amount' => '32000.00',
             'quoted-total-commission' => '952.20',
-        ], $response->json('partner-selection'));
+        ], data_get($response, 'partner-selection'));
 
         $this->assertEqualsCanonicalizing([
             'selected-lender-quote-algorithm-slug' => 'nod-asset-angle',
@@ -258,7 +151,7 @@ final class ApplicationSnapshotServiceTest extends ApplicationInfoServiceTest
             'actual-broker-commission-inc-gst' => '1654.00',
             'actual-broker-fee' => '990.00',
             'actual-total-commission' => '2644.00',
-          ], $response->json('actual-selection'));
+          ], data_get($response, 'actual-selection'));
     }
 
     /** @test */
@@ -275,15 +168,16 @@ final class ApplicationSnapshotServiceTest extends ApplicationInfoServiceTest
                     'application' => $application->guid,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertOk();
+            ->assertOk()
+            ->json('data');
 
-        $this->assertArrayHasKey('role-tree', $response->json());
-        $this->assertArrayHasKey('data', $response->json('role-tree'));
-        $this->assertArrayHasKey('included', $response->json('role-tree'));
+        $this->assertArrayHasKey('role-tree', $response);
+        $this->assertArrayHasKey('data', data_get($response, 'role-tree'));
+        $this->assertArrayHasKey('included', data_get($response, 'role-tree'));
 
-        $this->assertEquals(1, count($response->json('role-tree.data')));
+        $this->assertEquals(1, count(data_get($response, 'role-tree.data')));
 
-        $data = $response->json('role-tree.data.0');
+        $data = data_get($response, 'role-tree.data.0');
 
         $this->assertSame('businesses', data_get($data, 'type'));
         $this->assertSame('Vianca`s Corporation', data_get($data, 'attributes.business_legal_name'));
@@ -296,7 +190,7 @@ final class ApplicationSnapshotServiceTest extends ApplicationInfoServiceTest
         $this->assertEquals(1, count($parentParts));
         $this->assertEquals(3, count($childParts));
 
-        $this->assertEquals(4, count($response->json('role-tree.included')));
+        $this->assertEquals(4, count(data_get($response, 'role-tree.included')));
     }
 
     /** @test */
@@ -313,9 +207,10 @@ final class ApplicationSnapshotServiceTest extends ApplicationInfoServiceTest
                     'application' => $application->guid,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertOk();
+            ->assertOk()
+            ->json('data');
 
-        $data = $response->json('role-tree.data.0');
+        $data = data_get($response, 'role-tree.data.0');
 
         $this->assertSame('people', data_get($data, 'type'));
         $this->assertSame('Jane', data_get($data, 'attributes.first_name'));
@@ -326,26 +221,6 @@ final class ApplicationSnapshotServiceTest extends ApplicationInfoServiceTest
         $this->assertEquals(1, count(data_get($relationships, 'parent-parts.data')));
         $this->assertEmpty(data_get($relationships, 'child-parts'));
 
-        $this->assertEquals(1, count($response->json('role-tree.included')));
-    }
-
-    /** @test */
-    public function it_can_summarise_without_role_tree_for_a_consumer_loan_app()
-    {
-        /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')
-            ->states('grouped', 'consumer-joint', 'app-summary')
-            ->create();
-
-        $roleTree = $this
-            ->postJson(route('run-service', $this->summariseService), [
-                'data' => [
-                    'application' => $application->guid,
-                ],
-            ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertOk()
-            ->json('role-tree');
-
-        $this->assertEmpty($roleTree);
+        $this->assertEquals(1, count(data_get($response, 'role-tree.included')));
     }
 }
