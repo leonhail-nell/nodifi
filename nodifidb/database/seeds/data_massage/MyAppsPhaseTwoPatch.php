@@ -54,7 +54,7 @@ class MyAppsPhaseTwoPatch extends Seeder
 
             // update fields for submitted applications
 
-            $subs = Sub::with('application')->whereNotNull('sf_lead')->orWhereNotNull('sf_scenario')->get();
+            $subs = Sub::with('application')->whereNotNull('sf_lead')->get();
 
             foreach($subs as $sub) {
                 $sub->application()->first()->forceFill([
