@@ -42,6 +42,7 @@ abstract class ApplicationInfoService extends Service
             $links[$type] = [
                 'href' => getNodifiDataUrl()."/api/v1/".$plural."/".$id,
                 'meta' => [
+                    'id' => $id,
                     'description' => "Update the ".$plural." resource",
                 ]
             ];
