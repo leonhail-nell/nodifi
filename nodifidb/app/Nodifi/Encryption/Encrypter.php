@@ -16,7 +16,7 @@ class Encrypter extends BaseEncrypter
     {
         $tenant = $tenantManager->getTenant();
 
-        parent::__construct($this->parseKey($tenant->data), $config->get('app.cipher'));
+        parent::__construct($this->parseKey($tenant->data ?: []), $config->get('app.cipher'));
     }
 
     /**
