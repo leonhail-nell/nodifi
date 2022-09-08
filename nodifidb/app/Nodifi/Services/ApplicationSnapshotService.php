@@ -14,17 +14,19 @@ class ApplicationSnapshotService extends ApplicationInfoService
 
     protected function setResponseData()
     {
-        $this->responseData = array_merge(
-            $this->otherDetails(), [
-                'partner-selection' => $this->getSelectionInfo('quoted'),
-                'actual-selection' => $this->getSelectionInfo('actual'),
-            ]
-        );
+        $this->responseData = [
+            'data' => array_merge(
+                $this->otherDetails(), [
+                    'partner-selection' => $this->getSelectionInfo('quoted'),
+                    'actual-selection' => $this->getSelectionInfo('actual'),
+                ]
+            ),
+        ];
 
         if ($this->application->isConsumer()) {
-            $this->responseData['finance-position'] = $this->getFinancePosition();
+            data_fill($this->responseData, 'data.finance-position', $this->getFinancePosition());
         } else {
-            $this->responseData['role-tree'] = $this->getRoleTree();
+            data_fill($this->responseData, 'data.role-tree', $this->getRoleTree());
         }
     }
 
@@ -120,18 +122,18 @@ class ApplicationSnapshotService extends ApplicationInfoService
 
     private function getAttributes(Model $resource): array
     {
-        switch ($resource->type) {
+        switch (data_get($resource, 'type')) {
             case 'people':
                 return [
-                    'first_name' => $resource->first_name,
-                    'last_name' => $resource->last_name,
+                    'first_name' => data_get($resource, 'first_name'),
+                    'last_name' => data_get($resource, 'last_name'),
                 ];
             break;
             case 'parts':
-                return ['priority' => $resource->priority];
+                return ['priority' => data_get($resource, 'priority')];
             break;
             case 'businesses':
-                return ['business_legal_name' => $resource->business_legal_name];
+                return ['business_legal_name' => data_get($resource, 'business_legal_name')];
             break;
             default:
                 return [];
