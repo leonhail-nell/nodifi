@@ -64,7 +64,7 @@
 			
 			<h4>Response Payload</h4>
 			<p>
-				The service returns a json object consisting these key:
+				The service returns <code>data</code> json object consisting these key:
 				<a href="#calculations-info"><code>primary-applicant</code></a>,
 				<a href="#calculations-info"><code>partner-name</code></a>,
 				<a href="#calculations-info"><code>application-type</code></a>,
@@ -136,24 +136,9 @@
 							<td><span class="resource-description">Lender's quote algorithm slug. See sample lender slugs <a href="resource-lender-quote-algorithms" target="_blank">here.</a></span></td>
 						</tr>
 						<tr>
-							<td><span class="resource-attribute"><code>requested-required-loan-amount</code></span></td>
-							<td><span class="resource-value"><code>string</code></span></td>
-							<td><span class="resource-description">Requested required loan amount.</span></td>
-						</tr>
-						<tr>
-							<td><span class="resource-attribute"><code>quoted-broker-fee</code></span></td>
-							<td><span class="resource-value"><code>string</code></span></td>
-							<td><span class="resource-description">Quoted broker fee.</span></td>
-						</tr>
-						<tr>
 							<td><span class="resource-attribute"><code>quoted-term-months</code></span></td>
 							<td><span class="resource-value"><code>integer</code></span></td>
 							<td><span class="resource-description">Quoted term in months.</span></td>
-						</tr>
-						<tr>
-							<td><span class="resource-attribute"><code>quoted-broker-commission-inc-gst</code></span></td>
-							<td><span class="resource-value"><code>string</code></span></td>
-							<td><span class="resource-description">Quoted broker commission.</span></td>
 						</tr>
 						<tr>
 							<td><span class="resource-attribute"><code>quoted-monthly-payments</code></span></td>
@@ -164,6 +149,21 @@
 							<td><span class="resource-attribute"><code>quoted-balloon</code></span></td>
 							<td><span class="resource-value"><code>string</code></span></td>
 							<td><span class="resource-description">Quoted balloon amount.</span></td>
+						</tr>
+						<tr>
+							<td><span class="resource-attribute"><code>quoted-broker-commission-inc-gst</code></span></td>
+							<td><span class="resource-value"><code>string</code></span></td>
+							<td><span class="resource-description">Quoted broker commission.</span></td>
+						</tr>
+						<tr>
+							<td><span class="resource-attribute"><code>quoted-broker-fee</code></span></td>
+							<td><span class="resource-value"><code>string</code></span></td>
+							<td><span class="resource-description">Quoted broker fee.</span></td>
+						</tr>
+						<tr>
+							<td><span class="resource-attribute"><code>requested-required-loan-amount</code></span></td>
+							<td><span class="resource-value"><code>string</code></span></td>
+							<td><span class="resource-description">Requested required loan amount.</span></td>
 						</tr>
 						<tr>
 							<td><span class="resource-attribute"><code>quoted-total-commission</code></span></td>
@@ -198,19 +198,9 @@
 							<td><span class="resource-description">Actual required loan amount.</span></td>
 						</tr>
 						<tr>
-							<td><span class="resource-attribute"><code>actual-broker-fee</code></span></td>
-							<td><span class="resource-value"><code>string</code></span></td>
-							<td><span class="resource-description">Actual broker fee.</span></td>
-						</tr>
-						<tr>
 							<td><span class="resource-attribute"><code>actual-term-months</code></span></td>
 							<td><span class="resource-value"><code>integer</code></span></td>
 							<td><span class="resource-description">Actual term in months.</span></td>
-						</tr>
-						<tr>
-							<td><span class="resource-attribute"><code>actual-broker-commission-inc-gst</code></span></td>
-							<td><span class="resource-value"><code>string</code></span></td>
-							<td><span class="resource-description">Actual broker commission.</span></td>
 						</tr>
 						<tr>
 							<td><span class="resource-attribute"><code>actual-monthly-payments</code></span></td>
@@ -221,6 +211,16 @@
 							<td><span class="resource-attribute"><code>actual-balloon</code></span></td>
 							<td><span class="resource-value"><code>string</code></span></td>
 							<td><span class="resource-description">Actual balloon amount.</span></td>
+						</tr>
+						<tr>
+							<td><span class="resource-attribute"><code>actual-broker-commission-inc-gst</code></span></td>
+							<td><span class="resource-value"><code>string</code></span></td>
+							<td><span class="resource-description">Actual broker commission.</span></td>
+						</tr>
+						<tr>
+							<td><span class="resource-attribute"><code>actual-broker-fee</code></span></td>
+							<td><span class="resource-value"><code>string</code></span></td>
+							<td><span class="resource-description">Actual broker fee.</span></td>
 						</tr>
 						<tr>
 							<td><span class="resource-attribute"><code>actual-total-commission</code></span></td>

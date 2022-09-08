@@ -65,10 +65,12 @@
 			
 			<h4>Response Payload</h4>
 			<p>
-				The service returns a json object consisting these key: 
+				The service returns <code>data</code> json object consisting these keys: 
 				<a href="#key-information"><code>key-information</code></a>,
 				<a href="#loan-details"><code>loan-details</code></a> and 
 				<a href="#finance-position"><code>finance-position.</code></a>
+				<br>
+				This also returns <code>meta links</code> resources for update. <a href="#example-post">See example below.</a>
 			</p>
 			
 			<h5 id="key-information"><strong>Key Information</strong></h5>
@@ -84,9 +86,30 @@
 					</thead>
 					<tbody>
 						<tr>
-							<td><span class="resource-attribute"><code>submitted-to-assister-date</code></span></td>
+							<td><span class="resource-attribute"><code>submitted-date</code></span></td>
 							<td><span class="resource-value"><code>date</code></span></td>
-							<td><span class="resource-description">Date when the application was submitted to assister.</span></td>
+							<td>
+								<span class="resource-description">
+									Date when the application was submitted.
+									<br>
+									<b>Note:</b> This field is conditional depending on <a href="values#value-list-application_targets" target="_blank"><code>application.target</code></a>. This is mapped to <code>application.submitted_to_{target}_date</code>
+								</span>
+							</td>
+						</tr>
+						<tr>
+							<td><span class="resource-attribute"><code>credit-officer-name</code></span></td>
+							<td><span class="resource-value"><code>string</code></span></td>
+							<td><span class="resource-description">Credit Officer's name</span></td>
+						</tr>
+						<tr>
+							<td><span class="resource-attribute"><code>settlement-officer-name</code></span></td>
+							<td><span class="resource-value"><code>string</code></span></td>
+							<td><span class="resource-description">Settlement Officer's name</span></td>
+						</tr>
+						<tr>
+							<td><span class="resource-attribute"><code>settlement-date</code></span></td>
+							<td><span class="resource-value"><code>date</code></span></td>
+							<td><span class="resource-description">Date when the application has been settled.</span></td>
 						</tr>
 						<tr>
 							<td><span class="resource-attribute"><code>approval-date</code></span></td>
@@ -99,11 +122,6 @@
 							<td><span class="resource-description">Approval conditions.</span></td>
 						</tr>
 						<tr>
-							<td><span class="resource-attribute"><code>settlement-date</code></span></td>
-							<td><span class="resource-value"><code>date</code></span></td>
-							<td><span class="resource-description">Date when the application has been settled.</span></td>
-						</tr>
-						<tr>
 							<td><span class="resource-attribute"><code>settlement-docs-req</code></span></td>
 							<td><span class="resource-value"><code>string</code></span></td>
 							<td><span class="resource-description">Settlment document requirement.</span></td>
@@ -112,16 +130,6 @@
 							<td><span class="resource-attribute"><code>updated-at</code></span></td>
 							<td><span class="resource-value"><code>date</code></span></td>
 							<td><span class="resource-description">Date when the application was updated.</span></td>
-						</tr>
-						<tr>
-							<td><span class="resource-attribute"><code>credit-officer-name</code></span></td>
-							<td><span class="resource-value"><code>string</code></span></td>
-							<td><span class="resource-description">Credit Officer's name</span></td>
-						</tr>
-						<tr>
-							<td><span class="resource-attribute"><code>settlement-officer-name</code></span></td>
-							<td><span class="resource-value"><code>string</code></span></td>
-							<td><span class="resource-description">Settlement Officer's name</span></td>
 						</tr>
 						<tr>
 							<td><span class="resource-attribute"><code>actual-total-commission</code></span></td>
@@ -145,9 +153,9 @@
 					</thead>
 					<tbody>
 						<tr>
-							<td><span class="resource-attribute"><code>loans-id</code></span></td>
-							<td><span class="resource-value"><code>integer</code></span></td>
-							<td><span class="resource-description"><code>loan</code>'s <code>id</code>.</span></td>
+							<td><span class="resource-attribute"><code>budgeted-payment-amount</code></span></td>
+							<td><span class="resource-value"><code>string</code></span></td>
+							<td><span class="resource-description">Budgeted payment amount.</span></td>
 						</tr>
 						<tr>
 							<td><span class="resource-attribute"><code>selected-lender-quote-algorithm-slug</code></span></td>
@@ -160,29 +168,9 @@
 							<td><span class="resource-description">Actual required loan amount.</span></td>
 						</tr>
 						<tr>
-							<td><span class="resource-attribute"><code>actual-base-rate</code></span></td>
-							<td><span class="resource-value"><code>string</code></span></td>
-							<td><span class="resource-description">Actual base rate.</span></td>
-						</tr>
-						<tr>
 							<td><span class="resource-attribute"><code>actual-payment-frequency</code></span></td>
 							<td><span class="resource-value"><code>string</code></span></td>
 							<td><span class="resource-description">Actual payment frequency.</span></td>
-						</tr>
-						<tr>
-							<td><span class="resource-attribute"><code>actual-broker-fee</code></span></td>
-							<td><span class="resource-value"><code>string</code></span></td>
-							<td><span class="resource-description">Actual broker fee.</span></td>
-						</tr>
-						<tr>
-							<td><span class="resource-attribute"><code>actual-customer-rate</code></span></td>
-							<td><span class="resource-value"><code>string</code></span></td>
-							<td><span class="resource-description">Actual customer rate.</span></td>
-						</tr>
-						<tr>
-							<td><span class="resource-attribute"><code>budgeted-payment-amount</code></span></td>
-							<td><span class="resource-value"><code>string</code></span></td>
-							<td><span class="resource-description">Budgeted payment amount.</span></td>
 						</tr>
 						<tr>
 							<td><span class="resource-attribute"><code>actual-term-months</code></span></td>
@@ -190,9 +178,29 @@
 							<td><span class="resource-description">Actual term in months.</span></td>
 						</tr>
 						<tr>
-							<td><span class="resource-attribute"><code>actual-bank-fees</code></span></td>
+							<td><span class="resource-attribute"><code>actual-monthly-payments</code></span></td>
 							<td><span class="resource-value"><code>string</code></span></td>
-							<td><span class="resource-description">Actual bank fees.</span></td>
+							<td><span class="resource-description">Actual monthly payments.</span></td>
+						</tr>
+						<tr>
+							<td><span class="resource-attribute"><code>actual-payment-terms</code></span></td>
+							<td><span class="resource-value"><code>string</code></span></td>
+							<td><span class="resource-description">Actual payment terms.</span></td>
+						</tr>
+						<tr>
+							<td><span class="resource-attribute"><code>actual-balloon</code></span></td>
+							<td><span class="resource-value"><code>string</code></span></td>
+							<td><span class="resource-description">Actual balloon amount.</span></td>
+						</tr>
+						<tr>
+							<td><span class="resource-attribute"><code>actual-base-rate</code></span></td>
+							<td><span class="resource-value"><code>string</code></span></td>
+							<td><span class="resource-description">Actual base rate.</span></td>
+						</tr>
+						<tr>
+							<td><span class="resource-attribute"><code>actual-customer-rate</code></span></td>
+							<td><span class="resource-value"><code>string</code></span></td>
+							<td><span class="resource-description">Actual customer rate.</span></td>
 						</tr>
 						<tr>
 							<td><span class="resource-attribute"><code>actual-broker-commission-inc-gst</code></span></td>
@@ -200,14 +208,14 @@
 							<td><span class="resource-description">Actual broker commission.</span></td>
 						</tr>
 						<tr>
-							<td><span class="resource-attribute"><code>actual-monthly-payments</code></span></td>
+							<td><span class="resource-attribute"><code>actual-bank-fees</code></span></td>
 							<td><span class="resource-value"><code>string</code></span></td>
-							<td><span class="resource-description">Actual monthly payments.</span></td>
+							<td><span class="resource-description">Actual bank fees.</span></td>
 						</tr>
 						<tr>
-							<td><span class="resource-attribute"><code>actual-balloon</code></span></td>
+							<td><span class="resource-attribute"><code>actual-broker-fee</code></span></td>
 							<td><span class="resource-value"><code>string</code></span></td>
-							<td><span class="resource-description">Actual balloon amount.</span></td>
+							<td><span class="resource-description">Actual broker fee.</span></td>
 						</tr>
 					</tbody>
 				</table>
