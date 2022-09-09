@@ -3,7 +3,8 @@
         "type": "lender-submissions",
         "id": "1",
         "attributes": {
-            "active": 0
+            "active": 0,
+            "status": "Lender Submission Failed"
         },
         "relationships": {
             "application": {

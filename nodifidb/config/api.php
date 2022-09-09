@@ -638,6 +638,10 @@ return [
                 'business_1_gst_registered' => 'boolean',
             ],
 
+            'Lender Submissions' => [
+                'status'                    => 'lender_submission_statuses',
+            ],
+
             'Liabilities' => [
                 'mortgage_structure'    => 'mortgage_structures',
                 'financial_institution' => 'financial_institutions',

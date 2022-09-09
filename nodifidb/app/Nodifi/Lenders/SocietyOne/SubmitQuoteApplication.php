@@ -5,7 +5,6 @@ namespace App\Nodifi\Lenders\SocietyOne;
 use App\Nodifi\Lenders\BaseApi;
 use App\Nodifi\Lenders\Traits\SocietyOne;
 use Carbon\Carbon;
-use Illuminate\Support\Facades\Log;
 
 //* This class is a pre-requisite of SocietyOne/SubmitApplication class
 
@@ -20,19 +19,18 @@ class SubmitQuoteApplication extends BaseApi
     {
         $this->setPayload();
         $this->setRequest();
-        
+
         $response = $this->post($this->request, $this->endpoint);
 
         if (is_array($response)) {
-            abort('400', $response['message']);
+            $this->failed($response['message']);
+
+            return;
         }
 
         $response = json_decode($response, true);
 
-        // $this->saveReferenceId($response['quoteRequest']['applicationId'] ?? null);
-
         return $response;
-
     }
 
     protected function setRequest()
@@ -56,7 +54,7 @@ class SubmitQuoteApplication extends BaseApi
         $person = $application->getPrimaryPerson();
 
         // * Terms and Conditions -------------------------------------
-        $commitments = $application->commitments;  
+        $commitments = $application->commitments;
 
         // * Financial Objects -------------------------------------
 
@@ -79,41 +77,39 @@ class SubmitQuoteApplication extends BaseApi
             'applicant' => [
                 'firstName' => $this->isLocal ? 'Frank' : $person->first_name,
                 'lastName' => $this->isLocal ? 'Thorn' : $person->last_name,
-                'dateOfBirth' => $this->isLocal ? '11/10/1983' :  $person->date_of_birth->format('d/m/Y') ?? null,
+                'dateOfBirth' => $this->isLocal ? '11/10/1983' : $person->date_of_birth->format('d/m/Y') ?? null,
                 'driverLicenseNumber' => $this->isLocal ? '4444DL' : $person->drivers_licence_number,
                 'email' => $person->email,
                 'mobileNumber' => $person->mobile_phone,
                 'visaStatus' => $this->getVisaStatus($person),
                 'relationshipStatus' => $person->marital_status,
-                'dependants' => "".$person->number_of_dependants."" ?? "0",
+                'dependants' => ''.$person->number_of_dependants.'' ?? '0',
             ],
             'currentAddress' => [
                 'unitNumber' => null,
-                'streetNumber' => $this->isLocal ?  '18' : $address['Current Address']->street_number,
-                'streetName' => $this->isLocal ?  'Henty' : $address['Current Address']->street_name,
-                'streetType' => $this->isLocal ?  'Pl' : $address['Current Address']->street_type,
-                'city' => $this->isLocal ?  'Bonnyrigg' : $address['Current Address']->suburb,
-                'state' => $this->isLocal ?  'NSW' : $this->enums['state'][$address['Current Address']->state] ?? $address['Current Address']->state,
-                'postCode' => $this->isLocal ?  '2177' : $address['Current Address']->postcode,
+                'streetNumber' => $this->isLocal ? '18' : $address['Current Address']->street_number,
+                'streetName' => $this->isLocal ? 'Henty' : $address['Current Address']->street_name,
+                'streetType' => $this->isLocal ? 'Pl' : $address['Current Address']->street_type,
+                'city' => $this->isLocal ? 'Bonnyrigg' : $address['Current Address']->suburb,
+                'state' => $this->isLocal ? 'NSW' : $this->enums['state'][$address['Current Address']->state] ?? $address['Current Address']->state,
+                'postCode' => $this->isLocal ? '2177' : $address['Current Address']->postcode,
                 'residenceType' => $this->enums['residence_type'][$address['Current Occupancy']->residential_situation],
                 'timeAtAddressMonths' => (int) $this->getNumberOfStay($address['Current Occupancy']->start_date, Carbon::now()->format('Y-m-d'), 'm') ?? 0,
-                'timeAtAddressYears' => (int) $this->getNumberOfStay($address['Current Occupancy']->start_date, Carbon::now()->format('Y-m-d'), 'y') ?? 0 ,
+                'timeAtAddressYears' => (int) $this->getNumberOfStay($address['Current Occupancy']->start_date, Carbon::now()->format('Y-m-d'), 'y') ?? 0,
             ],
             'employment' => [
                 'occupation' => $income->lender_society_one_occupation ?? null,
                 'employmentType' => $this->enums['income_type'][$income->employment_job_status],
                 'currentEmploymentTimeYears' => (int) $this->getNumberOfStay($income->start_date, Carbon::now()->format('Y-m-d'), 'y') ?? 0,
                 'currentEmploymentTimeMonths' => (int) $this->getNumberOfStay($income->start_date, Carbon::now()->format('Y-m-d'), 'm') ?? 0,
-            ]
+            ],
         ];
 
         foreach ($this->enums['terms']['personal'] as $key => $term) {
-
-            $this->payload['termsAndConditions'][$key] = $this->commit($commitments,$term);
+            $this->payload['termsAndConditions'][$key] = $this->commit($commitments, $term);
         }
 
         if (isset($address['Previous Address'])) {
-
             $previousAddress = [
 
                 'unitNumber' => null,
@@ -125,44 +121,42 @@ class SubmitQuoteApplication extends BaseApi
                 'postCode' => $address['Previous Address']->postcode,
                 'residenceType' => $this->enums['residence_type'][$address['Previous Occupancy']->residential_situation],
                 'timeAtAddressMonths' => (int) $this->getNumberOfStay($address['Previous Occupancy']->start_date, Carbon::now()->format('Y-m-d'), 'm'),
-                'timeAtAddressYears' => (int) $this->getNumberOfStay($address['Previous Occupancy']->start_date, $address['Current Occupancy']->start_date, 'y')
+                'timeAtAddressYears' => (int) $this->getNumberOfStay($address['Previous Occupancy']->start_date, $address['Current Occupancy']->start_date, 'y'),
             ];
 
             $this->payload['previousAddress'] = $previousAddress;
-            
         }
-        
     }
 
     private function sampleResponse()
     {
         return [
-            "quoteRequest"=> [
-                "applicationId"=> "db92f9de-c9f3-42c4-bd27-dc292a5eebe7",
-                "createdAt"=> "2022-02-16T00=>18=>54.526Z",
-                "amount"=> 45000,
-                "term"=> 3,
-                "repaymentFrequency"=> "Monthly",
-                "brokerServiceFee"=> 1000
+            'quoteRequest'=> [
+                'applicationId'=> 'db92f9de-c9f3-42c4-bd27-dc292a5eebe7',
+                'createdAt'=> '2022-02-16T00=>18=>54.526Z',
+                'amount'=> 45000,
+                'term'=> 3,
+                'repaymentFrequency'=> 'Monthly',
+                'brokerServiceFee'=> 1000,
             ],
-            "quotes"=> [
+            'quotes'=> [
                 [
-                    "loanType"=> "Unsecured",
-                    "repaymentAmount"=> 1542.81,
-                    "interestRate"=> 11.49,
-                    "totalLoanAmount"=> 46595,
-                    "establishmentFee"=> 595
+                    'loanType'=> 'Unsecured',
+                    'repaymentAmount'=> 1542.81,
+                    'interestRate'=> 11.49,
+                    'totalLoanAmount'=> 46595,
+                    'establishmentFee'=> 595,
                 ],
                 [
-                    "loanType"=> "Secured",
-                    "repaymentAmount"=> 1520.18,
-                    "interestRate"=> 10.49,
-                    "totalLoanAmount"=> 46595,
-                    "establishmentFee"=> 595,
-                    "minSecurityValue"=> 5000
-                ]
+                    'loanType'=> 'Secured',
+                    'repaymentAmount'=> 1520.18,
+                    'interestRate'=> 10.49,
+                    'totalLoanAmount'=> 46595,
+                    'establishmentFee'=> 595,
+                    'minSecurityValue'=> 5000,
+                ],
             ],
-            "statusCode"=> 200
+            'statusCode'=> 200,
         ];
     }
 }
