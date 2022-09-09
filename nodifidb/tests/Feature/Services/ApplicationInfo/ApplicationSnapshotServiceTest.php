@@ -223,14 +223,20 @@ final class ApplicationSnapshotServiceTest extends ApplicationInfoServiceTest
 
         $this->assertEquals(1, count(data_get($response, 'role-tree.included')));
     }
-    
+
     /** @test */
     public function ensures_the_primary_applicant_sets_correctly_without_calculations_record()
     {
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')
-            ->states('grouped', 'consumer-individual-without-calculation-record', 'app-summary')
+            ->states('grouped', 'consumer-individual', 'app-summary')
             ->create();
+
+        $application->calculation->forceFill([
+            'application_name' => null,
+        ])->save();
+
+        $this->assertNull($application->calculation->application_name);
 
         $primaryApplicant = $this
             ->postJson(route('run-service', $this->summariseService), [
