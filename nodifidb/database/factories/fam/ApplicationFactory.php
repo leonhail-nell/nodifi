@@ -708,7 +708,7 @@ $factory
             ],
         ], false))->run();
     });
-    
+
 $factory
     ->state(Application::class, 'commercial-sole-trader', fn () => [])
     ->afterCreatingState(Application::class, 'commercial-sole-trader', function (Application $application, Faker $faker) {
@@ -855,70 +855,4 @@ $factory
                 'application-id' => $application->id,
             ],
         ], false))->run();
-    });
-    
-    $factory
-    ->state(Application::class, 'consumer-individual-without-calculation-record', fn () => [])
-    ->afterCreatingState(Application::class, 'consumer-individual-without-calculation-record', function (Application $application, Faker $faker) {
-        /** @var \App\Models\Application\Loan $loan */
-        $loan = $application->loan()->save(
-            FactoryHelpers::factory('loans')->state('consumer-individual')->make()
-        );
-
-        /** @var \App\Models\Application\Person $person */
-        $person = $application->people()->save(
-            FactoryHelpers::factory('people')->state('consumer-individual')->make()
-        );
-
-        $part = $application->parts()->save(
-            FactoryHelpers::factory('parts')->state('consumer-individual')->make()
-        );
-
-        $part->parent()->associate($loan);
-        $part->child()->associate($person);
-        $part->save();
-
-        /** @var \App\Models\Application\Address $address */
-        $address = $application->addresses()->save(
-            FactoryHelpers::factory('addresses')->make()
-        );
-
-        /** @var \App\Models\Application\Occupancy $occupancy */
-        $occupancy = $application->occupancies()->save(
-            FactoryHelpers::factory('occupancies')->state('current')->make()
-        );
-
-        $occupancy->address()->associate($address);
-        $occupancy->person()->associate($person);
-        $occupancy->save();
-
-        /** @var \App\Models\Application\Address $address2 */
-        $address2 = $application->addresses()->save(
-            FactoryHelpers::factory('addresses')->make()
-        );
-
-        /** @var \App\Models\Application\Occupancy $occupancy2 */
-        $occupancy2 = $application->occupancies()->save(
-            FactoryHelpers::factory('occupancies')->state('previous')->make()
-        );
-
-        $occupancy2->address()->associate($address2);
-        $occupancy2->person()->associate($person);
-        $occupancy2->save();
-
-        /** @var \App\Models\Application\Income $income */
-        $income = $application->incomes()->save(
-            FactoryHelpers::factory('incomes')->state('consumer-individual')->make()
-        );
-
-        $income->people()->attach($person);
-        $income->save();
-
-        $application->purchases()->save(
-            FactoryHelpers::factory('purchases')->state('consumer-individual')->make()
-        );
-
-        $application->box()->save(
-            FactoryHelpers::factory('boxes')->make()
-        );
     });
