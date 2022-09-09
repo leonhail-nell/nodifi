@@ -59,6 +59,7 @@ return [
         'ga_id'      => '',
         'middleware' => [
             'web',
+            'internal.only'
         ],
     ],
 
