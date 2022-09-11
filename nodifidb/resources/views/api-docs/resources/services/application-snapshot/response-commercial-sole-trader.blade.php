@@ -29,7 +29,33 @@
 			"actual-total-commission": "2229.00"
 		},
 		"role-tree": {
-			"data": [
+			"data": {
+				"type": "applications",
+				"id": 15,
+				"attributes": {
+					"guid": "27cb62df-ac82-4f81-b25f-127840f060ff"
+				},
+				"relationships": {
+					"businesses": {
+						"data": []
+					},
+					"loan": {
+						"data": {
+							"type": "loans",
+							"id": 10
+						}
+					},
+					"people": {
+						"data": [
+							{
+								"type": "people",
+								"id": 11
+							}
+						]
+					}
+				}
+			},
+			"included": [
 				{
 					"type": "people",
 					"id": 11,
@@ -53,9 +79,7 @@
 							]
 						}
 					}
-				}
-			],
-			"included": [
+				},
 				{
 					"type": "parts",
 					"id": 28,

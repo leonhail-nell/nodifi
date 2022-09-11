@@ -29,7 +29,46 @@
 			"actual-total-commission": "4064.00"
 		},
 		"role-tree": {
-			"data": [
+			"data": {
+				"type": "applications",
+				"id": 207,
+				"attributes": {
+					"guid": "0cc58c1f-e1cf-4e9a-9b36-70add0ac2f4a"
+				},
+				"relationships": {
+					"businesses": {
+						"data": [
+							{
+								"type": "businesses",
+								"id": 92
+							},
+							{
+								"type": "businesses",
+								"id": 93
+							}
+						]
+					},
+					"loan": {
+						"data": {
+							"type": "loans",
+							"id": 179
+						}
+					},
+					"people": {
+						"data": [
+							{
+								"type": "people",
+								"id": 225
+							},
+							{
+								"type": "people",
+								"id": 226
+							}
+						]
+					}
+				}
+			},
+			"included": [
 				{
 					"type": "businesses",
 					"id": 92,
@@ -97,33 +136,53 @@
 					}
 				},
 				{
-					"type": "businesses",
-					"id": 94,
+					"type": "people",
+					"id": 225,
 					"attributes": {
-						"business_legal_name": "Panuccio Transport Pty Ltd"
+						"first_name": "Joseph",
+						"last_name": "Panuccio"
 					},
 					"relationships": {
 						"kind": {
 							"data": {
 								"type": "kinds",
-								"id": "5-2"
+								"id": "4-2"
 							}
 						},
 						"parent-parts": {
-							"data": []
-						},
-						"child-parts": {
 							"data": [
 								{
 									"type": "parts",
-									"id": 367
+									"id": 368
 								}
 							]
 						}
 					}
-				}
-			],
-			"included": [
+				},
+				{
+					"type": "people",
+					"id": 226,
+					"attributes": {
+						"first_name": "Another Director",
+						"last_name": "PGATest"
+					},
+					"relationships": {
+						"kind": {
+							"data": {
+								"type": "kinds",
+								"id": "4-2"
+							}
+						},
+						"parent-parts": {
+							"data": [
+								{
+									"type": "parts",
+									"id": 369
+								}
+							]
+						}
+					}
+				},
 				{
 					"type": "parts",
 					"id": 365,
@@ -174,33 +233,6 @@
 							"data": {
 								"type": "businesses",
 								"id": 93
-							}
-						}
-					}
-				},
-				{
-					"type": "parts",
-					"id": 367,
-					"attributes": {
-						"priority": null
-					},
-					"relationships": {
-						"kind": {
-							"data": {
-								"type": "kinds",
-								"id": "3-4"
-							}
-						},
-						"parent": {
-							"data": {
-								"type": "businesses",
-								"id": 94
-							}
-						},
-						"child": {
-							"data": {
-								"type": "people",
-								"id": 225
 							}
 						}
 					}

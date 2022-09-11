@@ -320,7 +320,7 @@
 				<strong>NOTE: </strong>
 				<ul>
 					<li>This is only available when the application is <strong>Commercial</strong>.</li>
-					<li>The <code>people</code> is only available as primary applicant when the application is <strong>Commercial - Sole Trader</strong>.</li>
+					<li><code>business</code> is <strong>empty</strong> when the application is <strong>Commercial - Sole Trader</strong>.</li>
 					<li><code>people</code> can only have related <code>parent-parts</code>.</li>
 				</ul>
 			</div>
