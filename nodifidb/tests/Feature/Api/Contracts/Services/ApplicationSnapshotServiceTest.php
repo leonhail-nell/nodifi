@@ -42,22 +42,4 @@ class ApplicationSnapshotServiceTest extends TenantedTestCase
             ->assertOk()
             ->assertJsonSchema('schemas/services/application-snapshot-commercial.json');
     }
-    
-    /** @test */
-    public function the_role_tree_key_have_primary_applicant_people_when_commercial_sole_trader()
-    {
-        /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')
-            ->states('grouped', 'commercial-sole-trader', 'app-summary')
-            ->create();
-
-        $this
-            ->postJson(route('run-service', 'application-snapshot'), [
-                'data' => [
-                    'application' => $application->guid,
-                ],
-            ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertOk()
-            ->assertJsonSchema('schemas/services/application-snapshot-commercial-sole-trader.json');
-    }
 }

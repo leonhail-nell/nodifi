@@ -155,7 +155,7 @@ final class ApplicationSnapshotServiceTest extends ApplicationInfoServiceTest
     }
 
     /** @test */
-    public function it_returns_role_tree_businesses_with_included_parent_parts_and_child_parts_relationships()
+    public function it_returns_role_tree_with_included_businesses_people_parts()
     {
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')
@@ -175,26 +175,29 @@ final class ApplicationSnapshotServiceTest extends ApplicationInfoServiceTest
         $this->assertArrayHasKey('data', data_get($response, 'role-tree'));
         $this->assertArrayHasKey('included', data_get($response, 'role-tree'));
 
-        $this->assertEquals(1, count(data_get($response, 'role-tree.data')));
-
-        $data = data_get($response, 'role-tree.data.0');
-
-        $this->assertSame('businesses', data_get($data, 'type'));
-        $this->assertSame('Vianca`s Corporation', data_get($data, 'attributes.business_legal_name'));
-
+        $data = data_get($response, 'role-tree.data');
+        
+        $this->assertSame('applications', data_get($data, 'type'));
+        $this->assertSame($application->guid, data_get($data, 'attributes.guid'));
+        
         $relationships = data_get($data, 'relationships');
-
-        $parentParts = data_get($relationships, 'parent-parts.data');
-        $childParts = data_get($relationships, 'child-parts.data');
-
-        $this->assertEquals(1, count($parentParts));
-        $this->assertEquals(3, count($childParts));
-
-        $this->assertEquals(4, count(data_get($response, 'role-tree.included')));
+        
+        $this->assertEqualsCanonicalizing([
+            'businesses',
+            'loan',
+            'people'
+        ], array_keys($relationships));
+        
+        $this->assertEquals(1, count(data_get($relationships, 'businesses.data')));
+        $this->assertEquals(3, count(data_get($relationships, 'people.data')));
+        
+        $this->assertEquals(4, count($application->parts));
+        
+        $this->assertEquals(8, count(data_get($response, 'role-tree.included')));
     }
 
     /** @test */
-    public function role_tree_has_people_with_included_parent_parts_when_the_application_type_is_commercial_sole_trader()
+    public function role_tree_has_no_businesses_relationship_when_the_application_type_is_commercial_sole_trader()
     {
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')
@@ -210,18 +213,17 @@ final class ApplicationSnapshotServiceTest extends ApplicationInfoServiceTest
             ->assertOk()
             ->json('data');
 
-        $data = data_get($response, 'role-tree.data.0');
+        $included = data_get($response, 'role-tree.included.0');
 
-        $this->assertSame('people', data_get($data, 'type'));
-        $this->assertSame('Jane', data_get($data, 'attributes.first_name'));
-        $this->assertSame('Smith', data_get($data, 'attributes.last_name'));
+        $this->assertSame('people', data_get($included, 'type'));
+        $this->assertSame('Jane', data_get($included, 'attributes.first_name'));
+        $this->assertSame('Smith', data_get($included, 'attributes.last_name'));
 
-        $relationships = data_get($data, 'relationships');
+        $relationships = data_get($response, 'role-tree.data.relationships');
+        
+        $this->assertEquals(1, count(data_get($relationships, 'people.data')));
+        $this->assertEmpty(data_get($relationships, 'businesses.data'));
 
-        $this->assertEquals(1, count(data_get($relationships, 'parent-parts.data')));
-        $this->assertEmpty(data_get($relationships, 'child-parts'));
-
-        $this->assertEquals(1, count(data_get($response, 'role-tree.included')));
     }
 
     /** @test */
