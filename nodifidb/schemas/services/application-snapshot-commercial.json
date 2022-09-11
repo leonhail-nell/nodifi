@@ -30,6 +30,7 @@
                         "Commercial - Company",
                         "Commercial - Partnership",
                         "Commercial - PAYG Chattel Mortgage",
+                        "Commercial - Sole Trader",
                         "Commercial - Trust - Individual Trustee",
                         "Commercial - Trust - Company Trustee"
                     ]
@@ -51,7 +52,7 @@
                     "$ref": "./data-keys/actual-selection.json"
                 },
                 "role-tree": {
-                    "$ref": "./data-keys/role-tree-businesses.json"
+                    "$ref": "./data-keys/role-tree.json"
                 }
             }
         }
