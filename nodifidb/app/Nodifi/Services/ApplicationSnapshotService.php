@@ -67,16 +67,32 @@ class ApplicationSnapshotService extends ApplicationInfoService
 
     private function getRoleTree(): array
     {
-        $primaryApplicant = data_get($this->application, 'calculation.primary_applicant_type');
-        $relations = ['kind', 'parentParts', 'childParts'];
-
-        if ($primaryApplicant == 'people') {
-            array_pop($relations);
-        }
-
+        
+        $includedBusinesses = $this->getResourceData(
+            $this->application->businesses()->has('parentParts')->get(), 
+            ['kind', 'parentParts', 'childParts']
+        );
+        
+        $includedPeople = $this->getResourceData(
+            $this->application->people()->has('parentParts')->get(), 
+            ['kind', 'parentParts']
+        );
+        
+        $includedParts = $this->getResourceData(
+            $this->application->parts, 
+            ['kind', 'parent', 'child']
+        );
+       
         return [
-            'data' => $this->getResourceData($this->application->{$primaryApplicant}, $relations),
-            'included' => $this->getResourceData($this->application->parts, ['kind', 'parent', 'child']),
+            'data' => [
+                'type' => 'applications',
+                'id' => $this->application->id,
+                'attributes' => [
+                    'guid' => data_get($this->application, 'guid'),
+                ],
+                'relationships' => $this->getRelationships($this->application, ['businesses', 'loan', 'people']),
+            ],
+            'included' => array_merge($includedBusinesses, $includedPeople, $includedParts),
         ];
     }
 
@@ -95,8 +111,15 @@ class ApplicationSnapshotService extends ApplicationInfoService
     private function getRelationships(Model $resource, array $relations): array
     {
         foreach ($relations as $relation) {
+            
+            $collectData = $resource->{$relation};
+            
+            if($relation == "people" || $relation == "businesses"){
+                $collectData = $resource->{$relation}()->has('parentParts')->get();
+            }
+            
             $relationships[Str::kebab($relation)] = [
-                'data' => $this->getRelationData($resource->{$relation}),
+                'data' => $this->getRelationData($collectData),
             ];
         }
 
