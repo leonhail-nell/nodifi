@@ -11,9 +11,7 @@ class ApplicationSummaryService extends ApplicationInfoService
 
     protected function setResponseData()
     {
-        $keyInfo = array_merge(
-            $this->getSubmittedDate(),
-            $this->summarise($this->application, [
+        $summarise = $this->summarise($this->application, [
             'approval-condition',
             'approval-date',
             'settlement-date',
@@ -22,11 +20,16 @@ class ApplicationSummaryService extends ApplicationInfoService
             'credit-officer-name',
             'settlement-officer-name',
             'target',
-            ])
+        ]);
+        
+        $totalCommission = $this->totalCommission(['actual_broker_fee', 'actual_broker_commission_inc_gst'], 'actual');
+        
+        $keyInfo = array_merge(
+            $this->getSubmittedDate(),
+            $summarise,
+            $totalCommission
         );
-
-        $keyInfo = array_merge($keyInfo, $this->totalCommission(['actual_broker_fee', 'actual_broker_commission_inc_gst'], 'actual'));
-
+        
         $loanDetails = $this->summarise($this->loan, [
             'selected-lender-quote-algorithm-slug',
             'actual-required-loan-amount',
