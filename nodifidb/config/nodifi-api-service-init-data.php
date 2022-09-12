@@ -178,6 +178,32 @@ return [
             'default' => 'flow-8-2'
         ],
 
+        // B2B VIEW FLOW
+        'b2b-view-consumer-asset' => [
+            'default' => 'b2b-view-consumer-asset'
+        ],
+        'b2b-view-consumer-personal' => [
+            'default' => 'b2b-view-consumer-personal'
+        ],
+        'b2b-view-commercial-asset' => [
+            'default' => 'b2b-view-commercial-asset'
+        ],
+        'b2b-view-commercial-funding' => [
+            'default' => 'b2b-view-commercial-funding'
+        ],
+        'b2b-view-commercial-individual-asset' => [
+            'default' => 'b2b-view-commercial-individual-asset'
+        ],
+        'b2b-view-commercial-individual-funding' => [
+            'default' => 'b2b-view-commercial-individual-funding'
+        ],
+        'b2b-view-consumer-personal-bid' => [
+            'default' => 'b2b-view-consumer-personal-bid'
+        ],
+        'b2b-view-consumer-asset-bid' => [
+            'default' => 'b2b-view-consumer-asset-bid'
+        ],
+
     ],
 
     /*
