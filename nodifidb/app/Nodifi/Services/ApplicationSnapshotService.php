@@ -67,22 +67,21 @@ class ApplicationSnapshotService extends ApplicationInfoService
 
     private function getRoleTree(): array
     {
-        
         $includedBusinesses = $this->getResourceData(
-            $this->application->businesses()->has('parentParts')->get(), 
+            $this->application->businesses()->has('parentParts')->get(),
             ['kind', 'parentParts', 'childParts']
         );
-        
+
         $includedPeople = $this->getResourceData(
-            $this->application->people()->has('parentParts')->get(), 
+            $this->application->people()->has('parentParts')->get(),
             ['kind', 'parentParts']
         );
-        
+
         $includedParts = $this->getResourceData(
-            $this->application->parts, 
+            $this->application->parts,
             ['kind', 'parent', 'child']
         );
-       
+
         return [
             'data' => [
                 'type' => 'applications',
@@ -111,13 +110,12 @@ class ApplicationSnapshotService extends ApplicationInfoService
     private function getRelationships(Model $resource, array $relations): array
     {
         foreach ($relations as $relation) {
-            
             $collectData = $resource->{$relation};
-            
-            if($relation == "people" || $relation == "businesses"){
+
+            if ($relation == 'people' || $relation == 'businesses') {
                 $collectData = $resource->{$relation}()->has('parentParts')->get();
             }
-            
+
             $relationships[Str::kebab($relation)] = [
                 'data' => $this->getRelationData($collectData),
             ];
@@ -148,15 +146,15 @@ class ApplicationSnapshotService extends ApplicationInfoService
         switch (data_get($resource, 'type')) {
             case 'people':
                 return [
-                    'first_name' => data_get($resource, 'first_name'),
-                    'last_name' => data_get($resource, 'last_name'),
+                    'first-name' => data_get($resource, 'first_name'),
+                    'last-name' => data_get($resource, 'last_name'),
                 ];
             break;
             case 'parts':
                 return ['priority' => data_get($resource, 'priority')];
             break;
             case 'businesses':
-                return ['business_legal_name' => data_get($resource, 'business_legal_name')];
+                return ['business-legal-name' => data_get($resource, 'business_legal_name')];
             break;
             default:
                 return [];
