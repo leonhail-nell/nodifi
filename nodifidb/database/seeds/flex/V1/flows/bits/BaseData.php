@@ -857,6 +857,47 @@ class BaseData
             'config' => 'assister/assister-edit-consumer-asset-bid.json',
         ],
 
+        [
+            'slug' => 'b2b-edit-consumer-asset',
+            'description' => 'B2B full application for consumer asset loans. MyApps Version',
+            'config' => 'b2b/b2b-edit-consumer-asset.json',
+        ],
+        [
+            'slug' => 'b2b-edit-consumer-personal',
+            'description' => 'B2B full application for consumer personal loans. MyApps Version',
+            'config' => 'b2b/b2b-edit-consumer-personal.json',
+        ],
+        [
+            'slug' => 'b2b-edit-commercial-asset',
+            'description' => 'B2B full application for commercial asset loans. MyApps Version',
+            'config' => 'b2b/b2b-edit-commercial-asset.json',
+        ],
+        [
+            'slug' => 'b2b-edit-commercial-funding',
+            'description' => 'B2B full application for commercial business funding loans. MyApps Version',
+            'config' => 'b2b/b2b-edit-commercial-funding.json',
+        ],
+        [
+            'slug' => 'b2b-edit-commercial-individual-asset',
+            'description' => 'B2B full application for commercial asset loans where primary applicant is an individual (e.g. Sole Trader or PAYG Chattel Mortgage). MyApps Version',
+            'config' => 'b2b/b2b-edit-commercial-individual-asset.json',
+        ],
+        [
+            'slug' => 'b2b-edit-commercial-individual-funding',
+            'description' => 'B2B full application for commercial business funding loans where primary applicant is an individual (e.g. Sole Trader or PAYG Chattel Mortgage). MyApps Version',
+            'config' => 'b2b/b2b-edit-commercial-individual-funding.json',
+        ],
+        [
+            'slug' => 'b2b-edit-consumer-personal-bid',
+            'description' => 'B2B full application for consumer personal loans (BID). MyApps Version',
+            'config' => 'b2b/b2b-edit-consumer-personal-bid.json',
+        ],
+        [
+            'slug' => 'b2b-edit-consumer-asset-bid',
+            'description' => 'B2B full application for consumer asset loans (BID). MyApps Version',
+            'config' => 'b2b/b2b-edit-consumer-asset-bid.json',
+        ],
+
 
         // lender submission 3 flows
         // this flow was added as part of a refactoring after NC was corrected url parsing logic
