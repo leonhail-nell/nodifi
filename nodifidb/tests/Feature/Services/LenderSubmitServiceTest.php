@@ -6,6 +6,7 @@ use App\Events\Services\TriggeredService;
 use App\Jobs\LenderSubmitApplication;
 use App\Models\Application\Application;
 use App\Models\Application\LenderSubmission;
+use App\Models\Mail\SendMail;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
@@ -19,12 +20,55 @@ use Spatie\Enum\Phpunit\EnumAssertions;
 use Tests\Concerns\FactoryHelpers;
 use Tests\Fakes\Nodifi\Lenders\SubmitApplication as FakeSubmitApplication;
 use Tests\TenantedTestCase;
+use Illuminate\Support\Facades\Mail;
 
 /**
  * @group Services
  */
 class LenderSubmitServiceTest extends TenantedTestCase
 {
+
+    /** @test */
+    public function it_will_send_an_email_if_has_an_error_in_pre_load_api()
+    {
+        Mail::fake();
+
+        Event::fake(TriggeredService::class);
+
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')->states([
+            'target-assister',
+            'with-flowStatuses',
+            'with-loan-selected-lender-society-one',
+        ])->create();
+
+        $response = $this
+            ->postJson(route('run-service', 'lender-submit'), [
+                'data' => [
+                    'application' => $application->guid,
+                    'lender' => 'api-personal-society-one',
+                ],
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertOk()
+            ->json('message');
+
+        $this->assertSame('Lender Submission Failed', $response);
+
+        Event::assertDispatched(
+            TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.lenderSubmit'
+        );
+
+        Mail::assertSent(SendMail::class);
+
+        tap($application->fresh(), function (Application $application) {
+            EnumAssertions::assertSameEnum(ApplicationTarget::assister(), $application->target);
+            EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
+            EnumAssertions::assertSameEnum(ApplicationStage::active(), $application->stage);
+            EnumAssertions::assertSameEnum(LenderSubmissionStatus::lenderSubmissionFailed(), $application->lenderSubmissions->last()->status);
+            $this->assertNull($application->submitted_to_lender_date);
+        });
+    }
+
     /** @test */
     public function submit_is_sync_when_target_is_assister()
     {
@@ -570,15 +614,20 @@ class LenderSubmitServiceTest extends TenantedTestCase
         });
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->state('with-loan-selected-lender-now-finance')->create();
+        $application = FactoryHelpers::factory('applications')->state([
+            'with-loan-selected-lender-now-finance',
+            'with-flowStatuses'
+        ])->create();
 
-        $this
+        $response = $this
             ->postJson(route('run-service', 'lender-submit'), [
                 'data' => [
                     'application' => $application->guid,
                     'lender' => 'api-personal-now-finance',
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')));
+
+        dd($response->getContent());
 
         tap($application->fresh(), function (Application $application) {
             EnumAssertions::assertSameEnum(ApplicationTarget::lender(), $application->target);
@@ -748,6 +797,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->states([
             'target-assister',
+            'with-flowStatuses',
             'with-loan-selected-lender-now-finance',
         ])->create();
 
@@ -835,6 +885,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->states([
             'target-assister',
+            'with-flowStatuses',
             'with-loan-selected-lender-now-finance',
         ])->create();
 

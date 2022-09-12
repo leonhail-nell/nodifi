@@ -100,6 +100,10 @@ abstract class BaseApi
             ]);
         }
 
+        if (! app()->isLocal() ) {
+            $this->sendNotification($this->endpoint, $reason);
+        }
+
         logger('Failed to submit application to lender', [
             'application' => $this->application->guid,
             'lender' => $this->lenderSlug,
@@ -166,8 +170,10 @@ abstract class BaseApi
             $response = $client->request('POST', $url, $request);
             $response = $response->getBody()->getContents();
         } catch (Exception $exception) {
+            
             if (! app()->isLocal() && in_array($endpoint, $this->notifyEndpoints)) {
-                $this->sendNotification($endpoint, $exception, $request);
+
+                $this->sendNotification($endpoint, $exception->getMessage(), $request);
             }
 
             Log::error('Unable to submit to lender', [
@@ -241,13 +247,13 @@ abstract class BaseApi
         }
     }
 
-    private function sendNotification($endpoint, $exception, $request)
+    private function sendNotification(string $endpoint, string $message, array $request = []) : void
     {
         $data = [
             'application' => $this->application,
             'api-endpoint' => $endpoint,
-            'error-message' => $exception->getMessage(),
-            'request-payload' => $request['body'],
+            'error-message' => $message,
+            'request-payload' => data_get($request, 'body')
         ];
 
         LenderHelpers::sendErrorEmailNotif($data, $this->lender->name);
@@ -278,5 +284,10 @@ abstract class BaseApi
             'status' => ApplicationStatus::submitted(),
             'stage' => ApplicationStage::submittedToLender(),
         ]))->toArray());
+    }
+
+    public function makePrettyException(Exception $e) {
+
+        return $e->getCode().' "'.$e->getMessage().'" on line '.$e->getTrace()[0]['line'].' of file '.$e->getTrace()[0]['file'];
     }
 }

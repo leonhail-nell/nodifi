@@ -5,6 +5,8 @@ namespace App\Nodifi\Lenders\SocietyOne;
 use App\Nodifi\Lenders\BaseApi;
 use App\Nodifi\Lenders\Traits\SocietyOne;
 use Carbon\Carbon;
+use Exception;
+use Illuminate\Support\Facades\Log;
 
 //* This class is a pre-requisite of SocietyOne/SubmitApplication class
 
@@ -13,24 +15,35 @@ class SubmitQuoteApplication extends BaseApi
     use SocietyOne;
 
     private $request;
-    private $endpoint = 'get-quote';
+    public $endpoint = 'get-quote';
 
     protected function runLender()
     {
-        $this->setPayload();
-        $this->setRequest();
+        try {
+           
+            $this->setPayload();
+            
+            $this->setRequest();
 
-        $response = $this->post($this->request, $this->endpoint);
+            $response = $this->post($this->request, $this->endpoint);
 
-        if (is_array($response)) {
-            $this->failed($response['message']);
+            // if (is_array($response)) {
 
-            return;
+            //     $this->failed($response['message']);
+
+            //     return;
+            // }
+
+            return json_decode($response, true);
+            
+        } catch (Exception $exception) {
+
+            Log::error($this->makePrettyException($exception));
+            
+            $this->failed($this->makePrettyException($exception));
+
         }
 
-        $response = json_decode($response, true);
-
-        return $response;
     }
 
     protected function setRequest()
