@@ -60,8 +60,8 @@
 					"type": "people",
 					"id": 11,
 					"attributes": {
-						"first_name": "Commercial App - Sole Trader",
-						"last_name": "Test"
+						"first-name": "Commercial App - Sole Trader",
+						"last-name": "Test"
 					},
 					"relationships": {
 						"kind": {

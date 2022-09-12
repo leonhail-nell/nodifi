@@ -73,7 +73,7 @@
 					"type": "businesses",
 					"id": 92,
 					"attributes": {
-						"business_legal_name": "The Trustee for Panuccio Family Trust"
+						"business-legal-name": "The Trustee for Panuccio Family Trust"
 					},
 					"relationships": {
 						"kind": {
@@ -104,7 +104,7 @@
 					"type": "businesses",
 					"id": 93,
 					"attributes": {
-						"business_legal_name": "Panuccio Family Trust"
+						"business-legal-name": "Panuccio Family Trust"
 					},
 					"relationships": {
 						"kind": {
@@ -139,8 +139,8 @@
 					"type": "people",
 					"id": 225,
 					"attributes": {
-						"first_name": "Joseph",
-						"last_name": "Panuccio"
+						"first-name": "Joseph",
+						"last-name": "Panuccio"
 					},
 					"relationships": {
 						"kind": {
@@ -163,8 +163,8 @@
 					"type": "people",
 					"id": 226,
 					"attributes": {
-						"first_name": "Another Director",
-						"last_name": "PGATest"
+						"first-nam": "Another Director",
+						"last-name": "PGATest"
 					},
 					"relationships": {
 						"kind": {
