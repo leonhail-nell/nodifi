@@ -3,6 +3,7 @@
 namespace App\Nodifi\StateMethods;
 
 use App\Nodifi\StateMethods\Traits\AllPreviousStepsAreValidMethod;
+use App\Nodifi\StateMethods\Traits\ApplicationTargetMethod;
 use App\Nodifi\StateMethods\Traits\EvaluateConditionsMethod;
 use App\Nodifi\StateMethods\Traits\IsApplicationTypeConsumerIndividualNonBorrowingSpouseMethod;
 use App\Nodifi\StateMethods\Traits\B2bEnableSubmitMethod;
@@ -13,6 +14,7 @@ class StateMethod
     use AllPreviousStepsAreValidMethod;
     use IsApplicationTypeConsumerIndividualNonBorrowingSpouseMethod;
     use B2bEnableSubmitMethod;
+    use ApplicationTargetMethod;
 
     const VALID_RESULTS = [0, 1];
 
