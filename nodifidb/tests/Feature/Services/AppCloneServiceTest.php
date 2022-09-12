@@ -156,4 +156,23 @@ class AppCloneServiceTest extends TenantedTestCase
             Application::doesntHave('purchases')->where('id', $clonedAppId)->exists()
         );
     }
+
+    /** @test */
+    public function it_should_clone_application_and_not_include_assister_submissions()
+    {
+        $application = FactoryHelpers::factory('applications')->states(['grouped', 'with-assisterSubmissions', 'consumer-individual'])->create();
+
+        $clonedAppId = $this
+            ->postJson(route('run-service', 'clone'), [
+                'data' => [
+                    'source-application-id' => $application->id,
+                ],
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertOk()
+            ->json('data.clone-application-id');
+
+        $this->assertTrue(
+            Application::doesntHave('assisterSubmissions')->where('id', $clonedAppId)->exists()
+        );
+    }
 }

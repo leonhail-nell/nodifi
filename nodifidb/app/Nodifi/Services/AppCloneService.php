@@ -201,7 +201,10 @@ class AppCloneService extends Service
 
     private function getRelationships($resource)
     {
-        return array_keys($resource->getRelated());
+        $related = $resource->getRelated();
+        unset($related['assisterSubmissions']);
+
+        return array_keys($related);
     }
 
     private function getRelatedResource($related)
