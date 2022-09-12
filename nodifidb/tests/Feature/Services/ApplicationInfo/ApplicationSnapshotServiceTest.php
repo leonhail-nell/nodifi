@@ -176,23 +176,23 @@ final class ApplicationSnapshotServiceTest extends ApplicationInfoServiceTest
         $this->assertArrayHasKey('included', data_get($response, 'role-tree'));
 
         $data = data_get($response, 'role-tree.data');
-        
+
         $this->assertSame('applications', data_get($data, 'type'));
         $this->assertSame($application->guid, data_get($data, 'attributes.guid'));
-        
+
         $relationships = data_get($data, 'relationships');
-        
+
         $this->assertEqualsCanonicalizing([
             'businesses',
             'loan',
-            'people'
+            'people',
         ], array_keys($relationships));
-        
+
         $this->assertEquals(1, count(data_get($relationships, 'businesses.data')));
         $this->assertEquals(3, count(data_get($relationships, 'people.data')));
-        
+
         $this->assertEquals(4, count($application->parts));
-        
+
         $this->assertEquals(8, count(data_get($response, 'role-tree.included')));
     }
 
@@ -216,14 +216,13 @@ final class ApplicationSnapshotServiceTest extends ApplicationInfoServiceTest
         $included = data_get($response, 'role-tree.included.0');
 
         $this->assertSame('people', data_get($included, 'type'));
-        $this->assertSame('Jane', data_get($included, 'attributes.first_name'));
-        $this->assertSame('Smith', data_get($included, 'attributes.last_name'));
+        $this->assertSame('Jane', data_get($included, 'attributes.first-name'));
+        $this->assertSame('Smith', data_get($included, 'attributes.last-name'));
 
         $relationships = data_get($response, 'role-tree.data.relationships');
-        
+
         $this->assertEquals(1, count(data_get($relationships, 'people.data')));
         $this->assertEmpty(data_get($relationships, 'businesses.data'));
-
     }
 
     /** @test */
