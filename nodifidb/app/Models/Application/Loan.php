@@ -134,15 +134,10 @@ class Loan extends Model
         'actual_broker_fee'                                => 'double',
         'actual_account_fee'                               => 'double',
         'actual_writing_rate'                              => 'double',
-<<<<<<< HEAD
         'actual_lender_reference'                          => 'string',
         'other_lender_name'                                => 'string',
         'actual_partner_split'                             => 'double',
         'actual_total_amount_financed'                     => 'double',
-=======
-        'other_lender_name'                                => 'string',
-        'actual_lender_reference'                          => 'string',
->>>>>>> aaf2036e7 ([other submit service] service with test)
         'created_at'                                       => 'datetime',
         'updated_at'                                       => 'datetime',
     ];
