@@ -18,7 +18,7 @@ use Tests\Concerns\FactoryHelpers;
 $factory->define(Application::class, function (Faker $faker) {
     return [
         'guid' => $faker->uuid,
-        'group_id' => factory(Group::class),
+        'group_id' => factory(Group::class)->state('can-own-applications'),
         'owner_user_id' => null,
         'target' => null,
         'status' => $faker->randomElement(config('values.application_statuses')),

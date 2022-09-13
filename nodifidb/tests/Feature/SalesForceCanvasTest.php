@@ -84,8 +84,8 @@ class SalesForceCanvasTest extends TenantedTestCase
 
         $payload = $this->payload('salesforce-canvas-context', [
             'tenant' => 'some tenant',
-            'username' => ($user = FactoryHelpers::factory('users')->state('active')->create())->username,
-            'guid' => $guid = (FactoryHelpers::factory('applications')->create())->guid,
+            'username' => ($user = FactoryHelpers::factory('users')->states('active', 'grouped')->create())->username,
+            'guid' => ($application = FactoryHelpers::factory('applications')->create())->guid,
             'active' => 'true',
         ]);
 
@@ -93,11 +93,12 @@ class SalesForceCanvasTest extends TenantedTestCase
             ->post(route('authorise-salesforce-canvas', [
                 'signed_request' => $this->signedContext($payload),
             ]))
-            ->tap(function (TestResponse $response) use ($guid) {
+            ->tap(function (TestResponse $response) use ($application) {
                 $queryString = parse_url($response->headers->get('Location'), PHP_URL_QUERY);
                 parse_str($queryString, $query);
 
-                $this->assertEquals($guid, $query['guid']);
+                $this->assertEquals($application->guid, $query['guid']);
+                $this->assertEquals($application->group->slug, $query['group']);
             })
             ->assertRedirectContains(getNodifiCloudUrl('/login/salesforce/redirect', ['access_token' => '']));
 
