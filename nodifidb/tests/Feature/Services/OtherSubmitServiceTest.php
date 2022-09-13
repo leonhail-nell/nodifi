@@ -142,7 +142,7 @@ class OtherSubmitServiceTest extends TenantedTestCase
 
         Arr::pull($data, "data.{$field}");
 
-        $x = $this->postJson(
+        $this->postJson(
             'api/v1/run/other-submit',
             $data,
             $this->authenticateAs($this->resolveActor('admin'))
