@@ -315,12 +315,12 @@
 			<br>
 			<h5 id="role-tree"><strong>Role Tree</strong></h5>
 			<div>
-				This is a json <code>data</code> object consisting <code>businesses</code> and <code>people</code> as the primary applicant with included <code>parent-parts</code> and <code>child-parts</code>.
+				This is a json <code>data</code> object consists <code>applications</code> with included <code>businesses</code>, <code>people</code> and <code>parts</code>.
 				<br>
 				<strong>NOTE: </strong>
 				<ul>
-					<li>This is only available when the application is <strong>Commercial</strong>.</li>
-					<li><code>business</code> is <strong>empty</strong> when the application is <strong>Commercial - Sole Trader</strong>.</li>
+					<li>This is available when the application is <strong>Commercial</strong>.</li>
+					<li>This is <strong>NOT</strong> available when the application type is <strong>Commercial - Sole Trader</strong> and <strong>Commercial - PAYG Chattel Mortgage</strong>.</li>
 					<li><code>people</code> can only have related <code>parent-parts</code>.</li>
 				</ul>
 			</div>
@@ -349,9 +349,9 @@
 
 				</p>
 				
-				<p>Response body: ( for Commercial App - Sole Trader )
+				<p>Response body: ( for Commercial App - Sole Trader and PAYG Chattel Mortgage )
 
-					@include('api-docs.resources.services.application-snapshot.response-commercial-sole-trader')
+					@include('api-docs.resources.services.application-snapshot.response-commercial-individual')
 
 				</p>
 
