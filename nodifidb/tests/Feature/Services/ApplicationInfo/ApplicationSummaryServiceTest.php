@@ -104,6 +104,10 @@ final class ApplicationSummaryServiceTest extends ApplicationInfoServiceTest
             'actual-broker-commission-inc-gst' => '1654.00',
             'actual-bank-fees' => '123.00',
             'actual-broker-fee' => '990.00',
+            'actual-lender-reference' => 'Sample Reference',
+            'other-lender-name' => 'Sample PGATest',
+            'actual-partner-split' => '39000.00',
+            'actual-total-amount-financed' => '39000.00'
         ], data_get($response, 'loan-details'));
     }
 
@@ -132,8 +136,8 @@ final class ApplicationSummaryServiceTest extends ApplicationInfoServiceTest
             'target' => 'Assister',
             'credit-officer-name' => 'Test Credit Officer Name',
             'settlement-officer-name' => 'Test Settlement Officer Name',
-            'settlement-date' => '2022-07-23',
-            'approval-date' => '2022-08-23',
+            'settlement-date' => '2022-07-23 00:00:00',
+            'approval-date' => '2022-08-23 00:00:00',
             'approval_condition' => 'Approved',
             'settlement_docs_req'=> 'Documents Settled',
             'updated-at' => '2022-08-25 06:05:38',
@@ -154,6 +158,10 @@ final class ApplicationSummaryServiceTest extends ApplicationInfoServiceTest
             'actual-broker-commission-inc-gst' => '1654.00',
             'actual-bank-fees' => '123.00',
             'actual-broker-fee' => '990.00',
+            'actual-lender-reference' => 'Sample Reference',
+            'other-lender-name' => 'Sample PGATest',
+            'actual-partner-split' => '39000.00',
+            'actual-total-amount-financed' => '39000.00'
         ], data_get($response, 'loan-details'));
     }
     

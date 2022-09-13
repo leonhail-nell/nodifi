@@ -27,7 +27,11 @@
 			"actual-customer-rate": "1.30",
 			"actual-broker-commission-inc-gst": "1234.00",
 			"actual-bank-fees": "542.00",
-			"actual-broker-fee": "995.00"
+			"actual-broker-fee": "995.00",
+			"actual-lender-reference": "This is a reference",
+			"other-lender-name": "Sample PGATest",
+			"actual-partner-split": 39000,
+			"actual-total-amount-financed": 39000
 		}
 	},
 	"links": {

@@ -44,6 +44,10 @@ class ApplicationSummaryService extends ApplicationInfoService
             'actual-monthly-payments',
             'actual-balloon',
             'actual-payment-terms',
+            'actual-lender-reference',
+            'other-lender-name',
+            'actual-partner-split',
+            'actual-total-amount-financed',
         ]);
 
         $this->responseData = [
