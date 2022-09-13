@@ -44,7 +44,7 @@ $factory->state(Application::class, 'owned', function () {
 
 $factory->state(Application::class, 'grouped', function () {
     return [
-        'group_id' => FactoryHelpers::factory('groups'),
+        'group_id' => FactoryHelpers::factory('groups')->state('can-own-applications'),
     ];
 });
 
@@ -54,6 +54,7 @@ $factory->state(Application::class, 'app-summary', [
     'settlement_date' => '2022-07-23',
     'approval_date' => '2022-08-23',
     'submitted_to_assister_date' => '2022-08-23',
+    'submitted_to_lender_date' => '2022-08-19',
     'approval_condition' => 'Approved',
     'settlement_docs_req'=> 'Documents Settled',
     'updated_at' => '2022-08-25 06:05:38',
@@ -690,6 +691,44 @@ $factory
         $part4->parent()->associate($business1);
         $part4->child()->associate($person3);
         $part4->save();
+
+        $application->purchases()->save(
+            FactoryHelpers::factory('purchases')->make()
+        );
+
+        $application->box()->save(
+            FactoryHelpers::factory('boxes')->make()
+        );
+
+        Service::$routeName = 'calculate';
+
+        (new CalculateService([
+            'data' => [
+                'application-id' => $application->id,
+            ],
+        ], false))->run();
+    });
+
+$factory
+    ->state(Application::class, 'commercial-sole-trader', fn () => [])
+    ->afterCreatingState(Application::class, 'commercial-sole-trader', function (Application $application, Faker $faker) {
+        /** @var \App\Models\Application\Loan $loan */
+        $loan = $application->loan()->save(
+            FactoryHelpers::factory('loans')->state('commercial-sole-trader')->make()
+        );
+
+        /** @var \App\Models\Application\Person $person1 */
+        $person = $application->people()->save(
+            FactoryHelpers::factory('people')->state('primary-person')->make()
+        );
+
+        $part = $application->parts()->save(
+            FactoryHelpers::factory('parts')->state('individual-priority-1')->make()
+        );
+
+        $part->parent()->associate($loan);
+        $part->child()->associate($person);
+        $part->save();
 
         $application->purchases()->save(
             FactoryHelpers::factory('purchases')->make()
