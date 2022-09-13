@@ -16,7 +16,7 @@ use Tests\Concerns\FactoryHelpers;
 $factory->define(Application::class, function (Faker $faker) {
     return [
         'guid' => $faker->uuid,
-        'group_id' => factory(Group::class),
+        'group_id' => factory(Group::class)->state('can-own-applications'),
         'owner_user_id' => null,
         'target' => null,
         'status' => $faker->randomElement(config('values.application_statuses')),
@@ -293,12 +293,12 @@ $factory
             FactoryHelpers::factory('assister-submissions')->make()
         );
     });
-    
+
 $factory
     ->state(Application::class, 'with-set-opportunity-id-active-assisterSubmissions', fn () => [])
     ->afterCreatingState(Application::class, 'with-set-opportunity-id-active-assisterSubmissions', function (Application $application) {
         $application->assisterSubmissions()->save(
-            FactoryHelpers::factory('assister-submissions')->states(['active','set-sf-opportunity-id'])->make()
+            FactoryHelpers::factory('assister-submissions')->states(['active', 'set-sf-opportunity-id'])->make()
         );
     });
 
@@ -399,7 +399,7 @@ $factory
         $address = $application->addresses()->save(
             FactoryHelpers::factory('addresses')->make()
         );
-        
+
         /** @var \App\Models\Application\Occupancy $occupancy */
         $occupancy = $application->occupancies()->save(
             FactoryHelpers::factory('occupancies')->state('current')->make()
@@ -408,12 +408,12 @@ $factory
         $occupancy->address()->associate($address);
         $occupancy->person()->associate($person);
         $occupancy->save();
-        
+
         /** @var \App\Models\Application\Address $address2 */
         $address2 = $application->addresses()->save(
             FactoryHelpers::factory('addresses')->make()
         );
-        
+
         /** @var \App\Models\Application\Occupancy $occupancy2 */
         $occupancy2 = $application->occupancies()->save(
             FactoryHelpers::factory('occupancies')->state('previous')->make()
