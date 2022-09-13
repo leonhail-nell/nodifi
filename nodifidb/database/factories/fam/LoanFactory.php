@@ -133,7 +133,7 @@ $factory->state(Loan::class, 'consumer-joint', fn () => [
 ]);
 
 $factory->state(Loan::class, 'commercial-entity', fn () => [
-    'kind_id' => LoanEnum::individual()->value,
+    'kind_id' => LoanEnum::company()->value,
     'requested_required_loan_amount' => 32000,
     'loan_type' => LoanType::assetFinance()->value,
     'requested_payment_frequency' => Frequency::monthly()->value,
