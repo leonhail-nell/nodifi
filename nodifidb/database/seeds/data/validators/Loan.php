@@ -1641,5 +1641,5 @@ return [
         'data' => [
             'rule' => 'nullable',
         ],
-    ],
+    ]
 ];
