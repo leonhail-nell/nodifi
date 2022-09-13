@@ -4,6 +4,9 @@ namespace App\Nodifi\Services;
 
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Application;
+use App\Nodifi\Enum\Values\ApplicationStage;
+use App\Nodifi\Enum\Values\ApplicationStatus;
+use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Service;
 use Illuminate\Support\Facades\Validator;
 
@@ -21,16 +24,16 @@ class OtherSubmitService extends Service
     {
         $this->initialize();
 
-        if ($this->application->target == 'Assister') abort(422, "Can not change target from 'Assister' to 'Other'");
+        if ($this->application->target == ApplicationTarget::assister()) abort(422, "Can not change target from 'Assister' to 'Other'");
     
         // Use fill to modify the attributes only without saving.
         $this->application->fill([
-            'status' => 'Submitted',
-            'stage'  => 'Submitted to Lender',
+            'status' => ApplicationStatus::submitted(),
+            'stage'  => ApplicationStage::submittedToLender(),
             'submitted_to_lender_date' => now()
         ]);
         // Use direct modify of attribute since `target` is not fillable.
-        $this->application->target = 'Other';
+        $this->application->target = ApplicationTarget::other();
         $this->application->save();
 
         $data = $this->data('data');
