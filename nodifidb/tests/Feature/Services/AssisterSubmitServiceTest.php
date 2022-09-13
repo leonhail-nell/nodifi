@@ -725,4 +725,24 @@ class AssisterSubmitServiceTest extends TenantedTestCase
             EnumAssertions::assertSameEnum(ApplicationStage::applicationReview(), $application->stage);
         });
     }
+
+    /** @test */
+    public function it_will_return_200_status_if_the_payload_has_set_target_only_equals_to_1()
+    {
+        Bus::fake(FlowCompleted::class);
+        Event::fake([TriggeredService::class]);
+
+        $application = FactoryHelpers::factory('applications')->states('consumer-individual')->create();
+
+        $this
+            ->postJson(route('run-service', 'assister-submit'), [
+                'data' => [
+                    'application' => $application->guid,
+                    'set-target-only' => 1
+                ],
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertStatus(200);
+
+        Bus::assertNotDispatched(FlowCompleted::class);
+    }
 }

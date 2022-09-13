@@ -24,11 +24,20 @@ abstract class ApplicationSubmitService extends Service
 
     protected function runService()
     {
-        $this->validate();
+        $this->validateApplication();
 
         $this->application = Resources::getModel('applications')
-             ->with('assisterSubmissions', 'leads')
-             ->guid($this->data('data.application'));
+                    ->with('assisterSubmissions', 'leads')
+                    ->guid($this->data('data.application'));
+
+        if ($this->data('data.set-target-only') == 1) {
+            $this->application->target = 'Assister';
+            $this->application->save();
+            
+            return;
+        } 
+
+        $this->validate();
 
         abort_unless(
             $this->application->accessible('update'),
@@ -51,10 +60,6 @@ abstract class ApplicationSubmitService extends Service
         $this->setTarget();
 
         Validator::make($this->data, [
-            'application' => [
-                'required',
-                Rule::exists(Application::class, 'guid'),
-            ],
             'target' => [
                 'required',
                 'rule' => 'in:'.implode(',', ApplicationTarget::toValues()),
@@ -81,5 +86,17 @@ abstract class ApplicationSubmitService extends Service
         $this->data = $this->data('data');
 
         return data_set($this->data, 'target', ucfirst(current(explode('-', $this->name))));
+    }
+
+    private function validateApplication() 
+    {
+        Validator::make($this->data('data'), [
+            'application' => [
+                'required',
+                Rule::exists(Application::class, 'guid'),
+            ]
+        ])->validate();
+
+        return $this;
     }
 }
