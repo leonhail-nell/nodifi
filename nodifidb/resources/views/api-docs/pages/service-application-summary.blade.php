@@ -217,6 +217,26 @@
 							<td><span class="resource-value"><code>string</code></span></td>
 							<td><span class="resource-description">Actual broker fee.</span></td>
 						</tr>
+						<tr>
+							<td><span class="resource-attribute"><code>actual-lender-reference</code></span></td>
+							<td><span class="resource-value"><code>string</code></span></td>
+							<td><span class="resource-description">Actual lender reference.</span></td>
+						</tr>
+						<tr>
+							<td><span class="resource-attribute"><code>other-lender-name</code></span></td>
+							<td><span class="resource-value"><code>string</code></span></td>
+							<td><span class="resource-description">Other lender name.</span></td>
+						</tr>
+						<tr>
+							<td><span class="resource-attribute"><code>actual-partner-split</code></span></td>
+							<td><span class="resource-value"><code>string</code></span></td>
+							<td><span class="resource-description">Actual partner split.</span></td>
+						</tr>
+						<tr>
+							<td><span class="resource-attribute"><code>actual-total-amount-financed</code></span></td>
+							<td><span class="resource-value"><code>string</code></span></td>
+							<td><span class="resource-description">Actual total amount financed.</span></td>
+						</tr>
 					</tbody>
 				</table>
 			</div>
