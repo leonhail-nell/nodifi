@@ -12,6 +12,11 @@ class ApplicationSnapshotService extends ApplicationInfoService
 {
     protected $name = 'application-snapshot';
 
+    const APP_TYPES_DISALLOW_DISPLAY_ROLE_TREE = [
+        'Commercial - PAYG Chattel Mortgage',
+        'Commercial - Sole Trader',
+    ];
+
     protected function setResponseData()
     {
         $this->responseData = [
@@ -26,7 +31,10 @@ class ApplicationSnapshotService extends ApplicationInfoService
         if ($this->application->isConsumer()) {
             data_fill($this->responseData, 'data.finance-position', $this->getFinancePosition());
         } else {
-            data_fill($this->responseData, 'data.role-tree', $this->getRoleTree());
+            $appType = data_get($this->application, 'calculation.application_type');
+            if (! in_array($appType, self::APP_TYPES_DISALLOW_DISPLAY_ROLE_TREE)) {
+                data_fill($this->responseData, 'data.role-tree', $this->getRoleTree());
+            }
         }
     }
 
