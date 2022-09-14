@@ -6,6 +6,9 @@ use App\Models\Application\ConnectorType;
 use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
+/**
+ * @group LenderConnectors
+ */
 class ConnectorTypeTest extends TenantedTestCase
 {
     /** @test */
