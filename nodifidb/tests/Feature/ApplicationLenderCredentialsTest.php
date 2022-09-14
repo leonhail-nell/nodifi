@@ -47,8 +47,15 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
 
     /**
      * @test
+     * @dataProvider lenderSubmissionProvider
      */
     public function it_can_resolve_the_connector_credentials_for_a_lender_application(
+        string $lender,
+        array $defaults,
+        string $applicationState,
+        string $credentialsClass,
+        array $resolved,
+        string $connectorSlug
     ) {
         /** @var \App\User $owner */
         $owner = FactoryHelpers::factory('users')->create();
@@ -56,16 +63,16 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
         /** @var \App\Models\Application\Connector $connector */
         $connector = $owner->ownedConnectors()->create([
             'active' => true,
-            'settings' => [
-                'token-key' => 'the owner token key',
-            ],
+            'settings' => $defaults,
         ]);
 
-        $connector->type()->associate(ConnectorType::firstWhere('slug', ConnectorType::NOW_FINANCE))->save();
+        $connector->type()->associate(
+            ConnectorType::firstWhere('slug', $connectorSlug)
+        )->save();
 
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')
-            ->states('target-lender', 'with-loan-selected-lender-now-finance')
+            ->states('target-lender', $applicationState)
             ->create();
 
         $application->owner()->associate($owner)->save();
@@ -73,9 +80,11 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
         /** @var \App\Nodifi\Lenders\Credentials\Credentials $credentials */
         $credentials = Credentials::forApplication($application);
 
-        $this->assertInstanceOf(NowFinance::class, $credentials);
+        $this->assertInstanceOf($credentialsClass, $credentials);
 
-        $this->assertSame('the owner token key', $credentials->tokenKey);
+        foreach ($resolved as $property => $value) {
+            $this->assertSame($value, $credentials->{$property});
+        }
     }
 
     /**
@@ -140,6 +149,45 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
             'with-loan-selected-lender-society-one',
             SocietyOne::class,
             ['aggregatorId' => 'the aggregator id', 'brokerId' => 'the broker id', 'apiKey' => 'the api key'],
+        ];
+    }
+
+    public function lenderSubmissionProvider(): iterable
+    {
+        yield 'Now Finance' => [
+            'now-finance',
+            ['token-key' => 'connector token key'],
+            'with-loan-selected-lender-now-finance',
+            NowFinance::class,
+            ['tokenKey' => 'connector token key'],
+            'connector-now-finance',
+        ];
+
+        yield 'Plenti - Asset' => [
+            'plenti',
+            ['partner-id' => 'connector partner asset id'],
+            'with-loan-selected-lender-plenti-asset',
+            PlentiAsset::class,
+            ['partnerId' => 'connector partner asset id'],
+            'connector-plenti-asset',
+        ];
+
+        yield 'Plenti - Personal' => [
+            'plenti',
+            ['partner-id' => 'connector partner personal id'],
+            'with-loan-selected-lender-plenti-personal',
+            PlentiPersonal::class,
+            ['partnerId' => 'connector partner personal id'],
+            'connector-plenti-personal',
+        ];
+
+        yield 'Society One' => [
+            'society-one',
+            ['aggregator-id' => 'connector aggregator id', 'broker-id' => 'connector broker id', 'api-key' => 'connector api key'],
+            'with-loan-selected-lender-society-one',
+            SocietyOne::class,
+            ['aggregatorId' => 'connector aggregator id', 'brokerId' => 'connector broker id', 'apiKey' => 'connector api key'],
+            'connector-society-one',
         ];
     }
 }
