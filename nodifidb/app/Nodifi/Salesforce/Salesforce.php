@@ -16,9 +16,9 @@ class Salesforce
     public Client $client;
     public array $request;
 
-    public function __construct(Client $client)
+    public function __construct()
     {
-        $this->client = $client;
+        $this->client = App::make(Client::class);
         $this->auth();
     }
 
