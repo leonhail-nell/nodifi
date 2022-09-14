@@ -74,26 +74,6 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
         return call_user_func([$class, 'default']);
     }
 
-    /**
-     * @throws \App\Nodifi\Lenders\Credentials\Exceptions\CredentialsException
-     */
-    public static function fromConnector(Connector $connector): self
-    {
-        throw_if(
-            is_null($connector->type),
-            CredentialsException::unassociatedType()
-        );
-
-        $class = static::$types[$connector->type->slug] ?? null;
-
-        throw_if(
-            is_null($class),
-            CredentialsException::unhandledType($connector->type)
-        );
-
-        return call_user_func_array([$class, 'make'], [$connector->settings]);
-    }
-
     public static function forApplication(Application $application): self
     {
         if (optional($application->target)->isAssister()) {
@@ -127,6 +107,26 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
         );
 
         return $connector->credentials();
+    }
+
+    /**
+     * @throws \App\Nodifi\Lenders\Credentials\Exceptions\CredentialsException
+     */
+    public static function fromConnector(Connector $connector): self
+    {
+        throw_if(
+            is_null($connector->type),
+            CredentialsException::unassociatedType()
+        );
+
+        $class = static::$types[$connector->type->slug] ?? null;
+
+        throw_if(
+            is_null($class),
+            CredentialsException::unhandledType($connector->type)
+        );
+
+        return call_user_func_array([$class, 'make'], [$connector->settings]);
     }
 
     /**
