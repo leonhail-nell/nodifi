@@ -1,4 +1,10 @@
-- toc
+- [Connectors](#connectors)
+  - [Credential Encryption](#credential-encryption)
+- [Connector Types](#connector-types)
+- [Credentials Object](#credentials-object)
+- [Lender-specific credentials](#lender-specific-credentials)
+  - [Creating a new Credentials object](#creating-new-credentials)
+  - [Supported Lenders](#supported-lenders)
 
 # Lender Connectors
 
@@ -6,10 +12,12 @@ Lender Connectors are the Nodifi platform's concept for encapsulating credential
 
 They provide a typed interface to the underlying structure, and can be resolved for different use cases, providing a robust programming interface, and ensuring accuracy of the data being accessed.
 
+<a name="connectors"></a>
 ## Connectors
 
 Connectors are owned by users of the Nodifi platform, have a 1:1 mapping for [connector types](#connector-types), and store API credentials encrypted on a per-tenant basis.
 
+<a name="credential-encryption"></a>
 ### Credential encryption
 
 In order to protect user credentials, whilst still allowing the Nodifi platform to use these credentials to make API requests to lender platforms on behalf of our users, the credentials are encrypted on a per-tenant basis.
@@ -23,7 +31,7 @@ Whilst a risk does exist that the application key and database may be compromise
 Credentials - stored in the connector's `settings` field - are automatically encrypted on save, and only decrypted when accessed. To prevent acccidental leakage of the keys, the `settings` field is added to the model's `$hidden` array, ensuring that it isn't inadvertenly displayed in a call to `toArray` or `toJson`.
 
 > {warning}
-> Direct access to the `$connector->settings` property _will_ decrypt the key, so care should be taken when returning this value.
+> Direct access to the `$connector->settings` property _will_ decrypt the key, so care should be taken when returning this value for debugging or in API resources.
 
 <a name="connector-types"></a>
 ## Connector Types
@@ -63,6 +71,7 @@ Defaults must be added to the `$types` map within the abstract `Credentials` obj
 
 Handles the resolving the credentials from a loaded `\app\Models\Application\Connector` instance.
 
+<a name="lender-specific-credentials"></a>
 ## Lender-specific credentials
 
 If you need to resolve a set of default credentials for a specific lender, you may call the static `default` method on the relevant class.
@@ -75,6 +84,7 @@ For ease of use, you may pass a key-value array to the class constructor. The ke
 
 You must also add protected properties for the camel-cased keys and `@property-read` docblock definitions for the credentials, given that PHP 7.4 does not support readonly properties.
 
+<a name="creating-new-credentials"></a>
 ### Creating a new `Credentials` object
 
 Putting this all together into concrete terms, say we want to add a new `Credentials` implementation for Nakatomi Financial.
