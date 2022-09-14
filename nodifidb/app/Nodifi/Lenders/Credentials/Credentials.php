@@ -4,7 +4,6 @@ namespace App\Nodifi\Lenders\Credentials;
 
 use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
-use App\Models\Application\LenderQuoteAlgorithm;
 use App\Models\Concerns\EncryptedTenantString;
 use App\Nodifi\Concerns\Makeable;
 use Illuminate\Contracts\Support\Arrayable;
@@ -40,19 +39,6 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
         ConnectorType::SOCIETY_ONE => SocietyOne::class,
     ];
 
-    /**
-     * The defaults map is responsible for mapping lender quote algorithm slugs
-     * to their corresponding credentials class, in order to resolve defaults.
-     *
-     * @var  array<string, class-string>
-     */
-    private static array $defaults = [
-        'api-personal-now-finance' => NowFinance::class,
-        'api-asset-plenti' => Plenti\Asset::class,
-        'api-personal-plenti' => Plenti\Personal::class,
-        'api-personal-society-one' => SocietyOne::class,
-    ];
-
     abstract public static function default(): self;
 
     abstract public function rules(): array;
@@ -69,14 +55,18 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
      */
     public static function defaultFor($lenderQuoteAlgorithm): self
     {
-        $lenderQuoteAlgorithm = $lenderQuoteAlgorithm instanceof $lenderQuoteAlgorithm
-            ? $lenderQuoteAlgorithm
-            : LenderQuoteAlgorithm::make(['slug' => $lenderQuoteAlgorithm]);
+        $lenderQuoteAlgorithmSlug = $lenderQuoteAlgorithm instanceof $lenderQuoteAlgorithm
+            ? $lenderQuoteAlgorithm->slug
+            : $lenderQuoteAlgorithm;
+
+        $slug = ConnectorType::query()
+            ->where('lender_quote_algorithm_slug', $lenderQuoteAlgorithmSlug)
+            ->value('slug');
 
         throw_if(
-            is_null($class = static::$defaults[$lenderQuoteAlgorithm->slug] ?? null),
+            is_null($class = static::$types[$slug] ?? null),
             new InvalidArgumentException(
-                "There are no default credentials for `{$lenderQuoteAlgorithm->slug}`."
+                "There are no default credentials for `{$lenderQuoteAlgorithmSlug}`."
             )
         );
 
