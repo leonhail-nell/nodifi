@@ -136,6 +136,11 @@
 							<td><span class="resource-value"><code>string</code></span></td>
 							<td><span class="resource-description">Sum of <code>loans.actual_broker_fee</code> and <code>loans.actual_broker_commission_inc_gst</code>.</span></td>
 						</tr>
+						<tr>
+							<td><span class="resource-attribute"><code>actual-partner-split</code></span></td>
+							<td><span class="resource-value"><code>string</code></span></td>
+							<td><span class="resource-description">Actual partner split.</span></td>
+						</tr>
 					</tbody>
 				</table>
 			</div>
@@ -226,11 +231,6 @@
 							<td><span class="resource-attribute"><code>other-lender-name</code></span></td>
 							<td><span class="resource-value"><code>string</code></span></td>
 							<td><span class="resource-description">Other lender name.</span></td>
-						</tr>
-						<tr>
-							<td><span class="resource-attribute"><code>actual-partner-split</code></span></td>
-							<td><span class="resource-value"><code>string</code></span></td>
-							<td><span class="resource-description">Actual partner split.</span></td>
 						</tr>
 						<tr>
 							<td><span class="resource-attribute"><code>actual-total-amount-financed</code></span></td>

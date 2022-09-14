@@ -12,7 +12,8 @@
 			"approval-condition": null,
 			"settlement-docs-req": null,
 			"updated-at": "2022-08-29 04:28:12",
-			"actual-total-commission": "2644.00"
+			"actual-total-commission": "2644.00",
+			"actual-partner-split": 39000
 		},
 		"loan-details": {
 			"budgeted-payment-amount": "100.00",
@@ -30,7 +31,6 @@
 			"actual-broker-fee": "990.00",
 			"actual-lender-reference": "This is a reference",
 			"other-lender-name": "Sample PGATest",
-			"actual-partner-split": 39000,
 			"actual-total-amount-financed": 39000
 		},
 		"finance-position": {
