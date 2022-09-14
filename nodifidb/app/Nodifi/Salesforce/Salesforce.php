@@ -100,7 +100,7 @@ class Salesforce
                 'Content-Type' => 'application/json',
                 'Authorization' => 'Bearer '.$this->token
             ],
-            'body' => json_encode($data),
+            'json' => $data,
         ];
     }
 }
