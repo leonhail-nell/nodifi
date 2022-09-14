@@ -61,7 +61,7 @@ class ApplicationSnapshotServiceTest extends TenantedTestCase
             'kind_id' => $kind
         ]);
 
-        $a = $this
+        $this
             ->postJson(route('run-service', 'application-snapshot'), [
                 'data' => [
                     'application' => $application->guid,
