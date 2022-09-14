@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Lenders\Credentials;
 
+use App\Models\Application\Application;
 use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
 use App\Models\Concerns\EncryptedTenantString;
@@ -86,6 +87,18 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
         ));
 
         return call_user_func_array([$class, 'make'], [$connector->settings]);
+    }
+
+    public static function forApplication(Application $application): self
+    {
+        if ($application->target->isAssister()) {
+            return static::forAssisterApplication($application);
+        }
+    }
+
+    private static function forAssisterApplication(Application $application): self
+    {
+        return static::defaultFor($application->loan->selected_lender_quote_algorithm_slug);
     }
 
     public function __get($name)
