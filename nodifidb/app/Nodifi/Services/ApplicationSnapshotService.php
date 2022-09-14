@@ -4,6 +4,7 @@ namespace App\Nodifi\Services;
 
 use App\Http\Helpers\LeadRelatedDataHelpers;
 use App\Nodifi\ApplicationInfoService;
+use App\Nodifi\Enum\Values\ApplicationType;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
@@ -11,11 +12,6 @@ use Illuminate\Support\Str;
 class ApplicationSnapshotService extends ApplicationInfoService
 {
     protected $name = 'application-snapshot';
-
-    const APP_TYPES_DISALLOW_DISPLAY_ROLE_TREE = [
-        'Commercial - PAYG Chattel Mortgage',
-        'Commercial - Sole Trader',
-    ];
 
     protected function setResponseData()
     {
@@ -31,8 +27,10 @@ class ApplicationSnapshotService extends ApplicationInfoService
         if ($this->application->isConsumer()) {
             data_fill($this->responseData, 'data.finance-position', $this->getFinancePosition());
         } else {
-            $appType = data_get($this->application, 'calculation.application_type');
-            if (! in_array($appType, self::APP_TYPES_DISALLOW_DISPLAY_ROLE_TREE)) {
+            if(! in_array(data_get($this->application, 'calculation.application_type'), [
+                ApplicationType::commercialPAYGChattelMortgage()->value, 
+                ApplicationType::commercialSoleTrader()->value, 
+            ])){
                 data_fill($this->responseData, 'data.role-tree', $this->getRoleTree());
             }
         }

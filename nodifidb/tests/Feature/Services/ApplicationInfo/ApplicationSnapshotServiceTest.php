@@ -201,21 +201,19 @@ final class ApplicationSnapshotServiceTest extends ApplicationInfoServiceTest
      * @test
      * @dataProvider commercialAppTypeProvider
      */
-    public function role_tree_and_finance_position_is_not_available(?string $stateName)
+    public function role_tree_and_finance_position_is_not_available(?string $kind)
     {
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')
-            ->states('grouped', 'commercial-sole-trader', 'app-summary')
+           ->states(
+                'grouped', 
+                'commercial-individual', 
+                'app-summary')
             ->create();
 
-        if ($stateName == 'commercial-payg-chattel') {
-            $loan = $application->loan()->update([
-                'kind_id' => LoanEnum::individual()->value,
-            ]);
-            $application->calculation->forceFill([
-                'application_type' => 'Commercial - PAYG Chattel Mortgage',
-            ])->save();
-        }
+        $application->loan()->update([
+            'kind_id' => $kind
+        ]);
 
         $response = $this
             ->postJson(route('run-service', $this->summariseService), [
@@ -259,8 +257,8 @@ final class ApplicationSnapshotServiceTest extends ApplicationInfoServiceTest
     public function commercialAppTypeProvider()
     {
         return [
-            'PAYG Chattel Mortgage' => ['commercial-payg-chattel'],
-            'Sole Trader' => ['commercial-sole-trader'],
+            'PAYG Chattel Mortgage' => ['2-5'],
+            'Sole Trader' => ['2-6'],
         ];
     }
 }

@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Feature\Api\Contracts;
+namespace Tests\Feature\Api\Contracts\Services;
 
 use App\Nodifi\Enum\Kinds\Loan as LoanEnum;
 use Tests\Concerns\FactoryHelpers;
@@ -47,21 +47,19 @@ class ApplicationSnapshotServiceTest extends TenantedTestCase
     /** @test
      *  @dataProvider commercialAppTypeProvider
      */
-    public function it_can_get_the_snapshot_info_without_role_tree(?string $stateName)
+    public function it_can_get_the_snapshot_info_without_role_tree(?string $kind)
     {
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')
-            ->states('grouped', 'commercial-sole-trader', 'app-summary')
+            ->states(
+                'grouped', 
+                'commercial-individual', 
+                'app-summary')
             ->create();
 
-        if ($stateName == 'commercial-payg-chattel') {
-            $loan = $application->loan()->update([
-                'kind_id' => LoanEnum::individual()->value,
-            ]);
-            $application->calculation->forceFill([
-                'application_type' => 'Commercial - PAYG Chattel Mortgage',
-            ])->save();
-        }
+        $application->loan()->update([
+            'kind_id' => $kind
+        ]);
 
         $this
             ->postJson(route('run-service', 'application-snapshot'), [
@@ -76,8 +74,8 @@ class ApplicationSnapshotServiceTest extends TenantedTestCase
     public function commercialAppTypeProvider()
     {
         return [
-            'PAYG Chattel Mortgage' => ['commercial-payg-chattel'],
-            'Sole Trader' => ['commercial-sole-trader'],
+            'PAYG Chattel Mortgage' => ['2-5'],
+            'Sole Trader' => ['2-6'],
         ];
     }
 }
