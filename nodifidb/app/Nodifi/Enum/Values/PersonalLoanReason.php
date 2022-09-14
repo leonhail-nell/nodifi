@@ -1,0 +1,36 @@
+<?php
+
+namespace App\Nodifi\Enum\Values;
+
+/**
+ * @method static self debtConsolidation()
+ * @method static self education()
+ * @method static self funeralExpenses()
+ * @method static self furnitureandAppliances()
+ * @method static self homeImprovements()
+ * @method static self medicalExpenses()
+ * @method static self motorOrLeisureVehicle()
+ * @method static self other()
+ * @method static self solarEnergy()
+ * @method static self taxDebt()
+ * @method static self travel()
+ * @method static self repairs()
+ * @method static self wedding()
+ *
+ * @method static bool isDebtConsolidation(int|string $value = null)
+ * @method static bool isEducation(int|string $value = null)
+ * @method static bool isFuneralExpenses(int|string $value = null)
+ * @method static bool isFurnitureandAppliances(int|string $value = null)
+ * @method static bool isHomeImprovements(int|string $value = null)
+ * @method static bool isMedicalExpenses(int|string $value = null)
+ * @method static bool isMotorOrLeisureVehicle(int|string $value = null)
+ * @method static bool isOther(int|string $value = null)
+ * @method static bool isSolarEnergy(int|string $value = null)
+ * @method static bool isTaxDebt(int|string $value = null)
+ * @method static bool isTravel(int|string $value = null)
+ * @method static bool isRepairs(int|string $value = null)
+ * @method static bool isWedding(int|string $value = null)
+ */
+class PersonalLoanReason extends Value
+{
+}

@@ -1,0 +1,62 @@
+{
+    "$id": "data-keys/finance-position",
+    "title": "Finance Position",
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["servicing", "asset-position"],
+    "properties": {
+        "servicing":{
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["total-income", "total-expenses", "commitment", "total-surplus"],
+            "properties": {
+                "total-income": {
+                    "type": "object",
+                    "readOnly": true
+                },
+                "total-expenses": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["general-expense", "financial-expense"],
+                    "properties": {
+                        "general-expense": {
+                            "type": ["string", "null"],
+                            "readOnly": true
+                        },
+                        "financial-expense": {
+                            "type": ["string", "null"],
+                            "readOnly": true
+                        }
+                    }
+                },
+                "commitment": {
+                    "type": ["string", "null"],
+                    "readOnly": true
+                },
+                "total-surplus": {
+                    "type": ["string", "null"],
+                    "readOnly": true
+                }
+            }
+        },
+        "asset-position":{
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["total-assets", "total-liabilities", "total-net-position"],
+            "properties": {
+                "total-assets": {
+                    "type": ["string", "null"],
+                    "readOnly": true
+                },
+                "total-liabilities": {
+                    "type": ["string", "null"],
+                    "readOnly": true
+                },
+                "total-net-position": {
+                    "type": ["string", "null"],
+                    "readOnly": true
+                }
+            } 
+        }
+    }
+}

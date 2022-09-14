@@ -1,0 +1,24 @@
+{
+    "title": "Application Summary for Commercial App",
+    "description": "Application Summary service definition.",
+    "type": "object",
+    "required": ["data","links"],
+    "properties": {
+        "data": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["key-information", "loan-details"],
+            "properties": {
+                "key-information": {
+                    "$ref": "./data-keys/key-information.json"
+                },
+                "loan-details": {
+                    "$ref": "./data-keys/loan-details.json"
+                }
+            }
+        },
+        "links": {
+            "$ref": "./meta/application-summary-links.json"
+        }
+    }
+}

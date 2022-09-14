@@ -1,0 +1,91 @@
+{
+    "$id": "data-keys/role-tree",
+    "title": "Role Tree",
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["data","included"],
+    "properties": {
+        "data": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["type", "id", "attributes","relationships"],
+            "properties": {
+                "type": {
+                    "type": "string",
+                    "default": "applications",
+                    "readOnly": true
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "attributes": {
+                    "type": "object",
+                    "properties":{
+                        "guid": {
+                            "type": "string",
+                            "format": "uuid",
+                            "readOnly": true
+                        }
+                    }
+                },
+                "relationships": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["businesses", "loan", "people"],
+                    "properties": {
+                        "businesses": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                                "data": {
+                                    "type": "array"
+                                }
+                            }
+                        },
+                        "loan": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                                "data": {
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "people": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                                "data": {
+                                    "type": "array"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "included": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["type", "id", "attributes","relationships"],
+                "properties": {
+                    "type": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "id": {
+                        "type": "integer"
+                    },
+                    "attributes": {
+                        "type": "object"
+                    },
+                    "relationships": {
+                        "type": "object"
+                    }
+                }
+            }
+        }
+    }
+}
