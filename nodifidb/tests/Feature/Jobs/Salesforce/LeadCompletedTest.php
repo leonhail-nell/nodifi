@@ -48,7 +48,7 @@ class LeadCompletedTest extends TenantedTestCase
     {
         $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
 
-        $application = FactoryHelpers::factory('applications')->state('target-assister')->create();
+        $application = FactoryHelpers::factory('applications')->create();
 
         $this
             ->withResourceType('leads')
@@ -137,8 +137,9 @@ class LeadCompletedTest extends TenantedTestCase
         });
 
         tap($application->fresh(), function (Application $application) {
-            $this->assertSame(null, $application->status);
-            $this->assertSame(null, $application->stage);
+            $this->assertNull($application->status);
+            $this->assertNull($application->stage);
+            $this->assertNull($application->target);
         });
     }
 

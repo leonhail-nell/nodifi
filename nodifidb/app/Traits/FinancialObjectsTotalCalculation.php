@@ -4,20 +4,15 @@ namespace App\Traits;
 
 use App\Models\Application\Loan;
 use App\Nodifi\Enum\Values\Frequency;
-use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Support\Collection;
 
-trait ApplicationSummaryDetails
+/**
+ * ! ATTENTION:
+ * All functions are re-usable. Please be aware when updating.
+ * Please global search for any other uses this trait.
+ */
+trait FinancialObjectsTotalCalculation
 {
-    public function summarise(Arrayable $resource, array $fieldsToFetch = []): array
-    {
-        return collect($resource->toArray())
-            ->kebabKeys()
-            ->map(fn ($value) => is_double($value) ? bcmul(1, $value, 2) : $value)
-            ->when(! empty($fieldsToFetch), fn (Collection $fields) => $fields->only($fieldsToFetch))
-            ->toArray();
-    }
-
     public function getTotalMonthlyIncome(Collection $incomes): float
     {
         return $incomes
@@ -44,9 +39,11 @@ trait ApplicationSummaryDetails
             ->sum('amount_owing');
     }
 
-    public function getTotalCommission(Loan $loan): float
+    public function getTotalCommission(Loan $loan, array $fieldsToSum): float
     {
-        return $loan->actual_broker_fee + $loan->actual_broker_commission_inc_gst;
+        return collect($loan->toArray())
+                ->when(! empty($fieldsToSum), fn (Collection $fields) => $fields->only($fieldsToSum))
+                ->sum();
     }
 
     private function getMonthlyValue(float $amount, string $frequency): float

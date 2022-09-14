@@ -19,6 +19,9 @@ class Part extends Model
     protected $casts = [
         'priority' => 'integer',
     ];
+    
+    // default `type`
+    public $type = 'parts';
 
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'part_id';

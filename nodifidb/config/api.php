@@ -561,6 +561,10 @@ return [
                         'label' => 'Application Summary',
                         'url'   => 'service-application-summary',
                     ],
+                    [
+                        'label' => 'Application Snapshot',
+                        'url'   => 'service-application-snapshot',
+                    ],
                 ],
             ],
 
@@ -636,6 +640,10 @@ return [
                 'form' 			            => 'forms',
                 'loan_type'			 	    => 'loan_types',
                 'business_1_gst_registered' => 'boolean',
+            ],
+
+            'Lender Submissions' => [
+                'status'                    => 'lender_submission_statuses',
             ],
 
             'Liabilities' => [

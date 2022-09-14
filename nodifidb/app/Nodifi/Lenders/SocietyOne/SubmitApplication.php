@@ -4,16 +4,16 @@ namespace App\Nodifi\Lenders\SocietyOne;
 
 use App\Http\Helpers\LenderHelpers;
 use App\Nodifi\Lenders\BaseApi;
+use App\Nodifi\Lenders\Contracts\SubmitsApplications;
 use App\Nodifi\Lenders\Traits\SocietyOne;
 use Illuminate\Support\Facades\Log;
 
-class SubmitApplication extends BaseApi
+class SubmitApplication extends BaseApi implements SubmitsApplications
 {
     use SocietyOne;
 
     private $request;
     private $endpoint = 'submit-application';
-
 
     protected function runLender()
     {
@@ -22,14 +22,11 @@ class SubmitApplication extends BaseApi
         $quoteResponse = $quote->runLender();
 
         if (isset($quoteResponse['quoteRequest']['applicationId'])) {
-
             $this->applicationId = $quoteResponse['quoteRequest']['applicationId'];
 
-            Log::info('Society One Application Id ' . $this->applicationId);
-
-        }else{
-
-            abort('400', 'Error in Get Quote. Unable to submit application.');
+            Log::info('Society One Application Id '.$this->applicationId);
+        } else {
+            return;
         }
 
         //* Run the SubmitApplication
@@ -42,12 +39,13 @@ class SubmitApplication extends BaseApi
 
         if (is_array($response)) {
             $this->failed($response['message']);
+
+            return;
         }
 
         $response = json_decode($response, true);
 
         $this->saveResponse($response, data_get($response, 'application.applicationId'));
-
     }
 
     protected function setRequest()
@@ -66,7 +64,7 @@ class SubmitApplication extends BaseApi
 
     protected function setPayload()
     {
-       // * Personal Data -------------------------------------
+        // * Personal Data -------------------------------------
         $application = $this->application;
 
         $loan = $application->loan;
@@ -127,6 +125,5 @@ class SubmitApplication extends BaseApi
             ],
             // 'assets' => $this->mapAssets($assets, $this->enums)
         ];
-        
     }
 }
