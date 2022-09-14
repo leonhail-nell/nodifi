@@ -20,6 +20,10 @@ class Connector extends Model
         'active' => 'boolean',
     ];
 
+    protected $hidden = [
+        'settings',
+    ];
+
     public function type(): BelongsTo
     {
         return $this->belongsTo(ConnectorType::class, 'connector_type_id', 'id');
