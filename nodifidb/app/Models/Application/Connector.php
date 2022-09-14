@@ -4,6 +4,7 @@ namespace App\Models\Application;
 
 use App\Models\Concerns\EncryptedTenantString;
 use App\Nodifi\Lenders\Credentials\Credentials;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Connector extends Model
