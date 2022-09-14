@@ -2,21 +2,28 @@
 
 namespace App\Nodifi\Lenders\Credentials;
 
+use Illuminate\Support\Arr;
+
+/**
+ * @property-read  ?string  $aggregatorId
+ * @property-read  ?string  $brokerId
+ * @property-read  ?string  $apiKey
+ */
 class SocietyOne extends Credentials
 {
-    public ?string $aggregatorId;
+    protected ?string $aggregatorId;
 
-    public ?string $brokerId;
+    protected ?string $brokerId;
 
-    public ?string $apiKey;
+    protected ?string $apiKey;
 
-    protected function __construct(array $credentials)
+    public static function default(): Credentials
     {
-        parent::__construct($credentials);
-
-        $this->aggregatorId = data_get($credentials, 'aggregator-id');
-        $this->brokerId = data_get($credentials, 'broker-id');
-        $this->apiKey = data_get($credentials, 'api-key');
+        return static::make(Arr::only(config('services.society-one'), [
+            'aggregator-id',
+            'broker-id',
+            'api-key',
+        ]));
     }
 
     public function rules(): array

@@ -4,6 +4,7 @@ namespace App\Nodifi\Lenders\Credentials;
 
 use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
+use App\Models\Application\LenderQuoteAlgorithm;
 use App\Models\Concerns\EncryptedTenantString;
 use App\Nodifi\Concerns\Makeable;
 use Illuminate\Contracts\Support\Arrayable;
@@ -27,31 +28,45 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
         ConnectorType::SOCIETY_ONE => SocietyOne::class,
     ];
 
-    protected function __construct(array $credentials = [])
+    /**
+     * The defaults map is responsible for mapping lender quote algorithm slugs
+     * to their corresponding credentials class, in order to resolve defaults.
+     *
+     * @var  array<string, class-string>
+     */
+    private static array $defaults = [
+        'api-personal-now-finance' => NowFinance::class,
+        'api-asset-plenti' => Plenti\Asset::class,
+        'api-personal-plenti' => Plenti\Personal::class,
+        'api-personal-society-one' => SocietyOne::class,
+    ];
+
+    abstract public static function default(): self;
+
+    public function __construct(array $credentials = [])
     {
         Validator::validate($credentials, $this->rules());
 
-        // Remap the credential keys such that they can be accessed with the magic __get
-        $this->credentials = collect($credentials)->mapWithKeys(fn ($value, $key) => [
-            Str::replaceArray('-', ['_'], $key) => $value,
-        ])->toArray();
+        $this->setCredentials($credentials);
     }
 
-    public static function fromConnector(Connector $connector): self
+    /**
+     * @param  \App\Models\Application\LenderQuoteAlgorithm|string  $lenderQuoteAlgorithm
+     */
+    public static function defaultFor($lenderQuoteAlgorithm): self
     {
-        throw_if(
-            is_null($connector->type),
-            new InvalidArgumentException('The connector does not have an associated type')
-        );
+        $lenderQuoteAlgorithm = $lenderQuoteAlgorithm instanceof $lenderQuoteAlgorithm
+            ? $lenderQuoteAlgorithm
+            : LenderQuoteAlgorithm::make(['slug' => $lenderQuoteAlgorithm]);
 
         throw_if(
-            is_null($class = static::$types[$connector->type->slug] ?? null),
+            is_null($class = static::$defaults[$lenderQuoteAlgorithm->slug] ?? null),
             new InvalidArgumentException(
-                "There is no credential for `{$connector->type->slug}`."
+                "There are no default credentials for `{$lenderQuoteAlgorithm->slug}`."
             )
         );
 
-        return call_user_func_array([$class, 'make'], [$connector->settings]);
+        return call_user_func([$class, 'default']);
     }
 
     abstract public function rules(): array;
@@ -74,5 +89,28 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
     public function __toString(): string
     {
         return $this->setEncryptedString($this->toJson());
+    }
+
+    private function setCredentials(array $credentials)
+    {
+        $this->credentials = collect($credentials)
+            // Remap the credential keys such that they can be accessed with the magic __get
+            ->mapWithKeys(fn ($value, $key) => [
+                Str::replaceArray('-', ['_'], $key) => $value,
+            ])
+            ->each(function ($value, $name) {
+                // Map the credentials to properties defined on the class.
+                // This allows for typed-property access to real values.
+                $name = Str::camel($name);
+
+                // Throw to prompt developers to ensure that keys being passed via
+                // the constructor ar also be set as protected class properties.
+                throw_unless(property_exists($this, $name), new InvalidArgumentException(
+                    sprintf('The property `%s` does not exist on `%s`', $name, static::class)
+                ));
+
+                $this->{$name} = $value;
+            })
+            ->toArray();
     }
 }

@@ -2,15 +2,20 @@
 
 namespace App\Nodifi\Lenders\Credentials;
 
+use Illuminate\Support\Arr;
+
+/**
+ * @property-read  ?string  $tokenKey
+ */
 class NowFinance extends Credentials
 {
-    public string $tokenKey;
+    protected ?string $tokenKey;
 
-    protected function __construct(array $credentials = [])
+    public static function default(): self
     {
-        parent::__construct($credentials);
-
-        $this->tokenKey = data_get($credentials, 'token-key');
+        return static::make(Arr::only(config('services.now-finance'), [
+            'token-key',
+        ]));
     }
 
     public function rules(): array

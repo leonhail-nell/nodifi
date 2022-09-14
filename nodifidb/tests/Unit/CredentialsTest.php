@@ -4,6 +4,7 @@ namespace Tests\Unit;
 
 use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
+use App\Models\Application\LenderQuoteAlgorithm;
 use App\Nodifi\Lenders\Credentials\Credentials;
 use App\Nodifi\Lenders\Credentials\NowFinance;
 use App\Nodifi\Lenders\Credentials\Plenti\Asset as PlentiAsset;
@@ -91,6 +92,50 @@ class CredentialsTest extends TenantedTestCase
         );
     }
 
+    /**
+     * @test
+     * @dataProvider defaultCredentialsProvider
+     */
+    public function it_resolves_default_lender_credentials(
+        string $lenderQuoteAlgorithm,
+        string $credentialClass,
+        string $lender,
+        array $config,
+        array $defaults
+    ) {
+        config(["services.{$lender}" => $config]);
+
+        $credentials = Credentials::defaultFor($lenderQuoteAlgorithm);
+
+        $this->assertInstanceOf($credentialClass, $credentials);
+        $this->assertEqualsCanonicalizing($defaults, $credentials->toArray());
+    }
+
+    /**
+     * @test
+     * @dataProvider defaultCredentialsProvider
+     */
+    public function it_resolves_default_lender_credentials_for_a_lender_quote_algorithm(
+        string $lenderQuoteAlgorithm,
+        string $credentialClass,
+        string $lender,
+        array $config,
+        array $defaults
+    ) {
+        config(["services.{$lender}" => $config]);
+
+        $lqa = LenderQuoteAlgorithm::firstWhere('slug', $lenderQuoteAlgorithm);
+
+        if (is_null($lqa)) {
+            $this->markTestIncomplete("The lender quote algorithm `{$lenderQuoteAlgorithm}` is not yet implemented");
+        }
+
+        $credentials = Credentials::defaultFor($lenderQuoteAlgorithm);
+
+        $this->assertInstanceOf($credentialClass, $credentials);
+        $this->assertEqualsCanonicalizing($defaults, $credentials->toArray());
+    }
+
     public function connectorTypesProvider(): iterable
     {
         yield 'Now Finance' => [
@@ -132,6 +177,49 @@ class CredentialsTest extends TenantedTestCase
                 'aggregator_id' => 'the-aggregator-id',
                 'broker_id' => 'the-broker-id',
                 'api_key' => 'the-api-key',
+            ],
+        ];
+    }
+
+    public function defaultCredentialsProvider(): iterable
+    {
+        yield 'Now Finance' => [
+            'api-personal-now-finance',
+            NowFinance::class,
+            'now-finance',
+            ['token-key' => 'the-token-key'],
+            ['token-key' => 'the-token-key'],
+        ];
+
+        yield 'Plenti - Asset' => [
+            'api-asset-plenti',
+            PlentiAsset::class,
+            'plenti',
+            ['partner-asset-id' => 'the partner asset id'],
+            ['partner-id' => 'the partner asset id', 'experience' => 'Standard'],
+        ];
+
+        yield 'Plenti - Personal' => [
+            'api-personal-plenti',
+            PlentiPersonal::class,
+            'plenti',
+            ['partner-personal-id' => 'the partner personal id'],
+            ['partner-id' => 'the partner personal id', 'experience' => 'Personal'],
+        ];
+
+        yield 'Society One' => [
+            'api-personal-society-one',
+            SocietyOne::class,
+            'society-one',
+            [
+                'aggregator-id' => 'default aggregator id',
+                'broker-id' => 'default broker id',
+                'api-key' => 'default api key',
+            ],
+            [
+                'aggregator_id' => 'default aggregator id',
+                'broker_id' => 'default broker id',
+                'api_key' => 'default api key',
             ],
         ];
     }

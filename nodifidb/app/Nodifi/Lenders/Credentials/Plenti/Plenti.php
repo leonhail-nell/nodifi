@@ -4,16 +4,12 @@ namespace App\Nodifi\Lenders\Credentials\Plenti;
 
 use App\Nodifi\Lenders\Credentials\Credentials;
 
+/**
+ * @property-read  ?string  $partnerId
+ */
 abstract class Plenti extends Credentials
 {
-    public string $partnerId;
-
-    protected function __construct(array $credentials)
-    {
-        parent::__construct($credentials);
-
-        $this->partnerId = data_get($credentials, 'partner-id');
-    }
+    protected ?string $partnerId;
 
     abstract public function experience(): string;
 
