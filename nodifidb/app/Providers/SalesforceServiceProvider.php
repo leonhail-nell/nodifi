@@ -3,14 +3,13 @@
 namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
-use GuzzleHttp\Client;
+use Illuminate\Support\Facades\App;
 use App\Nodifi\Salesforce\Salesforce;
 
 class SalesforceServiceProvider extends ServiceProvider
 {
     /**
      * Indicates if loading of the provider is deferred.
-     *
      */
     protected bool $defer = true;
 
@@ -20,7 +19,7 @@ class SalesforceServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->singleton('salesforce', function ($app) {
-            $sf = new Salesforce(new Client);
+            $sf = App::make(Salesforce::class);
             return $sf;
         });
     }
