@@ -91,7 +91,7 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
 
     public static function forApplication(Application $application): self
     {
-        if ($application->target->isAssister()) {
+        if (optional($application->target)->isAssister()) {
             return static::forAssisterApplication($application);
         }
     }
