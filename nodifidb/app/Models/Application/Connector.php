@@ -3,6 +3,7 @@
 namespace App\Models\Application;
 
 use App\Models\Concerns\EncryptedTenantString;
+use App\Nodifi\Lenders\Credentials\Credentials;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Connector extends Model
@@ -33,5 +34,10 @@ class Connector extends Model
     public function getSettingsAttribute()
     {
         return $this->getEncryptedString($this->attributes['settings']);
+    }
+
+    public function credentials(): Credentials
+    {
+        return Credentials::fromConnector($this);
     }
 }

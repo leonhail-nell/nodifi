@@ -7,6 +7,14 @@ use Illuminate\Database\Eloquent\Model;
 
 class ConnectorType extends Model
 {
+    public const NOW_FINANCE = 'connector-now-finance';
+
+    public const PLENTI_ASSET = 'connector-plenti-asset';
+
+    public const PLENTI_PERSONAL = 'connector-plenti-personal';
+
+    public const SOCIETY_ONE = 'connector-society-one';
+
     protected $fillable = [
         'description',
         'lender_quote_algorithm_slug',

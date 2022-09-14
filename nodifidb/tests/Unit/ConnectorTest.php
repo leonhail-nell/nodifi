@@ -3,8 +3,13 @@
 namespace Tests\Unit;
 
 use App\Models\Application\Connector;
+use App\Models\Application\ConnectorType;
+use App\Nodifi\Lenders\Credentials\Credentials;
 use Tests\TenantedTestCase;
 
+/**
+ * @group LenderConnectors
+ */
 class ConnectorTest extends TenantedTestCase
 {
     /** @test */
@@ -33,5 +38,25 @@ class ConnectorTest extends TenantedTestCase
         ]);
 
         $this->assertSame($settings, $connector->settings);
+    }
+
+    /** @test */
+    public function it_resolves_credentials_from_a_connector()
+    {
+        /** @var \App\Models\Application\Connector $connector */
+        $connector = factory(Connector::class)->create([
+            'settings' => [
+                'aggregator-id' => 'the-aggregator-id',
+                'broker-id' => 'the-broker-id',
+                'api-key' => 'the-super-secret-key',
+            ],
+        ]);
+        $connector->type()->associate(ConnectorType::firstWhere('slug', 'connector-society-one'))->save();
+
+        $this->assertInstanceOf(Credentials::class, $connector->credentials());
+
+        $this->assertSame('the-aggregator-id', $connector->credentials()->aggregator_id);
+        $this->assertSame('the-broker-id', $connector->credentials()->broker_id);
+        $this->assertSame('the-super-secret-key', $connector->credentials()->api_key);
     }
 }
