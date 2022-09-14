@@ -114,20 +114,20 @@
                 },
                 "settlement-date": {
                     "type": ["string", "null"],
-                    "example": "2022-08-08 12:06:00",
-                    "pattern": "\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}",
+                    "example": "2022-08-08",
+                    "pattern": "\\d{4}-\\d{2}-\\d{2}",
                     "readOnly": true
                 },
                 "approval-date": {
                     "type": ["string", "null"],
-                    "example": "2022-08-08 12:06:00",
-                    "pattern": "\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}",
+                    "example": "2022-08-08",
+                    "pattern": "\\d{4}-\\d{2}-\\d{2}",
                     "readOnly": true
                 },
                 "closed-date": {
                     "type": ["string", "null"],
-                    "example": "2022-08-08 12:06:00",
-                    "pattern": "\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}",
+                    "example": "2022-08-08",
+                    "pattern": "\\d{4}-\\d{2}-\\d{2}",
                     "readOnly": true
                 },
                 "approval-condition": {

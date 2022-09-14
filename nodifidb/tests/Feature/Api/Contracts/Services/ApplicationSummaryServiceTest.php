@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Feature\Api\Contracts;
+namespace Tests\Feature\Api\Contracts\Services;
 
 use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
