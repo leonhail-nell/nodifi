@@ -4,6 +4,7 @@ namespace App\Nodifi\Services;
 
 use App\Http\Helpers\LeadRelatedDataHelpers;
 use App\Nodifi\ApplicationInfoService;
+use App\Nodifi\Enum\Values\ApplicationType;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
@@ -26,7 +27,12 @@ class ApplicationSnapshotService extends ApplicationInfoService
         if ($this->application->isConsumer()) {
             data_fill($this->responseData, 'data.finance-position', $this->getFinancePosition());
         } else {
-            data_fill($this->responseData, 'data.role-tree', $this->getRoleTree());
+            if(! in_array(data_get($this->application, 'calculation.application_type'), [
+                ApplicationType::commercialPAYGChattelMortgage()->value, 
+                ApplicationType::commercialSoleTrader()->value, 
+            ])){
+                data_fill($this->responseData, 'data.role-tree', $this->getRoleTree());
+            }
         }
     }
 

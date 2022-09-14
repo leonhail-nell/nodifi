@@ -2,14 +2,12 @@
 
 namespace App\Nodifi;
 
-use Illuminate\Support\Str;
-use Illuminate\Support\Collection;
-use Illuminate\Http\Resources\Json\Resource;
-use Illuminate\Contracts\Support\Arrayable;
-use App\Traits\FinancialObjectsTotalCalculation;
-use App\Models\Application\Loan;
-use App\Models\Application\Lender;
 use App\Models\Application\Application;
+use App\Models\Application\Loan;
+use App\Traits\FinancialObjectsTotalCalculation;
+use Illuminate\Contracts\Support\Arrayable;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Str;
 
 abstract class ApplicationInfoService extends Service
 {
@@ -33,21 +31,21 @@ abstract class ApplicationInfoService extends Service
 
         $this->setResponseData();
     }
-    
+
     public function setMetaDataLinks(array $resources): array
     {
         $links = [];
         foreach ($resources as $type => $id) {
             $plural = Str::plural($type);
             $links[$type] = [
-                'href' => getNodifiDataUrl()."/api/v1/".$plural."/".$id,
+                'href' => getNodifiDataUrl().'/api/v1/'.$plural.'/'.$id,
                 'meta' => [
                     'id' => $id,
-                    'description' => "Update the ".$plural." resource",
-                ]
+                    'description' => 'Update the '.$plural.' resource',
+                ],
             ];
         }
-        
+
         return $links;
     }
 
@@ -98,7 +96,8 @@ abstract class ApplicationInfoService extends Service
         $totalAssets = $this->getTotalAssetValue($this->application->assets()->has('kind')->get());
         $totalLiabilities = $this->getTotalLiabilities($this->application->liabilities()->has('kind')->get());
         $totalNetPosition = ($totalAssets - $totalLiabilities);
-        $totalSurplus = data_get($this->application, 'loan.actual_monthly_payments') ?: 0;
+        $commitment = data_get($this->loan, 'actual_monthly_payments');
+        $totalSurplus = array_sum($totalIncome) - data_get($this->loan, 'actual_monthly_payments');
 
         return [
             'servicing' => [
@@ -107,6 +106,7 @@ abstract class ApplicationInfoService extends Service
                     'general-expense' => bcmul(1, $this->totalMonthlyGeneralExpenses(), 2),
                     'financial-expense' => bcmul(1, $this->totalMonthlyFinancialExpenses(), 2),
                 ],
+                'commitment' => bcmul(1, $commitment, 2),
                 'total-surplus' => bcmul(1, $totalSurplus, 2),
             ],
             'asset-position' => [

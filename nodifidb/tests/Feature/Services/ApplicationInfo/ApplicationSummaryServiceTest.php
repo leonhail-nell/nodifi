@@ -118,7 +118,7 @@ final class ApplicationSummaryServiceTest extends ApplicationInfoServiceTest
         $application = FactoryHelpers::factory('applications')
             ->states('grouped', 'consumer-joint', 'app-summary','target-assister')
             ->create();
-
+            
         $response = $this
             ->postJson(route('run-service', $this->summariseService), [
                 'data' => [
@@ -136,8 +136,8 @@ final class ApplicationSummaryServiceTest extends ApplicationInfoServiceTest
             'target' => 'Assister',
             'credit-officer-name' => 'Test Credit Officer Name',
             'settlement-officer-name' => 'Test Settlement Officer Name',
-            'settlement-date' => '2022-07-23 00:00:00',
-            'approval-date' => '2022-08-23 00:00:00',
+            'settlement-date' => '2022-07-23',
+            'approval-date' => '2022-08-23',
             'approval_condition' => 'Approved',
             'settlement_docs_req'=> 'Documents Settled',
             'updated-at' => '2022-08-25 06:05:38',
