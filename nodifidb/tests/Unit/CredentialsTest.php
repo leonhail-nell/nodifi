@@ -70,7 +70,7 @@ class CredentialsTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_allows_direct_property_access()
+    public function it_allows_direct_property_access_to_real_mapped_properties()
     {
         $class = new class extends Credentials {
             protected string $accessibleKebab;
