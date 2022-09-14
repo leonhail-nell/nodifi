@@ -184,7 +184,7 @@ class DataHelpers
         }
 
         return collect($array)
-            ->map(fn ($value) => trim($value))
+            ->map(fn ($value) => $value)
             ->filter()
             ->toArray();
     }
