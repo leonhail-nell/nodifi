@@ -55,8 +55,8 @@ class ConnectorTest extends TenantedTestCase
 
         $this->assertInstanceOf(Credentials::class, $connector->credentials());
 
-        $this->assertSame('the-aggregator-id', $connector->credentials()->aggregator_id);
-        $this->assertSame('the-broker-id', $connector->credentials()->broker_id);
-        $this->assertSame('the-super-secret-key', $connector->credentials()->api_key);
+        $this->assertSame('the-aggregator-id', $connector->credentials()->aggregatorId);
+        $this->assertSame('the-broker-id', $connector->credentials()->brokerId);
+        $this->assertSame('the-super-secret-key', $connector->credentials()->apiKey);
     }
 }

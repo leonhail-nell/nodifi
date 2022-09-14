@@ -69,6 +69,93 @@ class CredentialsTest extends TenantedTestCase
         Credentials::fromConnector($connector);
     }
 
+    /** @test */
+    public function it_allows_direct_property_access()
+    {
+        $class = new class extends Credentials {
+            protected string $accessibleKebab;
+
+            protected string $accessibleSnake;
+
+            public function rules(): array
+            {
+                return [];
+            }
+
+            public static function default(): Credentials
+            {
+                return static::make();
+            }
+        };
+
+        $credentials = new $class([
+            'accessible-kebab' => 'the accessible kebab',
+            'accessible_snake' => 'the accessible snake',
+        ]);
+
+        $this->assertArrayHasKey('accessible_kebab', $credentials->toArray());
+        $this->assertArrayHasKey('accessible_snake', $credentials->toArray());
+
+        $this->assertSame('the accessible kebab', $credentials->accessibleKebab);
+        $this->assertSame('the accessible snake', $credentials->accessibleSnake);
+    }
+
+    /** @test */
+    public function it_requires_mapping_of_credential_keys_to_real_properties()
+    {
+        $class = new class extends Credentials {
+            public function rules(): array
+            {
+                return [];
+            }
+
+            public static function default(): Credentials
+            {
+                return static::make();
+            }
+        };
+
+        $this->expectException(InvalidArgumentException::class);
+
+        new $class([
+            'missing' => 'the missing property',
+        ]);
+    }
+
+    /** @test */
+    public function it_disallows_setting_of_arbitrary_properties()
+    {
+        $class = new class extends Credentials {
+            public function rules(): array
+            {
+                return [];
+            }
+
+            public static function default(): Credentials
+            {
+                return static::make();
+            }
+        };
+
+        $this->expectException(InvalidArgumentException::class);
+
+        $credentials = new $class();
+
+        $credentials->dynamic = 'disallowed';
+    }
+
+    /** @test */
+    public function it_disallows_direct_credential_access()
+    {
+        $nowFinance = NowFinance::make([
+            'token-key' => 'the token key',
+        ]);
+
+        $this->expectException(InvalidArgumentException::class);
+
+        $nowFinance->credentials;
+    }
+
     /**
      * @test
      * @dataProvider connectorTypesProvider

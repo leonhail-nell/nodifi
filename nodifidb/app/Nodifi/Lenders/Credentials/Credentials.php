@@ -73,7 +73,22 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
 
     public function __get($name)
     {
-        return $this->credentials[$name] ?? null;
+        throw_unless(property_exists($this, $name), new InvalidArgumentException(
+            sprintf('The property `%s` does not exist on `%s`', $name, static::class)
+        ));
+
+        throw_if($name === 'credentials', new InvalidArgumentException(
+            'Do not access lender credentials directly.'
+        ));
+
+        return $this->{$name};
+    }
+
+    public function __set($name, $value)
+    {
+        throw new InvalidArgumentException(
+            'Setting of arbitrary credential properties is disallowed.'
+        );
     }
 
     public function toArray()
