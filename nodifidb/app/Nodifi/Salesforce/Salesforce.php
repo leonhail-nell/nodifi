@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Arr;
-use Laravel\Passport\Client;
+use GuzzleHttp\Client;
 use Exception;
 
 class Salesforce
