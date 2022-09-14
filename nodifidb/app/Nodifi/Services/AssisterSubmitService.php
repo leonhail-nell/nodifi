@@ -18,10 +18,24 @@ class AssisterSubmitService extends ApplicationSubmitService
 
     protected $dispatchEvent = true;
 
+    private bool $isAssisterSubmitToSetTargetOnly = false;
+
     protected ?Flow $flow;
+
+    public function run() {
+        $this->isAssisterSubmitToSetTargetOnly = $this->isToSetTargetOnly();
+        // update the base class to process target only ignore other process
+        $this->setProcessToTargetOnly($this->isAssisterSubmitToSetTargetOnly);
+
+        $this->runService();
+        $this->serviceTriggered();
+        return true;
+    }
 
     protected function qualify()
     {
+        if ($this->isAssisterSubmitToSetTargetOnly) return;
+
         abort_if(
             is_null($this->getApplicableFlow($this->application)),
             422,
@@ -46,6 +60,15 @@ class AssisterSubmitService extends ApplicationSubmitService
 
     protected function submit(): void
     {
+       
+        if ($this->isAssisterSubmitToSetTargetOnly) {
+            $this->application->forceFill([
+                'target' => ApplicationTarget::assister()
+            ]);
+            $this->application->save();     
+            return;
+        }
+
         $this->application->forceFill([
             'target' => ApplicationTarget::assister(),
             'status' => ApplicationStatus::draft(),
@@ -114,5 +137,9 @@ class AssisterSubmitService extends ApplicationSubmitService
         }
 
         return $this->application->assisterSubmissions->contains('active', 1);
+    }
+
+    private function isToSetTargetOnly() {
+        return count($this->data('data')) == 2 && $this->data('data.set-target-only') == 1 && !empty($this->data('data.application'));
     }
 }

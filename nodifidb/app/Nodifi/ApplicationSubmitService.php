@@ -18,26 +18,20 @@ abstract class ApplicationSubmitService extends Service
 
     public array $data;
 
+    private bool $forceToUpdateTargetOnly = false;
+
     abstract protected function qualify();
 
     abstract protected function submit();
 
     protected function runService()
     {
-        $this->validateApplication();
-
+        $this->validate();
+        
         $this->application = Resources::getModel('applications')
                     ->with('assisterSubmissions', 'leads')
                     ->guid($this->data('data.application'));
 
-        if ($this->data('data.set-target-only') == 1) {
-            $this->application->target = 'Assister';
-            $this->application->save();
-            
-            return;
-        } 
-
-        $this->validate();
 
         abort_unless(
             $this->application->accessible('update'),
@@ -49,6 +43,9 @@ abstract class ApplicationSubmitService extends Service
 
         $this->submit();
 
+        // condition below is added if assister only needs to update the target - FLX-8721
+        if ($this->forceToUpdateTargetOnly) return; 
+
         Log::info('Application submitted', [
             'target' => data_get($this->data, 'target'),
             'request' => $this->data,
@@ -57,9 +54,19 @@ abstract class ApplicationSubmitService extends Service
 
     protected function validate()
     {
+        // condition below is added if assister only needs to update the target - FLX-8721
+        if ($this->forceToUpdateTargetOnly) {
+            return $this->validateApplicationOnly();
+            
+        }
+
         $this->setTarget();
 
         Validator::make($this->data, [
+            'application' => [
+                'required',
+                Rule::exists(Application::class, 'guid'),
+            ],
             'target' => [
                 'required',
                 'rule' => 'in:'.implode(',', ApplicationTarget::toValues()),
@@ -88,7 +95,7 @@ abstract class ApplicationSubmitService extends Service
         return data_set($this->data, 'target', ucfirst(current(explode('-', $this->name))));
     }
 
-    private function validateApplication() 
+    private function validateApplicationOnly() 
     {
         Validator::make($this->data('data'), [
             'application' => [
@@ -98,5 +105,9 @@ abstract class ApplicationSubmitService extends Service
         ])->validate();
 
         return $this;
+    }
+
+    protected function setProcessToTargetOnly($val) {
+        $this->forceToUpdateTargetOnly = $val;
     }
 }

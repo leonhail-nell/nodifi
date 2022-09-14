@@ -745,4 +745,74 @@ class AssisterSubmitServiceTest extends TenantedTestCase
 
         Bus::assertNotDispatched(FlowCompleted::class);
     }
+
+    /** @test */
+    public function it_will_return_422_status_if_the_payload_has_set_target_only_but_the_value_is_not_equals_to_1()
+    {
+        Bus::fake(FlowCompleted::class);
+        Event::fake([TriggeredService::class]);
+
+        $application = FactoryHelpers::factory('applications')->states('consumer-individual')->create();
+
+        $this
+            ->postJson(route('run-service', 'assister-submit'), [
+                'data' => [
+                    'application' => $application->guid,
+                    'set-target-only' => array_rand([0, 2, null])
+                ],
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertStatus(422);
+
+        Bus::assertNotDispatched(FlowCompleted::class);
+    }
+
+     /** @test */
+     public function it_can_submit_an_application_to_an_assister_and_ignore_the_set_target_only_value()
+    {
+        $this->app->bind(MappingService::class, fn ($app, $data) => new FakeMappingService($data));
+        $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
+
+        Event::fake(TriggeredService::class);
+
+        $application = FactoryHelpers::factory('applications')->states([
+            'with-flowStatuses',
+            'consumer-individual',
+        ])->create();
+
+        $this
+            ->postJson(route('run-service', 'assister-submit'), [
+                'data' => [
+                    'application' => $application->guid,
+                    'assister' => 'nodifi-referral-hub',
+                    'flow' => $application->flowStatuses->first()->flow->slug,
+                    'set-target-only' => 1
+                ],
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertOk();
+
+        $this->assertEquals(1, $application->assisterSubmissions()->active()->count());
+
+        Event::assertDispatched(TriggeredService::class, function (TriggeredService $e) use ($application) {
+            return $e->eventName === 'run.assisterSubmit'
+                && $e->application->is($application);
+        });
+
+        tap($application->assisterSubmissions()->active()->first(), function (AssisterSubmission $assisterSubmission) {
+            $this->assertSame('fake-sf-Lead-id', $assisterSubmission->external_reference);
+            $this->assertEqualsCanonicalizing([
+                'sf-lead' => 'fake-sf-Lead-id',
+                'sf-application-number' => 'fake-enquiry-number',
+                'sf-frontend-submission' => 'fake-sf-Frontend_Submission__c-id',
+            ], $assisterSubmission->external_data);
+        });
+
+        tap($application->fresh(), function (Application $application) {
+            $this->assertEquals(now()->format('Y-m-d'), $application->submitted_to_assister_date->toDateString());
+            EnumAssertions::assertSameEnum(ApplicationTarget::assister(), $application->target);
+            EnumAssertions::assertSameEnum(ApplicationStatus::review(), $application->status);
+            EnumAssertions::assertSameEnum(ApplicationStage::applicationReview(), $application->stage);
+        });
+    }
+
+    
 }
