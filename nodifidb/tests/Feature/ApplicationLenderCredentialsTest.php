@@ -21,7 +21,7 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
      * @test
      * @dataProvider assisterSubmissionProvider
      */
-    public function it_can_resolve_default_lender_credentials_for_an_assister_application(
+    public function it_can_resolve_default_credentials_for_an_assister_application(
         string $lender,
         array $defaults,
         string $applicationState,
@@ -48,7 +48,7 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
     /**
      * @test
      */
-    public function it_can_resolve_lender_credentials_for_a_lender_application(
+    public function it_can_resolve_the_connector_credentials_for_a_lender_application(
     ) {
         /** @var \App\User $owner */
         $owner = FactoryHelpers::factory('users')->create();
