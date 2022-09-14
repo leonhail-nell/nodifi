@@ -4,6 +4,7 @@ namespace App\Models\Application;
 
 use App\Models\Concerns\EncryptedTenantString;
 use App\Nodifi\Lenders\Credentials\Credentials;
+use App\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -23,6 +24,11 @@ class Connector extends Model
     protected $hidden = [
         'settings',
     ];
+
+    public function owner(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'owner_user_id', 'id');
+    }
 
     public function type(): BelongsTo
     {

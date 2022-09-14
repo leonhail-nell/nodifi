@@ -71,7 +71,7 @@ class UserTest extends TenantedTestCase
 
         $this->assertSame(1, $user->ownedConnectors->count());
 
-        tap($user->ownedConnectors->first(), function (Connector $connector) {
+        tap($user->ownedConnectors->first(), function (Connector $connector) use ($user) {
             $this->assertSame([
                 'key' => 'super-secret-stuff',
             ], $connector->settings);
@@ -79,6 +79,8 @@ class UserTest extends TenantedTestCase
             $this->assertSame('the-first-connector', $connector->type->slug);
             $this->assertSame('The First Connector', $connector->type->name);
             $this->assertSame('The First Connector lets you connect to The First Lender', $connector->type->description);
+
+            $this->assertTrue($connector->owner->is($user));
         });
     }
 }
