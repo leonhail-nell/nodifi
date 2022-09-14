@@ -55,6 +55,8 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
 
     abstract public static function default(): self;
 
+    abstract public function rules(): array;
+
     public function __construct(array $credentials = [])
     {
         Validator::validate($credentials, $this->rules());
@@ -81,7 +83,20 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
         return call_user_func([$class, 'default']);
     }
 
-    abstract public function rules(): array;
+    public static function fromConnector(Connector $connector): self
+    {
+        throw_if(is_null($connector->type), new InvalidArgumentException(
+            'The connector does not have an associated type'
+        ));
+
+        $class = static::$types[$connector->type->slug] ?? null;
+
+        throw_if(is_null($class), new InvalidArgumentException(
+            "There is no credential for `{$connector->type->slug}`."
+        ));
+
+        return call_user_func_array([$class, 'make'], [$connector->settings]);
+    }
 
     public function __get($name)
     {
