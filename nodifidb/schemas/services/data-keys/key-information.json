@@ -52,6 +52,10 @@
         "actual-total-commission": {
             "type": ["string", "null"],
             "readOnly": true
+        },
+        "actual-partner-split": {
+            "type": ["string", "null"],
+            "readOnly": true
         }
     }
 }
