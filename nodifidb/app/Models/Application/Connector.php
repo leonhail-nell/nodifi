@@ -12,9 +12,13 @@ class Connector extends Model
     use EncryptedTenantString;
 
     protected $fillable = [
+        'active',
         'settings',
     ];
 
+    protected $casts = [
+        'active' => 'boolean',
+    ];
 
     public function type(): BelongsTo
     {

@@ -12,6 +12,7 @@ class CreateConnectorsTable extends Migration
             $table->bigIncrements('id');
             $table->unsignedInteger('owner_user_id')->nullable()->default(null);
             $table->unsignedBigInteger('connector_type_id')->nullable()->default(null);
+            $table->boolean('active')->default(false);
             $table->text('settings')->nullable()->default(null);
             $table->timestamps();
 

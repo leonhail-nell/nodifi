@@ -94,11 +94,30 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
         if (optional($application->target)->isAssister()) {
             return static::forAssisterApplication($application);
         }
+
+        return static::forLenderApplication($application);
     }
 
     private static function forAssisterApplication(Application $application): self
     {
         return static::defaultFor($application->loan->selected_lender_quote_algorithm_slug);
+    }
+
+    private static function forLenderApplication(Application $application): self
+    {
+        $connector = $application
+            ->owner
+            ->ownedConnectors
+            ->first(function (Connector $connector) use ($application) {
+                return $connector->active === true
+                    && $connector->type->lender_quote_algorithm_slug === $application->loan->selected_lender_quote_algorithm_slug;
+            });
+
+        if (is_null($connector)) {
+            throw new InvalidArgumentException('No active credentials for the selected lender.');
+        }
+
+        return $connector->credentials();
     }
 
     public function __get($name)

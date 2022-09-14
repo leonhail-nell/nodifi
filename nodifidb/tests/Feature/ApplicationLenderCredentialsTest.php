@@ -2,11 +2,13 @@
 
 namespace Tests\Feature;
 
+use App\Models\Application\ConnectorType;
 use App\Nodifi\Lenders\Credentials\Credentials;
 use App\Nodifi\Lenders\Credentials\NowFinance;
 use App\Nodifi\Lenders\Credentials\Plenti\Asset as PlentiAsset;
 use App\Nodifi\Lenders\Credentials\Plenti\Personal as PlentiPersonal;
 use App\Nodifi\Lenders\Credentials\SocietyOne;
+use InvalidArgumentException;
 use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
@@ -41,6 +43,69 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
         foreach ($resolved as $property => $value) {
             $this->assertSame($value, $credentials->{$property});
         }
+    }
+
+    /**
+     * @test
+     */
+    public function it_can_resolve_lender_credentials_for_a_lender_application(
+    ) {
+        /** @var \App\User $owner */
+        $owner = FactoryHelpers::factory('users')->create();
+
+        /** @var \App\Models\Application\Connector $connector */
+        $connector = $owner->ownedConnectors()->create([
+            'active' => true,
+            'settings' => [
+                'token-key' => 'the owner token key',
+            ],
+        ]);
+
+        $connector->type()->associate(ConnectorType::firstWhere('slug', ConnectorType::NOW_FINANCE))->save();
+
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')
+            ->states('target-lender', 'with-loan-selected-lender-now-finance')
+            ->create();
+
+        $application->owner()->associate($owner)->save();
+
+        /** @var \App\Nodifi\Lenders\Credentials\Credentials $credentials */
+        $credentials = Credentials::forApplication($application);
+
+        $this->assertInstanceOf(NowFinance::class, $credentials);
+
+        $this->assertSame('the owner token key', $credentials->tokenKey);
+    }
+
+    /**
+     * @test
+     */
+    public function it_errors_when_there_are_no_active_connectors_for_the_selected_lender(
+    ) {
+        /** @var \App\User $owner */
+        $owner = FactoryHelpers::factory('users')->create();
+
+        /** @var \App\Models\Application\Connector $connector */
+        $connector = $owner->ownedConnectors()->create([
+            'active' => false,
+            'settings' => [
+                'token-key' => 'the owner token key',
+            ],
+        ]);
+
+        $connector->type()->associate(ConnectorType::firstWhere('slug', ConnectorType::NOW_FINANCE))->save();
+
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')
+            ->states('target-lender', 'with-loan-selected-lender-now-finance')
+            ->create();
+
+        $application->owner()->associate($owner)->save();
+
+        $this->expectException(InvalidArgumentException::class);
+
+        Credentials::forApplication($application);
     }
 
     public function assisterSubmissionProvider(): iterable
