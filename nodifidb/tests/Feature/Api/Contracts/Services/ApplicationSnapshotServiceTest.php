@@ -47,7 +47,7 @@ class ApplicationSnapshotServiceTest extends TenantedTestCase
     /** @test
      *  @dataProvider commercialAppTypeProvider
      */
-    public function it_can_get_the_snapshot_info_without_role_tree(?string $kind)
+    public function it_can_get_the_snapshot_info_without_role_tree_and_with_finance_position_when(?string $kind)
     {
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')
@@ -61,7 +61,7 @@ class ApplicationSnapshotServiceTest extends TenantedTestCase
             'kind_id' => $kind
         ]);
 
-        $this
+        $a = $this
             ->postJson(route('run-service', 'application-snapshot'), [
                 'data' => [
                     'application' => $application->guid,
@@ -69,6 +69,7 @@ class ApplicationSnapshotServiceTest extends TenantedTestCase
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()
             ->assertJsonSchema('schemas/services/application-snapshot-commercial-individual-sole-trader.json');
+            
     }
 
     public function commercialAppTypeProvider()
