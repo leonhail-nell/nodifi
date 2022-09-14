@@ -19,8 +19,20 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
     use EncryptedTenantString;
     use Makeable;
 
+    /**
+     * The credentials passed through the class constructor are stored for internal use.
+     *
+     * @internal
+     * @var  array<string, mixed>
+     */
     private array $credentials;
 
+    /**
+     * The types array is responsible for mapping the connector
+     * type strings to their corresponding credentials class.
+     *
+     * @var  array<string, class-string>
+     */
     private static array $types = [
         ConnectorType::NOW_FINANCE => NowFinance::class,
         ConnectorType::PLENTI_ASSET => Plenti\Asset::class,
