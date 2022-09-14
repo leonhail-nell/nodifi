@@ -51,6 +51,10 @@ $factory->define(Loan::class, function (Faker $faker) {
         'actual_payment_frequency'         => $faker->randomElement(config('values.limited_frequencies')),
         'actual_payment_terms'             => $faker->randomElement(config('values.payment_terms')),
         'selected_lender_quote_algorithm_slug'    => 'nod-asset-angle',
+        'actual_lender_reference'          => $faker->word,
+        'other_lender_name'                => $faker->word,
+        'actual_partner_split'             => $faker->randomFloat(),
+        'actual_total_amount_financed'     => $faker->randomFloat(),
     ];
 });
 
@@ -87,6 +91,10 @@ $factory->state(Loan::class, 'consumer-individual', fn () => [
     'actual_broker_commission_inc_gst' => 1654,
     'actual_bank_fees' => 123,
     'actual_broker_fee' => 990,
+    'actual_lender_reference' => 'Sample Reference',
+    'other_lender_name' => 'Sample PGATest',
+    'actual_partner_split' => 39000,
+    'actual_total_amount_financed' => 39000,
 ]);
 
 $factory->state(Loan::class, 'consumer-joint', fn () => [
@@ -118,10 +126,14 @@ $factory->state(Loan::class, 'consumer-joint', fn () => [
     'actual_broker_commission_inc_gst' => 1654,
     'actual_bank_fees' => 123,
     'actual_broker_fee' => 990,
+    'actual_lender_reference' => 'Sample Reference',
+    'other_lender_name' => 'Sample PGATest',
+    'actual_partner_split' => 39000,
+    'actual_total_amount_financed' => 39000,
 ]);
 
 $factory->state(Loan::class, 'commercial-entity', fn () => [
-    'kind_id' => LoanEnum::individual()->value,
+    'kind_id' => LoanEnum::company()->value,
     'requested_required_loan_amount' => 32000,
     'loan_type' => LoanType::assetFinance()->value,
     'requested_payment_frequency' => Frequency::monthly()->value,
@@ -149,6 +161,10 @@ $factory->state(Loan::class, 'commercial-entity', fn () => [
     'actual_broker_commission_inc_gst' => 1654,
     'actual_bank_fees' => 123,
     'actual_broker_fee' => 990,
+    'actual_lender_reference' => 'Sample Reference',
+    'other_lender_name' => 'Sample PGATest',
+    'actual_partner_split' => 39000,
+    'actual_total_amount_financed' => 39000,
 ]);
 
 $factory->state(Loan::class, 'commercial-sole-trader', fn () => [
@@ -180,6 +196,10 @@ $factory->state(Loan::class, 'commercial-sole-trader', fn () => [
     'actual_broker_commission_inc_gst' => 1654,
     'actual_bank_fees' => 123,
     'actual_broker_fee' => 990,
+    'actual_lender_reference' => 'Sample Reference',
+    'other_lender_name' => 'Sample PGATest',
+    'actual_partner_split' => 39000,
+    'actual_total_amount_financed' => 39000,
 ]);
 
 $factory->state(Loan::class, 'with-application', fn () => [

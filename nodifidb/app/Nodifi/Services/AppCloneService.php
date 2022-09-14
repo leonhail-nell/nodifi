@@ -4,6 +4,7 @@ namespace App\Nodifi\Services;
 
 use App\Events\Application\Cloned;
 use App\Http\Helpers\JsonApi\Resources;
+use App\Models\Application\Application;
 use App\Nodifi\CalculationEngine;
 use App\Nodifi\Service;
 use Exception;
@@ -108,10 +109,14 @@ class AppCloneService extends Service
 
     private function clone()
     {
-        $this->clone = $this->app->replicate(['guid']);
-        $this->clone->clone = 1;
-        $this->clone->source_application_id = $this->app->id;
-        $this->clone->save();
+        $this->clone = tap(Application::make()->forceFill([
+            'clone' => 1, 
+            'source_application_id' => $this->app->id,
+        ]), fn (Application $app) => $app->save());
+
+        $this->clone->owner()->associate($this->app->owner()->first())->save();    
+        $this->clone->users()->attach($this->app->owner_user_id);
+        $this->clone->group()->associate($this->app->group)->save();
 
         $relationships = $this->getRelationships($this->app);
 
@@ -201,7 +206,9 @@ class AppCloneService extends Service
 
     private function getRelationships($resource)
     {
-        return array_keys($resource->getRelated());
+        return collect($resource->getRelated())
+        ->except(['assisterSubmissions', 'lenderSubmissions', 'sub'])
+        ->keys();
     }
 
     private function getRelatedResource($related)

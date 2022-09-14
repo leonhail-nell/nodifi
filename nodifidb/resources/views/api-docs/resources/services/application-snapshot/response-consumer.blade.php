@@ -37,7 +37,8 @@
 					"general-expense": "9355.00",
 					"financial-expense": "15674.00"
 				},
-				"total-surplus": "43033.33"
+				"commitment": "43033.33",
+				"total-surplus": "0.00"
 			},
 			"asset-position": {
 				"total-assets": "899800.00",

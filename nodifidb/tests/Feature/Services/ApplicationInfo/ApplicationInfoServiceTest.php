@@ -54,7 +54,9 @@ abstract class ApplicationInfoServiceTest extends TenantedTestCase
         $this->assertSame('6860.00', data_get($servicing, 'total-expenses.general-expense'));
         $this->assertSame('13000.00', data_get($servicing, 'total-expenses.financial-expense'));
 
-        $this->assertSame('29000.00', data_get($servicing, 'total-surplus'));
+        $this->assertSame('29000.00', data_get($servicing, 'commitment'));
+        $this->assertSame('157641.00', data_get($servicing, 'total-surplus'));
+
         $this->assertSame('182098.00', data_get($assetPosition, 'total-assets'));
         $this->assertSame('109000.00', data_get($assetPosition, 'total-liabilities'));
         $this->assertSame('73098.00', data_get($assetPosition, 'total-net-position'));
@@ -179,7 +181,8 @@ abstract class ApplicationInfoServiceTest extends TenantedTestCase
         $servicing = data_get($response, 'finance-position.servicing');
         $assetPosition = data_get($response, 'finance-position.asset-position');
 
-        $this->assertEquals('29000.00', data_get($servicing, 'total-surplus'));
+        $this->assertEquals('29000.00', data_get($servicing, 'commitment'));
+        $this->assertEquals('-29000.00', data_get($servicing, 'total-surplus'));
 
         // Since all financial objects have no related kinds, we expect the
         // return of total fields - except for total-surplus - to be zero.
@@ -191,7 +194,7 @@ abstract class ApplicationInfoServiceTest extends TenantedTestCase
                 'general-expense' => '0.00',
                 'financial-expense' => '0.00',
             ],
-        ], Arr::except($servicing, 'total-surplus'));
+        ], Arr::except($servicing, ['commitment', 'total-surplus']));
 
         $this->assertEqualsCanonicalizing([
             'total-assets' => '0.00',
@@ -228,6 +231,8 @@ abstract class ApplicationInfoServiceTest extends TenantedTestCase
         $this->assertDecimalLength(data_get($servicing, 'total-expenses.general-expense'), 2);
         $this->assertDecimalLength(data_get($servicing, 'total-expenses.financial-expense'), 2);
 
+        $this->assertDecimalLength(data_get($servicing, 'commitment'), 2);
+        $this->assertContainsOnly('string', array_slice($servicing, 2));
         $this->assertDecimalLength(data_get($servicing, 'total-surplus'), 2);
         $this->assertContainsOnly('string', array_slice($servicing, 2));
 

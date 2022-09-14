@@ -72,7 +72,7 @@ final class ApplicationSummaryServiceTest extends ApplicationInfoServiceTest
     {
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')
-            ->states('grouped', 'consumer-joint', 'app-summary','target-assister')
+            ->states('grouped', 'consumer-joint', 'app-summary', 'target-assister')
             ->create();
 
         $application->expenses()->create([
@@ -104,6 +104,9 @@ final class ApplicationSummaryServiceTest extends ApplicationInfoServiceTest
             'actual-broker-commission-inc-gst' => '1654.00',
             'actual-bank-fees' => '123.00',
             'actual-broker-fee' => '990.00',
+            'actual-lender-reference' => 'Sample Reference',
+            'other-lender-name' => 'Sample PGATest',
+            'actual-total-amount-financed' => '39000.00',
         ], data_get($response, 'loan-details'));
     }
 
@@ -112,7 +115,7 @@ final class ApplicationSummaryServiceTest extends ApplicationInfoServiceTest
     {
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')
-            ->states('grouped', 'consumer-joint', 'app-summary','target-assister')
+            ->states('grouped', 'consumer-joint', 'app-summary', 'target-assister')
             ->create();
 
         $response = $this
@@ -138,6 +141,7 @@ final class ApplicationSummaryServiceTest extends ApplicationInfoServiceTest
             'settlement_docs_req'=> 'Documents Settled',
             'updated-at' => '2022-08-25 06:05:38',
             'actual-total-commission' => '2644.00',
+            'actual-partner-split' => '39000.00',
         ], data_get($response, 'key-information'));
 
         $this->assertEqualsCanonicalizing([
@@ -154,17 +158,20 @@ final class ApplicationSummaryServiceTest extends ApplicationInfoServiceTest
             'actual-broker-commission-inc-gst' => '1654.00',
             'actual-bank-fees' => '123.00',
             'actual-broker-fee' => '990.00',
+            'actual-lender-reference' => 'Sample Reference',
+            'other-lender-name' => 'Sample PGATest',
+            'actual-total-amount-financed' => '39000.00',
         ], data_get($response, 'loan-details'));
     }
-    
+
     /** @test */
     public function submitted_date_will_be_lender_submitted_date_when_target_is_lender()
     {
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')
-            ->states('grouped', 'consumer-joint', 'app-summary','target-lender')
+            ->states('grouped', 'consumer-joint', 'app-summary', 'target-lender')
             ->create();
-        
+
         $this->assertTrue($application->target->isLender());
 
         $keyInformation = $this
@@ -175,7 +182,7 @@ final class ApplicationSummaryServiceTest extends ApplicationInfoServiceTest
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()
             ->json('data.key-information');
-        
+
         $this->assertSame('2022-08-19', data_get($keyInformation, 'submitted-date'));
     }
 }

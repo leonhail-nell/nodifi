@@ -136,6 +136,11 @@
 							<td><span class="resource-value"><code>string</code></span></td>
 							<td><span class="resource-description">Sum of <code>loans.actual_broker_fee</code> and <code>loans.actual_broker_commission_inc_gst</code>.</span></td>
 						</tr>
+						<tr>
+							<td><span class="resource-attribute"><code>actual-partner-split</code></span></td>
+							<td><span class="resource-value"><code>string</code></span></td>
+							<td><span class="resource-description">Actual partner split.</span></td>
+						</tr>
 					</tbody>
 				</table>
 			</div>
@@ -217,6 +222,21 @@
 							<td><span class="resource-value"><code>string</code></span></td>
 							<td><span class="resource-description">Actual broker fee.</span></td>
 						</tr>
+						<tr>
+							<td><span class="resource-attribute"><code>actual-lender-reference</code></span></td>
+							<td><span class="resource-value"><code>string</code></span></td>
+							<td><span class="resource-description">Actual lender reference.</span></td>
+						</tr>
+						<tr>
+							<td><span class="resource-attribute"><code>other-lender-name</code></span></td>
+							<td><span class="resource-value"><code>string</code></span></td>
+							<td><span class="resource-description">Other lender name.</span></td>
+						</tr>
+						<tr>
+							<td><span class="resource-attribute"><code>actual-total-amount-financed</code></span></td>
+							<td><span class="resource-value"><code>string</code></span></td>
+							<td><span class="resource-description">Actual total amount financed.</span></td>
+						</tr>
 					</tbody>
 				</table>
 			</div>
@@ -240,7 +260,7 @@
 						<tr>
 							<td><span class="resource-attribute"><code>servicing</code></span></td>
 							<td><span class="resource-value"><code>json</code></span></td>
-							<td><span class="resource-description">Consist of <code>total-income</code>, <code>total-expenses</code> and <code>total-surplus.</code></span></td>
+							<td><span class="resource-description">Consist of <code>total-income</code>, <code>total-expenses</code>, <code>commitment</code> and <code>total-surplus.</code></span></td>
 						</tr>
 						<tr>
 							<td><span class="resource-attribute"><code>total-income</code></span></td>
@@ -273,9 +293,14 @@
 							<td><span class="resource-description">Sum of all <code>expenses</code> <strong>with</strong> related <code>liabilities</code>.</span></td>
 						</tr>
 						<tr>
+							<td><span class="resource-attribute"><code>commitment</code></span></td>
+							<td><span class="resource-value"><code>string</code></span></td>
+							<td><span class="resource-description">Value of the actual repayment of the new loan amount</span></td>
+						</tr>
+						<tr>
 							<td><span class="resource-attribute"><code>total-surplus</code></span></td>
 							<td><span class="resource-value"><code>string</code></span></td>
-							<td><span class="resource-description">Total incomes of both primary and secondary/spouse applicant.</span></td>
+							<td><span class="resource-description">Difference of <code>loans.actual_monthly_payments</code> and total incomes of both primary and secondary/spouse applicant.</span></td>
 						</tr>
 						<tr>
 							<td><span class="resource-attribute"><code>asset-position</code></span></td>

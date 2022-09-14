@@ -21,15 +21,16 @@ class ApplicationSummaryService extends ApplicationInfoService
             'settlement-officer-name',
             'target',
         ]);
-        
+
         $totalCommission = $this->totalCommission(['actual_broker_fee', 'actual_broker_commission_inc_gst'], 'actual');
-        
+
         $keyInfo = array_merge(
             $this->getSubmittedDate(),
             $summarise,
-            $totalCommission
+            $totalCommission,
+            ['actual-partner-split' => bcmul(1, data_get($this->loan, 'actual_partner_split'), 2)]
         );
-        
+
         $loanDetails = $this->summarise($this->loan, [
             'selected-lender-quote-algorithm-slug',
             'actual-required-loan-amount',
@@ -44,6 +45,9 @@ class ApplicationSummaryService extends ApplicationInfoService
             'actual-monthly-payments',
             'actual-balloon',
             'actual-payment-terms',
+            'actual-lender-reference',
+            'other-lender-name',
+            'actual-total-amount-financed',
         ]);
 
         $this->responseData = [

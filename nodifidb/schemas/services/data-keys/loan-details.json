@@ -106,6 +106,18 @@
         "actual-broker-fee": {
             "type": ["string", "null"],
             "readOnly": true
+        },
+        "actual-lender-reference": {
+            "type": ["string", "null"],
+            "readOnly": true
+        },
+        "other-lender-name": {
+            "type": ["string", "null"],
+            "readOnly": true
+        },
+        "actual-total-amount-financed": {
+            "type": ["string", "null"],
+            "readOnly": true
         }
     }
 }
