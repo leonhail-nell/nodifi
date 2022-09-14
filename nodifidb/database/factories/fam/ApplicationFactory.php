@@ -710,8 +710,8 @@ $factory
     });
 
 $factory
-    ->state(Application::class, 'commercial-sole-trader', fn () => [])
-    ->afterCreatingState(Application::class, 'commercial-sole-trader', function (Application $application, Faker $faker) {
+    ->state(Application::class, 'commercial-individual', fn () => [])
+    ->afterCreatingState(Application::class, 'commercial-individual', function (Application $application, Faker $faker) {
         /** @var \App\Models\Application\Loan $loan */
         $loan = $application->loan()->save(
             FactoryHelpers::factory('loans')->state('commercial-sole-trader')->make()
