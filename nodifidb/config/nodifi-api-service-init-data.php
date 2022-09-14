@@ -172,6 +172,12 @@ return [
             'default' => 'assister-edit-consumer-asset-bid'
         ],
 
+        // MARKETING FLOWS
+
+        'flow-8-2' => [
+            'default' => 'flow-8-2'
+        ],
+
     ],
 
     /*
