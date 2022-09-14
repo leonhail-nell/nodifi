@@ -207,7 +207,7 @@ return [
         // App\Providers\BroadcastServiceProvider::class,
         App\Providers\EventServiceProvider::class,
         App\Providers\RouteServiceProvider::class,
-        App\Http\Helpers\SalesforceApi\SalesforceServiceProvider::class,
+        App\Providers\SalesforceServiceProvider::class,
         \SocialiteProviders\Manager\ServiceProvider::class,
         App\Providers\ValidationServiceProvider::class,
         App\Providers\DataDogProvider::class,
