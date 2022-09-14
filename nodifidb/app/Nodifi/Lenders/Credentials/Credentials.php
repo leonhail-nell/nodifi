@@ -7,11 +7,11 @@ use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
 use App\Models\Concerns\EncryptedTenantString;
 use App\Nodifi\Concerns\Makeable;
+use App\Nodifi\Lenders\Credentials\Exceptions\CredentialsException;
 use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Contracts\Support\Jsonable;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
-use InvalidArgumentException;
 use Stringable;
 
 abstract class Credentials implements Arrayable, Jsonable, Stringable
@@ -53,6 +53,8 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
 
     /**
      * @param  \App\Models\Application\LenderQuoteAlgorithm|string  $lenderQuoteAlgorithm
+     *
+     * @throws \App\Nodifi\Lenders\Credentials\Exceptions\CredentialsException
      */
     public static function defaultFor($lenderQuoteAlgorithm): self
     {
@@ -66,25 +68,28 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
 
         throw_if(
             is_null($class = static::$types[$slug] ?? null),
-            new InvalidArgumentException(
-                "There are no default credentials for `{$lenderQuoteAlgorithmSlug}`."
-            )
+            CredentialsException::noDefaults($lenderQuoteAlgorithmSlug)
         );
 
         return call_user_func([$class, 'default']);
     }
 
+    /**
+     * @throws \App\Nodifi\Lenders\Credentials\Exceptions\CredentialsException
+     */
     public static function fromConnector(Connector $connector): self
     {
-        throw_if(is_null($connector->type), new InvalidArgumentException(
-            'The connector does not have an associated type'
-        ));
+        throw_if(
+            is_null($connector->type),
+            CredentialsException::unassociatedType()
+        );
 
         $class = static::$types[$connector->type->slug] ?? null;
 
-        throw_if(is_null($class), new InvalidArgumentException(
-            "There is no credential for `{$connector->type->slug}`."
-        ));
+        throw_if(
+            is_null($class),
+            CredentialsException::unhandledType($connector->type)
+        );
 
         return call_user_func_array([$class, 'make'], [$connector->settings]);
     }
@@ -103,6 +108,9 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
         return static::defaultFor($application->loan->selected_lender_quote_algorithm_slug);
     }
 
+    /**
+     * @throws \App\Nodifi\Lenders\Credentials\Exceptions\CredentialsException
+     */
     private static function forLenderApplication(Application $application): self
     {
         $connector = $application
@@ -113,31 +121,38 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
                     && $connector->type->lender_quote_algorithm_slug === $application->loan->selected_lender_quote_algorithm_slug;
             });
 
-        if (is_null($connector)) {
-            throw new InvalidArgumentException('No active credentials for the selected lender.');
-        }
+        throw_if(
+            is_null($connector),
+            CredentialsException::noActiveCredentials()
+        );
 
         return $connector->credentials();
     }
 
+    /**
+     * @throws \App\Nodifi\Lenders\Credentials\Exceptions\CredentialsException
+     */
     public function __get($name)
     {
-        throw_unless(property_exists($this, $name), new InvalidArgumentException(
-            sprintf('The property `%s` does not exist on `%s`', $name, static::class)
-        ));
+        throw_unless(
+            property_exists($this, $name),
+            CredentialsException::undefinedProperty($name, static::class)
+        );
 
-        throw_if($name === 'credentials', new InvalidArgumentException(
-            'Do not access lender credentials directly.'
-        ));
+        throw_if(
+            $name === 'credentials',
+            CredentialsException::noDirectAccess()
+        );
 
         return $this->{$name};
     }
 
+    /**
+     * @throws \App\Nodifi\Lenders\Credentials\Exceptions\CredentialsException
+     */
     public function __set($name, $value)
     {
-        throw new InvalidArgumentException(
-            'Setting of arbitrary credential properties is disallowed.'
-        );
+        throw CredentialsException::noDynamicProperties();
     }
 
     public function toArray()
@@ -155,6 +170,9 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
         return $this->setEncryptedString($this->toJson());
     }
 
+    /**
+     * @throws \App\Nodifi\Lenders\Credentials\Exceptions\CredentialsException
+     */
     private function setCredentials(array $credentials)
     {
         $this->credentials = collect($credentials)
@@ -169,9 +187,10 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
 
                 // Throw to prompt developers to ensure that keys being passed via
                 // the constructor ar also be set as protected class properties.
-                throw_unless(property_exists($this, $name), new InvalidArgumentException(
-                    sprintf('The property `%s` does not exist on `%s`', $name, static::class)
-                ));
+                throw_unless(
+                    property_exists($this, $name),
+                    CredentialsException::undefinedProperty($name, static::class)
+                );
 
                 $this->{$name} = $value;
             })

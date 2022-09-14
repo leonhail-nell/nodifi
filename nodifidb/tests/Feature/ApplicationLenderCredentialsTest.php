@@ -4,11 +4,11 @@ namespace Tests\Feature;
 
 use App\Models\Application\ConnectorType;
 use App\Nodifi\Lenders\Credentials\Credentials;
+use App\Nodifi\Lenders\Credentials\Exceptions\CredentialsException;
 use App\Nodifi\Lenders\Credentials\NowFinance;
 use App\Nodifi\Lenders\Credentials\Plenti\Asset as PlentiAsset;
 use App\Nodifi\Lenders\Credentials\Plenti\Personal as PlentiPersonal;
 use App\Nodifi\Lenders\Credentials\SocietyOne;
-use InvalidArgumentException;
 use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
@@ -103,7 +103,7 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
 
         $application->owner()->associate($owner)->save();
 
-        $this->expectException(InvalidArgumentException::class);
+        $this->expectException(CredentialsException::class);
 
         Credentials::forApplication($application);
     }

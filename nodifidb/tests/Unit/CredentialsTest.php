@@ -6,12 +6,12 @@ use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
 use App\Models\Application\LenderQuoteAlgorithm;
 use App\Nodifi\Lenders\Credentials\Credentials;
+use App\Nodifi\Lenders\Credentials\Exceptions\CredentialsException;
 use App\Nodifi\Lenders\Credentials\NowFinance;
 use App\Nodifi\Lenders\Credentials\Plenti\Asset as PlentiAsset;
 use App\Nodifi\Lenders\Credentials\Plenti\Personal as PlentiPersonal;
 use App\Nodifi\Lenders\Credentials\SocietyOne;
 use Illuminate\Validation\ValidationException;
-use InvalidArgumentException;
 use Tests\TenantedTestCase;
 
 /**
@@ -53,7 +53,7 @@ class CredentialsTest extends TenantedTestCase
             factory(ConnectorType::class)->make(['slug' => 'some-nonsense'])
         )->save();
 
-        $this->expectException(InvalidArgumentException::class);
+        $this->expectException(CredentialsException::class);
 
         Credentials::fromConnector($connector);
     }
@@ -64,7 +64,7 @@ class CredentialsTest extends TenantedTestCase
         /** @var \App\Models\Application\Connector $connector */
         $connector = factory(Connector::class)->create();
 
-        $this->expectException(InvalidArgumentException::class);
+        $this->expectException(CredentialsException::class);
 
         Credentials::fromConnector($connector);
     }
@@ -115,7 +115,7 @@ class CredentialsTest extends TenantedTestCase
             }
         };
 
-        $this->expectException(InvalidArgumentException::class);
+        $this->expectException(CredentialsException::class);
 
         new $class([
             'missing' => 'the missing property',
@@ -137,7 +137,7 @@ class CredentialsTest extends TenantedTestCase
             }
         };
 
-        $this->expectException(InvalidArgumentException::class);
+        $this->expectException(CredentialsException::class);
 
         $credentials = new $class();
 
@@ -151,7 +151,7 @@ class CredentialsTest extends TenantedTestCase
             'token-key' => 'the token key',
         ]);
 
-        $this->expectException(InvalidArgumentException::class);
+        $this->expectException(CredentialsException::class);
 
         $nowFinance->credentials;
     }
