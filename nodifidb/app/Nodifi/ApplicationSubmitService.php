@@ -49,7 +49,7 @@ abstract class ApplicationSubmitService extends Service
             ],
             'target' => [
                 'required',
-                'rule' => 'in:'.implode(',', ApplicationTarget::toValues()),
+                'rule' => Rule::in(ApplicationTarget::toValues()),
             ],
             'assister' => [
                 'required_if:target,'.ApplicationTarget::assister()->value,
