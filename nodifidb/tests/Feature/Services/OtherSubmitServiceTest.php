@@ -23,22 +23,15 @@ class OtherSubmitServiceTest extends TenantedTestCase
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->state('with-loan')->create();
 
-        $data = [
-            'data' => [
-                'application' => $application->guid,
-                'name'        => 'Test Lender',
-                'reference'   => 'A-01234567'
-            ]
-        ];
-
-        $this->postJson(
-            'api/v1/run/other-submit',
-            $data,
-            $this->authenticateAs($this->resolveActor('admin'))
-        )->assertOk()
-        ->assertJsonFragment([
-            'message' => 'Successful Service call.'
-        ]);
+        $this
+            ->postJson(route('run-service', 'other-submit'), [
+                'data' => [
+                    'application' => $application->guid,
+                    'name' => 'Test Lender',
+                    'reference' => 'A-01234567',
+                ],
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertOk();
     }
 
     /** @test */
