@@ -819,6 +819,29 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         });
     }
 
+    /** @test */
+    public function it_cannot_set_application_target_via_set_target_only_argument_without_authorisation()
+    {
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')->states([
+            'owned',
+            'target-lender',
+            'with-flowStatuses',
+            'consumer-individual',
+        ])->create();
+
+        $this
+            ->postJson(route('run-service', 'assister-submit'), [
+                'data' => [
+                    'application' => $application->guid,
+                    'set-target-only' => 1,
+                ],
+            ], $this->authenticateAsGuest())
+            ->assertForbidden();
+
+        EnumAssertions::assertSameEnum($application->fresh()->target, ApplicationTarget::lender());
+    }
+
     public function invalidSetTargetOnlyProvider(): array
     {
         return [
