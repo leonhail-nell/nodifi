@@ -78,10 +78,11 @@ class OtherSubmitServiceTest extends TenantedTestCase
             ], $this->authenticateAs($this->resolveActor('admin')));
 
         tap($application->refresh(), function (Application $application) {
-            $this->assertSame('2022-09-15', $application->submitted_to_lender_date->toDateString());
             EnumAssertions::assertSameEnum(ApplicationTarget::other(), $application->target);
             EnumAssertions::assertSameEnum(ApplicationStatus::submitted(), $application->status);
             EnumAssertions::assertSameEnum(ApplicationStage::submittedToLender(), $application->stage);
+
+            $this->assertTrue($application->submitted_to_lender_date->is('2022-09-15'));
         });
     }
 
