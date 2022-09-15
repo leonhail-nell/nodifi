@@ -337,6 +337,26 @@ $factory
     });
 
 $factory
+    ->state(Application::class, 'with-loan-selected-lender-plenti-asset', fn () => [])
+    ->afterCreatingState(Application::class, 'with-loan-selected-lender-plenti-asset', function (Application $application) {
+        $application->loan()->save(
+            FactoryHelpers::factory('loans')->make([
+                'selected_lender_quote_algorithm_slug' => 'api-asset-plenti',
+            ])
+        );
+    });
+
+$factory
+    ->state(Application::class, 'with-loan-selected-lender-plenti-personal', fn () => [])
+    ->afterCreatingState(Application::class, 'with-loan-selected-lender-plenti-personal', function (Application $application) {
+        $application->loan()->save(
+            FactoryHelpers::factory('loans')->make([
+                'selected_lender_quote_algorithm_slug' => 'api-personal-plenti',
+            ])
+        );
+    });
+
+$factory
     ->state(Application::class, 'with-flowStatuses', fn () => [])
     ->afterCreatingState(Application::class, 'with-flowStatuses', function (Application $application) {
         $application->flowStatuses()->save(

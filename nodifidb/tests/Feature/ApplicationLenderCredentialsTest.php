@@ -1,0 +1,193 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Application\ConnectorType;
+use App\Nodifi\Lenders\Credentials\Credentials;
+use App\Nodifi\Lenders\Credentials\Exceptions\CredentialsException;
+use App\Nodifi\Lenders\Credentials\NowFinance;
+use App\Nodifi\Lenders\Credentials\Plenti\Asset as PlentiAsset;
+use App\Nodifi\Lenders\Credentials\Plenti\Personal as PlentiPersonal;
+use App\Nodifi\Lenders\Credentials\SocietyOne;
+use Tests\Concerns\FactoryHelpers;
+use Tests\TenantedTestCase;
+
+/**
+ * @group LenderConnectors
+ */
+class ApplicationLenderCredentialsTest extends TenantedTestCase
+{
+    /**
+     * @test
+     * @dataProvider assisterSubmissionProvider
+     */
+    public function it_can_resolve_default_credentials_for_an_assister_application(
+        string $lender,
+        array $defaults,
+        string $applicationState,
+        string $credentialsClass,
+        array $resolved
+    ) {
+        config(["services.{$lender}" => $defaults]);
+
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')
+            ->states('target-assister', $applicationState)
+            ->create();
+
+        /** @var \App\Nodifi\Lenders\Credentials\Credentials $credentials */
+        $credentials = Credentials::forApplication($application);
+
+        $this->assertInstanceOf($credentialsClass, $credentials);
+
+        foreach ($resolved as $property => $value) {
+            $this->assertSame($value, $credentials->{$property});
+        }
+    }
+
+    /**
+     * @test
+     * @dataProvider lenderSubmissionProvider
+     */
+    public function it_can_resolve_the_connector_credentials_for_a_lender_application(
+        string $lender,
+        array $defaults,
+        string $applicationState,
+        string $credentialsClass,
+        array $resolved,
+        string $connectorSlug
+    ) {
+        /** @var \App\User $owner */
+        $owner = FactoryHelpers::factory('users')->create();
+
+        /** @var \App\Models\Application\Connector $connector */
+        $connector = $owner->ownedConnectors()->create([
+            'active' => true,
+            'settings' => $defaults,
+        ]);
+
+        $connector->type()->associate(
+            ConnectorType::firstWhere('slug', $connectorSlug)
+        )->save();
+
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')
+            ->states('target-lender', $applicationState)
+            ->create();
+
+        $application->owner()->associate($owner)->save();
+
+        /** @var \App\Nodifi\Lenders\Credentials\Credentials $credentials */
+        $credentials = Credentials::forApplication($application);
+
+        $this->assertInstanceOf($credentialsClass, $credentials);
+
+        foreach ($resolved as $property => $value) {
+            $this->assertSame($value, $credentials->{$property});
+        }
+    }
+
+    /**
+     * @test
+     */
+    public function it_errors_when_there_are_no_active_connectors_for_the_selected_lender(
+    ) {
+        /** @var \App\User $owner */
+        $owner = FactoryHelpers::factory('users')->create();
+
+        /** @var \App\Models\Application\Connector $connector */
+        $connector = $owner->ownedConnectors()->create([
+            'active' => false,
+            'settings' => [
+                'token-key' => 'the owner token key',
+            ],
+        ]);
+
+        $connector->type()->associate(ConnectorType::firstWhere('slug', ConnectorType::NOW_FINANCE))->save();
+
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')
+            ->states('target-lender', 'with-loan-selected-lender-now-finance')
+            ->create();
+
+        $application->owner()->associate($owner)->save();
+
+        $this->expectException(CredentialsException::class);
+
+        Credentials::forApplication($application);
+    }
+
+    public function assisterSubmissionProvider(): iterable
+    {
+        yield 'Now Finance' => [
+            'now-finance',
+            ['token-key' => 'the-token-key'],
+            'with-loan-selected-lender-now-finance',
+            NowFinance::class,
+            ['tokenKey' => 'the-token-key'],
+        ];
+
+        yield 'Plenti - Asset' => [
+            'plenti',
+            ['partner-asset-id' => 'the partner asset id'],
+            'with-loan-selected-lender-plenti-asset',
+            PlentiAsset::class,
+            ['partnerId' => 'the partner asset id'],
+        ];
+
+        yield 'Plenti - Personal' => [
+            'plenti',
+            ['partner-personal-id' => 'the partner personal id'],
+            'with-loan-selected-lender-plenti-personal',
+            PlentiPersonal::class,
+            ['partnerId' => 'the partner personal id'],
+        ];
+
+        yield 'Society One' => [
+            'society-one',
+            ['aggregator-id' => 'the aggregator id', 'broker-id' => 'the broker id', 'api-key' => 'the api key'],
+            'with-loan-selected-lender-society-one',
+            SocietyOne::class,
+            ['aggregatorId' => 'the aggregator id', 'brokerId' => 'the broker id', 'apiKey' => 'the api key'],
+        ];
+    }
+
+    public function lenderSubmissionProvider(): iterable
+    {
+        yield 'Now Finance' => [
+            'now-finance',
+            ['token-key' => 'connector token key'],
+            'with-loan-selected-lender-now-finance',
+            NowFinance::class,
+            ['tokenKey' => 'connector token key'],
+            'connector-submission-personal-now-finance',
+        ];
+
+        yield 'Plenti - Asset' => [
+            'plenti',
+            ['partner-id' => 'connector partner asset id'],
+            'with-loan-selected-lender-plenti-asset',
+            PlentiAsset::class,
+            ['partnerId' => 'connector partner asset id'],
+            'connector-submission-asset-plenti',
+        ];
+
+        yield 'Plenti - Personal' => [
+            'plenti',
+            ['partner-id' => 'connector partner personal id'],
+            'with-loan-selected-lender-plenti-personal',
+            PlentiPersonal::class,
+            ['partnerId' => 'connector partner personal id'],
+            'connector-submission-personal-plenti',
+        ];
+
+        yield 'Society One' => [
+            'society-one',
+            ['aggregator-id' => 'connector aggregator id', 'broker-id' => 'connector broker id', 'api-key' => 'connector api key'],
+            'with-loan-selected-lender-society-one',
+            SocietyOne::class,
+            ['aggregatorId' => 'connector aggregator id', 'brokerId' => 'connector broker id', 'apiKey' => 'connector api key'],
+            'connector-submission-personal-society-one',
+        ];
+    }
+}
