@@ -55,6 +55,8 @@ class EventServiceProvider extends ServiceProvider
         'App\Listeners\GroupEventSubscriber',
         'App\Listeners\QuoteSettingSubscriber',
         'App\Listeners\CommitmentEventSubscriber',
-        'App\Listeners\tenant\group\CarBuyersEventSubscriber'
+        'App\Listeners\tenant\group\CarBuyersEventSubscriber',
+        'App\Listeners\tenant\group\LeadifyEventSubscriber',
+
     ];
 }

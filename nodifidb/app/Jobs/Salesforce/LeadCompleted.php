@@ -11,6 +11,8 @@ use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Log;
+use App\Nodifi\Enum\Values\Form;
+
 use Throwable;
 
 class LeadCompleted extends SalesforcePush implements ShouldQueue
@@ -88,11 +90,11 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
             'Status'                            =>      'New',
             'Channel__c'                        =>      $this->channel,
             'Partition__c'                      =>      $this->partition,
-            'NODIFI_Submission_Type__c'         =>      ($this->partition == 'Nodifi' && ! ($this->lead->form == 'Price My Car')) ? Helpers::setSubmissionType($this->application) : null,
+            'NODIFI_Submission_Type__c'         =>      ($this->partition == 'Nodifi' && is_null($this->getLeadSource($this->lead->form))) ? Helpers::setSubmissionType($this->application) : null,
             'Lead_Loan_Amount__c'               =>      $this->lead->purchase_1_purchase_price ?? 0,
             'Purchase_Price__c'                 =>      $this->lead->purchase_1_purchase_price ?? null,
             'Is_FullApp__c'                     =>      false,
-            'LeadSource'                        =>      $this->lead->form == 'Price My Car' ? 'Price My Car' : null,
+            'LeadSource'                        =>      $this->getLeadSource($this->lead->form),
             'Is_Hybrid_TnF__c'                  =>      $this->application->hybrid_tnf ? true : false,
             'Referral_Type__c'                  =>      $this->application->salesforce_referral_type,
         ];
@@ -127,4 +129,9 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
 
         return json_encode($finalJSONList);
     }
+
+    private function getLeadSource($lead) {
+        return in_array($lead, [Form::priceMyCar()->value, Form::leadify()->value]) ? $lead : null ;
+    }
+    
 }
