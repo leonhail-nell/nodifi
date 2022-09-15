@@ -4,9 +4,13 @@ namespace Tests\Feature\Services;
 
 use App\Models\Application\Application;
 use App\Models\Application\Loan;
+use App\Nodifi\Enum\Values\ApplicationStage;
+use App\Nodifi\Enum\Values\ApplicationStatus;
+use App\Nodifi\Enum\Values\ApplicationTarget;
 use Carbon\Carbon;
 use Illuminate\Http\Response;
 use Illuminate\Support\Arr;
+use Spatie\Enum\Phpunit\EnumAssertions;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
@@ -74,10 +78,10 @@ class OtherSubmitServiceTest extends TenantedTestCase
             ], $this->authenticateAs($this->resolveActor('admin')));
 
         tap($application->refresh(), function (Application $application) {
-            $this->assertTrue(optional($application->target)->isOther());
-            $this->assertTrue(optional($application->status)->isSubmitted());
-            $this->assertTrue(optional($application->stage)->isSubmittedToLender());
             $this->assertSame('2022-09-15', $application->submitted_to_lender_date->toDateString());
+            EnumAssertions::assertSameEnum(ApplicationTarget::other(), $application->target);
+            EnumAssertions::assertSameEnum(ApplicationStatus::submitted(), $application->status);
+            EnumAssertions::assertSameEnum(ApplicationStage::submittedToLender(), $application->stage);
         });
     }
 
