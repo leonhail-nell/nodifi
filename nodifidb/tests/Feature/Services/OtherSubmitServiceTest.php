@@ -103,7 +103,7 @@ class OtherSubmitServiceTest extends TenantedTestCase
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertStatus(Response::HTTP_UNPROCESSABLE_ENTITY)
-            ->assertJsonValidationErrors(['application']);
+            ->assertJsonValidationErrors('application');
     }
 
     /**
@@ -124,7 +124,7 @@ class OtherSubmitServiceTest extends TenantedTestCase
                 ], $field),
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertStatus(Response::HTTP_UNPROCESSABLE_ENTITY)
-            ->assertJsonValidationErrors([$field]);
+            ->assertJsonValidationErrors($field);
     }
 
     /** @test */
@@ -141,7 +141,7 @@ class OtherSubmitServiceTest extends TenantedTestCase
                     'reference' => 'A-01234567',
                 ],
             ], $this->authenticateAs($this->resolveActor('user')))
-            ->assertStatus(Response::HTTP_FORBIDDEN);
+            ->assertForbidden();
     }
 
     public function requiredFieldsProvider(): iterable
