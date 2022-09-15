@@ -34,6 +34,14 @@ class GroupsTableSeeder extends GroupSeeder
                 'organisation_id'       => Organisation::slug('carbuyers'),
                 'can_own_applications'  => 1,
             ],
+            [
+                'active_theme_id'       => 5,
+                'name'                  => 'Leadify',
+                'slug'                  => 'Leadify',
+                'themes'                => [1, 2, 3, 4, 5],
+                'organisation_id'       => Organisation::slug('leadify'),
+                'can_own_applications'  => 1,
+            ],
         ];
     }
 }
