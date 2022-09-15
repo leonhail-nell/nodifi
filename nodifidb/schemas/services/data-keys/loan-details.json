@@ -115,10 +115,6 @@
             "type": ["string", "null"],
             "readOnly": true
         },
-        "actual-partner-split": {
-            "type": ["string", "null"],
-            "readOnly": true
-        },
         "actual-total-amount-financed": {
             "type": ["string", "null"],
             "readOnly": true
