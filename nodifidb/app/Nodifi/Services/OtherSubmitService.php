@@ -20,8 +20,8 @@ class OtherSubmitService extends Service
 
     protected function runService()
     {
-        $this->initialise();
-    
+        $this->validate();
+
         // Use forceFill to modify the attributes that are not fillable without saving.
         $this->application->forceFill([
             'status' => ApplicationStatus::submitted(),
@@ -38,7 +38,7 @@ class OtherSubmitService extends Service
         $this->application->save();
     }
 
-    private function initialise(): void
+    private function validate(): void
     {
         Validator::make($this->data('data'), [
             'application' => [
