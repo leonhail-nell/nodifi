@@ -8,57 +8,55 @@ use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Service;
+use Illuminate\Http\Resources\Json\Resource;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rule;
 
 class OtherSubmitService extends Service
 {
     protected $name = 'other-submit';
     protected $allowedActions = ['update'];
-
-    /**
-     * The application to reference the service on.
-     */
-    protected Application $application;
+    protected ?Application $application;
 
     protected function runService()
     {
-        $this->initialize();
-
-        if ($this->application->target == ApplicationTarget::assister()) abort(422, "Can not change target from 'Assister' to 'Other'");
+        $this->initialise();
     
-        // Use fill to modify the attributes only without saving.
-        $this->application->fill([
+        // Use forceFill to modify the attributes that are not fillable without saving.
+        $this->application->forceFill([
             'status' => ApplicationStatus::submitted(),
             'stage'  => ApplicationStage::submittedToLender(),
-            'submitted_to_lender_date' => now()
+            'submitted_to_lender_date' => now(),
+            'target' => ApplicationTarget::other()
         ]);
-        // Use direct modify of attribute since `target` is not fillable.
-        $this->application->target = ApplicationTarget::other();
-        $this->application->save();
-
-        $data = $this->data('data');
 
         $this->application->loan()->update([
-            'other_lender_name' => data_get($data, 'name'),
-            'actual_lender_reference' => data_get($data, 'reference')
+            'other_lender_name' => $this->data('data.name'),
+            'actual_lender_reference' => $this->data('data.reference')
         ]);
+
+        $this->application->save();
     }
 
-    private function initialize(): void
+    private function initialise(): void
     {
-        $data = $this->data('data');
-
-        if (! $data) abort(422, 'No passed parameters');
-
-        Validator::make($data, [
-            'application' => 'required|exists:applications,guid',
+        Validator::make($this->data('data'), [
+            'application' => ['required', Rule::exists('applications', 'guid')],
             'name' => 'required',
             'reference' => 'sometimes|nullable'
-        ])->validate();
+        ])->after(function ($validator) {
+            $this->application = Resources::getModel('applications')->firstWhere('guid', $this->data('data.application'));
 
-        $applicationId      = data_get($data, 'application');
-        $this->application  = Resources::getModel('applications')
-                        ->where('guid', $applicationId)
-                        ->firstOrFail();
+            if ($this->application && optional($this->application->target)->isAssister()) {
+                $validator->errors()->add('application', "Can not change target from 'Assister' to 'Other'");
+            }
+        })->validate();
+
+        abort_unless(
+            $this->application->accessible('update'),
+            Response::HTTP_FORBIDDEN,
+            'Forbidden Access. You cannot submit this application. You do not own nor have access to this application.'
+        );
     }
 }

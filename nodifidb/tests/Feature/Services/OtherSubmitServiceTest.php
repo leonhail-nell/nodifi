@@ -4,6 +4,8 @@ namespace Tests\Feature\Services;
 
 use App\Models\Application\Application;
 use App\Models\Application\Loan;
+use App\User;
+use Carbon\Carbon;
 use Illuminate\Http\Response;
 use Illuminate\Support\Arr;
 use Tests\Concerns\AuthenticatesApiUsers;
@@ -23,8 +25,7 @@ class OtherSubmitServiceTest extends TenantedTestCase
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->state('with-loan')->create();
 
-        $this
-            ->postJson(route('run-service', 'other-submit'), [
+        $this->postJson(route('run-service', 'other-submit'), [
                 'data' => [
                     'application' => $application->guid,
                     'name' => 'Test Lender',
@@ -49,21 +50,22 @@ class OtherSubmitServiceTest extends TenantedTestCase
         ];
 
         $this->postJson(
-            'api/v1/run/other-submit',
+            route('run-service', 'other-submit'),
             $data,
             $this->authenticateAs($this->resolveActor('admin'))
         );
 
-        $this->assertDatabaseHas((new Loan())->getTable(), [
-            'application_id' => $application->getKey(),
-            'other_lender_name' => data_get($data, 'data.name'),
-            'actual_lender_reference' => data_get($data, 'data.reference')
-        ]);
+        tap($application->refresh()->loan, function (Loan $loan) {
+            $this->assertSame('Test Lender', $loan->other_lender_name);
+            $this->assertSame('A-01234567', $loan->actual_lender_reference);
+        });
     }
 
     /** @test */
     public function it_should_have_updated_application_details()
     {
+        Carbon::setTestNow('2022-09-15');
+
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->state('with-loan')->create();
 
@@ -76,18 +78,17 @@ class OtherSubmitServiceTest extends TenantedTestCase
         ];
 
         $this->postJson(
-            'api/v1/run/other-submit',
+            route('run-service', 'other-submit'),
             $data,
             $this->authenticateAs($this->resolveActor('admin'))
         );
 
-        $this->assertDatabaseHas((new Application())->getTable(), [
-            'guid' => data_get($data, 'data.application'),
-            'target' => 'Other',
-            'status' => 'Submitted',
-            'stage' => 'Submitted to Lender',
-            'submitted_to_lender_date' => now()->toDateString()
-        ]);
+        tap($application->refresh(), function (Application $application) {
+            $this->assertTrue(optional($application->target)->isOther());
+            $this->assertTrue(optional($application->status)->isSubmitted());
+            $this->assertTrue(optional($application->stage)->isSubmittedToLender());
+            $this->assertSame('2022-09-15', $application->submitted_to_lender_date->toDateString());
+        });
     }
 
     /** @test */
@@ -107,13 +108,11 @@ class OtherSubmitServiceTest extends TenantedTestCase
         ];
 
         $this->postJson(
-            'api/v1/run/other-submit',
+            route('run-service', 'other-submit'),
             $data,
             $this->authenticateAs($this->resolveActor('admin'))
         )->assertStatus(Response::HTTP_UNPROCESSABLE_ENTITY)
-        ->assertJsonFragment([
-            'message' => "Can not change target from 'Assister' to 'Other'"
-        ]);
+        ->assertJsonValidationErrors(['application']);
     }
 
     /**
@@ -136,20 +135,36 @@ class OtherSubmitServiceTest extends TenantedTestCase
         Arr::pull($data, "data.{$field}");
 
         $this->postJson(
-            'api/v1/run/other-submit',
+            route('run-service', 'other-submit'),
             $data,
             $this->authenticateAs($this->resolveActor('admin'))
         )->assertStatus(Response::HTTP_UNPROCESSABLE_ENTITY)
-        ->assertJsonFragment([
-            'errors' => [
-                $field => ["The {$field} field is required."]
-            ]
-        ]);
+        ->assertJsonValidationErrors([$field]);
     }
 
     public function requiredFieldsProvider(): iterable
     {
         yield 'Application GUID' => ['application'];
         yield 'Name' => ['name'];
+    }
+
+    /** @test */
+    public function it_should_validate_the_application_ownership_of_the_user()
+    {
+        $user        = FactoryHelpers::factory('users')->create();
+
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')->state('with-loan')->create([
+            'owner_user_id' => $user->getKey()
+        ]);
+
+        $this->postJson(route('run-service', 'other-submit'), [
+                'data' => [
+                    'application' => $application->guid,
+                    'name' => 'Test Lender',
+                    'reference' => 'A-01234567',
+                ],
+            ], $this->authenticateAs($this->resolveActor('user')))
+            ->assertStatus(Response::HTTP_FORBIDDEN);
     }
 }
