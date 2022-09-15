@@ -2,13 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Support\Facades\Log;
-use Exception;
-use App\Traits\EmailData;
+use App\Http\Helpers\DataHelpers;
 use App\Models\Application\Application;
 use App\Nodifi\Facades\SalesforceFacade;
-use App\Http\Helpers\SalesforceApi\SalesforceException;
-use App\Http\Helpers\DataHelpers;
+use App\Traits\EmailData;
+use Exception;
+use Illuminate\Support\Facades\Log;
 
 ini_set('soap.wsdl_cache_enabled', 0);
 
@@ -520,7 +519,7 @@ class SalesforceDataController extends Controller
 
         try {
             $result = SalesforceFacade::query(sprintf($query_string));
-            if (!empty(data_get($result, 'records'))) {
+            if (! empty(data_get($result, 'records'))) {
                 Log::info('Complete Fetch Data From Salesforce: '.$query_string);
 
                 return data_get($result, 'records');
@@ -571,10 +570,10 @@ class SalesforceDataController extends Controller
     public static function insertSalesforceObj(string $sf_object, array $lead_data, ?Application $application = null)
     {
         $data_array = DataHelpers::removeEmptyItemsFromArray($lead_data);
-        
+
         try {
             $result = SalesforceFacade::create($data_array, $sf_object);
-            
+
             Log::info('Success. Created Salesforce Record', [
                 'sf_object' => $sf_object,
                 'sf_object_id' => $result->id,
@@ -582,7 +581,6 @@ class SalesforceDataController extends Controller
             ]);
 
             return $result->id;
-            
         } catch (Exception $e) {
             $error = [
                 'record'        =>      $application->id ?? null,
@@ -592,7 +590,7 @@ class SalesforceDataController extends Controller
             ];
 
             self::sendEmailSFError($error, 'Create');
-            
+
             Log::error('Exception Error: Create Salesforce Data Error', [
                 'sf_object' => $sf_object,
                 'error' => $e->getMessage(),
@@ -607,13 +605,12 @@ class SalesforceDataController extends Controller
 
         try {
             SalesforceFacade::update($data_array, $sf_object);
-            
+
             Log::info('Success. Updated Salesforce Record.', [
                 'sf_object' => $sf_object,
                 'sf_object_id' => data_get($data_array, 'Id'),
                 'record' => $application->id ?? null,
             ]);
-            
         } catch (Exception $e) {
             $error = [
                 'record'        =>      $application->id ?? null,
@@ -623,7 +620,7 @@ class SalesforceDataController extends Controller
             ];
 
             self::sendEmailSFError($error, 'Update');
-            
+
             Log::error('Exception Error: Update Salesforce Data Error', [
                 'sf_object' => $sf_object,
                 'error' => $e->getMessage(),

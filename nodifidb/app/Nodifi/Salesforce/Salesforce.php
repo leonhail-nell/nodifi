@@ -2,11 +2,11 @@
 
 namespace App\Nodifi\Salesforce;
 
-use Illuminate\Support\Facades\Config;
-use Illuminate\Support\Facades\App;
-use Illuminate\Support\Arr;
-use GuzzleHttp\Client;
 use Exception;
+use GuzzleHttp\Client;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\Config;
 
 class Salesforce
 {
@@ -46,17 +46,16 @@ class Salesforce
                 ],
             ]);
             $response = json_decode($request->getBody()->getContents(), true);
-            
+
             $this->token = data_get($response, 'access_token');
             $this->instanceUrl = data_get($response, 'instance_url');
-            
         } catch (Exception $e) {
             throw new SalesforceException(
                 "Exception at Auth: {$e->getMessage()}\n\n{$e->getTraceAsString()}"
             );
         }
     }
-    
+
     /**
      * Creates record into salesforce.
      */
@@ -64,11 +63,12 @@ class Salesforce
     {
         $url = $this->instanceUrl.'/services/data/v55.0/sobjects/'.$sfObject;
         $this->setRequest($data);
-        
+
         $request = $this->client->request('POST', $url, $this->request);
+
         return json_decode($request->getBody()->getContents());
     }
-    
+
     /**
      * Updates record into salesforce.
      */
@@ -76,10 +76,10 @@ class Salesforce
     {
         $url = $this->instanceUrl.'/services/data/v55.0/sobjects/'.$sfObject.'/'.data_get($data, 'Id');
         $this->setRequest(Arr::except($data, 'Id'));
-        
+
         $this->client->request('PATCH', $url, $this->request);
     }
-    
+
     /**
      * Fetch record to salesforce.
      */
@@ -87,8 +87,9 @@ class Salesforce
     {
         $url = $this->instanceUrl.'/services/data/v55.0/query?q='.$queryString;
         $this->setRequest();
-        
+
         $request = $this->client->request('GET', $url, $this->request);
+
         return json_decode($request->getBody()->getContents());
     }
 
@@ -98,7 +99,7 @@ class Salesforce
             'headers' => [
                 'Accept' => 'application/json',
                 'Content-Type' => 'application/json',
-                'Authorization' => 'Bearer '.$this->token
+                'Authorization' => 'Bearer '.$this->token,
             ],
             'json' => $data,
         ];

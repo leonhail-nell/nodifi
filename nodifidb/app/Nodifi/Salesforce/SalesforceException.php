@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Nodifi\Salesforce;
 
 use Exception;
