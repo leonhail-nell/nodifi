@@ -86,7 +86,9 @@
 									"component": {
 										"name": "PurchaseEditor5"
 									},
-									"subscriptions": [],
+									"subscriptions": [
+										"Stepable"
+									],
 									"settings": [
 										{
 											"name": "permissions",
@@ -252,7 +254,9 @@
 									"component": {
 										"name": "ApplicantEditor1"
 									},
-									"subscriptions": [],
+									"subscriptions": [
+										"Stepable"
+									],
 									"settings": [
 										{
 											"name": "permissions",
@@ -418,7 +422,9 @@
 									"component": {
 										"name": "ResidentialHistoryEditor2"
 									},
-									"subscriptions": [],
+									"subscriptions": [
+										"Stepable"
+									],
 									"settings": [
 										{
 											"name": "permissions",
@@ -584,7 +590,9 @@
 									"component": {
 										"name": "FinancialObjectsEditor1"
 									},
-									"subscriptions": [],
+									"subscriptions": [
+										"Stepable"
+									],
 									"settings": [
 										{
 											"name": "permissions",
@@ -750,7 +758,9 @@
 									"component": {
 										"name": "ReferenceEditor1"
 									},
-									"subscriptions": [],
+									"subscriptions": [
+										"Stepable"
+									],
 									"settings": [
 										{
 											"name": "permissions",
