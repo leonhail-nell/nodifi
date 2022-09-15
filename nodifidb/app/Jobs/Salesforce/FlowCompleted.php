@@ -37,7 +37,7 @@ class FlowCompleted extends SalesforcePush implements ShouldQueue
         [$leadDataJSON, $fileNoteBody, $finalJSONList] = $this->mappingResult($this->application->mappingResults()->get());
 
         try {
-            $leadData = ['Lead_Data__c' => json_encode(json_decode($leadDataJSON)), 'Lead_Related_Data__c' => json_encode(json_decode($finalJSONList))];
+            $leadData = ['Lead_Data__c' => $leadDataJSON, 'Lead_Related_Data__c' => $finalJSONList];
 
             $leadDataJSON = json_decode($leadDataJSON, true);
 
