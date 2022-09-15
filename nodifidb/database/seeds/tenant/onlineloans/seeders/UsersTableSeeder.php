@@ -238,28 +238,7 @@ class UsersTableSeeder extends UserSeeder
                         'attach_to_users_on_applications_created' 		=> 0,
                         'attach_to_users_on_applications_updated' 		=> 0
                     ],
-                ],
-                // 'leadify' user (must NOT be tenant/admin. Is on same tenant as online loans leads)
-                //
-                // 'leadify' will only push guest applications, but they need a user to access API credentials
-
-                [
-                    'active'			=> '1',
-                    'username' 			=> 'leadify.user1',
-                    'email'    			=> 'leadify.user1@nodifi.com.au',
-                    'password' 			=> 'ywT#D(JW5;?5a|H($pMv',
-                    'roles'				=> ['5-1'], // admin
-                    'user_settings'		=> [
-                        'bid' => 0,
-                        'b2b' => 0,
-                        'can_submit_app_own' 							=> 1,
-                        'can_submit_app_others' 						=> 0,
-                        'can_select_app_owner_own' 						=> 1,
-                        'can_select_app_owner_others' 					=> 0,
-                        'attach_to_users_on_applications_created' 		=> 0,
-                        'attach_to_users_on_applications_updated' 		=> 0,
-                    ],
-                ],
+                ]
             ];
         }
     }

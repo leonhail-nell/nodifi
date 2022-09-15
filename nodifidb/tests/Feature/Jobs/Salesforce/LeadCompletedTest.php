@@ -341,7 +341,7 @@ class LeadCompletedTest extends TenantedTestCase
 
     public function leadFormSourceProvider(): iterable
     {
-        yield 'Price My Car' => [ 'Price My Car'];
-        yield 'Leadify' => [ 'Leadify'];
+        yield 'Price My Car' => ['Price My Car'];
+        yield 'Leadify' => ['Leadify'];
     }
 }
