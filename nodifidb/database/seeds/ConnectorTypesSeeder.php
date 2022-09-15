@@ -25,32 +25,32 @@ class ConnectorTypesSeeder extends Seeder
         return collect([
             [
                 'id' => 1,
-                'slug' => 'connector-now-finance',
+                'slug' => 'connector-submission-personal-now-finance',
                 'lender_quote_algorithm_slug' => 'api-personal-now-finance',
-                'name' => 'Now Finance',
-                'description' => 'Submit a Now Finance application',
+                'name' => 'Now Finance Submission - Personal',
+                'description' => 'Submit a Now Finance personal finance application',
             ],
             [
                 'id' => 2,
-                'slug' => 'connector-plenti-asset',
+                'slug' => 'connector-submission-asset-plenti',
                 'lender_quote_algorithm_slug' => 'api-asset-plenti',
-                'name' => 'Plenti - Asset',
+                'name' => 'Plenti Submission - Asset',
                 'description' => 'Submit a Plenti asset finance application',
             ],
 
             [
                 'id' => 3,
-                'slug' => 'connector-plenti-personal',
+                'slug' => 'connector-submission-personal-plenti',
                 'lender_quote_algorithm_slug' => 'api-personal-plenti',
-                'name' => 'Plenti - Personal',
+                'name' => 'Plenti Submission - Personal',
                 'description' => 'Submit a Plenti personal finance application',
             ],
             [
                 'id' => 4,
-                'slug' => 'connector-society-one',
+                'slug' => 'connector-submission-personal-society-one',
                 'lender_quote_algorithm_slug' => 'api-personal-society-one',
-                'name' => 'Society One',
-                'description' => 'Submit a Society One application',
+                'name' => 'Society One Submission - Personal',
+                'description' => 'Submit a Society One personal finance application',
             ],
         ]);
     }

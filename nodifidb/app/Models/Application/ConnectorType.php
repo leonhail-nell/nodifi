@@ -7,13 +7,13 @@ use Illuminate\Database\Eloquent\Model;
 
 class ConnectorType extends Model
 {
-    public const NOW_FINANCE = 'connector-now-finance';
+    public const NOW_FINANCE = 'connector-submission-personal-now-finance';
 
-    public const PLENTI_ASSET = 'connector-plenti-asset';
+    public const PLENTI_ASSET = 'connector-submission-asset-plenti';
 
-    public const PLENTI_PERSONAL = 'connector-plenti-personal';
+    public const PLENTI_PERSONAL = 'connector-submission-personal-plenti';
 
-    public const SOCIETY_ONE = 'connector-society-one';
+    public const SOCIETY_ONE = 'connector-submission-personal-society-one';
 
     protected $fillable = [
         'description',

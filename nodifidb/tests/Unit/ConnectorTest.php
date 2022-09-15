@@ -51,7 +51,7 @@ class ConnectorTest extends TenantedTestCase
                 'api-key' => 'the-super-secret-key',
             ],
         ]);
-        $connector->type()->associate(ConnectorType::firstWhere('slug', 'connector-society-one'))->save();
+        $connector->type()->associate(ConnectorType::firstWhere('slug', 'connector-submission-personal-society-one'))->save();
 
         $this->assertInstanceOf(Credentials::class, $connector->credentials());
 

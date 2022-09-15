@@ -160,7 +160,7 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
             'with-loan-selected-lender-now-finance',
             NowFinance::class,
             ['tokenKey' => 'connector token key'],
-            'connector-now-finance',
+            'connector-submission-personal-now-finance',
         ];
 
         yield 'Plenti - Asset' => [
@@ -169,7 +169,7 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
             'with-loan-selected-lender-plenti-asset',
             PlentiAsset::class,
             ['partnerId' => 'connector partner asset id'],
-            'connector-plenti-asset',
+            'connector-submission-asset-plenti',
         ];
 
         yield 'Plenti - Personal' => [
@@ -178,7 +178,7 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
             'with-loan-selected-lender-plenti-personal',
             PlentiPersonal::class,
             ['partnerId' => 'connector partner personal id'],
-            'connector-plenti-personal',
+            'connector-submission-personal-plenti',
         ];
 
         yield 'Society One' => [
@@ -187,7 +187,7 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
             'with-loan-selected-lender-society-one',
             SocietyOne::class,
             ['aggregatorId' => 'connector aggregator id', 'brokerId' => 'connector broker id', 'apiKey' => 'connector api key'],
-            'connector-society-one',
+            'connector-submission-personal-society-one',
         ];
     }
 }
