@@ -29,8 +29,6 @@
                     "enum": [
                         "Commercial - Company",
                         "Commercial - Partnership",
-                        "Commercial - PAYG Chattel Mortgage",
-                        "Commercial - Sole Trader",
                         "Commercial - Trust - Individual Trustee",
                         "Commercial - Trust - Company Trustee"
                     ]

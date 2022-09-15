@@ -3,6 +3,7 @@
 namespace Tests\Feature\Services\ApplicationInfo;
 
 use App\Nodifi\Enum\Kinds\Expense;
+use App\Nodifi\Enum\Kinds\Loan as LoanEnum;
 use Illuminate\Support\Arr;
 use Tests\Concerns\FactoryHelpers;
 
@@ -196,13 +197,23 @@ final class ApplicationSnapshotServiceTest extends ApplicationInfoServiceTest
         $this->assertEquals(8, count(data_get($response, 'role-tree.included')));
     }
 
-    /** @test */
-    public function role_tree_has_no_businesses_relationship_when_the_application_type_is_commercial_sole_trader()
+    /**
+     * @test
+     * @dataProvider commercialAppTypeProvider
+     */
+    public function role_tree_and_finance_position_is_not_available(?string $kind)
     {
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')
-            ->states('grouped', 'commercial-sole-trader', 'app-summary')
+           ->states(
+                'grouped', 
+                'commercial-individual', 
+                'app-summary')
             ->create();
+
+        $application->loan()->update([
+            'kind_id' => $kind
+        ]);
 
         $response = $this
             ->postJson(route('run-service', $this->summariseService), [
@@ -213,16 +224,8 @@ final class ApplicationSnapshotServiceTest extends ApplicationInfoServiceTest
             ->assertOk()
             ->json('data');
 
-        $included = data_get($response, 'role-tree.included.0');
-
-        $this->assertSame('people', data_get($included, 'type'));
-        $this->assertSame('Jane', data_get($included, 'attributes.first-name'));
-        $this->assertSame('Smith', data_get($included, 'attributes.last-name'));
-
-        $relationships = data_get($response, 'role-tree.data.relationships');
-
-        $this->assertEquals(1, count(data_get($relationships, 'people.data')));
-        $this->assertEmpty(data_get($relationships, 'businesses.data'));
+        $this->assertEmpty(data_get($response, 'role-tree'));
+        $this->assertEmpty(data_get($response, 'finance-position'));
     }
 
     /** @test */
@@ -249,5 +252,13 @@ final class ApplicationSnapshotServiceTest extends ApplicationInfoServiceTest
             ->json('data.primary-applicant');
 
         $this->assertSame('Jane Smith', $primaryApplicant);
+    }
+
+    public function commercialAppTypeProvider()
+    {
+        return [
+            'PAYG Chattel Mortgage' => ['2-5'],
+            'Sole Trader' => ['2-6'],
+        ];
     }
 }
