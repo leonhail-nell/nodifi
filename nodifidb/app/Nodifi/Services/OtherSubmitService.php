@@ -8,7 +8,6 @@ use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Service;
-use Illuminate\Http\Resources\Json\Resource;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
@@ -28,12 +27,12 @@ class OtherSubmitService extends Service
             'status' => ApplicationStatus::submitted(),
             'stage'  => ApplicationStage::submittedToLender(),
             'submitted_to_lender_date' => now(),
-            'target' => ApplicationTarget::other()
         ]);
+            'target' => ApplicationTarget::other(),
 
         $this->application->loan()->update([
             'other_lender_name' => $this->data('data.name'),
-            'actual_lender_reference' => $this->data('data.reference')
+            'actual_lender_reference' => $this->data('data.reference'),
         ]);
 
         $this->application->save();
@@ -42,9 +41,17 @@ class OtherSubmitService extends Service
     private function initialise(): void
     {
         Validator::make($this->data('data'), [
-            'application' => ['required', Rule::exists('applications', 'guid')],
-            'name' => 'required',
-            'reference' => 'sometimes|nullable'
+            'application' => [
+                'required',
+                Rule::exists('applications', 'guid'),
+            ],
+            'name' => [
+                'required',
+            ],
+            'reference' => [
+                'sometimes',
+                'nullable',
+            ],
         ])->after(function ($validator) {
             $this->application = Resources::getModel('applications')->firstWhere('guid', $this->data('data.application'));
 

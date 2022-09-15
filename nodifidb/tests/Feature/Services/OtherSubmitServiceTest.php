@@ -4,7 +4,6 @@ namespace Tests\Feature\Services;
 
 use App\Models\Application\Application;
 use App\Models\Application\Loan;
-use App\User;
 use Carbon\Carbon;
 use Illuminate\Http\Response;
 use Illuminate\Support\Arr;
@@ -25,7 +24,8 @@ class OtherSubmitServiceTest extends TenantedTestCase
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->state('with-loan')->create();
 
-        $this->postJson(route('run-service', 'other-submit'), [
+        $this
+            ->postJson(route('run-service', 'other-submit'), [
                 'data' => [
                     'application' => $application->guid,
                     'name' => 'Test Lender',
@@ -86,7 +86,7 @@ class OtherSubmitServiceTest extends TenantedTestCase
     {
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->state('with-loan')->create([
-            'target' => 'Assister'
+            'target' => 'Assister',
         ]);
 
         $this
@@ -125,11 +125,11 @@ class OtherSubmitServiceTest extends TenantedTestCase
     /** @test */
     public function it_should_validate_the_application_ownership_of_the_user()
     {
-        $user        = FactoryHelpers::factory('users')->create();
+        $user = FactoryHelpers::factory('users')->create();
 
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->state('with-loan')->create([
-            'owner_user_id' => $user->getKey()
+            'owner_user_id' => $user->getKey(),
         ]);
 
         $this
@@ -143,3 +143,9 @@ class OtherSubmitServiceTest extends TenantedTestCase
             ->assertStatus(Response::HTTP_FORBIDDEN);
     }
 
+    public function requiredFieldsProvider(): iterable
+    {
+        yield 'Application GUID' => ['application'];
+        yield 'Name' => ['name'];
+    }
+}
