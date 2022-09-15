@@ -125,12 +125,8 @@ class OtherSubmitServiceTest extends TenantedTestCase
     /** @test */
     public function it_should_validate_the_application_ownership_of_the_user()
     {
-        $user = FactoryHelpers::factory('users')->create();
-
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->state('with-loan')->create([
-            'owner_user_id' => $user->getKey(),
-        ]);
+        $application = FactoryHelpers::factory('applications')->states(['owned', 'with-loan'])->create();
 
         $this
             ->postJson(route('run-service', 'other-submit'), [
