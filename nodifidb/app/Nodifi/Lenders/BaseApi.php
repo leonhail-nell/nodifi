@@ -54,6 +54,8 @@ abstract class BaseApi
 
     protected ?string $url;
 
+    public string $endpoint;
+
     public function __construct(Application $application, string $lenderSlug)
     {
         $this->application = $application;

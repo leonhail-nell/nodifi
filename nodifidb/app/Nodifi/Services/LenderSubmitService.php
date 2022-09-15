@@ -29,52 +29,52 @@ class LenderSubmitService extends ApplicationSubmitService
 
     protected function submit()
     {
-        $this->application->lenderSubmissions()->active()->update([
-            'active' => 0,
-        ]);
-        $this->application->forceFill([
-            'target' => $this->application->target ?? ApplicationTarget::lender(),
-        ])->save();
-
-        if ($this->application->target->isLender()) {
-            $this->application->update([
-                'status' => ApplicationStatus::draft(),
-                'stage' => ApplicationStage::submittingToTarget(),
+            $this->application->lenderSubmissions()->active()->update([
+                'active' => 0,
             ]);
-        }
+            $this->application->forceFill([
+                'target' => $this->application->target ?? ApplicationTarget::lender(),
+            ])->save();
+    
+            if ($this->application->target->isLender()) {
+                $this->application->update([
+                    'status' => ApplicationStatus::draft(),
+                    'stage' => ApplicationStage::submittingToTarget(),
+                ]);
+            }
+    
+            $this->createLenderSubmission();
+    
+            App::make(LenderApiController::class, [
+                'lenderSlug' => $this->data('data.lender'),
+                'application' => $this->application,
+                'class' => 'SubmitApplication',
+            ])->run();
+    
+            $lenderSubmission = $this->application->lenderSubmissions->last();
 
-        $this->createLenderSubmission();
-
-        App::make(LenderApiController::class, [
-            'lenderSlug' => $this->data('data.lender'),
-            'application' => $this->application,
-            'class' => 'SubmitApplication',
-        ])->run();
-
-        $lenderSubmission = $this->application->lenderSubmissions->last();
-
-        if ($lenderSubmission->status->isLenderSubmissionSuccessful()) {
-            $this->responseData = [
-                'message' => $lenderSubmission->status,
-                'data' => [
-                    'lender-submission-id'=> $lenderSubmission->id,
-                    'application-id'=> $this->application->id,
-                    'lender-id'=> $lenderSubmission->lender->id,
-                    'external-reference'=> $lenderSubmission->external_reference,
-                ],
-            ];
-        } else {
-            $this->responseData = [
-                'message' => $lenderSubmission->status,
-            ];
-        }
-
-        $this->responseStatus = 200;
-
-        Log::info('Application submitted to lender', [
-            'application' => $this->application->id,
-            'lender' => $this->data('data.lender'),
-        ]);
+            if ($lenderSubmission->status->isLenderSubmissionSuccessful()) {
+                $this->responseData = [
+                    'message' => $lenderSubmission->status,
+                    'data' => [
+                        'lender-submission-id'=> $lenderSubmission->id,
+                        'application-id'=> $this->application->id,
+                        'lender-id'=> $lenderSubmission->lender->id,
+                        'external-reference'=> $lenderSubmission->external_reference,
+                    ],
+                ];
+            } else {
+                $this->responseData = [
+                    'message' => $lenderSubmission->status,
+                ];
+            }
+    
+            $this->responseStatus = 200;
+    
+            Log::info('Application submitted to lender', [
+                'application' => $this->application->id,
+                'lender' => $this->data('data.lender'),
+            ]);
     }
 
     private function createLenderSubmission()

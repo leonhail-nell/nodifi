@@ -9,7 +9,7 @@ class AccessSeeker
 {
     use NowFinance;
 
-    public $endpoint = 'getCustomerAccessSeekerEligibility';
+    public string $endpoint = 'getCustomerAccessSeekerEligibility';
 
     private $application, $loan, $primaryApplicant,$isJointApplication,$calculation,$applicants,$enums,$commitments;
 

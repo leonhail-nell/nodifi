@@ -9,6 +9,8 @@ class SubmitApplication extends BaseApi
 {
     public bool $success;
 
+    public string $endpoint = 'fake-submit-application';
+
     public function __construct(Application $application, string $lenderSlug, bool $success = true)
     {
         parent::__construct($application, $lenderSlug);

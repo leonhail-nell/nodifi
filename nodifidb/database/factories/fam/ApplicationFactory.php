@@ -313,6 +313,16 @@ $factory
     });
 
 $factory
+    ->state(Application::class, 'with-loan-selected-lender-plenti', fn () => [])
+    ->afterCreatingState(Application::class, 'with-loan-selected-lender-plenti', function (Application $application) {
+        $application->loan()->save(
+            FactoryHelpers::factory('loans')->make([
+                'selected_lender_quote_algorithm_slug' => 'api-personal-plenti',
+            ])
+        );
+    });
+
+$factory
     ->state(Application::class, 'with-loan-selected-lender-society-one', fn () => [])
     ->afterCreatingState(Application::class, 'with-loan-selected-lender-society-one', function (Application $application) {
         $application->loan()->save(

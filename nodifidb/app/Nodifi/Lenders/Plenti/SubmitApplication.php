@@ -5,33 +5,34 @@ namespace App\Nodifi\Lenders\Plenti;
 use App\Nodifi\Lenders\BaseApi;
 use App\Nodifi\Lenders\Contracts\SubmitsApplications;
 use App\Nodifi\Lenders\Traits\Plenti;
+use Exception;
 
 class SubmitApplication extends BaseApi implements SubmitsApplications
 {
     use Plenti;
 
-    private $endpoint = 'lenderApplication';
+    public string $endpoint = 'lenderApplication';
 
     private $request;
     private $param = '?version=v2';
 
     protected function runLender()
     {
-        $this->setPayload();
+        try {
 
-        $this->setRequest();
+            $this->setPayload();
 
-        $response = $this->post($this->request, $this->endpoint);
+            $this->setRequest();
 
-        if (is_array($response)) {
-            $this->failed($response['message']);
+            $response = $this->post($this->request, $this->endpoint);
 
-            return;
+            $response = json_decode($response, true);
+
+            $this->saveResponse($response, data_get($response, 'Id'));
+        } catch (Exception $exception) {
+            
+            $this->failed($this->makePrettyException($exception));
         }
-
-        $response = json_decode($response, true);
-
-        $this->saveResponse($response, data_get($response, 'Id'));
     }
 
     protected function setRequest()

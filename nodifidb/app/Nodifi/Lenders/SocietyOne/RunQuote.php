@@ -11,7 +11,7 @@ class RunQuote extends BaseApi
 {
     use SocietyOne;
 
-    private $endpoint = 'get-rate-estimate';
+    public string $endpoint = 'get-rate-estimate';
 
     const CONFIG_PATH_WINDOWS = 'resources\files\lookup\lenders\SocietyOne';
     const CONFIG_PATH_LINUX = 'resources/files/lookup/lenders/SocietyOne';

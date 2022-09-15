@@ -27,26 +27,37 @@ use Illuminate\Support\Facades\Mail;
  */
 class LenderSubmitServiceTest extends TenantedTestCase
 {
-
-    /** @test */
-    public function it_will_send_an_email_if_has_an_error_in_pre_load_api()
+    
+    /** 
+     * @test
+     * @dataProvider lenderProvider 
+     */
+    public function it_will_send_an_email_if_has_an_error_in_pre_load_api(string $lender, string $withLender, string $applicationType)
     {
         Mail::fake();
 
         Event::fake(TriggeredService::class);
-
-        /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->states([
+        
+        $states = [
             'target-assister',
             'with-flowStatuses',
-            'with-loan-selected-lender-society-one',
-        ])->create();
+            $withLender
+        ];
+
+        if ($lender == 'api-personal-plenti') {
+            collect($states)->push($applicationType);
+        }
+
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')->states($states)->create();
+
+        $application->loan->update(['selected_lender_quote_algorithm_slug' => $lender]);
 
         $response = $this
             ->postJson(route('run-service', 'lender-submit'), [
                 'data' => [
                     'application' => $application->guid,
-                    'lender' => 'api-personal-society-one',
+                    'lender' => $lender,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()
@@ -68,6 +79,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
             $this->assertNull($application->submitted_to_lender_date);
         });
     }
+    
 
     /** @test */
     public function submit_is_sync_when_target_is_assister()
@@ -614,7 +626,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         });
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->state([
+        $application = FactoryHelpers::factory('applications')->states([
             'with-loan-selected-lender-now-finance',
             'with-flowStatuses'
         ])->create();
@@ -627,7 +639,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')));
 
-        dd($response->getContent());
+        // dd($response->getContent());
 
         tap($application->fresh(), function (Application $application) {
             EnumAssertions::assertSameEnum(ApplicationTarget::lender(), $application->target);
@@ -963,5 +975,12 @@ class LenderSubmitServiceTest extends TenantedTestCase
 
             $this->assertTrue(Date::today()->isSameDay($application->submitted_to_lender_date));
         });
+    }
+
+    public function lenderProvider(): iterable
+    {
+        yield 'Now Finance' => ['api-personal-now-finance', 'with-loan-selected-lender-now-finance', ''];
+        yield 'Plenti'      => ['api-personal-plenti', 'with-loan-selected-lender-plenti', 'consumer-individual'];
+        yield 'Society One' => ['api-personal-society-one', 'with-loan-selected-lender-society-one', ''];
     }
 }

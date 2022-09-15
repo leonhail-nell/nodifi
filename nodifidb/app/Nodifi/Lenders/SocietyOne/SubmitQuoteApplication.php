@@ -15,7 +15,7 @@ class SubmitQuoteApplication extends BaseApi
     use SocietyOne;
 
     private $request;
-    public $endpoint = 'get-quote';
+    public string $endpoint = 'get-quote';
 
     protected function runLender()
     {
@@ -27,18 +27,9 @@ class SubmitQuoteApplication extends BaseApi
 
             $response = $this->post($this->request, $this->endpoint);
 
-            // if (is_array($response)) {
-
-            //     $this->failed($response['message']);
-
-            //     return;
-            // }
-
             return json_decode($response, true);
             
         } catch (Exception $exception) {
-
-            Log::error($this->makePrettyException($exception));
             
             $this->failed($this->makePrettyException($exception));
 
