@@ -23,16 +23,24 @@ class SchemaHelpers
 
     private static function getCustomFieldFormat($value, $type)
     {
+        
+        /**
+         * 
+         * date formats
+         * ------------
+         * Without this dateFieldFormat function, the date formats listed below 
+         * will result in a format like this "2022-09-10T14:30:00.000000Z" in the json api responses
+         *
+         */
+
         switch ($type) {
             case 'date':
+            case 'date:Y-m-d':
             case 'datetime':
             case 'timestamp':
             case 'datetime:Y-m-d': // I don't know how to fix this yet, from model $casts
                 $value = $value ? self::dateFieldFormat($type, $value) : null;
                 break;
-            // case 'object':
-            //     $value = $value ? json_decode($value) : null;
-            // break;
         }
 
         return $value;
@@ -40,7 +48,7 @@ class SchemaHelpers
 
     private static function dateFieldFormat($type, $value)
     {
-        $format = in_array($type, ['date', 'datetime:Y-m-d']) ? 'Y-m-d' : 'Y-m-d H:i:s';
+        $format = in_array($type, ['date', 'date:Y-m-d', 'datetime:Y-m-d']) ? 'Y-m-d' : 'Y-m-d H:i:s';
 
         return Carbon::parse($value)->format($format);
     }

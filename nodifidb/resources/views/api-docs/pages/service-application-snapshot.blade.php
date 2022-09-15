@@ -251,7 +251,7 @@
 						<tr>
 							<td><span class="resource-attribute"><code>servicing</code></span></td>
 							<td><span class="resource-value"><code>json</code></span></td>
-							<td><span class="resource-description">Consist of <code>total-income</code>, <code>total-expenses</code> and <code>total-surplus.</code></span></td>
+							<td><span class="resource-description">Consist of <code>total-income</code>, <code>total-expenses</code>, <code>commitment</code> and <code>total-surplus.</code></span></td>
 						</tr>
 						<tr>
 							<td><span class="resource-attribute"><code>total-income</code></span></td>
@@ -284,9 +284,14 @@
 							<td><span class="resource-description">Sum of all <code>expenses</code> <strong>with</strong> related <code>liabilities</code>.</span></td>
 						</tr>
 						<tr>
+							<td><span class="resource-attribute"><code>commitment</code></span></td>
+							<td><span class="resource-value"><code>string</code></span></td>
+							<td><span class="resource-description">Value of the actual repayment of the new loan amount</span></td>
+						</tr>
+						<tr>
 							<td><span class="resource-attribute"><code>total-surplus</code></span></td>
 							<td><span class="resource-value"><code>string</code></span></td>
-							<td><span class="resource-description">Total incomes of both primary and secondary/spouse applicant.</span></td>
+							<td><span class="resource-description">Difference of <code>loans.actual_monthly_payments</code> and total incomes of both primary and secondary/spouse applicant.</span></td>
 						</tr>
 						<tr>
 							<td><span class="resource-attribute"><code>asset-position</code></span></td>
@@ -315,12 +320,12 @@
 			<br>
 			<h5 id="role-tree"><strong>Role Tree</strong></h5>
 			<div>
-				This is a json <code>data</code> object consisting <code>businesses</code> and <code>people</code> as the primary applicant with included <code>parent-parts</code> and <code>child-parts</code>.
+				This is a json <code>data</code> object consists <code>applications</code> with included <code>businesses</code>, <code>people</code> and <code>parts</code>.
 				<br>
 				<strong>NOTE: </strong>
 				<ul>
-					<li>This is only available when the application is <strong>Commercial</strong>.</li>
-					<li><code>business</code> is <strong>empty</strong> when the application is <strong>Commercial - Sole Trader</strong>.</li>
+					<li>This is available when the application is <strong>Commercial</strong>.</li>
+					<li>This is <strong>NOT</strong> available when the application type is <strong>Commercial - Sole Trader</strong> and <strong>Commercial - PAYG Chattel Mortgage</strong>.</li>
 					<li><code>people</code> can only have related <code>parent-parts</code>.</li>
 				</ul>
 			</div>
@@ -349,9 +354,9 @@
 
 				</p>
 				
-				<p>Response body: ( for Commercial App - Sole Trader )
+				<p>Response body: ( for Commercial App - Sole Trader and PAYG Chattel Mortgage )
 
-					@include('api-docs.resources.services.application-snapshot.response-commercial-sole-trader')
+					@include('api-docs.resources.services.application-snapshot.response-commercial-individual')
 
 				</p>
 

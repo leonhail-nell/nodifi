@@ -8,7 +8,7 @@
         "servicing":{
             "type": "object",
             "additionalProperties": false,
-            "required": ["total-income", "total-expenses", "total-surplus"],
+            "required": ["total-income", "total-expenses", "commitment", "total-surplus"],
             "properties": {
                 "total-income": {
                     "type": "object",
@@ -28,6 +28,10 @@
                             "readOnly": true
                         }
                     }
+                },
+                "commitment": {
+                    "type": ["string", "null"],
+                    "readOnly": true
                 },
                 "total-surplus": {
                     "type": ["string", "null"],
