@@ -41,19 +41,14 @@ class OtherSubmitServiceTest extends TenantedTestCase
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->state('with-loan')->create();
 
-        $data = [
-            'data' => [
-                'application' => $application->guid,
-                'name'        => 'Test Lender',
-                'reference'   => 'A-01234567'
-            ]
-        ];
-
-        $this->postJson(
-            route('run-service', 'other-submit'),
-            $data,
-            $this->authenticateAs($this->resolveActor('admin'))
-        );
+        $this
+            ->postJson(route('run-service', 'other-submit'), [
+                'data' => [
+                    'application' => $application->guid,
+                    'name'        => 'Test Lender',
+                    'reference'   => 'A-01234567',
+                ],
+            ], $this->authenticateAs($this->resolveActor('admin')));
 
         tap($application->refresh()->loan, function (Loan $loan) {
             $this->assertSame('Test Lender', $loan->other_lender_name);
@@ -69,19 +64,14 @@ class OtherSubmitServiceTest extends TenantedTestCase
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->state('with-loan')->create();
 
-        $data = [
-            'data' => [
-                'application' => $application->guid,
-                'name'        => 'Test Lender',
-                'reference'   => 'A-01234567'
-            ]
-        ];
-
-        $this->postJson(
-            route('run-service', 'other-submit'),
-            $data,
-            $this->authenticateAs($this->resolveActor('admin'))
-        );
+        $this
+            ->postJson(route('run-service', 'other-submit'), [
+                'data' => [
+                    'application' => $application->guid,
+                    'name'        => 'Test Lender',
+                    'reference'   => 'A-01234567',
+                ],
+            ], $this->authenticateAs($this->resolveActor('admin')));
 
         tap($application->refresh(), function (Application $application) {
             $this->assertTrue(optional($application->target)->isOther());
@@ -99,20 +89,16 @@ class OtherSubmitServiceTest extends TenantedTestCase
             'target' => 'Assister'
         ]);
 
-        $data = [
-            'data' => [
-                'application' => $application->guid,
-                'name'        => 'Test Lender',
-                'reference'   => 'A-01234567'
-            ]
-        ];
-
-        $this->postJson(
-            route('run-service', 'other-submit'),
-            $data,
-            $this->authenticateAs($this->resolveActor('admin'))
-        )->assertStatus(Response::HTTP_UNPROCESSABLE_ENTITY)
-        ->assertJsonValidationErrors(['application']);
+        $this
+            ->postJson(route('run-service', 'other-submit'), [
+                'data' => [
+                    'application' => $application->guid,
+                    'name'        => 'Test Lender',
+                    'reference'   => 'A-01234567',
+                ],
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertStatus(Response::HTTP_UNPROCESSABLE_ENTITY)
+            ->assertJsonValidationErrors(['application']);
     }
 
     /**
@@ -124,28 +110,16 @@ class OtherSubmitServiceTest extends TenantedTestCase
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->state('with-loan')->create();
 
-        $data = [
-            'data' => [
-                'application' => $application->guid,
-                'name'        => 'Test Lender',
-                'reference'   => 'A-01234567'
-            ]
-        ];
-
-        Arr::pull($data, "data.{$field}");
-
-        $this->postJson(
-            route('run-service', 'other-submit'),
-            $data,
-            $this->authenticateAs($this->resolveActor('admin'))
-        )->assertStatus(Response::HTTP_UNPROCESSABLE_ENTITY)
-        ->assertJsonValidationErrors([$field]);
-    }
-
-    public function requiredFieldsProvider(): iterable
-    {
-        yield 'Application GUID' => ['application'];
-        yield 'Name' => ['name'];
+        $this
+            ->postJson(route('run-service', 'other-submit'), [
+                'data' => Arr::except([
+                    'application' => $application->guid,
+                    'name'        => 'Test Lender',
+                    'reference'   => 'A-01234567',
+                ], $field),
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertStatus(Response::HTTP_UNPROCESSABLE_ENTITY)
+            ->assertJsonValidationErrors([$field]);
     }
 
     /** @test */
@@ -158,7 +132,8 @@ class OtherSubmitServiceTest extends TenantedTestCase
             'owner_user_id' => $user->getKey()
         ]);
 
-        $this->postJson(route('run-service', 'other-submit'), [
+        $this
+            ->postJson(route('run-service', 'other-submit'), [
                 'data' => [
                     'application' => $application->guid,
                     'name' => 'Test Lender',
@@ -167,4 +142,4 @@ class OtherSubmitServiceTest extends TenantedTestCase
             ], $this->authenticateAs($this->resolveActor('user')))
             ->assertStatus(Response::HTTP_FORBIDDEN);
     }
-}
+
