@@ -740,7 +740,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
             ->postJson(route('run-service', 'assister-submit'), [
                 'data' => [
                     'application' => $application->guid,
-                    'set-target-only' => 1
+                    'set-target-only' => 1,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertStatus(200);
@@ -760,7 +760,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
             ->postJson(route('run-service', 'assister-submit'), [
                 'data' => [
                     'application' => $application->guid,
-                    'set-target-only' => array_rand([0, 2, null])
+                    'set-target-only' => array_rand([0, 2, null]),
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertStatus(422);
@@ -768,8 +768,8 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         Bus::assertNotDispatched(FlowCompleted::class);
     }
 
-     /** @test */
-     public function it_can_submit_an_application_to_an_assister_and_ignore_the_set_target_only_value()
+    /** @test */
+    public function it_can_submit_an_application_to_an_assister_and_ignore_the_set_target_only_value()
     {
         $this->app->bind(MappingService::class, fn ($app, $data) => new FakeMappingService($data));
         $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
