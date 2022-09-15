@@ -14,7 +14,8 @@
                 "app-loan-type",
                 "app-submission-type",
                 "partner-selection",
-                "actual-selection"
+                "actual-selection",
+                "finance-position"
             ],
             "properties": {
                 "primary-applicant": {
@@ -45,6 +46,9 @@
                 },
                 "actual-selection": {
                     "$ref": "./data-keys/actual-selection.json"
+                },
+                "finance-position": {
+                    "$ref": "./data-keys/finance-position.json"
                 }
             }
         }
