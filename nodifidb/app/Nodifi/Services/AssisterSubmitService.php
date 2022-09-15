@@ -24,18 +24,10 @@ class AssisterSubmitService extends ApplicationSubmitService
 
     protected ?Flow $flow;
 
-    public function run()
-    {
-        $this->runService();
-        $this->serviceTriggered();
-
-        return true;
-    }
-
     protected function validate()
     {
         if ($this->shouldSetTargetOnly()) {
-            Validator::make($this->data, [
+            Validator::make($this->data('data'), [
                 'application' => [
                     'required',
                     Rule::exists(Application::class, 'guid'),
@@ -129,8 +121,8 @@ class AssisterSubmitService extends ApplicationSubmitService
         }
 
         Log::info('Application submitted', [
-            'target' => data_get($this->data, 'target'),
-            'request' => $this->data,
+            'target' => $this->data('data.target'),
+            'request' => $this->data(),
         ]);
     }
 

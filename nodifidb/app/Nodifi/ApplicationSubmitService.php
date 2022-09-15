@@ -15,8 +15,6 @@ abstract class ApplicationSubmitService extends Service
 {
     public ?Application $application;
 
-    public array $data;
-
     abstract protected function qualify();
 
     abstract protected function submit();
@@ -44,7 +42,7 @@ abstract class ApplicationSubmitService extends Service
 
     protected function validate()
     {
-        Validator::make($this->data, [
+        Validator::make($this->data('data'), [
             'application' => [
                 'required',
                 Rule::exists(Application::class, 'guid'),
@@ -72,8 +70,6 @@ abstract class ApplicationSubmitService extends Service
 
     private function setTarget()
     {
-        $this->data = $this->data('data');
-
-        return data_set($this->data, 'target', ucfirst(current(explode('-', $this->name))));
+        return data_set($this->data, 'data.target', ucfirst(current(explode('-', $this->name))));
     }
 }
