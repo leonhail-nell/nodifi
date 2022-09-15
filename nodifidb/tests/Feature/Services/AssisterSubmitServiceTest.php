@@ -787,7 +787,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
                     'application' => $application->guid,
                     'assister' => 'nodifi-referral-hub',
                     'flow' => $application->flowStatuses->first()->flow->slug,
-                    'set-target-only' => 1
+                    'set-target-only' => 0,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk();
@@ -815,6 +815,4 @@ class AssisterSubmitServiceTest extends TenantedTestCase
             EnumAssertions::assertSameEnum(ApplicationStage::applicationReview(), $application->stage);
         });
     }
-
-    
 }
