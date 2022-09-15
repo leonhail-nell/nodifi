@@ -3,6 +3,7 @@
 namespace App\Nodifi\Services;
 
 use App\Jobs\Salesforce\FlowCompleted;
+use App\Models\Application\Application;
 use App\Models\Application\Assister;
 use App\Models\Application\AssisterSubmission;
 use App\Models\Flex\Flow;
@@ -11,6 +12,9 @@ use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Enum\Values\Form;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rule;
 
 class AssisterSubmitService extends ApplicationSubmitService
 {
@@ -18,23 +22,37 @@ class AssisterSubmitService extends ApplicationSubmitService
 
     protected $dispatchEvent = true;
 
-    private bool $isAssisterSubmitToSetTargetOnly = false;
-
     protected ?Flow $flow;
 
-    public function run() {
-        $this->isAssisterSubmitToSetTargetOnly = $this->isQualifiedToSetTargetOnly();
-        // update the base class to process target only ignore other process
-        $this->setProcessToTargetOnly($this->isAssisterSubmitToSetTargetOnly);
-
+    public function run()
+    {
         $this->runService();
         $this->serviceTriggered();
+
         return true;
+    }
+
+    protected function validate()
+    {
+        if ($this->shouldSetTargetOnly()) {
+            Validator::make($this->data, [
+                'application' => [
+                    'required',
+                    Rule::exists(Application::class, 'guid'),
+                ],
+            ])->validate();
+
+            return $this;
+        }
+
+        return parent::validate();
     }
 
     protected function qualify()
     {
-        if ($this->isAssisterSubmitToSetTargetOnly) return;
+        if ($this->shouldSetTargetOnly()) {
+            return;
+        }
 
         abort_if(
             is_null($this->getApplicableFlow($this->application)),
@@ -60,12 +78,16 @@ class AssisterSubmitService extends ApplicationSubmitService
 
     protected function submit(): void
     {
-       
-        if ($this->isAssisterSubmitToSetTargetOnly) {
+        if ($this->shouldSetTargetOnly()) {
             $this->application->forceFill([
-                'target' => ApplicationTarget::assister()
+                'target' => ApplicationTarget::assister(),
+            ])->save();
+
+            Log::info('Application target updated', [
+                'application' => $this->application->guid,
+                'target' => ApplicationTarget::assister()->value,
             ]);
-            $this->application->save();     
+
             return;
         }
 
@@ -105,6 +127,11 @@ class AssisterSubmitService extends ApplicationSubmitService
                 $user->token()->client->id ?? null
             );
         }
+
+        Log::info('Application submitted', [
+            'target' => data_get($this->data, 'target'),
+            'request' => $this->data,
+        ]);
     }
 
     private function getApplicableFlow(): ?Flow
@@ -139,7 +166,8 @@ class AssisterSubmitService extends ApplicationSubmitService
         return $this->application->assisterSubmissions->contains('active', 1);
     }
 
-    private function isQualifiedToSetTargetOnly() {
-        return count($this->data('data')) == 2 && $this->data('data.set-target-only') == 1 && !empty($this->data('data.application'));
+    private function shouldSetTargetOnly(): bool
+    {
+        return $this->data('data.set-target-only') == 1;
     }
 }
