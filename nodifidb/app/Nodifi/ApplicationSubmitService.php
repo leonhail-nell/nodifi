@@ -8,12 +8,17 @@ use App\Models\Application\Assister;
 use App\Models\Application\LenderQuoteAlgorithm;
 use App\Models\Flex\Flow;
 use App\Nodifi\Enum\Values\ApplicationTarget;
+use App\Nodifi\Lenders\Credentials\Credentials;
+use App\Nodifi\Lenders\Credentials\Exceptions\CredentialsException;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Validator as ValidationValidator;
 
 abstract class ApplicationSubmitService extends Service
 {
     public ?Application $application;
+
+    public ?Credentials $credentials;
 
     abstract protected function qualify();
 
@@ -24,10 +29,6 @@ abstract class ApplicationSubmitService extends Service
         $this->setTarget();
 
         $this->validate();
-
-        $this->application = Resources::getModel('applications')
-            ->with('assisterSubmissions', 'leads')
-            ->guid($this->data('data.application'));
 
         abort_unless(
             $this->application->accessible('update'),
@@ -63,7 +64,13 @@ abstract class ApplicationSubmitService extends Service
                 'required_if:target,'.ApplicationTarget::lender()->value,
                 Rule::exists(LenderQuoteAlgorithm::class, 'slug'),
             ],
-        ])->validate();
+        ])->after(function (ValidationValidator $validator) {
+            if ($validator->errors()->isEmpty()) {
+                $this->setApplication();
+
+                $this->validateLenderCredentials($validator);
+            }
+        })->validate();
 
         return $this;
     }
@@ -71,5 +78,26 @@ abstract class ApplicationSubmitService extends Service
     private function setTarget()
     {
         return data_set($this->data, 'data.target', ucfirst(current(explode('-', $this->name))));
+    }
+
+    private function setApplication(): void
+    {
+        $this->application = Resources::getModel('applications')
+             ->with([
+                 'assisterSubmissions',
+                 'leads',
+                 'loan.selectedLenderQuoteAlgorithm.lenderSubmissionConnectorType',
+                 'owner.ownedConnectors.type',
+             ])
+             ->guid($this->data('data.application'));
+    }
+
+    private function validateLenderCredentials(ValidationValidator $validator): void
+    {
+        try {
+            $this->credentials = Credentials::forApplication($this->application);
+        } catch (CredentialsException $e) {
+            $validator->errors()->add('application', $e->getMessage());
+        }
     }
 }
