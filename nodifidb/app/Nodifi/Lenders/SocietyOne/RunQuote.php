@@ -4,6 +4,7 @@ namespace App\Nodifi\Lenders\SocietyOne;
 
 use App\Http\Helpers\CommonHelpers;
 use App\Nodifi\Lenders\BaseApi;
+use App\Nodifi\Lenders\Credentials\Credentials;
 use App\Nodifi\Lenders\Traits\SocietyOne;
 use Illuminate\Support\Facades\Log;
 
@@ -51,13 +52,16 @@ class RunQuote extends BaseApi
 
     protected function setRequest()
     {
+        /** @var \App\Nodifi\Lenders\Credentials\SocietyOne $credentials */
+        $credentials = Credentials::forApplication($this->application);
+
         $this->request = [
             'headers' => [
                 'Content-Type' => 'application/json',
                 'Accept' => 'application/json',
-                'x-aggregator-id' => config('services.society-one.aggregator-id'),
-                'x-broker-id' => config('services.society-one.broker-id'),
-                'x-api-key' => config('services.society-one.api-key'),
+                'x-aggregator-id' => $credentials->aggregatorId,
+                'x-broker-id' => $credentials->brokerId,
+                'x-api-key' => $credentials->apiKey,
             ],
             'body' => json_encode($this->payload),
         ];
