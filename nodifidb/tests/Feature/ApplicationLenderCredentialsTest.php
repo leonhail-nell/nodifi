@@ -212,15 +212,6 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
             'connector-submission-personal-now-finance',
         ];
 
-        yield 'Plenti - Asset' => [
-            'plenti',
-            ['partner-id' => 'connector partner asset id'],
-            'with-loan-selected-lender-plenti-asset',
-            PlentiAsset::class,
-            ['partnerId' => 'connector partner asset id'],
-            'connector-submission-asset-plenti',
-        ];
-
         yield 'Plenti - Personal' => [
             'plenti',
             ['partner-id' => 'connector partner personal id'],
