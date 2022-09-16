@@ -8,7 +8,6 @@ use App\Models\Application\Assister;
 use App\Models\Application\LenderQuoteAlgorithm;
 use App\Models\Flex\Flow;
 use App\Nodifi\Enum\Values\ApplicationTarget;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 
@@ -16,19 +15,19 @@ abstract class ApplicationSubmitService extends Service
 {
     public ?Application $application;
 
-    public array $data;
-
     abstract protected function qualify();
 
     abstract protected function submit();
 
     protected function runService()
     {
+        $this->setTarget();
+
         $this->validate();
 
         $this->application = Resources::getModel('applications')
-             ->with('assisterSubmissions', 'leads')
-             ->guid($this->data('data.application'));
+            ->with('assisterSubmissions', 'leads')
+            ->guid($this->data('data.application'));
 
         abort_unless(
             $this->application->accessible('update'),
@@ -39,25 +38,18 @@ abstract class ApplicationSubmitService extends Service
         $this->qualify();
 
         $this->submit();
-
-        Log::info('Application submitted', [
-            'target' => data_get($this->data, 'target'),
-            'request' => $this->data,
-        ]);
     }
 
     protected function validate()
     {
-        $this->setTarget();
-
-        Validator::make($this->data, [
+        Validator::make($this->data('data'), [
             'application' => [
                 'required',
                 Rule::exists(Application::class, 'guid'),
             ],
             'target' => [
                 'required',
-                'rule' => 'in:'.implode(',', ApplicationTarget::toValues()),
+                'rule' => Rule::in(ApplicationTarget::toValues()),
             ],
             'assister' => [
                 'required_if:target,'.ApplicationTarget::assister()->value,
@@ -78,8 +70,6 @@ abstract class ApplicationSubmitService extends Service
 
     private function setTarget()
     {
-        $this->data = $this->data('data');
-
-        return data_set($this->data, 'target', ucfirst(current(explode('-', $this->name))));
+        return data_set($this->data, 'data.target', ucfirst(current(explode('-', $this->name))));
     }
 }
