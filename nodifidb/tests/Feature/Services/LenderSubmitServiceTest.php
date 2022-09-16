@@ -24,6 +24,7 @@ use Tests\TenantedTestCase;
  * @group Services
  * @group ApplicationSubmitService
  * @group LenderSubmit
+ * @group LenderConnectors
  */
 class LenderSubmitServiceTest extends TenantedTestCase
 {
