@@ -13,24 +13,31 @@ use Tests\TenantedTestCase;
 
 class LenderFlowServiceTest extends TenantedTestCase
 {
-    /** @test */
-    public function it_resolves_the_application_lender_flow_when_credentials_exist()
-    {
+    /**
+     * @test
+     * @dataProvider lenderFlowProvider
+     */
+    public function it_resolves_the_application_lender_flow_when_credentials_exist(
+        array $settings,
+        string $state,
+        string $connectorType,
+        string $flow
+    ) {
         Event::fake(TriggeredService::class);
 
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->states([
             'owned',
             'target-lender',
-            'with-loan-selected-lender-now-finance',
+            $state,
         ])->create();
 
         tap($application->owner->ownedConnectors()->create([
             'active' => true,
-            'settings' => ['token-key' => 'the user token key'],
-        ]), function (Connector $connector) {
+            'settings' => $settings,
+        ]), function (Connector $connector) use ($connectorType) {
             $connector->type()->associate(
-                ConnectorType::firstWhere('slug', ConnectorType::NOW_FINANCE)
+                ConnectorType::firstWhere('slug', $connectorType)
             )->save();
         });
 
@@ -42,7 +49,7 @@ class LenderFlowServiceTest extends TenantedTestCase
             ])
             ->assertOk()
             ->assertJsonFragment([
-                'flow' => 'lender-submission-now-finance',
+                'flow' => $flow,
             ]);
 
         Event::assertDispatched(
@@ -244,5 +251,29 @@ class LenderFlowServiceTest extends TenantedTestCase
             ->assertForbidden();
 
         Event::assertNotDispatched(TriggeredService::class);
+    }
+
+    public function lenderFlowProvider(): iterable
+    {
+        yield 'Now Finance' => [
+            ['token-key' => 'connector token key'],
+            'with-loan-selected-lender-now-finance',
+            'connector-submission-personal-now-finance',
+            'lender-submission-now-finance',
+        ];
+
+        yield 'Plenti - Personal' => [
+            ['partner-id' => 'connector partner personal id'],
+            'with-loan-selected-lender-plenti-personal',
+            'connector-submission-personal-plenti',
+            'lender-submission-plenti',
+        ];
+
+        yield 'Society One' => [
+            ['aggregator-id' => 'connector aggregator id', 'broker-id' => 'connector broker id', 'api-key' => 'connector api key'],
+            'with-loan-selected-lender-society-one',
+            'connector-submission-personal-society-one',
+            'lender-submission-society-one',
+        ];
     }
 }
