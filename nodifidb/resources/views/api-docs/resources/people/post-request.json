@@ -32,7 +32,7 @@
             "visa": "457",
             "lender-plenti-residency" : "auPermanentResident",
             "lender-society-one-visa-status": "Australian Citizen",
-            "lender-plenti-forsee-repayment" : 10
+            "lender-plenti-forsee-repayment" : 1
         },
         "relationships": {
             "application": {

@@ -14,7 +14,7 @@ class AddLenderPlentiForseeRepaymentColumnInPeopleTable extends Migration
     public function up()
     {
         Schema::table('people', function (Blueprint $table) {
-            $table->tinyInteger('lender_plenti_forsee_repayment')->after('position_on_card')->nullable();
+            $table->tinyInteger('lender_plenti_forsee_repayment')->after('position_on_card')->default(0)->nullable();
         });
     }
 }
