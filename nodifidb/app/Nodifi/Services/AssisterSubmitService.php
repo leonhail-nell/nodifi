@@ -3,6 +3,7 @@
 namespace App\Nodifi\Services;
 
 use App\Jobs\Salesforce\FlowCompleted;
+use App\Models\Application\Application;
 use App\Models\Application\Assister;
 use App\Models\Application\AssisterSubmission;
 use App\Models\Flex\Flow;
@@ -11,6 +12,9 @@ use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Enum\Values\Form;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rule;
 
 class AssisterSubmitService extends ApplicationSubmitService
 {
@@ -20,8 +24,28 @@ class AssisterSubmitService extends ApplicationSubmitService
 
     protected ?Flow $flow;
 
+    protected function validate()
+    {
+        if ($this->shouldSetTargetOnly()) {
+            Validator::make($this->data('data'), [
+                'application' => [
+                    'required',
+                    Rule::exists(Application::class, 'guid'),
+                ],
+            ])->validate();
+
+            return $this;
+        }
+
+        return parent::validate();
+    }
+
     protected function qualify()
     {
+        if ($this->shouldSetTargetOnly()) {
+            return;
+        }
+
         abort_if(
             is_null($this->getApplicableFlow($this->application)),
             422,
@@ -46,6 +70,19 @@ class AssisterSubmitService extends ApplicationSubmitService
 
     protected function submit(): void
     {
+        if ($this->shouldSetTargetOnly()) {
+            $this->application->forceFill([
+                'target' => ApplicationTarget::assister(),
+            ])->save();
+
+            Log::info('Application target updated', [
+                'application' => $this->application->guid,
+                'target' => ApplicationTarget::assister()->value,
+            ]);
+
+            return;
+        }
+
         $this->application->forceFill([
             'target' => ApplicationTarget::assister(),
             'status' => ApplicationStatus::draft(),
@@ -82,6 +119,11 @@ class AssisterSubmitService extends ApplicationSubmitService
                 $user->token()->client->id ?? null
             );
         }
+
+        Log::info('Application submitted', [
+            'target' => $this->data('data.target'),
+            'request' => $this->data(),
+        ]);
     }
 
     private function getApplicableFlow(): ?Flow
@@ -114,5 +156,10 @@ class AssisterSubmitService extends ApplicationSubmitService
         }
 
         return $this->application->assisterSubmissions->contains('active', 1);
+    }
+
+    private function shouldSetTargetOnly(): bool
+    {
+        return $this->data('data.set-target-only') == 1;
     }
 }

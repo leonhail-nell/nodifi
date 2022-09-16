@@ -37,7 +37,7 @@ abstract class Service
      *
      * * Data needed for the service
      */
-    private $data;
+    protected $data;
 
     /**
      * @var bool
