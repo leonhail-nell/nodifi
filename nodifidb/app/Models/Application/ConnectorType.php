@@ -17,7 +17,6 @@ class ConnectorType extends Model
 
     protected $fillable = [
         'description',
-        'lender_quote_algorithm_slug',
         'name',
         'slug',
     ];
@@ -37,9 +36,9 @@ class ConnectorType extends Model
     {
         $lenderQuoteAlgorithm = $lenderQuoteAlgorithm instanceof LenderQuoteAlgorithm
             ? $lenderQuoteAlgorithm
-            : LenderQuoteAlgorithm::make(['slug' => $lenderQuoteAlgorithm]);
+            : LenderQuoteAlgorithm::firstWhere('slug', $lenderQuoteAlgorithm);
 
-        return static::firstWhere('lender_quote_algorithm_slug', $lenderQuoteAlgorithm->slug);
+        return $lenderQuoteAlgorithm->lenderSubmissionConnectorType ?? null;
     }
 
     public function scopeActive(Builder $query): void

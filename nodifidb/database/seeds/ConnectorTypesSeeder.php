@@ -12,45 +12,47 @@ class ConnectorTypesSeeder extends Seeder
             ConnectorType::updateOrCreate(Arr::only($record, [
                 'id',
                 'slug',
-            ]), Arr::only($record, [
-                'description',
-                'lender_quote_algorithm_slug',
-                'name',
+            ]), Arr::except($record, [
+                'id',
+                'slug',
             ]));
         });
     }
 
-    private function data(): Collection
+    protected function data(): Collection
     {
         return collect([
             [
                 'id' => 1,
                 'slug' => 'connector-submission-personal-now-finance',
-                'lender_quote_algorithm_slug' => 'api-personal-now-finance',
+                'lender_submission_flow_slug' => 'lender-submission-now-finance',
                 'name' => 'Now Finance Submission - Personal',
                 'description' => 'Submit a Now Finance personal finance application',
+                'active' => true,
             ],
             [
                 'id' => 2,
                 'slug' => 'connector-submission-asset-plenti',
-                'lender_quote_algorithm_slug' => 'api-asset-plenti',
+                'lender_submission_flow_slug' => 'lender-submission-plenti',
                 'name' => 'Plenti Submission - Asset',
                 'description' => 'Submit a Plenti asset finance application',
+                'active' => true,
             ],
-
             [
                 'id' => 3,
                 'slug' => 'connector-submission-personal-plenti',
-                'lender_quote_algorithm_slug' => 'api-personal-plenti',
+                'lender_submission_flow_slug' => 'lender-submission-plenti',
                 'name' => 'Plenti Submission - Personal',
                 'description' => 'Submit a Plenti personal finance application',
+                'active' => true,
             ],
             [
                 'id' => 4,
                 'slug' => 'connector-submission-personal-society-one',
-                'lender_quote_algorithm_slug' => 'api-personal-society-one',
+                'lender_submission_flow_slug' => 'lender-submission-society-one',
                 'name' => 'Society One Submission - Personal',
                 'description' => 'Submit a Society One personal finance application',
+                'active' => true,
             ],
         ]);
     }

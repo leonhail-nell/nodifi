@@ -7,10 +7,10 @@ use Faker\Generator as Faker;
 
 $factory->define(ConnectorType::class, function (Faker $faker) {
     return [
-        'slug' => $faker->unique()->slug(),
-        'lender_quote_algorithm_slug' => $faker->unique()->slug(),
         'name' => $faker->word(),
         'description' => $faker->sentence(),
+        'slug' => $faker->unique()->slug(),
+        'lender_submission_flow_slug' => $faker->unique()->slug(),
     ];
 });
 
