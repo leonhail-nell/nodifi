@@ -3,6 +3,7 @@
 namespace App\Models\Application;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Loan extends Model
 {
@@ -215,6 +216,11 @@ class Loan extends Model
     public function kind()
     {
         return $this->belongsTo('\App\Models\Application\Kind');
+    }
+
+    public function selectedLenderQuoteAlgorithm(): BelongsTo
+    {
+        return $this->belongsTo(LenderQuoteAlgorithm::class, 'selected_lender_quote_algorithm_slug', 'slug');
     }
 
     /**
