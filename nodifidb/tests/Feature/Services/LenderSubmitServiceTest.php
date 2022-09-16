@@ -12,10 +12,13 @@ use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Enum\Values\LenderSubmissionStatus;
 use App\Nodifi\Lenders\NowFinance\SubmitApplication;
+use GuzzleHttp\Client;
+use GuzzleHttp\Psr7\Response;
 use Illuminate\Foundation\Testing\TestResponse;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Event;
+use Mockery\MockInterface;
 use Spatie\Enum\Phpunit\EnumAssertions;
 use Tests\Concerns\FactoryHelpers;
 use Tests\Fakes\Nodifi\Lenders\SubmitApplication as FakeSubmitApplication;
@@ -59,6 +62,14 @@ class LenderSubmitServiceTest extends TenantedTestCase
         Date::setTestNow('2022-08-29');
 
         Event::fake(TriggeredService::class);
+
+        $this->mock(Client::class, function (MockInterface $mock) {
+            $mock->shouldReceive('request')->once()->with('POST', 'https://localhost/test-endpoint', [
+                'body' => [
+                    'token_key' => 'lender submit token key',
+                ],
+            ])->andReturn(new Response(200, [], 'OK'));
+        });
 
         $this->app->bind(SubmitApplication::class, function ($app, $parameters) {
             return new FakeSubmitApplication($parameters['application'], $parameters['lenderSlug']);
