@@ -7,29 +7,14 @@ use Exception;
 
 class CredentialsException extends Exception
 {
-    public static function noDefaults(string $slug): self
-    {
-        return new static("There are no default credentials for `{$slug}`.");
-    }
-
-    public static function unassociatedType(): self
-    {
-        return new static('The connector does not have an associated type');
-    }
-
-    public static function unhandledType(ConnectorType $type): self
-    {
-        return new static("There is no credential for `{$type->slug}`.");
-    }
-
     public static function noActiveCredentials(): self
     {
         return new static('No active credentials for the selected lender.');
     }
 
-    public static function undefinedProperty(string $property, string $class): self
+    public static function noDefaults(string $slug): self
     {
-        return new static("The property `{$property}` does not exist on `{$class}`.");
+        return new static("There are no default credentials for `{$slug}`.");
     }
 
     public static function noDirectAccess(): self
@@ -40,5 +25,25 @@ class CredentialsException extends Exception
     public static function noDynamicProperties(): self
     {
         return new static('Setting of dynamic credential properties is disallowed.');
+    }
+
+    public static function undefinedProperty(string $property, string $class): self
+    {
+        return new static("The property `{$property}` does not exist on `{$class}`.");
+    }
+
+    public static function unassociatedType(): self
+    {
+        return new static('The connector does not have an associated type');
+    }
+
+    public static function unhandledConnectorType(ConnectorType $type): self
+    {
+        return new static("There is no credential for connector type `{$type->slug}`.");
+    }
+
+    public static function unhandledLenderQuoteAlgorithm(string $slug): self
+    {
+        return new static("There is no credential for lender quote algorithm `{$slug}`.");
     }
 }
