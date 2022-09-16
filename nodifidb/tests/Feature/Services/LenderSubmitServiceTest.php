@@ -5,6 +5,7 @@ namespace Tests\Feature\Services;
 use App\Events\Services\TriggeredService;
 use App\Jobs\LenderSubmitApplication;
 use App\Models\Application\Application;
+use App\Models\Application\ConnectorType;
 use App\Models\Application\LenderSubmission;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
@@ -28,6 +29,30 @@ use Tests\TenantedTestCase;
  */
 class LenderSubmitServiceTest extends TenantedTestCase
 {
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        config([
+            'services' => [
+                'now-finance' => [
+                    'token-key' => 'lender submit token key',
+                ],
+
+                'plenti' => [
+                    'partner-personal-id' => 'lender submit partner personal id',
+                    'partner-asset-id' => 'lender submit partner asset id',
+                ],
+
+                'society-one' => [
+                    'aggregator-id' => 'lender submit aggregator id',
+                    'broker-id' => 'lender submit broker id',
+                    'api-key' => 'lender submit api key',
+                ],
+            ],
+        ]);
+    }
+
     /** @test */
     public function submit_is_sync_when_target_is_assister()
     {
@@ -82,9 +107,19 @@ class LenderSubmitServiceTest extends TenantedTestCase
 
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->states([
+            'owned',
             'target-lender',
             'with-loan-selected-lender-now-finance',
         ])->create();
+
+        $application->owner->ownedConnectors()->forceCreate([
+            'owner_user_id' => $application->owner->id,
+            'connector_type_id' => ConnectorType::where('slug', ConnectorType::NOW_FINANCE)->value('id'),
+            'active' => true,
+            'settings' => [
+                'token-key' => 'the user token key',
+            ],
+        ]);
 
         $message = $this
             ->postJson(route('run-service', 'lender-submit'), [
@@ -128,9 +163,19 @@ class LenderSubmitServiceTest extends TenantedTestCase
 
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->states([
+            'owned',
             'with-loan-selected-lender-now-finance',
             'with-inactive-lenderSubmissions-now-finance',
         ])->create();
+
+        $application->owner->ownedConnectors()->forceCreate([
+            'owner_user_id' => $application->owner->id,
+            'connector_type_id' => ConnectorType::where('slug', ConnectorType::NOW_FINANCE)->value('id'),
+            'active' => true,
+            'settings' => [
+                'token-key' => 'the user token key',
+            ],
+        ]);
 
         $this
             ->postJson(route('run-service', 'lender-submit'), [
@@ -170,9 +215,19 @@ class LenderSubmitServiceTest extends TenantedTestCase
 
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->states([
+            'owned',
             'with-loan-selected-lender-now-finance',
             'with-active-lenderSubmissions-now-finance',
         ])->create();
+
+        $application->owner->ownedConnectors()->forceCreate([
+            'owner_user_id' => $application->owner->id,
+            'connector_type_id' => ConnectorType::where('slug', ConnectorType::NOW_FINANCE)->value('id'),
+            'active' => true,
+            'settings' => [
+                'token-key' => 'the user token key',
+            ],
+        ]);
 
         $existingLenderSubmission = $application->lenderSubmissions()->first();
 
@@ -203,9 +258,19 @@ class LenderSubmitServiceTest extends TenantedTestCase
 
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->states([
+            'owned',
             'with-loan-selected-lender-now-finance',
             'with-active-lenderSubmissions-now-finance',
         ])->create();
+
+        $application->owner->ownedConnectors()->forceCreate([
+            'owner_user_id' => $application->owner->id,
+            'connector_type_id' => ConnectorType::where('slug', ConnectorType::NOW_FINANCE)->value('id'),
+            'active' => true,
+            'settings' => [
+                'token-key' => 'the user token key',
+            ],
+        ]);
 
         $this
             ->postJson(route('run-service', 'lender-submit'), [
@@ -343,7 +408,19 @@ class LenderSubmitServiceTest extends TenantedTestCase
         Bus::fake(LenderSubmitApplication::class);
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->state('with-loan-selected-lender-now-finance')->create();
+        $application = FactoryHelpers::factory('applications')->states([
+            'owned',
+            'with-loan-selected-lender-now-finance',
+        ])->create();
+
+        $application->owner->ownedConnectors()->forceCreate([
+            'owner_user_id' => $application->owner->id,
+            'connector_type_id' => ConnectorType::where('slug', ConnectorType::NOW_FINANCE)->value('id'),
+            'active' => true,
+            'settings' => [
+                'token-key' => 'the user token key',
+            ],
+        ]);
 
         $this
             ->postJson(route('run-service', 'lender-submit'), [
@@ -374,9 +451,21 @@ class LenderSubmitServiceTest extends TenantedTestCase
         Bus::fake(LenderSubmitApplication::class);
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->state('with-loan-selected-lender-now-finance')->create([
+        $application = FactoryHelpers::factory('applications')->states([
+            'owned',
+            'with-loan-selected-lender-now-finance',
+        ])->create([
             'status' => null,
             'stage' => null,
+        ]);
+
+        $application->owner->ownedConnectors()->forceCreate([
+            'owner_user_id' => $application->owner->id,
+            'connector_type_id' => ConnectorType::where('slug', ConnectorType::NOW_FINANCE)->value('id'),
+            'active' => true,
+            'settings' => [
+                'token-key' => 'the user token key',
+            ],
         ]);
 
         $this
@@ -414,7 +503,19 @@ class LenderSubmitServiceTest extends TenantedTestCase
         });
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->state('with-loan-selected-lender-now-finance')->create();
+        $application = FactoryHelpers::factory('applications')->states([
+            'owned',
+            'with-loan-selected-lender-now-finance',
+        ])->create();
+
+        $application->owner->ownedConnectors()->forceCreate([
+            'owner_user_id' => $application->owner->id,
+            'connector_type_id' => ConnectorType::where('slug', ConnectorType::NOW_FINANCE)->value('id'),
+            'active' => true,
+            'settings' => [
+                'token-key' => 'the user token key',
+            ],
+        ]);
 
         $this
             ->postJson(route('run-service', 'lender-submit'), [
@@ -444,9 +545,19 @@ class LenderSubmitServiceTest extends TenantedTestCase
 
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->states([
+            'owned',
             'with-loan-selected-lender-now-finance',
         ])->create([
             'target' => null,
+        ]);
+
+        $application->owner->ownedConnectors()->forceCreate([
+            'owner_user_id' => $application->owner->id,
+            'connector_type_id' => ConnectorType::where('slug', ConnectorType::NOW_FINANCE)->value('id'),
+            'active' => true,
+            'settings' => [
+                'token-key' => 'the user token key',
+            ],
         ]);
 
         $this
@@ -483,7 +594,9 @@ class LenderSubmitServiceTest extends TenantedTestCase
         Bus::fake(LenderSubmitApplication::class);
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->state('with-loan-selected-lender-now-finance')->create();
+        $application = FactoryHelpers::factory('applications')
+            ->state('with-loan-selected-lender-now-finance')
+            ->create();
 
         $this
             ->postJson(route('run-service', 'lender-submit'), [
@@ -521,6 +634,15 @@ class LenderSubmitServiceTest extends TenantedTestCase
             'with-loan-selected-lender-now-finance',
         ])->create();
 
+        $application->owner->ownedConnectors()->forceCreate([
+            'owner_user_id' => $application->owner->id,
+            'connector_type_id' => ConnectorType::where('slug', ConnectorType::NOW_FINANCE)->value('id'),
+            'active' => true,
+            'settings' => [
+                'token-key' => 'the user token key',
+            ],
+        ]);
+
         $this
             ->postJson(route('run-service', 'lender-submit'), [
                 'data' => [
@@ -548,6 +670,15 @@ class LenderSubmitServiceTest extends TenantedTestCase
             'with-loan-selected-lender-now-finance',
         ])->create();
 
+        $application->owner->ownedConnectors()->forceCreate([
+            'owner_user_id' => $application->owner->id,
+            'connector_type_id' => ConnectorType::where('slug', ConnectorType::NOW_FINANCE)->value('id'),
+            'active' => true,
+            'settings' => [
+                'token-key' => 'the user token key',
+            ],
+        ]);
+
         $this
             ->postJson(route('run-service', 'lender-submit'), [
                 'data' => [
@@ -573,7 +704,21 @@ class LenderSubmitServiceTest extends TenantedTestCase
         });
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->state('with-loan-selected-lender-now-finance')->create();
+        $application = FactoryHelpers::factory('applications')
+            ->states([
+                'owned',
+                'with-loan-selected-lender-now-finance',
+            ])
+            ->create();
+
+        $application->owner->ownedConnectors()->forceCreate([
+            'owner_user_id' => $application->owner->id,
+            'connector_type_id' => ConnectorType::where('slug', ConnectorType::NOW_FINANCE)->value('id'),
+            'active' => true,
+            'settings' => [
+                'token-key' => 'the user token key',
+            ],
+        ]);
 
         $this
             ->postJson(route('run-service', 'lender-submit'), [
@@ -603,9 +748,21 @@ class LenderSubmitServiceTest extends TenantedTestCase
 
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->states([
+            'owned',
             'with-loan-selected-lender-society-one',
             'with-active-lenderSubmissions-now-finance',
         ])->create();
+
+        $application->owner->ownedConnectors()->forceCreate([
+            'owner_user_id' => $application->owner->id,
+            'connector_type_id' => ConnectorType::where('slug', ConnectorType::SOCIETY_ONE)->value('id'),
+            'active' => true,
+            'settings' => [
+                'aggregator-id' => 'the user aggregator id',
+                'broker-id' => 'the user broker id',
+                'api-key' => 'the user api key',
+            ],
+        ]);
 
         $this
             ->postJson(route('run-service', 'lender-submit'), [
@@ -789,9 +946,19 @@ class LenderSubmitServiceTest extends TenantedTestCase
 
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->states([
+            'owned',
             'target-lender',
             'with-loan-selected-lender-now-finance',
         ])->create();
+
+        $application->owner->ownedConnectors()->forceCreate([
+            'owner_user_id' => $application->owner->id,
+            'connector_type_id' => ConnectorType::where('slug', ConnectorType::NOW_FINANCE)->value('id'),
+            'active' => true,
+            'settings' => [
+                'token-key' => 'the user token key',
+            ],
+        ]);
 
         $message = $this
             ->postJson(route('run-service', 'lender-submit'), [
