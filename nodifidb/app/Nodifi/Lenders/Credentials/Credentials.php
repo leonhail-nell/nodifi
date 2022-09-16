@@ -103,12 +103,24 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
      */
     private static function forLenderApplication(Application $application): self
     {
+        $application->load('loan.selectedLenderQuoteAlgorithm.lenderSubmissionConnectorType');
+
+        throw_if(
+            is_null($application->loan->selectedLenderQuoteAlgorithm),
+            CredentialsException::noLenderQuoteAlgorithm()
+        );
+
+        throw_if(
+            is_null($application->loan->selectedLenderQuoteAlgorithm->lenderSubmissionConnectorType),
+            CredentialsException::noAssociatedConnectorType()
+        );
+
         $connector = $application
             ->owner
             ->ownedConnectors
             ->first(function (Connector $connector) use ($application) {
                 return $connector->active === true
-                    && $connector->type->lender_quote_algorithm_slug === $application->loan->selected_lender_quote_algorithm_slug;
+                    && $connector->type->is($application->loan->selectedLenderQuoteAlgorithm->lenderSubmissionConnectorType);
             });
 
         throw_if(
@@ -133,7 +145,7 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
 
         throw_if(
             is_null($class),
-            CredentialsException::unhandledType($connector->type)
+            CredentialsException::unhandledConnectorType($connector->type)
         );
 
         return call_user_func_array([$class, 'make'], [$connector->settings]);

@@ -117,6 +117,50 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
         Credentials::forApplication($application);
     }
 
+    /** @test */
+    public function it_errors_when_there_is_no_selected_lender_quote_algorithm()
+    {
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')
+            ->states('target-lender')
+            ->create();
+
+        $application->loan()->save(
+            FactoryHelpers::factory('loans')->create([
+                'selected_lender_quote_algorithm_slug' => null,
+            ])
+        );
+
+        $this->expectException(CredentialsException::class);
+        $this->expectExceptionMessage(CredentialsException::noLenderQuoteAlgorithm()->getMessage());
+
+        Credentials::forApplication($application);
+    }
+
+    /** @test */
+    public function it_errors_when_the_selected_lender_quote_algorithm_has_no_connector_type()
+    {
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')
+            ->states('target-lender')
+            ->create();
+
+        FactoryHelpers::factory('lender-quote-algorithms')->create([
+            'slug' => 'definitely-exists-without-connector-type',
+        ]);
+
+        $application->loan()->save(
+            FactoryHelpers::factory('loans')->create([
+                'selected_lender_quote_algorithm_slug' => 'definitely-exists-without-connector-type',
+            ])
+        );
+
+        $this->expectException(CredentialsException::class);
+        $this->expectExceptionMessage(CredentialsException::noAssociatedConnectorType()->getMessage());
+
+        Credentials::forApplication($application);
+    }
+
     public function assisterSubmissionProvider(): iterable
     {
         yield 'Now Finance' => [
