@@ -89,8 +89,15 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
 
     /**
      * @test
+     * @dataProvider lenderSubmissionProvider
      */
     public function it_errors_when_there_are_no_active_connectors_for_the_selected_lender(
+        string $lender,
+        array $defaults,
+        string $applicationState,
+        string $credentialsClass,
+        array $resolved,
+        string $connectorSlug
     ) {
         /** @var \App\User $owner */
         $owner = FactoryHelpers::factory('users')->create();
@@ -98,16 +105,14 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
         /** @var \App\Models\Application\Connector $connector */
         $connector = $owner->ownedConnectors()->create([
             'active' => false,
-            'settings' => [
-                'token-key' => 'the owner token key',
-            ],
+            'settings' => $defaults,
         ]);
 
-        $connector->type()->associate(ConnectorType::firstWhere('slug', ConnectorType::NOW_FINANCE))->save();
+        $connector->type()->associate(ConnectorType::firstWhere('slug', $connectorSlug))->save();
 
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')
-            ->states('target-lender', 'with-loan-selected-lender-now-finance')
+            ->states('target-lender', $applicationState)
             ->create();
 
         $application->owner()->associate($owner)->save();
