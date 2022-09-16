@@ -16,6 +16,11 @@ class SubmitApplication extends BaseApi
         $this->success = $success;
     }
 
+    protected function setApiUrl(): void
+    {
+        //
+    }
+
     protected function runLender()
     {
         if (! $this->success) {

@@ -129,7 +129,7 @@ abstract class BaseApi
     /**
      * @throws \RuntimeException
      */
-    private function setApiUrl(): void
+    protected function setApiUrl(): void
     {
         if(blank($this->url = Config::get('services.'.strtolower(str_replace(' ', '-', $this->lender->name)).'.url'))){
             
