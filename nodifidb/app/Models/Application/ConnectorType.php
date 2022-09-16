@@ -16,21 +16,24 @@ class ConnectorType extends Model
     public const SOCIETY_ONE = 'connector-submission-personal-society-one';
 
     protected $fillable = [
-        'description',
         'name',
+        'description',
         'slug',
+        'lender_submission_flow_slug',
+        'active',
     ];
 
     protected $casts = [
         'id' => 'integer',
-        'active' => 'boolean',
-        'description' => 'string',
         'name' => 'string',
+        'description' => 'string',
         'slug' => 'string',
+        'lender_submission_flow_slug' => 'string',
+        'active' => 'boolean',
     ];
 
     /**
-     * @param \App\Models\Application\LenderQuoteAlgorithm|string $lenderQuoteAlgorithm
+     * @param  \App\Models\Application\LenderQuoteAlgorithm|string  $lenderQuoteAlgorithm
      */
     public static function forLenderQuoteAlgorithm($lenderQuoteAlgorithm): ?self
     {

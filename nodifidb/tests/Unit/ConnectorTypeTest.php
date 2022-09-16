@@ -43,6 +43,8 @@ class ConnectorTypeTest extends TenantedTestCase
         $lenderQuoteAlgorithm = FactoryHelpers::factory('lender-quote-algorithms')->create([
             'slug' => 'the-lender-quote-algorithm',
         ]);
+        $lenderQuoteAlgorithm->lenderSubmissionConnectorType()->associate($connectorType)->save();
+
         $this->assertTrue(
             ConnectorType::forLenderQuoteAlgorithm($lenderQuoteAlgorithm)->is($connectorType)
         );
@@ -59,6 +61,8 @@ class ConnectorTypeTest extends TenantedTestCase
         $lenderQuoteAlgorithm = FactoryHelpers::factory('lender-quote-algorithms')->create([
             'slug' => 'the-lender-quote-algorithm',
         ]);
+        $lenderQuoteAlgorithm->lenderSubmissionConnectorType()->associate($connectorType)->save();
+
         $this->assertTrue(
             ConnectorType::forLenderQuoteAlgorithm('the-lender-quote-algorithm')->is($connectorType)
         );
