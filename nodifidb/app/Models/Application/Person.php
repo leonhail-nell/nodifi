@@ -91,7 +91,7 @@ class Person extends Model
         'created_at'                            => 'datetime',
         'updated_at'                            => 'datetime',
         'position_on_card'                      => 'integer',
-        'lender_plenti_forsee_repayment',
+        'lender_plenti_forsee_repayment'        => 'integer',
     ];
 
     // default `type`
