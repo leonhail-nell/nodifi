@@ -68,6 +68,7 @@ $factory->state(Person::class, 'consumer-individual', fn () => [
     'gender' => Gender::male()->value,
     'credit_status' => CreditStatus::noInfringements()->value,
     'comprehensive_credit_score' => '999',
+    'lender_plenti_forsee_repayment' => '10'
 ]);
 
 $factory->state(Person::class, 'primary-person', fn () => [

@@ -1959,4 +1959,16 @@ return [
             'rule' => 'max:1200',
         ],
     ],
+    [
+        'id' => '152',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-33', // lender_plenti_forsee_repayment"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
 ];
