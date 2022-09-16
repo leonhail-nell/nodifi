@@ -10,6 +10,7 @@ use App\Nodifi\Service;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Validator as ValidationValidator;
 
 class LenderFlowService extends Service
 {
@@ -17,13 +18,11 @@ class LenderFlowService extends Service
 
     protected Application $application;
 
+    protected $dispatchEvent = true;
+
     protected function runService()
     {
         $this->validate();
-
-        $this->application = Resources::getModel('applications')
-            ->with('loan')
-            ->firstWhere('guid', $this->data('application'));
 
         abort_unless(
             $this->application->accessible('read'),
@@ -36,7 +35,7 @@ class LenderFlowService extends Service
         }
 
         $this->responseData = [
-            'flow' => $this->resolveFlowGroup(),
+            'flow' => $this->application->loan->selectedLenderQuoteAlgorithm->lenderSubmissionConnectorType->lender_submission_flow_slug,
         ];
     }
 
@@ -47,7 +46,18 @@ class LenderFlowService extends Service
                 'required',
                 Rule::exists('applications', 'guid'),
             ],
-        ])->validate();
+        ])->after(function (ValidationValidator $validator) {
+            $this->setApplication();
+
+            if (! optional($this->application->target)->isLender() ?? false) {
+                $validator->errors()->add(
+                    'application',
+                    vsprintf('Application target %sis not supported by this service.', [
+                        $this->application->target ? "`{$this->application->target}` " : null,
+                    ])
+                );
+            }
+        })->validate();
     }
 
     private function hasLenderCredentials(): bool
@@ -66,10 +76,13 @@ class LenderFlowService extends Service
         }
     }
 
-    private function resolveFlowGroup(): string
+    private function setApplication()
     {
-        return with(getCurrentTenantSubDomain(), function (string $tenant) use ($config, $slug): ?string {
-            return data_get($config, "flow_group.{$slug}.{$tenant}") ?: data_get($config, "flow_group.{$slug}.default");
-        });
+        $this->application = Resources::getModel('applications')
+            ->with([
+                'loan.selectedLenderQuoteAlgorithm.lenderSubmissionConnectorType',
+                'owner.ownedConnectors.type',
+            ])
+            ->firstWhere('guid', $this->data('application'));
     }
 }
