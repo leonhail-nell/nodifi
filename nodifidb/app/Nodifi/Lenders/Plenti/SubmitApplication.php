@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Lenders\Plenti;
 
+use App\Http\Helpers\DataHelpers;
 use App\Nodifi\Lenders\BaseApi;
 use App\Nodifi\Lenders\Contracts\SubmitsApplications;
 use App\Nodifi\Lenders\Traits\Plenti;
@@ -31,7 +32,7 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
             $this->saveResponse($response, data_get($response, 'Id'));
         } catch (Exception $exception) {
             
-            $this->failed($this->makePrettyException($exception));
+            $this->failed(DataHelpers::makePrettyException($exception));
         }
     }
 

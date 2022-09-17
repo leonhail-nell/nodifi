@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Lenders\SocietyOne;
 
+use App\Http\Helpers\DataHelpers;
 use App\Nodifi\Lenders\BaseApi;
 use App\Nodifi\Lenders\Traits\SocietyOne;
 use Carbon\Carbon;
@@ -31,7 +32,7 @@ class SubmitQuoteApplication extends BaseApi
             
         } catch (Exception $exception) {
             
-            $this->failed($this->makePrettyException($exception));
+            $this->failed(DataHelpers::makePrettyException($exception));
 
         }
 

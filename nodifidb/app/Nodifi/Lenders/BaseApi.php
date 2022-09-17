@@ -287,9 +287,4 @@ abstract class BaseApi
             'stage' => ApplicationStage::submittedToLender(),
         ]))->toArray());
     }
-
-    public function makePrettyException(Exception $e) {
-
-        return $e->getCode().' "'.$e->getMessage().'" on line '.$e->getTrace()[0]['line'].' of file '.$e->getTrace()[0]['file'];
-    }
 }

@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Lenders\SocietyOne;
 
+use App\Http\Helpers\DataHelpers;
 use App\Http\Helpers\LenderHelpers;
 use App\Nodifi\Lenders\BaseApi;
 use App\Nodifi\Lenders\Contracts\SubmitsApplications;
@@ -45,7 +46,7 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
             
         } catch (Exception $exception) {
 
-            $this->failed($this->makePrettyException($exception));
+            $this->failed(DataHelpers::makePrettyException($exception));
 
         }
 

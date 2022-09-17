@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Lenders\NowFinance;
 
+use App\Http\Helpers\DataHelpers;
 use App\Nodifi\Lenders\BaseApi;
 use App\Nodifi\Lenders\Contracts\SubmitsApplications;
 use App\Nodifi\Lenders\Traits\NowFinance;
@@ -63,8 +64,7 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
             
         } catch (Exception $exception) {
             
-            $this->failed($this->makePrettyException($exception));
-            return;
+            $this->failed(DataHelpers::makePrettyException($exception));
         }
 
     }
