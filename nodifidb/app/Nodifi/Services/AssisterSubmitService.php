@@ -46,11 +46,11 @@ class AssisterSubmitService extends ApplicationSubmitService
             return;
         }
 
-        // abort_if(
-        //     is_null($this->getApplicableFlow($this->application)),
-        //     422,
-        //     'Invalid related flow. Cannot submit the application to assister.'
-        // );
+        abort_if(
+            is_null($this->getApplicableFlow($this->application)),
+            422,
+            'Invalid related flow. Cannot submit the application to assister.'
+        );
 
         abort_if(
             $this->hasActiveAssisterSub(),
@@ -132,8 +132,8 @@ class AssisterSubmitService extends ApplicationSubmitService
     {
         $this->flow = $this
             ->application
-            ->flowStatuses
-            ->firstWhere('flow.slug', $this->data('data.flow'))
+            ->flowStatuses()
+            ->whereHas('flow', fn ($q) => $q->where('slug', 'like', '%'.$this->data('data.flow').'%'))->latest()->first()
             ->flow ?? null;
 
         return $this->flow;

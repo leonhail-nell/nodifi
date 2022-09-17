@@ -851,4 +851,51 @@ class AssisterSubmitServiceTest extends TenantedTestCase
             'String' => ['Not one'],
         ];
     }
+
+    /** @test */
+    public function it_can_submit_an_application_with_flow_group()
+    {
+        $this->app->bind(MappingService::class, fn ($app, $data) => new FakeMappingService($data));
+        $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
+
+        Event::fake(TriggeredService::class);
+
+        $application = FactoryHelpers::factory('applications')->states([
+            'with-flowStatuses',
+            'consumer-individual',
+        ])->create();
+
+        $this
+            ->postJson(route('run-service', 'assister-submit'), [
+                'data' => [
+                    'application' => $application->guid,
+                    'assister' => 'nodifi-referral-hub',
+                    'flow' => substr($application->flowStatuses->first()->flow->slug,0,1),
+                ],
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertOk();
+
+        $this->assertEquals(1, $application->assisterSubmissions()->active()->count());
+
+        Event::assertDispatched(TriggeredService::class, function (TriggeredService $e) use ($application) {
+            return $e->eventName === 'run.assisterSubmit'
+                && $e->application->is($application);
+        });
+
+        tap($application->assisterSubmissions()->active()->first(), function (AssisterSubmission $assisterSubmission) {
+            $this->assertSame('fake-sf-Lead-id', $assisterSubmission->external_reference);
+            $this->assertEqualsCanonicalizing([
+                'sf-lead' => 'fake-sf-Lead-id',
+                'sf-application-number' => 'fake-enquiry-number',
+                'sf-frontend-submission' => 'fake-sf-Frontend_Submission__c-id',
+            ], $assisterSubmission->external_data);
+        });
+
+        tap($application->fresh(), function (Application $application) {
+            $this->assertEquals(now()->format('Y-m-d'), $application->submitted_to_assister_date->toDateString());
+            EnumAssertions::assertSameEnum(ApplicationTarget::assister(), $application->target);
+            EnumAssertions::assertSameEnum(ApplicationStatus::review(), $application->status);
+            EnumAssertions::assertSameEnum(ApplicationStage::applicationReview(), $application->stage);
+        });
+    }
 }
