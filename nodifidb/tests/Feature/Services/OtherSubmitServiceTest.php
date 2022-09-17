@@ -87,11 +87,11 @@ class OtherSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_should_not_allow_assister_application_target()
+    public function it_should_not_allow_overwrite_of_assister_application_target()
     {
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->state('with-loan')->create([
-            'target' => 'Assister',
+            'target' => ApplicationTarget::assister(),
         ]);
 
         $this
@@ -104,6 +104,27 @@ class OtherSubmitServiceTest extends TenantedTestCase
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertStatus(Response::HTTP_UNPROCESSABLE_ENTITY)
             ->assertJsonValidationErrors('application');
+    }
+
+    /** @test */
+    public function it_should_allow_overwrite_of_lender_application_target()
+    {
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')->state('with-loan')->create([
+            'target' => ApplicationTarget::lender(),
+        ]);
+
+        $this
+            ->postJson(route('run-service', 'other-submit'), [
+                'data' => [
+                    'application' => $application->guid,
+                    'name'        => 'Test Lender',
+                    'reference'   => 'A-01234567',
+                ],
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertStatus(Response::HTTP_OK);
+
+        EnumAssertions::assertSameEnum(ApplicationTarget::other(), $application->refresh()->target);
     }
 
     /**
