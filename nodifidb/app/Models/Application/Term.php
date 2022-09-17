@@ -2,6 +2,7 @@
 
 namespace App\Models\Application;
 
+use Illuminate\Support\Collection;
 use Illuminate\Database\Eloquent\Model;
 
 class Term extends Model
@@ -25,6 +26,11 @@ class Term extends Model
     ];
 
     protected const FOREIGN_KEY_NAME = 'term_id';
+    
+    public function scopeForGroup($query, string $groupSlug): ?Collection
+    {
+        return $query->whereHas('termGroups', fn ($q) => $q->where('slug', $groupSlug))->get();
+    }
 
     public function getCasts()
     {
