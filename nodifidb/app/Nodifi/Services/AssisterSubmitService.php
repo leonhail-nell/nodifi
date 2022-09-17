@@ -46,11 +46,11 @@ class AssisterSubmitService extends ApplicationSubmitService
             return;
         }
 
-        abort_if(
-            is_null($this->getApplicableFlow($this->application)),
-            422,
-            'Invalid related flow. Cannot submit the application to assister.'
-        );
+        // abort_if(
+        //     is_null($this->getApplicableFlow($this->application)),
+        //     422,
+        //     'Invalid related flow. Cannot submit the application to assister.'
+        // );
 
         abort_if(
             $this->hasActiveAssisterSub(),
@@ -88,6 +88,8 @@ class AssisterSubmitService extends ApplicationSubmitService
             'status' => ApplicationStatus::draft(),
             'stage' => ApplicationStage::submittingToTarget(),
         ]);
+
+        $this->flow = $this->application->flowStatuses->first()->flow;
 
         if (! $this->isPushApplication()) {
             if ($this->application->leads->contains('form', Form::scenario()->value)) {
