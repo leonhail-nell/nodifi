@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\App;
+use Illuminate\Support\Collection;
 use Illuminate\Contracts\Support\Arrayable;
 use GuzzleHttp\Client;
 use Exception;
@@ -131,16 +132,15 @@ abstract class BaseApi
      */
     private function setApiUrl(): void
     {
-        if(blank($this->url = Config::get('services.'.strtolower(str_replace(' ', '-', $this->lender->name)).'.url'))){
-            
-            $this->failed("API URL is not yet configured.");
-            
+        if (blank($this->url = Config::get('services.'.strtolower(str_replace(' ', '-', $this->lender->name)).'.url'))) {
+            $this->failed('API URL is not yet configured.');
+
             throw new RuntimeException(
                 "Failed to submit application {$this->application->guid} to lender {$this->lenderSlug}. Reason: `API URL is not yet configured`."
             );
         }
     }
-    
+
     protected function post($request, $endpoint)
     {
         $client = App::make(Client::class);
@@ -253,21 +253,9 @@ abstract class BaseApi
         LenderHelpers::sendErrorEmailNotif($data, $this->lender->name);
     }
 
-    public function commit($commitments, $slug)
+    public static function getCommitmentTerms(Collection $committedTerms, array $termSlugs): array
     {
-        if (! is_null($commitments)) {
-            foreach ($commitments as $key => $commitment) {
-                $terms = $commitment->terms;
-
-                foreach ($terms as $key => $term) {
-                    if ($term->slug == $slug) {
-                        return true;
-                    }
-                }
-            }
-        }
-
-        return false;
+        return collect($termSlugs)->map(fn (string $slug) => $committedTerms->contains($slug))->toArray();
     }
 
     private function updateApplication()

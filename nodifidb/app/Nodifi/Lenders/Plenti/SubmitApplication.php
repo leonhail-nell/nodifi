@@ -2,9 +2,11 @@
 
 namespace App\Nodifi\Lenders\Plenti;
 
-use App\Nodifi\Lenders\BaseApi;
-use App\Nodifi\Lenders\Contracts\SubmitsApplications;
+use Illuminate\Support\Arr;
 use App\Nodifi\Lenders\Traits\Plenti;
+use App\Nodifi\Lenders\Contracts\SubmitsApplications;
+use App\Nodifi\Lenders\BaseApi;
+use App\Http\Helpers\LenderHelpers;
 
 class SubmitApplication extends BaseApi implements SubmitsApplications
 {
@@ -14,6 +16,7 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
 
     private $request;
     private $param = '?version=v2';
+    private string $termGroup = 'plenti-asset-submission';
 
     protected function runLender()
     {
@@ -54,10 +57,7 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
 
         $people = $application->people;
         $person = $application->getPrimaryPerson();
-
-        // * Terms and Conditions -------------------------------------
-        $commitments = $application->commitments;
-
+                
         //* Quote -------------------------------------
         $quote = $application->quote;
 
@@ -194,16 +194,25 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
                 ],
             ],
         ];
+        
+        $termSlugs = data_get($this->enums, "terms.{$this->loanType}");
+        $committedTermSlugs = LenderHelpers::getCommittedTermSlugs($application,$this->termGroup);
 
-        //* Temporary use the personal terms anc conditions for all loan types
-        foreach ($this->enums['terms']['personal'] as $key => $term) {
-            $this->payload['Application']['termsAndConditions'][$key] = $this->commit($commitments, $term);
-        }
+        $termsAndConditions = $this->getCommitmentTerms(
+            $committedTermSlugs,
+            Arr::except($termSlugs, 'balloonPaymentConsentConfirmation')
+        );
 
         //* Require the following attributes if quoted_balloon is greater than 0
 
-        if (! empty($loan->requested_balloon)) {
-            $this->payload['Application']['termsAndConditions']['balloonPaymentConsentConfirmation'] = $this->commit($commitments, $this->enums['terms']['asset']['balloonPaymentConsentConfirmation']);
+        if (! empty($loan->requested_balloon) && $this->loanType == 'asset') {
+            $termsAndConditions = array_merge(
+                $termsAndConditions,
+                $this->getCommitmentTerms(
+                    $committedTermSlugs,
+                    Arr::only($termSlugs, 'balloonPaymentConsentConfirmation')
+                )
+            );
 
             $baloonPayment = [
                 'enableBalloonPayment' => ! empty($loan->requested_balloon),
@@ -216,6 +225,8 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
 
             $this->payload['Application']['balloonPayment'] = $baloonPayment;
         }
+
+        data_fill($this->payload, 'Application.termsAndConditions', $termsAndConditions);
     }
 
     private function sampleResponse()

@@ -2,10 +2,11 @@
 
 namespace App\Http\Helpers;
 
-use App\Http\Controllers\EmailController;
-use App\Models\Application\Application;
-use App\Models\Application\Lender;
+use Illuminate\Support\Collection;
 use App\Models\Application\Term;
+use App\Models\Application\Lender;
+use App\Models\Application\Application;
+use App\Http\Controllers\EmailController;
 
 class LenderHelpers
 {
@@ -31,50 +32,11 @@ class LenderHelpers
         return $enumMapList;
     }
 
-    public static function getTermsPerLender($lender)
+    public static function getCommittedTermSlugs(Application $application, string $slug): ?Collection
     {
-        $terms = Term::all();
-        $lenderTerms = [];
+        $commitment = $application->commitments()->termsForGroup($slug);
 
-        foreach ($terms as $key => $term) {
-            $termGroup = $term->termGroups;
-
-            foreach ($termGroup as $key => $tg) {
-                if (isset($tg->slug) && (strpos($tg->slug, strtolower($lender)) !== false)) {
-                    $lenderTerms[] = $term->slug;
-                }
-            }
-        }
-
-        return $lenderTerms;
-    }
-
-    public static function getCommitedTermPerLender($commitments, $lenderTerms)
-    {
-        if (! empty($commitments)) {
-            foreach ($commitments as $key => $commitment) {
-                $terms = $commitment->terms;
-
-                if (! empty($terms)) {
-                    foreach ($terms as $key => $t) {
-                        if (in_array($t->slug, $lenderTerms)) {
-                            $termList[] = $t->slug;
-                        }
-                    }
-                }
-            }
-
-            return $termList ?? [];
-        }
-    }
-
-    public static function getCommitment($commitedTerms, $termSlug)
-    {
-        if (in_array($termSlug, $commitedTerms)) {
-            return true;
-        }
-
-        return false;
+        return $commitment->terms->pluck('slug');
     }
 
     public static function getApplicationURL(Application $application)
