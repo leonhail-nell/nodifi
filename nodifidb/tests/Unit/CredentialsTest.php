@@ -167,9 +167,7 @@ class CredentialsTest extends TenantedTestCase
         try {
             call_user_func([$credentialClass, 'make'], []);
         } catch (ValidationException $e) {
-            foreach (array_keys($credentials) as $key) {
-                $this->assertArrayHasKey($key, $e->errors());
-            }
+            $this->assertEqualsCanonicalizing(array_keys($credentials), array_keys($e->errors()));
         }
 
         $this->assertInstanceOf(
