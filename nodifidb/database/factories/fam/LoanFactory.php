@@ -55,6 +55,7 @@ $factory->define(Loan::class, function (Faker $faker) {
         'other_lender_name'                => $faker->word,
         'actual_partner_split'             => $faker->randomFloat(),
         'actual_total_amount_financed'     => $faker->randomFloat(),
+        'lender_plenti_brokerage_amount'     => $faker->randomFloat(),
     ];
 });
 
@@ -95,6 +96,7 @@ $factory->state(Loan::class, 'consumer-individual', fn () => [
     'other_lender_name' => 'Sample PGATest',
     'actual_partner_split' => 39000,
     'actual_total_amount_financed' => 39000,
+    'lender_plenti_brokerage_amount' => 1000,
 ]);
 
 $factory->state(Loan::class, 'consumer-joint', fn () => [
@@ -130,6 +132,7 @@ $factory->state(Loan::class, 'consumer-joint', fn () => [
     'other_lender_name' => 'Sample PGATest',
     'actual_partner_split' => 39000,
     'actual_total_amount_financed' => 39000,
+    'lender_plenti_brokerage_amount' => 1000,
 ]);
 
 $factory->state(Loan::class, 'commercial-entity', fn () => [
@@ -165,6 +168,7 @@ $factory->state(Loan::class, 'commercial-entity', fn () => [
     'other_lender_name' => 'Sample PGATest',
     'actual_partner_split' => 39000,
     'actual_total_amount_financed' => 39000,
+    'lender_plenti_brokerage_amount' => 1000,
 ]);
 
 $factory->state(Loan::class, 'commercial-sole-trader', fn () => [
@@ -200,6 +204,7 @@ $factory->state(Loan::class, 'commercial-sole-trader', fn () => [
     'other_lender_name' => 'Sample PGATest',
     'actual_partner_split' => 39000,
     'actual_total_amount_financed' => 39000,
+    'lender_plenti_brokerage_amount' => 1000,
 ]);
 
 $factory->state(Loan::class, 'with-application', fn () => [
