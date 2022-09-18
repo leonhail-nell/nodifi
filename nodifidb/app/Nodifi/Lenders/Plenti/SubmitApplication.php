@@ -80,21 +80,23 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
         $address = $this->getCurrentAddressOccupancy($occupancies);
         $income = $this->getCurrentIncome($incomes);
 
-        [$totalExpenses, $otherExpenses, $expense] = $this->sumLivingExpenses($expenses);
-
         $employmentStartDate = (! empty($income->start_date)) ? date('Y-m-d\TH:i:s', strtotime($income->start_date)) : null;
 
         $secondaryIncomes = $incomes->where('income_situation', 'Secondary');
 
-        $ownershipStatus = $this->mapOwnershipStatusFullapp($assets, $address['Current Occupancy']);
+        $currentOccupanyStatus = data_get($address['Current Occupancy'], 'residential_situation');
+        $ownershipStatus = data_get($this->enums, "ownership_status.{$currentOccupanyStatus}");
 
         // * Array Map -------------------------------------
 
         $secIncomesArr = $this->getSecondaryIncomes($secondaryIncomes, $this->enums);
-        $employmentArr = $this->mapEmployment($income, $this->enums);
+        $employmentArr = $this->mapEmployment($income, $person, $this->enums);
+
         $debtsArr = $this->mapDebts($liabilities, $this->enums);
 
         $broker = $application->owner;
+        
+        $personalLoanReason = data_get($loan, 'personal_loan_reason');
 
         $this->payload = [
 
@@ -118,35 +120,10 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
                 ],
                 'finances' => [
                     'employment' => $employmentArr['type'] ?? null,
-                    'income' => (int) $this->sumMonthlyNetIncome($incomes) ?? 0,
-                    'numberOfDependants' => $this->calculateNumberOfDepedants($income->number_of_dependants) ?? 0,
+                    'income' => $this->netMonthlyAmountMapping($application),
+                    'numberOfDependants' => $this->mapNumberOfDependants($person->number_of_dependants) ?? 0,
                 ],
                 'address' => $this->formatAddress($address),
-                'expenses' => [
-                    'netLivingExpenses' => $totalExpenses ?? 0,
-                    'netLivingExpensesFrequency' => 'Monthly',
-                    'forseeRepaymentAbilityChange' => false,
-                    'foodAndGroceries' => [
-                        'amount' => $expense->living_food_and_clothing ?? null,
-                        'frequency' => 'Monthly',
-                    ],
-                    'utilities' => [
-                        'amount' => $expense->living_utilities_and_rates ?? null,
-                        'frequency' => 'Monthly',
-                    ],
-                    'phoneAndInternet' => [
-                        'amount' => $expense->living_tv_and_communications ?? null,
-                        'frequency' => 'Monthly',
-                    ],
-                    'transport' => [
-                        'amount' => $expense->living_transport ?? null,
-                        'frequency' => 'Monthly',
-                    ],
-                    'others' => [
-                        'amount' => $otherExpenses ?? null,
-                        'frequency' => 'Monthly',
-                    ],
-                ],
                 'housing' => [
                     'ownershipStatus' => $ownershipStatus ?? null,
                     'propertyValue' => $this->mapPropertyValue($assets, $ownershipStatus) ?? 0,
@@ -157,9 +134,9 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
                 'income' => [
                     'hasYTDDetail' => true,
                     'employmentStartDate' => $employmentStartDate,
-                    'netIncome' => (int) $this->sumMonthlyNetIncome($incomes) ?? 0,
+                    'netIncome' => $this->netMonthlyAmountMapping($application),
                     'netIncomeFrequency' => 'Monthly',
-                    'spouseNetIncome' => ($spouse != null) ? (int) $this->sumMonthlyNetIncome($spouseIncomes) : 0,
+                    'spouseNetIncome' => (! blank($spouse)) ? $this->netMonthlyAmountMapping($application) : 0,
                     'spouseNetIncomeFrequency' => 'Monthly',
                     'hasOtherIncome' => $secIncomesArr != null ? true : false,
                     'other' => $secIncomesArr ?? [],
@@ -172,14 +149,14 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
                 ],
                 'broker' => [
                     'brokerEmail' => $this->isLocal ? 'carol.he+positivelending2@plenti.com.au' : $broker->email,
-                    'brokerageAmount' => $this->loanType == 'personal' ? $this->getPersonalBrokerageAmount($loan) ?? 0 : $this->getAssetBrokerageAmount($quote, $loan) ?? 0,
-                    'rateDiscount' => (int) $loan->customer_discount_rate * 100 ?? 0,
+                    'brokerageAmount' => data_get($loan, 'lender_plenti_brokerage_amount') ?? 0,
+                    'rateDiscount' => $this->getDiscountRate(data_get($loan, 'customer_discount_rate') ?? 0),
                 ],
                 'debts' => $debtsArr, // * Debts can be 1 or more
                 'loan' => [
                     'amount' => $loan->requested_required_loan_amount ?? 0,
                     'purpose' => $this->enums['purpose'][$loan->personal_loan_reason] ?? null,
-                    'purposeReason' => $this->enums['purpose'][$loan->personal_loan_reason] == 'Other' ? $loan->personal_loan_reason : null,
+                    'purposeReason' => data_get($this->enums, "purpose.{$personalLoanReason}") == 'Other' ? $personalLoanReason : null,
                     'term' => $this->getRequestedTerm($loan->quoted_term_months),
                     'financeType' => $this->enums['finance_type'][$loan->sale_type] ?? null,
                     'saleType' => $this->enums['sale_type'][$loan->sale_type] ?? null,
@@ -194,6 +171,15 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
                 ],
             ],
         ];
+        
+        $expenses = $this->getExpenses($application);
+        
+        if(! blank($expenses)){
+            data_fill($this->payload, 'Application.expenses', $expenses);
+        }
+        
+        
+        dd($this->payload);
 
         //* Temporary use the personal terms anc conditions for all loan types
         foreach ($this->enums['terms']['personal'] as $key => $term) {
