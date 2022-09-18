@@ -178,9 +178,6 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
             data_fill($this->payload, 'Application.expenses', $expenses);
         }
         
-        
-        dd($this->payload);
-
         //* Temporary use the personal terms anc conditions for all loan types
         foreach ($this->enums['terms']['personal'] as $key => $term) {
             $this->payload['Application']['termsAndConditions'][$key] = $this->commit($commitments, $term);
