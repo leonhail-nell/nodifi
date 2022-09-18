@@ -78,10 +78,10 @@ trait CommonHelper
         if (blank($employmentJobStatus) &&
                 (in_array($partKind, ['Director','Beneficial Owner','Partner']))) {
             return 'Self-Employed - Company';
-        } else {
+        } elseif (!blank($employmentJobStatus)) {
             return $employmentJobStatus;
         }
-
+        
         return 'Not Gainfully Employed';
     }
     
