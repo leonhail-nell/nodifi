@@ -160,7 +160,7 @@
 											"method":
 											{
 												"side": "client",
-												"name": "flexSaveAndRedirect",
+												"name": "flexRedirect",
 												"arguments": {
 													"url": "{config.flow.redirect.on-save-and-exit-flow}"
 													
@@ -318,7 +318,7 @@
 											"method":
 											{
 												"side": "client",
-												"name": "flexSaveAndRedirect",
+												"name": "flexRedirect",
 												"arguments": {
 													"url": "{config.flow.redirect.on-save-and-exit-flow}"
 													
@@ -486,7 +486,7 @@
 											"method":
 											{
 												"side": "client",
-												"name": "flexSaveAndRedirect",
+												"name": "flexRedirect",
 												"arguments": {
 													"url": "{config.flow.redirect.on-save-and-exit-flow}"
 													
@@ -654,7 +654,7 @@
 											"method":
 											{
 												"side": "client",
-												"name": "flexSaveAndRedirect",
+												"name": "flexRedirect",
 												"arguments": {
 													"url": "{config.flow.redirect.on-save-and-exit-flow}"
 													
@@ -822,7 +822,7 @@
 											"method":
 											{
 												"side": "client",
-												"name": "flexSaveAndRedirect",
+												"name": "flexRedirect",
 												"arguments": {
 													"url": "{config.flow.redirect.on-save-and-exit-flow}"
 													
