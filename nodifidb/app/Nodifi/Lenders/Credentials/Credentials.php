@@ -4,10 +4,9 @@ namespace App\Nodifi\Lenders\Credentials;
 
 use App\Models\Application\Application;
 use App\Models\Application\Connector;
-use App\Models\Application\ConnectorType;
 use App\Models\Application\LenderQuoteAlgorithm;
-use App\Models\Concerns\EncryptedTenantString;
 use App\Nodifi\Concerns\Makeable;
+use App\Nodifi\Lenders\Credentials\Concerns\SecuresCredentials;
 use App\Nodifi\Lenders\Credentials\Exceptions\CredentialsException;
 use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Contracts\Support\Jsonable;
@@ -17,8 +16,8 @@ use Stringable;
 
 abstract class Credentials implements Arrayable, Jsonable, Stringable
 {
-    use EncryptedTenantString;
     use Makeable;
+    use SecuresCredentials;
 
     /**
      * The credentials passed through the class constructor are stored for internal use.
@@ -27,19 +26,6 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
      * @var  array<string, mixed>
      */
     private array $credentials;
-
-    /**
-     * The types array is responsible for mapping the connector
-     * type strings to their corresponding credentials class.
-     *
-     * @var  array<string, class-string>
-     */
-    private static array $types = [
-        ConnectorType::NOW_FINANCE => NowFinance::class,
-        ConnectorType::PLENTI_ASSET => Plenti\Asset::class,
-        ConnectorType::PLENTI_PERSONAL => Plenti\Personal::class,
-        ConnectorType::SOCIETY_ONE => SocietyOne::class,
-    ];
 
     /**
      * The defaults array is responsible for mapping the lender
@@ -93,6 +79,16 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
         return static::forLenderApplication($application);
     }
 
+    public function toArray()
+    {
+        return $this->credentials;
+    }
+
+    public function toJson($options = 0)
+    {
+        return json_encode($this->toArray(), $options);
+    }
+
     private static function forAssisterApplication(Application $application): self
     {
         return static::defaultFor($application->loan->selected_lender_quote_algorithm_slug);
@@ -128,27 +124,7 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
             CredentialsException::noActiveCredentials()
         );
 
-        return $connector->credentials();
-    }
-
-    /**
-     * @throws \App\Nodifi\Lenders\Credentials\Exceptions\CredentialsException
-     */
-    public static function fromConnector(Connector $connector): self
-    {
-        throw_if(
-            is_null($connector->type),
-            CredentialsException::unassociatedType()
-        );
-
-        $class = static::$types[$connector->type->slug] ?? null;
-
-        throw_if(
-            is_null($class),
-            CredentialsException::unhandledConnectorType($connector->type)
-        );
-
-        return call_user_func_array([$class, 'make'], [$connector->settings]);
+        return $connector->settings;
     }
 
     /**
@@ -177,19 +153,29 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
         throw CredentialsException::noDynamicProperties();
     }
 
-    public function toArray()
+    /**
+     * When serializing a credentials object, the only property we need to
+     * return is the credentials array, which is used when unserializing.
+     */
+    public function __serialize(): array
     {
-        return $this->credentials;
+        return [
+            'credentials' => $this->credentials,
+        ];
     }
 
-    public function toJson($options = 0)
+    /**
+     * When unserializing a credentials object, we need to set the credentials
+     * array and the corresponding private counterparts for readonly access.
+     */
+    public function __unserialize(array $data): void
     {
-        return json_encode($this->toArray(), $options);
+        $this->setCredentials($data['credentials']);
     }
 
     public function __toString(): string
     {
-        return $this->setEncryptedString($this->toJson());
+        return $this->lock();
     }
 
     /**

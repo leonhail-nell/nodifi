@@ -31,41 +31,24 @@ class CredentialsTest extends TenantedTestCase
     ) {
         /** @var \App\Models\Application\Connector $connector */
         $connector = factory(Connector::class)->create([
-            'settings' => $settings,
+            'settings' => call_user_func_array([$credentialClass, 'make'], [$settings]),
         ]);
+
         $connector->type()->associate(ConnectorType::firstWhere('slug', $connectorType))->save();
 
-        $credentials = Credentials::fromConnector($connector);
+        $this->assertInstanceOf($credentialClass, $connector->settings);
+        $this->assertEqualsCanonicalizing($expected, $connector->settings->toArray());
 
-        $this->assertInstanceOf($credentialClass, $credentials);
-        $this->assertEqualsCanonicalizing($expected, $credentials->toArray());
-
-        $this->assertNotSame($credentials->toJson(), $credentials->__toString());
+        $this->assertNotSame($connector->settings->toJson(), $connector->settings->__toString());
     }
 
     /** @test */
-    public function it_handles_an_unknown_connector_type()
-    {
-        /** @var \App\Models\Application\Connector $connector */
-        $connector = factory(Connector::class)->create();
-        $connector->type()->associate(
-            factory(ConnectorType::class)->make(['slug' => 'some-nonsense'])
-        )->save();
-
-        $this->expectException(CredentialsException::class);
-
-        Credentials::fromConnector($connector);
-    }
-
-    /** @test */
-    public function it_handles_a_missing_connector_type()
+    public function it_handles_a_connector_without_settings()
     {
         /** @var \App\Models\Application\Connector $connector */
         $connector = factory(Connector::class)->create();
 
-        $this->expectException(CredentialsException::class);
-
-        Credentials::fromConnector($connector);
+        $this->assertNull($connector->settings);
     }
 
     /** @test */

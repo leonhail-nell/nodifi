@@ -63,7 +63,7 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
         /** @var \App\Models\Application\Connector $connector */
         $connector = $owner->ownedConnectors()->create([
             'active' => true,
-            'settings' => $defaults,
+            'settings' => call_user_func_array([$credentialsClass, 'make'], [$defaults]),
         ]);
 
         $connector->type()->associate(
@@ -105,7 +105,6 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
         /** @var \App\Models\Application\Connector $connector */
         $connector = $owner->ownedConnectors()->create([
             'active' => false,
-            'settings' => $defaults,
         ]);
 
         $connector->type()->associate(ConnectorType::firstWhere('slug', $connectorSlug))->save();
