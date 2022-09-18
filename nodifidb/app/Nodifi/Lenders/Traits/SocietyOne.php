@@ -7,27 +7,7 @@ use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
 
 trait SocietyOne
 {
-    public function getCurrentOccupancy($occupancies)
-    {
-        return ProxyHelpers::getCurrentOccupancy($occupancies);
-    }
-
-    public function getCurrentIncome($incomes)
-    {
-        return ProxyHelpers::getCurrentIncome($incomes);
-    }
-
-    public function getTimeInEmploymentMonths($incomes)
-    {
-        return ProxyHelpers::getTimeInEmploymentMonths($incomes);
-    }
-
-    public function getTimeInEmploymentYears($incomes)
-    {
-        $months = $this->getTimeInEmploymentMonths($incomes);
-
-        return $months / 12;
-    }
+    use CommonHelper;
 
     public function getTermMonthsCurrentResidential($occupancies)
     {
@@ -46,11 +26,6 @@ trait SocietyOne
         return ($maritalStatus === 'DeFacto') ? 'Defacto' : $maritalStatus;
     }
 
-    public function getComparisonRate($termInMonths, $monthlyPayment, $amountFinance, $balloon)
-    {
-        return round(ProxyHelpers::RATE($termInMonths, $monthlyPayment, $amountFinance, $balloon) * 12 * 100, 2);
-    }
-
     public function getNonBorrowerSpouse($people)
     {
         foreach ($people as $person) {
@@ -58,40 +33,6 @@ trait SocietyOne
                 return $person;
             }
         }
-    }
-
-    public function getCurrentAddressOccupancy($occupancies)
-    {
-        $previousAddress = [];
-
-        foreach ($occupancies as $key => $occupancy) {
-            if ($occupancy->occupancy_situation == 'Current') {
-                $address['Current Address'] = $occupancy->address;
-                $address['Current Occupancy'] = $occupancy;
-            } else {
-                $previousAddress[] = [
-                                        'address' => $occupancy->address,
-                                        'date' => $occupancy->start_date->format('Y-m-d'),
-                                        'occupancy' => $occupancy,
-                                    ];
-            }
-        }
-
-        if (! empty($previousAddress)) {
-
-            // $previousAddress = array('2012-11-01', '2014-12-01', '2014-03-31');
-
-            usort($previousAddress, function ($a, $b) {
-                return new \DateTime($a['date']) <=> new \DateTime($b['date']);
-            });
-
-            $mostRecentPrevAddr = end($previousAddress);
-
-            $address['Previous Address'] = $mostRecentPrevAddr['address'];
-            $address['Previous Occupancy'] = $mostRecentPrevAddr['occupancy'];
-        }
-
-        return $address;
     }
 
     public function getNumberOfStay($start_date, $end_date, $interval) //* interval - m or y
