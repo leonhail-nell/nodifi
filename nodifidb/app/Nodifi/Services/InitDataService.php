@@ -17,6 +17,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
+use App\Nodifi\Enum\Values\ApplicationType;
 
 //use Illuminate\Support\Arr;
 
@@ -151,9 +152,7 @@ class InitDataService extends Service
             }
         }
         $logTime['step_status'] = $this->getExecutionTime(true);
-
-        $lenderSelected = $loan['attributes']['selected-lender-quote-algorithm-slug'] ?? '';
-        $term_group = $this->getTermGroupSlug($lenderSelected);
+        $term_group = $this->getTermGroupSlug();
 
         $this->getExecutionTime();
         // get the commitments per lender (per term group)
@@ -517,22 +516,29 @@ class InitDataService extends Service
         return optional($this->application->loan)->loan_type === 'Asset Finance';
     }
 
-    private function getTermGroupSlug(string $lenderSlug): ?string
+    private function getTermGroupSlug(): ?string
     {
         $config = config('nodifi-api-service-init-data');
+        
+        if(empty($lenderSelected =  $this->application->loan->selected_lender_quote_algorithm_slug)) return null;
+        if(empty($lender = Lender::fromQuoteAlgorithmSlug($lenderSelected)->slug)) return null;
 
-        $lender = Lender::fromQuoteAlgorithmSlug($lenderSlug)->slug ?? '';
 
         if ($this->isIndividual()) {
-            return $config['term_group'][$lender]['individual'] ?? $config['term_group'][$lender]['default'] ?? null;
+            return data_get($config, "term_group.{$lender}.individual") ?: data_get($config, "flow_group.{$lender}.default");
         }
 
-        return $config['term_group'][$lender]['joint'] ?? $config['term_group'][$lender]['default'] ?? null;
+        return data_get($config, "term_group.{$lender}.joint") ?: data_get($config, "flow_group.{$lender}.default");
+
     }
 
     private function isIndividual(): bool
     {
-        return strpos($this->application->calculation->application_type, 'Individual') === 0;
+        return in_array($this->application->calculation->application_type, 
+                    [
+                        ApplicationType::consumerIndividual()->value,
+                        ApplicationType::consumerIndividualNonBorrowingSpouse()->value,  
+                    ]);
     }
 
     private function statusesExist(Flow $flow, ?string $entityType = null, ?int $entityId = null): bool
