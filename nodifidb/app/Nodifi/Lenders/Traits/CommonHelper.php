@@ -2,17 +2,16 @@
 
 namespace App\Nodifi\Lenders\Traits;
 
-use DateTime;
-use App\Traits\FinancialObjectsTotalCalculation;
-use App\Models\Application\Person;
-use App\Models\Application\Income;
-use App\Models\Application\Application;
 use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
+use App\Models\Application\Application;
+use App\Models\Application\Person;
+use App\Traits\FinancialObjectsTotalCalculation;
+use DateTime;
 
 trait CommonHelper
 {
     use FinancialObjectsTotalCalculation;
-    
+
     public function getCurrentOccupancy($occupancies)
     {
         return ProxyHelpers::getCurrentOccupancy($occupancies);
@@ -74,9 +73,9 @@ trait CommonHelper
     public function employmentJobStatusMapping(?Person $person, ?string $employmentJobStatus): string
     {
         $partKind = data_get($person, 'parentParts.0.kind.name');
-        
+
         if (blank($employmentJobStatus) &&
-                (in_array($partKind, ['Director','Beneficial Owner','Partner']))) {
+                (in_array($partKind, ['Director', 'Beneficial Owner', 'Partner']))) {
             return 'Self-Employed - Company';
         } else {
             return $employmentJobStatus;
@@ -84,14 +83,13 @@ trait CommonHelper
 
         return 'Not Gainfully Employed';
     }
-    
+
     public function netMonthlyAmountMapping(Application $application): float
     {
-        if($application->businesses->isEmpty()){
+        if ($application->businesses->isEmpty()) {
             return $this->getTotalMonthlyIncome($application->getPrimaryPerson()->incomes);
         } else {
             return $this->getTotalMonthlyIncome($application->primaryBusiness()->incomes);
         }
     }
-    
 }
