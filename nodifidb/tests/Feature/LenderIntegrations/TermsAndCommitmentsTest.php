@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Unit\Helpers;
+namespace Tests\Feature\LenderIntegrations;
 
 use App\Http\Helpers\LenderHelpers;
 use App\Models\Application\Application;
@@ -26,7 +26,7 @@ class TermsAndCommitmentsTest extends TenantedTestCase
     /**
      * @test
      */
-    public function application_can_create_multiple_commitments()
+    public function application_can_have_multiple_lender_commitments()
     {
         $application = FactoryHelpers::factory('applications')->create();
         $application->loan()->save(
@@ -67,25 +67,40 @@ class TermsAndCommitmentsTest extends TenantedTestCase
      * @test
      * @dataProvider termsPerLender
      */
-    public function it_correctly_gets_the_terms_and_conditions(string $groupSlug, array $expectedTerms)
+    public function it_correctly_gets_the_terms_and_conditions(
+        string $groupSlug,
+        array $expectedCommitedTerms,
+        array $termSlugs,
+        array $expectedResult
+    )
     {
         $application = FactoryHelpers::factory('applications')->create();
 
         $groupSlugs = ['plenti-asset-submission', 'society-pl-submission',
             'now-pl-submission-individual', 'now-pl-submission-joint',
         ];
-
+        
         foreach ($groupSlugs as $slug) {
+            
+            $terms = Term::forGroup($slug)->pluck('id');
+            
+            if($slug == 'now-pl-submission-joint'){
+                $terms = Term::forGroup($slug)->pluck('id')->except([3, 5]);
+            }
+             
             $this->withResourceType('commitments')
              ->doCreate($this->payload('lender-integrations/create-commitments', [
                     'applicationId' => $application->getKey(),
-                    'terms' => Term::forGroup($slug)->pluck('id'),
+                    'terms' => $terms,
              ]))
              ->assertStatus(201);
         }
-
+        
+        $actualCommittedTerms = $application->getCommittedTermsFromGroupSlug($groupSlug);
+        
         $this->assertEquals(4, $application->commitments->count());
-        $this->assertEqualsCanonicalizing($expectedTerms, LenderHelpers::getCommittedTermSlugs($application, $groupSlug)->toArray());
+        $this->assertEqualsCanonicalizing($expectedCommitedTerms, $actualCommittedTerms->toArray());
+        $this->assertEqualsCanonicalizing($expectedResult, LenderHelpers::getCommitmentTerms($actualCommittedTerms, $termSlugs));
     }
 
     public function termsPerLender(): iterable
@@ -98,6 +113,18 @@ class TermsAndCommitmentsTest extends TenantedTestCase
                 'plenti-credit-guide-001',
                 'plenti-balloon-001',
             ],
+            [
+                'privacyAgreement' => 'plenti-privacy-001',
+                'creditReportingAgreement' => 'plenti-credit-reporting-001',
+                'creditGuideConfirmation' => 'plenti-credit-guide-001',
+                'balloonPaymentConsentConfirmation' => 'plenti-balloon-001',
+            ],
+            [
+                'privacyAgreement' => true,
+                'creditReportingAgreement' => true,
+                'creditGuideConfirmation' => true,
+                'balloonPaymentConsentConfirmation' => true,
+            ],
         ];
 
         yield 'Society One' => [
@@ -106,6 +133,16 @@ class TermsAndCommitmentsTest extends TenantedTestCase
                 'society-privacy-disclosure-001',
                 'society-credit-check-001',
             ],
+            [
+                'privacyDisclosureStatement' => 'society-privacy-disclosure-001',
+                'electronicCommunicationConsent' => 'society-privacy-disclosure-001',
+                'creditCheckConsent' => 'society-credit-check-001' 
+            ],
+            [
+                'privacyDisclosureStatement' => true,
+                'electronicCommunicationConsent' => true,
+                'creditCheckConsent' => true
+            ]
         ];
 
         yield 'Now Finance Individual' => [
@@ -118,17 +155,47 @@ class TermsAndCommitmentsTest extends TenantedTestCase
                 'now-electronic-communication-001',
                 'now-equifax-verification-exchange-001',
             ],
+            [
+                'access_seeker_authorisation' => 'now-access-001',
+                'accuracy_acknowledgement' => 'now-accuracy-001',
+                'privacy_consent_provided' => 'now-privacy-001',
+                'discretionary_expenses_acknowledgement' => 'now-discretionary-expenses-001',
+                'electronic_communication_acknowledgement' => 'now-electronic-communication-001',
+                'equifax_ve_acknowledgement' => 'now-equifax-verification-exchange-001',
+            ],
+            [
+                'access_seeker_authorisation' => true,
+                'accuracy_acknowledgement' => true,
+                'privacy_consent_provided' => true,
+                'discretionary_expenses_acknowledgement' => true,
+                'electronic_communication_acknowledgement' => true,
+                'equifax_ve_acknowledgement' => true,
+            ],
         ];
 
         yield 'Now Finance Joint' => [
             'now-pl-submission-joint',
             [
-                'now-access-002',
-                'now-accuracy-002',
-                'now-privacy-002',
-                'now-discretionary-expenses-002',
-                'now-electronic-communication-002',
-                'now-equifax-verification-exchange-002',
+                "now-accuracy-002",
+                "now-privacy-002",
+                "now-discretionary-expenses-002",     
+                "now-equifax-verification-exchange-002",
+            ],
+            [
+                'access_seeker_authorisation' => 'now-access-002',
+                'accuracy_acknowledgement' => 'now-accuracy-002',
+                'privacy_consent_provided' => 'now-privacy-002',
+                'discretionary_expenses_acknowledgement' => 'now-discretionary-expenses-002',
+                'electronic_communication_acknowledgement' => 'now-electronic-communication-002',
+                'equifax_ve_acknowledgement' => 'now-equifax-verification-exchange-002',
+            ],
+            [
+                'access_seeker_authorisation' => true,
+                'accuracy_acknowledgement' => true,
+                'privacy_consent_provided' => false,
+                'discretionary_expenses_acknowledgement' => true,
+                'electronic_communication_acknowledgement' => false,
+                'equifax_ve_acknowledgement' => true,
             ],
         ];
     }
