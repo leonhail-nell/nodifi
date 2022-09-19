@@ -4,8 +4,8 @@ namespace Tests\Unit;
 
 use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
-use App\Nodifi\Lenders\Credentials\NowFinance;
-use App\Nodifi\Lenders\Credentials\SocietyOne;
+use App\Nodifi\Lenders\Credentials\NowFinance\Personal as NowFinancePersonal;
+use App\Nodifi\Lenders\Credentials\SocietyOne\Personal as SocietyOnePersonal;
 use Tests\TenantedTestCase;
 
 /**
@@ -18,7 +18,7 @@ class ConnectorTest extends TenantedTestCase
     {
         /** @var \App\Models\Application\Connector $connector */
         $connector = factory(Connector::class)->state('now-finance')->create([
-            'settings' => NowFinance::make($settings = [
+            'settings' => NowFinancePersonal::make($settings = [
                 'token-key' => 'the-super-secret-key',
             ]),
         ]);
@@ -31,10 +31,12 @@ class ConnectorTest extends TenantedTestCase
     {
         /** @var \App\Models\Application\Connector $connector */
         $connector = factory(Connector::class)->create([
-            'settings' => NowFinance::make([
+            'settings' => NowFinancePersonal::make([
                 'token-key' => 'the-super-secret-key',
             ]),
         ]);
+
+        $this->assertInstanceOf(NowFinancePersonal::class, $connector->settings);
 
         $this->assertEqualsCanonicalizing([
             'token_key' => 'the-super-secret-key',
@@ -46,7 +48,7 @@ class ConnectorTest extends TenantedTestCase
     {
         /** @var \App\Models\Application\Connector $connector */
         $connector = factory(Connector::class)->create([
-            'settings' => SocietyOne::make([
+            'settings' => SocietyOnePersonal::make([
                 'aggregator-id' => 'the-aggregator-id',
                 'broker-id' => 'the-broker-id',
                 'api-key' => 'the-super-secret-key',
@@ -54,7 +56,7 @@ class ConnectorTest extends TenantedTestCase
         ]);
         $connector->type()->associate(ConnectorType::firstWhere('slug', 'connector-submission-personal-society-one'))->save();
 
-        $this->assertInstanceOf(SocietyOne::class, $connector->settings);
+        $this->assertInstanceOf(SocietyOnePersonal::class, $connector->settings);
 
         $this->assertSame('the-aggregator-id', $connector->settings->aggregatorId);
         $this->assertSame('the-broker-id', $connector->settings->brokerId);

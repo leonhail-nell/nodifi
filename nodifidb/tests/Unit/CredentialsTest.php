@@ -6,10 +6,10 @@ use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
 use App\Nodifi\Lenders\Credentials\Credentials;
 use App\Nodifi\Lenders\Credentials\Exceptions\CredentialsException;
-use App\Nodifi\Lenders\Credentials\NowFinance;
+use App\Nodifi\Lenders\Credentials\NowFinance\Personal as NowFinancePersonal;
 use App\Nodifi\Lenders\Credentials\Plenti\Asset as PlentiAsset;
 use App\Nodifi\Lenders\Credentials\Plenti\Personal as PlentiPersonal;
-use App\Nodifi\Lenders\Credentials\SocietyOne;
+use App\Nodifi\Lenders\Credentials\SocietyOne\Personal as SocietyOnePersonal;
 use Illuminate\Validation\ValidationException;
 use Tests\TenantedTestCase;
 
@@ -129,7 +129,7 @@ class CredentialsTest extends TenantedTestCase
     /** @test */
     public function it_disallows_direct_credential_access()
     {
-        $nowFinance = NowFinance::make([
+        $nowFinance = NowFinancePersonal::make([
             'token-key' => 'the token key',
         ]);
 
@@ -210,7 +210,7 @@ class CredentialsTest extends TenantedTestCase
     {
         $this->assertSame(
             'Required credential values are: `token-key`',
-            NowFinance::describe()
+            NowFinancePersonal::describe()
         );
 
         $this->assertSame(
@@ -225,7 +225,7 @@ class CredentialsTest extends TenantedTestCase
 
         $this->assertSame(
             'Required credential values are: `aggregator-id`, `broker-id`, `api-key`',
-            SocietyOne::describe()
+            SocietyOnePersonal::describe()
         );
     }
 
@@ -233,7 +233,7 @@ class CredentialsTest extends TenantedTestCase
     {
         yield 'Now Finance' => [
             ConnectorType::NOW_FINANCE,
-            NowFinance::class,
+            NowFinancePersonal::class,
             ['token-key' => 'the-token-key'],
             ['token_key' => 'the-token-key'],
         ];
@@ -260,7 +260,7 @@ class CredentialsTest extends TenantedTestCase
 
         yield 'Society One' => [
             ConnectorType::SOCIETY_ONE,
-            SocietyOne::class,
+            SocietyOnePersonal::class,
             [
                 'aggregator-id' => 'the-aggregator-id',
                 'broker-id' => 'the-broker-id',
@@ -278,7 +278,7 @@ class CredentialsTest extends TenantedTestCase
     {
         yield 'Now Finance' => [
             'api-personal-now-finance',
-            NowFinance::class,
+            NowFinancePersonal::class,
             'now-finance',
             ['token-key' => 'the-token-key'],
             ['token-key' => 'the-token-key'],
@@ -302,7 +302,7 @@ class CredentialsTest extends TenantedTestCase
 
         yield 'Society One' => [
             'api-personal-society-one',
-            SocietyOne::class,
+            SocietyOnePersonal::class,
             'society-one',
             [
                 'aggregator-id' => 'default aggregator id',

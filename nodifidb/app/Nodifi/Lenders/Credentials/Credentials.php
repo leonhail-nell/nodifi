@@ -34,10 +34,10 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
      * @var  array<string, class-string>
      */
     private static array $defaults = [
-        NowFinance::LENDER_QUOTE_ALGORITHM => NowFinance::class,
+        NowFinance\Personal::LENDER_QUOTE_ALGORITHM => NowFinance\Personal::class,
         Plenti\Asset::LENDER_QUOTE_ALGORITHM => Plenti\Asset::class,
         Plenti\Personal::LENDER_QUOTE_ALGORITHM => Plenti\Personal::class,
-        SocietyOne::LENDER_QUOTE_ALGORITHM => SocietyOne::class,
+        SocietyOne\Personal::LENDER_QUOTE_ALGORITHM => SocietyOne\Personal::class,
     ];
 
     abstract public static function default(): self;

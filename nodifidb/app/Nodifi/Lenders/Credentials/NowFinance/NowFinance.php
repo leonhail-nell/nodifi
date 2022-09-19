@@ -1,16 +1,15 @@
 <?php
 
-namespace App\Nodifi\Lenders\Credentials;
+namespace App\Nodifi\Lenders\Credentials\NowFinance;
 
+use App\Nodifi\Lenders\Credentials\Credentials;
 use Illuminate\Support\Arr;
 
 /**
  * @property-read  ?string  $tokenKey
  */
-class NowFinance extends Credentials
+abstract class NowFinance extends Credentials
 {
-    public const LENDER_QUOTE_ALGORITHM = 'api-personal-now-finance';
-
     protected string $tokenKey;
 
     public static function default(): self

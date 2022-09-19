@@ -220,7 +220,7 @@ $credentials->apiKey; // nakatomi-financial-customer
 <a name="supported-lenders"></a>
 ### Supported lenders
 
-- `App\Nodifi\Lenders\Credentials\NowFinance`
+- `App\Nodifi\Lenders\Credentials\NowFinance\Personal`
 - `App\Nodifi\Lenders\Credentials\Plenti\Asset`
 - `App\Nodifi\Lenders\Credentials\Plenti\Personal`
-- `App\Nodifi\Lenders\Credentials\SocietyOne`
+- `App\Nodifi\Lenders\Credentials\SocietyOne\Personal`

@@ -1,7 +1,8 @@
 <?php
 
-namespace App\Nodifi\Lenders\Credentials;
+namespace App\Nodifi\Lenders\Credentials\SocietyOne;
 
+use App\Nodifi\Lenders\Credentials\Credentials;
 use Illuminate\Support\Arr;
 
 /**
@@ -9,10 +10,8 @@ use Illuminate\Support\Arr;
  * @property-read  ?string  $brokerId
  * @property-read  ?string  $apiKey
  */
-class SocietyOne extends Credentials
+abstract class SocietyOne extends Credentials
 {
-    public const LENDER_QUOTE_ALGORITHM = 'api-personal-society-one';
-
     protected string $aggregatorId;
 
     protected string $brokerId;
