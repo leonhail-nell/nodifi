@@ -97,6 +97,7 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
             'LeadSource'                        =>      $this->getLeadSource($this->lead->form),
             'Is_Hybrid_TnF__c'                  =>      $this->application->hybrid_tnf ? true : false,
             'Referral_Type__c'                  =>      $this->application->salesforce_referral_type,
+            'Primary_Location__c'               =>      Helpers::getLocation(['postcode' => $this->lead->person_1_address_1_postcode, 'suburb' => $this->lead->person_1_address_1_suburb])
         ];
 
         // * Set Introducer / Introducer Support -------------------------
