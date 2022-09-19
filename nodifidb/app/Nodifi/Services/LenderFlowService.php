@@ -48,15 +48,6 @@ class LenderFlowService extends Service
             ],
         ])->after(function (ValidationValidator $validator) {
             $this->setApplication();
-
-            if (! optional($this->application->target)->isLender() ?? false) {
-                $validator->errors()->add(
-                    'application',
-                    vsprintf('Application target %sis not supported by this service.', [
-                        $this->application->target ? "`{$this->application->target}` " : null,
-                    ])
-                );
-            }
         })->validate();
     }
 

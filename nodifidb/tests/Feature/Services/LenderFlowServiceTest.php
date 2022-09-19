@@ -197,33 +197,6 @@ class LenderFlowServiceTest extends TenantedTestCase
         );
     }
 
-    /**
-     * @test
-     * @dataProvider applicationTargetProvider
-     */
-    public function it_handles_application_targeting_something_other_than_lender(string $target)
-    {
-        Event::fake(TriggeredService::class);
-
-        /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->states([
-            'owned',
-            $target,
-        ])->create();
-
-        Passport::actingAs($this->resolveActor('admin'));
-
-        $this
-            ->withoutExceptionHandling()
-            ->postJson(route('run-service', 'lender-flow'), [
-                'application' => $application->guid,
-            ])
-            ->assertStatus(422)
-            ->assertJsonValidationErrors('application');
-
-        Event::assertNotDispatched(TriggeredService::class);
-    }
-
     public function applicationTargetProvider(): iterable
     {
         yield 'Assister' => ['target-assister'];
