@@ -898,6 +898,47 @@ class BaseData
             'config' => 'b2b/b2b-edit-consumer-asset-bid.json',
         ],
 
+        // B2B WITH CONDITIONAL FLOW
+        [
+            'slug' => 'b2b-consumer-personal-5a',
+            'description' => 'B2B full application for consumer personal loans with app owner info in sidebar. Added conditional step state for all submit step',
+            'config' => 'b2b/b2b-consumer-personal-5.json',
+        ],
+        [
+            'slug' => 'b2b-consumer-asset-5a',
+            'description' => 'B2B full application for consumer asset loans with app owner info in sidebar. Added conditional step state for all submit step',
+            'config' => 'b2b/b2b-consumer-asset-5a.json',
+        ],
+        [
+            'slug' => 'b2b-commercial-asset-5a',
+            'description' => 'B2B full application for commercial asset loans with app owner info in sidebar.  Added conditional step state for all submit step',
+            'config' => 'b2b/b2b-commercial-asset-5a.json',
+        ],
+        [
+            'slug' => 'b2b-commercial-funding-5a',
+            'description' => 'B2B full application for commercial funding loans with app owner info in sidebar. Added conditional step state for all submit step',
+            'config' => 'b2b/b2b-commercial-funding-5a.json',
+        ],
+        [
+            'slug' => 'b2b-commercial-individual-asset-5a',
+            'description' => 'B2B full application for commercial individual asset loans with app owner info in sidebar. Added conditional step state for all submit step',
+            'config' => 'b2b/b2b-commercial-individual-asset-5a.json',
+        ],
+        [
+            'slug' => 'b2b-commercial-individual-funding-5a',
+            'description' => 'B2B full application for commercial individual funding loans with app owner info in sidebar. Added conditional step state for all submit step',
+            'config' => 'b2b/b2b-commercial-individual-funding-5a.json',
+        ],
+        [
+            'slug' => 'b2b-consumer-asset-bid-5a',
+            'description' => 'B2B full application for consumer asset bid loans with app owner info in sidebar. Added conditional step state for all submit step',
+            'config' => 'b2b/b2b-consumer-asset-bid-5a.json',
+        ],
+        [
+            'slug' => 'b2b-consumer-personal-bid-5a',
+            'description' => 'B2B full application for consumer personal bid loans with app owner info in sidebar.',
+            'config' => 'b2b/b2b-consumer-personal-bid-5a.json',
+        ],
 
         // lender submission 3 flows
         // this flow was added as part of a refactoring after NC was corrected url parsing logic
