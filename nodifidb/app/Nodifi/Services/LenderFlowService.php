@@ -47,7 +47,9 @@ class LenderFlowService extends Service
                 Rule::exists('applications', 'guid'),
             ],
         ])->after(function (ValidationValidator $validator) {
-            $this->setApplication();
+            if ($validator->errors()->isEmpty()) {
+                $this->setApplication();
+            }
         })->validate();
     }
 

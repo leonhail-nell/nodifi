@@ -97,6 +97,23 @@ class LenderFlowServiceTest extends TenantedTestCase
     }
 
     /** @test */
+    public function it_requires_an_application()
+    {
+        Event::fake(TriggeredService::class);
+
+        Passport::actingAs($this->resolveActor('admin'));
+
+        $this
+            ->postJson(route('run-service', 'lender-flow'), [
+                'application' => '',
+            ])
+            ->assertStatus(422)
+            ->assertJsonValidationErrors('application');
+
+        Event::assertNotDispatched(TriggeredService::class);
+    }
+
+    /** @test */
     public function it_handles_missing_credentials()
     {
         Event::fake(TriggeredService::class);
