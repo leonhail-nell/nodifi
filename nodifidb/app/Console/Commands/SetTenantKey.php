@@ -42,9 +42,9 @@ class SetTenantKey extends Command
 
     private function updateTenantKey()
     {
-        // If the tenant key already exists, we must make sure that we first
-        // decrypt the existing credentials, encrypt the credentials with
-        // the new tenant key, then update the tenant with the new key.
+        // If the tenant key already exists, we must first decrypt any existing
+        // encrypted values so that we can then encrypt the credentials with
+        // the new key before updating the tenant record with the new key.
         $key = $this->generateKey();
 
         $this->info('Generated new key');
@@ -54,9 +54,9 @@ class SetTenantKey extends Command
         // and use a new encrypter instance to update the stored credentials.
         Credentials::encryptWith(new IlluminateEncrypter($key, config('app.cipher')));
 
-        $this->info('Re-encrypting existing connector credentials');
+        $this->info('Re-encrypting existing encrypted values');
 
-        // When cycling the tenant key, any tenant resources that are encrypted with
+        // When cycling the tenant key any tenant resources that are encrypted with
         // the key should be cycled within the following closure. If they aren't
         // updated at this time, the encrypted valuess will be irrecoverable.
         $this->tenant->run(function () {
