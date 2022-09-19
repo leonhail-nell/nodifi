@@ -7,6 +7,8 @@ use Illuminate\Support\Arr;
 
 class Personal extends Plenti
 {
+    public const LENDER_QUOTE_ALGORITHM = 'api-personal-plenti';
+
     public static function default(): Credentials
     {
         $credentials = config('services.plenti');

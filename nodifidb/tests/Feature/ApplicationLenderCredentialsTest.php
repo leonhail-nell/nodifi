@@ -89,8 +89,15 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
 
     /**
      * @test
+     * @dataProvider lenderSubmissionProvider
      */
     public function it_errors_when_there_are_no_active_connectors_for_the_selected_lender(
+        string $lender,
+        array $defaults,
+        string $applicationState,
+        string $credentialsClass,
+        array $resolved,
+        string $connectorSlug
     ) {
         /** @var \App\User $owner */
         $owner = FactoryHelpers::factory('users')->create();
@@ -98,21 +105,63 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
         /** @var \App\Models\Application\Connector $connector */
         $connector = $owner->ownedConnectors()->create([
             'active' => false,
-            'settings' => [
-                'token-key' => 'the owner token key',
-            ],
+            'settings' => $defaults,
         ]);
 
-        $connector->type()->associate(ConnectorType::firstWhere('slug', ConnectorType::NOW_FINANCE))->save();
+        $connector->type()->associate(ConnectorType::firstWhere('slug', $connectorSlug))->save();
 
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')
-            ->states('target-lender', 'with-loan-selected-lender-now-finance')
+            ->states('target-lender', $applicationState)
             ->create();
 
         $application->owner()->associate($owner)->save();
 
         $this->expectException(CredentialsException::class);
+
+        Credentials::forApplication($application);
+    }
+
+    /** @test */
+    public function it_errors_when_there_is_no_selected_lender_quote_algorithm()
+    {
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')
+            ->states('target-lender')
+            ->create();
+
+        $application->loan()->save(
+            FactoryHelpers::factory('loans')->create([
+                'selected_lender_quote_algorithm_slug' => null,
+            ])
+        );
+
+        $this->expectException(CredentialsException::class);
+        $this->expectExceptionMessage(CredentialsException::noLenderQuoteAlgorithm()->getMessage());
+
+        Credentials::forApplication($application);
+    }
+
+    /** @test */
+    public function it_errors_when_the_selected_lender_quote_algorithm_has_no_connector_type()
+    {
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')
+            ->states('target-lender')
+            ->create();
+
+        FactoryHelpers::factory('lender-quote-algorithms')->create([
+            'slug' => 'definitely-exists-without-connector-type',
+        ]);
+
+        $application->loan()->save(
+            FactoryHelpers::factory('loans')->create([
+                'selected_lender_quote_algorithm_slug' => 'definitely-exists-without-connector-type',
+            ])
+        );
+
+        $this->expectException(CredentialsException::class);
+        $this->expectExceptionMessage(CredentialsException::noAssociatedConnectorType()->getMessage());
 
         Credentials::forApplication($application);
     }
@@ -161,15 +210,6 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
             NowFinance::class,
             ['tokenKey' => 'connector token key'],
             'connector-submission-personal-now-finance',
-        ];
-
-        yield 'Plenti - Asset' => [
-            'plenti',
-            ['partner-id' => 'connector partner asset id'],
-            'with-loan-selected-lender-plenti-asset',
-            PlentiAsset::class,
-            ['partnerId' => 'connector partner asset id'],
-            'connector-submission-asset-plenti',
         ];
 
         yield 'Plenti - Personal' => [

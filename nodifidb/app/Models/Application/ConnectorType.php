@@ -16,30 +16,32 @@ class ConnectorType extends Model
     public const SOCIETY_ONE = 'connector-submission-personal-society-one';
 
     protected $fillable = [
-        'description',
-        'lender_quote_algorithm_slug',
         'name',
+        'description',
         'slug',
+        'lender_submission_flow_slug',
+        'active',
     ];
 
     protected $casts = [
         'id' => 'integer',
-        'active' => 'boolean',
-        'description' => 'string',
         'name' => 'string',
+        'description' => 'string',
         'slug' => 'string',
+        'lender_submission_flow_slug' => 'string',
+        'active' => 'boolean',
     ];
 
     /**
-     * @param \App\Models\Application\LenderQuoteAlgorithm|string $lenderQuoteAlgorithm
+     * @param  \App\Models\Application\LenderQuoteAlgorithm|string  $lenderQuoteAlgorithm
      */
     public static function forLenderQuoteAlgorithm($lenderQuoteAlgorithm): ?self
     {
         $lenderQuoteAlgorithm = $lenderQuoteAlgorithm instanceof LenderQuoteAlgorithm
             ? $lenderQuoteAlgorithm
-            : LenderQuoteAlgorithm::make(['slug' => $lenderQuoteAlgorithm]);
+            : LenderQuoteAlgorithm::firstWhere('slug', $lenderQuoteAlgorithm);
 
-        return static::firstWhere('lender_quote_algorithm_slug', $lenderQuoteAlgorithm->slug);
+        return $lenderQuoteAlgorithm->lenderSubmissionConnectorType ?? null;
     }
 
     public function scopeActive(Builder $query): void

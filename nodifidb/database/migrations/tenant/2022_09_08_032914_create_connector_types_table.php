@@ -10,11 +10,11 @@ class CreateConnectorTypesTable extends Migration
     {
         Schema::create('connector_types', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->string('slug')->nullable()->unique();
-            $table->string('lender_quote_algorithm_slug')->index();
-            $table->boolean('active')->default(false);
             $table->string('name');
             $table->text('description');
+            $table->string('slug')->nullable()->unique();
+            $table->string('lender_submission_flow_slug')->index();
+            $table->boolean('active')->default(false);
             $table->timestamps();
         });
     }

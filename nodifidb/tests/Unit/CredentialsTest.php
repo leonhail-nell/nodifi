@@ -4,7 +4,6 @@ namespace Tests\Unit;
 
 use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
-use App\Models\Application\LenderQuoteAlgorithm;
 use App\Nodifi\Lenders\Credentials\Credentials;
 use App\Nodifi\Lenders\Credentials\Exceptions\CredentialsException;
 use App\Nodifi\Lenders\Credentials\NowFinance;
@@ -198,6 +197,14 @@ class CredentialsTest extends TenantedTestCase
         $this->assertEqualsCanonicalizing($defaults, $credentials->toArray());
     }
 
+    /** @test */
+    public function it_handles_missing_lender_quote_algorithm()
+    {
+        $this->expectException(CredentialsException::class);
+
+        Credentials::defaultFor('some-missing-lender');
+    }
+
     /**
      * @test
      * @dataProvider defaultCredentialsProvider
@@ -210,12 +217,6 @@ class CredentialsTest extends TenantedTestCase
         array $defaults
     ) {
         config(["services.{$lender}" => $config]);
-
-        $lqa = LenderQuoteAlgorithm::firstWhere('slug', $lenderQuoteAlgorithm);
-
-        if (is_null($lqa)) {
-            $this->markTestIncomplete("The lender quote algorithm `{$lenderQuoteAlgorithm}` is not yet implemented");
-        }
 
         $credentials = Credentials::defaultFor($lenderQuoteAlgorithm);
 

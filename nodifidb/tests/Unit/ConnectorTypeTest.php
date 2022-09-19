@@ -34,16 +34,16 @@ class ConnectorTypeTest extends TenantedTestCase
     /** @test */
     public function it_identifies_a_connector_type_from_a_lender_quote_algorithm()
     {
+        /** @var \App\Models\Application\ConnectorType $connectorType */
+        $connectorType = factory(ConnectorType::class)->state('active')->create([
+            'name' => 'The LQA connector type',
+        ]);
+
         /** @var \App\Models\Application\LenderQuoteAlgorithm $lenderQuoteAlgorithm */
         $lenderQuoteAlgorithm = FactoryHelpers::factory('lender-quote-algorithms')->create([
             'slug' => 'the-lender-quote-algorithm',
         ]);
-
-        /** @var \App\Models\Application\ConnectorType $connectorType */
-        $connectorType = factory(ConnectorType::class)->state('active')->create([
-            'name' => 'The LQA connector type',
-            'lender_quote_algorithm_slug' => 'the-lender-quote-algorithm',
-        ]);
+        $lenderQuoteAlgorithm->lenderSubmissionConnectorType()->associate($connectorType)->save();
 
         $this->assertTrue(
             ConnectorType::forLenderQuoteAlgorithm($lenderQuoteAlgorithm)->is($connectorType)
@@ -53,15 +53,15 @@ class ConnectorTypeTest extends TenantedTestCase
     /** @test */
     public function it_identifies_a_connector_type_from_a_lender_quote_algorithm_slug_string()
     {
-        FactoryHelpers::factory('lender-quote-algorithms')->create([
-            'slug' => 'the-lender-quote-algorithm',
-        ]);
-
         /** @var \App\Models\Application\ConnectorType $connectorType */
         $connectorType = factory(ConnectorType::class)->state('active')->create([
             'name' => 'The LQA connector type',
-            'lender_quote_algorithm_slug' => 'the-lender-quote-algorithm',
         ]);
+
+        $lenderQuoteAlgorithm = FactoryHelpers::factory('lender-quote-algorithms')->create([
+            'slug' => 'the-lender-quote-algorithm',
+        ]);
+        $lenderQuoteAlgorithm->lenderSubmissionConnectorType()->associate($connectorType)->save();
 
         $this->assertTrue(
             ConnectorType::forLenderQuoteAlgorithm('the-lender-quote-algorithm')->is($connectorType)

@@ -72,6 +72,18 @@ $factory->state(Application::class, 'target-assister', [
     'stage'  => ApplicationStage::active(),
 ]);
 
+$factory->state(Application::class, 'target-other', [
+    'target' => ApplicationTarget::other(),
+    'status' => ApplicationStatus::draft(),
+    'stage'  => ApplicationStage::active(),
+]);
+
+$factory->state(Application::class, 'target-none', [
+    'target' => null,
+    'status' => ApplicationStatus::draft(),
+    'stage'  => ApplicationStage::active(),
+]);
+
 $factory
     ->state(Application::class, 'review', fn () => [])
     ->afterCreatingState(Application::class, 'review', function (Application $application) {

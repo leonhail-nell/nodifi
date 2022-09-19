@@ -11,6 +11,8 @@ use Illuminate\Support\Arr;
  */
 class SocietyOne extends Credentials
 {
+    public const LENDER_QUOTE_ALGORITHM = 'api-personal-society-one';
+
     protected ?string $aggregatorId;
 
     protected ?string $brokerId;

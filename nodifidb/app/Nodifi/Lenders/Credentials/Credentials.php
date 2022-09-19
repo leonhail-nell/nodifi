@@ -5,6 +5,7 @@ namespace App\Nodifi\Lenders\Credentials;
 use App\Models\Application\Application;
 use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
+use App\Models\Application\LenderQuoteAlgorithm;
 use App\Models\Concerns\EncryptedTenantString;
 use App\Nodifi\Concerns\Makeable;
 use App\Nodifi\Lenders\Credentials\Exceptions\CredentialsException;
@@ -40,6 +41,19 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
         ConnectorType::SOCIETY_ONE => SocietyOne::class,
     ];
 
+    /**
+     * The defaults array is responsible for mapping the lender
+     * quote algorithm slug to the correct credentials class.
+     *
+     * @var  array<string, class-string>
+     */
+    private static array $defaults = [
+        NowFinance::LENDER_QUOTE_ALGORITHM => NowFinance::class,
+        Plenti\Asset::LENDER_QUOTE_ALGORITHM => Plenti\Asset::class,
+        Plenti\Personal::LENDER_QUOTE_ALGORITHM => Plenti\Personal::class,
+        SocietyOne::LENDER_QUOTE_ALGORITHM => SocietyOne::class,
+    ];
+
     abstract public static function default(): self;
 
     abstract public function rules(): array;
@@ -58,17 +72,13 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
      */
     public static function defaultFor($lenderQuoteAlgorithm): self
     {
-        $lenderQuoteAlgorithmSlug = $lenderQuoteAlgorithm instanceof $lenderQuoteAlgorithm
+        $slug = $lenderQuoteAlgorithm instanceof LenderQuoteAlgorithm
             ? $lenderQuoteAlgorithm->slug
             : $lenderQuoteAlgorithm;
 
-        $slug = ConnectorType::query()
-            ->where('lender_quote_algorithm_slug', $lenderQuoteAlgorithmSlug)
-            ->value('slug');
-
         throw_if(
-            is_null($class = static::$types[$slug] ?? null),
-            CredentialsException::noDefaults($lenderQuoteAlgorithmSlug)
+            is_null($class = static::$defaults[$slug] ?? null),
+            CredentialsException::noDefaults($slug)
         );
 
         return call_user_func([$class, 'default']);
@@ -93,12 +103,24 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
      */
     private static function forLenderApplication(Application $application): self
     {
+        $application->load('loan.selectedLenderQuoteAlgorithm.lenderSubmissionConnectorType');
+
+        throw_if(
+            is_null($application->loan->selectedLenderQuoteAlgorithm),
+            CredentialsException::noLenderQuoteAlgorithm()
+        );
+
+        throw_if(
+            is_null($application->loan->selectedLenderQuoteAlgorithm->lenderSubmissionConnectorType),
+            CredentialsException::noAssociatedConnectorType()
+        );
+
         $connector = $application
             ->owner
             ->ownedConnectors
             ->first(function (Connector $connector) use ($application) {
                 return $connector->active === true
-                    && $connector->type->lender_quote_algorithm_slug === $application->loan->selected_lender_quote_algorithm_slug;
+                    && $connector->type->is($application->loan->selectedLenderQuoteAlgorithm->lenderSubmissionConnectorType);
             });
 
         throw_if(
@@ -123,7 +145,7 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
 
         throw_if(
             is_null($class),
-            CredentialsException::unhandledType($connector->type)
+            CredentialsException::unhandledConnectorType($connector->type)
         );
 
         return call_user_func_array([$class, 'make'], [$connector->settings]);
