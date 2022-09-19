@@ -2,11 +2,10 @@
 
 namespace App\Http\Helpers;
 
-use Illuminate\Support\Collection;
-use App\Models\Application\Term;
-use App\Models\Application\Lender;
-use App\Models\Application\Application;
 use App\Http\Controllers\EmailController;
+use App\Models\Application\Application;
+use App\Models\Application\Lender;
+use Illuminate\Support\Collection;
 
 class LenderHelpers
 {
@@ -32,11 +31,9 @@ class LenderHelpers
         return $enumMapList;
     }
 
-    public static function getCommittedTermSlugs(Application $application, string $slug): ?Collection
+    public static function getCommitmentTerms(Collection $committedTerms, array $termSlugs): array
     {
-        $commitment = $application->commitments()->termsForGroup($slug);
-
-        return $commitment->terms->pluck('slug');
+        return collect($termSlugs)->map(fn (string $slug) => $committedTerms->contains($slug))->toArray();
     }
 
     public static function getApplicationURL(Application $application)
