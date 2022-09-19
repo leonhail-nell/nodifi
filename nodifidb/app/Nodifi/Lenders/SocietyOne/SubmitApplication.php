@@ -126,7 +126,5 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
             ],
             // 'assets' => $this->mapAssets($assets, $this->enums)
         ];
-
-        dd($this->payload);
     }
 }
