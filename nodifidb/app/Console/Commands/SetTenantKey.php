@@ -15,7 +15,7 @@ class SetTenantKey extends Command
 {
     protected $signature = 'tenants:set-key';
 
-    protected $description = "Create or update the tenant's encryption key. When updating, also update encrypted connector credentials.";
+    protected $description = "Create or update the tenant's encryption key. When updating, also updates encrypted tenant values.";
 
     protected Tenant $tenant;
 
