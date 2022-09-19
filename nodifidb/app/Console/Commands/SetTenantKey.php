@@ -9,6 +9,7 @@ use Illuminate\Encryption\Encrypter as IlluminateEncrypter;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Crypt;
 use Stancl\Tenancy\Tenant;
+use Throwable;
 
 class SetTenantKey extends Command
 {
@@ -25,7 +26,13 @@ class SetTenantKey extends Command
             $this->tenants()->pluck('data.name', 'data.id')->toArray()
         );
 
-        $this->tenant = tenancy()->find($tenant);
+        try {
+            $this->tenant = tenancy()->find($tenant);
+        } catch (Throwable $e) {
+            $this->error($e->getMessage());
+
+            return 1;
+        }
 
         if ($this->tenant->tenant_key) {
             $this->updateTenantKey();
