@@ -13,6 +13,7 @@ class UserSetting extends Model
         'settingable_type',
         'bid',
         'b2b',
+        'assister',
         'locked_rate',
         'locked_discount',
         'can_submit_app_own',
@@ -34,6 +35,7 @@ class UserSetting extends Model
         'settingable_type'                        => 'string',
         'bid'                                     => 'integer',
         'b2b'                                     => 'integer',
+        'assister'                                => 'integer',
         'locked_rate'                             => 'float',
         'locked_discount'                         => 'float',
         'can_submit_app_own'                      => 'integer',
@@ -52,6 +54,7 @@ class UserSetting extends Model
     protected $attributes = [
         'bid' => 0,
         'b2b' => 0,
+        'assister' => 0,
     ];
 
     public static $excludeFromSchemaAttributes = [
