@@ -98,25 +98,26 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
         $totalLivingExpenses = (int) $this->sumLivingExpenses($expenses) ?? 0;
 
         $secondaryIncomes = $incomes->where('income_situation', 'Secondary');
+        $employmentJobStatus = $this->employmentJobStatusMapping($person, data_get($income, 'employment_job_status'));
 
         $this->payload = [
 
             'quote' => [
                 'applicationId' => $this->applicationId,
                 'amount' => (int) $loan->requested_required_loan_amount,
-                'term' => $this->mapTerms($loan->requested_term_months),
+                'term' => $this->mapTerms(data_get($loan, 'quoted_term_months')),
                 'repaymentFrequency' => $loan->requested_payment_frequency ?? 'Monthly',
                 'loanType' => $this->enums['loan_type'][$loan->loan_type],
                 'brokerServiceFee' => (int) $loan->requested_broker_fee,
             ],
             'primaryIncome' => [
-                'type' => $this->enums['income_type'][$income->employment_job_status],
+                'type' => data_get($this->enums, "income_type.{$employmentJobStatus}"),
                 'name' => $income->employer_name ?? 'N/A',
-                'amount' => (int) $this->sumMonthlyNetIncome($incomes) ?? 0,
+                'amount' => $this->netMonthlyAmountMapping($application) ?? 0,
                 'frequency' => 'Monthly',
                 'partnerIncome' => ($spouse != null) ? (int) $this->sumMonthlyNetIncome($spouseIncomes) : 0,
             ],
-            'additionalIncome' => $this->getSecondaryIncomes($secondaryIncomes, $this->enums),
+            'additionalIncome' => $this->getSecondaryIncomes($secondaryIncomes, $this->enums, $person),
             'debts' => $this->mapDebts($liabilities, $this->enums),
             'expenses' => [
                 'rentAmount' => (int) $this->sumRental($expenses) ?? 0,
@@ -125,5 +126,7 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
             ],
             // 'assets' => $this->mapAssets($assets, $this->enums)
         ];
+
+        dd($this->payload);
     }
 }

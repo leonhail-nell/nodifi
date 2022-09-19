@@ -83,7 +83,7 @@ trait SocietyOne
         return $sum;
     }
 
-    public function getSecondaryIncomes($secondaryIncomes, $enum)
+    public function getSecondaryIncomes($secondaryIncomes, $enum, $person)
     {
         $secIncome = [];
 
@@ -91,8 +91,10 @@ trait SocietyOne
 
             // echo $income->employment_job_status; echo "<br>";
 
+            $employmentJobStatus = $this->employmentJobStatusMapping($person, data_get($income, 'employment_job_status'));
+
             $secIncome[] = [
-                'type' =>  $enum['income_type'][$income->employment_job_status] ?? 'Other',
+                'type' =>  data_get($this->enums, "income_type.{$employmentJobStatus}") ?? 'Other',
                 'name' => $income->employer_name ?? 'N/A',
                 'amount' => ! empty($income->net_standard_pay) ? (int) $income->net_standard_pay : (int) $income->investment_income,
                 'frequency' => 'Monthly',
