@@ -42,11 +42,11 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
 
     abstract public static function default(): self;
 
-    abstract public function rules(): array;
+    abstract public static function rules(): array;
 
     public function __construct(array $credentials = [])
     {
-        Validator::validate($credentials, $this->rules());
+        Validator::validate($credentials, static::rules());
 
         $this->setCredentials($credentials);
     }
@@ -68,6 +68,11 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
         );
 
         return call_user_func([$class, 'default']);
+    }
+
+    public static function describe(): string
+    {
+        return sprintf('Required credential values are: `%s`', implode('`, `', array_keys(static::rules())));
     }
 
     public static function forApplication(Application $application): self

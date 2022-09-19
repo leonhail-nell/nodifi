@@ -13,7 +13,7 @@ abstract class Plenti extends Credentials
 
     abstract public function experience(): string;
 
-    public function rules(): array
+    public static function rules(): array
     {
         return [
             'partner-id' => ['required'],

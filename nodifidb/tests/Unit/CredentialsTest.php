@@ -59,7 +59,7 @@ class CredentialsTest extends TenantedTestCase
 
             protected string $accessibleSnake;
 
-            public function rules(): array
+            public static function rules(): array
             {
                 return [];
             }
@@ -86,7 +86,7 @@ class CredentialsTest extends TenantedTestCase
     public function it_requires_mapping_of_credential_keys_to_real_properties()
     {
         $class = new class extends Credentials {
-            public function rules(): array
+            public static function rules(): array
             {
                 return [];
             }
@@ -108,7 +108,7 @@ class CredentialsTest extends TenantedTestCase
     public function it_disallows_setting_of_arbitrary_properties()
     {
         $class = new class extends Credentials {
-            public function rules(): array
+            public static function rules(): array
             {
                 return [];
             }
@@ -203,6 +203,30 @@ class CredentialsTest extends TenantedTestCase
 
         $this->assertInstanceOf($credentialClass, $credentials);
         $this->assertEqualsCanonicalizing($defaults, $credentials->toArray());
+    }
+
+    /** @test */
+    public function it_describes_the_credentials_object()
+    {
+        $this->assertSame(
+            'Required credential values are: `token-key`',
+            NowFinance::describe()
+        );
+
+        $this->assertSame(
+            'Required credential values are: `partner-id`',
+            PlentiAsset::describe()
+        );
+
+        $this->assertSame(
+            'Required credential values are: `partner-id`',
+            PlentiPersonal::describe()
+        );
+
+        $this->assertSame(
+            'Required credential values are: `aggregator-id`, `broker-id`, `api-key`',
+            SocietyOne::describe()
+        );
     }
 
     public function connectorTypesProvider(): iterable

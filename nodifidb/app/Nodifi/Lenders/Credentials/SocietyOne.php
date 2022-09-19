@@ -28,7 +28,7 @@ class SocietyOne extends Credentials
         ]));
     }
 
-    public function rules(): array
+    public static function rules(): array
     {
         return [
             'aggregator-id' => ['required'],

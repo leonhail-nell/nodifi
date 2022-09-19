@@ -20,7 +20,7 @@ class NowFinance extends Credentials
         ]));
     }
 
-    public function rules(): array
+    public static function rules(): array
     {
         return [
             'token-key' => ['required'],
