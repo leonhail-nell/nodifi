@@ -21,13 +21,11 @@ class SetTenantKey extends Command
 
     public function handle()
     {
-        $tenant = $this->choice(
-            'Which tenant do you need to set credentials for?',
-            $this->tenants()->pluck('data.name', 'data.id')->toArray()
-        );
-
         try {
-            $this->tenant = tenancy()->find($tenant);
+            $this->tenant = tenancy()->find($this->choice(
+                'Which tenant do you need to set credentials for?',
+                $this->tenants()->pluck('data.name', 'data.id')->toArray()
+            ));
         } catch (Throwable $e) {
             $this->error($e->getMessage());
 
