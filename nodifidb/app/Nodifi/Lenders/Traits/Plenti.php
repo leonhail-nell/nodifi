@@ -2,14 +2,13 @@
 
 namespace App\Nodifi\Lenders\Traits;
 
-use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Collection;
-use Carbon\Carbon;
-use App\Models\Application\Person;
-use App\Models\Application\Application;
-use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
-use App\Http\Helpers\DataHelpers;
 use App\Http\Controllers\SalesforceDataController;
+use App\Http\Helpers\DataHelpers;
+use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
+use App\Models\Application\Application;
+use Carbon\Carbon;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Log;
 
 trait Plenti
 {
@@ -244,12 +243,12 @@ trait Plenti
     }
 
     public function mapDebts($liabilities, $enum)
-    {    
+    {
         return $liabilities->map(function ($item) use ($enum) {
             $kind = data_get($item, 'kind.name');
             $type = data_get($enum, "debt_type.{$kind}");
-            
-            if(!blank($type)){
+
+            if (! blank($type)) {
                 return [
                     'type' => data_get($enum, "debt_type.{$kind}"),
                     'balance' => (int) data_get($item, 'amount_owing'),
@@ -259,7 +258,6 @@ trait Plenti
                     'claimedMonthlyRepayment' => $this->getTotalMonthlyExpenses($item->expenses()->has('kind')->get()),
                 ];
             }
-            
         })->filter()->toArray();
     }
 
@@ -367,7 +365,7 @@ trait Plenti
     {
         return min(3000, ($loanAmount * 0.10), $requestedBrokerFee);
     }
-    
+
     public function getDiscountRate(?float $rate): float
     {
         return ($rate < 200) ? $rate : 200;

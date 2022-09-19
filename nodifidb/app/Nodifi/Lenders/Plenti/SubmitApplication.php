@@ -95,7 +95,7 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
         $debtsArr = $this->mapDebts($liabilities, $this->enums);
 
         $broker = $application->owner;
-        
+
         $personalLoanReason = data_get($loan, 'personal_loan_reason');
 
         $this->payload = [
@@ -171,13 +171,13 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
                 ],
             ],
         ];
-        
+
         $expenses = $this->getExpenses($application);
-        
-        if(! blank($expenses)){
+
+        if (! blank($expenses)) {
             data_fill($this->payload, 'Application.expenses', $expenses);
         }
-        
+
         //* Temporary use the personal terms anc conditions for all loan types
         foreach ($this->enums['terms']['personal'] as $key => $term) {
             $this->payload['Application']['termsAndConditions'][$key] = $this->commit($commitments, $term);
