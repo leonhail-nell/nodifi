@@ -104,16 +104,17 @@ class SubmitQuoteApplication extends BaseApi
             ],
         ];
         
-        $committedTermSlugs = LenderHelpers::getCommittedTermSlugs($application, $this->termGroup);
-
         data_fill(
             $this->payload, 
             'termsAndConditions',
-            $this->getCommitmentTerms(
-                $committedTermSlugs,
+            $this->commit(
+                $application,
+                $this->termGroup,
                 data_get($this->enums, "terms.{$this->loanType}")
             )
         );
+        
+        dd($this->payload);
 
         if (isset($address['Previous Address'])) {
             $previousAddress = [

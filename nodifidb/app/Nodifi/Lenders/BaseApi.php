@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\App;
-use Illuminate\Support\Collection;
+use Illuminate\Support\Arr;
 use Illuminate\Contracts\Support\Arrayable;
 use GuzzleHttp\Client;
 use Exception;
@@ -253,9 +253,14 @@ abstract class BaseApi
         LenderHelpers::sendErrorEmailNotif($data, $this->lender->name);
     }
 
-    public static function getCommitmentTerms(Collection $committedTerms, array $termSlugs): array
+    protected function commit(Application $application, string $termGroupSlug, array $termSlugs): array
     {
-        return collect($termSlugs)->map(fn (string $slug) => $committedTerms->contains($slug))->toArray();
+        $committedTermSlugs = $application->getCommittedTermsFromGroupSlug($termGroupSlug);
+
+        return LenderHelpers::getCommitmentTerms(
+            $committedTermSlugs,
+            Arr::except($termSlugs, 'balloonPaymentConsentConfirmation')
+        );
     }
 
     private function updateApplication()

@@ -2,11 +2,11 @@
 
 namespace App\Nodifi\Lenders\Plenti;
 
-use Illuminate\Support\Arr;
-use App\Nodifi\Lenders\Traits\Plenti;
-use App\Nodifi\Lenders\Contracts\SubmitsApplications;
-use App\Nodifi\Lenders\BaseApi;
 use App\Http\Helpers\LenderHelpers;
+use App\Nodifi\Lenders\BaseApi;
+use App\Nodifi\Lenders\Contracts\SubmitsApplications;
+use App\Nodifi\Lenders\Traits\Plenti;
+use Illuminate\Support\Arr;
 
 class SubmitApplication extends BaseApi implements SubmitsApplications
 {
@@ -57,7 +57,7 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
 
         $people = $application->people;
         $person = $application->getPrimaryPerson();
-                
+
         //* Quote -------------------------------------
         $quote = $application->quote;
 
@@ -194,22 +194,21 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
                 ],
             ],
         ];
-        
-        $termSlugs = data_get($this->enums, "terms.{$this->loanType}");
-        $committedTermSlugs = LenderHelpers::getCommittedTermSlugs($application,$this->termGroup);
 
-        $termsAndConditions = $this->getCommitmentTerms(
-            $committedTermSlugs,
-            Arr::except($termSlugs, 'balloonPaymentConsentConfirmation')
-        );
+        $termSlugs = data_get($this->enums, "terms.{$this->loanType}");
+
+        $termsAndConditions = $this->commit($application, $this->termGroup, Arr::except($termSlugs, 'balloonPaymentConsentConfirmation'));
+        
+        dd($termsAndConditions);
 
         //* Require the following attributes if quoted_balloon is greater than 0
 
         if (! empty($loan->requested_balloon) && $this->loanType == 'asset') {
             $termsAndConditions = array_merge(
                 $termsAndConditions,
-                $this->getCommitmentTerms(
-                    $committedTermSlugs,
+                $this->commit(
+                    $application,
+                    $this->termGroup,
                     Arr::only($termSlugs, 'balloonPaymentConsentConfirmation')
                 )
             );

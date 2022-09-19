@@ -2,10 +2,10 @@
 
 namespace App\Nodifi\Lenders\NowFinance;
 
-use App\Nodifi\Lenders\Traits\NowFinance;
-use App\Nodifi\Lenders\Contracts\SubmitsApplications;
-use App\Nodifi\Lenders\BaseApi;
 use App\Http\Helpers\LenderHelpers;
+use App\Nodifi\Lenders\BaseApi;
+use App\Nodifi\Lenders\Contracts\SubmitsApplications;
+use App\Nodifi\Lenders\Traits\NowFinance;
 
 class SubmitApplication extends BaseApi implements SubmitsApplications
 {
@@ -23,6 +23,8 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
     private $hash;
     private $appType;
     private $termGroup = 'now-pl-submission-';
+    private $termSlugs;
+    private $committedTermSlugs;
 
     protected function runLender()
     {
@@ -34,11 +36,23 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
         $this->liabilities = $application->liabilities()->get();
         $this->expenses = $application->expenses()->get();
         $this->appType = ($this->calculation->application_type == 'Consumer - Joint') ? 'joint' : 'individual';
+        $this->termGroup = "{$this->termGroup}{$this->appType}";
+        $this->termSlugs = data_get($this->enums, "terms.{$this->loanType}.{$this->appType}");
 
         //run access Seeker
         $accessSeeker = new AccessSeeker($application, $this->enums);
         $this->payload = $accessSeeker->setPayload();
-        $this->payload['access_seeker_authorisation'] = $this->commit($this->commitments, $this->enums['access_seeker_authorisation'][$this->appType]);
+
+        data_fill(
+            $this->payload,
+            'access_seeker_authorisation',
+            $this->commit(
+                $application,
+                $this->termGroup,
+                Arr::only($this->termSlugs, 'access_seeker_authorisation')
+            )
+        );
+        
         $this->setRequest();
 
         $response = $this->post($this->request, $accessSeeker->endpoint);
@@ -72,6 +86,8 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
 
     protected function setPayload()
     {
+        $application = $this->data();
+        
         $accommodationPayedByPartner = 0;
         $livingExpensesPayedByPartner = 0;
 
@@ -87,12 +103,10 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
 
         $livingExpensesPayedByPartner = (! empty($primaryApplicantExp->lender_now_finance_living_expenses_payed_by_partner)) ? $primaryApplicantExp->lender_now_finance_living_expenses_payed_by_partner : 0;
         
-        $slug = "{$this->termGroup}{$this->appType}";
-        $committedTermSlugs = LenderHelpers::getCommittedTermSlugs($application, $slug);
-        
-        $termsAndConditions = $this->getCommitmentTerms(
-            $committedTermSlugs,
-            data_get($this->enums, "terms.{$this->loanType}.{$this->appType}")
+        $termsAndConditions = $this->commit(
+            $application,
+            $this->termGroup,
+            Arr::except($this->termSlugs, 'access_seeker_authorisation')
         );
 
         $this->payload = array_merge($applicantEmployerDetails, $livingExpensesDetails, $accomodationExpensesDetails, [
