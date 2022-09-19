@@ -67,10 +67,6 @@ This slug is then mapped to a corresponding `ConnectorType` and will resolve the
 
 Defaults must be added to the `$types` map within the abstract `Credentials` object, mapping the `ConnectorType.slug` to the corresponding [supported lender](#supported-lenders).
 
-### `fromConnector(\App\Models\Application\Connector $connector)`
-
-Handles the resolving the credentials from a loaded `\app\Models\Application\Connector` instance.
-
 <a name="lender-specific-credentials"></a>
 ## Lender-specific credentials
 
