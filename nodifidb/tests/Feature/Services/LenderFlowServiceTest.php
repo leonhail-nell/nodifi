@@ -97,6 +97,23 @@ class LenderFlowServiceTest extends TenantedTestCase
     }
 
     /** @test */
+    public function it_requires_an_application()
+    {
+        Event::fake(TriggeredService::class);
+
+        Passport::actingAs($this->resolveActor('admin'));
+
+        $this
+            ->postJson(route('run-service', 'lender-flow'), [
+                'application' => '',
+            ])
+            ->assertStatus(422)
+            ->assertJsonValidationErrors('application');
+
+        Event::assertNotDispatched(TriggeredService::class);
+    }
+
+    /** @test */
     public function it_handles_missing_credentials()
     {
         Event::fake(TriggeredService::class);
@@ -195,33 +212,6 @@ class LenderFlowServiceTest extends TenantedTestCase
             TriggeredService::class,
             fn (TriggeredService $event) => $event->eventName === 'run.lenderFlow'
         );
-    }
-
-    /**
-     * @test
-     * @dataProvider applicationTargetProvider
-     */
-    public function it_handles_application_targeting_something_other_than_lender(string $target)
-    {
-        Event::fake(TriggeredService::class);
-
-        /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->states([
-            'owned',
-            $target,
-        ])->create();
-
-        Passport::actingAs($this->resolveActor('admin'));
-
-        $this
-            ->withoutExceptionHandling()
-            ->postJson(route('run-service', 'lender-flow'), [
-                'application' => $application->guid,
-            ])
-            ->assertStatus(422)
-            ->assertJsonValidationErrors('application');
-
-        Event::assertNotDispatched(TriggeredService::class);
     }
 
     public function applicationTargetProvider(): iterable
