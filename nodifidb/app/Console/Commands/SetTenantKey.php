@@ -2,17 +2,19 @@
 
 namespace App\Console\Commands;
 
+use App\Console\Commands\Concerns\InteractsWithTenants;
 use App\Models\Application\Connector;
 use App\Nodifi\Lenders\Credentials\Credentials;
 use Illuminate\Console\Command;
 use Illuminate\Encryption\Encrypter as IlluminateEncrypter;
-use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Crypt;
 use Stancl\Tenancy\Tenant;
 use Throwable;
 
 class SetTenantKey extends Command
 {
+    use InteractsWithTenants;
+
     protected $signature = 'tenants:set-key';
 
     protected $description = "Create or update the tenant's encryption key. When updating, also updates encrypted tenant values.";
@@ -22,10 +24,7 @@ class SetTenantKey extends Command
     public function handle()
     {
         try {
-            $this->tenant = tenancy()->find($this->choice(
-                'Which tenant do you need to set credentials for?',
-                $this->tenants()->pluck('data.name', 'data.id')->toArray()
-            ));
+            $this->tenant = $this->askForTenant('Which tenant do you need to set credentials for?');
         } catch (Throwable $e) {
             $this->error($e->getMessage());
 
@@ -39,17 +38,6 @@ class SetTenantKey extends Command
         }
 
         $this->createTenantKey();
-    }
-
-    protected function tenants(): Collection
-    {
-        static $tenants;
-
-        if (! $tenants) {
-            $tenants = tenancy()->all();
-        }
-
-        return $tenants;
     }
 
     private function updateTenantKey()
