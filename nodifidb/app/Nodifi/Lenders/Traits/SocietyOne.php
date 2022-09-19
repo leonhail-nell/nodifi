@@ -35,12 +35,11 @@ trait SocietyOne
         }
     }
 
-    public function getNumberOfStay($start_date, $end_date, $interval) //* interval - m or y
+    public function getNumberOfStay(Carbon $startDate, Carbon $endDate, $interval) //* interval - m or y
     {
-        $start = \Carbon\Carbon::parse(strtotime($start_date));
-        $end = \Carbon\Carbon::parse(strtotime($end_date));
+        $method = ($interval == 'y') ? 'diffInYears' : 'diffInMonths';
 
-        return $end->diff($start)->format('%'.$interval);
+        return $endDate->{$method}($startDate);
     }
 
     public function sumLivingExpenses($expenses)
