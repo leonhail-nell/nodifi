@@ -9,7 +9,9 @@
 
 			<h4>Description</h4>
 			<p>
-				The service updates the application status to <code>Other</code>. This is to cater for when a broker uses Nodifi to write their own application. <br>
+				The service updates the application target to <code>Other</code>, status to <code>Submitted</code>, stage to <code>Submitted to Lender</code> and submitted_to_lender_date to <code><?php echo now()->toDateString() ?> (current date)</code>. <br>
+				Meanwhile for the Application's Loan; other_lender_name to <code>`name` from request payload</code> and actual_lender_reference to <code>`reference` from request payload if present</code> <br>
+				This is to cater for when a broker uses Nodifi to write their own application. <br>
 				Which whenever they want to submit to a lender that we don't have any integration for and they don't want to send the deal to us. <br>
 				Instead they may wish to manually copy accoss the data from the Nodifi platform into the lender system of their choice.
 			</p>
