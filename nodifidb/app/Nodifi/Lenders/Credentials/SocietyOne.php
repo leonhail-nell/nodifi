@@ -13,11 +13,11 @@ class SocietyOne extends Credentials
 {
     public const LENDER_QUOTE_ALGORITHM = 'api-personal-society-one';
 
-    protected ?string $aggregatorId;
+    protected string $aggregatorId;
 
-    protected ?string $brokerId;
+    protected string $brokerId;
 
-    protected ?string $apiKey;
+    protected string $apiKey;
 
     public static function default(): Credentials
     {
