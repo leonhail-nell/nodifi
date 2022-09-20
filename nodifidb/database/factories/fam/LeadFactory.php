@@ -56,6 +56,11 @@ $factory->state(Lead::class, 'price-my-car', fn () => [
     'person_1_mobile' => '0484371494',
 ]);
 
+$factory->state(Lead::class, 'car-buyers', fn () => [
+    'form' => 'Car Buyers',
+    'person_1_mobile' => '0484371494',
+]);
+
 $factory->state(Lead::class, 'leadify', fn () => [
     'form' => 'Leadify',
     'person_1_mobile' => '0484371494',
