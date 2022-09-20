@@ -32,6 +32,12 @@ class Commitment extends Model
         'created'   => 'commitments.created',
     ];
 
+    public static function scopeTermsForGroup($query, string $groupSlug): ?self
+    {
+        return $query->whereHas('terms.termGroups', fn ($q) => $q->where('slug', $groupSlug))
+                ->with('terms')->first();
+    }
+
     /*
      * ****************************************
      ! ADD RELATIONSHIPS IN getRelated Function

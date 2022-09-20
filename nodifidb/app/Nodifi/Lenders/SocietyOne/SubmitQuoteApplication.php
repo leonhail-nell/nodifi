@@ -2,9 +2,10 @@
 
 namespace App\Nodifi\Lenders\SocietyOne;
 
-use App\Nodifi\Lenders\BaseApi;
-use App\Nodifi\Lenders\Traits\SocietyOne;
 use Carbon\Carbon;
+use App\Nodifi\Lenders\Traits\SocietyOne;
+use App\Nodifi\Lenders\BaseApi;
+use App\Http\Helpers\LenderHelpers;
 
 //* This class is a pre-requisite of SocietyOne/SubmitApplication class
 
@@ -14,6 +15,7 @@ class SubmitQuoteApplication extends BaseApi
 
     private $request;
     private $endpoint = 'get-quote';
+    private string $termGroup = 'society-pl-submission';
 
     protected function runLender()
     {
@@ -52,9 +54,6 @@ class SubmitQuoteApplication extends BaseApi
         $application = $this->application;
         $loan = $application->loan;
         $person = $application->getPrimaryPerson();
-
-        // * Terms and Conditions -------------------------------------
-        $commitments = $application->commitments;
 
         // * Financial Objects -------------------------------------
 
@@ -105,10 +104,16 @@ class SubmitQuoteApplication extends BaseApi
                 'currentEmploymentTimeMonths' => (int) $this->getNumberOfStay($income->start_date, Carbon::now(), 'm') ?? 0,
             ],
         ];
-
-        foreach ($this->enums['terms']['personal'] as $key => $term) {
-            $this->payload['termsAndConditions'][$key] = $this->commit($commitments, $term);
-        }
+        
+        data_fill(
+            $this->payload, 
+            'termsAndConditions',
+            $this->commit(
+                $application,
+                $this->termGroup,
+                data_get($this->enums, "terms.{$this->loanType}")
+            )
+        );
 
         if (isset($address['Previous Address'])) {
             $previousAddress = [
