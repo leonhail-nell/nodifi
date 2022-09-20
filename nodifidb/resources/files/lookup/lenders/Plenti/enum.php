@@ -52,7 +52,7 @@ return [
         'Contract' => 'Contract',
         'Self-Employed - Other' => 'SelfEmployed',
         'Self-Employed - Company' => 'SelfEmployed',
-        'Self-Employed - Sole-Trader' => 'SoleTrader',
+        'Self-Employed - Sole-Trader' => 'CurrentlyUnemployed',
         'Not Gainfully Employed' => 'CurrentlyUnemployed',
         'Casual' => 'Casual',
         'Other Income' => 'Contract',
@@ -120,6 +120,12 @@ return [
         'New Zealand' => 'NZ',
         'Northern Territory' => 'NT',
         'Australian Capital Territory' => 'ACT',
+    ],
+    'provider' => [
+        'ANZ' => 'ANZ',
+        'NAB' => 'NAB',
+        'Westpac' => 'Westpac',
+        'Latitude' => 'Latitude/GE',
     ],
     'terms' => [
         'personal' => [
