@@ -14,7 +14,8 @@
         "loan_account_number": "1234 5678",
         "mortgage_structure": "A Structure",
         "other_institution": "No",
-        "to_be_paid_out": "Yes"
+        "to_be_paid_out": "Yes",
+        "lender_plenti_is_closed": 0
     }
     @else
     "attributes": @json($attributes)

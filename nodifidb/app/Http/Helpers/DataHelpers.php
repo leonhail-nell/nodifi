@@ -2,8 +2,9 @@
 
 namespace App\Http\Helpers;
 
-use Carbon\Carbon;
 use Str;
+use Illuminate\Support\Arr;
+use Carbon\Carbon;
 
 class DataHelpers
 {
@@ -348,5 +349,10 @@ class DataHelpers
     public static function setZeroIfNull($value)
     {
         return ($value) ?? 0;
+    }
+    
+    public static function getTheNearestNumber(array $groupOfNumbers, $actualNumber)
+    {
+        return Arr::last($groupOfNumbers, fn ($number) => $number <= $actualNumber) ?? Arr::last($groupOfNumbers);
     }
 }

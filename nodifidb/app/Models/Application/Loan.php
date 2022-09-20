@@ -64,6 +64,7 @@ class Loan extends Model
         'other_lender_name',
         'actual_partner_split',
         'actual_total_amount_financed',
+        'lender_plenti_brokerage_amount',
     ];
 
     /**
@@ -138,6 +139,7 @@ class Loan extends Model
         'other_lender_name'                                => 'string',
         'actual_partner_split'                             => 'double',
         'actual_total_amount_financed'                     => 'double',
+        'lender_plenti_brokerage_amount'                   => 'double',
         'created_at'                                       => 'datetime',
         'updated_at'                                       => 'datetime',
     ];

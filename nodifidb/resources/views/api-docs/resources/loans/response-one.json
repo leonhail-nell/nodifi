@@ -56,7 +56,8 @@
             "actual-lender-reference": "Sample Reference",
             "other-lender-name": "Sample PGATest",
             "actual-partner-split": 39000,
-            "actual-total-amount-financed": 39000
+            "actual-total-amount-financed": 39000,
+            "lender-plenti-brokerage-amount": 1000
         },
         "relationships": {
             "application": {

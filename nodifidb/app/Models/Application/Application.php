@@ -997,7 +997,7 @@ class Application extends Model
                 ->first();
 
             if (! empty($childPartPeople)) {
-                $resource = $this->application->people()
+                $resource = $this->people()
                     ->where('id', $childPartPeople->child_partable_id)
                     ->first();
             } else {
@@ -1029,6 +1029,12 @@ class Application extends Model
         }
 
         return 'Co-Pilot';
+    }
+    
+    public function getCommittedTermsFromGroupSlug(string $termGroupSlug): ?Collection
+    {
+        return $this->commitments()->termsForGroup($termGroupSlug)
+                    ->terms->pluck('slug');
     }
 
     /**************************************************/
