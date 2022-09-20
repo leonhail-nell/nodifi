@@ -13,14 +13,14 @@ $factory->define(Connector::class, function (Faker $faker) {
 });
 
 $factory->state(Connector::class, 'now-finance', [
-    'connector_type_id' => ConnectorType::where('slug', ConnectorType::NOW_FINANCE)->value('id'),
+    'connector_type_id' => ConnectorType::where('slug', ConnectorType::NOW_FINANCE_PERSONAL)->value('id'),
     'settings' => NowFinancePersonal::make([
         'token-key' => 'now-finance-factory-key',
     ]),
 ]);
 
 $factory->state(Connector::class, 'society-one', [
-    'connector_type_id' => ConnectorType::where('slug', ConnectorType::SOCIETY_ONE)->value('id'),
+    'connector_type_id' => ConnectorType::where('slug', ConnectorType::SOCIETY_ONE_PERSONAL)->value('id'),
     'settings' => SocietyOnePersonal::make([
         'aggregator-id' => 'society one factory aggregator',
         'broker-id' => 'society one factory broker',

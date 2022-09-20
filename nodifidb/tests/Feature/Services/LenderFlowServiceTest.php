@@ -75,7 +75,7 @@ class LenderFlowServiceTest extends TenantedTestCase
             'settings' => ['token-key' => 'the user token key'],
         ]), function (Connector $connector) {
             $connector->type()->associate(
-                ConnectorType::firstWhere('slug', ConnectorType::NOW_FINANCE)
+                ConnectorType::firstWhere('slug', ConnectorType::NOW_FINANCE_PERSONAL)
             )->save();
         });
 
