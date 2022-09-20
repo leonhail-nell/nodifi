@@ -221,7 +221,7 @@ trait Plenti
         $startDate = data_get($income, 'start_date');
         $employmentJobStatus = $this->employmentJobStatusMapping($person, data_get($income, 'employment_job_status'));
         $type = data_get($enum, "employment_type.{$employmentJobStatus}");
-        $employerName = data_get($income, 'employer_name') ?? 'N/A';
+        $employerName = data_get($income, 'employer_name');
         $years = Carbon::now()->diffInYears($startDate);
         $months = Carbon::now()->diffInMonths($startDate);
 
@@ -232,7 +232,7 @@ trait Plenti
         if (! blank($type)) {
             return [
                 'type' => $type,
-                'employer' => $employerName,
+                'employer' => $employerName ?? 'N/A',
                 'industry' => data_get($income, 'lender_plenti_industry'),
                 'occupation' =>  data_get($income, 'lender_plenti_occupation'),
                 'years' => ($years < 25) ? $years : 25,
@@ -431,7 +431,7 @@ trait Plenti
         return [
             'netLivingExpenses' => data_get($expense, 'payment_amount') ?? 0,
             'netLivingExpensesFrequency' => 'Monthly',
-            'forseeRepaymentAbilityChange' => false,
+            'forseeRepaymentAbilityChange' => boolval(data_get($application->getPrimaryPerson(), 'lender_plenti_forsee_repayment')),
             'foodAndGroceries' => [
                 'amount' => data_get($expense, 'living_food_and_clothing'),
                 'frequency' => 'Monthly',

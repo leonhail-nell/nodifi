@@ -2,7 +2,6 @@
 
 namespace App\Nodifi\Lenders\Plenti;
 
-use App\Http\Helpers\LenderHelpers;
 use App\Nodifi\Lenders\BaseApi;
 use App\Nodifi\Lenders\Contracts\SubmitsApplications;
 use App\Nodifi\Lenders\Traits\Plenti;
@@ -120,7 +119,7 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
                 ],
                 'finances' => [
                     'employment' => $employmentArr['type'] ?? null,
-                    'income' => $this->netMonthlyAmountMapping($application),
+                    'income' => $this->grossAnnualIncomeMapping($application),
                     'numberOfDependants' => $this->mapNumberOfDependants($person->number_of_dependants) ?? 0,
                 ],
                 'address' => $this->formatAddress($address),
@@ -169,14 +168,9 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
                 'borrowerMetaInfo' => [
                     'sourceFromApi' => true,
                 ],
+                'expenses' => $this->getExpenses($application),
             ],
         ];
-
-        $expenses = $this->getExpenses($application);
-
-        if (! blank($expenses)) {
-            data_fill($this->payload, 'Application.expenses', $expenses);
-        }
 
         $termSlugs = data_get($this->enums, "terms.{$this->loanType}");
 
@@ -185,7 +179,6 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
         //* Require the following attributes if quoted_balloon is greater than 0
 
         if (! empty($loan->requested_balloon) && $this->loanType == 'asset') {
-            
             $termsAndConditions = array_merge(
                 $termsAndConditions,
                 $this->commit(
