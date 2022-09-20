@@ -1642,4 +1642,28 @@ return [
             'rule' => 'nullable',
         ],
     ],
+    [
+        'id' => '134',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '2-58', // lender_plenti_brokerage_amount
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '135',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '2-58', // lender_plenti_brokerage_amount
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'numeric',
+        ],
+    ],
 ];
