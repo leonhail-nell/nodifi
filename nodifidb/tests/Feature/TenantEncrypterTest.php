@@ -119,7 +119,7 @@ class TenantEncrypterTest extends TenantedTestCase
 
         $input = 'no cross-tenant leakage';
 
-        $encrypted = tenancy()->findByDomain('nodifi.testing.localhost')->run(function () use ($input) {
+        $encrypted = Tenant::create('some.testing.localhost')->run(function () use ($input) {
             return App::make(Encrypter::class)->encrypt($input);
         });
 
