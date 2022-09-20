@@ -57,7 +57,6 @@ abstract class ApplicationSubmitService extends Service
             ],
             'flow' => [
                 'required_if:target,'.ApplicationTarget::assister()->value,
-                Rule::exists(Flow::class, 'slug'),
             ],
             'lender' => [
                 'required_if:target,'.ApplicationTarget::lender()->value,

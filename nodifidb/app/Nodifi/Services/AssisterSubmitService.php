@@ -89,6 +89,8 @@ class AssisterSubmitService extends ApplicationSubmitService
             'stage' => ApplicationStage::submittingToTarget(),
         ]);
 
+        $this->flow = $this->application->flowStatuses->first()->flow;
+
         if (! $this->isPushApplication()) {
             if ($this->application->leads->contains('form', Form::scenario()->value)) {
                 $this->application->fill([
@@ -130,8 +132,8 @@ class AssisterSubmitService extends ApplicationSubmitService
     {
         $this->flow = $this
             ->application
-            ->flowStatuses
-            ->firstWhere('flow.slug', $this->data('data.flow'))
+            ->flowStatuses()
+            ->whereHas('flow', fn ($q) => $q->where('slug', 'like', '%'.$this->data('data.flow').'%'))->latest()->first()
             ->flow ?? null;
 
         return $this->flow;
