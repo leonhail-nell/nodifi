@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Feature;
+namespace Tests\Feature\Console;
 
 use App\Models\Application\ConnectorType;
 use Illuminate\Foundation\Testing\RefreshDatabase;

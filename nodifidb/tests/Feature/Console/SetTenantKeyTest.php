@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Feature;
+namespace Tests\Feature\Console;
 
 use App\Models\Application\Connector;
 use App\Nodifi\Lenders\Credentials\NowFinance\Personal as NowFinancePersonal;
