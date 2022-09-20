@@ -5,10 +5,10 @@ namespace Tests\Feature;
 use App\Models\Application\ConnectorType;
 use App\Nodifi\Lenders\Credentials\Credentials;
 use App\Nodifi\Lenders\Credentials\Exceptions\CredentialsException;
-use App\Nodifi\Lenders\Credentials\NowFinance;
+use App\Nodifi\Lenders\Credentials\NowFinance\Personal as NowFinancePersonal;
 use App\Nodifi\Lenders\Credentials\Plenti\Asset as PlentiAsset;
 use App\Nodifi\Lenders\Credentials\Plenti\Personal as PlentiPersonal;
-use App\Nodifi\Lenders\Credentials\SocietyOne;
+use App\Nodifi\Lenders\Credentials\SocietyOne\Personal as SocietyOnePersonal;
 use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
@@ -63,7 +63,7 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
         /** @var \App\Models\Application\Connector $connector */
         $connector = $owner->ownedConnectors()->create([
             'active' => true,
-            'settings' => $defaults,
+            'settings' => call_user_func_array([$credentialsClass, 'make'], [$defaults]),
         ]);
 
         $connector->type()->associate(
@@ -105,7 +105,6 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
         /** @var \App\Models\Application\Connector $connector */
         $connector = $owner->ownedConnectors()->create([
             'active' => false,
-            'settings' => $defaults,
         ]);
 
         $connector->type()->associate(ConnectorType::firstWhere('slug', $connectorSlug))->save();
@@ -172,7 +171,7 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
             'now-finance',
             ['token-key' => 'the-token-key'],
             'with-loan-selected-lender-now-finance',
-            NowFinance::class,
+            NowFinancePersonal::class,
             ['tokenKey' => 'the-token-key'],
         ];
 
@@ -196,7 +195,7 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
             'society-one',
             ['aggregator-id' => 'the aggregator id', 'broker-id' => 'the broker id', 'api-key' => 'the api key'],
             'with-loan-selected-lender-society-one',
-            SocietyOne::class,
+            SocietyOnePersonal::class,
             ['aggregatorId' => 'the aggregator id', 'brokerId' => 'the broker id', 'apiKey' => 'the api key'],
         ];
     }
@@ -207,7 +206,7 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
             'now-finance',
             ['token-key' => 'connector token key'],
             'with-loan-selected-lender-now-finance',
-            NowFinance::class,
+            NowFinancePersonal::class,
             ['tokenKey' => 'connector token key'],
             'connector-submission-personal-now-finance',
         ];
@@ -225,7 +224,7 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
             'society-one',
             ['aggregator-id' => 'connector aggregator id', 'broker-id' => 'connector broker id', 'api-key' => 'connector api key'],
             'with-loan-selected-lender-society-one',
-            SocietyOne::class,
+            SocietyOnePersonal::class,
             ['aggregatorId' => 'connector aggregator id', 'brokerId' => 'connector broker id', 'apiKey' => 'connector api key'],
             'connector-submission-personal-society-one',
         ];

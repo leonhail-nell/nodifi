@@ -6,11 +6,17 @@ use App\Events\Services\TriggeredService;
 use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
 use App\Nodifi\Lenders\Credentials\Exceptions\CredentialsException;
+use App\Nodifi\Lenders\Credentials\NowFinance\Personal as NowFinancePersonal;
+use App\Nodifi\Lenders\Credentials\Plenti\Personal as PlentiPersonal;
+use App\Nodifi\Lenders\Credentials\SocietyOne\Personal as SocietyOnePersonal;
 use Illuminate\Support\Facades\Event;
 use Laravel\Passport\Passport;
 use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
+/**
+ * @group LenderConnectors
+ */
 class LenderFlowServiceTest extends TenantedTestCase
 {
     /**
@@ -18,6 +24,7 @@ class LenderFlowServiceTest extends TenantedTestCase
      * @dataProvider lenderFlowProvider
      */
     public function it_resolves_the_application_lender_flow_when_credentials_exist(
+        string $credentialClass,
         array $settings,
         string $state,
         string $connectorType,
@@ -34,7 +41,7 @@ class LenderFlowServiceTest extends TenantedTestCase
 
         tap($application->owner->ownedConnectors()->create([
             'active' => true,
-            'settings' => $settings,
+            'settings' => call_user_func_array([$credentialClass, 'make'], [$settings]),
         ]), function (Connector $connector) use ($connectorType) {
             $connector->type()->associate(
                 ConnectorType::firstWhere('slug', $connectorType)
@@ -72,10 +79,10 @@ class LenderFlowServiceTest extends TenantedTestCase
 
         tap($application->owner->ownedConnectors()->create([
             'active' => false,
-            'settings' => ['token-key' => 'the user token key'],
+            'settings' => NowFinancePersonal::make(['token-key' => 'the user token key']),
         ]), function (Connector $connector) {
             $connector->type()->associate(
-                ConnectorType::firstWhere('slug', ConnectorType::NOW_FINANCE)
+                ConnectorType::firstWhere('slug', ConnectorType::NOW_FINANCE_PERSONAL)
             )->save();
         });
 
@@ -246,6 +253,7 @@ class LenderFlowServiceTest extends TenantedTestCase
     public function lenderFlowProvider(): iterable
     {
         yield 'Now Finance' => [
+            NowFinancePersonal::class,
             ['token-key' => 'connector token key'],
             'with-loan-selected-lender-now-finance',
             'connector-submission-personal-now-finance',
@@ -253,6 +261,7 @@ class LenderFlowServiceTest extends TenantedTestCase
         ];
 
         yield 'Plenti - Personal' => [
+            PlentiPersonal::class,
             ['partner-id' => 'connector partner personal id'],
             'with-loan-selected-lender-plenti-personal',
             'connector-submission-personal-plenti',
@@ -260,6 +269,7 @@ class LenderFlowServiceTest extends TenantedTestCase
         ];
 
         yield 'Society One' => [
+            SocietyOnePersonal::class,
             ['aggregator-id' => 'connector aggregator id', 'broker-id' => 'connector broker id', 'api-key' => 'connector api key'],
             'with-loan-selected-lender-society-one',
             'connector-submission-personal-society-one',

@@ -69,7 +69,7 @@ class LenderFlowService extends Service
         }
     }
 
-    private function setApplication()
+    private function setApplication(): void
     {
         $this->application = Resources::getModel('applications')
             ->with([

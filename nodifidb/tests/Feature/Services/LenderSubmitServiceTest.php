@@ -5,16 +5,20 @@ namespace Tests\Feature\Services;
 use App\Events\Services\TriggeredService;
 use App\Jobs\LenderSubmitApplication;
 use App\Models\Application\Application;
+use App\Models\Application\Connector;
 use App\Models\Application\LenderSubmission;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Enum\Values\LenderSubmissionStatus;
 use App\Nodifi\Lenders\NowFinance\SubmitApplication;
+use GuzzleHttp\Client;
+use GuzzleHttp\Psr7\Response;
 use Illuminate\Foundation\Testing\TestResponse;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Event;
+use Mockery\MockInterface;
 use Spatie\Enum\Phpunit\EnumAssertions;
 use Tests\Concerns\FactoryHelpers;
 use Tests\Fakes\Nodifi\Lenders\SubmitApplication as FakeSubmitApplication;
@@ -24,15 +28,48 @@ use Tests\TenantedTestCase;
  * @group Services
  * @group ApplicationSubmitService
  * @group LenderSubmit
+ * @group LenderConnectors
  */
 class LenderSubmitServiceTest extends TenantedTestCase
 {
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        config([
+            'services' => [
+                'now-finance' => [
+                    'token-key' => 'lender submit token key',
+                ],
+
+                'plenti' => [
+                    'partner-personal-id' => 'lender submit partner personal id',
+                    'partner-asset-id' => 'lender submit partner asset id',
+                ],
+
+                'society-one' => [
+                    'aggregator-id' => 'lender submit aggregator id',
+                    'broker-id' => 'lender submit broker id',
+                    'api-key' => 'lender submit api key',
+                ],
+            ],
+        ]);
+    }
+
     /** @test */
     public function submit_is_sync_when_target_is_assister()
     {
         Date::setTestNow('2022-08-29');
 
         Event::fake(TriggeredService::class);
+
+        $this->mock(Client::class, function (MockInterface $mock) {
+            $mock->shouldReceive('request')->once()->with('POST', 'https://localhost/test-endpoint', [
+                'body' => [
+                    'token_key' => 'lender submit token key',
+                ],
+            ])->andReturn(new Response(200, [], 'OK'));
+        });
 
         $this->app->bind(SubmitApplication::class, function ($app, $parameters) {
             return new FakeSubmitApplication($parameters['application'], $parameters['lenderSlug']);
@@ -45,14 +82,14 @@ class LenderSubmitServiceTest extends TenantedTestCase
         ])->create();
 
         $message = $this
-                    ->postJson(route('run-service', 'lender-submit'), [
-                        'data' => [
-                            'application' => $application->guid,
-                            'lender' => 'api-personal-now-finance',
-                        ],
-                    ], $this->authenticateAs($this->resolveActor('admin')))
-                    ->assertOk()
-                    ->json('message');
+            ->postJson(route('run-service', 'lender-submit'), [
+                'data' => [
+                    'application' => $application->guid,
+                    'lender' => 'api-personal-now-finance',
+            ],
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertOk()
+            ->json('message');
 
         $this->assertEquals(1, $application->lenderSubmissions()->active()->count());
         $this->assertNotEmpty($application->getActiveLenderSubmissionFromLenderSlug('api-personal-now-finance'));
@@ -81,19 +118,24 @@ class LenderSubmitServiceTest extends TenantedTestCase
 
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->states([
+            'owned',
             'target-lender',
             'with-loan-selected-lender-now-finance',
         ])->create();
 
+        $application->owner->ownedConnectors()->save(
+            factory(Connector::class)->states('active', 'now-finance')->make()
+        );
+
         $message = $this
-                    ->postJson(route('run-service', 'lender-submit'), [
-                        'data' => [
-                            'application' => $application->guid,
-                            'lender' => 'api-personal-now-finance',
-                        ],
-                    ], $this->authenticateAs($this->resolveActor('admin')))
-                    ->assertOk()
-                    ->json('message');
+            ->postJson(route('run-service', 'lender-submit'), [
+                'data' => [
+                    'application' => $application->guid,
+                    'lender' => 'api-personal-now-finance',
+            ],
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertOk()
+            ->json('message');
 
         $this->assertEquals(1, $application->lenderSubmissions()->active()->count());
         $this->assertNotEmpty($application->getActiveLenderSubmissionFromLenderSlug('api-personal-now-finance'));
@@ -127,9 +169,14 @@ class LenderSubmitServiceTest extends TenantedTestCase
 
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->states([
+            'owned',
             'with-loan-selected-lender-now-finance',
             'with-inactive-lenderSubmissions-now-finance',
         ])->create();
+
+        $application->owner->ownedConnectors()->save(
+            factory(Connector::class)->states('active', 'now-finance')->make()
+        );
 
         $this
             ->postJson(route('run-service', 'lender-submit'), [
@@ -169,9 +216,14 @@ class LenderSubmitServiceTest extends TenantedTestCase
 
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->states([
+            'owned',
             'with-loan-selected-lender-now-finance',
             'with-active-lenderSubmissions-now-finance',
         ])->create();
+
+        $application->owner->ownedConnectors()->save(
+            factory(Connector::class)->states('active', 'now-finance')->make()
+        );
 
         $existingLenderSubmission = $application->lenderSubmissions()->first();
 
@@ -202,9 +254,14 @@ class LenderSubmitServiceTest extends TenantedTestCase
 
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->states([
+            'owned',
             'with-loan-selected-lender-now-finance',
             'with-active-lenderSubmissions-now-finance',
         ])->create();
+
+        $application->owner->ownedConnectors()->save(
+            factory(Connector::class)->states('active', 'now-finance')->make()
+        );
 
         $this
             ->postJson(route('run-service', 'lender-submit'), [
@@ -342,7 +399,14 @@ class LenderSubmitServiceTest extends TenantedTestCase
         Bus::fake(LenderSubmitApplication::class);
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->state('with-loan-selected-lender-now-finance')->create();
+        $application = FactoryHelpers::factory('applications')->states([
+            'owned',
+            'with-loan-selected-lender-now-finance',
+        ])->create();
+
+        $application->owner->ownedConnectors()->save(
+            factory(Connector::class)->states('active', 'now-finance')->make()
+        );
 
         $this
             ->postJson(route('run-service', 'lender-submit'), [
@@ -373,10 +437,17 @@ class LenderSubmitServiceTest extends TenantedTestCase
         Bus::fake(LenderSubmitApplication::class);
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->state('with-loan-selected-lender-now-finance')->create([
+        $application = FactoryHelpers::factory('applications')->states([
+            'owned',
+            'with-loan-selected-lender-now-finance',
+        ])->create([
             'status' => null,
             'stage' => null,
         ]);
+
+        $application->owner->ownedConnectors()->save(
+            factory(Connector::class)->states('active', 'now-finance')->make()
+        );
 
         $this
             ->postJson(route('run-service', 'lender-submit'), [
@@ -413,7 +484,14 @@ class LenderSubmitServiceTest extends TenantedTestCase
         });
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->state('with-loan-selected-lender-now-finance')->create();
+        $application = FactoryHelpers::factory('applications')->states([
+            'owned',
+            'with-loan-selected-lender-now-finance',
+        ])->create();
+
+        $application->owner->ownedConnectors()->save(
+            factory(Connector::class)->states('active', 'now-finance')->make()
+        );
 
         $this
             ->postJson(route('run-service', 'lender-submit'), [
@@ -443,10 +521,15 @@ class LenderSubmitServiceTest extends TenantedTestCase
 
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->states([
+            'owned',
             'with-loan-selected-lender-now-finance',
         ])->create([
             'target' => null,
         ]);
+
+        $application->owner->ownedConnectors()->save(
+            factory(Connector::class)->states('active', 'now-finance')->make()
+        );
 
         $this
              ->postJson(route('run-service', 'lender-submit'), [
@@ -482,7 +565,9 @@ class LenderSubmitServiceTest extends TenantedTestCase
         Bus::fake(LenderSubmitApplication::class);
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->state('with-loan-selected-lender-now-finance')->create();
+        $application = FactoryHelpers::factory('applications')
+            ->state('with-loan-selected-lender-now-finance')
+            ->create();
 
         $this
             ->postJson(route('run-service', 'lender-submit'), [
@@ -520,6 +605,10 @@ class LenderSubmitServiceTest extends TenantedTestCase
             'with-loan-selected-lender-now-finance',
         ])->create();
 
+        $application->owner->ownedConnectors()->save(
+            factory(Connector::class)->states('active', 'now-finance')->make()
+        );
+
         $this
             ->postJson(route('run-service', 'lender-submit'), [
                 'data' => [
@@ -547,6 +636,10 @@ class LenderSubmitServiceTest extends TenantedTestCase
             'with-loan-selected-lender-now-finance',
         ])->create();
 
+        $application->owner->ownedConnectors()->save(
+            factory(Connector::class)->states('active', 'now-finance')->make()
+        );
+
         $this
             ->postJson(route('run-service', 'lender-submit'), [
                 'data' => [
@@ -572,7 +665,16 @@ class LenderSubmitServiceTest extends TenantedTestCase
         });
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->state('with-loan-selected-lender-now-finance')->create();
+        $application = FactoryHelpers::factory('applications')
+            ->states([
+                'owned',
+                'with-loan-selected-lender-now-finance',
+            ])
+            ->create();
+
+        $application->owner->ownedConnectors()->save(
+            factory(Connector::class)->states('active', 'now-finance')->make()
+        );
 
         $this
             ->postJson(route('run-service', 'lender-submit'), [
@@ -602,9 +704,14 @@ class LenderSubmitServiceTest extends TenantedTestCase
 
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->states([
+            'owned',
             'with-loan-selected-lender-society-one',
             'with-active-lenderSubmissions-now-finance',
         ])->create();
+
+        $application->owner->ownedConnectors()->save(
+            factory(Connector::class)->states('active', 'society-one')->make()
+        );
 
         $this
             ->postJson(route('run-service', 'lender-submit'), [
@@ -656,14 +763,14 @@ class LenderSubmitServiceTest extends TenantedTestCase
         ])->create();
 
         $message = $this
-                    ->postJson(route('run-service', 'lender-submit'), [
-                        'data' => [
-                            'application' => $application->guid,
-                            'lender' => 'api-personal-now-finance',
-                        ],
-                    ], $this->authenticateAs($this->resolveActor('admin')))
-                    ->assertOk()
-                    ->json('message');
+            ->postJson(route('run-service', 'lender-submit'), [
+                'data' => [
+                    'application' => $application->guid,
+                    'lender' => 'api-personal-now-finance',
+            ],
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertOk()
+            ->json('message');
 
         $this->assertEquals(1, $application->lenderSubmissions()->active()->count());
         $this->assertNotEmpty($application->getActiveLenderSubmissionFromLenderSlug('api-personal-now-finance'));
@@ -754,14 +861,14 @@ class LenderSubmitServiceTest extends TenantedTestCase
         ])->create();
 
         $message = $this
-                    ->postJson(route('run-service', 'lender-submit'), [
-                        'data' => [
-                            'application' => $application->guid,
-                            'lender' => 'api-personal-now-finance',
-                        ],
-                    ], $this->authenticateAs($this->resolveActor('admin')))
-                    ->assertOk()
-                    ->json('message');
+            ->postJson(route('run-service', 'lender-submit'), [
+                'data' => [
+                    'application' => $application->guid,
+                    'lender' => 'api-personal-now-finance',
+            ],
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertOk()
+            ->json('message');
 
         $this->assertEquals(1, $application->lenderSubmissions()->active()->count());
         $this->assertNotEmpty($application->getActiveLenderSubmissionFromLenderSlug('api-personal-now-finance'));
@@ -788,19 +895,24 @@ class LenderSubmitServiceTest extends TenantedTestCase
 
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->states([
+            'owned',
             'target-lender',
             'with-loan-selected-lender-now-finance',
         ])->create();
 
+        $application->owner->ownedConnectors()->save(
+            factory(Connector::class)->states('active', 'now-finance')->make()
+        );
+
         $message = $this
-                    ->postJson(route('run-service', 'lender-submit'), [
-                        'data' => [
-                            'application' => $application->guid,
-                            'lender' => 'api-personal-now-finance',
-                        ],
-                    ], $this->authenticateAs($this->resolveActor('admin')))
-                    ->assertOk()
-                    ->json('message');
+            ->postJson(route('run-service', 'lender-submit'), [
+                'data' => [
+                    'application' => $application->guid,
+                    'lender' => 'api-personal-now-finance',
+            ],
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertOk()
+            ->json('message');
 
         $this->assertEquals(1, $application->lenderSubmissions()->active()->count());
         $this->assertNotEmpty($application->getActiveLenderSubmissionFromLenderSlug('api-personal-now-finance'));
@@ -841,14 +953,14 @@ class LenderSubmitServiceTest extends TenantedTestCase
         ])->create();
 
         $message = $this
-                    ->postJson(route('run-service', 'lender-submit'), [
-                        'data' => [
-                            'application' => $application->guid,
-                            'lender' => 'api-personal-now-finance',
-                        ],
-                    ], $this->authenticateAs($this->resolveActor('admin')))
-                    ->assertOk()
-                    ->json('message');
+            ->postJson(route('run-service', 'lender-submit'), [
+                'data' => [
+                    'application' => $application->guid,
+                    'lender' => 'api-personal-now-finance',
+            ],
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertOk()
+            ->json('message');
 
         $this->assertEquals(1, $application->lenderSubmissions()->active()->count());
         $this->assertSame(1, $application->lenderSubmissions->last()->active);
@@ -889,14 +1001,14 @@ class LenderSubmitServiceTest extends TenantedTestCase
         $previousLenderSubmission->application()->associate($application)->save();
 
         $message = $this
-                    ->postJson(route('run-service', 'lender-submit'), [
-                        'data' => [
-                            'application' => $application->guid,
-                            'lender' => 'api-personal-now-finance',
-                        ],
-                    ], $this->authenticateAs($this->resolveActor('admin')))
-                    ->assertOk()
-                    ->json('message');
+            ->postJson(route('run-service', 'lender-submit'), [
+                'data' => [
+                    'application' => $application->guid,
+                    'lender' => 'api-personal-now-finance',
+            ],
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertOk()
+            ->json('message');
 
         $this->assertEquals(1, $application->lenderSubmissions()->active()->count());
         $this->assertSame(0, $previousLenderSubmission->fresh()->active);

@@ -2,7 +2,6 @@
 
 namespace App\Models\Application;
 
-use App\Models\Concerns\EncryptedTenantString;
 use App\Nodifi\Lenders\Credentials\Credentials;
 use App\User;
 use Illuminate\Database\Eloquent\Model;
@@ -10,8 +9,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Connector extends Model
 {
-    use EncryptedTenantString;
-
     protected $fillable = [
         'active',
         'settings',
@@ -35,24 +32,23 @@ class Connector extends Model
         return $this->belongsTo(ConnectorType::class, 'connector_type_id', 'id');
     }
 
-    /**
-     * @param  mixed  $value  Anything that can be passed through json_encode will do.
-     */
-    public function setSettingsAttribute($value): void
+    public function setSettingsAttribute(?Credentials $credentials): void
     {
-        $this->attributes['settings'] = $this->setEncryptedString($value);
+        if (is_null($credentials)) {
+            $this->attributes['settings'] = null;
+
+            return;
+        }
+
+        $this->attributes['settings'] = $credentials->lock();
     }
 
-    /**
-     * @return mixed
-     */
-    public function getSettingsAttribute()
+    public function getSettingsAttribute(): ?Credentials
     {
-        return $this->getEncryptedString($this->attributes['settings']);
-    }
+        if (blank($this->attributes['settings'] ?? null)) {
+            return null;
+        }
 
-    public function credentials(): Credentials
-    {
-        return Credentials::fromConnector($this);
+        return Credentials::unlock($this->attributes['settings']);
     }
 }

@@ -6,10 +6,10 @@ use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
 use App\Nodifi\Lenders\Credentials\Credentials;
 use App\Nodifi\Lenders\Credentials\Exceptions\CredentialsException;
-use App\Nodifi\Lenders\Credentials\NowFinance;
+use App\Nodifi\Lenders\Credentials\NowFinance\Personal as NowFinancePersonal;
 use App\Nodifi\Lenders\Credentials\Plenti\Asset as PlentiAsset;
 use App\Nodifi\Lenders\Credentials\Plenti\Personal as PlentiPersonal;
-use App\Nodifi\Lenders\Credentials\SocietyOne;
+use App\Nodifi\Lenders\Credentials\SocietyOne\Personal as SocietyOnePersonal;
 use Illuminate\Validation\ValidationException;
 use Tests\TenantedTestCase;
 
@@ -31,41 +31,24 @@ class CredentialsTest extends TenantedTestCase
     ) {
         /** @var \App\Models\Application\Connector $connector */
         $connector = factory(Connector::class)->create([
-            'settings' => $settings,
+            'settings' => call_user_func_array([$credentialClass, 'make'], [$settings]),
         ]);
+
         $connector->type()->associate(ConnectorType::firstWhere('slug', $connectorType))->save();
 
-        $credentials = Credentials::fromConnector($connector);
+        $this->assertInstanceOf($credentialClass, $connector->settings);
+        $this->assertEqualsCanonicalizing($expected, $connector->settings->toArray());
 
-        $this->assertInstanceOf($credentialClass, $credentials);
-        $this->assertEqualsCanonicalizing($expected, $credentials->toArray());
-
-        $this->assertNotSame($credentials->toJson(), $credentials->__toString());
+        $this->assertNotSame($connector->settings->toJson(), $connector->settings->__toString());
     }
 
     /** @test */
-    public function it_handles_an_unknown_connector_type()
-    {
-        /** @var \App\Models\Application\Connector $connector */
-        $connector = factory(Connector::class)->create();
-        $connector->type()->associate(
-            factory(ConnectorType::class)->make(['slug' => 'some-nonsense'])
-        )->save();
-
-        $this->expectException(CredentialsException::class);
-
-        Credentials::fromConnector($connector);
-    }
-
-    /** @test */
-    public function it_handles_a_missing_connector_type()
+    public function it_handles_a_connector_without_settings()
     {
         /** @var \App\Models\Application\Connector $connector */
         $connector = factory(Connector::class)->create();
 
-        $this->expectException(CredentialsException::class);
-
-        Credentials::fromConnector($connector);
+        $this->assertNull($connector->settings);
     }
 
     /** @test */
@@ -76,7 +59,7 @@ class CredentialsTest extends TenantedTestCase
 
             protected string $accessibleSnake;
 
-            public function rules(): array
+            public static function rules(): array
             {
                 return [];
             }
@@ -103,7 +86,7 @@ class CredentialsTest extends TenantedTestCase
     public function it_requires_mapping_of_credential_keys_to_real_properties()
     {
         $class = new class extends Credentials {
-            public function rules(): array
+            public static function rules(): array
             {
                 return [];
             }
@@ -125,7 +108,7 @@ class CredentialsTest extends TenantedTestCase
     public function it_disallows_setting_of_arbitrary_properties()
     {
         $class = new class extends Credentials {
-            public function rules(): array
+            public static function rules(): array
             {
                 return [];
             }
@@ -146,7 +129,7 @@ class CredentialsTest extends TenantedTestCase
     /** @test */
     public function it_disallows_direct_credential_access()
     {
-        $nowFinance = NowFinance::make([
+        $nowFinance = NowFinancePersonal::make([
             'token-key' => 'the token key',
         ]);
 
@@ -167,9 +150,7 @@ class CredentialsTest extends TenantedTestCase
         try {
             call_user_func([$credentialClass, 'make'], []);
         } catch (ValidationException $e) {
-            foreach (array_keys($credentials) as $key) {
-                $this->assertArrayHasKey($key, $e->errors());
-            }
+            $this->assertEqualsCanonicalizing(array_keys($credentials), array_keys($e->errors()));
         }
 
         $this->assertInstanceOf(
@@ -224,11 +205,35 @@ class CredentialsTest extends TenantedTestCase
         $this->assertEqualsCanonicalizing($defaults, $credentials->toArray());
     }
 
+    /** @test */
+    public function it_describes_the_credentials_object()
+    {
+        $this->assertSame(
+            'Required credential values are: `token-key`',
+            NowFinancePersonal::describe()
+        );
+
+        $this->assertSame(
+            'Required credential values are: `partner-id`',
+            PlentiAsset::describe()
+        );
+
+        $this->assertSame(
+            'Required credential values are: `partner-id`',
+            PlentiPersonal::describe()
+        );
+
+        $this->assertSame(
+            'Required credential values are: `aggregator-id`, `broker-id`, `api-key`',
+            SocietyOnePersonal::describe()
+        );
+    }
+
     public function connectorTypesProvider(): iterable
     {
         yield 'Now Finance' => [
-            ConnectorType::NOW_FINANCE,
-            NowFinance::class,
+            ConnectorType::NOW_FINANCE_PERSONAL,
+            NowFinancePersonal::class,
             ['token-key' => 'the-token-key'],
             ['token_key' => 'the-token-key'],
         ];
@@ -254,8 +259,8 @@ class CredentialsTest extends TenantedTestCase
         ];
 
         yield 'Society One' => [
-            ConnectorType::SOCIETY_ONE,
-            SocietyOne::class,
+            ConnectorType::SOCIETY_ONE_PERSONAL,
+            SocietyOnePersonal::class,
             [
                 'aggregator-id' => 'the-aggregator-id',
                 'broker-id' => 'the-broker-id',
@@ -273,7 +278,7 @@ class CredentialsTest extends TenantedTestCase
     {
         yield 'Now Finance' => [
             'api-personal-now-finance',
-            NowFinance::class,
+            NowFinancePersonal::class,
             'now-finance',
             ['token-key' => 'the-token-key'],
             ['token-key' => 'the-token-key'],
@@ -297,7 +302,7 @@ class CredentialsTest extends TenantedTestCase
 
         yield 'Society One' => [
             'api-personal-society-one',
-            SocietyOne::class,
+            SocietyOnePersonal::class,
             'society-one',
             [
                 'aggregator-id' => 'default aggregator id',
