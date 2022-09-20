@@ -1,0 +1,23 @@
+{
+    "type": "commitments",
+    "attributes": {},
+    "relationships": {
+        "application": {
+            "data": {
+                "type": "applications",
+                "id": "{{ $applicationId }}"
+            }
+        },
+        "terms": {
+            "data": [
+                    @foreach ($terms as $termId)
+                    {
+                    "type": "terms",
+                    "id": "{{ $termId }}"
+                }
+                    @unless($loop->last),@endunless
+                    @endforeach
+            ]
+        }
+    }
+}

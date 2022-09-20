@@ -1030,6 +1030,12 @@ class Application extends Model
 
         return 'Co-Pilot';
     }
+    
+    public function getCommittedTermsFromGroupSlug(string $termGroupSlug): ?Collection
+    {
+        return $this->commitments()->termsForGroup($termGroupSlug)
+                    ->terms->pluck('slug');
+    }
 
     /**************************************************/
 }
