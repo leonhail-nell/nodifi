@@ -4,6 +4,8 @@ namespace Tests\Unit;
 
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Connector;
+use App\Models\Application\ConnectorType;
+use App\Nodifi\Lenders\Credentials\NowFinance\Personal;
 use App\User;
 use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
@@ -65,20 +67,28 @@ class UserTest extends TenantedTestCase
     /** @test */
     public function a_user_has_many_connectors()
     {
-        $user = FactoryHelpers::factory('users')->state('with-connector')->create();
-
-        $user->load('ownedConnectors.type');
+        /** @var \App\User $user */
+        $user = FactoryHelpers::factory('users')->create();
+        $user->ownedConnectors()->save(
+            factory(Connector::class)->make()->forceFill([
+                'connector_type_id' => ConnectorType::where('slug', ConnectorType::NOW_FINANCE_PERSONAL)->value('id'),
+                'active' => true,
+                'settings' => Personal::make([
+                    'token-key' => 'the token key',
+                ]),
+            ])
+        );
 
         $this->assertSame(1, $user->ownedConnectors->count());
 
         tap($user->ownedConnectors->first(), function (Connector $connector) use ($user) {
-            $this->assertSame([
-                'key' => 'super-secret-stuff',
-            ], $connector->settings);
+            $this->assertEqualsCanonicalizing([
+                'token_key' => 'the token key',
+            ], $connector->settings->toArray());
 
-            $this->assertSame('the-first-connector', $connector->type->slug);
-            $this->assertSame('The First Connector', $connector->type->name);
-            $this->assertSame('The First Connector lets you connect to The First Lender', $connector->type->description);
+            $this->assertSame('connector-submission-personal-now-finance', $connector->type->slug);
+            $this->assertSame('Now Finance Submission - Personal', $connector->type->name);
+            $this->assertSame('Submit a Now Finance personal finance application', $connector->type->description);
 
             $this->assertTrue($connector->owner->is($user));
         });
