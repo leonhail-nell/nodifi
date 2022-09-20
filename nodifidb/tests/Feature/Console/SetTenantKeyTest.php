@@ -37,6 +37,16 @@ class SetTenantKeyTest extends TestCase
         $this->beforeApplicationDestroyed(fn () => $this->tenant->delete());
     }
 
+    protected function tearDown(): void
+    {
+        config([
+            'tenancy.create_database' => false,
+            'tenancy.delete_database_after_tenant_deletion' => false,
+        ]);
+
+        parent::tearDown();
+    }
+
     /** @test */
     public function it_sets_a_new_tenant_key_for_a_tenant_without_one()
     {

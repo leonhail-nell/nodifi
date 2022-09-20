@@ -38,6 +38,16 @@ class AddConnectorTest extends TestCase
         $this->beforeApplicationDestroyed(fn () => $this->tenant->delete());
     }
 
+    protected function tearDown(): void
+    {
+        config([
+            'tenancy.create_database' => false,
+            'tenancy.delete_database_after_tenant_deletion' => false,
+        ]);
+
+        parent::tearDown();
+    }
+
     /** @test */
     public function it_can_add_a_new_connector_by_user_id()
     {
