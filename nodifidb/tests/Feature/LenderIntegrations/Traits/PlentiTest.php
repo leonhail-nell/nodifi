@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Feature\Services;
+namespace Tests\Feature\LenderIntegrations\Traits;
 
 use App\Http\Helpers\LenderHelpers;
 use App\Nodifi\Lenders\Traits\Plenti;

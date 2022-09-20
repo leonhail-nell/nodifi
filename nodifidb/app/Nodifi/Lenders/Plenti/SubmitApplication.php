@@ -40,7 +40,7 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
     {
         $this->request = [
             'headers' => ['Content-Type' => 'application/json',
-                        'experience' => $this->loanType == 'personal' ? 'Personal' : 'Standard',
+                        'experience' => $this->loanType == 'personal' ? 'personalLoanBrokerApplication' : 'Standard',
                         'partnerId' => config('services.plenti.partner-'.$this->loanType.'-id'), ],
             'body' => json_encode($this->payload),
         ];
