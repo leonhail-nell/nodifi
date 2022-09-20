@@ -24,6 +24,12 @@ class AddConnector extends Command
     {
         $this->tenant = $this->askForTenant('Which tenant do you need to add a connector for?');
 
+        if (blank($this->tenant->tenant_key)) {
+            $this->error("The selected tenant `{$this->tenant->id}` does not have an encryption key. Run `php artisan tenants:set-key` first.");
+
+            return 1;
+        }
+
         $this->tenant->run(function () {
             $user = $this->askForUser();
             $connector = $this->askForConnectorType();

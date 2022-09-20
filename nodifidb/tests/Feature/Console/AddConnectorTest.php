@@ -113,4 +113,15 @@ class AddConnectorTest extends TestCase
             });
         });
     }
+
+    /** @test */
+    public function it_identifies_a_tenant_without_encryption_key()
+    {
+        $this->tenant->deleteKey('tenant_key');
+
+        $this
+            ->artisan('tenants:add-connector')
+            ->expectsQuestion('Which tenant do you need to add a connector for?', $this->tenant->id)
+            ->assertExitCode(1);
+    }
 }
