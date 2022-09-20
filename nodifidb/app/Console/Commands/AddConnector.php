@@ -1,0 +1,77 @@
+<?php
+
+namespace App\Console\Commands;
+
+use App\Console\Commands\Concerns\InteractsWithTenants;
+use App\Models\Application\Connector;
+use App\Models\Application\ConnectorType;
+use App\Nodifi\Lenders\Credentials\Credentials;
+use App\User;
+use Illuminate\Console\Command;
+use Stancl\Tenancy\Tenant;
+use Throwable;
+
+class AddConnector extends Command
+{
+    use InteractsWithTenants;
+
+    protected $signature = 'tenants:add-connector';
+
+    protected $description = 'Add a new set of lender connector credentials';
+
+    protected Tenant $tenant;
+
+    public function handle()
+    {
+        try {
+            $this->tenant = $this->askForTenant('Which tenant do you need to add a connector for?');
+        } catch (Throwable $e) {
+            $this->error($e->getMessage());
+
+            return 1;
+        }
+
+        $this->tenant->run(function () {
+            $user = null;
+
+            while (blank($user)) {
+                $search = $this->ask('What user are you adding a connector for (id or email)?');
+
+                if (! $user = User::active()->where('id', $search)->orWhere('email', $search)->first()) {
+                    $this->comment("User `{$search}` could not be found");
+                }
+            }
+
+            $connector = null;
+
+            while (blank($connector)) {
+                $search = $this->choice(
+                    'What connector type are you adding?',
+                    ConnectorType::active()->orderBy('name')->get()->pluck('name', 'id')->toArray()
+                );
+
+                if (! $connector = ConnectorType::firstWhere('name', $search)) {
+                    $this->comment("Connector type `{$search}` could not be found");
+                }
+            }
+
+            $credentials = Credentials::forConnectorType($connector);
+
+            $settings = [];
+
+            foreach (call_user_func([$credentials, 'fields']) as $field) {
+                $settings[$field] = $this->ask("What is the {$field} value?");
+            }
+
+            $user->ownedConnectors()->save(
+                Connector::make()->forceFill([
+                    'connector_type_id' => $connector->id,
+                    'active' => true,
+                    'settings' => call_user_func_array([$credentials, 'make'], [$settings]),
+                ])
+            );
+
+            $this->info("Successfully added new `{$connector->name}` connector for `{$user->email}`");
+        });
+    }
+}
