@@ -232,7 +232,7 @@ class CredentialsTest extends TenantedTestCase
     public function connectorTypesProvider(): iterable
     {
         yield 'Now Finance' => [
-            ConnectorType::NOW_FINANCE,
+            ConnectorType::NOW_FINANCE_PERSONAL,
             NowFinancePersonal::class,
             ['token-key' => 'the-token-key'],
             ['token_key' => 'the-token-key'],
@@ -259,7 +259,7 @@ class CredentialsTest extends TenantedTestCase
         ];
 
         yield 'Society One' => [
-            ConnectorType::SOCIETY_ONE,
+            ConnectorType::SOCIETY_ONE_PERSONAL,
             SocietyOnePersonal::class,
             [
                 'aggregator-id' => 'the-aggregator-id',

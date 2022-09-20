@@ -4,6 +4,7 @@ namespace App\Nodifi\Lenders\Credentials;
 
 use App\Models\Application\Application;
 use App\Models\Application\Connector;
+use App\Models\Application\ConnectorType;
 use App\Models\Application\LenderQuoteAlgorithm;
 use App\Nodifi\Concerns\Makeable;
 use App\Nodifi\Lenders\Credentials\Concerns\SecuresCredentials;
@@ -75,6 +76,11 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
         return sprintf('Required credential values are: `%s`', implode('`, `', array_keys(static::rules())));
     }
 
+    public static function fields(): array
+    {
+        return array_keys(static::rules());
+    }
+
     public static function forApplication(Application $application): self
     {
         if (optional($application->target)->isAssister()) {
@@ -82,6 +88,28 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
         }
 
         return static::forLenderApplication($application);
+    }
+
+    /**
+     * @throws \App\Nodifi\Lenders\Credentials\Exceptions\CredentialsException
+     *
+     * @return class-string
+     */
+    public static function forConnectorType(ConnectorType $connectorType): string
+    {
+        $class = [
+            ConnectorType::NOW_FINANCE_PERSONAL => NowFinance\Personal::class,
+            ConnectorType::PLENTI_ASSET => Plenti\Asset::class,
+            ConnectorType::PLENTI_PERSONAL => Plenti\Personal::class,
+            ConnectorType::SOCIETY_ONE_PERSONAL => SocietyOne\Personal::class,
+        ][$connectorType->slug] ?? null;
+
+        throw_if(
+            is_null($class),
+            CredentialsException::unhandledConnectorType($connectorType)
+        );
+
+        return $class;
     }
 
     public function toArray()
