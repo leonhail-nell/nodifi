@@ -59,6 +59,12 @@ $factory->state(Income::class, 'consumer-individual', fn () => [
     'kind_id' => IncomeEnum::paygEmployment()->value,
     'income_situation' => IncomeSituation::current()->value,
     'net_monthly_amount' => 12345,
+    'employment_job_status' => 'Full-Time',
+    'start_date' => '2016-08-01',
+    'lender_plenti_industry' => 'FinancialServices',
+    'lender_plenti_occupation' => 'CabinCrew',
+    'employer_name' => 'Vianca`s Corporation',
+    'gross_annual_income' => 54321,
 ]);
 
 $factory->state(Income::class, 'current-payg-employment', fn () => [
@@ -66,6 +72,12 @@ $factory->state(Income::class, 'current-payg-employment', fn () => [
     'income_situation' => IncomeSituation::current()->value,
     'income_period' => Frequency::monthly()->value,
     'net_monthly_amount' => 119442.00,
+    'employment_job_status' => 'Full-Time',
+    'start_date' => '2016-08-01',
+    'lender_plenti_industry' => 'FinancialServices',
+    'lender_plenti_occupation' => 'CabinCrew',
+    'employer_name' => 'Vianca`s Corporation For Company',
+    'gross_annual_income' => 678910,
 ]);
 
 $factory->state(Income::class, 'secondary-payg-employment', fn () => [

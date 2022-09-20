@@ -444,6 +444,14 @@ $factory
 
         $income->people()->attach($person);
         $income->save();
+        
+        /** @var \App\Models\Application\Expense $expense3 */
+        $expense = $application->expenses()->save(
+            FactoryHelpers::factory('expenses')->state('living-expenses')->make()
+        );
+
+        $expense->people()->attach($person);
+        $expense->save();
 
         $application->purchases()->save(
             FactoryHelpers::factory('purchases')->state('consumer-individual')->make()
@@ -691,6 +699,14 @@ $factory
         $part4->parent()->associate($business1);
         $part4->child()->associate($person3);
         $part4->save();
+        
+        /** @var \App\Models\Application\Income $income */
+        $income = $application->incomes()->save(
+            FactoryHelpers::factory('incomes')->state('current-payg-employment')->make()
+        );
+
+        $income->businesses()->attach($business1);
+        $income->save();
 
         $application->purchases()->save(
             FactoryHelpers::factory('purchases')->make()

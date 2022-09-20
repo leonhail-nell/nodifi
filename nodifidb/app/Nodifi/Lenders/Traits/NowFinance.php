@@ -7,6 +7,8 @@ use Carbon\Carbon;
 
 trait NowFinance
 {
+    use CommonHelpers;
+
     public function getOriginationFeeCriteria($amount)
     {
         switch ($amount) {
@@ -126,20 +128,10 @@ trait NowFinance
         return $applicantEmployerDetails;
     }
 
-    public function getCurrentOccupancy($occupancies)
-    {
-        return ProxyHelpers::getCurrentOccupancy($occupancies);
-    }
-
-    public function getCurrentIncome($incomes)
-    {
-        return ProxyHelpers::getCurrentIncome($incomes);
-    }
-
     public function getDurationMonths($incomes, $situation)
     {
         if ($situation == 'current') {
-            return floor(ProxyHelpers::getTimeInEmploymentMonths($incomes));
+            return floor($this->getTimeInEmploymentMonths($incomes));
         } else {
             return floor(ProxyHelpers::getTimeInPreviousEmploymentMonths($incomes));
         }
