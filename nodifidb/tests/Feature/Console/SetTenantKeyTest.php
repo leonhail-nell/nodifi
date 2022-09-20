@@ -4,7 +4,7 @@ namespace Tests\Feature\Console;
 
 use App\Models\Application\Connector;
 use App\Nodifi\Lenders\Credentials\NowFinance\Personal as NowFinancePersonal;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Str;
 use Stancl\Tenancy\Tenant;
 use Tests\TestCase;
@@ -15,7 +15,7 @@ use Tests\TestCase;
  */
 class SetTenantKeyTest extends TestCase
 {
-    use RefreshDatabase;
+    use DatabaseTransactions;
 
     protected $connectionsToTransact = [
         'central',
