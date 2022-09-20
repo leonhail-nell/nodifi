@@ -2,14 +2,14 @@
 
 namespace App\Http\Controllers\Api;
 
-use Illuminate\Support\Facades\App;
-use Exception;
-use App\Nodifi\Lenders\Contracts\SubmitsApplications;
-use App\Nodifi\Enum\Values\LenderSubmissionStatus;
-use App\Models\Application\Lender;
-use App\Models\Application\Application;
-use App\Jobs\LenderSubmitApplication as LenderSubmitApplicationJob;
 use App\Http\Controllers\Controller;
+use App\Jobs\LenderSubmitApplication as LenderSubmitApplicationJob;
+use App\Models\Application\Application;
+use App\Models\Application\Lender;
+use App\Nodifi\Enum\Values\LenderSubmissionStatus;
+use App\Nodifi\Lenders\Contracts\SubmitsApplications;
+use Exception;
+use Illuminate\Support\Facades\App;
 
 class LenderApiController extends Controller
 {
@@ -52,31 +52,29 @@ class LenderApiController extends Controller
         ])->run();
 
         if ($lenderRes) {
-            return array($this->lenderSlug => $lenderRes);
+            return [$this->lenderSlug => $lenderRes];
         }
-
     }
 
     private function submitLenderApplication($lenderClass): void
     {
         $lenderSubmission = $this->application->getActiveLenderSubmissionFromLenderSlug($this->lenderSlug);
-        
+
         if ($this->application->target->isAssister()) {
-            
-            try{
+            try {
                 LenderSubmitApplicationJob::dispatchNow($this->application, $this->lenderSlug, $lenderClass);
             } catch (Exception $e) {
                 $lenderSubmission->update([
                     'status' => LenderSubmissionStatus::lenderSubmissionFailed(),
                 ]);
-                
+
                 logger('Failed to submit application to lender', [
                     'application' => $this->application->guid,
                     'lender' => $this->lenderSlug,
-                    'reason' => $e->getMessage().' on line '. data_get($e->getTrace(),'0.line').' of file '.data_get($e->getTrace(),'0.file'),
+                    'reason' => $e->getMessage().' on line '.data_get($e->getTrace(), '0.line').' of file '.data_get($e->getTrace(), '0.file'),
                 ]);
             }
-            
+
             return;
         }
 
