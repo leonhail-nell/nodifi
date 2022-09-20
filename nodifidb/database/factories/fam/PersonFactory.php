@@ -42,7 +42,7 @@ $factory->define(Person::class, function (Faker $faker) {
         'gender'                           => $faker->randomElement(config('values.genders')),
         'credit_status'                    => CreditStatus::noInfringements()->value,
         'visa'                             => '010',
-        'lender_plenti_forsee_repayment'   => $faker->randomElement([0, 1])
+        'lender_plenti_forsee_repayment'   => $faker->randomElement([0, 1]),
     ];
 });
 
@@ -69,7 +69,7 @@ $factory->state(Person::class, 'consumer-individual', fn () => [
     'gender' => Gender::male()->value,
     'credit_status' => CreditStatus::noInfringements()->value,
     'comprehensive_credit_score' => '999',
-    'lender_plenti_forsee_repayment' => 0
+    'lender_plenti_forsee_repayment' => 0,
 ]);
 
 $factory->state(Person::class, 'primary-person', fn () => [

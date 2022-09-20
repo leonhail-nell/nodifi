@@ -10,7 +10,8 @@
         "loan-account-number": "12345678",
         "mortgage-structure": "Variable",
         "other-institution": "PMA",
-        "to-be-paid-out": "Yes"
+        "to-be-paid-out": "Yes",
+        "lender-plenti-is-closed": 0
     },
     "relationships": {
         "application": {
