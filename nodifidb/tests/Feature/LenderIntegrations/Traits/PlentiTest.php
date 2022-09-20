@@ -173,4 +173,61 @@ class PlentiTest extends TenantedTestCase
             '12 months' => [12, '0 Years'],
         ];
     }
+
+    /**
+     * @test
+     * @dataProvider numberOfDependantsProvider
+     */
+    public function it_can_get_the_number_of_dependants_correctly(int $dependants, int $expected)
+    {
+        $this->assertEquals($expected, $this->mapNumberOfDependants($dependants));
+    }
+
+    public function numberOfDependantsProvider(): iterable
+    {
+        return [
+            '2 dependants' => [2, 2],
+            '5 dependants' => [5, 5],
+            '10 dependants' => [10, 10],
+            'more than 10 dependants' => [20, 10],
+        ];
+    }
+
+    /**
+     * @test
+     * @dataProvider netMonthlyAmountProvider
+     */
+    public function it_can_get_the_net_monthly_amount_correctly(string $appType, float $expectedAmount)
+    {
+        $application = FactoryHelpers::factory('applications')->state($appType)->create();
+
+        $this->assertEquals($expectedAmount, $this->netMonthlyAmountMapping($application));
+    }
+
+    public function netMonthlyAmountProvider(): iterable
+    {
+        return [
+            'Primary Person' => ['consumer-individual', 12345.0],
+            'Primary Business' => ['commercial-entity', 119442.0],
+        ];
+    }
+
+    /**
+     * @test
+     * @dataProvider grossAnnualIncomeProvider
+     */
+    public function it_can_get_the_gross_annual_income_correctly(string $appType, float $expectedAmount)
+    {
+        $application = FactoryHelpers::factory('applications')->state($appType)->create();
+
+        $this->assertEquals($expectedAmount, $this->grossAnnualIncomeMapping($application));
+    }
+
+    public function grossAnnualIncomeProvider(): iterable
+    {
+        return [
+            'Primary Person' => ['consumer-individual', 54321.0],
+            'Primary Business' => ['commercial-entity', 678910.0],
+        ];
+    }
 }
