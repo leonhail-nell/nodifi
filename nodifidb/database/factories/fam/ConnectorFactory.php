@@ -12,14 +12,14 @@ $factory->define(Connector::class, function (Faker $faker) {
     return [];
 });
 
-$factory->state(Connector::class, 'now-finance', [
+$factory->state(Connector::class, 'now-finance', fn () => [
     'connector_type_id' => ConnectorType::where('slug', ConnectorType::NOW_FINANCE_PERSONAL)->value('id'),
     'settings' => NowFinancePersonal::make([
         'token-key' => 'now-finance-factory-key',
     ]),
 ]);
 
-$factory->state(Connector::class, 'society-one', [
+$factory->state(Connector::class, 'society-one', fn () => [
     'connector_type_id' => ConnectorType::where('slug', ConnectorType::SOCIETY_ONE_PERSONAL)->value('id'),
     'settings' => SocietyOnePersonal::make([
         'aggregator-id' => 'society one factory aggregator',
@@ -28,12 +28,12 @@ $factory->state(Connector::class, 'society-one', [
     ]),
 ]);
 
-$factory->state(Connector::class, 'active', [
+$factory->state(Connector::class, 'active', fn () => [
     'active' => true,
 ]);
 
 $factory
-    ->state(Connector::class, 'with-type', [])
+    ->state(Connector::class, 'with-type', fn () => [])
     ->afterMakingState(Connector::class, 'with-type', function (Connector $connector) {
         $connector->type()->associate(factory(ConnectorType::class)->create([
             'slug' => 'the-first-connector',

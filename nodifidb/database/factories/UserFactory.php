@@ -66,7 +66,7 @@ $factory
     });
 
 $factory
-    ->state(User::class, 'with-connector', [])
+    ->state(User::class, 'with-connector', fn () => [])
     ->afterCreatingState(User::class, 'with-connector', function (User $user) {
         $user->ownedConnectors()->save(
             factory(Connector::class)->state('with-type')->make()
