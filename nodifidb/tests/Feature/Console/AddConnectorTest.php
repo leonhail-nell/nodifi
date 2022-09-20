@@ -3,7 +3,7 @@
 namespace Tests\Feature\Console;
 
 use App\Models\Application\ConnectorType;
-use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 use Stancl\Tenancy\Tenant;
@@ -16,11 +16,7 @@ use Tests\TestCase;
  */
 class AddConnectorTest extends TestCase
 {
-    use DatabaseTransactions;
-
-    protected $connectionsToTransact = [
-        'central',
-    ];
+    use RefreshDatabase;
 
     protected Tenant $tenant;
 
