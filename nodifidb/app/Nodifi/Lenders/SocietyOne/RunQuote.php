@@ -4,7 +4,7 @@ namespace App\Nodifi\Lenders\SocietyOne;
 
 use App\Http\Helpers\CommonHelpers;
 use App\Nodifi\Lenders\BaseApi;
-use App\Nodifi\Lenders\Credentials\Credentials;
+use App\Nodifi\Lenders\Credentials\SocietyOne\Personal;
 use App\Nodifi\Lenders\Traits\SocietyOne;
 use Illuminate\Support\Facades\Log;
 
@@ -52,8 +52,7 @@ class RunQuote extends BaseApi
 
     protected function setRequest()
     {
-        /** @var \App\Nodifi\Lenders\Credentials\SocietyOne\Personal $credentials */
-        $credentials = Credentials::forApplication($this->application);
+        $credentials = Personal::default();
 
         $this->request = [
             'headers' => [

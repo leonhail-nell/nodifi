@@ -2,10 +2,9 @@
 
 namespace App\Nodifi\Lenders\NowFinance;
 
-// use App\Nodifi\Lenders\NowFinance\BaseApi;
 use App\Http\Helpers\CommonHelpers;
 use App\Nodifi\Lenders\BaseApi;
-use App\Nodifi\Lenders\Credentials\Credentials;
+use App\Nodifi\Lenders\Credentials\NowFinance\Personal;
 use App\Nodifi\Lenders\Traits\NowFinance as NowFinanceTraits;
 use Illuminate\Support\Facades\Log;
 
@@ -72,14 +71,11 @@ class RunQuote extends BaseApi
 
     protected function setRequest()
     {
-        /** @var \App\Nodifi\Lenders\Credentials\NowFinance\Personal $credentials */
-        $credentials = Credentials::forApplication($this->application);
-
         $this->request = [
             'headers' => [
                 'Content-Type' => 'application/json',
                 'Accept' => 'application/json',
-                'Authorization' => "Bearer {$credentials->tokenKey}",
+                'Authorization' => 'Bearer '.Personal::default()->tokenKey,
             ],
             'body' => json_encode($this->payload),
         ];
