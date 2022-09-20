@@ -39,6 +39,7 @@ class Person extends Model
         'lender_plenti_residency',
         'lender_society_one_visa_status',
         'position_on_card',
+        'lender_plenti_forsee_repayment',
     ];
 
     /**
@@ -90,6 +91,7 @@ class Person extends Model
         'created_at'                            => 'datetime',
         'updated_at'                            => 'datetime',
         'position_on_card'                      => 'integer',
+        'lender_plenti_forsee_repayment'        => 'integer',
     ];
 
     // default `type`
