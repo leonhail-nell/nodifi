@@ -199,9 +199,9 @@ final class ApplicationSnapshotServiceTest extends ApplicationInfoServiceTest
 
     /**
      * @test
-     * @dataProvider commercialAppTypeProvider
+     * @dataProvider commercialIndividualAppTypeProvider
      */
-    public function role_tree_and_finance_position_is_not_available(?string $kind)
+    public function role_tree_is_not_available_and_finance_position_is_available(?string $kind)
     {
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')
@@ -225,7 +225,7 @@ final class ApplicationSnapshotServiceTest extends ApplicationInfoServiceTest
             ->json('data');
 
         $this->assertEmpty(data_get($response, 'role-tree'));
-        $this->assertEmpty(data_get($response, 'finance-position'));
+        $this->assertNotEmpty(data_get($response, 'finance-position'));
     }
 
     /** @test */
@@ -254,7 +254,7 @@ final class ApplicationSnapshotServiceTest extends ApplicationInfoServiceTest
         $this->assertSame('Jane Smith', $primaryApplicant);
     }
 
-    public function commercialAppTypeProvider()
+    public function commercialIndividualAppTypeProvider()
     {
         return [
             'PAYG Chattel Mortgage' => ['2-5'],
