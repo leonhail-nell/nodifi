@@ -22,7 +22,7 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
         $this->setPayload();
 
         $this->setRequest();
-        
+
         $endpoint = ($this->loanType == 'personal') ? $this->endpoint : $this->endpoint.$this->param;
 
         $response = $this->post($this->request, $endpoint);
@@ -96,7 +96,7 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
         $debtsArr = $this->mapDebts($liabilities, $this->enums, $this->loanType);
 
         $broker = $application->owner;
-        
+
         $bsbNumber = ($this->isLocal) ? '085436' : data_get($loan, 'bank_bsb_number');
 
         $personalLoanReason = data_get($loan, 'personal_loan_reason');
@@ -109,7 +109,7 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
             'Application' => [
                 'applicant' => [
                     'firstName' => $person->first_name,
-                    'middleName' => $this->isLocal ? 'CC RSONE' : $person->middle_name,
+                    'middleName' => $this->isLocal ? 'FFFPPPFFFPFP RSONE' : $person->middle_name,
                     'lastName' => $person->last_name,
                     'dateOfBirth' => [
                         'isoString' => date('Y-m-d\TH:i:s', strtotime($person->date_of_birth)),
@@ -150,7 +150,7 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
                 ],
                 'bank' => [
                     'accountNumber' => data_get($loan, 'bank_account_number') ?? '00000000',
-                    'bsb' => $this->mapBsbNumber($bsbNumber, $this->loanType)
+                    'bsb' => $this->mapBsbNumber($bsbNumber, $this->loanType),
                 ],
                 'broker' => [
                     'brokerEmail' => $this->isLocal ? 'carol.he+positivelending2@plenti.com.au' : $broker->email,
@@ -170,7 +170,7 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
         $termsAndConditions = $this->commit($application, $this->termGroup, Arr::except($termSlugs, 'balloonPaymentConsentConfirmation'));
 
         //* Require the following attributes if quoted_balloon is greater than 0
-        
+
         $balloonPayment = data_get($loan, 'quoted_balloon');
 
         if (! empty($balloonPayment) && $this->loanType == 'asset') {
