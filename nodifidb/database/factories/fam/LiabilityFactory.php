@@ -33,12 +33,16 @@ $factory->state(Liability::class, 'mortgage-investment', fn () => [
     'kind_id' => LiabilityEnum::mortgageInvestment()->value,
     'amount_owing' => 99000,
     'to_be_paid_out' => 'No',
+    'credit_limit' => 12345,
+    'amount_financed' => 54321,
 ]);
 
 $factory->state(Liability::class, 'credit-card', fn () => [
     'kind_id' => LiabilityEnum::creditCard()->value,
     'amount_owing' => 10000,
     'to_be_paid_out' => 'No',
+    'credit_limit' => 12345,
+    'amount_financed' => 54321,
 ]);
 
 $factory
