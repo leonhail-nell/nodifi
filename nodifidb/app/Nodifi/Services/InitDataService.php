@@ -525,10 +525,10 @@ class InitDataService extends Service
 
 
         if ($this->isIndividual()) {
-            return data_get($config, "term_group.{$lender}.individual") ?: data_get($config, "flow_group.{$lender}.default");
+            return data_get($config, "term_group.{$lender}.individual") ?: data_get($config, "term_group.{$lender}.default");
         }
 
-        return data_get($config, "term_group.{$lender}.joint") ?: data_get($config, "flow_group.{$lender}.default");
+        return data_get($config, "term_group.{$lender}.joint") ?: data_get($config, "term_group.{$lender}.default");
 
     }
 
