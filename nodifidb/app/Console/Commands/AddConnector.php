@@ -9,7 +9,6 @@ use App\Nodifi\Lenders\Credentials\Credentials;
 use App\User;
 use Illuminate\Console\Command;
 use Stancl\Tenancy\Tenant;
-use Throwable;
 
 class AddConnector extends Command
 {
@@ -23,13 +22,7 @@ class AddConnector extends Command
 
     public function handle()
     {
-        try {
-            $this->tenant = $this->askForTenant('Which tenant do you need to add a connector for?');
-        } catch (Throwable $e) {
-            $this->error($e->getMessage());
-
-            return 1;
-        }
+        $this->tenant = $this->askForTenant('Which tenant do you need to add a connector for?');
 
         $this->tenant->run(function () {
             $user = $this->askForUser();

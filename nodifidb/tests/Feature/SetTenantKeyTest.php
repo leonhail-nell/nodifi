@@ -95,13 +95,4 @@ class SetTenantKeyTest extends TestCase
             $this->assertSame('the cycled token key', $connector->fresh()->settings->tokenKey);
         });
     }
-
-    /** @test */
-    public function it_handles_invalid_tenant()
-    {
-        $this
-            ->artisan('tenants:set-key')
-            ->expectsQuestion('Which tenant do you need to set credentials for?', 'garbage')
-            ->assertExitCode(1);
-    }
 }

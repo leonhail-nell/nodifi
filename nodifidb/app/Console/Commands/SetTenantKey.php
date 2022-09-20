@@ -9,7 +9,6 @@ use Illuminate\Console\Command;
 use Illuminate\Encryption\Encrypter as IlluminateEncrypter;
 use Illuminate\Support\Facades\Crypt;
 use Stancl\Tenancy\Tenant;
-use Throwable;
 
 class SetTenantKey extends Command
 {
@@ -23,13 +22,7 @@ class SetTenantKey extends Command
 
     public function handle()
     {
-        try {
-            $this->tenant = $this->askForTenant('Which tenant do you need to set credentials for?');
-        } catch (Throwable $e) {
-            $this->error($e->getMessage());
-
-            return 1;
-        }
+        $this->tenant = $this->askForTenant('Which tenant do you need to set credentials for?');
 
         if ($this->tenant->tenant_key) {
             $this->updateTenantKey();
