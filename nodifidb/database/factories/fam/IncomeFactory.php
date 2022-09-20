@@ -64,6 +64,7 @@ $factory->state(Income::class, 'consumer-individual', fn () => [
     'lender_plenti_industry' => 'FinancialServices',
     'lender_plenti_occupation' => 'CabinCrew',
     'employer_name' => 'Vianca`s Corporation',
+    'gross_annual_income' => 54321,
 ]);
 
 $factory->state(Income::class, 'current-payg-employment', fn () => [
@@ -76,6 +77,7 @@ $factory->state(Income::class, 'current-payg-employment', fn () => [
     'lender_plenti_industry' => 'FinancialServices',
     'lender_plenti_occupation' => 'CabinCrew',
     'employer_name' => 'Vianca`s Corporation For Company',
+    'gross_annual_income' => 678910,
 ]);
 
 $factory->state(Income::class, 'secondary-payg-employment', fn () => [
