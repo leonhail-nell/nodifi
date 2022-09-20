@@ -4,10 +4,11 @@ namespace App\Nodifi\Lenders\Traits;
 
 use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
 use Carbon\Carbon;
+use App\Nodifi\Lenders\Traits\CommonHelper;
 
 trait NowFinance
 {
-    use CommonHelpers;
+    use CommonHelper;
 
     public function getOriginationFeeCriteria($amount)
     {

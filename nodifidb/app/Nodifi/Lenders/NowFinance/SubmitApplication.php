@@ -42,11 +42,8 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
 
         //run access Seeker
         $accessSeeker = new AccessSeeker($application, $this->enums);
-        $this->payload = $accessSeeker->setPayload();
-
-        data_fill(
-            $this->payload,
-            'access_seeker_authorisation',
+        $this->payload = array_merge(
+            $accessSeeker->setPayload(),
             $this->commit(
                 $application,
                 $this->termGroup,
