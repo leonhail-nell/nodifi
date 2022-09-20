@@ -4,6 +4,7 @@ namespace App\Nodifi\Lenders\Traits;
 
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
+use App\Nodifi\Lenders\Traits\CommonHelper;
 
 trait SocietyOne
 {
