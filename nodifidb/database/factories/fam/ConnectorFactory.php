@@ -4,15 +4,33 @@
 
 use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
+use App\Nodifi\Lenders\Credentials\NowFinance\Personal as NowFinancePersonal;
+use App\Nodifi\Lenders\Credentials\SocietyOne\Personal as SocietyOnePersonal;
 use Faker\Generator as Faker;
 
 $factory->define(Connector::class, function (Faker $faker) {
-    return [
-        'settings' => [
-            'key' => 'super-secret-stuff',
-        ],
-    ];
+    return [];
 });
+
+$factory->state(Connector::class, 'now-finance', [
+    'connector_type_id' => ConnectorType::where('slug', ConnectorType::NOW_FINANCE)->value('id'),
+    'settings' => NowFinancePersonal::make([
+        'token-key' => 'now-finance-factory-key',
+    ]),
+]);
+
+$factory->state(Connector::class, 'society-one', [
+    'connector_type_id' => ConnectorType::where('slug', ConnectorType::SOCIETY_ONE)->value('id'),
+    'settings' => SocietyOnePersonal::make([
+        'aggregator-id' => 'society one factory aggregator',
+        'broker-id' => 'society one factory broker',
+        'api-key' => 'society one factory api key',
+    ]),
+]);
+
+$factory->state(Connector::class, 'active', [
+    'active' => true,
+]);
 
 $factory
     ->state(Connector::class, 'with-type', [])

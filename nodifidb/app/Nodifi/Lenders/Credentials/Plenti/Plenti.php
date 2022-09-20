@@ -9,11 +9,11 @@ use App\Nodifi\Lenders\Credentials\Credentials;
  */
 abstract class Plenti extends Credentials
 {
-    protected ?string $partnerId;
+    protected string $partnerId;
 
     abstract public function experience(): string;
 
-    public function rules(): array
+    public static function rules(): array
     {
         return [
             'partner-id' => ['required'],

@@ -4,10 +4,9 @@ namespace App\Nodifi\Lenders\Credentials;
 
 use App\Models\Application\Application;
 use App\Models\Application\Connector;
-use App\Models\Application\ConnectorType;
 use App\Models\Application\LenderQuoteAlgorithm;
-use App\Models\Concerns\EncryptedTenantString;
 use App\Nodifi\Concerns\Makeable;
+use App\Nodifi\Lenders\Credentials\Concerns\SecuresCredentials;
 use App\Nodifi\Lenders\Credentials\Exceptions\CredentialsException;
 use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Contracts\Support\Jsonable;
@@ -17,8 +16,8 @@ use Stringable;
 
 abstract class Credentials implements Arrayable, Jsonable, Stringable
 {
-    use EncryptedTenantString;
     use Makeable;
+    use SecuresCredentials;
 
     /**
      * The credentials passed through the class constructor are stored for internal use.
@@ -29,38 +28,25 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
     private array $credentials;
 
     /**
-     * The types array is responsible for mapping the connector
-     * type strings to their corresponding credentials class.
-     *
-     * @var  array<string, class-string>
-     */
-    private static array $types = [
-        ConnectorType::NOW_FINANCE => NowFinance::class,
-        ConnectorType::PLENTI_ASSET => Plenti\Asset::class,
-        ConnectorType::PLENTI_PERSONAL => Plenti\Personal::class,
-        ConnectorType::SOCIETY_ONE => SocietyOne::class,
-    ];
-
-    /**
      * The defaults array is responsible for mapping the lender
      * quote algorithm slug to the correct credentials class.
      *
      * @var  array<string, class-string>
      */
     private static array $defaults = [
-        NowFinance::LENDER_QUOTE_ALGORITHM => NowFinance::class,
+        NowFinance\Personal::LENDER_QUOTE_ALGORITHM => NowFinance\Personal::class,
         Plenti\Asset::LENDER_QUOTE_ALGORITHM => Plenti\Asset::class,
         Plenti\Personal::LENDER_QUOTE_ALGORITHM => Plenti\Personal::class,
-        SocietyOne::LENDER_QUOTE_ALGORITHM => SocietyOne::class,
+        SocietyOne\Personal::LENDER_QUOTE_ALGORITHM => SocietyOne\Personal::class,
     ];
 
     abstract public static function default(): self;
 
-    abstract public function rules(): array;
+    abstract public static function rules(): array;
 
     public function __construct(array $credentials = [])
     {
-        Validator::validate($credentials, $this->rules());
+        Validator::validate($credentials, static::rules());
 
         $this->setCredentials($credentials);
     }
@@ -84,6 +70,11 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
         return call_user_func([$class, 'default']);
     }
 
+    public static function describe(): string
+    {
+        return sprintf('Required credential values are: `%s`', implode('`, `', array_keys(static::rules())));
+    }
+
     public static function forApplication(Application $application): self
     {
         if (optional($application->target)->isAssister()) {
@@ -91,6 +82,16 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
         }
 
         return static::forLenderApplication($application);
+    }
+
+    public function toArray()
+    {
+        return $this->credentials;
+    }
+
+    public function toJson($options = 0)
+    {
+        return json_encode($this->toArray(), $options);
     }
 
     private static function forAssisterApplication(Application $application): self
@@ -128,27 +129,7 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
             CredentialsException::noActiveCredentials()
         );
 
-        return $connector->credentials();
-    }
-
-    /**
-     * @throws \App\Nodifi\Lenders\Credentials\Exceptions\CredentialsException
-     */
-    public static function fromConnector(Connector $connector): self
-    {
-        throw_if(
-            is_null($connector->type),
-            CredentialsException::unassociatedType()
-        );
-
-        $class = static::$types[$connector->type->slug] ?? null;
-
-        throw_if(
-            is_null($class),
-            CredentialsException::unhandledConnectorType($connector->type)
-        );
-
-        return call_user_func_array([$class, 'make'], [$connector->settings]);
+        return $connector->settings;
     }
 
     /**
@@ -177,19 +158,29 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
         throw CredentialsException::noDynamicProperties();
     }
 
-    public function toArray()
+    /**
+     * When serializing a credentials object, the only property we need to
+     * return is the credentials array, which is used when unserializing.
+     */
+    public function __serialize(): array
     {
-        return $this->credentials;
+        return [
+            'credentials' => $this->credentials,
+        ];
     }
 
-    public function toJson($options = 0)
+    /**
+     * When unserializing a credentials object, we need to set the credentials
+     * array and the corresponding private counterparts for readonly access.
+     */
+    public function __unserialize(array $data): void
     {
-        return json_encode($this->toArray(), $options);
+        $this->setCredentials($data['credentials']);
     }
 
     public function __toString(): string
     {
-        return $this->setEncryptedString($this->toJson());
+        return $this->lock();
     }
 
     /**

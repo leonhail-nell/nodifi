@@ -40,12 +40,15 @@ Connector types map between Lender Quote Algorithms and the lender [connectors](
 
 They provide an overview of the APIs supported on the Nodifi platform, and allow enabling ior disabling of integrations on a per-tenant basis.
 
-Connector Types are typically added alongside new lender API integrations. Ensure that the corresponding `lender_quote_algorithm_slug` is set when adding the new connector type to the `ConnectorTypesSeeder`.
+Connector Types are typically added alongside new lender API integrations. 
+
+> {info}
+> Ensure that the corresponding `lender_quote_algorithm_slug` is set when adding the new connector type to the `ConnectorTypesSeeder`.
 
 <a name="credentials-object"></a>
 ## Credentials object
 
-For direct lender submission, there should be a corresponding credentials object that extends from `App\Nodifi\Lenders\Credentials\Credentials`.
+For each direct lender integration, there should be a corresponding credentials object that extends from `App\Nodifi\Lenders\Credentials\Credentials`.
 
 This class also provides several named constructors that are useful for various use cases. These are listed below in order of likelihood of use.
 
@@ -67,10 +70,6 @@ This slug is then mapped to a corresponding `ConnectorType` and will resolve the
 
 Defaults must be added to the `$types` map within the abstract `Credentials` object, mapping the `ConnectorType.slug` to the corresponding [supported lender](#supported-lenders).
 
-### `fromConnector(\App\Models\Application\Connector $connector)`
-
-Handles the resolving the credentials from a loaded `\app\Models\Application\Connector` instance.
-
 <a name="lender-specific-credentials"></a>
 ## Lender-specific credentials
 
@@ -78,7 +77,7 @@ If you need to resolve a set of default credentials for a specific lender, you m
 
 A lender-specific credentials object must provide a `default(): self` method, responsible for resolving the Nodifi platform's default values for the given lender.
 
-In addition, a `rules(): array` should be specified, in order to validate all required fields are present when instantiating a new instance.
+In addition, a `static rules(): array` should be specified, in order to validate all required fields are present when instantiating a new instance.
 
 For ease of use, you may pass a key-value array to the class constructor. The keys will be mapped as their snake-cased counterparts to the `$credentials` array along with their values. 
 
@@ -114,10 +113,11 @@ private function data(): Collection
 
     [
       'id' => <last_id> + 1,
-      'slug' => 'connector-nakatomi-financial',
-      'lender_quote_algorithm_slug' => 'api-asset-nakatomi',
       'name' => 'Nakatomi Financial Services',
       'description' => 'Submit an application to Nakatomi Financial Services',
+      'slug' => 'connector-nakatomi-financial',
+      'lender_submission_flow_slug' => 'api-asset-nakatomi',
+      'active' => true,
     ],
 
   ]);
@@ -138,7 +138,7 @@ use Illuminate\Support\Arr;
  */
 class NakatomiFinancial extends Credentials
 {
-  protected ?string $apiToken;
+  protected string $apiToken;
 
   public static function default(): self
   {
@@ -224,7 +224,7 @@ $credentials->apiKey; // nakatomi-financial-customer
 <a name="supported-lenders"></a>
 ### Supported lenders
 
-- `App\Nodifi\Lenders\Credentials\NowFinance`
+- `App\Nodifi\Lenders\Credentials\NowFinance\Personal`
 - `App\Nodifi\Lenders\Credentials\Plenti\Asset`
 - `App\Nodifi\Lenders\Credentials\Plenti\Personal`
-- `App\Nodifi\Lenders\Credentials\SocietyOne`
+- `App\Nodifi\Lenders\Credentials\SocietyOne\Personal`

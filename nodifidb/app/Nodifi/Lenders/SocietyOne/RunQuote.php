@@ -52,7 +52,7 @@ class RunQuote extends BaseApi
 
     protected function setRequest()
     {
-        /** @var \App\Nodifi\Lenders\Credentials\SocietyOne $credentials */
+        /** @var \App\Nodifi\Lenders\Credentials\SocietyOne\Personal $credentials */
         $credentials = Credentials::forApplication($this->application);
 
         $this->request = [
