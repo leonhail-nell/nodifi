@@ -92,7 +92,7 @@ class TermGroupsBaseData
         ],
         [
             'slug' => 'plenti-personal-submission',
-            'description' => 'Used for all Plenti Asset submissions',
+            'description' => 'Used for all Plenti Personal submissions',
             'terms' => [
                 "plenti-privacy-001",
                 "plenti-credit-reporting-001",

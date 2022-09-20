@@ -192,7 +192,6 @@ return [
 
         'now-finance' => [
             'default'    => 'now-pl-submission-individual',
-            'individual' => 'now-pl-submission-individual',
             'joint'      => 'now-pl-submission-joint',
         ],
 
