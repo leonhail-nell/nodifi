@@ -9,6 +9,7 @@ use App\Models\Application\Application;
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
+use App\Nodifi\Lenders\Traits\CommonHelper;
 
 trait Plenti
 {
