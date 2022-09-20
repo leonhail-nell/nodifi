@@ -6,13 +6,10 @@ use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Application;
 use App\Models\Application\Assister;
 use App\Models\Application\LenderQuoteAlgorithm;
-use App\Models\Flex\Flow;
 use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Lenders\Credentials\Credentials;
-use App\Nodifi\Lenders\Credentials\Exceptions\CredentialsException;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
-use Illuminate\Validation\Validator as ValidationValidator;
 
 abstract class ApplicationSubmitService extends Service
 {
@@ -29,6 +26,8 @@ abstract class ApplicationSubmitService extends Service
         $this->setTarget();
 
         $this->validate();
+
+        $this->setApplication();
 
         abort_unless(
             $this->application->accessible('update'),
@@ -63,20 +62,9 @@ abstract class ApplicationSubmitService extends Service
                 'required_if:target,'.ApplicationTarget::lender()->value,
                 Rule::exists(LenderQuoteAlgorithm::class, 'slug'),
             ],
-        ])->after(function (ValidationValidator $validator) {
-            if ($validator->errors()->isEmpty()) {
-                $this->setApplication();
-
-                $this->validateLenderCredentials($validator);
-            }
-        })->validate();
+        ])->validate();
 
         return $this;
-    }
-
-    private function setTarget()
-    {
-        return data_set($this->data, 'data.target', ucfirst(current(explode('-', $this->name))));
     }
 
     private function setApplication(): void
@@ -91,12 +79,8 @@ abstract class ApplicationSubmitService extends Service
              ->guid($this->data('data.application'));
     }
 
-    private function validateLenderCredentials(ValidationValidator $validator): void
+    private function setTarget()
     {
-        try {
-            $this->credentials = Credentials::forApplication($this->application);
-        } catch (CredentialsException $e) {
-            $validator->errors()->add('application', $e->getMessage());
-        }
+        return data_set($this->data, 'data.target', ucfirst(current(explode('-', $this->name))));
     }
 }
