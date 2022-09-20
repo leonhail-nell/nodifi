@@ -113,8 +113,6 @@ class SubmitQuoteApplication extends BaseApi
                 data_get($this->enums, "terms.{$this->loanType}")
             )
         );
-        
-        dd($this->payload);
 
         if (isset($address['Previous Address'])) {
             $previousAddress = [

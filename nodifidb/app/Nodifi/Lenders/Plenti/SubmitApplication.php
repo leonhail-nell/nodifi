@@ -198,12 +198,11 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
         $termSlugs = data_get($this->enums, "terms.{$this->loanType}");
 
         $termsAndConditions = $this->commit($application, $this->termGroup, Arr::except($termSlugs, 'balloonPaymentConsentConfirmation'));
-        
-        dd($termsAndConditions);
 
         //* Require the following attributes if quoted_balloon is greater than 0
 
         if (! empty($loan->requested_balloon) && $this->loanType == 'asset') {
+            
             $termsAndConditions = array_merge(
                 $termsAndConditions,
                 $this->commit(
