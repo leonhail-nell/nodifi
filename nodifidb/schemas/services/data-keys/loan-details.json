@@ -118,11 +118,6 @@
         "actual-total-amount-financed": {
             "type": ["string", "null"],
             "readOnly": true
-        },
-        "lender-plenti-brokerage-amount": {
-            "type": ["number", "null"],
-            "format": "double",
-            "example": 1000.00
         }
     }
 }
