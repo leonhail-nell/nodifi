@@ -343,5 +343,6 @@ class LeadCompletedTest extends TenantedTestCase
     {
         yield 'Price My Car' => ['Price My Car'];
         yield 'Leadify' => ['Leadify'];
+        yield 'Car Buyers' => ['Car Buyers'];
     }
 }
