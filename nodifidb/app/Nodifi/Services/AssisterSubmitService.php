@@ -24,20 +24,30 @@ class AssisterSubmitService extends ApplicationSubmitService
 
     protected ?Flow $flow;
 
-    protected function validate()
+    protected function validate(): self
     {
-        if ($this->shouldSetTargetOnly()) {
-            Validator::make($this->data('data'), [
-                'application' => [
-                    'required',
-                    Rule::exists(Application::class, 'guid'),
-                ],
-            ])->validate();
+        $rules = [
+            'application' => [
+                'required',
+                Rule::exists(Application::class, 'guid'),
+            ],
+        ];
 
-            return $this;
+        if (! $this->shouldSetTargetOnly()) {
+            $rules = array_merge($rules, [
+                'assister' => [
+                    'required',
+                    Rule::exists(Assister::class, 'slug'),
+                ],
+                'flow' => [
+                    'required',
+                ],
+            ]);
         }
 
-        return parent::validate();
+        Validator::make($this->data('data'), $rules)->validate();
+
+        return $this;
     }
 
     protected function qualify()
@@ -123,7 +133,7 @@ class AssisterSubmitService extends ApplicationSubmitService
         }
 
         Log::info('Application submitted', [
-            'target' => $this->data('data.target'),
+            'target' => $this->application->target->value,
             'request' => $this->data(),
         ]);
     }

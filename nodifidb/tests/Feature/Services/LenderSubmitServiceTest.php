@@ -85,8 +85,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
             ->postJson(route('run-service', 'lender-submit'), [
                 'data' => [
                     'application' => $application->guid,
-                    'lender' => 'api-personal-now-finance',
-            ],
+                ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()
             ->json('message');
@@ -131,8 +130,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
             ->postJson(route('run-service', 'lender-submit'), [
                 'data' => [
                     'application' => $application->guid,
-                    'lender' => 'api-personal-now-finance',
-            ],
+                ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()
             ->json('message');
@@ -182,7 +180,6 @@ class LenderSubmitServiceTest extends TenantedTestCase
             ->postJson(route('run-service', 'lender-submit'), [
                 'data' => [
                     'application' => $application->guid,
-                    'lender' => 'api-personal-now-finance',
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk();
@@ -231,7 +228,6 @@ class LenderSubmitServiceTest extends TenantedTestCase
             ->postJson(route('run-service', 'lender-submit'), [
                 'data' => [
                     'application' => $application->guid,
-                    'lender' => 'api-personal-now-finance',
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertStatus(400);
@@ -240,70 +236,6 @@ class LenderSubmitServiceTest extends TenantedTestCase
             $application->getActiveLenderSubmissionFromLenderSlug('api-personal-now-finance')->is($existingLenderSubmission)
         );
         $this->assertEquals(1, $application->lenderSubmissions()->active()->count());
-        $this->assertNull($application->submitted_to_lender_date);
-
-        Event::assertNotDispatched(TriggeredService::class);
-        Bus::assertNotDispatched(LenderSubmitApplication::class);
-    }
-
-    /** @test */
-    public function it_cannot_submit_when_selected_lender_quote_algorithm_slug_did_not_matched_to_the_active_lender_submission()
-    {
-        Event::fake(TriggeredService::class);
-        Bus::fake(LenderSubmitApplication::class);
-
-        /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->states([
-            'owned',
-            'with-loan-selected-lender-now-finance',
-            'with-active-lenderSubmissions-now-finance',
-        ])->create();
-
-        $application->owner->ownedConnectors()->save(
-            factory(Connector::class)->states('active', 'now-finance')->make()
-        );
-
-        $this
-            ->postJson(route('run-service', 'lender-submit'), [
-                'data' => [
-                    'application' => $application->guid,
-                    'lender' => 'api-personal-society-one',
-                ],
-            ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertStatus(422);
-
-        $this->assertEquals(1, $application->lenderSubmissions()->active()->count());
-        $this->assertNotEmpty(
-            $application->getActiveLenderSubmissionFromLenderSlug($application->loan->selected_lender_quote_algorithm_slug)
-        );
-        $this->assertNull($application->submitted_to_lender_date);
-
-        Event::assertNotDispatched(TriggeredService::class);
-        Bus::assertNotDispatched(LenderSubmitApplication::class);
-    }
-
-    /** @test */
-    public function it_cannot_submit_lender_application_when_lender_does_not_exist()
-    {
-        Event::fake(TriggeredService::class);
-        Bus::fake(LenderSubmitApplication::class);
-
-        /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->state('with-loan-selected-lender-now-finance')->create();
-
-        $this
-            ->postJson(route('run-service', 'lender-submit'), [
-                'data' => [
-                    'application' => $application->guid,
-                    'lender' => 'api-personal-nezuko-money',
-                ],
-            ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertJsonValidationErrors([
-                'lender',
-            ])
-            ->assertStatus(422);
-
-        $this->assertEmpty($application->lenderSubmissions()->get());
         $this->assertNull($application->submitted_to_lender_date);
 
         Event::assertNotDispatched(TriggeredService::class);
@@ -323,38 +255,10 @@ class LenderSubmitServiceTest extends TenantedTestCase
             ->postJson(route('run-service', 'lender-submit'), [
                 'data' => [
                     'application' => $application->id,
-                    'lender' => 'api-personal-now-finance',
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertJsonValidationErrors([
                 'application',
-            ])
-            ->assertStatus(422);
-
-        $this->assertEmpty($application->lenderSubmissions()->get());
-        $this->assertNull($application->submitted_to_lender_date);
-
-        Event::assertNotDispatched(TriggeredService::class);
-        Bus::assertNotDispatched(LenderSubmitApplication::class);
-    }
-
-    /** @test */
-    public function it_requires_lender_when_submitting_a_lender_application()
-    {
-        Event::fake(TriggeredService::class);
-        Bus::fake(LenderSubmitApplication::class);
-
-        /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->state('with-loan-selected-lender-now-finance')->create();
-
-        $this
-            ->postJson(route('run-service', 'lender-submit'), [
-                'data' => [
-                    'application' => $application->guid,
-                ],
-            ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertJsonValidationErrors([
-                'lender',
             ])
             ->assertStatus(422);
 
@@ -376,9 +280,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
 
         $this
             ->postJson(route('run-service', 'lender-submit'), [
-                'data' => [
-                    'lender' => 'api-personal-now-finance',
-                ],
+                'data' => [],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertJsonValidationErrors([
                 'application',
@@ -412,7 +314,6 @@ class LenderSubmitServiceTest extends TenantedTestCase
             ->postJson(route('run-service', 'lender-submit'), [
                 'data' => [
                     'application' => $application->guid,
-                    'lender' => 'api-personal-now-finance',
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk();
@@ -453,7 +354,6 @@ class LenderSubmitServiceTest extends TenantedTestCase
             ->postJson(route('run-service', 'lender-submit'), [
                 'data' => [
                     'application' => $application->guid,
-                    'lender' => 'api-personal-now-finance',
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk();
@@ -497,7 +397,6 @@ class LenderSubmitServiceTest extends TenantedTestCase
             ->postJson(route('run-service', 'lender-submit'), [
                 'data' => [
                     'application' => $application->guid,
-                    'lender' => 'api-personal-now-finance',
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk();
@@ -532,13 +431,12 @@ class LenderSubmitServiceTest extends TenantedTestCase
         );
 
         $this
-             ->postJson(route('run-service', 'lender-submit'), [
-                 'data' => [
-                     'application' => $application->guid,
-                     'lender' => 'api-personal-now-finance',
-                 ],
-             ], $this->authenticateAs($this->resolveActor('admin')))
-             ->assertOk();
+            ->postJson(route('run-service', 'lender-submit'), [
+                'data' => [
+                    'application' => $application->guid,
+                ],
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertOk();
 
         $this->assertNotEmpty($application->getActiveLenderSubmissionFromLenderSlug('api-personal-now-finance'));
 
@@ -555,41 +453,6 @@ class LenderSubmitServiceTest extends TenantedTestCase
         tap($application->fresh(), function (Application $application) {
             EnumAssertions::assertSameEnum(ApplicationTarget::lender(), $application->target);
             $this->assertNull($application->submitted_to_lender_date);
-        });
-    }
-
-    /** @test */
-    public function it_will_not_update_stage_of_the_application_if_invalid_submission()
-    {
-        Event::fake(TriggeredService::class);
-        Bus::fake(LenderSubmitApplication::class);
-
-        /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')
-            ->state('with-loan-selected-lender-now-finance')
-            ->create();
-
-        $this
-            ->postJson(route('run-service', 'lender-submit'), [
-                'data' => [
-                    'application' => $application->guid,
-                    'lender' => 'api-personal-money-bank',
-                ],
-            ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertJsonValidationErrors([
-                'lender',
-            ])
-            ->assertStatus(422);
-
-        $this->assertTrue($application->lenderSubmissions()->doesntExist());
-        $this->assertNull($application->submitted_to_lender_date);
-
-        Event::assertNotDispatched(TriggeredService::class);
-        Bus::assertNotDispatched(LenderSubmitApplication::class);
-
-        tap($application->fresh(), function (Application $application) {
-            EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
-            EnumAssertions::assertSameEnum(ApplicationStage::active(), $application->stage);
         });
     }
 
@@ -613,7 +476,6 @@ class LenderSubmitServiceTest extends TenantedTestCase
             ->postJson(route('run-service', 'lender-submit'), [
                 'data' => [
                     'application' => $application->guid,
-                    'lender' => 'api-personal-now-finance',
                 ],
             ], $this->authenticateAs($this->resolveActor('user')))
             ->assertForbidden();
@@ -644,7 +506,6 @@ class LenderSubmitServiceTest extends TenantedTestCase
             ->postJson(route('run-service', 'lender-submit'), [
                 'data' => [
                     'application' => $application->guid,
-                    'lender' => 'api-personal-now-finance',
                 ],
             ], $this->authenticateAsGuest())
             ->assertForbidden();
@@ -680,7 +541,6 @@ class LenderSubmitServiceTest extends TenantedTestCase
             ->postJson(route('run-service', 'lender-submit'), [
                 'data' => [
                     'application' => $application->guid,
-                    'lender' => 'api-personal-now-finance',
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')));
 
@@ -717,7 +577,6 @@ class LenderSubmitServiceTest extends TenantedTestCase
             ->postJson(route('run-service', 'lender-submit'), [
                 'data' => [
                     'application' => $application->guid,
-                    'lender' => 'api-personal-society-one',
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk();
@@ -766,8 +625,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
             ->postJson(route('run-service', 'lender-submit'), [
                 'data' => [
                     'application' => $application->guid,
-                    'lender' => 'api-personal-now-finance',
-            ],
+                ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()
             ->json('message');
@@ -812,7 +670,6 @@ class LenderSubmitServiceTest extends TenantedTestCase
             ->postJson(route('run-service', 'lender-submit'), [
                 'data' => [
                     'application' => $application->guid,
-                    'lender' => 'api-personal-now-finance',
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()
@@ -864,8 +721,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
             ->postJson(route('run-service', 'lender-submit'), [
                 'data' => [
                     'application' => $application->guid,
-                    'lender' => 'api-personal-now-finance',
-            ],
+                ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()
             ->json('message');
@@ -908,8 +764,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
             ->postJson(route('run-service', 'lender-submit'), [
                 'data' => [
                     'application' => $application->guid,
-                    'lender' => 'api-personal-now-finance',
-            ],
+                ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()
             ->json('message');
@@ -956,8 +811,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
             ->postJson(route('run-service', 'lender-submit'), [
                 'data' => [
                     'application' => $application->guid,
-                    'lender' => 'api-personal-now-finance',
-            ],
+                ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()
             ->json('message');
@@ -1004,8 +858,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
             ->postJson(route('run-service', 'lender-submit'), [
                 'data' => [
                     'application' => $application->guid,
-                    'lender' => 'api-personal-now-finance',
-            ],
+                ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()
             ->json('message');
