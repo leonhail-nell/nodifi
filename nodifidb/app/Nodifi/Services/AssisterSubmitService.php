@@ -133,7 +133,7 @@ class AssisterSubmitService extends ApplicationSubmitService
         }
 
         Log::info('Application submitted', [
-            'target' => $this->data('data.target'),
+            'target' => $this->application->target->value,
             'request' => $this->data(),
         ]);
     }

@@ -18,8 +18,6 @@ abstract class ApplicationSubmitService extends Service
 
     protected function runService()
     {
-        $this->setTarget();
-
         $this->validate();
 
         $this->setApplication();
@@ -47,10 +45,5 @@ abstract class ApplicationSubmitService extends Service
                  'owner.ownedConnectors.type',
              ])
              ->guid($this->data('data.application'));
-    }
-
-    private function setTarget()
-    {
-        return data_set($this->data, 'data.target', ucfirst(current(explode('-', $this->name))));
     }
 }
