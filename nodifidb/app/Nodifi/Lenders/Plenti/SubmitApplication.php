@@ -155,7 +155,7 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
                     'other' => $secIncomesArr ?? [],
                 ],
                 'employment' => [
-                    $employmentArr, // * Employment can be 1 or more
+                    $employmentArr,
                 ],
                 'bank' => [
                     'accountNumber' => data_get($loan, 'bank_account_number') ?? '00000000',
@@ -166,7 +166,7 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
                     'brokerageAmount' => data_get($loan, 'requested_broker_fee') ?? 0,
                     'rateDiscount' => $this->getDiscountRate(data_get($loan, 'customer_discount_rate') ?? 0),
                 ],
-                'debts' => $debtsArr, // * Debts can be 1 or more
+                'debts' => array_values($debtsArr),
                 'loan' => $this->getLoan($application, $this->loanType, $this->enums),
                 'borrowerMetaInfo' => [
                     'sourceFromApi' => true,
