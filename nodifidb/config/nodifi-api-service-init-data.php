@@ -187,7 +187,8 @@ return [
 
         'plenti' => [
             'default' => 'plenti-asset-submission',
-            'individual' => 'plenti-personal-submission'
+            'individual' => 'plenti-personal-submission',
+            'joint' => 'plenti-personal-submission'
         ],
 
         'now-finance' => [
