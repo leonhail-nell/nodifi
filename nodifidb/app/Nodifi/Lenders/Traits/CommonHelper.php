@@ -77,7 +77,7 @@ trait CommonHelper
         if (blank($employmentJobStatus) &&
                 (in_array($partKind, ['Director', 'Beneficial Owner', 'Partner']))) {
             return 'Self-Employed - Company';
-        } else {
+        } elseif (! blank($employmentJobStatus)) {
             return $employmentJobStatus;
         }
 
@@ -90,6 +90,19 @@ trait CommonHelper
             return $this->getTotalMonthlyIncome($application->getPrimaryPerson()->incomes);
         } else {
             return $this->getTotalMonthlyIncome($application->primaryBusiness()->incomes);
+        }
+    }
+
+    public function grossAnnualIncomeMapping(Application $application): float
+    {
+        if ($application->businesses->isEmpty()) {
+            return $application->getPrimaryPerson()->incomes
+                                ->where('income_situation', '<>', 'Previous')
+                                ->sum('gross_annual_income');
+        } else {
+            return $application->primaryBusiness()->incomes
+                                ->where('income_situation', '<>', 'Previous')
+                                ->sum('gross_annual_income');
         }
     }
 }

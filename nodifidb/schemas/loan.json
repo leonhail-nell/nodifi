@@ -419,11 +419,6 @@
                     "type": ["number", "null"],
                     "format": "double",
                     "example": 39000.01
-                },
-                "lender-plenti-brokerage-amount": {
-                    "type": ["number", "null"],
-                    "format": "double",
-                    "example": 1000.00
                 }
             },
             "required": []

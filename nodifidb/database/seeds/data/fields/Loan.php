@@ -288,9 +288,4 @@ return [
         'active'      => 1,
         'name'        => 'actual_total_amount_financed',
     ],
-    [
-        'id'          => '58',
-        'active'      => 1,
-        'name'        => 'lender_plenti_brokerage_amount',
-    ],
 ];

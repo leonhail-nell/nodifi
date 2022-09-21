@@ -7,7 +7,7 @@ use Carbon\Carbon;
 
 trait NowFinance
 {
-    use CommonHelpers;
+    use CommonHelper;
 
     public function getOriginationFeeCriteria($amount)
     {
