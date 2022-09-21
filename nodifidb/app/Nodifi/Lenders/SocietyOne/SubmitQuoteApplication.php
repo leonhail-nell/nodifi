@@ -2,9 +2,10 @@
 
 namespace App\Nodifi\Lenders\SocietyOne;
 
-use Carbon\Carbon;
-use App\Nodifi\Lenders\Traits\SocietyOne;
 use App\Nodifi\Lenders\BaseApi;
+use App\Nodifi\Lenders\Credentials\Credentials;
+use App\Nodifi\Lenders\Traits\SocietyOne;
+use Carbon\Carbon;
 use App\Http\Helpers\LenderHelpers;
 
 //* This class is a pre-requisite of SocietyOne/SubmitApplication class
@@ -37,13 +38,16 @@ class SubmitQuoteApplication extends BaseApi
 
     protected function setRequest()
     {
+        /** @var \App\Nodifi\Lenders\Credentials\SocietyOne\Personal $credentials */
+        $credentials = Credentials::forApplication($this->application);
+
         $this->request = [
             'headers' => [
                 'Content-Type' => 'application/json',
                 'Accept' => 'application/json',
-                'x-aggregator-id' => config('services.society-one.aggregator-id'),
-                'x-broker-id' => config('services.society-one.broker-id'),
-                'x-api-key' => config('services.society-one.api-key'),
+                'x-aggregator-id' => $credentials->aggregatorId,
+                'x-broker-id' => $credentials->brokerId,
+                'x-api-key' => $credentials->apiKey,
             ],
             'body' => json_encode($this->payload),
         ];

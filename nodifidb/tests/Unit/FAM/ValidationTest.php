@@ -10,6 +10,8 @@ use Tests\TenantedTestCase;
  * I'm not certian that this test provides much value as it is ultimately
  * justing Laravel's relationship methods in a somewhat convoluted way.
  * Nonetheless, it's been ported across to the modern test structure.
+ *
+ * @group FAM
  */
 class ValidationTest extends TenantedTestCase
 {

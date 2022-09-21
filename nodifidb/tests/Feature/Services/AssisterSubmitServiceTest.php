@@ -870,7 +870,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
                 'data' => [
                     'application' => $application->guid,
                     'assister' => 'nodifi-referral-hub',
-                    'flow' => substr($application->flowStatuses->first()->flow->slug,0,1),
+                    'flow' => substr($application->flowStatuses->first()->flow->slug, 0, 1),
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk();

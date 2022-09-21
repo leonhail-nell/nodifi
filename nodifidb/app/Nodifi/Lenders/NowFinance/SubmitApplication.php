@@ -5,6 +5,7 @@ namespace App\Nodifi\Lenders\NowFinance;
 use App\Http\Helpers\LenderHelpers;
 use App\Nodifi\Lenders\BaseApi;
 use App\Nodifi\Lenders\Contracts\SubmitsApplications;
+use App\Nodifi\Lenders\Credentials\Credentials;
 use App\Nodifi\Lenders\Traits\NowFinance;
 use Illuminate\Support\Arr;
 
@@ -118,13 +119,14 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
 
     protected function setRequest()
     {
-        $tokenKey = config('services.'.strtolower(str_replace(' ', '-', $this->lender->name)).'.token-key');
+        /** @var \App\Nodifi\Lenders\Credentials\NowFinance\Personal $credentials */
+        $credentials = Credentials::forApplication($this->application);
 
         $this->request = [
             'headers' => [
                 'Content-Type' => 'application/json',
                 'Accept' => 'application/json',
-                'Authorization' => 'Bearer '.$tokenKey,
+                'Authorization' => "Bearer {$credentials->tokenKey}",
             ],
             'body' => json_encode($this->payload),
         ];

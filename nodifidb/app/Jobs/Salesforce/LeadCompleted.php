@@ -132,7 +132,7 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
     }
 
     private function getLeadSource($lead) {
-        return in_array($lead, [Form::priceMyCar()->value, Form::leadify()->value]) ? $lead : null ;
+        return in_array($lead, [Form::priceMyCar()->value, Form::leadify()->value, Form::carBuyers()->value]) ? $lead : null ;
     }
     
 }
