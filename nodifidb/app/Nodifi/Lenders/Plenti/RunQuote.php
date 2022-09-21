@@ -4,6 +4,7 @@ namespace App\Nodifi\Lenders\Plenti;
 
 use App\Http\Helpers\CommonHelpers;
 use App\Nodifi\Lenders\BaseApi;
+use App\Nodifi\Lenders\Credentials\Plenti\Personal;
 use App\Nodifi\Lenders\Traits\Plenti;
 use Illuminate\Support\Facades\Log;
 
@@ -53,8 +54,10 @@ class RunQuote extends BaseApi
     protected function setRequest()
     {
         $this->request = [
-            'headers' => ['Content-Type' => 'application/json',
-                        'partnerId' => config('services.plenti.partner-personal-id'), ],
+            'headers' => [
+                'Content-Type' => 'application/json',
+                'partnerId' => Personal::default()->partnerId,
+            ],
             'body' => json_encode($this->payload),
         ];
     }

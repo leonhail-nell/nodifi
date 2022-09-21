@@ -287,5 +287,5 @@ return [
         'id'          => '57',
         'active'      => 1,
         'name'        => 'actual_total_amount_financed',
-    ],
+    ]
 ];

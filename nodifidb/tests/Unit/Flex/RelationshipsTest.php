@@ -5,6 +5,9 @@ namespace Tests\Unit\Flex;
 use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
+/**
+ * @group Flex
+ */
 class RelationshipsTest extends TenantedTestCase
 {
     /**
