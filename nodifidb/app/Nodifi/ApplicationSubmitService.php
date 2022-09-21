@@ -41,7 +41,10 @@ abstract class ApplicationSubmitService extends Service
              ->with([
                  'assisterSubmissions',
                  'leads',
-                 'loan.selectedLenderQuoteAlgorithm.lenderSubmissionConnectorType',
+                 'loan' => fn ($query) => $query->with([
+                     'selectedLenderQuoteAlgorithm.lenderSubmissionConnectorType',
+                     'selectedLenderQuoteAlgorithm.lender',
+                 ]),
                  'owner.ownedConnectors.type',
              ])
              ->guid($this->data('data.application'));
