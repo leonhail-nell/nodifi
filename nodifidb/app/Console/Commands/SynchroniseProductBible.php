@@ -44,9 +44,9 @@ class SynchroniseProductBible extends Command
                 return $sheets;
             })
             ->each(function (string $path, string $type) {
-                ParseProductBible::dispatchNow(Storage::path($path), $type);
+                ParseProductBible::dispatchNow(Storage::disk('local')->path($path), $type);
 
-                Storage::delete($path);
+                Storage::disk('local')->delete($path);
             });
 
         return 0;
@@ -74,7 +74,7 @@ class SynchroniseProductBible extends Command
             ],
         ]);
 
-        Storage::put($config['path'], $response->getBody()->getContents());
+        Storage::disk('local')->put($config['path'], $response->getBody()->getContents());
 
         if (! app()->runningUnitTests()) {
             sleep(2);
