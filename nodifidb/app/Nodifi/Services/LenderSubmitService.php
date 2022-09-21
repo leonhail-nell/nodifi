@@ -28,9 +28,11 @@ class LenderSubmitService extends ApplicationSubmitService
 
     protected function submit()
     {
+        // Deactivate any active lender submissions
         $this->application->lenderSubmissions()->active()->update([
             'active' => 0,
         ]);
+
         $this->application->forceFill([
             'target' => optional($this->application->target)->isAssister()
                 ? $this->application->target
