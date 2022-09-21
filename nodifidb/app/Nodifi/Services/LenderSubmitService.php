@@ -4,12 +4,15 @@ namespace App\Nodifi\Services;
 
 use App\Http\Controllers\Api\LenderApiController;
 use App\Models\Application\Lender;
+use App\Models\Application\Application;
 use App\Nodifi\ApplicationSubmitService;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rule;
 
 class LenderSubmitService extends ApplicationSubmitService
 {
@@ -77,11 +80,17 @@ class LenderSubmitService extends ApplicationSubmitService
         ]);
     }
 
-    private function createLenderSubmission()
+    protected function validate(): self
     {
-        $this
-            ->application
-            ->lenderSubmissions()->make([
+        Validator::make($this->data('data'), [
+            'application' => [
+                'required',
+                Rule::exists(Application::class, 'guid'),
+            ],
+        ])->validate();
+
+        return $this;
+    }
                 'active' => 1,
             ])
             ->lender()->associate(Lender::fromQuoteAlgorithmSlug($this->data('data.lender')))

@@ -4,12 +4,7 @@ namespace App\Nodifi;
 
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Application;
-use App\Models\Application\Assister;
-use App\Models\Application\LenderQuoteAlgorithm;
-use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Lenders\Credentials\Credentials;
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Validation\Rule;
 
 abstract class ApplicationSubmitService extends Service
 {
@@ -40,32 +35,7 @@ abstract class ApplicationSubmitService extends Service
         $this->submit();
     }
 
-    protected function validate()
-    {
-        Validator::make($this->data('data'), [
-            'application' => [
-                'required',
-                Rule::exists(Application::class, 'guid'),
-            ],
-            'target' => [
-                'required',
-                'rule' => Rule::in(ApplicationTarget::toValues()),
-            ],
-            'assister' => [
-                'required_if:target,'.ApplicationTarget::assister()->value,
-                Rule::exists(Assister::class, 'slug'),
-            ],
-            'flow' => [
-                'required_if:target,'.ApplicationTarget::assister()->value,
-            ],
-            'lender' => [
-                'required_if:target,'.ApplicationTarget::lender()->value,
-                Rule::exists(LenderQuoteAlgorithm::class, 'slug'),
-            ],
-        ])->validate();
-
-        return $this;
-    }
+    abstract protected function validate(): self;
 
     private function setApplication(): void
     {
