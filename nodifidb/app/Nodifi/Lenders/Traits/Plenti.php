@@ -2,13 +2,15 @@
 
 namespace App\Nodifi\Lenders\Traits;
 
-use App\Http\Controllers\SalesforceDataController;
-use App\Http\Helpers\DataHelpers;
-use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
-use App\Models\Application\Application;
-use Carbon\Carbon;
-use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
+use App\Nodifi\Lenders\Traits\CommonHelper;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Arr;
+use Carbon\Carbon;
+use App\Models\Application\Application;
+use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
+use App\Http\Helpers\DataHelpers;
+use App\Http\Controllers\SalesforceDataController;
 
 trait Plenti
 {
@@ -242,14 +244,14 @@ trait Plenti
         }
     }
 
-    public function mapDebts($liabilities, $enum)
+    public function mapDebts(Collection $liabilities, array $enum, string $loanType): array
     {
-        return $liabilities->map(function ($item) use ($enum) {
+        return $liabilities->map(function ($item) use ($enum, $loanType) {
             $kind = data_get($item, 'kind.name');
             $type = data_get($enum, "debt_type.{$kind}");
 
             if (! blank($type)) {
-                return [
+                $debt = [
                     'type' => data_get($enum, "debt_type.{$kind}"),
                     'balance' => (int) data_get($item, 'amount_owing'),
                     'payoffFullEveryMonth' => false,
@@ -257,6 +259,19 @@ trait Plenti
                     'claimedLoanAmount' => (int) data_get($item, 'amount_financed') ?? 0,
                     'claimedMonthlyRepayment' => $this->getTotalMonthlyExpenses($item->expenses()->has('kind')->get()),
                 ];
+                
+                if($loanType == 'personal'){
+                    $financialInstitution = data_get($item, 'financial_institution');
+                    return array_merge(
+                        Arr::except($debt, 'payoffFullEveryMonth'),
+                        [
+                            'interestRate' => data_get($item, 'interest_rate'),
+                            'isConsolidated' => filter_var(data_get($item, 'to_be_paid_out'), FILTER_VALIDATE_BOOLEAN),
+                            'isClosed' => false,
+                            'provider' => data_get($enum, "provider.{$financialInstitution}") ?? 'Other',
+                        ]
+                    );
+                }
             }
         })->filter()->toArray();
     }
@@ -360,6 +375,11 @@ trait Plenti
 
         return $years.' Years';
     }
+    
+    public function mapTermInMonths($requestedTerm): string
+    {
+        return ($requestedTerm > 60) ? '60' : $requestedTerm;
+    }
 
     public function getOriginationFee($loanAmount, $requestedBrokerFee)
     {
@@ -453,5 +473,59 @@ trait Plenti
                 'frequency' => 'Monthly',
             ],
         ];
+    }
+    
+    public function getLoan(Application $application, string $loanType, array $enums): array
+    {
+        $loan = $application->loan;
+        $purchase = $application->purchases()->first();
+        $personalLoanReason = data_get($loan, 'personal_loan_reason');
+        $saleType = data_get($loan, 'sale_type');
+        
+        $loan = [
+            'amount' => data_get($loan, 'requested_required_loan_amount') ?? 0,
+            'purpose' => data_get($enums, "purpose.{$personalLoanReason}"),
+            'purposeReason' => data_get($enums, "purpose.{$personalLoanReason}") == 'Other' ? $personalLoanReason : null,
+            'term' => $this->mapTermInMonths(data_get($loan, 'quoted_term_months')),
+            'financeType' => data_get($enums, "finance_type.{$saleType}"),
+        ];
+        
+        if($loanType == 'asset'){
+            return array_merge(
+                Arr::except($loan,['amount','purpose','purposeReason']),
+                [
+                    'saleType' => data_get($enums, "sale_type.{$saleType}"),
+                    'deposit' => strval(data_get($purchase, 'cash_deposit') + data_get($purchase, 'trade_in_amount')),
+                    'addon' => '0',
+                    'purchasedPrice' => strval(data_get($purchase, 'purchase_price') ?? 0),
+                    'vehicleCondition' => data_get($purchase, 'condition'),
+                    'modelYear' => data_get($purchase, 'year_of_manufacture'),
+                ]
+            );
+        }
+        
+
+        return $loan;
+    }
+    
+    public function getBalloonPaymentPercentage($quotedBalloon, $loanAmount, $loanTerm): int
+    {
+        if($quotedBalloon == 0)
+        {
+            return 35;
+        }
+        
+        $percentage = round(($quotedBalloon / $loanAmount) * 100, 2);
+        
+        if($loanTerm == 36 && ($percentage <= 50)){
+            return 50;
+        } else {
+            return 35;
+        }
+    }
+    
+    public function mapBsbNumber($bsbNumber, $loanType)
+    {
+        return ($loanType == 'asset') ? $bsbNumber : ['inputString' => $bsbNumber];
     }
 }
