@@ -52,9 +52,7 @@ class LenderSubmitService extends ApplicationSubmitService
             'class' => 'SubmitApplication',
         ])->run();
 
-        $lenderSubmission = $this->application->lenderSubmissions->last();
-
-        if ($lenderSubmission->status->isLenderSubmissionSuccessful()) {
+        if ($lenderSubmission->refresh()->status->isLenderSubmissionSuccessful()) {
             $this->responseData = [
                 'message' => $lenderSubmission->status,
                 'data' => [
