@@ -20,6 +20,6 @@ class Personal extends Plenti
 
     public function experience(): string
     {
-        return 'Personal';
+        return 'PersonalLoanBroker';
     }
 }
