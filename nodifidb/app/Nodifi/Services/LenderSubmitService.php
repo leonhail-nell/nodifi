@@ -111,6 +111,12 @@ class LenderSubmitService extends ApplicationSubmitService
         }
 
         abort_unless(
+            $lenderSubmission->status, // status us always expected. if there is no status, it means the submission execution broke before being able to resolve (same as fail)
+            400,
+            'Cannot submit the application with existing active '.data_get($lenderSubmission, 'lender.name').' lender submission.'
+        );
+
+        abort_unless(
             $lenderSubmission->status->isLenderSubmissionFailed(),
             400,
             'Cannot submit the application with existing active '.data_get($lenderSubmission, 'lender.name').' lender submission.'
