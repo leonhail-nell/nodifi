@@ -2,15 +2,14 @@
 
 namespace App\Nodifi\Lenders\Traits;
 
-use Illuminate\Support\Facades\Log;
-use App\Nodifi\Lenders\Traits\CommonHelper;
-use Illuminate\Support\Collection;
-use Illuminate\Support\Arr;
-use Carbon\Carbon;
-use App\Models\Application\Application;
-use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
-use App\Http\Helpers\DataHelpers;
 use App\Http\Controllers\SalesforceDataController;
+use App\Http\Helpers\DataHelpers;
+use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
+use App\Models\Application\Application;
+use Carbon\Carbon;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Log;
 
 trait Plenti
 {
@@ -259,9 +258,10 @@ trait Plenti
                     'claimedLoanAmount' => (int) data_get($item, 'amount_financed') ?? 0,
                     'claimedMonthlyRepayment' => $this->getTotalMonthlyExpenses($item->expenses()->has('kind')->get()),
                 ];
-                
-                if($loanType == 'personal'){
+
+                if ($loanType == 'personal') {
                     $financialInstitution = data_get($item, 'financial_institution');
+
                     return array_merge(
                         Arr::except($debt, 'payoffFullEveryMonth'),
                         [
@@ -272,6 +272,8 @@ trait Plenti
                         ]
                     );
                 }
+
+                return $debt;
             }
         })->filter()->toArray();
     }
@@ -375,7 +377,7 @@ trait Plenti
 
         return $years.' Years';
     }
-    
+
     public function mapTermInMonths($requestedTerm): string
     {
         return ($requestedTerm > 60) ? '60' : $requestedTerm;
@@ -474,14 +476,14 @@ trait Plenti
             ],
         ];
     }
-    
+
     public function getLoan(Application $application, string $loanType, array $enums): array
     {
         $loan = $application->loan;
         $purchase = $application->purchases()->first();
         $personalLoanReason = data_get($loan, 'personal_loan_reason');
         $saleType = data_get($loan, 'sale_type');
-        
+
         $loan = [
             'amount' => data_get($loan, 'requested_required_loan_amount') ?? 0,
             'purpose' => data_get($enums, "purpose.{$personalLoanReason}"),
@@ -489,10 +491,10 @@ trait Plenti
             'term' => $this->mapTermInMonths(data_get($loan, 'quoted_term_months')),
             'financeType' => data_get($enums, "finance_type.{$saleType}"),
         ];
-        
-        if($loanType == 'asset'){
+
+        if ($loanType == 'asset') {
             return array_merge(
-                Arr::except($loan,['amount','purpose','purposeReason']),
+                Arr::except($loan, ['amount', 'purpose', 'purposeReason']),
                 [
                     'saleType' => data_get($enums, "sale_type.{$saleType}"),
                     'deposit' => strval(data_get($purchase, 'cash_deposit') + data_get($purchase, 'trade_in_amount')),
@@ -503,27 +505,25 @@ trait Plenti
                 ]
             );
         }
-        
 
         return $loan;
     }
-    
+
     public function getBalloonPaymentPercentage($quotedBalloon, $loanAmount, $loanTerm): int
     {
-        if($quotedBalloon == 0)
-        {
+        if ($quotedBalloon == 0) {
             return 35;
         }
-        
+
         $percentage = round(($quotedBalloon / $loanAmount) * 100, 2);
-        
-        if($loanTerm == 36 && ($percentage <= 50)){
+
+        if ($loanTerm == 36 && ($percentage <= 50)) {
             return 50;
         } else {
             return 35;
         }
     }
-    
+
     public function mapBsbNumber($bsbNumber, $loanType)
     {
         return ($loanType == 'asset') ? $bsbNumber : ['inputString' => $bsbNumber];
