@@ -92,7 +92,7 @@ class LenderSubmitService extends ApplicationSubmitService
     {
         $lenderSubmission = $this->application->getActiveLenderSubmissionFromLenderSlug($this->data('data.lender'));
 
-        if (empty($lenderSubmission)) {
+        if (empty($lenderSubmission) || empty($lenderSubmission->status)) {
             return;
         }
 
