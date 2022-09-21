@@ -154,7 +154,7 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
                 ],
                 'broker' => [
                     'brokerEmail' => $this->isLocal ? 'carol.he+positivelending2@plenti.com.au' : $broker->email,
-                    'brokerageAmount' => data_get($loan, 'lender_plenti_brokerage_amount') ?? 0,
+                    'brokerageAmount' => data_get($loan, 'requested_broker_fee') ?? 0,
                     'rateDiscount' => $this->getDiscountRate(data_get($loan, 'customer_discount_rate') ?? 0),
                 ],
                 'debts' => $debtsArr, // * Debts can be 1 or more
