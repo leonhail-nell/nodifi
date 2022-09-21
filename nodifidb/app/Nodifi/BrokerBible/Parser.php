@@ -2,6 +2,8 @@
 
 namespace App\Nodifi\BrokerBible;
 
+use App\Nodifi\BrokerBible\Parsers\LowDoc\Commercial as LowDocCommercial;
+use App\Nodifi\BrokerBible\Parsers\OtherIncome\Consumer as ConsumerOtherIncome;
 use App\Nodifi\BrokerBible\Parsers\Secured\Commercial as SecuredCommercial;
 use App\Nodifi\BrokerBible\Parsers\Secured\Consumer as SecuredConsumer;
 use App\Nodifi\BrokerBible\Parsers\Unsecured\Commercial as UnsecuredCommercial;
@@ -19,15 +21,21 @@ abstract class Parser
 
     public const CONSUMER_UNSECURED = 'consumer-unsecured';
 
+    public const CONSUMER_OTHER_INCOME = 'consumer-other-income';
+
     public const COMMERCIAL_SECURED = 'commercial-secured';
 
     public const COMMERCIAL_UNSECURED = 'commercial-unsecured';
 
+    public const COMMERCIAL_LOW_DOC = 'commercial-low-doc';
+
     protected static array $parsers = [
         self::CONSUMER_SECURED => SecuredConsumer::class,
         self::CONSUMER_UNSECURED => UnsecuredConsumer::class,
+        self::CONSUMER_OTHER_INCOME => ConsumerOtherIncome::class,
         self::COMMERCIAL_SECURED => SecuredCommercial::class,
         self::COMMERCIAL_UNSECURED => UnsecuredCommercial::class,
+        self::COMMERCIAL_LOW_DOC => LowDocCommercial::class,
     ];
 
     protected Collection $records;
@@ -49,7 +57,17 @@ abstract class Parser
         ]);
     }
 
+    public static function validParsers(): array
+    {
+        return array_keys(static::$parsers);
+    }
+
     abstract public function loanType(): string;
+
+    public function facetLoanType(): string
+    {
+        return $this->loanType();
+    }
 
     public function applicantType(): string
     {
@@ -124,7 +142,7 @@ abstract class Parser
             })
             ->map(fn ($facet, $type) => [
                 'applicant_type' => $this->applicantType(),
-                'loan_type' => $this->loanType(),
+                'loan_type' => $this->facetLoanType(),
                 'type' => $type,
                 'label' => trim($facet[0] ?? '') ?: null,
                 'summary' => trim($facet[1] ?? '') ?: null,
