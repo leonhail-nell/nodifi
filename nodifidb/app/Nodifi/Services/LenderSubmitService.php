@@ -3,8 +3,9 @@
 namespace App\Nodifi\Services;
 
 use App\Http\Controllers\Api\LenderApiController;
-use App\Models\Application\Lender;
+use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Application;
+use App\Models\Application\LenderSubmission;
 use App\Nodifi\ApplicationSubmitService;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
@@ -17,16 +18,11 @@ use Illuminate\Validation\Rule;
 class LenderSubmitService extends ApplicationSubmitService
 {
     protected $name = 'lender-submit';
+
     protected $dispatchEvent = true;
 
     protected function qualify()
     {
-        abort_unless(
-            ($this->application->loan->selected_lender_quote_algorithm_slug == $this->data('data.lender')),
-            422,
-            'Cannot submit the application to lender. The lender field value must be equal to the selected lender.'
-        );
-
         $this->checkActiveLenderSubmission();
     }
 
@@ -46,10 +42,10 @@ class LenderSubmitService extends ApplicationSubmitService
             ]);
         }
 
-        $this->createLenderSubmission();
+        $lenderSubmission = $this->createLenderSubmission();
 
         App::make(LenderApiController::class, [
-            'lenderSlug' => $this->data('data.lender'),
+            'lenderSlug' => $this->application->loan->selected_lender_quote_algorithm_slug,
             'application' => $this->application,
             'class' => 'SubmitApplication',
         ])->run();
@@ -76,7 +72,7 @@ class LenderSubmitService extends ApplicationSubmitService
 
         Log::info('Application submitted to lender', [
             'application' => $this->application->id,
-            'lender' => $this->data('data.lender'),
+            'lender' => $this->application->loan->selected_lender_quote_algorithm_slug,
         ]);
     }
 
@@ -91,15 +87,22 @@ class LenderSubmitService extends ApplicationSubmitService
 
         return $this;
     }
+
+    private function createLenderSubmission(): LenderSubmission
+    {
+        return $this->application->lenderSubmissions()->save(
+            Resources::getModel('lender-submissions')->make()->forceFill([
+                'lender_id' => $this->application->loan->selectedLenderQuoteAlgorithm->lender->id,
                 'active' => 1,
             ])
-            ->lender()->associate(Lender::fromQuoteAlgorithmSlug($this->data('data.lender')))
-            ->save();
+        );
     }
 
     private function checkActiveLenderSubmission()
     {
-        $lenderSubmission = $this->application->getActiveLenderSubmissionFromLenderSlug($this->data('data.lender'));
+        $lenderSubmission = $this->application->getActiveLenderSubmissionFromLenderSlug(
+            $this->application->loan->selected_lender_quote_algorithm_slug
+        );
 
         if (empty($lenderSubmission)) {
             return;
