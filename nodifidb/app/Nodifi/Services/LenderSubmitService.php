@@ -32,7 +32,9 @@ class LenderSubmitService extends ApplicationSubmitService
             'active' => 0,
         ]);
         $this->application->forceFill([
-            'target' => $this->application->target ?? ApplicationTarget::lender(),
+            'target' => optional($this->application->target)->isAssister()
+                ? $this->application->target
+                : ApplicationTarget::lender(),
         ])->save();
 
         if ($this->application->target->isLender()) {
