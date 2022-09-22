@@ -3,6 +3,7 @@
 namespace App\Models\Application;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class LenderQuoteAlgorithm extends Model
 {
@@ -59,6 +60,11 @@ class LenderQuoteAlgorithm extends Model
     public static function foreignKeyName()
     {
         return self::FOREIGN_KEY_NAME;
+    }
+
+    public function lenderSubmissionConnectorType(): BelongsTo
+    {
+        return $this->belongsTo(ConnectorType::class);
     }
 
     public function lender()

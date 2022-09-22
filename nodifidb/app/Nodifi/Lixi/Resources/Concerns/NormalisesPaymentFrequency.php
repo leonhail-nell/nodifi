@@ -2,7 +2,7 @@
 
 namespace App\Nodifi\Lixi\Resources\Concerns;
 
-use App\Nodifi\Lixi\Enum\Contracts\AnnualisedFrequency;
+use App\Nodifi\Contracts\AnnualisedFrequency;
 
 trait NormalisesPaymentFrequency
 {

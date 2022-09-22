@@ -48,7 +48,7 @@ class LeadCompletedTest extends TenantedTestCase
     {
         $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
 
-        $application = FactoryHelpers::factory('applications')->state('target-assister')->create();
+        $application = FactoryHelpers::factory('applications')->create();
 
         $this
             ->withResourceType('leads')
@@ -137,8 +137,9 @@ class LeadCompletedTest extends TenantedTestCase
         });
 
         tap($application->fresh(), function (Application $application) {
-            $this->assertSame(null, $application->status);
-            $this->assertSame(null, $application->stage);
+            $this->assertNull($application->status);
+            $this->assertNull($application->stage);
+            $this->assertNull($application->target);
         });
     }
 
@@ -296,8 +297,9 @@ class LeadCompletedTest extends TenantedTestCase
 
     /**
      * @test
+     * @dataProvider leadFormSourceProvider
      */
-    public function it_will_send_sms_if_lead_is_price_my_car()
+    public function it_will_send_sms_from_specific_lead_form(string $leadForm)
     {
         $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
 
@@ -312,7 +314,7 @@ class LeadCompletedTest extends TenantedTestCase
                 'type' => 'leads',
                 'attributes' => [
                     'application-type' => '',
-                    'form' => Form::priceMyCar()->value,
+                    'form' => $leadForm,
                     'loan-type' => 'Asset Finance',
                     'finance-for-business-purposes' => 'No',
                     'person-1-first-name' => 'Joy Test',
@@ -335,5 +337,11 @@ class LeadCompletedTest extends TenantedTestCase
         ]);
 
         Mail::assertNotSent(SendMail::class);
+    }
+
+    public function leadFormSourceProvider(): iterable
+    {
+        yield 'Price My Car' => ['Price My Car'];
+        yield 'Leadify' => ['Leadify'];
     }
 }

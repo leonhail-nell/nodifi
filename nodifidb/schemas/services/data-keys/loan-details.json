@@ -1,0 +1,123 @@
+{
+    "$id": "data-keys/loan-details",
+    "title": "Loan Details",
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+        "budgeted-payment-amount": {
+            "type": ["string", "null"],
+            "readOnly": true
+        },
+        "selected-lender-quote-algorithm-slug": {
+            "type": ["string", "null"],
+            "enum": [
+                "nod-asset-angle",
+                "nod-asset-anz-edge",
+                "nod-asset-anz-other-wheels",
+                "nod-asset-macquarie",
+                "nod-asset-pepper",
+                "nod-asset-metro",
+                "nod-asset-capital",
+                "nod-asset-first-mac",
+                "nod-asset-nab",
+                "nod-asset-westpac",
+                "nod-asset-plenti",
+                "nod-asset-pepper-consumer",
+                "nod-asset-liberty",
+                "nod-asset-liberty-commercial",
+                "nod-asset-ammf",
+                "nod-asset-afs",
+                "nod-asset-latitude",
+                "nod-asset-wisr-auto",
+                "nod-asset-resimac",
+                "nod-asset-morris",
+                "nod-personal-wisr",
+                "api-personal-society-one",
+                "api-personal-plenti",
+                "api-personal-now-finance",
+                "nod-asset-grow",
+                "nod-asset-flexi-commercial",
+                "nod-asset-selfco-leasing",
+                null
+            ],
+            "readOnly": true
+        },
+        "actual-required-loan-amount": {
+            "type": ["string", "null"]
+        },
+        "actual-payment-frequency": {
+            "type": ["string", "null"],
+            "enum": [
+                "Weekly",
+                "Fortnightly",
+                "Monthly",
+                "Annual",
+                null
+            ],
+            "readOnly": true
+        },
+        "actual-term-months": {
+            "type": "integer",
+            "enum": [
+                12,
+                24,
+                36,
+                48,
+                60,
+                72,
+                84,
+                null
+            ],
+            "readOnly": true
+        },
+        "actual-monthly-payments": {
+            "type": ["string", "null"],
+            "readOnly": true
+        },
+        "actual-payment-terms": {
+            "type": ["string", "null"],
+            "enum": [
+                "In Arrears",
+                "In Advance",
+                null
+            ],
+            "readOnly": true
+        },
+        "actual-balloon": {
+            "type": ["string", "null"],
+            "readOnly": true
+        },
+        "actual-base-rate": {
+            "type": ["string", "null"],
+            "readOnly": true
+        },
+        "actual-customer-rate": {
+            "type": ["string", "null"],
+            "readOnly": true
+        },
+        "actual-broker-commission-inc-gst": {
+            "type": ["string", "null"],
+            "readOnly": true
+        },
+        "actual-bank-fees": {
+            "type": ["string", "null"],
+            "readOnly": true
+        },
+        "actual-broker-fee": {
+            "type": ["string", "null"],
+            "readOnly": true
+        },
+        "actual-lender-reference": {
+            "type": ["string", "null"],
+            "readOnly": true
+        },
+        "other-lender-name": {
+            "type": ["string", "null"],
+            "readOnly": true
+        },
+        "actual-total-amount-financed": {
+            "type": ["string", "null"],
+            "readOnly": true
+        }
+    }
+}

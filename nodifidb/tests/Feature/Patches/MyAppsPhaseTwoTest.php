@@ -227,6 +227,13 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
             'sf_scenario'              => 'Any Value'
         ]);
 
+        $applicationWithScenarioAndLead = FactoryHelpers::factory('applications')->create();
+        $subsWithScenarioAndLead = FactoryHelpers::factory('subs')->create([
+            'application_id'           => $applicationWithScenarioAndLead->id,
+            'sf_scenario'              => 'Any Value',
+            'sf_lead'                  => 'Any Value'
+        ]);
+
         $this->seed(MyAppsPhaseTwoPatch::class);
 
         $this->assertEquals($subs->fresh()->credit_officer_name, $application->fresh()->credit_officer_name);
@@ -241,13 +248,15 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
 
         $this->assertNull($application->fresh()->target);
         $this->assertTrue($applicationWithLead->fresh()->target->isAssister());
-        $this->assertTrue($applicationWithScenario->fresh()->target->isAssister());
+        $this->assertNull($applicationWithScenario->fresh()->target);
+        $this->assertTrue($applicationWithScenarioAndLead->fresh()->target->isAssister());
 
         // locked
 
         $this->assertSame(0, $application->fresh()->locked);
         $this->assertSame(1, $applicationWithLead->fresh()->locked);
-        $this->assertSame(1, $applicationWithScenario->fresh()->locked);
+        $this->assertSame(0, $applicationWithScenario->fresh()->locked);
+        $this->assertSame(1, $applicationWithScenarioAndLead->fresh()->locked);
     }
 
     /** @test */

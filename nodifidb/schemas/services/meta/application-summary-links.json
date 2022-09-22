@@ -1,0 +1,55 @@
+{
+    "$id": "meta/application-summary-links",
+    "title": "Application Summary links",
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["application", "loan"],
+    "properties": {
+        "application": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["href","meta"],
+            "properties":{
+                "href": {
+                    "type": "string",
+                    "format": "uri",
+                    "readOnly": true,
+                    "example": "http://example.com/api/v1/applications/1"
+                },
+                "meta": {
+                    "type": "object",
+                    "additionalProperties": true,
+                    "required": ["id"],
+                    "properties":{
+                        "id": {
+                            "type": "integer"
+                        }
+                    }
+                }
+            }
+        },
+        "loan": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["href","meta"],
+            "properties":{
+                "href": {
+                    "type": "string",
+                    "format": "uri",
+                    "readOnly": true,
+                    "example": "http://example.com/api/v1/loans/1"
+                },
+                "meta": {
+                    "type": "object",
+                    "additionalProperties": true,
+                    "required": ["id"],
+                    "properties":{
+                        "id": {
+                            "type": "integer"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

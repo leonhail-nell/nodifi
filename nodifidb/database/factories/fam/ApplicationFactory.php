@@ -7,6 +7,8 @@ use App\Models\Application\Group;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
+use App\Nodifi\Enum\Values\Frequency;
+use App\Nodifi\Enum\Values\IncomeSituation;
 use App\Nodifi\Service;
 use App\Nodifi\Services\CalculateService;
 use Faker\Generator as Faker;
@@ -16,7 +18,7 @@ use Tests\Concerns\FactoryHelpers;
 $factory->define(Application::class, function (Faker $faker) {
     return [
         'guid' => $faker->uuid,
-        'group_id' => factory(Group::class),
+        'group_id' => factory(Group::class)->state('can-own-applications'),
         'owner_user_id' => null,
         'target' => null,
         'status' => $faker->randomElement(config('values.application_statuses')),
@@ -42,9 +44,21 @@ $factory->state(Application::class, 'owned', function () {
 
 $factory->state(Application::class, 'grouped', function () {
     return [
-        'group_id' => FactoryHelpers::factory('groups'),
+        'group_id' => FactoryHelpers::factory('groups')->state('can-own-applications'),
     ];
 });
+
+$factory->state(Application::class, 'app-summary', [
+    'credit_officer_name' => 'Test Credit Officer Name',
+    'settlement_officer_name' => 'Test Settlement Officer Name',
+    'settlement_date' => '2022-07-23',
+    'approval_date' => '2022-08-23',
+    'submitted_to_assister_date' => '2022-08-23',
+    'submitted_to_lender_date' => '2022-08-19',
+    'approval_condition' => 'Approved',
+    'settlement_docs_req'=> 'Documents Settled',
+    'updated_at' => '2022-08-25 06:05:38',
+]);
 
 $factory->state(Application::class, 'target-lender', [
     'target' => ApplicationTarget::lender(),
@@ -54,6 +68,18 @@ $factory->state(Application::class, 'target-lender', [
 
 $factory->state(Application::class, 'target-assister', [
     'target' => ApplicationTarget::assister(),
+    'status' => ApplicationStatus::draft(),
+    'stage'  => ApplicationStage::active(),
+]);
+
+$factory->state(Application::class, 'target-other', [
+    'target' => ApplicationTarget::other(),
+    'status' => ApplicationStatus::draft(),
+    'stage'  => ApplicationStage::active(),
+]);
+
+$factory->state(Application::class, 'target-none', [
+    'target' => null,
     'status' => ApplicationStatus::draft(),
     'stage'  => ApplicationStage::active(),
 ]);
@@ -293,12 +319,12 @@ $factory
             FactoryHelpers::factory('assister-submissions')->make()
         );
     });
-    
+
 $factory
     ->state(Application::class, 'with-set-opportunity-id-active-assisterSubmissions', fn () => [])
     ->afterCreatingState(Application::class, 'with-set-opportunity-id-active-assisterSubmissions', function (Application $application) {
         $application->assisterSubmissions()->save(
-            FactoryHelpers::factory('assister-submissions')->states(['active','set-sf-opportunity-id'])->make()
+            FactoryHelpers::factory('assister-submissions')->states(['active', 'set-sf-opportunity-id'])->make()
         );
     });
 
@@ -328,6 +354,26 @@ $factory
         $application->loan()->save(
             FactoryHelpers::factory('loans')->make([
                 'selected_lender_quote_algorithm_slug' => 'api-personal-society-one',
+            ])
+        );
+    });
+
+$factory
+    ->state(Application::class, 'with-loan-selected-lender-plenti-asset', fn () => [])
+    ->afterCreatingState(Application::class, 'with-loan-selected-lender-plenti-asset', function (Application $application) {
+        $application->loan()->save(
+            FactoryHelpers::factory('loans')->make([
+                'selected_lender_quote_algorithm_slug' => 'api-asset-plenti',
+            ])
+        );
+    });
+
+$factory
+    ->state(Application::class, 'with-loan-selected-lender-plenti-personal', fn () => [])
+    ->afterCreatingState(Application::class, 'with-loan-selected-lender-plenti-personal', function (Application $application) {
+        $application->loan()->save(
+            FactoryHelpers::factory('loans')->make([
+                'selected_lender_quote_algorithm_slug' => 'api-personal-plenti',
             ])
         );
     });
@@ -409,7 +455,7 @@ $factory
         $address = $application->addresses()->save(
             FactoryHelpers::factory('addresses')->make()
         );
-        
+
         /** @var \App\Models\Application\Occupancy $occupancy */
         $occupancy = $application->occupancies()->save(
             FactoryHelpers::factory('occupancies')->state('current')->make()
@@ -418,12 +464,12 @@ $factory
         $occupancy->address()->associate($address);
         $occupancy->person()->associate($person);
         $occupancy->save();
-        
+
         /** @var \App\Models\Application\Address $address2 */
         $address2 = $application->addresses()->save(
             FactoryHelpers::factory('addresses')->make()
         );
-        
+
         /** @var \App\Models\Application\Occupancy $occupancy2 */
         $occupancy2 = $application->occupancies()->save(
             FactoryHelpers::factory('occupancies')->state('previous')->make()
@@ -594,6 +640,23 @@ $factory
         $expense2->liabilities()->attach($liability2);
         $expense2->save();
 
+        /** @var \App\Models\Application\Expense $expense3 */
+        $expense3 = $application->expenses()->save(
+            FactoryHelpers::factory('expenses')->state('living-expenses')->make()
+        );
+
+        $expense3->people()->attach($primaryPerson);
+        $expense3->people()->attach($secondaryPerson);
+        $expense3->save();
+
+        /** @var \App\Models\Application\Expense $expense4 */
+        $expense4 = $application->expenses()->save(
+            FactoryHelpers::factory('expenses')->state('fuel-card')->make()
+        );
+
+        $expense4->people()->attach($primaryPerson);
+        $expense4->save();
+
         $application->purchases()->save(
             FactoryHelpers::factory('purchases')->make()
         );
@@ -673,6 +736,154 @@ $factory
 
         $application->purchases()->save(
             FactoryHelpers::factory('purchases')->make()
+        );
+
+        $application->box()->save(
+            FactoryHelpers::factory('boxes')->make()
+        );
+
+        Service::$routeName = 'calculate';
+
+        (new CalculateService([
+            'data' => [
+                'application-id' => $application->id,
+            ],
+        ], false))->run();
+    });
+
+$factory
+    ->state(Application::class, 'commercial-individual', fn () => [])
+    ->afterCreatingState(Application::class, 'commercial-individual', function (Application $application, Faker $faker) {
+        /** @var \App\Models\Application\Loan $loan */
+        $loan = $application->loan()->save(
+            FactoryHelpers::factory('loans')->state('commercial-sole-trader')->make()
+        );
+
+        /** @var \App\Models\Application\Person $person1 */
+        $person = $application->people()->save(
+            FactoryHelpers::factory('people')->state('primary-person')->make()
+        );
+
+        $part = $application->parts()->save(
+            FactoryHelpers::factory('parts')->state('individual-priority-1')->make()
+        );
+
+        $part->parent()->associate($loan);
+        $part->child()->associate($person);
+        $part->save();
+
+        $application->purchases()->save(
+            FactoryHelpers::factory('purchases')->make()
+        );
+
+        $application->box()->save(
+            FactoryHelpers::factory('boxes')->make()
+        );
+
+        Service::$routeName = 'calculate';
+
+        (new CalculateService([
+            'data' => [
+                'application-id' => $application->id,
+            ],
+        ], false))->run();
+    });
+
+$factory
+    ->state(Application::class, 'with-financial-objects-without-related-kinds', fn () => [])
+    ->afterCreatingState(Application::class, 'with-financial-objects-without-related-kinds', function (Application $application, Faker $faker) {
+        /** @var \App\Models\Application\Loan $loan */
+        $loan = $application->loan()->save(
+            FactoryHelpers::factory('loans')->state('consumer-individual')->make([
+                'kind_id' => null,
+            ])
+        );
+
+        /** @var \App\Models\Application\Person $person */
+        $person = $application->people()->save(
+            FactoryHelpers::factory('people')->state('primary-person')->make()
+        );
+
+        $part = $application->parts()->save(
+            FactoryHelpers::factory('parts')->state('individual-priority-1')->make()
+        );
+
+        $part->parent()->associate($loan);
+        $part->child()->associate($person);
+        $part->save();
+
+        /** @var \App\Models\Application\Income $income */
+        $income = $application->incomes()->save(
+            FactoryHelpers::factory('incomes')->make([
+                'kind_id' => null,
+                'income_situation' => IncomeSituation::secondary()->value,
+                'net_monthly_amount' => 654,
+            ])
+        );
+
+        $income->people()->attach($person);
+        $income->save();
+
+        /** @var \App\Models\Application\Asset $asset */
+        $asset = $application->assets()->save(
+            FactoryHelpers::factory('assets')->make([
+                'kind_id' => null,
+                'asset_value' => 4321,
+            ])
+        );
+
+        $asset->people()->attach($person);
+        $asset->save();
+
+        /** @var \App\Models\Application\Liability $liability1 */
+        $liability = $application->liabilities()->save(
+            FactoryHelpers::factory('liabilities')->make([
+                'kind_id' => null,
+                'amount_owing' => 65432,
+                'to_be_paid_out' => 'No',
+            ])
+        );
+
+        $liability->people()->attach($person);
+        $liability->save();
+
+        /** @var \App\Models\Application\Expense $expense1 */
+        $expense1 = $application->expenses()->save(
+            FactoryHelpers::factory('expenses')->make([
+                'kind_id' => null,
+                'payment_frequency' => Frequency::monthly()->value,
+                'payment_amount' => 1000,
+                'living_food_and_clothing'     => 100,
+                'living_transport'             => 100,
+                'living_utilities_and_rates'   => 100,
+                'living_lifestyle'             => 100,
+                'living_tv_and_communications' => 100,
+                'living_child_care_fees'       => 100,
+                'living_family_maintenance'    => 100,
+                'living_insurance'             => 100,
+                'living_education'             => 100,
+                'living_other_living_expenses' => 100,
+            ])
+        );
+
+        $expense1->people()->attach($person);
+        $expense1->save();
+
+        /** @var \App\Models\Application\Expense $expense2 */
+        $expense2 = $application->expenses()->save(
+            FactoryHelpers::factory('expenses')->make([
+                'kind_id' => '11-11',
+                'payment_frequency' => Frequency::fortnightly()->value,
+                'payment_amount' => 2000,
+            ])
+        );
+
+        $expense2->people()->attach($person);
+        $expense2->liabilities()->attach($liability);
+        $expense2->save();
+
+        $application->purchases()->save(
+            FactoryHelpers::factory('purchases')->state('consumer-individual')->make()
         );
 
         $application->box()->save(

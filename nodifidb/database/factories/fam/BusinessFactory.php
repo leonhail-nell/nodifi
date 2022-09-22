@@ -30,6 +30,7 @@ $factory->state(Business::class, 'with-application', fn () => [
 
 $factory->state(Business::class, 'primary-company-business', fn () => [
     'kind_id' => BusinessEnum::company()->value,
+    'business_legal_name' => 'Vianca`s Corporation',
 ]);
 
 $factory

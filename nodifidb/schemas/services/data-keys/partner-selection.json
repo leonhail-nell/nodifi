@@ -1,0 +1,80 @@
+{
+    "$id": "data-keys/partner-selection",
+    "title": "Partner Selection",
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+        "quoted-lender-selected": {
+            "type": ["string", "null"],
+            "enum": [
+                "nod-asset-angle",
+                "nod-asset-anz-edge",
+                "nod-asset-anz-other-wheels",
+                "nod-asset-macquarie",
+                "nod-asset-pepper",
+                "nod-asset-metro",
+                "nod-asset-capital",
+                "nod-asset-first-mac",
+                "nod-asset-nab",
+                "nod-asset-westpac",
+                "nod-asset-plenti",
+                "nod-asset-pepper-consumer",
+                "nod-asset-liberty",
+                "nod-asset-liberty-commercial",
+                "nod-asset-ammf",
+                "nod-asset-afs",
+                "nod-asset-latitude",
+                "nod-asset-wisr-auto",
+                "nod-asset-resimac",
+                "nod-asset-morris",
+                "nod-personal-wisr",
+                "api-personal-society-one",
+                "api-personal-plenti",
+                "api-personal-now-finance",
+                "nod-asset-grow",
+                "nod-asset-flexi-commercial",
+                "nod-asset-selfco-leasing",
+                null
+            ],
+            "readOnly": true
+        },
+        "quoted-term-months": {
+            "type": "integer",
+            "enum": [
+                12,
+                24,
+                36,
+                48,
+                60,
+                72,
+                84,
+                null
+            ],
+            "readOnly": true
+        },
+        "quoted-monthly-payments": {
+            "type": ["string", "null"],
+            "readOnly": true
+        },
+        "quoted-balloon": {
+            "type": ["string", "null"],
+            "readOnly": true
+        },
+        "quoted-broker-commission-inc-gst": {
+            "type": ["string", "null"],
+            "readOnly": true
+        },
+        "quoted-broker-fee": {
+            "type": ["string", "null"],
+            "readOnly": true
+        },
+        "requested-required-loan-amount": {
+            "type": ["string", "null"],
+            "readOnly": true
+        },
+        "quoted-total-commission": {
+            "type": ["string", "null"],
+            "readOnly": true
+        }
+    }
+}

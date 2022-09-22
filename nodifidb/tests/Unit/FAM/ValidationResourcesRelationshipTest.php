@@ -9,6 +9,9 @@ use Tests\Concerns\FactoryHelpers;
 use Tests\Concerns\YieldsResources;
 use Tests\TenantedTestCase;
 
+/**
+ * @group FAM
+ */
 class ValidationResourcesRelationshipTest extends TenantedTestCase
 {
     use YieldsResources;

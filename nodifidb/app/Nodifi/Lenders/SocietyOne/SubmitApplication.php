@@ -6,6 +6,7 @@ use App\Http\Helpers\DataHelpers;
 use App\Http\Helpers\LenderHelpers;
 use App\Nodifi\Lenders\BaseApi;
 use App\Nodifi\Lenders\Contracts\SubmitsApplications;
+use App\Nodifi\Lenders\Credentials\Credentials;
 use App\Nodifi\Lenders\Traits\SocietyOne;
 use Exception;
 use Illuminate\Support\Facades\Log;
@@ -55,13 +56,16 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
 
     protected function setRequest()
     {
+        /** @var \App\Nodifi\Lenders\Credentials\SocietyOne\Personal $credentials */
+        $credentials = Credentials::forApplication($this->application);
+
         $this->request = [
             'headers' => [
                 'Content-Type' => 'application/json',
                 'Accept' => 'application/json',
-                'x-aggregator-id' => config('services.society-one.aggregator-id'),
-                'x-broker-id' => config('services.society-one.broker-id'),
-                'x-api-key' => config('services.society-one.api-key'),
+                'x-aggregator-id' => $credentials->aggregatorId,
+                'x-broker-id' => $credentials->brokerId,
+                'x-api-key' => $credentials->apiKey,
             ],
             'body' => json_encode($this->payload),
         ];

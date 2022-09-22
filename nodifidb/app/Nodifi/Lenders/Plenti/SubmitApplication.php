@@ -5,6 +5,7 @@ namespace App\Nodifi\Lenders\Plenti;
 use App\Http\Helpers\DataHelpers;
 use App\Nodifi\Lenders\BaseApi;
 use App\Nodifi\Lenders\Contracts\SubmitsApplications;
+use App\Nodifi\Lenders\Credentials\Credentials;
 use App\Nodifi\Lenders\Traits\Plenti;
 use Exception;
 
@@ -38,10 +39,15 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
 
     protected function setRequest()
     {
+        /** @var \App\Nodifi\Lenders\Credentials\Plenti\Plenti $credentials */
+        $credentials = Credentials::forApplication($this->application);
+
         $this->request = [
-            'headers' => ['Content-Type' => 'application/json',
-                        'experience' => $this->loanType == 'personal' ? 'Personal' : 'Standard',
-                        'partnerId' => config('services.plenti.partner-'.$this->loanType.'-id'), ],
+            'headers' => [
+                'Content-Type' => 'application/json',
+                'experience' => $credentials->experience(),
+                'partnerId' => $credentials->partnerId,
+            ],
             'body' => json_encode($this->payload),
         ];
     }
