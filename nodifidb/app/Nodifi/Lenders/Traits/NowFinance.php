@@ -4,7 +4,6 @@ namespace App\Nodifi\Lenders\Traits;
 
 use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
 use Carbon\Carbon;
-use App\Nodifi\Lenders\Traits\CommonHelper;
 
 trait NowFinance
 {
@@ -65,7 +64,7 @@ trait NowFinance
                 $prefix.'passport_number' => $applicant->passport_number,
                 $prefix.'passport_expiry_date' => (! empty($applicant->passport_expiry)) ? Carbon::createFromFormat('Y-m-d H:i:s', $applicant->passport_expiry)->format('Y-m-d') : '',
                 $prefix.'driver_licence_number' => $applicant->drivers_licence_number,
-                $prefix.'licence_cardnumber' => $applicant->drivers_licence_number,
+                $prefix.'licence_cardnumber' => $applicant->drivers_licence_card_number,
                 $prefix.'driver_licence_expires_at' => (! empty($applicant->drivers_licence_expiry)) ? Carbon::createFromFormat('Y-m-d H:i:s', $applicant->drivers_licence_expiry)->format('Y-m-d') : '',
                 $prefix.'driver_licence_origin_state_code' => $enums['state'][$applicant->drivers_licence_state],
             ];
