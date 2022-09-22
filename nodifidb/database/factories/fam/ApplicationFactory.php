@@ -363,7 +363,7 @@ $factory
     ->afterCreatingState(Application::class, 'with-loan-selected-lender-plenti-asset', function (Application $application) {
         $application->loan()->save(
             FactoryHelpers::factory('loans')->make([
-                'selected_lender_quote_algorithm_slug' => 'api-asset-plenti',
+                'selected_lender_quote_algorithm_slug' => 'nod-asset-plenti',
             ])
         );
     });
