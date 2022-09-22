@@ -52,9 +52,9 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 Route::post('glasses-guide', 'Api\Proxies\Nodifi\GlassesGuideController@run')->name('run-glasses-guide');
                 Route::post('abn-lookup', 'Api\Proxies\Nodifi\AbnController@run')->name('run-abn-lookup');
 
-                Route::get('broker-bible', 'Api\BrokerBibleController')
-                    ->name('run-broker-bible')
-                    ->middleware('feature:broker_bible');
+                Route::middleware('feature:broker_bible')->prefix('broker-bible')->group(function () {
+                    Route::get('/{appendix?}', 'Api\BrokerBibleController')->name('run-broker-bible');
+                });
 
                 Route::post('{serviceName}', 'Api\NodifiServicesController@run')->name('run-service');
             });
