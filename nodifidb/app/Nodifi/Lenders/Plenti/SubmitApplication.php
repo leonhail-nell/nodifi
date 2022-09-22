@@ -25,12 +25,12 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
         try {
 
             $this->setPayload();
+            
+            $this->setRequest();
 
             $endpoint = ($this->loanType == 'personal') ? $this->endpoint : $this->endpoint.$this->param;
 
             $response = $this->post($this->request, $endpoint);
-
-            $response = $this->post($this->request, $this->endpoint);
 
             $response = json_decode($response, true);
 
