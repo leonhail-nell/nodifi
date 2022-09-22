@@ -232,6 +232,16 @@
 															"name": "flexEditFlow",
 															"arguments": {"flagAsEdited": 0}
 														}
+													},
+													{
+														"event": {
+															"name": "components.load"
+														},
+														"method": {
+															"side": "client",
+															"name": "flexHideIfApplicationIsLocked",
+															"arguments": null
+														}
 													}
 												]
 												}
