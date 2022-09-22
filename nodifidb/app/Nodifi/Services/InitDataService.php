@@ -88,8 +88,8 @@ class InitDataService extends Service
 
         // get box info
         $this->getExecutionTime();
+        $box = $this->getBox();
         $logTime['get_box'] = $this->getExecutionTime(true);
-        $this->getBox();
 
         // get url flow based on flow-slug in the request payload through the ini-dat config
         $flowSlug = $this->getUrlFlowSlug($payload['input']['slug']);
@@ -136,9 +136,12 @@ class InitDataService extends Service
         $this->getExecutionTime();
         // get the included loan
         $loan_resource = $this->application->loan;
-        $loan = $this->attributesToFields($loan_resource, ['application_id', 'created_at', 'updated_at'], 'loans');
-        $loan['relationships'] = $this->getModelRelationship($loan_resource, 'loans');
-        $logTime['loan'] = $this->getExecutionTime(true);
+        $loan = [];
+        if ($loan_resource) {
+            $loan = $this->attributesToFields($loan_resource, ['application_id', 'created_at', 'updated_at'], 'loans');
+            $loan['relationships'] = $this->getModelRelationship($loan_resource, 'loans');
+            $logTime['loan'] = $this->getExecutionTime(true);
+        }
 
         $this->getExecutionTime();
         // process step status
@@ -179,6 +182,7 @@ class InitDataService extends Service
         $logTime['app_relationships'] = $this->getExecutionTime(true);
 
         $relationships = $this->getApplicationRelationships();
+        $relationships['box'] = $box; // We remove the box in the application relationship because we rely on the box result.
 
         $included = [];
         $included_list = [$owner, $user_setting, $loan, $calculation, $flow_statuses, $step_statuses];
@@ -378,6 +382,9 @@ class InitDataService extends Service
         return $resultData;
     }
 
+    /** 
+     * Not assigning resource data return to this->application since it requires an application
+    */
     private function getApp(string $guid): Application
     {
         return $this->application = Resources::getModel('applications')
@@ -386,7 +393,8 @@ class InitDataService extends Service
                 'owner' => fn ($query) => $query->with('userSetting', 'roles', 'groups'),
                 ...array_values(Arr::except(Resources::getRelatedAliases('applications'), ['box', 'owner'])),
             ])
-            ->firstWhere('guid', $guid);
+            ->where('guid', $guid)
+            ->firstOrFail();
     }
 
     private function runCalculate(): void
@@ -442,6 +450,8 @@ class InitDataService extends Service
      */
     private function attributesToFields($resourceData, $exceptFields = [], $resourceType = '')
     {
+        if (! $resourceData) return [];
+
         $id = $resourceData->id ?? null;
         $fieldValueToString = [
                     'id',
