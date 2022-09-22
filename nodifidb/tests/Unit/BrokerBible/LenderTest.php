@@ -211,6 +211,40 @@ class LenderTest extends TestCase
         $this->assertIsArray($lender->loan_types);
     }
 
+    /** @test */
+    public function it_scopes_for_appendices()
+    {
+        /** @var \App\Models\Central\Lender $lender */
+        $lender = factory(Lender::class)->create();
+
+        tap(Lender::forAppendices()->get(), function (Collection $queried) use ($lender) {
+            $this->assertTrue($queried->first()->relationLoaded('facets'));
+
+            $this->assertNotEmpty($queried);
+            $this->assertTrue($queried->contains('id', $lender->id));
+        });
+    }
+
+    /** @test */
+    public function it_scopes_for_other_income()
+    {
+        /** @var \App\Models\Central\Lender $lender */
+        $lender = factory(Lender::class)->create();
+        $lender->facets()->createMany([
+            ['loan_type' => 'Other Income', 'type' => 'age-pension'],
+            ['loan_type' => 'Secured', 'type' => 'asset-types'],
+        ]);
+
+        tap(Lender::forAppendices('other-income')->get(), function (Collection $queried) use ($lender) {
+            $this->assertTrue($queried->first()->relationLoaded('facets'));
+
+            $this->assertTrue($queried->contains('id', $lender->id));
+
+            $this->assertSame(1, $queried->first()->facets->count());
+            $this->assertSame('age-pension', $queried->first()->facets->first()->type);
+        });
+    }
+
     public function loanCategoryProvider(): iterable
     {
         yield 'prime' => ['prime', 'isPrime'];

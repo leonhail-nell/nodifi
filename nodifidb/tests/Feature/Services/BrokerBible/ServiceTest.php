@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Feature\Services;
+namespace Tests\Feature\Services\BrokerBible;
 
 use App\Models\Central\Lender;
 use Illuminate\Foundation\Testing\TestResponse;
@@ -13,7 +13,7 @@ use Tests\TenantedTestCase;
 /**
  * @group BrokerBible
  */
-class BrokerBibleServiceTest extends TenantedTestCase
+class ServiceTest extends TenantedTestCase
 {
     use FlagsFeatures;
     use MatchesSnapshots;
@@ -267,6 +267,35 @@ class BrokerBibleServiceTest extends TenantedTestCase
                         'loan-types' => [
                             'Apple',
                             'Xenarthra',
+                        ],
+                    ],
+                ],
+            ])
+            ->assertOk();
+    }
+
+    /** @test */
+    public function it_returns_facets_alphabetically()
+    {
+        /** @var \App\Models\Central\Lender $lender */
+        $lender = factory(Lender::class)->state('active')->create();
+        $lender->facets()->createMany([
+            ['type' => 'pay-day-lender'],
+            ['type' => 'remote-locations'],
+            ['type' => 'asset-types'],
+        ]);
+
+        Passport::actingAs($this->resolveActor('admin'));
+
+        $this
+            ->getJson(route('run-broker-bible'))
+            ->assertJson([
+                'data' => [
+                    [
+                        'facets' => [
+                            'asset-types' => [],
+                            'pay-day-lender' => [],
+                            'remote-locations' => [],
                         ],
                     ],
                 ],
