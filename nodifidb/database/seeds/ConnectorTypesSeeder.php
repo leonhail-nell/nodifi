@@ -1,0 +1,59 @@
+<?php
+
+use App\Models\Application\ConnectorType;
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Collection;
+
+class ConnectorTypesSeeder extends Seeder
+{
+    public function run()
+    {
+        $this->data()->each(function (array $record) {
+            ConnectorType::updateOrCreate(Arr::only($record, [
+                'id',
+                'slug',
+            ]), Arr::except($record, [
+                'id',
+                'slug',
+            ]));
+        });
+    }
+
+    protected function data(): Collection
+    {
+        return collect([
+            [
+                'id' => 1,
+                'name' => 'Now Finance Submission - Personal',
+                'description' => 'Submit a Now Finance personal finance application',
+                'slug' => 'connector-submission-personal-now-finance',
+                'lender_submission_flow_slug' => 'lender-submission-now-finance',
+                'active' => true,
+            ],
+            [
+                'id' => 2,
+                'name' => 'Plenti Submission - Asset',
+                'description' => 'Submit a Plenti asset finance application',
+                'slug' => 'connector-submission-asset-plenti',
+                'lender_submission_flow_slug' => 'lender-submission-plenti',
+                'active' => true,
+            ],
+            [
+                'id' => 3,
+                'name' => 'Plenti Submission - Personal',
+                'description' => 'Submit a Plenti personal finance application',
+                'slug' => 'connector-submission-personal-plenti',
+                'lender_submission_flow_slug' => 'lender-submission-plenti',
+                'active' => true,
+            ],
+            [
+                'id' => 4,
+                'name' => 'Society One Submission - Personal',
+                'description' => 'Submit a Society One personal finance application',
+                'slug' => 'connector-submission-personal-society-one',
+                'lender_submission_flow_slug' => 'lender-submission-society-one',
+                'active' => true,
+            ],
+        ]);
+    }
+}

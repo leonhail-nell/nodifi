@@ -2,9 +2,13 @@
 
 namespace App\Nodifi\Lenders\SocietyOne;
 
+use App\Http\Helpers\DataHelpers;
 use App\Nodifi\Lenders\BaseApi;
+use App\Nodifi\Lenders\Credentials\Credentials;
 use App\Nodifi\Lenders\Traits\SocietyOne;
 use Carbon\Carbon;
+use Exception;
+use Illuminate\Support\Facades\Log;
 
 //* This class is a pre-requisite of SocietyOne/SubmitApplication class
 
@@ -13,35 +17,40 @@ class SubmitQuoteApplication extends BaseApi
     use SocietyOne;
 
     private $request;
-    private $endpoint = 'get-quote';
+    public string $endpoint = 'get-quote';
 
     protected function runLender()
     {
-        $this->setPayload();
-        $this->setRequest();
+        try {
+           
+            $this->setPayload();
+            
+            $this->setRequest();
 
-        $response = $this->post($this->request, $this->endpoint);
+            $response = $this->post($this->request, $this->endpoint);
 
-        if (is_array($response)) {
-            $this->failed($response['message']);
+            return json_decode($response, true);
+            
+        } catch (Exception $exception) {
+            
+            $this->failed(DataHelpers::makePrettyException($exception));
 
-            return;
         }
 
-        $response = json_decode($response, true);
-
-        return $response;
     }
 
     protected function setRequest()
     {
+        /** @var \App\Nodifi\Lenders\Credentials\SocietyOne\Personal $credentials */
+        $credentials = Credentials::forApplication($this->application);
+
         $this->request = [
             'headers' => [
                 'Content-Type' => 'application/json',
                 'Accept' => 'application/json',
-                'x-aggregator-id' => config('services.society-one.aggregator-id'),
-                'x-broker-id' => config('services.society-one.broker-id'),
-                'x-api-key' => config('services.society-one.api-key'),
+                'x-aggregator-id' => $credentials->aggregatorId,
+                'x-broker-id' => $credentials->brokerId,
+                'x-api-key' => $credentials->apiKey,
             ],
             'body' => json_encode($this->payload),
         ];

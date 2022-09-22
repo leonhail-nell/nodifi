@@ -2,44 +2,52 @@
 
 namespace App\Nodifi\Lenders\Plenti;
 
+use App\Http\Helpers\DataHelpers;
 use App\Nodifi\Lenders\BaseApi;
 use App\Nodifi\Lenders\Contracts\SubmitsApplications;
+use App\Nodifi\Lenders\Credentials\Credentials;
 use App\Nodifi\Lenders\Traits\Plenti;
+use Exception;
 
 class SubmitApplication extends BaseApi implements SubmitsApplications
 {
     use Plenti;
 
-    private $endpoint = 'lenderApplication';
+    public string $endpoint = 'lenderApplication';
 
     private $request;
     private $param = '?version=v2';
 
     protected function runLender()
     {
-        $this->setPayload();
+        try {
 
-        $this->setRequest();
+            $this->setPayload();
 
-        $response = $this->post($this->request, $this->endpoint);
+            $this->setRequest();
 
-        if (is_array($response)) {
-            $this->failed($response['message']);
+            $response = $this->post($this->request, $this->endpoint);
 
-            return;
+            $response = json_decode($response, true);
+
+            $this->saveResponse($response, data_get($response, 'Id'));
+        } catch (Exception $exception) {
+            
+            $this->failed(DataHelpers::makePrettyException($exception));
         }
-
-        $response = json_decode($response, true);
-
-        $this->saveResponse($response, data_get($response, 'Id'));
     }
 
     protected function setRequest()
     {
+        /** @var \App\Nodifi\Lenders\Credentials\Plenti\Plenti $credentials */
+        $credentials = Credentials::forApplication($this->application);
+
         $this->request = [
-            'headers' => ['Content-Type' => 'application/json',
-                        'experience' => $this->loanType == 'personal' ? 'Personal' : 'Standard',
-                        'partnerId' => config('services.plenti.partner-'.$this->loanType.'-id'), ],
+            'headers' => [
+                'Content-Type' => 'application/json',
+                'experience' => $credentials->experience(),
+                'partnerId' => $credentials->partnerId,
+            ],
             'body' => json_encode($this->payload),
         ];
     }

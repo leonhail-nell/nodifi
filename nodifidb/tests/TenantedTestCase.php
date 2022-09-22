@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Config;
 use Stancl\Tenancy\Exceptions\TenantDatabaseAlreadyExistsException;
 use Stancl\Tenancy\Exceptions\TenantDoesNotExistException;
+use Stancl\Tenancy\StorageDrivers\Database\TenantRepository;
 use Stancl\Tenancy\Tenant;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\CleansUpTenants;
@@ -75,7 +76,12 @@ abstract class TenantedTestCase extends TestCase
 
     protected function initUniversalTenant(): Tenant
     {
-        if (! isset(TenantDatabaseState::$tenant)) {
+        $tenants = app(TenantRepository::class);
+
+        if (! isset(TenantDatabaseState::$tenant) ||
+            // Handle scenarios where an errant RefreshDatabase trait can recreate the central database
+            $tenants->where('id', TenantDatabaseState::UNIVERSAL_TENANT_ID)->doesntExist()
+        ) {
             try {
                 TenantDatabaseState::$tenant = tenancy()->findById(TenantDatabaseState::UNIVERSAL_TENANT_ID);
             } catch (TenantDoesNotExistException $e) {

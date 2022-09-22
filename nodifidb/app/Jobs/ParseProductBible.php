@@ -45,9 +45,9 @@ class ParseProductBible implements ShouldQueue
             'applicant_types' => array_unique(
                 array_merge($lender->applicant_types ?: [], [$this->parser->applicantType()])
             ),
-            'loan_types' => array_unique(
+            'loan_types' => array_filter(array_unique(
                 array_merge($lender->loan_types ?: [], [$this->parser->loanType()])
-            ),
+            )),
             'centrelink_only' => $lender->centrelink_only ?: Arr::get($record, 'lender.centrelink_only') ?: false,
             'active_from' => $lender->active_from ?: Arr::get($record, 'lender.active_from'),
         ]);

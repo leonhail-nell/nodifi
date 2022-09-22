@@ -62,10 +62,12 @@ class TenantAdminTest extends TestCase
             ])
             ->assertRedirect('/tenant-admin');
 
-        $this->assertInstanceOf(
-            Tenant::class,
-            tenancy()->findByDomain('testing.localhost')
-        );
+        tap(tenancy()->findByDomain('testing.localhost'), function (Tenant $tenant) {
+            $this->assertInstanceOf(Tenant::class, $tenant);
+
+            $this->assertArrayHasKey('tenant_key', $tenant->data);
+            $this->assertNotNull($tenant->data['tenant_key']);
+        });
     }
 
     /** @test */

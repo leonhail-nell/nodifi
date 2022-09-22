@@ -72,6 +72,18 @@ $factory->state(Application::class, 'target-assister', [
     'stage'  => ApplicationStage::active(),
 ]);
 
+$factory->state(Application::class, 'target-other', [
+    'target' => ApplicationTarget::other(),
+    'status' => ApplicationStatus::draft(),
+    'stage'  => ApplicationStage::active(),
+]);
+
+$factory->state(Application::class, 'target-none', [
+    'target' => null,
+    'status' => ApplicationStatus::draft(),
+    'stage'  => ApplicationStage::active(),
+]);
+
 $factory
     ->state(Application::class, 'review', fn () => [])
     ->afterCreatingState(Application::class, 'review', function (Application $application) {
@@ -327,11 +339,41 @@ $factory
     });
 
 $factory
+    ->state(Application::class, 'with-loan-selected-lender-plenti', fn () => [])
+    ->afterCreatingState(Application::class, 'with-loan-selected-lender-plenti', function (Application $application) {
+        $application->loan()->save(
+            FactoryHelpers::factory('loans')->make([
+                'selected_lender_quote_algorithm_slug' => 'api-personal-plenti',
+            ])
+        );
+    });
+
+$factory
     ->state(Application::class, 'with-loan-selected-lender-society-one', fn () => [])
     ->afterCreatingState(Application::class, 'with-loan-selected-lender-society-one', function (Application $application) {
         $application->loan()->save(
             FactoryHelpers::factory('loans')->make([
                 'selected_lender_quote_algorithm_slug' => 'api-personal-society-one',
+            ])
+        );
+    });
+
+$factory
+    ->state(Application::class, 'with-loan-selected-lender-plenti-asset', fn () => [])
+    ->afterCreatingState(Application::class, 'with-loan-selected-lender-plenti-asset', function (Application $application) {
+        $application->loan()->save(
+            FactoryHelpers::factory('loans')->make([
+                'selected_lender_quote_algorithm_slug' => 'api-asset-plenti',
+            ])
+        );
+    });
+
+$factory
+    ->state(Application::class, 'with-loan-selected-lender-plenti-personal', fn () => [])
+    ->afterCreatingState(Application::class, 'with-loan-selected-lender-plenti-personal', function (Application $application) {
+        $application->loan()->save(
+            FactoryHelpers::factory('loans')->make([
+                'selected_lender_quote_algorithm_slug' => 'api-personal-plenti',
             ])
         );
     });
