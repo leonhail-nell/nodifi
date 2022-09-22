@@ -959,7 +959,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
     private function bindFakeSubmitApplication(string $lenderName): void
     {
         if ($lenderName == "Plenti"){
-            $this->app->bind(SubmitApp::class, function ($app, $parameters) {
+            $this->app->bind(PlentiSubmitApp::class, function ($app, $parameters) {
                 return new FakeSubmitApplication($parameters['application'], $parameters['lenderSlug'], false);
             });
         } else if ($lenderName == "SocietyOne") {
