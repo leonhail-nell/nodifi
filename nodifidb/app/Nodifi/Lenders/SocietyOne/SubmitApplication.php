@@ -2,11 +2,13 @@
 
 namespace App\Nodifi\Lenders\SocietyOne;
 
+use App\Http\Helpers\DataHelpers;
 use App\Http\Helpers\LenderHelpers;
 use App\Nodifi\Lenders\BaseApi;
 use App\Nodifi\Lenders\Contracts\SubmitsApplications;
 use App\Nodifi\Lenders\Credentials\Credentials;
 use App\Nodifi\Lenders\Traits\SocietyOne;
+use Exception;
 use Illuminate\Support\Facades\Log;
 
 class SubmitApplication extends BaseApi implements SubmitsApplications
@@ -14,7 +16,7 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
     use SocietyOne;
 
     private $request;
-    private $endpoint = 'submit-application';
+    public string $endpoint = 'submit-application';
 
     protected function runLender()
     {
@@ -31,22 +33,25 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
         }
 
         //* Run the SubmitApplication
+        try {
+           
+            $this->setPayload();
 
-        $this->setPayload();
+            $this->setRequest();
 
-        $this->setRequest();
+            $response = $this->post($this->request, $this->endpoint);
 
-        $response = $this->post($this->request, $this->endpoint);
+            $response = json_decode($response, true);
 
-        if (is_array($response)) {
-            $this->failed($response['message']);
+            $this->saveResponse($response, data_get($response, 'application.applicationId'));
+            
+        } catch (Exception $exception) {
 
-            return;
+            $this->failed(DataHelpers::makePrettyException($exception));
+
         }
 
-        $response = json_decode($response, true);
-
-        $this->saveResponse($response, data_get($response, 'application.applicationId'));
+        
     }
 
     protected function setRequest()

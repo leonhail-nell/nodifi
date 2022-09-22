@@ -7,17 +7,21 @@ use App\Jobs\LenderSubmitApplication;
 use App\Models\Application\Application;
 use App\Models\Application\Connector;
 use App\Models\Application\LenderSubmission;
+use App\Models\Mail\SendMail;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Enum\Values\LenderSubmissionStatus;
 use App\Nodifi\Lenders\NowFinance\SubmitApplication;
+use App\Nodifi\Lenders\SocietyOne\SubmitApplication as SocietyOneSubmitApp;
+use App\Nodifi\Lenders\Plenti\SubmitApplication as PlentiSubmitApp;
 use GuzzleHttp\Client;
 use GuzzleHttp\Psr7\Response;
 use Illuminate\Foundation\Testing\TestResponse;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Mail;
 use Mockery\MockInterface;
 use Spatie\Enum\Phpunit\EnumAssertions;
 use Tests\Concerns\FactoryHelpers;
@@ -519,6 +523,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
     /** @test */
     public function it_restores_application_on_failed_submission()
     {
+        Mail::fake();
         Event::fake(TriggeredService::class);
 
         $this->app->bind(SubmitApplication::class, function ($app, $parameters) {
@@ -530,6 +535,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
             ->states([
                 'owned',
                 'with-loan-selected-lender-now-finance',
+                'with-flowStatuses',
             ])
             ->create();
 
@@ -537,7 +543,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
             factory(Connector::class)->states('active', 'now-finance')->make()
         );
 
-        $this
+        $response = $this
             ->postJson(route('run-service', 'lender-submit'), [
                 'data' => [
                     'application' => $application->guid,
@@ -554,6 +560,8 @@ class LenderSubmitServiceTest extends TenantedTestCase
         Event::assertDispatched(
             TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.lenderSubmit'
         );
+
+        Mail::assertSent(SendMail::class);
     }
 
     /** @test */
@@ -714,6 +722,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->states([
             'target-assister',
+            'with-flowStatuses',
             'with-loan-selected-lender-now-finance',
         ])->create();
 
@@ -804,6 +813,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->states([
             'target-assister',
+            'with-flowStatuses',
             'with-loan-selected-lender-now-finance',
         ])->create();
 
@@ -878,6 +888,73 @@ class LenderSubmitServiceTest extends TenantedTestCase
             EnumAssertions::assertSameEnum(LenderSubmissionStatus::lenderSubmissionSuccessful(), $application->lenderSubmissions->last()->status);
 
             $this->assertTrue(Date::today()->isSameDay($application->submitted_to_lender_date));
+        });
+    }
+
+    public function lenderProvider(): iterable
+    {
+        yield 'Now Finance' => ['api-personal-now-finance', 'with-loan-selected-lender-now-finance', '', SubmitApplication::class];
+        yield 'Plenti'      => ['api-personal-plenti', 'with-loan-selected-lender-plenti', 'consumer-individual', PlentiSubmitApp::class];
+        yield 'Society One' => ['api-personal-society-one', 'with-loan-selected-lender-society-one', '', SocietyOneSubmitApp::class];
+    }
+
+    /**
+     * @test
+     * @dataProvider lenderProvider
+     */
+    public function it_will_send_an_email_if_has_an_error_in_pre_load_api(
+        string $lender,
+        string $withLender,
+        string $applicationType,
+        $lenderClass
+    )
+    {
+        Mail::fake();
+        Event::fake(TriggeredService::class);
+        
+        $this->app->bind($lenderClass, function ($app, $parameters) {
+            return new FakeSubmitApplication($parameters['application'], $parameters['lenderSlug'], false);
+        });
+        
+        $states = [
+            'target-assister',
+            'with-flowStatuses',
+            $withLender,
+        ];
+
+        if ($lender == 'api-personal-plenti') {
+            collect($states)->push($applicationType);
+        }
+
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')->states($states)->create();
+
+        $application->loan->update(['selected_lender_quote_algorithm_slug' => $lender]);
+
+        $response = $this
+            ->postJson(route('run-service', 'lender-submit'), [
+                'data' => [
+                    'application' => $application->guid,
+                    'lender' => $lender,
+                ],
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertOk()
+            ->json('message');
+
+        $this->assertSame('Lender Submission Failed', $response);
+
+        Event::assertDispatched(
+            TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.lenderSubmit'
+        );
+
+        Mail::assertSent(SendMail::class);
+
+        tap($application->fresh(), function (Application $application) {
+            EnumAssertions::assertSameEnum(ApplicationTarget::assister(), $application->target);
+            EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
+            EnumAssertions::assertSameEnum(ApplicationStage::active(), $application->stage);
+            EnumAssertions::assertSameEnum(LenderSubmissionStatus::lenderSubmissionFailed(), $application->lenderSubmissions->last()->status);
+            $this->assertNull($application->submitted_to_lender_date);
         });
     }
 }

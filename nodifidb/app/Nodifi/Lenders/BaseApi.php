@@ -55,6 +55,8 @@ abstract class BaseApi
 
     protected ?string $url;
 
+    public string $endpoint;
+
     public function __construct(Application $application, string $lenderSlug)
     {
         $this->application = $application;
@@ -99,6 +101,10 @@ abstract class BaseApi
                 'status' => ApplicationStatus::draft(),
                 'stage' => ApplicationStage::submissionToTargetFailed(),
             ]);
+        }
+
+        if (! app()->isLocal() ) {
+            $this->sendNotification($this->endpoint, $reason);
         }
 
         logger('Failed to submit application to lender', [
@@ -166,8 +172,10 @@ abstract class BaseApi
             $response = $client->request('POST', $url, $request);
             $response = $response->getBody()->getContents();
         } catch (Exception $exception) {
+            
             if (! app()->isLocal() && in_array($endpoint, $this->notifyEndpoints)) {
-                $this->sendNotification($endpoint, $exception, $request);
+
+                $this->sendNotification($endpoint, $exception->getMessage(), $request);
             }
 
             Log::error('Unable to submit to lender', [
@@ -241,13 +249,13 @@ abstract class BaseApi
         }
     }
 
-    private function sendNotification($endpoint, $exception, $request)
+    private function sendNotification(string $endpoint, string $message, array $request = []) : void
     {
         $data = [
             'application' => $this->application,
             'api-endpoint' => $endpoint,
-            'error-message' => $exception->getMessage(),
-            'request-payload' => $request['body'],
+            'error-message' => $message,
+            'request-payload' => data_get($request, 'body')
         ];
 
         LenderHelpers::sendErrorEmailNotif($data, $this->lender->name);

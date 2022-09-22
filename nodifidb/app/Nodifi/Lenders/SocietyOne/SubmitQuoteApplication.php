@@ -2,11 +2,12 @@
 
 namespace App\Nodifi\Lenders\SocietyOne;
 
+use App\Http\Helpers\DataHelpers;
 use App\Nodifi\Lenders\BaseApi;
 use App\Nodifi\Lenders\Credentials\Credentials;
 use App\Nodifi\Lenders\Traits\SocietyOne;
 use Carbon\Carbon;
-use App\Http\Helpers\LenderHelpers;
+use Exception;
 
 //* This class is a pre-requisite of SocietyOne/SubmitApplication class
 
@@ -20,20 +21,22 @@ class SubmitQuoteApplication extends BaseApi
 
     protected function runLender()
     {
-        $this->setPayload();
-        $this->setRequest();
+        try {
+           
+            $this->setPayload();
+            
+            $this->setRequest();
 
-        $response = $this->post($this->request, $this->endpoint);
+            $response = $this->post($this->request, $this->endpoint);
 
-        if (is_array($response)) {
-            $this->failed($response['message']);
+            return json_decode($response, true);
+            
+        } catch (Exception $exception) {
+            
+            $this->failed(DataHelpers::makePrettyException($exception));
 
-            return;
         }
 
-        $response = json_decode($response, true);
-
-        return $response;
     }
 
     protected function setRequest()

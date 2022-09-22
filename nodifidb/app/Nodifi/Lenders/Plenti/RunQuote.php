@@ -12,7 +12,7 @@ class RunQuote extends BaseApi
 {
     use Plenti;
 
-    private $endpoint = 'FinanceQuote/application/quote';
+    public string $endpoint = 'FinanceQuote/application/quote';
 
     const CONFIG_PATH_WINDOWS = 'resources\files\lookup\lenders\Plenti';
     const CONFIG_PATH_LINUX = 'resources/files/lookup/lenders/Plenti';

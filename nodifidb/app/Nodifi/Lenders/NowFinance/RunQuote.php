@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Log;
 class RunQuote extends BaseApi
 {
     use NowFinanceTraits;
-    private $endpoint = 'getCustomerRate';
+    public string $endpoint = 'getCustomerRate';
 
     const CONFIG_PATH_WINDOWS = 'resources\files\lookup\lenders\NowFinance';
     const CONFIG_PATH_LINUX = 'resources/files/lookup/lenders/NowFinance';

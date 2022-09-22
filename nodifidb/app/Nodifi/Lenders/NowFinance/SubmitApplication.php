@@ -2,11 +2,13 @@
 
 namespace App\Nodifi\Lenders\NowFinance;
 
+use App\Http\Helpers\DataHelpers;
 use App\Http\Helpers\LenderHelpers;
 use App\Nodifi\Lenders\BaseApi;
 use App\Nodifi\Lenders\Contracts\SubmitsApplications;
 use App\Nodifi\Lenders\Credentials\Credentials;
 use App\Nodifi\Lenders\Traits\NowFinance;
+use Exception;
 use Illuminate\Support\Arr;
 
 class SubmitApplication extends BaseApi implements SubmitsApplications
@@ -30,57 +32,40 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
 
     protected function runLender()
     {
-        $application = $this->data();
-        $this->calculation = $application->calculation;
-        $this->loan = $application->loan;
-        $this->primaryApplicant = $application->primaryApplicant();
-        $this->applicants = $application->people()->has('parentParts')->get();
-        $this->liabilities = $application->liabilities()->get();
-        $this->expenses = $application->expenses()->get();
-        $this->appType = ($this->calculation->application_type == 'Consumer - Joint') ? 'joint' : 'individual';
-        $this->termGroup = "{$this->termGroup}{$this->appType}";
-        $this->termSlugs = data_get($this->enums, "terms.{$this->loanType}.{$this->appType}");
+        try {
 
-        //run access Seeker
-        $accessSeeker = new AccessSeeker($application, $this->enums);
-        $this->payload = array_merge(
-            $accessSeeker->setPayload(),
-            $this->commit(
-                $application,
-                $this->termGroup,
-                Arr::only($this->termSlugs, 'access_seeker_authorisation')
-            )
-        );
-        
-        $this->setRequest();
+            $application = $this->data();
+            $this->calculation = $application->calculation;
+            $this->loan = $application->loan;
+            $this->primaryApplicant = $application->primaryApplicant();
+            $this->applicants = $application->people()->has('parentParts')->get();
+            $this->liabilities = $application->liabilities()->get();
+            $this->expenses = $application->expenses()->get();
+            $this->appType = ($this->calculation->application_type == 'Consumer - Joint') ? 'joint' : 'individual';
+            $this->termGroup = "{$this->termGroup}{$this->appType}";
+            $this->termSlugs = data_get($this->enums, "terms.{$this->loanType}.{$this->appType}");
 
-        $response = $this->post($this->request, $accessSeeker->endpoint);
+            //run access Seeker
+            $accessSeeker = new AccessSeeker($application, $this->enums);
+            $this->payload = array_merge(
+                $accessSeeker->setPayload(),
+                $this->commit(
+                    $application,
+                    $this->termGroup,
+                    Arr::only($this->termSlugs, 'access_seeker_authorisation')
+                )
+            );
+            
+            $this->setRequest();
 
-        if (is_array($response)) {
-            $this->failed($response['message']);
+            $this->post($this->request, $accessSeeker->endpoint);
 
-            return;
+        } catch (Exception $exception) {
+
+            $this->failed(DataHelpers::makePrettyException($exception));
+            
         }
 
-        $accessSeeker = json_decode($response, true);
-        $this->customerId = $accessSeeker['data']['customerId'];
-        $this->hash = $accessSeeker['data']['hash'];
-
-        //run Submit app
-        $this->setPayload();
-        $this->setRequest();
-
-        $response = $this->post($this->request, $this->endpoint);
-
-        if (is_array($response)) {
-            $this->failed($response['message']);
-
-            return;
-        }
-
-        $response = json_decode($response, true);
-
-        $this->saveResponse($response, data_get($response, 'data.pcr_id'));
     }
 
     protected function setPayload()

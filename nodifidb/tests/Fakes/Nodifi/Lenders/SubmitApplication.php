@@ -12,6 +12,8 @@ class SubmitApplication extends BaseApi
 
     public ?string $url = 'https://localhost';
 
+    public string $endpoint = 'test-endpoint';
+
     public function __construct(Application $application, string $lenderSlug, bool $success = true)
     {
         parent::__construct($application, $lenderSlug);
