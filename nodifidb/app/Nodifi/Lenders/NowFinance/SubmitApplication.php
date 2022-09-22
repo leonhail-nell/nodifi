@@ -50,7 +50,18 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
             $response = $this->post($this->request, $accessSeeker->endpoint);
 
             $accessSeeker = json_decode($response, true);
-                    
+
+            $this->customerId = $accessSeeker['data']['customerId'];
+            $this->hash = $accessSeeker['data']['hash'];
+
+            //run Submit app
+            $this->setPayload();
+            $this->setRequest();
+
+            $response = $this->post($this->request, $accessSeeker->endpoint);
+
+            $accessSeeker = json_decode($response, true);
+
             $this->customerId = $accessSeeker['data']['customerId'];
             $this->hash = $accessSeeker['data']['hash'];
 
@@ -62,12 +73,9 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
             $response = json_decode($response, true);
 
             $this->saveResponse($response, data_get($response, 'data.pcr_id'));
-            
         } catch (Exception $exception) {
-            
             $this->failed(DataHelpers::makePrettyException($exception));
         }
-
     }
 
     protected function setPayload()

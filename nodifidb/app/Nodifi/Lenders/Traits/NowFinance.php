@@ -57,7 +57,7 @@ trait NowFinance
                 $prefix.'residential_status' => $enums['residential_status'][$curr_occupancy->residential_situation],
                 $prefix.'marital_status' => $enums['marital_status'][$applicant->marital_status],
                 $prefix.'dependents' => $applicant->number_of_dependants,
-                $prefix.'employment_status' => $enums['employment_status'][$curr_income->employment_job_status],
+                $prefix.'employment_status' => data_get($enums, "employment_status.{$curr_income->employment_job_status}") ?? 'other',
                 $prefix.'primary_id_type' => $this->getPrimaryIdType($applicant),
                 $prefix.'passport_number' => $applicant->passport_number,
                 $prefix.'passport_expiry_date' => (! empty($applicant->passport_expiry)) ? Carbon::createFromFormat('Y-m-d H:i:s', $applicant->passport_expiry)->format('Y-m-d') : '',
@@ -150,7 +150,7 @@ trait NowFinance
         $details[$prefix.'other_income_after_tax'] = 0;
 
         foreach ($incomes as $income) {
-            $employmentStatus = $enums['employment_status'][$income->employment_job_status];
+            $employmentStatus = data_get($enums, "employment_status.{$income->employment_job_status}") ?? 'other';
             $situation = ($income->income_situation == 'Previous') ? 'previous_' : '';
 
             if ($employmentStatus == 'other') {
