@@ -158,7 +158,7 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
                     $employmentArr,
                 ],
                 'bank' => [
-                    'accountNumber' => data_get($loan, 'bank_account_number') ?? '00000000',
+                    'accountNumber' => $this->isLocal ? '263692563' : data_get($loan, 'bank_account_number'),
                     'bsb' => $this->mapBsbNumber($bsbNumber, $this->loanType),
                 ],
                 'broker' => [
