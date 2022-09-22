@@ -123,3 +123,15 @@ This creates a feature/unit test that's tenant ready. See --help option for more
 ```bash
 php artisan make:tenancy-test {name} --unit
 ```
+
+### Import Nodifi Product Bible
+This command is responsible for keeping the Nodifi Product Bible up to date.
+
+It operates by first dropping all (central) lender and lender facet records, then importing the new data from the source Google Sheet.
+
+The document and relevant sheets are mapped in `config/product-bible.php`, with relevant values configured by environment variables within `.env`.
+
+This task is scheduled to run daily (`app/Console/Kernel.php`), so the data is never far out of data, however, the command may be run manually as needed for more urgent changes.
+```bash
+php artisan sync:product-bible
+```

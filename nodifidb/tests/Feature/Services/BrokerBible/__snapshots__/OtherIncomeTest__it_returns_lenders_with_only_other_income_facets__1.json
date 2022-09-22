@@ -1,0 +1,37 @@
+{
+    "data": [
+        {
+            "name": "The Prime Lender",
+            "logo": "lender-logo-theprimelender",
+            "categories": [
+                "prime"
+            ],
+            "applicant-types": [
+                "Consumer"
+            ],
+            "loan-types": [
+                "Secured"
+            ],
+            "facets": {
+                "age-pension": {
+                    "applicant-type": null,
+                    "loan-type": "Other Income",
+                    "label": "Yes",
+                    "summary": "80% of income received will be used"
+                },
+                "family-tax-a": {
+                    "applicant-type": null,
+                    "loan-type": "Other Income",
+                    "label": "Yes",
+                    "summary": "Up to a total 80% of Family Tax Benefit Part A may be considered"
+                },
+                "general-lender-income-notes": {
+                    "applicant-type": null,
+                    "loan-type": "Other Income",
+                    "label": "",
+                    "summary": "There is something to be said about this"
+                }
+            }
+        }
+    ]
+}

@@ -1,0 +1,31 @@
+"Lender","ANGLE ","RESIMAC"
+"Application Type","Low Doc","No Doc"
+"","",""
+"ABN length","2 Years","2 Years"
+"","• Applicant must have held their ABN for at least 2 years to be eligble for Low Doc applications","• Applicant must have held their ABN for at least 2 years to be eligble for No Doc applications"
+"GST length","Day 1","2 Years"
+"","• Applicant must be registered for GST from the day of application","• Applicant must be registered for GST for at least 2 years to be eligble for No Doc applications"
+"Property Ownership?","No","No"
+""," • If not property backed Applicant will need to provide a minimum of 20% deposit"," • Applicant will need to provide a 10% deposit if they are not asset backed "
+"Max Vehicle Age","15 Years","20 Years"
+"","• Vehicle must be under 15 years of age and the end of the loan term","• Vehicle must be under 20 years of age at the end of the loan term"
+"Max Loan Amount","$250,000","$150,000"
+"","• Maximum lend for a low doc loan is $250,000","• Maximum lend for a No doc loan is $150,000"
+"Credit Reference Required?","No","No"
+"","• Angle will not request a credit reference as part of a low doc application","• Resimac will not request a credit reference as part of a no doc application"
+"Min Credit Score?","500","600"
+"","• Applicant must have a minimum credit score of 500 on Veda 1.1 to be eligible for Low Doc applications of up to $150,000
+
+• Applicant must have a minimum credit score of 550 on Veda 1.1 to be eligible for Low Doc applications of up to $250,000
+","• Applicant must have a minimum credit score of 600 to be eligible for a no doc loan"
+"Vendor type","Dealer or Private","Dealer or Private"
+"","• No limitations on private sales for low doc loans","• No limitations on private sales for no doc loans"
+"Defaults?","No","Paid Non-financial"
+"","• Applicant cannot have any defaults on file to be eligible for low doc loans","• Paid non-financial defaults considered, 
+
+• Maximum 2 defaults
+• Up to $2000 total"
+"Financial Docs Rquired","Nil","Nil"
+"","• No financial documentation requested as part of a Low Doc application","• No financial documentation requested as part of a No Doc application"
+"Other Conditions/Information","Nil","See More"
+"","• No other applicant criteria or conditions for low doc applications","• If applicant is a property owner, then equity in property must be 2x the amount being borrowed"
