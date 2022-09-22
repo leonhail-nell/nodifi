@@ -893,9 +893,9 @@ class LenderSubmitServiceTest extends TenantedTestCase
 
     public function lenderProvider(): iterable
     {
-        yield 'Now Finance' => ['api-personal-now-finance', 'with-loan-selected-lender-now-finance', '', 'NowFinance'];
-        yield 'Plenti'      => ['api-personal-plenti', 'with-loan-selected-lender-plenti', 'consumer-individual', 'Plenti'];
-        yield 'Society One' => ['api-personal-society-one', 'with-loan-selected-lender-society-one', '', 'SocietyOne'];
+        yield 'Now Finance' => ['api-personal-now-finance', 'with-loan-selected-lender-now-finance', '', SubmitApplication::class];
+        yield 'Plenti'      => ['api-personal-plenti', 'with-loan-selected-lender-plenti', 'consumer-individual', PlentiSubmitApp::class];
+        yield 'Society One' => ['api-personal-society-one', 'with-loan-selected-lender-society-one', '', SocietyOneSubmitApp::class];
     }
 
     /**
@@ -906,13 +906,15 @@ class LenderSubmitServiceTest extends TenantedTestCase
         string $lender,
         string $withLender,
         string $applicationType,
-        string $lenderName
+        $lenderClass
     )
     {
         Mail::fake();
         Event::fake(TriggeredService::class);
         
-        $this->bindFakeSubmitApplication($lenderName);
+        $this->app->bind($lenderClass, function ($app, $parameters) {
+            return new FakeSubmitApplication($parameters['application'], $parameters['lenderSlug'], false);
+        });
         
         $states = [
             'target-assister',
@@ -954,22 +956,5 @@ class LenderSubmitServiceTest extends TenantedTestCase
             EnumAssertions::assertSameEnum(LenderSubmissionStatus::lenderSubmissionFailed(), $application->lenderSubmissions->last()->status);
             $this->assertNull($application->submitted_to_lender_date);
         });
-    }
-    
-    private function bindFakeSubmitApplication(string $lenderName): void
-    {
-        if ($lenderName == "Plenti"){
-            $this->app->bind(PlentiSubmitApp::class, function ($app, $parameters) {
-                return new FakeSubmitApplication($parameters['application'], $parameters['lenderSlug'], false);
-            });
-        } else if ($lenderName == "SocietyOne") {
-            $this->app->bind(SocietyOneSubmitApp::class, function ($app, $parameters) {
-                return new FakeSubmitApplication($parameters['application'], $parameters['lenderSlug'], false);
-            });
-        } else {
-            $this->app->bind(SubmitApplication::class, function ($app, $parameters) {
-                return new FakeSubmitApplication($parameters['application'], $parameters['lenderSlug'], false);
-            });
-        }
     }
 }
