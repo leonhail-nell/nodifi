@@ -58,17 +58,6 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
             $this->setPayload();
             $this->setRequest();
 
-            $response = $this->post($this->request, $accessSeeker->endpoint);
-
-            $accessSeeker = json_decode($response, true);
-
-            $this->customerId = $accessSeeker['data']['customerId'];
-            $this->hash = $accessSeeker['data']['hash'];
-
-            //run Submit app
-            $this->setPayload();
-            $this->setRequest();
-
             $response = $this->post($this->request, $this->endpoint);
             $response = json_decode($response, true);
 
