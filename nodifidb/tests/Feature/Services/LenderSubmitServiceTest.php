@@ -13,18 +13,20 @@ use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Enum\Values\LenderSubmissionStatus;
 use App\Nodifi\Lenders\NowFinance\SubmitApplication;
+use App\Nodifi\Lenders\SocietyOne\SubmitApplication as SocietyOneSubmitApp;
+use App\Nodifi\Lenders\Plenti\SubmitApplication as PlentiSubmitApp;
 use GuzzleHttp\Client;
 use GuzzleHttp\Psr7\Response;
 use Illuminate\Foundation\Testing\TestResponse;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Mail;
 use Mockery\MockInterface;
 use Spatie\Enum\Phpunit\EnumAssertions;
 use Tests\Concerns\FactoryHelpers;
 use Tests\Fakes\Nodifi\Lenders\SubmitApplication as FakeSubmitApplication;
 use Tests\TenantedTestCase;
-use Illuminate\Support\Facades\Mail;
 
 /**
  * @group Services
@@ -521,6 +523,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
     /** @test */
     public function it_restores_application_on_failed_submission()
     {
+        Mail::fake();
         Event::fake(TriggeredService::class);
 
         $this->app->bind(SubmitApplication::class, function ($app, $parameters) {
@@ -532,7 +535,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
             ->states([
                 'owned',
                 'with-loan-selected-lender-now-finance',
-                'with-flowStatuses'
+                'with-flowStatuses',
             ])
             ->create();
 
@@ -547,8 +550,6 @@ class LenderSubmitServiceTest extends TenantedTestCase
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')));
 
-        // dd($response->getContent());
-
         tap($application->fresh(), function (Application $application) {
             EnumAssertions::assertSameEnum(ApplicationTarget::lender(), $application->target);
             EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
@@ -559,6 +560,8 @@ class LenderSubmitServiceTest extends TenantedTestCase
         Event::assertDispatched(
             TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.lenderSubmit'
         );
+
+        Mail::assertSent(SendMail::class);
     }
 
     /** @test */
@@ -890,25 +893,31 @@ class LenderSubmitServiceTest extends TenantedTestCase
 
     public function lenderProvider(): iterable
     {
-        yield 'Now Finance' => ['api-personal-now-finance', 'with-loan-selected-lender-now-finance', ''];
-        yield 'Plenti'      => ['api-personal-plenti', 'with-loan-selected-lender-plenti', 'consumer-individual'];
-        yield 'Society One' => ['api-personal-society-one', 'with-loan-selected-lender-society-one', ''];
+        yield 'Now Finance' => ['api-personal-now-finance', 'with-loan-selected-lender-now-finance', '', 'NowFinance'];
+        yield 'Plenti'      => ['api-personal-plenti', 'with-loan-selected-lender-plenti', 'consumer-individual', 'Plenti'];
+        yield 'Society One' => ['api-personal-society-one', 'with-loan-selected-lender-society-one', '', 'SocietyOne'];
     }
 
-     /** 
+    /**
      * @test
-     * @dataProvider lenderProvider 
+     * @dataProvider lenderProvider
      */
-    public function it_will_send_an_email_if_has_an_error_in_pre_load_api(string $lender, string $withLender, string $applicationType)
+    public function it_will_send_an_email_if_has_an_error_in_pre_load_api(
+        string $lender,
+        string $withLender,
+        string $applicationType,
+        string $lenderName
+    )
     {
         Mail::fake();
-
         Event::fake(TriggeredService::class);
+        
+        $this->bindFakeSubmitApplication($lenderName);
         
         $states = [
             'target-assister',
             'with-flowStatuses',
-            $withLender
+            $withLender,
         ];
 
         if ($lender == 'api-personal-plenti') {
@@ -947,4 +956,20 @@ class LenderSubmitServiceTest extends TenantedTestCase
         });
     }
     
+    private function bindFakeSubmitApplication(string $lenderName): void
+    {
+        if ($lenderName == "Plenti"){
+            $this->app->bind(SubmitApp::class, function ($app, $parameters) {
+                return new FakeSubmitApplication($parameters['application'], $parameters['lenderSlug'], false);
+            });
+        } else if ($lenderName == "SocietyOne") {
+            $this->app->bind(SocietyOneSubmitApp::class, function ($app, $parameters) {
+                return new FakeSubmitApplication($parameters['application'], $parameters['lenderSlug'], false);
+            });
+        } else {
+            $this->app->bind(SubmitApplication::class, function ($app, $parameters) {
+                return new FakeSubmitApplication($parameters['application'], $parameters['lenderSlug'], false);
+            });
+        }
+    }
 }
