@@ -3,7 +3,6 @@
 namespace App\Nodifi\Lenders\NowFinance;
 
 use App\Http\Helpers\DataHelpers;
-use App\Http\Helpers\LenderHelpers;
 use App\Nodifi\Lenders\BaseApi;
 use App\Nodifi\Lenders\Contracts\SubmitsApplications;
 use App\Nodifi\Lenders\Credentials\Credentials;
@@ -33,7 +32,6 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
     protected function runLender()
     {
         try {
-
             $application = $this->data();
             $this->calculation = $application->calculation;
             $this->loan = $application->loan;
@@ -55,23 +53,19 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
                     Arr::only($this->termSlugs, 'access_seeker_authorisation')
                 )
             );
-            
+
             $this->setRequest();
 
             $this->post($this->request, $accessSeeker->endpoint);
-
         } catch (Exception $exception) {
-
             $this->failed(DataHelpers::makePrettyException($exception));
-            
         }
-
     }
 
     protected function setPayload()
     {
         $application = $this->data();
-        
+
         $accommodationPayedByPartner = 0;
         $livingExpensesPayedByPartner = 0;
 
@@ -86,7 +80,7 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
         $accommodationPayedByPartner = (! empty($primaryApplicantExp->lender_now_finance_accommodations_payed_by_partner)) ? $primaryApplicantExp->lender_now_finance_accommodations_payed_by_partner : 0;
 
         $livingExpensesPayedByPartner = (! empty($primaryApplicantExp->lender_now_finance_living_expenses_payed_by_partner)) ? $primaryApplicantExp->lender_now_finance_living_expenses_payed_by_partner : 0;
-        
+
         $termsAndConditions = $this->commit(
             $application,
             $this->termGroup,
