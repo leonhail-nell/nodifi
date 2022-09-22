@@ -21,7 +21,6 @@ $factory->define(Liability::class, function (Faker $faker) {
         'mortgage_structure'        => $faker->randomElement(config('values.mortgage_structures')),
         'other_institution'         => $faker->name,
         'to_be_paid_out'            => $faker->randomElement(config('values.boolean')),
-        'lender_plenti_is_closed'   => $faker->randomElement([0, 1]),
     ];
 });
 

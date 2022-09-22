@@ -20,7 +20,6 @@ class Liability extends Model
         'mortgage_structure',
         'other_institution',
         'to_be_paid_out',
-        'lender_plenti_is_closed',
     ];
 
     /**
@@ -50,7 +49,6 @@ class Liability extends Model
         'mortgage_structure'         => 'string',
         'other_institution'          => 'string',
         'to_be_paid_out'             => 'string',
-        'lender_plenti_is_closed'    => 'integer',
         'created_at'                 => 'datetime',
         'updated_at'                 => 'datetime',
     ];
