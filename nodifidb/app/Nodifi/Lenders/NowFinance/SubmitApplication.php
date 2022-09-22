@@ -15,7 +15,7 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
 {
     use NowFinance;
 
-    private $endpoint = 'customerApplicationSubmission';
+    public string $endpoint = 'customerApplicationSubmission';
     private $income;
     private $loan;
     private $primaryApplicant;

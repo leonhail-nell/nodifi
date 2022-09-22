@@ -16,7 +16,7 @@ class SubmitQuoteApplication extends BaseApi
     use SocietyOne;
 
     private $request;
-    private $endpoint = 'get-quote';
+    public string $endpoint = 'get-quote';
     private string $termGroup = 'society-pl-submission';
 
     protected function runLender()
