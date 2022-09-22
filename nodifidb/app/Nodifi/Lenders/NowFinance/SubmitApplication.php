@@ -56,7 +56,24 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
 
             $this->setRequest();
 
-            $this->post($this->request, $accessSeeker->endpoint);
+            $accessSeekerResponse = $this->post($this->request, $accessSeeker->endpoint);
+
+            $responseArr = json_decode($accessSeekerResponse, true);
+
+            $this->customerId = data_get($responseArr, 'data.customerId');
+            $this->hash = data_get($responseArr, 'data.hash');
+
+            //run Submit app
+            $this->setPayload();
+            $this->setRequest();
+
+            $response = $this->post($this->request, $this->endpoint);
+            $finalResponse = json_decode($response, true);
+
+            $this->saveResponse(
+                $finalResponse,
+                data_get($finalResponse, 'data.pcr_id')
+            );
         } catch (Exception $exception) {
             $this->failed(DataHelpers::makePrettyException($exception));
         }
