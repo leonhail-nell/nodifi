@@ -157,6 +157,10 @@ class EventsTableSeeder extends Seeder
                 'id'   => 30,
                 'name' => 'run.lenderSubmit',
             ],
+            [
+                'id'   => 31,
+                'name' => 'components.load',
+            ],
         ];
     }
 

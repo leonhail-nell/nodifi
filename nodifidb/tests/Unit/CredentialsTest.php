@@ -285,7 +285,7 @@ class CredentialsTest extends TenantedTestCase
         ];
 
         yield 'Plenti - Asset' => [
-            'api-asset-plenti',
+            'nod-asset-plenti',
             PlentiAsset::class,
             'plenti',
             ['partner-asset-id' => 'the partner asset id'],
