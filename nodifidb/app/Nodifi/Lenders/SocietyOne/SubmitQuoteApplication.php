@@ -90,7 +90,7 @@ class SubmitQuoteApplication extends BaseApi
                 'mobileNumber' => $person->mobile_phone,
                 'visaStatus' => $this->getVisaStatus($person),
                 'relationshipStatus' => $person->marital_status,
-                'dependants' => ''.$person->number_of_dependants.'' ?? '0',
+                'dependants' => (string) $person->number_of_dependants ?? '0',
             ],
             'currentAddress' => [
                 'unitNumber' => null,
