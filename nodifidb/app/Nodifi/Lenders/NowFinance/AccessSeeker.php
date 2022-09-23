@@ -62,7 +62,7 @@ class AccessSeeker
         ]);
     }
     
-    private function isJointApplication(string $maritalStatus)
+    private function isJointApplication(string $maritalStatus, string $appType)
     {
         return in_array(
             $maritalStatus, 
