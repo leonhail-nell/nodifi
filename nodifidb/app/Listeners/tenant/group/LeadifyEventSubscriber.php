@@ -26,7 +26,7 @@ class LeadifyEventSubscriber implements ShouldQueue
 
         if (! empty($name) && empty(! $mobile)) {
             return SmsSender::send([
-                'sms_text' => __('sms.online_loans.leadify', ['name' => $name]),
+                'sms_text' => __('sms.online_loans.leads_quote', ['name' => $name]),
                 'mobile_number' => $mobile,
                 'sender_id' => self::SENDER,
             ]);
