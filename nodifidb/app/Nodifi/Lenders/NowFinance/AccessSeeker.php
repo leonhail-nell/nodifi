@@ -37,8 +37,9 @@ class AccessSeeker
         $debtsDetails = ($numOfDebts > 0) ? $this->getDebtsDetails($liabilities) : [];
         $maritalStatus = data_get($this->primaryApplicant, 'marital_status');
         $appType = data_get($this->calculation, 'application_type');
+        $isJointApplication = $this->isJointApplication($maritalStatus, $appType);
         
-        if($this->isJointApplication($maritalStatus) && $appType != ApplicationType::consumerIndividual()->value){
+        if($isJointApplication){
             $applicants = $this->people;
         } else {
             $applicants = collect([$this->primaryApplicant]);
@@ -51,7 +52,7 @@ class AccessSeeker
             'loan_amount' => $this->loan->requested_required_loan_amount,
             'term_in_months' => $this->loan->requested_term_months,
             'billing_frequency' => $this->enums['billing_frequency'][$this->loan->requested_payment_frequency],
-            'joint_application' => $this->isJointApplication($maritalStatus),
+            'joint_application' => $isJointApplication,
 
             'no_of_debts'=> $numOfDebts,
 
@@ -69,6 +70,6 @@ class AccessSeeker
                 MaritalStatus::married()->value,
                 MaritalStatus::deFacto()->value,
             ],
-        ) ? 1 : 0;
+        ) && $appType != ApplicationType::consumerIndividual()->value ? 1 : 0;
     }
 }
