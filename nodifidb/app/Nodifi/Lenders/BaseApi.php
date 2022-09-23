@@ -54,6 +54,8 @@ abstract class BaseApi
 
     protected ?string $url;
 
+    public string $endpoint;
+
     public function __construct(Application $application, string $lenderSlug)
     {
         $this->application = $application;
@@ -87,7 +89,7 @@ abstract class BaseApi
 
     abstract protected function setPayload();
 
-    protected function failed(string $reason): void
+    protected function failed(string $reason, Exception $exception = null): void
     {
         $this->lenderSubmission->update([
             'status' => LenderSubmissionStatus::lenderSubmissionFailed(),
@@ -100,10 +102,15 @@ abstract class BaseApi
             ]);
         }
 
-        logger('Failed to submit application to lender', [
+        if (! app()->isLocal() ) {
+            $this->sendNotification($this->endpoint, $reason);
+        }
+
+        Log::error('Failed to submit application to lender', [
             'application' => $this->application->guid,
             'lender' => $this->lenderSlug,
             'reason' => $reason,
+            'stacktrace' => optional($exception)->getTrace(),
         ]);
     }
 
@@ -166,8 +173,10 @@ abstract class BaseApi
             $response = $client->request('POST', $url, $request);
             $response = $response->getBody()->getContents();
         } catch (Exception $exception) {
+            
             if (! app()->isLocal() && in_array($endpoint, $this->notifyEndpoints)) {
-                $this->sendNotification($endpoint, $exception, $request);
+
+                $this->sendNotification($endpoint, $exception->getMessage(), $request);
             }
 
             Log::error('Unable to submit to lender', [
@@ -241,13 +250,13 @@ abstract class BaseApi
         }
     }
 
-    private function sendNotification($endpoint, $exception, $request)
+    private function sendNotification(string $endpoint, string $message, array $request = []) : void
     {
         $data = [
             'application' => $this->application,
             'api-endpoint' => $endpoint,
-            'error-message' => $exception->getMessage(),
-            'request-payload' => $request['body'],
+            'error-message' => $message,
+            'request-payload' => data_get($request, 'body')
         ];
 
         LenderHelpers::sendErrorEmailNotif($data, $this->lender->name);

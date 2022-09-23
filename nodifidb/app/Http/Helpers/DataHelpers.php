@@ -3,6 +3,7 @@
 namespace App\Http\Helpers;
 
 use Carbon\Carbon;
+use Exception;
 use Str;
 
 class DataHelpers
@@ -348,5 +349,10 @@ class DataHelpers
     public static function setZeroIfNull($value)
     {
         return ($value) ?? 0;
+    }
+
+    public static function makePrettyException(Exception $e) {
+
+        return $e->getCode().' "'.$e->getMessage().'" on line '. data_get($e->getTrace(),'0.line').' of file '.data_get($e->getTrace(),'0.file');
     }
 }

@@ -3,6 +3,7 @@
 namespace App\Models\Application;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Loan extends Model
 {
@@ -64,6 +65,7 @@ class Loan extends Model
         'other_lender_name',
         'actual_partner_split',
         'actual_total_amount_financed',
+        'lender_plenti_brokerage_amount',
     ];
 
     /**
@@ -138,6 +140,7 @@ class Loan extends Model
         'other_lender_name'                                => 'string',
         'actual_partner_split'                             => 'double',
         'actual_total_amount_financed'                     => 'double',
+        'lender_plenti_brokerage_amount'                   => 'double',
         'created_at'                                       => 'datetime',
         'updated_at'                                       => 'datetime',
     ];
@@ -215,6 +218,11 @@ class Loan extends Model
     public function kind()
     {
         return $this->belongsTo('\App\Models\Application\Kind');
+    }
+
+    public function selectedLenderQuoteAlgorithm(): BelongsTo
+    {
+        return $this->belongsTo(LenderQuoteAlgorithm::class, 'selected_lender_quote_algorithm_slug', 'slug');
     }
 
     /**

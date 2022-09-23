@@ -19,7 +19,7 @@ class BrokerBibleController
 
         return LenderResource::collection(
             Lender::active()
-                ->with('facets')
+                ->forAppendices($request->appendix)
                 ->orderBy('name')
                 ->get()
         );

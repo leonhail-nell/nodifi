@@ -9,7 +9,7 @@ class AccessSeeker
 {
     use NowFinance;
 
-    public $endpoint = 'getCustomerAccessSeekerEligibility';
+    public string $endpoint = 'getCustomerAccessSeekerEligibility';
 
     private $application, $loan, $primaryApplicant,$isJointApplication,$calculation,$applicants,$enums,$commitments;
 
@@ -25,10 +25,6 @@ class AccessSeeker
     public function setPayload()
     {
         $liabilities = $this->primaryApplicant->liabilities()->get();
-
-        $orginationFeeCriteria = $this->getOriginationFeeCriteria($this->loan->requested_required_loan_amount);
-        $originationFee = min($this->loan->requested_broker_fee, $orginationFeeCriteria);
-
         $numOfDebts = $this->getNumberOfDebts($this->loan->personal_loan_reason, $liabilities);
         $debtsDetails = ($numOfDebts > 0) ? $this->getDebtsDetails($liabilities) : [];
         $this->isJointApplication = ($this->calculation->application_type == 'Consumer - Joint') ? 1 : 0;
@@ -46,7 +42,7 @@ class AccessSeeker
 
             'secured_application' => '0',
             
-            'origination_fee' => $originationFee,
+            'origination_fee' => $this->loan->requested_broker_fee ?? 0,
         ]);
     }
 

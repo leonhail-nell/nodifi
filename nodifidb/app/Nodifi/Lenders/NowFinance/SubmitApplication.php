@@ -2,9 +2,12 @@
 
 namespace App\Nodifi\Lenders\NowFinance;
 
+use App\Http\Helpers\DataHelpers;
 use App\Nodifi\Lenders\BaseApi;
 use App\Nodifi\Lenders\Contracts\SubmitsApplications;
+use App\Nodifi\Lenders\Credentials\Credentials;
 use App\Nodifi\Lenders\Traits\NowFinance;
+use Exception;
 
 class SubmitApplication extends BaseApi implements SubmitsApplications
 {
@@ -13,7 +16,7 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
     const NOW_FINANCE_INDIVIDUAL_SLUG = 'now-pl-submission-individual';
     const NOW_FINANCE_JOINT_SLUG = 'now-pl-submission-joint';
 
-    private $endpoint = 'customerApplicationSubmission';
+    public string $endpoint = 'customerApplicationSubmission';
     private $income;
     private $loan;
     private $primaryApplicant;
@@ -28,49 +31,40 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
 
     protected function runLender()
     {
-        $application = $this->data();
-        $this->calculation = $application->calculation;
-        $this->loan = $application->loan;
-        $this->primaryApplicant = $application->primaryApplicant();
-        $this->applicants = $application->people()->has('parentParts')->get();
-        $this->liabilities = $application->liabilities()->get();
-        $this->expenses = $application->expenses()->get();
-        $this->commitments = $application->commitments;
-        $this->appType = ($this->calculation->application_type == 'Consumer - Joint') ? 'joint' : 'individual';
+        try {
+            $application = $this->data();
+            $this->calculation = $application->calculation;
+            $this->loan = $application->loan;
+            $this->primaryApplicant = $application->primaryApplicant();
+            $this->applicants = $application->people()->has('parentParts')->get();
+            $this->liabilities = $application->liabilities()->get();
+            $this->expenses = $application->expenses()->get();
+            $this->commitments = $application->commitments;
+            $this->appType = ($this->calculation->application_type == 'Consumer - Joint') ? 'joint' : 'individual';
 
-        //run access Seeker
-        $accessSeeker = new AccessSeeker($application, $this->enums);
-        $this->payload = $accessSeeker->setPayload();
-        $this->payload['access_seeker_authorisation'] = $this->commit($this->commitments, $this->enums['access_seeker_authorisation'][$this->appType]);
-        $this->setRequest();
+            //run access Seeker
+            $accessSeeker = new AccessSeeker($application, $this->enums);
+            $this->payload = $accessSeeker->setPayload();
+            $this->payload['access_seeker_authorisation'] = $this->commit($this->commitments, $this->enums['access_seeker_authorisation'][$this->appType]);
+            $this->setRequest();
+            $response = $this->post($this->request, $accessSeeker->endpoint);
 
-        $response = $this->post($this->request, $accessSeeker->endpoint);
+            $accessSeeker = json_decode($response, true);
 
-        if (is_array($response)) {
-            $this->failed($response['message']);
+            $this->customerId = $accessSeeker['data']['customerId'];
+            $this->hash = $accessSeeker['data']['hash'];
 
-            return;
+            //run Submit app
+            $this->setPayload();
+            $this->setRequest();
+
+            $response = $this->post($this->request, $this->endpoint);
+            $response = json_decode($response, true);
+
+            $this->saveResponse($response, data_get($response, 'data.pcr_id'));
+        } catch (Exception $exception) {
+            $this->failed(DataHelpers::makePrettyException($exception), $exception);
         }
-
-        $accessSeeker = json_decode($response, true);
-        $this->customerId = $accessSeeker['data']['customerId'];
-        $this->hash = $accessSeeker['data']['hash'];
-
-        //run Submit app
-        $this->setPayload();
-        $this->setRequest();
-
-        $response = $this->post($this->request, $this->endpoint);
-
-        if (is_array($response)) {
-            $this->failed($response['message']);
-
-            return;
-        }
-
-        $response = json_decode($response, true);
-
-        $this->saveResponse($response, data_get($response, 'data.pcr_id'));
     }
 
     protected function setPayload()
@@ -109,13 +103,14 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
 
     protected function setRequest()
     {
-        $tokenKey = config('services.'.strtolower(str_replace(' ', '-', $this->lender->name)).'.token-key');
+        /** @var \App\Nodifi\Lenders\Credentials\NowFinance\Personal $credentials */
+        $credentials = Credentials::forApplication($this->application);
 
         $this->request = [
             'headers' => [
                 'Content-Type' => 'application/json',
                 'Accept' => 'application/json',
-                'Authorization' => 'Bearer '.$tokenKey,
+                'Authorization' => "Bearer {$credentials->tokenKey}",
             ],
             'body' => json_encode($this->payload),
         ];

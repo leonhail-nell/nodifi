@@ -3,6 +3,9 @@
 namespace Tests\Unit;
 
 use App\Http\Helpers\JsonApi\Resources;
+use App\Models\Application\Connector;
+use App\Models\Application\ConnectorType;
+use App\Nodifi\Lenders\Credentials\NowFinance\Personal;
 use App\User;
 use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
@@ -59,5 +62,35 @@ class UserTest extends TenantedTestCase
 
         $this->assertTrue(User::inactive()->where('email', 'michael.dyrynda@nodifi.test')->exists());
         $this->assertTrue(User::active()->where('email', 'michael.dyrynda@nodifi.test')->doesntExist());
+    }
+
+    /** @test */
+    public function a_user_has_many_connectors()
+    {
+        /** @var \App\User $user */
+        $user = FactoryHelpers::factory('users')->create();
+        $user->ownedConnectors()->save(
+            factory(Connector::class)->make()->forceFill([
+                'connector_type_id' => ConnectorType::where('slug', ConnectorType::NOW_FINANCE_PERSONAL)->value('id'),
+                'active' => true,
+                'settings' => Personal::make([
+                    'token-key' => 'the token key',
+                ]),
+            ])
+        );
+
+        $this->assertSame(1, $user->ownedConnectors->count());
+
+        tap($user->ownedConnectors->first(), function (Connector $connector) use ($user) {
+            $this->assertEqualsCanonicalizing([
+                'token_key' => 'the token key',
+            ], $connector->settings->toArray());
+
+            $this->assertSame('connector-submission-personal-now-finance', $connector->type->slug);
+            $this->assertSame('Now Finance Submission - Personal', $connector->type->name);
+            $this->assertSame('Submit a Now Finance personal finance application', $connector->type->description);
+
+            $this->assertTrue($connector->owner->is($user));
+        });
     }
 }

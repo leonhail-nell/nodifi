@@ -196,6 +196,8 @@ class BaseData
         ['side' => 'server', 'name' => 'b2bEnableSubmit'],
         ['side' => 'client', 'name' => 'flexEditFlow'],
         ['side' => 'server', 'name' => 'applicationTarget'],
+        ['side' => 'client', 'name' => 'flexHideIfApplicationIsLocked'],
+
     ];
 
     // !! IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE METHOD TYPES ARRAY.
