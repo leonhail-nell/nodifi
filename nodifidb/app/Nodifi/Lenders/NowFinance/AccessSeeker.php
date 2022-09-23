@@ -15,7 +15,7 @@ class AccessSeeker
     private $primaryApplicant;
     private $isJointApplication;
     private $calculation;
-    private $applicants;
+    private $people;
     private $enums;
     private $commitments;
 
@@ -25,7 +25,7 @@ class AccessSeeker
         $this->calculation = $application->calculation;
         $this->loan = $application->loan;
         $this->primaryApplicant = $application->primaryApplicant();
-        $this->applicants = $application->people()->has('parentParts')->get();
+        $this->people = $application->people()->has('parentParts')->get();
         $this->enums = $enums;
     }
 
@@ -34,9 +34,12 @@ class AccessSeeker
         $liabilities = $this->primaryApplicant->liabilities()->get();
         $numOfDebts = $this->getNumberOfDebts($this->loan->personal_loan_reason, $liabilities);
         $debtsDetails = ($numOfDebts > 0) ? $this->getDebtsDetails($liabilities) : [];
-        $this->isJointApplication = ($this->calculation->application_type == 'Consumer - Joint') ? 1 : 0;
+        $maritalStatus = data_get($this->primaryApplicant, 'marital_status');
+        $this->isJointApplication = ($maritalStatus->isMarried() || $maritalStatus->isDeFacto()) ? 1 : 0;
 
-        $applicantDetails = $this->getApplicantDetails($this->applicants, $this->enums);
+        $applicants = ($this->isJointApplication) ? $this->people : collect([$this->primaryApplicant]);
+
+        $applicantDetails = $this->getApplicantDetails($applicants, $this->enums);
 
         return array_merge($debtsDetails, $applicantDetails, [
             'loan_purpose' => $this->enums['loan_purpose'][$this->loan->personal_loan_reason],
