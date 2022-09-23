@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Log;
 
 class LeadifyEventSubscriber implements ShouldQueue
 {
-    const SENDER = 'Leadify';
+    const SENDER = 'OnlineLoans';
 
     public function sendSMS($event)
     {
