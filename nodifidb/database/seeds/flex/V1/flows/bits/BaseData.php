@@ -857,7 +857,50 @@ class BaseData
             'config' => 'assister/assister-edit-consumer-asset-bid.json',
         ],
 
-        // B2B MyApps Flow
+
+        // B2B WITH CONDITIONAL FLOW
+        [
+            'slug' => 'b2b-consumer-personal-5a',
+            'description' => 'B2B full application for consumer personal loans with app owner info in sidebar. Added conditional step state for all submit step',
+            'config' => 'b2b/b2b-consumer-personal-5.json',
+        ],
+        [
+            'slug' => 'b2b-consumer-asset-5a',
+            'description' => 'B2B full application for consumer asset loans with app owner info in sidebar. Added conditional step state for all submit step',
+            'config' => 'b2b/b2b-consumer-asset-5a.json',
+        ],
+        [
+            'slug' => 'b2b-commercial-asset-5a',
+            'description' => 'B2B full application for commercial asset loans with app owner info in sidebar.  Added conditional step state for all submit step',
+            'config' => 'b2b/b2b-commercial-asset-5a.json',
+        ],
+        [
+            'slug' => 'b2b-commercial-funding-5a',
+            'description' => 'B2B full application for commercial funding loans with app owner info in sidebar. Added conditional step state for all submit step',
+            'config' => 'b2b/b2b-commercial-funding-5a.json',
+        ],
+        [
+            'slug' => 'b2b-commercial-individual-asset-5a',
+            'description' => 'B2B full application for commercial individual asset loans with app owner info in sidebar. Added conditional step state for all submit step',
+            'config' => 'b2b/b2b-commercial-individual-asset-5a.json',
+        ],
+        [
+            'slug' => 'b2b-commercial-individual-funding-5a',
+            'description' => 'B2B full application for commercial individual funding loans with app owner info in sidebar. Added conditional step state for all submit step',
+            'config' => 'b2b/b2b-commercial-individual-funding-5a.json',
+        ],
+        [
+            'slug' => 'b2b-consumer-asset-bid-5a',
+            'description' => 'B2B full application for consumer asset bid loans with app owner info in sidebar. Added conditional step state for all submit step',
+            'config' => 'b2b/b2b-consumer-asset-bid-5a.json',
+        ],
+        [
+            'slug' => 'b2b-consumer-personal-bid-5a',
+            'description' => 'B2B full application for consumer personal bid loans with app owner info in sidebar.',
+            'config' => 'b2b/b2b-consumer-personal-bid-5a.json',
+        ],
+
+        // B2B View Flows
         [
             'slug' => 'b2b-view-consumer-asset',
             'description' => 'B2B full application for consumer asset loans. MyApps Version',
@@ -897,6 +940,48 @@ class BaseData
             'slug' => 'b2b-view-consumer-asset-bid',
             'description' => 'B2B full application for consumer asset loans (BID). MyApps Version',
             'config' => 'b2b/b2b-view-consumer-asset-bid.json',
+        ],
+
+        // B2B Edit Flows
+        [
+            'slug' => 'b2b-edit-consumer-asset',
+            'description' => 'B2B full application for consumer asset loans. MyApps Version',
+            'config' => 'b2b/b2b-edit-consumer-asset.json',
+        ],
+        [
+            'slug' => 'b2b-edit-consumer-personal',
+            'description' => 'B2B full application for consumer personal loans. MyApps Version',
+            'config' => 'b2b/b2b-edit-consumer-personal.json',
+        ],
+        [
+            'slug' => 'b2b-edit-commercial-asset',
+            'description' => 'B2B full application for commercial asset loans. MyApps Version',
+            'config' => 'b2b/b2b-edit-commercial-asset.json',
+        ],
+        [
+            'slug' => 'b2b-edit-commercial-funding',
+            'description' => 'B2B full application for commercial business funding loans. MyApps Version',
+            'config' => 'b2b/b2b-edit-commercial-funding.json',
+        ],
+        [
+            'slug' => 'b2b-edit-commercial-individual-asset',
+            'description' => 'B2B full application for commercial asset loans where primary applicant is an individual (e.g. Sole Trader or PAYG Chattel Mortgage). MyApps Version',
+            'config' => 'b2b/b2b-edit-commercial-individual-asset.json',
+        ],
+        [
+            'slug' => 'b2b-edit-commercial-individual-funding',
+            'description' => 'B2B full application for commercial business funding loans where primary applicant is an individual (e.g. Sole Trader or PAYG Chattel Mortgage). MyApps Version',
+            'config' => 'b2b/b2b-edit-commercial-individual-funding.json',
+        ],
+        [
+            'slug' => 'b2b-edit-consumer-personal-bid',
+            'description' => 'B2B full application for consumer personal loans (BID). MyApps Version',
+            'config' => 'b2b/b2b-edit-consumer-personal-bid.json',
+        ],
+        [
+            'slug' => 'b2b-edit-consumer-asset-bid',
+            'description' => 'B2B full application for consumer asset loans (BID). MyApps Version',
+            'config' => 'b2b/b2b-edit-consumer-asset-bid.json',
         ],
 
         // lender submission 3 flows
