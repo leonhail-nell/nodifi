@@ -10,13 +10,13 @@ return [
         'Furniture and Appliances' => 'Home improvement',
         'Home Improvements' => 'Home improvement',
         'Medical Expenses' => 'Medical expenses',
-        'Motor or Leisure Vehicle' => 'Vehicle purchase',
+        'Motor or Leisure Vehicle' => 'Buy or refinance a vehicle',
         'Other' => 'Other purposes',
         'Solar Energy' => 'Other purposes',
         'Tax Debt' => 'Pay off credit cards or loans',
         'Travel' => 'Holiday',
         'Repairs' => 'Home improvement',
-        'Wedding' => 'Wedding'
+        'Wedding' => 'Wedding Solar and renewable energy'
     ],
     
     'term' => [
@@ -37,10 +37,10 @@ return [
     ],
 
     'income_type' => [
-        'Full-Time' => 'Permanent Full Time',
-        'Part-Time' => 'Permanent Part Time',
+        'Full-Time' => 'Full-time',
+        'Part-Time' => 'Part-time',
         'Casual' => 'Casual',
-        'Contract' => 'Other',
+        'Contract' => 'Seasonal',
         'Self-Employed - Sole-Trader' => 'Self Employed',
         'Self-Employed - Company' => 'Self Employed',
         'Self-Employed - Other' => 'Self Employed',
