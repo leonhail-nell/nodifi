@@ -2,18 +2,25 @@
 
 namespace App\Nodifi\Lenders\NowFinance;
 
-use App\Http\Helpers\LenderHelpers;
 use App\Nodifi\Lenders\Traits\NowFinance;
 
 class AccessSeeker
 {
     use NowFinance;
 
-    public $endpoint = 'getCustomerAccessSeekerEligibility';
+    public string $endpoint = 'getCustomerAccessSeekerEligibility';
 
-    private $application, $loan, $primaryApplicant,$isJointApplication,$calculation,$applicants,$enums,$commitments;
+    private $application;
+    private $loan;
+    private $primaryApplicant;
+    private $isJointApplication;
+    private $calculation;
+    private $applicants;
+    private $enums;
+    private $commitments;
 
-    public function __construct($application,$enums){
+    public function __construct($application, $enums)
+    {
         $this->application = $application;
         $this->calculation = $application->calculation;
         $this->loan = $application->loan;
@@ -21,17 +28,17 @@ class AccessSeeker
         $this->applicants = $application->people()->has('parentParts')->get();
         $this->enums = $enums;
     }
-    
+
     public function setPayload()
     {
         $liabilities = $this->primaryApplicant->liabilities()->get();
         $numOfDebts = $this->getNumberOfDebts($this->loan->personal_loan_reason, $liabilities);
         $debtsDetails = ($numOfDebts > 0) ? $this->getDebtsDetails($liabilities) : [];
         $this->isJointApplication = ($this->calculation->application_type == 'Consumer - Joint') ? 1 : 0;
-        
+
         $applicantDetails = $this->getApplicantDetails($this->applicants, $this->enums);
 
-        return array_merge($debtsDetails, $applicantDetails,[
+        return array_merge($debtsDetails, $applicantDetails, [
             'loan_purpose' => $this->enums['loan_purpose'][$this->loan->personal_loan_reason],
             'loan_amount' => $this->loan->requested_required_loan_amount,
             'term_in_months' => $this->loan->requested_term_months,
@@ -41,9 +48,8 @@ class AccessSeeker
             'no_of_debts'=> $numOfDebts,
 
             'secured_application' => '0',
-            
+
             'origination_fee' => $this->loan->requested_broker_fee ?? 0,
         ]);
     }
-
 }

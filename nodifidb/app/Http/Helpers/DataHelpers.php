@@ -2,9 +2,10 @@
 
 namespace App\Http\Helpers;
 
+use Carbon\Carbon;
+use Exception;
 use Str;
 use Illuminate\Support\Arr;
-use Carbon\Carbon;
 
 class DataHelpers
 {
@@ -354,5 +355,10 @@ class DataHelpers
     public static function getTheNearestNumber(array $groupOfNumbers, $actualNumber)
     {
         return Arr::last($groupOfNumbers, fn ($number) => $number <= $actualNumber) ?? Arr::last($groupOfNumbers);
+    }
+    
+    public static function makePrettyException(Exception $e) {
+
+        return $e->getCode().' "'.$e->getMessage().'" on line '. data_get($e->getTrace(),'0.line').' of file '.data_get($e->getTrace(),'0.file');
     }
 }

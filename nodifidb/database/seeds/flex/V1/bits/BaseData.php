@@ -194,6 +194,7 @@ class BaseData
         ['side' => 'client', 'name' => 'flexSaveAndRedirectAndUpdateParentStepStatus'],
         ['side' => 'server', 'name' => 'b2bEnableSubmit'],
         ['side' => 'client', 'name' => 'flexEditFlow'],
+        ['side' => 'client', 'name' => 'flexHideIfApplicationIsLocked'],
     ];
 
     // !! IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE METHOD TYPES ARRAY.

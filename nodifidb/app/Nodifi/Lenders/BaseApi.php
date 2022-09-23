@@ -2,25 +2,24 @@
 
 namespace App\Nodifi\Lenders;
 
-use RuntimeException;
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Date;
-use Illuminate\Support\Facades\Config;
-use Illuminate\Support\Facades\App;
-use Illuminate\Support\Arr;
-use Illuminate\Contracts\Support\Arrayable;
-use GuzzleHttp\Client;
-use Exception;
-use App\Nodifi\Facades\NodifiData;
-use App\Nodifi\Enum\Values\LenderSubmissionStatus;
-use App\Nodifi\Enum\Values\ApplicationStatus;
-use App\Nodifi\Enum\Values\ApplicationStage;
-use App\Models\Application\LenderSubmission;
-use App\Models\Application\Lender;
-use App\Models\Application\Application;
-use App\Http\Helpers\LenderHelpers;
 use App\Http\Controllers\EmailController;
+use App\Http\Helpers\LenderHelpers;
+use App\Models\Application\Application;
+use App\Models\Application\Lender;
+use App\Models\Application\LenderSubmission;
+use App\Nodifi\Enum\Values\ApplicationStage;
+use App\Nodifi\Enum\Values\ApplicationStatus;
+use App\Nodifi\Enum\Values\LenderSubmissionStatus;
+use App\Nodifi\Facades\NodifiData;
+use Exception;
+use GuzzleHttp\Client;
+use Illuminate\Contracts\Support\Arrayable;
+use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Facades\Date;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Validator;
+use RuntimeException;
 
 abstract class BaseApi
 {
@@ -55,6 +54,8 @@ abstract class BaseApi
 
     protected ?string $url;
 
+    public string $endpoint;
+
     public function __construct(Application $application, string $lenderSlug)
     {
         $this->application = $application;
@@ -88,7 +89,7 @@ abstract class BaseApi
 
     abstract protected function setPayload();
 
-    protected function failed(string $reason): void
+    protected function failed(string $reason, Exception $exception = null): void
     {
         $this->lenderSubmission->update([
             'status' => LenderSubmissionStatus::lenderSubmissionFailed(),
@@ -101,10 +102,15 @@ abstract class BaseApi
             ]);
         }
 
-        logger('Failed to submit application to lender', [
+        if (! app()->isLocal()) {
+            $this->sendNotification($this->endpoint, $reason);
+        }
+
+        Log::error('Failed to submit application to lender', [
             'application' => $this->application->guid,
             'lender' => $this->lenderSlug,
             'reason' => $reason,
+            'stacktrace' => optional($exception)->getTrace(),
         ]);
     }
 
@@ -130,7 +136,7 @@ abstract class BaseApi
     /**
      * @throws \RuntimeException
      */
-    private function setApiUrl(): void
+    protected function setApiUrl(): void
     {
         if (blank($this->url = Config::get('services.'.strtolower(str_replace(' ', '-', $this->lender->name)).'.url'))) {
             $this->failed('API URL is not yet configured.');
@@ -167,7 +173,7 @@ abstract class BaseApi
             $response = $response->getBody()->getContents();
         } catch (Exception $exception) {
             if (! app()->isLocal() && in_array($endpoint, $this->notifyEndpoints)) {
-                $this->sendNotification($endpoint, $exception, $request);
+                $this->sendNotification($endpoint, $exception->getMessage(), $request);
             }
 
             Log::error('Unable to submit to lender', [
@@ -241,13 +247,13 @@ abstract class BaseApi
         }
     }
 
-    private function sendNotification($endpoint, $exception, $request)
+    private function sendNotification(string $endpoint, string $message, array $request = []) : void
     {
         $data = [
             'application' => $this->application,
             'api-endpoint' => $endpoint,
-            'error-message' => $exception->getMessage(),
-            'request-payload' => $request['body'],
+            'error-message' => $message,
+            'request-payload' => data_get($request, 'body'),
         ];
 
         LenderHelpers::sendErrorEmailNotif($data, $this->lender->name);
@@ -257,10 +263,7 @@ abstract class BaseApi
     {
         $committedTermSlugs = $application->getCommittedTermsFromGroupSlug($termGroupSlug);
 
-        return LenderHelpers::getCommitmentTerms(
-            $committedTermSlugs,
-            Arr::except($termSlugs, 'balloonPaymentConsentConfirmation')
-        );
+        return LenderHelpers::getCommitmentTerms($committedTermSlugs, $termSlugs);
     }
 
     private function updateApplication()

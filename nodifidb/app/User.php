@@ -4,6 +4,7 @@ namespace App;
 
 use App\Events\User\Saved;
 use App\Http\Helpers\JsonApi\Resources;
+use App\Models\Application\Connector;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -110,6 +111,11 @@ class User extends Authenticatable
     public function ownedApplications()
     {
         return $this->hasMany('\App\Models\Application\Application', 'owner_user_id', 'id');
+    }
+
+    public function ownedConnectors()
+    {
+        return $this->hasMany(Connector::class, 'owner_user_id', 'id');
     }
 
     public function applications()

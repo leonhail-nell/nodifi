@@ -158,4 +158,28 @@ return [
             'rule' => 'integer',
         ],
     ],
+    [
+        'id' => '14',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '42-11', // assister
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'integer',
+        ],
+    ],
+    [
+        'id' => '15',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '42-11', // assister
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
 ];

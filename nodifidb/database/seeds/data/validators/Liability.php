@@ -1165,40 +1165,4 @@ return [
             'rule' => 'date_format:Y-m-d',
         ],
     ],
-    [
-        'id' => '77',
-        'resource' => "$resource",
-        'active' => 1,
-        'strict' => '1',
-        'level' => 'field',
-        'field_id' => '13-13', // lender_plenti_is_closed"
-        'validator' => 'Laravel',
-        'data' => [
-            'rule' => 'nullable',
-        ],
-    ],
-    [
-        'id' => '78',
-        'resource' => "$resource",
-        'active' => 1,
-        'strict' => '1',
-        'level' => 'field',
-        'field_id' => '13-13', // lender_plenti_is_closed"
-        'validator' => 'Laravel',
-        'data' => [
-            'rule' => 'integer',
-        ],
-    ],
-    [
-        'id' => '79',
-        'resource' => "$resource",
-        'active' => 1,
-        'strict' => '1',
-        'level' => 'field',
-        'field_id' => '13-13', // lender_plenti_is_closed"
-        'validator' => 'Laravel',
-        'data' => [
-            'rule' => 'in:1,0',
-        ],
-    ],
 ];

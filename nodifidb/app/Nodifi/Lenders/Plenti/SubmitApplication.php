@@ -2,16 +2,19 @@
 
 namespace App\Nodifi\Lenders\Plenti;
 
+use App\Http\Helpers\DataHelpers;
 use App\Nodifi\Lenders\BaseApi;
 use App\Nodifi\Lenders\Contracts\SubmitsApplications;
+use App\Nodifi\Lenders\Credentials\Credentials;
 use App\Nodifi\Lenders\Traits\Plenti;
+use Exception;
 use Illuminate\Support\Arr;
 
 class SubmitApplication extends BaseApi implements SubmitsApplications
 {
     use Plenti;
 
-    private $endpoint = 'lenderApplication';
+    public string $endpoint = 'lenderApplication';
 
     private $request;
     private $param = '?version=v2';
@@ -19,31 +22,40 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
 
     protected function runLender()
     {
-        $this->setPayload();
+        try {
 
-        $this->setRequest();
+            $this->setPayload();
+            
+            $this->setRequest();
 
-        $endpoint = ($this->loanType == 'personal') ? $this->endpoint : $this->endpoint.$this->param;
+            $endpoint = ($this->loanType == 'personal') ? $this->endpoint : $this->endpoint.$this->param;
 
-        $response = $this->post($this->request, $endpoint);
+            $response = $this->post($this->request, $endpoint);
 
-        if (is_array($response)) {
-            $this->failed($response['message']);
+            $response = json_decode($response, true);
 
-            return;
+            $this->saveResponse($response, data_get($response, 'Id'));
+            
+        } catch (Exception $exception) {
+            
+            $this->failed(DataHelpers::makePrettyException($exception), $exception);
         }
-
-        $response = json_decode($response, true);
-
-        $this->saveResponse($response, data_get($response, 'Id'));
     }
 
     protected function setRequest()
     {
+        /** @var \App\Nodifi\Lenders\Credentials\Plenti\Plenti $credentials */
+        $credentials = Credentials::forApplication($this->application);
+
         $this->request = [
-            'headers' => ['Content-Type' => 'application/json',
-                        'experience' => $this->loanType == 'personal' ? 'PersonalLoanBroker' : 'Standard',
-                        'partnerId' => config('services.plenti.partner-'.$this->loanType.'-id'), ],
+            'headers' => [
+                'Content-Type' => 'application/json',
+                'experience' => $credentials->experience(),
+                'partnerId' => $credentials->partnerId,
+
+                // pre merge: 'experience' => $this->loanType == 'personal' ? 'PersonalLoanBroker' : 'Standard',
+                // pre merge: 'partnerId' => config('services.plenti.partner-'.$this->loanType.'-id'), ],
+            ],
             'body' => json_encode($this->payload),
         ];
     }
@@ -146,10 +158,10 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
                     'other' => $secIncomesArr ?? [],
                 ],
                 'employment' => [
-                    $employmentArr, // * Employment can be 1 or more
+                    $employmentArr,
                 ],
                 'bank' => [
-                    'accountNumber' => data_get($loan, 'bank_account_number') ?? '00000000',
+                    'accountNumber' => $this->isLocal ? '263692563' : data_get($loan, 'bank_account_number'),
                     'bsb' => $this->mapBsbNumber($bsbNumber, $this->loanType),
                 ],
                 'broker' => [
@@ -157,7 +169,7 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
                     'brokerageAmount' => data_get($loan, 'requested_broker_fee') ?? 0,
                     'rateDiscount' => $this->getDiscountRate(data_get($loan, 'customer_discount_rate') ?? 0),
                 ],
-                'debts' => $debtsArr, // * Debts can be 1 or more
+                'debts' => array_values($debtsArr),
                 'loan' => $this->getLoan($application, $this->loanType, $this->enums),
                 'borrowerMetaInfo' => [
                     'sourceFromApi' => true,

@@ -6,6 +6,9 @@ use App\Http\Helpers\JsonApi\Resources;
 use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
+/**
+ * @group FAM
+ */
 class PrimaryApplicantTest extends TenantedTestCase
 {
     /** @test */

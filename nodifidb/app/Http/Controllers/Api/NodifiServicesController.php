@@ -33,6 +33,8 @@ class NodifiServicesController extends Controller
         'AssisterSubmitService',
         'ApplicationSummaryService',
         'ApplicationSnapshotService',
+        'LenderFlowService',
+        'OtherSubmitService',
     ];
 
     public function run(Request $request, $serviceName)

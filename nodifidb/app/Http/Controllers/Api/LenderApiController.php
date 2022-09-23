@@ -8,7 +8,6 @@ use App\Models\Application\Application;
 use App\Models\Application\Lender;
 use App\Nodifi\Enum\Values\LenderSubmissionStatus;
 use App\Nodifi\Lenders\Contracts\SubmitsApplications;
-use Exception;
 use Illuminate\Support\Facades\App;
 
 class LenderApiController extends Controller
@@ -61,19 +60,7 @@ class LenderApiController extends Controller
         $lenderSubmission = $this->application->getActiveLenderSubmissionFromLenderSlug($this->lenderSlug);
 
         if ($this->application->target->isAssister()) {
-            try {
-                LenderSubmitApplicationJob::dispatchNow($this->application, $this->lenderSlug, $lenderClass);
-            } catch (Exception $e) {
-                $lenderSubmission->update([
-                    'status' => LenderSubmissionStatus::lenderSubmissionFailed(),
-                ]);
-
-                logger('Failed to submit application to lender', [
-                    'application' => $this->application->guid,
-                    'lender' => $this->lenderSlug,
-                    'reason' => $e->getMessage().' on line '.data_get($e->getTrace(), '0.line').' of file '.data_get($e->getTrace(), '0.file'),
-                ]);
-            }
+            LenderSubmitApplicationJob::dispatchNow($this->application, $this->lenderSlug, $lenderClass);
 
             return;
         }

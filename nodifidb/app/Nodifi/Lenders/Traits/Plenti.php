@@ -200,7 +200,7 @@ trait Plenti
             // * "Rent" "Pension" "AdditionalJob" "Benefits" "SpouseIncome" "Other"
 
             $secIncome[] = [
-                'type' => $enum['income_type'][$kind] ?? null,
+                'type' => $enum['income_type'][$kind] ?? 'Other',
                 'amount' => (int) $income->net_monthly_amount ?? 0,
                 'frequency' => 'Monthly',
             ];

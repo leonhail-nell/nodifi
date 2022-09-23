@@ -62,9 +62,4 @@ return [
         'active'      => 1,
         'name'        => 'to_be_paid_out',
     ],
-    [
-        'id'          => '13',
-        'active'      => 1,
-        'name'        => 'lender_plenti_is_closed',
-    ],
 ];

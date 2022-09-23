@@ -3,6 +3,7 @@
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 
 use App\Models\Central\Lender;
+use App\Models\Central\LenderFacet;
 use Faker\Generator as Faker;
 use Illuminate\Support\Facades\Date;
 
@@ -64,3 +65,11 @@ $factory->state(Lender::class, 'inactive', fn () => [
     'active_from' => Date::now()->subWeek(),
     'active_to' => Date::now()->subDay(),
 ]);
+
+$factory
+    ->state(Lender::class, 'with-facets', [])
+    ->afterCreatingState(Lender::class, 'with-facets', function (Lender $lender) {
+        $lender->facets()->save(factory(LenderFacet::class)->make([
+            'lender_id' => $lender->id,
+        ]));
+    });
