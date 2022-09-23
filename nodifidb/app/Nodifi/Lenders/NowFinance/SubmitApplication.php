@@ -21,7 +21,6 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
     private $occupancies;
     private $liabilities;
     private $expenses;
-    private $isJointApplication;
     private $customerId;
     private $hash;
     private $appType;

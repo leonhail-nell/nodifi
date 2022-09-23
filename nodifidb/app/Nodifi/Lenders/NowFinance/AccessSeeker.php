@@ -3,6 +3,7 @@
 namespace App\Nodifi\Lenders\NowFinance;
 
 use App\Nodifi\Lenders\Traits\NowFinance;
+use App\Nodifi\Enum\Values\ApplicationType;
 
 class AccessSeeker
 {
@@ -13,7 +14,6 @@ class AccessSeeker
     private $application;
     private $loan;
     private $primaryApplicant;
-    private $isJointApplication;
     private $calculation;
     private $people;
     private $enums;
@@ -35,9 +35,13 @@ class AccessSeeker
         $numOfDebts = $this->getNumberOfDebts($this->loan->personal_loan_reason, $liabilities);
         $debtsDetails = ($numOfDebts > 0) ? $this->getDebtsDetails($liabilities) : [];
         $maritalStatus = data_get($this->primaryApplicant, 'marital_status');
-        $this->isJointApplication = ($maritalStatus == 'Married' || $maritalStatus == 'DeFacto') ? 1 : 0;
-
-        $applicants = ($this->isJointApplication) ? $this->people : collect([$this->primaryApplicant]);
+        $appType = data_get($this->calculation, 'application_type');
+        
+        if($this->isJointApplication($maritalStatus) && $appType != ApplicationType::consumerIndividual()->value){
+            $applicants = $this->people;
+        } else {
+            $applicants = collect([$this->primaryApplicant]);
+        }
 
         $applicantDetails = $this->getApplicantDetails($applicants, $this->enums);
 
@@ -46,7 +50,7 @@ class AccessSeeker
             'loan_amount' => $this->loan->requested_required_loan_amount,
             'term_in_months' => $this->loan->requested_term_months,
             'billing_frequency' => $this->enums['billing_frequency'][$this->loan->requested_payment_frequency],
-            'joint_application' => $this->isJointApplication,
+            'joint_application' => $this->isJointApplication($maritalStatus),
 
             'no_of_debts'=> $numOfDebts,
 
@@ -54,5 +58,16 @@ class AccessSeeker
 
             'origination_fee' => $this->loan->requested_broker_fee ?? 0,
         ]);
+    }
+    
+    private function isJointApplication(string $maritalStatus)
+    {
+        return in_array(
+            $maritalStatus, 
+            [
+                MaritalStatus::married()->value,
+                MaritalStatus::deFacto()->value,
+            ],
+        ) ? 1 : 0;
     }
 }
