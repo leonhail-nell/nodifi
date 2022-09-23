@@ -64,6 +64,12 @@ class LenderSubmitService extends ApplicationSubmitService
                     'external-reference'=> $lenderSubmission->external_reference,
                 ],
             ];
+
+            Log::info('Application submitted to lender', [
+                'application' => $this->application->id,
+                'lender' => $this->application->loan->selected_lender_quote_algorithm_slug,
+            ]);
+
         } else {
             $this->responseData = [
                 'message' => $lenderSubmission->status,
@@ -72,10 +78,6 @@ class LenderSubmitService extends ApplicationSubmitService
 
         $this->responseStatus = 200;
 
-        Log::info('Application submitted to lender', [
-            'application' => $this->application->id,
-            'lender' => $this->application->loan->selected_lender_quote_algorithm_slug,
-        ]);
     }
 
     protected function validate(): self
