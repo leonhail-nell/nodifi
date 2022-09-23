@@ -75,7 +75,7 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
                 data_get($finalResponse, 'data.pcr_id')
             );
         } catch (Exception $exception) {
-            $this->failed(DataHelpers::makePrettyException($exception));
+            $this->failed(DataHelpers::makePrettyException($exception), $exception);
         }
     }
 

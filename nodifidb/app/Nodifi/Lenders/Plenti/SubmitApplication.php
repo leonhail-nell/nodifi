@@ -38,7 +38,7 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
             
         } catch (Exception $exception) {
             
-            $this->failed(DataHelpers::makePrettyException($exception));
+            $this->failed(DataHelpers::makePrettyException($exception), $exception);
         }
     }
 
