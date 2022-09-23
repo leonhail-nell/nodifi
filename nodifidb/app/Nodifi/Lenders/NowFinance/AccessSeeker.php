@@ -3,6 +3,7 @@
 namespace App\Nodifi\Lenders\NowFinance;
 
 use App\Nodifi\Lenders\Traits\NowFinance;
+use App\Nodifi\Enum\Values\MaritalStatus;
 use App\Nodifi\Enum\Values\ApplicationType;
 
 class AccessSeeker
