@@ -534,11 +534,14 @@ class InitDataService extends Service
         if(empty($lender = Lender::fromQuoteAlgorithmSlug($lenderSelected)->slug)) return null;
 
 
-        if ($this->isIndividual()) {
+        if($this->isIndividual()) {
             return data_get($config, "term_group.{$lender}.individual") ?: data_get($config, "term_group.{$lender}.default");
+
+        }else if ($this->application->calculation->application_type == ApplicationType::consumerJoint()->value) {
+            return data_get($config, "term_group.{$lender}.joint") ?: data_get($config, "term_group.{$lender}.default");
         }
 
-        return data_get($config, "term_group.{$lender}.joint") ?: data_get($config, "term_group.{$lender}.default");
+        return data_get($config, "term_group.{$lender}.default");
 
     }
 
