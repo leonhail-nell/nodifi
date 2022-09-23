@@ -206,13 +206,13 @@ return [
         ],
 
         'web_dev_support' => [
-            'address' => [
+            'address' => env('MAIL_TO_WEB_DEV_SUPPORT_ADDRESS', [
                 'dave.longbottom@nodifi.com.au',
                 'vianca.aquino@positivegroup.com.au',
                 'joy.tapar@nodifi.com.au',
                 'felix.notarte@nodifi.com.au',
                 'chris.sims@positivegroup.com.au',
-            ],
+            ]),
             'name' => 'Devs',
         ],
     ],

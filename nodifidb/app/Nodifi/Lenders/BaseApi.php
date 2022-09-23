@@ -89,7 +89,7 @@ abstract class BaseApi
 
     abstract protected function setPayload();
 
-    protected function failed(string $reason): void
+    protected function failed(string $reason, Exception $exception = null): void
     {
         $this->lenderSubmission->update([
             'status' => LenderSubmissionStatus::lenderSubmissionFailed(),
@@ -106,10 +106,11 @@ abstract class BaseApi
             $this->sendNotification($this->endpoint, $reason);
         }
 
-        logger('Failed to submit application to lender', [
+        Log::error('Failed to submit application to lender', [
             'application' => $this->application->guid,
             'lender' => $this->lenderSlug,
             'reason' => $reason,
+            'stacktrace' => optional($exception)->getTrace(),
         ]);
     }
 
