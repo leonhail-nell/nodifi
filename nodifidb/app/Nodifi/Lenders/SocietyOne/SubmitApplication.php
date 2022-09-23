@@ -20,21 +20,23 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
 
     protected function runLender()
     {
-        //* Call the SubmitQuoteApplication to get the applicationId
-        $quote = new SubmitQuoteApplication($this->application, $this->lenderSlug);
-        $quoteResponse = $quote->runLender();
+        try {
+            
+            //* Call the SubmitQuoteApplication to get the applicationId
+            $quote = new SubmitQuoteApplication($this->application, $this->lenderSlug);
+            $quoteResponse = $quote->runLender();
+            
+            if(blank(data_get($quoteResponse, 'quoteRequest.applicationId'))){
+                $this->failed(json_encode(data_get($quoteResponse, 'error')));
+                    
+                return;
+            }
 
-        if (isset($quoteResponse['quoteRequest']['applicationId'])) {
-            $this->applicationId = $quoteResponse['quoteRequest']['applicationId'];
+            $this->applicationId = data_get($quoteResponse, 'quoteRequest.applicationId');
 
             Log::info('Society One Application Id '.$this->applicationId);
-        } else {
-            return;
-        }
-
-        //* Run the SubmitApplication
-        try {
            
+            //* Run the SubmitApplication
             $this->setPayload();
 
             $this->setRequest();
@@ -42,6 +44,12 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
             $response = $this->post($this->request, $this->endpoint);
 
             $response = json_decode($response, true);
+            
+            if(blank($this->applicationId)){
+                $this->failed(json_encode(data_get($response, 'error')));
+                    
+                return;
+            }
 
             $this->saveResponse($response, data_get($response, 'application.applicationId'));
             
