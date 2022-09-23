@@ -35,7 +35,7 @@ class AccessSeeker
         $numOfDebts = $this->getNumberOfDebts($this->loan->personal_loan_reason, $liabilities);
         $debtsDetails = ($numOfDebts > 0) ? $this->getDebtsDetails($liabilities) : [];
         $maritalStatus = data_get($this->primaryApplicant, 'marital_status');
-        $this->isJointApplication = ($maritalStatus->isMarried() || $maritalStatus->isDeFacto()) ? 1 : 0;
+        $this->isJointApplication = ($maritalStatus == 'Married' || $maritalStatus == 'DeFacto') ? 1 : 0;
 
         $applicants = ($this->isJointApplication) ? $this->people : collect([$this->primaryApplicant]);
 

@@ -23,9 +23,8 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
     protected function runLender()
     {
         try {
-
             $this->setPayload();
-            
+
             $this->setRequest();
 
             $endpoint = ($this->loanType == 'personal') ? $this->endpoint : $this->endpoint.$this->param;
@@ -35,9 +34,7 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
             $response = json_decode($response, true);
 
             $this->saveResponse($response, data_get($response, 'Id'));
-            
         } catch (Exception $exception) {
-            
             $this->failed(DataHelpers::makePrettyException($exception), $exception);
         }
     }

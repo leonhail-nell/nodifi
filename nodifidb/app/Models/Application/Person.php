@@ -2,8 +2,6 @@
 
 namespace App\Models\Application;
 
-use App\Models\Concerns\CastsEnums;
-use App\Nodifi\Enum\Values\MaritalStatus;
 use Illuminate\Database\Eloquent\Model;
 
 class Person extends Model
@@ -129,24 +127,6 @@ class Person extends Model
             'commitments'      => null,
             'flowStatuses'     => 'flow-statuses',
         ];
-    }
-
-    /**
-     * @param  \App\Nodifi\Enum\Values\MaritalStatus|string|null  $status
-     *
-     * @throws \BadMethodCallException
-     */
-    public function setMaritalStatusAttribute($status)
-    {
-        $this->attributes['marital_status'] = $this->setEnum(MaritalStatus::class, $status);
-    }
-
-    /**
-     * @throws \BadMethodCallException
-     */
-    public function getMaritalStatusAttribute(): ?MaritalStatus
-    {
-        return $this->getEnum(MaritalStatus::class, data_get($this->attributes, 'marital_status'));
     }
 
     public function getCasts()

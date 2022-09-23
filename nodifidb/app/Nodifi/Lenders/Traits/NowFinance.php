@@ -44,7 +44,6 @@ trait NowFinance
             $curr_occupancy = $this->getCurrentOccupancy($applicant->occupancies()->get());
             $curr_income = $this->getCurrentIncome($applicant->incomes()->get());
             $addresses = $this->getAddresses($occupancies, $enums, $prefix);
-            $maritalStatus = data_get($enums, "marital_status.{$applicant->marital_status->value}");
 
             $details = [
                 $prefix.'first_name' => $applicant->first_name,
@@ -56,7 +55,7 @@ trait NowFinance
                 $prefix.'email' => $applicant->email,
 
                 $prefix.'residential_status' => data_get($enums, "residential_status.{$curr_occupancy->residential_situation}"),
-                $prefix.'marital_status' => $maritalStatus,
+                $prefix.'marital_status' => data_get($enums, "marital_status.{$applicant->marital_status}"),
                 $prefix.'dependents' => $applicant->number_of_dependants,
                 $prefix.'employment_status' => data_get($enums, "employment_status.{$curr_income->employment_job_status}") ?? 'other',
                 $prefix.'primary_id_type' => $this->getPrimaryIdType($applicant),
