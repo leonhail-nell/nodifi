@@ -21,7 +21,6 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
     private $occupancies;
     private $liabilities;
     private $expenses;
-    private $isJointApplication;
     private $customerId;
     private $hash;
     private $appType;
@@ -69,6 +68,12 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
 
             $response = $this->post($this->request, $this->endpoint);
             $finalResponse = json_decode($response, true);
+            
+            if(blank(data_get($finalResponse, 'data.pcr_id'))){
+                $this->failed(json_encode($finalResponse));
+                
+                return;
+            }
 
             $this->saveResponse(
                 $finalResponse,
@@ -107,7 +112,7 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
         $this->payload = array_merge($applicantEmployerDetails, $livingExpensesDetails, $accomodationExpensesDetails, [
             'customer_id'=> ''.$this->customerId,
             'hash'=> ''.$this->hash,
-            'partner_employed'=> $primaryApplicantInc->lender_now_finance_partner_employed,
+            'partner_employed'=> (data_get($primaryApplicantInc, 'lender_now_finance_partner_employed') == 'Yes') ? 1 : 0,
             'accommodations_payed_by_partner'=> $accommodationPayedByPartner,
             'living_expenses_payed_by_partner'=> $livingExpensesPayedByPartner,
         ], $termsAndConditions);
