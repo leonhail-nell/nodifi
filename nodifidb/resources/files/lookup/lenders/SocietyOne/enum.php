@@ -18,22 +18,22 @@ return [
         'Repairs' => 'Home improvement',
         'Wedding' => 'Wedding',
     ],
-    
+
     'term' => [
         '24' => 2,
         '36' => 3,
         '60' => 5,
-        '84' => 7
+        '84' => 7,
     ],
-    
+
     'residence_type' => [
-        "Mortgage - Owner Occupied" => "Own home with mortgage",
-        "Own Outright" => "Own home outright",
-        "Employer Provided" => "Renting",
-        "Renter - Agent" => "Renting",
-        "Renter - Private" => "Renting",
-        "Living With Parents" => "Living with Parents",
-        "Boarder" => "Boarding"
+        'Mortgage - Owner Occupied' => 'Own home with mortgage',
+        'Own Outright' => 'Own home outright',
+        'Employer Provided' => 'Renting',
+        'Renter - Agent' => 'Renting',
+        'Renter - Private' => 'Renting',
+        'Living With Parents' => 'Living with Parents',
+        'Boarder' => 'Boarding',
     ],
 
     'income_type' => [
@@ -45,7 +45,7 @@ return [
         'Self-Employed - Company' => 'Self Employed',
         'Self-Employed - Other' => 'Self Employed',
         'Not Gainfully Employed' => 'Other',
-        'Other Income' => 'Other'
+        'Other Income' => 'Other',
     ],
 
     'debt_type' => [
@@ -53,7 +53,7 @@ return [
         'Loan - Asset' => 'Personal loan/Car loan',
         'Loan - Other' => 'Personal loan/Car loan',
         'Loan - Real Estate' => 'Mortgage',
-        'Other Liability' => 'Personal loan/Car loan'
+        'Other Liability' => 'Personal loan/Car loan',
     ],
 
     // 'asset_type' => [
@@ -87,15 +87,15 @@ return [
 
     'loan_type' => [
         'Unsecured' => 'Unsecured',
-        'Asset Finance' => 'Secured '
+        'Asset Finance' => 'Secured ',
     ],
 
     'terms' => [
         'personal' => [
             'privacyDisclosureStatement' => 'society-privacy-disclosure-001',
             'electronicCommunicationConsent' => 'society-privacy-disclosure-001',
-            'creditCheckConsent' => 'society-credit-check-001' 
-        ]
-    ]
+            'creditCheckConsent' => 'society-credit-check-001',
+        ],
+    ],
 
 ];

@@ -22,21 +22,16 @@ class SubmitQuoteApplication extends BaseApi
     protected function runLender()
     {
         try {
-           
             $this->setPayload();
-            
+
             $this->setRequest();
 
             $response = $this->post($this->request, $this->endpoint);
 
             return json_decode($response, true);
-            
         } catch (Exception $exception) {
-            
             $this->failed(DataHelpers::makePrettyException($exception));
-
         }
-
     }
 
     protected function setRequest()
@@ -111,9 +106,9 @@ class SubmitQuoteApplication extends BaseApi
                 'currentEmploymentTimeMonths' => (int) $this->getNumberOfStay($income->start_date, Carbon::now(), 'm') ?? 0,
             ],
         ];
-        
+
         data_fill(
-            $this->payload, 
+            $this->payload,
             'termsAndConditions',
             $this->commit(
                 $application,
