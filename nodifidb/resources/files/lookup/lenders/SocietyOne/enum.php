@@ -12,11 +12,11 @@ return [
         'Medical Expenses' => 'Medical expenses',
         'Motor or Leisure Vehicle' => 'Buy or refinance a vehicle',
         'Other' => 'Other purposes',
-        'Solar Energy' => 'Other purposes',
+        'Solar Energy' => 'Solar and renewable energy',
         'Tax Debt' => 'Pay off credit cards or loans',
         'Travel' => 'Holiday',
         'Repairs' => 'Home improvement',
-        'Wedding' => 'Wedding Solar and renewable energy'
+        'Wedding' => 'Wedding',
     ],
     
     'term' => [
