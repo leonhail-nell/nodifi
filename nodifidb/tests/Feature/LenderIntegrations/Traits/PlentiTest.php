@@ -151,26 +151,25 @@ class PlentiTest extends TenantedTestCase
         $enums = LenderHelpers::getEnumValues('Plenti');
         $person = $application->getPrimaryPerson();
 
-        $this->assertEqualsCanonicalizing($expected, $this->mapDebts($person->liabilities, $enums));
+        $this->assertEqualsCanonicalizing($expected, $this->mapDebts($person->liabilities, $enums, 'asset'));
     }
 
     /**
      * @test
      * @dataProvider loanTermProvider
      */
-    public function it_can_convert_the_loan_term_into_the_acceptable_years(int $termInMonths, string $expected)
+    public function it_can_get_the_loan_term_correctly(int $termInMonths, int $expected)
     {
-        $this->assertSame($expected, $this->getRequestedTerm($termInMonths));
+        $this->assertEquals($expected, $this->mapTermInMonths($termInMonths));
     }
 
     public function loanTermProvider(): iterable
     {
         return [
-            '36 months' => [48, '3 Years'],
-            '60 months' => [60, '5 Years'],
-            '72 months' => [72, '5 Years'],
-            '84 months' => [84, '7 Years'],
-            '12 months' => [12, '0 Years'],
+            '48 months' => [48, 48],
+            '60 months' => [60, 60],
+            'more than 60 months' => [84, 60],
+            '12 months' => [12, 12],
         ];
     }
 
@@ -228,6 +227,49 @@ class PlentiTest extends TenantedTestCase
         return [
             'Primary Person' => ['consumer-individual', 54321.0],
             'Primary Business' => ['commercial-entity', 678910.0],
+        ];
+    }
+
+    /**
+     * @test
+     * @dataProvider balloonPaymentProvider
+     */
+    public function it_can_get_balloon_payment_percentage_correctly(
+        int $balloon,
+        int $loanAmount,
+        int $loanTerm,
+        int $expected
+    ) {
+        $this->assertEquals($expected, $this->getBalloonPaymentPercentage($balloon, $loanAmount, $loanTerm));
+    }
+
+    public function balloonPaymentProvider(): iterable
+    {
+        return [
+            '35% for 48mo 0 balloon 40k' => [0, 40000, 48, 35],
+            '50% for 36mo 20000 balloon 40k' => [20000, 40000, 36, 50],
+            '35% for 60mo 16000 balloon 40k' => [16000, 40000, 60, 35],
+        ];
+    }
+
+    /**
+     * @test
+     * @dataProvider bsbNumberFormatProvider
+     */
+    public function it_can_get_bsb_number_format_correctly(string $bsbNumber, bool $isObject, string $loanType, $expected)
+    {
+        if ($isObject) {
+            $this->assertEqualsCanonicalizing($expected, $this->mapBsbNumber($bsbNumber, $loanType));
+        } else {
+            $this->assertSame($expected, $this->mapBsbNumber($bsbNumber, $loanType));
+        }
+    }
+
+    public function bsbNumberFormatProvider(): iterable
+    {
+        return [
+            'Personal Loan' => ['1234567890', true, 'personal', ['inputString' => '1234567890']],
+            'Asset Loan' => ['1234567890', false, 'asset', '1234567890'],
         ];
     }
 }
