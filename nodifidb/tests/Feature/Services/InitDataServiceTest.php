@@ -152,7 +152,7 @@ class InitDataServiceTest extends TenantedTestCase
         $application = FactoryHelpers::factory('applications')->state('consumer-individual')->create();
 
         /** @var \App\Models\Flex\Flow $flow */
-        $flow = Flow::firstWhere('slug', 'b2b-consumer-personal-5');
+        $flow = Flow::firstWhere('slug', config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default'));
         $flowConfig = $flow->configuration($flow->id);
         $flow->update(['config' => $flowConfig]);
 
@@ -185,7 +185,7 @@ class InitDataServiceTest extends TenantedTestCase
         $loan->update(['selected_lender_quote_algorithm_slug' => $selectedLenderQuoteAlgorithmSlug]);
 
         /** @var \App\Models\Flex\Flow $flow */
-        $flow = Flow::firstWhere('slug', 'b2b-consumer-personal-5');
+        $flow = Flow::firstWhere('slug', config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default'));
         $flowConfig = $flow->configuration($flow->id);
         $flow->update(['config' => $flowConfig]);
 
@@ -229,7 +229,7 @@ class InitDataServiceTest extends TenantedTestCase
         $application = FactoryHelpers::factory('applications')->state('consumer-individual')->create();
 
         /** @var \App\Models\Flex\Flow $flow */
-        $flow = Flow::firstWhere('slug', 'b2b-consumer-personal-5');
+        $flow = Flow::firstWhere('slug', config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default'));
         $flowConfig = $flow->configuration($flow->id);
         $flow->update(['config' => $flowConfig]);
 
@@ -259,7 +259,7 @@ class InitDataServiceTest extends TenantedTestCase
         $application = FactoryHelpers::factory('applications')->state('consumer-individual')->create();
 
         /** @var \App\Models\Flex\Flow $flow */
-        $flow = Flow::firstWhere('slug', 'b2b-consumer-personal-5');
+        $flow = Flow::firstWhere('slug', config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default'));
         $flowConfig = $flow->configuration($flow->id);
         $flow->update(['config' => $flowConfig]);
 
@@ -287,7 +287,7 @@ class InitDataServiceTest extends TenantedTestCase
         $application = FactoryHelpers::factory('applications')->state('consumer-individual')->create();
 
         /** @var \App\Models\Flex\Flow $flow */
-        $flow = Flow::firstWhere('slug', 'b2b-consumer-personal-5');
+        $flow = Flow::firstWhere('slug', config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default'));
         $flowConfig = $flow->configuration($flow->id);
         $flow->update(['config' => $flowConfig]);
 
@@ -317,7 +317,7 @@ class InitDataServiceTest extends TenantedTestCase
         $application->loan()->delete();
 
         /** @var \App\Models\Flex\Flow $flow */
-        $flow = Flow::firstWhere('slug', 'b2b-consumer-personal-5');
+        $flow = Flow::firstWhere('slug', config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default'));
         $flowConfig = $flow->configuration($flow->id);
         $flow->update(['config' => $flowConfig]);
 
@@ -333,6 +333,7 @@ class InitDataServiceTest extends TenantedTestCase
                     ],
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')));
+
 
         $this->assertArrayHasKey('data', $response->json('data.0.output.application.data.relationships.loan'));
         $this->assertEmpty($response->json('data.0.output.application.data.relationships.loan.data'));
@@ -368,7 +369,7 @@ class InitDataServiceTest extends TenantedTestCase
         $commitment->terms()->sync([$term->getKey()]);
 
         /** @var \App\Models\Flex\Flow $flow */
-        $flow = Flow::firstWhere('slug', 'b2b-consumer-personal-5');
+        $flow = Flow::firstWhere('slug', config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default'));
         $flowConfig = $flow->configuration($flow->id);
         $flow->update(['config' => $flowConfig]);
 
@@ -395,7 +396,7 @@ class InitDataServiceTest extends TenantedTestCase
         $application = FactoryHelpers::factory('applications')->state('consumer-individual')->create();
 
         /** @var \App\Models\Flex\Flow $flow */
-        $flow = Flow::firstWhere('slug', 'b2b-consumer-personal-5');
+        $flow = Flow::firstWhere('slug', config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default'));
         $flowConfig = $flow->configuration($flow->id);
         $flow->update(['config' => $flowConfig]);
 
@@ -430,7 +431,7 @@ class InitDataServiceTest extends TenantedTestCase
         $application->box()->delete();
 
         /** @var \App\Models\Flex\Flow $flow */
-        $flow = Flow::firstWhere('slug', 'b2b-consumer-personal-5');
+        $flow = Flow::firstWhere('slug', config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default'));
         $flowConfig = $flow->configuration($flow->id);
         $flow->update(['config' => $flowConfig]);
 
@@ -465,7 +466,7 @@ class InitDataServiceTest extends TenantedTestCase
         $box = $application->box;
 
         /** @var \App\Models\Flex\Flow $flow */
-        $flow = Flow::firstWhere('slug', 'b2b-consumer-personal-5');
+        $flow = Flow::firstWhere('slug', config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default'));
         $flowConfig = $flow->configuration($flow->id);
         $flow->update(['config' => $flowConfig]);
 
