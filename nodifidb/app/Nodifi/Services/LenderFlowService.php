@@ -32,8 +32,13 @@ class LenderFlowService extends Service
             'Forbidden Access. You cannot submit this application. You do not own nor have access to this application.'
         );
 
+        abort_if(
+            $this->isRestrictedApplicationType(),
+            Response::HTTP_UNPROCESSABLE_ENTITY,
+            "The selected lender quote algorithm is not associated with a connector type. Using application type '" . $this->application->calculation->application_type . "'."
+        );
 
-        if (! $this->hasLenderCredentials() ||  $this->isRestrictedApplicationType()) {
+        if (! $this->hasLenderCredentials()) {
             return;
         }
 
@@ -85,20 +90,16 @@ class LenderFlowService extends Service
     private function isRestrictedApplicationType() : bool 
     {   
 
-        $isAllowedApplicationType = in_array($this->application->calculation->application_type , [
-            ApplicationType::consumerIndividual()->value,
-            ApplicationType::consumerIndividualNonBorrowingSpouse()->value,  
-        ]);
+        if(in_array($this->application->loan->selected_lender_quote_algorithm_slug, ['nod-asset-plenti','api-personal-plenti'])){
 
-        if ($isAllowedApplicationType && in_array($this->application->loan->selected_lender_quote_algorithm_slug, ['nod-asset-plenti','api-personal-plenti'])) return false;
+            $isAllowedApplicationType = in_array($this->application->calculation->application_type , [
+                ApplicationType::consumerIndividual()->value,
+                ApplicationType::consumerIndividualNonBorrowingSpouse()->value,  
+            ]);
 
+            if (!$isAllowedApplicationType ) return true;
+        }
 
-        $this->responseStatus = Response::HTTP_UNPROCESSABLE_ENTITY;
-        $this->responseData = [
-            'message' => "The selected lender quote algorithm is not associated with a connector type. Using application type '" . $this->application->calculation->application_type . "'.",
-
-        ];
-        
-        return true;
+        return false;
     }
 }
