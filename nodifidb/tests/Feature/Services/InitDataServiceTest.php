@@ -16,6 +16,8 @@ use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\FactoryHelpers;
 use Tests\Concerns\MocksGuzzle;
 use Tests\TenantedTestCase;
+use Illuminate\Support\Facades\Config;
+
 
 /**
  * @group Slow
@@ -439,6 +441,8 @@ class InitDataServiceTest extends TenantedTestCase
         $flow = Flow::firstWhere('slug', config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default'));
         $flowConfig = $flow->configuration($flow->id);
         $flow->update(['config' => $flowConfig]);
+
+        Config::set(['services.box.enabled' => true]);
 
         $response = $this
             ->postJson(route('run-service', 'init-data'), [
