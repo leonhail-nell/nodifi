@@ -90,7 +90,7 @@ class LenderFlowService extends Service
             ApplicationType::consumerIndividualNonBorrowingSpouse()->value,  
         ]);
 
-        if ($isAllowedApplicationType) return false;
+        if ($isAllowedApplicationType && in_array($this->application->loan->selected_lender_quote_algorithm_slug, ['nod-asset-plenti','api-personal-plenti'])) return false;
 
 
         $this->responseStatus = Response::HTTP_UNPROCESSABLE_ENTITY;
