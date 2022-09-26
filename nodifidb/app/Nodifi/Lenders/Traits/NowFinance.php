@@ -61,7 +61,7 @@ trait NowFinance
                 $prefix.'primary_id_type' => $this->getPrimaryIdType($applicant),
                 $prefix.'passport_number' => $applicant->passport_number,
                 $prefix.'passport_expiry_date' => (! empty($applicant->passport_expiry)) ? $applicant->passport_expiry->format('Y-m-d') : '',
-                $prefix.'driver_licence_number' => $applicant->drivers_licence_number,
+                $prefix.'driver_licence_number' => $this->completeDriverLicenseNumber($applicant->drivers_licence_number),
                 $prefix.'licence_cardnumber' => $applicant->drivers_licence_card_number,
                 $prefix.'driver_licence_expires_at' => (! empty($applicant->drivers_licence_expiry)) ? $applicant->drivers_licence_expiry->format('Y-m-d') : '',
                 $prefix.'driver_licence_origin_state_code' => data_get($enums, "state.{$applicant->drivers_licence_state}"),
@@ -338,6 +338,19 @@ trait NowFinance
             return ($repaymentAmount * 52) / 12;
         } elseif ($repaymentFrequency == 'fortnightly') {
             return ($repaymentAmount * 26) / 12;
+        }
+    }
+
+    public function completeDriverLicenseNumber($driverLicenseNumber)
+    {
+        $length = strlen($driverLicenseNumber);
+
+        if ($length >= 10) {
+            
+            return $driverLicenseNumber;
+        } else {
+
+            return str_pad($driverLicenseNumber, 10, 0, STR_PAD_RIGHT);
         }
     }
 }
