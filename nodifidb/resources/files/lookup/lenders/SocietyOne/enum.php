@@ -44,8 +44,8 @@ return [
         'Self-Employed - Sole-Trader' => 'Self Employed',
         'Self-Employed - Company' => 'Self Employed',
         'Self-Employed - Other' => 'Self Employed',
-        'Not Gainfully Employed' => 'Other',
-        'Other Income' => 'Other',
+        'Not Gainfully Employed' => 'Benefits/Pension Other',
+        'Other Income' => 'Benefits/Pension Other',
     ],
 
     'debt_type' => [
