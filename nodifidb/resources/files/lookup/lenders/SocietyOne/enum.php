@@ -41,11 +41,23 @@ return [
         'Part-Time' => 'Part-time',
         'Casual' => 'Casual',
         'Contract' => 'Seasonal',
-        'Self-Employed - Sole-Trader' => 'Self Employed',
-        'Self-Employed - Company' => 'Self Employed',
-        'Self-Employed - Other' => 'Self Employed',
-        'Not Gainfully Employed' => 'Benefits/Pension Other',
-        'Other Income' => 'Benefits/Pension Other',
+        'Self-Employed - Sole-Trader' => 'Self-employed',
+        'Self-Employed - Company' => 'Self-employed',
+        'Self-Employed - Other' => 'Self-employed',
+        'Not Gainfully Employed' => 'Other',
+        'Other Income' => 'Other',
+    ],
+
+    'employment_type' => [
+        'Full-Time' => 'Full-time',
+        'Part-Time' => 'Part-time',
+        'Casual' => 'Casual',
+        'Contract' => 'Contract',
+        'Self-Employed - Sole-Trader' => 'Self-employed',
+        'Self-Employed - Company' => 'Self-employed',
+        'Self-Employed - Other' => 'Self-employed',
+        'Not Gainfully Employed' => 'Unemployed',
+        'Other Income' => 'Self-employed',
     ],
 
     'debt_type' => [
