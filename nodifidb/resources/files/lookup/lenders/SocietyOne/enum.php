@@ -40,6 +40,18 @@ return [
         'Full-Time' => 'Full-time',
         'Part-Time' => 'Part-time',
         'Casual' => 'Casual',
+        'Contract' => 'Seasonal',
+        'Self-Employed - Sole-Trader' => 'Self-employed',
+        'Self-Employed - Company' => 'Self-employed',
+        'Self-Employed - Other' => 'Self-employed',
+        'Not Gainfully Employed' => 'Other',
+        'Other Income' => 'Other',
+    ],
+
+    'employment_type' => [
+        'Full-Time' => 'Full-time',
+        'Part-Time' => 'Part-time',
+        'Casual' => 'Casual',
         'Contract' => 'Contract',
         'Self-Employed - Sole-Trader' => 'Self-employed',
         'Self-Employed - Company' => 'Self-employed',
