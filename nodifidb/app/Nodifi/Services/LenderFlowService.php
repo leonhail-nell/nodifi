@@ -11,6 +11,7 @@ use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator as ValidationValidator;
+use App\Nodifi\Enum\Values\ApplicationType;
 
 class LenderFlowService extends Service
 {
@@ -22,15 +23,17 @@ class LenderFlowService extends Service
 
     protected function runService()
     {
+      
         $this->validate();
-
+        
         abort_unless(
             $this->application->accessible('read'),
             403,
             'Forbidden Access. You cannot submit this application. You do not own nor have access to this application.'
         );
 
-        if (! $this->hasLenderCredentials()) {
+
+        if (! $this->hasLenderCredentials() ||  $this->isRestrictedApplicationType()) {
             return;
         }
 
@@ -77,5 +80,25 @@ class LenderFlowService extends Service
                 'owner.ownedConnectors.type',
             ])
             ->firstWhere('guid', $this->data('application'));
+    }
+
+    private function isRestrictedApplicationType() : bool 
+    {   
+
+        $isAllowedApplicationType = in_array($this->application->calculation->application_type , [
+            ApplicationType::consumerIndividual()->value,
+            ApplicationType::consumerIndividualNonBorrowingSpouse()->value,  
+        ]);
+
+        if ($isAllowedApplicationType) return false;
+
+
+        $this->responseStatus = Response::HTTP_UNPROCESSABLE_ENTITY;
+        $this->responseData = [
+            'message' => "The selected lender quote algorithm is not associated with a connector type. Using application type '" . $this->application->calculation->application_type . "'.",
+
+        ];
+        
+        return true;
     }
 }
