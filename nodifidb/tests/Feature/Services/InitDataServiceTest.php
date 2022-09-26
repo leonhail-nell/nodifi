@@ -353,7 +353,6 @@ class InitDataServiceTest extends TenantedTestCase
             'owner_user_id' => $this->resolveActor('admin')->id
         ]);
 
-    
         
         /** @var \App\Models\Application\Loan $loan */
         $loan = Loan::firstWhere('application_id', $application->id);
