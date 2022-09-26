@@ -349,14 +349,19 @@ class InitDataServiceTest extends TenantedTestCase
     ) {
         $this->seed(TermSeeder::class);
 
-        $application = FactoryHelpers::factory('applications')->state('consumer-individual')->create();
+        $application = FactoryHelpers::factory('applications')->state('consumer-individual')->create([
+            'owner_user_id' => $this->resolveActor('admin')->id
+        ]);
 
+    
+        
         /** @var \App\Models\Application\Loan $loan */
         $loan = Loan::firstWhere('application_id', $application->id);
         $loan->update(['selected_lender_quote_algorithm_slug' => $selectedLenderQuoteAlgorithmSlug]);
 
         /** @var \App\Models\Application\Term $term */
         $term = Term::firstWhere('slug', $termSlug);
+
 
         /** @var \App\Models\Application\Commitment $commitment */
         $commitment = $application->commitments()->save(
@@ -367,6 +372,7 @@ class InitDataServiceTest extends TenantedTestCase
         );
 
         $commitment->terms()->sync([$term->getKey()]);
+
 
         /** @var \App\Models\Flex\Flow $flow */
         $flow = Flow::firstWhere('slug', config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default'));
@@ -505,15 +511,15 @@ class InitDataServiceTest extends TenantedTestCase
 
     public function termGroupProvider(): iterable
     {
-        yield 'Now Finance' => ['api-personal-now-finance', 'now-pl-submission-joint'];
+        yield 'Now Finance' => ['api-personal-now-finance', 'now-pl-submission-individual'];
         yield 'Society One' => ['api-personal-society-one', 'society-pl-submission'];
-        yield 'Plenti' => ['api-personal-plenti', 'plenti-asset-submission'];
+        yield 'Plenti' => ['api-personal-plenti', 'plenti-personal-submission'];
     }
 
     public function termAndTermGroupProvider(): iterable
     {
-        yield 'Now Finance' => ['api-personal-now-finance', 'now-accuracy-002'];
-        yield 'Society One' => ['api-personal-society-one', 'society-privacy-disclosure-001'];
+        yield 'Now Finance' => ['api-personal-now-finance', 'now-accuracy-001'];
+        yield 'Society One' => ['api-personal-society-one', 'society-credit-check-001'];
         yield 'Plenti' => ['api-personal-plenti', 'plenti-privacy-001'];
     }
 }
