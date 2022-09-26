@@ -77,7 +77,7 @@ class RunQuote extends BaseApi
         $termInYearsResidential = $this->getTermYearsCurrentResidential($person->occupancies()->get());
         $termInMonthsEmployment = $this->getTimeInEmploymentMonths($person->incomes()->get());
         $termInYearsEmployment = $this->getTimeInEmploymentYears($person->incomes()->get());
-        $maritalStatus = ($person->marital_status === 'DeFacto') ? 'Defacto' : $person->marital_status;
+        $maritalStatus = $this->enums['marital_status'][$person->marital_status];
         $brokerServiceFee = $this->getOriginationFee($loan->requested_broker_fee);
 
         $this->payload = [

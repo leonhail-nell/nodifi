@@ -84,7 +84,7 @@ class SubmitQuoteApplication extends BaseApi
                 'email' => $person->email,
                 'mobileNumber' => $person->mobile_phone,
                 'visaStatus' => $this->getVisaStatus($person),
-                'relationshipStatus' => $person->marital_status,
+                'relationshipStatus' => $this->enums['marital_status'][$person->marital_status],
                 'dependants' => (string) $person->number_of_dependants ?? '0',
             ],
             'currentAddress' => [

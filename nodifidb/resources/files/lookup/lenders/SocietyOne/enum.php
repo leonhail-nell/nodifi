@@ -99,7 +99,7 @@ return [
 
     'loan_type' => [
         'Unsecured' => 'Unsecured',
-        'Asset Finance' => 'Secured ',
+        'Asset Finance' => 'Secured',
     ],
 
     'terms' => [
@@ -108,6 +108,16 @@ return [
             'electronicCommunicationConsent' => 'society-privacy-disclosure-001',
             'creditCheckConsent' => 'society-credit-check-001',
         ],
+    ],
+
+    'marital_status' => [
+        'Single' => 'Single',
+        'Married' => 'Married',
+        'DeFacto' => 'Defacto',
+        'Separated' => 'Separated',
+        'Divorced' => 'Divorced',
+        'Widowed' => 'Widowed',
+        'Other' => 'Single',
     ],
 
 ];
