@@ -101,7 +101,7 @@ class SubmitQuoteApplication extends BaseApi
             ],
             'employment' => [
                 'occupation' => $income->lender_society_one_occupation ?? null,
-                'employmentType' => data_get($this->enums, "income_type.{$employmentJobStatus}"),
+                'employmentType' => data_get($this->enums, "employment_type.{$employmentJobStatus}"),
                 'currentEmploymentTimeYears' => (int) $this->getNumberOfStay($income->start_date, Carbon::now(), 'y') ?? 0,
                 'currentEmploymentTimeMonths' => (int) $this->getNumberOfStay($income->start_date, Carbon::now(), 'm') ?? 0,
             ],
