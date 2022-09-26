@@ -1,5 +1,6 @@
 {
 	"flow": {
+		"tags": ["b2b", "create"],
 	    "redirect": {
 	      "on-complete-flow": "completed-flows/b2b/on-complete/{flow}/{application}",
 	      "on-request-completed-flow": "completed-flows/b2b/completed/{flow}/{application}"
