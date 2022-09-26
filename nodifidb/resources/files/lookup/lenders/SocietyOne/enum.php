@@ -57,7 +57,7 @@ return [
         'Self-Employed - Company' => 'Self-employed',
         'Self-Employed - Other' => 'Self-employed',
         'Not Gainfully Employed' => 'Unemployed',
-        'Other Income' => 'Self-employed',
+        'Other Income' => '',
     ],
 
     'debt_type' => [
