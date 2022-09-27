@@ -96,10 +96,10 @@ abstract class ApplicationInfoService extends Service
         $totalAssets = $this->getTotalAssetValue($this->application->assets()->has('kind')->get());
         $totalLiabilities = $this->getTotalLiabilities($this->application->liabilities()->has('kind')->get());
         $totalNetPosition = ($totalAssets - $totalLiabilities);
-        $commitment = data_get($this->loan, 'actual_monthly_payments');
+        $commitment = data_get($this->loan, 'actual_monthly_payments') ?? 0;
         $generalExpense = $this->totalMonthlyGeneralExpenses();
         $financialExpense = $this->totalMonthlyFinancialExpenses();
-        $totalSurplus = array_sum($totalIncome) - $financialExpense - $generalExpense - data_get($this->loan, 'actual_monthly_payments');
+        $totalSurplus = array_sum($totalIncome) - $financialExpense - $generalExpense - $commitment;
 
         return [
             'servicing' => [
