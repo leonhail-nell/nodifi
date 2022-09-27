@@ -14,11 +14,11 @@ return [
     'flow_group' => [
         // BID
         'b2b-consumer-personal-bid' => [
-            'default' => 'b2b-consumer-personal-bid-5a',
+            'default' => 'b2b-consumer-personal-bid-5',
         ],
 
         'b2b-consumer-asset-bid' => [
-            'default' => 'b2b-consumer-asset-bid-5a',
+            'default' => 'b2b-consumer-asset-bid-5',
         ],
 
         // B2C
@@ -66,27 +66,27 @@ return [
 
         // B2B
         'b2b-commercial-individual-funding' => [
-            'default' => 'b2b-commercial-individual-funding-5a',
+            'default' => 'b2b-commercial-individual-funding-5',
         ],
 
         'b2b-commercial-individual-asset' => [
-            'default' => 'b2b-commercial-individual-asset-5a',
+            'default' => 'b2b-commercial-individual-asset-5',
         ],
 
         'b2b-commercial-funding' => [
-            'default' => 'b2b-commercial-funding-5a',
+            'default' => 'b2b-commercial-funding-5',
         ],
 
         'b2b-commercial-asset' => [
-            'default' => 'b2b-commercial-asset-5a',
+            'default' => 'b2b-commercial-asset-5',
         ],
 
         'b2b-consumer-personal' => [
-            'default' => 'b2b-consumer-personal-5a',
+            'default' => 'b2b-consumer-personal-5',
         ],
 
         'b2b-consumer-asset' => [
-            'default' => 'b2b-consumer-asset-5a',
+            'default' => 'b2b-consumer-asset-5',
         ],
 
         // LENDER SUBMISSION
