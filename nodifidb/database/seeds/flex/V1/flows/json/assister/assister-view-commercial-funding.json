@@ -1,6 +1,6 @@
 {
 	"flow": {
-		"tags": ["assister"],
+		"tags": ["assister", "view"],
 	    "redirect": {
 			"on-complete-flow": "/{route.group-slug}/assister/applications/{route.application-guid}/snapshot",
   		  	"on-save-and-exit-flow": "/{route.group-slug}/assister/applications/{route.application-guid}/snapshot"
@@ -150,7 +150,7 @@
 											"method":
 											{
 												"side": "client",
-												"name": "flexSaveAndRedirect",
+												"name": "flexRedirect",
 												"arguments": {
 													"url": "{config.flow.redirect.on-save-and-exit-flow}"
 													
@@ -308,7 +308,7 @@
 											"method":
 											{
 												"side": "client",
-												"name": "flexSaveAndRedirect",
+												"name": "flexRedirect",
 												"arguments": {
 													"url": "{config.flow.redirect.on-save-and-exit-flow}"
 													
@@ -466,7 +466,7 @@
 											"method":
 											{
 												"side": "client",
-												"name": "flexSaveAndRedirect",
+												"name": "flexRedirect",
 												"arguments": {
 													"url": "{config.flow.redirect.on-save-and-exit-flow}"
 													
@@ -624,7 +624,7 @@
 											"method":
 											{
 												"side": "client",
-												"name": "flexSaveAndRedirect",
+												"name": "flexRedirect",
 												"arguments": {
 													"url": "{config.flow.redirect.on-save-and-exit-flow}"
 													
@@ -782,7 +782,7 @@
 											"method":
 											{
 												"side": "client",
-												"name": "flexSaveAndRedirect",
+												"name": "flexRedirect",
 												"arguments": {
 													"url": "{config.flow.redirect.on-save-and-exit-flow}"
 													

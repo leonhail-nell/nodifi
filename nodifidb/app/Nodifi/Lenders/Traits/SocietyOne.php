@@ -4,30 +4,11 @@ namespace App\Nodifi\Lenders\Traits;
 
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
+use Carbon\Carbon;
 
 trait SocietyOne
 {
-    public function getCurrentOccupancy($occupancies)
-    {
-        return ProxyHelpers::getCurrentOccupancy($occupancies);
-    }
-
-    public function getCurrentIncome($incomes)
-    {
-        return ProxyHelpers::getCurrentIncome($incomes);
-    }
-
-    public function getTimeInEmploymentMonths($incomes)
-    {
-        return ProxyHelpers::getTimeInEmploymentMonths($incomes);
-    }
-
-    public function getTimeInEmploymentYears($incomes)
-    {
-        $months = $this->getTimeInEmploymentMonths($incomes);
-
-        return $months / 12;
-    }
+    use CommonHelper;
 
     public function getTermMonthsCurrentResidential($occupancies)
     {
@@ -46,11 +27,6 @@ trait SocietyOne
         return ($maritalStatus === 'DeFacto') ? 'Defacto' : $maritalStatus;
     }
 
-    public function getComparisonRate($termInMonths, $monthlyPayment, $amountFinance, $balloon)
-    {
-        return round(ProxyHelpers::RATE($termInMonths, $monthlyPayment, $amountFinance, $balloon) * 12 * 100, 2);
-    }
-
     public function getNonBorrowerSpouse($people)
     {
         foreach ($people as $person) {
@@ -60,46 +36,11 @@ trait SocietyOne
         }
     }
 
-    public function getCurrentAddressOccupancy($occupancies)
+    public function getNumberOfStay(Carbon $startDate, Carbon $endDate, $interval) //* interval - m or y
     {
-        $previousAddress = [];
+        $method = ($interval == 'y') ? 'diffInYears' : 'diffInMonths';
 
-        foreach ($occupancies as $key => $occupancy) {
-            if ($occupancy->occupancy_situation == 'Current') {
-                $address['Current Address'] = $occupancy->address;
-                $address['Current Occupancy'] = $occupancy;
-            } else {
-                $previousAddress[] = [
-                                        'address' => $occupancy->address,
-                                        'date' => $occupancy->start_date->format('Y-m-d'),
-                                        'occupancy' => $occupancy,
-                                    ];
-            }
-        }
-
-        if (! empty($previousAddress)) {
-
-            // $previousAddress = array('2012-11-01', '2014-12-01', '2014-03-31');
-
-            usort($previousAddress, function ($a, $b) {
-                return new \DateTime($a['date']) <=> new \DateTime($b['date']);
-            });
-
-            $mostRecentPrevAddr = end($previousAddress);
-
-            $address['Previous Address'] = $mostRecentPrevAddr['address'];
-            $address['Previous Occupancy'] = $mostRecentPrevAddr['occupancy'];
-        }
-
-        return $address;
-    }
-
-    public function getNumberOfStay($start_date, $end_date, $interval) //* interval - m or y
-    {
-        $start = \Carbon\Carbon::parse(strtotime($start_date));
-        $end = \Carbon\Carbon::parse(strtotime($end_date));
-
-        return $end->diff($start)->format('%'.$interval);
+        return $endDate->{$method}($startDate);
     }
 
     public function sumLivingExpenses($expenses)
@@ -142,7 +83,7 @@ trait SocietyOne
         return $sum;
     }
 
-    public function getSecondaryIncomes($secondaryIncomes, $enum)
+    public function getSecondaryIncomes($secondaryIncomes, $enum, $person)
     {
         $secIncome = [];
 
@@ -150,8 +91,10 @@ trait SocietyOne
 
             // echo $income->employment_job_status; echo "<br>";
 
+            $employmentJobStatus = $this->employmentJobStatusMapping($person, data_get($income, 'employment_job_status'));
+
             $secIncome[] = [
-                'type' =>  $enum['income_type'][$income->employment_job_status] ?? 'Other',
+                'type' =>  data_get($this->enums, "income_type.{$employmentJobStatus}") ?? 'Other',
                 'name' => $income->employer_name ?? 'N/A',
                 'amount' => ! empty($income->net_standard_pay) ? (int) $income->net_standard_pay : (int) $income->investment_income,
                 'frequency' => 'Monthly',

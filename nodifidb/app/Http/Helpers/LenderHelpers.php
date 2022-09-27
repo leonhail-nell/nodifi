@@ -5,7 +5,7 @@ namespace App\Http\Helpers;
 use App\Http\Controllers\EmailController;
 use App\Models\Application\Application;
 use App\Models\Application\Lender;
-use App\Models\Application\Term;
+use Illuminate\Support\Collection;
 
 class LenderHelpers
 {
@@ -31,50 +31,9 @@ class LenderHelpers
         return $enumMapList;
     }
 
-    public static function getTermsPerLender($lender)
+    public static function getCommitmentTerms(Collection $committedTerms, array $termSlugs): array
     {
-        $terms = Term::all();
-        $lenderTerms = [];
-
-        foreach ($terms as $key => $term) {
-            $termGroup = $term->termGroups;
-
-            foreach ($termGroup as $key => $tg) {
-                if (isset($tg->slug) && (strpos($tg->slug, strtolower($lender)) !== false)) {
-                    $lenderTerms[] = $term->slug;
-                }
-            }
-        }
-
-        return $lenderTerms;
-    }
-
-    public static function getCommitedTermPerLender($commitments, $lenderTerms)
-    {
-        if (! empty($commitments)) {
-            foreach ($commitments as $key => $commitment) {
-                $terms = $commitment->terms;
-
-                if (! empty($terms)) {
-                    foreach ($terms as $key => $t) {
-                        if (in_array($t->slug, $lenderTerms)) {
-                            $termList[] = $t->slug;
-                        }
-                    }
-                }
-            }
-
-            return $termList ?? [];
-        }
-    }
-
-    public static function getCommitment($commitedTerms, $termSlug)
-    {
-        if (in_array($termSlug, $commitedTerms)) {
-            return true;
-        }
-
-        return false;
+        return collect($termSlugs)->map(fn (string $slug) => $committedTerms->contains($slug))->toArray();
     }
 
     public static function getApplicationURL(Application $application)
@@ -91,9 +50,8 @@ class LenderHelpers
         $nodifiURL = self::getApplicationURL($data['application']);
 
         $emailData = [
-                'to' => ['joy.tapar@nodifi.com.au', 'vianca.aquino@nodifi.com.au', 'chris.sims@nodifi.com.au'],
-                // 'cc' => ['joy.tapar@nodifi.com.au', 'vianca.aquino@nodifi.com.au'],
-                'subject' => ucfirst(config('app.env')).' - '.$lenderName.' Internal Error',
+                'to' => config('mail.to.web_dev_support.address'),
+                'subject' => ucfirst(config('app.env')).' - '.$lenderName.' Lender Submission Error',
                 'body' =>  ['url' => $nodifiURL, 'application-id' => $data['application']->id, 'api-endpoint' => $data['api-endpoint'], 'error-message' => $data['error-message'], 'request-payload' => $data['request-payload']],
                 'template' => 'emails/templates/bits/error-lender-api',
             ];

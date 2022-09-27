@@ -1,7 +1,9 @@
 <?php
 
 use App\Providers\CollectionServiceProvider;
+use App\Providers\TenantEncryptionProvider;
 use App\Providers\GoogleDriveServiceProvider;
+
 
 return [
 
@@ -213,6 +215,7 @@ return [
         App\Providers\ValidationServiceProvider::class,
         App\Providers\DataDogProvider::class,
         CollectionServiceProvider::class,
+        TenantEncryptionProvider::class,
         GoogleDriveServiceProvider::class,
 
     ],

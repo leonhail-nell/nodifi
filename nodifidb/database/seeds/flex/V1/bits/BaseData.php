@@ -147,6 +147,7 @@ class BaseData
         ['name' => 'QuoteResult6'],
         ['name' => 'AppSummary1'],
         ['name' => 'StepHeader3'],
+        ['name' => 'AppResubmitter1'],
     ];
 
     // !! IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE SUBSCRIPTIONS ARRAY.
@@ -194,6 +195,9 @@ class BaseData
         ['side' => 'client', 'name' => 'flexSaveAndRedirectAndUpdateParentStepStatus'],
         ['side' => 'server', 'name' => 'b2bEnableSubmit'],
         ['side' => 'client', 'name' => 'flexEditFlow'],
+        ['side' => 'server', 'name' => 'applicationTarget'],
+        ['side' => 'client', 'name' => 'flexHideIfApplicationIsLocked'],
+
     ];
 
     // !! IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE METHOD TYPES ARRAY.
@@ -208,6 +212,9 @@ class BaseData
         ['name' => 'invite'],
         ['name' => 'lender-submission'],
         ['name' => 'assister'],
+        ['name' => 'create'],
+        ['name' => 'view'],
+        ['name' => 'edit'],
     ];
 
     public static function getConstants()
