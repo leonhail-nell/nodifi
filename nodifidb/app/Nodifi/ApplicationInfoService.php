@@ -97,16 +97,16 @@ abstract class ApplicationInfoService extends Service
         $totalLiabilities = $this->getTotalLiabilities($this->application->liabilities()->has('kind')->get());
         $totalNetPosition = ($totalAssets - $totalLiabilities);
         $commitment = data_get($this->loan, 'actual_monthly_payments');
-        $generalExpense = bcmul(1, $this->totalMonthlyGeneralExpenses(), 2);
-        $financialExpense = bcmul(1, $this->totalMonthlyFinancialExpenses(), 2);
+        $generalExpense = $this->totalMonthlyGeneralExpenses();
+        $financialExpense = $this->totalMonthlyFinancialExpenses();
         $totalSurplus = array_sum($totalIncome) - $financialExpense - $generalExpense - data_get($this->loan, 'actual_monthly_payments');
 
         return [
             'servicing' => [
                 'total-income' => $totalIncome,
                 'total-expenses' => [
-                    'general-expense' => $generalExpense,
-                    'financial-expense' => $financialExpense,
+                    'general-expense' => bcmul(1, $generalExpense, 2),
+                    'financial-expense' => bcmul(1, $financialExpense, 2),
                 ],
                 'commitment' => bcmul(1, $commitment, 2),
                 'total-surplus' => bcmul(1, $totalSurplus, 2),
