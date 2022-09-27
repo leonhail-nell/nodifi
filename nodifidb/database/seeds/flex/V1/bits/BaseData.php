@@ -212,6 +212,9 @@ class BaseData
         ['name' => 'invite'],
         ['name' => 'lender-submission'],
         ['name' => 'assister'],
+        ['name' => 'create'],
+        ['name' => 'view'],
+        ['name' => 'edit'],
     ];
 
     public static function getConstants()
