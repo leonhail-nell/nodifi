@@ -21,7 +21,7 @@ class SubmitQuoteApplication extends BaseApi
 
     protected function runLender()
     {
-        try {
+        // try {
             $this->setPayload();
 
             $this->setRequest();
@@ -29,9 +29,12 @@ class SubmitQuoteApplication extends BaseApi
             $response = $this->post($this->request, $this->endpoint);
 
             return json_decode($response, true);
-        } catch (Exception $exception) {
-            $this->failed(DataHelpers::makePrettyException($exception));
-        }
+
+        // } catch (Exception $exception) {
+
+            // $this->failed(DataHelpers::makePrettyException($exception));
+
+        // }
     }
 
     protected function setRequest()
