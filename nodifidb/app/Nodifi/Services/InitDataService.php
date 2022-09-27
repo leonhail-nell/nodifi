@@ -530,8 +530,8 @@ class InitDataService extends Service
     {
         $config = config('nodifi-api-service-init-data');
         
-        if(empty($lenderSelected =  $this->application->loan->selected_lender_quote_algorithm_slug)) return null;
-        if(empty($lender = Lender::fromQuoteAlgorithmSlug($lenderSelected)->slug)) return null;
+        if(empty($lenderSelected =  $this->application->loan->selected_lender_quote_algorithm_slug ?? null)) return null;
+        if(empty($lenderSelected) || empty($lender = Lender::fromQuoteAlgorithmSlug($lenderSelected)->slug)) return null;
 
 
         if($this->isIndividual()) {
