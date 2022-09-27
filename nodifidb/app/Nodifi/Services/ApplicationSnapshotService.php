@@ -18,7 +18,10 @@ class ApplicationSnapshotService extends ApplicationInfoService
         $this->responseData = [
             'data' => array_merge(
                 $this->otherDetails(), [
-                    'partner-selection' => $this->getSelectionInfo('quoted'),
+                    'partner-selection' => array_merge(
+                        ['quoted-lender-selected' => $this->loan->selected_lender_quote_algorithm_slug],
+                        $this->getSelectionInfo('quoted')
+                    ),
                     'actual-selection' => $this->getSelectionInfo('actual'),
                 ]
             ),
@@ -65,7 +68,7 @@ class ApplicationSnapshotService extends ApplicationInfoService
 
         if ($prefix == 'quoted') {
             array_shift($fields);
-            $fields = array_merge(['quoted-lender-selected', 'requested-required-loan-amount'], $fields);
+            $fields = array_merge(['requested-required-loan-amount'], $fields);
         } else {
             $fields = array_merge(['selected-lender-quote-algorithm-slug'], $fields);
         }
