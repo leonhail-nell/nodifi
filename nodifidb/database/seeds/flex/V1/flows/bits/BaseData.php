@@ -857,49 +857,6 @@ class BaseData
             'config' => 'assister/assister-edit-consumer-asset-bid.json',
         ],
 
-
-        // B2B WITH CONDITIONAL FLOW
-        [
-            'slug' => 'b2b-consumer-personal-5a',
-            'description' => 'B2B full application for consumer personal loans with app owner info in sidebar. Added conditional step state for all submit step',
-            'config' => 'b2b/b2b-consumer-personal-5.json',
-        ],
-        [
-            'slug' => 'b2b-consumer-asset-5a',
-            'description' => 'B2B full application for consumer asset loans with app owner info in sidebar. Added conditional step state for all submit step',
-            'config' => 'b2b/b2b-consumer-asset-5a.json',
-        ],
-        [
-            'slug' => 'b2b-commercial-asset-5a',
-            'description' => 'B2B full application for commercial asset loans with app owner info in sidebar.  Added conditional step state for all submit step',
-            'config' => 'b2b/b2b-commercial-asset-5a.json',
-        ],
-        [
-            'slug' => 'b2b-commercial-funding-5a',
-            'description' => 'B2B full application for commercial funding loans with app owner info in sidebar. Added conditional step state for all submit step',
-            'config' => 'b2b/b2b-commercial-funding-5a.json',
-        ],
-        [
-            'slug' => 'b2b-commercial-individual-asset-5a',
-            'description' => 'B2B full application for commercial individual asset loans with app owner info in sidebar. Added conditional step state for all submit step',
-            'config' => 'b2b/b2b-commercial-individual-asset-5a.json',
-        ],
-        [
-            'slug' => 'b2b-commercial-individual-funding-5a',
-            'description' => 'B2B full application for commercial individual funding loans with app owner info in sidebar. Added conditional step state for all submit step',
-            'config' => 'b2b/b2b-commercial-individual-funding-5a.json',
-        ],
-        [
-            'slug' => 'b2b-consumer-asset-bid-5a',
-            'description' => 'B2B full application for consumer asset bid loans with app owner info in sidebar. Added conditional step state for all submit step',
-            'config' => 'b2b/b2b-consumer-asset-bid-5a.json',
-        ],
-        [
-            'slug' => 'b2b-consumer-personal-bid-5a',
-            'description' => 'B2B full application for consumer personal bid loans with app owner info in sidebar.',
-            'config' => 'b2b/b2b-consumer-personal-bid-5a.json',
-        ],
-
         // B2B View Flows
         [
             'slug' => 'b2b-view-consumer-asset',
@@ -981,3 +938,45 @@ class BaseData
         [
             'slug' => 'b2b-edit-consumer-asset-bid',
             'description' => 'B2B full application for consumer asset loans (BID). MyApps Version',
+            'config' => 'b2b/b2b-edit-consumer-asset-bid.json',
+        ],
+
+        // lender submission 3 flows
+        // this flow was added as part of a refactoring after NC was corrected url parsing logic
+        // and the Button2 update that made this button's method and aruguments dynamic done in this PR
+        // https://bitbucket.org/pgadevs/dat/pull-requests/148/flx-8633-lender-flows
+        // branch: FLX-8633-lender-flows
+        // BUT this may not work with some of the work Paul and Felix have done on in this PR
+        // PR https://bitbucket.org/pgadevs/dat/pull-requests/144/flx-8568-lender-submission-flows
+        // branch: FLX-8568-lender-submission-flows
+        // I have merged that branch in, I will now work through as a finished feature branch and make any
+        // further corrections, if needed. 
+        // In short, we wont use my version of the lender-submission-society-one-3 flow, but I am leaving it here 
+        // commented out for context, and possibly somethign I will past code from and from Paul and Felxix' version
+        // of the -3 lender flows into a resovled -4 lender flow set. Once all inconcisistencies are resolved, 
+        // I will come back and clean this up.
+        // For now, my version of the flow has been renamed to "lender-submission-society-one-3-rename-for-merge-conflict-prevention"
+        // and is no longer being seeded (although NC will have the functionality for the string parsing and dynamic Button2 component)
+        // anyway, as mentioned, I'll clean this all up when I have resovled the 2 contributions (bother have now been merged into this branch (my-apps-p2-epic))
+        // [
+        //     'slug' => 'lender-submission-society-one-3',
+        //     'description' => 'Lender submission flows for society-one lender. Navigation agnostic to user type (supports sequences originating from assister, b2b, or any b2c flows).',
+        //     'config' => 'common/lender-submission-society-one-3.json',
+        // ],
+
+
+
+        // FLX-7138
+        // [
+        //     'slug' => 'b2c-consumer-asset-5-person-1',
+        //     'description' => 'B2C full application for consumer asset loans person 1 w/ parent flow.',
+        //     'config' => 'b2c/b2c-consumer-asset-5-person-1.json',
+        //     'parent-flow-id' => '',
+        // ],
+    ];
+
+    public static function flows()
+    {
+        return self::FLOWS;
+    }
+}
