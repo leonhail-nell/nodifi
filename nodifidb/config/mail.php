@@ -215,6 +215,14 @@ return [
             ]),
             'name' => 'Devs',
         ],
+
+        'product_owner' => [
+            'address' => [
+                'elliot.bloem@nodifi.com.au',
+                'aidan.evans@nodifi.com.au',
+            ],
+            'name' => 'Product Owner',
+        ],
     ],
 
     'bcc' => [
