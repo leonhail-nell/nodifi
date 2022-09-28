@@ -113,34 +113,24 @@ return [
 
     'mortgage_current_balance' => ['Mortgage - Investment', 'Mortgage - Owner Occupied'],
     
-    'access_seeker_authorisation' => [
-        'individual' => 'now-access-001',
-        'joint'      => 'now-access-002'
+    'terms' => [
+        'personal' => [
+            'individual' =>[
+                'access_seeker_authorisation' => 'now-access-001',
+                'accuracy_acknowledgement' => 'now-accuracy-001',
+                'privacy_consent_provided' => 'now-privacy-001',
+                'discretionary_expenses_acknowledgement' => 'now-discretionary-expenses-001',
+                'electronic_communication_acknowledgement' => 'now-electronic-communication-001',
+                'equifax_ve_acknowledgement' => 'now-equifax-verification-exchange-001',
+            ],
+            'joint' => [
+                'access_seeker_authorisation' => 'now-access-002',
+                'accuracy_acknowledgement' => 'now-accuracy-002',
+                'privacy_consent_provided' => 'now-privacy-002',
+                'discretionary_expenses_acknowledgement' => 'now-discretionary-expenses-002',
+                'electronic_communication_acknowledgement' => 'now-electronic-communication-002',
+                'equifax_ve_acknowledgement' => 'now-equifax-verification-exchange-002',
+            ],
+        ],
     ],
-    
-    'accuracy_acknowledgement' => [
-        'individual' => 'now-accuracy-001',
-        'joint'      => 'now-accuracy-002'
-    ],
-    
-    'privacy_consent_provided' => [
-        'individual' => 'now-privacy-001',
-        'joint'      => 'now-privacy-002'
-    ],
-    
-    'discretionary_expenses_acknowledgement' => [
-        'individual' => 'now-discretionary-expenses-001',
-        'joint'      => 'now-discretionary-expenses-002'
-    ],
-    
-    'electronic_communication_acknowledgement' => [
-        'individual' => 'now-electronic-communication-001',
-        'joint'      => 'now-electronic-communication-002'
-    ],
-    
-    'equifax_ve_acknowledgement' => [
-        'individual' => 'now-equifax-verification-exchange-001',
-        'joint'      => 'now-equifax-verification-exchange-002'
-    ],
-
 ];

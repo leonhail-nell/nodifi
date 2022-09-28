@@ -1,6 +1,6 @@
 {
 	"flow": {
-		"tags": ["b2b"],
+		"tags": ["b2b", "view"],
 	    "redirect": {
 		  "on-complete-flow": "/{route.group-slug}/my-apps/submitted",
   		  "on-save-and-exit-flow": "/{route.group-slug}/my-apps/submitted"

@@ -2,24 +2,24 @@
 
 namespace App\Nodifi\Lenders;
 
-use RuntimeException;
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Date;
-use Illuminate\Support\Facades\Config;
-use Illuminate\Support\Facades\App;
-use Illuminate\Contracts\Support\Arrayable;
-use GuzzleHttp\Client;
-use Exception;
-use App\Nodifi\Facades\NodifiData;
-use App\Nodifi\Enum\Values\LenderSubmissionStatus;
-use App\Nodifi\Enum\Values\ApplicationStatus;
-use App\Nodifi\Enum\Values\ApplicationStage;
-use App\Models\Application\LenderSubmission;
-use App\Models\Application\Lender;
-use App\Models\Application\Application;
-use App\Http\Helpers\LenderHelpers;
 use App\Http\Controllers\EmailController;
+use App\Http\Helpers\LenderHelpers;
+use App\Models\Application\Application;
+use App\Models\Application\Lender;
+use App\Models\Application\LenderSubmission;
+use App\Nodifi\Enum\Values\ApplicationStage;
+use App\Nodifi\Enum\Values\ApplicationStatus;
+use App\Nodifi\Enum\Values\LenderSubmissionStatus;
+use App\Nodifi\Facades\NodifiData;
+use Exception;
+use GuzzleHttp\Client;
+use Illuminate\Contracts\Support\Arrayable;
+use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Facades\Date;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Validator;
+use RuntimeException;
 
 abstract class BaseApi
 {
@@ -102,7 +102,7 @@ abstract class BaseApi
             ]);
         }
 
-        if (! app()->isLocal() ) {
+        if (! app()->isLocal()) {
             $this->sendNotification($this->endpoint, $reason);
         }
 
@@ -138,16 +138,15 @@ abstract class BaseApi
      */
     protected function setApiUrl(): void
     {
-        if(blank($this->url = Config::get('services.'.strtolower(str_replace(' ', '-', $this->lender->name)).'.url'))){
-            
-            $this->failed("API URL is not yet configured.");
-            
+        if (blank($this->url = Config::get('services.'.strtolower(str_replace(' ', '-', $this->lender->name)).'.url'))) {
+            $this->failed('API URL is not yet configured.');
+
             throw new RuntimeException(
                 "Failed to submit application {$this->application->guid} to lender {$this->lenderSlug}. Reason: `API URL is not yet configured`."
             );
         }
     }
-    
+
     protected function post($request, $endpoint)
     {
         $client = App::make(Client::class);
@@ -173,9 +172,7 @@ abstract class BaseApi
             $response = $client->request('POST', $url, $request);
             $response = $response->getBody()->getContents();
         } catch (Exception $exception) {
-            
             if (! app()->isLocal() && in_array($endpoint, $this->notifyEndpoints)) {
-
                 $this->sendNotification($endpoint, $exception->getMessage(), $request);
             }
 
@@ -256,27 +253,17 @@ abstract class BaseApi
             'application' => $this->application,
             'api-endpoint' => $endpoint,
             'error-message' => $message,
-            'request-payload' => data_get($request, 'body')
+            'request-payload' => data_get($request, 'body'),
         ];
 
         LenderHelpers::sendErrorEmailNotif($data, $this->lender->name);
     }
 
-    public function commit($commitments, $slug)
+    protected function commit(Application $application, string $termGroupSlug, array $termSlugs): array
     {
-        if (! is_null($commitments)) {
-            foreach ($commitments as $key => $commitment) {
-                $terms = $commitment->terms;
+        $committedTermSlugs = $application->getCommittedTermsFromGroupSlug($termGroupSlug);
 
-                foreach ($terms as $key => $term) {
-                    if ($term->slug == $slug) {
-                        return true;
-                    }
-                }
-            }
-        }
-
-        return false;
+        return LenderHelpers::getCommitmentTerms($committedTermSlugs, $termSlugs);
     }
 
     private function updateApplication()

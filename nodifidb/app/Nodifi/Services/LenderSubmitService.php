@@ -108,7 +108,7 @@ class LenderSubmitService extends ApplicationSubmitService
             $this->application->loan->selected_lender_quote_algorithm_slug
         );
 
-        if (empty($lenderSubmission)) {
+        if (empty($lenderSubmission) || empty($lenderSubmission->status)) {
             return;
         }
 

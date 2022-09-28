@@ -8,7 +8,6 @@ use App\Nodifi\Lenders\Credentials\Credentials;
 use App\Nodifi\Lenders\Traits\SocietyOne;
 use Carbon\Carbon;
 use Exception;
-use Illuminate\Support\Facades\Log;
 
 //* This class is a pre-requisite of SocietyOne/SubmitApplication class
 
@@ -18,25 +17,21 @@ class SubmitQuoteApplication extends BaseApi
 
     private $request;
     public string $endpoint = 'get-quote';
+    private string $termGroup = 'society-pl-submission';
 
     protected function runLender()
     {
         try {
-           
             $this->setPayload();
-            
+
             $this->setRequest();
 
             $response = $this->post($this->request, $this->endpoint);
 
             return json_decode($response, true);
-            
         } catch (Exception $exception) {
-            
             $this->failed(DataHelpers::makePrettyException($exception));
-
         }
-
     }
 
     protected function setRequest()
@@ -62,15 +57,13 @@ class SubmitQuoteApplication extends BaseApi
         $loan = $application->loan;
         $person = $application->getPrimaryPerson();
 
-        // * Terms and Conditions -------------------------------------
-        $commitments = $application->commitments;
-
         // * Financial Objects -------------------------------------
 
         $occupancies = $person->occupancies;
         $incomes = $person->incomes;
         $income = $this->getCurrentIncome($incomes);
         $address = $this->getCurrentAddressOccupancy($occupancies);
+        $employmentJobStatus = $this->employmentJobStatusMapping($person, data_get($income, 'employment_job_status'));
 
         //* hardcoded some values to skip the credit check
 
@@ -79,7 +72,7 @@ class SubmitQuoteApplication extends BaseApi
             'loan' => [
                 'amount' => (int) $loan->requested_required_loan_amount,
                 'purpose' => $this->enums['purpose'][$loan->personal_loan_reason] ?? null,
-                'term' => $this->mapTerms($loan->requested_term_months),
+                'term' => $this->mapTerms(data_get($loan, 'quoted_term_months')),
                 'repaymentFrequency' => $loan->requested_payment_frequency ?? 'Monthly',
                 'brokerServiceFee' => (int) $loan->requested_broker_fee, //* max is $990, FE should add validation to this before allowing the user to submit app
             ],
@@ -91,8 +84,8 @@ class SubmitQuoteApplication extends BaseApi
                 'email' => $person->email,
                 'mobileNumber' => $person->mobile_phone,
                 'visaStatus' => $this->getVisaStatus($person),
-                'relationshipStatus' => $person->marital_status,
-                'dependants' => ''.$person->number_of_dependants.'' ?? '0',
+                'relationshipStatus' => $this->enums['marital_status'][$person->marital_status],
+                'dependants' => (string) $person->number_of_dependants ?? '0',
             ],
             'currentAddress' => [
                 'unitNumber' => null,
@@ -103,20 +96,26 @@ class SubmitQuoteApplication extends BaseApi
                 'state' => $this->isLocal ? 'NSW' : $this->enums['state'][$address['Current Address']->state] ?? $address['Current Address']->state,
                 'postCode' => $this->isLocal ? '2177' : $address['Current Address']->postcode,
                 'residenceType' => $this->enums['residence_type'][$address['Current Occupancy']->residential_situation],
-                'timeAtAddressMonths' => (int) $this->getNumberOfStay($address['Current Occupancy']->start_date, Carbon::now()->format('Y-m-d'), 'm') ?? 0,
-                'timeAtAddressYears' => (int) $this->getNumberOfStay($address['Current Occupancy']->start_date, Carbon::now()->format('Y-m-d'), 'y') ?? 0,
+                'timeAtAddressMonths' => (int) $this->getNumberOfStay($address['Current Occupancy']->start_date, Carbon::now(), 'm') ?? 0,
+                'timeAtAddressYears' => (int) $this->getNumberOfStay($address['Current Occupancy']->start_date, Carbon::now(), 'y') ?? 0,
             ],
             'employment' => [
                 'occupation' => $income->lender_society_one_occupation ?? null,
-                'employmentType' => $this->enums['income_type'][$income->employment_job_status],
-                'currentEmploymentTimeYears' => (int) $this->getNumberOfStay($income->start_date, Carbon::now()->format('Y-m-d'), 'y') ?? 0,
-                'currentEmploymentTimeMonths' => (int) $this->getNumberOfStay($income->start_date, Carbon::now()->format('Y-m-d'), 'm') ?? 0,
+                'employmentType' => data_get($this->enums, "employment_type.{$employmentJobStatus}"),
+                'currentEmploymentTimeYears' => (int) $this->getNumberOfStay($income->start_date, Carbon::now(), 'y') ?? 0,
+                'currentEmploymentTimeMonths' => (int) $this->getNumberOfStay($income->start_date, Carbon::now(), 'm') ?? 0,
             ],
         ];
 
-        foreach ($this->enums['terms']['personal'] as $key => $term) {
-            $this->payload['termsAndConditions'][$key] = $this->commit($commitments, $term);
-        }
+        data_fill(
+            $this->payload,
+            'termsAndConditions',
+            $this->commit(
+                $application,
+                $this->termGroup,
+                data_get($this->enums, "terms.{$this->loanType}")
+            )
+        );
 
         if (isset($address['Previous Address'])) {
             $previousAddress = [
@@ -129,7 +128,7 @@ class SubmitQuoteApplication extends BaseApi
                 'state' => $this->enums['state'][$address['Previous Address']->state] ?? $address['Previous Address']->state,
                 'postCode' => $address['Previous Address']->postcode,
                 'residenceType' => $this->enums['residence_type'][$address['Previous Occupancy']->residential_situation],
-                'timeAtAddressMonths' => (int) $this->getNumberOfStay($address['Previous Occupancy']->start_date, Carbon::now()->format('Y-m-d'), 'm'),
+                'timeAtAddressMonths' => (int) $this->getNumberOfStay($address['Previous Occupancy']->start_date, Carbon::now(), 'm'),
                 'timeAtAddressYears' => (int) $this->getNumberOfStay($address['Previous Occupancy']->start_date, $address['Current Occupancy']->start_date, 'y'),
             ];
 

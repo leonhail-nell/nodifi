@@ -20,21 +20,23 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
 
     protected function runLender()
     {
-        //* Call the SubmitQuoteApplication to get the applicationId
-        $quote = new SubmitQuoteApplication($this->application, $this->lenderSlug);
-        $quoteResponse = $quote->runLender();
+        try {
 
-        if (isset($quoteResponse['quoteRequest']['applicationId'])) {
-            $this->applicationId = $quoteResponse['quoteRequest']['applicationId'];
+            //* Call the SubmitQuoteApplication to get the applicationId
+            $quote = new SubmitQuoteApplication($this->application, $this->lenderSlug);
+            $quoteResponse = $quote->runLender();
+
+            if (blank(data_get($quoteResponse, 'quoteRequest.applicationId'))) {
+                $this->failed(json_encode(data_get($quoteResponse, 'error')));
+
+                return;
+            }
+
+            $this->applicationId = data_get($quoteResponse, 'quoteRequest.applicationId');
 
             Log::info('Society One Application Id '.$this->applicationId);
-        } else {
-            return;
-        }
 
-        //* Run the SubmitApplication
-        try {
-           
+            //* Run the SubmitApplication
             $this->setPayload();
 
             $this->setRequest();
@@ -43,15 +45,16 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
 
             $response = json_decode($response, true);
 
+            if (blank($this->applicationId)) {
+                $this->failed(json_encode(data_get($response, 'error')));
+
+                return;
+            }
+
             $this->saveResponse($response, data_get($response, 'application.applicationId'));
-            
         } catch (Exception $exception) {
-
             $this->failed(DataHelpers::makePrettyException($exception), $exception);
-
         }
-
-        
     }
 
     protected function setRequest()
@@ -107,25 +110,26 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
         $totalLivingExpenses = (int) $this->sumLivingExpenses($expenses) ?? 0;
 
         $secondaryIncomes = $incomes->where('income_situation', 'Secondary');
+        $employmentJobStatus = $this->employmentJobStatusMapping($person, data_get($income, 'employment_job_status'));
 
         $this->payload = [
 
             'quote' => [
                 'applicationId' => $this->applicationId,
                 'amount' => (int) $loan->requested_required_loan_amount,
-                'term' => $this->mapTerms($loan->requested_term_months),
+                'term' => $this->mapTerms(data_get($loan, 'quoted_term_months')),
                 'repaymentFrequency' => $loan->requested_payment_frequency ?? 'Monthly',
                 'loanType' => $this->enums['loan_type'][$loan->loan_type],
                 'brokerServiceFee' => (int) $loan->requested_broker_fee,
             ],
             'primaryIncome' => [
-                'type' => $this->enums['income_type'][$income->employment_job_status],
+                'type' => data_get($this->enums, "income_type.{$employmentJobStatus}"),
                 'name' => $income->employer_name ?? 'N/A',
-                'amount' => (int) $this->sumMonthlyNetIncome($incomes) ?? 0,
+                'amount' => $this->netMonthlyAmountMapping($application) ?? 0,
                 'frequency' => 'Monthly',
                 'partnerIncome' => ($spouse != null) ? (int) $this->sumMonthlyNetIncome($spouseIncomes) : 0,
             ],
-            'additionalIncome' => $this->getSecondaryIncomes($secondaryIncomes, $this->enums),
+            'additionalIncome' => $this->getSecondaryIncomes($secondaryIncomes, $this->enums, $person),
             'debts' => $this->mapDebts($liabilities, $this->enums),
             'expenses' => [
                 'rentAmount' => (int) $this->sumRental($expenses) ?? 0,

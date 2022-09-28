@@ -254,7 +254,7 @@ class CredentialsTest extends TenantedTestCase
             ['partner-id' => 'the-personal-partner-id'],
             [
                 'partner_id' => 'the-personal-partner-id',
-                'experience' => 'Personal',
+                'experience' => 'PersonalLoanBroker',
             ],
         ];
 
@@ -297,7 +297,7 @@ class CredentialsTest extends TenantedTestCase
             PlentiPersonal::class,
             'plenti',
             ['partner-personal-id' => 'the partner personal id'],
-            ['partner-id' => 'the partner personal id', 'experience' => 'Personal'],
+            ['partner-id' => 'the partner personal id', 'experience' => 'PersonalLoanBroker'],
         ];
 
         yield 'Society One' => [

@@ -8,13 +8,11 @@ use App\Nodifi\Lenders\Contracts\SubmitsApplications;
 use App\Nodifi\Lenders\Credentials\Credentials;
 use App\Nodifi\Lenders\Traits\NowFinance;
 use Exception;
+use Illuminate\Support\Arr;
 
 class SubmitApplication extends BaseApi implements SubmitsApplications
 {
     use NowFinance;
-
-    const NOW_FINANCE_INDIVIDUAL_SLUG = 'now-pl-submission-individual';
-    const NOW_FINANCE_JOINT_SLUG = 'now-pl-submission-joint';
 
     public string $endpoint = 'customerApplicationSubmission';
     private $income;
@@ -23,11 +21,12 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
     private $occupancies;
     private $liabilities;
     private $expenses;
-    private $isJointApplication;
     private $customerId;
     private $hash;
-    private $commitments;
     private $appType;
+    private $termGroup = 'now-pl-submission-';
+    private $termSlugs;
+    private $committedTermSlugs;
 
     protected function runLender()
     {
@@ -39,29 +38,47 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
             $this->applicants = $application->people()->has('parentParts')->get();
             $this->liabilities = $application->liabilities()->get();
             $this->expenses = $application->expenses()->get();
-            $this->commitments = $application->commitments;
             $this->appType = ($this->calculation->application_type == 'Consumer - Joint') ? 'joint' : 'individual';
+            $this->termGroup = "{$this->termGroup}{$this->appType}";
+            $this->termSlugs = data_get($this->enums, "terms.{$this->loanType}.{$this->appType}");
 
             //run access Seeker
             $accessSeeker = new AccessSeeker($application, $this->enums);
-            $this->payload = $accessSeeker->setPayload();
-            $this->payload['access_seeker_authorisation'] = $this->commit($this->commitments, $this->enums['access_seeker_authorisation'][$this->appType]);
+            $this->payload = array_merge(
+                $accessSeeker->setPayload(),
+                $this->commit(
+                    $application,
+                    $this->termGroup,
+                    Arr::only($this->termSlugs, 'access_seeker_authorisation')
+                )
+            );
+
             $this->setRequest();
-            $response = $this->post($this->request, $accessSeeker->endpoint);
 
-            $accessSeeker = json_decode($response, true);
+            $accessSeekerResponse = $this->post($this->request, $accessSeeker->endpoint);
 
-            $this->customerId = $accessSeeker['data']['customerId'];
-            $this->hash = $accessSeeker['data']['hash'];
+            $responseArr = json_decode($accessSeekerResponse, true);
+
+            $this->customerId = data_get($responseArr, 'data.customerId');
+            $this->hash = data_get($responseArr, 'data.hash');
 
             //run Submit app
             $this->setPayload();
             $this->setRequest();
 
             $response = $this->post($this->request, $this->endpoint);
-            $response = json_decode($response, true);
+            $finalResponse = json_decode($response, true);
+            
+            if(blank(data_get($finalResponse, 'data.pcr_id'))){
+                $this->failed(json_encode($finalResponse));
+                
+                return;
+            }
 
-            $this->saveResponse($response, data_get($response, 'data.pcr_id'));
+            $this->saveResponse(
+                $finalResponse,
+                data_get($finalResponse, 'data.pcr_id')
+            );
         } catch (Exception $exception) {
             $this->failed(DataHelpers::makePrettyException($exception), $exception);
         }
@@ -69,6 +86,8 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
 
     protected function setPayload()
     {
+        $application = $this->data();
+
         $accommodationPayedByPartner = 0;
         $livingExpensesPayedByPartner = 0;
 
@@ -84,21 +103,19 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
 
         $livingExpensesPayedByPartner = (! empty($primaryApplicantExp->lender_now_finance_living_expenses_payed_by_partner)) ? $primaryApplicantExp->lender_now_finance_living_expenses_payed_by_partner : 0;
 
+        $termsAndConditions = $this->commit(
+            $application,
+            $this->termGroup,
+            Arr::except($this->termSlugs, 'access_seeker_authorisation')
+        );
+
         $this->payload = array_merge($applicantEmployerDetails, $livingExpensesDetails, $accomodationExpensesDetails, [
             'customer_id'=> ''.$this->customerId,
             'hash'=> ''.$this->hash,
-
-            'accuracy_acknowledgement'=> $this->commit($this->commitments, $this->enums['accuracy_acknowledgement'][$this->appType]),
-            'privacy_consent_provided'=> $this->commit($this->commitments, $this->enums['privacy_consent_provided'][$this->appType]),
-            'discretionary_expenses_acknowledgement'=> $this->commit($this->commitments, $this->enums['discretionary_expenses_acknowledgement'][$this->appType]),
-            'electronic_communication_acknowledgement'=> $this->commit($this->commitments, $this->enums['electronic_communication_acknowledgement'][$this->appType]),
-            // "equifax_ve_acknowledgement"=> $this->commit($this->commitments, $this->enums['equifax_ve_acknowledgement'][$this->appType]),
-            'equifax_ve_acknowledgement'=> false,
-
-            'partner_employed'=> $primaryApplicantInc->lender_now_finance_partner_employed,
+            'partner_employed'=> (data_get($primaryApplicantInc, 'lender_now_finance_partner_employed') == 'Yes') ? 1 : 0,
             'accommodations_payed_by_partner'=> $accommodationPayedByPartner,
             'living_expenses_payed_by_partner'=> $livingExpensesPayedByPartner,
-        ]);
+        ], $termsAndConditions);
     }
 
     protected function setRequest()
