@@ -7,7 +7,7 @@
 		<div class="item-content">
 
 			<h4>Description</h4>
-			<p>The Assiter Submit service can submit an application directly to the assister. </p>
+			<p>The Assiter Submit service can submit an application directly to the assister. <br/><br/> It will also push data to <b>Saleforce</b> if the form is completed to all <b>all</b> flows that triggers this service but for <b>B2C</b>, only flows with <b>Invite</b> tag and the application has <b>Tick N Flick</b> lead.</p>
 			{{-- <p style="margin-bottom: 20px;">
 				<strong>NOTE :</strong> This service will submit applications to lenders in one of two ways:
 				<ul>
