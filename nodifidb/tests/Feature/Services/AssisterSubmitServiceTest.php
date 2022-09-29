@@ -151,6 +151,34 @@ class AssisterSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
+    public function it_disallows_submitting_to_assister_for_b2c_invite_flows_when_not_from_tick_n_flick()
+    {
+        Bus::fake(FlowCompleted::class);
+        Event::fake(TriggeredService::class);
+
+        $application = FactoryHelpers::factory('applications')->states([
+            'with-flowStatuses-invite-flow-tag',
+            'with-tick-n-flick'
+        ])->create();
+        
+        // dd($application->leads->first());
+        // dd($application->flowStatuses->first()->flow->tags->first()->toArray());
+
+        $this
+            ->postJson(route('run-service', 'assister-submit'), [
+                'data' => [
+                    'application' => $application->guid,
+                    'assister' => 'nodifi-referral-hub',
+                    'flow' => $application->flowStatuses->first()->flow->slug,
+                ],
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertStatus(422);
+
+        Event::assertNotDispatched(TriggeredService::class);
+        Bus::assertNotDispatched(FlowCompleted::class);
+    }
+
+    /** @test */
     public function it_does_create_a_new_assister_submission()
     {
         Bus::fake(FlowCompleted::class);
