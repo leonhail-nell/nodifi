@@ -152,13 +152,12 @@ abstract class BaseApi
         $client = App::make(Client::class);
         $url = $this->url.'/'.$endpoint;
 
-        // * email sent to chris
-        if (app()->environment('dev') && in_array($endpoint, $this->notifyEndpoints)) {
+        if (! app()->isLocal() && in_array($endpoint, $this->notifyEndpoints)) {
+            
             $nodifiURL = LenderHelpers::getApplicationURL($this->application);
 
             $emailData = [
-                'to' => 'chris.sims@nodifi.com.au',
-                'cc' => ['joy.tapar@nodifi.com.au', 'vianca.aquino@nodifi.com.au'],
+                'to' => array_merge(config('mail.to.web_dev_support.address'), config('mail.to.product_owner.address')),
                 'subject' => ucfirst(config('app.env')).' - '.$this->lender->name.' JSON Request',
                 'body' =>  ['url'=> $nodifiURL, 'body' =>  $request['body']],
                 'template' => 'emails/templates/bits/any',
@@ -169,9 +168,12 @@ abstract class BaseApi
         }
 
         try {
+
             $response = $client->request('POST', $url, $request);
             $response = $response->getBody()->getContents();
+
         } catch (Exception $exception) {
+
             if (! app()->isLocal() && in_array($endpoint, $this->notifyEndpoints)) {
                 $this->sendNotification($endpoint, $exception->getMessage(), $request);
             }
@@ -249,6 +251,8 @@ abstract class BaseApi
 
     private function sendNotification(string $endpoint, string $message, array $request = []) : void
     {
+        if(blank($message) || $message == "null") return;
+
         $data = [
             'application' => $this->application,
             'api-endpoint' => $endpoint,
