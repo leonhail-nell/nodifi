@@ -162,7 +162,7 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
                     'bsb' => $this->mapBsbNumber($bsbNumber, $this->loanType),
                 ],
                 'broker' => [
-                    'brokerEmail' => $this->setBrokerEmail($broker),
+                    'brokerEmail' => config('services.plenti.email'),
                     'brokerageAmount' => data_get($loan, 'requested_broker_fee') ?? 0,
                     'rateDiscount' => $this->getDiscountRate(data_get($loan, 'customer_discount_rate') ?? 0),
                 ],
@@ -210,20 +210,7 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
 
         data_fill($this->payload, 'Application.termsAndConditions', $termsAndConditions);
     }
-
-    private function setBrokerEmail($broker)
-    {
-        if($this->isLocal){
-
-            return 'carol.he+positivelending2@plenti.com.au' ;
-
-        }else{
-
-            return $this->application->target->isAssister() ? 'daniel.adams@positivelendingsolutions.com.au' : $broker->email;
-
-        }
-    }
-
+    
     private function sampleResponse()
     {
         return [
