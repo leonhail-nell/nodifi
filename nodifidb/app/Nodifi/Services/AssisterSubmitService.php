@@ -55,9 +55,7 @@ class AssisterSubmitService extends ApplicationSubmitService
         if ($this->shouldSetTargetOnly()) {
             return;
         }
-
-// dd($this->hasTickNFlick());
-
+        
         abort_if(
             $this->isInviteFlow() && !$this->hasTickNFlick(),
             422,
