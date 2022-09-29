@@ -3,7 +3,7 @@
 namespace App\Nodifi\Lixi\Actions;
 
 use App\Events\Application\Created;
-use Event;
+use Illuminate\Support\Facades\Event;
 
 class BroadcastsCreation extends LixiAction
 {
