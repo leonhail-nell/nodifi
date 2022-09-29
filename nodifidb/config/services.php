@@ -100,6 +100,7 @@ return [
         'mode' => env('PLENTI_MODE', 'development'),
         'partner-personal-id' => env('PLENTI_PERSONAL_PARTNER_ID'),
         'partner-asset-id' => env('PLENTI_ASSET_PARTNER_ID'),
+        'email' => env('PLENTI_EMAIL'),
     ],
 
     'now-finance' => [
