@@ -10,15 +10,12 @@ trait B2bEnableSubmitMethod
 
     protected function b2bEnableSubmit()
     {
-        // FLX-8798 ND - Deploy ND Phase 4 - Deployment 2 (ND Update and NC Phase 4)
-        //
-        // Uncomment out the below code, and test
-        //
-        // /** @var \App\Models\Application\Application */
-        // $application    = $this->app;
-        // if (!optional($application->target)->isAssister()) {
-        //     return false;
-        // }
+
+        /** @var \App\Models\Application\Application */
+        $application    = $this->app;
+        if (!optional($application->target)->isAssister()) {
+            return false;
+        }
 
         $hasHybridOptions = false;
         $tenant = getCurrentTenantSubDomain();

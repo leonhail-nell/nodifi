@@ -3,12 +3,15 @@
 namespace Tests\Feature\Services;
 
 use App\Events\Services\TriggeredService;
+use App\Models\Application\Application;
 use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
 use App\Nodifi\Lenders\Credentials\Exceptions\CredentialsException;
 use App\Nodifi\Lenders\Credentials\NowFinance\Personal as NowFinancePersonal;
 use App\Nodifi\Lenders\Credentials\Plenti\Personal as PlentiPersonal;
 use App\Nodifi\Lenders\Credentials\SocietyOne\Personal as SocietyOnePersonal;
+use App\Nodifi\Service;
+use App\Nodifi\Services\CalculateService;
 use Illuminate\Support\Facades\Event;
 use Laravel\Passport\Passport;
 use Tests\Concerns\FactoryHelpers;
@@ -26,7 +29,7 @@ class LenderFlowServiceTest extends TenantedTestCase
     public function it_resolves_the_application_lender_flow_when_credentials_exist(
         string $credentialClass,
         array $settings,
-        string $state,
+        string $lender,
         string $connectorType,
         string $flow
     ) {
@@ -36,8 +39,10 @@ class LenderFlowServiceTest extends TenantedTestCase
         $application = FactoryHelpers::factory('applications')->states([
             'owned',
             'target-lender',
-            $state,
+            'consumer-individual'
         ])->create();
+
+        $this->updateToPersonalLoanAndLender($application, $lender);
 
         tap($application->owner->ownedConnectors()->create([
             'active' => true,
@@ -74,8 +79,10 @@ class LenderFlowServiceTest extends TenantedTestCase
         $application = FactoryHelpers::factory('applications')->states([
             'owned',
             'target-lender',
-            'with-loan-selected-lender-now-finance',
+            'consumer-individual'
         ])->create();
+
+        $this->updateToPersonalLoanAndLender($application, 'api-personal-now-finance');
 
         tap($application->owner->ownedConnectors()->create([
             'active' => false,
@@ -129,8 +136,10 @@ class LenderFlowServiceTest extends TenantedTestCase
         $application = FactoryHelpers::factory('applications')->states([
             'owned',
             'target-lender',
-            'with-loan-selected-lender-now-finance',
+            'consumer-individual'
         ])->create();
+
+        $this->updateToPersonalLoanAndLender($application, 'api-personal-now-finance');
 
         Passport::actingAs($this->resolveActor('admin'));
 
@@ -158,13 +167,10 @@ class LenderFlowServiceTest extends TenantedTestCase
         $application = FactoryHelpers::factory('applications')->states([
             'owned',
             'target-lender',
+            'consumer-individual'
         ])->create();
 
-        $application->loan()->save(
-            FactoryHelpers::factory('loans')->make([
-                'selected_lender_quote_algorithm_slug' => null,
-            ])
-        );
+        $this->updateToPersonalLoanAndLender($application, null);
 
         Passport::actingAs($this->resolveActor('admin'));
 
@@ -192,17 +198,14 @@ class LenderFlowServiceTest extends TenantedTestCase
         $application = FactoryHelpers::factory('applications')->states([
             'owned',
             'target-lender',
+            'consumer-individual'
         ])->create();
 
         FactoryHelpers::factory('lender-quote-algorithms')->create([
             'slug' => 'definitely-exists-without-connector-type',
         ]);
 
-        $application->loan()->save(
-            FactoryHelpers::factory('loans')->make([
-                'selected_lender_quote_algorithm_slug' => 'definitely-exists-without-connector-type',
-            ])
-        );
+        $this->updateToPersonalLoanAndLender($application, 'definitely-exists-without-connector-type');
 
         Passport::actingAs($this->resolveActor('admin'));
 
@@ -255,7 +258,7 @@ class LenderFlowServiceTest extends TenantedTestCase
         yield 'Now Finance' => [
             NowFinancePersonal::class,
             ['token-key' => 'connector token key'],
-            'with-loan-selected-lender-now-finance',
+            'api-personal-now-finance',
             'connector-submission-personal-now-finance',
             'lender-submission-now-finance',
         ];
@@ -263,7 +266,7 @@ class LenderFlowServiceTest extends TenantedTestCase
         yield 'Plenti - Personal' => [
             PlentiPersonal::class,
             ['partner-id' => 'connector partner personal id'],
-            'with-loan-selected-lender-plenti-personal',
+            'api-personal-plenti',
             'connector-submission-personal-plenti',
             'lender-submission-plenti',
         ];
@@ -271,9 +274,25 @@ class LenderFlowServiceTest extends TenantedTestCase
         yield 'Society One' => [
             SocietyOnePersonal::class,
             ['aggregator-id' => 'connector aggregator id', 'broker-id' => 'connector broker id', 'api-key' => 'connector api key'],
-            'with-loan-selected-lender-society-one',
+            'api-personal-society-one',
             'connector-submission-personal-society-one',
             'lender-submission-society-one',
         ];
+    }
+
+    private function updateToPersonalLoanAndLender(Application $application, ?string $lender) : void
+    {
+        $application->loan->update([
+            'loan_type' => 'Unsecured',
+            'selected_lender_quote_algorithm_slug' => $lender
+        ]);
+
+        Service::$routeName = 'calculate';
+
+        (new CalculateService([
+            'data' => [
+                'application-id' => $application->id,
+            ],
+        ], false))->run();
     }
 }

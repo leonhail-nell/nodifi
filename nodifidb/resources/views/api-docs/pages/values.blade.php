@@ -45,6 +45,12 @@
 										<td><span class="values-mapping-list">{{ $mappingList }} <br> <b>Note:</b> This field is conditional on the <code>asset-type</code> field's value. See <a href='http://nodifi.dat.test/api/docs/v1/service-quote#conditionally-required-attributes' target='_self'>Conditionally Required Attributes</a> under <strong>Services >> Quote</strong> for details.</span></td>
 										<td><a class="btn btn-tertiary values-mapping-link" href="http://nodifi.dat.test/api/docs/v1/service-quote#conditionally-required-attributes">Go to List</a></td>
 									</tr>
+								@elseif($picklist == 'lender_quote_algorithm_slugs')
+									<tr>
+										<td><span class="values-mapping-field"><code>{{ $field }}</code></span></td>
+										<td><span class="values-mapping-list">{{ $mappingList }}</td>
+										<td><a class="btn btn-tertiary values-mapping-link" href="http://nodifi.dat.test/api/docs/v1/resource-lender-quote-algorithms" target="_blank">Go to List</a></td>
+									</tr>
 								@else
 									<tr>
 										<td><span class="values-mapping-field"><code>{{ $field }}</code></span></td>

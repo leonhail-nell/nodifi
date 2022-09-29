@@ -93,13 +93,13 @@ final class ApplicationSnapshotServiceTest extends ApplicationInfoServiceTest
             ->json('data.actual-selection');
 
         $this->assertEqualsCanonicalizing([
-            'selected-lender-quote-algorithm-slug' => 'nod-asset-angle',
             'actual-required-loan-amount' => '35000.00',
             'actual-term-months' => 60,
             'actual-monthly-payments' => '29000.00',
             'actual-balloon' => '2000.00',
             'actual-broker-commission-inc-gst' => '1654.00',
             'actual-broker-fee' => '990.00',
+            'actual-lender-quote-algorithm-slug' => 'nod-asset-angle',
             'actual-total-commission' => '2644.00',
         ], $actualSelection);
     }
@@ -144,13 +144,13 @@ final class ApplicationSnapshotServiceTest extends ApplicationInfoServiceTest
         ], data_get($response, 'partner-selection'));
 
         $this->assertEqualsCanonicalizing([
-            'selected-lender-quote-algorithm-slug' => 'nod-asset-angle',
             'actual-required-loan-amount' => '35000.00',
             'actual-term-months' => 60,
             'actual-monthly-payments' => '29000.00',
             'actual-balloon' => '2000.00',
             'actual-broker-commission-inc-gst' => '1654.00',
             'actual-broker-fee' => '990.00',
+            'actual-lender-quote-algorithm-slug' => 'nod-asset-angle',
             'actual-total-commission' => '2644.00',
           ], data_get($response, 'actual-selection'));
     }
