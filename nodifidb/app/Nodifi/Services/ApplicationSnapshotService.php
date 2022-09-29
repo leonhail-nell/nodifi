@@ -70,7 +70,7 @@ class ApplicationSnapshotService extends ApplicationInfoService
             array_shift($fields);
             $fields = array_merge(['requested-required-loan-amount'], $fields);
         } else {
-            $fields = array_merge(['selected-lender-quote-algorithm-slug'], $fields);
+            $fields = array_merge(['actual-lender-quote-algorithm-slug'], $fields);
         }
 
         return array_merge(

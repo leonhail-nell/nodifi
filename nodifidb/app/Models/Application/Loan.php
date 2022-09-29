@@ -65,6 +65,7 @@ class Loan extends Model
         'other_lender_name',
         'actual_partner_split',
         'actual_total_amount_financed',
+        'actual_lender_quote_algorithm_slug',
     ];
 
     /**
@@ -139,6 +140,7 @@ class Loan extends Model
         'other_lender_name'                                => 'string',
         'actual_partner_split'                             => 'double',
         'actual_total_amount_financed'                     => 'double',
+        'actual_lender_quote_algorithm_slug'               => 'string',
         'created_at'                                       => 'datetime',
         'updated_at'                                       => 'datetime',
     ];
