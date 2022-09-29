@@ -3,10 +3,12 @@
 namespace App\Nodifi\Lenders\Traits;
 
 use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
-use Carbon\Carbon;
+use Illuminate\Support\Collection;
 
 trait NowFinance
 {
+    use CommonHelper;
+
     public function getOriginationFeeCriteria($amount)
     {
         switch ($amount) {
@@ -33,12 +35,10 @@ trait NowFinance
         }
     }
 
-    public function getApplicantDetails($applicants, $enums)
+    public function getApplicantDetails(Collection $applicants, array $enums)
     {
-        $applicantDetails = [];
-        $ctr = 0;
-        foreach ($applicants as $applicant) {
-            $prefix = ($ctr > 0) ? 'partner_' : '';
+        return $applicants->map(function ($applicant) use ($enums) {
+            $prefix = (! $applicant->isPrimaryApplicant()) ? 'partner_' : '';
 
             $occupancies = $applicant->occupancies()->get()->sortByDesc('start_date');
             $curr_occupancy = $this->getCurrentOccupancy($applicant->occupancies()->get());
@@ -49,30 +49,26 @@ trait NowFinance
                 $prefix.'first_name' => $applicant->first_name,
                 $prefix.'middle_name' => $applicant->middle_name,
                 $prefix.'last_name' => $applicant->last_name,
-                $prefix.'dob' => Carbon::createFromFormat('Y-m-d H:i:s', $applicant->date_of_birth)->format('Y-m-d'),
-                $prefix.'gender' => $enums['gender'][$applicant->gender],
+                $prefix.'dob' => $applicant->date_of_birth->format('Y-m-d'),
+                $prefix.'gender' => data_get($enums, "gender.{$applicant->gender}"),
                 $prefix.'mobile_phone' => $applicant->mobile_phone,
                 $prefix.'email' => $applicant->email,
 
-                $prefix.'residential_status' => $enums['residential_status'][$curr_occupancy->residential_situation],
-                $prefix.'marital_status' => $enums['marital_status'][$applicant->marital_status],
+                $prefix.'residential_status' => data_get($enums, "residential_status.{$curr_occupancy->residential_situation}"),
+                $prefix.'marital_status' => data_get($enums, "marital_status.{$applicant->marital_status}"),
                 $prefix.'dependents' => $applicant->number_of_dependants,
-                $prefix.'employment_status' => $enums['employment_status'][$curr_income->employment_job_status],
+                $prefix.'employment_status' => data_get($enums, "employment_status.{$curr_income->employment_job_status}") ?? 'other',
                 $prefix.'primary_id_type' => $this->getPrimaryIdType($applicant),
                 $prefix.'passport_number' => $applicant->passport_number,
-                $prefix.'passport_expiry_date' => (! empty($applicant->passport_expiry)) ? Carbon::createFromFormat('Y-m-d H:i:s', $applicant->passport_expiry)->format('Y-m-d') : '',
-                $prefix.'driver_licence_number' => $applicant->drivers_licence_number,
-                $prefix.'licence_cardnumber' => $applicant->drivers_licence_number,
-                $prefix.'driver_licence_expires_at' => (! empty($applicant->drivers_licence_expiry)) ? Carbon::createFromFormat('Y-m-d H:i:s', $applicant->drivers_licence_expiry)->format('Y-m-d') : '',
-                $prefix.'driver_licence_origin_state_code' => $enums['state'][$applicant->drivers_licence_state],
+                $prefix.'passport_expiry_date' => (! empty($applicant->passport_expiry)) ? $applicant->passport_expiry->format('Y-m-d') : '',
+                $prefix.'driver_licence_number' => strlen($applicant->drivers_licence_number) >= 10 ? $applicant->drivers_licence_number : str_pad($applicant->drivers_licence_number, 10, 0, STR_PAD_RIGHT) ?? '0000000000',
+                $prefix.'licence_cardnumber' => $applicant->drivers_licence_card_number,
+                $prefix.'driver_licence_expires_at' => (! empty($applicant->drivers_licence_expiry)) ? $applicant->drivers_licence_expiry->format('Y-m-d') : '',
+                $prefix.'driver_licence_origin_state_code' => data_get($enums, "state.{$applicant->drivers_licence_state}"),
             ];
 
-            $applicantDetails = array_merge($applicantDetails, $details, $addresses);
-
-            $ctr++;
-        }
-
-        return $applicantDetails;
+            return array_merge($details, $addresses);
+        })->collapse()->toArray();
     }
 
     public function getNumberOfDebts($loan_purpose, $liabilities)
@@ -126,20 +122,10 @@ trait NowFinance
         return $applicantEmployerDetails;
     }
 
-    public function getCurrentOccupancy($occupancies)
-    {
-        return ProxyHelpers::getCurrentOccupancy($occupancies);
-    }
-
-    public function getCurrentIncome($incomes)
-    {
-        return ProxyHelpers::getCurrentIncome($incomes);
-    }
-
     public function getDurationMonths($incomes, $situation)
     {
         if ($situation == 'current') {
-            return floor(ProxyHelpers::getTimeInEmploymentMonths($incomes));
+            return floor($this->getTimeInEmploymentMonths($incomes));
         } else {
             return floor(ProxyHelpers::getTimeInPreviousEmploymentMonths($incomes));
         }
@@ -150,7 +136,7 @@ trait NowFinance
         $details[$prefix.'other_income_after_tax'] = 0;
 
         foreach ($incomes as $income) {
-            $employmentStatus = $enums['employment_status'][$income->employment_job_status];
+            $employmentStatus = data_get($enums, "employment_status.{$income->employment_job_status}") ?? 'other';
             $situation = ($income->income_situation == 'Previous') ? 'previous_' : '';
 
             if ($employmentStatus == 'other') {

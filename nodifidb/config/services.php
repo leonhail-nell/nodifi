@@ -107,4 +107,12 @@ return [
         'url' => env('NOWFINANCE_URL'),
         'token-key' => env('NOWFINANCE_TOKEN_KEY'),
     ],
+
+    'google' => [
+        'broker-bible' => [
+            'client_id' => env('BROKER_BIBLE_GOOGLE_DRIVE_CLIENT_ID'),
+            'client_secret' => env('BROKER_BIBLE_GOOGLE_DRIVE_CLIENT_SECRET'),
+            'refresh_token' => env('BROKER_BIBLE_GOOGLE_DRIVE_REFRESH_TOKEN'),
+        ],
+    ],
 ];

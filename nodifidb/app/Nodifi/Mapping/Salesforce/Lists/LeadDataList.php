@@ -214,7 +214,8 @@ class LeadDataList
 
         // $isTickNFlick = $this->app->leads()->where('form', "Tick n Flick")->exists();
         // $nod_submission_type = ($isTickNFlick) ? "Lead" : "Full Application";
-        $isPMC = $this->app->leads()->form(Form::priceMyCar())->exists();
+        $otherLeadSource = $this->getLeadSource();
+       // $isPMC = $this->app->leads()->form(Form::priceMyCar())->exists();
         $nod_submission_type = Helpers::setSubmissionType($this->app);
 
         $commitments = $this->app->commitments()->get();
@@ -233,7 +234,7 @@ class LeadDataList
             'Requested_Payment_Frequency__c'    =>      $attributes['requested-payment-frequency'],
             'Channel__c'                        =>      $this->channel,
             'Partition__c'                      =>      $this->partition,
-            'NODIFI_Submission_Type__c'         =>      ($this->partition == 'Nodifi' && ! $isPMC) ? $nod_submission_type : null,
+            'NODIFI_Submission_Type__c'         =>      ($this->partition == 'Nodifi' && is_null($otherLeadSource)) ? $nod_submission_type : null,
             'Is_FullApp__c'                     =>      ($nod_submission_type == 'Full Application' || $this->app->hybrid_tnf) ? true : false,
             'Is_Hybrid_TnF__c'                  =>      $this->app->hybrid_tnf ? true : false,
             'RecordTypeId'                      =>      Helpers::getLeadRecordType($attributes['loan-type']),
@@ -252,7 +253,7 @@ class LeadDataList
             'Balloon_Requested__c'              =>      $attributes['quoted-balloon'],
             'Mentioned_Rate__c'                 =>      $attributes['quoted-customer-rate'],
             'Scenario__c'                       =>      data_get($this->sub->external_data, 'sf-scenario'),
-            'LeadSource'                        =>      $isPMC ? 'Price My Car' : null,
+            'LeadSource'                        =>      $otherLeadSource,
             'Accepted_Nodifi_Terms__c'          =>      $terms,
 
         ];
@@ -302,5 +303,13 @@ class LeadDataList
         }
 
         return $terms;
+    }
+
+    private function getLeadSource() {
+        if ($this->app->leads()->form(Form::priceMyCar())->exists()) return FORM::priceMyCar()->value;
+        if ($this->app->leads()->form(Form::leadify())->exists()) return FORM::leadify()->value;
+        if ($this->app->leads()->form(Form::carBuyers())->exists()) return FORM::carBuyers()->value;
+
+        return null;
     }
 }

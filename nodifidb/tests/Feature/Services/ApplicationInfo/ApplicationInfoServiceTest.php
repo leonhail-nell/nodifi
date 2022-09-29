@@ -55,7 +55,7 @@ abstract class ApplicationInfoServiceTest extends TenantedTestCase
         $this->assertSame('13000.00', data_get($servicing, 'total-expenses.financial-expense'));
 
         $this->assertSame('29000.00', data_get($servicing, 'commitment'));
-        $this->assertSame('157641.00', data_get($servicing, 'total-surplus'));
+        $this->assertSame('137781.00', data_get($servicing, 'total-surplus'));
 
         $this->assertSame('182098.00', data_get($assetPosition, 'total-assets'));
         $this->assertSame('109000.00', data_get($assetPosition, 'total-liabilities'));

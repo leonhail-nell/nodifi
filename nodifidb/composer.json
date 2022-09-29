@@ -16,6 +16,7 @@
         "doctrine/dbal": "^2.10",
         "fideloper/proxy": "^4.0",
         "fruitcake/laravel-cors": "^2.0",
+        "google/apiclient": "^2.12",
         "kitetail/zttp": "^0.6.0",
         "laravel/envoy": "^2.8",
         "laravel/framework": "6.*",

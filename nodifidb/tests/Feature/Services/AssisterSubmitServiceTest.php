@@ -151,6 +151,61 @@ class AssisterSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
+    public function it_disallows_submitting_to_assister_for_b2c_invite_flows_when_not_from_tick_n_flick()
+    {
+        Bus::fake(FlowCompleted::class);
+        Event::fake(TriggeredService::class);
+
+        $application = FactoryHelpers::factory('applications')->states([
+            'with-flowStatuses-invite-flow-tag',
+        ])->create();
+        
+        // dd($application->leads->first());
+        // dd($application->flowStatuses->first()->flow->tags->first()->toArray());
+
+        $this
+            ->postJson(route('run-service', 'assister-submit'), [
+                'data' => [
+                    'application' => $application->guid,
+                    'assister' => 'nodifi-referral-hub',
+                    'flow' => $application->flowStatuses->first()->flow->slug,
+                ],
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertStatus(422);
+
+        Event::assertNotDispatched(TriggeredService::class);
+        Bus::assertNotDispatched(FlowCompleted::class);
+    }
+
+    /** @test */
+    public function it_allows_submitting_to_assister_for_b2c_invite_flows_when_is_from_tick_n_flick()
+    {
+        Bus::fake(FlowCompleted::class);
+        Event::fake(TriggeredService::class);
+
+        $application = FactoryHelpers::factory('applications')->states([
+            'with-flowStatuses-invite-flow-tag',
+            'with-tick-n-flick'
+        ])->create();
+        
+        // dd($application->leads->first());
+        // dd($application->flowStatuses->first()->flow->tags->first()->toArray());
+
+        $this
+            ->postJson(route('run-service', 'assister-submit'), [
+                'data' => [
+                    'application' => $application->guid,
+                    'assister' => 'nodifi-referral-hub',
+                    'flow' => $application->flowStatuses->first()->flow->slug,
+                ],
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertStatus(200);
+
+        Event::assertDispatched(TriggeredService::class);
+        Bus::assertDispatched(FlowCompleted::class);
+    }
+
+    /** @test */
     public function it_does_create_a_new_assister_submission()
     {
         Bus::fake(FlowCompleted::class);
@@ -614,14 +669,10 @@ class AssisterSubmitServiceTest extends TenantedTestCase
                     'flow' => $application->flowStatuses->first()->flow->slug,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertOk();
+            ->assertStatus(422);
 
         $this->assertEquals(1, $application->assisterSubmissions()->active()->count());
 
-        Event::assertDispatched(TriggeredService::class, function (TriggeredService $e) use ($application) {
-            return $e->eventName === 'run.assisterSubmit'
-                && $e->application->is($application);
-        });
         Bus::assertNotDispatched(FlowCompleted::class);
 
         tap($application->fresh(), function (Application $application) {
@@ -651,20 +702,16 @@ class AssisterSubmitServiceTest extends TenantedTestCase
                     'flow' => $application->flowStatuses->first()->flow->slug,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertOk();
+            ->assertStatus(422);
 
         $this->assertTrue($application->assisterSubmissions()->active()->doesntExist());
 
-        Event::assertDispatched(TriggeredService::class, function (TriggeredService $e) use ($application) {
-            return $e->eventName === 'run.assisterSubmit'
-                && $e->application->is($application);
-        });
         Bus::assertNotDispatched(FlowCompleted::class);
 
         tap($application->fresh(), function (Application $application) {
             EnumAssertions::assertSameEnum(ApplicationTarget::assister(), $application->target);
-            EnumAssertions::assertSameEnum(ApplicationStage::applicationReview(), $application->stage);
             EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
+            EnumAssertions::assertSameEnum(ApplicationStage::active(), $application->stage);
         });
     }
 
@@ -870,7 +917,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
                 'data' => [
                     'application' => $application->guid,
                     'assister' => 'nodifi-referral-hub',
-                    'flow' => substr($application->flowStatuses->first()->flow->slug,0,1),
+                    'flow' => substr($application->flowStatuses->first()->flow->slug, 0, 1),
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk();

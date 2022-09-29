@@ -7,6 +7,9 @@ use Resources;
 use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
+/**
+ * @group FAM
+ */
 class RelationshipsTest extends TenantedTestCase
 {
     /**
