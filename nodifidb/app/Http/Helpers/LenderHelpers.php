@@ -49,10 +49,8 @@ class LenderHelpers
     {
         $nodifiURL = self::getApplicationURL($data['application']);
 
-        $recipients = array_merge(config('mail.to.web_dev_support.address'), config('mail.to.product_owner.address'));
-
         $emailData = [
-                'to' => $recipients,
+                'to' => array_merge(config('mail.to.web_dev_support.address'), config('mail.to.product_owner.address')),
                 'subject' => ucfirst(config('app.env')).' - '.$lenderName.' Lender Submission Error',
                 'body' =>  ['url' => $nodifiURL, 'application-id' => $data['application']->id, 'api-endpoint' => $data['api-endpoint'], 'error-message' => $data['error-message'], 'request-payload' => $data['request-payload']],
                 'template' => 'emails/templates/bits/error-lender-api',
