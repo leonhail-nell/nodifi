@@ -55,7 +55,7 @@ class AssisterSubmitService extends ApplicationSubmitService
         if ($this->shouldSetTargetOnly()) {
             return;
         }
-        
+
         abort_if(
             $this->isInviteFlow() && !$this->hasTickNFlick(),
             422,
@@ -147,10 +147,10 @@ class AssisterSubmitService extends ApplicationSubmitService
     private function isInviteFlow() {
 
         $flow = Flow::where('slug', $this->data('data.flow'))->first();
-        
+
         if ($flow) {
             return optional($flow->tags->where('name', 'invite')->first())->exists();
-        } 
+        }
 
         return false;
     }

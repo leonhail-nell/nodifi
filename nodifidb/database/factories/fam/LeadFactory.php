@@ -70,6 +70,24 @@ $factory->state(Lead::class, 'start-quote', fn () => [
     'form' => 'Start Quote',
 ]);
 
+$factory->state(Lead::class, 'without-address', fn () => [
+    'person_1_address_1_street_number' => null,
+    'person_1_address_1_street_name' => null,
+    'person_1_address_1_street_type' => null,
+    'person_1_address_1_suburb' => null,
+    'person_1_address_1_state' => null,
+    'person_1_address_1_postcode' => null,
+    'person_1_address_1_country' => null,
+]);
+
+$factory->state(Lead::class, 'with-purchase-fields', fn () => [
+    'purchase_1_nvic' => 'Test',
+    'purchase_1_year_of_manufacture' => '2020',
+    'purchase_1_make' => 'Test',
+    'purchase_1_model' => 'Test',
+    'purchase_1_variant' => 'Test'
+]); 
+
 $factory
     ->state(Lead::class, 'null', [])
     ->afterMakingState(Lead::class, 'null', function (Lead $lead) {

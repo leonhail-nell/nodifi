@@ -256,7 +256,7 @@ class LeadExpandService extends Service
 
     private function hasLeadAddressFields($lead)
     {
-        return $this->checkAvailableFields(self::LEAD_PURCHASE_FIELDS, $lead) == count(self::LEAD_ADDRESS_FIELDS);
+        return $this->checkAvailableFields(self::LEAD_ADDRESS_FIELDS, $lead) == count(self::LEAD_ADDRESS_FIELDS);
     }
 
     private function hasLeadPurchaseFields($lead, $kind)
