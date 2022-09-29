@@ -409,6 +409,14 @@ $factory
     });
 
 $factory
+    ->state(Application::class, 'with-tick-n-flick', fn () => [
+        'archived_at' => null,
+    ])
+    ->afterCreatingState(Application::class, 'with-tick-n-flick', function (Application $application) {
+        $application->leads()->save(FactoryHelpers::factory('leads')->states('tick-n-flick')->create());
+    });
+
+$factory
     ->state(Application::class, 'where-is-barney', fn () => [
         'archived_at' => null,
     ])
@@ -914,4 +922,3 @@ $factory
             ],
         ], false))->run();
     });
-                                                                                                                                                                                                                                                                                                                                         
