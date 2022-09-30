@@ -60,16 +60,8 @@ class AppStatusValidator extends Validator
             return;
         }
 
-        if (
-        is_null( data_get($sub->external_data, 'sf-lead') ) &&
-        is_null( data_get($sub->external_data, 'sf-opportunity') ) &&
-        is_null( data_get($sub->external_data, 'sf-scenario') )
-        ) {
-            $this->passed = false;
-        } else {
-            $this->passed = true;
-        }
-
+        $this->passed = ! blank($sub->external_reference);
+        
         $this->message = $this->makeMessage($this->passed, "Can't proceed. Application submission isn't confirmed.");
     }
 }

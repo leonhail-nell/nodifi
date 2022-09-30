@@ -252,7 +252,7 @@ class LeadDataList
             'Payment_Terms__c'                  =>      $attributes['quoted-payment-terms'],
             'Balloon_Requested__c'              =>      $attributes['quoted-balloon'],
             'Mentioned_Rate__c'                 =>      $attributes['quoted-customer-rate'],
-            'Scenario__c'                       =>      data_get($this->sub->external_data, 'sf-scenario'),
+            'Scenario__c'                       =>      data_get($this->sub->external_data, 'sf-case'),
             'LeadSource'                        =>      $otherLeadSource,
             'Accepted_Nodifi_Terms__c'          =>      $terms,
 
