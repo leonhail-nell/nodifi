@@ -6,10 +6,7 @@ use App\Jobs\CreateBox;
 use App\Models\Application\Commitment;
 use App\Models\Application\Loan;
 use App\Models\Application\Term;
-use App\Models\Flex\Flow;
-use FlexSeeder;
-use FlowSeeder;
-use FlowStepStatusSeeder;
+use App\Models\Flex\Step;
 use Illuminate\Support\Facades\Bus;
 use TermSeeder;
 use Tests\Concerns\AuthenticatesApiUsers;
@@ -27,25 +24,15 @@ class InitDataServiceTest extends TenantedTestCase
     use MocksGuzzle;
     use AuthenticatesApiUsers;
 
-    /** @var class-string[] */
-    protected array $seeders = [
-        FlexSeeder::class,
-        FlowSeeder::class,
-        FlowStepStatusSeeder::class,
-    ];
-
     /**
      * @test
      * @dataProvider defaultFlowProvider
      */
     public function it_will_return_the_default_flow_slug(string $lenderSlug, string $flowConfigSlug)
     {
-        $application = FactoryHelpers::factory('applications')->state('consumer-individual')->create();
 
-        /** @var \App\Models\Flex\Flow $flow */
-        $flow = Flow::firstWhere('slug', $flowConfigSlug);
-        $flowConfig = $flow->configuration($flow->id);
-        $flow->update(['config' => $flowConfig]);
+        $application = FactoryHelpers::factory('applications')->state('consumer-individual')->create();
+        $this->prepFlowConfig($application, $flowConfigSlug);
 
         $response = $this
             ->postJson(route('run-service', 'init-data'), [
@@ -60,6 +47,7 @@ class InitDataServiceTest extends TenantedTestCase
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')));
 
+
         $this->assertSame($flowConfigSlug, $response->json('data.0.output.flow.data.attributes.slug'));
     }
 
@@ -70,11 +58,7 @@ class InitDataServiceTest extends TenantedTestCase
     public function it_will_return_the_correct_flow_slug_if_the_loan_type_is_asset(string $lenderSlug, string $flowConfigSlug)
     {
         $application = FactoryHelpers::factory('applications')->state('consumer-individual')->create();
-
-        /** @var \App\Models\Flex\Flow $flow */
-        $flow = Flow::firstWhere('slug', $flowConfigSlug);
-        $flowConfig = $flow->configuration($flow->id);
-        $flow->update(['config' => $flowConfig]);
+        $this->prepFlowConfig($application, $flowConfigSlug);
 
         $response = $this
             ->postJson(route('run-service', 'init-data'), [
@@ -96,6 +80,8 @@ class InitDataServiceTest extends TenantedTestCase
     public function it_identifies_invalid_flow_slug()
     {
         $application = FactoryHelpers::factory('applications')->state('consumer-individual')->create();
+        $this->prepFlowConfig( $application);
+
         $this
             ->postJson(route('run-service', 'init-data'), [
                 'data' => [
@@ -124,11 +110,8 @@ class InitDataServiceTest extends TenantedTestCase
         tenant()->clearDomains()->addDomains('medezi.localhost');
 
         $application = FactoryHelpers::factory('applications')->state('consumer-individual')->create();
+        $this->prepFlowConfig( $application, $flowConfigSlug);
 
-        /** @var \App\Models\Flex\Flow $flow */
-        $flow = Flow::firstWhere('slug', $flowConfigSlug);
-        $flowConfig = $flow->configuration($flow->id);
-        $flow->update(['config' => $flowConfig]);
 
         $response = $this
             ->postJson(route('run-service', 'init-data'), [
@@ -152,11 +135,7 @@ class InitDataServiceTest extends TenantedTestCase
     public function it_will_return_the_correct_config()
     {
         $application = FactoryHelpers::factory('applications')->state('consumer-individual')->create();
-
-        /** @var \App\Models\Flex\Flow $flow */
-        $flow = Flow::firstWhere('slug', config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default'));
-        $flowConfig = $flow->configuration($flow->id);
-        $flow->update(['config' => $flowConfig]);
+        $flow = $this->prepFlowConfig( $application, config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default'));
 
         $response = $this
             ->postJson(route('run-service', 'init-data'), [
@@ -171,7 +150,7 @@ class InitDataServiceTest extends TenantedTestCase
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')));
 
-        $this->assertEqualsCanonicalizing($flowConfig, $response->json('data.0.output.flow.data.attributes.config'));
+        $this->assertEqualsCanonicalizing(data_get($flow, 'config'), $response->json('data.0.output.flow.data.attributes.config'));
     }
 
     /**
@@ -185,11 +164,7 @@ class InitDataServiceTest extends TenantedTestCase
         /** @var \App\Models\Application\Loan $loan */
         $loan = Loan::firstWhere('application_id', $application->id);
         $loan->update(['selected_lender_quote_algorithm_slug' => $selectedLenderQuoteAlgorithmSlug]);
-
-        /** @var \App\Models\Flex\Flow $flow */
-        $flow = Flow::firstWhere('slug', config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default'));
-        $flowConfig = $flow->configuration($flow->id);
-        $flow->update(['config' => $flowConfig]);
+        $this->prepFlowConfig( $application, config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default'));
 
         $response = $this
             ->postJson(route('run-service', 'init-data'), [
@@ -229,11 +204,7 @@ class InitDataServiceTest extends TenantedTestCase
     public function it_should_create_flow_step_and_status_with_entity_type_in_the_payload()
     {
         $application = FactoryHelpers::factory('applications')->state('consumer-individual')->create();
-
-        /** @var \App\Models\Flex\Flow $flow */
-        $flow = Flow::firstWhere('slug', config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default'));
-        $flowConfig = $flow->configuration($flow->id);
-        $flow->update(['config' => $flowConfig]);
+        $this->prepFlowConfig( $application, config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default'));
 
         $response = $this
             ->postJson(route('run-service', 'init-data'), [
@@ -259,11 +230,7 @@ class InitDataServiceTest extends TenantedTestCase
     public function it_should_create_flow_step_and_status_without_entity_type_in_the_payload()
     {
         $application = FactoryHelpers::factory('applications')->state('consumer-individual')->create();
-
-        /** @var \App\Models\Flex\Flow $flow */
-        $flow = Flow::firstWhere('slug', config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default'));
-        $flowConfig = $flow->configuration($flow->id);
-        $flow->update(['config' => $flowConfig]);
+        $this->prepFlowConfig( $application, config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default'));
 
         $response = $this
             ->postJson(route('run-service', 'init-data'), [
@@ -287,11 +254,7 @@ class InitDataServiceTest extends TenantedTestCase
     public function it_should_return_the_same_loan_data_with_the_application_loan_data()
     {
         $application = FactoryHelpers::factory('applications')->state('consumer-individual')->create();
-
-        /** @var \App\Models\Flex\Flow $flow */
-        $flow = Flow::firstWhere('slug', config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default'));
-        $flowConfig = $flow->configuration($flow->id);
-        $flow->update(['config' => $flowConfig]);
+        $this->prepFlowConfig( $application, config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default'));
 
         $response = $this
             ->postJson(route('run-service', 'init-data'), [
@@ -318,10 +281,8 @@ class InitDataServiceTest extends TenantedTestCase
         $application = FactoryHelpers::factory('applications')->state('consumer-individual')->create();
         $application->loan()->delete();
 
-        /** @var \App\Models\Flex\Flow $flow */
-        $flow = Flow::firstWhere('slug', config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default'));
-        $flowConfig = $flow->configuration($flow->id);
-        $flow->update(['config' => $flowConfig]);
+        $this->prepFlowConfig( $application, config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default'));
+
 
         $response = $this
             ->postJson(route('run-service', 'init-data'), [
@@ -374,11 +335,7 @@ class InitDataServiceTest extends TenantedTestCase
 
         $commitment->terms()->sync([$term->getKey()]);
 
-
-        /** @var \App\Models\Flex\Flow $flow */
-        $flow = Flow::firstWhere('slug', config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default'));
-        $flowConfig = $flow->configuration($flow->id);
-        $flow->update(['config' => $flowConfig]);
+        $this->prepFlowConfig( $application, config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default'));
 
         $data = $this
             ->postJson(route('run-service', 'init-data'), [
@@ -401,11 +358,7 @@ class InitDataServiceTest extends TenantedTestCase
     public function it_should_return_a_null_term_group_and_commitment_if_there_is_no_term_group_in_application()
     {
         $application = FactoryHelpers::factory('applications')->state('consumer-individual')->create();
-
-        /** @var \App\Models\Flex\Flow $flow */
-        $flow = Flow::firstWhere('slug', config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default'));
-        $flowConfig = $flow->configuration($flow->id);
-        $flow->update(['config' => $flowConfig]);
+        $this->prepFlowConfig( $application, config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default'));
 
         $response = $this
             ->postJson(route('run-service', 'init-data'), [
@@ -437,10 +390,7 @@ class InitDataServiceTest extends TenantedTestCase
         $application = FactoryHelpers::factory('applications')->state('consumer-individual')->create();
         $application->box()->delete();
 
-        /** @var \App\Models\Flex\Flow $flow */
-        $flow = Flow::firstWhere('slug', config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default'));
-        $flowConfig = $flow->configuration($flow->id);
-        $flow->update(['config' => $flowConfig]);
+        $this->prepFlowConfig( $application, config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default'));
 
         Config::set(['services.box.enabled' => true]);
 
@@ -474,10 +424,7 @@ class InitDataServiceTest extends TenantedTestCase
         $application = FactoryHelpers::factory('applications')->state('consumer-individual')->create();
         $box = $application->box;
 
-        /** @var \App\Models\Flex\Flow $flow */
-        $flow = Flow::firstWhere('slug', config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default'));
-        $flowConfig = $flow->configuration($flow->id);
-        $flow->update(['config' => $flowConfig]);
+        $this->prepFlowConfig( $application, config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default'));
 
         $response = $this
             ->postJson(route('run-service', 'init-data'), [
@@ -524,5 +471,31 @@ class InitDataServiceTest extends TenantedTestCase
         yield 'Now Finance' => ['api-personal-now-finance', 'now-accuracy-001'];
         yield 'Society One' => ['api-personal-society-one', 'society-credit-check-001'];
         yield 'Plenti' => ['api-personal-plenti', 'plenti-privacy-001'];
+    }
+
+
+    private function prepFlowConfig( $application, $flowConfigSlug = 'test-flow-slug') 
+    {
+
+        $flow = FactoryHelpers::factory('flows')->create(['slug' => $flowConfigSlug]);
+        $status= $application->flowStatuses()->create();
+        $status->flow()->associate($flow)->save();
+
+        $layout = FactoryHelpers::factory('layouts')->create();
+         collect(['First', 'Second', 'Third', 'Fourth', 'Fifth'])
+             ->map(fn ($name, $key): Step => Step::make([
+                 'name' => $name,
+                 'index' => $key + 1,
+             ]))
+             ->each(function (Step $step) use ($layout, $flow) {
+                 $step->flow()->associate($flow);
+                 $step->layout()->associate($layout);
+                 $step->save();
+             });
+        $flow->update([
+             'config' => $flow->configuration( $flow->id),
+         ]);
+
+         return $flow;
     }
 }
