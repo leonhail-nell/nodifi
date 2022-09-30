@@ -48,7 +48,7 @@ trait FinancialObjectsTotalCalculation
                 ->sum();
     }
 
-    private function getMonthlyValue(float $amount, string $frequency): float
+    public function getMonthlyValue(float $amount, string $frequency): float
     {
         if (is_null($frequency = Frequency::tryFrom($frequency))) {
             return 0;

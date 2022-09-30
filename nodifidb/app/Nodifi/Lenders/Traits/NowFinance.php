@@ -3,6 +3,7 @@
 namespace App\Nodifi\Lenders\Traits;
 
 use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
+use App\Nodifi\Enum\Values\Frequency;
 use Illuminate\Support\Collection;
 
 trait NowFinance
@@ -146,7 +147,7 @@ trait NowFinance
             $incomeAfterTax = $this->getIncomeAfterTax($income->net_monthly_amount, $income->income_period);
 
             $details[$prefix.'income_after_tax'] = $incomeAfterTax;
-            $details[$prefix.'income_frequency'] = $enums['income_frequency'][$income->income_period];
+            $details[$prefix.'income_frequency'] = data_get($enums, "income_frequency.{$income->income_period}");
 
             if (in_array($income->kind->name, ['PAYG Employment', 'Self-Employed'])) {
                 $details[$prefix.$situation.'job_description'] = $income->job_title;
@@ -169,8 +170,9 @@ trait NowFinance
                 if ($income->income_situation == 'Secondary') {
                     if (! empty($income->net_monthly_amount)) {
                         $otherIncomeAfterTax = $this->getIncomeAfterTax($income->net_monthly_amount, $income->income_period);
+
                         $details[$prefix.'other_income_after_tax'] += $otherIncomeAfterTax;
-                        $details[$prefix.'other_income_frequency'] = $enums['income_frequency'][$income->income_period];
+                        $details[$prefix.'other_income_frequency'] = data_get($enums, "income_frequency.{$income->income_period}");
                         $details[$prefix.'other_income_description'] = 'Secondary Income';
                     }
                 }
@@ -182,13 +184,15 @@ trait NowFinance
 
     public function getIncomeAfterTax($netMonthlyAmount, $incomePeriod)
     {
-        $frequencyValue = [
-            'Monthly' => 1,
-            'Fortnightly' => 2.165,
-            'Weekly' => 4.333,
-        ];
+        if (is_null($incomePeriod = Frequency::tryFrom($incomePeriod))) {
+            return 0;
+        }
 
-        return round($netMonthlyAmount / $frequencyValue[$incomePeriod]);
+        if ($incomePeriod->isAnnual()) {
+            return $this->getMonthlyValue($netMonthlyAmount, $incomePeriod);
+        }
+
+        return round($netMonthlyAmount / $incomePeriod->monthlyDividend());
     }
 
     public function getLivingExpensesDetails($expenses, $enums)

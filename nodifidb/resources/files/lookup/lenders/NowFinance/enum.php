@@ -64,13 +64,13 @@ return [
         'Weekly' => 'weekly',
         'Fortnightly' => 'fortnightly',
         'Monthly' => 'monthly',
-        'Annual' => '',
+        'Annual' => 'monthly',
     ],
     'billing_frequency' => [
         'Weekly' => 'weekly',
         'Fortnightly' => 'fortnightly',
         'Monthly' => 'weekly',
-        'Annual' => '',
+        'Annual' => 'monthly',
     ],
     'loan_purpose' => [
         'Debt Consolidation' => 'Debt Consolidation',
@@ -112,7 +112,7 @@ return [
     'other_loan_current_balance' => ['Novated Lease', 'Other Asset Loan', 'Interest-Free (non-card)', 'Loan as Guarantor', 'Other Loan', 'Pay-Day Loan', 'Unsecured Personal Loan', 'Line of Credit - Secured', 'HECS-HELP', 'Other Liability', 'Outstanding Taxation', 'Line of Credit - Unsecured', 'Overdraft', 'Car Loan'],
 
     'mortgage_current_balance' => ['Mortgage - Investment', 'Mortgage - Owner Occupied'],
-    
+
     'terms' => [
         'personal' => [
             'individual' =>[
