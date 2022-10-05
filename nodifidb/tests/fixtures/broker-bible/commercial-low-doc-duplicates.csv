@@ -1,0 +1,43 @@
+"Lender","RESIMAC","RESIMAC","GROW","GROW"
+"Application Type","Low Doc","No Doc","Low Doc","No Doc"
+"","","","",""
+"ABN length","1 Year","2 Years","1 Year","2 Years"
+"","• Applicant must have held their ABN for at least 1 years to be eligble for Low Doc applications","• Applicant must have held their ABN for at least 2 years to be eligble for No Doc applications","• Applicant must have held their ABN for at least 1 years to be eligble for Low Doc applications","• Applicant must have held their ABN for at least 2 years to be eligble for No Doc applications"
+"GST length","1 Year","2 Years","1 Year","2 Years"
+"","• Applicant must be registered for GST for at least 1 year to be eligble for Low Doc applications","• Applicant must be registered for GST for at least 2 years to be eligble for No Doc applications","• Applicant must be registered for GST for at least 1 year to be eligble for Low Doc applications","• Applicant must be registered for GST for at least 2 years to be eligble for No Doc applications"
+"Property Ownership?","No","No","No","No"
+""," • Applicant will need to provide a 10% deposit if they are not asset backed "," • Applicant will need to provide a 10% deposit if they are not asset backed "," • Applicant does not need to be asset backed "," • Applicant will need to provide a 20% deposit if they are not asset backed "
+"Max Vehicle Age","20 Years","20 Years","15 Years","15 Years"
+"","• Vehicle must be under 20 years of age at the end of the loan term","• Vehicle must be under 20 years of age at the end of the loan term","• Vehicle must be under 15 years of age at the end of the loan term","• Vehicle must be under 15 years of age at the end of the loan term"
+"Max Loan Amount","$200,000","$150,000","$180,000","$150,000"
+"","• Maximum lend for a low doc loan is $200,000","• Maximum lend for a No doc loan is $150,000","• Maximum lend for a low doc loan is $150,000 is applicant is not a property owner
+
+• Maximum lend for a low doc loan is $180,000 is applicant is a property owner","• Maximum lend for a No doc loan is $150,000"
+"Credit Reference Required?","No","No","No","Yes"
+"","• Resimac will not request a credit reference as part of a low doc application","• Resimac will not request a credit reference as part of a no doc application","• Grow will not request a credit reference as part of a low doc application","• Grow requrie a credit reference as part of a no doc applicantion"
+"Min Credit Score?","600","600","500","500"
+"","• Applicant must have a minimum credit score of 600 to be eligible for a low doc loan","• Applicant must have a minimum credit score of 600 to be eligible for a no doc loan","• Applicant must have a minimum credit score of 500 to be eligible for a low doc loan
+","• Applicant must have a minimum credit score of 500 if they are are applying as a company to be eligible for a no doc loan
+
+• Applicant must have a minimum credit score of 600 if they are are applying as a director to be eligible for a no doc loan
+"
+"Vendor type","Dealer or Private","Dealer or Private","Dealer or Private","Dealer or Private"
+"","• No limitations on private sales for low doc loans","• No limitations on private sales for no doc loans","• No limitations on private sales for low doc loans","• No limitations on private sales for no doc loans"
+"Defaults?","Paid Non-financial","Paid Non-financial","No","No"
+"","• Paid non-financial defaults considered, 
+
+• Maximum 2 defaults
+• Up to $2000 total","• Paid non-financial defaults considered, 
+
+• Maximum 2 defaults
+• Up to $2000 total","• Applicant cannot have any defaults on file to be eligible for low doc loans","• Applicant cannot have any defaults on file to be eligible for No doc loans"
+"Financial Docs Rquired","Bank Statements","Nil","Bank Statements","Nil"
+""," • Applicant will be need to provide:
+
+• Last 90 days of bank statements
+• 12 months of ATO portal details
+• Most recent BAS","• No financial documentation requested as part of a No Doc application","• Applicant will need to provide:
+
+• Last 12 months of bank statements","• No financial documentation requested as part of a No Doc application"
+"Other Conditions/Information","See More","See More","Nil","Nil"
+"","• If applicant is a property owner, then equity in property must be 1.5x the amount being borrowed","• If applicant is a property owner, then equity in property must be 2x the amount being borrowed","• No other applicant criteria or conditions for low doc applications","• No other applicant criteria or conditions for No doc applications"

@@ -13,6 +13,7 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Laravel\Passport\Passport;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\FactoryHelpers;
@@ -30,6 +31,8 @@ class LixiTransactionServiceTest extends TenantedTestCase
     public function it_can_ingest_a_lixi_package()
     {
         Event::fake(TriggeredService::class);
+
+        Str::createUuidsUsing(fn () => 'the-uuid-is-unique');
 
         /* @var \App\User $actor */
         Passport::actingAs($actor = $this->resolveActor('admin'));
@@ -56,7 +59,7 @@ class LixiTransactionServiceTest extends TenantedTestCase
         tap(
             Resources::getModel('applications')->with('owner.groups')->firstWhere('guid', $response->json('application.guid')),
             function (Application $application) use ($actor, $user) {
-                $this->assertSame('LoanScenario-2521439-', $application->source_external_reference);
+                $this->assertSame('Lixi-the-uuid-is-unique (LoanScenario-2521439-)', $application->source_external_reference);
                 $this->assertTrue($application->owner->is($user));
                 $this->assertTrue($application->group->is($user->groups->first()));
 
@@ -68,6 +71,8 @@ class LixiTransactionServiceTest extends TenantedTestCase
         Event::assertDispatched(TriggeredService::class, function (TriggeredService $event) {
             return $event->eventName === 'run.lixiTransaction';
         });
+
+        Str::createUuidsNormally();
     }
 
     /** @test */

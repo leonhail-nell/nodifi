@@ -8,7 +8,37 @@
             "type": ["string", "null"],
             "readOnly": true
         },
-        "selected-lender-quote-algorithm-slug": {
+        "actual-term-months": {
+            "type": "integer",
+            "enum": [
+                12,
+                24,
+                36,
+                48,
+                60,
+                72,
+                84,
+                null
+            ],
+            "readOnly": true
+        },
+        "actual-monthly-payments": {
+            "type": ["string", "null"],
+            "readOnly": true
+        },
+        "actual-balloon": {
+            "type": ["string", "null"],
+            "readOnly": true
+        },
+        "actual-broker-commission-inc-gst": {
+            "type": ["string", "null"],
+            "readOnly": true
+        },
+        "actual-broker-fee": {
+            "type": ["string", "null"],
+            "readOnly": true
+        },
+        "actual-lender-quote-algorithm-slug": {
             "type": ["string", "null"],
             "enum": [
                 "nod-asset-angle",
@@ -40,36 +70,6 @@
                 "nod-asset-selfco-leasing",
                 null
             ],
-            "readOnly": true
-        },
-        "actual-term-months": {
-            "type": "integer",
-            "enum": [
-                12,
-                24,
-                36,
-                48,
-                60,
-                72,
-                84,
-                null
-            ],
-            "readOnly": true
-        },
-        "actual-monthly-payments": {
-            "type": ["string", "null"],
-            "readOnly": true
-        },
-        "actual-balloon": {
-            "type": ["string", "null"],
-            "readOnly": true
-        },
-        "actual-broker-commission-inc-gst": {
-            "type": ["string", "null"],
-            "readOnly": true
-        },
-        "actual-broker-fee": {
-            "type": ["string", "null"],
             "readOnly": true
         },
         "actual-total-commission": {

@@ -2,16 +2,16 @@
 
 namespace App\Nodifi\Lenders\NowFinance;
 
-// use App\Nodifi\Lenders\NowFinance\BaseApi;
 use App\Http\Helpers\CommonHelpers;
 use App\Nodifi\Lenders\BaseApi;
+use App\Nodifi\Lenders\Credentials\NowFinance\Personal;
 use App\Nodifi\Lenders\Traits\NowFinance as NowFinanceTraits;
 use Illuminate\Support\Facades\Log;
 
 class RunQuote extends BaseApi
 {
     use NowFinanceTraits;
-    private $endpoint = 'getCustomerRate';
+    public string $endpoint = 'getCustomerRate';
 
     const CONFIG_PATH_WINDOWS = 'resources\files\lookup\lenders\NowFinance';
     const CONFIG_PATH_LINUX = 'resources/files/lookup/lenders/NowFinance';
@@ -71,13 +71,11 @@ class RunQuote extends BaseApi
 
     protected function setRequest()
     {
-        $tokenKey = config('services.'.strtolower(str_replace(' ', '-', $this->lender->name)).'.token-key');
-
         $this->request = [
             'headers' => [
                 'Content-Type' => 'application/json',
                 'Accept' => 'application/json',
-                'Authorization' => 'Bearer '.$tokenKey,
+                'Authorization' => 'Bearer '.Personal::default()->tokenKey,
             ],
             'body' => json_encode($this->payload),
         ];

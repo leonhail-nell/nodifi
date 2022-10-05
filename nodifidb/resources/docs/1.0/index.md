@@ -24,6 +24,7 @@
 - ## Lenders
     - [Adding a New NOD Lender](/{{route}}/{{version}}/lenders/new-nod-lender)
     - [Adding a New API Lender](/{{route}}/{{version}}/lenders/new-api-lender)
+    - [Connectors](/{{route}}/{{version}}/lenders/connectors)
 - ## Tenants
     - [Adding a New Tenant](/{{route}}/{{version}}/tenants/new-tenant)
 - ## JSON API

@@ -77,4 +77,39 @@ class Lender extends Model
                     });
             });
     }
+
+    public function scopeForAppendices(Builder $query, ?string $appendix = null): void
+    {
+        $appendix = $this->mapAppendix($appendix);
+
+        $query
+            ->when(
+                $appendix,
+                fn ($query) => $query->whereHas('facets', fn ($query) => $query->forAppendices($appendix)),
+                function ($query) {
+                    $query
+                        ->whereDoesntHave('facets')
+                        ->orWhereHas('facets', fn ($query) => $query->excludeAppendices());
+                })
+            ->with([
+                'facets' => function ($query) use ($appendix) {
+                    $query
+                        ->when(
+                            $appendix,
+                            fn ($query) => $query->forAppendices($appendix),
+                            fn ($query) => $query->excludeAppendices()
+                        )
+                        ->orderBy('type');
+                },
+            ]);
+    }
+
+    private function mapAppendix(?string $appendix): ?string
+    {
+        return [
+            'other-income' => 'Other Income',
+            'low-doc' => 'Low Doc',
+            'no-doc' => 'No Doc',
+        ][$appendix] ?? null;
+    }
 }

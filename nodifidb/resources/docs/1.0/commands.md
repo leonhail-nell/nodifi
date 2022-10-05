@@ -1,4 +1,17 @@
+* [Tenancy Package Commands](#tenancy-package-commands)
+* [Tenancy Additional Commands](#tenancy-additional-commands)
+    * [Deleting Tenants](#tenancy-additional-commands-deleting-tenants)
+    * [Importing and Exporting Tenant Databases](#tenancy-additional-commands-import-export)
+* [Tenant Encryption Commands](#tenant-encryption-commands)
+    * [Set Key](#tenant-encryption-commands-set-key)
+    * [Add Connector](#tenant-encryption-commands-add-connector)
+* [Other Commands](#other-commands)
+    * [Rename a column](#other-commands-rename-column)
+    * [Make a Tenancy Test](#other-commands-make-test)
+
 # Console Commands
+
+<a name="tenancy-package-commands"></a>
 ## Tenancy Package Commands
 The tenancy package comes with a set of `tenants:` and `tenancy:` commands. [Read more here](https://tenancyforlaravel.com/docs/v2/console-commands/) or see a list of the commands by running:
 ```bash
@@ -6,10 +19,12 @@ php artisan list
 ```
 ----------
 
+<a name="tenancy-additional-commands"></a>
 ## Tenancy Additional Commands
 In addition, we have added the following commands:
 
 ----
+<a name="tenancy-additional-commands-deleting-tenants"></a>
 ### Deleting Tenants
 
 1. Delete a tenant:
@@ -23,6 +38,7 @@ php artisan tenants:delete --tenants={tenant_id} --database
 ```
 
 ----
+<a name="tenancy-additional-commands-import-export"></a>
 ### Importing and Exporting Tenant Databases
 
 1. Export a tenant database:
@@ -68,16 +84,54 @@ The `--source` paramater is optional. If ommitted, the most recent source will b
 
 ----------
 
+<a name="tenant-encryption-commands"></a>
+## Tenant Encryption Commands
+
+<a name="tenant-encryption-commands-set-key"></a>
+### Set Key
+
+The `tenants:set-key` command is an interactive command that will prompt for the tenant from a list of all application tenants.
+
+If the selected tenant does not yet have an encryption key set, one will be generated and persisted for it.
+
+If the selected tenant does have an encryption key set, a new one will be generated, all existing encrypted values will be decrypted and re-encrypted with the new key, and then the tenant will be updated with the new key.
+
+<a name="tenant-encryption-commands->tenancy-encryption-commands-add-connector"></a>
+### Add Connector
+The `tenants:add-connector` command is an interactive command that will prompt for the tenant, the user to associate the connector with, and the connector type to use.
+
+In addition, you will be prompted for each of the connector's required inputs.
+
+Lastly, the connector - along with the encrypted credentials - will be attached to the user.
+
+> {info}
+> In the event that the selected tenant does not have an encryption key, the command will exit and direct you to first set the encryption key.
+
+<a name="other-commands"></a>
 ## Other commands
 
+<a name="other-commands-rename-column"></a>
 ### Rename a column
 This renames a table's column and also updates the fields table. See --help option for more info.
 ```bash
 php artisan column:rename {resource} {original_column_name(s)} {new_column_name(s)} --tenants={tenant_id}
 ```
 
+<a name="other-commands-make-test"></a>
 ### Make a Tenancy Test
 This creates a feature/unit test that's tenant ready. See --help option for more info.
 ```bash
 php artisan make:tenancy-test {name} --unit
+```
+
+### Import Nodifi Product Bible
+This command is responsible for keeping the Nodifi Product Bible up to date.
+
+It operates by first dropping all (central) lender and lender facet records, then importing the new data from the source Google Sheet.
+
+The document and relevant sheets are mapped in `config/product-bible.php`, with relevant values configured by environment variables within `.env`.
+
+This task is scheduled to run daily (`app/Console/Kernel.php`), so the data is never far out of data, however, the command may be run manually as needed for more urgent changes.
+```bash
+php artisan sync:product-bible
 ```

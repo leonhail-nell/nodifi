@@ -72,6 +72,18 @@ $factory->state(Application::class, 'target-assister', [
     'stage'  => ApplicationStage::active(),
 ]);
 
+$factory->state(Application::class, 'target-other', [
+    'target' => ApplicationTarget::other(),
+    'status' => ApplicationStatus::draft(),
+    'stage'  => ApplicationStage::active(),
+]);
+
+$factory->state(Application::class, 'target-none', [
+    'target' => null,
+    'status' => ApplicationStatus::draft(),
+    'stage'  => ApplicationStage::active(),
+]);
+
 $factory
     ->state(Application::class, 'review', fn () => [])
     ->afterCreatingState(Application::class, 'review', function (Application $application) {
@@ -327,11 +339,41 @@ $factory
     });
 
 $factory
+    ->state(Application::class, 'with-loan-selected-lender-plenti', fn () => [])
+    ->afterCreatingState(Application::class, 'with-loan-selected-lender-plenti', function (Application $application) {
+        $application->loan()->save(
+            FactoryHelpers::factory('loans')->make([
+                'selected_lender_quote_algorithm_slug' => 'api-personal-plenti',
+            ])
+        );
+    });
+
+$factory
     ->state(Application::class, 'with-loan-selected-lender-society-one', fn () => [])
     ->afterCreatingState(Application::class, 'with-loan-selected-lender-society-one', function (Application $application) {
         $application->loan()->save(
             FactoryHelpers::factory('loans')->make([
                 'selected_lender_quote_algorithm_slug' => 'api-personal-society-one',
+            ])
+        );
+    });
+
+$factory
+    ->state(Application::class, 'with-loan-selected-lender-plenti-asset', fn () => [])
+    ->afterCreatingState(Application::class, 'with-loan-selected-lender-plenti-asset', function (Application $application) {
+        $application->loan()->save(
+            FactoryHelpers::factory('loans')->make([
+                'selected_lender_quote_algorithm_slug' => 'nod-asset-plenti',
+            ])
+        );
+    });
+
+$factory
+    ->state(Application::class, 'with-loan-selected-lender-plenti-personal', fn () => [])
+    ->afterCreatingState(Application::class, 'with-loan-selected-lender-plenti-personal', function (Application $application) {
+        $application->loan()->save(
+            FactoryHelpers::factory('loans')->make([
+                'selected_lender_quote_algorithm_slug' => 'api-personal-plenti',
             ])
         );
     });
@@ -364,6 +406,14 @@ $factory
         $flowStatus->flow()->associate(
             FactoryHelpers::factory('flows')->states('b2c-consumer-flow-with-tag')->create()
         )->save();
+    });
+
+$factory
+    ->state(Application::class, 'with-tick-n-flick', fn () => [
+        'archived_at' => null,
+    ])
+    ->afterCreatingState(Application::class, 'with-tick-n-flick', function (Application $application) {
+        $application->leads()->save(FactoryHelpers::factory('leads')->states('tick-n-flick')->create());
     });
 
 $factory
@@ -444,6 +494,14 @@ $factory
 
         $income->people()->attach($person);
         $income->save();
+        
+        /** @var \App\Models\Application\Expense $expense3 */
+        $expense = $application->expenses()->save(
+            FactoryHelpers::factory('expenses')->state('living-expenses')->make()
+        );
+
+        $expense->people()->attach($person);
+        $expense->save();
 
         $application->purchases()->save(
             FactoryHelpers::factory('purchases')->state('consumer-individual')->make()
@@ -691,6 +749,14 @@ $factory
         $part4->parent()->associate($business1);
         $part4->child()->associate($person3);
         $part4->save();
+        
+        /** @var \App\Models\Application\Income $income */
+        $income = $application->incomes()->save(
+            FactoryHelpers::factory('incomes')->state('current-payg-employment')->make()
+        );
+
+        $income->businesses()->attach($business1);
+        $income->save();
 
         $application->purchases()->save(
             FactoryHelpers::factory('purchases')->make()

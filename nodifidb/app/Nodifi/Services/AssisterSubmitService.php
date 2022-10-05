@@ -3,6 +3,7 @@
 namespace App\Nodifi\Services;
 
 use App\Jobs\Salesforce\FlowCompleted;
+use App\Models\Application\Application;
 use App\Models\Application\Assister;
 use App\Models\Application\AssisterSubmission;
 use App\Models\Flex\Flow;
@@ -11,6 +12,9 @@ use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Enum\Values\Form;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rule;
 
 class AssisterSubmitService extends ApplicationSubmitService
 {
@@ -20,8 +24,44 @@ class AssisterSubmitService extends ApplicationSubmitService
 
     protected ?Flow $flow;
 
+    protected function validate(): self
+    {
+        $rules = [
+            'application' => [
+                'required',
+                Rule::exists(Application::class, 'guid'),
+            ],
+        ];
+
+        if (! $this->shouldSetTargetOnly()) {
+            $rules = array_merge($rules, [
+                'assister' => [
+                    'required',
+                    Rule::exists(Assister::class, 'slug'),
+                ],
+                'flow' => [
+                    'required',
+                ],
+            ]);
+        }
+
+        Validator::make($this->data('data'), $rules)->validate();
+
+        return $this;
+    }
+
     protected function qualify()
     {
+        if ($this->shouldSetTargetOnly()) {
+            return;
+        }
+
+        abort_if(
+            $this->isInviteFlow() && !$this->hasTickNFlick(),
+            422,
+            'Cannot submit to assister from b2c invite flow (when not invited from a tick n flick).'
+        );
+
         abort_if(
             is_null($this->getApplicableFlow($this->application)),
             422,
@@ -46,11 +86,26 @@ class AssisterSubmitService extends ApplicationSubmitService
 
     protected function submit(): void
     {
+        if ($this->shouldSetTargetOnly()) {
+            $this->application->forceFill([
+                'target' => ApplicationTarget::assister(),
+            ])->save();
+
+            Log::info('Application target updated', [
+                'application' => $this->application->guid,
+                'target' => ApplicationTarget::assister()->value,
+            ]);
+
+            return;
+        }
+
         $this->application->forceFill([
             'target' => ApplicationTarget::assister(),
             'status' => ApplicationStatus::draft(),
             'stage' => ApplicationStage::submittingToTarget(),
         ]);
+
+        $this->flow = $this->application->flowStatuses->first()->flow;
 
         if (! $this->isPushApplication()) {
             if ($this->application->leads->contains('form', Form::scenario()->value)) {
@@ -82,14 +137,36 @@ class AssisterSubmitService extends ApplicationSubmitService
                 $user->token()->client->id ?? null
             );
         }
+
+        Log::info('Application submitted', [
+            'target' => $this->application->target->value,
+            'request' => $this->data(),
+        ]);
+    }
+
+    private function isInviteFlow() {
+
+        $flow = Flow::where('slug', $this->data('data.flow'))->first();
+
+        if ($flow) {
+            return optional($flow->tags->where('name', 'invite')->first())->exists();
+        }
+
+        return false;
+    }
+
+    private function hasTickNFlick() {
+
+        return $this->application->leads->contains('form', Form::tickNFlick()->value);
+
     }
 
     private function getApplicableFlow(): ?Flow
     {
         $this->flow = $this
             ->application
-            ->flowStatuses
-            ->firstWhere('flow.slug', $this->data('data.flow'))
+            ->flowStatuses()
+            ->whereHas('flow', fn ($q) => $q->where('slug', 'like', '%'.$this->data('data.flow').'%'))->latest()->first()
             ->flow ?? null;
 
         return $this->flow;
@@ -114,5 +191,10 @@ class AssisterSubmitService extends ApplicationSubmitService
         }
 
         return $this->application->assisterSubmissions->contains('active', 1);
+    }
+
+    private function shouldSetTargetOnly(): bool
+    {
+        return $this->data('data.set-target-only') == 1;
     }
 }

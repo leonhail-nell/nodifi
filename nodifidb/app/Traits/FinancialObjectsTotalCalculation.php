@@ -35,7 +35,9 @@ trait FinancialObjectsTotalCalculation
     public function getTotalLiabilities(Collection $liabilities): float
     {
         return $liabilities
-            ->where('to_be_paid_out', 'No')
+            ->filter(function ($liability) {
+                return $liability->to_be_paid_out == 'No' || is_null($liability->to_be_paid_out);
+            })
             ->sum('amount_owing');
     }
 
@@ -46,7 +48,7 @@ trait FinancialObjectsTotalCalculation
                 ->sum();
     }
 
-    private function getMonthlyValue(float $amount, string $frequency): float
+    public function getMonthlyValue(float $amount, string $frequency): float
     {
         if (is_null($frequency = Frequency::tryFrom($frequency))) {
             return 0;

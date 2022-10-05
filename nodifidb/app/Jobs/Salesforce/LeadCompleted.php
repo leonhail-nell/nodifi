@@ -97,6 +97,7 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
             'LeadSource'                        =>      $this->getLeadSource($this->lead->form),
             'Is_Hybrid_TnF__c'                  =>      $this->application->hybrid_tnf ? true : false,
             'Referral_Type__c'                  =>      $this->application->salesforce_referral_type,
+            'Primary_Location__c'               =>      Helpers::getLocation(['postcode' => $this->lead->person_1_address_1_postcode, 'suburb' => $this->lead->person_1_address_1_suburb])
         ];
 
         // * Set Introducer / Introducer Support -------------------------
@@ -131,7 +132,7 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
     }
 
     private function getLeadSource($lead) {
-        return in_array($lead, [Form::priceMyCar()->value, Form::leadify()->value]) ? $lead : null ;
+        return in_array($lead, [Form::priceMyCar()->value, Form::leadify()->value, Form::carBuyers()->value]) ? $lead : null ;
     }
     
 }

@@ -686,6 +686,7 @@ class SalesforceDataController extends Controller
             'conditions' => [
                 "Channel__c     = '".$case['Channel__c']."'",
                 "Subject        = '".$case['Subject']."'",
+                "Status         != 'Closed'",
             ],
         ];
 
