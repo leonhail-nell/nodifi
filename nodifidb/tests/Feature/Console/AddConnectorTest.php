@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Console;
 
+use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Collection;
@@ -102,20 +103,25 @@ class AddConnectorTest extends TestCase
             ->expectsQuestion('What user are you adding a connector for (id or email)?', $user->email)
             ->expectsQuestion('What connector type are you adding?', 'Plenti Submission - Personal')
             ->expectsQuestion('What is the partner-id value?', 'the test partner id value')
+            ->expectsQuestion('What is the broker-email value?', 'michael.dyrynda@nodifi.test')
             ->assertExitCode(0);
 
         $this->tenant->run(function () use ($user) {
             tap($user->ownedConnectors, function (Collection $connectors) {
                 $this->assertSame(1, $connectors->count());
 
-                $this->assertSame(ConnectorType::PLENTI_PERSONAL, $connectors->first()->type->slug);
-                $this->assertEqualsCanonicalizing([
-                    'experience' => 'Personal',
-                    'partner_id' => 'the test partner id value',
-                ], $connectors->first()->settings->toArray());
+                tap($connectors->first(), function (Connector $connector) {
+                    $this->assertSame(ConnectorType::PLENTI_PERSONAL, $connector->type->slug);
+                    $this->assertEqualsCanonicalizing([
+                        'partner_id' => 'the test partner id value',
+                        'experience' => 'PersonalLoanBroker',
+                        'broker_email' => 'michael.dyrynda@nodifi.test',
+                    ], $connector->settings->toArray());
 
-                $this->assertSame('Personal', $connectors->first()->settings->experience());
-                $this->assertSame('the test partner id value', $connectors->first()->settings->partnerId);
+                    $this->assertSame('PersonalLoanBroker', $connector->settings->experience());
+                    $this->assertSame('the test partner id value', $connector->settings->partnerId);
+                    $this->assertSame('michael.dyrynda@nodifi.test', $connector->settings->brokerEmail);
+                });
             });
         });
     }

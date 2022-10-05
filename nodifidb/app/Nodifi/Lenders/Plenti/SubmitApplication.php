@@ -6,6 +6,7 @@ use App\Http\Helpers\DataHelpers;
 use App\Nodifi\Lenders\BaseApi;
 use App\Nodifi\Lenders\Contracts\SubmitsApplications;
 use App\Nodifi\Lenders\Credentials\Credentials;
+use App\Nodifi\Lenders\Credentials\Plenti\Plenti as PlentiCredentials;
 use App\Nodifi\Lenders\Traits\Plenti;
 use Exception;
 use Illuminate\Support\Arr;
@@ -20,9 +21,13 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
     private $param = '?version=v2';
     private string $termGroup = 'plenti-asset-submission';
 
+    private PlentiCredentials $credentials;
+
     protected function runLender()
     {
         try {
+            $this->credentials = Credentials::forApplication($this->application);
+
             $this->setPayload();
 
             $this->setRequest();
@@ -41,17 +46,11 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
 
     protected function setRequest()
     {
-        /** @var \App\Nodifi\Lenders\Credentials\Plenti\Plenti $credentials */
-        $credentials = Credentials::forApplication($this->application);
-
         $this->request = [
             'headers' => [
                 'Content-Type' => 'application/json',
-                'experience' => $credentials->experience(),
-                'partnerId' => $credentials->partnerId,
-
-                // pre merge: 'experience' => $this->loanType == 'personal' ? 'PersonalLoanBroker' : 'Standard',
-                // pre merge: 'partnerId' => config('services.plenti.partner-'.$this->loanType.'-id'), ],
+                'experience' => $this->credentials->experience(),
+                'partnerId' => $this->credentials->partnerId,
             ],
             'body' => json_encode($this->payload),
         ];
@@ -162,7 +161,7 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
                     'bsb' => $this->mapBsbNumber($bsbNumber, $this->loanType),
                 ],
                 'broker' => [
-                    'brokerEmail' => config('services.plenti.email'),
+                    'brokerEmail' => $this->credentials->brokerEmail,
                     'brokerageAmount' => data_get($loan, 'requested_broker_fee') ?? 0,
                     'rateDiscount' => $this->getDiscountRate(data_get($loan, 'customer_discount_rate') ?? 0),
                 ],
@@ -210,7 +209,7 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
 
         data_fill($this->payload, 'Application.termsAndConditions', $termsAndConditions);
     }
-    
+
     private function sampleResponse()
     {
         return [

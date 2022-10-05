@@ -16,7 +16,7 @@ return [
     'marital_status' => [
         'Single' => 'Single',
         'Married' => 'Married',
-        'DeFacto' => 'DeFacto',
+        'DeFacto' => 'Defacto',
         'Separated' => 'Other',
         'Divorced' => 'Other',
         'Widowed' => 'Other',

@@ -5,10 +5,13 @@ namespace App\Nodifi\Lenders\Credentials\Plenti;
 use App\Nodifi\Lenders\Credentials\Credentials;
 
 /**
- * @property-read  ?string  $partnerId
+ * @property-read  string  $brokerEmail
+ * @property-read  string  $partnerId
  */
 abstract class Plenti extends Credentials
 {
+    protected string $brokerEmail;
+
     protected string $partnerId;
 
     abstract public function experience(): string;
@@ -17,6 +20,7 @@ abstract class Plenti extends Credentials
     {
         return [
             'partner-id' => ['required'],
+            'broker-email' => ['required', 'email'],
         ];
     }
 
@@ -25,6 +29,7 @@ abstract class Plenti extends Credentials
         return [
             'partner_id' => $this->partnerId,
             'experience' => $this->experience(),
+            'broker_email' => $this->brokerEmail,
         ];
     }
 }
