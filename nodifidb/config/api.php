@@ -565,6 +565,10 @@ return [
                         'label' => 'Application Snapshot',
                         'url'   => 'service-application-snapshot',
                     ],
+                    [
+                        'label' => 'Other Submit',
+                        'url'   => 'service-other-submit',
+                    ],
                 ],
             ],
 
