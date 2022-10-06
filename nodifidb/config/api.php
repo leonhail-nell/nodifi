@@ -557,6 +557,14 @@ return [
                         'label' => 'Lixi Transaction',
                         'url'   => 'service-lixi-transaction',
                     ],
+                    [
+                        'label' => 'Application Summary',
+                        'url'   => 'service-application-summary',
+                    ],
+                    [
+                        'label' => 'Application Snapshot',
+                        'url'   => 'service-application-snapshot',
+                    ],
                 ],
             ],
 
@@ -656,6 +664,8 @@ return [
                 'requested_payment_terms'   => 'payment_terms',
                 'actual_payment_terms'   => 'payment_terms',
                 'quoted_payment_terms'   => 'payment_terms',
+                'selected_lender_quote_algorithm_slug'   => 'lender_quote_algorithm_slugs',
+                'actual_lender_quote_algorithm_slug'   => 'lender_quote_algorithm_slugs',
             ],
 
             'Occupancies' => [

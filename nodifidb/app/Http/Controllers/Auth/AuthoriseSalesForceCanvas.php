@@ -40,10 +40,11 @@ class AuthoriseSalesForceCanvas extends Controller
         $this->updateApplication();
 
         return Redirect::away(
-            getNodifiCloudUrl().'/login/salesforce/redirect?'.http_build_query([
+            getNodifiCloudUrl().'/login/salesforce/redirect?'.http_build_query(array_filter([
                 'access_token' => $this->fetchPersonalAccessToken(),
                 'guid' => $this->application->guid,
-            ])
+                'group' => data_get($this->application->group, 'slug'),
+            ]))
         );
     }
 
@@ -133,7 +134,7 @@ class AuthoriseSalesForceCanvas extends Controller
             ]);
 
             ConsumerIndividual::make($application)
-                ->withGroup($this->user->groups->first())
+                ->withGroup($this->user->groups->first->canOwnApps())
                 ->withLoan([
                     'loan_type' => 'Asset Finance',
                 ])
@@ -180,7 +181,7 @@ class AuthoriseSalesForceCanvas extends Controller
         $this->application->assisterSubmissions()->active()->whereNull('external_data->sf-opportunity')->update([
             'external_data' => [
                 'sf-opportunity' => $this->request->input('opportunityData.Id'),
-            ]
+            ],
         ]);
     }
 }

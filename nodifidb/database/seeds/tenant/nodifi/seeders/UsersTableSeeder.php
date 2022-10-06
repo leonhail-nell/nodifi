@@ -147,6 +147,7 @@ class UsersTableSeeder extends UserSeeder
                     'user_settings'		=> [
                         'bid' => 0,
                         'b2b' => 1,
+                        'assister' => 1,
                         'can_submit_app_own' 							=> 1,
                         'can_submit_app_others' 						=> 1,
                         'can_select_app_owner_own' 						=> 1,
@@ -203,6 +204,7 @@ class UsersTableSeeder extends UserSeeder
                     'user_settings'		=> [
                         'bid' => 0,
                         'b2b' => 1,
+                        'assister' => 1,
                         'can_submit_app_own' 							=> 1,
                         'can_submit_app_others' 						=> 1,
                         'can_select_app_owner_own' 						=> 1,
@@ -220,6 +222,12 @@ class UsersTableSeeder extends UserSeeder
                     'user_settings'		=> [
                         'bid' => 0,
                         'b2b' => 1,
+                        'can_submit_app_own' 							=> 1,
+                        'can_submit_app_others' 						=> 1,
+                        'can_select_app_owner_own' 						=> 1,
+                        'can_select_app_owner_others' 					=> 1,
+                        'attach_to_users_on_applications_created' 		=> 0,
+                        'attach_to_users_on_applications_updated' 		=> 0,
                     ],
                 ],
                 [
@@ -258,6 +266,8 @@ class UsersTableSeeder extends UserSeeder
 
                 // test users 1 - 10
 
+                // registered b2b
+
                 [
                     'active'			=> '1',
                     'username' 			=> 'nodifi.user1',
@@ -267,6 +277,7 @@ class UsersTableSeeder extends UserSeeder
                     'user_settings'		=> [
                         'bid' => 0,
                         'b2b' => 1,
+                        'assister' => 0,
                         'can_submit_app_own' 							=> 1,
                         'can_submit_app_others' 						=> 0,
                         'can_select_app_owner_own' 						=> 1,
@@ -276,6 +287,9 @@ class UsersTableSeeder extends UserSeeder
                     ],
                     'groups'			=> $groupIds['nodifi'],
                 ],
+
+                // registered b2b
+
                 [
                     'active'			=> '1',
                     'username' 			=> 'nodifi.user2',
@@ -285,57 +299,106 @@ class UsersTableSeeder extends UserSeeder
                     'user_settings'		=> [
                         'bid' => 0,
                         'b2b' => 1,
+                        'assister' => 0,
+                        'can_submit_app_own' 							=> 1,
+                        'can_submit_app_others' 						=> 0,
+                        'can_select_app_owner_own' 						=> 1,
+                        'can_select_app_owner_others' 					=> 0,
+                        'attach_to_users_on_applications_created' 		=> 0,
+                        'attach_to_users_on_applications_updated' 		=> 0,
                     ],
                     'groups'			=> $groupIds['nodifi'],
                 ],
+                
+                // group app manager
+
                 [
+
                     'active'			=> '1',
                     'username' 			=> 'nodifi.user3',
                     'email'    			=> 'nodifi.user3@nodifi.com.au',
                     'password' 			=> '9OzVa9*+hR0r',
-                    'roles'				=> ['5-1'],
+                    'roles'				=> ['5-1', '4-1'],
                     'user_settings'		=> [
                         'bid' => 0,
                         'b2b' => 1,
+                        'assister' => 0,
+                        'can_submit_app_own' 							=> 1,
+                        'can_submit_app_others' 						=> 1,
+                        'can_select_app_owner_own' 						=> 1,
+                        'can_select_app_owner_others' 					=> 1,
+                        'attach_to_users_on_applications_created' 		=> 0,
+                        'attach_to_users_on_applications_updated' 		=> 0,
                     ],
                     'groups'			=> $groupIds['nodifi'],
                 ],
+                
+                // group app support
+
                 [
                     'active'			=> '1',
                     'username' 			=> 'nodifi.user4',
                     'email'    			=> 'nodifi.user4@nodifi.com.au',
                     'password' 			=> '6]C(9t#/2Zy3',
-                    'roles'				=> ['5-1'],
+                    'roles'				=> ['5-1', '4-4'],
                     'user_settings'		=> [
                         'bid' => 0,
                         'b2b' => 1,
+                        'assister' => 0,
+                        'can_submit_app_own' 							=> 0,
+                        'can_submit_app_others' 						=> 1,
+                        'can_select_app_owner_own' 						=> 0,
+                        'can_select_app_owner_others' 					=> 1,
+                        'attach_to_users_on_applications_created' 		=> 0,
+                        'attach_to_users_on_applications_updated' 		=> 0,
                     ],
                     'groups'			=> $groupIds['nodifi'],
                 ],
+                
+                // tenant app manager
+
                 [
                     'active'			=> '1',
                     'username' 			=> 'nodifi.user5',
                     'email'    			=> 'nodifi.user5@nodifi.com.au',
                     'password' 			=> 'PXQ5>4V.BDhH',
-                    'roles'				=> ['5-1'],
+                    'roles'				=> ['5-1', '2-1'],
                     'user_settings'		=> [
                         'bid' => 0,
                         'b2b' => 1,
+                        'assister' => 0,
+                        'can_submit_app_own' 							=> 1,
+                        'can_submit_app_others' 						=> 1,
+                        'can_select_app_owner_own' 						=> 1,
+                        'can_select_app_owner_others' 					=> 1,
+                        'attach_to_users_on_applications_created' 		=> 0,
+                        'attach_to_users_on_applications_updated' 		=> 0,
                     ],
-                    'groups'			=> $groupIds['nodifi'],
                 ],
+                
+                // tenant app manager + assister
+
                 [
                     'active'			=> '1',
                     'username' 			=> 'nodifi.user6',
                     'email'    			=> 'nodifi.user6@nodifi.com.au',
                     'password' 			=> 'Y97%$jb;MtDt',
-                    'roles'				=> ['5-1'],
+                    'roles'				=> ['5-1', '2-1'],
                     'user_settings'		=> [
                         'bid' => 0,
                         'b2b' => 1,
+                        'assister' => 1,
+                        'can_submit_app_own' 							=> 1,
+                        'can_submit_app_others' 						=> 1,
+                        'can_select_app_owner_own' 						=> 1,
+                        'can_select_app_owner_others' 					=> 1,
+                        'attach_to_users_on_applications_created' 		=> 0,
+                        'attach_to_users_on_applications_updated' 		=> 0,
                     ],
-                    'groups'			=> $groupIds['nodifi'],
                 ],
+
+                // more
+
                 [
                     'active'			=> '1',
                     'username' 			=> 'nodifi.user7',

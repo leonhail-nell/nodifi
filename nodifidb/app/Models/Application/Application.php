@@ -82,13 +82,13 @@ class Application extends Model
         'stage'                     => 'string',
         'credit_officer_name'       => 'string',
         'settlement_officer_name'   => 'string',
-        'settlement_date'           => 'date',
-        'approval_date'             => 'date',
-        'closed_date'               => 'date',
+        'settlement_date'           => 'date:Y-m-d',
+        'approval_date'             => 'date:Y-m-d',
+        'closed_date'               => 'date:Y-m-d',
         'approval_condition'        => 'string',
         'settlement_docs_req'       => 'string',
-        'submitted_to_assister_date'=> 'date',
-        'submitted_to_lender_date'  => 'date',
+        'submitted_to_assister_date'=> 'date:Y-m-d',
+        'submitted_to_lender_date'  => 'date:Y-m-d',
         'created_at'                => 'datetime',
         'updated_at'                => 'datetime',
         'archived_at'               => 'datetime',
@@ -629,7 +629,7 @@ class Application extends Model
             return $this->commercialAppType();
         }
     }
-    
+
     public function isCommercial()
     {
         // ! will return false if no loan is present
@@ -707,21 +707,14 @@ class Application extends Model
                 (! is_null($this->primaryBusiness()) ? 'businesses' : null);
     }
 
-    public function getNonBorrorwer() {
-
-        $people = $this->people()->get();
-        foreach($people as $person) {
-            if ($person->isNonBorrorwer()) {
-                return $person;
-            }
-        }
-        return null;
+    public function getNonBorrower(): ?Person
+    {
+        return $this->people->first->isNonBorrower();
     }
 
     public function applicationName()
     {
         if ($this->primaryApplicantType() == 'people') {
-
             $name = $this->primaryApplicant()->name();
 
             // non-primary applicants and non-borrowing-spouses are only appended if primary applicant is found
@@ -729,17 +722,16 @@ class Application extends Model
             if ($name) {
                 $people = $this->people()->with('parentParts')->get();
                 foreach ($people as $person) {
-                    if (($person->isNonPrimaryApplicant() || $person->isNonBorrorwer()) && $person->name()) {
+                    if (($person->isNonPrimaryApplicant() || $person->isNonBorrower()) && $person->name()) {
                         $name .= ' and '.$person->name();
                     }
                 }
             }
-            
-            return strlen($name) ? $name : null;
 
-        } 
+            return strlen($name) ? $name : null;
+        }
+
         return $this->primaryBusiness()->name();
-           
     }
 
     public function loanAmount()
@@ -750,27 +742,24 @@ class Application extends Model
     public function appLoanType()
     {
         if ($this->isCommercial()) {
-
             switch ($this->loan->loan_type) {
-                case "Asset Finance":
-                case "Novated Lease":
-                case "Property Finance":
-                    return "Commercial Asset";
-                case "Unsecured":
-                    return "Business Funding";           
+                case 'Asset Finance':
+                case 'Novated Lease':
+                case 'Property Finance':
+                    return 'Commercial Asset';
+                case 'Unsecured':
+                    return 'Business Funding';
             }
+        }
 
-        }
-        
         switch ($this->loan->loan_type) {
-            case "Asset Finance":
-            case "Novated Lease":
-            case "Property Finance":
-                return "Consumer Asset";
-            case "Unsecured":
-                return "Personal Loan";           
+            case 'Asset Finance':
+            case 'Novated Lease':
+            case 'Property Finance':
+                return 'Consumer Asset';
+            case 'Unsecured':
+                return 'Personal Loan';
         }
-        
     }
 
     public function getlastFlowStep()
@@ -891,11 +880,12 @@ class Application extends Model
         return $query->where('guid', $guid)->first();
     }
 
-    /**
+    /**************************************************
      * ! ATTENTION:
-     * * This is used by other classes. Please be aware when updating this function.
+     * * These functions are used by other classes.
+     * * Please be aware when updating these functions.
      *
-     * * Please search for any other uses of this function.
+     * * Please search for any other uses of these.
      */
     public static function allAccessible($user): Collection
     {
@@ -1007,7 +997,7 @@ class Application extends Model
                 ->first();
 
             if (! empty($childPartPeople)) {
-                $resource = $this->application->people()
+                $resource = $this->people()
                     ->where('id', $childPartPeople->child_partable_id)
                     ->first();
             } else {
@@ -1018,12 +1008,6 @@ class Application extends Model
         return $resource;
     }
 
-    /**
-     * ! ATTENTION:
-     * * This is used by other classes. Please be aware when updating this function.
-     *
-     * * Please search for any other uses of this function.
-     */
     public function getActiveLenderSubmissionFromLenderSlug(string $lenderSlug): ?LenderSubmission
     {
         return $this->lenderSubmissions()->active()
@@ -1036,7 +1020,7 @@ class Application extends Model
 
     public function getSalesforceReferralTypeAttribute(): string
     {
-        if( $this->leads()->form(Form::tickNFlick())->exists() ) {
+        if ($this->leads()->form(Form::tickNFlick())->exists()) {
             return 'Tick n Flick';
         }
 
@@ -1046,4 +1030,12 @@ class Application extends Model
 
         return 'Co-Pilot';
     }
+    
+    public function getCommittedTermsFromGroupSlug(string $termGroupSlug): ?Collection
+    {
+        return $this->commitments()->termsForGroup($termGroupSlug)
+                    ->terms->pluck('slug');
+    }
+
+    /**************************************************/
 }

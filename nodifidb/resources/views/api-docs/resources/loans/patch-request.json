@@ -52,7 +52,12 @@
             "actual-bank-fees": 100.04,
             "actual-broker-fee": 100,
             "actual-account-fee": 100,
-            "actual-writing-rate": 10.02
+            "actual-writing-rate": 10.02,
+            "actual-lender-reference": "Sample Reference",
+            "other-lender-name": "Sample PGATest",
+            "actual-partner-split": 39000,
+            "actual-total-amount-financed": 39000,
+            "actual-lender-quote-algorithm-slug": "api-asset-plenti"
         },
         "relationships": {
             "application": {

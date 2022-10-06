@@ -20,7 +20,7 @@ class SalesforceEventSubscriberNonQueue
 
         $objectId = data_get($sub->external_data, 'sf-lead');
 
-        if ((is_null($objectId) && is_null(data_get($sub->external_data, 'sf-scenario'))) && ! app()->isLocal()) {
+        if ((is_null($objectId) && is_null(data_get($sub->external_data, 'sf-case'))) && ! app()->isLocal()) {
             abort(404, "Application[$application->id] - Sub[$sub->id] doesn't contain sf_lead or sf_scenario");
         }
 
@@ -36,7 +36,7 @@ class SalesforceEventSubscriberNonQueue
 
         $fileNoteData = [
             'Lead__c'          => $objectId ?? null,
-            'Case__c'          => data_get($sub->external_data, 'sf-scenario'),
+            'Case__c'          => data_get($sub->external_data, 'sf-case'),
             'Opportunity__c'   => $SalesforceOppId ?? null,
             'Body__c'          => $fileNote->sf_comment_body,
             'IsPublic__c'      => true,

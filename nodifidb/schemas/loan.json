@@ -403,6 +403,55 @@
                     "pattern": "\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}",
                     "example": "2022-08-08 12:06:00",
                     "readOnly": true
+                },
+                "actual-lender-reference": {
+                    "type": ["string", "null"]
+                },
+                "other-lender-name": {
+                    "type": ["string", "null"]
+                },
+                "actual-partner-split": {
+                    "type": ["number", "null"],
+                    "format": "double",
+                    "example": 39000.01
+                },
+                "actual-total-amount-financed": {
+                    "type": ["number", "null"],
+                    "format": "double",
+                    "example": 39000.01
+                },
+                "actual-lender-quote-algorithm-slug": {
+                    "type": ["string", "null"],
+                    "enum": [
+                        "nod-asset-angle",
+                        "nod-asset-anz-edge",
+                        "nod-asset-anz-other-wheels",
+                        "nod-asset-macquarie",
+                        "nod-asset-pepper",
+                        "nod-asset-metro",
+                        "nod-asset-capital",
+                        "nod-asset-first-mac",
+                        "nod-asset-nab",
+                        "nod-asset-westpac",
+                        "nod-asset-plenti",
+                        "nod-asset-pepper-consumer",
+                        "nod-asset-liberty",
+                        "nod-asset-liberty-commercial",
+                        "nod-asset-ammf",
+                        "nod-asset-afs",
+                        "nod-asset-latitude",
+                        "nod-asset-wisr-auto",
+                        "nod-asset-resimac",
+                        "nod-asset-morris",
+                        "nod-personal-wisr",
+                        "api-personal-society-one",
+                        "api-personal-plenti",
+                        "api-personal-now-finance",
+                        "nod-asset-grow",
+                        "nod-asset-flexi-commercial",
+                        "nod-asset-selfco-leasing",
+                        null
+                    ]
                 }
             },
             "required": []

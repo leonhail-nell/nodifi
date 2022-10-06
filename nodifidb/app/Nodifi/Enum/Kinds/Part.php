@@ -2,6 +2,53 @@
 
 namespace App\Nodifi\Enum\Kinds;
 
+/**
+ * @method static self part()
+ * @method static self applicant()
+ * @method static self beneficialOwner()
+ * @method static self director()
+ * @method static self guarantor()
+ * @method static self nonBorrowingSpouse()
+ * @method static self partner()
+ * @method static self purchaserSourcing()
+ * @method static self referenceAccountant()
+ * @method static self referenceBusiness()
+ * @method static self referenceLandlord()
+ * @method static self referencePersonal()
+ * @method static self trustee()
+ *
+ * @method static bool isPart(int|string $value = null)
+ * @method static bool isApplicant(int|string $value = null)
+ * @method static bool isBeneficialOwner(int|string $value = null)
+ * @method static bool isDirector(int|string $value = null)
+ * @method static bool isGuarantor(int|string $value = null)
+ * @method static bool isNonBorrowingSpouse(int|string $value = null)
+ * @method static bool isPartner(int|string $value = null)
+ * @method static bool isPurchaserSourcing(int|string $value = null)
+ * @method static bool isReferenceAccountant(int|string $value = null)
+ * @method static bool isReferenceBusiness(int|string $value = null)
+ * @method static bool isReferenceLandlord(int|string $value = null)
+ * @method static bool isReferencePersonal(int|string $value = null)
+ * @method static bool isTrustee(int|string $value = null)
+ */
 class Part extends Kind
 {
+    protected static function values(): array
+    {
+        return [
+            'part' => '3-1',
+            'applicant' => '3-2',
+            'beneficialOwner' => '3-3',
+            'directory' => '3-4',
+            'guarantor' => '3-4',
+            'nonBorrowingSpouse' => '3-6',
+            'partner' => '3-7',
+            'purchaserSourcing' => '3-8',
+            'referenceAccountant' => '3-9',
+            'referenceBusiness' => '3-10',
+            'referenceLandlord' => '3-11',
+            'referencePersonal' => '3-12',
+            'trustee' => '3-13',
+        ];
+    }
 }

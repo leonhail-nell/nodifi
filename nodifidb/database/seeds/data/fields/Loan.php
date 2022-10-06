@@ -268,4 +268,29 @@ return [
         'active'      => 1,
         'name'        => 'actual_writing_rate',
     ],
+    [
+        'id'          => '54',
+        'active'      => 1,
+        'name'        => 'actual_lender_reference',
+    ],
+    [
+        'id'          => '55',
+        'active'      => 1,
+        'name'        => 'other_lender_name',
+    ],
+    [
+        'id'          => '56',
+        'active'      => 1,
+        'name'        => 'actual_partner_split',
+    ],
+    [
+        'id'          => '57',
+        'active'      => 1,
+        'name'        => 'actual_total_amount_financed',
+    ],
+    [
+        'id'          => '58',
+        'active'      => 1,
+        'name'        => 'actual_lender_quote_algorithm_slug',
+    ]
 ];

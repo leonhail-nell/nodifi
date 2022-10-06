@@ -3,8 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Http\Helpers\DataHelpers;
-use App\Http\Helpers\SalesforceApi\SalesforceFacade;
 use App\Models\Application\Application;
+use App\Nodifi\Facades\SalesforceFacade;
 use App\Traits\EmailData;
 use Exception;
 use Illuminate\Support\Facades\Log;
@@ -519,10 +519,10 @@ class SalesforceDataController extends Controller
 
         try {
             $result = SalesforceFacade::query(sprintf($query_string));
-            if (! empty($result->records[0])) {
+            if (! empty(data_get($result, 'records'))) {
                 Log::info('Complete Fetch Data From Salesforce: '.$query_string);
 
-                return $result->records;
+                return data_get($result, 'records');
             } else {
                 Log::info('Failed to Fetch Data From Salesforce: '.$query_string);
 
@@ -572,39 +572,25 @@ class SalesforceDataController extends Controller
         $data_array = DataHelpers::removeEmptyItemsFromArray($lead_data);
 
         try {
-            $result = SalesforceFacade::create([$data_array], $sf_object);
+            $result = SalesforceFacade::create($data_array, $sf_object);
 
-            if (! empty($result) && data_get($result, '0.success')) {
-                Log::info('Success. Created Salesforce Record', [
-                    'sf_object' => $sf_object,
-                    'sf_object_id' => data_get($result, '0.id'),
-                    'record' => $application->id ?? null,
-                ]);
+            Log::info('Success. Created Salesforce Record', [
+                'sf_object' => $sf_object,
+                'sf_object_id' => $result->id,
+                'record' => $application->id ?? null,
+            ]);
 
-                return data_get($result, '0.id');
-            } elseif (! data_get($result, '0.success') || data_get($result, '0.id') == null) {
-                $error = [
-                    'record'        =>      $application->id ?? null,
-                    'message'       =>      data_get($result, '0.errors.0.message'),
-                    'objectAPI'     =>      $sf_object,
-                    'statusCode'    =>      data_get($result, '0.errors.0.statusCode'),
-                ];
-
-                self::sendEmailSFError($error, 'Create');
-
-                Log::error('Exception Error: Create Salesforce Data Error', [
-                    'sf_object' => $sf_object,
-                    'error' => $error,
-                ]);
-
-                return $error;
-            } else {
-                Log::error('Exception Error: No Response From Salesforce', [
-                    'sf_object' => $sf_object,
-                    'data ' => $data_array,
-                ]);
-            }
+            return $result->id;
         } catch (Exception $e) {
+            $error = [
+                'record'        =>      $application->id ?? null,
+                'message'       =>      $e->getMessage(),
+                'objectAPI'     =>      $sf_object,
+                'statusCode'    =>      $e->getCode(),
+            ];
+
+            self::sendEmailSFError($error, 'Create');
+
             Log::error('Exception Error: Create Salesforce Data Error', [
                 'sf_object' => $sf_object,
                 'error' => $e->getMessage(),
@@ -618,39 +604,23 @@ class SalesforceDataController extends Controller
         $data_array = DataHelpers::removeEmptyItemsFromArray($lead_data);
 
         try {
-            $result = SalesforceFacade::update([$data_array], $sf_object);
+            SalesforceFacade::update($data_array, $sf_object);
 
-            if (! empty($result) && data_get($result, '0.success')) {
-                Log::info('Success. Updated Salesforce Record.', [
-                    'sf_object' => $sf_object,
-                    'sf_object_id' => data_get($result, '0.id'),
-                    'record' => $application->id ?? null,
-                ]);
-
-                return data_get($result, '0.id');
-            } elseif (! data_get($result, '0.success') || data_get($result, '0.id') == null) {
-                $error = [
-                    'record'        =>      $application->id ?? null,
-                    'message'       =>      data_get($result, '0.errors.0.message'),
-                    'objectAPI'     =>      $sf_object,
-                    'statusCode'    =>      data_get($result, '0.errors.0.statusCode'),
-                ];
-
-                self::sendEmailSFError($error, 'Update');
-
-                Log::info('Exception Error: Update Salesforce Data Error', [
-                    'sf_object' => $sf_object,
-                    'error' => $error,
-                ]);
-
-                return $error;
-            } else {
-                Log::error('Exception Error: No Response From Salesforce', [
-                    'sf_object' => $sf_object,
-                    'data ' => $data_array,
-                ]);
-            }
+            Log::info('Success. Updated Salesforce Record.', [
+                'sf_object' => $sf_object,
+                'sf_object_id' => data_get($data_array, 'Id'),
+                'record' => $application->id ?? null,
+            ]);
         } catch (Exception $e) {
+            $error = [
+                'record'        =>      $application->id ?? null,
+                'message'       =>      $e->getMessage(),
+                'objectAPI'     =>      $sf_object,
+                'statusCode'    =>      $e->getCode(),
+            ];
+
+            self::sendEmailSFError($error, 'Update');
+
             Log::error('Exception Error: Update Salesforce Data Error', [
                 'sf_object' => $sf_object,
                 'error' => $e->getMessage(),
@@ -716,6 +686,7 @@ class SalesforceDataController extends Controller
             'conditions' => [
                 "Channel__c     = '".$case['Channel__c']."'",
                 "Subject        = '".$case['Subject']."'",
+                "Status         != 'Closed'",
             ],
         ];
 

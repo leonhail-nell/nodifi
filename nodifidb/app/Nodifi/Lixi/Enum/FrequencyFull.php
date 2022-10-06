@@ -3,7 +3,7 @@
 namespace App\Nodifi\Lixi\Enum;
 
 use App\Nodifi\Lixi\Enum;
-use App\Nodifi\Lixi\Enum\Contracts\AnnualisedFrequency;
+use App\Nodifi\Contracts\AnnualisedFrequency;
 
 /**
  * @method static self daily()

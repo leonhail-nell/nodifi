@@ -2,33 +2,13 @@
 
 namespace App\Nodifi\Lenders\Traits;
 
-use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
-use App\Http\Helpers\LenderHelpers;
+use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
+use Carbon\Carbon;
 
 trait SocietyOne
 {
-    public function getCurrentOccupancy($occupancies)
-    {
-        return ProxyHelpers::getCurrentOccupancy($occupancies);
-    }
-
-    public function getCurrentIncome($incomes)
-    {
-        return ProxyHelpers::getCurrentIncome($incomes);
-    }
-
-    public function getTimeInEmploymentMonths($incomes)
-    {
-        return ProxyHelpers::getTimeInEmploymentMonths($incomes);
-    }
-
-    public function getTimeInEmploymentYears($incomes)
-    {
-        $months = $this->getTimeInEmploymentMonths($incomes);
-
-        return $months / 12;
-    }
+    use CommonHelper;
 
     public function getTermMonthsCurrentResidential($occupancies)
     {
@@ -47,60 +27,20 @@ trait SocietyOne
         return ($maritalStatus === 'DeFacto') ? 'Defacto' : $maritalStatus;
     }
 
-    public function getComparisonRate($termInMonths, $monthlyPayment, $amountFinance, $balloon)
-    {
-        return round(ProxyHelpers::RATE($termInMonths, $monthlyPayment, $amountFinance, $balloon) * 12 * 100, 2);
-    }
-
     public function getNonBorrowerSpouse($people)
     {
         foreach ($people as $person) {
-            if ($person->isNonBorrorwer()) {
+            if ($person->isNonBorrower()) {
                 return $person;
             }
         }
     }
 
-    public function getCurrentAddressOccupancy($occupancies)
+    public function getNumberOfStay(Carbon $startDate, Carbon $endDate, $interval) //* interval - m or y
     {
-        $previousAddress = [];
+        $method = ($interval == 'y') ? 'diffInYears' : 'diffInMonths';
 
-        foreach ($occupancies as $key => $occupancy) {
-            if ($occupancy->occupancy_situation == 'Current') {
-                $address['Current Address'] = $occupancy->address;
-                $address['Current Occupancy'] = $occupancy;
-            } else {
-                $previousAddress[] = [
-                                        'address' => $occupancy->address,
-                                        'date' => $occupancy->start_date->format('Y-m-d'),
-                                        'occupancy' => $occupancy,
-                                    ];
-            }
-        }
-
-        if (! empty($previousAddress)) {
-
-            // $previousAddress = array('2012-11-01', '2014-12-01', '2014-03-31');
-
-            usort($previousAddress, function ($a, $b) {
-                return new \DateTime($a['date']) <=> new \DateTime($b['date']);
-            });
-
-            $mostRecentPrevAddr = end($previousAddress);
-
-            $address['Previous Address'] = $mostRecentPrevAddr['address'];
-            $address['Previous Occupancy'] = $mostRecentPrevAddr['occupancy'];
-        }
-
-        return $address;
-    }
-
-    public function getNumberOfStay($start_date, $end_date, $interval) //* interval - m or y
-    {
-        $start = \Carbon\Carbon::parse(strtotime($start_date));
-        $end = \Carbon\Carbon::parse(strtotime($end_date));
-
-        return $end->diff($start)->format('%'.$interval);
+        return $endDate->{$method}($startDate);
     }
 
     public function sumLivingExpenses($expenses)
@@ -118,7 +58,6 @@ trait SocietyOne
 
             foreach ($attributes as $keys => $value) {
                 if (strpos($value, 'living_') !== false) {
-
                     if ($expense->$value != null) {
                         $totalExpenses += $expense->$value;
                     }
@@ -127,7 +66,6 @@ trait SocietyOne
         }
 
         return $totalExpenses;
-
     }
 
     public function sumMonthlyNetIncome($incomes)
@@ -145,25 +83,27 @@ trait SocietyOne
         return $sum;
     }
 
-    public function getSecondaryIncomes($secondaryIncomes, $enum)
+    public function getSecondaryIncomes($secondaryIncomes, $enum, $person)
     {
         $secIncome = [];
 
         foreach ($secondaryIncomes as $income) {
-            
+
             // echo $income->employment_job_status; echo "<br>";
 
+            $employmentJobStatus = $this->employmentJobStatusMapping($person, data_get($income, 'employment_job_status'));
+
             $secIncome[] = [
-                'type' =>  $enum['income_type'][$income->employment_job_status] ?? 'Other',
+                'type' =>  data_get($this->enums, "income_type.{$employmentJobStatus}") ?? 'Other',
                 'name' => $income->employer_name ?? 'N/A',
-                'amount' => !empty($income->net_standard_pay) ? (int) $income->net_standard_pay : (int) $income->investment_income,
+                'amount' => ! empty($income->net_standard_pay) ? (int) $income->net_standard_pay : (int) $income->investment_income,
                 'frequency' => 'Monthly',
             ];
         }
 
         return $secIncome;
     }
-    
+
     public function getOriginationFee($requestedBrokerFee)
     {
         return min(990, $requestedBrokerFee);
@@ -174,9 +114,7 @@ trait SocietyOne
         $debts = [];
 
         if ($liabilities) {
-
             foreach ($liabilities as $key => $liability) {
-
                 $jointMortgage = false;
 
                 $kind = Helpers::getMostParentKindName('Liability', $liability->kind->id);
@@ -195,17 +133,13 @@ trait SocietyOne
                     //* If mortgage belongs to Non borrower spouse and main applicant then set jointMortgage to true
 
                     if ($type == 'Mortgage') {
-
                         if (count($liability->people) > 1) {
-                            
                             foreach ($liability->people as $key => $person) {
-                                
-                                if ($person->isNonBorrorwer()) {
-
+                                if ($person->isNonBorrower()) {
                                     $jointMortgage = true;
-                                } 
+                                }
                             }
-                        }                        
+                        }
                     }
 
                     $debts[] = [
@@ -229,15 +163,12 @@ trait SocietyOne
     {
         $amount = 0;
 
-        if (!empty($expenses)) {
-
+        if (! empty($expenses)) {
             foreach ($expenses as $key => $expense) {
-
                 $related_kind = Helpers::getKindName('Expense', $expense->kind->id);
 
                 if (strpos($related_kind, 'Renter') !== false) {
-
-                    $amount += $this->getMonthlyPayment($expense->payment_frequency , $expense->payment_amount);
+                    $amount += $this->getMonthlyPayment($expense->payment_frequency, $expense->payment_amount);
                 }
             }
 
@@ -251,19 +182,17 @@ trait SocietyOne
             return ($repaymentAmount * 52) / 12;
         } elseif ($repaymentFrequency == 'Fortnightly') {
             return ($repaymentAmount * 26) / 12;
-        }else{
+        } else {
             return $repaymentAmount;
         }
     }
 
     public function mapAssets($assets, $enum)
     {
-        if (!empty($assets)) {
-
-        $assetsArr = [];
+        if (! empty($assets)) {
+            $assetsArr = [];
 
             foreach ($assets as $key => $asset) {
-
                 $address = $asset->address;
                 if ($address) {
                     $state = $enum['state'][$address->state] ?? $address->state;
@@ -271,13 +200,13 @@ trait SocietyOne
 
                 $kind = Helpers::getMostParentKindName('Asset', $asset->kind->id);
 
-                $assetsArr[] =  [
+                $assetsArr[] = [
                     'ownership' => 'Dealer sale', // * dont know where to map this
                     'assetType' => 'Motor vehicle', // * need to map this
                     'make' => $asset->make ?? null,
                     'model' => $asset->model ?? null,
                     'registrationNumber' => null,
-                    'state' => $state ?? null
+                    'state' => $state ?? null,
                 ];
             }
 
@@ -304,24 +233,18 @@ trait SocietyOne
                 return 3;
                 break;
         }
-
     }
 
     public function getVisaStatus($person)
     {
-        if (!empty($person->lender_society_one_visa_status)) {
-            
+        if (! empty($person->lender_society_one_visa_status)) {
             return $person->lender_society_one_visa_status;
         }
 
-        if ($person->primary_country_of_citizenship == 'Australia' || $person->secondary_country_of_citizenship == 'Australia' ) {
-            
+        if ($person->primary_country_of_citizenship == 'Australia' || $person->secondary_country_of_citizenship == 'Australia') {
             return 'Australian Citizen';
-
         }
 
         return 'Permanent Resident';
-
     }
-
 }

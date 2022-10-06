@@ -14,4 +14,5 @@ return [
     ['id' => '8', 'active' => 1, 'name' => 'can_select_app_owner_others'],
     ['id' => '9', 'active' => 1, 'name' => 'attach_to_users_on_applications_created'],
     ['id' => '10', 'active' => 1, 'name' => 'attach_to_users_on_applications_updated'],
+    ['id' => '11', 'active' => 1, 'name' => 'assister'],
 ];

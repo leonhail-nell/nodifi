@@ -51,23 +51,22 @@ class LenderApiController extends Controller
         ])->run();
 
         if ($lenderRes) {
-            return array($this->lenderSlug => $lenderRes);
+            return [$this->lenderSlug => $lenderRes];
         }
-
     }
 
     private function submitLenderApplication($lenderClass): void
     {
+        $lenderSubmission = $this->application->getActiveLenderSubmissionFromLenderSlug($this->lenderSlug);
+
         if ($this->application->target->isAssister()) {
             LenderSubmitApplicationJob::dispatchNow($this->application, $this->lenderSlug, $lenderClass);
 
             return;
         }
 
-        $lenderSubmission = $this->application->getActiveLenderSubmissionFromLenderSlug($this->lenderSlug);
-
         $lenderSubmission->update([
-            'status' => LenderSubmissionStatus::lenderSubmissionDispatched()->value,
+            'status' => LenderSubmissionStatus::lenderSubmissionDispatched(),
         ]);
 
         LenderSubmitApplicationJob::dispatch($this->application, $this->lenderSlug, $lenderClass);

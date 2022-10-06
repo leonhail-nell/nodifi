@@ -3,20 +3,20 @@
 // * Plenti Nodifi value => API value
 
 return [
-    
+
     'ownership_status' => [
-        "Mortgage - Owner Occupied" => "OwnAHomeWithMortgage",
-        "Own Outright" => "OwnAHomeWithoutMortgage",
-        "Employer Provided" => "TenantWithoutMortgage",
-        "Renter - Agent" => "TenantWithoutMortgage",
-        "Renter - Private" => "TenantWithoutMortgage",
-        "Living With Parents" => "LivingWithParents",
-        "Boarder" => "Boarder"
+        'Mortgage - Owner Occupied' => 'OwnAHomeWithMortgage',
+        'Own Outright' => 'OwnAHomeWithoutMortgage',
+        'Employer Provided' => 'TenantWithoutMortgage',
+        'Renter - Agent' => 'TenantWithoutMortgage',
+        'Renter - Private' => 'TenantWithoutMortgage',
+        'Living With Parents' => 'LivingWithParents',
+        'Boarder' => 'Boarder',
     ],
     'marital_status' => [
         'Single' => 'Single',
         'Married' => 'Married',
-        'DeFacto' => 'DeFacto',
+        'DeFacto' => 'Defacto',
         'Separated' => 'Other',
         'Divorced' => 'Other',
         'Widowed' => 'Other',
@@ -52,10 +52,10 @@ return [
         'Contract' => 'Contract',
         'Self-Employed - Other' => 'SelfEmployed',
         'Self-Employed - Company' => 'SelfEmployed',
-        'Self-Employed - Sole-Trader' => 'SoleTrader',
+        'Self-Employed - Sole-Trader' => 'CurrentlyUnemployed',
         'Not Gainfully Employed' => 'CurrentlyUnemployed',
         'Casual' => 'Casual',
-        'Other Income' => 'Contract'
+        'Other Income' => 'Contract',
     ],
     'debt_type' => [
         'Cards & Credit' => 'CreditCard',
@@ -87,7 +87,7 @@ return [
         'Pre-Approval' => '', //* No Mapping
         'Purchase' => '', //* No Mapping
         'Top up' => '', //* No Mapping
-        'Variation' => '',//* No Mapping
+        'Variation' => '', //* No Mapping
     ],
     'sale_type' => [
         'Dealer' => 'Dealer',
@@ -108,7 +108,7 @@ return [
         'Tax Debt' => 'DebtConsolidation',
         'Travel' => 'Car',
         'Repairs' => 'Repairs',
-        'Wedding' => 'Wedding'
+        'Wedding' => 'Wedding',
     ],
     'state' => [
         'New South Wales' => 'NSW',
@@ -121,20 +121,24 @@ return [
         'Northern Territory' => 'NT',
         'Australian Capital Territory' => 'ACT',
     ],
+    'provider' => [
+        'ANZ' => 'ANZ',
+        'NAB' => 'NAB',
+        'Westpac' => 'Westpac',
+        'Latitude' => 'Latitude/GE',
+    ],
     'terms' => [
-
         'personal' => [
-
             'privacyAgreement' => 'plenti-privacy-001',
             'creditReportingAgreement' => 'plenti-credit-reporting-001',
             'creditGuideConfirmation' => 'plenti-credit-guide-001',
         ],
         'asset' => [
-
-            'balloonPaymentConsentConfirmation' => 'plenti-balloon-001'
-
-        ]
-
-    ]
+            'privacyAgreement' => 'plenti-privacy-001',
+            'creditReportingAgreement' => 'plenti-credit-reporting-001',
+            'creditGuideConfirmation' => 'plenti-credit-guide-001',
+            'balloonPaymentConsentConfirmation' => 'plenti-balloon-001',
+        ],
+    ],
 
 ];
