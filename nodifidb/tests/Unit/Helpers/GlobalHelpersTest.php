@@ -3,6 +3,7 @@
 namespace Tests\Unit\Helpers;
 
 use Tests\TenantedTestCase;
+use App\Nodifi\Enum\Values\Assister;
 
 class GlobalHelpersTest extends TenantedTestCase
 {
@@ -173,6 +174,17 @@ class GlobalHelpersTest extends TenantedTestCase
     {
         $this->assertEmpty(array_of(ValueObject::class, null));
         $this->assertEmpty(array_of(ValueObject::class, []));
+    }
+
+    /** @test */
+    public function it_handles_getting_default_assister()
+    {
+        config(['tenants.nodifi.assisters.default' => 'nectar-referral-hub']);
+
+        $this->assertSame(
+            Assister::nectarReferralHub()->value,
+            getDefaultAssister()
+        );
     }
 }
 

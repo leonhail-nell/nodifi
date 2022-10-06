@@ -154,3 +154,11 @@ if (! function_exists('array_of')) {
         return array_map(fn ($value) => new $type($value), array_of_arrays($array));
     }
 }
+
+if (! function_exists('getDefaultAssister')) {
+    function getDefaultAssister()
+    {
+       $tenant = str_replace(' ', '', strtolower(getCurrentTenant()));
+       return config("tenants.$tenant.assisters.default");
+    }
+}

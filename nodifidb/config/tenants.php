@@ -3,6 +3,12 @@
 return [
 
     "choice" => [
+        "assisters" => [
+            "default" => "nodifi-referral-hub",
+            "enabled" => [
+                "nodifi-referral-hub"
+            ]
+        ],
         "bid" => [
             "document_name" => "Statement of Credit Assistance",
             "primary_color" => "#019ddd",
@@ -10,6 +16,12 @@ return [
         ],
     ],
     "fast" => [
+        "assisters" => [
+            "default" => "nodifi-referral-hub",
+            "enabled" => [
+                "nodifi-referral-hub"
+            ]
+        ],
         "bid" => [
             "document_name" => "Statement of Credit Assistance",
             "primary_color" => "#019ddd",
@@ -17,6 +29,12 @@ return [
         ],
     ],
     "loanmarket" => [
+        "assisters" => [
+            "default" => "nodifi-referral-hub",
+            "enabled" => [
+                "nodifi-referral-hub"
+            ]
+        ],
         "bid" => [
             "document_name" => "Game Plan",
             "primary_color" => "#00ABE6",
@@ -24,6 +42,12 @@ return [
         ]
     ],
     "nectar" => [
+        "assisters" => [
+            "default" => "nectar-referral-hub",
+            "enabled" => [
+                "nectar-referral-hub"
+            ]
+        ],
         "bid" => [
             "document_name" => "Statement of Credit Assistance",
             "primary_color" => "#019ddd",
@@ -31,6 +55,12 @@ return [
         ],
     ],
     "nodifi" => [
+        "assisters" => [
+            "default" => "nodifi-referral-hub",
+            "enabled" => [
+                "nodifi-referral-hub"
+            ]
+        ],
         "bid" => [
             "document_name" => "Statement of Credit Assistance",
             "primary_color" => "#019ddd",
@@ -38,6 +68,12 @@ return [
         ]
     ],
     "plan" => [
+        "assisters" => [
+            "default" => "nodifi-referral-hub",
+            "enabled" => [
+                "nodifi-referral-hub"
+            ]
+        ],
         "bid" => [
             "document_name" => "Statement of Credit Assistance",
             "primary_color" => "#019ddd",

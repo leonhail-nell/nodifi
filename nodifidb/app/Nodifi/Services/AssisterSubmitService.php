@@ -3,6 +3,7 @@
 namespace App\Nodifi\Services;
 
 use App\Jobs\Salesforce\FlowCompleted;
+use App\Jobs\Salesforce\Nectar\FlowCompleted as NectarFlowCompleted;
 use App\Models\Application\Application;
 use App\Models\Application\Assister;
 use App\Models\Application\AssisterSubmission;
@@ -12,6 +13,7 @@ use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Enum\Values\Form;
+use App\Nodifi\Enum\Values\Assister as AssisterSlug;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
@@ -36,7 +38,7 @@ class AssisterSubmitService extends ApplicationSubmitService
         if (! $this->shouldSetTargetOnly()) {
             $rules = array_merge($rules, [
                 'assister' => [
-                    'required',
+                    'sometimes',
                     Rule::exists(Assister::class, 'slug'),
                 ],
                 'flow' => [
@@ -69,9 +71,15 @@ class AssisterSubmitService extends ApplicationSubmitService
         );
 
         abort_if(
+            getDefaultAssister() != $this->data('data.assister') && !blank($this->data('data.assister')),
+            422,
+            'Invalid selected assister for this tenant.'
+        );
+
+        abort_if(
             $this->hasActiveAssisterSub(),
             422,
-            'Cannot re-submit the application with existing active '.$this->data('data.assister').' assister submission.'
+            'Cannot re-submit the application with existing active '.data_get($this->application->assisterSubmissions->firstWhere('active', 1), 'assister.slug').' assister submission.'
         );
     }
 
@@ -125,23 +133,26 @@ class AssisterSubmitService extends ApplicationSubmitService
 
         $this->application->save();
 
-        $this->createAssisterSub(Assister::firstWhere('slug', $this->data('data.assister')));
+        $this->createAssisterSub(Assister::firstWhere('slug', $this->data('data.assister') ?? getDefaultAssister()));
 
-        if ($this->data('data.assister') === 'nodifi-referral-hub') {
-            FlowCompleted::dispatch(
-                $this->application,
-                $this->application->leads->first(),
-                $this->flow,
-                ($user = request()->user()),
-                request()->ip(),
-                $user->token()->client->id ?? null
-            );
-        }
+        $this->getJobClass()::dispatch(
+            $this->application,
+            $this->application->leads->first(),
+            $this->flow,
+            ($user = request()->user()),
+            request()->ip(),
+            $user->token()->client->id ?? null
+        );
 
         Log::info('Application submitted', [
             'target' => $this->application->target->value,
             'request' => $this->data(),
         ]);
+    }
+
+    private function getJobClass() {
+
+        return getDefaultAssister() === AssisterSlug::nectarReferralHub()->value ? NectarFlowCompleted::class : FlowCompleted::class;
     }
 
     private function isInviteFlow() {
@@ -172,7 +183,7 @@ class AssisterSubmitService extends ApplicationSubmitService
         return $this->flow;
     }
 
-    private function createAssisterSub($assister): void
+    private function createAssisterSub(?Assister $assister): void
     {
         if ($this->application->assisterSubmissions->contains('active', 1)) {
             return;

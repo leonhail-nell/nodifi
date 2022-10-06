@@ -910,4 +910,8 @@ return [
         'Lender Submission Successful',
         'Lender Submission Failed',
     ],
+    'assisters' => [
+        'nodifi-referral-hub',
+        'nectar-referral-hub',
+    ],
 ];
