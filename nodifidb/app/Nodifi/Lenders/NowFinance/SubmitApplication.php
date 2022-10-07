@@ -57,6 +57,10 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
 
             $accessSeekerResponse = $this->post($this->request, $accessSeeker->endpoint);
 
+            if (is_array($accessSeekerResponse)) {
+                return;
+            }
+
             $responseArr = json_decode($accessSeekerResponse, true);
 
             $this->customerId = data_get($responseArr, 'data.customerId');
@@ -67,11 +71,16 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
             $this->setRequest();
 
             $response = $this->post($this->request, $this->endpoint);
+
+            if (is_array($response)) {
+                return;
+            }
+
             $finalResponse = json_decode($response, true);
-            
-            if(blank(data_get($finalResponse, 'data.pcr_id'))){
+
+            if (blank(data_get($finalResponse, 'data.pcr_id'))) {
                 $this->failed(json_encode($finalResponse));
-                
+
                 return;
             }
 
@@ -110,8 +119,8 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
         );
 
         $this->payload = array_merge($applicantEmployerDetails, $livingExpensesDetails, $accomodationExpensesDetails, [
-            'customer_id'=> ''.$this->customerId,
-            'hash'=> ''.$this->hash,
+            'customer_id'=> (string) $this->customerId,
+            'hash'=> (string) $this->hash,
             'partner_employed'=> (data_get($primaryApplicantInc, 'lender_now_finance_partner_employed') == 'Yes') ? 1 : 0,
             'accommodations_payed_by_partner'=> $accommodationPayedByPartner,
             'living_expenses_payed_by_partner'=> $livingExpensesPayedByPartner,

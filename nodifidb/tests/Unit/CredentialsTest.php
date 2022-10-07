@@ -214,12 +214,12 @@ class CredentialsTest extends TenantedTestCase
         );
 
         $this->assertSame(
-            'Required credential values are: `partner-id`',
+            'Required credential values are: `partner-id`, `broker-email`',
             PlentiAsset::describe()
         );
 
         $this->assertSame(
-            'Required credential values are: `partner-id`',
+            'Required credential values are: `partner-id`, `broker-email`',
             PlentiPersonal::describe()
         );
 
@@ -241,20 +241,22 @@ class CredentialsTest extends TenantedTestCase
         yield 'Plenti - Asset' => [
             ConnectorType::PLENTI_ASSET,
             PlentiAsset::class,
-            ['partner-id' => 'the-asset-partner-id'],
+            ['partner-id' => 'the-asset-partner-id', 'broker-email' => 'asset.credentials@nodifi.test'],
             [
                 'partner_id' => 'the-asset-partner-id',
                 'experience' => 'Standard',
+                'broker_email' => 'asset.credentials@nodifi.test',
             ],
         ];
 
         yield 'Plenti - Personal' => [
             ConnectorType::PLENTI_PERSONAL,
             PlentiPersonal::class,
-            ['partner-id' => 'the-personal-partner-id'],
+            ['partner-id' => 'the-personal-partner-id', 'broker-email' => 'personal.credentials@nodifi.test'],
             [
                 'partner_id' => 'the-personal-partner-id',
                 'experience' => 'PersonalLoanBroker',
+                'broker_email' => 'personal.credentials@nodifi.test',
             ],
         ];
 
@@ -288,16 +290,30 @@ class CredentialsTest extends TenantedTestCase
             'nod-asset-plenti',
             PlentiAsset::class,
             'plenti',
-            ['partner-asset-id' => 'the partner asset id'],
-            ['partner-id' => 'the partner asset id', 'experience' => 'Standard'],
+            [
+                'partner-asset-id' => 'the partner asset id',
+                'email' => 'default.asset@nodifi.test',
+            ],
+            [
+                'partner-id' => 'the partner asset id',
+                'experience' => 'Standard',
+                'broker-email' => 'default.asset@nodifi.test',
+            ],
         ];
 
         yield 'Plenti - Personal' => [
             'api-personal-plenti',
             PlentiPersonal::class,
             'plenti',
-            ['partner-personal-id' => 'the partner personal id'],
-            ['partner-id' => 'the partner personal id', 'experience' => 'PersonalLoanBroker'],
+            [
+                'partner-personal-id' => 'the partner personal id',
+                'email' => 'default.personal@nodifi.test',
+            ],
+            [
+                'partner-id' => 'the partner personal id',
+                'experience' => 'PersonalLoanBroker',
+                'broker-email' => 'default.personal@nodifi.test',
+            ],
         ];
 
         yield 'Society One' => [

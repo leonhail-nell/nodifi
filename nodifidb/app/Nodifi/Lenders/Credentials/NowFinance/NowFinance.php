@@ -6,7 +6,7 @@ use App\Nodifi\Lenders\Credentials\Credentials;
 use Illuminate\Support\Arr;
 
 /**
- * @property-read  ?string  $tokenKey
+ * @property-read  string  $tokenKey
  */
 abstract class NowFinance extends Credentials
 {

@@ -15,6 +15,7 @@ class Personal extends Plenti
 
         return static::make([
             'partner-id' => Arr::get($credentials, 'partner-personal-id'),
+            'broker-email' => Arr::get($credentials, 'email'),
         ]);
     }
 
