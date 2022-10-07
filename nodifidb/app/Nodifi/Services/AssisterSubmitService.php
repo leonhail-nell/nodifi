@@ -71,7 +71,7 @@ class AssisterSubmitService extends ApplicationSubmitService
         );
 
         abort_if(
-            getDefaultAssister() != $this->data('data.assister') && !blank($this->data('data.assister')),
+            $this->assister != $this->data('data.assister') && !blank($this->data('data.assister')),
             422,
             'Invalid selected assister for this tenant.'
         );
@@ -139,6 +139,7 @@ class AssisterSubmitService extends ApplicationSubmitService
             $this->application,
             $this->application->leads->first(),
             $this->flow,
+            $this->assister,
             ($user = request()->user()),
             request()->ip(),
             $user->token()->client->id ?? null

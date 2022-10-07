@@ -12,6 +12,8 @@ abstract class ApplicationSubmitService extends Service
 
     public ?Credentials $credentials;
 
+    public string $assister;
+
     abstract protected function qualify();
 
     abstract protected function submit();
@@ -21,6 +23,8 @@ abstract class ApplicationSubmitService extends Service
         $this->validate();
 
         $this->setApplication();
+
+        $this->assister = getDefaultAssister();
 
         abort_unless(
             $this->application->accessible('update'),

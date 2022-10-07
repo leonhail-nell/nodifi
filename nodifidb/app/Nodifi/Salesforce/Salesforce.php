@@ -27,12 +27,13 @@ class Salesforce
      * @throws SalesforceException
      */
     public function auth(): void
-    {
+    {   
+        $assister = getDefaultAssister();
         $salesforce = Config::get('salesforce');
-        $url = data_get($salesforce, 'url').'/services/oauth2/token';
-
+        $url = data_get($salesforce, "$assister.url");
+        
         try {
-            $request = $this->client->request('POST', $url, [
+            $request = $this->client->request('POST', $url . '/services/oauth2/token', [
                 'headers'     => [
                     'Accept' => 'application/json',
                     'Content-Type' => 'application/x-www-form-urlencoded',
@@ -40,8 +41,8 @@ class Salesforce
                 'form_params' => [
                     'client_id'     => data_get($salesforce, 'client_id'),
                     'client_secret' => data_get($salesforce, 'client_secret'),
-                    'username'      => data_get($salesforce, 'username'),
-                    'password'      => data_get($salesforce, 'password'),
+                    'username'      => data_get($salesforce, "$assister.username"),
+                    'password'      => data_get($salesforce, "$assister.password"),
                     'grant_type'    => 'password',
                 ],
             ]);

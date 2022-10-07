@@ -114,6 +114,25 @@ class SalesforceDataController extends Controller
         }
     }
 
+    public static function fetchOppNumber($opp_id)
+    {
+        $query_input_data = [
+            'object' => 'Opportunity',
+            'fields_list' => [
+                'enquiry_number' => 'Opportunity_Number__c',
+            ],
+            'conditions' => [
+                "Id  = '$opp_id'",
+            ],
+        ];
+
+        $result = self::tryFetchData($query_input_data);
+
+        if ($result) {
+            return $result[0]->Opportunity_Number__c;
+        }
+    }
+
     public static function fetchCaseApplicationNumber($case_id)
     {
         $query_input_data = [
@@ -581,7 +600,9 @@ class SalesforceDataController extends Controller
             ]);
 
             return $result->id;
+            
         } catch (Exception $e) {
+
             $error = [
                 'record'        =>      $application->id ?? null,
                 'message'       =>      $e->getMessage(),

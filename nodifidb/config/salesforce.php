@@ -9,9 +9,12 @@ return [
     */
 
     'nectar-referral-hub' => [
-        'api_url'  => env('SALESFORCE_NECTAR_API_URL'),
+        'url'  => env('SALESFORCE_NECTAR_URL'),
         'username' => env('SALESFORCE_NECTAR_USERNAME'),
         'password' => env('SALESFORCE_NECTAR_PASSWORD'),
+        'recordtypes' => [
+            'opportunity' => '0126D000002cY3FQAU'
+        ]
     ],
 
     /*

@@ -3,9 +3,13 @@
 namespace App\Models\Application;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Concerns\CastsEnums;
+use App\Nodifi\Enum\Values\ApplicationType;
+use App\Nodifi\Enum\Values\AppLoanType;
 
 class Calculation extends Model
 {
+    use CastsEnums;
     // No mass assignment.
     protected $fillable = [];
 
@@ -57,5 +61,21 @@ class Calculation extends Model
     public static function createdEvent()
     {
         return 'run.calculate';
+    }
+
+     /**
+     * @throws \BadMethodCallException
+     */
+    public function getApplicationTypeAttribute(): ?ApplicationType
+    {
+        return $this->getEnum(ApplicationType::class, $this->attributes['application_type']);
+    }
+
+     /**
+     * @throws \BadMethodCallException
+     */
+    public function getAppLoanTypeAttribute(): ?AppLoanType
+    {
+        return $this->getEnum(AppLoanType::class, $this->attributes['app_loan_type']);
     }
 }

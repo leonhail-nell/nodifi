@@ -3,18 +3,17 @@
 namespace App\Jobs\Salesforce\Nectar;
 
 use App\Events\Application\Submitted as AppSubmitted;
-use App\Http\Controllers\EmailController;
+use App\Nodifi\Enum\Values\ApplicationStage;
+use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\SalesforcePush;
-use App\Nodifi\Services\MappingService;
 use App\Traits\EmailData;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
-use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Str;
 use Throwable;
 
 class FlowCompleted extends SalesforcePush implements ShouldQueue
@@ -28,7 +27,39 @@ class FlowCompleted extends SalesforcePush implements ShouldQueue
      */
     public function handle()
     {
-        Log::info('Nectar Flow Completed');
+        try {
+
+            event(new AppSubmitted($this->application, $this->auth, ['ip' => $this->ip, 'flow' => $this->flow, 'client' => $this->client]));
+
+            $sfObjectId = $this->salesforce->insertSalesforceObj('Opportunity', $this->map(), $this->application);
+
+            $this->success($sfObjectId, 'Opportunity');
+
+        } catch (Throwable $e) {
+
+            $this->failed('Opportunity');
+            
+            Log::error('Salesforce data push failed', [
+                'error' => $e->getMessage(),
+                'application' => $this->application->id,
+            ]);
+        }
+    }
+
+    private function map()
+    {
+        return [
+            'Name' => $this->application->calculation->application_name,
+            'Required_Loan_Amount__c' => $this->application->loan->requested_required_loan_amount ?? 0,
+            'Application_Type__c' => $this->application->calculation->application_type->toNectar(),
+            'Loan_Type__c' => $this->application->calculation->app_loan_type->toNectar(),
+            'Nodifi_Application_GUID__c' => $this->application->guid,
+            'Nodifi_Application_ID__c' => $this->application->id,
+            'RecordTypeId' => config("salesforce.$this->assister.recordtypes.opportunity"),
+            'StageName' => ApplicationStatus::review()->value,
+            'Sub_Stage__c' => ApplicationStage::quoteRequired()->value,
+            'CloseDate' => Date::now()->toDateString(),
+        ];
     }
 
 }
