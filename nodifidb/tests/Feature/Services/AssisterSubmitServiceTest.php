@@ -964,4 +964,50 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         Bus::assertNotDispatched(FlowCompleted::class);
         Bus::assertDispatched(NectarFlowCompleted::class);
     }
+
+    /** @test */
+    public function it_can_create_opportunity_record_in_salesforce_if_assister_is_nectar()
+    {
+        config(['tenants.nodifi.assisters.default' => 'nectar-referral-hub']);
+
+        $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
+
+        Event::fake(TriggeredService::class);
+
+        $application = FactoryHelpers::factory('applications')->states([
+            'with-flowStatuses',
+            'consumer-individual',
+        ])->create();
+
+        $this
+            ->postJson(route('run-service', 'assister-submit'), [
+                'data' => [
+                    'application' => $application->guid,
+                    'flow' => $application->flowStatuses->first()->flow->slug,
+                ],
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertOk();
+
+        $this->assertEquals(1, $application->assisterSubmissions()->active()->count());
+
+        Event::assertDispatched(TriggeredService::class, function (TriggeredService $e) use ($application) {
+            return $e->eventName === 'run.assisterSubmit'
+                && $e->application->is($application);
+        });
+
+        tap($application->assisterSubmissions()->active()->first(), function (AssisterSubmission $assisterSubmission) {
+            $this->assertSame('fake-sf-Opportunity-id', $assisterSubmission->external_reference);
+            $this->assertEqualsCanonicalizing([
+                'sf-opportunity' => 'fake-sf-Opportunity-id',
+                'sf-application-number' => 'fake-opp-number',
+            ], $assisterSubmission->external_data);
+        });
+
+        tap($application->fresh(), function (Application $application) {
+            $this->assertEquals(now()->format('Y-m-d'), $application->submitted_to_assister_date->toDateString());
+            EnumAssertions::assertSameEnum(ApplicationTarget::assister(), $application->target);
+            EnumAssertions::assertSameEnum(ApplicationStatus::review(), $application->status);
+            EnumAssertions::assertSameEnum(ApplicationStage::applicationReview(), $application->stage);
+        });
+    }
 }

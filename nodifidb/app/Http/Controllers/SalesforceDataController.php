@@ -114,7 +114,7 @@ class SalesforceDataController extends Controller
         }
     }
 
-    public static function fetchOppNumber($opp_id)
+    public static function fetchOppNumber(string $opp_id) : ?string
     {
         $query_input_data = [
             'object' => 'Opportunity',
@@ -128,9 +128,7 @@ class SalesforceDataController extends Controller
 
         $result = self::tryFetchData($query_input_data);
 
-        if ($result) {
-            return $result[0]->Opportunity_Number__c;
-        }
+        return data_get($result, '0.Opportunity_Number__c');
     }
 
     public static function fetchCaseApplicationNumber($case_id)
@@ -716,5 +714,21 @@ class SalesforceDataController extends Controller
         if ($result) {
             return $result[0]->Id;
         }
+    }
+
+    public static function fetchOpportunity(array $opportunity) : ?array
+    {
+        $query_input_data = [
+            'object' => 'Opportunity',
+            'fields_list' => [
+                'Id' => 'Id',
+                'StageName' => 'StageName',
+            ],
+            'conditions' => [
+                "Nodifi_Application_GUID__c   = '".$opportunity['Nodifi_Application_GUID__c']."'",
+            ],
+        ];
+
+        return  self::tryFetchData($query_input_data);
     }
 }

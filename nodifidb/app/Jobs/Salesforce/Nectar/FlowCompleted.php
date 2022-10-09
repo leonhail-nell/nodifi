@@ -12,6 +12,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Log;
 use Throwable;
@@ -31,9 +32,24 @@ class FlowCompleted extends SalesforcePush implements ShouldQueue
 
             event(new AppSubmitted($this->application, $this->auth, ['ip' => $this->ip, 'flow' => $this->flow, 'client' => $this->client]));
 
-            $sfObjectId = $this->salesforce->insertSalesforceObj('Opportunity', $this->map(), $this->application);
+            $salesforceData = $this->map();
 
-            $this->success($sfObjectId, 'Opportunity');
+            $sfOpportunity = $this->salesforce->fetchOpportunity($salesforceData);
+
+            if(!in_array(data_get($sfOpportunity,'0.StageName'), ['Closed Lost', 'Closed Won']) && !blank($sfOpportunity)){
+
+                $sfOpportunityId = data_get($sfOpportunity,'0.Id');
+
+                $salesforceData = Arr::except($salesforceData, ['StageName', 'Sub_Stage__c']);
+
+                $this->salesforce->updateSalesforceObj('Opportunity', array_merge(['Id' => $sfOpportunityId], $salesforceData), $this->application);
+
+            }else{
+
+                $sfOpportunityId = $this->salesforce->insertSalesforceObj('Opportunity', $salesforceData, $this->application);
+            }
+
+            $this->success($sfOpportunityId, 'Opportunity');
 
         } catch (Throwable $e) {
 
