@@ -36,7 +36,7 @@ class FlowCompleted extends SalesforcePush implements ShouldQueue
 
             $sfOpportunity = $this->salesforce->fetchOpportunity($salesforceData);
 
-            if(!in_array(data_get($sfOpportunity,'0.StageName'), ['Closed Lost', 'Closed Won']) && !blank($sfOpportunity)){
+            if(!in_array(data_get($sfOpportunity,'0.StageName'), ['Closed Lost', 'Closed Won']) && $sfOpportunity){
 
                 $sfOpportunityId = data_get($sfOpportunity,'0.Id');
 

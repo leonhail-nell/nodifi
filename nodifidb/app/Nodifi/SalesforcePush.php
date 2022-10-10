@@ -30,9 +30,9 @@ abstract class SalesforcePush
     public $auth;
     public $ip;
     public $client;
-    public string $assister;
+    public ?string $assister;
 
-    public function __construct(?Application $application, ?Lead $lead = null, ?Flow $flow = null, string $assister, $auth = null, $ip = null, $client = null)
+    public function __construct(?Application $application, ?Lead $lead = null, ?string $assister, ?Flow $flow = null, $auth = null, $ip = null, $client = null)
     {
         $this->application = $application;
         $this->flow = $flow;

@@ -716,7 +716,7 @@ class SalesforceDataController extends Controller
         }
     }
 
-    public static function fetchOpportunity(array $opportunity) : ?array
+    public static function fetchOpportunity(array $opportunity)
     {
         $query_input_data = [
             'object' => 'Opportunity',
@@ -729,6 +729,6 @@ class SalesforceDataController extends Controller
             ],
         ];
 
-        return  self::tryFetchData($query_input_data);
+        return self::tryFetchData($query_input_data);
     }
 }

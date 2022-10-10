@@ -3,6 +3,7 @@
 namespace App\Models\Application;
 
 use App\Nodifi\Enum\Values\Form;
+use App\Nodifi\Enum\Values\LoanType;
 use Illuminate\Database\Eloquent\Model;
 
 class Lead extends Model
@@ -163,4 +164,22 @@ class Lead extends Model
     {
         $query->unless(is_null($form), fn ($q) => $q->where('form', $form->value));
     }
-}
+
+    public function getSalesforceOppLoanTypeAttribute(): string
+    {
+        if($this->loan_type === LoanType::novatedLease()->value){
+            return 'Novated Lease';
+        }
+
+        if ($this->finance_for_business_purposes === 'Yes' && $this->loan_type === LoanType::assetFinance()->value){
+            return 'Commercial - Asset';
+        }elseif($this->finance_for_business_purposes === 'No' && $this->loan_type === LoanType::unsecured()->value){
+            return 'Consumer - Personal Loan';
+        }elseif($this->finance_for_business_purposes === 'Yes' && $this->loan_type === LoanType::unsecured()->value){
+            return 'Commercial - Business Funding';
+        }
+        
+        return 'Consumer - Asset';
+    }
+
+}   

@@ -10,6 +10,7 @@ class Created
 {
     public ?Lead $lead;
     public ?Application $application;
+    public string $assister;
 
     /**
      * Create a new event instance.
@@ -23,5 +24,6 @@ class Created
         $this->user = (! $lead->application->isGuest()) ? Auth::user() : null;
         $this->eventName = $lead::EVENTS['created'];
         $this->ip = request()->server('REMOTE_ADDR');
+        $this->assister = getDefaultAssister();
     }
 }

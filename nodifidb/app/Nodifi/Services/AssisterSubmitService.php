@@ -138,8 +138,8 @@ class AssisterSubmitService extends ApplicationSubmitService
         $this->getJobClass()::dispatch(
             $this->application,
             $this->application->leads->first(),
-            $this->flow,
             $this->assister,
+            $this->flow,
             ($user = request()->user()),
             request()->ip(),
             $user->token()->client->id ?? null
