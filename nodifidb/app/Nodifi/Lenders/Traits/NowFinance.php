@@ -146,7 +146,7 @@ trait NowFinance
 
             $incomeAfterTax = $this->getIncomeAfterTax($income->net_monthly_amount, $income->income_period);
 
-            $details[$prefix.'income_after_tax'] = $incomeAfterTax;
+            $details[$prefix.'income_after_tax'] = round($incomeAfterTax, 2);
             $details[$prefix.'income_frequency'] = data_get($enums, "income_frequency.{$income->income_period}");
 
             if (in_array($income->kind->name, ['PAYG Employment', 'Self-Employed'])) {
@@ -171,7 +171,7 @@ trait NowFinance
                     if (! empty($income->net_monthly_amount)) {
                         $otherIncomeAfterTax = $this->getIncomeAfterTax($income->net_monthly_amount, $income->income_period);
 
-                        $details[$prefix.'other_income_after_tax'] += $otherIncomeAfterTax;
+                        $details[$prefix.'other_income_after_tax'] += round($otherIncomeAfterTax, 2);
                         $details[$prefix.'other_income_frequency'] = data_get($enums, "income_frequency.{$income->income_period}");
                         $details[$prefix.'other_income_description'] = 'Secondary Income';
                     }
@@ -186,10 +186,6 @@ trait NowFinance
     {
         if (is_null($incomePeriod = Frequency::tryFrom($incomePeriod))) {
             return 0;
-        }
-
-        if ($incomePeriod->isAnnual()) {
-            return $this->getMonthlyValue($netMonthlyAmount, $incomePeriod);
         }
 
         return round($netMonthlyAmount / $incomePeriod->monthlyDividend());
