@@ -5,6 +5,7 @@ namespace App\Nodifi;
 use App\Http\Controllers\SalesforceDataController;
 use App\Models\Application\Application;
 use App\Models\Application\Assister;
+use App\Nodifi\Enum\Values\Assister as AssisterSlug;
 use App\Models\Application\AssisterSubmission;
 use App\Models\Application\Lead;
 use App\Models\Flex\Flow;
@@ -22,6 +23,7 @@ abstract class SalesforcePush
     public ?Application $application;
     public ?Flow $flow;
     public ?Lead $lead;
+    public ?AssisterSlug $assister;
     public $levin;
     public $partition;
     public $channel;
@@ -30,9 +32,8 @@ abstract class SalesforcePush
     public $auth;
     public $ip;
     public $client;
-    public ?string $assister;
-
-    public function __construct(?Application $application, ?Lead $lead = null, ?string $assister, ?Flow $flow = null, $auth = null, $ip = null, $client = null)
+    
+    public function __construct(?Application $application, ?Lead $lead = null, ?AssisterSlug $assister, ?Flow $flow = null, $auth = null, $ip = null, $client = null)
     {
         $this->application = $application;
         $this->flow = $flow;
@@ -48,7 +49,7 @@ abstract class SalesforcePush
 
         $this->assister = $assister;
 
-        $this->createAssisterSub($this->assister);
+        $this->createAssisterSub($this->assister->value);
         $this->assisterSub = $this->application->assisterSubmissions()->active()->first();
     }
 
@@ -60,7 +61,7 @@ abstract class SalesforcePush
 
         AssisterSubmission::make(['active' => 1])
             ->application()->associate($this->application)
-            ->assister()->associate(Assister::firstWhere('slug', $this->assister))
+            ->assister()->associate(Assister::firstWhere('slug', $this->assister->value))
             ->save();
     }
 

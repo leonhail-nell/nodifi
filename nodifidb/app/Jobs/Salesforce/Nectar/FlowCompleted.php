@@ -71,7 +71,7 @@ class FlowCompleted extends SalesforcePush implements ShouldQueue
             'Loan_Type__c' => $this->application->calculation->app_loan_type->toNectar(),
             'Nodifi_Application_GUID__c' => $this->application->guid,
             'Nodifi_Application_ID__c' => $this->application->id,
-            'RecordTypeId' => config("salesforce.$this->assister.recordtypes.opportunity"),
+            'RecordTypeId' => config("salesforce.{$this->assister->value}.recordtypes.opportunity"),
             'StageName' => ApplicationStatus::review()->value,
             'Sub_Stage__c' => ApplicationStage::quoteRequired()->value,
             'CloseDate' => Date::now()->toDateString(),

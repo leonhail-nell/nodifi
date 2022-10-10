@@ -1,5 +1,6 @@
 <?php
 
+use App\Nodifi\Enum\Values\Assister;
 use GuzzleHttp\Psr7\Utils;
 use Illuminate\Support\Arr;
 
@@ -159,6 +160,6 @@ if (! function_exists('getDefaultAssister')) {
     function getDefaultAssister()
     {
        $tenant = str_replace(' ', '', strtolower(getCurrentTenant()));
-       return config("tenants.$tenant.assisters.default");
+       return Assister::tryFrom(config("tenants.$tenant.assisters.default")) ?? null;
     }
 }

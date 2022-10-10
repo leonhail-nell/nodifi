@@ -4,6 +4,7 @@ namespace App\Nodifi;
 
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Application;
+use App\Nodifi\Enum\Values\Assister;
 use App\Nodifi\Lenders\Credentials\Credentials;
 
 abstract class ApplicationSubmitService extends Service
@@ -12,7 +13,7 @@ abstract class ApplicationSubmitService extends Service
 
     public ?Credentials $credentials;
 
-    public string $assister;
+    public ?Assister $assister;
 
     abstract protected function qualify();
 

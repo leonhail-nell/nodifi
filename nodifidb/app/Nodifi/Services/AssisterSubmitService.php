@@ -13,7 +13,6 @@ use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Enum\Values\Form;
-use App\Nodifi\Enum\Values\Assister as AssisterSlug;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
@@ -71,7 +70,7 @@ class AssisterSubmitService extends ApplicationSubmitService
         );
 
         abort_if(
-            $this->assister != $this->data('data.assister') && !blank($this->data('data.assister')),
+            $this->assister->value != $this->data('data.assister') && !blank($this->data('data.assister')),
             422,
             'Invalid selected assister for this tenant.'
         );
@@ -153,7 +152,7 @@ class AssisterSubmitService extends ApplicationSubmitService
 
     private function getJobClass() {
 
-        return getDefaultAssister() === AssisterSlug::nectarReferralHub()->value ? NectarFlowCompleted::class : FlowCompleted::class;
+        return $this->assister->isNectarReferralHub() ? NectarFlowCompleted::class : FlowCompleted::class;
     }
 
     private function isInviteFlow() {

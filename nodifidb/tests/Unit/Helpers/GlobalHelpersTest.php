@@ -4,6 +4,7 @@ namespace Tests\Unit\Helpers;
 
 use Tests\TenantedTestCase;
 use App\Nodifi\Enum\Values\Assister;
+use Spatie\Enum\Phpunit\EnumAssertions;
 
 class GlobalHelpersTest extends TenantedTestCase
 {
@@ -180,11 +181,7 @@ class GlobalHelpersTest extends TenantedTestCase
     public function it_handles_getting_default_assister()
     {
         config(['tenants.nodifi.assisters.default' => 'nectar-referral-hub']);
-
-        $this->assertSame(
-            Assister::nectarReferralHub()->value,
-            getDefaultAssister()
-        );
+        EnumAssertions::assertSameEnum(Assister::nectarReferralHub(), getDefaultAssister());
     }
 }
 

@@ -81,10 +81,8 @@ class SalesforceEventSubscriber implements ShouldQueue
 
     public function sendLeadCreatedToSalesforce($event)
     {
-        if($event->assister === Assister::nectarReferralHub()->value){
-
+        if($event->assister->isNectarReferralHub()){
             NectarLeadCompleted::dispatch($event);
-
         }else{
 
             switch ($event->lead->form) {

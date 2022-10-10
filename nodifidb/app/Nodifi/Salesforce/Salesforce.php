@@ -7,6 +7,7 @@ use GuzzleHttp\Client;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Facades\Log;
 
 class Salesforce
 {
@@ -18,7 +19,8 @@ class Salesforce
     public function __construct()
     {
         $this->client = App::make(Client::class);
-        $this->auth();
+       
+        $this->auth();    
     }
 
     /**
@@ -30,7 +32,7 @@ class Salesforce
     {   
         $assister = getDefaultAssister();
         $salesforce = Config::get('salesforce');
-        $url = data_get($salesforce, "$assister.url");
+        $url = data_get($salesforce, "{$assister->value}.url");
         
         try {
             $request = $this->client->request('POST', $url . '/services/oauth2/token', [
@@ -41,8 +43,8 @@ class Salesforce
                 'form_params' => [
                     'client_id'     => data_get($salesforce, 'client_id'),
                     'client_secret' => data_get($salesforce, 'client_secret'),
-                    'username'      => data_get($salesforce, "$assister.username"),
-                    'password'      => data_get($salesforce, "$assister.password"),
+                    'username'      => data_get($salesforce, "{$assister->value}.username"),
+                    'password'      => data_get($salesforce, "{$assister->value}.password"),
                     'grant_type'    => 'password',
                 ],
             ]);
