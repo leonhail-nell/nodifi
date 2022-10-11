@@ -911,8 +911,6 @@ class AssisterSubmitServiceTest extends TenantedTestCase
     {
         config(['tenants.nodifi.assisters.default' => 'nodifi-referral-hub']);
 
-        Bus::fake(FlowCompleted::class);
-        Bus::fake(NectarFlowCompleted::class);
         Event::fake(TriggeredService::class);
 
         $application = FactoryHelpers::factory('applications')->states([
@@ -930,8 +928,6 @@ class AssisterSubmitServiceTest extends TenantedTestCase
             ->assertStatus(422);
         
         Event::assertNotDispatched(TriggeredService::class);
-        Bus::assertNotDispatched(NectarFlowCompleted::class);
-        Bus::assertNotDispatched(FlowCompleted::class);
     }
 
     /** @test */
