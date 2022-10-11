@@ -7,8 +7,8 @@ use Illuminate\Support\Arr;
 
 /**
  * @property-read  string  $aggregatorId
- * @property-read  string  $brokerId
  * @property-read  string  $apiKey
+ * @property-read  string  $brokerId
  */
 abstract class SocietyOne extends Credentials
 {
