@@ -959,13 +959,18 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         Event::assertDispatched(TriggeredService::class);
     }
 
-    /** @test */
-    public function it_dispatches_the_correct_job_for_the_nectar_assister()
+    /**
+     * @test
+     * @dataProvider assisterProvider
+     */
+    public function it_dispatches_the_correct_job_of_assister(
+        string $config,
+        $jobClass
+    )
     {
-        config(['tenants.nodifi.assisters.default' => 'nectar-referral-hub']);
+        config(['tenants.nodifi.assisters.default' => $config]);
 
-        Bus::fake(FlowCompleted::class);
-        Bus::fake(NectarFlowCompleted::class);
+        Bus::fake($jobClass);
         Event::fake(TriggeredService::class);
 
         $application = FactoryHelpers::factory('applications')->states([
@@ -982,68 +987,15 @@ class AssisterSubmitServiceTest extends TenantedTestCase
             ->assertStatus(200);
         
         Event::assertDispatched(TriggeredService::class);
-        Bus::assertDispatched(NectarFlowCompleted::class);
-        Bus::assertNotDispatched(FlowCompleted::class);
+        Bus::assertDispatched($jobClass);
     }
 
-    /** @test */
-    public function it_dispatches_the_correct_job_for_a_non_nectar_assister()
+    public function assisterProvider(): array
     {
-        config(['tenants.nodifi.assisters.default' => 'nodifi-referral-hub']);
-
-        Bus::fake(FlowCompleted::class);
-        Bus::fake(NectarFlowCompleted::class);
-        Event::fake(TriggeredService::class);
-
-        $application = FactoryHelpers::factory('applications')->states([
-            'with-flowStatuses'
-        ])->create();
-
-        $this
-            ->postJson(route('run-service', 'assister-submit'), [
-                'data' => [
-                    'application' => $application->guid,
-                    'flow' => $application->flowStatuses->first()->flow->slug,
-                ],
-            ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertStatus(200);
-        
-        Event::assertDispatched(TriggeredService::class);
-        Bus::assertNotDispatched(NectarFlowCompleted::class);
-        Bus::assertDispatched(FlowCompleted::class);
-    }
-
-    /** @test */
-    public function it_dispatch_salesforce_job_according_to_default_assister_hub()
-    {
-        config(['tenants.nodifi.assisters.default' => 'nectar-referral-hub']);
-
-        Bus::fake(FlowCompleted::class);
-        Bus::fake(NectarFlowCompleted::class);
-        Event::fake(TriggeredService::class);
-
-        $application = FactoryHelpers::factory('applications')->states([
-            'with-flowStatuses',
-        ])->create();
-
-        $this
-            ->postJson(route('run-service', 'assister-submit'), [
-                'data' => [
-                    'application' => $application->guid,
-                    'flow' => $application->flowStatuses->first()->flow->slug,
-                ],
-            ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertStatus(200);
-
-        $this->assertSame(AssisterSlug::nectarReferralHub()->value, data_get($application->assisterSubmissions->firstWhere('active', 1), 'assister.slug.value'));
-
-        Event::assertDispatched(TriggeredService::class, function (TriggeredService $e) use ($application) {
-            return $e->eventName === 'run.assisterSubmit'
-                && $e->application->is($application);
-        });
-
-        Bus::assertNotDispatched(FlowCompleted::class);
-        Bus::assertDispatched(NectarFlowCompleted::class);
+        return [
+            'Nectar' => ['nectar-referral-hub', NectarFlowCompleted::class ],
+            'Nodifi' => ['nodifi-referral-hub', FlowCompleted::class]
+        ];
     }
 
     /** @test */
