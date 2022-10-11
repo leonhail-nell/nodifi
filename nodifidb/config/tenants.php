@@ -5,9 +5,6 @@ return [
     "choice" => [
         "assisters" => [
             "default" => "nodifi-referral-hub",
-            "enabled" => [
-                "nodifi-referral-hub"
-            ]
         ],
         "bid" => [
             "document_name" => "Statement of Credit Assistance",
@@ -18,9 +15,6 @@ return [
     "fast" => [
         "assisters" => [
             "default" => "nodifi-referral-hub",
-            "enabled" => [
-                "nodifi-referral-hub"
-            ]
         ],
         "bid" => [
             "document_name" => "Statement of Credit Assistance",
@@ -31,9 +25,6 @@ return [
     "loanmarket" => [
         "assisters" => [
             "default" => "nodifi-referral-hub",
-            "enabled" => [
-                "nodifi-referral-hub"
-            ]
         ],
         "bid" => [
             "document_name" => "Game Plan",
@@ -44,9 +35,6 @@ return [
     "nectar" => [
         "assisters" => [
             "default" => "nectar-referral-hub",
-            "enabled" => [
-                "nectar-referral-hub"
-            ]
         ],
         "bid" => [
             "document_name" => "Statement of Credit Assistance",
@@ -57,9 +45,6 @@ return [
     "nodifi" => [
         "assisters" => [
             "default" => "nodifi-referral-hub",
-            "enabled" => [
-                "nodifi-referral-hub"
-            ]
         ],
         "bid" => [
             "document_name" => "Statement of Credit Assistance",
@@ -70,9 +55,6 @@ return [
     "plan" => [
         "assisters" => [
             "default" => "nodifi-referral-hub",
-            "enabled" => [
-                "nodifi-referral-hub"
-            ]
         ],
         "bid" => [
             "document_name" => "Statement of Credit Assistance",
