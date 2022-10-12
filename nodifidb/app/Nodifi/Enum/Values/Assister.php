@@ -2,6 +2,9 @@
 
 namespace App\Nodifi\Enum\Values;
 
+use App\Jobs\Salesforce\FlowCompleted;
+use App\Jobs\Salesforce\Nectar\FlowCompleted as NectarFlowCompleted;
+
 /*
  * @method static self nectarReferralHub()
  * @method static self nodifiReferralHub()
@@ -11,4 +14,10 @@ namespace App\Nodifi\Enum\Values;
  */
 class Assister extends Value
 {
+    public function flowCompletedClass(): string
+    {
+        return [
+            'nectar-referral-hub' => NectarFlowCompleted::class,
+        ][$this->value] ?? FlowCompleted::class;
+    }
 }
