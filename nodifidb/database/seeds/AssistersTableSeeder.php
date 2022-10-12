@@ -3,7 +3,7 @@
 use App\Models\Application\Assister;
 use Illuminate\Database\Seeder;
 
-class AssitersTableSeeder extends Seeder
+class AssistersTableSeeder extends Seeder
 {
     /**
      * Run the database seeds.
