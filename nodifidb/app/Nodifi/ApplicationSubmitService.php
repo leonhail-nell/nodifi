@@ -13,7 +13,7 @@ abstract class ApplicationSubmitService extends Service
 
     public ?Credentials $credentials;
 
-    public ?Assister $assister;
+    public Assister $assister;
 
     abstract protected function qualify();
 

@@ -23,7 +23,7 @@ abstract class SalesforcePush
     public ?Application $application;
     public ?Flow $flow;
     public ?Lead $lead;
-    public ?AssisterSlug $assister;
+    public AssisterSlug $assister;
     public $levin;
     public $partition;
     public $channel;
@@ -33,7 +33,7 @@ abstract class SalesforcePush
     public $ip;
     public $client;
     
-    public function __construct(?Application $application, ?Lead $lead = null, ?AssisterSlug $assister, ?Flow $flow = null, $auth = null, $ip = null, $client = null)
+    public function __construct(?Application $application, ?Lead $lead = null, AssisterSlug $assister, ?Flow $flow = null, $auth = null, $ip = null, $client = null)
     {
         $this->application = $application;
         $this->flow = $flow;
@@ -198,13 +198,10 @@ abstract class SalesforcePush
        switch ($salesforceObj) {
         case 'Opportunity':
             return $this->salesforce->fetchOppNumber($sfObjectId);
-            break;
         case 'Case':
             return $this->salesforce->fetchCaseApplicationNumber($sfObjectId);
-            break;
         default:
             return $this->salesforce->fetchLeadEnquiryNumber($sfObjectId);
-            break;
        }
 
     }
