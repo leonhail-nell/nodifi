@@ -22,11 +22,7 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
 
     public function __construct($event)
     {
-        $lead = $event->lead;
-        $application = $event->application;
-        $assister = $event->assister;
-
-        parent::__construct($application, $lead, $assister);
+        parent::__construct($event->application, $event->lead, $event->assister);
     }
 
     /**
@@ -37,15 +33,13 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
     public function handle()
     {
          try {
-
-            event(new AppSubmitted($this->application, $this->auth, ['ip' => $this->ip, 'flow' => $this->flow, 'client' => $this->client]));
-
+            
             $salesforceData = $this->map();
 
             $sfOpportunity = $this->salesforce->fetchOpportunity($salesforceData);
 
             if(!in_array(data_get($sfOpportunity,'0.StageName'), ['Closed Lost', 'Closed Won']) && $sfOpportunity){
-
+                
                 $sfOpportunityId = data_get($sfOpportunity,'0.Id');
 
                 $salesforceData = Arr::except($salesforceData, ['StageName', 'Sub_Stage__c']);
@@ -58,6 +52,8 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
             }
 
             $this->success($sfOpportunityId, 'Opportunity');
+
+            event(new AppSubmitted($this->application, $this->auth, ['ip' => $this->ip, 'flow' => $this->flow, 'client' => $this->client]));
 
         } catch (Throwable $e) {
 

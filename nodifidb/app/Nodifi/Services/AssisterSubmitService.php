@@ -152,7 +152,7 @@ class AssisterSubmitService extends ApplicationSubmitService
 
     private function getJobClass() {
 
-        return $this->assister->isNectarReferralHub() ? NectarFlowCompleted::class : FlowCompleted::class;
+       return $this->assister->isNectarReferralHub() ? NectarFlowCompleted::class : FlowCompleted::class;
     }
 
     private function isInviteFlow() {

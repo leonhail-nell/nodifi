@@ -160,6 +160,6 @@ if (! function_exists('getDefaultAssister')) {
     function getDefaultAssister()
     {
        $tenant = str_replace(' ', '', strtolower(getCurrentTenant()));
-       return Assister::tryFrom(config("tenants.$tenant.assisters.default")) ?? null;
+       return Assister::tryFrom(config("tenants.$tenant.assisters.default"));
     }
 }

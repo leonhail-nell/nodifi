@@ -83,26 +83,26 @@ class SalesforceEventSubscriber implements ShouldQueue
     {
         if($event->assister->isNectarReferralHub()){
             NectarLeadCompleted::dispatch($event);
-        }else{
-
-            switch ($event->lead->form) {
-            case 'Tick n Flick':
-            case 'Quick Quote':
-            case 'Price My Car':
-            case 'Leadify':
-            case 'Start Quote':
-            case 'Car Buyers':
-                LeadCompleted::dispatch($event);
-                break;
-
-            case 'Scenario':
-                ScenarioCompleted::dispatch($event);
-                break;
-
-            default:
-                break;
-            }
+            return;
         }
+
+        switch ($event->lead->form) {
+        case 'Tick n Flick':
+        case 'Quick Quote':
+        case 'Price My Car':
+        case 'Leadify':
+        case 'Start Quote':
+        case 'Car Buyers':
+            LeadCompleted::dispatch($event);
+            break;
+
+        case 'Scenario':
+            ScenarioCompleted::dispatch($event);
+            break;
+
+        default:
+            break;
+        } 
     }
 
     /**
