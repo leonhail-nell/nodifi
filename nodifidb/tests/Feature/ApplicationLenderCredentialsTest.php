@@ -177,18 +177,18 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
 
         yield 'Plenti - Asset' => [
             'plenti',
-            ['partner-asset-id' => 'the partner asset id'],
+            ['partner-asset-id' => 'the partner asset id', 'email' => 'plenti.asset@nodifi.test'],
             'with-loan-selected-lender-plenti-asset',
             PlentiAsset::class,
-            ['partnerId' => 'the partner asset id'],
+            ['partnerId' => 'the partner asset id', 'brokerEmail' => 'plenti.asset@nodifi.test'],
         ];
 
         yield 'Plenti - Personal' => [
             'plenti',
-            ['partner-personal-id' => 'the partner personal id'],
+            ['partner-personal-id' => 'the partner personal id', 'email' => 'plenti.personal@nodifi.test'],
             'with-loan-selected-lender-plenti-personal',
             PlentiPersonal::class,
-            ['partnerId' => 'the partner personal id'],
+            ['partnerId' => 'the partner personal id', 'brokerEmail' => 'plenti.personal@nodifi.test'],
         ];
 
         yield 'Society One' => [
@@ -213,10 +213,10 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
 
         yield 'Plenti - Personal' => [
             'plenti',
-            ['partner-id' => 'connector partner personal id'],
+            ['partner-id' => 'connector partner personal id', 'broker-email' => 'plenti.personal@nodifi.test'],
             'with-loan-selected-lender-plenti-personal',
             PlentiPersonal::class,
-            ['partnerId' => 'connector partner personal id'],
+            ['partnerId' => 'connector partner personal id', 'brokerEmail' => 'plenti.personal@nodifi.test'],
             'connector-submission-personal-plenti',
         ];
 

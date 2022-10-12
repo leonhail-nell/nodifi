@@ -265,7 +265,7 @@ class LenderFlowServiceTest extends TenantedTestCase
 
         yield 'Plenti - Personal' => [
             PlentiPersonal::class,
-            ['partner-id' => 'connector partner personal id'],
+            ['partner-id' => 'connector partner personal id', 'broker-email' => 'plenti.personal@nodifi.test'],
             'api-personal-plenti',
             'connector-submission-personal-plenti',
             'lender-submission-plenti',
