@@ -134,7 +134,7 @@ class AssisterSubmitService extends ApplicationSubmitService
 
         $this->createAssisterSub(Assister::firstWhere('slug', $this->data('data.assister') ?? getDefaultAssister()));
 
-        $this->getJobClass()::dispatch(
+        dispatch($this->assister->flowCompletedClass(), [
             $this->application,
             $this->application->leads->first(),
             $this->assister,
@@ -142,17 +142,12 @@ class AssisterSubmitService extends ApplicationSubmitService
             ($user = request()->user()),
             request()->ip(),
             $user->token()->client->id ?? null
-        );
+        ]);
 
         Log::info('Application submitted', [
             'target' => $this->application->target->value,
             'request' => $this->data(),
         ]);
-    }
-
-    private function getJobClass() {
-
-        return $this->assister->isNectarReferralHub() ? NectarFlowCompleted::class : FlowCompleted::class;
     }
 
     private function isInviteFlow() {
