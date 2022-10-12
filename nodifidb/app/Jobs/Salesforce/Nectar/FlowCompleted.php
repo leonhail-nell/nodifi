@@ -29,14 +29,12 @@ class FlowCompleted extends SalesforcePush implements ShouldQueue
     public function handle()
     {
         try {
-
-            event(new AppSubmitted($this->application, $this->auth, ['ip' => $this->ip, 'flow' => $this->flow, 'client' => $this->client]));
-
+            
             $salesforceData = $this->map();
 
             $sfOpportunity = $this->salesforce->fetchOpportunity($salesforceData);
 
-            if(!in_array(data_get($sfOpportunity,'0.StageName'), ['Closed Lost', 'Closed Won']) && $sfOpportunity){
+            if(!in_array(data_get($sfOpportunity ?? null, '0.StageName'), ['Closed Lost', 'Closed Won'])){
 
                 $sfOpportunityId = data_get($sfOpportunity,'0.Id');
 
@@ -50,6 +48,8 @@ class FlowCompleted extends SalesforcePush implements ShouldQueue
             }
 
             $this->success($sfOpportunityId, 'Opportunity');
+
+            event(new AppSubmitted($this->application, $this->auth, ['ip' => $this->ip, 'flow' => $this->flow, 'client' => $this->client]));
 
         } catch (Throwable $e) {
 
