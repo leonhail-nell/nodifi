@@ -4,8 +4,8 @@ namespace App\Http\Helpers;
 
 use Carbon\Carbon;
 use Exception;
-use Str;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Str;
 
 class DataHelpers
 {
@@ -185,10 +185,17 @@ class DataHelpers
             return $array;
         }
 
-        return collect($array)
-            ->map(fn ($value) => $value)
-            ->filter()
-            ->toArray();
+        return array_filter($array, function ($value) {
+            if (is_null($value)) {
+                return false;
+            }
+
+            if (is_string($value)) {
+                return trim($value) !== '';
+            }
+
+            return true;
+        });
     }
 
     public static function removeItemByKeyFromArray($keys, $arr)
