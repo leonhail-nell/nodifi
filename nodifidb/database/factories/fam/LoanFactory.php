@@ -55,7 +55,6 @@ $factory->define(Loan::class, function (Faker $faker) {
         'other_lender_name'                => $faker->word,
         'actual_partner_split'             => $faker->randomFloat(),
         'actual_total_amount_financed'     => $faker->randomFloat(),
-        'actual_lender_quote_algorithm_slug' => 'nod-asset-angle',
     ];
 });
 

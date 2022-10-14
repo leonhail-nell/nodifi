@@ -10,6 +10,7 @@ use App\Models\Application\Group;
 use App\Models\Application\Lender;
 use App\Models\Flex\Flow;
 use App\Models\Flex\FlowStatus;
+use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Service;
 use App\Nodifi\Services\EvaluateStepStatesService as EvaluateService;
 use App\Role;
@@ -17,7 +18,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
-use App\Nodifi\Enum\Values\ApplicationType;
 
 //use Illuminate\Support\Arr;
 
@@ -382,9 +382,9 @@ class InitDataService extends Service
         return $resultData;
     }
 
-    /** 
-     * Not assigning resource data return to this->application since it requires an application
-    */
+    /**
+     * Not assigning resource data return to this->application since it requires an application.
+     */
     private function getApp(string $guid): Application
     {
         return $this->application = Resources::getModel('applications')
@@ -450,7 +450,9 @@ class InitDataService extends Service
      */
     private function attributesToFields($resourceData, $exceptFields = [], $resourceType = '')
     {
-        if (! $resourceData) return [];
+        if (! $resourceData) {
+            return [];
+        }
 
         $id = $resourceData->id ?? null;
         $fieldValueToString = [
@@ -528,29 +530,33 @@ class InitDataService extends Service
 
     private function getTermGroupSlug(): ?string
     {
+        if (empty($lenderSelected = ($this->application->selectionLenderQuoteAlgorithm()->slug ?? null))) {
+            return null;
+        }
+
+        if (empty($lender = (Lender::fromQuoteAlgorithmSlug($lenderSelected)->slug ?? null))) {
+            return null;
+        }
+
         $config = config('nodifi-api-service-init-data');
-        
-        if(empty($lenderSelected =  $this->application->loan->selected_lender_quote_algorithm_slug ?? null)) return null;
-        if(empty($lenderSelected) || empty($lender = Lender::fromQuoteAlgorithmSlug($lenderSelected)->slug)) return null;
 
-
-        if($this->isIndividual()) {
+        if ($this->isIndividual()) {
             return data_get($config, "term_group.{$lender}.individual") ?: data_get($config, "term_group.{$lender}.default");
+        }
 
-        }else if ($this->application->calculation->application_type == ApplicationType::consumerJoint()->value) {
+        if (ApplicationType::tryFrom($this->application->calculation->application_type)->isConsumerJoint()) {
             return data_get($config, "term_group.{$lender}.joint") ?: data_get($config, "term_group.{$lender}.default");
         }
 
         return data_get($config, "term_group.{$lender}.default");
-
     }
 
     private function isIndividual(): bool
     {
-        return in_array($this->application->calculation->application_type, 
+        return in_array($this->application->calculation->application_type,
                     [
                         ApplicationType::consumerIndividual()->value,
-                        ApplicationType::consumerIndividualNonBorrowingSpouse()->value,  
+                        ApplicationType::consumerIndividualNonBorrowingSpouse()->value,
                     ]);
     }
 

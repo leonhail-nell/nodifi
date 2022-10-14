@@ -25,7 +25,7 @@ class NowFinanceTest extends TenantedTestCase
     {
         return [
             'Monthly' => ['Monthly', 12345.00, 12345.00],
-            'Annual' => ['Annual', 148140.00, 12345.00],
+            'Annual' => ['Annual', 12345.00, 12345.00],
             'Weekly' => ['Weekly', 12345.00, 2849.00],
             'Fortnightly' => ['Fortnightly', 12345.00, 5702.00],
             'Daily' => ['Daily', 543.00, 543.00],

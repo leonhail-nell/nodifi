@@ -5,12 +5,12 @@ namespace Tests\Unit;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
+use App\Models\Application\LenderQuoteAlgorithm;
 use App\Models\Application\Person;
 use Illuminate\Support\Str;
 use Ramsey\Uuid\Uuid;
 use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
-
 
 class ApplicationTest extends TenantedTestCase
 {
@@ -304,7 +304,7 @@ class ApplicationTest extends TenantedTestCase
         ];
     }
 
-     /**
+    /**
      * @test
      * @dataProvider referralTypeProvider
      */
@@ -335,6 +335,73 @@ class ApplicationTest extends TenantedTestCase
             'Empty state' => [null, null, 'Co-Pilot'],
             'Empty hybrid' => [null, 1, 'Hybrid'],
             'Empty Co-Pilot' => [null, 0, 'Co-Pilot'],
+        ];
+    }
+
+    /**
+     * @test
+     * @dataProvider actualLenderProvider
+     */
+    public function it_correctly_identifies_if_it_should_submit_to_actual_lender(
+        ?string $lenderSlug,
+        ?string $target,
+        bool $expected
+    ) {
+        $application = FactoryHelpers::factory('applications')->create([
+            'target' => $target,
+        ]);
+
+        $application->loan()->save(
+            FactoryHelpers::factory('loans')->make([
+                'actual_lender_quote_algorithm_slug' => $lenderSlug,
+            ])
+        );
+
+        $this->assertSame($expected, $application->shouldSubmitToActualLender());
+    }
+
+    /**
+     * @test
+     * @dataProvider selectionLenderProvider
+     */
+    public function it_correctly_gets_selection_lender_quote_algo_relationship(
+        ?string $lenderSlug,
+        ?string $target,
+        string $expected
+    ) {
+        $application = FactoryHelpers::factory('applications')->create([
+            'target' => $target,
+        ]);
+
+        $application->loan()->save(
+            FactoryHelpers::factory('loans')->make([
+                'selected_lender_quote_algorithm_slug' => 'nod-asset-pepper',
+                'actual_lender_quote_algorithm_slug' => $lenderSlug,
+            ])
+        );
+
+        $this->assertInstanceOf(LenderQuoteAlgorithm::class, $application->selectionLenderQuoteAlgorithm());
+        $this->assertSame($expected, $application->selectionLenderQuoteAlgorithm()->slug);
+    }
+
+    public function actualLenderProvider(): array
+    {
+        return [
+            'Assister with lender' => ['nod-asset-angle', 'Assister', true],
+            'Assister with no lender' => [null, 'Assister', false],
+            'Lender' => ['nod-asset-angle', 'Lender', false],
+            'Null' => ['nod-asset-angle', null, false],
+        ];
+    }
+
+    public function selectionLenderProvider(): array
+    {
+        return [
+            'Assister with Latitude selected lender' => ['nod-asset-latitude', 'Assister', 'nod-asset-latitude'],
+            'Assister with Angle selected lender' => ['nod-asset-angle', 'Assister', 'nod-asset-angle'],
+            'Assister with no lender' => [null, 'Assister', 'nod-asset-pepper'],
+            'Lender' => ['nod-asset-angle', 'Lender', 'nod-asset-pepper'],
+            'Null' => ['nod-asset-angle', null, 'nod-asset-pepper'],
         ];
     }
 }

@@ -49,7 +49,7 @@ class LenderSubmitService extends ApplicationSubmitService
         $lenderSubmission = $this->createLenderSubmission();
 
         App::make(LenderApiController::class, [
-            'lenderSlug' => $this->application->loan->selected_lender_quote_algorithm_slug,
+            'lenderSlug' => $this->application->selectionLenderQuoteAlgorithm()->slug,
             'application' => $this->application,
             'class' => 'SubmitApplication',
         ])->run();
@@ -67,9 +67,8 @@ class LenderSubmitService extends ApplicationSubmitService
 
             Log::info('Application submitted to lender', [
                 'application' => $this->application->id,
-                'lender' => $this->application->loan->selected_lender_quote_algorithm_slug,
+                'lender' => $this->application->selectionLenderQuoteAlgorithm()->slug,
             ]);
-
         } else {
             $this->responseData = [
                 'message' => $lenderSubmission->status,
@@ -77,7 +76,6 @@ class LenderSubmitService extends ApplicationSubmitService
         }
 
         $this->responseStatus = 200;
-
     }
 
     protected function validate(): self
@@ -96,7 +94,7 @@ class LenderSubmitService extends ApplicationSubmitService
     {
         return $this->application->lenderSubmissions()->save(
             Resources::getModel('lender-submissions')->make()->forceFill([
-                'lender_id' => $this->application->loan->selectedLenderQuoteAlgorithm->lender->id,
+                'lender_id' =>  $this->application->selectionLenderQuoteAlgorithm()->lender->id,
                 'active' => 1,
             ])
         );
@@ -105,7 +103,7 @@ class LenderSubmitService extends ApplicationSubmitService
     private function checkActiveLenderSubmission()
     {
         $lenderSubmission = $this->application->getActiveLenderSubmissionFromLenderSlug(
-            $this->application->loan->selected_lender_quote_algorithm_slug
+            $this->application->selectionLenderQuoteAlgorithm()->slug
         );
 
         if (empty($lenderSubmission) || empty($lenderSubmission->status)) {

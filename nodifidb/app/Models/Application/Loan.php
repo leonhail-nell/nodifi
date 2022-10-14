@@ -168,7 +168,7 @@ class Loan extends Model
             // 'references'  => null,
             'kind'        => null,
             'childParts'  => 'child-parts',
-            'validations' => null
+            'validations' => null,
         ];
     }
 
@@ -223,6 +223,11 @@ class Loan extends Model
     public function selectedLenderQuoteAlgorithm(): BelongsTo
     {
         return $this->belongsTo(LenderQuoteAlgorithm::class, 'selected_lender_quote_algorithm_slug', 'slug');
+    }
+
+    public function actualLenderQuoteAlgorithm(): BelongsTo
+    {
+        return $this->belongsTo(LenderQuoteAlgorithm::class, 'actual_lender_quote_algorithm_slug', 'slug');
     }
 
     /**
