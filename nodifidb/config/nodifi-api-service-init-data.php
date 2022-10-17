@@ -14,11 +14,11 @@ return [
     'flow_group' => [
         // BID
         'b2b-consumer-personal-bid' => [
-            'default' => 'b2b-consumer-personal-bid-5',
+            'default' => 'b2b-consumer-personal-bid-hybrid-option',
         ],
 
         'b2b-consumer-asset-bid' => [
-            'default' => 'b2b-consumer-asset-bid-5',
+            'default' => 'b2b-consumer-asset-bid-hybrid-option',
         ],
 
         // B2C

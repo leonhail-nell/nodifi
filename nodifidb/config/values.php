@@ -910,4 +910,10 @@ return [
         'Lender Submission Successful',
         'Lender Submission Failed',
     ],
+    'hybrid_option_tenants' => [
+        'choice',
+        'fast',
+        'loanmarket',
+        'plan',
+    ],
 ];

@@ -1,0 +1,18 @@
+<?php
+
+namespace App\Nodifi\Enum\Values;
+
+/**
+ * @method static self choice()
+ * @method static self fast()
+ * @method static self loanmarket()
+ * @method static self plan()
+ * 
+ * @method static bool isChoice(int|string $value = null)
+ * @method static bool isFast(int|string $value = null)
+ * @method static bool isLoanmarket(int|string $value = null)
+ * @method static bool isPlan(int|string $value = null)
+ */
+class HybridOptionTenant extends Value
+{
+}

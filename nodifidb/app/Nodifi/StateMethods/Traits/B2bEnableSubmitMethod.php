@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Nodifi\StateMethods\Traits;
+use App\Nodifi\Enum\Values\HybridOptionTenant;
 
 use Log;
 
@@ -19,14 +20,13 @@ trait B2bEnableSubmitMethod
 
         $hasHybridOptions = false;
         $tenant = getCurrentTenantSubDomain();
-        $hybridOptionTenants = [
-            'loanmarket',
-            'plan',
-            'choice',
-            'fast'
-        ];
-
-        $hasHybridOptions = in_array($tenant, $hybridOptionTenants);
+        $hasHybridOptions = in_array($tenant, [
+            HybridOptionTenant::loanmarket()->value,
+            HybridOptionTenant::plan()->value,
+            HybridOptionTenant::choice()->value,
+            HybridOptionTenant::fast()->value,
+        ]);
+       
         $allPreviousStepsAreValid = $this->allPreviousStepsAreValid();
 
         $result = !$hasHybridOptions && $allPreviousStepsAreValid;

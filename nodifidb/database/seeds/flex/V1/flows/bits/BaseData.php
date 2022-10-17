@@ -941,6 +941,18 @@ class BaseData
             'config' => 'b2b/b2b-edit-consumer-asset-bid.json',
         ],
 
+        // Lender Submission BID Flows
+        [
+            'slug' => 'b2b-consumer-asset-bid-hybrid-option',
+            'description' => 'B2B full application for consumer asset bid loans with app owner info in sidebar. Updates for Lender Submission from BID Flows relating to Hybrid/Co-pilot',
+            'config' => 'b2b/b2b-consumer-asset-bid-hybrid-option.json',
+        ],
+        [
+            'slug' => 'b2b-consumer-personal-bid-hybrid-option',
+            'description' => 'B2B full application for consumer personal bid loans. Updates for Lender Submission from BID Flows relating to Hybrid/Co-pilot',
+            'config' => 'b2b/b2b-consumer-personal-bid-hybrid-option.json',
+        ],
+
         // lender submission 3 flows
         // this flow was added as part of a refactoring after NC was corrected url parsing logic
         // and the Button2 update that made this button's method and aruguments dynamic done in this PR
