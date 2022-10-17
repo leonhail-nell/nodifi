@@ -6,9 +6,9 @@ use Tests\Concerns\FactoryHelpers;
 
 $factory->define(Flow::class, function (Faker $faker) {
     return [
-        'slug' => $faker->slug,
-        'description' => $faker->sentence,
-        'controller' => $faker->word,
+        'slug' => $faker->slug(),
+        'description' => $faker->sentence(),
+        'controller' => $faker->word(),
     ];
 });
 

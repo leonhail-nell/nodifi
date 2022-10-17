@@ -11,7 +11,7 @@ use Tests\Concerns\FactoryHelpers;
 $factory->define(LenderSub::class, function (Faker $faker) {
     return [
         'application_id' => factory(Application::class),
-        'name' => $faker->company,
+        'name' => $faker->company(),
         'external_reference' => Str::random(20),
     ];
 });

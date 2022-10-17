@@ -9,12 +9,12 @@ use Tests\Concerns\FactoryHelpers;
 
 $factory->define(Business::class, function (Faker $faker) {
     return [
-        'business_legal_name'          => $faker->name,
-        'abn_number'                   => $faker->ean8,
-        'acn_number'                   => $faker->ean8,
-        'business_phone_number'        => $faker->phoneNumber,
-        'registered_business_name'     => $faker->name,
-        'nature_of_business'           => $faker->name,
+        'business_legal_name'          => $faker->name(),
+        'abn_number'                   => $faker->ean8(),
+        'acn_number'                   => $faker->ean8(),
+        'business_phone_number'        => $faker->phoneNumber(),
+        'registered_business_name'     => $faker->name(),
+        'nature_of_business'           => $faker->name(),
         'date_registered_abn'          => $faker->date(),
         'date_registered_gst'          => $faker->date(),
         'gst_registered'               => $faker->randomElement(config('values.boolean')),

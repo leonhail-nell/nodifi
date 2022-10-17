@@ -7,6 +7,6 @@ use Faker\Generator as Faker;
 
 $factory->define(Space::class, function (Faker $faker) {
     return [
-        'name' => $faker->name,
+        'name' => $faker->name(),
     ];
 });

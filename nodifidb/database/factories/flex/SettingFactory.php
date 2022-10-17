@@ -8,7 +8,7 @@ use Faker\Generator as Faker;
 $factory->define(Setting::class, function (Faker $faker) {
     return [
         'name' => $faker->randomElement(['showLeftSideBarToggleButton', 'showLeftSideBarMinimiseButton']),
-        'value' => $faker->randomDigit,
+        'value' => $faker->randomDigit(),
         'context' => $faker->randomElement(['component', 'layout', 'space']),
     ];
 });

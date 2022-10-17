@@ -17,9 +17,9 @@ $factory->define(Liability::class, function (Faker $faker) {
         'financial_institution'     => $faker->randomElement(config('values.financial_institutions')),
         'interest_rate'             => $faker->randomFloat(),
         'liability_description'     => $faker->sentence(),
-        'loan_account_number'       => $faker->ean8,
+        'loan_account_number'       => $faker->ean8(),
         'mortgage_structure'        => $faker->randomElement(config('values.mortgage_structures')),
-        'other_institution'         => $faker->name,
+        'other_institution'         => $faker->name(),
         'to_be_paid_out'            => $faker->randomElement(config('values.boolean')),
     ];
 });
