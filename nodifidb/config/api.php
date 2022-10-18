@@ -573,7 +573,10 @@ return [
                     [
                         'label' => 'Assister Submit',
                         'url'   => 'service-assister-submit',
-
+                    ],
+                    [
+                        'label' => 'Lender API Connectors',
+                        'url'   => 'service-connectors',
                     ],
                 ],
             ],
