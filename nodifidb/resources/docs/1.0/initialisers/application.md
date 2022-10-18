@@ -36,7 +36,7 @@ $initialiser = new ConsumerIndividual($application)
 $initialiser
     ->withApplicant(/* .. */)
     ->withLoan(/* .. */)
-    ->withSub(/* .. */)
+    ->withAssisterSub(/* .. */)
     ->withCurrentOccupancy(/* .. */)
     ->handle(/* .. */);
 
@@ -44,7 +44,7 @@ $initialiser
 ConsumerIndividual::make($application)
     ->withApplicant(/* .. */)
     ->withLoan(/* .. */)
-    ->withSub(/* .. */)
+    ->withAssisterSub(/* .. */)
     ->withCurrentOccupancy(/* .. */)
     ->handle();
 ```
@@ -65,9 +65,9 @@ This will create an `addresses` resource, the current `occupancies` resource, an
 
 You may pass a key/value array of `$attributes` to the `withLoan` method, that maps data to the application's `loans` resource.
 
-### `withSub(array $attributes = []): self`
+### `withAssisterSub(array $attributes = []): self`
 
-You may pass a key/value array of `$attributes` to the `withSub` method, that maps data to the application's `sub` resource.
+You may pass a key/value array of `$attributes` to the `withAssisterSub` method, that maps data to the application's `assister-submissions` resource.
 
 ## Initialisation lifecycle
 

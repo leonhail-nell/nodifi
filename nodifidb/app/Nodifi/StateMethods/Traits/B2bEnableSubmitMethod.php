@@ -10,6 +10,13 @@ trait B2bEnableSubmitMethod
 
     protected function b2bEnableSubmit()
     {
+
+        /** @var \App\Models\Application\Application */
+        $application    = $this->app;
+        if (!optional($application->target)->isAssister()) {
+            return false;
+        }
+
         $hasHybridOptions = false;
         $tenant = getCurrentTenantSubDomain();
         $hybridOptionTenants = [
@@ -23,13 +30,6 @@ trait B2bEnableSubmitMethod
         $allPreviousStepsAreValid = $this->allPreviousStepsAreValid();
 
         $result = !$hasHybridOptions && $allPreviousStepsAreValid;
-
-        Log::debug('b2bEnableSubmit', [
-            'result' => $result,
-            'tenant'=> $tenant,
-            'hasHybridOptions'=> $hasHybridOptions, 
-            'allPreviousStepsAreValid'=> $allPreviousStepsAreValid
-        ]);
 
         return $result;
         

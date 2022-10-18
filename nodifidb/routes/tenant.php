@@ -12,7 +12,6 @@ use Illuminate\Support\Facades\Route;
 
 Route::group(['prefix' => 'test'], function () {
     Route::get('/examples', 'Test\ExamplesTestController@index');
-    Route::get('/dave', 'Test\DaveTestController@index');
     Route::get('/validation', 'Test\ValidationTestController@index');
     Route::get('/jobs/{resource}', 'Test\JobsTestController@index');
     Route::get('/jobs/salesforce-flow-completed/{flow}/{app_id}', 'Test\JobsTestController@salesforceFlowCompleted');
@@ -33,11 +32,12 @@ Route::middleware('universal')->group(function () {
     Route::post('salesforce/authorise', 'Auth\AuthoriseSalesForceCanvas')->name('authorise-salesforce-canvas');
 });
 
-Route::middleware('auth')->group(function () {
+Route::middleware('internal.only')->group(function () {
     Route::get('/api/docs/v1/', 'ApiDocsController@index');
     Route::get('/api/docs/v1/{page}', 'ApiDocsController@page');
+});
 
+Route::middleware('auth')->group(function () {
     // email testing
-
     Route::get('/tools/email-tester', 'Tools\EmailTesterController@index');
 });

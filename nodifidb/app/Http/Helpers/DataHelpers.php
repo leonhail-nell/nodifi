@@ -3,7 +3,9 @@
 namespace App\Http\Helpers;
 
 use Carbon\Carbon;
-use Str;
+use Exception;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Str;
 
 class DataHelpers
 {
@@ -177,20 +179,23 @@ class DataHelpers
         return $string;
     }
 
-    public static function removeEmptyItemsFromArray($arr)
+    public static function removeEmptyItemsFromArray($array)
     {
-        if (is_array($arr)) {
-            $new_arr = [];
-            foreach ($arr as $key => $item) {
-                if (isset($item) && $item !== '') {
-                    $new_arr[$key] = $item;
-                }
-            }
-
-            return $new_arr;
+        if (! is_array($array)) {
+            return $array;
         }
 
-        return $arr;
+        return array_filter($array, function ($value) {
+            if (is_null($value)) {
+                return false;
+            }
+
+            if (is_string($value)) {
+                return trim($value) !== '';
+            }
+
+            return true;
+        });
     }
 
     public static function removeItemByKeyFromArray($keys, $arr)
@@ -352,5 +357,15 @@ class DataHelpers
     public static function setZeroIfNull($value)
     {
         return ($value) ?? 0;
+    }
+    
+    public static function getTheNearestNumber(array $groupOfNumbers, $actualNumber)
+    {
+        return Arr::last($groupOfNumbers, fn ($number) => $number <= $actualNumber) ?? Arr::last($groupOfNumbers);
+    }
+    
+    public static function makePrettyException(Exception $e) {
+
+        return $e->getCode().' "'.$e->getMessage().'" on line '. data_get($e->getTrace(),'0.line').' of file '.data_get($e->getTrace(),'0.file');
     }
 }

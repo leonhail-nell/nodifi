@@ -4,15 +4,21 @@ namespace Tests\Feature\Api;
 
 use App\User;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
+use Illuminate\Http\Response;
+use Illuminate\Support\Arr;
 use Laravel\Passport\Passport;
+use Tests\Concerns\AttachesRelatedResources;
 use Tests\Concerns\FactoryHelpers;
 use Tests\Concerns\YieldsResources;
 use Tests\TenantedTestCase;
 
 class RelationshipModificationTest extends TenantedTestCase
 {
-    use YieldsResources;
+    use AttachesRelatedResources;
     use MakesJsonApiRequests;
+    use YieldsResources {
+        famRelatedResourceProvider as baseFamRelatedResourceProvider;
+    }
 
     public function actor(): User
     {
@@ -102,30 +108,38 @@ class RelationshipModificationTest extends TenantedTestCase
      * @test
      * @dataProvider famRelatedResourceProvider
      */
-    public function it_cannot_delete_a_related_resource(string $resource)
-    {
-        $related = FactoryHelpers::factory($resource)->state('with-application')->create();
-        $application = $related->application;
+    public function it_cannot_delete_a_related_resource(
+        int $status,
+        string $resource,
+        string $relationshipMethod,
+        string $relationshipName
+    ) {
+        $application = FactoryHelpers::factory('applications')->create();
+        $related = $this->attachRelationship($resource, $relationshipMethod, $application);
 
         $this
             ->withResourceType('applications')
-            ->doRemoveFromRelationship($application->getKey(), $resource, [
-                $resource => [
+            ->doRemoveFromRelationship($application->getKey(), $relationshipName, [
+                $relationshipName => [
                     [
                         'type' => $resource,
                         'id' => (string) $related->getKey(),
                     ],
                 ],
             ])
-            ->assertForbidden();
+            ->assertStatus($status);
     }
 
     /**
      * @test
      * @dataProvider famRelatedResourceProvider
      */
-    public function it_cannot_create_a_related_application_resource(string $resource, string $relationship)
-    {
+    public function it_cannot_create_a_related_application_resource(
+        int $status,
+        string $resource,
+        string $relationshipMethod,
+        string $relationshipName
+    ) {
         $this->createValidationRule($resource);
 
         /** @var \App\Models\Application\Application $application */
@@ -133,22 +147,26 @@ class RelationshipModificationTest extends TenantedTestCase
 
         $this
             ->withResourceType('applications')
-            ->doAddToRelationship($application->getKey(), $resource, $attributes = FactoryHelpers::apiFactory($resource))
-            ->assertForbidden();
+            ->doAddToRelationship($application->getKey(), $relationshipName, $attributes = FactoryHelpers::apiFactory($resource))
+            ->assertStatus($status);
 
         $this->assertTrue(
             $application
-                ->whereHas($relationship, fn ($q) => $q->where(FactoryHelpers::normalise($attributes)->toArray()))
+                ->whereHas($relationshipMethod, fn ($q) => $q->where(FactoryHelpers::normalise($attributes)->toArray()))
                 ->doesntExist()
         );
     }
 
     /**
      * @test
-     * @dataProvider famRelatedResourceProvider
+     * @dataProvider replaceFamRelatedResourceProvider
      */
-    public function it_cannot_replace_a_related_application_resource(string $resource, string $relationship)
-    {
+    public function it_cannot_replace_a_related_application_resource(
+        int $status,
+        string $resource,
+        string $relationshipMethod,
+        string $relationshipName
+    ) {
         $this->createValidationRule($resource);
 
         /** @var \App\Models\Application\Application $application */
@@ -156,13 +174,37 @@ class RelationshipModificationTest extends TenantedTestCase
 
         $this
             ->withResourceType('applications')
-            ->doReplaceRelationship($application->getKey(), $resource, $attributes = FactoryHelpers::apiFactory($resource))
-            ->assertForbidden();
+            ->doReplaceRelationship(
+                $application->getKey(),
+                $relationshipName,
+                $attributes = FactoryHelpers::apiFactory($resource)
+            )
+            ->assertStatus($status);
 
         $this->assertTrue(
             $application
-                ->whereHas($relationship, fn ($q) => $q->where(FactoryHelpers::normalise($attributes)->toArray()))
+                ->whereHas($relationshipMethod, fn ($q) => $q->where(FactoryHelpers::normalise($attributes)->toArray()))
                 ->doesntExist()
         );
+    }
+
+    public function famRelatedResourceProvider(): iterable
+    {
+        foreach ($this->baseFamRelatedResourceProvider() as $resource => $details) {
+            $status = Response::HTTP_FORBIDDEN;
+
+            if (in_array($resource, ['boxes', 'loans', 'bids'])) {
+                $status = Response::HTTP_METHOD_NOT_ALLOWED;
+            }
+
+            yield $resource => array_merge([$status], $details);
+        }
+    }
+
+    public function replaceFamRelatedResourceProvider(): iterable
+    {
+        foreach ($this->famRelatedResourceProvider() as $resource => $details) {
+            yield $resource => array_merge([Response::HTTP_FORBIDDEN], Arr::except($details, 0));
+        }
     }
 }

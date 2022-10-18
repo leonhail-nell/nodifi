@@ -1,6 +1,9 @@
 <?php
 
 use App\Providers\CollectionServiceProvider;
+use App\Providers\TenantEncryptionProvider;
+use App\Providers\GoogleDriveServiceProvider;
+
 
 return [
 
@@ -207,11 +210,13 @@ return [
         // App\Providers\BroadcastServiceProvider::class,
         App\Providers\EventServiceProvider::class,
         App\Providers\RouteServiceProvider::class,
-        App\Http\Helpers\SalesforceApi\SalesforceServiceProvider::class,
+        App\Providers\SalesforceServiceProvider::class,
         \SocialiteProviders\Manager\ServiceProvider::class,
         App\Providers\ValidationServiceProvider::class,
         App\Providers\DataDogProvider::class,
         CollectionServiceProvider::class,
+        TenantEncryptionProvider::class,
+        GoogleDriveServiceProvider::class,
 
     ],
 

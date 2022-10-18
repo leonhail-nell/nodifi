@@ -671,31 +671,48 @@ class BaseData
             'config' => 'common/lender-submission-plenti-1.json',
         ],
         [
-            'slug' => 'lender-submission-nowfinance-1',
-            'description' => 'Lender submission flows for nowfinance lender w/ theme support.',
-            'config' => 'common/lender-submission-nowfinance-1.json',
+            'slug' => 'lender-submission-now-finance-1',
+            'description' => 'Lender submission flows for now-finance lender w/ theme support.',
+            'config' => 'common/lender-submission-now-finance-1.json',
         ],
         [
-            'slug' => 'lender-submission-societyone-1',
-            'description' => 'Lender submission flows for societyone lender w/ theme support.',
-            'config' => 'common/lender-submission-societyone-1.json',
+            'slug' => 'lender-submission-society-one-1',
+            'description' => 'Lender submission flows for society-one lender w/ theme support.',
+            'config' => 'common/lender-submission-society-one-1.json',
         ],
 
         // lender submission 2 flows
         [
             'slug' => 'lender-submission-plenti-2',
-            'description' => 'Lender submission flows for plenti lender w/ theme support and fewer steps than the original.',
+            'description' => 'Flow Lender submission flows for plenti lender w/ theme support and fewer steps than the original. Originally created for Medezi.',
             'config' => 'common/lender-submission-plenti-2.json',
         ],
         [
-            'slug' => 'lender-submission-nowfinance-2',
-            'description' => 'Lender submission flows for nowfinance lender w/ theme support and fewer steps than the original.',
-            'config' => 'common/lender-submission-nowfinance-2.json',
+            'slug' => 'lender-submission-now-finance-2',
+            'description' => 'Lender submission flows for now-finance lender w/ theme support and fewer steps than the original. Originally created for Medezi.',
+            'config' => 'common/lender-submission-now-finance-2.json',
         ],
         [
-            'slug' => 'lender-submission-societyone-2',
-            'description' => 'Lender submission flows for societyone lender w/ theme support and fewer steps than the original.',
-            'config' => 'common/lender-submission-societyone-2.json',
+            'slug' => 'lender-submission-society-one-2',
+            'description' => 'Lender submission flows for society-one lender w/ theme support and fewer steps than the original. Originally created for Medezi.',
+            'config' => 'common/lender-submission-society-one-2.json',
+        ],
+
+        // lender submission 3 flows
+        [
+            'slug' => 'lender-submission-plenti-3',
+            'description' => 'Lender submission flows for plenti lender w/ theme support. Added states on last step',
+            'config' => 'common/lender-submission-plenti-3.json',
+        ],
+        [
+            'slug' => 'lender-submission-now-finance-3',
+            'description' => 'Lender submission flows for now-finance lender w/ theme support. Added states on last step',
+            'config' => 'common/lender-submission-now-finance-3.json',
+        ],
+        [
+            'slug' => 'lender-submission-society-one-3',
+            'description' => 'Lender submission flows for society-one lender w/ theme support. Added states on last step',
+            'config' => 'common/lender-submission-society-one-3.json',
         ],
 
         // version 5 flows
@@ -740,6 +757,214 @@ class BaseData
             'description' => 'B2C full application for consumer asset loans finances sub flow. Demo',
             'config' => 'b2c/b2c-consumer-personal-5-people-1.json',
         ],
+
+
+        // Assister View
+        [
+            'slug' => 'assister-view-consumer-asset',
+            'description' => 'B2B full application for consumer asset loans. Assister View Flow',
+            'config' => 'assister/assister-view-consumer-asset.json',
+        ],
+
+        [
+            'slug' => 'assister-view-consumer-personal',
+            'description' => 'B2C full application for consumer asset loans finances sub flow. Assister View Flow',
+            'config' => 'assister/assister-view-consumer-personal.json',
+        ],
+
+        [
+            'slug' => 'assister-view-commercial-asset',
+            'description' => 'B2B full application for commercial asset loans. Assister View Flow',
+            'config' => 'assister/assister-view-commercial-asset.json',
+        ],
+
+        [
+            'slug' => 'assister-view-commercial-funding',
+            'description' => 'B2B full application for commercial business funding loans. Assister View Flow',
+            'config' => 'assister/assister-view-commercial-funding.json',
+        ],
+
+        [
+            'slug' => 'assister-view-commercial-individual-asset',
+            'description' => 'B2B full application for commercial asset loans where primary applicant is an individual (e.g. Sole Trader or PAYG Chattel Mortgage). Assister View Flow',
+            'config' => 'assister/assister-view-commercial-individual-asset.json',
+        ],
+
+        [
+            'slug' => 'assister-view-commercial-individual-funding',
+            'description' => 'B2B full application for commercial business funding loans where primary applicant is an individual (e.g. Sole Trader or PAYG Chattel Mortgage). Assister View Flow',
+            'config' => 'assister/assister-view-commercial-individual-funding.json',
+        ],
+
+        [
+            'slug' => 'assister-view-consumer-personal-bid',
+            'description' => 'B2B full application for consumer personal loans (BID). Assister View Flow',
+            'config' => 'assister/assister-view-consumer-personal-bid.json',
+        ],
+
+        [
+            'slug' => 'assister-view-consumer-asset-bid',
+            'description' => 'B2B full application for consumer asset loans (BID). Assister View Flow',
+            'config' => 'assister/assister-view-consumer-asset-bid.json',
+        ],
+
+        // Assister Edit
+        [
+            'slug' => 'assister-edit-consumer-asset',
+            'description' => 'B2B full application for consumer asset loans. Assister Edit Flow',
+            'config' => 'assister/assister-edit-consumer-asset.json',
+        ],
+
+        [
+            'slug' => 'assister-edit-consumer-personal',
+            'description' => 'B2C full application for consumer asset loans finances sub flow. Assister Edit Flow',
+            'config' => 'assister/assister-edit-consumer-personal.json',
+        ],
+
+        [
+            'slug' => 'assister-edit-commercial-asset',
+            'description' => 'B2B full application for commercial asset loans. Assister Edit Flow',
+            'config' => 'assister/assister-edit-commercial-asset.json',
+        ],
+
+        [
+            'slug' => 'assister-edit-commercial-funding',
+            'description' => 'B2B full application for commercial business funding loans. Assister Edit Flow',
+            'config' => 'assister/assister-edit-commercial-funding.json',
+        ],
+
+        [
+            'slug' => 'assister-edit-commercial-individual-asset',
+            'description' => 'B2B full application for commercial asset loans where primary applicant is an individual (e.g. Sole Trader or PAYG Chattel Mortgage). Assister Edit Flow',
+            'config' => 'assister/assister-edit-commercial-individual-asset.json',
+        ],
+
+        [
+            'slug' => 'assister-edit-commercial-individual-funding',
+            'description' => 'B2B full application for commercial business funding loans where primary applicant is an individual (e.g. Sole Trader or PAYG Chattel Mortgage). Assister Edit Flow',
+            'config' => 'assister/assister-edit-commercial-individual-funding.json',
+        ],
+
+        [
+            'slug' => 'assister-edit-consumer-personal-bid',
+            'description' => 'B2B full application for consumer personal loans (BID). Assister Edit Flow',
+            'config' => 'assister/assister-edit-consumer-personal-bid.json',
+        ],
+
+        [
+            'slug' => 'assister-edit-consumer-asset-bid',
+            'description' => 'B2B full application for consumer asset loans (BID). Assister Edit Flow',
+            'config' => 'assister/assister-edit-consumer-asset-bid.json',
+        ],
+
+        // B2B View Flows
+        [
+            'slug' => 'b2b-view-consumer-asset',
+            'description' => 'B2B full application for consumer asset loans. MyApps Version',
+            'config' => 'b2b/b2b-view-consumer-asset.json',
+        ],
+        [
+            'slug' => 'b2b-view-consumer-personal',
+            'description' => 'B2B full application for consumer personal loans. MyApps Version',
+            'config' => 'b2b/b2b-view-consumer-personal.json',
+        ],
+        [
+            'slug' => 'b2b-view-commercial-asset',
+            'description' => 'B2B full application for commercial asset loans. MyApps Version',
+            'config' => 'b2b/b2b-view-commercial-asset.json',
+        ],
+        [
+            'slug' => 'b2b-view-commercial-funding',
+            'description' => 'B2B full application for commercial business funding loans. MyApps Version',
+            'config' => 'b2b/b2b-view-commercial-funding.json',
+        ],
+        [
+            'slug' => 'b2b-view-commercial-individual-asset',
+            'description' => 'B2B full application for commercial asset loans where primary applicant is an individual (e.g. Sole Trader or PAYG Chattel Mortgage). MyApps Version',
+            'config' => 'b2b/b2b-view-commercial-individual-asset.json',
+        ],
+        [
+            'slug' => 'b2b-view-commercial-individual-funding',
+            'description' => 'B2B full application for commercial business funding loans where primary applicant is an individual (e.g. Sole Trader or PAYG Chattel Mortgage). MyApps Version',
+            'config' => 'b2b/b2b-view-commercial-individual-funding.json',
+        ],
+        [
+            'slug' => 'b2b-view-consumer-personal-bid',
+            'description' => 'B2B full application for consumer personal loans (BID). MyApps Version',
+            'config' => 'b2b/b2b-view-consumer-personal-bid.json',
+        ],
+        [
+            'slug' => 'b2b-view-consumer-asset-bid',
+            'description' => 'B2B full application for consumer asset loans (BID). MyApps Version',
+            'config' => 'b2b/b2b-view-consumer-asset-bid.json',
+        ],
+
+        // B2B Edit Flows
+        [
+            'slug' => 'b2b-edit-consumer-asset',
+            'description' => 'B2B full application for consumer asset loans. MyApps Version',
+            'config' => 'b2b/b2b-edit-consumer-asset.json',
+        ],
+        [
+            'slug' => 'b2b-edit-consumer-personal',
+            'description' => 'B2B full application for consumer personal loans. MyApps Version',
+            'config' => 'b2b/b2b-edit-consumer-personal.json',
+        ],
+        [
+            'slug' => 'b2b-edit-commercial-asset',
+            'description' => 'B2B full application for commercial asset loans. MyApps Version',
+            'config' => 'b2b/b2b-edit-commercial-asset.json',
+        ],
+        [
+            'slug' => 'b2b-edit-commercial-funding',
+            'description' => 'B2B full application for commercial business funding loans. MyApps Version',
+            'config' => 'b2b/b2b-edit-commercial-funding.json',
+        ],
+        [
+            'slug' => 'b2b-edit-commercial-individual-asset',
+            'description' => 'B2B full application for commercial asset loans where primary applicant is an individual (e.g. Sole Trader or PAYG Chattel Mortgage). MyApps Version',
+            'config' => 'b2b/b2b-edit-commercial-individual-asset.json',
+        ],
+        [
+            'slug' => 'b2b-edit-commercial-individual-funding',
+            'description' => 'B2B full application for commercial business funding loans where primary applicant is an individual (e.g. Sole Trader or PAYG Chattel Mortgage). MyApps Version',
+            'config' => 'b2b/b2b-edit-commercial-individual-funding.json',
+        ],
+        [
+            'slug' => 'b2b-edit-consumer-personal-bid',
+            'description' => 'B2B full application for consumer personal loans (BID). MyApps Version',
+            'config' => 'b2b/b2b-edit-consumer-personal-bid.json',
+        ],
+        [
+            'slug' => 'b2b-edit-consumer-asset-bid',
+            'description' => 'B2B full application for consumer asset loans (BID). MyApps Version',
+            'config' => 'b2b/b2b-edit-consumer-asset-bid.json',
+        ],
+
+        // lender submission 3 flows
+        // this flow was added as part of a refactoring after NC was corrected url parsing logic
+        // and the Button2 update that made this button's method and aruguments dynamic done in this PR
+        // https://bitbucket.org/pgadevs/dat/pull-requests/148/flx-8633-lender-flows
+        // branch: FLX-8633-lender-flows
+        // BUT this may not work with some of the work Paul and Felix have done on in this PR
+        // PR https://bitbucket.org/pgadevs/dat/pull-requests/144/flx-8568-lender-submission-flows
+        // branch: FLX-8568-lender-submission-flows
+        // I have merged that branch in, I will now work through as a finished feature branch and make any
+        // further corrections, if needed. 
+        // In short, we wont use my version of the lender-submission-society-one-3 flow, but I am leaving it here 
+        // commented out for context, and possibly somethign I will past code from and from Paul and Felxix' version
+        // of the -3 lender flows into a resovled -4 lender flow set. Once all inconcisistencies are resolved, 
+        // I will come back and clean this up.
+        // For now, my version of the flow has been renamed to "lender-submission-society-one-3-rename-for-merge-conflict-prevention"
+        // and is no longer being seeded (although NC will have the functionality for the string parsing and dynamic Button2 component)
+        // anyway, as mentioned, I'll clean this all up when I have resovled the 2 contributions (bother have now been merged into this branch (my-apps-p2-epic))
+        // [
+        //     'slug' => 'lender-submission-society-one-3',
+        //     'description' => 'Lender submission flows for society-one lender. Navigation agnostic to user type (supports sequences originating from assister, b2b, or any b2c flows).',
+        //     'config' => 'common/lender-submission-society-one-3.json',
+        // ],
+
+
 
         // FLX-7138
         // [

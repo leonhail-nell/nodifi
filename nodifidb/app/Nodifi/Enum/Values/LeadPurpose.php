@@ -2,6 +2,57 @@
 
 namespace App\Nodifi\Enum\Values;
 
-class LeadPurpose
+/**
+ * @method static self carLoan()
+ * @method static self bikeLoan()
+ * @method static self agriculturalMachineryLoan()
+ * @method static self boatLoan()
+ * @method static self businessFunding()
+ * @method static self caravanLoan()
+ * @method static self equipmentLoan()
+ * @method static self heavyVehicleLoan()
+ * @method static self otherLoan()
+ * @method static self personalLoan()
+ * @method static self propertyLoan()
+ * @method static self yellowGoodsLoan()
+ * @method static self superannuation()
+ * @method static self selfManagedSuper()
+ * @method static self riskInsurance()
+ * @method static self shareTrading()
+ * @method static self workCover()
+ * @method static self ageCare()
+ * @method static self retirementPlanning()
+ * @method static self investmentStrategies()
+ * @method static self companyEstablishmentStructuring()
+ * @method static self socialSecurityCentrelink()
+ * @method static self other()
+ * @method static self manualClone()
+ *
+ * @method static bool isCarLoan(int|string $value = null)
+ * @method static bool isBikeLoan(int|string $value = null)
+ * @method static bool isAgriculturalMachineryLoan(int|string $value = null)
+ * @method static bool isBoatLoan(int|string $value = null)
+ * @method static bool isBusinessFunding(int|string $value = null)
+ * @method static bool isCaravanLoan(int|string $value = null)
+ * @method static bool isEquipmentLoan(int|string $value = null)
+ * @method static bool isHeavyVehicleLoan(int|string $value = null)
+ * @method static bool isOtherLoan(int|string $value = null)
+ * @method static bool isPersonalLoan(int|string $value = null)
+ * @method static bool isPropertyLoan(int|string $value = null)
+ * @method static bool isYellowGoodsLoan(int|string $value = null)
+ * @method static bool isSuperannuation(int|string $value = null)
+ * @method static bool isSelfManagedSuper(int|string $value = null)
+ * @method static bool isRiskInsurance(int|string $value = null)
+ * @method static bool isShareTrading(int|string $value = null)
+ * @method static bool isWorkCover(int|string $value = null)
+ * @method static bool isAgeCare(int|string $value = null)
+ * @method static bool isRetirementPlanning(int|string $value = null)
+ * @method static bool isInvestmentStrategies(int|string $value = null)
+ * @method static bool isCompanyEstablishmentStructuring(int|string $value = null)
+ * @method static bool isSocialSecurityCentrelink(int|string $value = null)
+ * @method static bool isOther(int|string $value = null)
+ * @method static bool isManualClone(int|string $value = null)
+ */
+class LeadPurpose extends Value
 {
 }

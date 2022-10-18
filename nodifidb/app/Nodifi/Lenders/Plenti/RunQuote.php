@@ -4,6 +4,7 @@ namespace App\Nodifi\Lenders\Plenti;
 
 use App\Http\Helpers\CommonHelpers;
 use App\Nodifi\Lenders\BaseApi;
+use App\Nodifi\Lenders\Credentials\Plenti\Personal;
 use App\Nodifi\Lenders\Traits\Plenti;
 use Illuminate\Support\Facades\Log;
 
@@ -11,7 +12,7 @@ class RunQuote extends BaseApi
 {
     use Plenti;
 
-    private $endpoint = 'FinanceQuote/application/quote';
+    public string $endpoint = 'FinanceQuote/application/quote';
 
     const CONFIG_PATH_WINDOWS = 'resources\files\lookup\lenders\Plenti';
     const CONFIG_PATH_LINUX = 'resources/files/lookup/lenders/Plenti';
@@ -53,8 +54,10 @@ class RunQuote extends BaseApi
     protected function setRequest()
     {
         $this->request = [
-            'headers' => ['Content-Type' => 'application/json',
-                        'partnerId' => config('services.plenti.partner-personal-id'), ],
+            'headers' => [
+                'Content-Type' => 'application/json',
+                'partnerId' => Personal::default()->partnerId,
+            ],
             'body' => json_encode($this->payload),
         ];
     }
@@ -68,7 +71,7 @@ class RunQuote extends BaseApi
         $income = $this->getCurrentIncome($person->incomes()->get());
         $termInMonthsEmployment = $this->getTimeInEmploymentMonths($person->incomes()->get());
         $termInYearsEmployment = $this->getTimeInEmploymentYears($person->incomes()->get());
-        $originationFee = $this->getOriginationFee($loan->lead_loan_amount, $loan->requested_broker_fee);
+        $originationFee = $this->getOriginationFee($loan->requested_required_loan_amount, $loan->requested_broker_fee);
 
         $this->payload = [
             'experience' => 'Standard',
@@ -76,7 +79,7 @@ class RunQuote extends BaseApi
                 'creditScore' => $person->comprehensive_credit_score,
             ],
             'loan' => [
-                'amount' => $loan->lead_loan_amount,
+                'amount' => $loan->requested_required_loan_amount,
                 'purpose' => $this->enums['purpose'][$loan->personal_loan_reason],
                 'securedLoan' => false,
             ],
@@ -104,7 +107,7 @@ class RunQuote extends BaseApi
             return;
         }
 
-        $loanTerm = $this->application->loan->quoted_term_months;
+        $loanTerm = $this->application->loan->requested_term_months;
 
         if ($productQuote = collect($response['productQuotes'] ?? [])->firstWhere('term', $loanTerm)) {
             $termInMonths = $productQuote['term'];

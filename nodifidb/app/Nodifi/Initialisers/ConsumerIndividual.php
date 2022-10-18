@@ -12,7 +12,7 @@ class ConsumerIndividual extends ApplicationInitialiser
         parent::handle();
 
         // Ensure that we load the created relationships to avoid requerying later
-        $this->application->load('group', 'loan', 'people', 'sub', 'calculation', 'occupancies.address');
+        $this->application->load('group', 'loan', 'people', 'assisterSubmissions', 'calculation', 'occupancies.address');
 
         return $this->application;
     }

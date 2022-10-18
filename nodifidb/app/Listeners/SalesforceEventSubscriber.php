@@ -2,10 +2,7 @@
 
 namespace App\Listeners;
 
-use App\Events\Application\Submitted as AppSubmitted;
-use App\Events\FlowStatus\Completed as FlowStatusCompleted;
 use App\Events\Lead\Created as LeadCreated;
-use App\Jobs\Jitterbit\JitterbitFlowCompleted;
 use App\Jobs\Salesforce\FlowCompleted;
 use App\Jobs\Salesforce\LeadCompleted;
 use App\Jobs\Salesforce\ScenarioCompleted;
@@ -72,14 +69,9 @@ class SalesforceEventSubscriber implements ShouldQueue
         if ($push) {
             Log::info('LISTEN sendFlowCompletedToSalesforce ', ['application : '.$application->id, 'flow : '.$flow->slug]);
 
-            if (Config::get('app.processing_platform') == 'salesforce') {
-                
-                $job = new FlowCompleted($application, $flow, $authUser, $event->ip);
-                $job->handle();
-            } else {
-                $job = new JitterbitFlowCompleted($application->id);
-                $job->handle();
-            }
+            $job = new FlowCompleted($application, $flow, $authUser, $event->ip);
+            $job->handle();
+
         } else {
             Log::info('LISTEN sendFlowCompletedToSalesforce. Do Not Push to Salesforce. ', ['application : '.$application->id, 'isScenario : '.$isScenario, 'isTickNFlick : '.$isTickNFlick]);
         }
@@ -91,18 +83,17 @@ class SalesforceEventSubscriber implements ShouldQueue
             case 'Tick n Flick':
             case 'Quick Quote':
             case 'Price My Car':
+            case 'Leadify':
             case 'Start Quote':
-                $job = new LeadCompleted($event->lead);
-                $job->handle();
+            case 'Car Buyers':
+                LeadCompleted::dispatch($event);
                 break;
 
             case 'Scenario':
-                $job = new ScenarioCompleted($event->lead);
-                $job->handle();
+                ScenarioCompleted::dispatch($event);
                 break;
 
             default:
-                // code...
                 break;
         }
     }
@@ -114,11 +105,6 @@ class SalesforceEventSubscriber implements ShouldQueue
      */
     public function subscribe($events)
     {
-        $events->listen(
-            FlowStatusCompleted::class,
-            'App\Listeners\SalesforceEventSubscriber@sendFlowCompletedToSalesforce'
-        );
-
         $events->listen(
             LeadCreated::class,
             'App\Listeners\SalesforceEventSubscriber@sendLeadCreatedToSalesforce'

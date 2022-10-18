@@ -1,0 +1,23 @@
+{
+    "data": {
+        "type": "assisters",
+        "id": "7",
+        "attributes": {
+            "name": "Nodifi Referral Hub",
+            "slug": "nodifi-referral-hub",
+            "created-at": "2022-07-01 05:27:34",
+            "updated-at": "2022-07-01 05:27:34"
+        },
+        "relationships": {
+            "assister-submissions": {
+                "meta": {
+                    "data-excluded": 1
+                },
+                "links": {
+                    "self": "http://nodifi.nodifidb.test/api/v1/assisters/7/relationships/assister-submissions",
+                    "related": "http://nodifi.nodifidb.test/api/v1/assisters/7/assister-submissions"
+                }
+            }
+        }
+    }
+}

@@ -162,4 +162,9 @@ return [
         'active'      => 1,
         'name'        => 'position_on_card',
     ],
+    [
+        'id'          => '33',
+        'active'      => 1,
+        'name'        => 'lender_plenti_forsee_repayment',
+    ],
 ];

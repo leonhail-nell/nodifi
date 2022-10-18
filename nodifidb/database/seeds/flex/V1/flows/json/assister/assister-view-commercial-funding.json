@@ -1,0 +1,801 @@
+{
+	"flow": {
+		"tags": ["assister", "view"],
+	    "redirect": {
+			"on-complete-flow": "/{route.group-slug}/assister/applications/{route.application-guid}/snapshot",
+  		  	"on-save-and-exit-flow": "/{route.group-slug}/assister/applications/{route.application-guid}/snapshot"
+	    },
+		"steps": [
+			{
+				"name": "Loan Requirements",
+				"icon": "mdi-file-document-edit-outline",
+				"can-bypass": 1,
+				"layout": {
+					"name": "LeftSideBar1",
+					"spaces": [
+						{
+							"name": "Header",
+							"blocks": [{
+								"component": {
+									"name": "Header1"
+								},
+								"subscriptions": [],
+								"settings": [
+									{
+										"name": "showLeftSideBarToggleButton",
+										"value": 1,
+										"context": "component"
+									}
+								]
+							}]
+						},
+						{
+							"name": "Footer",
+							"blocks": [{
+								"component": {
+									"name": "Footer1"
+								},
+								"subscriptions": [],
+								"settings": []
+							}]
+						},
+						{
+							"name": "Page",
+							"blocks": [
+								{
+									"component": {
+										"name": "StepHeader3"
+									},
+									"subscriptions": [],
+									"settings": [
+										{
+											"name": "subComponents",
+											"value": [
+												{
+												"name": "EditButton1",
+												"label": "Edit",
+												"listeners": [
+													{
+														"event": {
+															"name": "components.click"
+														},
+														"method": {
+															"side": "client",
+															"name": "flexEditFlow",
+															"arguments": {"flagAsEdited": 0}
+														}
+													}
+												]
+												}
+											],
+											"context": "component"
+										}
+									]
+								},
+								{
+									"component": {
+										"name": "LoanEditor2"
+									},
+									"subscriptions": [
+										"Stepable"
+									],
+									"settings": [
+										{
+											"name": "permissions",
+											"value": "-R--",
+											"context": "component"
+										}
+									]
+								},
+								{
+									"component": {
+										"name": "StepIncrementer1"
+									},
+									"subscriptions": [
+										"Navable"
+									],
+									"settings": []
+								}
+							]
+						},
+						{
+							"name": "LeftSideBar",
+							"blocks": [
+								{
+									"component": {
+										"name": "AppBadge1"
+									},
+									"subscriptions": [],
+									"settings": [
+										{
+											"name": "showConvertAppButton",
+											"value": 0,
+											"context": "component"
+										}
+									]
+								},
+								{
+									"component": {
+										"name": "AppOwnerInfo1"
+									},
+									"subscriptions": [],
+									"settings": []
+								},
+								{
+									"component": {
+										"name": "StepSelector1"
+									},
+									"subscriptions": [
+										"Navable"
+									],
+									"settings": []
+								},
+								{
+									"component": {
+										"name": "Button2"
+									},
+									"subscriptions": [],
+									"settings": [
+										{
+											"name": "label",
+											"value": "Save and Exit",
+											"context": "component"
+										}
+									],
+									"listeners": [
+										{
+											"event": {
+												"name": "components.click"
+											},
+											"method":
+											{
+												"side": "client",
+												"name": "flexRedirect",
+												"arguments": {
+													"url": "{config.flow.redirect.on-save-and-exit-flow}"
+													
+												}
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"name": "Roles",
+				"icon": "mdi-account-group",
+				"can-bypass": 1,
+				"layout": {
+					"name": "LeftSideBar1",
+					"spaces": [
+						{
+							"name": "Header",
+							"blocks": [{
+								"component": {
+									"name": "Header1"
+								},
+								"subscriptions": [],
+								"settings": [
+									{
+										"name": "showLeftSideBarToggleButton",
+										"value": 1,
+										"context": "component"
+									}
+								]
+							}]
+						},
+						{
+							"name": "Footer",
+							"blocks": [{
+								"component": {
+									"name": "Footer1"
+								},
+								"subscriptions": [],
+								"settings": []
+							}]
+						},
+						{
+							"name": "Page",
+							"blocks": [
+								{
+									"component": {
+										"name": "StepHeader3"
+									},
+									"subscriptions": [],
+									"settings": [
+										{
+											"name": "subComponents",
+											"value": [
+												{
+												"name": "EditButton1",
+												"label": "Edit",
+												"listeners": [
+													{
+														"event": {
+															"name": "components.click"
+														},
+														"method": {
+															"side": "client",
+															"name": "flexEditFlow",
+															"arguments": {"flagAsEdited": 0}
+														}
+													}
+												]
+												}
+											],
+											"context": "component"
+										}
+									]
+								},
+								{
+									"component": {
+										"name": "RoleEditor1"
+									},
+									"subscriptions": [
+										"Stepable"
+									],
+									"settings": [
+										{
+											"name": "permissions",
+											"value": "-R--",
+											"context": "component"
+										}
+									]
+								},
+								{
+									"component": {
+										"name": "StepIncrementer1"
+									},
+									"subscriptions": [
+										"Navable"
+									],
+									"settings": []
+								}
+							]
+						},
+						{
+							"name": "LeftSideBar",
+							"blocks": [
+								{
+									"component": {
+										"name": "AppBadge1"
+									},
+									"subscriptions": [],
+									"settings": [
+										{
+											"name": "showConvertAppButton",
+											"value": 0,
+											"context": "component"
+										}
+									]
+								},
+								{
+									"component": {
+										"name": "AppOwnerInfo1"
+									},
+									"subscriptions": [],
+									"settings": []
+								},
+								{
+									"component": {
+										"name": "StepSelector1"
+									},
+									"subscriptions": [
+										"Navable"
+									],
+									"settings": []
+								},
+								{
+									"component": {
+										"name": "Button2"
+									},
+									"subscriptions": [],
+									"settings": [
+										{
+											"name": "label",
+											"value": "Save and Exit",
+											"context": "component"
+										}
+									],
+									"listeners": [
+										{
+											"event": {
+												"name": "components.click"
+											},
+											"method":
+											{
+												"side": "client",
+												"name": "flexRedirect",
+												"arguments": {
+													"url": "{config.flow.redirect.on-save-and-exit-flow}"
+													
+												}
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"name": "Address History",
+				"icon": "mdi-map-marker",
+				"can-bypass": 1,
+				"layout": {
+					"name": "LeftSideBar1",
+					"spaces": [
+						{
+							"name": "Header",
+							"blocks": [{
+								"component": {
+									"name": "Header1"
+								},
+								"subscriptions": [],
+								"settings": [
+									{
+										"name": "showLeftSideBarToggleButton",
+										"value": 1,
+										"context": "component"
+									}
+								]
+							}]
+						},
+						{
+							"name": "Footer",
+							"blocks": [{
+								"component": {
+									"name": "Footer1"
+								},
+								"subscriptions": [],
+								"settings": []
+							}]
+						},
+						{
+							"name": "Page",
+							"blocks": [
+								{
+									"component": {
+										"name": "StepHeader3"
+									},
+									"subscriptions": [],
+									"settings": [
+										{
+											"name": "subComponents",
+											"value": [
+												{
+												"name": "EditButton1",
+												"label": "Edit",
+												"listeners": [
+													{
+														"event": {
+															"name": "components.click"
+														},
+														"method": {
+															"side": "client",
+															"name": "flexEditFlow",
+															"arguments": {"flagAsEdited": 0}
+														}
+													}
+												]
+												}
+											],
+											"context": "component"
+										}
+									]
+								},
+								{
+									"component": {
+										"name": "ResidentialHistoryEditor2"
+									},
+									"subscriptions": [
+										"Stepable"
+									],
+									"settings": [
+										{
+											"name": "permissions",
+											"value": "-R--",
+											"context": "component"
+										}
+									]
+								},
+								{
+									"component": {
+										"name": "StepIncrementer1"
+									},
+									"subscriptions": [
+										"Navable"
+									],
+									"settings": []
+								}
+							]
+						},
+						{
+							"name": "LeftSideBar",
+							"blocks": [
+								{
+									"component": {
+										"name": "AppBadge1"
+									},
+									"subscriptions": [],
+									"settings": [
+										{
+											"name": "showConvertAppButton",
+											"value": 0,
+											"context": "component"
+										}
+									]
+								},
+								{
+									"component": {
+										"name": "AppOwnerInfo1"
+									},
+									"subscriptions": [],
+									"settings": []
+								},
+								{
+									"component": {
+										"name": "StepSelector1"
+									},
+									"subscriptions": [
+										"Navable"
+									],
+									"settings": []
+								},
+								{
+									"component": {
+										"name": "Button2"
+									},
+									"subscriptions": [],
+									"settings": [
+										{
+											"name": "label",
+											"value": "Save and Exit",
+											"context": "component"
+										}
+									],
+									"listeners": [
+										{
+											"event": {
+												"name": "components.click"
+											},
+											"method":
+											{
+												"side": "client",
+												"name": "flexRedirect",
+												"arguments": {
+													"url": "{config.flow.redirect.on-save-and-exit-flow}"
+													
+												}
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"name": "Financial Objects",
+				"icon": "mdi-widgets",
+				"can-bypass": 1,
+				"layout": {
+					"name": "LeftSideBar1",
+					"spaces": [
+						{
+							"name": "Header",
+							"blocks": [{
+								"component": {
+									"name": "Header1"
+								},
+								"subscriptions": [],
+								"settings": [
+									{
+										"name": "showLeftSideBarToggleButton",
+										"value": 1,
+										"context": "component"
+									}
+								]
+							}]
+						},
+						{
+							"name": "Footer",
+							"blocks": [{
+								"component": {
+									"name": "Footer1"
+								},
+								"subscriptions": [],
+								"settings": []
+							}]
+						},
+						{
+							"name": "Page",
+							"blocks": [
+								{
+									"component": {
+										"name": "StepHeader3"
+									},
+									"subscriptions": [],
+									"settings": [
+										{
+											"name": "subComponents",
+											"value": [
+												{
+												"name": "EditButton1",
+												"label": "Edit",
+												"listeners": [
+													{
+														"event": {
+															"name": "components.click"
+														},
+														"method": {
+															"side": "client",
+															"name": "flexEditFlow",
+															"arguments": {"flagAsEdited": 0}
+														}
+													}
+												]
+												}
+											],
+											"context": "component"
+										}
+									]
+								},
+								{
+									"component": {
+										"name": "FinancialObjectsEditor1"
+									},
+									"subscriptions": [
+										"Stepable"
+									],
+									"settings": [
+										{
+											"name": "permissions",
+											"value": "-R--",
+											"context": "component"
+										}
+									]
+								},
+								{
+									"component": {
+										"name": "StepIncrementer1"
+									},
+									"subscriptions": [
+										"Navable"
+									],
+									"settings": []
+								}
+							]
+						},
+						{
+							"name": "LeftSideBar",
+							"blocks": [
+								{
+									"component": {
+										"name": "AppBadge1"
+									},
+									"subscriptions": [],
+									"settings": [
+										{
+											"name": "showConvertAppButton",
+											"value": 0,
+											"context": "component"
+										}
+									]
+								},
+								{
+									"component": {
+										"name": "AppOwnerInfo1"
+									},
+									"subscriptions": [],
+									"settings": []
+								},
+								{
+									"component": {
+										"name": "StepSelector1"
+									},
+									"subscriptions": [
+										"Navable"
+									],
+									"settings": []
+								},
+								{
+									"component": {
+										"name": "Button2"
+									},
+									"subscriptions": [],
+									"settings": [
+										{
+											"name": "label",
+											"value": "Save and Exit",
+											"context": "component"
+										}
+									],
+									"listeners": [
+										{
+											"event": {
+												"name": "components.click"
+											},
+											"method":
+											{
+												"side": "client",
+												"name": "flexRedirect",
+												"arguments": {
+													"url": "{config.flow.redirect.on-save-and-exit-flow}"
+													
+												}
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"name": "References",
+				"icon": "mdi-account-check",
+				"can-bypass": 1,
+				"layout": {
+					"name": "LeftSideBar1",
+					"spaces": [
+						{
+							"name": "Header",
+							"blocks": [{
+								"component": {
+									"name": "Header1"
+								},
+								"subscriptions": [],
+								"settings": [
+									{
+										"name": "showLeftSideBarToggleButton",
+										"value": 1,
+										"context": "component"
+									}
+								]
+							}]
+						},
+						{
+							"name": "Footer",
+							"blocks": [{
+								"component": {
+									"name": "Footer1"
+								},
+								"subscriptions": [],
+								"settings": []
+							}]
+						},
+						{
+							"name": "Page",
+							"blocks": [
+								{
+									"component": {
+										"name": "StepHeader3"
+									},
+									"subscriptions": [],
+									"settings": [
+										{
+											"name": "subComponents",
+											"value": [
+												{
+												"name": "EditButton1",
+												"label": "Edit",
+												"listeners": [
+													{
+														"event": {
+															"name": "components.click"
+														},
+														"method": {
+															"side": "client",
+															"name": "flexEditFlow",
+															"arguments": {"flagAsEdited": 0}
+														}
+													}
+												]
+												}
+											],
+											"context": "component"
+										}
+									]
+								},
+								{
+									"component": {
+										"name": "ReferenceEditor1"
+									},
+									"subscriptions": [
+										"Stepable"
+									],
+									"settings": [
+										{
+											"name": "permissions",
+											"value": "-RU-",
+											"context": "component"
+										}
+									]
+								},
+								{
+									"component": {
+										"name": "StepIncrementer1"
+									},
+									"subscriptions": [
+										"Navable"
+									],
+									"settings": []
+								}
+							]
+						},
+						{
+							"name": "LeftSideBar",
+							"blocks": [
+								{
+									"component": {
+										"name": "AppBadge1"
+									},
+									"subscriptions": [],
+									"settings": [
+										{
+											"name": "showConvertAppButton",
+											"value": 0,
+											"context": "component"
+										}
+									]
+								},
+								{
+									"component": {
+										"name": "AppOwnerInfo1"
+									},
+									"subscriptions": [],
+									"settings": []
+								},
+								{
+									"component": {
+										"name": "StepSelector1"
+									},
+									"subscriptions": [
+										"Navable"
+									],
+									"settings": []
+								},
+								{
+									"component": {
+										"name": "Button2"
+									},
+									"subscriptions": [],
+									"settings": [
+										{
+											"name": "label",
+											"value": "Save and Exit",
+											"context": "component"
+										}
+									],
+									"listeners": [
+										{
+											"event": {
+												"name": "components.click"
+											},
+											"method":
+											{
+												"side": "client",
+												"name": "flexRedirect",
+												"arguments": {
+													"url": "{config.flow.redirect.on-save-and-exit-flow}"
+													
+												}
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			}
+		]
+	}
+}

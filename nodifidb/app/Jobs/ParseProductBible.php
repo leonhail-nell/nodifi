@@ -1,0 +1,81 @@
+<?php
+
+namespace App\Jobs;
+
+use App\Models\Central\Lender;
+use App\Nodifi\BrokerBible\Parser;
+use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Foundation\Bus\Dispatchable;
+use Illuminate\Queue\InteractsWithQueue;
+use Illuminate\Queue\SerializesModels;
+use Illuminate\Support\Arr;
+
+class ParseProductBible implements ShouldQueue
+{
+    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
+
+    protected Parser $parser;
+
+    public function __construct(string $path, ?string $type = null)
+    {
+        $this->parser = Parser::make($type ?: Parser::CONSUMER_SECURED, $path);
+    }
+
+    public function handle()
+    {
+        tap($this->parser)->parse()
+            ->records()
+            ->each(fn ($record) => $this->createLender($record));
+    }
+
+    private function createLender(array $record): void
+    {
+        $lender = Lender::firstOrCreate([
+            'name' => Arr::get($record, 'lender.name'),
+            'logo' => Arr::get($record, 'lender.logo'),
+        ]);
+
+        $lender->update([
+            'categories' => [
+                'prime' => $this->resolveCategory($lender, $record, 'prime'),
+                'midprime' => $this->resolveCategory($lender, $record, 'midprime'),
+                'subprime' => $this->resolveCategory($lender, $record, 'subprime'),
+            ],
+            'applicant_types' => array_unique(
+                array_merge($lender->applicant_types ?: [], [$this->parser->applicantType()])
+            ),
+            'loan_types' => array_filter(array_unique(
+                array_merge($lender->loan_types ?: [], [$this->parser->loanType()])
+            )),
+            'centrelink_only' => $lender->centrelink_only ?: Arr::get($record, 'lender.centrelink_only') ?: false,
+            'active_from' => $lender->active_from ?: Arr::get($record, 'lender.active_from'),
+        ]);
+
+        $lender->facets()->createMany(
+            data_get($record, 'facets')->toArray()
+        );
+    }
+
+    private function resolveCategory(Lender $lender, array $record, string $key): bool
+    {
+        $value = Arr::get($lender->categories, $key);
+        $record = Arr::get($record, "lender.categories.{$key}");
+
+        if (! is_null($value)) {
+            return $value;
+        }
+
+        // Should the lender already be flagged true for this category but a
+        // different applicant type, the status should not be changed now.
+        if ($value === true && $record === false) {
+            return $value;
+        }
+
+        if (is_bool($record)) {
+            return $record;
+        }
+
+        return false;
+    }
+}

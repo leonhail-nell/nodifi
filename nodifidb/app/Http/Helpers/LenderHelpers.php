@@ -3,9 +3,9 @@
 namespace App\Http\Helpers;
 
 use App\Http\Controllers\EmailController;
-use App\Http\Helpers\CommonHelpers;
-use App\Models\Application\Term;
-use App\Models\Flex\FlowStatus;
+use App\Models\Application\Application;
+use App\Models\Application\Lender;
+use Illuminate\Support\Collection;
 
 class LenderHelpers
 {
@@ -31,61 +31,18 @@ class LenderHelpers
         return $enumMapList;
     }
 
-    public static function getTermsPerLender($lender)
+    public static function getCommitmentTerms(Collection $committedTerms, array $termSlugs): array
     {
-        $terms = Term::all();
-        $lenderTerms = [];
-
-        foreach ($terms as $key => $term) {
-            $termGroup = $term->termGroups;
-
-            foreach ($termGroup as $key => $tg) {
-                if (isset($tg->slug) && (strpos($tg->slug, strtolower($lender)) !== false)) {
-                    $lenderTerms[] = $term->slug;
-                }
-            }
-        }
-
-        return $lenderTerms;
+        return collect($termSlugs)->map(fn (string $slug) => $committedTerms->contains($slug))->toArray();
     }
 
-    public static function getCommitedTermPerLender($commitments, $lenderTerms)
+    public static function getApplicationURL(Application $application)
     {
-        if (! empty($commitments)) {
-            foreach ($commitments as $key => $commitment) {
-                $terms = $commitment->terms;
-
-                if (! empty($terms)) {
-                    foreach ($terms as $key => $t) {
-                        if (in_array($t->slug, $lenderTerms)) {
-                            $termList[] = $t->slug;
-                        }
-                    }
-                   
-                }
-            }
-
-            return $termList ?? [];
-        }
-    }
-
-    public static function getCommitment($commitedTerms, $termSlug)
-    {
-        if (in_array($termSlug, $commitedTerms)) {
-            return true;
-        }
-
-        return false;
-    }
-
-    public static function getApplicationURL($application)
-    {
-        $flowStatus = FlowStatus::where('application_id', $application->id)
-        ->latest()->first();
+        $flowStatus = $application->flowStatuses()->latest()->first();
 
         // https://medezi.nodificloud.com/medezi/flows/lender-submission-plenti-2/2/2510543e-baf6-0ffb-62aa-ed347f01f325
 
-        return getNodifiCloudUrl().'/'.$application->group->slug.'/flows/'.$flowStatus->flow->slug.'/'.$flowStatus->current_step.'/'.$application->guid;
+        return getNodifiCloudUrl("{$application->group->slug}/flows/{$flowStatus->flow->slug}/{$flowStatus->current_step}/{$application->guid}");
     }
 
     public static function sendErrorEmailNotif($data, $lenderName)
@@ -93,9 +50,8 @@ class LenderHelpers
         $nodifiURL = self::getApplicationURL($data['application']);
 
         $emailData = [
-                'to' => ['joy.tapar@nodifi.com.au', 'vianca.aquino@nodifi.com.au', 'chris.sims@nodifi.com.au'],
-                // 'cc' => ['joy.tapar@nodifi.com.au', 'vianca.aquino@nodifi.com.au'],
-                'subject' => ucfirst(config('app.env')).' - '.$lenderName.' Internal Error',
+                'to' => array_merge(config('mail.to.web_dev_support.address'), config('mail.to.product_owner.address')),
+                'subject' => ucfirst(config('app.env')).' - '.$lenderName.' Lender Submission Error',
                 'body' =>  ['url' => $nodifiURL, 'application-id' => $data['application']->id, 'api-endpoint' => $data['api-endpoint'], 'error-message' => $data['error-message'], 'request-payload' => $data['request-payload']],
                 'template' => 'emails/templates/bits/error-lender-api',
             ];

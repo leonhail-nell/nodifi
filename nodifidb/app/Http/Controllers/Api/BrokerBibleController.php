@@ -1,0 +1,27 @@
+<?php
+
+namespace App\Http\Controllers\Api;
+
+use App\Http\Resources\BrokerBible\Lender as LenderResource;
+use App\Models\Central\Lender;
+use Illuminate\Http\Request;
+use Illuminate\Http\Response;
+
+class BrokerBibleController
+{
+    public function __invoke(Request $request)
+    {
+        abort_if(
+            is_null($request->user()),
+            Response::HTTP_FORBIDDEN,
+            'You do not have permission to access this resource.'
+        );
+
+        return LenderResource::collection(
+            Lender::active()
+                ->forAppendices($request->appendix)
+                ->orderBy('name')
+                ->get()
+        );
+    }
+}

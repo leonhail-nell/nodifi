@@ -58,6 +58,18 @@ return [
 
     /*
      *
+     * box
+     * 
+     * box has it's own config at config/boxapi.php
+     * but it can be enabled/disabled globally via the service setting here
+     */
+
+    'box' => [
+        'enabled' => env('BOX_ENABLED', true)
+    ],
+
+    /*
+     *
      * Identity Providers
      *
      */
@@ -88,11 +100,20 @@ return [
         'mode' => env('PLENTI_MODE', 'development'),
         'partner-personal-id' => env('PLENTI_PERSONAL_PARTNER_ID'),
         'partner-asset-id' => env('PLENTI_ASSET_PARTNER_ID'),
+        'email' => env('PLENTI_EMAIL'),
     ],
 
     'now-finance' => [
         'mode' => env('NOWFINANCE_MODE', 'development'),
         'url' => env('NOWFINANCE_URL'),
         'token-key' => env('NOWFINANCE_TOKEN_KEY'),
+    ],
+
+    'google' => [
+        'broker-bible' => [
+            'client_id' => env('BROKER_BIBLE_GOOGLE_DRIVE_CLIENT_ID'),
+            'client_secret' => env('BROKER_BIBLE_GOOGLE_DRIVE_CLIENT_SECRET'),
+            'refresh_token' => env('BROKER_BIBLE_GOOGLE_DRIVE_REFRESH_TOKEN'),
+        ],
     ],
 ];

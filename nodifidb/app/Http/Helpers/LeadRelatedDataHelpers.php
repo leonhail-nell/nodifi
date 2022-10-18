@@ -3,7 +3,6 @@
 namespace App\Http\Helpers;
 
 use App\Http\Controllers\SalesforceDataController;
-use App\Http\Helpers\CommonHelpers;
 use App\Models\Application\Application;
 use Illuminate\Support\Facades\Log;
 
@@ -13,18 +12,19 @@ class LeadRelatedDataHelpers
     const CONFIG_PATH_LINUX = 'resources/files/lookup';
 
     const TENANT_GROUP_MAPPING = [
-                    'Nodifi' => 'NODIFI - NODI',
-                    'Loan Market' => 'LOAN MARKET - LMAF',
-                    'Plan' => 'LOAN MARKET - PLAN',
-                    'Fast' => 'LOAN MARKET - FAST',
-                    'Choice' => 'LOAN MARKET - CHCE',
-                ];
+        'Nodifi' => 'NODIFI - NODI',
+        'Loan Market' => 'LOAN MARKET - LMAF',
+        'Plan' => 'LOAN MARKET - PLAN',
+        'Fast' => 'LOAN MARKET - FAST',
+        'Choice' => 'LOAN MARKET - CHCE',
+    ];
 
     public static function getKindName($resource, $kindId)
     {
         $path = CommonHelpers::isWindows() ? self::CONFIG_PATH_WINDOWS.'\kinds.json' : self::CONFIG_PATH_LINUX.'/kinds.json';
         $kindsPath = base_path($path);
         $kinds = json_decode(file_get_contents($kindsPath), true);
+        $name = '';
 
         array_walk($kinds, function ($item, $key) use (&$name, &$kindId, &$resource) {
             if ($item['name'] == ucfirst($resource)) {
@@ -272,7 +272,6 @@ class LeadRelatedDataHelpers
                 return $address_list[$key]['sf_address_id'];
             }
         }
-
     }
 
     public static function getLoanType($loans)
@@ -499,6 +498,9 @@ class LeadRelatedDataHelpers
                 return 'OLOANS';
                 break;
             case 'loanmarket':
+            case 'plan':
+            case 'choice':
+            case 'fast':
                 return 'LMAF';
                 break;
             default:
@@ -539,7 +541,6 @@ class LeadRelatedDataHelpers
                 }
             }
         }
-
     }
 
     public static function getRelFoLinks($relationships, $fo_resource)
@@ -709,7 +710,6 @@ class LeadRelatedDataHelpers
 
             return $array;
         }
-
     }
 
     public static function getAssetSubAssetType($parent_kind, $child_kind, $mostParent)
@@ -853,7 +853,6 @@ class LeadRelatedDataHelpers
                 return $val['Account__c'];
             }
         }
-
     }
 
     public static function setSubmissionType($application)

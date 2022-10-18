@@ -3,12 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Models\Application\Application;
+use App\Models\Application\AssisterSubmission;
 use App\Models\Application\Bid;
 use App\Models\Application\Calculation;
 use App\Models\Application\Event;
 use App\Models\Application\EventLog;
 use App\Models\Application\Group;
 use App\Models\Application\Lead;
+use App\Models\Application\LenderSubmission;
 use App\Models\Flex\FlowStatus;
 use App\User;
 use Illuminate\Support\Facades\Auth;
@@ -40,10 +42,10 @@ class EventLogController extends Controller
             case Application::EVENTS['adopted']:
             case Calculation::createdEvent():
             case Bid::generatedPdfEvent():
-
+            case AssisterSubmission::EVENTS['submitted']:
+            case LenderSubmission::EVENTS['submitted']:
                 $this->store(['application' => $event->application]);
                 break;
-
             case Application::EVENTS['submitted']:
 
                 $this->store(['application' => $event->application, 'flow' => $event->flow, 'user' => $event->user, 'client' => $event->client, 'ip' => $event->ip]);
@@ -153,6 +155,9 @@ class EventLogController extends Controller
 
         $client = Passport::client()->find($client);
         $eventLogs->client()->associate($client);
+
+        // token
+        $eventLogs->token_name = config('auth.token.name');
 
         $eventLogs->save();
     }

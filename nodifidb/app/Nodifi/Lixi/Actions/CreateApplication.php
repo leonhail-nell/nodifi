@@ -10,6 +10,8 @@ class CreateApplication extends LixiAction
     public function execute(): void
     {
         $application = tap(Resources::getModel('applications'), function (Application $application) {
+            $application->source_external_reference = $this->sourceExternalReference($application);
+
             $application->group()->associate($this->request->input('groups.id'));
             $application->owner()->associate($this->request->input('users.id'));
 
@@ -24,5 +26,16 @@ class CreateApplication extends LixiAction
         });
 
         $this->setApplication($application);
+    }
+
+    private function sourceExternalReference(Application $application): string
+    {
+        $reference = 'Lixi-'.request()->header('X-Request-ID');
+
+        if (! blank($uniqueId = $this->getPackage()->application()->uniqueID)) {
+            $reference .= " ({$uniqueId})";
+        }
+
+        return $reference;
     }
 }

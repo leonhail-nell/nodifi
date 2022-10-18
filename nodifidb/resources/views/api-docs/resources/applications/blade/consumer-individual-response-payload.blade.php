@@ -6,6 +6,8 @@
         "id": "1",
         "attributes": {
             "guid": "[auto_generated]",
+            "status": "[auto_generated]",
+            "stage": "[auto_generated]",
             "created-at": "[auto_generated]",
             "updated-at": "[auto_generated]"
             "archived-at": null
@@ -123,7 +125,7 @@
                 "loan-type": null,
                 "finance-for-business-purposes": "No",
                 "lead-purpose": null,
-                "lead-loan-amount": null,
+                "requested-required-loan-amount": null,
                 "client-ideal-repayment": null,
                 "requested-payment-frequency": null,
                 "budgeted-payment-amount": null,

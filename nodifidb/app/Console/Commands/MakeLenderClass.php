@@ -5,7 +5,6 @@ namespace App\Console\Commands;
 use Illuminate\Console\GeneratorCommand;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Exception\InvalidArgumentException;
-use Illuminate\Support\Facades\Artisan;
 
 use App\Http\Helpers\CommonHelpers;
 

@@ -1,0 +1,219 @@
+"Lender","ANGLE ","LIBERTY","AZORA"
+"Prime","TRUE","TRUE","FALSE"
+"Mid Prime ","","TRUE",""
+"Sub Prime","FALSE","TRUE","TRUE"
+"ABN / GST reg","ABN Registration required
+GST Registration not required ","ABN Registration required
+GST Registration Not required ","ABN Registration required
+GST Registration Not required "
+"","Day One ABN registered, length applicant has held the ABN ","Business needs to be registered for at least 12 months, GST registrataion and ABN registration affects risk grade.
+
+AAA: 
+> 3 years ABN & > 3years GST
+
+AA: 
+> 1 year ABN & > 1 years GST
+
+A: 
+Home Owner & > 1 year1 ABN GST registration not required
+Or
+Renter & > 2 year ABN & > 2 years GST
+
+B:
+Home Owner & > 2  years ABN, GST registration not required
+Or
+Renter &  2  years ABN, GST registration not required
+
+C: 
+1 year ABN  & GST registration not required","Streamline Loans:
+Min. 2 year ABN registration, GST not required
+
+Kickstart Loans:
+Minimum 6 Months ABN registration"
+"Age of Vehicle","Cars: 20 Years
+Other Assets: 20 Years","Cars: 20 Years
+Other Assets: 20 Years","Cars: 10 Years
+Other Assets: 10 Years"
+"","MV - max 15 years EOT
+
+Primary - max 20 years EOT","20 YEARS END OF TERM
+Max vehicle age at end of loan term with a balloon is 8 years","Cars < 10 years end of term
+
+CategoryA & B Assets < 10 years end of term
+
+Category C Assets < 10 years end of term
+
+Category A & B assets can be > 10 years old at the end of term, but will incure an additional 1.0% rate add-on"
+"Asset Types","Light Vehicles
+Heavy Vehicles
+Watercraft
+Trailers
+Equipment","Light Vehicles
+","Light Vehicles
+Heavy Vehicles
+Trailers
+Equipment
+Yellow Goods"
+"","Caravans, Cars, Bikes, Boats, Equipment, Trucks, Trailers","Policy is not clear but it looks like they  only deal with motor vehicle loans ","Cars, Light Commercial, Trucks, Trailers, Warehouse Equipment, Medical Equipment, IT Equipment, Catering/Resturant Equipment, Office Equipment"
+"Balloon","Yes","Yes","No?"
+"","Chattel Mortgage 
+
+36 months = 40%
+48months = 40%
+60months - 30%
+","Drive and AA ONLY
+
+<2 year old cars
+
+3 yrs 50%
+4 yrs, 40%
+5 yrs 30%
+
+
+>2 year old cars
+
+ 3 year term 30%
+4yrs 20%","Policy Doc unclear and can't find any inforamtion elsewhere"
+"Bankruptcy","Discharged Bankruptcy","Discharged Bankruptcy","No Bankruptcy"
+"","Bankruptcy - Discharged 3 years (including part IX","Must be discharged, full financials required
+","No current or previous bankrupts are considered"
+"Credit Enquiries","No limit","No limit","No limit"
+"","No policy details for number of enquiries","No policy details for number of enquiries","No policy details for number of enquiries"
+"Credit Score","500+","400+ ","0+"
+"","If ABN 2+ years - individual and company over 500 Veda 1.1 score for low-doc. Bank statements needed if between 600-700.
+
+If ABN less than 2 years - individual and company over 500 veda 1.1 score.","Applicants credit scores affects risk grade
+
+AAA: 
+750+
+
+AA: 
+600+
+
+A:
+500+
+
+B:
+400+
+
+C:
+400+","No minimum credit score requirements, Equifax report will be assessed "
+"Credit Score Type","Equifax Veda 1.1 score","Equifax Apply",""
+"","","",""
+"Defaults","Paid Non-Financial Only","Any","Any Paid"
+"","No financial defaults on file
+
+Paid Teclo and Utility considered up to $2500","Will consider all paid defaults, both financial and non financial
+
+Unpaid non-financial defaults are considered (over 5K requires a payment plan)
+
+Unpaid financial defaults are considered (not with 6 months, 5K payment plan rule applies)","Paid defaults permitted"
+"Deposit","Yes","No","No"
+"","Min 20% for non-property owners or less than 2 years ABN","Not Required unless LOW DOC non asset backed must provide 30% deposit in lieu of property ownership. Must be renting through an agency to qualify","For applications with low credit score, adverse credit or limited strength, credit may request min. 3 months bank statements or a deposit to support an approval."
+"Documents Required - FULL DOC","Stuff","Stuff",""
+"","ID
+Privacy
+Rates notice within last 6 months
+
+Bank statements needed if ABN less than 2 years, or if credit score between 600 and 700.","Tax Returns unless Low Doc or Start Up policy",""
+"Early Pay Out Fees","Yes","TBA","Yes"
+"","30% of remaining interest and $250 admin fee","No info in policy doc","30% of the unpaid interest along with the brokerage on the application (no clawbacks)"
+"Grey Imports","No","TBA","TBA"
+"","Grey Imports are not acceptable assets","No info in policy doc","No info in policy doc"
+"Lend Amounts","Min: $2,000
+Max: $150,000+","Min: $5,000
+Max: $100,000","Min: $10,000
+Max: $80,000"
+"","Low Doc with  > 2 years of ABN: 
+Primary Assets $10,000 - $150,000
+Seconardy Assets - $2,000 - $150,000
+Tertiary - $2,000 - $150,000
+
+Full Doc with > 2 Years of ABN: 
+ Primary Assets $1 - $150,000+
+Seconardy Assets - $1 - $150,000+
+Tertiary - $1 - $150,000+
+
+Full Doc with < 2 years of ABN:
+Primary Assets $10,000 - $150,000
+Seconardy Assets - N/A
+Tertiary - N/A","$5,000 - $100,000 for STAR (full doc)
+
+$5,000 - $80,000 for NOVA (low doc)
+
+Applicants Risk tier will also limit maximum loan amounts
+
+AAA:
+100k Max
+AA:
+100k Max
+A:
+80k Max
+B:
+50k Max
+C:
+50k Max (homeowner)
+35k Max (Renter)","For Streamlined Applicants:
+Minimum 10k
+Maximum 80k
+Any loans >50k will require 4 years of ABN registration and good banking conduct
+
+For Kickstart Applicants:
+Minimum 10k
+Maximum 50k
+Max loan is capped at 35k for cliets who are not registered for GST"
+"Loan Terms","Min: 36 Months
+Max: 60 Months","Min: 24 Months
+Max: 84 Months","TBA"
+"","36 - 60 months","AAA & AA = 24 -84M  
+A,B,C = 24 -60M","No loan term info in policy Doc"
+"LTV/LVR","0%?","150%","TBA"
+"","No LVR listed in policy or online. Need to follow up","VEHICLE < 10YRS = 150% OF RETAIL
+
+EQUAL TO OR > 10 YRS = 150% TRADE AVERAGE VEHICLE
+
+> $10K = 120% (EXCL DRIVE) (inclusive of all fees and charges) 
+
+",""
+"Private Sale Requirements","Verimoto ","Yes","TBA"
+"","Vehicle must be VERIMOTO verified ","VERIMOTO",""
+"Refinance","Yes","Yes","No"
+"","Applicants must be ABN registered for 2 year and GST registered for 1 year","Need policy info, but previous info provided indicated yes","Nothing listed on policy about allowing refinancing"
+"Repairable Write-Offs?","No","No","No"
+"","Repairable Write-Offs are not acceptable assets","Repairable Write-Offs are not acceptable assets","Repairable Write-Offs are not acceptable assets"
+"Spousal Asset Backing","Yes","No","No"
+"","Applicant is able to use Spousal Assets to assist with application approval","Spousal Assests are not accepted","Spousal Assests are not accepted"
+"Warranties","No","Yes","No"
+"","Warranties are not offered","35% OF NAF MAX Inc MVI, Eric or NWC Warranty and Lib VEI, LPI","Warranties are not offered"
+"Low Doc Applications","Allowed","Allowed","Allowed"
+"","Low-doc
+
+ABN 5+ and GST 3+ - up to $125k (private sales - up to $65k for MV, and $90k primary)
+
+ABN 2+ and GST 1+ - up to $85k (private sales $45k MV, and $65k primary)
+
+Individual and Company equifax over 700 veda 1.1 score (if ABN over 2 years, and score is between 600 and 700, bank statements needed)","Low Doc Application are allowed, documentation required depends on applicants risk tier
+
+AAA & AA: 
+Stated Income Accepted
+
+A, B & C: 
+Stated income + 90 days of bank statements
+","Minimum Documentation:
+•Signed Privacy noting Azora Asset Finance
+•Asset & Liability statement - all borrowers/guarantors
+•6 months bank statements (all business related) - Required for Kickstart loans only"
+"Sale and BuyBack","No","No","No"
+"","Angle does not allow the assest to be bought back","Liberty does not allow the assest to be bought back","Azora does not allow the assest to be bought back"
+"Self Dec Policy","No","Yes","Yes"
+"","Angle do not allow Self Dec applications, all provided information needs to be verified","2 Years ABN, No GST reg req (max 50k) otherwise 80K if GST Reg, Asset backed or 30% Deposit, Drive and AA only, privacy and license req","Self Declaration of Turnover is allowed"
+"No Doc Applications","No","No","No"
+"","Angle do not allow No Doc applications, all provided information needs to be verified","Liberty does not allow Low Dec applications, all provided information needs to be verified","Azora do not allow No Doc applications"
+"Start Up Policy","Yes","Yes","No"
+"","0-2 year ABN’s must be in business for minimum 3 months, have 2 years industry experience and require 20% deposit","Start up loans are only allowed for clients in Risk tiers AA & A with the following details:
+• 0-12M ABN, 
+• Asset Backed
+ • Same industry as previous PAYG 
+• Accountant prepared cashflow/forecast,
+• GST reg not req
+•Will base servicing on lower value of forecast or previous PAYG income","Business must have a registered ABN for at least 6 months prior to application"

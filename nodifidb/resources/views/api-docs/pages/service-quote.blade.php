@@ -457,9 +457,9 @@
 			<!-- Lender Keys -->
 			<div class="table-responsive mb-5">
 
-				<h4 id="lender" style="margin-bottom:40px;">Lenders</h4>
+				<h4 id="lender" style="margin-bottom:40px;">Lender Slugs</h4>
 
-				<p>When running the quote via query service on the <code>applications</code> resource ( <code>applications/{id}?run-quote&include=quote</code> ), lender keys should be defined on what lenders will be included in the quotation. Response will be according to the list of lenders selected from the request. </p>
+				<p>When running the quote via query service on the <code>applications</code> resource ( <code>applications/{id}?run-quote&include=quote</code> ), lender slugs (see <a href="resource-lender-quote-algorithms">Lender Quote Algorithms</a> resource) should be defined on what lenders will be included in the quotation. Response will be according to the list of lenders selected from the request. </p>
 
 				<p>Every lender has performance costs that will slow down the process of fetching the quotation. If the Performance Cost is “Yes”, expect that it will take time to process your request.</p>
 				<div class="table-wrapper overflow-auto  mb-5">
@@ -467,16 +467,16 @@
 						<table class="table table-striped table-sm v-align-top">
 							<thead>
 								<tr>
-									<th>Lender Key</th>
+									<th>Lender Slug</th>
 									<th>Performance Cost
 									</th>
 								</tr>
 							</thead>
 							<tbody>
-								@foreach ( config('lenders') as $lender => $value )
+								@foreach ( $data['reference-resource-values']['lender-slugs'] as $lenderSlug )
 									<tr>
-										<td><span class="lender-key"><code>{{ $lender }}</code></span></td>
-										<td><span class="lender-performance-cost">{{ (substr($lender,0,3) == "api") ? "Yes" : "No" }}</span></td>
+										<td><span class="lender-key"><code>{{ $lenderSlug }}</code></span></td>
+										<td><span class="lender-performance-cost">{{ (substr($lenderSlug,0,3) == "api") ? "Yes" : "No" }}</span></td>
 									</tr>
 								@endforeach
 							</tbody>
@@ -661,9 +661,7 @@ if (loan.kind.id == "2-5") {
 							<tr>
 								<td><span class="resource-fam-resource"><code>loans</code></span></td>
 								<td><span class="resource-fam-record"><a href="keywords#loan"><code>loan</code></a></span></td>
-
-								{{-- Note: Planned FAM field change  "requested-payment-terms" --}}
-								<td><span class="resource-fam-field"><code>quoted-payment-terms</code></span></td>
+								<td><span class="resource-fam-field"><code>requested-payment-terms</code></span></td>
 
 								<td><span class="resource-quote-attribute"><code>payment-terms</code></span></td>
 								<td><span class="resource-description"></span></td>
@@ -829,9 +827,7 @@ return days / 365
 							<tr>
 								<td><span class="resource-fam-resource"><code>purchases</code></span></td>
 								<td><span class="resource-fam-record"><a href="keywords#purchase"><code> purchase</code></a></span></td>
-
-								{{-- Note: Planned FAM field change to  "requested-required-loan-amount" --}}
-								<td><span class="resource-fam-field"><code>required-loan-amount</code></span></td>
+								<td><span class="resource-fam-field"><code>requested-required-loan-amount</code></span></td>
 
 								<td><span class="resource-quote-attribute"><code>amount-required</code></span></td>
 								<td><span class="resource-description"></span></td>
@@ -839,19 +835,14 @@ return days / 365
 							<tr>
 								<td><span class="resource-fam-resource"><code>purchases</code></span></td>
 								<td><span class="resource-fam-record"><a href="keywords#purchase"><code> purchase</code></a></span></td>
-
-								{{-- Note: Planned FAM field change  "requested-term-months" --}}
-								<td><span class="resource-fam-field"><code>quoted-term-months</code></span></td>
-
+								<td><span class="resource-fam-field"><code>requested-term-months</code></span></td>
 								<td><span class="resource-quote-attribute"><code>term-requested</code></span></td>
 								<td><span class="resource-description"></span></td>
 							</tr>
 							<tr>
 								<td><span class="resource-fam-resource"><code>purchases</code></span></td>
 								<td><span class="resource-fam-record"><a href="keywords#purchase"><code> purchase</code></a></span></td>
-
-								{{-- Note: Planned FAM field change  "requested-balloon" --}}
-								<td><span class="resource-fam-field"><code>quoted-balloon</code></span></td>
+								<td><span class="resource-fam-field"><code>requested-balloon</code></span></td>
 
 								<td><span class="resource-quote-attribute"><code>balloon-requested</code></span></td>
 								<td><span class="resource-description"></span></td>

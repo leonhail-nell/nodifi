@@ -40,10 +40,11 @@ class AuthoriseSalesForceCanvas extends Controller
         $this->updateApplication();
 
         return Redirect::away(
-            getNodifiCloudUrl().'/login/salesforce/redirect?'.http_build_query([
+            getNodifiCloudUrl().'/login/salesforce/redirect?'.http_build_query(array_filter([
                 'access_token' => $this->fetchPersonalAccessToken(),
                 'guid' => $this->application->guid,
-            ])
+                'group' => data_get($this->application->group, 'slug'),
+            ]))
         );
     }
 
@@ -133,12 +134,15 @@ class AuthoriseSalesForceCanvas extends Controller
             ]);
 
             ConsumerIndividual::make($application)
-                ->withGroup($this->user->groups->first())
+                ->withGroup($this->user->groups->first->canOwnApps())
                 ->withLoan([
                     'loan_type' => 'Asset Finance',
                 ])
-                ->withSub([
-                    'sf_opportunity' => $this->request->input('opportunityData.Id'),
+                ->withAssisterSub([
+                    'active' => 1,
+                    'external_data' => [
+                        'sf-opportunity' => $this->request->input('opportunityData.Id'),
+                    ],
                 ])
                 ->withApplicant([
                     'first_name' => $this->request->input('opportunityData.Primary_Applicant__r.FirstName'),
@@ -174,8 +178,10 @@ class AuthoriseSalesForceCanvas extends Controller
 
     private function updateApplication(): void
     {
-        $this->application->sub()->whereNull('sf_opportunity')->update([
-            'sf_opportunity' => $this->request->input('opportunityData.Id'),
+        $this->application->assisterSubmissions()->active()->whereNull('external_data->sf-opportunity')->update([
+            'external_data' => [
+                'sf-opportunity' => $this->request->input('opportunityData.Id'),
+            ],
         ]);
     }
 }

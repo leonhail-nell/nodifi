@@ -1,4 +1,16 @@
 <?php
+     
+/**
+ * 
+ * ATTENTION!
+ * This class has been disabled because this potentially destructive command was found in it:
+ * Artisan::call('config:clear'); 
+ * 
+ * This command can break the application if run on production. 
+ * If you need this class, refactor it so you 
+ * don't need to run operations on artisan's config cache
+ * 
+ */
 
 namespace App\Console\Commands;
 
@@ -67,15 +79,28 @@ class AddLender extends Command
      */
     public function handle()
     {
-        $this->checkArgsOpt();
         
-        $name = $this->getDefaultNamespace();
+        /**
+         * 
+         * ATTENTION!
+         * This class has been disabled because this potentially destructive command was found in it:
+         * Artisan::call('config:clear'); 
+         * 
+         * This command can break the application if run on production. 
+         * If you need this class, refactor it so you 
+         * don't need to run operations on artisan's config cache
+         * 
+         */
+
+        // $this->checkArgsOpt();
         
-        $this->buildClass('RunQuote',$name);
-        $this->buildClass('SubmitApplication',$name);
-        $this->buildTrait($name);
-        $this->buildEnum($name);
-        $this->appendConfig();
+        // $name = $this->getDefaultNamespace();
+        
+        // $this->buildClass('RunQuote',$name);
+        // $this->buildClass('SubmitApplication',$name);
+        // $this->buildTrait($name);
+        // $this->buildEnum($name);
+        // $this->appendConfig();
     }
     
     /**
@@ -192,7 +217,7 @@ class AddLender extends Command
         
         $this->info('Lender Config updated successfully.');
         
-        Artisan::call('config:clear');
+        // Artisan::call('config:clear'); !!! - DO NOT EVER CALL THIS IN A CLASS
         
     }
     

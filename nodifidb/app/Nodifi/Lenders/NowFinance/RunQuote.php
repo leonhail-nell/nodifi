@@ -2,16 +2,16 @@
 
 namespace App\Nodifi\Lenders\NowFinance;
 
-// use App\Nodifi\Lenders\NowFinance\BaseApi;
 use App\Http\Helpers\CommonHelpers;
 use App\Nodifi\Lenders\BaseApi;
+use App\Nodifi\Lenders\Credentials\NowFinance\Personal;
 use App\Nodifi\Lenders\Traits\NowFinance as NowFinanceTraits;
 use Illuminate\Support\Facades\Log;
 
 class RunQuote extends BaseApi
 {
     use NowFinanceTraits;
-    private $endpoint = 'getCustomerRate';
+    public string $endpoint = 'getCustomerRate';
 
     const CONFIG_PATH_WINDOWS = 'resources\files\lookup\lenders\NowFinance';
     const CONFIG_PATH_LINUX = 'resources/files/lookup/lenders/NowFinance';
@@ -56,14 +56,14 @@ class RunQuote extends BaseApi
         $loan = $application->loan;
         $person = $application->primaryApplicant();
 
-        $orginationFeeCriteria = $this->getOriginationFeeCriteria($loan->lead_loan_amount);
+        $orginationFeeCriteria = $this->getOriginationFeeCriteria($loan->requested_required_loan_amount);
         $requestedBrokerFee = $loan->requested_broker_fee ?? 0;
         $originationFee = min($requestedBrokerFee, $orginationFeeCriteria);
 
         $this->payload = [
             'score' => $person->comprehensive_credit_score,
-            'loan_amount' => $loan->lead_loan_amount,
-            'term_in_months' => $loan->quoted_term_months,
+            'loan_amount' => $loan->requested_required_loan_amount,
+            'term_in_months' => $loan->requested_term_months,
             'billing_frequency' => $this->enums['billing_frequency'][$loan->requested_payment_frequency],
             'origination_fee' => $originationFee,
         ];
@@ -71,13 +71,11 @@ class RunQuote extends BaseApi
 
     protected function setRequest()
     {
-        $tokenKey = config('services.'.strtolower(str_replace(' ', '-', $this->lenderName)).'.token-key');
-
         $this->request = [
             'headers' => [
                 'Content-Type' => 'application/json',
                 'Accept' => 'application/json',
-                'Authorization' => 'Bearer '.$tokenKey,
+                'Authorization' => 'Bearer '.Personal::default()->tokenKey,
             ],
             'body' => json_encode($this->payload),
         ];

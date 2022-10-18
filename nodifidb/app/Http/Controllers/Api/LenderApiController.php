@@ -3,38 +3,77 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Jobs\LenderSubmitApplication as LenderSubmitApplicationJob;
+use App\Models\Application\Application;
+use App\Models\Application\Lender;
+use App\Nodifi\Enum\Values\LenderSubmissionStatus;
+use App\Nodifi\Lenders\Contracts\SubmitsApplications;
+use Illuminate\Support\Facades\App;
 
 class LenderApiController extends Controller
 {
     private const LENDERS_PATH = 'App\Nodifi\Lenders\\';
 
-    public function __construct($lenderKey, $application, $class = 'RunQuote')
+    protected string $lenderSlug;
+
+    protected Application $application;
+
+    protected string $class;
+
+    public function __construct(string $lenderSlug, Application $application, string $class = 'RunQuote')
     {
-        $this->lenderKey = $lenderKey;
+        $this->lenderSlug = $lenderSlug;
         $this->application = $application;
         $this->class = $class;
     }
 
     public function run()
     {
-        $results = [];
-
-        [$logo, $lenderName, $class] = config('lenders.'.$this->lenderKey);
+        if (blank($lenderName = $this->identifyLender())) {
+            return;
+        }
 
         $lenderClass = self::LENDERS_PATH.str_replace(' ', '', $lenderName).'\\'.$this->class;
 
         if (! class_exists($lenderClass)) {
-            return false;
+            return;
         }
 
-        $lender = new $lenderClass($this->application, $this->lenderKey);
+        if (in_array(SubmitsApplications::class, class_implements(($lenderClass)))) {
+            $this->submitLenderApplication($lenderClass);
 
-        $lenderRes = $lender->run();
+            return;
+        }
+
+        $lenderRes = App::make($lenderClass, [
+            'application' => $this->application,
+            'lenderSlug' => $this->lenderSlug,
+        ])->run();
 
         if ($lenderRes) {
-            $results[$this->lenderKey] = $lenderRes;
+            return [$this->lenderSlug => $lenderRes];
+        }
+    }
+
+    private function submitLenderApplication($lenderClass): void
+    {
+        $lenderSubmission = $this->application->getActiveLenderSubmissionFromLenderSlug($this->lenderSlug);
+
+        if ($this->application->target->isAssister()) {
+            LenderSubmitApplicationJob::dispatchNow($this->application, $this->lenderSlug, $lenderClass);
+
+            return;
         }
 
-        return $results;
+        $lenderSubmission->update([
+            'status' => LenderSubmissionStatus::lenderSubmissionDispatched(),
+        ]);
+
+        LenderSubmitApplicationJob::dispatch($this->application, $this->lenderSlug, $lenderClass);
+    }
+
+    private function identifyLender(): ?string
+    {
+        return Lender::fromQuoteAlgorithmSlug($this->lenderSlug)->name ?? null;
     }
 }

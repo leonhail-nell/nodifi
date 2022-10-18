@@ -16,6 +16,7 @@
         "doctrine/dbal": "^2.10",
         "fideloper/proxy": "^4.0",
         "fruitcake/laravel-cors": "^2.0",
+        "google/apiclient": "^2.12",
         "kitetail/zttp": "^0.6.0",
         "laravel/envoy": "^2.8",
         "laravel/framework": "6.*",
@@ -40,7 +41,9 @@
         "mockery/mockery": "^1.0",
         "nunomaduro/collision": "^3.0",
         "phpunit/phpunit": "^8.5",
+        "sixlive/laravel-json-schema-assertions": "^2.0",
         "spatie/phpunit-snapshot-assertions": "^4.2",
+        "tightenco/tlint": "^6.3",
         "wpb/string-blade-compiler": "^6.0"
     },
     "config": {
@@ -92,9 +95,26 @@
             "Composer\\Config::disableProcessTimeout",
             "vendor/bin/phpunit"
         ],
+        "test-chunk": [
+            "Composer\\Config::disableProcessTimeout",
+            "vendor/bin/phpunit tests/Unit",
+            "vendor/bin/phpunit tests/Feature/*.php",
+            "vendor/bin/phpunit tests/Feature/Api",
+            "vendor/bin/phpunit tests/Feature/Filtering",
+            "vendor/bin/phpunit tests/Feature/Initialisers",
+            "vendor/bin/phpunit tests/Feature/Permissions",
+            "vendor/bin/phpunit tests/Feature/Postman",
+            "vendor/bin/phpunit tests/Feature/Quotes",
+            "vendor/bin/phpunit tests/Feature/Regression",
+            "vendor/bin/phpunit tests/Feature/Services",
+            "vendor/bin/phpunit tests/Feature/SimpleKyc"
+        ],
         "helpers": [
             "@php artisan ide-helper:generate",
             "@php artisan ide-helper:models -N"
+        ],
+        "lint": [
+            "vendor/bin/tlint"
         ]
     }
 }

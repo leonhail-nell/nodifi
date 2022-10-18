@@ -28,7 +28,7 @@ trait BidPDF
                                         ->where('occupancy_situation', 'Current')
                                         ->first()->address()->first();
 
-            if ($person->isNonBorrorwer()) {
+            if ($person->isNonBorrower()) {
                 $borrower['non-borrower'][] = [
                             'firstname' => $person->first_name,
                             'lastname' => $person->last_name,
@@ -206,7 +206,7 @@ trait BidPDF
         $totalCreditLimit = 0;
         $totalMonthlyPayment = 0;
         $liabilities = Helpers::getResourceHasPeopleParentParts($application, 'liabilities', ['people', 'kind', 'expenses']);
-        
+
         foreach ($liabilities as $liability) {
             $applicantName = $liability->people->first()->first_name;
             $monthlyExpenses = self::getSumMonthlyTotalExpense($liability);
@@ -224,7 +224,7 @@ trait BidPDF
                 if (isset($resultData[$primaryPerson][$liability->id])) {
                     continue;
                 }
-                
+
                 $resultData[$applicantName][$liability->id] = [
                     'Type'                      => Helpers::getKindNames($liability),
                     'Who'                       => $applicantName,
@@ -235,7 +235,7 @@ trait BidPDF
                     'TBPO'                      => $liability->to_be_paid_out,
                 ];
             }
-            
+
             if ($liability->to_be_paid_out != 'Yes') {
                 $totalAmountOwing += $liability->amount_owing;
                 $totalCreditLimit += $liability->credit_limit;
@@ -256,6 +256,7 @@ trait BidPDF
         foreach ($liability->expenses as $expense) {
             $total += self::getFrequencyValue($expense->payment_amount, $expense->payment_frequency);
         }
+
         return $total;
     }
 
@@ -269,6 +270,7 @@ trait BidPDF
         if ($frequency === 'Monthly') {
             return $paymentAmount;
         }
+
         return ($paymentAmount * $frequencyValue[$frequency]) / 12;
     }
 
@@ -277,13 +279,13 @@ trait BidPDF
         $people = $application->people()->has('parentParts')->get();
 
         foreach ($people as $person) {
-            if (! $person->isNonBorrorwer()) {
+            if (! $person->isNonBorrower()) {
                 $occupancies = $person->occupancies()
                                   ->orderBy('start_date', 'desc')->get();
                 $incomes = $person->incomes()->get();
                 $name = $person->first_name.' '.$person->last_name;
 
-                $borrower[$name]['is_nonBorrower'] = $person->isNonBorrorwer();
+                $borrower[$name]['is_nonBorrower'] = $person->isNonBorrower();
                 $borrower[$name]['personal_details'] = [
                     'name' => $name,
                     'dob' => Helpers::getDateFormat($person->date_of_birth),
@@ -457,7 +459,7 @@ trait BidPDF
         $clients = [];
 
         foreach ($people as $person) {
-            if (! $person->isNonBorrorwer()) {
+            if (! $person->isNonBorrower()) {
                 array_push($clients, $person->first_name);
             }
         }
@@ -485,7 +487,7 @@ trait BidPDF
 
         if ($kind->name == 'Individual' && $loan->personal_loan_reason != null) {
             $return_data['What are you looking to do?'] = 'Obtain an unsecured personal loan';
-            $return_data['Immediate Goals and Objectives'] = 'Borrow $ '.number_format($loan->lead_loan_amount, 2).' for '.$loan->personal_loan_reason.', without any security being provided.';
+            $return_data['Immediate Goals and Objectives'] = 'Borrow $ '.number_format($loan->requested_required_loan_amount, 2).' for '.$loan->personal_loan_reason.', without any security being provided.';
         } else {
             if ($kind->name == 'Individual') {
                 $purchases = $application->purchases()->first();
@@ -495,7 +497,7 @@ trait BidPDF
                     $model = $purchases->model;
                 }
                 $return_data['What are you looking to do?'] = 'Obtain a secured loan for personal use';
-                $return_data['Immediate Goals and Objectives'] = 'Borrow $ '.number_format($loan->lead_loan_amount, 2).' to purchase a '.$year.' '.$make.' '.$model;
+                $return_data['Immediate Goals and Objectives'] = 'Borrow $ '.number_format($loan->requested_required_loan_amount, 2).' to purchase a '.$year.' '.$make.' '.$model;
             }
         }
 
@@ -555,8 +557,8 @@ trait BidPDF
         $return_data['Why this Lender?'] = $bid->why_this_lender;
         $return_data['Budgeted Payment Amount'] = '$ '.number_format($loan->budgeted_payment_amount, 2);
         $return_data['Repayment Frequency'] = $loan->requested_payment_frequency;
-        $return_data['Preferred Loan Term'] = $loan->quoted_term_months.' months';
-        $return_data['Balloon Amount'] = '$ '.number_format($loan->quoted_balloon, 2);
+        $return_data['Preferred Loan Term'] = $loan->requested_term_months.' months';
+        $return_data['Balloon Amount'] = '$ '.number_format($loan->requested_balloon, 2);
         $return_data['Additional Payments'] = $bid->client_additional_payments;
         $return_data['When do you need the money/vehicle'] = $bid->client_settlement;
         $return_data['Private sale/dealership sale'] = $loan->sale_type;

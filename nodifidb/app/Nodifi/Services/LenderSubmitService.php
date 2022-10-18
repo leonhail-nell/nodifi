@@ -3,30 +3,123 @@
 namespace App\Nodifi\Services;
 
 use App\Http\Controllers\Api\LenderApiController;
-use App\Nodifi\Service;
+use App\Http\Helpers\JsonApi\Resources;
+use App\Models\Application\Application;
+use App\Models\Application\LenderSubmission;
+use App\Nodifi\ApplicationSubmitService;
+use App\Nodifi\Enum\Values\ApplicationStage;
+use App\Nodifi\Enum\Values\ApplicationStatus;
+use App\Nodifi\Enum\Values\ApplicationTarget;
+use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rule;
 
-class LenderSubmitService extends Service
+class LenderSubmitService extends ApplicationSubmitService
 {
     protected $name = 'lender-submit';
-    protected $allowedActions = ['update'];
 
-    protected function runService()
+    protected $dispatchEvent = true;
+
+    protected function qualify()
     {
-        $data = $this->meta();
+        $this->checkActiveLenderSubmission();
+    }
 
-        if (! isset($data['lenders'])) {
-            abort('400', 'No Lenders Attribute');
+    protected function submit()
+    {
+        // Deactivate any active lender submissions
+        $this->application->lenderSubmissions()->active()->update([
+            'active' => 0,
+        ]);
+
+        $this->application->forceFill([
+            'target' => optional($this->application->target)->isAssister()
+                ? $this->application->target
+                : ApplicationTarget::lender(),
+        ])->save();
+
+        if ($this->application->target->isLender()) {
+            $this->application->update([
+                'status' => ApplicationStatus::draft(),
+                'stage' => ApplicationStage::submittingToTarget(),
+            ]);
         }
 
-        $lenderKey = $data['lenders']['name'];
+        $lenderSubmission = $this->createLenderSubmission();
 
-        $request = $this->data();
-        $application = $request['record'];
+        App::make(LenderApiController::class, [
+            'lenderSlug' => $this->application->selectionLenderQuoteAlgorithm()->slug,
+            'application' => $this->application,
+            'class' => 'SubmitApplication',
+        ])->run();
 
-        [$logo, $lenderName, $class] = config('lenders.'.$lenderKey);
+        if ($lenderSubmission->refresh()->status->isLenderSubmissionSuccessful()) {
+            $this->responseData = [
+                'message' => $lenderSubmission->status,
+                'data' => [
+                    'lender-submission-id'=> $lenderSubmission->id,
+                    'application-id'=> $this->application->id,
+                    'lender-id'=> $lenderSubmission->lender->id,
+                    'external-reference'=> $lenderSubmission->external_reference,
+                ],
+            ];
 
-        $lenderApiClass = new LenderApiController($lenderKey, $application, $class);
-        $lenderApiClass->run();
+            Log::info('Application submitted to lender', [
+                'application' => $this->application->id,
+                'lender' => $this->application->selectionLenderQuoteAlgorithm()->slug,
+            ]);
+        } else {
+            $this->responseData = [
+                'message' => $lenderSubmission->status,
+            ];
+        }
 
+        $this->responseStatus = 200;
+    }
+
+    protected function validate(): self
+    {
+        Validator::make($this->data('data'), [
+            'application' => [
+                'required',
+                Rule::exists(Application::class, 'guid'),
+            ],
+        ])->validate();
+
+        return $this;
+    }
+
+    private function createLenderSubmission(): LenderSubmission
+    {
+        return $this->application->lenderSubmissions()->save(
+            Resources::getModel('lender-submissions')->make()->forceFill([
+                'lender_id' =>  $this->application->selectionLenderQuoteAlgorithm()->lender->id,
+                'active' => 1,
+            ])
+        );
+    }
+
+    private function checkActiveLenderSubmission()
+    {
+        $lenderSubmission = $this->application->getActiveLenderSubmissionFromLenderSlug(
+            $this->application->selectionLenderQuoteAlgorithm()->slug
+        );
+
+        if (empty($lenderSubmission) || empty($lenderSubmission->status)) {
+            return;
+        }
+
+        abort_unless(
+            $lenderSubmission->status, // status us always expected. if there is no status, it means the submission execution broke before being able to resolve (same as fail)
+            400,
+            'Cannot submit the application with existing active '.data_get($lenderSubmission, 'lender.name').' lender submission.'
+        );
+
+        abort_unless(
+            $lenderSubmission->status->isLenderSubmissionFailed(),
+            400,
+            'Cannot submit the application with existing active '.data_get($lenderSubmission, 'lender.name').' lender submission.'
+        );
     }
 }

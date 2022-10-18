@@ -51,7 +51,7 @@ class GetApplicationTest extends TestCase
 
             // Specific entity types
             'HEARTBEAT CENTRE INCORPORATED' => ['6161-1013-8836-3098', 'heartbeat-centre'], // Charity
-            'ROYAL AUTOMOBILE ASSOCIATION OF SOUTH AUSTRALIA' => ['4965-6438-5927-5447', 'raa-of-sa'], // Association
+            'ROYAL AUTOMOBILE ASSOCIATION OF SOUTH AUSTRALIA' => ['3208-2660-4382-7907', 'raa-of-sa'], // Association
             'The Trustee for LDF Discretionary Trust' => ['9737-1982-4007-5395', 'ldf-discretionary-trust'], // Trust
             'Department of Justice' => ['4819-5889-8690-4403', 'dept-of-justice'], // Trust
             'DEPARTMENT OF EDUCATION' => ['4153-4004-9725-1676', 'dept-of-education'], // Government Body

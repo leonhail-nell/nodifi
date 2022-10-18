@@ -2,6 +2,7 @@
 
 namespace App\Http;
 
+use App\Http\Middleware\FeatureFlag;
 use Illuminate\Foundation\Http\Kernel as HttpKernel;
 
 class Kernel extends HttpKernel
@@ -78,6 +79,7 @@ class Kernel extends HttpKernel
         'resource.links'       => \App\Http\Middleware\ResourceLinks::class,
         'wildcard.include'     => \App\Http\Middleware\WildcardInclude::class,
         'request.identify'     => \App\Http\Middleware\IdentifyRequest::class,
+        'feature'              => FeatureFlag::class,
     ];
 
     /**

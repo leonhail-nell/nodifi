@@ -1,0 +1,464 @@
+{
+    "$id": "loan",
+    "title": "Loan",
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["type", "id", "attributes"],
+    "properties": {
+        "type": {
+            "type": "string",
+            "default": "loans",
+            "readOnly": true
+        },
+        "id": {
+            "type": "string",
+            "format": "int64",
+            "example": "1"
+        },
+        "attributes": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "loan-type": {
+                    "type": ["string", "null"],
+                    "enum": [
+                        "Asset Finance",
+                        "Property Finance",
+                        "Unsecured",
+                        "Novated Lease",
+                        null
+                    ]
+                },
+                "finance-for-business-purposes": {
+                    "type": ["string", "null"],
+                    "enum": [
+                        "Yes",
+                        "No",
+                        null
+                    ]
+                },
+                "lead-purpose": {
+                    "type": ["string", "null"],
+                    "enum": [
+                        "Car Loan",
+                        "Bike Loan",
+                        "Agricultural Machinery Loan",
+                        "Boat Loan",
+                        "Business Funding",
+                        "Caravan Loan",
+                        "Equipment Loan",
+                        "Heavy Vehicle Loan",
+                        "Other Loan",
+                        "Personal Loan",
+                        "Property Loan",
+                        "Yellow Goods Loan",
+                        "Superannuation",
+                        "Self-Managed Super",
+                        "Risk Insurance",
+                        "Share Trading",
+                        "WorkCover",
+                        "Age Care",
+                        "Retirement Planning",
+                        "Investment Strategies",
+                        "Company Establishment/Structuring",
+                        "Social Security (Centrelink)",
+                        "Other",
+                        "Manual Clone",
+                        null
+                    ]
+                },
+                "lead-loan-amount": {
+                    "type": ["number", "null"],
+                    "format": "double",
+                    "example": 20500.50
+                },
+                "client-ideal-repayment": {
+                    "type": ["number", "null"],
+                    "format": "double",
+                    "example": 400.35
+                },
+                "requested-payment-frequency": {
+                    "type": ["string", "null"],
+                    "enum": [
+                        "Weekly",
+                        "Fortnightly",
+                        "Monthly",
+                        "Annual",
+                        null
+                    ]
+                },
+                "budgeted-payment-amount": {
+                    "type": ["number", "null"],
+                    "format": "double",
+                    "example": 555.44
+                },
+                "quoted-lender-selected": {
+                    "type": ["string", "null"]
+                },
+                "quoted-term-months": {
+                    "type": ["integer", "null"],
+                    "enum": [
+                        12,
+                        24,
+                        36,
+                        48,
+                        60,
+                        72,
+                        84,
+                        null
+                    ]
+                },
+                "quoted-monthly-payments": {
+                    "type": ["number", "null"],
+                    "format": "double",
+                    "example": 333.33
+                },
+                "quoted-payment-terms": {
+                    "type": ["string", "null"],
+                    "enum": [
+                        "In Arrears",
+                        "In Advance",
+                        null
+                    ]
+                },
+                "quoted-naf": {
+                    "type": ["number", "null"],
+                    "format": "double",
+                    "example": 18999.33
+                },
+                "quoted-balloon": {
+                    "type": ["number", "null"],
+                    "format": "double",
+                    "example": 2222.33
+                },
+                "quoted-base-rate": {
+                    "type": ["number", "null"],
+                    "format": "double",
+                    "example": 6.79
+                },
+                "quoted-customer-rate": {
+                    "type": ["number", "null"],
+                    "format": "double",
+                    "example": 6.79
+                },
+                "quoted-broker-commission-inc-gst": {
+                    "type": ["number", "null"],
+                    "format": "double",
+                    "example": 333.22
+                },
+                "quoted-bank-fees": {
+                    "type": ["number", "null"],
+                    "format": "double",
+                    "example": 199.11
+                },
+                "quoted-broker-fee": {
+                    "type": ["number", "null"],
+                    "format": "double",
+                    "example": 199.11
+                },
+                "quoted-account-fee": {
+                    "type": ["number", "null"],
+                    "format": "double",
+                    "example": 199.11
+                },
+                "submission-comments": {
+                    "type": ["string", "null"],
+                    "example": "Temporibus vero sed qui iste aut eveniet deleniti et. Molestiae quod unde sequi sint corrupti. Nobis molestiae voluptatem quisquam est enim officia in. Consequatur quis et consectetur ipsa quisquam ratione explicabo maxime. Suscipit molestiae praesentium culpa voluptatem. Quia assumenda perferendis nisi adipisci."
+                },
+                "sale-type": {
+                    "type": ["string", "null"],
+                    "enum": [
+                        "Dealer",
+                        "Private Sale",
+                        "Refinance",
+                        "Sale & Buyback",
+                        "Pre-Approval",
+                        "Purchase",
+                        "Top up",
+                        "Variation",
+                        null
+                    ]
+                },
+                "sum-purchase-price": {
+                    "type": ["number", "null"],
+                    "format": "double",
+                    "example": 15888.25
+                },
+                "bank-bsb-number": {
+                    "example": "12321"
+                },
+                "bank-account-name": {
+                    "type": ["string", "null"],
+                    "example": "Big Bux"
+                },
+                "bank-account-number": {
+                    "type": ["string", "null"],
+                    "example": "123456"
+                },
+                "personal-loan-reason": {
+                    "type": ["string", "null"],
+                    "enum": [
+                        "Debt Consolidation",
+                        "Education",
+                        "Funeral Expenses",
+                        "Furniture and Appliances",
+                        "Home Improvements",
+                        "Medical Expenses",
+                        "Motor or Leisure Vehicle",
+                        "Other",
+                        "Solar Energy",
+                        "Tax Debt",
+                        "Travel",
+                        "Repairs",
+                        "Wedding",
+                        null
+                    ]
+                },
+                "requested-broker-fee": {
+                    "type": ["number", "null"],
+                    "format": "double",
+                    "example": 222.33
+                },
+                "requested-writing-rate": {
+                    "type": ["string", "null"],
+                    "example": "3.23"
+                },
+                "customer-discount-rate": {
+                    "type": ["string", "null"],
+                    "example": "2.25"
+                },
+                "quoted-results": {
+                    "type": ["string", "null"]
+                },
+                "submit-to-lender": {
+                    "type": ["string", "null"]
+                },
+                "lender-plenti-customer-reason": {
+                    "type": ["string", "null"]
+                },
+                "lender-plenti-customer-reason-explanation": {
+                    "type": ["string", "null"]
+                },
+                "lender-plenti-customer-paid-method-when-loan-due": {
+                    "type": ["string", "null"]
+                },
+                "selected-lender-quote-algorithm-slug": {
+                    "type": ["string", "null"],
+                    "enum": [
+                        "nod-asset-angle",
+                        "nod-asset-anz-edge",
+                        "nod-asset-anz-other-wheels",
+                        "nod-asset-macquarie",
+                        "nod-asset-pepper",
+                        "nod-asset-metro",
+                        "nod-asset-capital",
+                        "nod-asset-first-mac",
+                        "nod-asset-nab",
+                        "nod-asset-westpac",
+                        "nod-asset-plenti",
+                        "nod-asset-pepper-consumer",
+                        "nod-asset-liberty",
+                        "nod-asset-liberty-commercial",
+                        "nod-asset-ammf",
+                        "nod-asset-afs",
+                        "nod-asset-latitude",
+                        "nod-asset-wisr-auto",
+                        "nod-asset-resimac",
+                        "nod-asset-morris",
+                        "nod-personal-wisr",
+                        "api-personal-society-one",
+                        "api-personal-plenti",
+                        "api-personal-now-finance",
+                        "nod-asset-grow",
+                        "nod-asset-flexi-commercial",
+                        "nod-asset-selfco-leasing",
+                        null
+                    ]
+                },
+                "requested-required-loan-amount": {
+                    "type": ["number", "null"],
+                    "format": "double",
+                    "example": 20000.78
+                },
+                "requested-term-months": {
+                    "type": ["integer", "null"],
+                    "enum": [
+                        12,
+                        24,
+                        36,
+                        48,
+                        60,
+                        72,
+                        84,
+                        null
+                    ]
+                },
+                "requested-payment-terms": {
+                    "type": ["string", "null"],
+                    "enum": [
+                        "In Arrears",
+                        "In Advance",
+                        null
+                    ]
+                },
+                "requested-balloon": {
+                    "type": ["number", "null"],
+                    "format": "double",
+                    "example": 2222.33
+                },
+                "actual-required-loan-amount": {
+                    "type": ["number", "null"],
+                    "format": "double",
+                    "example": 33000.76
+                },
+                "actual-payment-frequency": {
+                    "type": ["string", "null"],
+                    "enum": [
+                        "Weekly",
+                        "Fortnightly",
+                        "Monthly",
+                        "Annual",
+                        null
+                    ]
+                },
+                "actual-term-months": {
+                    "type": ["integer", "null"],
+                    "enum": [
+                        12,
+                        24,
+                        36,
+                        48,
+                        60,
+                        72,
+                        84,
+                        null
+                    ]
+                },
+                "actual-monthly-payments": {
+                    "type": ["number", "null"],
+                    "format": "double",
+                    "example": 333.33
+                },
+                "actual-payment-terms": {
+                    "type": ["string", "null"],
+                    "enum": [
+                        "In Arrears",
+                        "In Advance",
+                        null
+                    ]
+                },
+                "actual-naf": {
+                    "type": ["number", "null"],
+                    "format": "double",
+                    "example": 18999.33
+                },
+                "actual-balloon": {
+                    "type": ["number", "null"],
+                    "format": "double",
+                    "example": 2222.33
+                },
+                "actual-base-rate": {
+                    "type": ["number", "null"],
+                    "format": "double",
+                    "example": 6.79
+                },
+                "actual-customer-rate": {
+                    "type": ["number", "null"],
+                    "format": "double",
+                    "example": 6.79
+                },
+                "actual-broker-commission-inc-gst": {
+                    "type": ["number", "null"],
+                    "format": "double",
+                    "example": 6.79
+                },
+                "actual-bank-fees": {
+                    "type": ["number", "null"],
+                    "format": "double",
+                    "example": 199.11
+                },
+                "actual-broker-fee": {
+                    "type": ["number", "null"],
+                    "format": "double",
+                    "example": 199.11
+                },
+                "actual-account-fee": {
+                    "type": ["number", "null"],
+                    "format": "double",
+                    "example": 199.11
+                },
+                "actual-writing-rate": {
+                    "type": ["number", "null"],
+                    "format": "double",
+                    "example": 6.79
+                },
+                "created-at": {
+                    "type": "string",
+                    "pattern": "\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}",
+                    "example": "2022-08-08 12:06:00",
+                    "readOnly": true
+                },
+                "updated-at": {
+                    "type": "string",
+                    "pattern": "\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}",
+                    "example": "2022-08-08 12:06:00",
+                    "readOnly": true
+                },
+                "actual-lender-reference": {
+                    "type": ["string", "null"]
+                },
+                "other-lender-name": {
+                    "type": ["string", "null"]
+                },
+                "actual-partner-split": {
+                    "type": ["number", "null"],
+                    "format": "double",
+                    "example": 39000.01
+                },
+                "actual-total-amount-financed": {
+                    "type": ["number", "null"],
+                    "format": "double",
+                    "example": 39000.01
+                },
+                "actual-lender-quote-algorithm-slug": {
+                    "type": ["string", "null"],
+                    "enum": [
+                        "nod-asset-angle",
+                        "nod-asset-anz-edge",
+                        "nod-asset-anz-other-wheels",
+                        "nod-asset-macquarie",
+                        "nod-asset-pepper",
+                        "nod-asset-metro",
+                        "nod-asset-capital",
+                        "nod-asset-first-mac",
+                        "nod-asset-nab",
+                        "nod-asset-westpac",
+                        "nod-asset-plenti",
+                        "nod-asset-pepper-consumer",
+                        "nod-asset-liberty",
+                        "nod-asset-liberty-commercial",
+                        "nod-asset-ammf",
+                        "nod-asset-afs",
+                        "nod-asset-latitude",
+                        "nod-asset-wisr-auto",
+                        "nod-asset-resimac",
+                        "nod-asset-morris",
+                        "nod-personal-wisr",
+                        "api-personal-society-one",
+                        "api-personal-plenti",
+                        "api-personal-now-finance",
+                        "nod-asset-grow",
+                        "nod-asset-flexi-commercial",
+                        "nod-asset-selfco-leasing",
+                        null
+                    ]
+                }
+            },
+            "required": []
+        },
+        "relationships": {
+            "type": "object"
+        }
+    },
+    "description": "The application resource definition."
+}

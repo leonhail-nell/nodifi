@@ -4,6 +4,8 @@ namespace App\Providers;
 
 use Illuminate\Support\Collection;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Str;
+use LengthException;
 
 class CollectionServiceProvider extends ServiceProvider
 {
@@ -25,6 +27,40 @@ class CollectionServiceProvider extends ServiceProvider
         Collection::macro('whereKeyExists', function ($key) {
             /* @var \Illuminate\Support\Collection $this */
             return $this->reject(fn ($value) => blank(data_get($value, $key)));
+        });
+
+        /*
+         * The goal of transpose is to rotate a multidimensional array,
+         * turning the rows into columns and the columns into rows.
+         *
+         * @link https://github.com/spatie/laravel-collection-macros#transpose
+         */
+        Collection::macro('transpose', function () {
+            if ($this->isEmpty()) {
+                return new static;
+            }
+
+            $firstItem = $this->first();
+
+            $expectedLength = is_countable($firstItem) ? count($firstItem) : 0;
+
+            array_walk($this->items, function ($row) use ($expectedLength) {
+                if (is_countable($row) && count($row) !== $expectedLength) {
+                    throw new LengthException("Element's length must be equal.");
+                }
+            });
+
+            $items = array_map(function (...$items) {
+                return new static($items);
+            }, ...array_map(function ($items) {
+                return $this->getArrayableItems($items);
+            }, array_values($this->items)));
+
+            return new static($items);
+        });
+
+        Collection::macro('kebabKeys', function () {
+            return $this->mapWithKeys(fn ($value, $key) => [Str::kebab(Str::camel($key)) => $value]);
         });
     }
 }

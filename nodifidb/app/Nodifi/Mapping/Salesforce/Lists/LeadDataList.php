@@ -5,6 +5,7 @@ namespace App\Nodifi\Mapping\Salesforce\Lists;
 use App\Http\Controllers\SalesforceDataController;
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 use App\Models\Application\Application;
+use App\Nodifi\Enum\Values\Form;
 use App\Nodifi\Mapping\Salesforce\ApplicationData;
 
 class LeadDataList
@@ -33,7 +34,7 @@ class LeadDataList
         $resources = ApplicationData::$resources;
         $application = ApplicationData::$application;
         $this->app = Application::find($application['id']);
-        $this->sub = $this->app->sub;
+        $this->sub = $this->app->assistersubmissions->firstWhere('active', 1);
 
         $channel = Helpers::getChannel();
         $partition = Helpers::getPartition($channel);
@@ -161,6 +162,7 @@ class LeadDataList
             'Primary_Purchase_Asset_Sub_Type__c'        =>      $this->purchase_list[0]['Asset_Sub_Type__c'] ?? null,
             'Primary_Employment_Start_Date__c'          =>      $this->primary_income['attributes']['start-date'] ?? null,
             'Primary_Employment_Situation__c'           =>      $this->primary_income['attributes']['income-situation'] ?? null,
+            'Referral_Type__c'                          =>      $this->app->salesforce_referral_type,
 
         ];
     }
@@ -212,7 +214,8 @@ class LeadDataList
 
         // $isTickNFlick = $this->app->leads()->where('form', "Tick n Flick")->exists();
         // $nod_submission_type = ($isTickNFlick) ? "Lead" : "Full Application";
-        $isPMC = $this->app->leads()->where('form', 'Price My Car')->exists();
+        $otherLeadSource = $this->getLeadSource();
+       // $isPMC = $this->app->leads()->form(Form::priceMyCar())->exists();
         $nod_submission_type = Helpers::setSubmissionType($this->app);
 
         $commitments = $this->app->commitments()->get();
@@ -224,14 +227,14 @@ class LeadDataList
             'Loan_Type__c'                      =>      $loan_type,
             'Bypass_Dupecheck__c'               =>      true,
             'Lead_Application_Type__c'          =>      Helpers::getApplicationType($this->calculations),
-            'Lead_Loan_Amount__c'               =>      empty($attributes['lead-loan-amount']) ? $required_loan_amunt : $attributes['lead-loan-amount'],
+            'Lead_Loan_Amount__c'               =>      $attributes['requested-required-loan-amount'] ?? 0,
             'Loan_Purpose__c'                   =>      Helpers::getLeadPurpose($asset_type, $sub_asset_type, $loan_type),
             'Primary_Purchase_Sale_Type__c'     =>      $attributes['sale-type'],
             'Purchase_Price__c'                 =>      $purchase_price,
             'Requested_Payment_Frequency__c'    =>      $attributes['requested-payment-frequency'],
             'Channel__c'                        =>      $this->channel,
             'Partition__c'                      =>      $this->partition,
-            'NODIFI_Submission_Type__c'         =>      ($this->partition == 'Nodifi' && !$isPMC) ? $nod_submission_type : null,
+            'NODIFI_Submission_Type__c'         =>      ($this->partition == 'Nodifi' && is_null($otherLeadSource)) ? $nod_submission_type : null,
             'Is_FullApp__c'                     =>      ($nod_submission_type == 'Full Application' || $this->app->hybrid_tnf) ? true : false,
             'Is_Hybrid_TnF__c'                  =>      $this->app->hybrid_tnf ? true : false,
             'RecordTypeId'                      =>      Helpers::getLeadRecordType($attributes['loan-type']),
@@ -245,12 +248,12 @@ class LeadDataList
             'Status'                            =>      'New',
             'Inbound_Submission_Comments__c'    =>      $attributes['submission-comments'],
             'Client_Ideal_Repayment__c'         =>      number_format((float) $attributes['quoted-monthly-payments'], 2, '.', ''),
-            // 'Term_Requested__c'                 =>      $attributes['quoted-term-months'] . ' months', Commenting this for now until FE resolved the issue in Indicative Quote
+            'Term_Requested__c'                 =>      $attributes['quoted-term-months'] ? $attributes['quoted-term-months'].' months' : null,
             'Payment_Terms__c'                  =>      $attributes['quoted-payment-terms'],
             'Balloon_Requested__c'              =>      $attributes['quoted-balloon'],
             'Mentioned_Rate__c'                 =>      $attributes['quoted-customer-rate'],
-            'Scenario__c'                       =>      $this->sub->sf_scenario ?? null,
-            'LeadSource'                        =>      $isPMC ? 'Price My Car' : null,
+            'Scenario__c'                       =>      data_get($this->sub->external_data, 'sf-case'),
+            'LeadSource'                        =>      $otherLeadSource,
             'Accepted_Nodifi_Terms__c'          =>      $terms,
 
         ];
@@ -300,5 +303,13 @@ class LeadDataList
         }
 
         return $terms;
+    }
+
+    private function getLeadSource() {
+        if ($this->app->leads()->form(Form::priceMyCar())->exists()) return FORM::priceMyCar()->value;
+        if ($this->app->leads()->form(Form::leadify())->exists()) return FORM::leadify()->value;
+        if ($this->app->leads()->form(Form::carBuyers())->exists()) return FORM::carBuyers()->value;
+
+        return null;
     }
 }

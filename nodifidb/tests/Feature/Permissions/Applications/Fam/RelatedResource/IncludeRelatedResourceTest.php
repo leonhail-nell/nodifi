@@ -23,8 +23,11 @@ abstract class IncludeRelatedResourceTest extends TenantedTestCase
      * @test
      * @dataProvider famResourceProvider
      */
-    public function it_includes_the_requested_related_resource(string $resource, string $relationship)
-    {
+    public function it_includes_the_requested_related_resource(
+        string $resource,
+        string $relationship,
+        string $relationshipName
+    ) {
         $application = FactoryHelpers::factory('applications')
             ->state("with-{$relationship}")
             ->create()
@@ -35,22 +38,18 @@ abstract class IncludeRelatedResourceTest extends TenantedTestCase
         $response = $this
             ->withResourceType('applications')
             ->doRead($application->getKey(), [
-                'include' => $relationship,
-            ]);
+                'include' => $relationshipName,
+        ]);
 
-        if (in_array($resource, ['bid-lenders', 'lender-subs'])) {
-            $response->assertStatus(400);
-        } else {
-            $response->assertFetchedOne($application);
+        $response->assertFetchedOne($application);
 
-            Assert::assertArraySubset([
-                'included' => [
-                    [
-                        'type' => $resource,
-                        'id' => $application->{$relationship}->first()->getKey(),
-                    ],
+        Assert::assertArraySubset([
+            'included' => [
+                [
+                    'type' => $resource,
+                    'id' => $application->{$relationship}->first()->getKey(),
                 ],
-            ], $response->json());
-        }
+            ],
+        ], $response->json());
     }
 }

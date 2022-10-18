@@ -1,0 +1,32 @@
+{
+    "data": {
+        "type": "assister-submissions",
+        "id": "7",
+        "attributes": {
+            "active": 0,
+            "external-reference": null,
+            "external-data": {
+                "application-number": "00533085",
+                "sf-lead": "00Q2O000001SZlnUAG",
+                "sf-opportunity": "0062O000003YOr6QAG",
+                "sf-scenario": null
+            },
+            "created-at": "2022-07-05 23:50:28",
+            "updated-at": "2022-07-05 23:50:28"
+        },
+        "relationships": {
+            "application": {
+                "data": {
+                    "type": "applications",
+                    "id": "2"
+                }
+            },
+            "assister": {
+                "data": {
+                    "type": "assisters",
+                    "id": "2"
+                }
+            }
+        }
+    }
+}

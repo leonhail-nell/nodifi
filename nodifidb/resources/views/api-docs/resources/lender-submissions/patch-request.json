@@ -1,0 +1,24 @@
+{
+    "data": {
+        "type": "lender-submissions",
+        "id": "1",
+        "attributes": {
+            "active": 0,
+            "status": "Lender Submission Failed"
+        },
+        "relationships": {
+            "application": {
+                "data": {
+                    "type": "applications",
+                    "id": "1"
+                }
+            },
+			"lender": {
+                "data": {
+                    "type": "lenders",
+                    "id": "1"
+                }
+            }
+        }
+    }
+}

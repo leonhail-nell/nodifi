@@ -3,88 +3,33 @@
 namespace App\Nodifi\Lenders\Traits;
 
 use App\Http\Controllers\SalesforceDataController;
+use App\Http\Helpers\DataHelpers;
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
-use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
+use App\Models\Application\Application;
+use Carbon\Carbon;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 
 trait Plenti
 {
-    public function getCurrentOccupancy($occupancies)
-    {
-        return ProxyHelpers::getCurrentOccupancy($occupancies);
-    }
-
-    public function getCurrentIncome($incomes)
-    {
-        return ProxyHelpers::getCurrentIncome($incomes);
-    }
-
-    public function getTimeInEmploymentMonths($incomes)
-    {
-        return ProxyHelpers::getTimeInEmploymentMonths($incomes);
-    }
-
-    public function getTimeInEmploymentYears($incomes)
-    {
-        $months = $this->getTimeInEmploymentMonths($incomes);
-
-        return $months / 12;
-    }
-
-    public function getComparisonRate($termInMonths, $monthlyPayment, $amountFinance, $balloon)
-    {
-        return round(ProxyHelpers::RATE($termInMonths, $monthlyPayment, $amountFinance, $balloon) * 12 * 100, 2);
-    }
-
-    public function getCurrentAddressOccupancy($occupancies)
-    {
-        $previousAddress = [];
-
-        foreach ($occupancies as $key => $occupancy) {
-            if ($occupancy->occupancy_situation == 'Current') {
-                $address['Current Address'] = $occupancy->address;
-                $address['Current Occupancy'] = $occupancy;
-            } else {
-                $previousAddress[] = [
-                                        'address' => $occupancy->address,
-                                        'date' => $occupancy->start_date->format('Y-m-d'),
-                                        'occupancy' => $occupancy,
-                                    ];
-            }
-        }
-
-        if (! empty($previousAddress)) {
-
-            // $previousAddress = array('2012-11-01', '2014-12-01', '2014-03-31');
-
-            usort($previousAddress, function ($a, $b) {
-                return new \DateTime($a['date']) <=> new \DateTime($b['date']);
-            });
-
-            $mostRecentPrevAddr = end($previousAddress);
-
-            $address['Previous Address'] = $mostRecentPrevAddr['address'];
-            $address['Previous Occupancy'] = $mostRecentPrevAddr['occupancy'];
-        }
-
-        return $address;
-    }
+    use CommonHelper;
 
     public function formatAddress($address)
     {
         $payloadAddress['residentialAddress'] = [
             'streetNumber' => $address['Current Address']->street_number,
-            'street' => $address['Current Address']->street_name. ' ' . $address['Current Address']->street_type,
+            'street' => $address['Current Address']->street_name.' '.$address['Current Address']->street_type,
             'suburb' => $address['Current Address']->suburb,
             'postCode' => $address['Current Address']->postcode,
             'state' => $this->enums['state'][$address['Current Address']->state] ?? $address['Current Address']->state,
-            'yearsAtAddress' => $this->getYearsResidency($address['Current Occupancy']->start_date, date('Y-m-d 00:00:00')),
+            'yearsAtAddress' => $this->getYearsResidency($address['Current Occupancy']->start_date, Carbon::now()),
         ];
 
         if (isset($address['Previous Address'])) {
             $payloadAddress['previousAddress'] = [
                 'streetNumber' => $address['Previous Address']->street_number,
-                'street' => $address['Previous Address']->street_name . ' '. $address['Previous Address']->street_type,
+                'street' => $address['Previous Address']->street_name.' '.$address['Previous Address']->street_type,
                 'suburb' => $address['Previous Address']->suburb,
                 'postCode' => $address['Previous Address']->postcode,
                 'state' => $this->enums['state'][$address['Previous Address']->state] ?? $address['Previous Address']->state,
@@ -236,113 +181,10 @@ trait Plenti
         return $residential;
     }
 
-    public function mapOwnershipStatusFullapp($assets, $currentOccupancy)
-    {
-        $residentialSituation = $currentOccupancy->residential_situation;
-
-        if ($residentialSituation == 'Mortgage - Owner Occupied') {
-            return 'OwnAHomeWithMortgage';
-        } elseif ($residentialSituation == 'Own Outright') {
-            return 'OwnAHomeWithoutMortgage';
-        }
-
-        $notMortgageArr = ['Employer Provided', 'Renter - Agent', 'Renter - Private'];
-
-        if ($assets) {
-            foreach ($assets as $key => $asset) {
-                $Akind = Helpers::getKindName('Asset', $asset->kind->id);
-
-                // * If asset Investment Property && residential != Mortgage - Owner Occupied
-                // * && Investment Property Asset has related Mortgage Liability then TenantWithMortgage else TenantWithoutMortgage
-
-                if ($Akind == 'Investment Property') {
-                    $liabilities = $asset->liabilities;
-
-                    if ($liabilities) {
-                        foreach ($liabilities as $key => $liability) {
-                            $Lkind = Helpers::getKindName('Liability', $liability->kind->id);
-
-                            //* 'Employer Provided', 'Renter - Agent', 'Renter - Private'
-                            if (in_array($residentialSituation, $notMortgageArr)) {
-                                if (strpos($Lkind, 'Mortgage') !== false) {
-                                    $residential = 'TenantWithMortgage';
-                                } else {
-                                    $residential = 'TenantWithoutMortgage';
-                                }
-                            }
-
-                            //* Living With Parents
-                            if ($residentialSituation == 'Living With Parents') {
-                                if (strpos($Lkind, 'Mortgage') !== false) {
-                                    $residential = 'TenantWithMortgage';
-                                } else {
-                                    $residential = 'LivingWithParents';
-                                }
-                            }
-
-                            //* Boarding
-                            if ($residentialSituation == 'Boarding') {
-                                if (strpos($Lkind, 'Mortgage') !== false) {
-                                    $residential = 'TenantWithMortgage';
-                                } else {
-                                    $residential = 'Boarder';
-                                }
-                            }
-                        }
-                    } else {
-                        $residential = 'TenantWithoutMortgage';
-                    }
-                }
-            }
-        }
-
-        return $residential;
-    }
-
-    public function sumLivingExpenses($expenses)
-    {
-        $exclude = ['living_food_and_clothing', 'living_utilities_and_rates', 'living_tv_and_communications', 'living_transport'];
-        $livingKey = null;
-        $totalExpenses = null;
-        $otherExpenses = null;
-
-        foreach ($expenses as $key => $expense) {
-            $attributes = array_keys($expense->toArray());
-
-            // echo $key;
-
-            // echo "<br>";
-
-            $kind = Helpers::getKindName('Expense', $expense->kind->id);
-
-            if ($kind == 'Living Expenses') {
-                $livingKey = $key;
-            }
-
-            foreach ($attributes as $keys => $value) {
-                if (strpos($value, 'living_') !== false) {
-                    if (! in_array($value, $exclude) && $expense->$value != null) {
-                        $otherExpenses[] = $expense->$value;
-                    }
-
-                    if ($expense->$value != null) {
-                        $totalExpenses[] = $expense->$value;
-                    }
-                }
-            }
-        }
-
-        $expenseObj = $expenses[$livingKey] ?? null;
-
-        if (is_array($totalExpenses) && is_array($otherExpenses)) {
-            return [array_sum($totalExpenses), array_sum($otherExpenses), $expenseObj];
-        }
-    }
-
     public function getNonBorrowerSpouse($people)
     {
         foreach ($people as $person) {
-            if ($person->isNonBorrorwer()) {
+            if ($person->isNonBorrower()) {
                 return $person;
             }
         }
@@ -358,129 +200,94 @@ trait Plenti
             // * "Rent" "Pension" "AdditionalJob" "Benefits" "SpouseIncome" "Other"
 
             $secIncome[] = [
-                'type' => $enum['income_type'][$kind] ?? null,
+                'type' => $enum['income_type'][$kind] ?? 'Other',
                 'amount' => (int) $income->net_monthly_amount ?? 0,
-                'frequency' => 'Monthly'
+                'frequency' => 'Monthly',
             ];
         }
 
         return $secIncome;
     }
 
-    public function getYearsResidency($start_date, $end_date)
+    public function getYearsResidency(?Carbon $startDate, ?Carbon $endDate)
     {
         $acceptedYears = [0, 1, 2, 3, 4, 5, 10];
+        $numberOfYears = $endDate->diffInYears($startDate);
 
-        $start = \Carbon\Carbon::parse(strtotime($start_date));
-        $end = \Carbon\Carbon::parse(strtotime($end_date));
-
-        $numberOfYears = $end->diff($start)->format('%y');
-
-        if (in_array($numberOfYears, $acceptedYears)) {
-            return $numberOfYears;
-        } else {
-            return $this->calculateNumberofAcceptedYears($numberOfYears);
-        }
+        return DataHelpers::getTheNearestNumber($acceptedYears, $numberOfYears);
     }
 
-    private function calculateNumberofAcceptedYears($y)
+    public function mapEmployment($income, $person, $enum)
     {
-        if ($y == 0) {
-            return 0;
-        } elseif ($y >= 1 && $y < 2) {
-            return 1;
-        } elseif ($y >= 2 && $y < 3) {
-            return 2;
-        } elseif ($y >= 3 && $y < 4) {
-            return 3;
-        } elseif ($y >= 4 && $y < 5) {
-            return 4;
-        } elseif ($y >= 5 && $y < 9) {
-            return 5;
-        } else {
-            return 10;
-        }
-    }
+        $startDate = data_get($income, 'start_date');
+        $employmentJobStatus = $this->employmentJobStatusMapping($person, data_get($income, 'employment_job_status'));
+        $type = data_get($enum, "employment_type.{$employmentJobStatus}");
+        $employerName = data_get($income, 'employer_name');
+        $years = Carbon::now()->diffInYears($startDate);
+        $months = Carbon::now()->diffInMonths($startDate);
 
-    public function mapEmployment($income, $enum)
-    {
-        $type = null;
-        $kind = Helpers::getKindName('Income', $income->kind->id);
-
-        $end = \Carbon\Carbon::parse(strtotime(date('Y-m-d 00:00:00')));
-        $start = \Carbon\Carbon::parse(strtotime($income->start_date));
-
-        $numberOfYears = $end->diff($start)->format('%y');
-        $numberOfMonths = $end->diff($start)->format('%m');
-
-        if ($income->employment_job_status) {
-            $type = $enum['employment_type'][$income->employment_job_status];
+        if ($income->businesses->isNotEmpty() && empty($employerName)) {
+            $employerName = $income->businesses->first()->business_legal_name;
         }
 
-        if ($type != null) {
+        if (! blank($type)) {
             return [
                 'type' => $type,
-                'employer' => $income->employer_name ?? 'N/A',
-                'industry' => $income->lender_plenti_industry ?? null,
-                'occupation' =>  $income->lender_plenti_occupation ?? null,
-                'years' => $numberOfYears,
-                'months' => $numberOfMonths,
+                'employer' => $employerName ?? 'N/A',
+                'industry' => data_get($income, 'lender_plenti_industry'),
+                'occupation' =>  data_get($income, 'lender_plenti_occupation'),
+                'years' => ($years < 25) ? $years : 25,
+                'months' => ($months < 11) ? $months : 11,
                 'isCurrent' => true,
             ];
         }
     }
 
-    public function mapDebts($liabilities, $enum)
+    public function mapDebts(Collection $liabilities, array $enum, string $loanType): array
     {
-        $debts = [];
+        return $liabilities->map(function ($item) use ($enum, $loanType) {
+            $kind = data_get($item, 'kind.name');
+            $type = data_get($enum, "debt_type.{$kind}");
 
-        if ($liabilities) {
-            foreach ($liabilities as $key => $liability) {
-                $kind = Helpers::getKindName('Liability', $liability->kind->id);
-                $type = $enum['debt_type']["$kind"] ?? null;
+            if (! blank($type)) {
+                $debt = [
+                    'type' => data_get($enum, "debt_type.{$kind}"),
+                    'balance' => (int) data_get($item, 'amount_owing'),
+                    'payoffFullEveryMonth' => false,
+                    'limit' => (int) data_get($item, 'credit_limit'),
+                    'claimedLoanAmount' => (int) data_get($item, 'amount_financed') ?? 0,
+                    'claimedMonthlyRepayment' => $this->getTotalMonthlyExpenses($item->expenses()->has('kind')->get()),
+                ];
 
-                // echo $kind;
-                // echo "<br>";
+                if ($loanType == 'personal') {
+                    $financialInstitution = data_get($item, 'financial_institution');
 
-                // * If type doesn't exit do not map ? -------------------------------------
-
-                if ($type) {
-                    $expenses = $liability->expenses->toArray();
-
-                    $sumClaimedMonthlyRepayment = 0;
-                    foreach ($expenses as $k => $expense) {
-                        $sumClaimedMonthlyRepayment += $expense['payment_amount'];
-                    }
-
-                    $debts[] = [
-                        'type' => $type,
-                        'balance' => (int) $liability->amount_owing,
-                        'payoffFullEveryMonth' => false,
-                        'limit' => (int) $liability->credit_limit,
-                        'claimedLoanAmount' => (int) $liability->amount_financed ?? 0,
-                        'claimedMonthlyRepayment' => (int) $sumClaimedMonthlyRepayment,
-                    ];
+                    return array_merge(
+                        Arr::except($debt, 'payoffFullEveryMonth'),
+                        [
+                            'interestRate' => data_get($item, 'interest_rate'),
+                            'isConsolidated' => filter_var(data_get($item, 'to_be_paid_out'), FILTER_VALIDATE_BOOLEAN),
+                            'isClosed' => false,
+                            'provider' => data_get($enum, "provider.{$financialInstitution}") ?? 'Other',
+                        ]
+                    );
                 }
-            }
-        }
 
-        return $debts;
+                return $debt;
+            }
+        })->filter()->toArray();
     }
 
-    public function calculateNumberOfDepedants($d)
+    public function mapNumberOfDependants(int $numberOfDependants): int
     {
-        if ($d >= 10) {
-            return 10;
-        }
-
-        return $d;
+        return ($numberOfDependants > 10) ? 10 : $numberOfDependants;
     }
 
     public function getKnockOuts($loan, $person)
     {
         $excludeMonths = ['12', '24', '48', '72'];
 
-        if (in_array($loan->quoted_term_months, $excludeMonths) || is_null($loan->quoted_term_months)) {
+        if (in_array($loan->requested_term_months, $excludeMonths) || is_null($loan->requested_term_months)) {
             return 'Term Selected Not Acceptable';
         }
 
@@ -546,7 +353,7 @@ trait Plenti
                 $totalLoanAmount += $purchase->required_loan_amount;
             }
         } else {
-            $totalLoanAmount = $loan->lead_loan_amount;
+            $totalLoanAmount = $loan->requested_required_loan_amount;
         }
 
         return (int) $totalLoanAmount;
@@ -562,57 +369,28 @@ trait Plenti
         return [$years, $months];
     }
 
-    public function sumMonthlyNetIncome($incomes)
+    public function getRequestedTerm($requestedTerm): string
     {
-        $sum = 0;
+        $acceptedYears = [0, 3, 5, 7];
+        $monthInYears = ($requestedTerm / 12);
+        $years = DataHelpers::getTheNearestNumber($acceptedYears, $monthInYears);
 
-        if ($incomes != null) {
-            foreach ($incomes as $income) {
-
-                if ($income->income_situation == 'Current' /*|| $income->income_situation == 'Secondary'*/) {
-
-                    $sum += $income->net_monthly_amount;
-                }
-            }
-        }
-
-        return $sum;
+        return $years.' Years';
     }
 
-    public function getRequestedTerm($requestedTerm)
+    public function mapTermInMonths($requestedTerm): string
     {
-        // * 6 9 12 18 24 36 48 60
-
-        if ($requestedTerm > 60) {
-            return 60;
-        }
-
-        return $requestedTerm;
-    }
-
-    public function getAssetBrokerageAmount($quote, $loan)
-    {
-        $quoteResult = json_decode($quote->results, true);
-
-        if (isset($quoteResult['lenders']['nod-asset-plenti'])) {
-            $naf = $quoteResult['lenders']['nod-asset-plenti']['actual-payment']['naf'];
-        } else {
-            abort('400', 'NAF is required to submit this application.');
-        }
-
-        $maxAllowableOrigin = min(990, $naf * 0.08);
-
-        return min($loan->requested_broker_fee, $maxAllowableOrigin) ?? 0;
-    }
-
-    public function getPersonalBrokerageAmount($loan)
-    {
-        return min($loan->requested_broker_fee, 3000);
+        return ($requestedTerm > 60) ? '60' : $requestedTerm;
     }
 
     public function getOriginationFee($loanAmount, $requestedBrokerFee)
     {
         return min(3000, ($loanAmount * 0.10), $requestedBrokerFee);
+    }
+
+    public function getDiscountRate(?float $rate): float
+    {
+        return ($rate < 200) ? $rate : 200;
     }
 
     public function getUpfrontRepaymentFees($productQuote, $loanAmount)
@@ -652,5 +430,102 @@ trait Plenti
         }
 
         return [$bankFees, $monthlyAccountFee, $commissionIncGst, $riskFee, $originationFee];
+    }
+
+    public function getExpenses(Application $application): array
+    {
+        $livingExpenseFields = ['living_lifestyle', 'living_child_care_fees', 'living_education',
+        'living_family_maintenance', 'living_insurance', 'living_other_living_expenses', ];
+
+        $expense = $application->expenses()
+                    ->whereHas('kind',
+                        fn ($query) => $query->where('name', 'Living Expenses')
+                    )->first();
+
+        if (blank($expense)) {
+            return [];
+        }
+
+        $totalOtherExpense = collect($expense->toArray())
+                            ->when(! empty($livingExpenseFields), fn (Collection $fields) => $fields->only($livingExpenseFields))
+                            ->sum();
+
+        return [
+            'netLivingExpenses' => data_get($expense, 'payment_amount') ?? 0,
+            'netLivingExpensesFrequency' => 'Monthly',
+            'forseeRepaymentAbilityChange' => boolval(data_get($application->getPrimaryPerson(), 'lender_plenti_forsee_repayment')),
+            'foodAndGroceries' => [
+                'amount' => data_get($expense, 'living_food_and_clothing'),
+                'frequency' => 'Monthly',
+            ],
+            'utilities' => [
+                'amount' => data_get($expense, 'living_utilities_and_rates'),
+                'frequency' => 'Monthly',
+            ],
+            'phoneAndInternet' => [
+                'amount' => data_get($expense, 'living_tv_and_communications'),
+                'frequency' => 'Monthly',
+            ],
+            'transport' => [
+                'amount' => data_get($expense, 'living_transport'),
+                'frequency' => 'Monthly',
+            ],
+            'others' => [
+                'amount' => $totalOtherExpense ?? null,
+                'frequency' => 'Monthly',
+            ],
+        ];
+    }
+
+    public function getLoan(Application $application, string $loanType, array $enums): array
+    {
+        $loan = $application->loan;
+        $purchase = $application->purchases()->first();
+        $personalLoanReason = data_get($loan, 'personal_loan_reason');
+        $saleType = data_get($loan, 'sale_type');
+
+        $loan = [
+            'amount' => data_get($loan, 'requested_required_loan_amount') ?? 0,
+            'purpose' => data_get($enums, "purpose.{$personalLoanReason}"),
+            'purposeReason' => data_get($enums, "purpose.{$personalLoanReason}") == 'Other' ? $personalLoanReason : null,
+            'term' => $this->mapTermInMonths(data_get($loan, 'quoted_term_months')),
+            'financeType' => data_get($enums, "finance_type.{$saleType}"),
+        ];
+
+        if ($loanType == 'asset') {
+            return array_merge(
+                Arr::except($loan, ['amount', 'purpose', 'purposeReason']),
+                [
+                    'saleType' => data_get($enums, "sale_type.{$saleType}"),
+                    'deposit' => strval(data_get($purchase, 'cash_deposit') + data_get($purchase, 'trade_in_amount')),
+                    'addon' => '0',
+                    'purchasedPrice' => strval(data_get($purchase, 'purchase_price') ?? 0),
+                    'vehicleCondition' => data_get($purchase, 'condition'),
+                    'modelYear' => data_get($purchase, 'year_of_manufacture'),
+                ]
+            );
+        }
+
+        return $loan;
+    }
+
+    public function getBalloonPaymentPercentage($quotedBalloon, $loanAmount, $loanTerm): int
+    {
+        if ($quotedBalloon == 0) {
+            return 35;
+        }
+
+        $percentage = round(($quotedBalloon / $loanAmount) * 100, 2);
+
+        if ($loanTerm == 36 && ($percentage <= 50)) {
+            return 50;
+        } else {
+            return 35;
+        }
+    }
+
+    public function mapBsbNumber($bsbNumber, $loanType)
+    {
+        return ($loanType == 'asset') ? $bsbNumber : ['inputString' => $bsbNumber];
     }
 }

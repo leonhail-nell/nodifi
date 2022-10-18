@@ -2,44 +2,56 @@
 
 namespace App\Nodifi\Lenders\Plenti;
 
-use App\Http\Helpers\LenderHelpers;
+use App\Http\Helpers\DataHelpers;
 use App\Nodifi\Lenders\BaseApi;
+use App\Nodifi\Lenders\Contracts\SubmitsApplications;
+use App\Nodifi\Lenders\Credentials\Credentials;
+use App\Nodifi\Lenders\Credentials\Plenti\Plenti as PlentiCredentials;
 use App\Nodifi\Lenders\Traits\Plenti;
-use Illuminate\Support\Facades\Log;
+use Exception;
+use Illuminate\Support\Arr;
 
-class SubmitApplication extends BaseApi
+class SubmitApplication extends BaseApi implements SubmitsApplications
 {
     use Plenti;
 
-    private $endpoint = 'lenderApplication';
+    public string $endpoint = 'lenderApplication';
 
     private $request;
     private $param = '?version=v2';
+    private string $termGroup = 'plenti-asset-submission';
+
+    private PlentiCredentials $credentials;
 
     protected function runLender()
     {
-        $this->setPayload();
+        try {
+            $this->credentials = Credentials::forApplication($this->application);
 
-        $this->setRequest();
+            $this->setPayload();
 
-        $response = $this->post($this->request, $this->endpoint);
+            $this->setRequest();
 
-        if (is_array($response)) {
-            abort('400', $response['message']);
+            $endpoint = ($this->loanType == 'personal') ? $this->endpoint : $this->endpoint.$this->param;
+
+            $response = $this->post($this->request, $endpoint);
+
+            $response = json_decode($response, true);
+
+            $this->saveResponse($response, data_get($response, 'Id'));
+        } catch (Exception $exception) {
+            $this->failed(DataHelpers::makePrettyException($exception), $exception);
         }
-
-        $response = json_decode($response, true);
-
-        $this->saveReferenceId($response['Id'] ?? null);
-
     }
 
     protected function setRequest()
     {
         $this->request = [
-            'headers' => ['Content-Type' => 'application/json',
-                        'experience' => $this->loanType == 'personal' ? 'Personal' : 'Standard',
-                        'partnerId' => config('services.plenti.partner-'.$this->loanType.'-id')],
+            'headers' => [
+                'Content-Type' => 'application/json',
+                'experience' => $this->credentials->experience(),
+                'partnerId' => $this->credentials->partnerId,
+            ],
             'body' => json_encode($this->payload),
         ];
     }
@@ -54,9 +66,6 @@ class SubmitApplication extends BaseApi
 
         $people = $application->people;
         $person = $application->getPrimaryPerson();
-
-        // * Terms and Conditions -------------------------------------
-        $commitments = $application->commitments;
 
         //* Quote -------------------------------------
         $quote = $application->quote;
@@ -80,21 +89,25 @@ class SubmitApplication extends BaseApi
         $address = $this->getCurrentAddressOccupancy($occupancies);
         $income = $this->getCurrentIncome($incomes);
 
-        [$totalExpenses, $otherExpenses, $expense] = $this->sumLivingExpenses($expenses);
-
         $employmentStartDate = (! empty($income->start_date)) ? date('Y-m-d\TH:i:s', strtotime($income->start_date)) : null;
 
         $secondaryIncomes = $incomes->where('income_situation', 'Secondary');
 
-        $ownershipStatus = $this->mapOwnershipStatusFullapp($assets, $address['Current Occupancy']);
+        $currentOccupanyStatus = data_get($address['Current Occupancy'], 'residential_situation');
+        $ownershipStatus = data_get($this->enums, "ownership_status.{$currentOccupanyStatus}");
 
         // * Array Map -------------------------------------
 
         $secIncomesArr = $this->getSecondaryIncomes($secondaryIncomes, $this->enums);
-        $employmentArr = $this->mapEmployment($income, $this->enums);
-        $debtsArr = $this->mapDebts($liabilities, $this->enums);
-        
+        $employmentArr = $this->mapEmployment($income, $person, $this->enums);
+
+        $debtsArr = $this->mapDebts($liabilities, $this->enums, $this->loanType);
+
         $broker = $application->owner;
+
+        $bsbNumber = ($this->isLocal) ? '085436' : data_get($loan, 'bank_bsb_number');
+
+        $personalLoanReason = data_get($loan, 'personal_loan_reason');
 
         $this->payload = [
 
@@ -104,7 +117,7 @@ class SubmitApplication extends BaseApi
             'Application' => [
                 'applicant' => [
                     'firstName' => $person->first_name,
-                    'middleName' => $this->isLocal ? 'CC RSONE' : $person->middle_name,
+                    'middleName' => $this->isLocal ? 'FFFPPPFFFPFP RSONE' : $person->middle_name,
                     'lastName' => $person->last_name,
                     'dateOfBirth' => [
                         'isoString' => date('Y-m-d\TH:i:s', strtotime($person->date_of_birth)),
@@ -118,35 +131,11 @@ class SubmitApplication extends BaseApi
                 ],
                 'finances' => [
                     'employment' => $employmentArr['type'] ?? null,
-                    'income' => (int) $this->sumMonthlyNetIncome($incomes) ?? 0,
-                    'numberOfDependants' => $this->calculateNumberOfDepedants($income->number_of_dependants) ?? 0,
+                    'income' => (int) $this->grossAnnualIncomeMapping($application),
+                    'numberOfDependants' => $this->mapNumberOfDependants($person->number_of_dependants) ?? 0,
                 ],
                 'address' => $this->formatAddress($address),
-                'expenses' => [
-                    'netLivingExpenses' => $totalExpenses ?? 0,
-                    'netLivingExpensesFrequency' => 'Monthly',
-                    'forseeRepaymentAbilityChange' => false,
-                    'foodAndGroceries' => [
-                        'amount' => $expense->living_food_and_clothing ?? null,
-                        'frequency' => 'Monthly',
-                    ],
-                    'utilities' => [
-                        'amount' => $expense->living_utilities_and_rates ?? null,
-                        'frequency' => 'Monthly',
-                    ],
-                    'phoneAndInternet' => [
-                        'amount' => $expense->living_tv_and_communications ?? null,
-                        'frequency' => 'Monthly',
-                    ],
-                    'transport' => [
-                        'amount' => $expense->living_transport ?? null,
-                        'frequency' => 'Monthly',
-                    ],
-                    'others' => [
-                        'amount' => $otherExpenses ?? null,
-                        'frequency' => 'Monthly',
-                    ],
-                ],
+                'expenses' => $this->getExpenses($application),
                 'housing' => [
                     'ownershipStatus' => $ownershipStatus ?? null,
                     'propertyValue' => $this->mapPropertyValue($assets, $ownershipStatus) ?? 0,
@@ -157,73 +146,70 @@ class SubmitApplication extends BaseApi
                 'income' => [
                     'hasYTDDetail' => true,
                     'employmentStartDate' => $employmentStartDate,
-                    'netIncome' => (int) $this->sumMonthlyNetIncome($incomes) ?? 0,
+                    'netIncome' => (int) $this->netMonthlyAmountMapping($application),
                     'netIncomeFrequency' => 'Monthly',
-                    'spouseNetIncome' => ($spouse != null) ? (int) $this->sumMonthlyNetIncome($spouseIncomes) : 0,
+                    'spouseNetIncome' => (! blank($spouse)) ? (int) $this->netMonthlyAmountMapping($application) : 0,
                     'spouseNetIncomeFrequency' => 'Monthly',
                     'hasOtherIncome' => $secIncomesArr != null ? true : false,
                     'other' => $secIncomesArr ?? [],
                 ],
                 'employment' => [
-                    $employmentArr, // * Employment can be 1 or more
+                    $employmentArr,
                 ],
                 'bank' => [
-                    'accountNumber' => $loan->bank_account_number ?? '00000000',
+                    'accountNumber' => $this->isLocal ? '263692563' : data_get($loan, 'bank_account_number'),
+                    'bsb' => $this->mapBsbNumber($bsbNumber, $this->loanType),
                 ],
                 'broker' => [
-                    'brokerEmail' => $this->isLocal ? 'carol.he+positivelending2@plenti.com.au' : $broker->email,
-                    'brokerageAmount' => $this->loanType == 'personal' ? $this->getPersonalBrokerageAmount($loan) ?? 0 : $this->getAssetBrokerageAmount($quote, $loan) ?? 0,
-                    'rateDiscount' => (int) $loan->customer_discount_rate * 100 ?? 0,
+                    'brokerEmail' => $this->credentials->brokerEmail,
+                    'brokerageAmount' => data_get($loan, 'requested_broker_fee') ?? 0,
+                    'rateDiscount' => $this->getDiscountRate(data_get($loan, 'customer_discount_rate') ?? 0),
                 ],
-                'debts' => $debtsArr, // * Debts can be 1 or more
-                'loan' => [
-                    'amount' => $loan->lead_loan_amount ?? 0,
-                    'purpose' => $this->enums['purpose'][$loan->personal_loan_reason] ?? null,
-                    'purposeReason' => $this->enums['purpose'][$loan->personal_loan_reason] == 'Other' ? $loan->personal_loan_reason : null,
-                    'term' => $this->getRequestedTerm($loan->quoted_term_months),
-                    'financeType' => $this->enums['finance_type'][$loan->sale_type] ?? null,
-                    'saleType' => $this->enums['sale_type'][$loan->sale_type] ?? null,
-                    'deposit' => $this->loanType == 'asset' ? (int) $purchase->cash_deposit + (int) $purchase->trade_in_amount ?? 0 : 0,
-                    'addon' => '0', 
-                    'purchasedPrice' => $this->loanType == 'asset' ? (int) $purchase->purchase_price ?? 0 : 0,
-                    'vehicleCondition' => $this->loanType == 'asset' ? $purchase->condition ?? null : null,
-                    'modelYear' => $this->loanType == 'asset' ? $purchase->year_of_manufacture ?? null: null,
-                ],
+                'debts' => array_values($debtsArr),
+                'loan' => $this->getLoan($application, $this->loanType, $this->enums),
                 'borrowerMetaInfo' => [
-                    'sourceFromApi' => true
+                    'sourceFromApi' => true,
                 ],
             ],
         ];
 
-        //* Temporary use the personal terms anc conditions for all loan types
-        foreach ($this->enums['terms']['personal'] as $key => $term) {
+        $termSlugs = data_get($this->enums, "terms.{$this->loanType}");
 
-            $this->payload['Application']['termsAndConditions'][$key] = $this->commit($commitments,$term);
-
-        }
+        $termsAndConditions = $this->commit($application, $this->termGroup, Arr::except($termSlugs, 'balloonPaymentConsentConfirmation'));
 
         //* Require the following attributes if quoted_balloon is greater than 0
 
-        if (!empty($loan->quoted_balloon) && $loan->quoted_balloon > 0) {
-            
-            $this->payload['Application']['termsAndConditions']['balloonPaymentConsentConfirmation'] = $this->commit($commitments,$this->enums['terms']['asset']['balloonPaymentConsentConfirmation']);
+        $balloonPayment = data_get($loan, 'quoted_balloon');
+
+        if (! empty($balloonPayment) && $this->loanType == 'asset') {
+            $termsAndConditions = array_merge(
+                $termsAndConditions,
+                $this->commit(
+                    $application,
+                    $this->termGroup,
+                    Arr::only($termSlugs, 'balloonPaymentConsentConfirmation')
+                )
+            );
 
             $baloonPayment = [
-                'enableBalloonPayment' => ! empty($loan->quoted_balloon) ? true : false,
-                'balloonPaymentAmount' => (int) $loan->quoted_balloon ?? 0,
-                'balloonPaymentPercentage' => $loan->quoted_balloon > 0 ? round(($loan->quoted_balloon / $purchase->required_loan_amount) * 100,2) : 0,
+                'enableBalloonPayment' => ! empty($balloonPayment),
+                'balloonPaymentAmount' => (int) $balloonPayment ?? 0,
+                'balloonPaymentPercentage' => $this->getBalloonPaymentPercentage(
+                    $balloonPayment,
+                    data_get($loan, 'requested_required_loan_amount'),
+                    $this->mapTermInMonths(data_get($loan, 'quoted_term_months'))
+                ),
                 'customerReason' => $loan->lender_plenti_customer_reason ?? null,
                 'customerReasonExplanation' => $loan->lender_plenti_customer_reason_explanation ?? null,
                 'customerPaidMethodWhenLoanDue' => $loan->lender_plenti_customer_paid_method_when_loan_due ?? null,
             ];
 
             $this->payload['Application']['balloonPayment'] = $baloonPayment;
-
         }
 
+        data_fill($this->payload, 'Application.termsAndConditions', $termsAndConditions);
     }
 
-    
     private function sampleResponse()
     {
         return [

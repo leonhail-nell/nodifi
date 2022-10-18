@@ -3,7 +3,12 @@
 namespace App\Models\Application;
 
 use App\Http\Helpers\JsonApi\Resources;
+use App\Models\Concerns\CastsEnums;
 use App\Models\Flex\Step;
+use App\Nodifi\Enum\Values\ApplicationStage;
+use App\Nodifi\Enum\Values\ApplicationStatus;
+use App\Nodifi\Enum\Values\ApplicationTarget;
+use App\Nodifi\Enum\Values\Form;
 use App\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
@@ -12,13 +17,28 @@ use Illuminate\Support\Str;
 
 class Application extends Model
 {
+    use CastsEnums;
+
     protected $fillable = [
         'guid',
         'meta_data',
         'archived_at',
         'tnf',
         'hybrid_tnf',
-        'source_external_reference'
+        'edited',
+        'locked',
+        'status',
+        'stage',
+        'credit_officer_name',
+        'settlement_date',
+        'approval_date',
+        'closed_date',
+        'approval_condition',
+        'settlement_docs_req',
+        'source_external_reference',
+        'settlement_officer_name',
+        'submitted_to_assister_date',
+        'submitted_to_lender_date',
     ];
 
     /**
@@ -28,15 +48,14 @@ class Application extends Model
      */
     protected $keyType = 'bigInteger';
 
-    /**
-     *  Setup model event hooks for guid.
-     */
     public static function boot()
     {
         parent::boot();
         self::creating(function ($model) {
             // Only generate a guid if one has not already been set
             $model->guid = blank($model->guid) ? (string) Str::uuid() : $model->guid;
+            $model->status = ApplicationStatus::draft();
+            $model->stage = ApplicationStage::active();
         });
     }
 
@@ -46,19 +65,33 @@ class Application extends Model
      * @var array
      */
     protected $casts = [
-        'id'                    => 'integer',
-        'guid'                  => 'string',
-        'group_id'              => 'integer',
-        'owner_user_id'         => 'integer',
-        'clone'                 => 'integer',
-        'source_application_id' => 'integer',
-        'meta_data'             => 'string',
-        'tnf'                   => 'integer',
-        'hybrid_tnf'            => 'integer',
+        'id'                        => 'integer',
+        'guid'                      => 'string',
+        'group_id'                  => 'integer',
+        'owner_user_id'             => 'integer',
+        'clone'                     => 'integer',
+        'source_application_id'     => 'integer',
+        'meta_data'                 => 'string',
+        'tnf'                       => 'integer',
+        'hybrid_tnf'                => 'integer',
+        'target'                    => 'string',
         'source_external_reference' => 'string',
-        'created_at'            => 'datetime',
-        'updated_at'            => 'datetime',
-        'archived_at'           => 'datetime',
+        'edited'                    => 'integer',
+        'locked'                    => 'integer',
+        'status'                    => 'string',
+        'stage'                     => 'string',
+        'credit_officer_name'       => 'string',
+        'settlement_officer_name'   => 'string',
+        'settlement_date'           => 'date:Y-m-d',
+        'approval_date'             => 'date:Y-m-d',
+        'closed_date'               => 'date:Y-m-d',
+        'approval_condition'        => 'string',
+        'settlement_docs_req'       => 'string',
+        'submitted_to_assister_date'=> 'date:Y-m-d',
+        'submitted_to_lender_date'  => 'date:Y-m-d',
+        'created_at'                => 'datetime',
+        'updated_at'                => 'datetime',
+        'archived_at'               => 'datetime',
     ];
 
     // default `type`
@@ -118,7 +151,8 @@ class Application extends Model
             'fileNotes'      => 'file-notes',
             'eventLogs'      => 'event-logs',
             'commitments'    => null,
-            'lenderSubs'     => 'lender-subs',
+            'assisterSubmissions' => 'assister-submissions',
+            'lenderSubmissions' => 'lender-submissions',
         ];
     }
 
@@ -136,6 +170,60 @@ class Application extends Model
     public function setMetaDataAttribute($value)
     {
         $this->attributes['meta_data'] = json_encode(json_encode($value));
+    }
+
+    /**
+     * @param  \App\Nodifi\Enum\Values\ApplicationStage|string|null  $stage
+     *
+     * @throws \BadMethodCallException
+     */
+    public function setStageAttribute($stage)
+    {
+        $this->attributes['stage'] = $this->setEnum(ApplicationStage::class, $stage);
+    }
+
+    /**
+     * @throws \BadMethodCallException
+     */
+    public function getStageAttribute(): ?ApplicationStage
+    {
+        return $this->getEnum(ApplicationStage::class, $this->attributes['stage']);
+    }
+
+    /**
+     * @param  \App\Nodifi\Enum\Values\ApplicationStatus|string|null  $status
+     *
+     * @throws \BadMethodCallException
+     */
+    public function setStatusAttribute($status)
+    {
+        $this->attributes['status'] = $this->setEnum(ApplicationStatus::class, $status);
+    }
+
+    /**
+     * @throws \BadMethodCallException
+     */
+    public function getStatusAttribute(): ?ApplicationStatus
+    {
+        return $this->getEnum(ApplicationStatus::class, $this->attributes['status']);
+    }
+
+    /**
+     * @param  \App\Nodifi\Enum\Values\ApplicationTarget|string|null  $target
+     *
+     * @throws \BadMethodCallException
+     */
+    public function setTargetAttribute($target)
+    {
+        $this->attributes['target'] = $this->setEnum(ApplicationTarget::class, $target);
+    }
+
+    /**
+     * @throws \BadMethodCallException
+     */
+    public function getTargetAttribute(): ?ApplicationTarget
+    {
+        return $this->getEnum(ApplicationTarget::class, data_get($this->attributes, 'target'));
     }
 
     /**
@@ -324,14 +412,19 @@ class Application extends Model
         return $this->hasMany('\App\Models\Application\FileNote');
     }
 
-    public function lenderSubs()
-    {
-        return $this->hasMany('\App\Models\Application\LenderSub');
-    }
-
     public function commitments()
     {
         return $this->hasMany('\App\Models\Application\Commitment');
+    }
+
+    public function assisterSubmissions()
+    {
+        return $this->hasMany('\App\Models\Application\AssisterSubmission');
+    }
+
+    public function lenderSubmissions()
+    {
+        return $this->hasMany('\App\Models\Application\LenderSubmission');
     }
 
     /**
@@ -614,19 +707,59 @@ class Application extends Model
                 (! is_null($this->primaryBusiness()) ? 'businesses' : null);
     }
 
-    public function loanAmount()
+    public function getNonBorrower(): ?Person
     {
-        $total_loan_amount = 0;
+        return $this->people->first->isNonBorrower();
+    }
 
-        if ($this->purchases()->count() != 0) {
-            foreach ($this->purchases()->get() as $purchase) {
-                $total_loan_amount += $purchase->required_loan_amount;
+    public function applicationName()
+    {
+        if ($this->primaryApplicantType() == 'people') {
+            $name = $this->primaryApplicant()->name();
+
+            // non-primary applicants and non-borrowing-spouses are only appended if primary applicant is found
+
+            if ($name) {
+                $people = $this->people()->with('parentParts')->get();
+                foreach ($people as $person) {
+                    if (($person->isNonPrimaryApplicant() || $person->isNonBorrower()) && $person->name()) {
+                        $name .= ' and '.$person->name();
+                    }
+                }
             }
-        } else {
-            $total_loan_amount = $this->loan()->exists() ? $this->loan()->first()->lead_loan_amount : null;
+
+            return strlen($name) ? $name : null;
         }
 
-        return $total_loan_amount;
+        return $this->primaryBusiness()->name();
+    }
+
+    public function loanAmount()
+    {
+        return $this->loan->requested_required_loan_amount ?? 0;
+    }
+
+    public function appLoanType()
+    {
+        if ($this->isCommercial()) {
+            switch ($this->loan->loan_type) {
+                case 'Asset Finance':
+                case 'Novated Lease':
+                case 'Property Finance':
+                    return 'Commercial Asset';
+                case 'Unsecured':
+                    return 'Business Funding';
+            }
+        }
+
+        switch ($this->loan->loan_type) {
+            case 'Asset Finance':
+            case 'Novated Lease':
+            case 'Property Finance':
+                return 'Consumer Asset';
+            case 'Unsecured':
+                return 'Personal Loan';
+        }
     }
 
     public function getlastFlowStep()
@@ -747,11 +880,12 @@ class Application extends Model
         return $query->where('guid', $guid)->first();
     }
 
-    /**
+    /**************************************************
      * ! ATTENTION:
-     * * This is used by other classes. Please be aware when updating this function.
+     * * These functions are used by other classes.
+     * * Please be aware when updating these functions.
      *
-     * * Please search for any other uses of this function.
+     * * Please search for any other uses of these.
      */
     public static function allAccessible($user): Collection
     {
@@ -863,7 +997,7 @@ class Application extends Model
                 ->first();
 
             if (! empty($childPartPeople)) {
-                $resource = $this->application->people()
+                $resource = $this->people()
                     ->where('id', $childPartPeople->child_partable_id)
                     ->first();
             } else {
@@ -872,5 +1006,56 @@ class Application extends Model
         }
 
         return $resource;
+    }
+
+    public function getActiveLenderSubmissionFromLenderSlug(string $lenderSlug): ?LenderSubmission
+    {
+        return $this->lenderSubmissions()->active()
+            ->join('lender_quote_algorithms as lqa', 'lqa.lender_id', '=', 'lender_submissions.lender_id')
+            ->where('lqa.slug', $lenderSlug)
+            ->select('lender_submissions.*')
+            ->with('lender')
+            ->first();
+    }
+
+    public function getSalesforceReferralTypeAttribute(): string
+    {
+        if ($this->leads()->form(Form::tickNFlick())->exists()) {
+            return 'Tick n Flick';
+        }
+
+        if ($this->hybrid_tnf == 1) {
+            return 'Hybrid';
+        }
+
+        return 'Co-Pilot';
+    }
+
+    public function getCommittedTermsFromGroupSlug(string $termGroupSlug): ?Collection
+    {
+        return $this->commitments()->termsForGroup($termGroupSlug)
+                    ->terms->pluck('slug');
+    }
+
+    public function selectionLenderQuoteAlgorithm(): ?LenderQuoteAlgorithm
+    {
+        if (! $this->loan) {
+            return null;
+        }
+
+        if ($this->shouldSubmitToActualLender()) {
+            return $this->loan->actualLenderQuoteAlgorithm;
+        }
+
+        return $this->loan->selectedLenderQuoteAlgorithm;
+    }
+
+    public function shouldSubmitToActualLender(): bool
+    {
+        if (! (optional($this->target)->isAssister() ?: false)) {
+            return false;
+        }
+
+        return ! is_null($this->loan->actual_lender_quote_algorithm_slug);
     }
 }

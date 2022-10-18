@@ -73,17 +73,17 @@ class DocumentationExamplesTest extends TenantedTestCase
     public function can_filter_for_loans_with_given_loan_amount()
     {
         $loan = FactoryHelpers::factory('loans')->create([
-            'lead_loan_amount' => 55000,
+            'requested_required_loan_amount' => 55000,
         ]);
 
         $this
             ->withResourceType('loans')
-            ->searchWithFilter('[lead-loan-amount=55000]')
+            ->searchWithFilter('[requested-required-loan-amount=55000]')
             ->assertFetchedMany($loan);
 
         $this
             ->withResourceType('loans')
-            ->searchWithFilter('[lead-loan-amount=55001]')
+            ->searchWithFilter('[requested-required-loan-amount=55001]')
             ->assertFetchedNone();
     }
 

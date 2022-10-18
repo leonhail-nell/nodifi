@@ -3,21 +3,24 @@
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 
 use App\Models\Application\Income;
+use App\Nodifi\Enum\Kinds\Income as IncomeEnum;
+use App\Nodifi\Enum\Values\Frequency;
+use App\Nodifi\Enum\Values\IncomeSituation;
 use Faker\Generator as Faker;
 use Tests\Concerns\FactoryHelpers;
 
 $factory->define(Income::class, function (Faker $faker) {
     return [
-        'abn'                               => $faker->ean8,
+        'abn'                               => $faker->ean8(),
         'additional_notes'                  => $faker->sentence(),
         'benefit_amount'                    => $faker->randomFloat(),
         'bonus_monthly_net'                 => $faker->randomFloat(),
-        'business_name'                     => $faker->name,
+        'business_name'                     => $faker->name(),
         'commission_monthly_net'            => $faker->randomFloat(),
-        'contact_person_direct_mobile'      => $faker->e164PhoneNumber,
+        'contact_person_direct_mobile'      => $faker->e164PhoneNumber(),
         'depreciation'                      => $faker->randomFloat(),
-        'employer_name'                     => $faker->name,
-        'employment_contact_person'         => $faker->name,
+        'employer_name'                     => $faker->name(),
+        'employment_contact_person'         => $faker->name(),
         'employment_job_status'             => $faker->randomElement(config('values.employment_job_statuses')),
         'employment_on_probation'           => $faker->randomElement(config('values.boolean')),
         'end_date'                          => $faker->date(),
@@ -27,10 +30,9 @@ $factory->define(Income::class, function (Faker $faker) {
         'income_situation'                  => $faker->randomElement(config('values.income_situations')),
         'income_verification_method'        => $faker->randomElement(config('values.income_verification_methods')),
         'investment_income'                 => $faker->randomFloat(),
-        'job_title'                         => $faker->name,
-        'nature_of_business'                => $faker->name,
+        'job_title'                         => $faker->name(),
+        'nature_of_business'                => $faker->name(),
         'net_income'                        => $faker->randomFloat(),
-        'net_monthly_amount'                => $faker->randomFloat(),
         'net_standard_pay'                  => $faker->randomFloat(),
         'no_income_reason'                  => $faker->randomElement(config('values.no_income_reasons')),
         'other_benefit_description'         => $faker->sentence(),
@@ -54,8 +56,72 @@ $factory->state(Income::class, 'with-application', fn () => [
 ]);
 
 $factory->state(Income::class, 'consumer-individual', fn () => [
-    'kind_id' => '12-28',
-    'income_situation' => 'Current',
+    'kind_id' => IncomeEnum::paygEmployment()->value,
+    'income_situation' => IncomeSituation::current()->value,
+    'net_monthly_amount' => 12345,
+    'employment_job_status' => 'Full-Time',
+    'start_date' => '2016-08-01',
+    'lender_plenti_industry' => 'FinancialServices',
+    'lender_plenti_occupation' => 'CabinCrew',
+    'employer_name' => 'Vianca`s Corporation',
+    'gross_annual_income' => 54321,
+]);
+
+$factory->state(Income::class, 'current-payg-employment', fn () => [
+    'kind_id' => IncomeEnum::paygEmployment()->value,
+    'income_situation' => IncomeSituation::current()->value,
+    'income_period' => Frequency::monthly()->value,
+    'net_monthly_amount' => 119442.00,
+    'employment_job_status' => 'Full-Time',
+    'start_date' => '2016-08-01',
+    'lender_plenti_industry' => 'FinancialServices',
+    'lender_plenti_occupation' => 'CabinCrew',
+    'employer_name' => 'Vianca`s Corporation For Company',
+    'gross_annual_income' => 678910,
+]);
+
+$factory->state(Income::class, 'secondary-payg-employment', fn () => [
+    'kind_id' => IncomeEnum::paygEmployment()->value,
+    'income_period' => Frequency::monthly()->value,
+    'income_situation' => IncomeSituation::secondary()->value,
+    'net_monthly_amount' => 119442.00,
+]);
+
+$factory->state(Income::class, 'current-self-employed', fn () => [
+    'kind_id' => IncomeEnum::selfEmployed()->value,
+    'income_situation' => IncomeSituation::current()->value,
+    'net_monthly_amount' => 12345,
+]);
+
+$factory->state(Income::class, 'secondary-self-employed', fn () => [
+    'kind_id' => IncomeEnum::selfEmployed()->value,
+    'income_situation' => IncomeSituation::secondary()->value,
+    'net_monthly_amount' => 12345,
+]);
+
+$factory->state(Income::class, 'secondary-age-pension', fn () => [
+    'kind_id' => IncomeEnum::agePension()->value,
+    'income_period' => Frequency::monthly()->value,
+    'income_situation' => IncomeSituation::secondary()->value,
+    'benefit_amount' => 54321.00,
+    'net_monthly_amount' => 54321.00,
+
+]);
+
+$factory->state(Income::class, 'secondary-workers-compensations', fn () => [
+    'kind_id' => IncomeEnum::workersCompensation()->value,
+    'income_period' => Frequency::fortnightly()->value,
+    'income_situation' => IncomeSituation::secondary()->value,
+    'net_income' => 123.00,
+    'net_monthly_amount' => 266.50,
+]);
+
+$factory->state(Income::class, 'secondary-superannuation', fn () => [
+    'kind_id' => IncomeEnum::superannuation()->value,
+    'income_period' => Frequency::weekly()->value,
+    'income_situation' => IncomeSituation::secondary()->value,
+    'investment_income' => 123.00,
+    'net_monthly_amount' => 266.50,
 ]);
 
 $factory

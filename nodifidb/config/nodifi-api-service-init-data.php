@@ -8,99 +8,251 @@ return [
     |
     */
 
-    /**
+    /*
      * FLOW GROUP MAP
      */
     'flow_group' => [
         // BID
         'b2b-consumer-personal-bid' => [
-            'default' => 'b2b-consumer-personal-bid-5'
+            'default' => 'b2b-consumer-personal-bid-5',
         ],
 
         'b2b-consumer-asset-bid' => [
-            'default' => 'b2b-consumer-asset-bid-5'
+            'default' => 'b2b-consumer-asset-bid-5',
         ],
 
         // B2C
         'b2c-commercial-individual-funding' => [
-            'default' => 'b2c-commercial-individual-funding-4'
+            'default' => 'b2c-commercial-individual-funding-4',
         ],
 
         'b2c-commercial-individual-asset' => [
-            'default' => 'b2c-commercial-individual-asset-4'
+            'default' => 'b2c-commercial-individual-asset-4',
         ],
 
         'b2c-commercial-funding' => [
-            'default' => 'b2c-commercial-funding-4'
+            'default' => 'b2c-commercial-funding-4',
         ],
 
         'b2c-commercial-asset' => [
-            'default' => 'b2c-commercial-asset-4'
+            'default' => 'b2c-commercial-asset-4',
         ],
 
         'b2c-consumer-personal' => [
-            'default' => 'b2c-consumer-personal-4'
+            'default' => 'b2c-consumer-personal-4',
+            'medezi' => 'b2c-consumer-personal-5',
         ],
 
+        'b2c-consumer-personal-people' => [
+            'medezi' => 'b2c-consumer-personal-5-people-1',
+        ],
+
+        'b2c-consumer-personal-finances' => [
+            'medezi' => 'b2c-consumer-personal-5-finances-1',
+        ],
+        
         'b2c-consumer-asset' => [
-            'default' => 'b2c-consumer-asset-4'
+            'default' => 'b2c-consumer-asset-4',
+            'medezi' => 'b2c-consumer-asset-5',
+        ],
+
+        'b2c-consumer-asset-people' => [
+            'medezi' => 'b2c-consumer-asset-5-people-1',
+        ],
+
+        'b2c-consumer-asset-finances' => [
+            'medezi' => 'b2c-consumer-asset-5-finances-1',
         ],
 
         // B2B
         'b2b-commercial-individual-funding' => [
-            'default' => 'b2b-commercial-individual-funding-5'
+            'default' => 'b2b-commercial-individual-funding-5',
         ],
 
         'b2b-commercial-individual-asset' => [
-            'default' => 'b2b-commercial-individual-asset-5'
+            'default' => 'b2b-commercial-individual-asset-5',
         ],
 
         'b2b-commercial-funding' => [
-            'default' => 'b2b-commercial-funding-5'
+            'default' => 'b2b-commercial-funding-5',
         ],
 
         'b2b-commercial-asset' => [
-            'default' => 'b2b-commercial-asset-5'
+            'default' => 'b2b-commercial-asset-5',
         ],
 
         'b2b-consumer-personal' => [
-            'default' => 'b2b-consumer-personal-5'
+            'default' => 'b2b-consumer-personal-5',
         ],
 
         'b2b-consumer-asset' => [
-            'default' => 'b2b-consumer-asset-5'
+            'default' => 'b2b-consumer-asset-5',
         ],
 
         // LENDER SUBMISSION
-        'lender-submission-nowfinance' => [
-            'default' => 'lender-submission-nowfinance-2',
-            'asset'   => 'lender-submission-nowfinance-1'
+
+        'lender-submission-now-finance' => [
+            'default' => 'lender-submission-now-finance-3',
+            'medezi' => 'lender-submission-now-finance-2',
         ],
 
-        'lender-submission-societyone' => [
-            'default' => 'lender-submission-societyone-4',
-            'asset'   => 'lender-submission-societyone-3'
+        'lender-submission-society-one' => [
+            'default' => 'lender-submission-society-one-3',
+            'medezi' => 'lender-submission-society-one-2',
         ],
+
+        'lender-submission-plenti' => [
+            'default' => 'lender-submission-plenti-3',
+            'medezi' => 'lender-submission-plenti-2',
+
+        ],
+
+        // ASSISTER FLOW
+        'assister-view-consumer-asset' => [
+            'default' => 'assister-view-consumer-asset'
+        ],
+
+        'assister-view-consumer-personal' => [
+            'default' => 'assister-view-consumer-personal'
+        ],
+
+        'assister-view-commercial-asset' => [
+            'default' => 'assister-view-commercial-asset'
+        ],
+
+        'assister-view-commercial-funding' => [
+            'default' => 'assister-view-commercial-funding'
+        ],
+
+        'assister-view-commercial-individual-asset' => [
+            'default' => 'assister-view-commercial-individual-asset'
+        ],
+
+        'assister-view-commercial-individual-funding' => [
+            'default' => 'assister-view-commercial-individual-funding'
+        ],
+
+        'assister-view-consumer-personal-bid' => [
+            'default' => 'assister-view-consumer-personal-bid'
+        ],
+
+        'assister-view-consumer-asset-bid' => [
+            'default' => 'assister-view-consumer-asset-bid'
+        ],
+
+        'assister-edit-consumer-asset' => [
+            'default' => 'assister-edit-consumer-asset'
+        ],
+
+        'assister-edit-consumer-personal' => [
+            'default' => 'assister-edit-consumer-personal'
+        ],
+
+        'assister-edit-commercial-asset' => [
+            'default' => 'assister-edit-commercial-asset'
+        ],
+
+        'assister-edit-commercial-funding' => [
+            'default' => 'assister-edit-commercial-funding'
+        ],
+
+        'assister-edit-commercial-individual-asset' => [
+            'default' => 'assister-edit-commercial-individual-asset'
+        ],
+
+        'assister-edit-commercial-individual-funding' => [
+            'default' => 'assister-edit-commercial-individual-funding'
+        ],
+
+        'assister-edit-consumer-personal-bid' => [
+            'default' => 'assister-edit-consumer-personal-bid'
+        ],
+
+        'assister-edit-consumer-asset-bid' => [
+            'default' => 'assister-edit-consumer-asset-bid'
+        ],
+
+  
+        // MARKETING FLOWS
+
+        'flow-8-2' => [
+            'default' => 'flow-8-2'
+        ],
+
+
+        // B2B EDIT FLOW
+        'b2b-edit-consumer-asset' => [
+            'default' => 'b2b-edit-consumer-asset'
+        ],
+        'b2b-edit-consumer-personal' => [
+            'default' => 'b2b-edit-consumer-personal'
+        ],
+        'b2b-edit-commercial-asset' => [
+            'default' => 'b2b-edit-commercial-asset'
+        ],
+        'b2b-edit-commercial-funding' => [
+            'default' => 'b2b-edit-commercial-funding'
+        ],
+        'b2b-edit-commercial-individual-asset' => [
+            'default' => 'b2b-edit-commercial-individual-asset'
+        ],
+        'b2b-edit-commercial-individual-funding' => [
+            'default' => 'b2b-edit-commercial-individual-funding'
+        ],
+        'b2b-edit-consumer-personal-bid' => [
+            'default' => 'b2b-edit-consumer-personal-bid'
+        ],
+        'b2b-edit-consumer-asset-bid' => [
+            'default' => 'b2b-edit-consumer-asset-bid'
+        ],
+
+        // B2B VIEW FLOW
+        'b2b-view-consumer-asset' => [
+            'default' => 'b2b-view-consumer-asset'
+        ],
+        'b2b-view-consumer-personal' => [
+            'default' => 'b2b-view-consumer-personal'
+        ],
+        'b2b-view-commercial-asset' => [
+            'default' => 'b2b-view-commercial-asset'
+        ],
+        'b2b-view-commercial-funding' => [
+            'default' => 'b2b-view-commercial-funding'
+        ],
+        'b2b-view-commercial-individual-asset' => [
+            'default' => 'b2b-view-commercial-individual-asset'
+        ],
+        'b2b-view-commercial-individual-funding' => [
+            'default' => 'b2b-view-commercial-individual-funding'
+        ],
+        'b2b-view-consumer-personal-bid' => [
+            'default' => 'b2b-view-consumer-personal-bid'
+        ],
+        'b2b-view-consumer-asset-bid' => [
+            'default' => 'b2b-view-consumer-asset-bid'
+        ],
+
     ],
 
-    /**
+    /*
      * TERM GROUP MAP
      */
     'term_group' => [
 
-        'Plenti' => [
+        'plenti' => [
             'default' => 'plenti-asset-submission',
+            'individual' => 'plenti-personal-submission',
+            'joint' => 'plenti-personal-submission'
         ],
 
-        'NowFinance' => [
+        'now-finance' => [
             'default'    => 'now-pl-submission-individual',
-            'individual' => 'now-pl-submission-individual',
-            'joint'      => 'now-pl-submission-joint'
+            'joint'      => 'now-pl-submission-joint',
         ],
 
-        'SocietyOne' => [
-            'default' => 'society-pl-submission'
-        ]
-    ]
+        'society-one' => [
+            'default' => 'society-pl-submission',
+        ],
+    ],
 
 ];

@@ -1,0 +1,200 @@
+<?php
+
+namespace App\Nodifi\Services;
+
+use App\Jobs\Salesforce\FlowCompleted;
+use App\Models\Application\Application;
+use App\Models\Application\Assister;
+use App\Models\Application\AssisterSubmission;
+use App\Models\Flex\Flow;
+use App\Nodifi\ApplicationSubmitService;
+use App\Nodifi\Enum\Values\ApplicationStage;
+use App\Nodifi\Enum\Values\ApplicationStatus;
+use App\Nodifi\Enum\Values\ApplicationTarget;
+use App\Nodifi\Enum\Values\Form;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rule;
+
+class AssisterSubmitService extends ApplicationSubmitService
+{
+    protected $name = 'assister-submit';
+
+    protected $dispatchEvent = true;
+
+    protected ?Flow $flow;
+
+    protected function validate(): self
+    {
+        $rules = [
+            'application' => [
+                'required',
+                Rule::exists(Application::class, 'guid'),
+            ],
+        ];
+
+        if (! $this->shouldSetTargetOnly()) {
+            $rules = array_merge($rules, [
+                'assister' => [
+                    'required',
+                    Rule::exists(Assister::class, 'slug'),
+                ],
+                'flow' => [
+                    'required',
+                ],
+            ]);
+        }
+
+        Validator::make($this->data('data'), $rules)->validate();
+
+        return $this;
+    }
+
+    protected function qualify()
+    {
+        if ($this->shouldSetTargetOnly()) {
+            return;
+        }
+
+        abort_if(
+            $this->isInviteFlow() && !$this->hasTickNFlick(),
+            422,
+            'Cannot submit to assister from b2c invite flow (when not invited from a tick n flick).'
+        );
+
+        abort_if(
+            is_null($this->getApplicableFlow($this->application)),
+            422,
+            'Invalid related flow. Cannot submit the application to assister.'
+        );
+
+        abort_if(
+            $this->hasActiveAssisterSub(),
+            422,
+            'Cannot re-submit the application with existing active '.$this->data('data.assister').' assister submission.'
+        );
+    }
+
+    private function isPushApplication(): bool
+    {
+        if ($this->flow->tags()->where('name', 'invite')->doesntExist()) {
+            return true;
+        }
+
+        return $this->application->leads()->form(Form::tickNFlick())->exists();
+    }
+
+    protected function submit(): void
+    {
+        if ($this->shouldSetTargetOnly()) {
+            $this->application->forceFill([
+                'target' => ApplicationTarget::assister(),
+            ])->save();
+
+            Log::info('Application target updated', [
+                'application' => $this->application->guid,
+                'target' => ApplicationTarget::assister()->value,
+            ]);
+
+            return;
+        }
+
+        $this->application->forceFill([
+            'target' => ApplicationTarget::assister(),
+            'status' => ApplicationStatus::draft(),
+            'stage' => ApplicationStage::submittingToTarget(),
+        ]);
+
+        $this->flow = $this->application->flowStatuses->first()->flow;
+
+        if (! $this->isPushApplication()) {
+            if ($this->application->leads->contains('form', Form::scenario()->value)) {
+                $this->application->fill([
+                    'stage' => ApplicationStage::active(),
+                ]);
+            } else {
+                $this->application->fill([
+                    'stage' => ApplicationStage::applicationReview(),
+                ]);
+            }
+
+            $this->application->save();
+
+            return;
+        }
+
+        $this->application->save();
+
+        $this->createAssisterSub(Assister::firstWhere('slug', $this->data('data.assister')));
+
+        if ($this->data('data.assister') === 'nodifi-referral-hub') {
+            FlowCompleted::dispatch(
+                $this->application,
+                $this->application->leads->first(),
+                $this->flow,
+                ($user = request()->user()),
+                request()->ip(),
+                $user->token()->client->id ?? null
+            );
+        }
+
+        Log::info('Application submitted', [
+            'target' => $this->application->target->value,
+            'request' => $this->data(),
+        ]);
+    }
+
+    private function isInviteFlow() {
+
+        $flow = Flow::where('slug', $this->data('data.flow'))->first();
+
+        if ($flow) {
+            return optional($flow->tags->where('name', 'invite')->first())->exists();
+        }
+
+        return false;
+    }
+
+    private function hasTickNFlick() {
+
+        return $this->application->leads->contains('form', Form::tickNFlick()->value);
+
+    }
+
+    private function getApplicableFlow(): ?Flow
+    {
+        $this->flow = $this
+            ->application
+            ->flowStatuses()
+            ->whereHas('flow', fn ($q) => $q->where('slug', 'like', '%'.$this->data('data.flow').'%'))->latest()->first()
+            ->flow ?? null;
+
+        return $this->flow;
+    }
+
+    private function createAssisterSub($assister): void
+    {
+        if ($this->application->assisterSubmissions->contains('active', 1)) {
+            return;
+        }
+
+        AssisterSubmission::make(['active' => 1])
+            ->application()->associate($this->application)
+            ->assister()->associate($assister)
+            ->save();
+    }
+
+    private function hasActiveAssisterSub(): bool
+    {
+        if ($this->application->leads->isNotEmpty()) {
+            return false;
+        }
+
+        return $this->application->assisterSubmissions->contains('active', 1);
+    }
+
+    private function shouldSetTargetOnly(): bool
+    {
+        return $this->data('data.set-target-only') == 1;
+    }
+}

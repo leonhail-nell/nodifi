@@ -1910,4 +1910,89 @@ return [
             'rule' => 'digits_between:1,2',
         ],
     ],
+    [
+        'id' => '148',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-28', // comprehensive_credit_score"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'integer',
+        ],
+    ],
+    [
+        'id' => '149',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-28', // comprehensive_credit_score"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+
+    [
+        'id' => '150',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-28', // comprehensive_credit_score"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'min:-999',
+        ],
+    ],
+    [
+        'id' => '151',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-28', // comprehensive_credit_score"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'max:1200',
+        ],
+    ],
+    [
+        'id' => '152',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-33', // lender_plenti_forsee_repayment"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '153',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-33', // lender_plenti_forsee_repayment"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'integer',
+        ],
+    ],
+    [
+        'id' => '154',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-33', // lender_plenti_forsee_repayment"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'in:1,0',
+        ],
+    ],
 ];

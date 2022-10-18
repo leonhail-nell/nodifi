@@ -2,6 +2,7 @@
 
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 
+use App\Models\Application\Connector;
 use App\User;
 use Faker\Generator as Faker;
 use Illuminate\Support\Facades\Date;
@@ -10,8 +11,8 @@ use Tests\Concerns\FactoryHelpers;
 
 $factory->define(User::class, function (Faker $faker) {
     return [
-        'username' => $faker->unique()->userName.strval(mt_rand(1, 1000)),
-        'email' => $faker->email,
+        'username' => $faker->unique()->userName().strval(mt_rand(1, 1000)),
+        'email' => $faker->email(),
         'email_verified_at' => Date::now(),
         'password' => Hash::make('secret'),
         'remember_token' => 'yes',
@@ -62,4 +63,12 @@ $factory
     ->state(User::class, 'grouped', [])
     ->afterCreatingState(User::class, 'grouped', function (User $user) {
         $user->groups()->save(FactoryHelpers::factory('groups')->make());
+    });
+
+$factory
+    ->state(User::class, 'with-connector', fn () => [])
+    ->afterCreatingState(User::class, 'with-connector', function (User $user) {
+        $user->ownedConnectors()->save(
+            factory(Connector::class)->state('with-type')->make()
+        );
     });

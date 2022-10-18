@@ -5,6 +5,7 @@
         "attributes": {
             "bid": 0,
             "b2b": 1,
+            "assister": 1,
             "locked-rate": 0,
             "locked-discount": 0,
             "can-submit-app-own": 0,

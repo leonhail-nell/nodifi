@@ -1,11 +1,12 @@
 {
     "flow": {
+      "tags": ["b2c"],
       "parent-flow": {
-        "slug": "b2c-consumer-personal-5"
+        "slug": "b2c-consumer-personal"
       },
       "redirect": {
-        "on-complete-flow": "completed-flows/b2c/on-complete/{flow}/{application}",
-        "on-request-completed-flow": "completed-flows/b2c/completed/{flow}/{application}"
+        "on-complete-flow": "/{route.group-slug}/completed-flows/b2c/on-complete/{route.flow-slug}/{route.application-guid}",
+        "on-request-completed-flow": "/{route.group-slug}/completed-flows/b2c/completed/{route.flow-slug}/{route.application-guid}"
       },
       "steps": [
         {
@@ -129,9 +130,11 @@
                                             "method":
                                             {
                                                 "side": "client",
-                                                "name": "flexRedirect",
+                                                "name": "flexSaveAndRedirectAndUpdateParentStepStatus",
                                                 "arguments": {
-                                                    "url": "/{route.group-slug}/flows/{config.flow.parent-flow.slug}/1/{route.application-guid}"
+                                                    "url": "/{route.group-slug}/flows/{config.flow.parent-flow.slug}/1/{route.application-guid}",
+                                                    "parent-step": 2,
+                                                    "click-type": "Back"
                                                 }
                                             }
                                         }
@@ -406,7 +409,8 @@
                                                 "name": "flexSaveAndRedirectAndUpdateParentStepStatus",
                                                 "arguments": {
                                                     "url": "/{route.group-slug}/flows/{config.flow.parent-flow.slug}/3/{route.application-guid}",
-                                                    "parent-step": 2
+                                                    "parent-step": 2,
+                                                    "click-type": "Next"
                                                 }
                                             }
                                         }
