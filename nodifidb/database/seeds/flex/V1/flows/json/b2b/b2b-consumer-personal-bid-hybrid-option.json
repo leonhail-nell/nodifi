@@ -643,8 +643,8 @@
 					"enabled": {
 						"methods" : [
 							{
-								"side": "server",
-								"name": "b2bEnableSubmit",
+								"side": "client",
+								"name": "allPreviousStepsAreValid",
 								"arguments": null
 							}
 						]
