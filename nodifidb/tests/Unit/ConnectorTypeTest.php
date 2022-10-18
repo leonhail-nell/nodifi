@@ -3,6 +3,7 @@
 namespace Tests\Unit;
 
 use App\Models\Application\ConnectorType;
+use App\Nodifi\Lenders\Credentials\Credentials;
 use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
@@ -66,5 +67,17 @@ class ConnectorTypeTest extends TenantedTestCase
         $this->assertTrue(
             ConnectorType::forLenderQuoteAlgorithm('the-lender-quote-algorithm')->is($connectorType)
         );
+    }
+
+    /** @test */
+    public function it_makes_credentials()
+    {
+        $connectorType = ConnectorType::firstWhere('slug', ConnectorType::PLENTI_ASSET);
+        $credentials = $connectorType->makeCredentials([
+            'partner-id' => 'lorem',
+            'broker-email' => 'dolor@sit',
+        ]);
+
+        $this->assertInstanceOf(Credentials::class, $credentials);
     }
 }

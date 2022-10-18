@@ -56,6 +56,9 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                     Route::get('/{appendix?}', 'Api\BrokerBibleController')->name('run-broker-bible');
                 });
 
+                Route::resource('connector-types', 'Api\ConnectorTypesController')->only('index');
+                Route::resource('connectors', 'Api\ConnectorsController')->only(['index', 'store', 'update']);
+
                 Route::post('{serviceName}', 'Api\NodifiServicesController@run')->name('run-service');
             });
         });

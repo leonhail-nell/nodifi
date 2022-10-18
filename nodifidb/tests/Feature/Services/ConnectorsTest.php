@@ -1,0 +1,606 @@
+<?php
+
+namespace Tests\Feature\Services;
+
+use App\Models\Application\Connector;
+use App\Models\Application\ConnectorType;
+use App\Nodifi\Lenders\Credentials\Credentials;
+use App\User;
+use Illuminate\Http\Response;
+use Tests\Concerns\AuthenticatesApiUsers;
+use Tests\TenantedTestCase;
+
+/**
+ * @group LenderConnectors
+ */
+class ConnectorsTest extends TenantedTestCase
+{
+    use AuthenticatesApiUsers;
+
+    private const ACTOR_ID = '1';
+
+    protected User $actor;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->actor = $this->resolveActor('admin');
+    }
+
+    /**
+     * @test
+     * @dataProvider createConnectorDataProvider
+     */
+    public function it_creates_a_connector($connectorTypeSlug, $settings, $expectedSettings)
+    {
+        $this
+            ->postJson(route('connectors.store'), [
+                'connector-type' => $connectorTypeSlug,
+                'settings' => $settings,
+                'users' => [static::ACTOR_ID],
+            ], $this->authenticateAsActor())
+            ->assertCreated()
+            ->assertJsonStructure([
+                'data' => [
+                    'id',
+                    'type',
+                    'owner-user-id',
+                ],
+            ])
+            ->assertJsonPath('data.type', $connectorTypeSlug);
+
+        $this->assertEquals(1, Connector::all()->count());
+        $this->assertConnector(
+            Connector::first(),
+            ConnectorType::firstWhere('slug', $connectorTypeSlug),
+            $expectedSettings
+        );
+    }
+
+    /**
+     * @test
+     * @dataProvider createInvalidConnectorDataProvider
+     */
+    public function it_fails_to_create_connector_with_invalid_settings($request, $errorKeys)
+    {
+        $this
+            ->postJson(route('connectors.store'), $request, $this->authenticateAsActor())
+            ->assertStatus(Response::HTTP_BAD_REQUEST)
+            ->assertJsonPath('fields', $errorKeys)
+            ->assertJsonStructure([
+                'status',
+                'message',
+                'fields',
+            ]);
+    }
+
+    /** @test */
+    public function it_fails_to_create_connector_if_one_exists()
+    {
+        $connectorType = ConnectorType::firstWhere('slug', ConnectorType::PLENTI_ASSET);
+        factory(Connector::class)->state('active')->create([
+            'connector_type_id' => $connectorType->id,
+            'settings' => $connectorType->makeCredentials([
+                'partner-id' => 'test',
+                'broker-email' => 'test@example',
+            ]),
+            'owner_user_id' => static::ACTOR_ID,
+        ]);
+
+        $this
+            ->postJson(route('connectors.store'), [
+                'connector-type' => ConnectorType::PLENTI_ASSET,
+                'settings' => [
+                    'partner-id' => 'test',
+                    'broker-email' => 'test@example',
+                ],
+                'users' => [static::ACTOR_ID],
+            ], $this->authenticateAsActor())
+            ->assertStatus(Response::HTTP_BAD_REQUEST)
+            ->assertJsonPath('fields', ['connector-type'])
+            ->assertJsonStructure([
+                'status',
+                'message',
+                'fields',
+            ]);
+    }
+
+    /**
+     * @test
+     * @dataProvider unauthorisedUserProvider
+     */
+    public function it_fails_to_create_connector_with_unauthorised_user($username, $ownerUsername)
+    {
+        $this
+            ->postJson(route('connectors.store'), [
+                'connector-type' => 'connector-submission-asset-plenti',
+                'settings' => [
+                    'partner-id' => 'test_id',
+                    'broker-email' => 'test@nodifi.com.au',
+                ],
+                'users' => [$this->resolveActor($ownerUsername)->id],
+            ], $this->authenticateAs($this->resolveActor($username)))
+            ->assertForbidden();
+    }
+
+    /**
+     * @test
+     * @dataProvider authorisedUserProvider
+     */
+    public function it_creates_connector_with_authorised_user($username, $ownerUsername)
+    {
+        $this
+            ->postJson(route('connectors.store'), [
+                'connector-type' => 'connector-submission-asset-plenti',
+                'settings' => [
+                    'partner-id' => 'test_id',
+                    'broker-email' => 'test@nodifi.com.au',
+                ],
+                'users' => [$this->resolveActor($ownerUsername)->id],
+            ], $this->authenticateAs($this->resolveActor($username)))
+            ->assertCreated();
+    }
+
+    /** @test */
+    public function it_fails_to_create_connector_with_unauthenticated_user()
+    {
+        $this
+            ->postJson(route('connectors.store'), [
+                'connector-type' => 'connector-submission-asset-plenti',
+                'settings' => [
+                    'partner-id' => 'test_id',
+                    'broker-email' => 'test@nodifi.com.au',
+                ],
+                'users' => [static::ACTOR_ID],
+            ])
+            ->assertUnauthorized();
+    }
+
+    /**
+     * @test
+     * @dataProvider updateConnectorDataProvider
+     */
+    public function it_updates_a_connector($connectorTypeSlug, $settings, $updatedSettings, $expectedSettings)
+    {
+        $connectorType = ConnectorType::firstWhere('slug', $connectorTypeSlug);
+        factory(Connector::class)->state('active')->create([
+            'connector_type_id' => $connectorType->id,
+            'settings' => call_user_func_array([Credentials::forConnectorType($connectorType), 'make'], [$settings]),
+            'owner_user_id' => static::ACTOR_ID,
+        ]);
+
+        $this
+            ->patchJson(route('connectors.update', Connector::first()->id), [
+                'settings' => $updatedSettings,
+            ], $this->authenticateAsActor())
+            ->assertNoContent(Response::HTTP_OK);
+
+        $this->assertEquals(1, Connector::all()->count());
+        $this->assertConnector(
+            Connector::first(),
+            $connectorType,
+            $expectedSettings
+        );
+    }
+
+    /**
+     * @test
+     * @dataProvider updateInvalidConnectorDataProvider
+     */
+    public function it_fails_to_update_connector_with_invalid_settings(
+        $connectorTypeSlug,
+        $settings,
+        $updatedSettings,
+        $expectedSettings,
+        $errorKeys
+    ) {
+        $connectorType = ConnectorType::firstWhere('slug', $connectorTypeSlug);
+        factory(Connector::class)->state('active')->create([
+            'connector_type_id' => $connectorType->id,
+            'settings' => call_user_func_array([Credentials::forConnectorType($connectorType), 'make'], [$settings]),
+            'owner_user_id' => static::ACTOR_ID,
+        ]);
+
+        // Update with bad params.
+        $this
+            ->patchJson(route('connectors.update', Connector::first()->id), [
+                'settings' => $updatedSettings,
+            ], $this->authenticateAsActor())
+            ->assertStatus(Response::HTTP_BAD_REQUEST)
+            ->assertJsonPath('fields', $errorKeys)
+            ->assertJsonStructure([
+                'status',
+                'message' => [],
+                'fields' => [],
+            ]);
+
+        // Asserts the connector did not update.
+        $this->assertEquals(1, Connector::all()->count());
+        $this->assertConnector(
+            Connector::first(),
+            $connectorType,
+            $expectedSettings
+        );
+    }
+
+    /**
+     * @test
+     * @dataProvider unauthorisedUserProvider
+     */
+    public function it_fails_to_update_connector_with_unauthorised_user($username, $ownerUsername)
+    {
+        $connectorType = ConnectorType::firstWhere('slug', ConnectorType::PLENTI_ASSET);
+        $connector = factory(Connector::class)->state('active')->create([
+            'connector_type_id' => $connectorType->id,
+            'settings' => call_user_func_array([Credentials::forConnectorType($connectorType), 'make'], [['partner-id' => 'test_id', 'broker-email' => 'test@nodifi.com.au']]),
+            'owner_user_id' => $this->resolveActor($ownerUsername)->id,
+        ]);
+
+        // Update with a different user.
+        $this
+            ->patchJson(route('connectors.update', Connector::first()->id), [
+                'settings' => ['partner-id' => 'updated_test_id', 'broker_email' => 'updated@test'],
+            ], $this->authenticateAs($this->resolveActor($username)))
+            ->assertForbidden();
+
+        // Asserts the connector did not update.
+        $this->assertConnector(
+            Connector::find($connector->id),
+            $connectorType,
+            ['partner_id' => 'test_id', 'experience' => 'Standard', 'broker_email' => 'test@nodifi.com.au'],
+            $this->resolveActor($ownerUsername)->id
+        );
+    }
+
+    /**
+     * @test
+     * @dataProvider authorisedUserProvider
+     */
+    public function it_updates_connector_with_authorised_user($username, $ownerUsername)
+    {
+        $connectorType = ConnectorType::firstWhere('slug', ConnectorType::PLENTI_ASSET);
+        $connector = factory(Connector::class)->state('active')->create([
+            'connector_type_id' => $connectorType->id,
+            'settings' => call_user_func_array([Credentials::forConnectorType($connectorType), 'make'], [['partner-id' => 'test_id', 'broker-email' => 'test@nodifi.com.au']]),
+            'owner_user_id' => $this->resolveActor($ownerUsername)->id,
+        ]);
+
+        // Update with a different user.
+        $this
+            ->patchJson(route('connectors.update', Connector::first()->id), [
+                'settings' => ['partner-id' => 'updated_test_id', 'broker-email' => 'updated@test'],
+            ], $this->authenticateAs($this->resolveActor($username)))
+            ->assertOk();
+
+        // Asserts the connector updated.
+        $this->assertConnector(
+            Connector::find($connector->id),
+            $connectorType,
+            ['partner_id' => 'updated_test_id', 'experience' => 'Standard', 'broker_email' => 'updated@test'],
+            $this->resolveActor($ownerUsername)->id
+        );
+    }
+
+    /** @test */
+    public function it_fails_to_update_connector_with_unauthenticated_user()
+    {
+        $connectorType = ConnectorType::firstWhere('slug', ConnectorType::PLENTI_ASSET);
+        factory(Connector::class)->state('active')->create([
+            'connector_type_id' => $connectorType->id,
+            'settings' => call_user_func_array([Credentials::forConnectorType($connectorType), 'make'], [['partner-id' => 'test_id', 'broker-email' => 'test@nodifi.com.au']]),
+            'owner_user_id' => static::ACTOR_ID,
+        ]);
+
+        $this->patchJson(route('connectors.update', Connector::first()->id), [
+            'settings' => ['updated_partner-id' => 'test_id'],
+        ])->assertUnauthorized();
+    }
+
+    /** @test */
+    public function it_displays_connectors()
+    {
+        $fields = ['owner_user_id' => static::ACTOR_ID];
+
+        factory(Connector::class)->states('now-finance', 'active')->create($fields);
+        factory(Connector::class)->states('society-one', 'active')->create($fields);
+        factory(Connector::class)->states('society-one')->create($fields); // Inactive.
+        factory(Connector::class)->states('now-finance', 'active')->create(); // Not owned.
+
+        $this
+            ->getJson(route('connectors.index', [
+                'users' => [static::ACTOR_ID],
+            ]), $this->authenticateAsActor())
+            ->assertOk()
+            ->assertJsonStructure([
+                'data' => [
+                    '*' => [
+                        'id',
+                        'type',
+                        'owner-user-id',
+                    ],
+                ],
+            ])
+            ->assertJsonPath('data.0.type', ConnectorType::NOW_FINANCE_PERSONAL)
+            ->assertJsonPath('data.1.type', ConnectorType::SOCIETY_ONE_PERSONAL)
+            ->assertJsonCount(2, 'data');
+    }
+
+    /**
+     * @test
+     * @dataProvider displayConnectorsInvalidRequestProvider
+     */
+    public function it_fails_to_display_connectors_for_invalid_requests($request, $errorKeys)
+    {
+        $this
+            ->getJson(route('connectors.index', $request), $this->authenticateAsActor())
+            ->assertStatus(Response::HTTP_BAD_REQUEST)
+            ->assertJsonPath('fields', $errorKeys)
+            ->assertJsonStructure([
+                'status',
+                'message' => [],
+                'fields' => [],
+            ]);
+    }
+
+    /**
+     * @test
+     * @dataProvider unauthorisedUserProvider
+     */
+    public function it_fails_to_display_connectors_for_unauthorised_users($username, $ownerUsername)
+    {
+        $this
+            ->getJson(route('connectors.index', [
+                'users' => [$this->resolveActor($ownerUsername)->id],
+            ]), $this->authenticateAs($this->resolveActor($username)))
+            ->assertForbidden()
+            ->assertJsonMissing(['owned-connectors' => []]);
+    }
+
+    /**
+     * @test
+     * @dataProvider authorisedUserProvider
+     */
+    public function it_displays_connectors_for_authorised_users($username, $ownerUsername)
+    {
+        $this
+            ->getJson(route('connectors.index', [
+                'users' => [$this->resolveActor($ownerUsername)->id],
+            ]), $this->authenticateAs($this->resolveActor($username)))
+            ->assertOk();
+    }
+
+    /** @test */
+    public function it_fails_to_display_connectors_for_unauthenticated_users()
+    {
+        $this
+            ->getJson(route('connectors.index', [
+                'users' => [static::ACTOR_ID],
+            ]))
+            ->assertUnauthorized();
+    }
+
+    public function createConnectorDataProvider(): iterable
+    {
+        yield [
+            'connector-submission-asset-plenti',
+            ['partner-id' => 'test_id', 'broker-email' => 'test@nodifi.com.au'],
+            ['partner_id' => 'test_id', 'experience' => 'Standard', 'broker_email' => 'test@nodifi.com.au'],
+        ];
+
+        yield [
+            'connector-submission-personal-plenti',
+            ['partner-id' => 'test_id', 'broker-email' => 'test@nodifi.com.au'],
+            ['partner_id' => 'test_id', 'experience' => 'PersonalLoanBroker', 'broker_email' => 'test@nodifi.com.au'],
+        ];
+
+        yield [
+            'connector-submission-personal-now-finance',
+            ['token-key' => 'test_id'],
+            ['token_key' => 'test_id'],
+        ];
+
+        yield [
+            'connector-submission-personal-society-one',
+            ['aggregator-id' => 'test_aggregator', 'broker-id' => 'test_broker', 'api-key' => 'test_api_key'],
+            ['aggregator_id' => 'test_aggregator', 'broker_id' => 'test_broker', 'api_key' => 'test_api_key'],
+        ];
+    }
+
+    public function createInvalidConnectorDataProvider(): iterable
+    {
+        yield [
+            [
+                'connector-types' => 'connector-submission-asset-plenti',
+                'settings' => ['partner-id' => 'test_id'],
+                'users' => [static::ACTOR_ID],
+            ],
+            ['connector-type'],
+        ];
+
+        yield [
+            [
+                'connector-type' => 'connector-submission-personal-society-one',
+                'settings' => ['invalid-setting' => 'invalid'],
+                'users' => [static::ACTOR_ID],
+            ],
+            ['aggregator-id', 'broker-id', 'api-key'],
+        ];
+
+        yield [
+            [
+                'connector-type' => 'connector-submission-asset-plenti',
+                'settings' => ['invalid-setting' => 'invalid', 'broker-email' => 'test@nodifi.com.au'],
+                'users' => [static::ACTOR_ID],
+            ],
+            ['partner-id'],
+        ];
+
+        yield [
+            [
+                'connector-type' => 'connector-submission-asset-plenti',
+                'setting' => ['invalid-setting' => 'invalid'],
+                'users' => [static::ACTOR_ID],
+            ],
+            ['settings'],
+        ];
+
+        yield [
+            [
+                'connector-type' => 'connector-submission-asset-plenti',
+                'settings' => ['invalid-setting' => 'invalid'],
+                'user' => [static::ACTOR_ID],
+            ],
+            ['users'],
+        ];
+
+        yield [
+            [
+                'connector-type' => 'connector-submission-asset-plenti',
+                'settings' => ['invalid-setting' => 'invalid'],
+                'user' => [],
+            ],
+            ['users'],
+        ];
+
+        yield [
+            [
+                'connector-type' => 'connector-submission-asset-plenti',
+                'settings' => ['invalid-setting' => 'invalid'],
+                'users' => [static::ACTOR_ID, 2, 3, 4],
+            ],
+            ['users'],
+        ];
+
+        yield [
+            [
+                'connector-type' => 'not-a-connector-type',
+                'settings' => ['partner-id' => 'test_id', 'broker-email' => 'test@nodifi.com.au'],
+                'users' => [static::ACTOR_ID],
+            ],
+            ['connector-type'],
+        ];
+    }
+
+    public function updateConnectorDataProvider(): iterable
+    {
+        yield [
+            'connector-submission-asset-plenti',
+            ['partner-id' => 'test_id', 'broker-email' => 'test@nodifi.com.au'],
+            ['partner-id' => 'updated_test_id', 'broker-email' => 'test_updated@nodifi.com.au'],
+            ['partner_id' => 'updated_test_id', 'experience' => 'Standard', 'broker_email' => 'test_updated@nodifi.com.au'],
+        ];
+
+        yield [
+            'connector-submission-personal-plenti',
+            ['partner-id' => 'test_id', 'broker-email' => 'test@nodifi.com.au'],
+            ['partner-id' => 'updated_test_id', 'broker-email' => 'test_updated@nodifi.com.au'],
+            ['partner_id' => 'updated_test_id', 'experience' => 'PersonalLoanBroker', 'broker_email' => 'test_updated@nodifi.com.au'],
+        ];
+
+        yield [
+            'connector-submission-personal-now-finance',
+            ['token-key' => 'test_key'],
+            ['token-key' => 'updated_test_key'],
+            ['token_key' => 'updated_test_key'],
+        ];
+
+        yield [
+            'connector-submission-personal-society-one',
+            ['aggregator-id' => 'test_aggregator', 'broker-id' => 'test_broker', 'api-key' => 'test_api_key'],
+            ['aggregator-id' => 'updated_test_aggregator', 'broker-id' => 'updated_test_broker', 'api-key' => 'updated_test_api_key'],
+            ['aggregator_id' => 'updated_test_aggregator', 'broker_id' => 'updated_test_broker', 'api_key' => 'updated_test_api_key'],
+        ];
+    }
+
+    public function updateInvalidConnectorDataProvider(): iterable
+    {
+        yield [
+            'connector-submission-asset-plenti',
+            ['partner-id' => 'test_id', 'broker-email' => 'test@nodifi.com.au'],
+            ['partner-ids' => 'updated_test_id', 'broker-email' => 'test@nodifi.com.au'],
+            ['partner_id' => 'test_id', 'experience' => 'Standard', 'broker_email' => 'test@nodifi.com.au'],
+            ['partner-id'],
+        ];
+
+        yield [
+            'connector-submission-personal-now-finance',
+            ['token-key' => 'test_key'],
+            ['token-keys' => 'updated_test_key'],
+            ['token_key' => 'test_key'],
+            ['token-key'],
+        ];
+
+        yield [
+            'connector-submission-personal-society-one',
+            ['aggregator-id' => 'test_aggregator', 'broker-id' => 'test_broker', 'api-key' => 'test_api_key'],
+            ['aggregator-id' => 'updated_test_aggregator', 'broker-ids' => 'updated_test_broker', 'api-key' => 'updated_test_api_key'],
+            ['aggregator_id' => 'test_aggregator', 'broker_id' => 'test_broker', 'api_key' => 'test_api_key'],
+            ['broker-id'],
+        ];
+    }
+
+    public function displayConnectorsInvalidRequestProvider(): iterable
+    {
+        yield [
+            ['users' => [1, 2]],
+            ['users'],
+        ];
+
+        yield [
+            ['users' => [10]],
+            ['users'],
+        ];
+
+        yield [
+            ['users' => []],
+            ['users'],
+        ];
+
+        yield [
+            [],
+            ['users'],
+        ];
+
+        yield [
+            ['users' => ['foo']],
+            ['users', 'users.0'],
+        ];
+
+        yield [
+            ['foo'],
+            ['users'],
+        ];
+    }
+
+    public function unauthorisedUserProvider(): iterable
+    {
+        yield ['user', 'admin'];
+
+        yield ['user', 'tenant_app_manager'];
+    }
+
+    public function authorisedUserProvider(): iterable
+    {
+        yield ['user', 'user'];
+
+        yield ['admin', 'user'];
+
+        yield ['tenant_app_manager', 'admin'];
+
+        yield ['tenant_app_manager', 'user'];
+
+        yield ['admin', 'admin'];
+    }
+
+    private function assertConnector(Connector $connector, ConnectorType $connectorType, array $settings, $ownerId = ConnectorsTest::ACTOR_ID)
+    {
+        $this->assertEquals($connectorType->id, $connector->connector_type_id);
+        $this->assertEquals($ownerId, $connector->owner_user_id);
+        $this->assertTrue($connector->active);
+
+        // Decrypt the settings and check those too.
+        $credentials = Credentials::unlock($connector->settings);
+        $this->assertEquals(json_encode($settings), $credentials->toJson());
+    }
+}
