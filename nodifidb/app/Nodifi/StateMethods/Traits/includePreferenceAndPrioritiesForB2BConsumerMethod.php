@@ -10,7 +10,7 @@ trait includePreferenceAndPrioritiesForB2BConsumerMethod
 
     protected function includePreferenceAndPrioritiesForB2BConsumer()
     {
-
+        
         /** @var \App\Models\Application\Application */
         $application    = $this->app;
 
@@ -22,7 +22,7 @@ trait includePreferenceAndPrioritiesForB2BConsumerMethod
             HybridOptionTenant::fast()->value,
         ]);
         
-        return $hasHybridOptions && $application->hybrid_tnf === 0;
+        return $hasHybridOptions && $application->hybrid_tnf !== 0;
 
     }
 }

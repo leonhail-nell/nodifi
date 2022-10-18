@@ -21,7 +21,7 @@ trait includeIndicativeQuoteForB2BConsumerMethod
             HybridOptionTenant::fast()->value,
         ]);
     
-        return $hasHybridOptions && $application->hybrid_tnf === 0;
+        return $hasHybridOptions && $application->hybrid_tnf !== 1;
         
     }
 }
