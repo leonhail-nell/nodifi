@@ -915,5 +915,6 @@ return [
         'fast',
         'loanmarket',
         'plan',
+        'nectar',
     ],
 ];

@@ -19,6 +19,7 @@ trait includeIndicativeQuoteForB2BConsumerMethod
             HybridOptionTenant::plan()->value,
             HybridOptionTenant::choice()->value,
             HybridOptionTenant::fast()->value,
+            HybridOptionTenant::nectar()->value,
         ]);
     
         return $hasHybridOptions && $application->hybrid_tnf !== 1;

@@ -25,6 +25,7 @@ trait B2bEnableSubmitMethod
             HybridOptionTenant::plan()->value,
             HybridOptionTenant::choice()->value,
             HybridOptionTenant::fast()->value,
+            HybridOptionTenant::nectar()->value,
         ]);
        
         $allPreviousStepsAreValid = $this->allPreviousStepsAreValid();
