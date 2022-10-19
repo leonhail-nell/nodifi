@@ -13,7 +13,7 @@ return [
         'username' => env('SALESFORCE_NECTAR_USERNAME'),
         'password' => env('SALESFORCE_NECTAR_PASSWORD'),
         'recordtypes' => [
-            'opportunity' => '0126D000002cY3FQAU'
+            'opportunity' => env('SALESFORCE_NECTAR_OPP_RECORDTYPE'),
         ]
     ],
 
