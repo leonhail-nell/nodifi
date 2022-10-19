@@ -50,6 +50,7 @@ class FlowSeeder extends Seeder
     const DATA_PATH_WINDOWS = 'Database\Seeds\Flex\V1\Flows\Json';
     const DATA_PATH_LINUX = 'database/seeds/flex/V1/flows/json';
 
+
     protected $data;
 
     public function run()
@@ -72,6 +73,8 @@ class FlowSeeder extends Seeder
     protected function createRecordsForAllFlows()
     {
         foreach ($this->data as $data) {   
+            // if ($data['slug'] !=  'b2b-consumer-asset-bid-hybrid-option') continue; // for debugging purpose
+
             $this->createRecordsForFlow($data);
         }
     }
@@ -153,8 +156,13 @@ class FlowSeeder extends Seeder
                     foreach ($states as $stateTypeName => $stateData) {
                         $stateType = StateType::where('name', $stateTypeName)->first();
                         $state = $step->states()->updateOrCreate(
-                            ['step_id' => $step->id],
-                            ['state_type_id' => $stateType->id]
+                            [
+                                'step_id' => $step->id,
+                                'state_type_id' => $stateType->id
+                            ],
+                            [
+                                'state_type_id' => $stateType->id
+                            ]
                         );
 
                         foreach ($stateData['methods'] as $methodData) {

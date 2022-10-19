@@ -161,6 +161,8 @@ class Flow extends FlexModel
                     ],
                 ];
 
+                // echo $step->name . "<<<<<<<<<<<<<< \n";
+
                 // steps.listeners
                 if (count($step->listeners()->get()) > 0) {
                     $stepListeners = $step->listeners()->get();
@@ -174,16 +176,10 @@ class Flow extends FlexModel
                 $states = $step->states()->get();
 
                 foreach ($states as $state) {
-                    $stateTypeName = $state->stateType()->first()->name;
+                    $stateTypes = $state->stateType()->get();
                     $methods = $state->methods()->get();
-
-                    foreach ($methods as $method) {
-                        $methodType = $method->methodType()->first();
-                        $step_config['states'][$stateTypeName]['methods'][] = [
-                            'side' => $methodType->side,
-                            'name' => $methodType->name,
-                            'arguments' => $method->arguments,
-                        ];
+                    foreach($stateTypes as $stateType) {
+                        $step_config['states'][] = SELF::constructStateMethods($methods, $stateType->name);
                     }
                 }
 
@@ -273,6 +269,22 @@ class Flow extends FlexModel
         }
 
         return json_encode($config);
+    }
+
+    private static function constructStateMethods($methods, $stateTypeName) 
+    {
+        $result = [];
+
+        foreach ($methods as $method) {
+            $methodType = $method->methodType()->first();
+            $result[$stateTypeName]['methods'][] = [
+                'side' => $methodType->side,
+                'name' => $methodType->name,
+                'arguments' => $method->arguments,
+            ];
+        }
+
+        return $result;
     }
 
 
