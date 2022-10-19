@@ -179,7 +179,7 @@ class Flow extends FlexModel
                     $stateTypes = $state->stateType()->get();
                     $methods = $state->methods()->get();
                     foreach($stateTypes as $stateType) {
-                        $step_config['states'][] = SELF::constructStateMethods($methods, $stateType->name);
+                        $step_config['states'][$stateType->name] = SELF::constructStateMethods($methods);
                     }
                 }
 
@@ -271,13 +271,13 @@ class Flow extends FlexModel
         return json_encode($config);
     }
 
-    private static function constructStateMethods($methods, $stateTypeName) 
+    private static function constructStateMethods($methods) 
     {
         $result = [];
 
         foreach ($methods as $method) {
             $methodType = $method->methodType()->first();
-            $result[$stateTypeName]['methods'][] = [
+            $result['methods'][] = [
                 'side' => $methodType->side,
                 'name' => $methodType->name,
                 'arguments' => $method->arguments,
