@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
@@ -61,6 +62,23 @@ class CollectionServiceProvider extends ServiceProvider
 
         Collection::macro('kebabKeys', function () {
             return $this->mapWithKeys(fn ($value, $key) => [Str::kebab(Str::camel($key)) => $value]);
+        });
+
+        /*
+         * Convert a flattened "dot" notation array to an expanded array.
+         *
+         * This was added in Laravel 8.74, and can later be removed.
+         *
+         * @link https://github.com/laravel/framework/commit/78637dcc784e8c85e08490d47098cd7531dcaa81
+         */
+        Arr::macro('undot', function ($array) {
+            $results = [];
+
+            foreach ($array as $key => $value) {
+                static::set($results, $key, $value);
+            }
+
+            return $results;
         });
     }
 }

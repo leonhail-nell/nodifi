@@ -13,8 +13,8 @@ use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Enum\Values\LenderSubmissionStatus;
 use App\Nodifi\Lenders\NowFinance\SubmitApplication;
-use App\Nodifi\Lenders\SocietyOne\SubmitApplication as SocietyOneSubmitApp;
 use App\Nodifi\Lenders\Plenti\SubmitApplication as PlentiSubmitApp;
+use App\Nodifi\Lenders\SocietyOne\SubmitApplication as SocietyOneSubmitApp;
 use GuzzleHttp\Client;
 use GuzzleHttp\Psr7\Response;
 use Illuminate\Foundation\Testing\TestResponse;
@@ -907,15 +907,14 @@ class LenderSubmitServiceTest extends TenantedTestCase
         string $withLender,
         string $applicationType,
         $lenderClass
-    )
-    {
+    ) {
         Mail::fake();
         Event::fake(TriggeredService::class);
-        
+
         $this->app->bind($lenderClass, function ($app, $parameters) {
             return new FakeSubmitApplication($parameters['application'], $parameters['lenderSlug'], false);
         });
-        
+
         $states = [
             'target-assister',
             'with-flowStatuses',

@@ -7,8 +7,8 @@ use Faker\Generator as Faker;
 
 $factory->define(Visa::class, function (Faker $faker) {
     return [
-        'subclass' => $faker->name,
-        'name' => $faker->name,
-        'home_affairs_url' => $faker->slug,
+        'subclass' => $faker->name(),
+        'name' => $faker->name(),
+        'home_affairs_url' => $faker->slug(),
     ];
 });

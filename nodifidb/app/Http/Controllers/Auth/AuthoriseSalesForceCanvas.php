@@ -5,11 +5,14 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Application;
+use App\Nodifi\Encryption\Encrypter;
 use App\Nodifi\Initialisers\ConsumerIndividual;
 use App\User;
 use CloudCreativity\LaravelJsonApi\Auth\AuthorizesRequests;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\Support\Str;
@@ -20,6 +23,8 @@ class AuthoriseSalesForceCanvas extends Controller
     use AuthorizesRequests;
 
     protected Application $application;
+
+    protected string $signingSecret;
 
     protected Request $request;
 
@@ -53,7 +58,13 @@ class AuthoriseSalesForceCanvas extends Controller
      */
     private function ensureSecretConfigured(): void
     {
-        abort_if(blank(config('salesforce.canvas.consumer_secret')), 500, 'Integration not configured.');
+        abort_unless(
+            $secret = data_get(tenant()->data, 'salesforce.canvas.secret'),
+            Response::HTTP_INTERNAL_SERVER_ERROR,
+            sprintf('Integration not configured for tenant `%s`.', tenant()->name)
+        );
+
+        $this->signingSecret = App::make(Encrypter::class)->decrypt($secret);
     }
 
     /**
@@ -61,9 +72,17 @@ class AuthoriseSalesForceCanvas extends Controller
      */
     private function ensureContextPresent(): void
     {
-        abort_unless($this->request->filled('signed_request'), 401, 'Invalid request.');
+        abort_unless(
+            $this->request->filled('signed_request'),
+            Response::HTTP_UNAUTHORIZED,
+            'Invalid request.'
+        );
 
-        abort_unless(Str::contains($this->request->input('signed_request'), '.'), 400, 'Invalid request.');
+        abort_unless(
+            Str::contains($this->request->input('signed_request'), '.'),
+            Response::HTTP_BAD_REQUEST,
+            'Invalid request.'
+        );
     }
 
     /**
@@ -73,14 +92,9 @@ class AuthoriseSalesForceCanvas extends Controller
     {
         [$signature, $context] = explode('.', $this->request->input('signed_request'));
 
-        $calculated = base64_encode(hash_hmac(
-            'sha256',
-            $context,
-            config('salesforce.canvas.consumer_secret'),
-            true
-        ));
+        $calculated = base64_encode(hash_hmac('sha256', $context, $this->signingSecret, true));
 
-        abort_unless(hash_equals($calculated, $signature) === true, 401);
+        abort_unless(hash_equals($calculated, $signature), Response::HTTP_UNAUTHORIZED);
 
         $this->request->merge(
             Arr::get(json_decode(base64_decode($context), true), 'context.environment.parameters') ?: []
@@ -168,7 +182,7 @@ class AuthoriseSalesForceCanvas extends Controller
      */
     private function ensureUserCanAccessApplication(): void
     {
-        abort_unless($this->application->accessible('update', $this->user), 403);
+        abort_unless($this->application->accessible('update', $this->user), Response::HTTP_FORBIDDEN);
     }
 
     private function fetchPersonalAccessToken(): string

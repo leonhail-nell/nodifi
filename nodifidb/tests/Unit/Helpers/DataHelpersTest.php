@@ -25,7 +25,7 @@ class DataHelpersTest extends TestCase
 
         yield 'Trims non-empty items' => [
             ['first' => ' item', 'second' => '', 'third' => "\titem ", 'fourth' => "\nitem\n"],
-            ['first' => 'item', 'third' => 'item', 'fourth' => 'item'],
+            ['first' => ' item', 'third' => "\titem ", 'fourth' => "\nitem\n"],
         ];
 
         yield 'Empty in, empty out' => [
@@ -41,6 +41,11 @@ class DataHelpersTest extends TestCase
         yield 'Null' => [
             null,
             null,
+        ];
+
+        yield 'Empty-ish' => [
+            ['first' => ' ', 'second' => false, 'third' => 0, 'fourth' => true, 'fifth' => 1, 'sixth' => '       '],
+            ['second' => false, 'third' => 0, 'fourth' => true, 'fifth' => 1],
         ];
     }
 }

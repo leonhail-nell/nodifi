@@ -8,6 +8,6 @@ use Faker\Generator as Faker;
 $factory->define(FlowStatus::class, function (Faker $faker) {
     return [
         'flow_id' => factory(Flow::class),
-        'current_step' => $faker->randomDigit,
+        'current_step' => $faker->randomDigit(),
     ];
 });

@@ -49,6 +49,8 @@ abstract class ApplicationSubmitService extends Service
                  'loan' => fn ($query) => $query->with([
                      'selectedLenderQuoteAlgorithm.lenderSubmissionConnectorType',
                      'selectedLenderQuoteAlgorithm.lender',
+                     'actualLenderQuoteAlgorithm.lenderSubmissionConnectorType',
+                     'actualLenderQuoteAlgorithm.lender',
                  ]),
                  'owner.ownedConnectors.type',
              ])

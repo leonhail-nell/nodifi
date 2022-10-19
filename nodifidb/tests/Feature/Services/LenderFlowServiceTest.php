@@ -18,6 +18,7 @@ use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 /**
+ * @group Services
  * @group LenderConnectors
  */
 class LenderFlowServiceTest extends TenantedTestCase
@@ -39,7 +40,7 @@ class LenderFlowServiceTest extends TenantedTestCase
         $application = FactoryHelpers::factory('applications')->states([
             'owned',
             'target-lender',
-            'consumer-individual'
+            'consumer-individual',
         ])->create();
 
         $this->updateToPersonalLoanAndLender($application, $lender);
@@ -79,7 +80,7 @@ class LenderFlowServiceTest extends TenantedTestCase
         $application = FactoryHelpers::factory('applications')->states([
             'owned',
             'target-lender',
-            'consumer-individual'
+            'consumer-individual',
         ])->create();
 
         $this->updateToPersonalLoanAndLender($application, 'api-personal-now-finance');
@@ -136,7 +137,7 @@ class LenderFlowServiceTest extends TenantedTestCase
         $application = FactoryHelpers::factory('applications')->states([
             'owned',
             'target-lender',
-            'consumer-individual'
+            'consumer-individual',
         ])->create();
 
         $this->updateToPersonalLoanAndLender($application, 'api-personal-now-finance');
@@ -167,7 +168,7 @@ class LenderFlowServiceTest extends TenantedTestCase
         $application = FactoryHelpers::factory('applications')->states([
             'owned',
             'target-lender',
-            'consumer-individual'
+            'consumer-individual',
         ])->create();
 
         $this->updateToPersonalLoanAndLender($application, null);
@@ -198,7 +199,7 @@ class LenderFlowServiceTest extends TenantedTestCase
         $application = FactoryHelpers::factory('applications')->states([
             'owned',
             'target-lender',
-            'consumer-individual'
+            'consumer-individual',
         ])->create();
 
         FactoryHelpers::factory('lender-quote-algorithms')->create([
@@ -284,7 +285,7 @@ class LenderFlowServiceTest extends TenantedTestCase
     {
         $application->loan->update([
             'loan_type' => 'Unsecured',
-            'selected_lender_quote_algorithm_slug' => $lender
+            'selected_lender_quote_algorithm_slug' => $lender,
         ]);
 
         Service::$routeName = 'calculate';

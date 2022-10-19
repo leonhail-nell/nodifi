@@ -1,0 +1,17 @@
+<?php
+
+namespace App\Http\Resources\Lenders;
+
+use Illuminate\Http\Resources\Json\JsonResource;
+
+class Connector extends JsonResource
+{
+    public function toArray($request)
+    {
+        return [
+            'id' => (string) $this->id,
+            'type' => $this->type->slug,
+            'owner-user-id' => (string) $this->owner_user_id,
+        ];
+    }
+}

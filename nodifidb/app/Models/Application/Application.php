@@ -1030,12 +1030,32 @@ class Application extends Model
 
         return 'Co-Pilot';
     }
-    
+
     public function getCommittedTermsFromGroupSlug(string $termGroupSlug): ?Collection
     {
         return $this->commitments()->termsForGroup($termGroupSlug)
                     ->terms->pluck('slug');
     }
 
-    /**************************************************/
+    public function selectionLenderQuoteAlgorithm(): ?LenderQuoteAlgorithm
+    {
+        if (! $this->loan) {
+            return null;
+        }
+
+        if ($this->shouldSubmitToActualLender()) {
+            return $this->loan->actualLenderQuoteAlgorithm;
+        }
+
+        return $this->loan->selectedLenderQuoteAlgorithm;
+    }
+
+    public function shouldSubmitToActualLender(): bool
+    {
+        if (! (optional($this->target)->isAssister() ?: false)) {
+            return false;
+        }
+
+        return ! is_null($this->loan->actual_lender_quote_algorithm_slug);
+    }
 }

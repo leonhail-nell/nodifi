@@ -7,9 +7,9 @@ use Faker\Generator as Faker;
 
 $factory->define(Lender::class, function (Faker $faker) {
     return [
-        'name' => $faker->name,
-        'slug' => $faker->unique()->slug,
-        'logo' => 'lender-logo-'.$faker->name
+        'name' => $faker->name(),
+        'slug' => $faker->unique()->slug(),
+        'logo' => 'lender-logo-'.$faker->name()
     ];
 });
 
