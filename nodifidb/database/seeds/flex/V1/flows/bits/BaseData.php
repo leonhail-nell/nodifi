@@ -941,17 +941,28 @@ class BaseData
             'config' => 'b2b/b2b-edit-consumer-asset-bid.json',
         ],
 
-        // Lender Submission BID Flows
+        // B2B Flows Hybrid Version
         [
-            'slug' => 'b2b-consumer-asset-bid-hybrid-option',
+            'slug' => 'b2b-consumer-asset-bid-hybrid',
             'description' => 'B2B full application for consumer asset bid loans with app owner info in sidebar. Updates for Lender Submission from BID Flows relating to Hybrid/Co-pilot',
-            'config' => 'b2b/b2b-consumer-asset-bid-hybrid-option.json',
+            'config' => 'b2b/b2b-consumer-asset-bid-hybrid.json',
         ],
         [
-            'slug' => 'b2b-consumer-personal-bid-hybrid-option',
+            'slug' => 'b2b-consumer-personal-bid-hybrid',
             'description' => 'B2B full application for consumer personal bid loans. Updates for Lender Submission from BID Flows relating to Hybrid/Co-pilot',
-            'config' => 'b2b/b2b-consumer-personal-bid-hybrid-option.json',
+            'config' => 'b2b/b2b-consumer-personal-bid-hybrid.json',
         ],
+        [
+            'slug' => 'b2b-commercial-individual-asset-hybrid',
+            'description' => 'B2B full application for commercial individual asset loans with app owner info in sidebar. Updates for Lender Submission from BID Flows relating to Hybrid/Co-pilot',
+            'config' => 'b2b/b2b-commercial-individual-asset-hybrid.json',
+        ],
+        [
+            'slug' => 'b2b-commercial-asset-hybrid',
+            'description' => 'B2B full application for commercial asset loans with app owner info in sidebar. Updates for Lender Submission from BID Flows relating to Hybrid/Co-pilot',
+            'config' => 'b2b/b2b-commercial-asset-hybrid.json',
+        ],
+        
 
         // lender submission 3 flows
         // this flow was added as part of a refactoring after NC was corrected url parsing logic

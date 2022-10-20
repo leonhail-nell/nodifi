@@ -14,11 +14,11 @@ return [
     'flow_group' => [
         // BID
         'b2b-consumer-personal-bid' => [
-            'default' => 'b2b-consumer-personal-bid-hybrid-option',
+            'default' => 'b2b-consumer-personal-bid-hybrid',
         ],
 
         'b2b-consumer-asset-bid' => [
-            'default' => 'b2b-consumer-asset-bid-hybrid-option',
+            'default' => 'b2b-consumer-asset-bid-hybrid',
         ],
 
         // B2C
@@ -64,13 +64,13 @@ return [
             'medezi' => 'b2c-consumer-asset-5-finances-1',
         ],
 
-        // B2B
+        // B2B COMMERCIAL
         'b2b-commercial-individual-funding' => [
             'default' => 'b2b-commercial-individual-funding-5',
         ],
 
         'b2b-commercial-individual-asset' => [
-            'default' => 'b2b-commercial-individual-asset-5',
+            'default' => 'b2b-commercial-individual-asset-hybrid',
         ],
 
         'b2b-commercial-funding' => [
@@ -78,9 +78,10 @@ return [
         ],
 
         'b2b-commercial-asset' => [
-            'default' => 'b2b-commercial-asset-5',
+            'default' => 'b2b-commercial-asset-hybrid',
         ],
 
+        // B2B CONSUMER
         'b2b-consumer-personal' => [
             'default' => 'b2b-consumer-personal-5',
         ],

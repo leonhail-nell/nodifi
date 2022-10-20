@@ -14,11 +14,9 @@ trait B2bEnableSubmitMethod
 
         /** @var \App\Models\Application\Application */
         $application    = $this->app;
-        if (!optional($application->target)->isAssister()) {
-            return false;
-        }
 
-        $hasHybridOptions = false;
+        $allPreviousStepsAreValid = $this->allPreviousStepsAreValid();
+
         $tenant = getCurrentTenantSubDomain();
         $hasHybridOptions = in_array($tenant, [
             HybridOptionTenant::loanmarket()->value,
@@ -27,12 +25,17 @@ trait B2bEnableSubmitMethod
             HybridOptionTenant::fast()->value,
             HybridOptionTenant::nectar()->value,
         ]);
-       
-        $allPreviousStepsAreValid = $this->allPreviousStepsAreValid();
+        
+        if ($hasHybridOptions) {
+            if ($application->hybrid_tnf === 1 && $allPreviousStepsAreValid) return true;
 
-        $result = !$hasHybridOptions && $allPreviousStepsAreValid;
+            // by default, submit is disabled to all tenants with hybrid option 
+            return false;
+        } 
+        
+        if (!optional($application->target)->isAssister())  return false;
 
-        return $result;
+        return $allPreviousStepsAreValid;
         
     }
 }
