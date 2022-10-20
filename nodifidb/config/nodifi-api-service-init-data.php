@@ -87,7 +87,7 @@ return [
         ],
 
         'b2b-consumer-asset' => [
-            'default' => 'b2b-consumer-asset-',
+            'default' => 'b2b-consumer-asset-hybrid',
         ],
 
         // LENDER SUBMISSION
