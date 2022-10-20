@@ -964,12 +964,12 @@ class BaseData
         ],
         [
             'slug' => 'b2b-consumer-personal-hybrid',
-            'description' => 'B2B full application for consumer personal loans with app owner info in sidebar.',
+            'description' => 'B2B full application for consumer personal loans with app owner info in sidebar. Updates for Lender Submission from BID Flows relating to Hybrid/Co-pilot',
             'config' => 'b2b/b2b-consumer-personal-hybrid.json',
         ],
         [
             'slug' => 'b2b-consumer-asset-hybrid',
-            'description' => 'B2B full application for consumer asset loans with app owner info in sidebar.',
+            'description' => 'B2B full application for consumer asset loans with app owner info in sidebar. Updates for Lender Submission from BID Flows relating to Hybrid/Co-pilot',
             'config' => 'b2b/b2b-consumer-asset-hybrid.json',
         ],
         
