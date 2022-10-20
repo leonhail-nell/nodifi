@@ -632,17 +632,18 @@
 								"name": "allPreviousStepsAreValid",
 								"arguments": null
 							}
-						],
-						"included": {
-							"methods" : [
-								{
-									"side": "server",
-									"name": "includeIndicativeQuoteForB2BCommercial",
-									"arguments": null
-								}
-							]
-						}
+						]
+					},
+					"included": {
+						"methods" : [
+							{
+								"side": "server",
+								"name": "includeIndicativeQuoteForB2BCommercial",
+								"arguments": null
+							}
+						]
 					}
+					
 				},
 				"layout": {
 					"name": "LeftSideBar1",
