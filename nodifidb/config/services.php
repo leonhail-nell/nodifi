@@ -59,13 +59,13 @@ return [
     /*
      *
      * box
-     * 
+     *
      * box has it's own config at config/boxapi.php
      * but it can be enabled/disabled globally via the service setting here
      */
 
     'box' => [
-        'enabled' => env('BOX_ENABLED', true)
+        'enabled' => env('BOX_ENABLED', true),
     ],
 
     /*
@@ -110,10 +110,8 @@ return [
     ],
 
     'google' => [
-        'broker-bible' => [
-            'client_id' => env('BROKER_BIBLE_GOOGLE_DRIVE_CLIENT_ID'),
-            'client_secret' => env('BROKER_BIBLE_GOOGLE_DRIVE_CLIENT_SECRET'),
-            'refresh_token' => env('BROKER_BIBLE_GOOGLE_DRIVE_REFRESH_TOKEN'),
-        ],
+        'client_id' => env('GOOGLE_CLIENT_ID'),
+        'client_secret' => env('GOOGLE_CLIENT_SECRET'),
+        'refresh_token' => env('GOOGLE_REFRESH_TOKEN'),
     ],
 ];
