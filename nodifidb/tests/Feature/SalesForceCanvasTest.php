@@ -24,8 +24,6 @@ class SalesForceCanvasTest extends TenantedTestCase
     /** @test */
     public function it_requires_the_consumer_secret_to_be_set()
     {
-        tenant()->deleteKey('salesforce');
-
         $this
             ->postJson(route('authorise-salesforce-canvas'))
             ->assertStatus(500);

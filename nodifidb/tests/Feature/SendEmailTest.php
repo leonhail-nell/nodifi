@@ -101,7 +101,7 @@ class SendEmailTest extends TenantedTestCase
             return $mail->hasTo('michael.dyrynda@nodifi.com.au')
                 && $mail->data->template === 'emails/templates/users/welcome'
                 && $mail->data->subject === 'Welcome!'
-                && $mail->data->body['tenant'] === 'Nodifi'
+                && $mail->data->body['tenant'] === 'Nodifi Testing Tenant'
                 && $mail->data->body['url'] === 'https://nodifi.nodifi.test';
         });
     }
@@ -158,7 +158,7 @@ class SendEmailTest extends TenantedTestCase
                 && $mail->data->subject === 'Password Setup'
                 && $mail->data->body['token'] === 'reset-token'
                 && $mail->data->body['url'] === 'https://resetpasswo.rd'
-                && $mail->data->body['tenant'] === 'Nodifi'
+                && $mail->data->body['tenant'] === 'Nodifi Testing Tenant'
                 && $mail->data->body['user-details']['username'] === $user->username
                 && $mail->data->body['user-details']['email'] === $user->email;
         });
@@ -191,7 +191,7 @@ class SendEmailTest extends TenantedTestCase
                 && $mail->hasBcc('websupport@nodifi.com.au')
                 && ! is_null($mail->data->body['token'])
                 && $mail->data->body['guid'] === $application->guid
-                && $mail->data->body['tenant'] === 'Nodifi'
+                && $mail->data->body['tenant'] === 'Nodifi Testing Tenant'
                 && $mail->data->body['applicant-details']['email'] === $user->email
                 && $mail->data->body['applicant-details']['username'] === $user->username;
         });
@@ -220,7 +220,7 @@ class SendEmailTest extends TenantedTestCase
 
         Mail::assertSent(SendMail::class, function (SendMail $mail) use ($application, $applicant, $person) {
             return $mail->hasTo('michael.dyrynda@nodifi.com.au')
-                && $mail->data->body['tenant'] === 'Nodifi'
+                && $mail->data->body['tenant'] === 'Nodifi Testing Tenant'
                 && $mail->data->body['applicant']['name'] === "{$person->first_name} {$person->middle_name} {$person->last_name}"
                 && $mail->data->body['applicant']['username'] === $applicant->username
                 && $mail->data->body['applicant']['email'] === $applicant->email
@@ -245,7 +245,7 @@ class SendEmailTest extends TenantedTestCase
 
         Mail::assertSent(SendMail::class, function (SendMail $mail) use ($application) {
             return $mail->hasTo('michael.dyrynda@nodifi.com.au')
-                && $mail->data->body['tenant'] === 'Nodifi'
+                && $mail->data->body['tenant'] === 'Nodifi Testing Tenant'
                 && $mail->data->body['applicant']['name'] === 'Guest User'
                 && $mail->data->body['applicant']['username'] === 'N/A'
                 && $mail->data->body['applicant']['email'] === 'N/A'

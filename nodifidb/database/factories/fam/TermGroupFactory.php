@@ -11,3 +11,11 @@ $factory->define(TermGroup::class, function (Faker $faker) {
         'description' => $faker->sentence(),
     ];
 });
+
+$factory->state(TermGroup::class, 'without-source', function (Faker $faker) {
+    return [
+        'slug' => $faker->slug(),
+        'description' => $faker->sentence(),
+        'source' => null,
+    ];
+});

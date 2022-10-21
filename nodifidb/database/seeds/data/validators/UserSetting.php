@@ -157,6 +157,7 @@ return [
         'data' => [
             'rule' => 'integer',
         ],
+        
     ],
     [
         'id' => '14',
@@ -181,5 +182,109 @@ return [
         'data' => [
             'rule' => 'nullable',
         ],
+    ],
+    [
+        'id' => '16',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '42-12', // can_select_application
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'integer',
+        ],
+        
+    ],
+    [
+        'id' => '17',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '42-13', // can_select_quote
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'integer',
+        ],
+        
+    ],
+    [
+        'id' => '18',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '42-14', // can_select_tnf
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'integer',
+        ],
+        
+    ],
+    [
+        'id' => '19',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '42-15', // can_select_scenario
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'integer',
+        ],
+        
+    ],
+    [
+        'id' => '20',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '42-16', // can_select_app_consumer_asset
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'integer',
+        ],
+        
+    ],
+    [
+        'id' => '21',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '42-17', // can_select_app_consumer_personal
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'integer',
+        ],
+        
+    ],
+    [
+        'id' => '22',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '42-18', // can_select_app_commercial_asset
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'integer',
+        ],
+        
+    ],
+    [
+        'id' => '23',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '42-19', // can_select_app_commercial_funding
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'integer',
+        ],
+        
     ],
 ];

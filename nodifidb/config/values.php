@@ -785,7 +785,7 @@ return [
                 'RetailConsumer',
                 'Superannuation',
                 'Technology',
-                'Other Industry',
+                'Other',
             ],
             'occupation' => [
                 'AccountantFinancialAnalyst',
@@ -822,7 +822,7 @@ return [
                 'SystemsAnalystProgrammer',
                 'TeacherEducator',
                 'TeamLeaderSupervisor',
-                'Other Occupation',
+                'Other',
             ],
             'customer_reason' => [
                 'LowerMonthlyPayment',
