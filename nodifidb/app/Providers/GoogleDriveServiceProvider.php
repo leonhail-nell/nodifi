@@ -3,12 +3,11 @@
 namespace App\Providers;
 
 use Google\Client;
-use Illuminate\Contracts\Support\DeferrableProvider;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Arr;
 use Illuminate\Support\ServiceProvider;
 
-class GoogleDriveServiceProvider extends ServiceProvider implements DeferrableProvider
+class GoogleDriveServiceProvider extends ServiceProvider
 {
     public function register()
     {
