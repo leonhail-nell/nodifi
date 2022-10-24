@@ -1,0 +1,52 @@
+<?php
+
+namespace Tests\Features\Lenders\Responses\RunQuote;
+
+use App\Nodifi\Lenders\DataTransferObjects\RunQuote\ActualPayment;
+use App\Nodifi\Lenders\DataTransferObjects\RunQuote\SocietyOne;
+use App\Nodifi\Lenders\DataTransferObjects\RunQuoteResponse;
+use Tests\Concerns\HasPayloads;
+use Tests\TestCase;
+
+/**
+ * @group Lenders
+ * @group RunQuote
+ * @group RunQuoteResponses
+ */
+class SocietyOneTest extends TestCase
+{
+    use HasPayloads;
+
+    /** @test */
+    public function it_transforms_run_quote_request_from_society_one()
+    {
+        $dto = RunQuoteResponse::fromSocietyOne(
+            $this->fixture('payloads/lender-integrations/requests/run-quote-request-response-society-one')
+        );
+
+        $this->assertInstanceOf(RunQuoteResponse::class, $dto);
+        $this->assertInstanceOf(SocietyOne::class, $dto);
+
+        $this->assertSame('Society One', $dto->name);
+        $this->assertSame('lender-logo-society', $dto->logoClass);
+        $this->assertEqualsCanonicalizing([
+            'Please check with lender.',
+        ], $dto->supportingDocs);
+        $this->assertTrue($dto->quotable);
+
+        $this->assertInstanceOf(ActualPayment::class, $dto->actualPayment);
+        $this->assertSame(0.00, $dto->actualPayment->baseRate);
+        $this->assertSame(11.99, $dto->actualPayment->customerRate);
+        $this->assertSame(60, $dto->actualPayment->termInMonths);
+        $this->assertSame(476.47, $dto->actualPayment->monthlyPayment);
+        $this->assertSame(0.00, $dto->actualPayment->commissionIncGst);
+        $this->assertSame(0.00, $dto->actualPayment->bankFees);
+        $this->assertSame(300.00, $dto->actualPayment->brokerFee);
+        $this->assertSame(16100.00, $dto->actualPayment->naf);
+        $this->assertSame(0.00, $dto->actualPayment->balloon);
+        $this->assertSame(0.00, $dto->actualPayment->accountFee);
+        $this->assertSame(25.41, $dto->actualPayment->comparisonRate);
+
+        $this->assertNull($dto->variables);
+    }
+}

@@ -1,0 +1,16 @@
+{
+    "data": {
+        "partner_id": "CS",
+        "score": 900,
+        "interest_rate": 6.75,
+        "comparison_rate": 6.75,
+        "total_amount_inc_fees": "20000.00",
+        "application_fee": "0.00",
+        "debit_fee": "0.00",
+        "repayment_frequency": "fortnightly",
+        "repayment_amount": "137.95",
+        "repayments_count": 182,
+        "loan_term": 84,
+        "pcr_id": "cs-pF4LwdepbvaFbmBzmUCsICXIvtf22ipnDG4Hqnx3Lzfne6KHPaHoikKVUliC"
+    }
+}

@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset;
 
+use App\Nodifi\Support\NormalisePaymentFrequency;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\IncomeSituation;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
@@ -12,15 +13,11 @@ use App\Nodifi\Lixi\Enum\IncomeStatusOnOrBeforeSettlement;
 use App\Nodifi\Lixi\Enum\RentalIncomeBasis;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\LixiDataTransferObject;
-use App\Nodifi\Lixi\Resources\Concerns\NormalisesPaymentFrequency;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Date;
 
 class RentalIncome extends LixiDataTransferObject
 {
-    use NormalisesPaymentFrequency {
-        toMonthly as baseToMonthly;
-    }
     use ParsesDates;
     use Sequenced;
 
@@ -89,7 +86,7 @@ class RentalIncome extends LixiDataTransferObject
 
     public function toMonthly(): float
     {
-        return $this->baseToMonthly($this->frequency, $this->rentalAmount);
+        return NormalisePaymentFrequency::make($this->frequency, $this->rentalAmount)->toMonthly();
     }
 
     public function references(): array

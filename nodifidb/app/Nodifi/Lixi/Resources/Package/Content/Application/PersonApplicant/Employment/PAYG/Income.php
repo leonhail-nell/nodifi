@@ -2,17 +2,15 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\PAYG;
 
+use App\Nodifi\Support\NormalisePaymentFrequency;
 use App\Nodifi\Enum\Kinds\Income as IncomeKind;
 use App\Nodifi\Lixi\Enum\FrequencyShort;
 use App\Nodifi\Lixi\Enum\ProofCodePAYG;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\LixiDataTransferObject;
-use App\Nodifi\Lixi\Resources\Concerns\NormalisesPaymentFrequency;
 
 class Income extends LixiDataTransferObject
 {
-    use NormalisesPaymentFrequency;
-
     /** @var float|int|null */
     public $bonusAmount;
 
@@ -149,27 +147,27 @@ class Income extends LixiDataTransferObject
 
     public function netMonthlyBonus(): ?float
     {
-        return $this->toMonthly($this->bonusFrequency, $this->bonusAmount);
+        return NormalisePaymentFrequency::make($this->bonusFrequency, $this->bonusAmount)->toMonthly();
     }
 
     public function netMonthlyAmount(): ?float
     {
-        return $this->toMonthly($this->grossSalaryFrequency, $this->grossSalaryAmount);
+        return NormalisePaymentFrequency::make($this->grossSalaryFrequency, $this->grossSalaryAmount)->toMonthly();
     }
 
     public function netMonthlyCommission(): float
     {
-        return $this->toMonthly($this->commissionFrequency, $this->commissionAmount);
+        return NormalisePaymentFrequency::make($this->commissionFrequency, $this->commissionAmount)->toMonthly();
     }
 
     public function netMonthlyOvertime(): float
     {
-        return $this->toMonthly($this->grossRegularOvertimeFrequency, $this->grossRegularOvertimeAmount);
+        return NormalisePaymentFrequency::make($this->grossRegularOvertimeFrequency, $this->grossRegularOvertimeAmount)->toMonthly();
     }
 
     public function grossAnnualIncome(): float
     {
-        return $this->toAnnual($this->grossSalaryFrequency, $this->grossSalaryAmount);
+        return NormalisePaymentFrequency::make($this->grossSalaryFrequency, $this->grossSalaryAmount)->toAnnual();
     }
 
     public function netAnnualIncome(): float
@@ -192,6 +190,9 @@ class Income extends LixiDataTransferObject
             [$this->permanentAllowanceFrequency, $this->permanentAllowanceAmount],
         ])
             ->reject(fn ($allowance) => count(array_filter($allowance)) !== 2)
-            ->bcsum(fn ($allowance) => $this->toMonthly(...$allowance));
+            ->bcsum(fn ($allowance) => NormalisePaymentFrequency::make(
+                $allowance[0] ?? null,
+                $allowance[1] ?? null
+            )->toMonthly());
     }
 }

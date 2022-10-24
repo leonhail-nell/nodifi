@@ -1,0 +1,238 @@
+{
+    "quoteCreated": "2022-10-19T03:18:10.2414996Z",
+    "amountRequested": 30000.0,
+    "productQuotes": [
+        {
+            "productId": 8,
+            "name": "1 Year Loan",
+            "description": "Variable rate 1 year loan",
+            "term": 12,
+            "loanAmount": 31689.0,
+            "annualRate": 22.79,
+            "financierRate": 22.79,
+            "rateType": "Variable",
+            "repayment": 2977.97,
+            "repaymentFrequency": "Monthly",
+            "totalRepaid": 35735.64,
+            "effectiveRate": 33.75,
+            "asicComparisonRate": 26.91,
+            "upfrontFees": [
+                {
+                    "name": "Credit Assistance Fee",
+                    "amount": 699.0,
+                    "feeType": "CreditAssistanceFee"
+                },
+                {
+                    "name": "Brokerage",
+                    "amount": 990.0,
+                    "feeType": "Brokerage"
+                }
+            ],
+            "repaymentFees": [],
+            "balloonAmount": 0.0,
+            "balloonPercentage": 0.0,
+            "paymentSchedule": null,
+            "fullPaymentSchedule": null
+        },
+        {
+            "productId": 103,
+            "name": "2 Year Loan Product",
+            "description": "Variable rate 2 year loan.",
+            "term": 24,
+            "loanAmount": 31689.0,
+            "annualRate": 22.79,
+            "financierRate": 22.79,
+            "rateType": "Variable",
+            "repayment": 1656.36,
+            "repaymentFrequency": "Monthly",
+            "totalRepaid": 39752.64,
+            "effectiveRate": 28.7,
+            "asicComparisonRate": 26.91,
+            "upfrontFees": [
+                {
+                    "name": "Credit Assistance Fee",
+                    "amount": 699.0,
+                    "feeType": "CreditAssistanceFee"
+                },
+                {
+                    "name": "Brokerage",
+                    "amount": 990.0,
+                    "feeType": "Brokerage"
+                }
+            ],
+            "repaymentFees": [],
+            "balloonAmount": 0.0,
+            "balloonPercentage": 0.0,
+            "paymentSchedule": null,
+            "fullPaymentSchedule": null
+        },
+        {
+            "productId": 11,
+            "name": "3 Year Loan",
+            "description": "Fixed rate 3 year loan",
+            "term": 36,
+            "loanAmount": 31689.0,
+            "annualRate": 22.79,
+            "financierRate": 22.79,
+            "rateType": "Fixed",
+            "repayment": 1223.21,
+            "repaymentFrequency": "Monthly",
+            "totalRepaid": 44035.56,
+            "effectiveRate": 26.91,
+            "asicComparisonRate": 26.91,
+            "upfrontFees": [
+                {
+                    "name": "Credit Assistance Fee",
+                    "amount": 699.0,
+                    "feeType": "CreditAssistanceFee"
+                },
+                {
+                    "name": "Brokerage",
+                    "amount": 990.0,
+                    "feeType": "Brokerage"
+                }
+            ],
+            "repaymentFees": [],
+            "balloonAmount": 0.0,
+            "balloonPercentage": 0.0,
+            "paymentSchedule": null,
+            "fullPaymentSchedule": null
+        },
+        {
+            "productId": 12,
+            "name": "4 Year Loan",
+            "description": "Fixed rate 4 year loan",
+            "term": 48,
+            "loanAmount": 31689.0,
+            "annualRate": 22.79,
+            "financierRate": 22.79,
+            "rateType": "Fixed",
+            "repayment": 1012.04,
+            "repaymentFrequency": "Monthly",
+            "totalRepaid": 48577.92,
+            "effectiveRate": 26.05,
+            "asicComparisonRate": 25.49,
+            "upfrontFees": [
+                {
+                    "name": "Credit Assistance Fee",
+                    "amount": 699.0,
+                    "feeType": "CreditAssistanceFee"
+                },
+                {
+                    "name": "Brokerage",
+                    "amount": 990.0,
+                    "feeType": "Brokerage"
+                }
+            ],
+            "repaymentFees": [],
+            "balloonAmount": 0.0,
+            "balloonPercentage": 0.0,
+            "paymentSchedule": null,
+            "fullPaymentSchedule": null
+        },
+        {
+            "productId": 13,
+            "name": "5 Year Loan",
+            "description": "Fixed rate 5 year loan",
+            "term": 60,
+            "loanAmount": 31689.0,
+            "annualRate": 22.79,
+            "financierRate": 22.79,
+            "rateType": "Fixed",
+            "repayment": 889.51,
+            "repaymentFrequency": "Monthly",
+            "totalRepaid": 53370.60,
+            "effectiveRate": 25.49,
+            "asicComparisonRate": 25.49,
+            "upfrontFees": [
+                {
+                    "name": "Credit Assistance Fee",
+                    "amount": 699.0,
+                    "feeType": "CreditAssistanceFee"
+                },
+                {
+                    "name": "Brokerage",
+                    "amount": 990.0,
+                    "feeType": "Brokerage"
+                }
+            ],
+            "repaymentFees": [],
+            "balloonAmount": 0.0,
+            "balloonPercentage": 0.0,
+            "paymentSchedule": null,
+            "fullPaymentSchedule": null
+        },
+        {
+            "productId": 60,
+            "name": "Warehouse Loan 72 Month Personal and Renewable",
+            "description": "72 Month Personal and Renewable Warehouse Loan",
+            "term": 72,
+            "loanAmount": 31689.0,
+            "annualRate": 23.29,
+            "financierRate": 23.29,
+            "rateType": "Fixed",
+            "repayment": 820.67,
+            "repaymentFrequency": "Monthly",
+            "totalRepaid": 59088.24,
+            "effectiveRate": 25.65,
+            "asicComparisonRate": 26.05,
+            "upfrontFees": [
+                {
+                    "name": "Credit Assistance Fee",
+                    "amount": 699.0,
+                    "feeType": "CreditAssistanceFee"
+                },
+                {
+                    "name": "Brokerage",
+                    "amount": 990.0,
+                    "feeType": "Brokerage"
+                }
+            ],
+            "repaymentFees": [],
+            "balloonAmount": 0.0,
+            "balloonPercentage": 0.0,
+            "paymentSchedule": null,
+            "fullPaymentSchedule": null
+        },
+        {
+            "productId": 62,
+            "name": "Warehouse Loan 84 Month Personal and Renewable",
+            "description": "84 Month Personal and Renewable Warehouse Loan",
+            "term": 84,
+            "loanAmount": 31689.0,
+            "annualRate": 23.29,
+            "financierRate": 23.29,
+            "rateType": "Fixed",
+            "repayment": 767.78,
+            "repaymentFrequency": "Monthly",
+            "totalRepaid": 64493.52,
+            "effectiveRate": 25.41,
+            "asicComparisonRate": 26.05,
+            "upfrontFees": [
+                {
+                    "name": "Credit Assistance Fee",
+                    "amount": 699.0,
+                    "feeType": "CreditAssistanceFee"
+                },
+                {
+                    "name": "Brokerage",
+                    "amount": 990.0,
+                    "feeType": "Brokerage"
+                }
+            ],
+            "repaymentFees": [],
+            "balloonAmount": 0.0,
+            "balloonPercentage": 0.0,
+            "paymentSchedule": null,
+            "fullPaymentSchedule": null
+        }
+    ],
+    "additionalInformation": {
+        "brokerage": "990",
+        "AppRequiresFSRConsideration": "true",
+        "vehiclepurchaseprice": "30000",
+        "isCaravanBroker": "True",
+        "canUseFlex": "false",
+        "canUseAutoPremiumBucket": "true"
+    }
+}
