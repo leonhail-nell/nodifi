@@ -87,6 +87,7 @@ abstract class TenantedTestCase extends TestCase
             } catch (TenantDoesNotExistException $e) {
                 TenantDatabaseState::$tenant = $this->createTenant([
                     'id' => TenantDatabaseState::UNIVERSAL_TENANT_ID,
+                    'name' => 'Nodifi Testing Tenant',
                 ]);
             }
         }

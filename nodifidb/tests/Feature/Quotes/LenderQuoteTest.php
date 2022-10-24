@@ -4,6 +4,8 @@ namespace Tests\Feature\Quotes;
 
 use GuzzleHttp\Psr7\Response;
 use Illuminate\Foundation\Testing\TestResponse;
+use Sammyjo20\Saloon\Http\MockResponse;
+use Sammyjo20\SaloonLaravel\Facades\Saloon;
 use Tests\Concerns\FactoryHelpers;
 use Tests\Concerns\MocksGuzzle;
 use Tests\TenantedTestCase;
@@ -16,6 +18,8 @@ use Tests\TenantedTestCase;
  * @link https://uat-partner-api.societyone.com.au/api-docs/index.html#/Broker/getRateEstimate Society One docs - getRateEstimate
  * @link https://documenter.getpostman.com/view/13117721/Tz5iB21u#73d24239-e973-4fea-bcaf-f7f6284c5999 Now Finance docs - getCustomerRate
  * @link https://api.ratesetter.com.au/integrationguide/personalLoan#/paths/~1FinanceQuote~1application~1quote/post Plenti docs - FinanceQuote/application/quote
+ *
+ * @group Lenders
  */
 class LenderQuoteTest extends TenantedTestCase
 {
@@ -27,6 +31,10 @@ class LenderQuoteTest extends TenantedTestCase
      */
     public function it_runs_a_quote(string $lender, string $response, array $assertions)
     {
+        Saloon::fake([
+            MockResponse::make($this->fixture($response), 200),
+        ]);
+
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->state('consumer-individual')->create();
 
@@ -86,7 +94,7 @@ class LenderQuoteTest extends TenantedTestCase
             'base-rate' => 0,
             'customer-rate' => 11.99,
             'term-in-months' => 36,
-            'monthly-payment' => 897.22,
+            'monthly-payment' => 1943.98,
             'bank-fees' => 0,
             'broker-fee' => 300,
             'naf' => 32300,
@@ -97,10 +105,10 @@ class LenderQuoteTest extends TenantedTestCase
             'base-rate' => 0,
             'customer-rate' => 11.99,
             'term-in-months' => 36,
-            'monthly-payment' => 934.7216666666667,
+            'monthly-payment' => 934.72,
             'bank-fees' => 0,
-            'broker-fee' => '1650.00',
-            'naf' => '33650.00',
+            'broker-fee' => 1650,
+            'naf' => 33650,
             'account-fee' => 0,
         ]];
 

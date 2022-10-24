@@ -9,6 +9,6 @@ use Faker\Generator as Faker;
 $factory->define(LenderQuoteAlgorithm::class, function (Faker $faker) {
     return [
         'lender_id' => factory(Lender::class),
-        'slug' => 'nod-asset-'.$faker->unique()->slug
+        'slug' => 'nod-asset-'.$faker->unique()->slug()
     ];
 });

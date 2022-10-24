@@ -8,11 +8,11 @@ use Tests\Concerns\FactoryHelpers;
 
 $factory->define(Reference::class, function (Faker $faker) {
     return [
-        'name'          => $faker->name,
-        'business_name' => $faker->name,
-        'email'         => $faker->email,
+        'name'          => $faker->name(),
+        'business_name' => $faker->name(),
+        'email'         => $faker->email(),
         'is_business'   => $faker->randomElement(config('values.boolean')),
-        'phone'         => $faker->phoneNumber,
+        'phone'         => $faker->phoneNumber(),
         'date'          => $faker->date(),
         'relationship'  => $faker->randomElement(config('values.relationships')),
     ];

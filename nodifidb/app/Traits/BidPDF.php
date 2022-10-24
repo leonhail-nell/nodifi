@@ -6,6 +6,7 @@ use App\Http\Controllers\SalesforceDataController;
 use App\Http\Helpers\BidPDFHelpers as Helpers;
 use App\Http\Helpers\SalesforceApi\SalesforceException;
 use Exception;
+use Illuminate\Support\Facades\App;
 
 trait BidPDF
 {
@@ -373,7 +374,7 @@ trait BidPDF
         $user = $application->owner()->first();
 
         try {
-            $salesforce = new SalesforceDataController();
+            $salesforce = App::make(SalesforceDataController::class);
 
             $broker = $salesforce::fetchBrokerContactById($user->username);
             $brokerId = $broker[0]->Id;
@@ -386,7 +387,7 @@ trait BidPDF
 
     public static function getBrokerDetails($application)
     {
-        $salesforce = new SalesforceDataController();
+        $salesforce = App::make(SalesforceDataController::class);
         $brokerId = self::getBrokerId($application);
 
         $brokerData = $salesforce->fetchReferralCompanyContactById($brokerId);
@@ -466,7 +467,7 @@ trait BidPDF
 
         $return_data['Client Name'] = implode(' and ', $clients);
 
-        $salesforce = new SalesforceDataController();
+        $salesforce = App::make(SalesforceDataController::class);
         $brokerId = self::getBrokerId($application);
 
         $brokerData = $salesforce->fetchReferralCompanyContactById($brokerId);

@@ -38,11 +38,112 @@ class FakeSalesforceController extends SalesforcePush
         return 'fake-case-number';
     }
 
+    public static function fetchOppNumber()
+    {
+        return 'fake-opp-number';
+    }
+
     public static function fetchCase($data)
     {
     }
 
     public static function fetchLead($data)
     {
+    }
+
+    public static function fetchOpportunity($data)
+    {
+    }
+
+    public static function fetchBrokerContactById(string $username): array
+    {
+        return [
+            (object) [
+                'Id' => 420,
+                'Contact_Email1__c' => "{$username}@nodifi.test",
+                'Partner_Name__c' => 'Testy Test',
+                'Contact_First_Name__c' => 'Testy',
+                'Contact_Last_Name__c' => 'Test',
+                'Contact_Mobile1__c' => '0400000000',
+                'Nodifi_Tenancy__c' => 'Nodifi Test',
+                'Nodifi_User_Role__c' => 'Tester',
+                'Partner__c' => 'Nodifi Partner',
+                'Associated_Account__c' => 'Nodifi Associate',
+                'Active__c' => 1,
+                'Partner_Contact_Reference_Number1__c' => 'TEST123',
+                'Credit_Rep_or_Employee__c' => null,
+                'ACR_Number__c' => null,
+                'Relationship_Type__c' => null,
+            ],
+        ];
+    }
+
+    public static function fetchReferralCompanyContactById(int $id): array
+    {
+        return [
+            (object) [
+                'Id' => $id,
+                'Contact_Email1__c' => "{$id}.company@nodifi.test",
+                'Partner_Name__c' => 'Test Company',
+                'Contact_First_Name__c' => 'Test',
+                'Contact_Last_Name__c' => 'Company-Contact',
+                'Contact_Mobile1__c' => '0400000000',
+                'Nodifi_Tenancy__c' => 'Nodifi Test',
+                'Nodifi_User_Role__c' => 'Tester',
+                'Partner__c' => 'Nodifi Partner',
+                'Associated_Account__c' => 'Nodifi Associate',
+                'Active__c' => 1,
+                'Partner_Contact_Reference_Number1__c' => 'TEST123',
+                'Credit_Rep_or_Employee__c' => null,
+                'ACR_Number__c' => null,
+                'Relationship_Type__c' => null,
+            ],
+        ];
+    }
+
+    public static function fetchAccountById($sf_account_name_id): array
+    {
+        return [
+            (object) [
+                'Name' => 'Testy Test',
+                'FirstName' => 'Testy',
+                'LastName' => 'Test',
+            ],
+        ];
+    }
+
+    public static function fetchPartnerById($partner_id): array
+    {
+        return [
+            (object) [
+                'Id' => $partner_id,
+                'Name' => 'Test Partner',
+                'Legal_Entity_Name__c' => 'Test Partner Pty Ltd',
+                'Full_Address__c' => '1/262 Marion Road, Netley SA 5037',
+                'Credit_Authority_Type__c' => 'Yes',
+                'Credit_Authority_Number__c' => 'CAN123',
+                'Partner_ABN1__c' => '12345678901',
+                'Licensee__c' => 'Yes',
+                'Licensee_Name__c' => 'Test Partner',
+                'Licensee_Full_Address__c' => '1/262 Marion Road, Netley SA 5037',
+                'Licensee_ACL__c' => 'Test License Number',
+                'Licensee_ABN__c' => null,
+                'Licensee_Email__c' => null,
+                'BrandingColour_Primary__c' => null,
+                'LogoURL__c' => null,
+            ],
+        ];
+    }
+
+    public function __call($name, $arguments)
+    {
+        return [
+            new class {
+                public function __get($name)
+                {
+                    return '';
+                }
+            },
+        ];
     }
 }

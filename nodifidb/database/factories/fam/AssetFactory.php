@@ -10,8 +10,8 @@ use Tests\Concerns\FactoryHelpers;
 $factory->define(Asset::class, function (Faker $faker) {
     return [
         'asset_description'     => $faker->text(100),
-        'asset_value'           => $faker->randomFloat,
-        'bank_account_name'     => $faker->name,
+        'asset_value'           => $faker->randomFloat(),
+        'bank_account_name'     => $faker->name(),
         'bank_account_number'   => $faker->bankAccountNumber,
         'bsb_number'            => $faker->bankAccountNumber,
         'being_refinanced'      => $faker->randomElement(config('values.boolean')),
@@ -19,9 +19,9 @@ $factory->define(Asset::class, function (Faker $faker) {
         'covered_by_insurance'  => $faker->randomElement(config('values.boolean')),
         'description_other'     => $faker->text(100),
         'financial_institution' => 'Westpac',
-        'make'                  => $faker->monthName,
+        'make'                  => $faker->monthName(),
         'model'                 => $faker->year(),
-        'other_institution'     => $faker->name,
+        'other_institution'     => $faker->name(),
         'year_of_manufacture'   => $faker->year(),
     ];
 });

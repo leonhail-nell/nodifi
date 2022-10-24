@@ -33,4 +33,5 @@ namespace App\Nodifi\Enum\Values;
  */
 class PersonalLoanReason extends Value
 {
+    //
 }

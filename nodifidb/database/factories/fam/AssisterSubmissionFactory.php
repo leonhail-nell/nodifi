@@ -12,7 +12,7 @@ $factory->define(AssisterSubmission::class, function (Faker $faker) {
     return [
         'application_id' => factory(Application::class),
         'active' => $faker->randomElement([0, 1]),
-        'external_reference' => $faker->uuid,
+        'external_reference' => $faker->uuid(),
         'assister_id' => factory(Assister::class),
     ];
 });

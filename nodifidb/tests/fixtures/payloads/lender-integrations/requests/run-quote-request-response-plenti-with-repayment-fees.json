@@ -1,0 +1,34 @@
+{
+    "quoteCreated": "2022-10-19T23:04:15Z",
+    "amountRequested": 10000,
+    "productQuotes": [
+        {
+            "productId": 6,
+            "name": "6 Month Loan",
+            "description": "Variable rate 6 month loan",
+            "term": 6,
+            "loanAmount": 10189.5,
+            "annualRate": 3.28,
+            "rateType": "Fixed",
+            "repayment": 1755.78,
+            "repaymentFrequency": "Monthly",
+            "totalRepaid": 10534.69,
+            "effectiveRate": 3.34,
+            "asicComparisonRate": 3.14,
+            "upfrontFees": [
+                {
+                    "name": "Credit Assistance Fee",
+                    "amount": 100,
+                    "feeType": "CreditAssistanceFee"
+                }
+            ],
+            "repaymentFees": [
+                {
+                    "name": "Credit Assistance Fee",
+                    "amount": 100,
+                    "feeType": "CreditAssistanceFee"
+                }
+            ]
+        }
+    ]
+}

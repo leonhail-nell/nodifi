@@ -1,0 +1,156 @@
+<?php
+
+namespace Tests\Features\Lenders\Responses\RunQuote;
+
+use App\Nodifi\Lenders\DataTransferObjects\RunQuote\ActualPayment;
+use App\Nodifi\Lenders\DataTransferObjects\RunQuote\Plenti;
+use App\Nodifi\Lenders\DataTransferObjects\RunQuote\Variables;
+use App\Nodifi\Lenders\DataTransferObjects\RunQuoteResponse;
+use Tests\Concerns\HasPayloads;
+use Tests\TestCase;
+
+/**
+ * @group Lenders
+ * @group RunQuote
+ * @group RunQuoteResponses
+ */
+class PlentiTest extends TestCase
+{
+    use HasPayloads;
+
+    /**
+     * @test
+     * @dataProvider transformsRunQuoteRequestFromPlentiProvider
+     */
+    public function it_transforms_run_quote_request_from_plenti($fixture, $term, $expected)
+    {
+        $dto = RunQuoteResponse::fromPlenti($this->fixture($fixture), [
+            'term' => $term,
+        ]);
+
+        $this->assertInstanceOf(RunQuoteResponse::class, $dto);
+        $this->assertInstanceOf(Plenti::class, $dto);
+
+        $this->assertSame('Plenti', $dto->name);
+        $this->assertSame('lender-logo-plenti', $dto->logoClass);
+        $this->assertEqualsCanonicalizing([
+            'Please check with lender.',
+        ], $dto->supportingDocs);
+        $this->assertTrue($dto->quotable);
+
+        $this->assertInstanceOf(ActualPayment::class, $dto->actualPayment);
+        $this->assertEquals($expected['baseRate'], $dto->actualPayment->baseRate);
+        $this->assertEquals($expected['customerRate'], $dto->actualPayment->customerRate);
+        $this->assertEquals($expected['termInMonths'], $dto->actualPayment->termInMonths);
+        $this->assertEquals($expected['monthlyPayment'], $dto->actualPayment->monthlyPayment);
+        $this->assertEquals($expected['commissionIncGst'], $dto->actualPayment->commissionIncGst);
+        $this->assertEquals($expected['bankFees'], $dto->actualPayment->bankFees);
+        $this->assertEquals($expected['brokerFee'], $dto->actualPayment->brokerFee);
+        $this->assertEquals($expected['naf'], $dto->actualPayment->naf);
+        $this->assertEquals($expected['balloon'], $dto->actualPayment->balloon);
+        $this->assertEquals($expected['accountFee'], $dto->actualPayment->accountFee);
+        $this->assertEquals($expected['comparisonRate'], $dto->actualPayment->comparisonRate);
+
+        $this->assertInstanceOf(Variables::class, $dto->variables);
+        $this->assertEquals($expected['monthlyAccountFee'], $dto->variables->monthlyAccountFee);
+        $this->assertEquals($expected['setupRiskFee'], $dto->variables->setupRiskFee);
+        $this->assertEquals($expected['ppsr'], $dto->variables->ppsr);
+    }
+
+    /**
+     * @test
+     */
+    public function it_transforms_run_quote_request_from_plenti_with_bad_term()
+    {
+        $dto = RunQuoteResponse::fromPlenti(
+            $this->fixture('payloads/lender-integrations/requests/run-quote-request-response-plenti'),
+            ['term' => 1]
+        );
+
+        $this->assertInstanceOf(RunQuoteResponse::class, $dto);
+        $this->assertInstanceOf(Plenti::class, $dto);
+        $this->assertNull($dto->actualPayment);
+        $this->assertFalse($dto->quotable);
+    }
+
+    /**
+     * @test
+     */
+    public function it_transforms_run_quote_request_from_plenti_with_missing_term()
+    {
+        $dto = RunQuoteResponse::fromPlenti(
+            $this->fixture('payloads/lender-integrations/requests/run-quote-request-response-plenti')
+        );
+
+        $this->assertInstanceOf(RunQuoteResponse::class, $dto);
+        $this->assertInstanceOf(Plenti::class, $dto);
+        $this->assertNull($dto->actualPayment);
+        $this->assertFalse($dto->quotable);
+    }
+
+    public function transformsRunQuoteRequestFromPlentiProvider(): iterable
+    {
+        yield [
+            'payloads/lender-integrations/requests/run-quote-request-response-plenti',
+            48,
+            [
+                'baseRate' => 22.79,
+                'customerRate' => 22.79,
+                'termInMonths' => 48,
+                'monthlyPayment' => 1012.04,
+                'commissionIncGst' => 600.00,
+                'bankFees' => 699.00,
+                'brokerFee' => 990.00,
+                'naf' => 31689.00,
+                'balloon' => 0.00,
+                'accountFee' => 0.00,
+                'comparisonRate' => 22.79,
+                'monthlyAccountFee' => 0.00,
+                'setupRiskFee' => 0.00,
+                'ppsr' => 0.00,
+            ],
+        ];
+
+        yield [
+            'payloads/lender-integrations/requests/run-quote-request-response-plenti',
+            84,
+            [
+                'baseRate' => 23.29,
+                'customerRate' => 23.29,
+                'termInMonths' => 84,
+                'monthlyPayment' => 767.78,
+                'commissionIncGst' => 600.00,
+                'bankFees' => 699.00,
+                'brokerFee' => 990.00,
+                'naf' => 31689.00,
+                'balloon' => 0.00,
+                'accountFee' => 0.00,
+                'comparisonRate' => 23.29,
+                'monthlyAccountFee' => 0.00,
+                'setupRiskFee' => 0.00,
+                'ppsr' => 0.00,
+            ],
+        ];
+
+        yield [
+            'payloads/lender-integrations/requests/run-quote-request-response-plenti-with-repayment-fees',
+            6,
+            [
+                'baseRate' => 0.00,
+                'customerRate' => 3.28,
+                'termInMonths' => 6,
+                'monthlyPayment' => 1755.78,
+                'commissionIncGst' => 201.79,
+                'bankFees' => 100.00,
+                'brokerFee' => 0.00,
+                'naf' => 10189.5,
+                'balloon' => 0.00,
+                'accountFee' => 100.00,
+                'comparisonRate' => 11.52,
+                'monthlyAccountFee' => 100.00,
+                'setupRiskFee' => 0.00,
+                'ppsr' => 0.00,
+            ],
+        ];
+    }
+}

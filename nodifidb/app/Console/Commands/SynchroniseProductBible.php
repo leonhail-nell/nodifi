@@ -5,6 +5,7 @@ namespace App\Console\Commands;
 use App\Jobs\ParseProductBible;
 use App\Models\Central\Lender;
 use App\Nodifi\BrokerBible\Parser;
+use Google\Client as GoogleClient;
 use GuzzleHttp\Client;
 use Illuminate\Console\Command;
 use Illuminate\Support\Arr;
@@ -24,15 +25,15 @@ class SynchroniseProductBible extends Command
 
     protected string $document;
 
-    public function handle(): int
+    public function handle(GoogleClient $client): int
     {
         if (! $this->validate()) {
             return 1;
         }
 
-        $this->token = Arr::get(App::make('google.client.broker_bible')->getAccessToken(), 'access_token');
+        $this->token = Arr::get($client->getAccessToken(), 'access_token');
 
-        $this->document = config('product-bible.document_id');
+        $this->document = config('google.product_bible.document_id');
 
         $this
             ->sheets()
@@ -54,7 +55,7 @@ class SynchroniseProductBible extends Command
 
     protected function sheets(): Collection
     {
-        return collect(config('product-bible.sheets'))
+        return collect(config('google.product_bible.sheets'))
             ->map(fn (array $config) => array_merge(Arr::only($config, 'type'), [
                 'path' => "bible-{$config['type']}.csv",
                 'source' => "https://docs.google.com/spreadsheets/d/{$this->document}/export?format=csv&gid={$config['id']}",
@@ -83,7 +84,7 @@ class SynchroniseProductBible extends Command
 
     private function validate(): bool
     {
-        $validator = Validator::make(config('product-bible'), [
+        $validator = Validator::make(config('google.product_bible'), [
             'document_id' => [
                 'required',
             ],

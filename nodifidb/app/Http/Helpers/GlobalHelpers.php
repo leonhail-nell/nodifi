@@ -1,5 +1,6 @@
 <?php
 
+use App\Nodifi\Enum\Values\Assister;
 use GuzzleHttp\Psr7\Utils;
 use Illuminate\Support\Arr;
 
@@ -152,5 +153,13 @@ if (! function_exists('array_of')) {
     function array_of(string $type, ?array $array = []): array
     {
         return array_map(fn ($value) => new $type($value), array_of_arrays($array));
+    }
+}
+
+if (! function_exists('getDefaultAssister')) {
+    function getDefaultAssister()
+    {
+       $tenant = str_replace(' ', '', strtolower(getCurrentTenant()));
+       return Assister::tryFrom(config("tenants.$tenant.assisters.default"));
     }
 }

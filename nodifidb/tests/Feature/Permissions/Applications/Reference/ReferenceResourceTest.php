@@ -2,9 +2,11 @@
 
 namespace Tests\Feature\Permissions\Applications\Reference;
 
+use App\Models\Application\Assister;
 use App\User;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Illuminate\Http\Response;
+use Illuminate\Support\Arr;
 use Laravel\Passport\Passport;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\FactoryHelpers;
@@ -44,7 +46,11 @@ abstract class ReferenceResourceTest extends TenantedTestCase
      */
     public function can_read_a_reference_resource(string $resource)
     {
-        $record = FactoryHelpers::factory($resource)->create();
+        if ($resource != 'assisters') {
+            $record = FactoryHelpers::factory($resource)->create();
+        } else {
+            $record = Assister::slug(Arr::random(config('values.assisters')));
+        }
 
         $this
             ->withResourceType($resource)

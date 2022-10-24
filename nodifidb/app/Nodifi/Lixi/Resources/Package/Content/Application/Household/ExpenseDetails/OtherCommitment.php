@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\Household\ExpenseDetails;
 
+use App\Nodifi\Support\NormalisePaymentFrequency;
 use App\Nodifi\Enum\Values\ExpenseGroup;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
@@ -11,16 +12,12 @@ use App\Nodifi\Lixi\Enum\FrequencyFull;
 use App\Nodifi\Lixi\Enum\OtherCommitmentCategory;
 use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Concerns\HasOwners;
-use App\Nodifi\Lixi\Resources\Concerns\NormalisesPaymentFrequency;
 use App\Nodifi\Lixi\Resources\Types\PercentOwned;
 use Illuminate\Support\Carbon;
 
 class OtherCommitment extends LixiDataTransferObject
 {
     use HasOwners;
-    use NormalisesPaymentFrequency {
-        toMonthly as baseToMonthly;
-    }
     use ParsesDates;
     use Sequenced;
     use UniquelyIdentified;
@@ -65,7 +62,7 @@ class OtherCommitment extends LixiDataTransferObject
 
     public function toMonthly(): float
     {
-        return $this->baseToMonthly($this->frequency, $this->amount);
+        return NormalisePaymentFrequency::make($this->frequency, $this->amount)->toMonthly();
     }
 
     public function isAccommodation(): bool

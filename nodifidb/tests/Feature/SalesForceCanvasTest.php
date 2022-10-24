@@ -5,13 +5,18 @@ namespace Tests\Feature;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Application;
 use App\Models\Application\Occupancy;
+use App\Nodifi\Encryption\Encrypter;
 use Illuminate\Foundation\Testing\TestResponse;
-use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Str;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
+/**
+ * @group SalesforceCanvas
+ */
 class SalesForceCanvasTest extends TenantedTestCase
 {
     use AuthenticatesApiUsers;
@@ -19,20 +24,17 @@ class SalesForceCanvasTest extends TenantedTestCase
     /** @test */
     public function it_requires_the_consumer_secret_to_be_set()
     {
-        Config::set(['salesforce.canvas.consumer_secret' => '']);
-
         $this
-            ->post(route('authorise-salesforce-canvas'))
+            ->postJson(route('authorise-salesforce-canvas'))
             ->assertStatus(500);
     }
 
     /** @test */
     public function it_requires_the_signed_request_be_present_in_the_payload()
     {
-        Config::set(['salesforce.canvas.consumer_secret' => 'some-secret']);
-
         $this
-            ->post(route('authorise-salesforce-canvas'), [
+            ->withSalesforceSecret('super-secret')
+            ->postJson(route('authorise-salesforce-canvas'), [
                 'signed_request' => '',
             ])
             ->assertStatus(401);
@@ -41,10 +43,9 @@ class SalesForceCanvasTest extends TenantedTestCase
     /** @test */
     public function it_does_not_authorise_an_invalid_signed_request()
     {
-        Config::set(['salesforce.canvas.consumer_secret' => 'really-secret']);
-
         $this
-            ->post(route('authorise-salesforce-canvas', [
+            ->withSalesforceSecret('super-secret')
+            ->postJson(route('authorise-salesforce-canvas', [
                 'signed_request' => 'theSignatureIsMadeUpAndTheContextDoesntMatter',
             ]))
             ->assertStatus(400);
@@ -52,7 +53,7 @@ class SalesForceCanvasTest extends TenantedTestCase
         $payload = base64_encode(json_encode(['some-secret' => 'context']));
 
         $this
-            ->post(route('authorise-salesforce-canvas', [
+            ->postJson(route('authorise-salesforce-canvas', [
                 'signed_request' => "definitelyNotTheSignature.{$payload}",
             ]))
             ->assertStatus(401);
@@ -61,9 +62,8 @@ class SalesForceCanvasTest extends TenantedTestCase
     /** @test */
     public function it_requires_a_valid_request_context()
     {
-        Config::set(['salesforce.canvas.consumer_secret' => 'super-secret']);
-
         $this
+            ->withSalesforceSecret('super-secret')
             ->post(route('authorise-salesforce-canvas', [
                 'signed_request' => $this->signedContext(['some-secret' => 'context']),
             ]))
@@ -78,8 +78,6 @@ class SalesForceCanvasTest extends TenantedTestCase
     /** @test */
     public function it_authorises_a_validly_signed_request()
     {
-        Config::set(['salesforce.canvas.consumer_secret' => 'super-secret']);
-
         $this->createClient(null, true);
 
         $payload = $this->payload('salesforce-canvas-context', [
@@ -90,7 +88,8 @@ class SalesForceCanvasTest extends TenantedTestCase
         ]);
 
         $this
-            ->post(route('authorise-salesforce-canvas', [
+            ->withSalesforceSecret('super-secret')
+            ->postJson(route('authorise-salesforce-canvas', [
                 'signed_request' => $this->signedContext($payload),
             ]))
             ->tap(function (TestResponse $response) use ($application) {
@@ -108,8 +107,6 @@ class SalesForceCanvasTest extends TenantedTestCase
     /** @test */
     public function it_only_authorises_an_active_user()
     {
-        Config::set(['salesforce.canvas.consumer_secret' => 'super-secret']);
-
         $payload = $this->payload('salesforce-canvas-context', [
             'tenant' => 'some tenant',
             'username' => FactoryHelpers::factory('users')->state('inactive')->create()->username,
@@ -118,6 +115,7 @@ class SalesForceCanvasTest extends TenantedTestCase
         ]);
 
         $this
+            ->withSalesforceSecret('super-secret')
             ->post(route('authorise-salesforce-canvas', [
                 'signed_request' => $this->signedContext($payload),
             ]))
@@ -127,8 +125,6 @@ class SalesForceCanvasTest extends TenantedTestCase
     /** @test */
     public function it_only_authorises_an_active_user_flagged_by_salesforce()
     {
-        Config::set(['salesforce.canvas.consumer_secret' => 'super-secret']);
-
         $payload = $this->payload('salesforce-canvas-context', [
             'tenant' => 'some tenant',
             'username' => FactoryHelpers::factory('users')->state('inactive')->create()->username,
@@ -137,6 +133,7 @@ class SalesForceCanvasTest extends TenantedTestCase
         ]);
 
         $this
+            ->withSalesforceSecret('super-secret')
             ->post(route('authorise-salesforce-canvas', [
                 'signed_request' => $this->signedContext($payload),
             ]))
@@ -146,8 +143,6 @@ class SalesForceCanvasTest extends TenantedTestCase
     /** @test */
     public function it_requires_a_valid_opportunity_guid()
     {
-        Config::set(['salesforce.canvas.consumer_secret' => 'super-secret']);
-
         $payload = $this->payload('salesforce-canvas-context', [
             'tenant' => 'some tenant',
             'username' => FactoryHelpers::factory('users')->state('inactive')->create()->username,
@@ -156,6 +151,7 @@ class SalesForceCanvasTest extends TenantedTestCase
         ]);
 
         $this
+            ->withSalesforceSecret('super-secret')
             ->post(route('authorise-salesforce-canvas', [
                 'signed_request' => $this->signedContext($payload),
             ]))
@@ -165,8 +161,6 @@ class SalesForceCanvasTest extends TenantedTestCase
     /** @test */
     public function it_disallows_access_to_an_application_if_the_request_user_does_not_have_permission_to_it()
     {
-        Config::set(['salesforce.canvas.consumer_secret' => 'super-secret']);
-
         $this->createClient(null, true);
 
         /** @var \App\User $user */
@@ -187,7 +181,8 @@ class SalesForceCanvasTest extends TenantedTestCase
         ]);
 
         $this
-            ->post(route('authorise-salesforce-canvas', [
+            ->withSalesforceSecret('super-secret')
+            ->postJson(route('authorise-salesforce-canvas', [
                 'signed_request' => $this->signedContext($payload),
             ]))
             ->assertForbidden();
@@ -196,8 +191,6 @@ class SalesForceCanvasTest extends TenantedTestCase
     /** @test */
     public function it_creates_an_application_record_if_a_non_existent_guid_is_provided()
     {
-        Config::set(['salesforce.canvas.consumer_secret' => 'super-secret']);
-
         $this->createClient(null, true);
 
         $payload = $this->payload('salesforce-canvas-context', [
@@ -211,7 +204,8 @@ class SalesForceCanvasTest extends TenantedTestCase
         $user->groups()->save(FactoryHelpers::factory('groups')->state('can-own-applications')->make());
 
         $this
-            ->post(route('authorise-salesforce-canvas', [
+            ->withSalesforceSecret('super-secret')
+            ->postJson(route('authorise-salesforce-canvas', [
                 'signed_request' => $this->signedContext($payload),
             ]))
             ->assertRedirectContains(getNodifiCloudUrl('/login/salesforce/redirect', ['access_token' => '']));
@@ -233,8 +227,6 @@ class SalesForceCanvasTest extends TenantedTestCase
     /** @test */
     public function it_sets_the_primary_applicant_details_if_present()
     {
-        Config::set(['salesforce.canvas.consumer_secret' => 'super-secret']);
-
         $this->createClient(null, true);
 
         $payload = $this->payload('salesforce-canvas-context', [
@@ -250,7 +242,8 @@ class SalesForceCanvasTest extends TenantedTestCase
         ]);
 
         $this
-            ->post(route('authorise-salesforce-canvas', [
+            ->withSalesforceSecret('super-secret')
+            ->postJson(route('authorise-salesforce-canvas', [
                 'signed_request' => $this->signedContext($payload),
             ]))
             ->assertRedirectContains(getNodifiCloudUrl('/login/salesforce/redirect', ['access_token' => '']));
@@ -271,8 +264,6 @@ class SalesForceCanvasTest extends TenantedTestCase
     /** @test */
     public function it_sets_the_current_address_if_present()
     {
-        Config::set(['salesforce.canvas.consumer_secret' => 'super-secret']);
-
         $this->createClient(null, true);
 
         $payload = $this->payload('salesforce-canvas-context', [
@@ -289,7 +280,8 @@ class SalesForceCanvasTest extends TenantedTestCase
         ]);
 
         $this
-            ->post(route('authorise-salesforce-canvas', [
+            ->withSalesforceSecret('super-secret')
+            ->postJson(route('authorise-salesforce-canvas', [
                 'signed_request' => $this->signedContext($payload),
             ]))
             ->assertRedirectContains(getNodifiCloudUrl('/login/salesforce/redirect', ['access_token' => '']));
@@ -318,8 +310,6 @@ class SalesForceCanvasTest extends TenantedTestCase
     /** @test */
     public function it_sets_the_salesforce_opportunity_id_if_present()
     {
-        Config::set(['salesforce.canvas.consumer_secret' => 'super-secret']);
-
         $this->createClient(null, true);
 
         $payload = $this->payload('salesforce-canvas-context', [
@@ -331,7 +321,8 @@ class SalesForceCanvasTest extends TenantedTestCase
         ]);
 
         $this
-            ->post(route('authorise-salesforce-canvas', [
+            ->withSalesforceSecret('super-secret')
+            ->postJson(route('authorise-salesforce-canvas', [
                 'signed_request' => $this->signedContext($payload),
             ]))
             ->assertRedirectContains(getNodifiCloudUrl('/login/salesforce/redirect', ['access_token' => '']));
@@ -346,8 +337,6 @@ class SalesForceCanvasTest extends TenantedTestCase
     /** @test */
     public function it_does_not_override_the_opportunity_id_if_it_is_already_set()
     {
-        Config::set(['salesforce.canvas.consumer_secret' => 'super-secret']);
-
         $this->createClient(null, true);
 
         /** @var \App\Models\Application\Application $application */
@@ -362,7 +351,8 @@ class SalesForceCanvasTest extends TenantedTestCase
         ]);
 
         $this
-            ->post(route('authorise-salesforce-canvas', [
+            ->withSalesforceSecret('super-secret')
+            ->postJson(route('authorise-salesforce-canvas', [
                 'signed_request' => $this->signedContext($payload),
             ]))
             ->assertRedirectContains(getNodifiCloudUrl('/login/salesforce/redirect', ['access_token' => '']));
@@ -376,8 +366,12 @@ class SalesForceCanvasTest extends TenantedTestCase
 
     private function signPayload(string $payload)
     {
+        $secret = App::make(Encrypter::class)->decrypt(
+            data_get(tenant()->data, 'salesforce.canvas.secret')
+        );
+
         return base64_encode(
-            hash_hmac('sha256', $payload, Config::get('salesforce.canvas.consumer_secret'), true)
+            hash_hmac('sha256', $payload, $secret, true)
         );
     }
 
@@ -387,5 +381,14 @@ class SalesForceCanvasTest extends TenantedTestCase
         $signature = $this->signPayload($payload);
 
         return "{$signature}.{$payload}";
+    }
+
+    private function withSalesforceSecret(?string $secret = null): self
+    {
+        tenant()->data = array_merge(tenant()->data, Arr::undot([
+            'salesforce.canvas.secret' => $secret ? App::make(Encrypter::class)->encrypt($secret) : null,
+        ]));
+
+        return $this;
     }
 }

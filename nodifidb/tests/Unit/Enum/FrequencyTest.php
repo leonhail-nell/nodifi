@@ -16,6 +16,15 @@ class FrequencyTest extends TestCase
         $this->assertSame($multiplier, Frequency::from($frequency)->annualMultiplier());
     }
 
+    /**
+     * @test
+     * @dataProvider monthlyFrequencyProvider
+     */
+    public function it_gets_monthly_frequency_values(string $frequency, float $multiplier)
+    {
+        $this->assertSame($multiplier, Frequency::from($frequency)->monthlyDividend());
+    }
+
     public function frequencyProvider(): array
     {
         return [
@@ -27,15 +36,6 @@ class FrequencyTest extends TestCase
             'Half-Yearly' => ['Half-Yearly', 2],
             'Annual' => ['Annual', 1],
         ];
-    }
-
-    /**
-     * @test
-     * @dataProvider monthlyFrequencyProvider
-     */
-    public function it_gets_monthly_frequency_values(string $frequency, float $multiplier)
-    {
-        $this->assertSame($multiplier, Frequency::from($frequency)->monthlyDividend());
     }
 
     public function monthlyFrequencyProvider(): array

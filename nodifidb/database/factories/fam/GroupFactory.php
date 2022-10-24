@@ -7,8 +7,8 @@ use Faker\Generator as Faker;
 
 $factory->define(Group::class, function (Faker $faker) {
     return [
-        'name' => $faker->name,
-        'slug' => $faker->slug,
+        'name' => $faker->name(),
+        'slug' => $faker->slug(),
         'active_theme_id' => $faker->numberBetween(1, 100),
     ];
 });

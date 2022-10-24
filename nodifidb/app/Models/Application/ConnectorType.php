@@ -2,6 +2,7 @@
 
 namespace App\Models\Application;
 
+use App\Nodifi\Lenders\Credentials\Credentials;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
@@ -47,5 +48,12 @@ class ConnectorType extends Model
     public function scopeActive(Builder $query): void
     {
         $query->where('active', true);
+    }
+
+    public function makeCredentials($settings): Credentials
+    {
+        $credentials = Credentials::forConnectorType($this);
+
+        return call_user_func_array([$credentials, 'make'], [$settings]);
     }
 }

@@ -15,4 +15,12 @@ return [
     ['id' => '9', 'active' => 1, 'name' => 'attach_to_users_on_applications_created'],
     ['id' => '10', 'active' => 1, 'name' => 'attach_to_users_on_applications_updated'],
     ['id' => '11', 'active' => 1, 'name' => 'assister'],
+    ['id' => '12', 'active' => 1, 'name' => 'can_select_application'],
+    ['id' => '13', 'active' => 1, 'name' => 'can_select_quote'],
+    ['id' => '14', 'active' => 1, 'name' => 'can_select_tnf'],
+    ['id' => '15', 'active' => 1, 'name' => 'can_select_scenario'],
+    ['id' => '16', 'active' => 1, 'name' => 'can_select_app_consumer_asset'],
+    ['id' => '17', 'active' => 1, 'name' => 'can_select_app_consumer_personal'],
+    ['id' => '18', 'active' => 1, 'name' => 'can_select_app_commercial_asset'],
+    ['id' => '19', 'active' => 1, 'name' => 'can_select_app_commercial_funding'],
 ];

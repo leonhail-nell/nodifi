@@ -11,7 +11,7 @@ $factory->define(BidLender::class, function (Faker $faker) {
     return [
         'bid_id' => factory(Bid::class),
         'lender_type' => 'Primary',
-        'lender_name' => $faker->randomElement(['Plenti', 'Macquari', 'Pepper', 'Westpac']),
+        'lender_name' => $faker->randomElement(['Plenti', 'Macquarie', 'Pepper', 'Westpac']),
         'lender_logo_class' => 'lender-logo-plenti',
         'loan_term' => $faker->randomElement([12, 24, 36, 48, 60, 72, 84]),
         'balloon_amount' => $faker->numberBetween(600, 900),
@@ -39,6 +39,10 @@ $factory->define(BidLender::class, function (Faker $faker) {
         'monthly_payment' => 6579.00,
     ];
 });
+
+$factory->state(BidLender::class, 'alternative', fn () => [
+    'lender_type' => 'Alternative',
+]);
 
 $factory
     ->state(BidLender::class, 'with-application', [])

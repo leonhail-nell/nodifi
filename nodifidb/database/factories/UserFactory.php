@@ -11,8 +11,8 @@ use Tests\Concerns\FactoryHelpers;
 
 $factory->define(User::class, function (Faker $faker) {
     return [
-        'username' => $faker->unique()->userName.strval(mt_rand(1, 1000)),
-        'email' => $faker->email,
+        'username' => $faker->unique()->userName().strval(mt_rand(1, 1000)),
+        'email' => $faker->email(),
         'email_verified_at' => Date::now(),
         'password' => Hash::make('secret'),
         'remember_token' => 'yes',

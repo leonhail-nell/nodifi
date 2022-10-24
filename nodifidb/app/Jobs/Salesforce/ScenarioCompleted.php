@@ -22,8 +22,9 @@ class ScenarioCompleted extends SalesforcePush implements ShouldQueue
     {
         $lead = $event->lead;
         $application = $event->application;
+        $assister = $event->assister;
 
-        parent::__construct($application, $lead);
+        parent::__construct($application, $lead, $assister);
     }
 
     /**

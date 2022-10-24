@@ -5,6 +5,7 @@
 * [Tenant Encryption Commands](#tenant-encryption-commands)
     * [Set Key](#tenant-encryption-commands-set-key)
     * [Add Connector](#tenant-encryption-commands-add-connector)
+    * [Set SalesForce Canvas Secret](#tenant-encryption-commands-salesforce-secret)
 * [Other Commands](#other-commands)
     * [Rename a column](#other-commands-rename-column)
     * [Make a Tenancy Test](#other-commands-make-test)
@@ -96,7 +97,7 @@ If the selected tenant does not yet have an encryption key set, one will be gene
 
 If the selected tenant does have an encryption key set, a new one will be generated, all existing encrypted values will be decrypted and re-encrypted with the new key, and then the tenant will be updated with the new key.
 
-<a name="tenant-encryption-commands->tenancy-encryption-commands-add-connector"></a>
+<a name="tenant-encryption-commands-tenancy-encryption-commands-add-connector"></a>
 ### Add Connector
 The `tenants:add-connector` command is an interactive command that will prompt for the tenant, the user to associate the connector with, and the connector type to use.
 
@@ -106,6 +107,12 @@ Lastly, the connector - along with the encrypted credentials - will be attached 
 
 > {info}
 > In the event that the selected tenant does not have an encryption key, the command will exit and direct you to first set the encryption key.
+
+<a name="#tenant-encryption-commands-salesforce-secret"></a>
+### Set SalesForce Canvas Secret
+Similar to the `tenants:add-connector` command, the `tenants:set-salesforce-secret` command will set or update the selected tenant's SalesForce signing secret, used for the SalesForce Canvas app.
+
+You will be prompted for the tenant to set a secret for, then the corresponding signing secret. Note that the secret input is masked on entry.
 
 <a name="other-commands"></a>
 ## Other commands

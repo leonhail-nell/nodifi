@@ -8,7 +8,7 @@ use Faker\Generator as Faker;
 $factory->define(Organisation::class, function (Faker $faker) {
     return [
         'id' => time(),
-        'name' => $faker->name,
+        'name' => $faker->name(),
     ];
 });
 

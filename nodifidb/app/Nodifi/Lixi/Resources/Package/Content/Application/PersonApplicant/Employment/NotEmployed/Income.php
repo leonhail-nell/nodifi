@@ -2,20 +2,16 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\NotEmployed;
 
+use App\Nodifi\Support\NormalisePaymentFrequency;
 use App\Nodifi\Enum\Kinds\Income as IncomeKind;
 use App\Nodifi\Lixi\Enum\FrequencyShort;
 use App\Nodifi\Lixi\Enum\ProofCodeNotEmployed;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\LixiDataTransferObject;
-use App\Nodifi\Lixi\Resources\Concerns\NormalisesPaymentFrequency;
+use Illuminate\Support\Facades\App;
 
 class Income extends LixiDataTransferObject
 {
-    use NormalisesPaymentFrequency {
-        toMonthly as baseToMonthly;
-        toAnnual as baseToAnnual;
-    }
-
     /** @var float|int|null */
     public $governmentBenefitsAmount;
 
@@ -101,7 +97,10 @@ class Income extends LixiDataTransferObject
 
         return [
             'kind_id' => $income['kind'] ?? null,
-            'net_monthly_amount' => floor($this->toMonthly()),
+            'net_monthly_amount' => floor(NormalisePaymentFrequency::make(
+                $income['frequency'] ?? null,
+                $income['amount'] ?? null
+            )->toMonthly()),
         ];
     }
 
@@ -142,7 +141,7 @@ class Income extends LixiDataTransferObject
             return 0.00;
         }
 
-        return $this->baseToMonthly($income['frequency'], $income['amount']);
+        return NormalisePaymentFrequency::make($income['frequency'], $income['amount'])->toMonthly();
     }
 
     public function toAnnual(): float
@@ -151,6 +150,9 @@ class Income extends LixiDataTransferObject
             return 0.00;
         }
 
-        return $this->baseToAnnual($income['frequency'], $income['amount']);
+        return App::make(NormalisePaymentFrequency::class, [
+            'frequency' => $income['frequency'],
+            'amount' => $income['amount'],
+        ])->toAnnual();
     }
 }

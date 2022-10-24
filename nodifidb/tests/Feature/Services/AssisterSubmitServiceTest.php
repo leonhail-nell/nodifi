@@ -5,12 +5,14 @@ namespace Tests\Feature\Services;
 use App\Events\Services\TriggeredService;
 use App\Http\Controllers\SalesforceDataController;
 use App\Jobs\Salesforce\FlowCompleted;
+use App\Jobs\Salesforce\Nectar\FlowCompleted as NectarFlowCompleted;
 use App\Models\Application\Application;
 use App\Models\Application\Assister;
 use App\Models\Application\AssisterSubmission;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
+use App\Nodifi\Enum\Values\Assister as AssisterSlug;
 use App\Nodifi\Services\MappingService;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Event;
@@ -44,7 +46,6 @@ class AssisterSubmitServiceTest extends TenantedTestCase
             ->postJson(route('run-service', 'assister-submit'), [
                 'data' => [
                     'application' => $application->guid,
-                    'assister' => 'nodifi-referral-hub',
                     'flow' => $application->flowStatuses->first()->flow->slug,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
@@ -109,7 +110,6 @@ class AssisterSubmitServiceTest extends TenantedTestCase
             ->postJson(route('run-service', 'assister-submit'), [
                 'data' => [
                     'application' => 'xxxxxx-xxxx-xxxx',
-                    'assister' => 'nodifi-referral-hub',
                     'flow' => 'flow-test',
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
@@ -138,7 +138,6 @@ class AssisterSubmitServiceTest extends TenantedTestCase
             ->postJson(route('run-service', 'assister-submit'), [
                 'data' => [
                     'application' => $application->guid,
-                    'assister' => 'nodifi-referral-hub',
                     'flow' => $application->flowStatuses->first()->flow->slug,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
@@ -167,7 +166,6 @@ class AssisterSubmitServiceTest extends TenantedTestCase
             ->postJson(route('run-service', 'assister-submit'), [
                 'data' => [
                     'application' => $application->guid,
-                    'assister' => 'nodifi-referral-hub',
                     'flow' => $application->flowStatuses->first()->flow->slug,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
@@ -195,7 +193,6 @@ class AssisterSubmitServiceTest extends TenantedTestCase
             ->postJson(route('run-service', 'assister-submit'), [
                 'data' => [
                     'application' => $application->guid,
-                    'assister' => 'nodifi-referral-hub',
                     'flow' => $application->flowStatuses->first()->flow->slug,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
@@ -220,7 +217,6 @@ class AssisterSubmitServiceTest extends TenantedTestCase
             ->postJson(route('run-service', 'assister-submit'), [
                 'data' => [
                     'application' => $application->guid,
-                    'assister' => 'nodifi-referral-hub',
                     'flow' => $application->flowStatuses->first()->flow->slug,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
@@ -255,7 +251,6 @@ class AssisterSubmitServiceTest extends TenantedTestCase
             ->postJson(route('run-service', 'assister-submit'), [
                 'data' => [
                     'application' => $application->guid,
-                    'assister' => 'nodifi-referral-hub',
                     'flow' => $application->flowStatuses->first()->flow->slug,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
@@ -291,7 +286,6 @@ class AssisterSubmitServiceTest extends TenantedTestCase
             ->postJson(route('run-service', 'assister-submit'), [
                 'data' => [
                     'application' => $application->guid,
-                    'assister' => 'nodifi-referral-hub',
                     'flow' => $application->flowStatuses->first()->flow->slug,
                 ],
             ], $this->authenticateAsGuest())
@@ -313,7 +307,6 @@ class AssisterSubmitServiceTest extends TenantedTestCase
             ->postJson(route('run-service', 'assister-submit'), [
                 'data' => [
                     'application' => $application->id,
-                    'assister' => 'nodifi-referral-hub',
                     'flow' => $application->flowStatuses->first()->flow->slug,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
@@ -353,29 +346,6 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         Bus::assertNotDispatched(FlowCompleted::class);
     }
 
-    /** @test */
-    public function it_requires_an_assister_to_submit_the_assister()
-    {
-        Bus::fake(FlowCompleted::class);
-        Event::fake(TriggeredService::class);
-
-        $application = FactoryHelpers::factory('applications')->states([
-            'with-flowStatuses',
-            'target-assister',
-        ])->create();
-
-        $this
-            ->postJson(route('run-service', 'assister-submit'), [
-                'data' => [
-                    'application' => $application->guid,
-                    'flow' => $application->flowStatuses->first()->flow->slug,
-                ],
-            ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertStatus(422);
-
-        Event::assertNotDispatched(TriggeredService::class);
-        Bus::assertNotDispatched(FlowCompleted::class);
-    }
 
     /** @test */
     public function it_requires_a_flow_to_submit_the_assister()
@@ -391,8 +361,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         $this
             ->postJson(route('run-service', 'assister-submit'), [
                 'data' => [
-                    'application' => $application->guid,
-                    'assister' => 'nodifi-referral-hub',
+                    'application' => $application->guid
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertStatus(422);
@@ -415,8 +384,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         $this
             ->postJson(route('run-service', 'assister-submit'), [
                 'data' => [
-                    'flow' => $application->flowStatuses->first()->flow->slug,
-                    'assister' => 'nodifi-referral-hub',
+                    'flow' => $application->flowStatuses->first()->flow->slug
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertStatus(422);
@@ -443,7 +411,6 @@ class AssisterSubmitServiceTest extends TenantedTestCase
             ->postJson(route('run-service', 'assister-submit'), [
                 'data' => [
                     'application' => $application->guid,
-                    'assister' => 'nodifi-referral-hub',
                     'flow' => $application->flowStatuses->first()->flow->slug,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
@@ -480,7 +447,6 @@ class AssisterSubmitServiceTest extends TenantedTestCase
             ->postJson(route('run-service', 'assister-submit'), [
                 'data' => [
                     'application' => $application->guid,
-                    'assister' => 'nodifi-referral-hub',
                     'flow' => $application->flowStatuses->first()->flow->slug,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
@@ -524,7 +490,6 @@ class AssisterSubmitServiceTest extends TenantedTestCase
             ->postJson(route('run-service', 'assister-submit'), [
                 'data' => [
                     'application' => $application->guid,
-                    'assister' => 'nodifi-referral-hub',
                     'flow' => $application->flowStatuses->first()->flow->slug,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
@@ -566,7 +531,6 @@ class AssisterSubmitServiceTest extends TenantedTestCase
             ->postJson(route('run-service', 'assister-submit'), [
                 'data' => [
                     'application' => $application->guid,
-                    'assister' => 'nodifi-referral-hub',
                     'flow' => $application->flowStatuses->first()->flow->slug,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
@@ -614,7 +578,6 @@ class AssisterSubmitServiceTest extends TenantedTestCase
             ->postJson(route('run-service', 'assister-submit'), [
                 'data' => [
                     'application' => $application->guid,
-                    'assister' => 'nodifi-referral-hub',
                     'flow' => $application->flowStatuses->first()->flow->slug,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
@@ -665,7 +628,6 @@ class AssisterSubmitServiceTest extends TenantedTestCase
             ->postJson(route('run-service', 'assister-submit'), [
                 'data' => [
                     'application' => $application->guid,
-                    'assister' => 'nodifi-referral-hub',
                     'flow' => $application->flowStatuses->first()->flow->slug,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
@@ -698,7 +660,6 @@ class AssisterSubmitServiceTest extends TenantedTestCase
             ->postJson(route('run-service', 'assister-submit'), [
                 'data' => [
                     'application' => $application->guid,
-                    'assister' => 'nodifi-referral-hub',
                     'flow' => $application->flowStatuses->first()->flow->slug,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
@@ -744,7 +705,6 @@ class AssisterSubmitServiceTest extends TenantedTestCase
             ->postJson(route('run-service', 'assister-submit'), [
                 'data' => [
                     'application' => $application->guid,
-                    'assister' => 'nodifi-referral-hub',
                     'flow' => $application->flowStatuses->first()->flow->slug,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
@@ -935,6 +895,140 @@ class AssisterSubmitServiceTest extends TenantedTestCase
                 'sf-lead' => 'fake-sf-Lead-id',
                 'sf-application-number' => 'fake-enquiry-number',
                 'sf-frontend-submission' => 'fake-sf-Frontend_Submission__c-id',
+            ], $assisterSubmission->external_data);
+        });
+
+        tap($application->fresh(), function (Application $application) {
+            $this->assertEquals(now()->format('Y-m-d'), $application->submitted_to_assister_date->toDateString());
+            EnumAssertions::assertSameEnum(ApplicationTarget::assister(), $application->target);
+            EnumAssertions::assertSameEnum(ApplicationStatus::review(), $application->status);
+            EnumAssertions::assertSameEnum(ApplicationStage::applicationReview(), $application->stage);
+        });
+    }
+
+    /** @test */
+    public function it_disallows_submitting_to_assister_with_a_non_default_assister_hub()
+    {
+        config(['tenants.nodifitestingtenant.assisters.default' => 'nodifi-referral-hub']);
+
+        Event::fake(TriggeredService::class);
+
+        $application = FactoryHelpers::factory('applications')->states([
+            'with-flowStatuses'
+        ])->create();
+
+        $this
+            ->postJson(route('run-service', 'assister-submit'), [
+                'data' => [
+                    'application' => $application->guid,
+                    'assister' => 'nectar-referral-hub',
+                    'flow' => $application->flowStatuses->first()->flow->slug,
+                ],
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertStatus(422);
+        
+        Event::assertNotDispatched(TriggeredService::class);
+    }
+
+    /** @test */
+    public function it_allows_submitting_to_assister_with_a_default_assister_hub()
+    {
+        config(['tenants.nodifitestingtenant.assisters.default' => 'nectar-referral-hub']);
+
+        Bus::fake(FlowCompleted::class);
+        Event::fake(TriggeredService::class);
+
+        $application = FactoryHelpers::factory('applications')->states([
+            'with-flowStatuses'
+        ])->create();
+
+        $this
+            ->postJson(route('run-service', 'assister-submit'), [
+                'data' => [
+                    'application' => $application->guid,
+                    'assister' => 'nectar-referral-hub',
+                    'flow' => $application->flowStatuses->first()->flow->slug,
+                ],
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertStatus(200);
+        
+        Event::assertDispatched(TriggeredService::class);
+    }
+
+    /**
+     * @test
+     * @dataProvider assisterProvider
+     */
+    public function it_dispatches_the_correct_job_of_assister(
+        string $config,
+        $jobClass
+    )
+    {
+        config(['tenants.nodifitestingtenant.assisters.default' => $config]);
+
+        Bus::fake($jobClass);
+        Event::fake(TriggeredService::class);
+
+        $application = FactoryHelpers::factory('applications')->states([
+            'with-flowStatuses'
+        ])->create();
+
+        $this
+            ->postJson(route('run-service', 'assister-submit'), [
+                'data' => [
+                    'application' => $application->guid,
+                    'flow' => $application->flowStatuses->first()->flow->slug,
+                ],
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertStatus(200);
+        
+        Event::assertDispatched(TriggeredService::class);
+        Bus::assertDispatched($jobClass);
+    }
+
+    public function assisterProvider(): array
+    {
+        return [
+            'Nectar' => ['nectar-referral-hub', NectarFlowCompleted::class ],
+            'Nodifi' => ['nodifi-referral-hub', FlowCompleted::class]
+        ];
+    }
+
+    /** @test */
+    public function it_can_create_opportunity_record_in_salesforce_if_assister_is_nectar()
+    {
+        config(['tenants.nodifitestingtenant.assisters.default' => 'nectar-referral-hub']);
+
+        $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
+
+        Event::fake(TriggeredService::class);
+
+        $application = FactoryHelpers::factory('applications')->states([
+            'with-flowStatuses',
+            'consumer-individual',
+        ])->create();
+
+        $this
+            ->postJson(route('run-service', 'assister-submit'), [
+                'data' => [
+                    'application' => $application->guid,
+                    'flow' => $application->flowStatuses->first()->flow->slug,
+                ],
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertOk();
+
+        $this->assertEquals(1, $application->assisterSubmissions()->active()->count());
+
+        Event::assertDispatched(TriggeredService::class, function (TriggeredService $e) use ($application) {
+            return $e->eventName === 'run.assisterSubmit'
+                && $e->application->is($application);
+        });
+
+        tap($application->assisterSubmissions()->active()->first(), function (AssisterSubmission $assisterSubmission) {
+            $this->assertSame('fake-sf-Opportunity-id', $assisterSubmission->external_reference);
+            $this->assertEqualsCanonicalizing([
+                'sf-opportunity' => 'fake-sf-Opportunity-id',
+                'sf-application-number' => 'fake-opp-number',
             ], $assisterSubmission->external_data);
         });
 

@@ -28,11 +28,9 @@ class SynchroniseProductBibleTest extends TestCase
         config([
             'services' => [
                 'google' => [
-                    'broker-bible' => [
-                        'client_id' => 'broker-bible-id',
-                        'client_secret' => 'broker-bible-secret',
-                        'refresh_token' => 'broker-bible-refresh-token',
-                    ],
+                    'client_id' => 'broker-bible-id',
+                    'client_secret' => 'broker-bible-secret',
+                    'refresh_token' => 'broker-bible-refresh-token',
                 ],
             ],
         ]);
@@ -42,7 +40,7 @@ class SynchroniseProductBibleTest extends TestCase
     public function it_requires_a_document_id()
     {
         config([
-            'product-bible' => [
+            'google.product_bible' => [
                 'document_id' => null,
                 'sheets' => [
                     [
@@ -63,7 +61,7 @@ class SynchroniseProductBibleTest extends TestCase
     public function it_requires_the_sheet_id()
     {
         config([
-            'product-bible' => [
+            'google.product_bible' => [
                 'document_id' => 'the-document-id',
 
                 'sheets' => [
@@ -85,7 +83,7 @@ class SynchroniseProductBibleTest extends TestCase
     public function it_requires_the_sheet_id_is_an_integer()
     {
         config([
-            'product-bible' => [
+            'google.product_bible' => [
                 'document_id' => 'the-document-id',
 
                 'sheets' => [
@@ -107,7 +105,7 @@ class SynchroniseProductBibleTest extends TestCase
     public function it_requires_the_sheet_type_is_valid()
     {
         config([
-            'product-bible' => [
+            'google.product_bible' => [
                 'document_id' => 'the-document-id',
 
                 'sheets' => [
@@ -137,7 +135,7 @@ class SynchroniseProductBibleTest extends TestCase
         ]);
 
         config([
-            'product-bible' => [
+            'google.product_bible' => [
                 'document_id' => 123,
                 'sheets' => [
                     [
@@ -170,7 +168,7 @@ class SynchroniseProductBibleTest extends TestCase
         factory(Lender::class, 10)->state('with-facets')->create();
 
         config([
-            'product-bible' => [
+            'google.product_bible' => [
                 'document_id' => 123,
                 'sheets' => [],
             ],
@@ -197,7 +195,7 @@ class SynchroniseProductBibleTest extends TestCase
         ]);
 
         config([
-            'product-bible' => [
+            'google.product_bible' => [
                 'document_id' => 123,
                 'sheets' => [
                     [
@@ -225,7 +223,7 @@ class SynchroniseProductBibleTest extends TestCase
         $this->mockGoogleClient();
 
         config([
-            'product-bible' => [
+            'google.product_bible' => [
                 'document_id' => 123,
             ],
         ]);
@@ -239,7 +237,7 @@ class SynchroniseProductBibleTest extends TestCase
 
     private function mockGoogleClient()
     {
-        $this->app->instance('google.client.broker_bible', Mockery::mock(Client::class, function (MockInterface $mock) {
+        $this->app->instance(Client::class, Mockery::mock(Client::class, function (MockInterface $mock) {
             $mock->expects('getAccessToken')->once()->andReturns([
                 'access_token' => 'abc123',
             ]);

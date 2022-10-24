@@ -22,7 +22,6 @@ use App\Nodifi\Lixi\Enum\ValuationProgram;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Concerns\HasOwners;
-use App\Nodifi\Lixi\Resources\Concerns\NormalisesPaymentFrequency;
 use App\Nodifi\Lixi\Resources\Contracts\IdentifiesOwnership;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\Commercial;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\ConstructionDetails;
@@ -48,7 +47,6 @@ class RealEstateAsset extends LixiDataTransferObject implements IdentifiesOwners
     use HasOwners {
         ownership as baseOwnership;
     }
-    use NormalisesPaymentFrequency;
     use Sequenced;
     use UniquelyIdentified;
 

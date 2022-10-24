@@ -134,7 +134,6 @@ class FlowCompleted extends SalesforcePush implements ShouldQueue
 
         $emailData = [
             'to' =>  [
-                config('mail.to.sales_support.0.address'),
                 config('mail.to.salesforce_support.0.address'),
             ],
             'subject' => ucfirst(config('app.env')).' - File Note Error',
@@ -148,7 +147,6 @@ class FlowCompleted extends SalesforcePush implements ShouldQueue
 
         Log::info('File note error sent', [
             'subject' => ucfirst(config('app.env')).' - File Note Error',
-            'sales_support' => config('mail.to.sales_support.0.address'),
             'salesforce_support' => config('mail.to.salesforce_support.0.address'),
         ]);
     }
