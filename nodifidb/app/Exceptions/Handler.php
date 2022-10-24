@@ -8,10 +8,13 @@ use CloudCreativity\LaravelJsonApi\Exceptions\HandlesErrors;
 use Exception;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Response;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
 // Salesforce
 use Neomerx\JsonApi\Exceptions\JsonApiException;
+use Symfony\Component\HttpKernel\Exception\HttpException;
 
 class Handler extends ExceptionHandler
 {
@@ -45,6 +48,10 @@ class Handler extends ExceptionHandler
     public function report(Exception $exception)
     {
         parent::report($exception);
+
+        if ($exception instanceof HttpException && ($exception->getStatusCode() === Response::HTTP_UNAUTHORIZED)) {
+            Log::error($exception->getMessage());
+        }
     }
 
     /**
