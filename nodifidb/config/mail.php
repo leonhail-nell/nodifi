@@ -167,10 +167,8 @@ return [
             ],
         ],
         'sales_support' => [
-            [
-                'address' => 'dave.longbottom+test.sales@positive.group.com.au',
-                'name' => 'Test Sales',
-            ],
+            'address' => explode(',', env('MAIL_SALES_SUPPORT_ADDRESS')),
+            'name' => 'Sales Support',
         ],
         'web_support' => [
             [
@@ -217,10 +215,7 @@ return [
         ],
 
         'product_owner' => [
-            'address' => [
-                'elliot.bloem@nodifi.com.au',
-                'aidan.evans@nodifi.com.au',
-            ],
+            'address' => explode(',', env('MAIL_PRODUCT_OWNER_ADDRESS')),
             'name' => 'Product Owner',
         ],
     ],

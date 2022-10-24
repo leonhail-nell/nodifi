@@ -653,7 +653,6 @@ class SalesforceDataController extends Controller
     public static function sendEmailSFError($error, $action)
     {
         $to = [
-            config('mail.to.sales_support.0.address'),
             config('mail.to.salesforce_support.0.address'),
         ];
         $bcc = config('mail.bcc.web_support.address');
