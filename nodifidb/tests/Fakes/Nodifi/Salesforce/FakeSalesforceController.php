@@ -38,11 +38,20 @@ class FakeSalesforceController extends SalesforcePush
         return 'fake-case-number';
     }
 
+    public static function fetchOppNumber()
+    {
+        return 'fake-opp-number';
+    }
+
     public static function fetchCase($data)
     {
     }
 
     public static function fetchLead($data)
+    {
+    }
+
+    public static function fetchOpportunity($data)
     {
     }
 

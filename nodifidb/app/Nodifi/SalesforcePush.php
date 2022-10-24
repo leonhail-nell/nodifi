@@ -5,6 +5,7 @@ namespace App\Nodifi;
 use App\Http\Controllers\SalesforceDataController;
 use App\Models\Application\Application;
 use App\Models\Application\Assister;
+use App\Nodifi\Enum\Values\Assister as AssisterSlug;
 use App\Models\Application\AssisterSubmission;
 use App\Models\Application\Lead;
 use App\Models\Flex\Flow;
@@ -22,6 +23,7 @@ abstract class SalesforcePush
     public ?Application $application;
     public ?Flow $flow;
     public ?Lead $lead;
+    public AssisterSlug $assister;
     public $levin;
     public $partition;
     public $channel;
@@ -30,10 +32,8 @@ abstract class SalesforcePush
     public $auth;
     public $ip;
     public $client;
-
-    const ASSISTER = 'nodifi-referral-hub';
-
-    public function __construct(?Application $application, ?Lead $lead = null, ?Flow $flow = null, $auth = null, $ip = null, $client = null)
+    
+    public function __construct(?Application $application, ?Lead $lead = null, AssisterSlug $assister, ?Flow $flow = null, $auth = null, $ip = null, $client = null)
     {
         $this->application = $application;
         $this->flow = $flow;
@@ -47,7 +47,9 @@ abstract class SalesforcePush
         $this->ip = $ip;
         $this->client = $client;
 
-        $this->createAssisterSub(self::ASSISTER);
+        $this->assister = $assister;
+
+        $this->createAssisterSub($this->assister->value);
         $this->assisterSub = $this->application->assisterSubmissions()->active()->first();
     }
 
@@ -59,7 +61,7 @@ abstract class SalesforcePush
 
         AssisterSubmission::make(['active' => 1])
             ->application()->associate($this->application)
-            ->assister()->associate(Assister::firstWhere('slug', self::ASSISTER))
+            ->assister()->associate(Assister::firstWhere('slug', $this->assister->value))
             ->save();
     }
 
@@ -191,15 +193,26 @@ abstract class SalesforcePush
         ]);
     }
 
+    private function getSFApplicationNumber(string $sfObjectId, string $salesforceObj = 'Lead') : string
+    {
+       switch ($salesforceObj) {
+        case 'Opportunity':
+            return $this->salesforce->fetchOppNumber($sfObjectId);
+        case 'Case':
+            return $this->salesforce->fetchCaseApplicationNumber($sfObjectId);
+        default:
+            return $this->salesforce->fetchLeadEnquiryNumber($sfObjectId);
+       }
+
+    }
+
     public function success(string $sfObjectId, string $salesforceObj = 'Lead')
     {
         $this->assisterSub->update([
             'external_reference' => $sfObjectId,
             'external_data' =>  [
                 'sf-'.strtolower($salesforceObj) => $sfObjectId,
-                'sf-application-number' => ($salesforceObj == 'Case')
-                    ? $this->salesforce->fetchCaseApplicationNumber($sfObjectId)
-                    : $this->salesforce->fetchLeadEnquiryNumber($sfObjectId),
+                'sf-application-number' => $this->getSFApplicationNumber($sfObjectId, $salesforceObj),
             ],
         ]);
 
@@ -223,7 +236,7 @@ abstract class SalesforcePush
 
     public function failed(string $salesforceObj = 'Lead'): void
     {
-        if ($salesforceObj == 'Lead') {
+        if (in_array($salesforceObj, ['Lead', 'Opportunity'])) {
             $this->application->update([
                 'status' => ApplicationStatus::draft(),
                 'stage' => ApplicationStage::submissionToTargetFailed(),

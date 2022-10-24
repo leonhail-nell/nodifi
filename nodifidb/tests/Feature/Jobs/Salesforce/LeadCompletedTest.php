@@ -5,6 +5,7 @@ namespace Tests\Feature\Jobs\Salesforce;
 use App\Events\Lead\Created as LeadCreated;
 use App\Http\Controllers\SalesforceDataController;
 use App\Jobs\Salesforce\LeadCompleted;
+use App\Jobs\Salesforce\Nectar\LeadCompleted as NectarLeadCompleted;
 use App\Jobs\Salesforce\ScenarioCompleted;
 use App\Models\Application\Application;
 use App\Models\Application\AssisterSubmission;
@@ -36,7 +37,6 @@ class LeadCompletedTest extends TenantedTestCase
     protected function setUp(): void
     {
         parent::setUp();
-
         Passport::actingAs($this->resolveActor('admin'));
     }
 
@@ -344,5 +344,56 @@ class LeadCompletedTest extends TenantedTestCase
         yield 'Price My Car' => ['Price My Car'];
         yield 'Leadify' => ['Leadify'];
         yield 'Car Buyers' => ['Car Buyers'];
+    }
+
+    /**
+     * @test
+     * @dataProvider assisterProvider
+     */
+    public function it_dispatches_the_job_based_on_default_assister(
+        string $config,
+        $jobClass
+    ) {
+        $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
+
+        config(['tenants.nodifitestingtenant.assisters.default' => $config]);
+
+        Bus::fake($jobClass);
+
+        $application = FactoryHelpers::factory('applications')->create();
+
+        $this
+            ->withResourceType('leads')
+            ->doCreate([
+                'type' => 'leads',
+                'attributes' => [
+                    'application-type' => '',
+                    'form' => Form::tickNFlick()->value,
+                    'loan-type' => 'Asset Finance',
+                    'finance-for-business-purposes' => 'No',
+                    'person-1-first-name' => 'Joy Test',
+                    'person-1-last-name' => 'PGATEST',
+                    'person-1-email' => 'joytapar@test.com.au',
+                    'person-1-mobile' => '0484371494',
+                ],
+                'relationships' => [
+                    'application' => [
+                        'data' => [
+                            'type' => 'applications',
+                            'id' => (string) $application->getKey(),
+                        ],
+                    ],
+                ],
+            ])->assertStatus(201);
+
+        Bus::assertDispatched($jobClass);
+    }
+
+    public function assisterProvider(): array
+    {
+        return [
+            'Nectar Tick n Flick' => ['nectar-referral-hub', NectarLeadCompleted::class],
+            'Nodifi Tick n Flick' => ['nodifi-referral-hub', LeadCompleted::class],
+        ];
     }
 }

@@ -3,7 +3,7 @@
 use App\Models\Application\Assister;
 use Illuminate\Database\Seeder;
 
-class AssitersTableSeeder extends Seeder
+class AssistersTableSeeder extends Seeder
 {
     /**
      * Run the database seeds.
@@ -26,6 +26,10 @@ class AssitersTableSeeder extends Seeder
             [
                 'name'  => 'Nodifi Referral Hub',
                 'slug'  => 'nodifi-referral-hub',
+            ],
+            [
+                'name'  => 'Nectar Referral Hub',
+                'slug'  => 'nectar-referral-hub',
             ],
         ];
     }

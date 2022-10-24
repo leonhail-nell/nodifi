@@ -7,6 +7,7 @@ use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds\Loan as LoanKind;
+use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\LoanType;
 use App\User;
 use Illuminate\Support\Arr;
@@ -15,6 +16,7 @@ use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Laravel\Passport\Passport;
+use Spatie\Enum\Phpunit\EnumAssertions;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
@@ -225,7 +227,7 @@ class LixiTransactionServiceTest extends TenantedTestCase
         $this->assertSame(1, $application->people->count());
 
         tap($application->people->first(), function (Person $person) use ($application) {
-            $this->assertSame('Consumer - Individual', $application->calculation->application_type);
+            EnumAssertions::assertSameEnum(ApplicationType::consumerIndividual(), $application->calculation->application_type);
             $this->assertSame($person->getKey(), $application->calculation->primary_applicant_id);
             $this->assertSame('people', $application->calculation->primary_applicant_type);
         });
@@ -284,7 +286,7 @@ class LixiTransactionServiceTest extends TenantedTestCase
         $this->assertNotNull($application->loan);
 
         $this->assertNotNull($application->calculation);
-        $this->assertSame('Consumer - Individual', $application->calculation->application_type);
+        EnumAssertions::assertSameEnum(ApplicationType::consumerIndividual(), $application->calculation->application_type);
 
         $this->assertSame(10, $application->addresses->count());
         $this->assertSame(1, $application->people->count());

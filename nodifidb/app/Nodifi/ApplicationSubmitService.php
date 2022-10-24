@@ -4,6 +4,7 @@ namespace App\Nodifi;
 
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Application;
+use App\Nodifi\Enum\Values\Assister;
 use App\Nodifi\Lenders\Credentials\Credentials;
 
 abstract class ApplicationSubmitService extends Service
@@ -11,6 +12,8 @@ abstract class ApplicationSubmitService extends Service
     public ?Application $application;
 
     public ?Credentials $credentials;
+
+    public Assister $assister;
 
     abstract protected function qualify();
 
@@ -21,6 +24,8 @@ abstract class ApplicationSubmitService extends Service
         $this->validate();
 
         $this->setApplication();
+
+        $this->assister = getDefaultAssister();
 
         abort_unless(
             $this->application->accessible('update'),
