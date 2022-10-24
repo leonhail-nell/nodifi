@@ -5,6 +5,7 @@ namespace Tests\Feature\Jobs\Salesforce;
 use App\Events\Lead\Created as LeadCreated;
 use App\Http\Controllers\SalesforceDataController;
 use App\Jobs\Salesforce\LeadCompleted;
+use App\Jobs\Salesforce\Nectar\LeadCompleted as NectarLeadCompleted;
 use App\Jobs\Salesforce\ScenarioCompleted;
 use App\Models\Application\Application;
 use App\Models\Application\AssisterSubmission;
@@ -25,7 +26,6 @@ use Spatie\Enum\Phpunit\EnumAssertions;
 use Tests\Concerns\FactoryHelpers;
 use Tests\Fakes\Nodifi\Salesforce\FakeSalesforceController;
 use Tests\TenantedTestCase;
-use App\Jobs\Salesforce\Nectar\LeadCompleted as NectarLeadCompleted;
 
 /**
  * @group Services
@@ -37,7 +37,6 @@ class LeadCompletedTest extends TenantedTestCase
     protected function setUp(): void
     {
         parent::setUp();
-
         Passport::actingAs($this->resolveActor('admin'));
     }
 
@@ -352,13 +351,12 @@ class LeadCompletedTest extends TenantedTestCase
      * @dataProvider assisterProvider
      */
     public function it_dispatches_the_job_based_on_default_assister(
-        string $config, 
+        string $config,
         $jobClass
-    )
-    {
+    ) {
         $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
 
-        config(['tenants.nodifi.assisters.default' => $config]);
+        config(['tenants.nodifitestingtenant.assisters.default' => $config]);
 
         Bus::fake($jobClass);
 
@@ -394,8 +392,8 @@ class LeadCompletedTest extends TenantedTestCase
     public function assisterProvider(): array
     {
         return [
-            'Nectar Tick n Flick' => ['nectar-referral-hub', NectarLeadCompleted::class ],
-            'Nodifi Tick n Flick' => ['nodifi-referral-hub', LeadCompleted::class]
+            'Nectar Tick n Flick' => ['nectar-referral-hub', NectarLeadCompleted::class],
+            'Nodifi Tick n Flick' => ['nodifi-referral-hub', LeadCompleted::class],
         ];
     }
 }

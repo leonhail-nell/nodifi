@@ -3,16 +3,16 @@
 namespace App\Models\Application;
 
 use App\Models\Concerns\CastsEnums;
-use Illuminate\Database\Eloquent\Model;
 use App\Nodifi\Enum\Values\Assister as AssisterSlug;
+use Illuminate\Database\Eloquent\Model;
 
 class Assister extends Model
 {
     use CastsEnums;
-    
+
     protected $fillable = [
         'name',
-        'slug'
+        'slug',
     ];
 
     /**
@@ -52,6 +52,11 @@ class Assister extends Model
         ];
     }
 
+    public function scopeSlug($query, $slug)
+    {
+        return $query->where('slug', $slug)->first();
+    }
+
     /**
      * @throws \BadMethodCallException
      */
@@ -59,5 +64,4 @@ class Assister extends Model
     {
         return $this->getEnum(AssisterSlug::class, $this->attributes['slug']);
     }
-
 }

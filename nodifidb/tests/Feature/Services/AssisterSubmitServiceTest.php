@@ -909,7 +909,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
     /** @test */
     public function it_disallows_submitting_to_assister_with_a_non_default_assister_hub()
     {
-        config(['tenants.nodifi.assisters.default' => 'nodifi-referral-hub']);
+        config(['tenants.nodifitestingtenant.assisters.default' => 'nodifi-referral-hub']);
 
         Event::fake(TriggeredService::class);
 
@@ -933,7 +933,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
     /** @test */
     public function it_allows_submitting_to_assister_with_a_default_assister_hub()
     {
-        config(['tenants.nodifi.assisters.default' => 'nectar-referral-hub']);
+        config(['tenants.nodifitestingtenant.assisters.default' => 'nectar-referral-hub']);
 
         Bus::fake(FlowCompleted::class);
         Event::fake(TriggeredService::class);
@@ -964,7 +964,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         $jobClass
     )
     {
-        config(['tenants.nodifi.assisters.default' => $config]);
+        config(['tenants.nodifitestingtenant.assisters.default' => $config]);
 
         Bus::fake($jobClass);
         Event::fake(TriggeredService::class);
@@ -997,7 +997,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
     /** @test */
     public function it_can_create_opportunity_record_in_salesforce_if_assister_is_nectar()
     {
-        config(['tenants.nodifi.assisters.default' => 'nectar-referral-hub']);
+        config(['tenants.nodifitestingtenant.assisters.default' => 'nectar-referral-hub']);
 
         $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
 

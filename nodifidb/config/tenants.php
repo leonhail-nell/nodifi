@@ -61,6 +61,16 @@ return [
             "primary_color" => "#019ddd",
             "logo_url" => null
         ],
+    ],
+    "nodifitestingtenant" => [
+        "assisters" => [
+            "default" => "nodifi-referral-hub",
+        ],
+        "bid" => [
+            "document_name" => "Statement of Credit Assistance",
+            "primary_color" => "#019ddd",
+            "logo_url" => null
+        ],
     ]
 
 ];
