@@ -1110,7 +1110,7 @@ class UsersTableSeeder extends UserSeeder
                 [
                     'active'			=> '1',
                     'username' 			=> 'elliot.bloem',
-                    'email'    			=> 'elliot.bloem@nodifi.com.auu',
+                    'email'    			=> 'elliot.bloem@nodifi.com.au',
                     'password' 			=> 'v(@7~(&-*O5?yTv}',
                     'roles'				=> ['5-1'], // user
                     'user_settings'		=> [
@@ -1153,7 +1153,7 @@ class UsersTableSeeder extends UserSeeder
                 [
                     'active'			=> '1',
                     'username' 			=> 'chris.tilley',
-                    'email'    			=> 'chris.tilley@nodifi.com.auu',
+                    'email'    			=> 'chris.tilley@nodifi.com.au',
                     'password' 			=> 'aePh?iegh6Iev*ai',
                     'roles'				=> ['5-1'], // user
                     'user_settings'		=> [
