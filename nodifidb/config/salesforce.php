@@ -36,6 +36,8 @@ return [
     |--------------------------------------------------------------------------
     */
 
+    'username'      => env('SALESFORCE_USERNAME'),
+    'password'      => env('SALESFORCE_PASSWORD'),
     'api_url'       => env('SALESFORCE_API_URL', 'https://positive-group.my.salesforce.com/services'),
     'client_id'     => env('SALESFORCE_API_CLIENT_ID'),
     'client_secret' => env('SALESFORCE_API_CLIENT_SECRET'),
