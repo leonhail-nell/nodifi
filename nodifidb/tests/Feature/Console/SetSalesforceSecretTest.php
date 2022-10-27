@@ -52,13 +52,14 @@ class SetSalesforceSecretTest extends TestCase
         $this
             ->artisan('tenants:set-salesforce-secret')
             ->expectsQuestion('Which tenant are you setting the SalesForce signing secret for?', $this->tenant->id)
+            ->expectsQuestion('What is the organisation ID?', 'organisation-id')
             ->expectsQuestion('What is the signing secret?', 'super-secret-secret')
             ->assertExitCode(0);
 
         tap(tenancy()->find($this->tenant->id), function (Tenant $tenant) {
-            $this->assertArrayHasKey('salesforce', $tenant->data);
+            $this->assertArrayHasKey('salesforce.canvas.secret.organisation-id', $tenant->data);
 
-            $secret = data_get($tenant->data, 'salesforce.canvas.secret');
+            $secret = Arr::get($tenant->data, 'salesforce.canvas.secret.organisation-id');
 
             $this->assertNotNull($secret);
             $this->assertNotSame('super-secret-secret', $secret);
@@ -72,24 +73,26 @@ class SetSalesforceSecretTest extends TestCase
     /** @test */
     public function it_updates_an_existing_tenant_salesforce_secret()
     {
-        $this->tenant->run(fn (Tenant $tenant) => $tenant->put(Arr::undot([
-            'salesforce.canvas.secret' => App::make(Encrypter::class)->encrypt('existing-secret'),
-        ])));
+        $this->tenant->run(fn (Tenant $tenant) => $tenant->put(
+            'salesforce.canvas.secret.organisation-id',
+            App::make(Encrypter::class)->encrypt('existing-secret')
+        ));
 
-        $originalSecret = data_get($this->tenant->data, 'salesforce.canvas.secret');
+        $originalSecret = Arr::get($this->tenant->data, 'salesforce.canvas.secret.organisation-id');
 
         $this
             ->artisan('tenants:set-salesforce-secret')
             ->expectsQuestion('Which tenant are you setting the SalesForce signing secret for?', $this->tenant->id)
+            ->expectsQuestion('What is the organisation ID?', 'organisation-id')
             ->expectsQuestion('What is the signing secret?', 'super-secret-secret')
             ->assertExitCode(0);
 
         tap(tenancy()->find($this->tenant->id), function (Tenant $tenant) use ($originalSecret) {
-            $secret = data_get($tenant->data, 'salesforce.canvas.secret');
+            $secret = Arr::get($tenant->data, 'salesforce.canvas.secret.organisation-id');
 
             $this->assertNotSame($secret, $originalSecret);
 
-            $this->assertNotSame('super-secret-secret', data_get($tenant->data, 'salesforce.canvas.secret'));
+            $this->assertNotSame('super-secret-secret', Arr::get($tenant->data, 'salesforce.canvas.secret.organisation-id'));
 
             $tenant->run(
                 fn () => $this->assertSame('super-secret-secret', App::make(Encrypter::class)->decrypt($secret))

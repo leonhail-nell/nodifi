@@ -112,7 +112,7 @@ Lastly, the connector - along with the encrypted credentials - will be attached 
 ### Set SalesForce Canvas Secret
 Similar to the `tenants:add-connector` command, the `tenants:set-salesforce-secret` command will set or update the selected tenant's SalesForce signing secret, used for the SalesForce Canvas app.
 
-You will be prompted for the tenant to set a secret for, then the corresponding signing secret. Note that the secret input is masked on entry.
+You will be prompted for the tenant to set a secret for, then the corresponding SalesForce organisation ID and signing secret. Note that the secret input is masked on entry.
 
 <a name="other-commands"></a>
 ## Other commands

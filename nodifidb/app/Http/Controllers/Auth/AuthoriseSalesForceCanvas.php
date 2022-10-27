@@ -15,7 +15,6 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
-use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
 class AuthoriseSalesForceCanvas extends Controller
@@ -30,12 +29,16 @@ class AuthoriseSalesForceCanvas extends Controller
 
     protected User $user;
 
+    private ?string $context;
+
+    private string $signature;
+
     public function __invoke(Request $request)
     {
-        $this->request = $request;
+        $this->setRequest($request);
 
-        $this->ensureSecretConfigured();
         $this->ensureContextPresent();
+        $this->ensureSecretConfigured();
         $this->ensureSignatureValid();
         $this->ensureValidContext();
         $this->ensureUserExists();
@@ -59,7 +62,7 @@ class AuthoriseSalesForceCanvas extends Controller
     private function ensureSecretConfigured(): void
     {
         abort_unless(
-            $secret = data_get(tenant()->data, 'salesforce.canvas.secret'),
+            $secret = Arr::get(tenant()->data, "salesforce.canvas.secret.{$this->request->input('nodifiUserData.organisationId')}"),
             Response::HTTP_INTERNAL_SERVER_ERROR,
             sprintf('Integration not configured for tenant `%s`.', tenant()->name)
         );
@@ -77,12 +80,6 @@ class AuthoriseSalesForceCanvas extends Controller
             Response::HTTP_UNAUTHORIZED,
             'Invalid request.'
         );
-
-        abort_unless(
-            Str::contains($this->request->input('signed_request'), '.'),
-            Response::HTTP_BAD_REQUEST,
-            'Invalid request.'
-        );
     }
 
     /**
@@ -90,15 +87,9 @@ class AuthoriseSalesForceCanvas extends Controller
      */
     private function ensureSignatureValid(): void
     {
-        [$signature, $context] = explode('.', $this->request->input('signed_request'));
+        $calculated = base64_encode(hash_hmac('sha256', $this->context, $this->signingSecret, true));
 
-        $calculated = base64_encode(hash_hmac('sha256', $context, $this->signingSecret, true));
-
-        abort_unless(hash_equals($calculated, $signature), Response::HTTP_UNAUTHORIZED);
-
-        $this->request->merge(
-            Arr::get(json_decode(base64_decode($context), true), 'context.environment.parameters') ?: []
-        );
+        abort_unless(hash_equals($calculated, $this->signature), Response::HTTP_UNAUTHORIZED);
     }
 
     /**
@@ -197,5 +188,18 @@ class AuthoriseSalesForceCanvas extends Controller
                 'sf-opportunity' => $this->request->input('opportunityData.Id'),
             ],
         ]);
+    }
+
+    private function setRequest(Request $request): void
+    {
+        $this->request = $request;
+
+        if ($this->request->filled('signed_request')) {
+            [$this->signature, $this->context] = array_pad(explode('.', $this->request->input('signed_request')), 2, null);
+
+            $this->request->merge(
+                Arr::get(json_decode(base64_decode($this->context), true), 'context.environment.parameters') ?: []
+            );
+        }
     }
 }

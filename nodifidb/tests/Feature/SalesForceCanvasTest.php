@@ -24,8 +24,14 @@ class SalesForceCanvasTest extends TenantedTestCase
     /** @test */
     public function it_requires_the_consumer_secret_to_be_set()
     {
+        $payload = $this->payload('salesforce-canvas-context', [
+            'organisation' => 'the-organisation',
+        ]);
+
         $this
-            ->postJson(route('authorise-salesforce-canvas'))
+            ->postJson(route('authorise-salesforce-canvas'), [
+                'signed_request' => 'signature.'.base64_encode(json_encode($payload)),
+            ])
             ->assertStatus(500);
     }
 
@@ -43,19 +49,15 @@ class SalesForceCanvasTest extends TenantedTestCase
     /** @test */
     public function it_does_not_authorise_an_invalid_signed_request()
     {
-        $this
-            ->withSalesforceSecret('super-secret')
-            ->postJson(route('authorise-salesforce-canvas', [
-                'signed_request' => 'theSignatureIsMadeUpAndTheContextDoesntMatter',
-            ]))
-            ->assertStatus(400);
-
-        $payload = base64_encode(json_encode(['some-secret' => 'context']));
+        $payload = base64_encode(json_encode($this->payload('salesforce-canvas-context', [
+            'organisation' => 'the-organisation',
+        ])));
 
         $this
-            ->postJson(route('authorise-salesforce-canvas', [
-                'signed_request' => "definitelyNotTheSignature.{$payload}",
-            ]))
+            ->withSalesforceSecret('super-secret', 'the-organisation')
+            ->postJson(route('authorise-salesforce-canvas'), [
+                'signed_request' => "theSignatureIsMadeUpAndTheContextDoesntMatter.{$payload}",
+            ])
             ->assertStatus(401);
     }
 
@@ -65,10 +67,19 @@ class SalesForceCanvasTest extends TenantedTestCase
         $this
             ->withSalesforceSecret('super-secret')
             ->post(route('authorise-salesforce-canvas', [
-                'signed_request' => $this->signedContext(['some-secret' => 'context']),
+                'signed_request' => $this->signedContext([
+                    'context' => [
+                        'environment' => [
+                            'parameters' => [
+                                'nodifiUserData' => [
+                                    'organisationId' => 'organisation-id',
+                                ],
+                            ],
+                        ],
+                    ],
+                ]),
             ]))
             ->assertSessionHasErrors([
-                'nodifiUserData',
                 'nodifiUserData.nodifiUsername',
                 'nodifiUserData.active',
                 'opportunityData.Nodifi_Application_GUID__c',
@@ -364,10 +375,10 @@ class SalesForceCanvasTest extends TenantedTestCase
         })->exists());
     }
 
-    private function signPayload(string $payload)
+    private function signPayload(string $payload, ?string $organisation = 'organisation-id')
     {
         $secret = App::make(Encrypter::class)->decrypt(
-            data_get(tenant()->data, 'salesforce.canvas.secret')
+            Arr::get(tenant()->data, "salesforce.canvas.secret.{$organisation}")
         );
 
         return base64_encode(
@@ -383,11 +394,11 @@ class SalesForceCanvasTest extends TenantedTestCase
         return "{$signature}.{$payload}";
     }
 
-    private function withSalesforceSecret(?string $secret = null): self
+    private function withSalesforceSecret(?string $secret = null, ?string $organisation = 'organisation-id'): self
     {
-        tenant()->data = array_merge(tenant()->data, Arr::undot([
-            'salesforce.canvas.secret' => $secret ? App::make(Encrypter::class)->encrypt($secret) : null,
-        ]));
+        tenant()->data = array_merge(tenant()->data, [
+            "salesforce.canvas.secret.{$organisation}" => $secret ? App::make(Encrypter::class)->encrypt($secret) : null,
+        ]);
 
         return $this;
     }
