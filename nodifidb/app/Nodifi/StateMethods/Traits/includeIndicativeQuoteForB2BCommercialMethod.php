@@ -21,7 +21,7 @@ trait includeIndicativeQuoteForB2BCommercialMethod
             HybridOptionTenant::nectar()->value,
         ]);
        
-        return $hasHybridOptions && $application->hybrid_tnf !== 1;
+        return  $hasHybridOptions ? $application->hybrid_tnf !== 1 : true;
         
     }
 }   
