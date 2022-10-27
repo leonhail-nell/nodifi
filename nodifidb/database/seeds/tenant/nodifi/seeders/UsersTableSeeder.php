@@ -1110,7 +1110,7 @@ class UsersTableSeeder extends UserSeeder
                 [
                     'active'			=> '1',
                     'username' 			=> 'elliot.bloem',
-                    'email'    			=> 'elliot.bloem@nodifi.com.auu',
+                    'email'    			=> 'elliot.bloem@nodifi.com.au',
                     'password' 			=> 'v(@7~(&-*O5?yTv}',
                     'roles'				=> ['5-1'], // user
                     'user_settings'		=> [
@@ -1142,10 +1142,32 @@ class UsersTableSeeder extends UserSeeder
                         'can_select_app_owner_own' 						=> 1,
                         'can_select_app_owner_others' 					=> 0,
                         'attach_to_users_on_applications_created' 		=> 0,
-                        'attach_to_users_on_applications_updated' 		=> 0
+                        'attach_to_users_on_applications_updated' 		=> 0,
                     ],
                     'groups'			=> $groupIds['nodifi'],
-                    
+
+                ],
+
+                // chris tilley
+
+                [
+                    'active'			=> '1',
+                    'username' 			=> 'chris.tilley',
+                    'email'    			=> 'chris.tilley@nodifi.com.au',
+                    'password' 			=> 'aePh?iegh6Iev*ai',
+                    'roles'				=> ['5-1'], // user
+                    'user_settings'		=> [
+                        'bid'                                           => 0,
+                        'b2b'                                           => 1,
+                        'can_submit_app_own' 							=> 1,
+                        'can_submit_app_others' 						=> 0,
+                        'can_select_app_owner_own' 						=> 1,
+                        'can_select_app_owner_others' 					=> 0,
+                        'attach_to_users_on_applications_created' 		=> 0,
+                        'attach_to_users_on_applications_updated' 		=> 0,
+                    ],
+                    'groups'			=> $groupIds['nodifi'],
+
                 ],
             ];
         }

@@ -243,7 +243,7 @@ return [
                 'page'           => 'resource-assisters',
                 'plural'         => 'assisters',
                 'singular'       => 'assister',
-                'build-examples' => ['post', 'get-all', 'get-one'],
+                'build-examples' => ['get-all', 'get-one'],
             ],
             [
                 'page'           => 'resource-assister-submissions',
