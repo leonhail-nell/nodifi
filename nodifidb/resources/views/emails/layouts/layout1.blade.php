@@ -1,5 +1,14 @@
 @php
 	$tenantSubDomain = getCurrentTenantSubDomain();
+	$activeTheme = getGroupSlug($data);
+
+	$hasActiveTheme = false;
+
+	if(! empty($activeTheme)) {
+		$hasActiveTheme = View::exists('themes.'.$activeTheme.'.style');
+	}
+
+	Log::debug("Group Slug: {$activeTheme}");
 @endphp
 
 <!doctype html>
@@ -12,8 +21,12 @@
 
         <!-- Styles -->
         @include('style')
-		@include("tenant.$tenantSubDomain.style")
 
+		@if ($hasActiveTheme)
+			@include("themes.$activeTheme.style")
+		@else
+			@include("tenant.$tenantSubDomain.style")
+		@endif
     </head>
     <body>
 		<div class="email invite-email">
@@ -21,7 +34,11 @@
 			<div class="container">
 
 				<div class="header">
-					<img src="{{ URL::to("/assets/tenant/$tenantSubDomain/img/logo.png") }}" class="logo">
+					@if ($hasActiveTheme)
+						<img src="{{ URL::to("/assets/themes/$activeTheme/img/logo.png") }}" class="logo">
+					@else
+						<img src="{{ URL::to("/assets/tenant/$tenantSubDomain/img/logo.png") }}" class="logo">
+					@endif
 				</div>
 
 				<div class="body">

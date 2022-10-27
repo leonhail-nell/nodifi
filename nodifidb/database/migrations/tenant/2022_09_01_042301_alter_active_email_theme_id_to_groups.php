@@ -1,0 +1,15 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+class AlterActiveEmailThemeIdToGroups extends Migration
+{
+    public function up()
+    {
+        Schema::table('groups', function (Blueprint $table) {
+            $table->unsignedInteger('active_email_theme_id')->nullable()->after('active_theme_id');
+        });
+    }
+}
