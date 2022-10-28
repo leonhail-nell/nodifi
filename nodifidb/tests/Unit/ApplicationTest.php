@@ -244,6 +244,15 @@ class ApplicationTest extends TenantedTestCase
         $this->assertNull($application->applicationName());
     }
 
+    /** @test */
+    public function it_handles_missing_primary_applicant_when_fetching_name()
+    {
+        /** @var \App\Models\Application\Application */
+        $application = FactoryHelpers::factory('applications')->create();
+
+        $this->assertNull($application->applicationName());
+    }
+
     /**
      * appLoanType tests.
      */
