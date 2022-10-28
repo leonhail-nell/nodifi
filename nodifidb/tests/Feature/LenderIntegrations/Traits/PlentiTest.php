@@ -25,8 +25,8 @@ class PlentiTest extends TenantedTestCase
             'employer' => 'Vianca`s Corporation',
             'industry' => 'FinancialServices',
             'occupation' => 'CabinCrew',
-            'years' => 6,
-            'months' => 11,
+            'years' => '6',
+            'months' => '11',
             'isCurrent' => true,
         ];
 
@@ -51,27 +51,27 @@ class PlentiTest extends TenantedTestCase
     public function it_can_set_the_expenses_object_correctly()
     {
         $expected = [
-            'netLivingExpenses' => 1000.0,
+            'netLivingExpenses' => '1000',
             'netLivingExpensesFrequency' => 'Monthly',
             'forseeRepaymentAbilityChange' => false,
             'foodAndGroceries' => [
-              'amount' => 100.0,
+              'amount' => '100',
               'frequency' => 'Monthly',
             ],
             'utilities' => [
-              'amount' => 100.0,
+              'amount' => '100',
               'frequency' => 'Monthly',
             ],
             'phoneAndInternet' => [
-              'amount' => 100.0,
+              'amount' => '100',
               'frequency' => 'Monthly',
             ],
             'transport' => [
-              'amount' => 100.0,
+              'amount' => '100',
               'frequency' => 'Monthly',
             ],
             'others' => [
-              'amount' => 600.0,
+              'amount' => '600',
               'frequency' => 'Monthly',
             ],
         ];
@@ -139,11 +139,11 @@ class PlentiTest extends TenantedTestCase
         $expected = [
             1 => [
               'type' => 'CreditCard',
-              'balance' => 10000,
+              'balance' => '10000',
               'payoffFullEveryMonth' => false,
-              'limit' => 12345,
-              'claimedLoanAmount' => 54321,
-              'claimedMonthlyRepayment' => 4333.3333333333,
+              'limit' => '12345',
+              'claimedLoanAmount' => '54321',
+              'claimedMonthlyRepayment' => '4333',
             ],
         ];
 
@@ -158,18 +158,18 @@ class PlentiTest extends TenantedTestCase
      * @test
      * @dataProvider loanTermProvider
      */
-    public function it_can_get_the_loan_term_correctly(int $termInMonths, int $expected)
+    public function it_can_get_the_loan_term_correctly(int $termInMonths, string $expected)
     {
-        $this->assertEquals($expected, $this->mapTermInMonths($termInMonths));
+        $this->assertSame($expected, $this->mapTermInMonths($termInMonths));
     }
 
     public function loanTermProvider(): iterable
     {
         return [
-            '48 months' => [48, 48],
-            '60 months' => [60, 60],
-            'more than 60 months' => [84, 60],
-            '12 months' => [12, 12],
+            '48 months' => [48, '48'],
+            '60 months' => [60, '60'],
+            'more than 60 months' => [84, '60'],
+            '12 months' => [12, '12'],
         ];
     }
 
@@ -179,7 +179,7 @@ class PlentiTest extends TenantedTestCase
      */
     public function it_can_get_the_number_of_dependants_correctly(int $dependants, int $expected)
     {
-        $this->assertEquals($expected, $this->mapNumberOfDependants($dependants));
+        $this->assertSame($expected, $this->mapNumberOfDependants($dependants));
     }
 
     public function numberOfDependantsProvider(): iterable
@@ -200,7 +200,7 @@ class PlentiTest extends TenantedTestCase
     {
         $application = FactoryHelpers::factory('applications')->state($appType)->create();
 
-        $this->assertEquals($expectedAmount, $this->netMonthlyAmountMapping($application));
+        $this->assertSame($expectedAmount, $this->netMonthlyAmountMapping($application));
     }
 
     public function netMonthlyAmountProvider(): iterable
@@ -219,7 +219,7 @@ class PlentiTest extends TenantedTestCase
     {
         $application = FactoryHelpers::factory('applications')->state($appType)->create();
 
-        $this->assertEquals($expectedAmount, $this->grossAnnualIncomeMapping($application));
+        $this->assertSame($expectedAmount, $this->grossAnnualIncomeMapping($application));
     }
 
     public function grossAnnualIncomeProvider(): iterable
@@ -240,7 +240,7 @@ class PlentiTest extends TenantedTestCase
         int $loanTerm,
         int $expected
     ) {
-        $this->assertEquals($expected, $this->getBalloonPaymentPercentage($balloon, $loanAmount, $loanTerm));
+        $this->assertSame($expected, $this->getBalloonPaymentPercentage($balloon, $loanAmount, $loanTerm));
     }
 
     public function balloonPaymentProvider(): iterable
