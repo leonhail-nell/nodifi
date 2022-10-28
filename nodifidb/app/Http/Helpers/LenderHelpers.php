@@ -42,7 +42,14 @@ class LenderHelpers
 
         // https://medezi.nodificloud.com/medezi/flows/lender-submission-plenti-2/2/2510543e-baf6-0ffb-62aa-ed347f01f325
 
-        return getNodifiCloudUrl("{$application->group->slug}/flows/{$flowStatus->flow->slug}/{$flowStatus->current_step}/{$application->guid}");
+        $flowSlug = self::getBaseFlowSlug($flowStatus->flow->slug);
+
+        return getNodifiCloudUrl("{$application->group->slug}/flows/{$flowSlug}/{$flowStatus->current_step}/{$application->guid}");
+    }
+
+    public static function getBaseFlowSlug(string $flowSlug): ?string
+    {
+        return collect(config('nodifi-api-service-init-data.flow_group'))->search(fn ($slugs) => in_array($flowSlug, $slugs)) ?: null;
     }
 
     public static function sendErrorEmailNotif($data, $lenderName)
