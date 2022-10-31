@@ -70,8 +70,7 @@ class AssociatePersonApplicants extends LixiAction
 
     private function shouldCreateDefaultPerson(): bool
     {
-        return ! $this->getPackage()->has('content.application.personApplicant')
-            && ! $this->getPackage()->has('content.application.companyApplicant');
+        return ! $this->getPackage()->has('content.application.personApplicant');
     }
 
     private function createDefaultPerson(): void
