@@ -180,6 +180,18 @@ class TermsBaseData
             'description' => 'Joint. Used on b2c applications on the summary page',
             'content' => 'b2c-summary/b2c-summary-equifax-002.jsonc',
         ],
+
+        // Pepper 
+        [
+            'slug' => 'pepper-broker-declaration-001',
+            'description' => '',
+            'content' => 'pepper/pepper-broker-declaration-001.jsonc',
+        ],
+        [
+            'slug' => 'pepper-privacy-001',
+            'description' => 'Single and Joint Application',
+            'content' => 'pepper/pepper-privacy-001.jsonc',
+        ],
     ];
 
     public static function terms()

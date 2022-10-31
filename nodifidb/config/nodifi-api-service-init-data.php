@@ -253,6 +253,9 @@ return [
         'society-one' => [
             'default' => 'society-pl-submission',
         ],
+        'pepper' => [
+            'default' => 'pepper-asset-submission',
+        ],
     ],
 
 ];

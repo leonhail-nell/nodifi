@@ -99,6 +99,14 @@ class TermGroupsBaseData
                 "plenti-credit-guide-001",
             ],
         ],
+        [
+            'slug' => 'pepper-asset-submission',
+            'description' => 'Used for all Pepper Asset submissions',
+            'terms' => [
+                "pepper-privacy-001",
+                "pepper-broker-declaration-001",
+            ],
+        ],
     ];
 
     public static function termGroups()
