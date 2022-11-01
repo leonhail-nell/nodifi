@@ -87,9 +87,9 @@ trait CommonHelper
     public function netMonthlyAmountMapping(Application $application): float
     {
         if ($application->businesses->isEmpty()) {
-            return $this->getTotalMonthlyIncome($application->getPrimaryPerson()->incomes);
+            return floor($this->getTotalMonthlyIncome($application->getPrimaryPerson()->incomes) ?? 0);
         } else {
-            return $this->getTotalMonthlyIncome($application->primaryBusiness()->incomes);
+            return floor($this->getTotalMonthlyIncome($application->primaryBusiness()->incomes) ?? 0);
         }
     }
 
