@@ -5,7 +5,6 @@ namespace App\Console\Commands;
 use App\Console\Commands\Concerns\InteractsWithTenants;
 use App\Nodifi\Encryption\Encrypter;
 use Illuminate\Console\Command;
-use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\App;
 use Stancl\Tenancy\Tenant;
 
@@ -21,11 +20,13 @@ class SetSalesforceSecret extends Command
     {
         $tenant = $this->askForTenant('Which tenant are you setting the SalesForce signing secret for?');
 
+        $organisation = $this->ask('What is the organisation ID?');
         $secret = $this->secret('What is the signing secret?');
 
-        $tenant->run(fn (Tenant $tenant) => $tenant->put(Arr::undot([
-            'salesforce.canvas.secret' => App::make(Encrypter::class)->encrypt($secret),
-        ])));
+        $tenant->run(fn (Tenant $tenant) => $tenant->put(
+            "salesforce.canvas.secret.{$organisation}",
+            App::make(Encrypter::class)->encrypt($secret)
+        ));
 
         $this->comment("Successfully set signing secret for tenant `{$tenant->name}`!");
 

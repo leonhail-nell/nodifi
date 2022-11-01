@@ -70,4 +70,14 @@ class Adapter extends BaseAdapter
     {
         return $this->hasMany();
     }
+
+    protected function emailThemes()
+    {
+        return $this->hasMany();
+    }
+
+    protected function activeEmailTheme()
+    {
+        return $this->belongsTo();
+    }
 }

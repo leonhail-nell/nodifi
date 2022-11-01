@@ -23,7 +23,7 @@ trait Plenti
             'suburb' => $address['Current Address']->suburb,
             'postCode' => $address['Current Address']->postcode,
             'state' => $this->enums['state'][$address['Current Address']->state] ?? $address['Current Address']->state,
-            'yearsAtAddress' => $this->getYearsResidency($address['Current Occupancy']->start_date, Carbon::now()),
+            'yearsAtAddress' => (string) ($this->getYearsResidency($address['Current Occupancy']->start_date, Carbon::now())),
         ];
 
         if (isset($address['Previous Address'])) {
@@ -33,7 +33,7 @@ trait Plenti
                 'suburb' => $address['Previous Address']->suburb,
                 'postCode' => $address['Previous Address']->postcode,
                 'state' => $this->enums['state'][$address['Previous Address']->state] ?? $address['Previous Address']->state,
-                'yearsAtAddress' => $this->getYearsResidency($address['Previous Occupancy']->start_date, $address['Current Occupancy']->start_date),
+                'yearsAtAddress' => (string) ($this->getYearsResidency($address['Previous Occupancy']->start_date, $address['Current Occupancy']->start_date)),
             ];
         }
 
@@ -201,7 +201,7 @@ trait Plenti
 
             $secIncome[] = [
                 'type' => $enum['income_type'][$kind] ?? 'Other',
-                'amount' => (int) $income->net_monthly_amount ?? 0,
+                'amount' => (string) ($income->net_monthly_amount ?? 0),
                 'frequency' => 'Monthly',
             ];
         }
@@ -236,8 +236,8 @@ trait Plenti
                 'employer' => $employerName ?? 'N/A',
                 'industry' => data_get($income, 'lender_plenti_industry'),
                 'occupation' =>  data_get($income, 'lender_plenti_occupation'),
-                'years' => ($years < 25) ? $years : 25,
-                'months' => ($months < 11) ? $months : 11,
+                'years' => (string) min(25, $years),
+                'months' => (string) min(11, $months),
                 'isCurrent' => true,
             ];
         }
@@ -252,11 +252,11 @@ trait Plenti
             if (! blank($type)) {
                 $debt = [
                     'type' => data_get($enum, "debt_type.{$kind}"),
-                    'balance' => (int) data_get($item, 'amount_owing'),
+                    'balance' => (string) data_get($item, 'amount_owing'),
                     'payoffFullEveryMonth' => false,
-                    'limit' => (int) data_get($item, 'credit_limit'),
-                    'claimedLoanAmount' => (int) data_get($item, 'amount_financed') ?? 0,
-                    'claimedMonthlyRepayment' => $this->getTotalMonthlyExpenses($item->expenses()->has('kind')->get()),
+                    'limit' => (string) data_get($item, 'credit_limit'),
+                    'claimedLoanAmount' => (string) (data_get($item, 'amount_financed') ?? 0),
+                    'claimedMonthlyRepayment' => (string) round($this->getTotalMonthlyExpenses($item->expenses()->has('kind')->get())),
                 ];
 
                 if ($loanType == 'personal') {
@@ -451,27 +451,27 @@ trait Plenti
                             ->sum();
 
         return [
-            'netLivingExpenses' => data_get($expense, 'payment_amount') ?? 0,
+            'netLivingExpenses' => (string) (data_get($expense, 'payment_amount') ?? 0),
             'netLivingExpensesFrequency' => 'Monthly',
             'forseeRepaymentAbilityChange' => boolval(data_get($application->getPrimaryPerson(), 'lender_plenti_forsee_repayment')),
             'foodAndGroceries' => [
-                'amount' => data_get($expense, 'living_food_and_clothing'),
+                'amount' => (string) (data_get($expense, 'living_food_and_clothing')),
                 'frequency' => 'Monthly',
             ],
             'utilities' => [
-                'amount' => data_get($expense, 'living_utilities_and_rates'),
+                'amount' => (string) (data_get($expense, 'living_utilities_and_rates')),
                 'frequency' => 'Monthly',
             ],
             'phoneAndInternet' => [
-                'amount' => data_get($expense, 'living_tv_and_communications'),
+                'amount' => (string) (data_get($expense, 'living_tv_and_communications')),
                 'frequency' => 'Monthly',
             ],
             'transport' => [
-                'amount' => data_get($expense, 'living_transport'),
+                'amount' => (string) (data_get($expense, 'living_transport')),
                 'frequency' => 'Monthly',
             ],
             'others' => [
-                'amount' => $totalOtherExpense ?? null,
+                'amount' => (string) ($totalOtherExpense) ?? null,
                 'frequency' => 'Monthly',
             ],
         ];

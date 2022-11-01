@@ -24,16 +24,17 @@ class Group extends Model
      * @var array
      */
     protected $casts = [
-        'id'                   => 'integer',
-        'name'                 => 'string',
-        'slug'                 => 'string',
-        'group_type'           => 'string',
-        'can_own_applications' => 'integer',
-        'parent_id'            => 'integer',
-        'organisation_id'      => 'integer',
-        'active_theme_id'      => 'integer',
-        'created_at'           => 'datetime',
-        'updated_at'           => 'datetime',
+        'id'                    => 'integer',
+        'name'                  => 'string',
+        'slug'                  => 'string',
+        'group_type'            => 'string',
+        'can_own_applications'  => 'integer',
+        'parent_id'             => 'integer',
+        'organisation_id'       => 'integer',
+        'active_theme_id'       => 'integer',
+        'active_email_theme_id' => 'integer',
+        'created_at'            => 'datetime',
+        'updated_at'            => 'datetime',
     ];
 
     // default `type`
@@ -58,15 +59,16 @@ class Group extends Model
     public function getRelated()
     {
         return [
-            'users'        => null,
-            'applications' => null,
-            // 'creator'      => null,
-            'themes'       => null,
-            'activeTheme'  => 'active-theme',
-            'organisation' => null,
-            'parent'       => null,
-            'children'     => null,
-            'eventLogs'    => 'event-logs',
+            'users'             => null,
+            'applications'      => null,
+            // 'creator'           => null,
+            'themes'            => null,
+            'activeTheme'       => 'active-theme',
+            'organisation'      => null,
+            'parent'            => null,
+            'children'          => null,
+            'eventLogs'         => 'event-logs',
+            'activeEmailTheme' => 'active-email-theme',
         ];
     }
 
@@ -118,6 +120,11 @@ class Group extends Model
     public function eventLogs()
     {
         return $this->hasMany('\App\Models\Application\EventLog');
+    }
+
+    public function activeEmailTheme()
+    {
+        return $this->belongsTo('\App\Models\Application\Theme');
     }
 
     public static function foreignKeyName()

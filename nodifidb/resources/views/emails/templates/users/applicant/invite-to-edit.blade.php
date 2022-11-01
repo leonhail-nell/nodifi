@@ -13,7 +13,6 @@
 	Email: <strong>{{ $body['applicant-details']['email'] }}</strong>
 </p>
 <div class="links">
-
 	@if(!isset($body['url']))
 
 		<p><b>App GUID: </b> {{ $body['guid'] }} </p>

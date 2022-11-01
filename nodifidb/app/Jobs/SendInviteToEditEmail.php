@@ -40,10 +40,11 @@ class SendInviteToEditEmail implements ShouldQueue
     public function handle()
     {  
         (new EmailController((object) [
-            'to'       => $this->recipient($this->inviteData['user']->email),
-            'subject'  => "Welcome",
-            'body'     =>  $this->inviteData['body'],
-            'template' =>  $this->template()
+            'to'            => $this->recipient($this->inviteData['user']->email),
+            'subject'       => "Welcome",
+            'body'          =>  $this->inviteData['body'],
+            'template'      =>  $this->template(),
+            'application'   => $this->inviteData['application'],
         ]))->sendMail();
 
         Log::info('JOB SendInviteToEditEmail', [

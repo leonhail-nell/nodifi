@@ -47,6 +47,7 @@ class FlowEventSubscriber
                     'subject' => 'Application Form Completed',
                     'body' => $this->getFlowCompletedByApplicantBody($application, $applicant, $applicantPerson),
                     'template' => 'emails/templates/users/staff/flow-completed-by-applicant',
+                    'application' => $application,
                 ];
 
                 $email = new EmailController((object) $emailData);

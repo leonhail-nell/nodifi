@@ -67,7 +67,51 @@ class AssociatePersonApplicantsTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_does_not_create_a_people_record_if_a_company_applicant_exists()
+    public function it_creates_a_people_record_if_person_applicant_is_null()
+    {
+        $fixture = $this->fixture('lixi/package/mycrm-2521440');
+        Arr::set($fixture, 'Package.Content.Application.PersonApplicant', null);
+
+        $traveler = LixiTraveler::make()->setApplication(
+            $application = FactoryHelpers::factory('applications')->state('with-loan')->create()
+        )->setLixiPackage(LixiPackage::make($fixture));
+
+        AssociatePersonApplicants::make($traveler)->execute();
+
+        $this->assertSame(1, $traveler->getApplication()->people()->where([
+            'kind_id' => '4-2',
+        ])->whereHas('parentParts', fn ($q) => $q->where([
+            'priority' => 1,
+            'kind_id' => '3-2',
+            'parent_partable_id' => $application->loan->getKey(),
+            'parent_partable_type' => 'loans',
+        ]))->count());
+    }
+
+    /** @test */
+    public function it_creates_a_people_record_if_person_applicant_is_empty()
+    {
+        $fixture = $this->fixture('lixi/package/mycrm-2521440');
+        Arr::set($fixture, 'Package.Content.Application.PersonApplicant', []);
+
+        $traveler = LixiTraveler::make()->setApplication(
+            $application = FactoryHelpers::factory('applications')->state('with-loan')->create()
+        )->setLixiPackage(LixiPackage::make($fixture));
+
+        AssociatePersonApplicants::make($traveler)->execute();
+
+        $this->assertSame(1, $traveler->getApplication()->people()->where([
+            'kind_id' => '4-2',
+        ])->whereHas('parentParts', fn ($q) => $q->where([
+            'priority' => 1,
+            'kind_id' => '3-2',
+            'parent_partable_id' => $application->loan->getKey(),
+            'parent_partable_type' => 'loans',
+        ]))->count());
+    }
+
+    /** @test */
+    public function it_does_create_a_people_record_if_a_company_applicant_exists()
     {
         $fixture = $this->fixture('lixi/package/mycrm-2521439');
         Arr::forget($fixture, 'Package.Content.Application.PersonApplicant');
@@ -78,7 +122,7 @@ class AssociatePersonApplicantsTest extends TenantedTestCase
 
         AssociatePersonApplicants::make($traveler)->execute();
 
-        $this->assertSame(0, $traveler->getApplication()->people()->count());
+        $this->assertSame(1, $traveler->getApplication()->people()->count());
     }
 
     /** @test */

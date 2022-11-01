@@ -3,6 +3,7 @@
 use App\Nodifi\Enum\Values\Assister;
 use GuzzleHttp\Psr7\Utils;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Log;
 
 /*
  * note:.
@@ -153,6 +154,44 @@ if (! function_exists('array_of')) {
     function array_of(string $type, ?array $array = []): array
     {
         return array_map(fn ($value) => new $type($value), array_of_arrays($array));
+    }
+}
+
+if (! function_exists('getGroupSlug')) {
+    function getGroupSlug($mixedData = []): ?string
+    {
+        /** @var \App\Models\Application\Application|null */
+        $application = data_get($mixedData, 'application');
+
+        if ($application) {
+            if (! ($application->group->activeEmailTheme->slug ?? null)) {
+                Log::debug('Application Group doesnt have an active email theme.');
+                return null;
+            }
+            
+            Log::debug('Application Group Active Email Theme');
+            return $application->group->activeEmailTheme->slug;
+        }
+
+        if (! auth()->check()) {
+            Log::debug('No authenticated user');
+            return null;
+        }
+
+        $authenticatedUser = auth()->user()->load('groups.activeEmailTheme');
+
+        if ($authenticatedUser->groups->isEmpty()) {
+            Log::debug('Authenticated User doesnt have a group.');
+            return null;
+        }
+
+        if (! $authenticatedUser->groups->first()->activeEmailTheme) {
+            Log::debug('Authenticated user doesnt have an active email theme.');
+            return null;
+        }
+
+        Log::debug('User Active Theme');
+        return $authenticatedUser->groups->first()->activeEmailTheme->slug;
     }
 }
 

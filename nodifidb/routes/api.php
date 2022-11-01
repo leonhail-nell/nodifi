@@ -104,6 +104,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 $relation->hasOne('parent', 'groups');
                 $relation->hasMany('children', 'groups');
                 $relation->hasMany('event-logs');
+                $relation->hasOne('active-email-theme', 'theme');
             });
 
             $api->resource('organisations')->relationships(function ($relation) {

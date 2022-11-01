@@ -3,6 +3,7 @@
     "environment": {
       "parameters": {
         "nodifiUserData": {
+          "organisationId": "{{ $organisation ?? 'organisation-id' }}",
           "tenant": "{{ $tenant ?? ''}}",
           "nodifiUsername": "{{ $username ?? ''}}",
           "active": {{ $active ?? 'false'}}
