@@ -129,7 +129,7 @@
 				}
 			},
 			{
-				"name": "Applicants",
+				"name": "Roles",
 				"icon": "mdi-account-group",
 				"can-bypass": 1,
 				"layout": {
@@ -178,7 +178,7 @@
 								},
 								{
 									"component": {
-										"name": "ApplicantEditor1"
+										"name": "RoleEditor1"
 									},
 									"subscriptions": [
 										"Stepable"
@@ -501,6 +501,17 @@
 				"name": "References",
 				"icon": "mdi-account-check",
 				"can-bypass": 1,
+				"states" : {
+					"enabled": {
+						"methods" : [
+							{
+								"side": "server",
+								"name": "includeReferencesForB2BConsumerBid",
+								"arguments": null
+							}
+						]
+					}
+				},
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [
@@ -638,7 +649,7 @@
 						"methods" : [
 							{
 								"side": "server",
-								"name": "includeIndicativeQuoteForB2BConsumer",
+								"name": "includeIndicativeQuoteForB2BCommercial",
 								"arguments": null
 							}
 						]
