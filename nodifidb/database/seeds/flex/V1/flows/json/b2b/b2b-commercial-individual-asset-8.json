@@ -501,17 +501,6 @@
 				"name": "References",
 				"icon": "mdi-account-check",
 				"can-bypass": 1,
-				"states" : {
-					"included": {
-						"methods" : [
-							{
-								"side": "server",
-								"name": "includeReferencesForB2BConsumerBid",
-								"arguments": null
-							}
-						]
-					}
-				},
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [
