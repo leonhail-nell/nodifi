@@ -161,8 +161,6 @@ class Flow extends FlexModel
                     ],
                 ];
 
-                // echo $step->name . "<<<<<<<<<<<<<< \n";
-
                 // steps.listeners
                 if (count($step->listeners()->get()) > 0) {
                     $stepListeners = $step->listeners()->get();
