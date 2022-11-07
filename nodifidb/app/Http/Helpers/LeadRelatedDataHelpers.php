@@ -512,14 +512,12 @@ class LeadRelatedDataHelpers
     public static function getLeadRecordType($loan_type)
     {
         switch ($loan_type) {
-            case 'Unsecured Personal Loan':
+            case 'Unsecured':
                 $record_type = 'Unsecured';
                 break;
-
             case 'Property Finance':
                 $record_type = 'Mortgage';
                 break;
-
             default:
                 $record_type = 'Asset';
                 break;

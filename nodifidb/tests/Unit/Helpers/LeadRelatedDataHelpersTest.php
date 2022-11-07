@@ -35,4 +35,22 @@ class LeadRelatedDataHelpersTest extends TenantedTestCase
         yield 'Nodifi' => ['nodifi', 'NODIFI'];
         yield 'Totally Random' => ['totallyrandom', 'NODIFI'];
     }
+
+    /**
+     * @test
+     * @dataProvider loanTypeProvider
+     */
+    public function it_should_return_correct_record_type_id_for_loan_type(?string $loan_type, string $record_type_id)
+    {
+        $this->assertSame($record_type_id, LeadRelatedDataHelpers::getLeadRecordType($loan_type));
+    }
+
+    public function loanTypeProvider(): iterable
+    {
+        yield 'Asset Finance'       => ['Asset Finance', '0122e0000004Na2AAE'];
+        yield 'Property Finance'    => ['Property Finance', '0122e0000004Na3AAE'];
+        yield 'Unsecured'           => ['Unsecured', '0122e0000004Na4AAE'];
+        yield 'Novated Lease'       => ['Novated Lease', '0122e0000004Na2AAE'];
+        yield 'Null'                => [null, '0122e0000004Na2AAE'];
+    }
 }
