@@ -935,6 +935,13 @@ return [
         'Lender Submission Successful',
         'Lender Submission Failed',
     ],
+    'hybrid_option_tenants' => [
+        'choice',
+        'fast',
+        'loanmarket',
+        'plan',
+        'nectar',
+    ],
     'assisters' => [
         'nodifi-referral-hub',
         'nectar-referral-hub',

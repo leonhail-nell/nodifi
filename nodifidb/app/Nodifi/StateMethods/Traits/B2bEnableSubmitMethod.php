@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Nodifi\StateMethods\Traits;
+use App\Nodifi\Enum\Values\HybridOptionTenant;
 
 use Log;
 
@@ -13,25 +14,28 @@ trait B2bEnableSubmitMethod
 
         /** @var \App\Models\Application\Application */
         $application    = $this->app;
-        if (!optional($application->target)->isAssister()) {
-            return false;
-        }
 
-        $hasHybridOptions = false;
-        $tenant = getCurrentTenantSubDomain();
-        $hybridOptionTenants = [
-            'loanmarket',
-            'plan',
-            'choice',
-            'fast'
-        ];
-
-        $hasHybridOptions = in_array($tenant, $hybridOptionTenants);
         $allPreviousStepsAreValid = $this->allPreviousStepsAreValid();
 
-        $result = !$hasHybridOptions && $allPreviousStepsAreValid;
+        $tenant = getCurrentTenantSubDomain();
+        $hasHybridOptions = in_array($tenant, [
+            HybridOptionTenant::loanmarket()->value,
+            HybridOptionTenant::plan()->value,
+            HybridOptionTenant::choice()->value,
+            HybridOptionTenant::fast()->value,
+            HybridOptionTenant::nectar()->value,
+        ]);
+        
+        if ($hasHybridOptions) {
+            if ($application->hybrid_tnf === 1 && $allPreviousStepsAreValid) return true;
 
-        return $result;
+            // by default, submit is disabled to all tenants with hybrid option 
+            return false;
+        } 
+        
+        if (!optional($application->target)->isAssister())  return false;
+
+        return $allPreviousStepsAreValid;
         
     }
 }

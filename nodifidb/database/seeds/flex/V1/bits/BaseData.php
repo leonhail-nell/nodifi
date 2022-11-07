@@ -197,6 +197,10 @@ class BaseData
         ['side' => 'client', 'name' => 'flexEditFlow'],
         ['side' => 'server', 'name' => 'applicationTarget'],
         ['side' => 'client', 'name' => 'flexHideIfApplicationIsLocked'],
+        ['side' => 'server', 'name' => 'includePreferenceAndPrioritiesForB2BConsumer'],
+        ['side' => 'server', 'name' => 'includeIndicativeQuoteForB2BConsumer'],
+        ['side' => 'server', 'name' => 'includeIndicativeQuoteForB2BCommercial'],
+        ['side' => 'server', 'name' => 'includeReferencesForB2BConsumerBid'],
 
     ];
 

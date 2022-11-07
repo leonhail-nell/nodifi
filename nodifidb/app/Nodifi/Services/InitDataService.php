@@ -111,9 +111,12 @@ class InitDataService extends Service
         if (! $this->statusesExist($flowData, $entityType, $entityId)) {
             // run init statuses service on a particular app if the statuses don't exist
             $this->runInitStatuses($flowSlug, $entityType, $entityId);
-            // lets evaluate the step status
-            (new EvaluateService(null, false))->processInitialStates($flowData, $this->application);
         }
+
+        // lets evaluate the step status regardless if its newly created steps or not because
+        // there are instancess the we need to evaluate the states of steps every refresh of the page
+        // and not just evaluate after creation of the steps
+        (new EvaluateService(null, false))->processInitialStates($flowData, $this->application);
 
         // process flow status
         $this->application->load('flowStatuses', 'stepStatuses');

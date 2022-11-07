@@ -7,6 +7,10 @@ use App\Nodifi\StateMethods\Traits\ApplicationTargetMethod;
 use App\Nodifi\StateMethods\Traits\EvaluateConditionsMethod;
 use App\Nodifi\StateMethods\Traits\IsApplicationTypeConsumerIndividualNonBorrowingSpouseMethod;
 use App\Nodifi\StateMethods\Traits\B2bEnableSubmitMethod;
+use App\Nodifi\StateMethods\Traits\includeIndicativeQuoteForB2BCommercialMethod;
+use App\Nodifi\StateMethods\Traits\includeIndicativeQuoteForB2BConsumerMethod;
+use App\Nodifi\StateMethods\Traits\includePreferenceAndPrioritiesForB2BConsumerMethod;
+use App\Nodifi\StateMethods\Traits\includeReferencesForB2BConsumerBidMethod;
 
 class StateMethod
 {
@@ -15,6 +19,10 @@ class StateMethod
     use IsApplicationTypeConsumerIndividualNonBorrowingSpouseMethod;
     use B2bEnableSubmitMethod;
     use ApplicationTargetMethod;
+    use includeIndicativeQuoteForB2BCommercialMethod;
+    use includeIndicativeQuoteForB2BConsumerMethod;
+    use includePreferenceAndPrioritiesForB2BConsumerMethod;
+    use includeReferencesForB2BConsumerBidMethod;
 
     const VALID_RESULTS = [0, 1];
 
