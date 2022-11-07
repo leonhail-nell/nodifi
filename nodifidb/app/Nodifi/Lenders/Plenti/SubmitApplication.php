@@ -162,7 +162,7 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
                 ],
                 'broker' => [
                     'brokerEmail' => $this->credentials->brokerEmail,
-                    'brokerageAmount' => (string) (data_get($loan, 'requested_broker_fee') ?? 0),
+                    'brokerageAmount' => (string) (floor(data_get($loan, 'requested_broker_fee') ?? 0)),
                     'rateDiscount' => (string) (round($this->getDiscountRate(data_get($loan, 'customer_discount_rate')) ?? 0)),
                 ],
                 'debts' => array_values($debtsArr),
@@ -193,7 +193,7 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
 
             $baloonPayment = [
                 'enableBalloonPayment' => ! empty($balloonPayment),
-                'balloonPaymentAmount' => (int) $balloonPayment ?? 0,
+                'balloonPaymentAmount' => (string) floor($balloonPayment ?? 0),
                 'balloonPaymentPercentage' => $this->getBalloonPaymentPercentage(
                     $balloonPayment,
                     data_get($loan, 'requested_required_loan_amount'),

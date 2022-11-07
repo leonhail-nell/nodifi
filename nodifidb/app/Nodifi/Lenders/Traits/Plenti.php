@@ -66,7 +66,7 @@ trait Plenti
                 }
             }
 
-            return (int) $amount;
+            return floor($amount);
         }
     }
 
@@ -86,7 +86,7 @@ trait Plenti
                 }
             }
 
-            return (int) $amount;
+            return floor($amount);
         }
     }
 
@@ -115,7 +115,7 @@ trait Plenti
                 }
             }
 
-            return (int) $amount;
+            return floor($amount);
         }
     }
 
@@ -135,7 +135,7 @@ trait Plenti
                 }
             }
 
-            return (int) $amount;
+            return floor($amount);
         }
     }
 
@@ -201,7 +201,7 @@ trait Plenti
 
             $secIncome[] = [
                 'type' => $enum['income_type'][$kind] ?? 'Other',
-                'amount' => (string) ($income->net_monthly_amount ?? 0),
+                'amount' => (string) (floor($income->net_monthly_amount ?? 0)),
                 'frequency' => 'Monthly',
             ];
         }
@@ -451,27 +451,27 @@ trait Plenti
                             ->sum();
 
         return [
-            'netLivingExpenses' => (string) (data_get($expense, 'payment_amount') ?? 0),
+            'netLivingExpenses' => (string) (floor(data_get($expense, 'payment_amount') ?? 0)),
             'netLivingExpensesFrequency' => 'Monthly',
             'forseeRepaymentAbilityChange' => boolval(data_get($application->getPrimaryPerson(), 'lender_plenti_forsee_repayment')),
             'foodAndGroceries' => [
-                'amount' => (string) (data_get($expense, 'living_food_and_clothing')),
+                'amount' => (string) (floor(data_get($expense, 'living_food_and_clothing'))),
                 'frequency' => 'Monthly',
             ],
             'utilities' => [
-                'amount' => (string) (data_get($expense, 'living_utilities_and_rates')),
+                'amount' => (string) (floor(data_get($expense, 'living_utilities_and_rates'))),
                 'frequency' => 'Monthly',
             ],
             'phoneAndInternet' => [
-                'amount' => (string) (data_get($expense, 'living_tv_and_communications')),
+                'amount' => (string) (floor(data_get($expense, 'living_tv_and_communications'))),
                 'frequency' => 'Monthly',
             ],
             'transport' => [
-                'amount' => (string) (data_get($expense, 'living_transport')),
+                'amount' => (string) (floor(data_get($expense, 'living_transport'))),
                 'frequency' => 'Monthly',
             ],
             'others' => [
-                'amount' => (string) ($totalOtherExpense) ?? null,
+                'amount' => (string) (floor(($totalOtherExpense) ?? 0)),
                 'frequency' => 'Monthly',
             ],
         ];
@@ -497,9 +497,9 @@ trait Plenti
                 Arr::except($loan, ['amount', 'purpose', 'purposeReason']),
                 [
                     'saleType' => data_get($enums, "sale_type.{$saleType}"),
-                    'deposit' => strval(data_get($purchase, 'cash_deposit') + data_get($purchase, 'trade_in_amount')),
+                    'deposit' => (string) (floor(data_get($purchase, 'cash_deposit') + data_get($purchase, 'trade_in_amount'))),
                     'addon' => '0',
-                    'purchasedPrice' => strval(data_get($purchase, 'purchase_price') ?? 0),
+                    'purchasedPrice' => (string) (floor(data_get($purchase, 'purchase_price') ?? 0)),
                     'vehicleCondition' => data_get($purchase, 'condition'),
                     'modelYear' => data_get($purchase, 'year_of_manufacture'),
                 ]
