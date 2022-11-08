@@ -215,7 +215,7 @@ class LeadDataList
         // $isTickNFlick = $this->app->leads()->where('form', "Tick n Flick")->exists();
         // $nod_submission_type = ($isTickNFlick) ? "Lead" : "Full Application";
         $otherLeadSource = $this->getLeadSource();
-       // $isPMC = $this->app->leads()->form(Form::priceMyCar())->exists();
+        // $isPMC = $this->app->leads()->form(Form::priceMyCar())->exists();
         $nod_submission_type = Helpers::setSubmissionType($this->app);
 
         $commitments = $this->app->commitments()->get();
@@ -235,8 +235,8 @@ class LeadDataList
             'Channel__c'                        =>      $this->channel,
             'Partition__c'                      =>      $this->partition,
             'NODIFI_Submission_Type__c'         =>      ($this->partition == 'Nodifi' && is_null($otherLeadSource)) ? $nod_submission_type : null,
-            'Is_FullApp__c'                     =>      ($nod_submission_type == 'Full Application' || $this->app->hybrid_tnf) ? true : false,
-            'Is_Hybrid_TnF__c'                  =>      $this->app->hybrid_tnf ? true : false,
+            'Is_FullApp__c'                     =>      ($nod_submission_type == 'Full Application'),
+            'Is_Hybrid_TnF__c'                  =>      boolval($this->app->hybrid_tnf),
             'RecordTypeId'                      =>      Helpers::getLeadRecordType($attributes['loan-type']),
             'Closed_Reason__c'                  =>      null,
             'From_Positive_Path__c'             =>      false,
@@ -305,11 +305,17 @@ class LeadDataList
         return $terms;
     }
 
-    private function getLeadSource() {
-        if ($this->app->leads()->form(Form::priceMyCar())->exists()) return FORM::priceMyCar()->value;
-        if ($this->app->leads()->form(Form::leadify())->exists()) return FORM::leadify()->value;
-        if ($this->app->leads()->form(Form::carBuyers())->exists()) return FORM::carBuyers()->value;
+    private function getLeadSource()
+    {
+        if ($this->app->leads()->form(Form::priceMyCar())->exists()) {
+            return FORM::priceMyCar()->value;
+        }
+        if ($this->app->leads()->form(Form::leadify())->exists()) {
+            return FORM::leadify()->value;
+        }
+        if ($this->app->leads()->form(Form::carBuyers())->exists()) {
+            return FORM::carBuyers()->value;
+        }
 
-        return null;
     }
 }
