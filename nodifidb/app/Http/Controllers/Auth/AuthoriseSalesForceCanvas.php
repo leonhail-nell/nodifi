@@ -15,10 +15,15 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
 class AuthoriseSalesForceCanvas extends Controller
 {
+    public const REDIRECT_FLOW_MY_APP = 'my-app';
+
+    public const REDIRECT_FLOW_SNAPSHOT = 'snapshot';
+
     use AuthorizesRequests;
 
     protected Application $application;
@@ -52,6 +57,7 @@ class AuthoriseSalesForceCanvas extends Controller
                 'access_token' => $this->fetchPersonalAccessToken(),
                 'guid' => $this->application->guid,
                 'group' => data_get($this->application->group, 'slug'),
+                'target' => $this->resolveFlowTarget(),
             ]))
         );
     }
@@ -201,5 +207,18 @@ class AuthoriseSalesForceCanvas extends Controller
                 Arr::get(json_decode(base64_decode($this->context), true), 'context.environment.parameters') ?: []
             );
         }
+    }
+
+    private function resolveFlowTarget(): string
+    {
+        if (Str::is($this->request->input('nodifiUserData.organisationId'), config('salesforce.organisation.levin'))) {
+            if (in_array(getCurrentTenantSubDomain(), ['onlineloans', 'positive'])) {
+                return static::REDIRECT_FLOW_MY_APP;
+            }
+
+            return static::REDIRECT_FLOW_SNAPSHOT;
+        }
+
+        return static::REDIRECT_FLOW_MY_APP;
     }
 }

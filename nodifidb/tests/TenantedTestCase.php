@@ -114,10 +114,10 @@ abstract class TenantedTestCase extends TestCase
         App::make('url')->forceRootUrl("http://{$domain}");
     }
 
-    protected function prepareTenantDatabase(): void
+    public function prepareTenantDatabase(?Tenant $tenant = null): void
     {
         $this->artisan('tenants:migrate', [
-            '--tenants' => [TenantDatabaseState::$tenant->id],
+            '--tenants' => [$tenant->id ?? TenantDatabaseState::$tenant->id],
         ]);
 
         foreach ([
@@ -125,7 +125,7 @@ abstract class TenantedTestCase extends TestCase
             'TestingSeeder',
         ] as $seeder) {
             $this->artisan('tenants:seed', [
-                '--tenants' => [TenantDatabaseState::$tenant->id],
+                '--tenants' => [$tenant->id ?? TenantDatabaseState::$tenant->id],
                 '--class' => $seeder,
             ]);
         }

@@ -57,5 +57,15 @@ return [
         'scenario' => env('SALESFORCE_SCENARIO_RECORDTYPE','0128w0000004HV2AAM'),
         'frontend_submission' => env('SALESFORCE_SUBMISSION_RECORDTYPE','0126F000000vOIVQA2'),
     ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Salesforce organisations
+    |--------------------------------------------------------------------------
+    */
+    'organisations' => [
+        'levin' => env('SALESFORCE_ORGANISATION_ID_LEVIN'),
+        'psp' => env('SALESFORCE_ORGANISATION_ID_PSP'),
+    ],
     'owner_id' => env('SALESFORCE_OWNER_ID','0056F000005zVKZQA2'),
 ];

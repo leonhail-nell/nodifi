@@ -9,7 +9,9 @@ use App\Nodifi\Encryption\Encrypter;
 use Illuminate\Foundation\Testing\TestResponse;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Str;
+use Stancl\Tenancy\Tenant;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
@@ -375,6 +377,96 @@ class SalesForceCanvasTest extends TenantedTestCase
         })->exists());
     }
 
+    /**
+     * @test
+     * @group Slow
+     */
+    public function it_resolves_the_correct_redirect_target_for_the_experience_salesforce_organisation()
+    {
+        config([
+            'salesforce.organisation.psp' => $organisation = Str::random(),
+            'tenancy.create_database' => true,
+            'tenancy.migrate_after_creation' => true,
+            'tenancy.delete_database_after_tenant_deletion' => true,
+        ]);
+
+        $tenant = tenancy()->create('nodifi.experience.test', ['name' => 'Nodifi Experience']);
+        $tenant->put('tenant_key', Crypt::encryptString('base64:'.base64_encode(Crypt::generateKey(config('app.cipher')))));
+
+        $tenant->run(function (Tenant $tenant) use ($organisation) {
+            $this->createClient(null, true);
+
+            $this->prepareTenantDatabase($tenant);
+
+            $payload = $this->payload('salesforce-canvas-context', [
+                'organisation' => $organisation,
+                'tenant' => $tenant->name,
+                'username' => FactoryHelpers::factory('users')->states('active', 'grouped')->create()->username,
+                'guid' => FactoryHelpers::factory('applications')->create()->guid,
+                'active' => 'true',
+            ]);
+
+            $this
+                ->withSalesforceSecret('super-secret', $organisation)
+                ->postJson(route('authorise-salesforce-canvas', [
+                    'signed_request' => $this->signedContext($payload, $organisation),
+                ]))
+                ->assertRedirectContains('&target=my-app');
+        });
+    }
+
+    /**
+     * @test
+     * @group Slow
+     * @dataProvider mainSalesforceOrganisationProvider
+     */
+    public function it_resolves_the_correct_redirect_target_for_the_main_salesforce_organisation(
+        string $subdomain,
+        string $target
+    ) {
+        config([
+            'salesforce.organisation.levin' => $organisation = Str::random(),
+            'tenancy.create_database' => true,
+            'tenancy.migrate_after_creation' => true,
+            'tenancy.delete_database_after_tenant_deletion' => true,
+        ]);
+
+        $tenant = tenancy()->create("{$subdomain}.experience.test", ['name' => "{$subdomain} Experience"]);
+        $tenant->put('tenant_key', Crypt::encryptString('base64:'.base64_encode(Crypt::generateKey(config('app.cipher')))));
+
+        $tenant->run(function (Tenant $tenant) use ($organisation, $target) {
+            $this->createClient(null, true);
+
+            $this->prepareTenantDatabase($tenant);
+
+            $payload = $this->payload('salesforce-canvas-context', [
+                'organisation' => $organisation,
+                'tenant' => $tenant->name,
+                'username' => FactoryHelpers::factory('users')->states('active', 'grouped')->create()->username,
+                'guid' => FactoryHelpers::factory('applications')->create()->guid,
+                'active' => 'true',
+            ]);
+
+            $this
+                ->withSalesforceSecret('super-secret', $organisation)
+                ->postJson(route('authorise-salesforce-canvas', [
+                    'signed_request' => $this->signedContext($payload, $organisation),
+                ]))
+                ->assertRedirectContains("&target={$target}");
+        });
+
+        $tenant->delete();
+    }
+
+    public function mainSalesforceOrganisationProvider(): iterable
+    {
+        yield 'Online Loans' => ['onlineloans', 'my-app'];
+        yield 'Positive Lending Solutions' => ['positive', 'my-app'];
+        yield 'Nodifi' => ['nodifi', 'snapshot'];
+        yield 'Plan' => ['plan', 'snapshot'];
+        yield 'Anything' => ['anything', 'snapshot'];
+    }
+
     private function signPayload(string $payload, ?string $organisation = 'organisation-id')
     {
         $secret = App::make(Encrypter::class)->decrypt(
@@ -386,10 +478,10 @@ class SalesForceCanvasTest extends TenantedTestCase
         );
     }
 
-    private function signedContext($payload): string
+    private function signedContext($payload, ?string $organisation = 'organisation-id'): string
     {
         $payload = base64_encode(json_encode($payload));
-        $signature = $this->signPayload($payload);
+        $signature = $this->signPayload($payload, $organisation);
 
         return "{$signature}.{$payload}";
     }
