@@ -4,15 +4,12 @@ namespace App\Nodifi\StateMethods\Traits;
 
 use App\Nodifi\Enum\Values\HybridOptionTenant;
 
-
 trait includePreferenceAndPrioritiesForB2BConsumerMethod
 {
-
     protected function includePreferenceAndPrioritiesForB2BConsumer()
     {
-        
         /** @var \App\Models\Application\Application */
-        $application    = $this->app;
+        $application = $this->app;
 
         $tenant = getCurrentTenantSubDomain();
         $hasHybridOptions = in_array($tenant, [
@@ -22,8 +19,7 @@ trait includePreferenceAndPrioritiesForB2BConsumerMethod
             HybridOptionTenant::fast()->value,
             HybridOptionTenant::nectar()->value,
         ]);
-        
-        return $hasHybridOptions && $application->hybrid_tnf !== 1;
 
+        return $hasHybridOptions ? $application->hybrid_tnf !== 1 : true;
     }
 }
