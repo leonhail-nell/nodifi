@@ -211,7 +211,7 @@ class AuthoriseSalesForceCanvas extends Controller
 
     private function resolveFlowTarget(): string
     {
-        if (Str::is($this->request->input('nodifiUserData.organisationId'), config('salesforce.organisation.levin'))) {
+        if (Str::is($this->request->input('nodifiUserData.organisationId'), config('salesforce.organisations.levin'))) {
             if (in_array(getCurrentTenantSubDomain(), ['onlineloans', 'positive'])) {
                 return static::REDIRECT_FLOW_MY_APP;
             }

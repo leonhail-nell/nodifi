@@ -384,7 +384,7 @@ class SalesForceCanvasTest extends TenantedTestCase
     public function it_resolves_the_correct_redirect_target_for_the_experience_salesforce_organisation()
     {
         config([
-            'salesforce.organisation.psp' => $organisation = Str::random(),
+            'salesforce.organisations.psp' => $organisation = Str::random(),
             'tenancy.create_database' => true,
             'tenancy.migrate_after_creation' => true,
             'tenancy.delete_database_after_tenant_deletion' => true,
@@ -425,7 +425,7 @@ class SalesForceCanvasTest extends TenantedTestCase
         string $target
     ) {
         config([
-            'salesforce.organisation.levin' => $organisation = Str::random(),
+            'salesforce.organisations.levin' => $organisation = Str::random(),
             'tenancy.create_database' => true,
             'tenancy.migrate_after_creation' => true,
             'tenancy.delete_database_after_tenant_deletion' => true,
