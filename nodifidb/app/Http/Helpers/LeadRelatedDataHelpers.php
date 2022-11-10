@@ -858,7 +858,7 @@ class LeadRelatedDataHelpers
         $isTickNFlick = $application->leads()->where('form', 'Tick n Flick')->exists();
         $submissionType = ($isTickNFlick) ? 'Lead' : 'Full Application';
 
-        if ($application->tnf === 1 && $submissionType == 'Full Application') {
+        if ((boolval($application->tnf) || boolval($application->hybrid_tnf)) && $submissionType == 'Full Application') {
             return 'Lead';
         } else {
             return $submissionType;
