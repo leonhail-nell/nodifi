@@ -35,6 +35,7 @@ class NodifiServicesController extends Controller
         'ApplicationSnapshotService',
         'LenderFlowService',
         'OtherSubmitService',
+        'InitPageService',
     ];
 
     public function run(Request $request, $serviceName)

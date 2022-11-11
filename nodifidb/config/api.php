@@ -578,6 +578,10 @@ return [
                         'label' => 'Lender API Connectors',
                         'url'   => 'service-connectors',
                     ],
+                    [
+                        'label' => 'Init Page',
+                        'url'   => 'service-init-page',
+                    ],
                 ],
             ],
 
