@@ -665,7 +665,7 @@ class SalesforceDataController extends Controller
         $emailData = [
             'to' => $to,
             'bcc' => $bcc,
-            'subject' => $env.' - '.$action.' Salesforce Data Error',
+            'subject' => $env. ' - ' .getCurrentTenant(). ' - ' .$action.' Salesforce Data Error',
             'body' =>  self::getErrorPushtoSF((object) $error),
             'template' => 'emails/templates/bits/error-sf-push',
         ];
