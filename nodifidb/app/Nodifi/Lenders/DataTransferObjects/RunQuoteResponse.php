@@ -55,7 +55,7 @@ class RunQuoteResponse extends FlexibleDataTransferObject
             'supporting-docs' => $this->supportingDocs,
             'quotable' => $this->quotable ? 'Yes' : 'No',
             'actual-payment' => $this->actualPayment ? $this->actualPayment->toArray() : null,
-            'variables' => $this->variables ? $this->variables->toArray() : null,
+            'variables' => $this->variables ? $this->variables->toArray() : [],
         ];
     }
 }

@@ -48,5 +48,7 @@ class SocietyOneTest extends TestCase
         $this->assertSame(25.41, $dto->actualPayment->comparisonRate);
 
         $this->assertNull($dto->variables);
+
+        $this->assertSame([], $dto->toArray()['variables']);
     }
 }
