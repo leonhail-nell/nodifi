@@ -96,7 +96,7 @@ class LeadExpandService extends Service
      * @param int $lead_id
      * @return void
      */
-    private function expandTo($lead)
+    public function expandTo($lead)
     {
         $appType = $this->getAppType($lead);
 

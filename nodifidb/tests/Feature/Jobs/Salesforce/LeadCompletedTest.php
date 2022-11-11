@@ -396,4 +396,48 @@ class LeadCompletedTest extends TenantedTestCase
             'Nodifi Tick n Flick' => ['nodifi-referral-hub', LeadCompleted::class],
         ];
     }
+
+    /**
+     * @test
+     * @dataProvider leadTypeAndExpandedValueProvider
+     */
+    public function it_will_expand_the_tick_n_flick_lead_after_submitting_to_salesforce(
+        string $leadType,
+        int $expandedValue
+    ) {
+        $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
+
+        $application = FactoryHelpers::factory('applications')->create();
+        $this
+            ->withResourceType('leads')
+            ->doCreate([
+                'type' => 'leads',
+                'attributes' => [
+                    'application-type' => 'Consumer - Individual',
+                    'form' => $leadType,
+                    'loan-type' => 'Asset Finance',
+                    'finance-for-business-purposes' => 'No',
+                    'person-1-first-name' => 'Joy Test',
+                    'person-1-last-name' => 'PGATEST',
+                    'person-1-email' => 'joytapar@test.com.au',
+                    'person-1-mobile' => '0484371494',
+                ],
+                'relationships' => [
+                    'application' => [
+                        'data' => [
+                            'type' => 'applications',
+                            'id' => (string) $application->getKey(),
+                        ],
+                    ],
+                ],
+            ])->assertStatus(201);
+
+        $this->assertEquals($expandedValue, $application->leads()->first()->expanded);
+    }
+
+    public function leadTypeAndExpandedValueProvider(): iterable
+    {
+        yield 'Start Quote' => ['Start Quote', 0];
+        yield 'Tick N Flick' => ['Tick n Flick', 1];
+    }
 }

@@ -4,15 +4,16 @@ namespace App\Jobs\Salesforce;
 
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 use App\Models\Application\Lead;
+use App\Nodifi\Enum\Values\Form;
 use App\Nodifi\SalesforcePush;
+use App\Nodifi\Services\LeadExpandService;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Log;
-use App\Nodifi\Enum\Values\Form;
-
 use Throwable;
 
 class LeadCompleted extends SalesforcePush implements ShouldQueue
@@ -59,6 +60,13 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
 
                 $this->updateLeadToSalesforce($leadDataJSON, $leadData, $this->application);
             }
+
+            if ($this->lead->form(Form::tickNFlick())->exists()) {
+                App::make(LeadExpandService::class, [
+                    'data' => $this->application, false
+                ])->expandTo($this->lead);
+            }
+
         } catch (Throwable $e) {
             Log::error('Salesforce data push failed', [
                 'error' => $e->getMessage(),
@@ -98,7 +106,7 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
             'LeadSource'                        =>      $this->getLeadSource($this->lead->form),
             'Is_Hybrid_TnF__c'                  =>      $this->application->hybrid_tnf ? true : false,
             'Referral_Type__c'                  =>      $this->application->salesforce_referral_type,
-            'Primary_Location__c'               =>      Helpers::getLocation(['postcode' => $this->lead->person_1_address_1_postcode, 'suburb' => $this->lead->person_1_address_1_suburb])
+            'Primary_Location__c'               =>      Helpers::getLocation(['postcode' => $this->lead->person_1_address_1_postcode, 'suburb' => $this->lead->person_1_address_1_suburb]),
         ];
 
         // * Set Introducer / Introducer Support -------------------------
@@ -132,8 +140,8 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
         return json_encode($finalJSONList);
     }
 
-    private function getLeadSource($lead) {
-        return in_array($lead, [Form::priceMyCar()->value, Form::leadify()->value, Form::carBuyers()->value]) ? $lead : null ;
+    private function getLeadSource($lead)
+    {
+        return in_array($lead, [Form::priceMyCar()->value, Form::leadify()->value, Form::carBuyers()->value]) ? $lead : null;
     }
-    
 }
