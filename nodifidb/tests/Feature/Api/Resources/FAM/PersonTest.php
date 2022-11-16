@@ -3,6 +3,7 @@
 namespace Tests\Feature\Api\Resources\FAM;
 
 use App\Http\Helpers\JsonApi\Resources;
+use App\Nodifi\Enum\Values\Country;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
 use Tests\Concerns\FactoryHelpers;
@@ -81,6 +82,11 @@ class PersonTest extends TenantedTestCase
                     'middle_name' => 'Jonah',
                     'last_name' => 'Jameson',
                     'comprehensive_credit_score' => $comprehensiveCreditScore,
+                    'passport-issue-date' => '2022-02-15',
+                    'medicare-expiry' => '2022-02-15',
+                    'country-of-issue' => 'Australia',
+                    'colour-of-card' => 'Green',
+                    'position-on-card' => 1
                 ],
                 'relationships' => [
                     'application' => [
@@ -132,6 +138,73 @@ class PersonTest extends TenantedTestCase
         $this->assertSame($comprehensiveCreditScore, $person->fresh()->comprehensive_credit_score);
     }
 
+    /** @test */
+    public function it_returns_the_paginated_list_of_people()
+    {
+        /** @var \App\Models\Application\Person $people */
+        $people = FactoryHelpers::factory('people', 2)->create();
+
+        $this
+            ->withResourceType('people')
+            ->doSearch()
+            ->assertOk()
+            ->assertFetchedMany($people)
+            ->assertJsonSchema('schemas/person.index.json');
+    }
+
+    /**
+     * @test
+     * @dataProvider peopleColourOfCardProvider
+     */
+    public function it_sets_valid_colour_of_card_enum_values(?string $colour)
+    {
+        /* @var \App\Models\Application\Person $people */
+        $people = FactoryHelpers::factory('people')->create([
+            'colour_of_card' => $colour,
+        ]);
+
+        $this
+            ->withResourceType('people')
+            ->doRead($people->getKey())
+            ->assertOk()
+            ->assertFetchedOne($people)
+            ->assertJsonSchema('schemas/person.show.json');
+    }
+
+    /**
+     * @test
+     * @dataProvider valideCountriesDataProvider
+     */
+    public function it_will_check_the_valid_country_enum_values(?string $country, int $status)
+    {
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')->create();
+        $this
+            ->withResourceType('people')
+            ->doCreate([
+                'type' => 'people',
+                'attributes' => [
+                    'first-name' => 'John',
+                    'middle-name' => 'Jonah',
+                    'last-name' => 'Jameson',
+                    'passport-issue-date' => '2022-02-15',
+                    'medicare-expiry' => '2022-02-15',
+                    'country-of-issue' => $country,
+                    'colour-of-card' => 'Green',
+                    'position-on-card' => 1
+                ],
+                'relationships' => [
+                    'application' => [
+                        'data' => [
+                            'type' => 'applications',
+                            'id' => (string) $application->getKey(),
+                        ],
+                    ],
+                ],
+            ])
+            ->assertStatus($status);
+    }
+
     public function invalidCreditScoreDataProvider(): iterable
     {
         yield 'Invalid Negative Integer' => [-1000];
@@ -146,5 +219,23 @@ class PersonTest extends TenantedTestCase
         yield 'Positive Integer' => [1200];
         yield 'Value between -999 and 1200' => [850];
         yield 'Null' => [null];
+    }
+
+    public function peopleColourOfCardProvider(): iterable
+    {
+        yield 'Green' => ['Green'];
+        yield 'Blue' => ['Blue'];
+        yield 'Yellow' => ['Yellow'];
+    }
+
+    public function valideCountriesDataProvider()
+    {
+        return [
+            'Australia' => ['Australia', 201],
+            'Indonesia' => ['Indonesia', 201],
+            'Philippines' => ['Philippines', 201],
+            'South Korea' => ['South Korea', 201],
+            'Invalid' => ['Invalid', 422]
+        ];
     }
 }

@@ -167,4 +167,24 @@ return [
         'active' => 1,
         'name' => 'lender_plenti_forsee_repayment',
     ],
+    [
+        'id'          => '34',
+        'active'      => 1,
+        'name'        => 'passport_issue_date',
+    ],
+    [
+        'id'          => '35',
+        'active'      => 1,
+        'name'        => 'medicare_expiry',
+    ],
+    [
+        'id'          => '36',
+        'active'      => 1,
+        'name'        => 'country_of_issue',
+    ],
+    [
+        'id'          => '37',
+        'active'      => 1,
+        'name'        => 'colour_of_card',
+    ],
 ];

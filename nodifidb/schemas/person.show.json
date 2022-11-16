@@ -1,0 +1,12 @@
+{
+  "title": "person.show",
+  "x-stoplight": {
+    "id": "e28mb8xopx8sj"
+  },
+  "type": "object",
+  "properties": {
+    "data": {
+      "$ref": "./person.json"
+    }
+  }
+}

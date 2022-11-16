@@ -1,0 +1,21 @@
+{
+  "title": "person.index",
+  "x-stoplight": {
+    "id": "tsjj21tcxq8bj"
+  },
+  "type": "object",
+  "properties": {
+    "data": {
+      "type": "array",
+      "items": {
+        "$ref": "./person.json"
+      }
+    },
+    "meta": {
+      "$ref": "./meta/pagination.json"
+    },
+    "lnks": {
+      "$ref": "./meta/links.json"
+    }
+  }
+}

@@ -49,6 +49,10 @@ class Person extends Model
         'lender_society_one_visa_status',
         'position_on_card',
         'lender_plenti_forsee_repayment',
+        'passport_issue_date',
+        'medicare_expiry',
+        'country_of_issue',
+        'colour_of_card',
     ];
 
     /**
@@ -101,6 +105,12 @@ class Person extends Model
         'updated_at' => 'datetime',
         'position_on_card' => 'integer',
         'lender_plenti_forsee_repayment' => 'integer',
+        'position_on_card' => 'integer',
+        'lender_plenti_forsee_repayment' => 'integer',
+        'passport_issue_date' => 'datetime:Y-m-d',
+        'medicare_expiry' => 'datetime:Y-m-d',
+        'country_of_issue' => 'string',
+        'colour_of_card' => 'string',
     ];
 
     /*
