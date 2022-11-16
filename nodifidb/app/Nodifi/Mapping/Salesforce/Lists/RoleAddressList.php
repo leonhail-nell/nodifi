@@ -99,15 +99,15 @@ class RoleAddressList
             'attributes' => [
                 'type' => 'Role_Address__c',
             ],
-            'Role__c'                   =>        $role,
-            'Application__c'            =>       "levin-$this->levin-Application__c-0",
-            'Address__c'                =>        (is_array($sf_address)) ? $sf_address['sf_address_id'] : null,
-            'Active_Address__c'         =>        ($isbusiness) ? null : $attributes['occupancy-situation'],
-            'Residential_Situation__c'  =>        ($isbusiness) ? null : $attributes['residential-situation'],
-            'RecordTypeId'              =>        Helpers::getRecordTypeId('Role_Address__c', 'Full Address'),
-            'Start_Date__c'             =>        ($isbusiness) ? null : $attributes['start-date'],
-            'End_Date__c'               =>        ($isbusiness) ? null : $attributes['end-date'],
-            'Location__c'               =>        (is_array($sf_address)) ? $sf_address['location'] : null,
+            'Role__c' => $role,
+            'Application__c' => "levin-$this->levin-Application__c-0",
+            'Address__c' => (is_array($sf_address)) ? $sf_address['sf_address_id'] : null,
+            'Active_Address__c' => ($isbusiness) ? null : $attributes['occupancy-situation'],
+            'Residential_Situation__c' => ($isbusiness) ? null : $attributes['residential-situation'],
+            'RecordTypeId' => Helpers::getRecordTypeId('Role_Address__c', 'Full Address'),
+            'Start_Date__c' => ($isbusiness) ? null : $attributes['start-date'],
+            'End_Date__c' => ($isbusiness) ? null : $attributes['end-date'],
+            'Location__c' => (is_array($sf_address)) ? $sf_address['location'] : null,
         ];
     }
 }

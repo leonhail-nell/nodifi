@@ -10,6 +10,7 @@ use App\Nodifi\ValidationEngine\ValidatorInterface;
 abstract class Validator implements ValidatorInterface
 {
     protected $message = '';
+
     protected $passed = true;
 
     public function message(): string

@@ -4,13 +4,14 @@ namespace App\Models\Flex;
 
 class Listener extends FlexModel
 {
+    protected const FOREIGN_KEY_NAME = 'listener_id';
+
     /**
      * The table associated with the model.
      *
      * @var string
      */
     protected $table = '{prefix}listeners';
-   
 
     /**
      * The attributes that are mass assignable.
@@ -20,15 +21,12 @@ class Listener extends FlexModel
     protected $fillable = [];
 
     protected $casts = [
-        'id'                        => 'integer',
-        'listenerable_id'           => 'integer',
-        'listenerable_type'         => 'string',
-        'event_id'                  => 'integer',
-        'method_id'                 => 'integer',
+        'id' => 'integer',
+        'listenerable_id' => 'integer',
+        'listenerable_type' => 'string',
+        'event_id' => 'integer',
+        'method_id' => 'integer',
     ];
-
-    protected const FOREIGN_KEY_NAME = 'listener_id';
-
 
     public static function foreignKeyName()
     {
@@ -44,15 +42,16 @@ class Listener extends FlexModel
     public function getRelated()
     {
         return [
-            'step'    => null,
-            'method'  => null,
-            'event'   => null,
-            'block'   => null,
-            'setting' => null
+            'step' => null,
+            'method' => null,
+            'event' => null,
+            'block' => null,
+            'setting' => null,
         ];
     }
 
-    public function event() {
+    public function event()
+    {
         return $this->belongsTo('\App\Models\Application\Event');
     }
 
@@ -60,7 +59,6 @@ class Listener extends FlexModel
     {
         return $this->belongsTo("$this->modelPath\Step");
     }
-
 
     public function setting()
     {
@@ -79,8 +77,6 @@ class Listener extends FlexModel
 
     public function method()
     {
-       return $this->morphMany("$this->modelPath\Method", 'methodable');
+        return $this->morphMany("$this->modelPath\Method", 'methodable');
     }
-
-
 }

@@ -12,19 +12,24 @@ class BoxStandardUser
      * @var array
      */
     public $config = [
-        'su_client_id' 		=> '',
-        'su_client_secret'	=> '',
-        'redirect_uri'		=> '',
+        'su_client_id' => '',
+        'su_client_secret' => '',
+        'redirect_uri' => '',
     ];
 
     protected $refresh_token = '';
+
     protected $access_token = '';
+
     protected $auth_header = '';
 
     // These urls below used for Box Content API
     protected $token_url = 'https://api.box.com/oauth2/token';
+
     protected $api_url = 'https://api.box.com/2.0';
+
     protected $upload_url = 'https://upload.box.com/api/2.0';
+
     protected $authorize_url = 'https://app.box.com/api/oauth2/authorize';
 
     // This url below used for get App User access_token in JWT
@@ -63,9 +68,9 @@ class BoxStandardUser
     protected function getCode()
     {
         $url = $this->authorize_url.'?'.http_build_query([
-            'response_type'	=> 'code',
-            'client_id'		=> $this->config['su_client_id'],
-            'redirect_uri'	=> $this->config['redirect_uri'],
+            'response_type' => 'code',
+            'client_id' => $this->config['su_client_id'],
+            'redirect_uri' => $this->config['redirect_uri'],
         ]);
 
         header('location: '.$url);
@@ -78,15 +83,15 @@ class BoxStandardUser
         $url = $this->token_url;
         if (! empty($this->refresh_token)) {
             $querystring = http_build_query([
-                'grant_type' 	=> 'refresh_token',
+                'grant_type' => 'refresh_token',
                 'refresh_token' => $this->refresh_token,
-                'client_id' 	=> $this->config['su_client_id'],
+                'client_id' => $this->config['su_client_id'],
                 'client_secret' => $this->config['su_client_secret'], ]);
         } else {
             $querystring = http_build_query([
-                'grant_type' 	=> 'authorization_code',
-                'code' 			=> $code,
-                'client_id' 	=> $this->config['su_client_id'],
+                'grant_type' => 'authorization_code',
+                'code' => $code,
+                'client_id' => $this->config['su_client_id'],
                 'client_secret' => $this->config['su_client_secret'], ]);
         }
 

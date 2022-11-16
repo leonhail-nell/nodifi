@@ -27,6 +27,7 @@ class BaseValidators extends AbstractValidators
      *      the allowed fields, an empty array for none allowed, or null to allow all fields.
      */
     protected $allowedSortParameters = null;
+
     protected $blacklistedSortingParameters = [];
 
     /**
@@ -36,6 +37,7 @@ class BaseValidators extends AbstractValidators
      *      the allowed filters, an empty array for none allowed, or null to allow all.
      */
     protected $allowedFilteringParameters = null;
+
     protected $blacklistedFilteringParameters = [];
 
     protected $rules = [];

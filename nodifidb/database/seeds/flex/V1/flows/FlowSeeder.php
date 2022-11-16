@@ -25,11 +25,13 @@
 
 use App\Http\Helpers\CommonHelpers;
 use App\Http\Helpers\Console;
-use App\Http\Helpers\DataHelpers;
+use App\Models\Application\Event;
 use App\Models\Flex\Block;
 use App\Models\Flex\Component;
 use App\Models\Flex\Flow;
 use App\Models\Flex\Layout;
+use App\Models\Flex\Listener;
+use App\Models\Flex\Method;
 use App\Models\Flex\MethodType;
 use App\Models\Flex\Setting;
 use App\Models\Flex\Space;
@@ -38,9 +40,6 @@ use App\Models\Flex\Step;
 use App\Models\Flex\Subscription;
 use App\Models\Flex\Tag;
 use Database\Seeds\Flex\V1\Flows\Bits\BaseData;
-use App\Models\Application\Event;
-use App\Models\Flex\Listener;
-use App\Models\Flex\Method;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Log;
@@ -48,14 +47,13 @@ use Illuminate\Support\Facades\Log;
 class FlowSeeder extends Seeder
 {
     const DATA_PATH_WINDOWS = 'Database\Seeds\Flex\V1\Flows\Json';
-    const DATA_PATH_LINUX = 'database/seeds/flex/V1/flows/json';
 
+    const DATA_PATH_LINUX = 'database/seeds/flex/V1/flows/json';
 
     protected $data;
 
     public function run()
     {
-
         Log::debug('FlowSeeder: Start seed.');
 
         $this->data = BaseData::flows();
@@ -72,14 +70,15 @@ class FlowSeeder extends Seeder
 
     protected function createRecordsForAllFlows()
     {
-        foreach ($this->data as $data) {   
+        foreach ($this->data as $data) {
             // if ($data['slug'] !=  'b2b-consumer-asset-bid-hybrid-option') continue; // for debugging purpose
 
             $this->createRecordsForFlow($data);
         }
     }
 
-    protected function processFlowsWithParent() {
+    protected function processFlowsWithParent()
+    {
         foreach ($this->data as $data) {
             $this->updateFlowParentSlug($data);
         }
@@ -94,6 +93,7 @@ class FlowSeeder extends Seeder
             // IMPORTANT: ON PRODUCTION, NEVER EDIT/REMOVE EXISTING FLOWS (or their related records). It can result in id referencing misalignment.
 
             Log::debug("FlowSeeder: Flow with slug '{$data['slug']}' already exists. Proceeding to next flow.");
+
             return;
         }
 
@@ -101,8 +101,8 @@ class FlowSeeder extends Seeder
 
             // flows
             $flow = new Flow([
-                            'slug' 			 => $data['slug'],
-                            'description' 	 => $data['description']
+                            'slug' => $data['slug'],
+                            'description' => $data['description'],
                             ]);
             $flow->save();
 
@@ -129,27 +129,26 @@ class FlowSeeder extends Seeder
 
             $stepIndex = 1;
 
-                foreach ($data['config']['flow']['steps'] as $stepData) {
-                    $stepData['icon'] = (isset($stepData['icon'])) ? $stepData['icon'] : null;
-                    $stepData['can-bypass'] = (isset($stepData['can-bypass'])) ? $stepData['can-bypass'] : null;
-                    $stepData['css-class'] = (isset($stepData['css-class'])) ? $stepData['css-class'] : null;
+            foreach ($data['config']['flow']['steps'] as $stepData) {
+                $stepData['icon'] = (isset($stepData['icon'])) ? $stepData['icon'] : null;
+                $stepData['can-bypass'] = (isset($stepData['can-bypass'])) ? $stepData['can-bypass'] : null;
+                $stepData['css-class'] = (isset($stepData['css-class'])) ? $stepData['css-class'] : null;
 
-                    $step = new Step([
-                                    'name' 			=> $stepData['name'],
-                                    'icon' 			=> $stepData['icon'],
-                                    'can_bypass' 	=> $stepData['can-bypass'],
-                                    'css_class' 	=> $stepData['css-class'],
-                                    'index' 		=> $stepIndex++,
+                $step = new Step([
+                                    'name' => $stepData['name'],
+                                    'icon' => $stepData['icon'],
+                                    'can_bypass' => $stepData['can-bypass'],
+                                    'css_class' => $stepData['css-class'],
+                                    'index' => $stepIndex++,
                                     ]);
-                    $step->flow()->associate($flow);
-                    $step->save();
-
+                $step->flow()->associate($flow);
+                $step->save();
 
                 // flow.steps.listeners
-                if (!empty($stepData['listeners'])) {
+                if (! empty($stepData['listeners'])) {
                     $this->processListenersEventsData($stepData, $flow, $step->id, 'steps', 'listener');
                 }
-                    
+
                 // flow.steps.states
 
                 if ($states = $stepData['states'] ?? null) {
@@ -158,10 +157,10 @@ class FlowSeeder extends Seeder
                         $state = $step->states()->updateOrCreate(
                             [
                                 'step_id' => $step->id,
-                                'state_type_id' => $stateType->id
+                                'state_type_id' => $stateType->id,
                             ],
                             [
-                                'state_type_id' => $stateType->id
+                                'state_type_id' => $stateType->id,
                             ]
                         );
 
@@ -207,7 +206,7 @@ class FlowSeeder extends Seeder
                         $block->step()->associate($step);
                         $block->space()->associate($space);
                         $block->save();
-                        
+
                         // flow.steps.layout.spaces.blocks.component
 
                         $component = Component::where('name', $blockData['component']['name'])->firstOr(function () use ($data, $blockData) {
@@ -231,20 +230,19 @@ class FlowSeeder extends Seeder
                         }
 
                         // flow.steps.layout.spaces.blocks.listeners
-                        if (!empty($blockData['listeners'])) {
+                        if (! empty($blockData['listeners'])) {
                             $this->processListenersEventsData($blockData, $flow, $block->id, 'blocks', 'listener');
                         }
                         // flow.steps.layout.spaces.blocks.settings
 
                         if (isset($blockData['settings'])) {
                             foreach ($blockData['settings'] as $setting) {
-
                                 Log::debug('FlowSeeder: setting', [$setting]);
 
-                                $setting['value'] = $setting['value'] ?? '';                               
+                                $setting['value'] = $setting['value'] ?? '';
                                 $mSetting = new Setting([
-                                                'name' 		=> $setting['name'],
-                                                'context'	=> $setting['context'] ?? null,
+                                                'name' => $setting['name'],
+                                                'context' => $setting['context'] ?? null,
                                                 ]);
 
                                 $mSetting->block()->associate($block);
@@ -252,7 +250,7 @@ class FlowSeeder extends Seeder
 
                                 if ($setting['name'] == 'subComponents') {
                                     // only 'subComponent' settings may have event listeners
-                                    // if they do have listeners, they go through specific processing 
+                                    // if they do have listeners, they go through specific processing
                                     // to create records for the listeners data
                                     $setting['value'] = $this->procesSettingsWithListeners($setting['value'], $flow, $mSetting->id);
                                 }
@@ -260,7 +258,6 @@ class FlowSeeder extends Seeder
                                 $mSetting->value = $setting['value'];
 
                                 $mSetting->save();
-
                             }
                         }
                     }
@@ -274,92 +271,95 @@ class FlowSeeder extends Seeder
     }
 
     /**
-     * This will check if value have event config 
-     * and reconstruct the value as needed
+     * This will check if value have event config
+     * and reconstruct the value as needed.
      */
-    private function procesSettingsWithListeners($settingValue, $flow, $settingId) {
-
-        if (!is_array($settingValue))
+    private function procesSettingsWithListeners($settingValue, $flow, $settingId)
+    {
+        if (! is_array($settingValue)) {
             return $settingValue;
-        
+        }
+
         $valueConfig = [];
-        foreach($settingValue as $value) {
+        foreach ($settingValue as $value) {
             // one property tha has event listener it should be array of data
-            if (empty($value['listeners']) || !is_array($value['listeners'])) {
+            if (empty($value['listeners']) || ! is_array($value['listeners'])) {
                 $valueConfig[] = $value;
                 continue;
             }
 
             $tmpConfig = [
-                'name'  => $value['name'],
-                'label' => $value['label'] ??  null,
-                'icon'  => $value['icon'] ?? null,
+                'name' => $value['name'],
+                'label' => $value['label'] ?? null,
+                'icon' => $value['icon'] ?? null,
             ];
 
-            if (!empty($value['listeners'])) {
+            if (! empty($value['listeners'])) {
                 $ids = $this->processListenersEventsData($value, $flow, $settingId, 'settings', 'event');
                 $tmpConfig['listeners'] = $ids;
             }
-           $valueConfig[] = $tmpConfig;
+            $valueConfig[] = $tmpConfig;
         }
+
         return $valueConfig;
     }
 
     /**
      * This will process the listenrs data under
-     * steps attribute
+     * steps attribute.
      */
-    private function processListenersEventsData($data, $flow, $listnerableId, $listenerableType, $configType = 'listener') {
-        
+    private function processListenersEventsData($data, $flow, $listnerableId, $listenerableType, $configType = 'listener')
+    {
         $listenerIds = [];
         try {
             // we are expecting array of object
-            if (!is_array($data['listeners']) || count($data['listeners']) < 1) {
+            if (! is_array($data['listeners']) || count($data['listeners']) < 1) {
                 return;
             }
 
-            foreach($data['listeners'] as $listenerData) {
+            foreach ($data['listeners'] as $listenerData) {
                 // we expect listener have always name if none send error
                 $eventName = $listenerData['event']['name'] ?? '';
 
-                if (empty($eventName))
-                throw new \Exception("FlowSeeder: {$listenerableType}.listeners.event.name = '{$eventName}' is not seeded cant find event name.");
+                if (empty($eventName)) {
+                    throw new \Exception("FlowSeeder: {$listenerableType}.listeners.event.name = '{$eventName}' is not seeded cant find event name.");
+                }
 
-                $event  = Event::where(['name' => $eventName ])->first();
-                
-                if (empty($event)) 
+                $event = Event::where(['name' => $eventName])->first();
+
+                if (empty($event)) {
                     throw new \Exception("FlowSeeder: {$listenerableType}.listeners.event.name = '{$event}' is not seeded no record in event.");
+                }
 
                 // listeners.method
                 $methodSide = $listenerData['method']['side'] ?? '';
                 $methodName = $listenerData['method']['name'] ?? '';
                 $methodArgs = $listenerData['method']['arguments'] ?? '';
                 $methodType = MethodType::where(['side' => $methodSide, 'name' => $methodName])->first();
-                
-                if (empty($methodType)) 
+
+                if (empty($methodType)) {
                     throw new \Exception("FlowSeeder: {$listenerableType}.listeners.event.method = '{$methodName}' is not seeded.");
-                    
+                }
+
                 // for now, every event is unique and cant have duplicate
                 $listener = new Listener([
                     'listenerable_type' => $listenerableType,
-                    'listenerable_id'   => $listnerableId,
-                    'event_id'          => $event->id
+                    'listenerable_id' => $listnerableId,
+                    'event_id' => $event->id,
                 ]);
                 $listener->save();
 
                 $method = $listener->method()->create([
                     'methodable_type' => 'listeners',
-                    'methodable_id'   => $listener->id,
-                    'method_type_id'  => $methodType->id,
-                    'arguments'       =>  $methodArgs,
+                    'methodable_id' => $listener->id,
+                    'method_type_id' => $methodType->id,
+                    'arguments' => $methodArgs,
                 ]);
 
                 $listener->method_id = $method->id;
                 $listener->save();
                 $listenerIds[] = $listener->id;
             }
-
-
         } catch (Throwable $error) {
             $this->handleError($flow, $error);
         }
@@ -369,34 +369,37 @@ class FlowSeeder extends Seeder
 
     /**
      * This process will update the flow if there are
-     * parent slug dependencies for a certain flow
+     * parent slug dependencies for a certain flow.
      */
-    private function updateFlowParentSlug($data) {
-         // lets check if there is a parent flow id
-         $parentFlowId = null;
-         $configParentFlow = $data['config']['flow']['parent-flow'] ?? null;
-         
-         if (!empty($configParentFlow['slug'])) {
-             $pFlow = Flow::where('slug', $configParentFlow['slug'])->first();
-             if (empty($pFlow)) {
-                 Log::debug("FlowSeeder: Flow with slug '{$data['slug']}' has parent flow '{$configParentFlow['slug']}' that is not yet created.");
-                 return;
-             }
-             
-             $parentFlowId = $pFlow->id;
-         }
+    private function updateFlowParentSlug($data)
+    {
+        // lets check if there is a parent flow id
+        $parentFlowId = null;
+        $configParentFlow = $data['config']['flow']['parent-flow'] ?? null;
 
-         if (!empty($parentFlowId)) {
-            $flow = Flow::where('slug', $data['slug'])->first();
-            
-            if (empty($flow)) {
-                Log::debug("FlowSeeder: Flow '{$data['slug']}'  is not found. Unable to update parent flow '{$configParentFlow['slug']}.");
+        if (! empty($configParentFlow['slug'])) {
+            $pFlow = Flow::where('slug', $configParentFlow['slug'])->first();
+            if (empty($pFlow)) {
+                Log::debug("FlowSeeder: Flow with slug '{$data['slug']}' has parent flow '{$configParentFlow['slug']}' that is not yet created.");
+
                 return;
             }
 
-            $flow->parent_flow_id =  $parentFlowId;
+            $parentFlowId = $pFlow->id;
+        }
+
+        if (! empty($parentFlowId)) {
+            $flow = Flow::where('slug', $data['slug'])->first();
+
+            if (empty($flow)) {
+                Log::debug("FlowSeeder: Flow '{$data['slug']}'  is not found. Unable to update parent flow '{$configParentFlow['slug']}.");
+
+                return;
+            }
+
+            $flow->parent_flow_id = $parentFlowId;
             $flow->save();
-         }
+        }
     }
 
     protected function parseConfigJsonFilesToArrays()

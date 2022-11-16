@@ -19,6 +19,26 @@ class Application extends Model
 {
     use CastsEnums;
 
+    // default `type`
+    const TYPE = 'applications';
+
+    const EVENTS = [
+        'created' => 'applications.created',
+        'updated' => 'applications.updated',
+        'invite' => 'run.invite',
+        'clone' => 'run.clone',
+        'template' => 'run.template',
+        'convert' => 'run.convert',
+        'submitted' => 'applications.submitted',
+        'adopted' => 'applications.adopted',
+    ];
+
+    // foreign key name
+    protected const FOREIGN_KEY_NAME = 'application_id';
+
+    // base `route`
+    public $baseRoute = 'applications';
+
     protected $fillable = [
         'guid',
         'meta_data',
@@ -48,6 +68,41 @@ class Application extends Model
      */
     protected $keyType = 'bigInteger';
 
+    /**
+     * The attributes that should be cast to native types.
+     *
+     * @var array
+     */
+    protected $casts = [
+        'id' => 'integer',
+        'guid' => 'string',
+        'group_id' => 'integer',
+        'owner_user_id' => 'integer',
+        'clone' => 'integer',
+        'source_application_id' => 'integer',
+        'meta_data' => 'string',
+        'tnf' => 'integer',
+        'hybrid_tnf' => 'integer',
+        'target' => 'string',
+        'source_external_reference' => 'string',
+        'edited' => 'integer',
+        'locked' => 'integer',
+        'status' => 'string',
+        'stage' => 'string',
+        'credit_officer_name' => 'string',
+        'settlement_officer_name' => 'string',
+        'settlement_date' => 'date:Y-m-d',
+        'approval_date' => 'date:Y-m-d',
+        'closed_date' => 'date:Y-m-d',
+        'approval_condition' => 'string',
+        'settlement_docs_req' => 'string',
+        'submitted_to_assister_date' => 'date:Y-m-d',
+        'submitted_to_lender_date' => 'date:Y-m-d',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
+        'archived_at' => 'datetime',
+    ];
+
     public static function boot()
     {
         parent::boot();
@@ -59,60 +114,6 @@ class Application extends Model
         });
     }
 
-    /**
-     * The attributes that should be cast to native types.
-     *
-     * @var array
-     */
-    protected $casts = [
-        'id'                        => 'integer',
-        'guid'                      => 'string',
-        'group_id'                  => 'integer',
-        'owner_user_id'             => 'integer',
-        'clone'                     => 'integer',
-        'source_application_id'     => 'integer',
-        'meta_data'                 => 'string',
-        'tnf'                       => 'integer',
-        'hybrid_tnf'                => 'integer',
-        'target'                    => 'string',
-        'source_external_reference' => 'string',
-        'edited'                    => 'integer',
-        'locked'                    => 'integer',
-        'status'                    => 'string',
-        'stage'                     => 'string',
-        'credit_officer_name'       => 'string',
-        'settlement_officer_name'   => 'string',
-        'settlement_date'           => 'date:Y-m-d',
-        'approval_date'             => 'date:Y-m-d',
-        'closed_date'               => 'date:Y-m-d',
-        'approval_condition'        => 'string',
-        'settlement_docs_req'       => 'string',
-        'submitted_to_assister_date'=> 'date:Y-m-d',
-        'submitted_to_lender_date'  => 'date:Y-m-d',
-        'created_at'                => 'datetime',
-        'updated_at'                => 'datetime',
-        'archived_at'               => 'datetime',
-    ];
-
-    // default `type`
-    const TYPE = 'applications';
-    // base `route`
-    public $baseRoute = 'applications';
-
-    // foreign key name
-    protected const FOREIGN_KEY_NAME = 'application_id';
-
-    const EVENTS = [
-        'created'   => 'applications.created',
-        'updated'   => 'applications.updated',
-        'invite'    => 'run.invite',
-        'clone'     => 'run.clone',
-        'template'  => 'run.template',
-        'convert'   => 'run.convert',
-        'submitted' => 'applications.submitted',
-        'adopted'   => 'applications.adopted',
-    ];
-
     /*
      * ****************************************
      ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
@@ -122,35 +123,35 @@ class Application extends Model
     public function getRelated()
     {
         return [
-            'owner'        => null,
-            'users'          => null,
-            'loan'           => null,
-            'box'            => null,
-            'purchases'      => null,
-            'addresses'      => null,
-            'occupancies'    => null,
-            'people'         => null,
-            'businesses'     => null,
-            'references'     => null,
-            'assets'         => null,
-            'liabilities'    => null,
-            'incomes'        => null,
-            'expenses'       => null,
-            'validations'    => null,
-            'group'          => null,
-            'flowStatuses'   => 'flow-statuses',
-            'stepStatuses'   => 'step-statuses',
-            'parts'          => null,
-            'sub'            => null,
-            'bid'            => null,
-            'bidLenders'     => 'bid-lenders',
-            'leads'          => null,
-            'calculation'    => null,
-            'quote'          => null,
+            'owner' => null,
+            'users' => null,
+            'loan' => null,
+            'box' => null,
+            'purchases' => null,
+            'addresses' => null,
+            'occupancies' => null,
+            'people' => null,
+            'businesses' => null,
+            'references' => null,
+            'assets' => null,
+            'liabilities' => null,
+            'incomes' => null,
+            'expenses' => null,
+            'validations' => null,
+            'group' => null,
+            'flowStatuses' => 'flow-statuses',
+            'stepStatuses' => 'step-statuses',
+            'parts' => null,
+            'sub' => null,
+            'bid' => null,
+            'bidLenders' => 'bid-lenders',
+            'leads' => null,
+            'calculation' => null,
+            'quote' => null,
             'mappingResults' => 'mapping-results',
-            'fileNotes'      => 'file-notes',
-            'eventLogs'      => 'event-logs',
-            'commitments'    => null,
+            'fileNotes' => 'file-notes',
+            'eventLogs' => 'event-logs',
+            'commitments' => null,
             'assisterSubmissions' => 'assister-submissions',
             'lenderSubmissions' => 'lender-submissions',
         ];
@@ -436,7 +437,7 @@ class Application extends Model
      * $application->members(["loans"]); // get loans only
      * $application->members(["people", "businesses"]); get people and businesses only
      */
-    public function members($filter = null) : Collection
+    public function members($filter = null): Collection
     {
         if (! $filter) { // include all by default
             $filter = [

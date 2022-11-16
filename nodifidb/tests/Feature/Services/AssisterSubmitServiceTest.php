@@ -12,7 +12,6 @@ use App\Models\Application\AssisterSubmission;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
-use App\Nodifi\Enum\Values\Assister as AssisterSlug;
 use App\Nodifi\Services\MappingService;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Event;
@@ -158,7 +157,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         $application = FactoryHelpers::factory('applications')->states([
             'with-flowStatuses-invite-flow-tag',
         ])->create();
-        
+
         // dd($application->leads->first());
         // dd($application->flowStatuses->first()->flow->tags->first()->toArray());
 
@@ -183,9 +182,9 @@ class AssisterSubmitServiceTest extends TenantedTestCase
 
         $application = FactoryHelpers::factory('applications')->states([
             'with-flowStatuses-invite-flow-tag',
-            'with-tick-n-flick'
+            'with-tick-n-flick',
         ])->create();
-        
+
         // dd($application->leads->first());
         // dd($application->flowStatuses->first()->flow->tags->first()->toArray());
 
@@ -346,7 +345,6 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         Bus::assertNotDispatched(FlowCompleted::class);
     }
 
-
     /** @test */
     public function it_requires_a_flow_to_submit_the_assister()
     {
@@ -361,7 +359,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         $this
             ->postJson(route('run-service', 'assister-submit'), [
                 'data' => [
-                    'application' => $application->guid
+                    'application' => $application->guid,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertStatus(422);
@@ -384,7 +382,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         $this
             ->postJson(route('run-service', 'assister-submit'), [
                 'data' => [
-                    'flow' => $application->flowStatuses->first()->flow->slug
+                    'flow' => $application->flowStatuses->first()->flow->slug,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertStatus(422);
@@ -914,7 +912,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         Event::fake(TriggeredService::class);
 
         $application = FactoryHelpers::factory('applications')->states([
-            'with-flowStatuses'
+            'with-flowStatuses',
         ])->create();
 
         $this
@@ -926,7 +924,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertStatus(422);
-        
+
         Event::assertNotDispatched(TriggeredService::class);
     }
 
@@ -939,7 +937,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         Event::fake(TriggeredService::class);
 
         $application = FactoryHelpers::factory('applications')->states([
-            'with-flowStatuses'
+            'with-flowStatuses',
         ])->create();
 
         $this
@@ -951,7 +949,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertStatus(200);
-        
+
         Event::assertDispatched(TriggeredService::class);
     }
 
@@ -962,15 +960,14 @@ class AssisterSubmitServiceTest extends TenantedTestCase
     public function it_dispatches_the_correct_job_of_assister(
         string $config,
         $jobClass
-    )
-    {
+    ) {
         config(['tenants.nodifitestingtenant.assisters.default' => $config]);
 
         Bus::fake($jobClass);
         Event::fake(TriggeredService::class);
 
         $application = FactoryHelpers::factory('applications')->states([
-            'with-flowStatuses'
+            'with-flowStatuses',
         ])->create();
 
         $this
@@ -981,7 +978,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertStatus(200);
-        
+
         Event::assertDispatched(TriggeredService::class);
         Bus::assertDispatched($jobClass);
     }
@@ -989,8 +986,8 @@ class AssisterSubmitServiceTest extends TenantedTestCase
     public function assisterProvider(): array
     {
         return [
-            'Nectar' => ['nectar-referral-hub', NectarFlowCompleted::class ],
-            'Nodifi' => ['nodifi-referral-hub', FlowCompleted::class]
+            'Nectar' => ['nectar-referral-hub', NectarFlowCompleted::class],
+            'Nodifi' => ['nodifi-referral-hub', FlowCompleted::class],
         ];
     }
 

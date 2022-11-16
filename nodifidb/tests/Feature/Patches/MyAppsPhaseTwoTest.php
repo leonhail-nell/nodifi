@@ -10,7 +10,6 @@ use Illuminate\Support\Facades\DB;
 use MyAppsPhaseTwoPatch;
 use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
-use App\Nodifi\Enum\Values\ApplicationTarget;
 
 class MyAppsPhaseTwoTest extends TenantedTestCase
 {
@@ -18,52 +17,50 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
     public function checks_when_status_is_NULL_or_stage_is_NULL_and_sflead_is_NOT_NULL()
     {
 
-         // setup status="Review" and stage = "Application Review" 
+         // setup status="Review" and stage = "Application Review"
         $application = FactoryHelpers::factory('applications')->create();
         DB::table('subs')->insert([
             'application_id' => $application->getKey(),
-            'sf_lead'        => '5009p00000160snAAA',
-            'status'         => null,
-            'stage'          => null,
+            'sf_lead' => '5009p00000160snAAA',
+            'status' => null,
+            'stage' => null,
         ]);
-        
+
         $this->seed(MyAppsPhaseTwoPatch::class);
-        
+
         $this->assertSame('Review', $application->fresh()->status->value);
         $this->assertSame('Application Review', $application->fresh()->stage->value);
     }
 
-
     /** @test */
     public function checks_when_lead_expanded_is_NOT_1_and_lead_form_is_SCENARIO_and_sflead_is_NULL()
     {
-        // setup status="Draft" and stage = "Active" 
+        // setup status="Draft" and stage = "Active"
         $application = FactoryHelpers::factory('applications')->create();
         DB::table('subs')->insert([
             'application_id' => $application->getKey(),
-            'sf_lead'        => null,
-            'status'         => null,
-            'stage'          => null,
+            'sf_lead' => null,
+            'status' => null,
+            'stage' => null,
         ]);
         DB::table('leads')->insert([
             'application_id' => $application->getKey(),
             'expanded' => 0,
-            'form' => 'Scenario'
+            'form' => 'Scenario',
         ]);
 
         $application2 = FactoryHelpers::factory('applications')->create();
         DB::table('subs')->insert([
             'application_id' => $application2->getKey(),
-            'sf_lead'        => null,
-            'status'         => null,
-            'stage'          => null,
+            'sf_lead' => null,
+            'status' => null,
+            'stage' => null,
         ]);
         DB::table('leads')->insert([
             'application_id' => $application2->getKey(),
             'expanded' => null,
-            'form' => 'Scenario'
+            'form' => 'Scenario',
         ]);
-
 
         $this->seed(MyAppsPhaseTwoPatch::class);
 
@@ -73,128 +70,123 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
         $this->assertNull($application2->refresh()->stage);
     }
 
-     /** @test */
-     public function checks_when_lead_expanded_is_1_and_lead_form_is_SCENARIO_and_sflead_is_NULL()
-     {
-         // setup status="Draft" and stage = "Active" 
-         $application = FactoryHelpers::factory('applications')->create();
-         DB::table('subs')->insert([
+    /** @test */
+    public function checks_when_lead_expanded_is_1_and_lead_form_is_SCENARIO_and_sflead_is_NULL()
+    {
+        // setup status="Draft" and stage = "Active"
+        $application = FactoryHelpers::factory('applications')->create();
+        DB::table('subs')->insert([
              'application_id' => $application->getKey(),
-             'sf_lead'        => null,
-             'status'         => null,
-             'stage'          => null,
+             'sf_lead' => null,
+             'status' => null,
+             'stage' => null,
          ]);
-         DB::table('leads')->insert([
+        DB::table('leads')->insert([
              'application_id' => $application->getKey(),
              'expanded' => 1,
-             'form' => 'Scenario'
+             'form' => 'Scenario',
          ]);
- 
-         $this->seed(MyAppsPhaseTwoPatch::class);
- 
-         $this->assertSame('Draft', $application->refresh()->status->value);
-         $this->assertSame('Active', $application->refresh()->stage->value);
-     }
 
-     /** @test */
-     public function checks_when_status_has_value_and_stage_has_value_should_retain_the_same_value()
-     {
-         $application = FactoryHelpers::factory('applications')->create();
-         DB::table('subs')->insert([
+        $this->seed(MyAppsPhaseTwoPatch::class);
+
+        $this->assertSame('Draft', $application->refresh()->status->value);
+        $this->assertSame('Active', $application->refresh()->stage->value);
+    }
+
+    /** @test */
+    public function checks_when_status_has_value_and_stage_has_value_should_retain_the_same_value()
+    {
+        $application = FactoryHelpers::factory('applications')->create();
+        DB::table('subs')->insert([
             'application_id' => $application->getKey(),
-            'sf_lead'        => null,
-            'status'         => 'Submitted',
-            'stage'          => 'Active',
+            'sf_lead' => null,
+            'status' => 'Submitted',
+            'stage' => 'Active',
         ]);
 
- 
-         $this->seed(MyAppsPhaseTwoPatch::class);
- 
-         $this->assertSame('Submitted', $application->refresh()->status->value);
-        $this->assertSame('Active', $application->refresh()->stage->value);
-     }
+        $this->seed(MyAppsPhaseTwoPatch::class);
 
-      /** @test */
-      public function checks_when_status_is_CLOSED_and_stage_is_LOST()
-      {
-          $application = FactoryHelpers::factory('applications')->create();
-          DB::table('subs')->insert([
+        $this->assertSame('Submitted', $application->refresh()->status->value);
+        $this->assertSame('Active', $application->refresh()->stage->value);
+    }
+
+    /** @test */
+    public function checks_when_status_is_CLOSED_and_stage_is_LOST()
+    {
+        $application = FactoryHelpers::factory('applications')->create();
+        DB::table('subs')->insert([
              'application_id' => $application->getKey(),
-             'sf_lead'        => '5009p00000160snAAA',
-             'status'         => 'Closed',
-             'stage'          => 'Lost',
+             'sf_lead' => '5009p00000160snAAA',
+             'status' => 'Closed',
+             'stage' => 'Lost',
          ]);
- 
 
         $this->seed(MyAppsPhaseTwoPatch::class);
 
         $this->assertSame('Closed - Lost', $application->refresh()->status->value);
         $this->assertSame('Lost', $application->refresh()->stage->value);
-      }
-      
-       /** @test */
-       public function checks_when_status_is_CLOSED_and_stage_is_WON()
-       {
-           $application = FactoryHelpers::factory('applications')->create();
-           DB::table('subs')->insert([
-              'application_id' => $application->getKey(),
-              'sf_lead'        => '5009p00000160snAAA',
-              'status'         => 'Closed',
-              'stage'          => 'Won',
-          ]);
-  
- 
-         $this->seed(MyAppsPhaseTwoPatch::class);
- 
-         $this->assertSame('Closed - Won', $application->refresh()->status->value);
-         $this->assertSame('Won', $application->refresh()->stage->value);
-       }
+    }
 
-       /** @test */
-       public function checks_when_status_is_NEW_OR_stage_is_OPEN()
-       {
-           $application = FactoryHelpers::factory('applications')->create();
-           DB::table('subs')->insert([
+    /** @test */
+    public function checks_when_status_is_CLOSED_and_stage_is_WON()
+    {
+        $application = FactoryHelpers::factory('applications')->create();
+        DB::table('subs')->insert([
               'application_id' => $application->getKey(),
-              'sf_lead'        => '5009p00000160snAAA',
-              'status'         => 'New',
-              'stage'          => 'Won',
+              'sf_lead' => '5009p00000160snAAA',
+              'status' => 'Closed',
+              'stage' => 'Won',
           ]);
 
-          $application2 = FactoryHelpers::factory('applications')->create();
-           DB::table('subs')->insert([
+        $this->seed(MyAppsPhaseTwoPatch::class);
+
+        $this->assertSame('Closed - Won', $application->refresh()->status->value);
+        $this->assertSame('Won', $application->refresh()->stage->value);
+    }
+
+    /** @test */
+    public function checks_when_status_is_NEW_OR_stage_is_OPEN()
+    {
+        $application = FactoryHelpers::factory('applications')->create();
+        DB::table('subs')->insert([
+              'application_id' => $application->getKey(),
+              'sf_lead' => '5009p00000160snAAA',
+              'status' => 'New',
+              'stage' => 'Won',
+          ]);
+
+        $application2 = FactoryHelpers::factory('applications')->create();
+        DB::table('subs')->insert([
               'application_id' => $application2->getKey(),
-              'sf_lead'        => '5009p00000160snAAA',
-              'status'         => null,
-              'stage'          => 'Open',
+              'sf_lead' => '5009p00000160snAAA',
+              'status' => null,
+              'stage' => 'Open',
           ]);
-  
- 
-         $this->seed(MyAppsPhaseTwoPatch::class);
- 
-         $this->assertSame('Review', $application->refresh()->status->value);
-         $this->assertSame('Application Review', $application->refresh()->stage->value);
 
-         $this->assertSame('Review', $application2->refresh()->status->value);
-         $this->assertSame('Application Review', $application2->refresh()->stage->value);
-       }
+        $this->seed(MyAppsPhaseTwoPatch::class);
+
+        $this->assertSame('Review', $application->refresh()->status->value);
+        $this->assertSame('Application Review', $application->refresh()->stage->value);
+
+        $this->assertSame('Review', $application2->refresh()->status->value);
+        $this->assertSame('Application Review', $application2->refresh()->stage->value);
+    }
 
     /** @test */
     public function it_maps_application_to_application_fields_correctly()
     {
         $application1 = FactoryHelpers::factory('applications')->create([
-            'created_at' => "2021-05-27 23:58:45"
+            'created_at' => '2021-05-27 23:58:45',
         ]);
 
         $application2 = FactoryHelpers::factory('applications')->create([
-            'created_at' => null
+            'created_at' => null,
         ]);
 
         $this->seed(MyAppsPhaseTwoPatch::class);
 
         $this->assertSame('2021-05-27', $application1->refresh()->submitted_to_assister_date->format('Y-m-d'));
         $this->assertNull($application2->submitted_to_assister_date);
-        
     }
 
     /** @test */
@@ -202,36 +194,36 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
     {
         $application = FactoryHelpers::factory('applications')->create();
         $subs = FactoryHelpers::factory('subs')->create([
-            'application_id'           => $application->id,
-            'credit_officer_name'      => 'John Doe',
-            'settlement_officer_name'  => 'Jane Doe',
-            'settlement_date'          => '2022-01-20',
+            'application_id' => $application->id,
+            'credit_officer_name' => 'John Doe',
+            'settlement_officer_name' => 'Jane Doe',
+            'settlement_date' => '2022-01-20',
             'application_created_date' => '2022-01-21',
-            'approval_date'            => '2022-01-22',
-            'closed_date'              => '2022-01-23',
-            'approval_conditions'      => 'Approval conditions',
-            'settlement_docs_req'      => 'Settlement document required',
-            'sf_lead'                  => null,
-            'sf_scenario'              => null,
+            'approval_date' => '2022-01-22',
+            'closed_date' => '2022-01-23',
+            'approval_conditions' => 'Approval conditions',
+            'settlement_docs_req' => 'Settlement document required',
+            'sf_lead' => null,
+            'sf_scenario' => null,
         ]);
 
         $applicationWithLead = FactoryHelpers::factory('applications')->create();
         $subsWithLead = FactoryHelpers::factory('subs')->create([
-            'application_id'           => $applicationWithLead->id,
-            'sf_lead'                  => 'Any Value'
+            'application_id' => $applicationWithLead->id,
+            'sf_lead' => 'Any Value',
         ]);
 
         $applicationWithScenario = FactoryHelpers::factory('applications')->create();
         $subsWithScenario = FactoryHelpers::factory('subs')->create([
-            'application_id'           => $applicationWithScenario->id,
-            'sf_scenario'              => 'Any Value'
+            'application_id' => $applicationWithScenario->id,
+            'sf_scenario' => 'Any Value',
         ]);
 
         $applicationWithScenarioAndLead = FactoryHelpers::factory('applications')->create();
         $subsWithScenarioAndLead = FactoryHelpers::factory('subs')->create([
-            'application_id'           => $applicationWithScenarioAndLead->id,
-            'sf_scenario'              => 'Any Value',
-            'sf_lead'                  => 'Any Value'
+            'application_id' => $applicationWithScenarioAndLead->id,
+            'sf_scenario' => 'Any Value',
+            'sf_lead' => 'Any Value',
         ]);
 
         $this->seed(MyAppsPhaseTwoPatch::class);
@@ -264,15 +256,15 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
     {
         $application = FactoryHelpers::factory('applications')->create([]);
         $subs = FactoryHelpers::factory('subs')->create([
-             'application_id'         => $application->id,
-             'application_type'       => 'Consumer - Individual - Non Borrowing Spouse',
+             'application_id' => $application->id,
+             'application_type' => 'Consumer - Individual - Non Borrowing Spouse',
              'primary_applicant_name' => 'Marcus Smith',
-             'loan_product'           => 'Commercial Asset',
+             'loan_product' => 'Commercial Asset',
          ]);
 
         DB::table('calculations')->insert([
-            'id'=>1, 
-            'application_id'=> $application->id,
+            'id' => 1,
+            'application_id' => $application->id,
             'application_type' => 'Commercial - Company',
         ]);
 
@@ -283,9 +275,9 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
         $this->assertEquals($subs->loan_product, $calcs->app_loan_type);
 
         // application_type should not change
-        // this valueis already calculated and populated on PROD records 
+        // this valueis already calculated and populated on PROD records
         // (excluding a few records, but none that aren't tests or older than a month, so probably not active)
-        $this->assertEquals('Commercial - Company', $calcs->application_type); 
+        $this->assertEquals('Commercial - Company', $calcs->application_type);
     }
 
     /** @test */
@@ -293,16 +285,16 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
     {
         $application = FactoryHelpers::factory('applications')->create();
         $sf = [
-            'sf-lead'              => '00Q9p000001QesVEAS',
-            'sf-case'              => '5009p00000160snAAA',
+            'sf-lead' => '00Q9p000001QesVEAS',
+            'sf-case' => '5009p00000160snAAA',
             'sf-application-number' => '00563739',
          ];
         FactoryHelpers::factory('subs')->create([
-            'application_id'       => $application->id,
-            'sf_lead'              => $sf['sf-lead'],
-            'sf_scenario'          => $sf['sf-case'],
-            'application_number'   => $sf['sf-application-number'],
-            'sf_opportunity'       => null,
+            'application_id' => $application->id,
+            'sf_lead' => $sf['sf-lead'],
+            'sf_scenario' => $sf['sf-case'],
+            'application_number' => $sf['sf-application-number'],
+            'sf_opportunity' => null,
          ]);
 
         $this->seed(MyAppsPhaseTwoPatch::class);
@@ -319,10 +311,10 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
     {
         $application = FactoryHelpers::factory('applications')->create();
         $subs = FactoryHelpers::factory('subs')->create([
-              'application_id'         => $application->id,
+              'application_id' => $application->id,
               'required_loan_amount' => 1200,
               'payment_frequency' => 'Daily',
-              'regular_monthly_payment' =>  831.51,
+              'regular_monthly_payment' => 831.51,
               'payment_terms' => 'In Arrears',
               'balloon' => 0,
               'base_rate' => 23,
@@ -335,11 +327,11 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
               'total_amount_financed' => 145,
               'total_bank_fees' => 1500.0,
           ]);
-        DB::table('loans')->insert(['id'=>1, 'application_id'=> $application->id]);
+        DB::table('loans')->insert(['id' => 1, 'application_id' => $application->id]);
 
         $this->seed(MyAppsPhaseTwoPatch::class);
         $loan = Loan::find(1);
-        
+
         $this->assertEquals($subs->required_loan_amount, $loan->actual_required_loan_amount);
         $this->assertEquals($subs->payment_frequency, $loan->actual_payment_frequency);
         $this->assertEquals($subs->regular_monthly_payment, $loan->actual_monthly_payments);
@@ -373,17 +365,14 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
               'sale_type' => null,
               'quoted_bank_fees' => null,
               'unsecured_loan_reason' => null,
-              'loan_term' => null
+              'loan_term' => null,
         ]);
-        
+
         $this->seed(MyAppsPhaseTwoPatch::class);
 
         $this->assertEquals('Dealer', $loan->fresh()->sale_type);
         $this->assertEquals(123.45, $loan->fresh()->quoted_bank_fees);
         $this->assertEquals('Education', $loan->fresh()->personal_loan_reason);
         $this->assertEquals(24, $loan->fresh()->actual_term_months);
-
     }
 }
-
-

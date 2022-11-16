@@ -10,6 +10,15 @@ class Occupancy extends Model
 
     public const OCCUPANCY_PREVIOUS = 'Previous';
 
+    // foreign key name
+    protected const FOREIGN_KEY_NAME = 'occupancy_id';
+
+    // default `type`
+    public $type = 'occupancies';
+
+    // base `route`
+    public $baseRoute = 'occupancies';
+
     protected $fillable = [
         'start_date',
         'end_date',
@@ -32,23 +41,16 @@ class Occupancy extends Model
      * @var array
      */
     protected $casts = [
-        'id'                         => 'integer',
-        'start_date'                 => 'datetime:Y-m-d',
-        'end_date'                   => 'datetime:Y-m-d',
-        'residential_situation'      => 'string',
-        'residential_category'       => 'string',
-        'occupancy_situation'        => 'string',
-        'estimated_term_in_months'   => 'integer',
-        'created_at'                 => 'datetime',
-        'updated_at'                 => 'datetime',
+        'id' => 'integer',
+        'start_date' => 'datetime:Y-m-d',
+        'end_date' => 'datetime:Y-m-d',
+        'residential_situation' => 'string',
+        'residential_category' => 'string',
+        'occupancy_situation' => 'string',
+        'estimated_term_in_months' => 'integer',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
     ];
-
-    // default `type`
-    public $type = 'occupancies';
-    // base `route`
-    public $baseRoute = 'occupancies';
-    // foreign key name
-    protected const FOREIGN_KEY_NAME = 'occupancy_id';
 
     /*
      * ****************************************
@@ -60,9 +62,9 @@ class Occupancy extends Model
     {
         return [
             'application' => null,
-            'address'     => null,
+            'address' => null,
             'validations' => null,
-            'person'      => null,
+            'person' => null,
         ];
     }
 

@@ -149,17 +149,17 @@ return [
 
     'api' => [
         'relationships' => [
-            'applications'=> ['group'       => 'groups'],
-            'addresses'   => ['application' => 'applications'],
-            'boxes'       => ['application' => 'applications'],
-            'businesses'  => ['application' => 'applications'],
-            'expenses'    => ['application' => 'applications'],
-            'incomes'     => ['application' => 'applications'],
+            'applications' => ['group' => 'groups'],
+            'addresses' => ['application' => 'applications'],
+            'boxes' => ['application' => 'applications'],
+            'businesses' => ['application' => 'applications'],
+            'expenses' => ['application' => 'applications'],
+            'incomes' => ['application' => 'applications'],
             'liabilities' => ['application' => 'applications'],
-            'loans'       => ['application' => 'applications'],
+            'loans' => ['application' => 'applications'],
             'occupancies' => ['application' => 'applications'],
-            'people'      => ['application' => 'applications'],
-            'purchases'   => ['application' => 'applications'],
+            'people' => ['application' => 'applications'],
+            'purchases' => ['application' => 'applications'],
             'assets' => [
                 'application' => 'applications',
                 'kind' => 'kinds',

@@ -30,17 +30,17 @@ class ApplicationSnapshotService extends ApplicationInfoService
         if ($this->application->isConsumer() || $this->isCommercialIndividualType()) {
             data_fill($this->responseData, 'data.finance-position', $this->getFinancePosition());
         } else {
-            if(!$this->isCommercialIndividualType()){
+            if (! $this->isCommercialIndividualType()) {
                 data_fill($this->responseData, 'data.role-tree', $this->getRoleTree());
             }
         }
     }
 
-    private function isCommercialIndividualType() {
-
+    private function isCommercialIndividualType()
+    {
         return in_array(data_get($this->application, 'calculation.application_type'), [
-            ApplicationType::commercialPAYGChattelMortgage()->value, 
-            ApplicationType::commercialSoleTrader()->value, 
+            ApplicationType::commercialPAYGChattelMortgage()->value,
+            ApplicationType::commercialSoleTrader()->value,
         ]);
     }
 

@@ -12,8 +12,19 @@ use Illuminate\Support\Str;
 
 abstract class Service
 {
+    public const ACTION_METHODS_ALIAS = [
+        'create' => 'post',
+        'read' => 'get (read)',
+        'update' => 'patch',
+        'delete' => 'delete',
+        'index' => 'get (index)',
+    ];
+
     private const SERVICES_CLASS_PATH = '\App\Nodifi\Services\\';
+
     private const SERVICES_FILE_PATH_LINUX = '/app/Nodifi/Services/';
+
+    private const PARAM_PREFIX = 'run-';
 
     /**
      * @var  \Illuminate\Http\Request
@@ -29,7 +40,11 @@ abstract class Service
      */
     public static $routeName;
 
-    private const PARAM_PREFIX = 'run-';
+    public $responseData = [
+        'message' => 'Successful Service call.',
+    ];
+
+    public $responseStatus = 200;
 
     /**
      * @var mixed
@@ -39,12 +54,6 @@ abstract class Service
      */
     protected $data;
 
-    /**
-     * @var bool
-     * @required
-     * @default true. Is set to false in NodifiServicesController which controls all route services
-     */
-    private $isQueryService;
     /**
      * @var string
      * @required if your service is Query-based. This is what your Query Service will look for in the query params.
@@ -58,21 +67,15 @@ abstract class Service
      * @values = create, read, update, delete, index
      */
     protected $allowedActions = ['create', 'update'];
-    public const ACTION_METHODS_ALIAS = [
-        'create' => 'post',
-        'read'   => 'get (read)',
-        'update' => 'patch',
-        'delete' => 'delete',
-        'index'  => 'get (index)',
-    ];
-
-    public $responseData = [
-        'message' => 'Successful Service call.',
-    ];
-
-    public $responseStatus = 200;
 
     protected $dispatchEvent = false;
+
+    /**
+     * @var bool
+     * @required
+     * @default true. Is set to false in NodifiServicesController which controls all route services
+     */
+    private $isQueryService;
 
     /**
      * $data = default/legacy

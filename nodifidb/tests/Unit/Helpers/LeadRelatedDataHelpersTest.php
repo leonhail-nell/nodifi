@@ -2,15 +2,12 @@
 
 namespace Tests\Unit\Helpers;
 
-use Tests\TenantedTestCase;
-use Tests\Concerns\FactoryHelpers;
-use App\Nodifi\Enum\Values\Form;
-use App\Models\Application\Application;
 use App\Http\Helpers\LeadRelatedDataHelpers;
+use Tests\Concerns\FactoryHelpers;
+use Tests\TenantedTestCase;
 
 class LeadRelatedDataHelpersTest extends TenantedTestCase
 {
-
     /**
      * @test
      * @dataProvider leadChannelDataProvider
@@ -48,13 +45,13 @@ class LeadRelatedDataHelpersTest extends TenantedTestCase
 
     public function loanTypeProvider(): iterable
     {
-        yield 'Asset Finance'       => ['Asset Finance', '0122e0000004Na2AAE'];
-        yield 'Property Finance'    => ['Property Finance', '0122e0000004Na3AAE'];
-        yield 'Unsecured'           => ['Unsecured', '0122e0000004Na4AAE'];
-        yield 'Novated Lease'       => ['Novated Lease', '0122e0000004Na2AAE'];
-        yield 'Null'                => [null, '0122e0000004Na2AAE'];
+        yield 'Asset Finance' => ['Asset Finance', '0122e0000004Na2AAE'];
+        yield 'Property Finance' => ['Property Finance', '0122e0000004Na3AAE'];
+        yield 'Unsecured' => ['Unsecured', '0122e0000004Na4AAE'];
+        yield 'Novated Lease' => ['Novated Lease', '0122e0000004Na2AAE'];
+        yield 'Null' => [null, '0122e0000004Na2AAE'];
     }
-    
+
     /**
      * @test
      * @dataProvider submissionTypeProvider
@@ -64,23 +61,23 @@ class LeadRelatedDataHelpersTest extends TenantedTestCase
         /** @var \App\Models\Application\Person $application */
         $application = FactoryHelpers::factory('applications')->make([
             'hybrid_tnf' => data_get($applicationData, 'hybrid-tnf'),
-            'tnf' => data_get($applicationData, 'tnf')
+            'tnf' => data_get($applicationData, 'tnf'),
         ]);
-        
+
         $application->leads()->save(
             FactoryHelpers::factory('leads')->make([
-                'form' => $form
+                'form' => $form,
             ])
         );
-        
+
         $this->assertSame($expected, LeadRelatedDataHelpers::setSubmissionType($application));
     }
 
     public function submissionTypeProvider(): iterable
     {
-        yield 'Lead Hybrid TnF'             => ['Lead', 'Tick n Flick', ['hybrid-tnf' => 1, 'tnf' => 1]];
-        yield 'Lead Hybrid TnF w/o form'    => ['Lead', null, ['hybrid-tnf' => 1, 'tnf' => 0]];
-        yield 'Lead TnF'                    => ['Lead', 'Tick n Flick', ['hybrid-tnf' => 0, 'tnf' => 1]];
-        yield 'Full Application'            => ['Full Application', null, ['hybrid-tnf' => 0, 'tnf' => 0]];
+        yield 'Lead Hybrid TnF' => ['Lead', 'Tick n Flick', ['hybrid-tnf' => 1, 'tnf' => 1]];
+        yield 'Lead Hybrid TnF w/o form' => ['Lead', null, ['hybrid-tnf' => 1, 'tnf' => 0]];
+        yield 'Lead TnF' => ['Lead', 'Tick n Flick', ['hybrid-tnf' => 0, 'tnf' => 1]];
+        yield 'Full Application' => ['Full Application', null, ['hybrid-tnf' => 0, 'tnf' => 0]];
     }
 }

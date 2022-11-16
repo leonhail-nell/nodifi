@@ -18,15 +18,15 @@ class ThemesTableSeeder extends ThemeSeeder
     {
         return [
             [
-                'id'              => 1,
-                'name'            => 'iSelect A',
-                'slug'            => 'iselect-a',
+                'id' => 1,
+                'name' => 'iSelect A',
+                'slug' => 'iselect-a',
                 'organisation_id' => Organisation::slug('iselect'),
             ],
             [
-                'id'              => 2,
-                'name'            => 'Nodifi Default',
-                'slug'            => 'nodifi-default',
+                'id' => 2,
+                'name' => 'Nodifi Default',
+                'slug' => 'nodifi-default',
                 'organisation_id' => Organisation::slug('iselect'),
             ],
         ];

@@ -43,7 +43,9 @@ class TestCommand extends Command
     protected $description = 'Continuos integration script';
 
     private $debug;
+
     private $exclude;
+
     private $commands;
 
     /**

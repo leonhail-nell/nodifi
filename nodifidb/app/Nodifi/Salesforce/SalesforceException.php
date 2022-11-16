@@ -19,6 +19,7 @@ class SalesforceException extends Exception
     const HTTP_CODE_UNSUPPORTED_MEDIA_TYPE = 415;
 
     private $errorMessage;
+
     private $httpCode;
 
     public function __construct($errorMessage, $httpCode = self::HTTP_CODE_BAD_REQUEST)

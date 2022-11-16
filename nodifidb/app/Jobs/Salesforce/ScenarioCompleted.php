@@ -64,17 +64,17 @@ class ScenarioCompleted extends SalesforcePush implements ShouldQueue
         $finalJSONList = [
 
             'Finance_For_Business_Purposes__c' => $this->lead->finance_for_business_purposes ?? null,
-            'Additional_Information__c'        => $this->lead->notes,
-            'Subject'                          => 'Scenario - '.DataHelpers::sanitizeNames($this->lead->name),
-            'Description'                      => $this->lead->description,
-            'Strengths__c'                     => $this->lead->strengths,
-            'Concerns__c'                      => $this->lead->concerns,
-            'ABN__c'                           => $this->lead->business_1_abn_number ?? null,
-            'GST_Registered__c'                => (strtolower($this->lead->business_1_gst_registered) == 'yes' ? true : false) ?? null,
-            'Financials_Available__c'          => $this->lead->financials_available,
-            'Partition__c'                     => $this->partition,
-            'Channel__c'                       => $this->channel,
-            'RecordTypeID'                     => config('salesforce.recordtypes.scenario'),
+            'Additional_Information__c' => $this->lead->notes,
+            'Subject' => 'Scenario - '.DataHelpers::sanitizeNames($this->lead->name),
+            'Description' => $this->lead->description,
+            'Strengths__c' => $this->lead->strengths,
+            'Concerns__c' => $this->lead->concerns,
+            'ABN__c' => $this->lead->business_1_abn_number ?? null,
+            'GST_Registered__c' => (strtolower($this->lead->business_1_gst_registered) == 'yes' ? true : false) ?? null,
+            'Financials_Available__c' => $this->lead->financials_available,
+            'Partition__c' => $this->partition,
+            'Channel__c' => $this->channel,
+            'RecordTypeID' => config('salesforce.recordtypes.scenario'),
 
         ];
 

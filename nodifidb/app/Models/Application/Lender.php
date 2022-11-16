@@ -6,6 +6,9 @@ use Illuminate\Database\Eloquent\Model;
 
 class Lender extends Model
 {
+    // foreign key name
+    protected const FOREIGN_KEY_NAME = 'lender_id';
+
     protected $fillable = [
         'name',
         'slug',
@@ -14,19 +17,16 @@ class Lender extends Model
 
     protected $table = 'lenders';
 
-    // foreign key name
-    protected const FOREIGN_KEY_NAME = 'lender_id';
-
     /**
      * The attributes that should be cast to native types.
      *
      * @var array
      */
     protected $casts = [
-        'id'          => 'integer',
-        'name'        => 'string',
-        'slug'        => 'string',
-        'logo'        => 'string',
+        'id' => 'integer',
+        'name' => 'string',
+        'slug' => 'string',
+        'logo' => 'string',
     ];
 
     public static function fromQuoteAlgorithmSlug(string $slug): ?self

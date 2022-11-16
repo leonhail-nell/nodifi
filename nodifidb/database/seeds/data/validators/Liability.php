@@ -551,7 +551,7 @@ return [
         'validator' => 'RequiredByKinds',
         'data' => [
             'kinds' => [
-                'required' =>  [
+                'required' => [
                     '13-9',  '13-10', '13-11', '13-13', '13-14', '13-15',
                     '13-16', '13-17', '13-19', '13-20', '13-21',
                 ],
@@ -569,7 +569,7 @@ return [
         'validator' => 'RequiredByKinds',
         'data' => [
             'kinds' => [
-                'required' =>  [
+                'required' => [
                     '13-3',  '13-4',  '13-5',  '13-6',  '13-7',  '13-9',
                     '13-10', '13-11', '13-13', '13-14', '13-15', '13-16',
                     '13-17', '13-19', '13-20', '13-21', '13-23', '13-24',
@@ -589,7 +589,7 @@ return [
         'validator' => 'RequiredByKinds',
         'data' => [
             'kinds' => [
-                'required' =>  ['13-19', '13-20', '13-21'],
+                'required' => ['13-19', '13-20', '13-21'],
                 'optional' => [],
             ],
         ],
@@ -605,7 +605,7 @@ return [
         'data' => [
             'if' => [
                 'function' => 'and',
-                'conditions' =>  [
+                'conditions' => [
                     [
                         'field' => 'kind.id',
                         'value' => [
@@ -645,7 +645,7 @@ return [
         'validator' => 'RequiredByKinds',
         'data' => [
             'kinds' => [
-                'required' =>  [
+                'required' => [
                     '13-3',  '13-4',  '13-5',  '13-6',  '13-7',  '13-9',
                     '13-10', '13-11', '13-13', '13-14', '13-15', '13-16',
                     '13-17', '13-19', '13-20', '13-21', '13-23', '13-24',
@@ -1082,7 +1082,7 @@ return [
         'validator' => 'RequiredByKinds',
         'data' => [
             'kinds' => [
-                'required' =>  [],
+                'required' => [],
                 'optional' => [
                     '13-9',  '13-10', '13-11', '13-13', '13-14', '13-15',
                     '13-16', '13-17', '13-19', '13-20', '13-21',

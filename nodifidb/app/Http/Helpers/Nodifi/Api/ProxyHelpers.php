@@ -32,17 +32,17 @@ class ProxyHelpers
                                 $v = $v;
                             }
                         }
-                        
-                        if(in_array($k,$numericFields)){
+
+                        if (in_array($k, $numericFields)) {
                             $v = DataHelpers::setZeroIfNull($v);
                         }
 
                         $inputs[$k] = $v;
                     }
-                    
+
                     $inputs['customer_discount_rate'] = isset($inputs['customer_discount_rate']) ? DataHelpers::setZeroIfNull($inputs['customer_discount_rate']) : 0;
                     $inputs['vehicle_year'] = isset($inputs['vehicle_year']) ? $inputs['vehicle_year'] : 0;
-                    
+
                     if (isset($inputs['abn_registered_term'])) {
                         if (! is_numeric($inputs['abn_registered_term']) && $inputs['abn_registered_term'] != null) {
                             $inputs['abn_registered_term'] = floatval(self::diff_in_days_from_now($inputs['abn_registered_term'])) / 365;
@@ -69,7 +69,7 @@ class ProxyHelpers
 
                     $inputs = [
                         'endPoint' => $endPoint,
-                        'params'   => self::sanitizeGGInputKeys($payloadData['attributes']['input']['params'], $config, $endPoint),
+                        'params' => self::sanitizeGGInputKeys($payloadData['attributes']['input']['params'], $config, $endPoint),
                     ];
 
                     return $inputs;
@@ -97,13 +97,13 @@ class ProxyHelpers
 
                         $inputs = [
                             'endPoint' => $endPoint,
-                            'params'   => $params,
-                            'search'   => $search,
+                            'params' => $params,
+                            'search' => $search,
                         ];
                     } else {
                         $inputs = [
                             'endPoint' => $endPoint,
-                            'abn'   => $payloadData['attributes']['input']['abn'],
+                            'abn' => $payloadData['attributes']['input']['abn'],
                         ];
                     }
 
@@ -351,7 +351,6 @@ class ProxyHelpers
         if (! empty($current_income)) {
             return $current_income;
         }
-
     }
 
     public static function getCurrentOccupancy($occupancies)
@@ -360,7 +359,6 @@ class ProxyHelpers
         if (! empty($current_occupancy)) {
             return $current_occupancy;
         }
-
     }
 
     public static function getLatestPreviousIncome($incomes)
@@ -371,7 +369,6 @@ class ProxyHelpers
         if (! empty($latest_previous_income)) {
             return $latest_previous_income;
         }
-
     }
 
     public static function getTimeInPreviousEmploymentMonths($incomes)  //get the time in previous employment month  (round one month to 30 days, return a float value)
@@ -608,20 +605,13 @@ class ProxyHelpers
     public static function setPropertyOwner($assets)
     {
         foreach ($assets as $key => $asset) {
-
-            if (!empty($asset->kind) ) {
-                
-                if (in_array($asset->kind->id, ['10-14','10-13','10-16','10-15'])) {
-                    
+            if (! empty($asset->kind)) {
+                if (in_array($asset->kind->id, ['10-14', '10-13', '10-16', '10-15'])) {
                     return 'Yes';
-
                 }
-
             }
-
         }
 
         return 'No';
-
     }
 }

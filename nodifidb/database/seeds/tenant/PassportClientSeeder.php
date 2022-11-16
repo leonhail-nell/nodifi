@@ -20,7 +20,7 @@ abstract class PassportClientSeeder extends Seeder
         'nodifi-com-au',
         [
             'name' => 'personal-access-client',
-            'personal_access_client' => 1
+            'personal_access_client' => 1,
         ],
     ];
 
@@ -44,7 +44,7 @@ abstract class PassportClientSeeder extends Seeder
 
             if (is_array($name)) {
                 $personalAccess = ($name['personal_access_client'] ?? 0) == 1;
-                if (!array_key_exists('name', $name)) {
+                if (! array_key_exists('name', $name)) {
                     dd('Error. Unable to run the ClientSeeder. Attribute name is required.');
                 }
                 $name = $name['name'];

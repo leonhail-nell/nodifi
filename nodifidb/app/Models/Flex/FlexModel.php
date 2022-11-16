@@ -9,7 +9,9 @@ abstract class FlexModel extends Model
     const PREFIX = 'flx';
 
     protected $modelPath = 'App\Models\Flex';
+
     protected $table;
+
     protected $casts;
 
     public function __construct(array $attributes = [])

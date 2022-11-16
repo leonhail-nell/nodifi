@@ -217,46 +217,46 @@ $quotes = [
 $glassesGuides = [
 
     'GetListOfYears' => [
-        'model-type-code'     => 'ModelTypeCode',
+        'model-type-code' => 'ModelTypeCode',
     ],
 
     'GetListOfMakesYearFromTo' => [
-        'model-type-code'     => 'ModelTypeCode',
-        'year-from'           => 'YearFrom',
-        'year-to'             => 'YearTo',
+        'model-type-code' => 'ModelTypeCode',
+        'year-from' => 'YearFrom',
+        'year-to' => 'YearTo',
     ],
 
     'GetListOfModelsYearFromTo' => [
-        'model-type-code'     => 'ModelTypeCode',
-        'year-from'           => 'YearFrom',
-        'year-to'             => 'YearTo',
-        'manufacturer-code'   => 'ManufacturerCode',
+        'model-type-code' => 'ModelTypeCode',
+        'year-from' => 'YearFrom',
+        'year-to' => 'YearTo',
+        'manufacturer-code' => 'ManufacturerCode',
     ],
 
     'GetListOfSeriesYearFromTo' => [
-        'model-type-code'     => 'ModelTypeCode',
-        'year-from'           => 'YearFrom',
-        'year-to'             => 'YearTo',
-        'manufacturer-code'   => 'ManufacturerCode',
-        'familycode'          => 'Familycode',
-        'variant-name'        => 'VariantName',
+        'model-type-code' => 'ModelTypeCode',
+        'year-from' => 'YearFrom',
+        'year-to' => 'YearTo',
+        'manufacturer-code' => 'ManufacturerCode',
+        'familycode' => 'Familycode',
+        'variant-name' => 'VariantName',
     ],
 
     'GetListOfVariants' => [
-        'model-type-code'     => 'ModelTypeCode',
-        'manufacturer-code'   => 'ManufacturerCode',
-        'family-code'          => 'FamilyCode',
-        'year-create'         => 'YearCreate',
+        'model-type-code' => 'ModelTypeCode',
+        'manufacturer-code' => 'ManufacturerCode',
+        'family-code' => 'FamilyCode',
+        'year-create' => 'YearCreate',
     ],
 
     'GetAutoDetailsSpeByMake' => [
-        'model-type-code'     => 'ModelTypeCode',
-        'keyword'             => 'Keyword',
-        'make'                => 'make',
-        'model'               => 'model',
-        'series'              => 'series',
-        'variant-name'         => 'variantName',
-        'year-create'          => 'yearCreate',
+        'model-type-code' => 'ModelTypeCode',
+        'keyword' => 'Keyword',
+        'make' => 'make',
+        'model' => 'model',
+        'series' => 'series',
+        'variant-name' => 'variantName',
+        'year-create' => 'yearCreate',
     ],
 
     'GetAutoDetailsSpecification' => [
@@ -264,10 +264,10 @@ $glassesGuides = [
     ],
 
     'GetKilometerAdjustment' => [
-        'model-type-code'     => 'ModelTypeCode',
-        'actual-km'           => 'ActualKM',
-        'average-km'          => 'AverageKM',
-        'nvic'                => 'NVIC',
+        'model-type-code' => 'ModelTypeCode',
+        'actual-km' => 'ActualKM',
+        'average-km' => 'AverageKM',
+        'nvic' => 'NVIC',
     ],
 
 ];
@@ -308,51 +308,51 @@ $dropdown = [
 
 return [
     'mapColumns' => [
-        'quotes'        => $quotes,
+        'quotes' => $quotes,
         'glassesGuides' => $glassesGuides,
-        'dropdown'      => $dropdown,
+        'dropdown' => $dropdown,
     ],
 
     'requiredFields' => [
-        'quotes'  =>  [
+        'quotes' => [
             'loan_product' => [
-                'rules'     => 'required',
+                'rules' => 'required',
             ],
             'amount_required' => [
-                'rules'     => 'required|numeric|gt:0',
+                'rules' => 'required|numeric|gt:0',
             ],
             'term_requested' => [
-                'rules'     => 'required',
+                'rules' => 'required',
             ],
             'asset_type' => [
-                'rules'     => 'required_unless:loan_product,Consumer Unsecured',
+                'rules' => 'required_unless:loan_product,Consumer Unsecured',
             ],
             'sub_asset_type' => [
-                'rules'     => 'sometimes|required_unless:asset_type,Motor Vehicle,Yellow Goods,Agricultural Machinery',
+                'rules' => 'sometimes|required_unless:asset_type,Motor Vehicle,Yellow Goods,Agricultural Machinery',
             ],
             'vendor_type' => [
-                'rules'     => 'required_unless:loan_product,Consumer Unsecured',
+                'rules' => 'required_unless:loan_product,Consumer Unsecured',
             ],
             'vehicle_condition' => [
-                'rules'     => 'required_unless:loan_product,Consumer Unsecured',
+                'rules' => 'required_unless:loan_product,Consumer Unsecured',
             ],
             'vehicle_year' => [
-                'rules'     => 'required_unless:loan_product,Consumer Unsecured',
+                'rules' => 'required_unless:loan_product,Consumer Unsecured',
             ],
             'residential_status' => [
-                'rules'     => 'required',
+                'rules' => 'required',
             ],
             'employment_type' => [
-                'rules'     => 'required',
+                'rules' => 'required',
             ],
             'credit_history' => [
-                'rules'     => 'required',
+                'rules' => 'required',
             ],
             'customer_discount_rate' => [
-                'rules'     => 'numeric',
+                'rules' => 'numeric',
             ],
         ],
     ],
-    
-    'numericFields' => ['balloon_requested','deposit','payout_amount','retail_value','trade_low','trade_value'],
+
+    'numericFields' => ['balloon_requested', 'deposit', 'payout_amount', 'retail_value', 'trade_low', 'trade_value'],
 ];

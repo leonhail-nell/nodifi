@@ -13,9 +13,11 @@ use Schema;
 trait AppPDF
 {
     public static $vendor_type;
+
     public static $loan_kind;
 
     public static $config_path_windows = 'app\Nodifi\MakeFile\pdf\field';
+
     public static $config_path_linux = 'app/Nodifi/MakeFile/pdf/field';
 
     public static function getOwners($resource, $ownerType = 'All')
@@ -153,7 +155,7 @@ trait AppPDF
         return [$mergeArr, self::formatMoney($combined)];
     }
 
-    public static function assets($assets) : array
+    public static function assets($assets): array
     {
         foreach ($assets as $asset) {
             if ($asset->kind()->exists()) {
@@ -172,7 +174,7 @@ trait AppPDF
         return $arr ?? [];
     }
 
-    public static function liabilitiesWithNoAsset($liabilities) : array
+    public static function liabilitiesWithNoAsset($liabilities): array
     {
         foreach ($liabilities as $liability) {
             if (! $liability->assets()->exists() && $liability->kind()->exists()) {
@@ -189,7 +191,7 @@ trait AppPDF
         return $arr ?? [];
     }
 
-    public static function mapAsetsLiabilities($asset, $liability, $resource, $ownerType, $model = 'Asset') : array
+    public static function mapAsetsLiabilities($asset, $liability, $resource, $ownerType, $model = 'Asset'): array
     {
         return [
 
@@ -610,14 +612,14 @@ trait AppPDF
                 'drivers_licence_card_number' => 'string',
                 'drivers_licence_expiry' => 'date',
                 'medicare_number' => 'string',
-                'primary_country_of_citizenship'=> 'string',
+                'primary_country_of_citizenship' => 'string',
                 'secondary_country_of_citizenship' => 'string',
                 'visa' => 'string',
                 'visa_expiry_date' => 'date',
-                'visa_expiry_date'=> 'date',
+                'visa_expiry_date' => 'date',
             ],
             'Credit History' => [
-                'credit_status'=> 'string',
+                'credit_status' => 'string',
                 'previous_bankrupt' => 'string',
                 'bankruptcy_status' => 'string',
                 'bankruptcy_declared_date' => 'date',
@@ -759,7 +761,7 @@ trait AppPDF
         return include $basePath;
     }
 
-    public static function sanitizeEmptyString($data) : array
+    public static function sanitizeEmptyString($data): array
     {
         array_walk_recursive($data, function (&$item, $key) {
             $item = blank($item) ? 0 : $item;

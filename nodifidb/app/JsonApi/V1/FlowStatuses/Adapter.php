@@ -10,7 +10,9 @@ use Illuminate\Http\Request;
 class Adapter extends FamAdapter
 {
     protected $resourceType = 'flow-statuses';
+
     protected $creatingWithApplication;
+
     protected $updatingWithApplication;
 
     protected function application()
@@ -44,7 +46,7 @@ class Adapter extends FamAdapter
             parent::created($flowStatus); // trigger FamUpdated
             $data = [
                 'eventName' => $flowStatus->completedEvent(),
-                'ip'        => request()->server('REMOTE_ADDR'),
+                'ip' => request()->server('REMOTE_ADDR'),
             ];
             event(new Completed($flowStatus, $data));
         } else {
@@ -74,7 +76,7 @@ class Adapter extends FamAdapter
             parent::updated($flowStatus); // trigger FamUpdated
             $data = [
                 'eventName' => $flowStatus->completedEvent(),
-                'ip'        => request()->server('REMOTE_ADDR'),
+                'ip' => request()->server('REMOTE_ADDR'),
             ];
             event(new Completed($flowStatus, $data));
         }

@@ -2,85 +2,85 @@
 
 return [
 
-    "choice" => [
-        "assisters" => [
-            "default" => "nodifi-referral-hub",
+    'choice' => [
+        'assisters' => [
+            'default' => 'nodifi-referral-hub',
         ],
-        "bid" => [
-            "document_name" => "Statement of Credit Assistance",
-            "primary_color" => "#019ddd",
-            "logo_url" => null
-        ],
-    ],
-    "fast" => [
-        "assisters" => [
-            "default" => "nodifi-referral-hub",
-        ],
-        "bid" => [
-            "document_name" => "Statement of Credit Assistance",
-            "primary_color" => "#019ddd",
-            "logo_url" => null
+        'bid' => [
+            'document_name' => 'Statement of Credit Assistance',
+            'primary_color' => '#019ddd',
+            'logo_url' => null,
         ],
     ],
-    "loanmarket" => [
-        "assisters" => [
-            "default" => "nodifi-referral-hub",
+    'fast' => [
+        'assisters' => [
+            'default' => 'nodifi-referral-hub',
         ],
-        "bid" => [
-            "document_name" => "Game Plan",
-            "primary_color" => "#00ABE6",
-            "logo_url" => env('APP_URL') . '/assets/pdf/logo.png'
-        ]
-    ],
-    "nectar" => [
-        "assisters" => [
-            "default" => "nectar-referral-hub",
-        ],
-        "bid" => [
-            "document_name" => "Statement of Credit Assistance",
-            "primary_color" => "#019ddd",
-            "logo_url" => null
+        'bid' => [
+            'document_name' => 'Statement of Credit Assistance',
+            'primary_color' => '#019ddd',
+            'logo_url' => null,
         ],
     ],
-    "nodifi" => [
-        "assisters" => [
-            "default" => "nodifi-referral-hub",
+    'loanmarket' => [
+        'assisters' => [
+            'default' => 'nodifi-referral-hub',
         ],
-        "bid" => [
-            "document_name" => "Statement of Credit Assistance",
-            "primary_color" => "#019ddd",
-            "logo_url" => null
-        ]
-    ],
-    "plan" => [
-        "assisters" => [
-            "default" => "nodifi-referral-hub",
-        ],
-        "bid" => [
-            "document_name" => "Statement of Credit Assistance",
-            "primary_color" => "#019ddd",
-            "logo_url" => null
+        'bid' => [
+            'document_name' => 'Game Plan',
+            'primary_color' => '#00ABE6',
+            'logo_url' => env('APP_URL').'/assets/pdf/logo.png',
         ],
     ],
-    "nodifitestingtenant" => [
-        "assisters" => [
-            "default" => "nodifi-referral-hub",
+    'nectar' => [
+        'assisters' => [
+            'default' => 'nectar-referral-hub',
         ],
-        "bid" => [
-            "document_name" => "Statement of Credit Assistance",
-            "primary_color" => "#019ddd",
-            "logo_url" => null
+        'bid' => [
+            'document_name' => 'Statement of Credit Assistance',
+            'primary_color' => '#019ddd',
+            'logo_url' => null,
         ],
     ],
-    "onlineloans" => [
-        "assisters" => [
-            "default" => "nodifi-referral-hub",
+    'nodifi' => [
+        'assisters' => [
+            'default' => 'nodifi-referral-hub',
         ],
-        "bid" => [
-            "document_name" => "Statement of Credit Assistance",
-            "primary_color" => "#019ddd",
-            "logo_url" => null
+        'bid' => [
+            'document_name' => 'Statement of Credit Assistance',
+            'primary_color' => '#019ddd',
+            'logo_url' => null,
         ],
-    ]
+    ],
+    'plan' => [
+        'assisters' => [
+            'default' => 'nodifi-referral-hub',
+        ],
+        'bid' => [
+            'document_name' => 'Statement of Credit Assistance',
+            'primary_color' => '#019ddd',
+            'logo_url' => null,
+        ],
+    ],
+    'nodifitestingtenant' => [
+        'assisters' => [
+            'default' => 'nodifi-referral-hub',
+        ],
+        'bid' => [
+            'document_name' => 'Statement of Credit Assistance',
+            'primary_color' => '#019ddd',
+            'logo_url' => null,
+        ],
+    ],
+    'onlineloans' => [
+        'assisters' => [
+            'default' => 'nodifi-referral-hub',
+        ],
+        'bid' => [
+            'document_name' => 'Statement of Credit Assistance',
+            'primary_color' => '#019ddd',
+            'logo_url' => null,
+        ],
+    ],
 
 ];

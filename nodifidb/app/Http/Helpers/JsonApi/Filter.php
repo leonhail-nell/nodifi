@@ -5,8 +5,11 @@ namespace App\Http\Helpers\JsonApi;
 abstract class Filter
 {
     protected $resourceType;
+
     protected $resourceClass;
+
     protected $resourceFields;
+
     protected $query;
 
     public function __construct($resourceType, $query = null)

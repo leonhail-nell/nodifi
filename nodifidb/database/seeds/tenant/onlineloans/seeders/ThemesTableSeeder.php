@@ -18,47 +18,47 @@ class ThemesTableSeeder extends ThemeSeeder
     {
         return [
             [
-                'id'              => 1,
-                'name'            => 'Online Loans Default',
-                'slug'            => 'online-loans-default',
+                'id' => 1,
+                'name' => 'Online Loans Default',
+                'slug' => 'online-loans-default',
                 'organisation_id' => Organisation::slug('onlineloans'),
             ],
             [
-                'id'              => 2,
-                'name'            => 'iSelect A',
-                'slug'            => 'iselect-a',
+                'id' => 2,
+                'name' => 'iSelect A',
+                'slug' => 'iselect-a',
                 'organisation_id' => Organisation::slug('onlineloans'),
             ],
             [
-                'id'              => 3,
-                'name'            => 'iSelect B',
-                'slug'            => 'iselect-b',
+                'id' => 3,
+                'name' => 'iSelect B',
+                'slug' => 'iselect-b',
                 'organisation_id' => Organisation::slug('onlineloans'),
             ],
             [
-                'id'              => 4,
-                'name'            => 'Nodifi Default',
-                'slug'            => 'nodifi-default',
+                'id' => 4,
+                'name' => 'Nodifi Default',
+                'slug' => 'nodifi-default',
                 'organisation_id' => Organisation::slug('onlineloans'),
             ],
             [
-                'id'              => 5,
-                'name'            => 'Online Loans 2021',
-                'slug'            => 'online-loans-2021',
+                'id' => 5,
+                'name' => 'Online Loans 2021',
+                'slug' => 'online-loans-2021',
                 'organisation_id' => Organisation::slug('onlineloans'),
             ],
             [
-                'id'              => 6,
-                'name'            => 'Online Loans 2021 C',
-                'slug'            => 'online-loans-2021-c',
+                'id' => 6,
+                'name' => 'Online Loans 2021 C',
+                'slug' => 'online-loans-2021-c',
                 'organisation_id' => Organisation::slug('onlineloans'),
             ],
             [
-                'id'              => 7,
-                'name'            => 'Online Loans 2022 A',
-                'slug'            => 'online-loans-2022-a',
+                'id' => 7,
+                'name' => 'Online Loans 2022 A',
+                'slug' => 'online-loans-2022-a',
                 'organisation_id' => Organisation::slug('onlineloans'),
-            ]
+            ],
         ];
     }
 }

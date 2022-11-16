@@ -10,10 +10,10 @@ class GroupsTableSeeder extends GroupSeeder
     {
         return [
             [
-                'active_theme_id'         => 1,
-                'name'                    => 'Test VJ Group',
-                'slug'                    => 'test-vj-group',
-                'themes'                  => [1],
+                'active_theme_id' => 1,
+                'name' => 'Test VJ Group',
+                'slug' => 'test-vj-group',
+                'themes' => [1],
             ],
         ];
     }

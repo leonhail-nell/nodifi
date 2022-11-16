@@ -6,6 +6,15 @@ use Illuminate\Database\Eloquent\Model;
 
 class Location extends Model
 {
+    // foreign key name
+    protected const FOREIGN_KEY_NAME = 'location_id';
+
+    // default `type`
+    public $type = 'locations';
+
+    // base `route`
+    public $baseRoute = 'locations';
+
     protected $fillable = [
         'name',
         'postcode',
@@ -27,22 +36,15 @@ class Location extends Model
      * @var array
      */
     protected $casts = [
-        'id'         => 'integer',
-        'name'       => 'string',
-        'postcode'   => 'string',
-        'locality'   => 'string',
-        'state_abr'  => 'string',
-        'country'    => 'string',
+        'id' => 'integer',
+        'name' => 'string',
+        'postcode' => 'string',
+        'locality' => 'string',
+        'state_abr' => 'string',
+        'country' => 'string',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
     ];
-
-    // default `type`
-    public $type = 'locations';
-    // base `route`
-    public $baseRoute = 'locations';
-    // foreign key name
-    protected const FOREIGN_KEY_NAME = 'location_id';
 
     /*
      * ****************************************

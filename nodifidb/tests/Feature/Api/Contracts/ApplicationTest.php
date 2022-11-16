@@ -170,14 +170,15 @@ class ApplicationTest extends TenantedTestCase
             ->doDelete($application->getKey())
             ->assertNoContent();
     }
+
     /** @test */
     public function it_should_return_forbidden_access_when_deleting_an_application_with_commitment_relation()
     {
         /* @var \Illuminate\Database\Collection<array-key, \App\Models\Application\Application> $applications */
         $application = FactoryHelpers::factory('applications')->create([
-            'owner_user_id' => $this->resolveActor('admin')->id
+            'owner_user_id' => $this->resolveActor('admin')->id,
         ]);
-        /** @var \App\Models\Application\Commitment $commitment */
+        /* @var \App\Models\Application\Commitment $commitment */
         $application->commitments()->save(
             factory(Commitment::class)->make([
                 'committer_user_id' => $application->owner_user_id,

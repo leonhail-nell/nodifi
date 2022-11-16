@@ -6,12 +6,11 @@ use App\Nodifi\Enum\Values\HybridOptionTenant;
 
 trait includeIndicativeQuoteForB2BCommercialMethod
 {
-
     protected function includeIndicativeQuoteForB2BCommercial()
     {
-         /** @var \App\Models\Application\Application */
-         $application    = $this->app;
-        
+        /** @var \App\Models\Application\Application */
+        $application = $this->app;
+
         $tenant = getCurrentTenantSubDomain();
         $hasHybridOptions = in_array($tenant, [
             HybridOptionTenant::loanmarket()->value,
@@ -20,8 +19,7 @@ trait includeIndicativeQuoteForB2BCommercialMethod
             HybridOptionTenant::fast()->value,
             HybridOptionTenant::nectar()->value,
         ]);
-       
+
         return  $hasHybridOptions ? $application->hybrid_tnf !== 1 : true;
-        
     }
-}   
+}

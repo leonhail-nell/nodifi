@@ -11,16 +11,16 @@ class Schema extends BaseSchema
     public function getRelationships($resource, $isPrimary, array $includeRelationships)
     {
         return $this->formatRelationships($resource, [
-            'user-setting'         => [],
-            'roles'                => [],
-            'groups'               => [],
-            'quote-settings'       => 'exclude',
-            'owned-applications'   => 'exclude',
-            'applications'         => 'exclude',
+            'user-setting' => [],
+            'roles' => [],
+            'groups' => [],
+            'quote-settings' => 'exclude',
+            'owned-applications' => 'exclude',
+            'applications' => 'exclude',
             'committed-commitments' => 'exclude',
             'committer-commitments' => 'exclude',
             //'preference'           => array(),
-            'event-logs'           => 'exclude',
+            'event-logs' => 'exclude',
         ]);
     }
 }

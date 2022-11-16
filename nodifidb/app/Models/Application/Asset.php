@@ -6,6 +6,15 @@ use Illuminate\Database\Eloquent\Model;
 
 class Asset extends Model
 {
+    // foreign key name
+    protected const FOREIGN_KEY_NAME = 'asset_id';
+
+    // default `type`
+    public $type = 'assets';
+
+    // base `route`
+    public $baseRoute = 'assets';
+
     protected $fillable = [
         'kind_id',
         'address_id',
@@ -38,33 +47,26 @@ class Asset extends Model
      * @var array
      */
     protected $casts = [
-        'id'                   =>'integer',
-        'kind_id'              =>'string',
-        'address_id'           =>'integer',
-        'asset_description'    =>'string',
-        'asset_value'          =>'double',
-        'bank_account_name'    =>'string',
-        'bank_account_number'  =>'string',
-        'bsb_number'           =>'string',
-        'being_refinanced'     =>'string',
-        'being_sold_traded'    =>'string',
-        'covered_by_insurance' =>'string',
-        'description_other'    =>'string',
-        'financial_institution'=>'string',
-        'make'                 =>'string',
-        'model'                =>'string',
-        'other_institution'    =>'string',
-        'year_of_manufacture'  =>'string',
-        'created_at'           =>'datetime',
-        'updated_at'           =>'datetime',
+        'id' => 'integer',
+        'kind_id' => 'string',
+        'address_id' => 'integer',
+        'asset_description' => 'string',
+        'asset_value' => 'double',
+        'bank_account_name' => 'string',
+        'bank_account_number' => 'string',
+        'bsb_number' => 'string',
+        'being_refinanced' => 'string',
+        'being_sold_traded' => 'string',
+        'covered_by_insurance' => 'string',
+        'description_other' => 'string',
+        'financial_institution' => 'string',
+        'make' => 'string',
+        'model' => 'string',
+        'other_institution' => 'string',
+        'year_of_manufacture' => 'string',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
     ];
-
-    // default `type`
-    public $type = 'assets';
-    // base `route`
-    public $baseRoute = 'assets';
-    // foreign key name
-    protected const FOREIGN_KEY_NAME = 'asset_id';
 
     public static function foreignKeyName()
     {
@@ -81,13 +83,13 @@ class Asset extends Model
     {
         return [
             'application' => null,
-            'businesses'  => null,
-            'people'      => null,
-            'address'     => null,
-            'incomes'     => null,
+            'businesses' => null,
+            'people' => null,
+            'address' => null,
+            'incomes' => null,
             'liabilities' => null,
-            'expenses'    => null,
-            'kind'        => null,
+            'expenses' => null,
+            'kind' => null,
             'validations' => null,
         ];
     }

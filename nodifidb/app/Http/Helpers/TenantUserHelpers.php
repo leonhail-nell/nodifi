@@ -11,19 +11,20 @@ use Illuminate\Support\Str;
 
 class TenantUserHelpers
 {
-    private $isAuthorized = false;
     public $domain = null;
+
+    private $isAuthorized = false;
 
     public function createUser($url, $params)
     {
         $client = new Client();
         $res = $client->request('POST', $url.'/user', [
-            'headers'  => [
+            'headers' => [
                 'Authorization' => 'Bearer '.Config::get('dat.admin_passport_token'),
             ],
-            'name'     => $params->username,
+            'name' => $params->username,
             'password' => $params->password,
-            'email'    => $params->email,
+            'email' => $params->email,
         ]);
 
         return $res->getBody();
@@ -62,16 +63,16 @@ class TenantUserHelpers
     {
         $client = new Client();
         $res = $client->request('POST', $domain.'/oauth/token', [
-            'headers'     => [
-                'Accept'       => 'application/json',
+            'headers' => [
+                'Accept' => 'application/json',
                 'Contant-Type' => 'application/x-www-form-urlencoded',
             ],
             'form_params' => [
-                'client_id'     => $credentials->client_id,
+                'client_id' => $credentials->client_id,
                 'client_secret' => $credentials->client_secret,
-                'grant_type'    => 'password',
-                'username'      => $credentials->username,
-                'password'      => $credentials->password,
+                'grant_type' => 'password',
+                'username' => $credentials->username,
+                'password' => $credentials->password,
             ],
         ]);
 
@@ -84,11 +85,11 @@ class TenantUserHelpers
 
         $res = $client->request('GET', $url.'/api/v1/urls', [
             'headers' => [
-                'Accept'        => 'application/json',
-                'Contant-Type'  => 'application/json',
+                'Accept' => 'application/json',
+                'Contant-Type' => 'application/json',
                 'Authorization' => 'Bearer '.$token,
             ],
-            'query'   => [
+            'query' => [
                 'domain' => $url,
             ],
         ]);

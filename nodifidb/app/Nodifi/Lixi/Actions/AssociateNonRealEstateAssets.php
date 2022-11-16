@@ -9,8 +9,8 @@ use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset;
 
 class AssociateNonRealEstateAssets extends LixiAction
 {
-    use CreatesAssets;
     use AssociatesOwnership;
+    use CreatesAssets;
 
     public function execute(): void
     {

@@ -2,11 +2,13 @@
 
 namespace App\Models\Application;
 
-use Illuminate\Support\Collection;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Collection;
 
 class Term extends Model
 {
+    protected const FOREIGN_KEY_NAME = 'term_id';
+
     protected $fillable = [
         'slug',
         'description',
@@ -19,14 +21,12 @@ class Term extends Model
      * @var array
      */
     protected $casts = [
-        'id'              => 'integer',
-        'slug'            => 'string',
-        'description'     => 'string',
-        'content'         => 'string',
+        'id' => 'integer',
+        'slug' => 'string',
+        'description' => 'string',
+        'content' => 'string',
     ];
 
-    protected const FOREIGN_KEY_NAME = 'term_id';
-    
     public function scopeForGroup($query, string $groupSlug): ?Collection
     {
         return $query->whereHas('termGroups', fn ($q) => $q->where('slug', $groupSlug))->get();

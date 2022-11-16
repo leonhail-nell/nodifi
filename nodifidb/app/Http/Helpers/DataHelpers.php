@@ -332,18 +332,15 @@ class DataHelpers
         return array_keys($arr) !== range(0, count($arr) - 1);
     }
 
-    public static function changeEnvironmentVariable($key,$value)
+    public static function changeEnvironmentVariable($key, $value)
     {
         $path = base_path('.env');
 
-        if(is_bool(env($key)))
-        {
-            $old = env($key)? 'true' : 'false';
-        }
-        elseif(env($key)===null){
+        if (is_bool(env($key))) {
+            $old = env($key) ? 'true' : 'false';
+        } elseif (env($key) === null) {
             $old = 'null';
-        }
-        else{
+        } else {
             $old = env($key);
         }
 
@@ -353,19 +350,19 @@ class DataHelpers
             ));
         }
     }
-    
+
     public static function setZeroIfNull($value)
     {
         return ($value) ?? 0;
     }
-    
+
     public static function getTheNearestNumber(array $groupOfNumbers, $actualNumber)
     {
         return Arr::last($groupOfNumbers, fn ($number) => $number <= $actualNumber) ?? Arr::last($groupOfNumbers);
     }
-    
-    public static function makePrettyException(Exception $e) {
 
-        return $e->getCode().' "'.$e->getMessage().'" on line '. data_get($e->getTrace(),'0.line').' of file '.data_get($e->getTrace(),'0.file');
+    public static function makePrettyException(Exception $e)
+    {
+        return $e->getCode().' "'.$e->getMessage().'" on line '.data_get($e->getTrace(), '0.line').' of file '.data_get($e->getTrace(), '0.file');
     }
 }

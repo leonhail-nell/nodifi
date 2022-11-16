@@ -24,6 +24,7 @@ class LoginController extends Controller
     use AuthenticatesUsers;
 
     private $defaultDb;
+
     private $centralDomain;
 
     /**

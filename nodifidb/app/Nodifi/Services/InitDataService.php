@@ -24,9 +24,13 @@ use Illuminate\Support\Str;
 class InitDataService extends Service
 {
     protected $name = 'init-data';
+
     protected $allowedActions = ['update'];
+
     protected $logTime = 0;
+
     protected $displayExecutionTime = true;
+
     protected Application $application;
 
     protected function runService()
@@ -35,7 +39,7 @@ class InitDataService extends Service
 
         if (empty($data)) {
             $this->responseStatus = 400;
-            $this->responseData = ['message'=> 'Invalid request'];
+            $this->responseData = ['message' => 'Invalid request'];
 
             return;
         }
@@ -307,18 +311,18 @@ class InitDataService extends Service
         // excludeResource is base on namespace App\JsonApi\V1\Applications Schema;
         // values of resource might be remove or exclude.
         $excludeResource = [
-            'box'             => 'remove',
-            'event-logs'      => 'remove',
-            'file-notes'      => 'remove',
-            'lender-submissions'     => 'remove',
+            'box' => 'remove',
+            'event-logs' => 'remove',
+            'file-notes' => 'remove',
+            'lender-submissions' => 'remove',
             'mapping-results' => 'remove',
-            'quote '          => 'remove',
-            'sub'             => 'remove',
-            'users'           => 'remove',
-            'commitments'     => 'remove',  // will remove in application relationships response because we will format this per lender
-            'validations'     => 'remove',
-            'flow-statuses'   => 'remove',
-            'step-statuses'   => 'remove',
+            'quote ' => 'remove',
+            'sub' => 'remove',
+            'users' => 'remove',
+            'commitments' => 'remove',  // will remove in application relationships response because we will format this per lender
+            'validations' => 'remove',
+            'flow-statuses' => 'remove',
+            'step-statuses' => 'remove',
         ];
 
         $forceToObject = ['loans', 'groups', 'sub', 'users', 'bid', 'calculation']; // add value to one to one relationship resources
@@ -334,9 +338,9 @@ class InitDataService extends Service
                 if (strtolower($excludeValue) == 'exclude') {
                     $url = substr($requestUrl, 0, strpos($requestUrl, 'run'));
                     $data['data'][] = [
-                        'meta'  => ['data-excluded' => 1],
+                        'meta' => ['data-excluded' => 1],
                         'links' => [
-                            'self'    => $url.'applications/'.$this->application->id.'/relationships/'.$resourceName,
+                            'self' => $url.'applications/'.$this->application->id.'/relationships/'.$resourceName,
                             'related' => $url.'applications/'.$this->application->id.'/'.$resourceName,
                         ],
                     ];
@@ -351,7 +355,7 @@ class InitDataService extends Service
             if ($filter->isFiltered()) {
                 $resultData[$resourceName] = [
                     'data' => null,
-                    'meta'  => ['data-filtered-by-auth' => 1],
+                    'meta' => ['data-filtered-by-auth' => 1],
                 ];
                 continue;
             }
@@ -368,7 +372,7 @@ class InitDataService extends Service
 
                 $dataTmp = [
                     'type' => $type,
-                    'id'   => strval($item->id),
+                    'id' => strval($item->id),
                 ];
 
                 if (in_array($type, $forceToObject)) {
@@ -485,12 +489,12 @@ class InitDataService extends Service
         if ($resourceType == 'flow-statuses') {
             $relationships['flow']['data'] = [
                     'type' => 'flow',
-                    'id'   => $attributes['flow-id'],
+                    'id' => $attributes['flow-id'],
             ];
 
             $relationships['entity']['data'] = [
                 'type' => $resourceData->entity_type,
-                'id'   => $attributes['entity-id'] ?? null,
+                'id' => $attributes['entity-id'] ?? null,
             ];
 
             unset($attributes['flow-id']);
@@ -501,12 +505,12 @@ class InitDataService extends Service
         if ($resourceType == 'step-statuses') {
             $relationships['flow-status']['data'] = [
                     'type' => 'flow-statuses',
-                    'id'   => $attributes['flow-status-id'],
+                    'id' => $attributes['flow-status-id'],
             ];
 
             $relationships['step']['data'] = [
                 'type' => 'steps',
-                'id'   => $attributes['step-id'],
+                'id' => $attributes['step-id'],
             ];
 
             unset($attributes['flow-status-id']);
@@ -592,8 +596,8 @@ class InitDataService extends Service
     {
         if (! isset($this->application) || empty($this->application->id)) {
             return [
-                'type'    => 'init-flow',
-                'output'  => null,
+                'type' => 'init-flow',
+                'output' => null,
                 'message' => 'Application not found',
             ];
         }
@@ -621,16 +625,16 @@ class InitDataService extends Service
             'user-setting' => [
                 'data' => [
                     'type' => $this->getRelationshipType(get_class($this->application->owner->userSetting)),
-                    'id'   => $this->application->owner->userSetting->id,
+                    'id' => $this->application->owner->userSetting->id,
                 ],
             ],
             'roles' => $this->application->owner->roles->map(fn (Role $role) => [
                 'type' => $role->type,
-                'id'   => $role->id,
+                'id' => $role->id,
             ])->toArray(),
             'groups' => $this->application->owner->groups->map(fn (Group $group) => [
                 'type' => $group->type,
-                'id'   => $group->id,
+                'id' => $group->id,
             ])->toArray(),
         ];
     }

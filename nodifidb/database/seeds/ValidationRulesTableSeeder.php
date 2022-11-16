@@ -1,8 +1,8 @@
 <?php
 
+use App\Http\Helpers\CommonHelpers;
 use App\Http\Helpers\Console;
 use App\Http\Helpers\JsonApi\Resources;
-use App\Http\Helpers\CommonHelpers;
 use App\Models\Application\ValidationRule;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\DB;
 class ValidationRulesTableSeeder extends Seeder
 {
     const DATA_PATH_WINDOWS = 'Database\Seeds\Data\validators';
+
     const DATA_PATH_LINUX = 'database/seeds/data/validators';
 
     private $fields = null;

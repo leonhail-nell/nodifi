@@ -78,10 +78,10 @@ trait BidPDF
             $amount = $data['amount'];
             if ($income->people->count() > 1) {
                 $resultData[$primaryPerson][$income->id] = [
-                    'Type'        => $data['type'],
-                    'Who'         => $income->people->pluck('first_name')->implode(', '),
-                    'Frequency'   => 'Monthly',
-                    'Amount'      => '$ '.number_format($amount, 2),
+                    'Type' => $data['type'],
+                    'Who' => $income->people->pluck('first_name')->implode(', '),
+                    'Frequency' => 'Monthly',
+                    'Amount' => '$ '.number_format($amount, 2),
                 ];
             } else {
                 if (isset($resultData[$primaryPerson][$income->id])) {
@@ -89,10 +89,10 @@ trait BidPDF
                 }
 
                 $resultData[$applicantName][$income->id] = [
-                    'Type'        => $data['type'],
-                    'Who'         => $applicantName,
-                    'Frequency'   => 'Monthly',
-                    'Amount'      => '$ '.number_format($amount, 2),
+                    'Type' => $data['type'],
+                    'Who' => $applicantName,
+                    'Frequency' => 'Monthly',
+                    'Amount' => '$ '.number_format($amount, 2),
                 ];
             }
             $totalIncome += $amount;
@@ -115,8 +115,8 @@ trait BidPDF
 
         foreach ($mergedExpenses as $key => $value) {
             $exp = [
-                'Type'      => $key,
-                'Amount'    => '$ '.number_format($value, 2),
+                'Type' => $key,
+                'Amount' => '$ '.number_format($value, 2),
             ];
 
             $total_expense += $value;
@@ -177,9 +177,9 @@ trait BidPDF
             $applicantName = $asset->people->first()->first_name;
             if ($asset->people->count() > 1) {
                 $resultData[$primaryPerson][$asset->id] = [
-                    'Type'      => Helpers::getKindNames($asset),
-                    'Who'       => $asset->people->pluck('first_name')->implode(', '),
-                    'Value'     => '$ '.number_format($asset->asset_value, 2),
+                    'Type' => Helpers::getKindNames($asset),
+                    'Who' => $asset->people->pluck('first_name')->implode(', '),
+                    'Value' => '$ '.number_format($asset->asset_value, 2),
                 ];
             } else {
                 if (isset($resultData[$primaryPerson][$asset->id])) {
@@ -187,9 +187,9 @@ trait BidPDF
                 }
 
                 $resultData[$applicantName][$asset->id] = [
-                    'Type'      => Helpers::getKindNames($asset),
-                    'Who'       => $applicantName,
-                    'Value'     => '$ '.number_format($asset->asset_value, 2),
+                    'Type' => Helpers::getKindNames($asset),
+                    'Who' => $applicantName,
+                    'Value' => '$ '.number_format($asset->asset_value, 2),
                 ];
             }
             $totalAsset += $asset->asset_value;
@@ -213,13 +213,13 @@ trait BidPDF
             $monthlyExpenses = self::getSumMonthlyTotalExpense($liability);
             if ($liability->people->count() > 1) {
                 $resultData[$primaryPerson][$liability->id] = [
-                    'Type'                      => Helpers::getKindNames($liability),
-                    'Who'                       => $liability->people->pluck('first_name')->implode(', '),
-                    'Financial Institution'     => $liability->financial_institution,
-                    'Amount Owing'              => '$ '.number_format($liability->amount_owing, 2),
-                    'Credit Limit'              => '$ '.number_format($liability->credit_limit, 2),
-                    'Monthly Payment'           => '$ '.number_format($monthlyExpenses, 2),
-                    'TBPO'                      => $liability->to_be_paid_out,
+                    'Type' => Helpers::getKindNames($liability),
+                    'Who' => $liability->people->pluck('first_name')->implode(', '),
+                    'Financial Institution' => $liability->financial_institution,
+                    'Amount Owing' => '$ '.number_format($liability->amount_owing, 2),
+                    'Credit Limit' => '$ '.number_format($liability->credit_limit, 2),
+                    'Monthly Payment' => '$ '.number_format($monthlyExpenses, 2),
+                    'TBPO' => $liability->to_be_paid_out,
                 ];
             } else {
                 if (isset($resultData[$primaryPerson][$liability->id])) {
@@ -227,13 +227,13 @@ trait BidPDF
                 }
 
                 $resultData[$applicantName][$liability->id] = [
-                    'Type'                      => Helpers::getKindNames($liability),
-                    'Who'                       => $applicantName,
-                    'Financial Institution'     => $liability->financial_institution,
-                    'Amount Owing'              => '$ '.number_format($liability->amount_owing, 2),
-                    'Credit Limit'              => '$ '.number_format($liability->credit_limit, 2),
-                    'Monthly Payment'           => '$ '.number_format($monthlyExpenses, 2),
-                    'TBPO'                      => $liability->to_be_paid_out,
+                    'Type' => Helpers::getKindNames($liability),
+                    'Who' => $applicantName,
+                    'Financial Institution' => $liability->financial_institution,
+                    'Amount Owing' => '$ '.number_format($liability->amount_owing, 2),
+                    'Credit Limit' => '$ '.number_format($liability->credit_limit, 2),
+                    'Monthly Payment' => '$ '.number_format($monthlyExpenses, 2),
+                    'TBPO' => $liability->to_be_paid_out,
                 ];
             }
 

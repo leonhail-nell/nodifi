@@ -36,7 +36,7 @@ class LeadExpandServiceTest extends TenantedTestCase
             ->patchJson(route('api:v1:leads.update', [$lead->getKey(), 'run-expand' => 1]), [
                 'data' => [
                     'type' => 'leads',
-                    'id'   => (string) $lead->getKey(),
+                    'id' => (string) $lead->getKey(),
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk();
@@ -52,7 +52,7 @@ class LeadExpandServiceTest extends TenantedTestCase
             ->patchJson(route('api:v1:leads.update', [$lead->getKey(), 'run-expand' => 1]), [
                 'data' => [
                     'type' => 'leads',
-                    'id'   => (string) $lead->getKey(),
+                    'id' => (string) $lead->getKey(),
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()
@@ -80,7 +80,7 @@ class LeadExpandServiceTest extends TenantedTestCase
             ->patchJson(route('api:v1:leads.update', [$lead->getKey(), 'run-expand' => 1]), [
                 'data' => [
                     'type' => 'leads',
-                    'id'   => (string) $lead->getKey(),
+                    'id' => (string) $lead->getKey(),
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertStatus(Response::HTTP_BAD_REQUEST)
@@ -106,7 +106,7 @@ class LeadExpandServiceTest extends TenantedTestCase
             ->patchJson(route('api:v1:leads.update', [$lead->getKey(), 'run-expand' => 1]), [
                 'data' => [
                     'type' => 'leads',
-                    'id'   => (string) $lead->getKey(),
+                    'id' => (string) $lead->getKey(),
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk();
@@ -133,7 +133,7 @@ class LeadExpandServiceTest extends TenantedTestCase
             ->patchJson(route('api:v1:leads.update', [$lead->getKey(), 'run-expand' => 1]), [
                 'data' => [
                     'type' => 'leads',
-                    'id'   => (string) $lead->getKey(),
+                    'id' => (string) $lead->getKey(),
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk();
@@ -151,7 +151,7 @@ class LeadExpandServiceTest extends TenantedTestCase
             ->patchJson(route('api:v1:leads.update', ['9999999', 'run-expand' => 1]), [
                 'data' => [
                     'type' => 'leads',
-                    'id'   => '99999',
+                    'id' => '99999',
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertNotFound();
@@ -169,7 +169,7 @@ class LeadExpandServiceTest extends TenantedTestCase
             ->patchJson(route('api:v1:leads.update', [$lead->getKey(), 'run-expand' => 1]), [
                 'data' => [
                     'type' => 'leads',
-                    'id'   => (string) $lead->getKey(),
+                    'id' => (string) $lead->getKey(),
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk();
@@ -189,7 +189,7 @@ class LeadExpandServiceTest extends TenantedTestCase
             ->patchJson(route('api:v1:leads.update', [$lead->getKey(), 'run-expand' => 1]), [
                 'data' => [
                     'type' => 'leads',
-                    'id'   => (string) $lead->getKey(),
+                    'id' => (string) $lead->getKey(),
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')));
 
@@ -209,7 +209,7 @@ class LeadExpandServiceTest extends TenantedTestCase
             ->patchJson(route('api:v1:leads.update', [$lead->getKey(), 'run-expand' => 1]), [
                 'data' => [
                     'type' => 'leads',
-                    'id'   => (string) $lead->getKey(),
+                    'id' => (string) $lead->getKey(),
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')));
 
@@ -241,7 +241,7 @@ class LeadExpandServiceTest extends TenantedTestCase
             ->patchJson(route('api:v1:leads.update', [$lead->getKey(), 'run-expand' => 1]), [
                 'data' => [
                     'type' => 'leads',
-                    'id'   => (string) $lead->getKey(),
+                    'id' => (string) $lead->getKey(),
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')));
 
@@ -263,7 +263,7 @@ class LeadExpandServiceTest extends TenantedTestCase
             ->patchJson(route('api:v1:leads.update', [$lead->getKey(), 'run-expand' => 1]), [
                 'data' => [
                     'type' => 'leads',
-                    'id'   => (string) $lead->getKey(),
+                    'id' => (string) $lead->getKey(),
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')));
 
@@ -271,7 +271,7 @@ class LeadExpandServiceTest extends TenantedTestCase
 
         $this->assertTrue(Part::where([
             'application_id' => $lead->application_id,
-            'kind_id'  => $lead->person_1_part,
+            'kind_id' => $lead->person_1_part,
             'parent_partable_id' => $parentPart->getKey(),
             'parent_partable_type' => 'businesses',
             'child_partable_id' => $lead->application->people->first()->getKey(),
@@ -298,7 +298,7 @@ class LeadExpandServiceTest extends TenantedTestCase
             ->patchJson(route('api:v1:leads.update', [$lead->getKey(), 'run-expand' => 1]), [
                 'data' => [
                     'type' => 'leads',
-                    'id'   => (string) $lead->getKey(),
+                    'id' => (string) $lead->getKey(),
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk();
@@ -307,7 +307,7 @@ class LeadExpandServiceTest extends TenantedTestCase
 
         $this->assertTrue(Part::where([
             'application_id' => $lead->application_id,
-            'kind_id'  => $lead->person_1_part,
+            'kind_id' => $lead->person_1_part,
             'parent_partable_id' => $parentPart->getKey(),
             'parent_partable_type' => 'businesses',
             'child_partable_id' => $lead->application->people->first()->getKey(),
@@ -327,7 +327,7 @@ class LeadExpandServiceTest extends TenantedTestCase
             ->patchJson(route('api:v1:leads.update', [$lead->getKey(), 'run-expand' => 1]), [
                 'data' => [
                     'type' => 'leads',
-                    'id'   => (string) $lead->getKey(),
+                    'id' => (string) $lead->getKey(),
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk();
@@ -336,7 +336,7 @@ class LeadExpandServiceTest extends TenantedTestCase
 
         $this->assertTrue(Part::where([
             'application_id' => $lead->application_id,
-            'kind_id'  => $lead->person_1_part,
+            'kind_id' => $lead->person_1_part,
             'parent_partable_id' => $parentPart->getKey(),
             'parent_partable_type' => 'businesses',
             'child_partable_id' => $lead->application->people->first()->getKey(),
@@ -363,7 +363,7 @@ class LeadExpandServiceTest extends TenantedTestCase
             ->patchJson(route('api:v1:leads.update', [$lead->getKey(), 'run-expand' => 1]), [
                 'data' => [
                     'type' => 'leads',
-                    'id'   => (string) $lead->getKey(),
+                    'id' => (string) $lead->getKey(),
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk();
@@ -372,7 +372,7 @@ class LeadExpandServiceTest extends TenantedTestCase
 
         $this->assertTrue(Part::where([
             'application_id' => $lead->application_id,
-            'kind_id'  => $lead->person_1_part,
+            'kind_id' => $lead->person_1_part,
             'parent_partable_id' => $parentPart->getKey(),
             'parent_partable_type' => 'businesses',
             'child_partable_id' => $lead->application->people->first()->getKey(),
@@ -390,19 +390,19 @@ class LeadExpandServiceTest extends TenantedTestCase
             ->patchJson(route('api:v1:leads.update', [$lead->getKey(), 'run-expand' => 1]), [
                 'data' => [
                     'type' => 'leads',
-                    'id'   => (string) $lead->getKey(),
+                    'id' => (string) $lead->getKey(),
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk();
 
         $this->assertTrue($lead->application->addresses()->where([
-            'street_number'     => $lead->person_1_address_1_street_number,
-            'street_name'       => $lead->person_1_address_1_street_name,
-            'street_type'       => $lead->person_1_address_1_street_type,
-            'suburb'            => $lead->person_1_address_1_suburb,
-            'state'             => $lead->person_1_address_1_state,
-            'postcode'          => $lead->person_1_address_1_postcode,
-            'country'           => $lead->person_1_address_1_country,
+            'street_number' => $lead->person_1_address_1_street_number,
+            'street_name' => $lead->person_1_address_1_street_name,
+            'street_type' => $lead->person_1_address_1_street_type,
+            'suburb' => $lead->person_1_address_1_suburb,
+            'state' => $lead->person_1_address_1_state,
+            'postcode' => $lead->person_1_address_1_postcode,
+            'country' => $lead->person_1_address_1_country,
         ])->exists());
 
         $this->assertTrue($lead->application->occupancies()->where([
@@ -421,7 +421,7 @@ class LeadExpandServiceTest extends TenantedTestCase
             ->patchJson(route('api:v1:leads.update', [$lead->getKey(), 'run-expand' => 1]), [
                 'data' => [
                     'type' => 'leads',
-                    'id'   => (string) $lead->getKey(),
+                    'id' => (string) $lead->getKey(),
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk();
@@ -442,7 +442,7 @@ class LeadExpandServiceTest extends TenantedTestCase
             ->patchJson(route('api:v1:leads.update', [$lead->getKey(), 'run-expand' => 1]), [
                 'data' => [
                     'type' => 'leads',
-                    'id'   => (string) $lead->getKey(),
+                    'id' => (string) $lead->getKey(),
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk();
@@ -468,7 +468,7 @@ class LeadExpandServiceTest extends TenantedTestCase
             ->patchJson(route('api:v1:leads.update', [$lead->getKey(), 'run-expand' => 1]), [
                 'data' => [
                     'type' => 'leads',
-                    'id'   => (string) $lead->getKey(),
+                    'id' => (string) $lead->getKey(),
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk();
@@ -486,7 +486,7 @@ class LeadExpandServiceTest extends TenantedTestCase
             ->patchJson(route('api:v1:leads.update', [$lead->getKey(), 'run-expand' => 1]), [
                 'data' => [
                     'type' => 'leads',
-                    'id'   => (string) $lead->getKey(),
+                    'id' => (string) $lead->getKey(),
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk();
@@ -502,7 +502,7 @@ class LeadExpandServiceTest extends TenantedTestCase
             ->patchJson(route('api:v1:leads.update', ['999999', 'run-expand' => 1]), [
                 'data' => [
                     'type' => 'leads',
-                    'id'   => '999999',
+                    'id' => '999999',
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertNotFound();
@@ -521,7 +521,7 @@ class LeadExpandServiceTest extends TenantedTestCase
             ->patchJson(route('api:v1:leads.update', [$lead->getKey(), 'run-expand' => 1]), [
                 'data' => [
                     'type' => $resourceType,
-                    'id'   => (string) $lead->getKey(),
+                    'id' => (string) $lead->getKey(),
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertJsonFragment([
@@ -541,7 +541,7 @@ class LeadExpandServiceTest extends TenantedTestCase
             ->patchJson(route('api:v1:leads.update', [$lead->getKey(), 'run-expand' => 1]), [
                 'data' => [
                     'type' => 'leads',
-                    'id'   => (string) $lead->getKey(),
+                    'id' => (string) $lead->getKey(),
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk();
@@ -550,9 +550,9 @@ class LeadExpandServiceTest extends TenantedTestCase
     public function resourceTypeProvider(): iterable
     {
         yield 'Application' => ['applications'];
-        yield 'Loan'        => ['loans'];
-        yield 'Kind'        => ['kinds'];
-        yield 'People'      => ['people'];
+        yield 'Loan' => ['loans'];
+        yield 'Kind' => ['kinds'];
+        yield 'People' => ['people'];
     }
 
     public function leadRequiredFieldsProvider(): iterable

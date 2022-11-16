@@ -15,6 +15,7 @@ use Illuminate\Support\Str;
 abstract class NodifiApiController extends Controller
 {
     const CONFIG_PATH_WINDOWS = 'App\Http\Controllers\Api\Proxies\Nodifi\Config.php';
+
     const CONFIG_PATH_LINUX = 'app/Http/Controllers/Api/Proxies/Nodifi/config.php';
 
     protected $headers = [
@@ -22,7 +23,9 @@ abstract class NodifiApiController extends Controller
     ];
 
     protected $token;
+
     protected $post_params;
+
     protected $apiRouteNOD;
 
     protected $nodifi_api_url;
@@ -49,19 +52,19 @@ abstract class NodifiApiController extends Controller
 
     public function init(Request $request = null)
     {
-        /**
-        * Note:
-        * the calling of this 'init' function has been removed from the __construct method
-        * (and instead put in the run methods e.g. run, runFullApp, runQuoteSetting etc)
-        * in order to avoid it being called on the instantiation of the NodifiApiController class
-        * which breaks the 'php artisan route:list' command
-        * because this init function has a dependency on the proxied NOD (nodifi v1) API
-        */
+        /*
+         * Note:
+         * the calling of this 'init' function has been removed from the __construct method
+         * (and instead put in the run methods e.g. run, runFullApp, runQuoteSetting etc)
+         * in order to avoid it being called on the instantiation of the NodifiApiController class
+         * which breaks the 'php artisan route:list' command
+         * because this init function has a dependency on the proxied NOD (nodifi v1) API
+         */
 
         $request ??= request();
 
         $this->nodifi_api_url = config('dat.nodifi_api_url');
-        
+
         $this->token = $this->getAuthToken();
         $this->setConfig();
 
@@ -101,10 +104,10 @@ abstract class NodifiApiController extends Controller
         $config = config('dat');
 
         $request = $client->request('POST', $url, [
-            'headers'     => $this->headers,
+            'headers' => $this->headers,
             'form_params' => [
-                'token'    => $config['nodifi_jwt_token'],
-                'email'    => $config['nodifi_username'],
+                'token' => $config['nodifi_jwt_token'],
+                'email' => $config['nodifi_username'],
                 'password' => $config['nodifi_password'],
             ],
         ]);
@@ -129,7 +132,7 @@ abstract class NodifiApiController extends Controller
         $url = $this->nodifi_api_url.'/v1/'.$this->apiRouteNOD;
 
         $req = $client->request('POST', $url, [
-            'headers'     => array_filter(array_merge($this->headers, [
+            'headers' => array_filter(array_merge($this->headers, [
                 'X-Request-ID' => request()->header('X-Request-ID'),
             ])),
             'form_params' => $this->post_params,
@@ -148,5 +151,4 @@ abstract class NodifiApiController extends Controller
 
         event(new TriggeredService("run.{$service}"));
     }
-    
 }

@@ -1,15 +1,13 @@
 <?php
 
-use Illuminate\Database\Seeder;
-use App\Http\Helpers\Console;
-use App\Http\Helpers\DataHelpers;
-use Illuminate\Support\Facades\DB;
 use App\Http\Helpers\CommonHelpers;
-use Database\Seeds\Terms\Bits\TermsBaseData;
-use Database\Seeds\Terms\Bits\TermGroupsBaseData;
-use Illuminate\Support\Facades\Log;
 use App\Models\Application\Term;
 use App\Models\Application\TermGroup;
+use Database\Seeds\Terms\Bits\TermGroupsBaseData;
+use Database\Seeds\Terms\Bits\TermsBaseData;
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 class TermSeeder extends Seeder
 {
@@ -19,7 +17,7 @@ class TermSeeder extends Seeder
     {
         Log::debug('TermSeeder: Start seed.');
 
-        $configTerms      = TermsBaseData::terms();
+        $configTerms = TermsBaseData::terms();
         $completeTermsConfig = $this->parseContentFilesToArrays($configTerms);
         $this->seedTerms($completeTermsConfig);
 
@@ -32,7 +30,7 @@ class TermSeeder extends Seeder
     }
 
     /**
-     * This will associate terms to term group
+     * This will associate terms to term group.
      */
     private function attachTermToTermGroup($termGroupData)
     {
@@ -50,18 +48,18 @@ class TermSeeder extends Seeder
 
     /**
      * This will seed the data in db. Update on exist and create if non
-     * it will return tha
+     * it will return tha.
      */
     private function seedTerms($termsData)
     {
         foreach ($termsData as $term) {
             Term::firstOrCreate(
                 [
-                    'slug'        => $term['slug'],
+                    'slug' => $term['slug'],
                 ],
                 [
                     'description' => $term['description'],
-                    'content'     => $term['content'],
+                    'content' => $term['content'],
                 ]
             );
         }
@@ -69,21 +67,21 @@ class TermSeeder extends Seeder
 
     /**
      * This will seed the data in db. Update on exist and create if non
-     * it will return tha
+     * it will return tha.
      */
     private function seedTermGroup($termGroupData)
     {
         foreach ($termGroupData as $group) {
             TermGroup::updateOrCreate([
-            'slug'        => $group['slug'],
-            'source'      => 'seed',
+            'slug' => $group['slug'],
+            'source' => 'seed',
             'description' => $group['description'],
         ]);
         }
     }
 
     /**
-     * This will delete relationship of terms and term group
+     * This will delete relationship of terms and term group.
      */
     private function removeRelationship($termGroupId)
     {
@@ -97,14 +95,14 @@ class TermSeeder extends Seeder
     protected function parseContentFilesToArrays($termData = [])
     {
         $path = CommonHelpers::buildFilePath(SELF::DATA_PATH);
-        $folderPath = base_path() . DIRECTORY_SEPARATOR . $path; // absolute path is important so we can run this from processes initated from the browser
+        $folderPath = base_path().DIRECTORY_SEPARATOR.$path; // absolute path is important so we can run this from processes initated from the browser
         $result = [];
 
         foreach ($termData as $term) {
             $filePath = $folderPath.'/'.$term['content'];
             // check if file exits
-            if (!file_exists($filePath)) {
-                Log::debug('TermSeeder: ' . $filePath . ' does not exist. Skipping');
+            if (! file_exists($filePath)) {
+                Log::debug('TermSeeder: '.$filePath.' does not exist. Skipping');
                 continue;
             }
 
@@ -112,7 +110,7 @@ class TermSeeder extends Seeder
             $term['content'] = $this->readJsoncContent($htmlContent);
             // lets just log if no content
             if (empty($term['content'])) {
-                Log::debug('TermSeeder: ' . $filePath . ' cant read content');
+                Log::debug('TermSeeder: '.$filePath.' cant read content');
             }
             array_push($result, $term);
         }
@@ -121,7 +119,7 @@ class TermSeeder extends Seeder
     }
 
     /**
-     * convert jsonc contents to json readable value
+     * convert jsonc contents to json readable value.
      */
     private function readJsoncContent($contents)
     {
@@ -130,6 +128,7 @@ class TermSeeder extends Seeder
         $content = preg_replace('/\n\s*\n/', "\n", $content);
 
         $termContent = json_decode($content, true);
+
         return $termContent['content'] ?? '';
     }
 }

@@ -12,10 +12,10 @@ class GroupsTableSeeder extends GroupSeeder
         return [
             [
                 // 'active_theme_id'    => 1, // don't seed active theme. We want the post-seeded user input value to persist
-                'name'               => 'Fast',
-                'slug'               => 'fast',
-                'themes'             => [1, 2, 3],
-                'organisation_id'    => Organisation::slug('fast'),
+                'name' => 'Fast',
+                'slug' => 'fast',
+                'themes' => [1, 2, 3],
+                'organisation_id' => Organisation::slug('fast'),
             ],
         ];
     }

@@ -13,7 +13,7 @@ class DatabaseColumnHelpers
      * @param array $exlude_arr
      * @return array
      */
-    public function getTableColumns(String $resource, array $exlude_arr) : array
+    public function getTableColumns(String $resource, array $exlude_arr): array
     {
         $col_arr = [];
 

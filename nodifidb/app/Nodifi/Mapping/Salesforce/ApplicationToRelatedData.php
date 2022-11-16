@@ -151,9 +151,9 @@ class ApplicationToRelatedData extends ApplicationData
             'attributes' => [
                 'type' => 'Application__c',
             ],
-            'Application_External_Id__c'    => 'levin-'.self::$levin.'-Application__c-0',
-            'Primary_Applicant__c'          => $primary_applicant,
-            'RecordTypeId'                  =>  Helpers::getRecordTypeId('Application__c', $application_type),
+            'Application_External_Id__c' => 'levin-'.self::$levin.'-Application__c-0',
+            'Primary_Applicant__c' => $primary_applicant,
+            'RecordTypeId' => Helpers::getRecordTypeId('Application__c', $application_type),
 
         ];
     }

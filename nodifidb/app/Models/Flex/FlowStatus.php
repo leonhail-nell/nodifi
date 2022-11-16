@@ -8,6 +8,12 @@ class FlowStatus extends FlexModel
 {
     use PatchesJsonAttribute;
 
+    protected const FOREIGN_KEY_NAME = 'flow_status_id';
+
+    public static $excludeFromSchemaAttributes = [
+        'entity_type',
+    ];
+
     /**
      * The table associated with the model.
      *
@@ -24,24 +30,18 @@ class FlowStatus extends FlexModel
     ];
 
     protected $casts = [
-        'id'                       => 'integer',
-        'application_id'           => 'integer',
-        'flow_id'                  => 'integer',
-        'entity_id'                => 'integer',
-        'entity_type'              => 'string',
-        'current_step'             => 'integer',
-        'highest_step'             => 'integer',
-        'completed'                => 'integer',
-        'data'                     => 'array',
-        'created_at'               => 'datetime',
-        'updated_at'               => 'datetime',
+        'id' => 'integer',
+        'application_id' => 'integer',
+        'flow_id' => 'integer',
+        'entity_id' => 'integer',
+        'entity_type' => 'string',
+        'current_step' => 'integer',
+        'highest_step' => 'integer',
+        'completed' => 'integer',
+        'data' => 'array',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
     ];
-
-    public static $excludeFromSchemaAttributes = [
-        'entity_type',
-    ];
-
-    protected const FOREIGN_KEY_NAME = 'flow_status_id';
 
     public static function foreignKeyName()
     {
@@ -57,10 +57,10 @@ class FlowStatus extends FlexModel
     public function getRelated()
     {
         return [
-            'application'  => null,
-            'flow'         => null,
+            'application' => null,
+            'flow' => null,
             'stepStatuses' => 'step-statuses',
-            'entity'       => null
+            'entity' => null,
         ];
     }
 
@@ -97,7 +97,8 @@ class FlowStatus extends FlexModel
     public static function completedEvent()
     {
         return 'flows.completed';
-    }    
+    }
+
     public function setDataAttribute($value)
     {
         $this->attributes['data'] = $this->patchField('data', $value);

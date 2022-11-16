@@ -2,9 +2,9 @@
 
 namespace Database\Seeds\Tenant;
 
+use App\Models\Application\Group;
 use App\User;
 use Illuminate\Database\Seeder;
-use App\Models\Application\Group;
 
 class UserSeeder extends Seeder
 {
@@ -22,9 +22,9 @@ class UserSeeder extends Seeder
     {
         return [];
     }
+
     /**
-     *
-     * getIdsForGroupDependencies
+     * getIdsForGroupDependencies.
      *
      * returns an assosiative array of slugs and ids, e.g.
      * [
@@ -37,7 +37,6 @@ class UserSeeder extends Seeder
      * ["group-a","group-b","group-c"]
      *
      * if groups are not found for all slugs, it will dump an error message
-     *
      */
     protected function getIdsForGroupDependencies(array $slugs): array
     {
@@ -52,7 +51,7 @@ class UserSeeder extends Seeder
 
             $groupIds[$slug] = $groupId;
         }
-        
+
         return $groupIds;
     }
 
@@ -62,11 +61,11 @@ class UserSeeder extends Seeder
             $user = User::firstOrNew(
                 ['username' => $data['username']],
                 [
-                    'email'             => $data['email'],
+                    'email' => $data['email'],
                     'email_verified_at' => date('Y-m-d H:i:s'),
-                    'remember_token'    => 'yes',
-                    'password'          => bcrypt($data['password']),
-                    'active'			=> $data['active'],
+                    'remember_token' => 'yes',
+                    'password' => bcrypt($data['password']),
+                    'active' => $data['active'],
                 ]
             );
 

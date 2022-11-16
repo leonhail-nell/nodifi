@@ -12,7 +12,7 @@ class LeadsController extends JsonApiController
 
         $leadExpandService = new LeadExpandService([
             'resource' => 'leads',
-            'record'   => $leads,
+            'record' => $leads,
         ]);
 
         $leadExpandService->run();

@@ -8,6 +8,18 @@ use Illuminate\Database\Eloquent\Model;
 
 class Lead extends Model
 {
+    const EVENTS = [
+        'created' => 'leads.created',
+        'expand' => 'run.expand',
+    ];
+
+    // default `type`
+    //public $type = 'leads';
+    // base `route`
+    //public $baseRoute = 'leads';
+    // foreign key name
+    protected const FOREIGN_KEY_NAME = 'lead_id';
+
     protected $fillable = [
         'application_type',
         'loan_type',
@@ -59,56 +71,44 @@ class Lead extends Model
      * @var array
      */
     protected $casts = [
-        'id'                               => 'integer',
-        'application_type'                 => 'string',
-        'loan_type'                        => 'string',
-        'form'                             => 'string',
-        'form_version'                     => 'integer',
-        'expanded'                         => 'integer',
-        'finance_for_business_purposes'    => 'string',
-        'financials_available'             => 'string',
-        'person_1_first_name'              => 'string',
-        'person_1_middle_name'             => 'string',
-        'person_1_last_name'               => 'string',
-        'person_1_email'                   => 'string',
-        'person_1_mobile'                  => 'string',
-        'person_1_other_phone'             => 'string',
+        'id' => 'integer',
+        'application_type' => 'string',
+        'loan_type' => 'string',
+        'form' => 'string',
+        'form_version' => 'integer',
+        'expanded' => 'integer',
+        'finance_for_business_purposes' => 'string',
+        'financials_available' => 'string',
+        'person_1_first_name' => 'string',
+        'person_1_middle_name' => 'string',
+        'person_1_last_name' => 'string',
+        'person_1_email' => 'string',
+        'person_1_mobile' => 'string',
+        'person_1_other_phone' => 'string',
         'person_1_address_1_street_number' => 'string',
-        'person_1_address_1_street_name'   => 'string',
-        'person_1_address_1_street_type'   => 'string',
-        'person_1_address_1_suburb'        => 'string',
-        'person_1_address_1_state'         => 'string',
-        'person_1_address_1_postcode'      => 'string',
-        'person_1_address_1_country'       => 'string',
-        'person_1_part'                    => 'string',
-        'business_1_abn_number'            => 'string',
-        'business_1_gst_registered'        => 'string',
-        'purchase_1_purchase_price'        => 'double',
-        'purchase_1_nvic'                  => 'string',
-        'purchase_1_year_of_manufacture'   => 'string',
-        'purchase_1_make'                  => 'string',
-        'purchase_1_model'                 => 'string',
-        'purchase_1_variant'               => 'string',
-        'purchase_1_kind'                  => 'string',
-        'notes'                            => 'string',
-        'name'                             => 'string',
-        'description'                      => 'string',
-        'strengths'                        => 'string',
-        'concerns'                         => 'string',
-        'created_at'                       => 'datetime',
-        'updated_at'                       => 'datetime',
-    ];
-
-    // default `type`
-    //public $type = 'leads';
-    // base `route`
-    //public $baseRoute = 'leads';
-    // foreign key name
-    protected const FOREIGN_KEY_NAME = 'lead_id';
-
-    const EVENTS = [
-        'created'   => 'leads.created',
-        'expand'    => 'run.expand',
+        'person_1_address_1_street_name' => 'string',
+        'person_1_address_1_street_type' => 'string',
+        'person_1_address_1_suburb' => 'string',
+        'person_1_address_1_state' => 'string',
+        'person_1_address_1_postcode' => 'string',
+        'person_1_address_1_country' => 'string',
+        'person_1_part' => 'string',
+        'business_1_abn_number' => 'string',
+        'business_1_gst_registered' => 'string',
+        'purchase_1_purchase_price' => 'double',
+        'purchase_1_nvic' => 'string',
+        'purchase_1_year_of_manufacture' => 'string',
+        'purchase_1_make' => 'string',
+        'purchase_1_model' => 'string',
+        'purchase_1_variant' => 'string',
+        'purchase_1_kind' => 'string',
+        'notes' => 'string',
+        'name' => 'string',
+        'description' => 'string',
+        'strengths' => 'string',
+        'concerns' => 'string',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
     ];
 
     public static function foreignKeyName()
@@ -167,24 +167,22 @@ class Lead extends Model
 
     public function getSalesforceOppLoanTypeAttribute(): ?string
     {
-        if(is_null($loanType = LoanType::tryFrom($this->loan_type)))
-        {
+        if (is_null($loanType = LoanType::tryFrom($this->loan_type))) {
             return 'Consumer - Asset';
         }
 
-        if($loanType->isNovatedLease() ){
+        if ($loanType->isNovatedLease()) {
             return 'Novated Lease';
         }
 
-        if ($this->finance_for_business_purposes === 'Yes' &&  $loanType->isAssetFinance()){
+        if ($this->finance_for_business_purposes === 'Yes' && $loanType->isAssetFinance()) {
             return 'Commercial - Asset';
-        }elseif($this->finance_for_business_purposes === 'No' && $loanType->isUnsecured()){
+        } elseif ($this->finance_for_business_purposes === 'No' && $loanType->isUnsecured()) {
             return 'Consumer - Personal Loan';
-        }elseif($this->finance_for_business_purposes === 'Yes' && $loanType->isUnsecured()){
+        } elseif ($this->finance_for_business_purposes === 'Yes' && $loanType->isUnsecured()) {
             return 'Commercial - Business Funding';
         }
-        
+
         return 'Consumer - Asset';
     }
-
-}   
+}

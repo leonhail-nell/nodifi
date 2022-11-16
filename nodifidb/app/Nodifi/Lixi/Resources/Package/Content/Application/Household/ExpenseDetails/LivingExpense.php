@@ -2,7 +2,6 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\Household\ExpenseDetails;
 
-use App\Nodifi\Support\NormalisePaymentFrequency;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
@@ -12,6 +11,7 @@ use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Concerns\HasOwners;
 use App\Nodifi\Lixi\Resources\Contracts\IdentifiesOwnership;
 use App\Nodifi\Lixi\Resources\Types\PercentOwned;
+use App\Nodifi\Support\NormalisePaymentFrequency;
 use Illuminate\Support\Carbon;
 
 class LivingExpense extends LixiDataTransferObject implements IdentifiesOwnership

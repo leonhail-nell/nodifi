@@ -9,6 +9,7 @@ use Illuminate\Support\Str;
 class ComplexFilter extends Filter
 {
     protected $filters;
+
     protected $mainQuery;
 
     public function __construct($resourceType, $query, $filters)

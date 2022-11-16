@@ -6,7 +6,23 @@ use Illuminate\Database\Eloquent\Model;
 
 class Role extends Model
 {
+    // foreign key name
+    protected const FOREIGN_KEY_NAME = 'role_id';
+
     public $incrementing = false;
+
+    /**
+     * Do not automatically manage timestamps by Eloquent.
+     *
+     * @var bool
+     */
+    public $timestamps = false;
+
+    // default `type`
+    public $type = 'roles';
+
+    // base `route`
+    public $baseRoute = 'roles';
 
     protected $fillable = [
         'name',
@@ -23,20 +39,13 @@ class Role extends Model
     protected $keyType = 'string';
 
     /**
-     * Do not automatically manage timestamps by Eloquent.
-     *
-     * @var bool
-     */
-    public $timestamps = false;
-
-    /**
      * The attributes that should be cast to native types.
      *
      * @var array
      */
     protected $casts = [
-        'id'     => 'string',
-        'name'   => 'string',
+        'id' => 'string',
+        'name' => 'string',
         'active' => 'integer',
     ];
 
@@ -49,21 +58,13 @@ class Role extends Model
         'active' => 1,
     ];
 
-    // default `type`
-    public $type = 'roles';
-    // base `route`
-    public $baseRoute = 'roles';
-
-    // foreign key name
-    protected const FOREIGN_KEY_NAME = 'role_id';
-
     public function getRelated()
     {
         return [
-            'users'       => null,
+            'users' => null,
             'permissions' => null,
-            'assignees'   => null,
-            'assigners'   => null,
+            'assignees' => null,
+            'assigners' => null,
         ];
     }
 

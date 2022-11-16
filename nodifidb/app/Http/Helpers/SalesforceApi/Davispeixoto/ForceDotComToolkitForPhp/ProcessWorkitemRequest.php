@@ -31,5 +31,6 @@ namespace App\Http\Helpers\SalesforceApi\Davispeixoto\ForceDotComToolkitForPhp;
 class ProcessWorkitemRequest extends ProcessRequest
 {
     public $action;
+
     public $workitemId;
 }

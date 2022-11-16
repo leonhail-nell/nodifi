@@ -1,7 +1,7 @@
 <?php
 
-use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\CommonHelpers;
+use App\Http\Helpers\JsonApi\Resources;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
@@ -10,17 +10,17 @@ class PermissionsTableSeeder extends Seeder
     const RESOURCE = 'permissions';
 
     const DATA_PATH_WINDOWS = [
-        'core'          => 'Database\Seeds\Data\Permissions\Core',
-        'fam'           => 'Database\Seeds\Data\Permissions\Fam',
+        'core' => 'Database\Seeds\Data\Permissions\Core',
+        'fam' => 'Database\Seeds\Data\Permissions\Fam',
         'fam_reference' => 'Database\Seeds\Data\Permissions\Fam\Reference',
-        'flex'          => 'Database\Seeds\Data\Permissions\Flex',
+        'flex' => 'Database\Seeds\Data\Permissions\Flex',
     ];
 
     const DATA_PATH_LINUX = [
-        'core'          => 'database/seeds/data/permissions/core',
-        'fam'           => 'database/seeds/data/permissions/fam',
+        'core' => 'database/seeds/data/permissions/core',
+        'fam' => 'database/seeds/data/permissions/fam',
         'fam_reference' => 'database/seeds/data/permissions/fam/reference',
-        'flex'          => 'database/seeds/data/permissions/flex',
+        'flex' => 'database/seeds/data/permissions/flex',
     ];
 
     /**

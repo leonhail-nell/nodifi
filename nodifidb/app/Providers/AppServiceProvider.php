@@ -24,6 +24,7 @@ use Stancl\Tenancy\Middleware\PreventAccessFromTenantDomains;
 class AppServiceProvider extends ServiceProvider
 {
     public const MODEL_PATH_WINDOWS = 'App\Models\Models.php';
+
     public const MODEL_PATH_LINUX = 'app/Models/models.php';
 
     /**
@@ -101,10 +102,10 @@ class AppServiceProvider extends ServiceProvider
                 $emailData = [
                     'to' => config('mail.to.web_dev_support.address'),
                     'subject' => $env.' - Queue Failing',
-                    'body' =>  [
+                    'body' => [
                         'job_name' => $body->displayName ?? 'No Display Name',
                         'tenant' => getCurrentTenantSubDomain(),
-                        'data'   => $data,
+                        'data' => $data,
                     ],
                     'template' => 'emails.templates.bits.queue-failing',
                 ];
@@ -147,16 +148,16 @@ class AppServiceProvider extends ServiceProvider
         $data = unserialize($payload->data->command);
 
         return [
-            'domain'                 => collect(tenant()->domains)->first(),
-            'app_id'                 => $data->data[0]->flowStatus->exists() ? $data->data[0]->flowStatus->application->id : null,
-            'app_guid'               => $data->data[0]->flowStatus->exists() ? $data->data[0]->flowStatus->application->guid : null,
-            'app_owner_id'           => $data->data[0]->flowStatus->exists() ? $data->data[0]->flowStatus->application->owner_user_id : null,
-            'app_owner_username'     => $data->data[0]->flowStatus->exists() ? $data->data[0]->flowStatus->application->owner->username : null,
-            'app_owner_email'        => $data->data[0]->flowStatus->exists() ? $data->data[0]->flowStatus->application->owner->email : null,
-            'app_submitter_id'       => $data->data[0]->authUser->exists() ? $data->data[0]->authUser->id : null,
+            'domain' => collect(tenant()->domains)->first(),
+            'app_id' => $data->data[0]->flowStatus->exists() ? $data->data[0]->flowStatus->application->id : null,
+            'app_guid' => $data->data[0]->flowStatus->exists() ? $data->data[0]->flowStatus->application->guid : null,
+            'app_owner_id' => $data->data[0]->flowStatus->exists() ? $data->data[0]->flowStatus->application->owner_user_id : null,
+            'app_owner_username' => $data->data[0]->flowStatus->exists() ? $data->data[0]->flowStatus->application->owner->username : null,
+            'app_owner_email' => $data->data[0]->flowStatus->exists() ? $data->data[0]->flowStatus->application->owner->email : null,
+            'app_submitter_id' => $data->data[0]->authUser->exists() ? $data->data[0]->authUser->id : null,
             'app_submitter_username' => $data->data[0]->authUser->exists() ? $data->data[0]->authUser->username : null,
-            'app_submitter_email'    => $data->data[0]->authUser->exists() ? $data->data[0]->authUser->email : null,
-            'error_message'          => $event->exception->getMessage(),
+            'app_submitter_email' => $data->data[0]->authUser->exists() ? $data->data[0]->authUser->email : null,
+            'error_message' => $event->exception->getMessage(),
         ];
     }
 }

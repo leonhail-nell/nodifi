@@ -4,17 +4,18 @@ namespace App\Nodifi\Services;
 
 use App\Models\Flex\Flow;
 use App\Nodifi\Service;
-use Illuminate\Database\Eloquent\Collection;
 
 class InitStatusesService extends Service
 {
     protected $name = 'init-statuses';
+
     protected $allowedActions = ['update'];
+
     protected $setFromClass = false;
 
     protected function runService()
     {
-        if (!$this->setFromClass) {
+        if (! $this->setFromClass) {
             $this->setClassVars();
         }
 
@@ -39,7 +40,7 @@ class InitStatusesService extends Service
         $flow_status->current_step = 1;
         if ($this->entity_type && $this->entity_id) {
             $flow_status->entity_type = $this->entity_type;
-            $flow_status->entity_id   = $this->entity_id;
+            $flow_status->entity_id = $this->entity_id;
         }
         $flow_status->save();
 
@@ -58,20 +59,20 @@ class InitStatusesService extends Service
     {
         $this->application = $this->data()['application'];
         $this->entity_type = $this->data()['request']['data']['entity-type'] ?? null;
-        $this->entity_id   = $this->data()['request']['data']['entity-id'] ?? null;
-        $this->param       = $this->paramValue()['flow'];
+        $this->entity_id = $this->data()['request']['data']['entity-id'] ?? null;
+        $this->param = $this->paramValue()['flow'];
     }
 
     /**
      * Added to be able to force data / parameter
-     * for the usage of call the service within php classes
+     * for the usage of call the service within php classes.
      */
-    public function setParams($param, $application, $entity_type = null, $entity_id= null)
+    public function setParams($param, $application, $entity_type = null, $entity_id = null)
     {
         $this->setFromClass = true;
-        $this->application  = $application;
-        $this->entity_type  = $entity_type;
-        $this->entity_id    = $entity_id;
-        $this->param        =  $param;
+        $this->application = $application;
+        $this->entity_type = $entity_type;
+        $this->entity_id = $entity_id;
+        $this->param = $param;
     }
 }

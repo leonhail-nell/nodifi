@@ -118,15 +118,15 @@ class InitStatusesSeeder extends Seeder
 
         // * primary applicant current occupancy
         $currentOccupancy = $primaryApplicant->occupancies()->create([
-            'application_id'       => $app->id,
-            'occupancy_situation'  => 'Current',
+            'application_id' => $app->id,
+            'occupancy_situation' => 'Current',
             // 'residential_category' => 'Renting', // or Owner Occupied
 
         ]);
 
         // * primary applicant current income
         $currentIncome = $primaryApplicant->incomes()->create([
-            'application_id'   => $app->id,
+            'application_id' => $app->id,
             'income_situation' => 'Current',
             // 'kind_id'          => '12-29', // 12-28
         ]);

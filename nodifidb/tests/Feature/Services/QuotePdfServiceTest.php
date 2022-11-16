@@ -31,7 +31,7 @@ class QuotePdfServiceTest extends TenantedTestCase
                 'data' => [
                     'file' => 'quote-pdf',
                     'selected-lenders' => ['First Mac'],
-                    'quote-setting-id' =>  $quoteSetting->id,
+                    'quote-setting-id' => $quoteSetting->id,
                     'test-mode' => 1,
             ],
             ], $this->authenticateAs($this->resolveActor('admin')))
@@ -60,7 +60,7 @@ class QuotePdfServiceTest extends TenantedTestCase
                 'data' => [
                     'file' => 'quote-pdf',
                     'selected-lenders' => ['First Mac'],
-                    'quote-setting-id' =>  $quoteSetting->id,
+                    'quote-setting-id' => $quoteSetting->id,
                     'test-mode' => 1,
             ],
             ], $this->authenticateAs($this->resolveActor('admin')))
@@ -88,7 +88,7 @@ class QuotePdfServiceTest extends TenantedTestCase
                 'data' => [
                     'file' => 'quote-pdf',
                     'selected-lenders' => ['First Mac'],
-                    'quote-setting-id' =>  $quoteSetting->id,
+                    'quote-setting-id' => $quoteSetting->id,
                     'test-mode' => 1,
             ],
             ], $this->authenticateAs($this->resolveActor('admin')))
@@ -115,7 +115,7 @@ class QuotePdfServiceTest extends TenantedTestCase
                 'data' => [
                     'file' => 'quote-pdf',
                     'selected-lenders' => ['First Mac'],
-                    'quote-setting-id' =>  $quoteSetting->id,
+                    'quote-setting-id' => $quoteSetting->id,
                     'test-mode' => 1,
             ],
             ], $this->authenticateAs($this->resolveActor('admin')))
@@ -136,7 +136,7 @@ class QuotePdfServiceTest extends TenantedTestCase
                 'data' => [
                     'file' => 'quote-pdf',
                     'selected-lenders' => ['First Mac'],
-                    'quote-setting-id' =>  $quoteSetting->id,
+                    'quote-setting-id' => $quoteSetting->id,
                     'test-mode' => 1,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))

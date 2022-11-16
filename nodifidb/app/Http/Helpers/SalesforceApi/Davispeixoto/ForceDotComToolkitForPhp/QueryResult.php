@@ -31,11 +31,15 @@ namespace App\Http\Helpers\SalesforceApi\Davispeixoto\ForceDotComToolkitForPhp;
 class QueryResult implements \Iterator
 {
     public $queryLocator;
+
     public $done;
+
     public $records;
+
     public $size;
 
     public $pointer; // Current iterator location
+
     private $sf; // SOAP Client
 
     public function __construct($response)

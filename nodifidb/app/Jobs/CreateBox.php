@@ -2,20 +2,21 @@
 
 namespace App\Jobs;
 
-use Illuminate\Bus\Queueable;
 use App\Http\Controllers\BoxController;
+use App\Models\Application\Box;
+use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Log;
-use App\Models\Application\Box;
 
 class CreateBox implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
     private $applicationId;
+
     private $domain;
 
     /**

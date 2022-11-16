@@ -6,6 +6,15 @@ use Illuminate\Database\Eloquent\Model;
 
 class Address extends Model
 {
+    // foreign key name
+    protected const FOREIGN_KEY_NAME = 'address_id';
+
+    // default `type`
+    public $type = 'addresses';
+
+    // base `route`
+    public $baseRoute = 'addresses';
+
     protected $fillable = [
         'street_number',
         'street_name',
@@ -30,25 +39,18 @@ class Address extends Model
      * @var array
      */
     protected $casts = [
-        'id'            => 'integer',
+        'id' => 'integer',
         'street_number' => 'string',
-        'street_name'   => 'string',
-        'street_type'   => 'string',
-        'suburb'        => 'string',
-        'state'         => 'string',
-        'postcode'      => 'string',
-        'country'       => 'string',
-        'location_id'   => 'integer',
-        'created_at'    => 'datetime',
-        'updated_at'    => 'datetime',
+        'street_name' => 'string',
+        'street_type' => 'string',
+        'suburb' => 'string',
+        'state' => 'string',
+        'postcode' => 'string',
+        'country' => 'string',
+        'location_id' => 'integer',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
     ];
-
-    // default `type`
-    public $type = 'addresses';
-    // base `route`
-    public $baseRoute = 'addresses';
-    // foreign key name
-    protected const FOREIGN_KEY_NAME = 'address_id';
 
     /*
      * ****************************************
@@ -60,12 +62,12 @@ class Address extends Model
     {
         return [
             'application' => null,
-            'location'    => null,
-            'businesses'  => null,
-            'references'  => null,
-            'assets'      => null,
-            'expenses'    => null,
-            'incomes'     => null,
+            'location' => null,
+            'businesses' => null,
+            'references' => null,
+            'assets' => null,
+            'expenses' => null,
+            'incomes' => null,
             'occupancies' => null,
             'validations' => null,
         ];

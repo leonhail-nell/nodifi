@@ -8,8 +8,6 @@ use TypeError;
 
 class LixiDataTransferObjectError extends TypeError
 {
-    protected DataTransferObjectError $dataTransferObjectError;
-
     public ?string $actual = null;
 
     public ?string $element = null;
@@ -21,6 +19,8 @@ class LixiDataTransferObjectError extends TypeError
     public ?string $property = null;
 
     public ?string $type = null;
+
+    protected DataTransferObjectError $dataTransferObjectError;
 
     public function __construct(DataTransferObjectError $error)
     {

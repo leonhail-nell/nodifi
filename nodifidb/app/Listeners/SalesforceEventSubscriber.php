@@ -7,8 +7,6 @@ use App\Jobs\Salesforce\FlowCompleted;
 use App\Jobs\Salesforce\LeadCompleted;
 use App\Jobs\Salesforce\Nectar\LeadCompleted as NectarLeadCompleted;
 use App\Jobs\Salesforce\ScenarioCompleted;
-use App\Nodifi\Enum\Values\Assister;
-use Config;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Facades\Log;
 
@@ -38,7 +36,7 @@ class SalesforceEventSubscriber implements ShouldQueue
                 $_abortCannotSubmit();
             }
 
-            $canSubmitOwnApp = $application->isMine($authUser) && $userSetting->can_submit_app_own === 1;
+            $canSubmitOwnApp = $application->isMine($authUser) && $userSetting->can_submit_app_own         === 1;
             $canSubmitOthersApp = ! $application->isMine($authUser) && $userSetting->can_submit_app_others === 1;
 
             Log::debug('$canSubmitOwnApp '.$canSubmitOwnApp);
@@ -73,7 +71,6 @@ class SalesforceEventSubscriber implements ShouldQueue
 
             $job = new FlowCompleted($application, $flow, $authUser, $event->ip);
             $job->handle();
-
         } else {
             Log::info('LISTEN sendFlowCompletedToSalesforce. Do Not Push to Salesforce. ', ['application : '.$application->id, 'isScenario : '.$isScenario, 'isTickNFlick : '.$isTickNFlick]);
         }
@@ -81,8 +78,9 @@ class SalesforceEventSubscriber implements ShouldQueue
 
     public function sendLeadCreatedToSalesforce($event)
     {
-        if($event->assister->isNectarReferralHub()){
+        if ($event->assister->isNectarReferralHub()) {
             NectarLeadCompleted::dispatch($event);
+
             return;
         }
 
@@ -102,7 +100,7 @@ class SalesforceEventSubscriber implements ShouldQueue
 
         default:
             break;
-        } 
+        }
     }
 
     /**

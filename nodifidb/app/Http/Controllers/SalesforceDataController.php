@@ -80,7 +80,7 @@ class SalesforceDataController extends Controller
         $query_input_data = [
             'object' => 'File_Note__c',
             'fields_list' => [
-                'Id'   => 'Id',
+                'Id' => 'Id',
                 'body' => 'Body__c',
             ],
             'conditions' => [
@@ -114,7 +114,7 @@ class SalesforceDataController extends Controller
         }
     }
 
-    public static function fetchOppNumber(string $opp_id) : ?string
+    public static function fetchOppNumber(string $opp_id): ?string
     {
         $query_input_data = [
             'object' => 'Opportunity',
@@ -209,8 +209,8 @@ class SalesforceDataController extends Controller
             }
 
             $query_insert_data = [
-                'Name'                   => $attributes['business-legal-name'],
-                'Registered_ABN__c'      => $abn,
+                'Name' => $attributes['business-legal-name'],
+                'Registered_ABN__c' => $abn,
             ];
 
             $salesforce_abn_id = self::insertSalesforceObj('ABN__c', $query_insert_data);
@@ -421,7 +421,7 @@ class SalesforceDataController extends Controller
     {
         $query_input_data = [
             'object' => 'ABN__c',
-            'fields_list' => ['id'=>'Id', 'name' => 'Name'],
+            'fields_list' => ['id' => 'Id', 'name' => 'Name'],
             'conditions' => [
                 "Id='$partner_id'",
             ],
@@ -598,14 +598,12 @@ class SalesforceDataController extends Controller
             ]);
 
             return $result->id;
-            
         } catch (Exception $e) {
-
             $error = [
-                'record'        =>      $application->id ?? null,
-                'message'       =>      $e->getMessage(),
-                'objectAPI'     =>      $sf_object,
-                'statusCode'    =>      $e->getCode(),
+                'record' => $application->id ?? null,
+                'message' => $e->getMessage(),
+                'objectAPI' => $sf_object,
+                'statusCode' => $e->getCode(),
             ];
 
             self::sendEmailSFError($error, 'Create');
@@ -632,10 +630,10 @@ class SalesforceDataController extends Controller
             ]);
         } catch (Exception $e) {
             $error = [
-                'record'        =>      $application->id ?? null,
-                'message'       =>      $e->getMessage(),
-                'objectAPI'     =>      $sf_object,
-                'statusCode'    =>      $e->getCode(),
+                'record' => $application->id ?? null,
+                'message' => $e->getMessage(),
+                'objectAPI' => $sf_object,
+                'statusCode' => $e->getCode(),
             ];
 
             self::sendEmailSFError($error, 'Update');
@@ -665,8 +663,8 @@ class SalesforceDataController extends Controller
         $emailData = [
             'to' => $to,
             'bcc' => $bcc,
-            'subject' => $env. ' - ' .getCurrentTenant(). ' - ' .$action.' Salesforce Data Error',
-            'body' =>  self::getErrorPushtoSF((object) $error),
+            'subject' => $env.' - '.getCurrentTenant().' - '.$action.' Salesforce Data Error',
+            'body' => self::getErrorPushtoSF((object) $error),
             'template' => 'emails/templates/bits/error-sf-push',
         ];
 

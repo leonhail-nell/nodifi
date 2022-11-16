@@ -35,7 +35,9 @@ namespace App\Http\Helpers\SalesforceApi\Davispeixoto\ForceDotComToolkitForPhp;
 class PackageVersion
 {
     public $majorNumber;
+
     public $minorNumber;
+
     public $namespace;
 
     /**

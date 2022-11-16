@@ -6,6 +6,15 @@ use Illuminate\Database\Eloquent\Model;
 
 class Liability extends Model
 {
+    // foreign key name
+    protected const FOREIGN_KEY_NAME = 'liability_id';
+
+    // default `type`
+    public $type = 'liabilities';
+
+    // base `route`
+    public $baseRoute = 'liabilities';
+
     protected $fillable = [
         'kind_id',
         'amount_financed',
@@ -35,30 +44,23 @@ class Liability extends Model
      * @var array
      */
     protected $casts = [
-        'id'                         => 'integer',
-        'kind_id'                    => 'string',
-        'amount_financed'            => 'double',
-        'amount_owing'               => 'double',
-        'credit_limit'               => 'double',
-        'description_other'          => 'string',
-        'end_date'                   => 'datetime:Y-m-d',
-        'financial_institution'      => 'string',
-        'interest_rate'              => 'double',
-        'liability_description'      => 'string',
-        'loan_account_number'        => 'string',
-        'mortgage_structure'         => 'string',
-        'other_institution'          => 'string',
-        'to_be_paid_out'             => 'string',
-        'created_at'                 => 'datetime',
-        'updated_at'                 => 'datetime',
+        'id' => 'integer',
+        'kind_id' => 'string',
+        'amount_financed' => 'double',
+        'amount_owing' => 'double',
+        'credit_limit' => 'double',
+        'description_other' => 'string',
+        'end_date' => 'datetime:Y-m-d',
+        'financial_institution' => 'string',
+        'interest_rate' => 'double',
+        'liability_description' => 'string',
+        'loan_account_number' => 'string',
+        'mortgage_structure' => 'string',
+        'other_institution' => 'string',
+        'to_be_paid_out' => 'string',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
     ];
-
-    // default `type`
-    public $type = 'liabilities';
-    // base `route`
-    public $baseRoute = 'liabilities';
-    // foreign key name
-    protected const FOREIGN_KEY_NAME = 'liability_id';
 
     /*
      * ****************************************
@@ -70,11 +72,11 @@ class Liability extends Model
     {
         return [
             'application' => null,
-            'businesses'  => null,
-            'people'      => null,
-            'assets'      => null,
-            'expenses'    => null,
-            'kind'        => null,
+            'businesses' => null,
+            'people' => null,
+            'assets' => null,
+            'expenses' => null,
+            'kind' => null,
             'validations' => null,
         ];
     }

@@ -1,7 +1,7 @@
 <?php
 
-use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\CommonHelpers;
+use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Field;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\DB;
 class FieldsTableSeeder extends Seeder
 {
     const DATA_PATH_WINDOWS = 'Database\Seeds\Data\Fields';
+
     const DATA_PATH_LINUX = 'database/seeds/data/fields';
 
     /**
@@ -54,7 +55,6 @@ class FieldsTableSeeder extends Seeder
 
             Field::create($data);
         }
-
     }
 
     private function populate(array &$container): void

@@ -79,7 +79,6 @@ class ApplicationToUnbounceFileNote extends ApplicationData
 
             return $array;
         }
-
     }
 
     private function tranformToString($arr, $map_string)
@@ -149,27 +148,27 @@ class ApplicationToUnbounceFileNote extends ApplicationData
     {
         $fileNoteFormat = [
             'INCOMES' => [
-                'income-situation'              => 'Income Situation',
-                'employment-job-status'         => 'Income Status',
-                'estimated-term-in-months'      => 'Income Term Mths',
+                'income-situation' => 'Income Situation',
+                'employment-job-status' => 'Income Status',
+                'estimated-term-in-months' => 'Income Term Mths',
                 'estimated-gap-before-in-weeks' => 'Gap Between Jobs Wks',
             ],
 
             'OCCUPANCIES' => [
-                'occupancy-situation'           => 'Occupancy Situation',
-                'residential-situation'         => 'Residential Situation',
-                'estimated-term-in-months'      => 'Residence Term Mths',
+                'occupancy-situation' => 'Occupancy Situation',
+                'residential-situation' => 'Residential Situation',
+                'estimated-term-in-months' => 'Residence Term Mths',
             ],
 
             'QUOTED LENDER INFORMATION' => [
                 'selected-lender-quote-algorithm-slug' => 'Lender Selected',
-                'quoted-term-months'            => 'Term',
-                'quoted-monthly-payments'       => 'Monthly Payments',
-                'quoted-payment-terms'          => 'Payment Terms',
-                'quoted-naf'                    => 'NAF',
-                'quoted-balloon'                => 'Balloon',
-                'quoted-base-rate'              => 'Base Rate',
-                'quoted-customer-rate'          => 'Customer Rate',
+                'quoted-term-months' => 'Term',
+                'quoted-monthly-payments' => 'Monthly Payments',
+                'quoted-payment-terms' => 'Payment Terms',
+                'quoted-naf' => 'NAF',
+                'quoted-balloon' => 'Balloon',
+                'quoted-base-rate' => 'Base Rate',
+                'quoted-customer-rate' => 'Customer Rate',
                 'quoted-broker-commission-inc-gst' => 'Brokerage',
                 'quoted-bank-fees' => 'Bank Fees',
                 'quoted-broker-fee' => 'Origination Fees',

@@ -61,5 +61,4 @@ trait AssociatesIncome
 
         return $this->getFamResource($id);
     }
-
 }

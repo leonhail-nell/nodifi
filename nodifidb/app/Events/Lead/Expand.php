@@ -5,6 +5,7 @@ namespace App\Events\Lead;
 class Expand
 {
     public $lead;
+
     public $eventName;
 
     /**

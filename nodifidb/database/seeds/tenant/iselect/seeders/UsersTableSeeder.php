@@ -32,12 +32,12 @@ class UsersTableSeeder extends UserSeeder
                 // dave
 
                 [
-                    'active'			=> '1',
-                    'username' 			=> 'dave',
-                    'email'    			=> 'dave.longbottom@positivegroup.com.au',
-                    'password' 			=> TenantUserHelpers::randomPassword(),
-                    'roles'				=> ['5-1', '1-1'], // admin
-                    'user_settings'		=> [
+                    'active' => '1',
+                    'username' => 'dave',
+                    'email' => 'dave.longbottom@positivegroup.com.au',
+                    'password' => TenantUserHelpers::randomPassword(),
+                    'roles' => ['5-1', '1-1'], // admin
+                    'user_settings' => [
                         'bid' => 0,
                         'b2b' => 1,
                     ],
@@ -56,12 +56,12 @@ class UsersTableSeeder extends UserSeeder
                 // jitterbit admin user
 
                 [
-                    'active'			=> '1',
-                    'username' 			=> 'jitterbit.user1',
-                    'email'    			=> 'jitterbit.user1@nodifi.com.au',
-                    'password' 			=> 'nW7qXzY16n#D',
-                    'roles'				=> ['5-1', '1-1'], // admin
-                    'user_settings'		=> [
+                    'active' => '1',
+                    'username' => 'jitterbit.user1',
+                    'email' => 'jitterbit.user1@nodifi.com.au',
+                    'password' => 'nW7qXzY16n#D',
+                    'roles' => ['5-1', '1-1'], // admin
+                    'user_settings' => [
                         'bid' => 0,
                         'b2b' => 1,
                     ],
@@ -70,24 +70,24 @@ class UsersTableSeeder extends UserSeeder
                 // internal admin users (for our developers)
 
                 [
-                    'active'			=> '1',
-                    'username' 			=> 'dev.user1',
-                    'email'    			=> 'dev.positivegroup@gmail.com',
-                    'password' 			=> 'TrXmnj5lR`V+',
-                    'roles'				=> ['5-1', '1-1'], // admin
-                    'user_settings'		=> [
+                    'active' => '1',
+                    'username' => 'dev.user1',
+                    'email' => 'dev.positivegroup@gmail.com',
+                    'password' => 'TrXmnj5lR`V+',
+                    'roles' => ['5-1', '1-1'], // admin
+                    'user_settings' => [
                         'bid' => 0,
                         'b2b' => 1,
                     ],
                 ],
 
                 [
-                    'active'			=> '1',
-                    'username' 			=> 'dev.user2',
-                    'email'    			=> 'dev2.positivegroup@gmail.com',
-                    'password' 			=> 'n{w?%p^&10K8',
-                    'roles'				=> ['5-1', '1-1'], // admin
-                    'user_settings'		=> [
+                    'active' => '1',
+                    'username' => 'dev.user2',
+                    'email' => 'dev2.positivegroup@gmail.com',
+                    'password' => 'n{w?%p^&10K8',
+                    'roles' => ['5-1', '1-1'], // admin
+                    'user_settings' => [
                         'bid' => 0,
                         'b2b' => 1,
                     ],
@@ -96,56 +96,56 @@ class UsersTableSeeder extends UserSeeder
                 // test users to test user roles and permissions
 
                 [
-                    'active'			=> '1',
-                    'username'          => 'admin',
-                    'email'             => 'admin@user.com',
-                    'password'          => 'MyzEh^Rfo*N1',
-                    'roles'    			=> ['1-1', '5-1'], // admin
-                    'user_settings'		=> [
+                    'active' => '1',
+                    'username' => 'admin',
+                    'email' => 'admin@user.com',
+                    'password' => 'MyzEh^Rfo*N1',
+                    'roles' => ['1-1', '5-1'], // admin
+                    'user_settings' => [
                         'bid' => 0,
                         'b2b' => 1,
                     ],
                 ],
                 [
-                    'active'			=> '1',
-                    'username' 			=> 'tenant_app_manager',
-                    'email'    			=> 'app_manager@tenant.com',
-                    'password' 			=> 'YE%Djwu6s^&P',
-                    'roles'    			=> ['2-1', '5-1'], // tenant-app-manager
-                    'user_settings'		=> [
+                    'active' => '1',
+                    'username' => 'tenant_app_manager',
+                    'email' => 'app_manager@tenant.com',
+                    'password' => 'YE%Djwu6s^&P',
+                    'roles' => ['2-1', '5-1'], // tenant-app-manager
+                    'user_settings' => [
                         'bid' => 0,
                         'b2b' => 1,
                     ],
                 ],
                 [
-                    'active'			=> '1',
-                    'username' 			=> 'tenant_app_viewer',
-                    'email'    			=> 'app_viewer@tenant.com',
-                    'password' 			=> 'VL!(6DHxb5sz',
-                    'roles'    			=> ['2-2', '5-1'], // tenant-app-viewer
-                    'user_settings'		=> [
+                    'active' => '1',
+                    'username' => 'tenant_app_viewer',
+                    'email' => 'app_viewer@tenant.com',
+                    'password' => 'VL!(6DHxb5sz',
+                    'roles' => ['2-2', '5-1'], // tenant-app-viewer
+                    'user_settings' => [
                         'bid' => 0,
                         'b2b' => 1,
                     ],
                 ],
                 [
-                    'active'			=> '1',
-                    'username' 			=> 'tenant_user_manager',
-                    'email'    			=> 'user_manager@tenant.com',
-                    'password' 			=> 'd1HeuCNg)rOy',
-                    'roles'    			=> ['2-3', '5-1'], // tenant-user_manager
-                    'user_settings'		=> [
+                    'active' => '1',
+                    'username' => 'tenant_user_manager',
+                    'email' => 'user_manager@tenant.com',
+                    'password' => 'd1HeuCNg)rOy',
+                    'roles' => ['2-3', '5-1'], // tenant-user_manager
+                    'user_settings' => [
                         'bid' => 0,
                         'b2b' => 1,
                     ],
                 ],
                 [
-                    'active'			=> '1',
-                    'username' 			=> 'group_user_manager',
-                    'email'    			=> 'user_manager@group.com',
-                    'password' 			=> 's7)@&ixr3Xyu',
-                    'roles'    			=> ['4-3', '5-1'], // group-user_manager
-                    'user_settings'		=> [
+                    'active' => '1',
+                    'username' => 'group_user_manager',
+                    'email' => 'user_manager@group.com',
+                    'password' => 's7)@&ixr3Xyu',
+                    'roles' => ['4-3', '5-1'], // group-user_manager
+                    'user_settings' => [
                         'bid' => 0,
                         'b2b' => 1,
                     ],

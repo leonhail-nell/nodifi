@@ -4,6 +4,8 @@ namespace App\Models\Flex;
 
 class Method extends FlexModel
 {
+    protected const FOREIGN_KEY_NAME = 'method_id';
+
     /**
      * The table associated with the model.
      *
@@ -19,16 +21,14 @@ class Method extends FlexModel
     protected $fillable = ['arguments'];
 
     protected $casts = [
-        'id'              => 'integer',
-        'methodable_id'   => 'integer',
+        'id' => 'integer',
+        'methodable_id' => 'integer',
         'methodable_type' => 'string',
-        'method_type_id'  => 'integer',
-        'arguments'       => 'object',
-        'created_at'      => 'datetime',
-        'updated_at'      => 'datetime',
+        'method_type_id' => 'integer',
+        'arguments' => 'object',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
     ];
-
-    protected const FOREIGN_KEY_NAME = 'method_id';
 
     public static function foreignKeyName()
     {

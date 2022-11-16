@@ -7,8 +7,11 @@ use Illuminate\Support\Facades\Auth;
 class Completed
 {
     public $flowStatus;
+
     public $authUser;
+
     public $eventName;
+
     public $ip;
 
     /**

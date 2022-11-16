@@ -14,6 +14,7 @@ abstract class ApplicationInfoService extends Service
     use FinancialObjectsTotalCalculation;
 
     public ?Application $application;
+
     public ?Loan $loan;
 
     abstract protected function setResponseData();

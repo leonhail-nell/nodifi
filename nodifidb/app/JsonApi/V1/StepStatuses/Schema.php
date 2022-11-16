@@ -12,7 +12,7 @@ class Schema extends BaseSchema
     {
         return $this->formatRelationships($resource, [
             'flow-status' => [],
-            'step'        => [],
+            'step' => [],
             // ! see note on model
 
             // 'flow' => [

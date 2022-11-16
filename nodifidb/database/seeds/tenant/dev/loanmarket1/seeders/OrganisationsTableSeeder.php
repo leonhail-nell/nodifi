@@ -17,8 +17,8 @@ class OrganisationsTableSeeder extends OrganisationSeeder
     {
         return [
             [
-                'name'            => 'Loan Market',
-                'slug'            => 'loanmarket',
+                'name' => 'Loan Market',
+                'slug' => 'loanmarket',
             ],
         ];
     }

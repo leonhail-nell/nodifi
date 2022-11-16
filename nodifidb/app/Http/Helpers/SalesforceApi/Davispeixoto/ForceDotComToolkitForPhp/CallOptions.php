@@ -31,6 +31,7 @@ namespace App\Http\Helpers\SalesforceApi\Davispeixoto\ForceDotComToolkitForPhp;
 class CallOptions
 {
     public $client;
+
     public $defaultNamespace;
 
     public function __construct($client, $defaultNamespace = null)

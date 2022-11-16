@@ -8,8 +8,11 @@ use Illuminate\Support\Facades\Log;
 class Invited
 {
     public $user;
+
     public $application;
+
     public $urlRedirect;
+
     public $eventName;
 
     /**

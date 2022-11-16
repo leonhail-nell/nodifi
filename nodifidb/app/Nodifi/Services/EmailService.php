@@ -18,6 +18,7 @@ class EmailService extends Service
     ];
 
     protected $name = 'email';
+
     protected $allowedActions = ['update'];
 
     protected function runService()
@@ -33,8 +34,8 @@ class EmailService extends Service
         $data = $this->getEmailData($dataTemplate, $user->email);
 
         Log::info('Dispatching email to user', [
-            'user'      => $user->id,
-            'email'     => $user->email,
+            'user' => $user->id,
+            'email' => $user->email,
             'emailData' => $data,
         ]);
 

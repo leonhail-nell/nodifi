@@ -58,10 +58,10 @@ class LenderSubmitService extends ApplicationSubmitService
             $this->responseData = [
                 'message' => $lenderSubmission->status,
                 'data' => [
-                    'lender-submission-id'=> $lenderSubmission->id,
-                    'application-id'=> $this->application->id,
-                    'lender-id'=> $lenderSubmission->lender->id,
-                    'external-reference'=> $lenderSubmission->external_reference,
+                    'lender-submission-id' => $lenderSubmission->id,
+                    'application-id' => $this->application->id,
+                    'lender-id' => $lenderSubmission->lender->id,
+                    'external-reference' => $lenderSubmission->external_reference,
                 ],
             ];
 
@@ -97,7 +97,7 @@ class LenderSubmitService extends ApplicationSubmitService
     {
         return $this->application->lenderSubmissions()->save(
             Resources::getModel('lender-submissions')->make()->forceFill([
-                'lender_id' =>  $this->application->selectionLenderQuoteAlgorithm()->lender->id,
+                'lender_id' => $this->application->selectionLenderQuoteAlgorithm()->lender->id,
                 'active' => 1,
             ])
         );

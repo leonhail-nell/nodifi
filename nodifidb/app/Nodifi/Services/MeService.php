@@ -7,9 +7,11 @@ use App\Nodifi\Service;
 class MeService extends Service
 {
     protected $name = 'me';
+
     protected $allowedActions = ['index'];
 
     private $process;
+
     private $processData;
 
     // * Query

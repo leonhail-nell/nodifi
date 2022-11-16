@@ -6,6 +6,9 @@ use Illuminate\Database\Eloquent\Model;
 
 class Organisation extends Model
 {
+    // foreign key name
+    protected const FOREIGN_KEY_NAME = 'organisation_id';
+
     // No mass assignment.
     protected $fillable = [
         'name',
@@ -14,15 +17,12 @@ class Organisation extends Model
 
     // The 'data' field is json data.
     protected $casts = [
-        'id'              => 'integer',
-        'name'            => 'string',
-        'slug'            => 'string',
-        'created_at'      => 'datetime',
-        'updated_at'      => 'datetime',
+        'id' => 'integer',
+        'name' => 'string',
+        'slug' => 'string',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
     ];
-
-    // foreign key name
-    protected const FOREIGN_KEY_NAME = 'organisation_id';
 
     /*
      * ****************************************

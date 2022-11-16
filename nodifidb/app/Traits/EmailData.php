@@ -24,11 +24,11 @@ trait EmailData
         [$to] = $data;
 
         return [
-            'to'       => $to,
-            'subject'  => 'Welcome!',
-            'body'     => [
+            'to' => $to,
+            'subject' => 'Welcome!',
+            'body' => [
                 'tenant' => getCurrentTenant(),
-                'url'    => getNodifiCloudUrl(),
+                'url' => getNodifiCloudUrl(),
             ],
             'template' => 'emails/templates/users/welcome',
         ];
@@ -127,11 +127,11 @@ trait EmailData
         $slug = $group->slug;
 
         return [
-            'tenant'    => getCurrentTenant(),
+            'tenant' => getCurrentTenant(),
             'applicant' => [
-                'name'     => $applicantName,
+                'name' => $applicantName,
                 'username' => $applicant->username ?? 'N/A',
-                'email'    => $applicant->email ?? 'N/A',
+                'email' => $applicant->email ?? 'N/A',
             ],
             'url' => "$nodifiCloudUrl/$slug/applications/invite-completed-landing?app=".$application->guid,
         ];

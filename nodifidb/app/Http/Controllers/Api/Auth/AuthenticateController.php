@@ -8,15 +8,18 @@ use Illuminate\Support\Facades\Log;
 
 class AuthenticateController extends Controller
 {
+    public $access_token;
+
     protected $headers = [
         'Accept' => 'application/json',
     ];
 
-    public $access_token;
-
     protected $username;
+
     protected $password;
+
     protected $api_url;
+
     protected $tenant;
 
     public function __construct()
@@ -36,13 +39,13 @@ class AuthenticateController extends Controller
         $config = config("dat.$this->tenant");
 
         $request = $client->request('POST', $url, [
-            'headers'     => $this->headers,
+            'headers' => $this->headers,
             'form_params' => [
-                'client_secret'     =>  $config['dat_client_secret'],
-                'username'          =>  ! isset($this->username) ? $config['dat_username'] : $this->username,
-                'password'          =>  ! isset($this->password) ? $config['dat_password'] : $this->password,
-                'client_id'         =>  $config['dat_client_id'],
-                'grant_type'        =>  'password',
+                'client_secret' => $config['dat_client_secret'],
+                'username' => ! isset($this->username) ? $config['dat_username'] : $this->username,
+                'password' => ! isset($this->password) ? $config['dat_password'] : $this->password,
+                'client_id' => $config['dat_client_id'],
+                'grant_type' => 'password',
             ],
         ]);
 

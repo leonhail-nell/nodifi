@@ -2,12 +2,12 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\PAYG;
 
-use App\Nodifi\Support\NormalisePaymentFrequency;
 use App\Nodifi\Enum\Kinds\Income as IncomeKind;
 use App\Nodifi\Lixi\Enum\FrequencyShort;
 use App\Nodifi\Lixi\Enum\ProofCodePAYG;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\LixiDataTransferObject;
+use App\Nodifi\Support\NormalisePaymentFrequency;
 
 class Income extends LixiDataTransferObject
 {

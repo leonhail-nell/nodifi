@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Log;
 class LeadRelatedDataHelpers
 {
     const CONFIG_PATH_WINDOWS = 'resources\files\lookup';
+
     const CONFIG_PATH_LINUX = 'resources/files/lookup';
 
     const TENANT_GROUP_MAPPING = [
@@ -686,9 +687,9 @@ class LeadRelatedDataHelpers
 
                 // print_r($sf_address_id) ; echo "<br>";
                 // dd($sf_address_id[0]->Id);
-                $address_list[] = ['id'            =>   $value['id'],
-                                    'sf_address_id' =>   ($sf_address_id != null) ? $sf_address_id : null,
-                                    'location'      =>   self::getLocation($value['attributes']),
+                $address_list[] = ['id' => $value['id'],
+                                    'sf_address_id' => ($sf_address_id != null) ? $sf_address_id : null,
+                                    'location' => self::getLocation($value['attributes']),
                                     // 'occupancies'   =>  $this->flatOccupancies($relationships['occupancies']['data'])
                 ];
             }
@@ -800,12 +801,12 @@ class LeadRelatedDataHelpers
             if ($isSupport) {
                 if ($sf_object == 'Case') {
                     return [
-                        'Introducer1_Support__c'  => $broker[0]->Id,
+                        'Introducer1_Support__c' => $broker[0]->Id,
                     ];
                 }
 
                 return [
-                    'Introducer_Support__c'  => $broker[0]->Id,
+                    'Introducer_Support__c' => $broker[0]->Id,
                 ];
             } else {
                 $parent_partner = '';
@@ -815,16 +816,16 @@ class LeadRelatedDataHelpers
 
                 if ($sf_object == 'Case') {
                     return [
-                        'Introducer1__c'      => $broker[0]->Id,
+                        'Introducer1__c' => $broker[0]->Id,
                         'Referral_Partner__c' => $broker[0]->Partner__c,
-                        'Partner_Group__c'    => $parent_partner,
+                        'Partner_Group__c' => $parent_partner,
                     ];
                 }
 
                 return [
-                    'Introducer__c'       => $broker[0]->Id,
+                    'Introducer__c' => $broker[0]->Id,
                     'Referral_Partner__c' => $broker[0]->Partner__c,
-                    'Partner_Group__c'    => $parent_partner,
+                    'Partner_Group__c' => $parent_partner,
                 ];
             }
         }

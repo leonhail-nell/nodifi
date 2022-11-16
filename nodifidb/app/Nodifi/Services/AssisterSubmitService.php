@@ -58,7 +58,7 @@ class AssisterSubmitService extends ApplicationSubmitService
         }
 
         abort_if(
-            $this->isInviteFlow() && !$this->hasTickNFlick(),
+            $this->isInviteFlow() && ! $this->hasTickNFlick(),
             422,
             'Cannot submit to assister from b2c invite flow (when not invited from a tick n flick).'
         );
@@ -70,7 +70,7 @@ class AssisterSubmitService extends ApplicationSubmitService
         );
 
         abort_if(
-            $this->assister->value != $this->data('data.assister') && !blank($this->data('data.assister')),
+            $this->assister->value != $this->data('data.assister') && ! blank($this->data('data.assister')),
             422,
             'Invalid selected assister for this tenant.'
         );
@@ -150,13 +150,13 @@ class AssisterSubmitService extends ApplicationSubmitService
         ]);
     }
 
-    private function getJobClass() {
-
-       return $this->assister->isNectarReferralHub() ? NectarFlowCompleted::class : FlowCompleted::class;
+    private function getJobClass()
+    {
+        return $this->assister->isNectarReferralHub() ? NectarFlowCompleted::class : FlowCompleted::class;
     }
 
-    private function isInviteFlow() {
-
+    private function isInviteFlow()
+    {
         $flow = Flow::where('slug', $this->data('data.flow'))->first();
 
         if ($flow) {
@@ -166,10 +166,9 @@ class AssisterSubmitService extends ApplicationSubmitService
         return false;
     }
 
-    private function hasTickNFlick() {
-
+    private function hasTickNFlick()
+    {
         return $this->application->leads->contains('form', Form::tickNFlick()->value);
-
     }
 
     private function getApplicableFlow(): ?Flow

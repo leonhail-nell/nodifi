@@ -23,12 +23,12 @@ class SchemaHelpers
 
     private static function getCustomFieldFormat($value, $type)
     {
-        
-        /**
-         * 
+
+        /*
+         *
          * date formats
          * ------------
-         * Without this dateFieldFormat function, the date formats listed below 
+         * Without this dateFieldFormat function, the date formats listed below
          * will result in a format like this "2022-09-10T14:30:00.000000Z" in the json api responses
          *
          */

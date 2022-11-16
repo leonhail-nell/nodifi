@@ -21,8 +21,8 @@ use Tests\TenantedTestCase;
  */
 class InitDataServiceTest extends TenantedTestCase
 {
-    use MocksGuzzle;
     use AuthenticatesApiUsers;
+    use MocksGuzzle;
 
     /**
      * @test

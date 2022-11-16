@@ -348,7 +348,7 @@ return [
         'data' => [
             'if' => [
                 'function' => 'and',
-                'conditions' =>  [
+                'conditions' => [
                     [
                         'field' => 'kind.id',
                         'value' => ['4-1'],

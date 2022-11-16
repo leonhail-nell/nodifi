@@ -6,6 +6,15 @@ use Illuminate\Database\Eloquent\Model;
 
 class Reference extends Model
 {
+    // foreign key name
+    protected const FOREIGN_KEY_NAME = 'reference_id';
+
+    // default `type`
+    public $type = 'references';
+
+    // base `route`
+    public $baseRoute = 'references';
+
     protected $fillable = [
         'kind_id',
         'name',
@@ -30,27 +39,20 @@ class Reference extends Model
      * @var array
      */
     protected $casts = [
-        'id'             => 'integer',
+        'id' => 'integer',
         'application_id' => 'integer',
-        'kind_id'        => 'string',
-        'address_id'     => 'integer',
-        'name'           => 'string',
-        'business_name'  => 'string',
-        'email'          => 'string',
-        'is_business'    => 'string',
-        'phone'          => 'string',
-        'date'           => 'datetime:Y-m-d',
-        'relationship'   => 'string',
-        'created_at'     => 'datetime',
-        'updated_at'     => 'datetime',
+        'kind_id' => 'string',
+        'address_id' => 'integer',
+        'name' => 'string',
+        'business_name' => 'string',
+        'email' => 'string',
+        'is_business' => 'string',
+        'phone' => 'string',
+        'date' => 'datetime:Y-m-d',
+        'relationship' => 'string',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
     ];
-
-    // default `type`
-    public $type = 'references';
-    // base `route`
-    public $baseRoute = 'references';
-    // foreign key name
-    protected const FOREIGN_KEY_NAME = 'reference_id';
 
     /*
      * ****************************************
@@ -61,13 +63,13 @@ class Reference extends Model
     public function getRelated()
     {
         return [
-            'application'  => null,
+            'application' => null,
             // ! [FLEX1-569]
             // 'parentLoans'  => 'parent-loans',
-            'address'      => null,
-            'kind'         => null,
-            'validations'  => null,
-            'parentParts'  => 'parent-parts',
+            'address' => null,
+            'kind' => null,
+            'validations' => null,
+            'parentParts' => 'parent-parts',
         ];
     }
 

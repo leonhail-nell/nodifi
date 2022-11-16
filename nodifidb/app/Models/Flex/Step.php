@@ -4,6 +4,8 @@ namespace App\Models\Flex;
 
 class Step extends FlexModel
 {
+    protected const FOREIGN_KEY_NAME = 'step_id';
+
     /**
      * The table associated with the model.
      *
@@ -19,18 +21,16 @@ class Step extends FlexModel
     protected $fillable = [/* 'flow_id', 'layout_id',  */'index', 'name', 'css_class'];
 
     protected $casts = [
-        'id'                  => 'integer',
-        'flow_id'             => 'integer',
-        'layout_id'           => 'integer',
-        'index'               => 'integer',
-        'name'                => 'string',
-        'css_class'           => 'string',
-        'can_bypass'          => 'integer',
-        'created_at'          => 'datetime',
-        'updated_at'          => 'datetime',
+        'id' => 'integer',
+        'flow_id' => 'integer',
+        'layout_id' => 'integer',
+        'index' => 'integer',
+        'name' => 'string',
+        'css_class' => 'string',
+        'can_bypass' => 'integer',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
     ];
-
-    protected const FOREIGN_KEY_NAME = 'step_id';
 
     public static function foreignKeyName()
     {
@@ -46,11 +46,11 @@ class Step extends FlexModel
     public function getRelated()
     {
         return [
-            'blocks'   => null,
-            'flow'     => null,
-            'layout'   => null,
+            'blocks' => null,
+            'flow' => null,
+            'layout' => null,
             'statuses' => null,
-            'states'   => null,
+            'states' => null,
             'listeners' => null,
         ];
     }
@@ -82,7 +82,6 @@ class Step extends FlexModel
 
     public function listeners()
     {
-        return $this->morphMany("$this->modelPath\Listener", "listenerable");
+        return $this->morphMany("$this->modelPath\Listener", 'listenerable');
     }
-    
 }

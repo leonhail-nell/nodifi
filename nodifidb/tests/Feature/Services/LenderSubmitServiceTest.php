@@ -894,7 +894,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
     public function lenderProvider(): iterable
     {
         yield 'Now Finance' => ['api-personal-now-finance', 'with-loan-selected-lender-now-finance', '', SubmitApplication::class];
-        yield 'Plenti'      => ['api-personal-plenti', 'with-loan-selected-lender-plenti', 'consumer-individual', PlentiSubmitApp::class];
+        yield 'Plenti' => ['api-personal-plenti', 'with-loan-selected-lender-plenti', 'consumer-individual', PlentiSubmitApp::class];
         yield 'Society One' => ['api-personal-society-one', 'with-loan-selected-lender-society-one', '', SocietyOneSubmitApp::class];
     }
 

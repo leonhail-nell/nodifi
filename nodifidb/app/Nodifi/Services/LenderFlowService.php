@@ -87,7 +87,7 @@ class LenderFlowService extends Service
             ->firstWhere('guid', $this->data('application'));
     }
 
-    private function isRestrictedApplicationType() : bool
+    private function isRestrictedApplicationType(): bool
     {
         if (in_array($this->application->selectionLenderQuoteAlgorithm()->slug ?? null, ['nod-asset-plenti', 'api-personal-plenti'])) {
             $isAllowedApplicationType = in_array($this->application->calculation->application_type, [

@@ -4,7 +4,6 @@ namespace Tests\Feature\Api\Contracts;
 
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
-use PHPUnit\Framework\AssertionFailedError;
 use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
@@ -40,7 +39,7 @@ class LoanTest extends TenantedTestCase
     {
         /* @var \App\Models\Application\Loan $loan */
         $loan = FactoryHelpers::factory('loans')->state('with-application')->create([
-            'loan_type' => $loanType
+            'loan_type' => $loanType,
         ]);
 
         $this
@@ -59,7 +58,7 @@ class LoanTest extends TenantedTestCase
     {
         /* @var \App\Models\Application\Loan $loan */
         $loan = FactoryHelpers::factory('loans')->state('with-application')->create([
-            'finance_for_business_purposes' => $ffbp
+            'finance_for_business_purposes' => $ffbp,
         ]);
 
         $this
@@ -78,7 +77,7 @@ class LoanTest extends TenantedTestCase
     {
         /* @var \App\Models\Application\Loan $loan */
         $loan = FactoryHelpers::factory('loans')->state('with-application')->create([
-            'lead_purpose' => $leadPurpose
+            'lead_purpose' => $leadPurpose,
         ]);
 
         $this
@@ -97,7 +96,7 @@ class LoanTest extends TenantedTestCase
     {
         /* @var \App\Models\Application\Loan $loan */
         $loan = FactoryHelpers::factory('loans')->state('with-application')->create([
-            'requested_payment_frequency' => $paymentFrequency
+            'requested_payment_frequency' => $paymentFrequency,
         ]);
 
         $this
@@ -116,7 +115,7 @@ class LoanTest extends TenantedTestCase
     {
         /* @var \App\Models\Application\Loan $loan */
         $loan = FactoryHelpers::factory('loans')->state('with-application')->create([
-            'actual_payment_frequency' => $paymentFrequency
+            'actual_payment_frequency' => $paymentFrequency,
         ]);
 
         $this
@@ -135,7 +134,7 @@ class LoanTest extends TenantedTestCase
     {
         /* @var \App\Models\Application\Loan $loan */
         $loan = FactoryHelpers::factory('loans')->state('with-application')->create([
-            'quoted_term_months' => $termMonths
+            'quoted_term_months' => $termMonths,
         ]);
 
         $this
@@ -154,7 +153,7 @@ class LoanTest extends TenantedTestCase
     {
         /* @var \App\Models\Application\Loan $loan */
         $loan = FactoryHelpers::factory('loans')->state('with-application')->create([
-            'actual_term_months' => $termMonths
+            'actual_term_months' => $termMonths,
         ]);
 
         $this
@@ -173,7 +172,7 @@ class LoanTest extends TenantedTestCase
     {
         /* @var \App\Models\Application\Loan $loan */
         $loan = FactoryHelpers::factory('loans')->state('with-application')->create([
-            'requested_term_months' => $termMonths
+            'requested_term_months' => $termMonths,
         ]);
 
         $this
@@ -192,7 +191,7 @@ class LoanTest extends TenantedTestCase
     {
         /* @var \App\Models\Application\Loan $loan */
         $loan = FactoryHelpers::factory('loans')->state('with-application')->create([
-            'quoted_payment_terms' => $paymentTerms
+            'quoted_payment_terms' => $paymentTerms,
         ]);
 
         $this
@@ -211,7 +210,7 @@ class LoanTest extends TenantedTestCase
     {
         /* @var \App\Models\Application\Loan $loan */
         $loan = FactoryHelpers::factory('loans')->state('with-application')->create([
-            'requested_payment_terms' => $paymentTerms
+            'requested_payment_terms' => $paymentTerms,
         ]);
 
         $this
@@ -230,7 +229,7 @@ class LoanTest extends TenantedTestCase
     {
         /* @var \App\Models\Application\Loan $loan */
         $loan = FactoryHelpers::factory('loans')->state('with-application')->create([
-            'actual_payment_terms' => $paymentTerms
+            'actual_payment_terms' => $paymentTerms,
         ]);
 
         $this
@@ -249,7 +248,7 @@ class LoanTest extends TenantedTestCase
     {
         /* @var \App\Models\Application\Loan $loan */
         $loan = FactoryHelpers::factory('loans')->state('with-application')->create([
-            'sale_type' => $loanSaleTypeProvider
+            'sale_type' => $loanSaleTypeProvider,
         ]);
 
         $this
@@ -268,7 +267,7 @@ class LoanTest extends TenantedTestCase
     {
         /* @var \App\Models\Application\Loan $loan */
         $loan = FactoryHelpers::factory('loans')->state('with-application')->create([
-            'personal_loan_reason' => $personalLoanReason
+            'personal_loan_reason' => $personalLoanReason,
         ]);
 
         $this
@@ -287,7 +286,7 @@ class LoanTest extends TenantedTestCase
     {
         /* @var \App\Models\Application\Loan $loan */
         $loan = FactoryHelpers::factory('loans')->state('with-application')->create([
-            'selected_lender_quote_algorithm_slug' => $loanSelectedLenderQuoteAlgorithmSlugProvider
+            'selected_lender_quote_algorithm_slug' => $loanSelectedLenderQuoteAlgorithmSlugProvider,
         ]);
 
         $this
@@ -351,7 +350,7 @@ class LoanTest extends TenantedTestCase
         yield 'Annual' => ['Annual'];
         yield 'Null' => [null];
     }
-    
+
     public function loanTermMonthsProvider(): iterable
     {
         yield '12' => ['12'];
@@ -433,7 +432,4 @@ class LoanTest extends TenantedTestCase
         yield 'nod-asset-selfco-leasing' => ['nod-asset-selfco-leasing'];
         yield 'Null' => [null];
     }
-
-    
-    
 }

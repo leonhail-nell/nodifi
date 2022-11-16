@@ -261,14 +261,14 @@ class PartKindValidatorTest extends TenantedTestCase
 
         $this->debug([
             'loan' => [
-                'id'      => $loan->id,
+                'id' => $loan->id,
                 'kind_id' => $loan->kind()->first()->id,
-                'kind'    => $loan->kind()->first()->name,
-                'parts'   => array_map(function ($part) {
+                'kind' => $loan->kind()->first()->name,
+                'parts' => array_map(function ($part) {
                     return [
-                        'id'      => $part->id,
+                        'id' => $part->id,
                         'kind_id' => $part->kind()->first()->id,
-                        'kind'    => $part->kind()->first()->name,
+                        'kind' => $part->kind()->first()->name,
                     ];
                 }, $loanParts),
                 'validations' => array_map(function ($validation) {

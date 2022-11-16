@@ -4,12 +4,11 @@
 
 use App\Models\Application\QuoteSetting;
 use Faker\Generator as Faker;
-use Tests\Concerns\FactoryHelpers;
 
 $factory->define(QuoteSetting::class, function (Faker $faker) {
     return [
-        'user_id'   => 1,
-        'active'    => 1,
+        'user_id' => 1,
+        'active' => 1,
     ];
 });
 

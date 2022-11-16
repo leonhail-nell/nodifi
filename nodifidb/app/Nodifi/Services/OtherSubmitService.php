@@ -15,7 +15,9 @@ use Illuminate\Validation\Rule;
 class OtherSubmitService extends Service
 {
     protected $name = 'other-submit';
+
     protected $allowedActions = ['update'];
+
     protected ?Application $application;
 
     protected function runService()
@@ -25,7 +27,7 @@ class OtherSubmitService extends Service
         // Use forceFill to modify the attributes that are not fillable without saving.
         $this->application->forceFill([
             'status' => ApplicationStatus::submitted(),
-            'stage'  => ApplicationStage::submittedToLender(),
+            'stage' => ApplicationStage::submittedToLender(),
             'submitted_to_lender_date' => now(),
             'target' => ApplicationTarget::other(),
         ])->save();

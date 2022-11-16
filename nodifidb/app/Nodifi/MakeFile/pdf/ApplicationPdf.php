@@ -103,7 +103,7 @@ class ApplicationPdf
         if (array_key_exists('test-mode', $request) && $request['test-mode'] == 1) {
             return [
                 'status' => 200,
-                'data'   => $pdfData,
+                'data' => $pdfData,
             ];
         }
 

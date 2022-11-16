@@ -1,7 +1,7 @@
 <?php
 
-use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\CommonHelpers;
+use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Kind;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\DB;
 class KindsTableSeeder extends Seeder
 {
     const DATA_PATH_WINDOWS = 'Database\Seeds\Data\Kinds';
+
     const DATA_PATH_LINUX = 'database/seeds/data/kinds';
 
     /**

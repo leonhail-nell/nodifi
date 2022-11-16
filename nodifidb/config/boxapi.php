@@ -12,11 +12,11 @@ return [
     |
     */
 
-    'au_client_id'     	=> env('BOX_AU_CLIENT_ID'),
-    'au_client_secret' 	=> env('BOX_AU_CLIENT_SECRET'),
-    'su_client_id'         => '',
-    'su_client_secret'     => '',
-    'redirect_uri'  	=> '',
+    'au_client_id' => env('BOX_AU_CLIENT_ID'),
+    'au_client_secret' => env('BOX_AU_CLIENT_SECRET'),
+    'su_client_id' => '',
+    'su_client_secret' => '',
+    'redirect_uri' => '',
 
     /*
     |--------------------------------------------------------------------------
@@ -29,7 +29,7 @@ return [
     |
     */
 
-    'enterprise_id' 	=> env('BOX_ENTERPRISE_ID'),
+    'enterprise_id' => env('BOX_ENTERPRISE_ID'),
 
     /*
     |--------------------------------------------------------------------------
@@ -42,8 +42,8 @@ return [
     |
     */
 
-    'app_user_name'     => env('BOX_APP_USER_NAME'),
-    'app_user_id'       => env('BOX_APP_USER_ID'),
+    'app_user_name' => env('BOX_APP_USER_NAME'),
+    'app_user_id' => env('BOX_APP_USER_ID'),
 
     /*
     |--------------------------------------------------------------------------
@@ -54,7 +54,7 @@ return [
     |
     */
 
-    'expiration'    	=> 60,
+    'expiration' => 60,
 
     /*
     |--------------------------------------------------------------------------
@@ -65,7 +65,7 @@ return [
     |
     */
 
-    'folder_id'        => env('BOX_FOLDER_ID'),
+    'folder_id' => env('BOX_FOLDER_ID'),
 
     /*
     |--------------------------------------------------------------------------
@@ -76,7 +76,7 @@ return [
     |
     */
 
-    'folder_limit'        => env('BOX_FOLDER_ITEM_LIMIT', '2000'),
+    'folder_limit' => env('BOX_FOLDER_ITEM_LIMIT', '2000'),
 
     /*
     |--------------------------------------------------------------------------
@@ -89,10 +89,10 @@ return [
     |
     */
 
-    'public_key_id'     => env('BOX_PUBLIC_KEY_ID'),
-    'private_key_file'  => base_path().'/box_private_key.pem',
-    'passphrase'        => env('BOX_PASSPHRASE'),
-    
+    'public_key_id' => env('BOX_PUBLIC_KEY_ID'),
+    'private_key_file' => base_path().'/box_private_key.pem',
+    'passphrase' => env('BOX_PASSPHRASE'),
+
     /*
     |--------------------------------------------------------------------------
     | Box Enabled
@@ -101,6 +101,6 @@ return [
     | Set box enabled
     |
     */
-    
-    'enabled'           => env('BOX_ENABLED',1)
+
+    'enabled' => env('BOX_ENABLED', 1),
 ];

@@ -18,17 +18,17 @@ class ThemesTableSeeder extends ThemeSeeder
     {
         return [
             [
-                'id'              => 1,
-                'name'            => 'Medezi A',
-                'slug'            => 'medezi-a',
+                'id' => 1,
+                'name' => 'Medezi A',
+                'slug' => 'medezi-a',
                 'organisation_id' => Organisation::slug('medezi'),
             ],
             [
-                'id'              => 2,
-                'name'            => 'Nodifi Default',
-                'slug'            => 'nodifi-default',
+                'id' => 2,
+                'name' => 'Nodifi Default',
+                'slug' => 'nodifi-default',
                 'organisation_id' => Organisation::slug('medezi'),
-            ]
+            ],
         ];
     }
 }

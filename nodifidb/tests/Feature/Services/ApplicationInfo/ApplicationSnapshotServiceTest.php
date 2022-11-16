@@ -3,7 +3,6 @@
 namespace Tests\Feature\Services\ApplicationInfo;
 
 use App\Nodifi\Enum\Kinds\Expense;
-use App\Nodifi\Enum\Kinds\Loan as LoanEnum;
 use Illuminate\Support\Arr;
 use Tests\Concerns\FactoryHelpers;
 
@@ -206,13 +205,13 @@ final class ApplicationSnapshotServiceTest extends ApplicationInfoServiceTest
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')
            ->states(
-                'grouped', 
-                'commercial-individual', 
+                'grouped',
+                'commercial-individual',
                 'app-summary')
             ->create();
 
         $application->loan()->update([
-            'kind_id' => $kind
+            'kind_id' => $kind,
         ]);
 
         $response = $this

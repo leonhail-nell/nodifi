@@ -19,7 +19,7 @@ use Throwable;
 
 class FlowCompleted extends SalesforcePush implements ShouldQueue
 {
-    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels, EmailData;
+    use Dispatchable, EmailData, InteractsWithQueue, Queueable, SerializesModels;
 
     /**
      * Execute the job.
@@ -29,32 +29,26 @@ class FlowCompleted extends SalesforcePush implements ShouldQueue
     public function handle()
     {
         try {
-            
             $salesforceData = $this->map();
 
             $sfOpportunity = $this->salesforce->fetchOpportunity($salesforceData);
 
-            if(!in_array(data_get($sfOpportunity,'0.StageName'), ['Closed Lost', 'Closed Won']) && $sfOpportunity){
-
-                $sfOpportunityId = data_get($sfOpportunity,'0.Id');
+            if (! in_array(data_get($sfOpportunity, '0.StageName'), ['Closed Lost', 'Closed Won']) && $sfOpportunity) {
+                $sfOpportunityId = data_get($sfOpportunity, '0.Id');
 
                 $salesforceData = Arr::except($salesforceData, ['StageName', 'Sub_Stage__c']);
 
                 $this->salesforce->updateSalesforceObj('Opportunity', array_merge(['Id' => $sfOpportunityId], $salesforceData), $this->application);
-
-            }else{
-
+            } else {
                 $sfOpportunityId = $this->salesforce->insertSalesforceObj('Opportunity', $salesforceData, $this->application);
             }
 
             $this->success($sfOpportunityId, 'Opportunity');
 
             event(new AppSubmitted($this->application, $this->auth, ['ip' => $this->ip, 'flow' => $this->flow, 'client' => $this->client]));
-
         } catch (Throwable $e) {
-
             $this->failed('Opportunity');
-            
+
             Log::error('Salesforce data push failed', [
                 'error' => $e->getMessage(),
                 'application' => $this->application->id,
@@ -77,5 +71,4 @@ class FlowCompleted extends SalesforcePush implements ShouldQueue
             'CloseDate' => Date::now()->toDateString(),
         ];
     }
-
 }

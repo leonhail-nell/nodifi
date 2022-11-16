@@ -18,8 +18,8 @@ use Tests\TenantedTestCase;
  */
 abstract class BaseTest extends TenantedTestCase
 {
-    use MakesJsonApiRequests;
     use FiltersJsonApiRequests;
+    use MakesJsonApiRequests;
 
     /** @var class-string[] */
     protected array $seeders = [

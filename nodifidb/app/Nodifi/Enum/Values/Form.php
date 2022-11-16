@@ -16,7 +16,6 @@ namespace App\Nodifi\Enum\Values;
  * @method static bool isDealercell(int|string $value = null)
  * @method static bool isCarBuyers(int|string $value = null)
  * @method static bool isLeadify(int|string $value = null)
- * 
  */
 class Form extends Value
 {

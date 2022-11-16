@@ -15,8 +15,9 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
 {
     use SocietyOne;
 
-    private $request;
     public string $endpoint = 'submit-application';
+
+    private $request;
 
     protected function runLender()
     {

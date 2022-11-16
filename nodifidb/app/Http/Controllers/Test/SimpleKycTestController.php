@@ -3,11 +3,10 @@
 namespace App\Http\Controllers\Test;
 
 use App\Http\Controllers\Controller;
-
 use App\Nodifi\SimpleKyc\Contracts\Client;
-use Illuminate\Support\Facades\App;
 use App\Nodifi\SimpleKyc\Resources\Application;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\App;
 
 class SimpleKycTestController extends Controller
 {
@@ -16,10 +15,12 @@ class SimpleKycTestController extends Controller
 
     // ABN
     const ABN_VALID = '33004422486';
+
     const ABN_INVALID = 'not-a-valid-abn';
 
     // ACN
     const ACN_VALID = '142682513';
+
     const ACN_INVALID = 'not-a-valid-acn';
 
     /**
@@ -33,24 +34,22 @@ class SimpleKycTestController extends Controller
 
         $appId = $request->app; // add 'app=...' in url query when targeting a specific app (e.g. to get app data)
 
-        $testResult;
-
         switch ($request->test) {
 
             case 1: $testResult = $this->testNewApplication($client, '1111-2222-3333-4444'); break; // pass
-            
+
             // ABN
 
             case 2: $testResult = $this->testValidAbn($client); break; // pass
             case 3: $testResult = $this->testInvalidAbn($client); break; // unresolved
             case 4: $testResult = $this->testInvalidAbnTryCatch($client); break; // pass
-            
+
             // ACN
-            
+
             case 5: $testResult = $this->testValidAcn($client); break; // pass
             case 6: $testResult = $this->testInvalidAcn($client); break; // unresolved
             case 7: $testResult = $this->testInvalidAcnTryCatch($client); break; // pass
-            
+
             //
 
             case 8: $testResult = $this->testGetApplications($client); break; // unresolved
@@ -60,8 +59,6 @@ class SimpleKycTestController extends Controller
             case 12: $testResult = $this->testGetApplicationDataTryCatch($client, $appId); break;  // pass (with t/c)
 
             case 13: $testResult = $this->testGetApplicationTreeServicesTryCatch($client, $appId); break;  // pass (with t/c)
-            
-            
 
         }
 
@@ -72,7 +69,7 @@ class SimpleKycTestController extends Controller
         }
     }
 
-    protected function testNewApplication($client, $id=null)
+    protected function testNewApplication($client, $id = null)
     {
         $application = new Application([
             'applicationId' => $id,
@@ -85,11 +82,8 @@ class SimpleKycTestController extends Controller
     }
 
     /**
-     *
-     * ABN
-     *
+     * ABN.
      */
-    
     protected function testValidAbn($client)
     {
         $application = $client->createApplication(
@@ -122,11 +116,8 @@ class SimpleKycTestController extends Controller
     }
 
     /**
-     *
-     * ACN
-     *
+     * ACN.
      */
-
     protected function testValidAcn($client)
     {
         $application = $client->createApplication(
@@ -158,12 +149,6 @@ class SimpleKycTestController extends Controller
         }
     }
 
-    /**
-     *
-     *
-     *
-     */
-
     protected function testGetApplications($client)
     {
         $response = $client->getApplications(now());
@@ -194,7 +179,7 @@ class SimpleKycTestController extends Controller
             $response = $client->getApplicationStatus(
                 Application::forId($id)
             );
-            
+
             if ($response->overallComplete()) {
                 return $response->operationalStatus;
             }
@@ -209,7 +194,7 @@ class SimpleKycTestController extends Controller
             $response = $client->getApplication(
                 Application::forId($id)
             );
-            
+
             if ($response->response === true) {
                 return $response->data;
             }
@@ -224,7 +209,7 @@ class SimpleKycTestController extends Controller
             $response = $client->getApplicationData(
                 Application::forId($id)
             );
-            
+
             if ($response->response === true) {
                 return $response->data;
             }
@@ -239,7 +224,7 @@ class SimpleKycTestController extends Controller
             $response = $client->getApplicationTreeServices(
                 Application::forId($id)
             );
-            
+
             if ($response->response === true) {
                 return $response->services;
             }

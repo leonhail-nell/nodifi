@@ -8,6 +8,6 @@ trait IsApplicationTypeConsumerIndividualNonBorrowingSpouseMethod
 {
     protected function isApplicationTypeConsumerIndividualNonBorrowingSpouse()
     {
-         return  in_array($this->app->primaryApplicant()->marital_status , [MaritalStatus::married()->value, MaritalStatus::deFacto()->value]);
+        return  in_array($this->app->primaryApplicant()->marital_status, [MaritalStatus::married()->value, MaritalStatus::deFacto()->value]);
     }
 }

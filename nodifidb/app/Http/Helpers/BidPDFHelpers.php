@@ -77,7 +77,7 @@ class BidPDFHelpers
         return $array;
     }
 
-    public static function getResourceHasPeopleParentParts(Application $application, string $resource, array $relationships) : Collection
+    public static function getResourceHasPeopleParentParts(Application $application, string $resource, array $relationships): Collection
     {
         return $application->{$resource}()
                     ->whereHas('people', fn ($query) => $query->has('parentParts'))

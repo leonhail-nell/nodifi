@@ -6,6 +6,16 @@ use Illuminate\Database\Eloquent\Model;
 
 class Quote extends Model
 {
+    // default `type`
+    const TYPE = 'quotes';
+
+    // foreign key name
+    protected const FOREIGN_KEY_NAME = 'quote_id';
+
+    public static $excludeFromSchemaAttributes = [
+        'quoteable_type',
+    ];
+
     protected $fillable = [
         'results',
     ];
@@ -16,21 +26,11 @@ class Quote extends Model
      * @var array
      */
     protected $casts = [
-        'id'             => 'integer',
-        'quoteable_id'   => 'integer',
+        'id' => 'integer',
+        'quoteable_id' => 'integer',
         'quoteable_type' => 'string',
-        'results'        => 'object',
+        'results' => 'object',
     ];
-
-    public static $excludeFromSchemaAttributes = [
-        'quoteable_type',
-    ];
-
-    // default `type`
-    const TYPE = 'quotes';
-
-    // foreign key name
-    protected const FOREIGN_KEY_NAME = 'quote_id';
 
     /*
      * ****************************************

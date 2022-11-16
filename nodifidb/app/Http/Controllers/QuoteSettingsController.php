@@ -24,7 +24,7 @@ class QuoteSettingsController extends JsonApiController
 
         $quoteService = new QuoteService([
             'resource' => 'quote-settings',
-            'record'   => $quoteSetting,
+            'record' => $quoteSetting,
         ]);
         $quoteService->run();
     }

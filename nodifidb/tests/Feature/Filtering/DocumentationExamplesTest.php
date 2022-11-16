@@ -17,8 +17,8 @@ use Tests\TenantedTestCase;
  */
 class DocumentationExamplesTest extends TenantedTestCase
 {
-    use MakesJsonApiRequests;
     use FiltersJsonApiRequests;
+    use MakesJsonApiRequests;
 
     protected function setUp(): void
     {

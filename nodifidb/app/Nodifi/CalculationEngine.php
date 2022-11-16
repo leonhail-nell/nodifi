@@ -10,6 +10,13 @@ use Illuminate\Support\Facades\Log;
 abstract class CalculationEngine
 {
     /**
+     * Status code constants. If adding more, copy them from here: https://www.restapitutorial.com/httpstatuscodes.html.
+     */
+    protected const STATUS_200 = '200 OK';
+
+    protected const STATUS_400 = '400 Bad Request';
+
+    /**
      * The resources that can be calculated by this calculation engine.
      *
      * @var array
@@ -17,12 +24,6 @@ abstract class CalculationEngine
     private static $calculableResources = [
         'applications',
     ];
-
-    /**
-     * Status code constants. If adding more, copy them from here: https://www.restapitutorial.com/httpstatuscodes.html.
-     */
-    protected const STATUS_200 = '200 OK';
-    protected const STATUS_400 = '400 Bad Request';
 
     // public accessors for statuses
 

@@ -72,22 +72,20 @@ class TermsAndCommitmentsTest extends TenantedTestCase
         array $expectedCommitedTerms,
         array $termSlugs,
         array $expectedResult
-    )
-    {
+    ) {
         $application = FactoryHelpers::factory('applications')->create();
 
         $groupSlugs = ['plenti-asset-submission', 'society-pl-submission',
             'now-pl-submission-individual', 'now-pl-submission-joint',
         ];
-        
+
         foreach ($groupSlugs as $slug) {
-            
             $terms = Term::forGroup($slug)->pluck('id');
-            
-            if($slug == 'now-pl-submission-joint'){
+
+            if ($slug == 'now-pl-submission-joint') {
                 $terms = Term::forGroup($slug)->pluck('id')->except([3, 5]);
             }
-             
+
             $this->withResourceType('commitments')
              ->doCreate($this->payload('lender-integrations/create-commitments', [
                     'applicationId' => $application->getKey(),
@@ -95,9 +93,9 @@ class TermsAndCommitmentsTest extends TenantedTestCase
              ]))
              ->assertStatus(201);
         }
-        
+
         $actualCommittedTerms = $application->getCommittedTermsFromGroupSlug($groupSlug);
-        
+
         $this->assertEquals(4, $application->commitments->count());
         $this->assertEqualsCanonicalizing($expectedCommitedTerms, $actualCommittedTerms->toArray());
         $this->assertEqualsCanonicalizing($expectedResult, LenderHelpers::getCommitmentTerms($actualCommittedTerms, $termSlugs));
@@ -136,13 +134,13 @@ class TermsAndCommitmentsTest extends TenantedTestCase
             [
                 'privacyDisclosureStatement' => 'society-privacy-disclosure-001',
                 'electronicCommunicationConsent' => 'society-privacy-disclosure-001',
-                'creditCheckConsent' => 'society-credit-check-001' 
+                'creditCheckConsent' => 'society-credit-check-001',
             ],
             [
                 'privacyDisclosureStatement' => true,
                 'electronicCommunicationConsent' => true,
-                'creditCheckConsent' => true
-            ]
+                'creditCheckConsent' => true,
+            ],
         ];
 
         yield 'Now Finance Individual' => [
@@ -176,10 +174,10 @@ class TermsAndCommitmentsTest extends TenantedTestCase
         yield 'Now Finance Joint' => [
             'now-pl-submission-joint',
             [
-                "now-accuracy-002",
-                "now-privacy-002",
-                "now-discretionary-expenses-002",     
-                "now-equifax-verification-exchange-002",
+                'now-accuracy-002',
+                'now-privacy-002',
+                'now-discretionary-expenses-002',
+                'now-equifax-verification-exchange-002',
             ],
             [
                 'access_seeker_authorisation' => 'now-access-002',

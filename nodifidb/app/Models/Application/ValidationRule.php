@@ -6,6 +6,9 @@ use Illuminate\Database\Eloquent\Model;
 
 class ValidationRule extends Model
 {
+    // foreign key name
+    protected const FOREIGN_KEY_NAME = 'validation_rule_id';
+
     public $incrementing = false;
 
     // No mass assignment.
@@ -13,21 +16,18 @@ class ValidationRule extends Model
 
     // The 'data' field is json data.
     protected $casts = [
-        'id'         => 'string',
-        'field_id'   => 'string',
-        'resource'   => 'string',
-        'strict'     => 'boolean',
-        'level'      => 'string',
-        'name'       => 'string',
-        'value'      => 'string',
-        'validator'  => 'string',
-        'data'       => 'array',
+        'id' => 'string',
+        'field_id' => 'string',
+        'resource' => 'string',
+        'strict' => 'boolean',
+        'level' => 'string',
+        'name' => 'string',
+        'value' => 'string',
+        'validator' => 'string',
+        'data' => 'array',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
     ];
-
-    // foreign key name
-    protected const FOREIGN_KEY_NAME = 'validation_rule_id';
 
     /*
      * ****************************************
@@ -39,8 +39,8 @@ class ValidationRule extends Model
     {
         return [
             'validations' => null,
-            'field'       => null,
-            'flows'       => null,
+            'field' => null,
+            'flows' => null,
         ];
     }
 

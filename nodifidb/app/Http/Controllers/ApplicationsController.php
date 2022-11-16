@@ -4,10 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Nodifi\Service;
 use App\Nodifi\Services\GenerateBidPdfService;
+use App\Nodifi\Services\InitStatusesService;
 use App\Nodifi\Services\LenderSubmitService;
 use App\Nodifi\Services\MappingService;
 use App\Nodifi\Services\QuoteService;
-use App\Nodifi\Services\InitStatusesService;
 
 class ApplicationsController extends JsonApiController
 {
@@ -18,7 +18,7 @@ class ApplicationsController extends JsonApiController
         Service::runMany([
             new InitStatusesService([
                 'application' => $application,
-                'request'     => $request->all()
+                'request' => $request->all(),
             ]),
             new GenerateBidPdfService($application),
         ]);
@@ -31,15 +31,15 @@ class ApplicationsController extends JsonApiController
         Service::runMany([
             new QuoteService([
                 'resource' => 'applications',
-                'record'   => $application,
+                'record' => $application,
             ]),
             new MappingService([
                 'resource' => 'applications',
-                'record'   => $application,
+                'record' => $application,
             ]),
             new LenderSubmitService([
                 'resource' => 'applications',
-                'record'   => $application,
+                'record' => $application,
             ]),
         ]);
     }

@@ -12,6 +12,7 @@ use CloudCreativity\LaravelJsonApi\Http\Requests\UpdateResource;
 class RequestResource
 {
     private $request;
+
     private $data = [];
 
     public function __construct($request)
@@ -94,19 +95,22 @@ class RequestResource
 
     public function requestMethodIsCreate()
     {
-        return $this->requestMethod() == "create";
+        return $this->requestMethod() == 'create';
     }
+
     public function requestMethodIsRead()
     {
-        return $this->requestMethod() == "read";
+        return $this->requestMethod() == 'read';
     }
+
     public function requestMethodIsUpdate()
     {
-        return $this->requestMethod() == "update";
+        return $this->requestMethod() == 'update';
     }
+
     public function requestMethodIsDelete()
     {
-        return $this->requestMethod() == "delete";
+        return $this->requestMethod() == 'delete';
     }
 
     public static function formatRelationshipAlias($alias)

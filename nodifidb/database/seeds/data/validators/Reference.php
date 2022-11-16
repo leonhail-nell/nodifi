@@ -64,7 +64,7 @@ return [
         'data' => [
             'if' => [
                 'function' => 'and',
-                'conditions' =>  [
+                'conditions' => [
                     [
                         'field' => 'kind.id',
                         'value' => ['6-2', '6-3', '6-4'],
@@ -101,7 +101,7 @@ return [
         'data' => [
             'if' => [
                 'function' => 'and',
-                'conditions' =>  [
+                'conditions' => [
                     [
                         'field' => 'kind.id',
                         'value' => ['6-2', '6-3', '6-4', '6-5'],
@@ -138,7 +138,7 @@ return [
         'data' => [
             'if' => [
                 'function' => 'and',
-                'conditions' =>  [
+                'conditions' => [
                     [
                         'field' => 'kind.id',
                         'value' => ['6-2'],
@@ -175,7 +175,7 @@ return [
         'data' => [
             'if' => [
                 'function' => 'and',
-                'conditions' =>  [
+                'conditions' => [
                     [
                         'field' => 'kind.id',
                         'value' => ['6-3'],

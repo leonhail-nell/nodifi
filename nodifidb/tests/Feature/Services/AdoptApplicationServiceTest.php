@@ -16,8 +16,8 @@ use Tests\TenantedTestCase;
  */
 class AdoptApplicationServiceTest extends TenantedTestCase
 {
-    use MocksGuzzle;
     use AuthenticatesApiUsers;
+    use MocksGuzzle;
 
     /** @test */
     public function it_can_adopt_an_ownerless_application()

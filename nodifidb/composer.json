@@ -102,9 +102,13 @@
         ],
         "check-style": "php-cs-fixer fix --dry-run --diff",
         "fix-style": "php-cs-fixer fix",
+        "test-fast": [
+            "Composer\\Config::disableProcessTimeout",
+            "php -d memory_limit=-1 vendor/bin/phpunit -c phpunit.example.xml --exclude-group FAM,Slow"
+        ],
         "test": [
             "Composer\\Config::disableProcessTimeout",
-            "vendor/bin/phpunit"
+            "php -d memory_limit=-1 vendor/bin/phpunit -c phpunit.example.xml"
         ],
         "test-chunk": [
             "Composer\\Config::disableProcessTimeout",

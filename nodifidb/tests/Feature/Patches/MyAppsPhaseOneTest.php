@@ -2,7 +2,6 @@
 
 namespace Tests\Feature\Patches;
 
-use App\Models\Application\AssisterSubmission;
 use App\Models\Application\Loan;
 use MyAppsPhaseOnePatch;
 use Tests\Concerns\FactoryHelpers;
@@ -73,14 +72,13 @@ class MyAppsPhaseOneTest extends TenantedTestCase
         /** @var \App\Models\Application\Loan $personal */
         $personal = FactoryHelpers::factory('loans')->create([
             'quoted_lender_selected' => 'Plenti',
-            'loan_type' => 'Unsecured'
+            'loan_type' => 'Unsecured',
         ]);
 
         /** @var \App\Models\Application\Loan $asset */
         $asset = FactoryHelpers::factory('loans')->states('with-application')->create([
-            'quoted_lender_selected' => 'Plenti'
+            'quoted_lender_selected' => 'Plenti',
         ]);
-
 
         $this->seed(MyAppsPhaseOnePatch::class);
 
@@ -109,7 +107,8 @@ class MyAppsPhaseOneTest extends TenantedTestCase
     /**
      * @test
      */
-    public function it_ignores_unrecognised_quoted_lender_selected_values() {
+    public function it_ignores_unrecognised_quoted_lender_selected_values()
+    {
         /** @var \App\Models\Application\Loan $loan */
         $loan = FactoryHelpers::factory('loans')->create([
             'quoted_lender_selected' => 'Some Unrecognised Lender',

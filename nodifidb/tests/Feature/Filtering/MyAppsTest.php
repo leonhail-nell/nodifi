@@ -11,8 +11,8 @@ use Tests\TenantedTestCase;
 
 class MyAppsTest extends TenantedTestCase
 {
-    use MakesJsonApiRequests;
     use FiltersJsonApiRequests;
+    use MakesJsonApiRequests;
 
     protected User $actor;
 

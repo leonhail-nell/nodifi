@@ -55,7 +55,7 @@ class EmailTesterController extends Controller
             $emailData = [
                 'to' => $to,
                 'subject' => 'This is just a test. Please ignore. ',
-                'body' =>  $bodyData,
+                'body' => $bodyData,
                 'template' => 'emails/templates/'.$bladeFile,
             ];
 
@@ -76,8 +76,8 @@ class EmailTesterController extends Controller
             'tenant' => $this->tenant,
             'url' => config('app.url'), // just using base url
             'applicant-details' => [
-                  'username'	=> 'test-user',
-                  'email' 	=> 'hello@something.com',
+                  'username' => 'test-user',
+                  'email' => 'hello@something.com',
             ],
             'guid' => '12345678-1234-1234-1234-1234567890ab',
             'token' => 'TOKEN-TOKEN-TOKEN-TOKEN-TOKEN-TOKEN',
@@ -90,8 +90,8 @@ class EmailTesterController extends Controller
             'tenant' => $this->tenant,
             'title' => 'Some Title',
             'user-details' => [
-                  'username'	=> 'test-user',
-                  'email' 	=> 'hello@something.com',
+                  'username' => 'test-user',
+                  'email' => 'hello@something.com',
             ],
         ];
     }
@@ -102,9 +102,9 @@ class EmailTesterController extends Controller
             'tenant' => $this->tenant,
             'title' => 'Some Title',
             'applicant-details' => [
-                  'name'	=> 'test-user',
-                  'email' 	=> 'hello@something.com',
-                  'phone' 	=> '0800008888',
+                  'name' => 'test-user',
+                  'email' => 'hello@something.com',
+                  'phone' => '0800008888',
             ],
         ];
     }

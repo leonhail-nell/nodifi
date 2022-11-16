@@ -3,8 +3,6 @@
 namespace App\JsonApi\V1\UserSettings;
 
 use App\JsonApi\V1\BaseAdapter;
-use Illuminate\Support\Facades\Log;
-
 
 class Adapter extends BaseAdapter
 {
@@ -21,5 +19,4 @@ class Adapter extends BaseAdapter
     {
         event(new \App\Events\UserSetting\Updated($resource));
     }
-
 }

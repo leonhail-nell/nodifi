@@ -9,7 +9,9 @@ class FLEX1_6477Seeder extends Seeder
     private $groups = [];
 
     private $usersClass;
+
     private $users = [];
+
     private $batchPrefix;
 
     /**
@@ -160,11 +162,11 @@ class FLEX1_6477Seeder extends Seeder
         $user->roles()->sync(['5-1']);
 
         $this->addUserSetting($user, [
-            'b2b'                                     => 1,
-            'can_submit_app_own'                      => 1,
-            'can_submit_app_others'                   => 0,
-            'can_select_app_owner_own'                => 1,
-            'can_select_app_owner_others'             => 0,
+            'b2b' => 1,
+            'can_submit_app_own' => 1,
+            'can_submit_app_others' => 0,
+            'can_select_app_owner_own' => 1,
+            'can_select_app_owner_others' => 0,
             'attach_to_users_on_applications_created' => 0,
             'attach_to_users_on_applications_updated' => 0,
         ]);
@@ -183,11 +185,11 @@ class FLEX1_6477Seeder extends Seeder
         $user->roles()->sync(['5-1', '4-4']);
 
         $this->addUserSetting($user, [
-            'b2b'                                     => 1,
-            'can_submit_app_own'                      => 0,
-            'can_submit_app_others'                   => 1,
-            'can_select_app_owner_own'                => 0,
-            'can_select_app_owner_others'             => 1,
+            'b2b' => 1,
+            'can_submit_app_own' => 0,
+            'can_submit_app_others' => 1,
+            'can_select_app_owner_own' => 0,
+            'can_select_app_owner_others' => 1,
             'attach_to_users_on_applications_created' => 1,
             'attach_to_users_on_applications_updated' => 1,
         ]);
@@ -206,11 +208,11 @@ class FLEX1_6477Seeder extends Seeder
         $user->roles()->sync(['5-1', '4-4']);
 
         $this->addUserSetting($user, [
-            'b2b'                                     => 1,
-            'can_submit_app_own'                      => 1,
-            'can_submit_app_others'                   => 1,
-            'can_select_app_owner_own'                => 1,
-            'can_select_app_owner_others'             => 1,
+            'b2b' => 1,
+            'can_submit_app_own' => 1,
+            'can_submit_app_others' => 1,
+            'can_select_app_owner_own' => 1,
+            'can_select_app_owner_others' => 1,
             'attach_to_users_on_applications_created' => 1,
             'attach_to_users_on_applications_updated' => 1,
         ]);
@@ -229,11 +231,11 @@ class FLEX1_6477Seeder extends Seeder
         $user->roles()->sync(['5-1', '4-1']);
 
         $this->addUserSetting($user, [
-            'b2b'                                     => 1,
-            'can_submit_app_own'                      => 0,
-            'can_submit_app_others'                   => 0,
-            'can_select_app_owner_own'                => 1,
-            'can_select_app_owner_others'             => 1,
+            'b2b' => 1,
+            'can_submit_app_own' => 0,
+            'can_submit_app_others' => 0,
+            'can_select_app_owner_own' => 1,
+            'can_select_app_owner_others' => 1,
             'attach_to_users_on_applications_created' => 1,
             'attach_to_users_on_applications_updated' => 1,
         ]);
@@ -252,11 +254,11 @@ class FLEX1_6477Seeder extends Seeder
         $user->roles()->sync(['5-1', '2-1']);
 
         $this->addUserSetting($user, [
-            'b2b'                                     => 1,
-            'can_submit_app_own'                      => 0,
-            'can_submit_app_others'                   => 0,
-            'can_select_app_owner_own'                => 1,
-            'can_select_app_owner_others'             => 1,
+            'b2b' => 1,
+            'can_submit_app_own' => 0,
+            'can_submit_app_others' => 0,
+            'can_select_app_owner_own' => 1,
+            'can_select_app_owner_others' => 1,
             'attach_to_users_on_applications_created' => 1,
             'attach_to_users_on_applications_updated' => 1,
         ]);
@@ -268,7 +270,7 @@ class FLEX1_6477Seeder extends Seeder
     {
         $user->userSetting()->updateOrCreate(
             [
-                'settingable_id'   => $user->id,
+                'settingable_id' => $user->id,
                 'settingable_type' => 'users',
             ], $data
         );

@@ -11,33 +11,33 @@ class Schema extends BaseSchema
     public function getRelationships($resource, $isPrimary, array $includeRelationships)
     {
         return $this->formatRelationships($resource, [
-            'addresses'   => [],
-            'assets'      => [],
-            'bid'         => [],
+            'addresses' => [],
+            'assets' => [],
+            'bid' => [],
             'bid-lenders' => [],
-            'box'         => [],
-            'businesses'  => [],
+            'box' => [],
+            'businesses' => [],
             'calculation' => [
                 self::DATA => function () use ($resource) {
                     return $resource->calculation()->first();
                 },
             ],
-            'expenses'    => [],
-            'group'       => [],
-            'incomes'     => [],
-            'leads'       => [],
+            'expenses' => [],
+            'group' => [],
+            'incomes' => [],
+            'leads' => [],
             'liabilities' => [],
-            'loan'        => [],
+            'loan' => [],
             'occupancies' => [],
-            'people'      => [],
-            'purchases'   => [],
-            'references'  => [],
-            'sub'         => [],
-            'owner'       => [],
-            'users'       => 'exclude',
+            'people' => [],
+            'purchases' => [],
+            'references' => [],
+            'sub' => [],
+            'owner' => [],
+            'users' => 'exclude',
             'flow-statuses' => [],
             'step-statuses' => [],
-            'parts'         => [],
+            'parts' => [],
             'validations' => 'exclude',
             'quote' => [
                 self::DATA => function () use ($resource) {
@@ -45,11 +45,11 @@ class Schema extends BaseSchema
                 },
             ],
             'mapping-results' => 'exclude',
-            'file-notes'      => [],
-            'commitments'     => [],
-            'event-logs'      => 'exclude',
+            'file-notes' => [],
+            'commitments' => [],
+            'event-logs' => 'exclude',
             'assister-submissions' => [],
-            'lender-submissions'   =>  [
+            'lender-submissions' => [
                 self::DATA => function () use ($resource) {
                     return $resource->lenderSubmissions()->get();
                 },

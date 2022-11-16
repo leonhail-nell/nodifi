@@ -7,13 +7,6 @@ use Illuminate\Database\Eloquent\Model;
 class PasswordReset extends Model
 {
     /**
-     * The table associated with the model.
-     *
-     * @var string
-     */
-    protected $table = 'password_resets';
-
-    /**
      * Primary key is non-autoincrementing.
      *
      * @var bool
@@ -28,13 +21,20 @@ class PasswordReset extends Model
     public $timestamps = false;
 
     /**
+     * The table associated with the model.
+     *
+     * @var string
+     */
+    protected $table = 'password_resets';
+
+    /**
      * The attributes that should be cast to native types.
      *
      * @var array
      */
     protected $casts = [
-    'email'=>'string',
-    'token'=>'string',
-    'created_at'=>'datetime',
+    'email' => 'string',
+    'token' => 'string',
+    'created_at' => 'datetime',
   ];
 }

@@ -6,6 +6,15 @@ use Illuminate\Database\Eloquent\Model;
 
 class Income extends Model
 {
+    // foreign key name
+    protected const FOREIGN_KEY_NAME = 'income_id';
+
+    // default `type`
+    public $type = 'incomes';
+
+    // base `route`
+    public $baseRoute = 'incomes';
+
     protected $fillable = [
         'kind_id',
         'abn',
@@ -51,7 +60,7 @@ class Income extends Model
         'lender_plenti_industry',
         'lender_plenti_occupation',
         'lender_now_finance_partner_employed',
-        'lender_society_one_occupation'
+        'lender_society_one_occupation',
     ];
 
     /**
@@ -67,62 +76,55 @@ class Income extends Model
      * @var array
      */
     protected $casts = [
-        'id'                                => 'integer',
-        'kind_id'                           => 'string',
-        'abn'                               => 'string',
-        'additional_notes'                  => 'string',
-        'benefit_amount'                    => 'double',
-        'bonus_monthly_net'                 => 'double',
-        'business_name'                     => 'string',
-        'commission_monthly_net'            => 'double',
-        'contact_person_direct_mobile'      => 'string',
-        'employment_contact_phone'          => 'string',
-        'depreciation'                      => 'double',
-        'employer_name'                     => 'string',
-        'employment_contact_person'         => 'string',
-        'employment_job_status'             => 'string',
-        'employment_on_probation'           => 'string',
-        'end_date'                          => 'datetime:Y-m-d',
-        'gross_annual_income'               => 'double',
-        'income_additional_comments'        => 'string',
-        'income_period'                     => 'string',
-        'income_situation'                  => 'string',
-        'situation_casual_under_20_hours'   => 'string',
-        'income_verification_method'        => 'string',
-        'investment_income'                 => 'double',
-        'job_title'                         => 'string',
-        'nature_of_business'                => 'string',
-        'net_income'                        => 'double',
-        'net_monthly_amount'                => 'double',
-        'net_standard_pay'                  => 'double',
-        'no_income_reason'                  => 'string',
-        'other_benefit_description'         => 'string',
-        'overtime_pay_monthly_net'          => 'double',
-        'profit_before_tax_annual'          => 'double',
-        'reporting_period'                  => 'string',
-        'revenue'                           => 'double',
-        'same_industry'                     => 'string',
+        'id' => 'integer',
+        'kind_id' => 'string',
+        'abn' => 'string',
+        'additional_notes' => 'string',
+        'benefit_amount' => 'double',
+        'bonus_monthly_net' => 'double',
+        'business_name' => 'string',
+        'commission_monthly_net' => 'double',
+        'contact_person_direct_mobile' => 'string',
+        'employment_contact_phone' => 'string',
+        'depreciation' => 'double',
+        'employer_name' => 'string',
+        'employment_contact_person' => 'string',
+        'employment_job_status' => 'string',
+        'employment_on_probation' => 'string',
+        'end_date' => 'datetime:Y-m-d',
+        'gross_annual_income' => 'double',
+        'income_additional_comments' => 'string',
+        'income_period' => 'string',
+        'income_situation' => 'string',
+        'situation_casual_under_20_hours' => 'string',
+        'income_verification_method' => 'string',
+        'investment_income' => 'double',
+        'job_title' => 'string',
+        'nature_of_business' => 'string',
+        'net_income' => 'double',
+        'net_monthly_amount' => 'double',
+        'net_standard_pay' => 'double',
+        'no_income_reason' => 'string',
+        'other_benefit_description' => 'string',
+        'overtime_pay_monthly_net' => 'double',
+        'profit_before_tax_annual' => 'double',
+        'reporting_period' => 'string',
+        'revenue' => 'double',
+        'same_industry' => 'string',
         'self_employed_date_registered_abn' => 'datetime:Y-m-d',
         'self_employed_date_registered_gst' => 'datetime:Y-m-d',
-        'self_employed_gst_registered'      => 'string',
-        'start_date'                        => 'datetime:Y-m-d',
-        'estimated_term_in_months'          => 'integer',
-        'estimated_gap_before_in_weeks'     => 'integer',
-        'work_allowance_net_monthly'        => 'double',
-        'lender_plenti_industry'            => 'string',
-        'lender_plenti_occupation'          => 'string',
+        'self_employed_gst_registered' => 'string',
+        'start_date' => 'datetime:Y-m-d',
+        'estimated_term_in_months' => 'integer',
+        'estimated_gap_before_in_weeks' => 'integer',
+        'work_allowance_net_monthly' => 'double',
+        'lender_plenti_industry' => 'string',
+        'lender_plenti_occupation' => 'string',
         'lender_now_finance_partner_employed' => 'string',
-        'lender_society_one_occupation'     => 'string',
-        'created_at'                        => 'datetime',
-        'updated_at'                        => 'datetime',
+        'lender_society_one_occupation' => 'string',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
     ];
-
-    // default `type`
-    public $type = 'incomes';
-    // base `route`
-    public $baseRoute = 'incomes';
-    // foreign key name
-    protected const FOREIGN_KEY_NAME = 'income_id';
 
     /*
      * ****************************************
@@ -134,12 +136,12 @@ class Income extends Model
     {
         return [
             'application' => null,
-            'businesses'  => null,
-            'people'      => null,
-            'address'     => null,
-            'assets'      => null,
-            'kind'        => null,
-            'validations' => null
+            'businesses' => null,
+            'people' => null,
+            'address' => null,
+            'assets' => null,
+            'kind' => null,
+            'validations' => null,
 
         ];
     }

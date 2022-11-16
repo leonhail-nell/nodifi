@@ -18,21 +18,21 @@ class ThemesTableSeeder extends ThemeSeeder
     {
         return [
             [
-                'id'              => 1,
-                'name'            => 'Loan Market A',
-                'slug'            => 'loan-market-a',
+                'id' => 1,
+                'name' => 'Loan Market A',
+                'slug' => 'loan-market-a',
                 'organisation_id' => Organisation::slug('choice'),
             ],
             [
-                'id'              => 2,
-                'name'            => 'Nodifi Default',
-                'slug'            => 'nodifi-default',
+                'id' => 2,
+                'name' => 'Nodifi Default',
+                'slug' => 'nodifi-default',
                 'organisation_id' => Organisation::slug('choice'),
             ],
             [
-                'id'              => 3,
-                'name'            => 'Choice A',
-                'slug'            => 'choice-a',
+                'id' => 3,
+                'name' => 'Choice A',
+                'slug' => 'choice-a',
                 'organisation_id' => Organisation::slug('choice'),
             ],
         ];

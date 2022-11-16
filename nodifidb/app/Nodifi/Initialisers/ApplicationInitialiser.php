@@ -170,7 +170,7 @@ abstract class ApplicationInitialiser
     /**
      * Logic to carry out after the application created event is fired.
      */
-    protected function afterCreated():void
+    protected function afterCreated(): void
     {
         if (! empty($this->assisterSub)) {
             $this

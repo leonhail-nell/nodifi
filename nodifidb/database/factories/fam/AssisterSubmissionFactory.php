@@ -32,7 +32,7 @@ $factory->state(AssisterSubmission::class, 'active', function (Faker $faker) {
 $factory->state(AssisterSubmission::class, 'set-sf-opportunity-id', function (Faker $faker) {
     return [
         'external_data' => [
-            'sf-opportunity' => 'alreadyset'
+            'sf-opportunity' => 'alreadyset',
         ],
     ];
 });

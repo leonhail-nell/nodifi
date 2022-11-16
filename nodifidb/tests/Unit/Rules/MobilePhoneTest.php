@@ -18,10 +18,9 @@ class MobilePhoneTest extends TestsTestCase
             $passes,
             Validator::make(['mobile-phone' => $mobile], ['mobile-phone' => new MobilePhone])->passes()
         );
-
     }
 
-    public function mobilePhoneProvider() : array
+    public function mobilePhoneProvider(): array
     {
         return [
             'Too short' => ['048437149', false],

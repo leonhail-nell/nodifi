@@ -10,6 +10,7 @@ use InvalidArgumentException;
 class AppTemplateService extends Service
 {
     const TEMPLATE_PATH_WINDOWS = '\App\Http\Templates\\';
+
     const TEMPLATE_PATH_LINUX = '/app/Http/Templates/';
 
     protected $name = 'template';

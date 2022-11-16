@@ -6,6 +6,16 @@ use Illuminate\Database\Eloquent\Model;
 
 class Permission extends Model
 {
+    public const HTTP_METHOD_ACTIONS = [
+        'post' => 'create',
+        'get' => 'read',
+        'patch' => 'update',
+        'delete' => 'delete',
+    ];
+
+    // foreign key name
+    protected const FOREIGN_KEY_NAME = 'permission_id';
+
     public $incrementing = false;
 
     protected $fillable = [
@@ -27,23 +37,13 @@ class Permission extends Model
      * @var array
      */
     protected $casts = [
-        'id'         => 'string',
-        'resource'   => 'string',
-        'action'     => 'string',
-        'level'      => 'string',
+        'id' => 'string',
+        'resource' => 'string',
+        'action' => 'string',
+        'level' => 'string',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
     ];
-
-    public const HTTP_METHOD_ACTIONS = [
-        'post'   => 'create',
-        'get'    => 'read',
-        'patch'  => 'update',
-        'delete' => 'delete',
-    ];
-
-    // foreign key name
-    protected const FOREIGN_KEY_NAME = 'permission_id';
 
     /*
      * ****************************************

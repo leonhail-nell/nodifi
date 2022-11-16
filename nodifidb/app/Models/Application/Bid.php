@@ -8,6 +8,9 @@ use League\Flysystem\AwsS3v3\AwsS3Adapter;
 
 class Bid extends Model
 {
+    // foreign key name
+    protected const FOREIGN_KEY_NAME = 'bid_id';
+
     protected $fillable = [
         'guid',
         'recommendation_cost',
@@ -39,36 +42,33 @@ class Bid extends Model
      * @var array
      */
     protected $casts = [
-        'id'                                     => 'integer',
-        'guid'                                   => 'string',
-        'application_id'                         => 'integer',
-        'recommendation_cost'                    => 'string',
-        'recommendation_priorities'              => 'string',
-        'recommendation_needs_objectives'        => 'string',
-        'recommendation_circumstances'           => 'string',
-        'recommendation_other'                   => 'string',
-        'alternative_summary'                    => 'string',
-        'client_lender_preference'               => 'string',
-        'why_this_lender'                        => 'string',
-        'client_budgeted_monthly_repayment'      => 'integer',
-        'client_additional_payments'             => 'string',
-        'client_settlement'                      => 'string',
-        'customer_priorities_ratings'            => 'string',
-        'other_priorities'                       => 'string',
-        'referral_partner_name'                  => 'string',
-        'referral_fee_estimate'                  => 'decimal:2',
-        'client_found_asset'                     => 'integer',
-        'asset_preference_type'                  => 'string',
-        'file_url'                               => 'string',
-        'tmd_client_fit'                         => 'string',
-        'tmd_client_recommendation_reason'       => 'string',
+        'id' => 'integer',
+        'guid' => 'string',
+        'application_id' => 'integer',
+        'recommendation_cost' => 'string',
+        'recommendation_priorities' => 'string',
+        'recommendation_needs_objectives' => 'string',
+        'recommendation_circumstances' => 'string',
+        'recommendation_other' => 'string',
+        'alternative_summary' => 'string',
+        'client_lender_preference' => 'string',
+        'why_this_lender' => 'string',
+        'client_budgeted_monthly_repayment' => 'integer',
+        'client_additional_payments' => 'string',
+        'client_settlement' => 'string',
+        'customer_priorities_ratings' => 'string',
+        'other_priorities' => 'string',
+        'referral_partner_name' => 'string',
+        'referral_fee_estimate' => 'decimal:2',
+        'client_found_asset' => 'integer',
+        'asset_preference_type' => 'string',
+        'file_url' => 'string',
+        'tmd_client_fit' => 'string',
+        'tmd_client_recommendation_reason' => 'string',
         'tmd_client_recommendation_reason_other' => 'string',
-        'created_at'                             => 'datetime',
-        'updated_at'                             => 'datetime',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
     ];
-
-    // foreign key name
-    protected const FOREIGN_KEY_NAME = 'bid_id';
 
     /*
      * ****************************************
@@ -80,7 +80,7 @@ class Bid extends Model
     {
         return [
             'application' => null,
-            'bidLenders'  => 'bid-lenders',
+            'bidLenders' => 'bid-lenders',
             'validations' => null,
         ];
     }

@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class Field extends Model
 {
+    protected const FOREIGN_KEY_NAME = 'field_id';
+
     public $incrementing = false;
 
     protected $keyType = 'string';
@@ -18,15 +20,13 @@ class Field extends Model
     ];
 
     protected $casts = [
-        'id'         	=> 'string',
-        'resource'	    => 'string',
-        'name'       	=> 'string',
-        'label'       	=> 'string',
-        'created_at' 	=> 'datetime',
-        'updated_at' 	=> 'datetime',
+        'id' => 'string',
+        'resource' => 'string',
+        'name' => 'string',
+        'label' => 'string',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
     ];
-
-    protected const FOREIGN_KEY_NAME = 'field_id';
 
     /*
      * ****************************************
@@ -37,9 +37,9 @@ class Field extends Model
     public function getRelated()
     {
         return [
-            'validations'      => null,
-            'validationRules'  => 'validation-rules',
-            'flows'            => null,
+            'validations' => null,
+            'validationRules' => 'validation-rules',
+            'flows' => null,
         ];
     }
 

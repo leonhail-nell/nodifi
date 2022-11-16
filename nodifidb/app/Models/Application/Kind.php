@@ -7,7 +7,16 @@ use Illuminate\Database\Eloquent\Model;
 
 class Kind extends Model
 {
+    // foreign key name
+    protected const FOREIGN_KEY_NAME = 'kind_id';
+
     public $incrementing = false;
+
+    // default `type`
+    public $type = 'kinds';
+
+    // base `route`
+    public $baseRoute = 'kinds';
 
     protected $fillable = [
         'name',
@@ -28,22 +37,14 @@ class Kind extends Model
      * @var array
      */
     protected $casts = [
-        'id'             => 'string',
-        'name'           => 'string',
-        'resource'       => 'string',
+        'id' => 'string',
+        'name' => 'string',
+        'resource' => 'string',
         'parent_kind_id' => 'string',
         'deactivated_at' => 'datetime',
-        'created_at'     => 'datetime',
-        'updated_at'     => 'datetime',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
     ];
-
-    // default `type`
-    public $type = 'kinds';
-    // base `route`
-    public $baseRoute = 'kinds';
-
-    // foreign key name
-    protected const FOREIGN_KEY_NAME = 'kind_id';
 
     /*
      * ****************************************
@@ -54,18 +55,18 @@ class Kind extends Model
     public function getRelated()
     {
         return [
-            'loans'       => null,
-            'people'      => null,
-            'businesses'  => null,
-            'purchases'   => null,
-            'assets'      => null,
+            'loans' => null,
+            'people' => null,
+            'businesses' => null,
+            'purchases' => null,
+            'assets' => null,
             'liabilities' => null,
-            'incomes'     => null,
-            'expenses'    => null,
-            'references'  => null,
-            'parts'  	  => null,
-            'parent'      => null,
-            'children'    => null,
+            'incomes' => null,
+            'expenses' => null,
+            'references' => null,
+            'parts' => null,
+            'parent' => null,
+            'children' => null,
         ];
     }
 

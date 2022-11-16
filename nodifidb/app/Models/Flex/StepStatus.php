@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class StepStatus extends FlexModel
 {
+    protected const FOREIGN_KEY_NAME = 'step_status_id';
+
     /**
      * The table associated with the model.
      *
@@ -18,23 +20,21 @@ class StepStatus extends FlexModel
     ];
 
     protected $casts = [
-        'id'                       => 'integer',
-        'flow_status_id'           => 'integer',
-        'step_id'                  => 'integer',
-        'value'                    => 'string',
-        'included'                 => 'integer',
-        'enabled'                  => 'integer',
-        'created_at'               => 'datetime',
-        'updated_at'               => 'datetime',
+        'id' => 'integer',
+        'flow_status_id' => 'integer',
+        'step_id' => 'integer',
+        'value' => 'string',
+        'included' => 'integer',
+        'enabled' => 'integer',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
     ];
 
     // default values
     protected $attributes = [
         'included' => 1,
-        'enabled'  => 1,
+        'enabled' => 1,
     ];
-
-    protected const FOREIGN_KEY_NAME = 'step_status_id';
 
     public static function foreignKeyName()
     {
@@ -50,8 +50,8 @@ class StepStatus extends FlexModel
     public function getRelated()
     {
         return [
-            'flowStatus'  => 'flow-status',
-            'step'        => null,
+            'flowStatus' => 'flow-status',
+            'step' => null,
             // 'flow'        => null,
             // 'application' => null,
         ];

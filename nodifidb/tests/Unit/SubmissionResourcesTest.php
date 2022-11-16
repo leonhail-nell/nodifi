@@ -2,20 +2,20 @@
 
 namespace Tests\Unit;
 
-use Tests\TenantedTestCase;
-use Tests\Concerns\YieldsResources;
 use Tests\Concerns\FactoryHelpers;
-use App\Http\Helpers\JsonApi\Resources;
+use Tests\Concerns\YieldsResources;
+use Tests\TenantedTestCase;
 
 class SubmissionResourcesTest extends TenantedTestCase
 {
     use YieldsResources;
+
     /**
      * @test
      * @dataProvider famSubmissionResourceProvider
      */
-    public function it_can_update_a_single_property_in_external_data(?string $submissionResource) {
-        
+    public function it_can_update_a_single_property_in_external_data(?string $submissionResource)
+    {
         $submission = FactoryHelpers::factory($submissionResource)->create([
             'external_data' => [
                 'test' => '123',
@@ -39,8 +39,8 @@ class SubmissionResourcesTest extends TenantedTestCase
      * @test
      * @dataProvider famSubmissionResourceProvider
      */
-    public function it_can_update_a_single_property_in_nested_object_in_external_data(?string $submissionResource) {
-        
+    public function it_can_update_a_single_property_in_nested_object_in_external_data(?string $submissionResource)
+    {
         $submission = FactoryHelpers::factory($submissionResource)->create([
             'external_data' => [
                 'apple' => [
@@ -83,7 +83,7 @@ class SubmissionResourcesTest extends TenantedTestCase
 
         $this->assertJson($submission->getOriginal('external_data'));
     }
-    
+
     /**
      * @test
      * @dataProvider famSubmissionResourceProvider
@@ -96,14 +96,14 @@ class SubmissionResourcesTest extends TenantedTestCase
                 'hello' => 'world',
             ],
         ]);
-        
+
         $submission->update([
             'external_data' => null,
         ]);
-        
+
         $this->assertNull($submission->external_data);
     }
-    
+
     /**
      * @test
      * @dataProvider famSubmissionResourceProvider
@@ -119,7 +119,7 @@ class SubmissionResourcesTest extends TenantedTestCase
                 'banana' => 'yellow',
             ],
         ]);
-        
+
         $submission->update([
             'external_data' => [
                 'apple' => [
@@ -127,7 +127,7 @@ class SubmissionResourcesTest extends TenantedTestCase
                 ],
             ],
         ]);
-        
+
         $this->assertSame([
             'apple' => [
                 'taste' => null,

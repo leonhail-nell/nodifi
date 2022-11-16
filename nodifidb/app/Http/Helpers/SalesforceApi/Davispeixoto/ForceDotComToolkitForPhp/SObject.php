@@ -34,6 +34,7 @@ use stdClass;
 class SObject
 {
     public $type;
+
     public $fields;
 
     //	public $sobject;

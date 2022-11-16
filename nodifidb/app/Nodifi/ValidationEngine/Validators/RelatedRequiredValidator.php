@@ -2,8 +2,6 @@
 
 namespace App\Nodifi\ValidationEngine\Validators;
 
-use Log;
-
 /**
  * This validator checks if resource has a particular related record based on the the resource, min and max constraints.
  *
@@ -12,10 +10,15 @@ use Log;
 class RelatedRequiredValidator extends Validator
 {
     protected $data;
+
     protected $resource;
+
     protected $related;
+
     protected $relationship;
+
     protected $min;
+
     protected $max;
 
     public function validate($record, $validation_rule): bool

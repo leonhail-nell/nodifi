@@ -8,7 +8,9 @@ use Illuminate\Support\Str;
 class AdapterHelpers
 {
     const FILTERING_ENCLOSURE = ['[', ']'];
+
     const CONDITIONAL_OPERATORS = ['<=', '>=', '>', '<', '!', '%'];
+
     const OPERATOR_ALIASES = [
         '!' => '!=',
         '%' => 'like',
@@ -23,6 +25,7 @@ class AdapterHelpers
      * * source: https://helpcenter.veeam.com/docs/backup/rest/query_and_or.html?ver=100
      */
     const LOGICAL_OPERATORS = [',', ';'];
+
     const LOGICAL_OPERATORS_REGEX = '/(,|;)/';
 
     private static $fields;

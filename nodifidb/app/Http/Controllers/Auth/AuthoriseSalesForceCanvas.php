@@ -20,11 +20,11 @@ use Illuminate\Validation\Rule;
 
 class AuthoriseSalesForceCanvas extends Controller
 {
+    use AuthorizesRequests;
+
     public const REDIRECT_FLOW_MY_APP = 'my-app';
 
     public const REDIRECT_FLOW_SNAPSHOT = 'snapshot';
-
-    use AuthorizesRequests;
 
     protected Application $application;
 

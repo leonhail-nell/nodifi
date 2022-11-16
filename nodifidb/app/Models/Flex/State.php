@@ -4,6 +4,8 @@ namespace App\Models\Flex;
 
 class State extends FlexModel
 {
+    protected const FOREIGN_KEY_NAME = 'state_id';
+
     /**
      * The table associated with the model.
      *
@@ -19,14 +21,12 @@ class State extends FlexModel
     protected $fillable = [];
 
     protected $casts = [
-        'id'            => 'integer',
-        'step_id'       => 'integer',
+        'id' => 'integer',
+        'step_id' => 'integer',
         'state_type_id' => 'integer',
-        'created_at'    => 'datetime',
-        'updated_at'    => 'datetime',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
     ];
-
-    protected const FOREIGN_KEY_NAME = 'state_id';
 
     public static function foreignKeyName()
     {
@@ -42,7 +42,7 @@ class State extends FlexModel
     public function getRelated()
     {
         return [
-            'step'      => null,
+            'step' => null,
             'stateType' => 'state-type',
         ];
     }

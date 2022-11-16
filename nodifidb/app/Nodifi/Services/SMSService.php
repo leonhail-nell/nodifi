@@ -10,12 +10,13 @@ use App\Nodifi\Service;
 
 class SMSService extends Service
 {
+    const SENDER = 'Nodifi';
+
     protected $name = 'send-sms';
 
     private $applicantName;
-    private $applicantPhone;
 
-    const SENDER = 'Nodifi';
+    private $applicantPhone;
 
     public function runService()
     {
@@ -32,12 +33,12 @@ class SMSService extends Service
         //* send sms magic
 
         $this->params = [
-            'sms_text'      =>  "Hi {$this->applicantName},
+            'sms_text' => "Hi {$this->applicantName},
                                 Thank you for your enquiry for finance through Price My Car. 
                                 Please click this link to get your quote: xxxxxxxx. 
                                 OnlineLoans Team",
-            'mobile_number' =>  $this->applicantPhone,
-            'sender_id'     =>  self::SENDER,
+            'mobile_number' => $this->applicantPhone,
+            'sender_id' => self::SENDER,
         ];
 
         $response = SmsSender::send($this->params);

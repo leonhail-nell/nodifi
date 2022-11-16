@@ -2,7 +2,6 @@
 
 namespace Tests\Feature\Api\Contracts\Services;
 
-use App\Nodifi\Enum\Kinds\Loan as LoanEnum;
 use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
@@ -52,13 +51,13 @@ class ApplicationSnapshotServiceTest extends TenantedTestCase
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')
             ->states(
-                'grouped', 
-                'commercial-individual', 
+                'grouped',
+                'commercial-individual',
                 'app-summary')
             ->create();
 
         $application->loan()->update([
-            'kind_id' => $kind
+            'kind_id' => $kind,
         ]);
 
         $this
@@ -69,7 +68,6 @@ class ApplicationSnapshotServiceTest extends TenantedTestCase
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()
             ->assertJsonSchema('schemas/services/application-snapshot-commercial-individual-sole-trader.json');
-            
     }
 
     public function commercialAppTypeProvider()

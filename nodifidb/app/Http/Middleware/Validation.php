@@ -30,6 +30,5 @@ class Validation
                 'models.validate' => $request->input('validate'), // # sets type of validate (app/whole application or this/record)
             ]);
         }
-
     }
 }

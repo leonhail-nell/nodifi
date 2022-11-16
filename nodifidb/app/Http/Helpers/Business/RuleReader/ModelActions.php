@@ -9,12 +9,18 @@ use Illuminate\Support\Facades\Config;
 class ModelActions
 {
     protected $actor;
+
     protected $target;
+
     protected $ruleBag;
+
     protected $actorFields;
+
     protected $referenceFields;
+
     //
     protected $attributes;
+
     protected $relationships;
 
     public function init($ruleBag = [], Model $actor)

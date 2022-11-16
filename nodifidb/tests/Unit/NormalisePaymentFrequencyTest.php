@@ -2,8 +2,8 @@
 
 namespace Tests\Unit;
 
-use App\Nodifi\Support\NormalisePaymentFrequency;
 use App\Nodifi\Enum\Values\Frequency;
+use App\Nodifi\Support\NormalisePaymentFrequency;
 use Tests\TestCase;
 
 class NormalisePaymentFrequencyTest extends TestCase

@@ -14,8 +14,8 @@ use Tests\TenantedTestCase;
  */
 class QuoteServiceTest extends TenantedTestCase
 {
-    use MocksGuzzle;
     use AuthenticatesApiUsers;
+    use MocksGuzzle;
 
     /** @test */
     public function it_can_run_the_quote_service()
@@ -44,7 +44,7 @@ class QuoteServiceTest extends TenantedTestCase
             ->assertJsonFragment([
                 'attributes' => [
                     'output' => [
-                        'lenders' =>[],
+                        'lenders' => [],
                         'output' => [
                             'status' => 'ok',
                         ],

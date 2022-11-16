@@ -4,6 +4,8 @@ namespace App\Models\Flex;
 
 class Tag extends FlexModel
 {
+    protected const FOREIGN_KEY_NAME = 'tag_id';
+
     /**
      * The table associated with the model.
      *
@@ -19,13 +21,11 @@ class Tag extends FlexModel
     protected $fillable = [/* 'step_id', 'omponent_id', 'space_id',  */'name', 'order'];
 
     protected $casts = [
-        'id'           => 'integer',
-        'name'         => 'string',
-        'created_at'   => 'datetime',
-        'updated_at'   => 'datetime',
+        'id' => 'integer',
+        'name' => 'string',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
     ];
-
-    protected const FOREIGN_KEY_NAME = 'tag_id';
 
     public static function foreignKeyName()
     {

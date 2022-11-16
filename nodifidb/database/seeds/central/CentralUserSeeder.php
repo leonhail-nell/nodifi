@@ -1,10 +1,9 @@
 <?php
 
-use App\Http\Helpers\CommonHelpers;
+use App\Http\Helpers\CentralUserHelpers;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
-use App\Http\Helpers\CentralUserHelpers;
 
 /**
  * * Run using this command:.
@@ -23,27 +22,27 @@ class CentralUserSeeder extends Seeder
          *
          * Passwords
          * --------------------------------------------------------------------------------------------------
-         * The password is generated at random with the intention of it being replaced (for security reasons). 
+         * The password is generated at random with the intention of it being replaced (for security reasons).
          * To set the password, after this seeder runs, do the following in CLI:
          * //// art tinker
          * //// >>>  Hash::make('YOUR PASSWORD HERE');
          * Manually copy the hashed output into the password field for this user in the central database
          * Especially on PROD env, the password must be STRONG and UNIQUE against all other environments
-         * 
+         *
          */
 
         return [
             [
                 'username' => 'admin.developer', // for the team to use
-                'email'    => 'dave.longbottom@nodifi.com.au',
+                'email' => 'dave.longbottom@nodifi.com.au',
             ],
             [
                 'username' => 'dave.longbottom',
-                'email'    => 'dave.longbottom@nodifi.com.au',
+                'email' => 'dave.longbottom@nodifi.com.au',
             ],
             [
                 'username' => 'michael.dyrynda',
-                'email'    => 'michael.dyrynda@nodifi.com.au',
+                'email' => 'michael.dyrynda@nodifi.com.au',
             ],
         ];
     }
@@ -62,12 +61,10 @@ class CentralUserSeeder extends Seeder
         if (DB::connection()->getDatabaseName() !== config('database.connections.central.database')) {
             throw new \Exception('Cannnot Run. Central Database Seeder ONLY.');
         } else {
-            
             foreach ($users as $user) {
-                
                 $existingUser = DB::table('users')->where('username', $user['username'])->first();
 
-                if (!$existingUser) {
+                if (! $existingUser) {
                     $user['password'] = Hash::make(CentralUserHelpers::randomPassword());
                     DB::table('users')->insert($user);
                 }

@@ -138,7 +138,7 @@ final class ApplicationSummaryServiceTest extends ApplicationInfoServiceTest
             'settlement-date' => '2022-07-23',
             'approval-date' => '2022-08-23',
             'approval_condition' => 'Approved',
-            'settlement_docs_req'=> 'Documents Settled',
+            'settlement_docs_req' => 'Documents Settled',
             'updated-at' => '2022-08-25 06:05:38',
             'actual-total-commission' => '2644.00',
             'actual-partner-split' => '39000.00',

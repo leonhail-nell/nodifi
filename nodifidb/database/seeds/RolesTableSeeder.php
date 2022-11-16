@@ -14,9 +14,11 @@ use Illuminate\Support\Facades\DB;
 class RolesTableSeeder extends Seeder
 {
     const ASSIGNABLE_ROLES_WIN = 'Database\Seeds\Data\AssignableRoles.php';
+
     const ASSIGNABLE_ROLES_LIN = 'database/seeds/data/AssignableRoles.php';
 
     const RESOURCE = 'roles';
+
     const CRUD = ['create', 'read', 'update', 'delete'];
 
     private $permissions;
@@ -173,7 +175,7 @@ class RolesTableSeeder extends Seeder
         $crudResources = array_merge(Resources::FAM, Resources::FAM_SYSTEM, Resources::FAM_FIXED, [
             'organisations', 'users', 'user-preferences',
             'applications', 'flow-statuses', 'step-statuses', 'validations',
-            'quote-settings', 'quotes', 'groups', 'term-groups','assisters'
+            'quote-settings', 'quotes', 'groups', 'term-groups', 'assisters',
         ]);
 
         $permissions = $this->ids([
@@ -233,7 +235,7 @@ class RolesTableSeeder extends Seeder
             $this->permissions::search(self::CRUD, 'guest', Resources::FAM),
             $this->permissions::search('read', 'guest', Resources::FAM_SYSTEM),
             $this->permissions::search(['create', 'read'], 'guest', array_merge(Resources::FAM_FIXED)),
-            $this->permissions::search(['read'], 'all', ['terms', 'term-groups','assisters']),
+            $this->permissions::search(['read'], 'all', ['terms', 'term-groups', 'assisters']),
         ]);
 
         return $permissions;

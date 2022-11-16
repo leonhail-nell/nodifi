@@ -1,9 +1,9 @@
 <?php
 
-use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\DB;
 use App\Models\Application\Sub;
 use App\Nodifi\Enum\Values\ApplicationTarget;
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 
 /**
  *  Seeder to update current records into new table schema
@@ -38,7 +38,7 @@ class MyAppsPhaseTwoPatch extends Seeder
                 // subs field to applications field
 
                 'a.status' => DB::raw($this->setStatusStageQuery('status')),
-                'a.stage' =>  DB::raw($this->setStatusStageQuery('stage')),
+                'a.stage' => DB::raw($this->setStatusStageQuery('stage')),
                 'a.credit_officer_name' => DB::raw('s.credit_officer_name'),
                 'a.settlement_officer_name' => DB::raw('s.settlement_officer_name'),
                 'a.settlement_date' => DB::raw('s.settlement_date'),
@@ -52,16 +52,16 @@ class MyAppsPhaseTwoPatch extends Seeder
                 'a.submitted_to_assister_date' => DB::raw('a.created_at'),
             ]);
 
-            // update fields for submitted applications
+        // update fields for submitted applications
 
-            $subs = Sub::with('application')->whereNotNull('sf_lead')->get();
+        $subs = Sub::with('application')->whereNotNull('sf_lead')->get();
 
-            foreach($subs as $sub) {
-                $sub->application()->first()->forceFill([
+        foreach ($subs as $sub) {
+            $sub->application()->first()->forceFill([
                     'target' => ApplicationTarget::assister(),
-                    'locked' => 1
+                    'locked' => 1,
                 ])->save();
-            }
+        }
 
         return $this;
     }
@@ -85,17 +85,16 @@ class MyAppsPhaseTwoPatch extends Seeder
                 DB::raw('1 as assister_id'), // for now id is 1 since all assister for now is nodifi and id of nodifi is 1
                 DB::raw('1 as active'), // set default active
                 DB::raw('(CASE WHEN sf_lead IS NOT NULL THEN sf_lead ELSE sf_scenario END) as "external_reference"'),
-                DB::raw($this->setExternalData() . ' as "external_data"'),
+                DB::raw($this->setExternalData().' as "external_data"'),
                 DB::raw('NOW() as created_at'),
                 DB::raw('NOW() as updated_at')
             )
-            ->whereNotIn('application_id',function($sql) {
-                    $sql->select('application_id')->from('assister_submissions');
+            ->whereNotIn('application_id', function ($sql) {
+                $sql->select('application_id')->from('assister_submissions');
             })
-            ->where(function($query){
+            ->where(function ($query) {
                 $query->whereNotNull('sf_lead')->orWhereNotNull('sf_scenario');
-            })
-            ;
+            });
 
         DB::table('assister_submissions')->insertUsing(
                 ['application_id', 'assister_id', 'active', 'external_reference', 'external_data', 'created_at', 'updated_at'], $subsQuery);
@@ -107,13 +106,11 @@ class MyAppsPhaseTwoPatch extends Seeder
     {
         $subs = Sub::with('application')->get();
 
-        foreach($subs as $sub) {
-            
+        foreach ($subs as $sub) {
             $loan = $sub->application()->with('loan')->first()->loan()->first();
 
             if ($loan !== null) {
-
-                $actualTermMonths = $sub->loan_term ? str_replace(' months','',$sub->loan_term) : $loan->actual_term_months;
+                $actualTermMonths = $sub->loan_term ? str_replace(' months', '', $sub->loan_term) : $loan->actual_term_months;
                 $personalLoanReason = $sub->unsecured_loan_reason ?? $loan->personal_loan_reason;
                 $saleType = $sub->sale_type ?? $loan->sale_type;
 
@@ -132,15 +129,13 @@ class MyAppsPhaseTwoPatch extends Seeder
                     'personal_loan_reason' => $personalLoanReason,
                     'sale_type' => $saleType,
                 ]);
-
             }
         }
-
 
         return $this;
     }
 
-    private function setExternalData(): string 
+    private function setExternalData(): string
     {
         return "
         IF((sf_lead IS NOT NULL AND sf_lead <> '') OR
@@ -155,36 +150,34 @@ class MyAppsPhaseTwoPatch extends Seeder
             , NULL)";
     }
 
-
     private function setStatusStageQuery($field): string
     {
-      $closedLost = [
-        'status' => "Closed - Lost",
-        'stage'=> "Lost"
+        $closedLost = [
+        'status' => 'Closed - Lost',
+        'stage' => 'Lost',
       ];
 
-      $closedWon = [
-        'status' => "Closed - Won",
-        'stage'=> "Won"
+        $closedWon = [
+        'status' => 'Closed - Won',
+        'stage' => 'Won',
       ];
 
-      $newOpen = [
-        'status' => "Review",
-        'stage'=> "Application Review" 
+        $newOpen = [
+        'status' => 'Review',
+        'stage' => 'Application Review',
       ];
 
-      $default = [
-        'status' => "s.status",
-        'stage'=> "s.stage" 
+        $default = [
+        'status' => 's.status',
+        'stage' => 's.stage',
       ];
 
-      $draft = [
-        'status' => "Draft",
-        'stage'=> "Active" 
+        $draft = [
+        'status' => 'Draft',
+        'stage' => 'Active',
       ];
 
-
-      return  '(CASE 
+        return  '(CASE 
                 WHEN s.status = "Closed" AND s.stage = "Lost" THEN "'.$closedLost[$field].'"
                 WHEN s.status = "Closed" AND s.stage = "Won" THEN "'.$closedWon[$field].'"
                 WHEN s.status = "NEW" OR s.stage = "Open" THEN "'.$newOpen[$field].'"

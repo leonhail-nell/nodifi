@@ -61,7 +61,7 @@ class AppStatusValidator extends Validator
         }
 
         $this->passed = ! blank($sub->external_reference);
-        
+
         $this->message = $this->makeMessage($this->passed, "Can't proceed. Application submission isn't confirmed.");
     }
 }

@@ -40,7 +40,7 @@ class RelatedRequiredByKindsTest extends TenantedTestCase
             'name' => 'related_required_by_kinds_unit_test_validator',
             'validator' => class_basename(RelatedRequiredByKindsValidator::class),
             'data' => [
-                'validatable' => ['kinds' =>  $this->validatableKinds],
+                'validatable' => ['kinds' => $this->validatableKinds],
                 'related' => [
                     'relationship' => 'businesses',
                     'min' => 2,

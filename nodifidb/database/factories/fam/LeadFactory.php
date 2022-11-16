@@ -85,8 +85,8 @@ $factory->state(Lead::class, 'with-purchase-fields', fn () => [
     'purchase_1_year_of_manufacture' => '2020',
     'purchase_1_make' => 'Test',
     'purchase_1_model' => 'Test',
-    'purchase_1_variant' => 'Test'
-]); 
+    'purchase_1_variant' => 'Test',
+]);
 
 $factory
     ->state(Lead::class, 'null', [])

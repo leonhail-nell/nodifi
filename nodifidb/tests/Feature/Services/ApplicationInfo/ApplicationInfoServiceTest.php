@@ -9,6 +9,7 @@ use Tests\TenantedTestCase;
 abstract class ApplicationInfoServiceTest extends TenantedTestCase
 {
     public string $summariseService;
+
     public array $expectedResultStructure = [];
 
     /** @test */
@@ -133,7 +134,7 @@ abstract class ApplicationInfoServiceTest extends TenantedTestCase
         $this->assertArrayHasKey('financial-expense', $totalExpenses);
 
         $this->assertEqualsCanonicalizing([
-            'general-expense'   => '6860.00',
+            'general-expense' => '6860.00',
             'financial-expense' => '13000.00',
         ], $totalExpenses);
     }

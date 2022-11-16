@@ -229,13 +229,13 @@ class BaseData
     public static function getConstants()
     {
         return [
-            'components'    => SELF::COMPONENTS,
-            'layouts'       => SELF::LAYOUTS,
-            'spaces'        => SELF::SPACES,
+            'components' => SELF::COMPONENTS,
+            'layouts' => SELF::LAYOUTS,
+            'spaces' => SELF::SPACES,
             'subscriptions' => SELF::SUBSCRIPTIONS,
-            'state-types'   => SELF::STATE_TYPES,
-            'method-types'  => SELF::METHOD_TYPES,
-            'tags'          => SELF::TAGS,
+            'state-types' => SELF::STATE_TYPES,
+            'method-types' => SELF::METHOD_TYPES,
+            'tags' => SELF::TAGS,
         ];
     }
 

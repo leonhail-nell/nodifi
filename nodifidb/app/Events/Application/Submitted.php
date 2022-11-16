@@ -2,14 +2,16 @@
 
 namespace App\Events\Application;
 
-use Illuminate\Support\Facades\Log;
-
 class Submitted
 {
     public $application;
+
     public $user;
+
     public $client;
+
     public $eventName;
+
     public $ip;
 
     /**

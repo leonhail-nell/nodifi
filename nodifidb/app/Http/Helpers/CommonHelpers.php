@@ -2,7 +2,6 @@
 
 namespace App\Http\Helpers;
 
-use App\Http\Helpers\Console;
 use App\Http\Helpers\JsonApi\Resources;
 use Illuminate\Support\Facades\DB;
 
@@ -179,7 +178,8 @@ class CommonHelpers
         return mb_strimwidth($str, $startIdx, $length, '...');
     }
 
-    static function buildFilePath($path) {
+    public static function buildFilePath($path)
+    {
         return join(DIRECTORY_SEPARATOR, $path);
     }
 }

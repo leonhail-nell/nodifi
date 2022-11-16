@@ -763,7 +763,6 @@ class BaseData
             'config' => 'b2c/b2c-consumer-personal-5-people-1.json',
         ],
 
-
         // Assister View
         [
             'slug' => 'assister-view-consumer-asset',
@@ -987,7 +986,6 @@ class BaseData
             'description' => 'B2B full application for commercial funding loans with app owner info in sidebar.',
             'config' => 'b2b/b2b-commercial-funding-8.json',
         ],
-        
 
         // lender submission 3 flows
         // this flow was added as part of a refactoring after NC was corrected url parsing logic
@@ -998,10 +996,10 @@ class BaseData
         // PR https://bitbucket.org/pgadevs/dat/pull-requests/144/flx-8568-lender-submission-flows
         // branch: FLX-8568-lender-submission-flows
         // I have merged that branch in, I will now work through as a finished feature branch and make any
-        // further corrections, if needed. 
-        // In short, we wont use my version of the lender-submission-society-one-3 flow, but I am leaving it here 
+        // further corrections, if needed.
+        // In short, we wont use my version of the lender-submission-society-one-3 flow, but I am leaving it here
         // commented out for context, and possibly somethign I will past code from and from Paul and Felxix' version
-        // of the -3 lender flows into a resovled -4 lender flow set. Once all inconcisistencies are resolved, 
+        // of the -3 lender flows into a resovled -4 lender flow set. Once all inconcisistencies are resolved,
         // I will come back and clean this up.
         // For now, my version of the flow has been renamed to "lender-submission-society-one-3-rename-for-merge-conflict-prevention"
         // and is no longer being seeded (although NC will have the functionality for the string parsing and dynamic Button2 component)
@@ -1011,8 +1009,6 @@ class BaseData
         //     'description' => 'Lender submission flows for society-one lender. Navigation agnostic to user type (supports sequences originating from assister, b2b, or any b2c flows).',
         //     'config' => 'common/lender-submission-society-one-3.json',
         // ],
-
-
 
         // FLX-7138
         // [

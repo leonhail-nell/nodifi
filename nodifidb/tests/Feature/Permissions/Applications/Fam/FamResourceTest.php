@@ -85,7 +85,7 @@ abstract class FamResourceTest extends TenantedTestCase
                 'lenderId' => $lender->getKey(),
             ]))
             ->assertStatus(201);
-        
+
         $this->assertSame(1, $this->application->{$relationship}()->count());
 
         // Box resources have values set from the creation of the external resource

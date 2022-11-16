@@ -13,12 +13,6 @@ use Illuminate\Support\Str;
 
 class AppCloneService extends Service
 {
-    protected $name = 'clone';
-
-    protected $clone;
-    private $success = true;
-    private $clonesContainer = [];
-
     const CLONE_SPECIFIC_FIELDS = [
         'Loan' => [
             'loan_type',
@@ -40,7 +34,15 @@ class AppCloneService extends Service
         'EventLog',
     ];
 
+    protected $name = 'clone';
+
+    protected $clone;
+
     protected $clonedResources = [];
+
+    private $success = true;
+
+    private $clonesContainer = [];
 
     public function runService()
     {
@@ -67,7 +69,7 @@ class AppCloneService extends Service
                 'message' => 'Application cloned successfully.',
                 'data' => [
                     'source-application-id' => $this->app->id,
-                    'clone-application-id'  => $this->clone->id,
+                    'clone-application-id' => $this->clone->id,
                 ],
             ];
 
@@ -110,11 +112,11 @@ class AppCloneService extends Service
     private function clone()
     {
         $this->clone = tap(Application::make()->forceFill([
-            'clone' => 1, 
+            'clone' => 1,
             'source_application_id' => $this->app->id,
         ]), fn (Application $app) => $app->save());
 
-        $this->clone->owner()->associate($this->app->owner()->first())->save();    
+        $this->clone->owner()->associate($this->app->owner()->first())->save();
         $this->clone->users()->attach($this->app->owner_user_id);
         $this->clone->group()->associate($this->app->group)->save();
 
@@ -178,9 +180,9 @@ class AppCloneService extends Service
                     $resourceClone->save();
 
                     $this->clonesContainer[] = [
-                        'type'      => $relModelClass,
+                        'type' => $relModelClass,
                         'parent_id' => $resource->id,
-                        'clone'     => $resourceClone,
+                        'clone' => $resourceClone,
                     ];
 
                     if (method_exists($resourceClone, 'application')) {

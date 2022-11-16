@@ -18,7 +18,9 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
     public string $endpoint = 'lenderApplication';
 
     private $request;
+
     private $param = '?version=v2';
+
     private string $termGroup = 'plenti-asset-submission';
 
     private PlentiCredentials $credentials;
@@ -130,7 +132,7 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
                     'email' => $person->email,
                 ],
                 'finances' => [
-                    'employment' => $employmentArr['type'] ?? "Other",
+                    'employment' => $employmentArr['type'] ?? 'Other',
                     'income' => (string) $this->grossAnnualIncomeMapping($application),
                     'numberOfDependants' => (string) ($this->mapNumberOfDependants($person->number_of_dependants) ?? 0),
                 ],
@@ -217,8 +219,8 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
                 'Errors' => [],
                 'IsCompleted' => false,
                 'Type' => 0,
-                '_links' =>  [
-                    0 =>  [
+                '_links' => [
+                    0 => [
                     'Rel' => '',
                     'Href' => '/application/2306e8d8-792e-42fe-b24d-cb346415e42a',
                     ],

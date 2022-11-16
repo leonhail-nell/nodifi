@@ -17,20 +17,20 @@ class OrganisationsTableSeeder extends OrganisationSeeder
     {
         return [
             [
-                'name'            => 'Online Loans',
-                'slug'            => 'onlineloans',
+                'name' => 'Online Loans',
+                'slug' => 'onlineloans',
             ],
             [
-                'name'            => 'Price My Car',
-                'slug'            => 'pricemycar',
+                'name' => 'Price My Car',
+                'slug' => 'pricemycar',
             ],
             [
-                'name'            => 'Car Buyers',
-                'slug'            => 'carbuyers',
+                'name' => 'Car Buyers',
+                'slug' => 'carbuyers',
             ],
             [
-                'name'            => 'Leadify',
-                'slug'            => 'leadify',
+                'name' => 'Leadify',
+                'slug' => 'leadify',
             ],
         ];
     }

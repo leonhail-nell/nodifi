@@ -12,10 +12,10 @@ class GroupsTableSeeder extends GroupSeeder
         return [
             [
                 // 'active_theme_id'    => 1, // don't seed active theme. We want the post-seeded user input value to persist
-                'name'               => 'Nectar',
-                'slug'               => 'nectar',
-                'themes'             => [1, 2, 3],
-                'organisation_id'    => Organisation::slug('nectar'),
+                'name' => 'Nectar',
+                'slug' => 'nectar',
+                'themes' => [1, 2, 3],
+                'organisation_id' => Organisation::slug('nectar'),
                 'can_own_applications' => 1,
             ],
         ];
