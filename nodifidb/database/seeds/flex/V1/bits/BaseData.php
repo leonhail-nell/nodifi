@@ -201,6 +201,7 @@ class BaseData
         ['side' => 'server', 'name' => 'includeIndicativeQuoteForB2BConsumer'],
         ['side' => 'server', 'name' => 'includeIndicativeQuoteForB2BCommercial'],
         ['side' => 'server', 'name' => 'includeReferencesForB2BConsumerBid'],
+        ['side' => 'server', 'name' => 'B2bEnableSubmitWithoutQuoteStep'],
 
     ];
 

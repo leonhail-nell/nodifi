@@ -66,7 +66,7 @@ return [
 
         // B2B COMMERCIAL
         'b2b-commercial-individual-funding' => [
-            'default' => 'b2b-commercial-individual-funding-5',
+            'default' => 'b2b-commercial-individual-funding-8',
         ],
 
         'b2b-commercial-individual-asset' => [
@@ -74,7 +74,7 @@ return [
         ],
 
         'b2b-commercial-funding' => [
-            'default' => 'b2b-commercial-funding-5',
+            'default' => 'b2b-commercial-funding-8',
         ],
 
         'b2b-commercial-asset' => [
