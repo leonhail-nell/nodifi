@@ -1580,4 +1580,52 @@ return [
             'rule' => 'nullable',
         ],
     ],
+    [
+        'id' => '114',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '9-31', // build_date
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '115',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '9-31', // build_date
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'date',
+        ],
+    ],
+    [
+        'id' => '116',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '9-32', // compliance_date
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '117',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '9-32', // compliance_date
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'date',
+        ],
+    ],
 ];

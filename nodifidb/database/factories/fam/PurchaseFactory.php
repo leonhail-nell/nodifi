@@ -8,6 +8,7 @@ use Tests\Concerns\FactoryHelpers;
 
 $factory->define(Purchase::class, function (Faker $faker) {
     return [
+        'purchase_known' => $faker->randomElement(['Yes', 'No']),
         'purchase_price' => $faker->randomFloat(),
         'cash_deposit' => $faker->randomFloat(),
         'trade_in_amount' => $faker->randomFloat(),
@@ -19,8 +20,11 @@ $factory->define(Purchase::class, function (Faker $faker) {
         'condition' => $faker->randomElement(config('values.conditions')),
         'year_of_manufacture' => $faker->year(),
         'make' => $faker->word(),
+        'make_code' => $faker->word(),
         'model' => $faker->word(),
+        'model_code' => $faker->word(),
         'variant' => $faker->word(),
+        'variant_code' => $faker->word(),
         'vin' => $faker->word(),
         'hin' => $faker->word(),
         'serial_number' => $faker->ean13(),
@@ -37,6 +41,8 @@ $factory->define(Purchase::class, function (Faker $faker) {
         'vendor_known' => $faker->randomElement(config('values.boolean')),
         'vendor_name' => $faker->word(),
         'vendor_phone' => $faker->e164PhoneNumber(),
+        'build_date' => $faker->date(),
+        'compliance_date' => $faker->date(),
     ];
 });
 
