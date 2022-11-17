@@ -3,7 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Jobs\ParseProductBible;
-use App\Models\Central\Lender;
+use App\Models\Central\LenderFacet;
 use App\Nodifi\BrokerBible\Parser;
 use Google\Client as GoogleClient;
 use GuzzleHttp\Client;
@@ -39,7 +39,7 @@ class SynchroniseProductBible extends Command
             ->sheets()
             ->pipe(function (Collection $sheets) {
                 if ($sheets->isNotEmpty()) {
-                    Lender::query()->delete();
+                    LenderFacet::query()->delete();
                 }
 
                 return $sheets;

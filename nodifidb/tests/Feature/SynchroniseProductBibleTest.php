@@ -36,6 +36,14 @@ class SynchroniseProductBibleTest extends TestCase
         ]);
     }
 
+    protected function tearDown(): void
+    {
+        Lender::query()->delete();
+        LenderFacet::query()->delete();
+
+        parent::tearDown();
+    }
+
     /** @test */
     public function it_requires_a_document_id()
     {
@@ -124,7 +132,7 @@ class SynchroniseProductBibleTest extends TestCase
     }
 
     /** @test */
-    public function it_clears_old_lenders_when_syncing()
+    public function it_does_not_clear_old_lenders_when_syncing()
     {
         Storage::fake();
 
@@ -153,7 +161,7 @@ class SynchroniseProductBibleTest extends TestCase
             ->assertExitCode(0);
 
         // 0 lenders because the mocked response is not a valid CSV
-        $this->assertSame(0, Lender::count());
+        $this->assertSame(10, Lender::count());
         $this->assertSame(0, LenderFacet::count());
 
         // The file should be deleted once sync is complete
