@@ -43,8 +43,6 @@ $factory->define(Person::class, function (Faker $faker) {
         'credit_status' => CreditStatus::noInfringements()->value,
         'visa' => '010',
         'lender_plenti_forsee_repayment' => $faker->randomElement([0, 1]),
-        'visa' => '010',
-        'lender_plenti_forsee_repayment' => $faker->randomElement([0, 1]),
         'comprehensive_credit_score' => 500,
         'passport_issue_date' => $faker->date(),
         'medicare_expiry' => $faker->date(),

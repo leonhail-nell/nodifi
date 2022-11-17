@@ -6,6 +6,7 @@
  * ! we parse this file in the artisan command and update it there.
  */
 
+use App\Nodifi\Enum\Values\ColourOfCard;
 use App\Nodifi\Enum\Values\Country;
 use App\Nodifi\Enum\Values\Gender;
 use App\Rules\AcceptedEnum;
@@ -2081,7 +2082,7 @@ return [
         'field_id' => '4-37', // colour_of_card"
         'validator' => 'Laravel',
         'data' => [
-            'rule' => 'in:'.implode(',', config('values.colour_of_card')),
+            'rule' => 'in:'.implode(',', ColourOfCard::toValues()),
         ],
     ],
     [
