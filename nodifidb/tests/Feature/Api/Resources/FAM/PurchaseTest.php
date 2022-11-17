@@ -105,7 +105,7 @@ class PurchaseTest extends TenantedTestCase
             ->doRead($purchase->getKey())
             ->assertOk()
             ->assertFetchedOne($purchase)
-            ->assertJsonSchema('schemas/purchase.json');
+            ->assertJsonSchema('schemas/purchase.show.json');
     }
 
     /** @test */
