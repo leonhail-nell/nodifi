@@ -164,4 +164,16 @@ class PurchaseTest extends TenantedTestCase
             ->assertOk()
             ->assertJsonSchema('schemas/purchase.json');
     }
+
+    /** @test */
+    public function it_can_delete_any_purchase()
+    {
+        $purchase = FactoryHelpers::factory('purchases')->state('with-application')->create();
+
+        $this
+            ->withResourceType('purchases')
+            ->doDelete($purchase->getKey())
+            ->assertStatus(204);
+    }
+
 }
