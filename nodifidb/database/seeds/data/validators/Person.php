@@ -2019,18 +2019,6 @@ return [
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
-        'field_id' => '4-34', // passport_issue_date"
-        'validator' => 'Laravel',
-        'data' => [
-            'rule' => 'required',
-        ],
-    ],
-    [
-        'id' => '157',
-        'resource' => "$resource",
-        'active' => 1,
-        'strict' => '1',
-        'level' => 'field',
         'field_id' => '4-35', // medicare_expiry"
         'validator' => 'Laravel',
         'data' => [
@@ -2038,19 +2026,7 @@ return [
         ],
     ],
     [
-        'id' => '158',
-        'resource' => "$resource",
-        'active' => 1,
-        'strict' => '1',
-        'level' => 'field',
-        'field_id' => '4-35', // medicare_expiry"
-        'validator' => 'Laravel',
-        'data' => [
-            'rule' => 'required',
-        ],
-    ],
-    [
-        'id' => '159',
+        'id' => '157',
         'resource' => "$resource",
         'active' => 1,
         'strict' => '1',
@@ -2062,19 +2038,7 @@ return [
         ],
     ],
     [
-        'id' => '160',
-        'resource' => "$resource",
-        'active' => 1,
-        'strict' => '1',
-        'level' => 'field',
-        'field_id' => '4-36', // country_of_issue"
-        'validator' => 'Laravel',
-        'data' => [
-            'rule' => 'required',
-        ],
-    ],
-    [
-        'id' => '161',
+        'id' => '158',
         'resource' => "$resource",
         'active' => 1,
         'strict' => '1',
@@ -2084,29 +2048,5 @@ return [
         'data' => [
             'rule' => 'in:'.implode(',', ColourOfCard::toValues()),
         ],
-    ],
-    [
-        'id' => '162',
-        'resource' => "$resource",
-        'active' => 1,
-        'strict' => '1',
-        'level' => 'field',
-        'field_id' => '4-37', // colour_of_card"
-        'validator' => 'Laravel',
-        'data' => [
-            'rule' => 'required',
-        ],
-    ],
-    [
-        'id' => '163',
-        'resource' => "$resource",
-        'active' => 1,
-        'strict' => '1',
-        'level' => 'field',
-        'field_id' => '4-32', // position_on_card"
-        'validator' => 'Laravel',
-        'data' => [
-            'rule' => 'required',
-        ],
-    ],
+    ]
 ];

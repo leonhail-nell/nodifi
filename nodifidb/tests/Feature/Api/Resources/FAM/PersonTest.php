@@ -81,11 +81,6 @@ class PersonTest extends TenantedTestCase
                     'middle_name' => 'Jonah',
                     'last_name' => 'Jameson',
                     'comprehensive_credit_score' => $comprehensiveCreditScore,
-                    'passport-issue-date' => '2022-02-15',
-                    'medicare-expiry' => '2022-02-15',
-                    'country-of-issue' => 'Australia',
-                    'colour-of-card' => 'Green',
-                    'position-on-card' => 1
                 ],
                 'relationships' => [
                     'application' => [
@@ -186,11 +181,7 @@ class PersonTest extends TenantedTestCase
                     'first-name' => 'John',
                     'middle-name' => 'Jonah',
                     'last-name' => 'Jameson',
-                    'passport-issue-date' => '2022-02-15',
-                    'medicare-expiry' => '2022-02-15',
                     'country-of-issue' => $country,
-                    'colour-of-card' => 'Green',
-                    'position-on-card' => 1
                 ],
                 'relationships' => [
                     'application' => [
@@ -202,6 +193,39 @@ class PersonTest extends TenantedTestCase
                 ],
             ])
             ->assertStatus($status);
+    }
+
+    /** @test */
+    public function it_can_create_a_people_resource_with_first_name_and_last_name_only()
+    {
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')->create();
+
+        $this
+            ->withResourceType('people')
+            ->doCreate([
+                'type' => 'people',
+                'attributes' => [
+                    'first_name' => 'John',
+                    'last_name' => 'Jameson',
+                ],
+                'relationships' => [
+                    'application' => [
+                        'data' => [
+                            'type' => 'applications',
+                            'id' => (string) $application->getKey(),
+                    ],
+                    ],
+                ],
+            ])
+            ->assertStatus(201);
+
+        $this->assertTrue(
+            Resources::getModel('people')->where([
+                'first_name' => 'John',
+                'last_name' => 'Jameson',
+            ])->exists()
+        );
     }
 
     public function invalidCreditScoreDataProvider(): iterable
