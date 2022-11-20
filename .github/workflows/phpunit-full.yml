@@ -7,7 +7,7 @@ on:
 
 
 jobs:
-  phpunit-fast:
+  phpunit-full:
     strategy:
       matrix:
         php-versions: ['7.4']
