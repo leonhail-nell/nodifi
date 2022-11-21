@@ -104,8 +104,8 @@ class Purchase extends Model
         'vendor_known' => 'string',
         'vendor_name' => 'string',
         'vendor_phone' => 'string',
-        'build_date' => 'datetime:Y-m-d',
-        'compliance_date' => 'datetime:Y-m-d',
+        'build_date' => 'date:Y-m-d',
+        'compliance_date' => 'date:Y-m-d',
     ];
 
     /*

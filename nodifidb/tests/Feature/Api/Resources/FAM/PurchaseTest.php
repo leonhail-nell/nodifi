@@ -60,7 +60,9 @@ class PurchaseTest extends TenantedTestCase
                     'hours' => 2,
                     'vendor_known' => 'No',
                     'vendor_name' => 'libero',
-                    'vendor_phone' => '+17162001788'
+                    'vendor_phone' => '+17162001788',
+                    'build_date' => '2022-11-22',
+                    'compliance_date' => '2022-11-22',
                 ],
                 'relationships' => [
                     'application' => [
@@ -150,7 +152,9 @@ class PurchaseTest extends TenantedTestCase
                     'hours' => 2,
                     'vendor_known' => 'No',
                     'vendor_name' => 'libero',
-                    'vendor_phone' => '+17162001788'
+                    'vendor_phone' => '+17162001788',
+                    'build_date' => '2022-11-22',
+                    'compliance_date' => '2022-11-22',
                 ],
                 'relationships' => [
                     'kind' => [

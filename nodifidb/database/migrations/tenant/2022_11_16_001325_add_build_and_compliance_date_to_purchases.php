@@ -9,8 +9,8 @@ class AddBuildAndComplianceDateToPurchases extends Migration
     public function up()
     {
         Schema::table('purchases', function (Blueprint $table) {
-            $table->date('build_date')->nullable();
-            $table->date('compliance_date')->nullable();
+            $table->date('build_date')->nullable()->after('vendor_phone');
+            $table->date('compliance_date')->nullable()->after('build_date');
         });
     }
 }
