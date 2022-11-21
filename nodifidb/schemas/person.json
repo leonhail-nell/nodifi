@@ -1,59 +1,20 @@
 {
+  "$id": "person",
   "type": "object",
-  "x-examples": {
-    "example-1": {
-      "type": "people",
-      "id": "11",
-      "attributes": {
-        "first-name": "John",
-        "middle-name": null,
-        "last-name": "Smith",
-        "date-of-birth": "1969-05-05",
-        "marital-status": "DeFacto",
-        "number-of-dependants": 3,
-        "age-of-dependants": "12, 13, 16",
-        "mobile-phone": "1412 345 678",
-        "other-phone": "08 8888 8888",
-        "email": "johnsmith125435@gmail.com",
-        "primary-country-of-citizenship": "Kyrgyzstan",
-        "secondary-country-of-citizenship": "New Zealand",
-        "visa-expiry-date": "2025-04-07",
-        "previous-bankrupt": "Yes",
-        "bankruptcy-status": "No",
-        "bankruptcy-declared-date": "2019-05-01",
-        "bankruptcy-discharge-date": "2019-07-01",
-        "medicare-number": "1234 5678 1",
-        "drivers-licence-number": "C1001",
-        "drivers-licence-state": "South Australia",
-        "drivers-licence-card-number": "3",
-        "drivers-licence-expiry": "2027-05-01",
-        "passport-number": "PT89172346",
-        "passport-expiry": "2022-02-15",
-        "gender": "Male",
-        "credit-status": "No Infringements",
-        "comprehensive-credit-score": null,
-        "comprehensive-credit-score-source": null,
-        "visa": null,
-        "lender-plenti-residency": null,
-        "lender-society-one-visa-status": null,
-        "created-at": "2022-11-16 02:16:07",
-        "updated-at": "2022-11-16 02:16:07",
-        "position-on-card": null,
-        "lender-plenti-forsee-repayment": null,
-        "passport-issue-date": "2022-02-15",
-        "medicare-expiry": "2022-02-15",
-        "country-of-issue": "Australia",
-        "colour-of-card": "Green"
-      },
-      "relationships": {}
-    }
-  },
+  "title": "Person",
+  "description": "The person resource definition.",
+  "examples": [],
+  "additionalProperties": false,
   "properties": {
     "type": {
-      "type": "string"
+      "type": "string",
+      "default": "term-groups",
+      "readOnly": true
     },
     "id": {
-      "type": "string"
+      "type": "string",
+      "format": "int64",
+      "example": "1"
     },
     "attributes": {
       "type": "object",
@@ -200,5 +161,6 @@
     "relationships": {
       "type": "object"
     }
-  }
+  },
+  "required": ["type", "id", "attributes"]
 }

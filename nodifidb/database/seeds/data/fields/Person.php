@@ -175,16 +175,21 @@ return [
     [
         'id'          => '35',
         'active'      => 1,
-        'name'        => 'medicare_expiry',
+        'name'        => 'passport_country_of_issue',
     ],
     [
         'id'          => '36',
         'active'      => 1,
-        'name'        => 'country_of_issue',
+        'name'        => 'medicare_expiry',
     ],
     [
         'id'          => '37',
         'active'      => 1,
-        'name'        => 'colour_of_card',
+        'name'        => 'medicare_colour_of_card',
+    ],
+    [
+        'id'          => '38',
+        'active'      => 1,
+        'name'        => 'medicare_position_on_card',
     ],
 ];

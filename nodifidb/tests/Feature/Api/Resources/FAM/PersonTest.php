@@ -148,13 +148,13 @@ class PersonTest extends TenantedTestCase
 
     /**
      * @test
-     * @dataProvider peopleColourOfCardProvider
+     * @dataProvider medicareColourOfCardProvider
      */
     public function it_sets_valid_colour_of_card_enum_values(?string $colour)
     {
         /* @var \App\Models\Application\Person $people */
         $people = FactoryHelpers::factory('people')->create([
-            'colour_of_card' => $colour,
+            'medicare_colour_of_card' => $colour,
         ]);
 
         $this
@@ -244,7 +244,7 @@ class PersonTest extends TenantedTestCase
         yield 'Null' => [null];
     }
 
-    public function peopleColourOfCardProvider(): iterable
+    public function medicareColourOfCardProvider(): iterable
     {
         yield 'Green' => ['Green'];
         yield 'Blue' => ['Blue'];

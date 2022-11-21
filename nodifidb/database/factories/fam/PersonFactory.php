@@ -6,6 +6,7 @@ use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds\Person as PersonEnum;
 use App\Nodifi\Enum\Values\Country;
 use App\Nodifi\Enum\Values\CreditStatus;
+use App\Nodifi\Enum\Values\MedicareColourOfCard;
 use App\Nodifi\Enum\Values\State;
 use App\Nodifi\Lixi\Enum\Gender;
 use App\Nodifi\Lixi\Enum\MaritalStatus;
@@ -46,9 +47,11 @@ $factory->define(Person::class, function (Faker $faker) {
         'comprehensive_credit_score' => 500,
         'passport_issue_date' => $faker->date(),
         'medicare_expiry' => $faker->date(),
-        'country_of_issue' => $faker->randomElement(config('values.countries')),
         'colour_of_card' => $faker->randomElement(config('values.colour_of_card')),
         'position_on_card' => 0,
+        'passport_country_of_issue' => Country::australia()->value,
+        'medicare_colour_of_card' => $faker->randomElement(MedicareColourOfCard::toValues()),
+        'medicare_position_on_card' => 0,
     ];
 });
 
