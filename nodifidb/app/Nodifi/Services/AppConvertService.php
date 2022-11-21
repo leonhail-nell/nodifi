@@ -207,7 +207,7 @@ class AppConvertService extends Service
     */
     private function dismantle($app)
     {
-        $parts = $app->parts()->whereIn('kind_id', self::PART_KIND_IDS_TO_REMOVE);
+        $parts = $app->parts();
 
         if ($parts->exists()) {
             foreach ($parts->get() as $part) {
