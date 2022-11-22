@@ -2,6 +2,10 @@
 
 namespace Tests\Feature;
 
+use App\Http\Helpers\JsonApi\Resources;
+use App\Models\Application\EventLog;
+use Illuminate\Support\Facades\Event;
+use Laravel\Passport\Events\AccessTokenCreated;
 use Laravel\Socialite\Facades\Socialite;
 use Mockery as m;
 use Tests\Concerns\FactoryHelpers;
@@ -88,6 +92,48 @@ class SsoProviderLoginTest extends TenantedTestCase
         $this
             ->get(route('sso-callback', 'okta'))
             ->assertRedirectContains(getNodifiCloudUrl('/error', ['type' => 'user_not_configured']));
+    }
+
+    /** @test */
+    public function it_should_fire_access_token_created_event_when_logging_in_with_okta()
+    {
+        Event::fake();
+        $user = FactoryHelpers::factory('users')->state('active')->create();
+
+        /** @var \Mockery\MockInterface $socialiteUser */
+        $socialiteUser = m::mock('Laravel\Socialite\Two\User');
+        $socialiteUser->shouldReceive('getEmail')->andReturn($user->email);
+
+        Socialite::shouldReceive('driver->user')->andReturn($socialiteUser);
+
+        $this
+            ->get(route('sso-callback', 'okta'))
+            ->assertRedirectContains(getNodifiCloudUrl('/login/okta/redirect', ['access_token' => '']));
+
+        Event::assertDispatched(AccessTokenCreated::class);
+    }
+
+    /** @test */
+    public function it_should_have_event_log_when_logging_in_with_okta()
+    {
+        $user = FactoryHelpers::factory('users')->state('active')->create();
+
+        /** @var \Mockery\MockInterface $socialiteUser */
+        $socialiteUser = m::mock('Laravel\Socialite\Two\User');
+        $socialiteUser->shouldReceive('getEmail')->andReturn($user->email);
+
+        Socialite::shouldReceive('driver->user')->andReturn($socialiteUser);
+
+        $event = Resources::getClass('events')::where('name', 'users.loggedIn')->first();
+
+        $this
+            ->get(route('sso-callback', 'okta'))
+            ->assertRedirectContains(getNodifiCloudUrl('/login/okta/redirect', ['access_token' => '']));
+
+            $this->assertTrue(EventLog::where([
+                'user_id' => $user->getKey(),
+                'event_id' => $event->id
+            ])->exists());
     }
 
     public function validProvidersProvider(): array
