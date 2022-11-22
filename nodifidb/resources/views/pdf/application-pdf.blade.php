@@ -965,8 +965,8 @@
                                                                 @if(isset($asset['Type']))
                                                                         <p class="m-0">{{ $asset['Type'] }}</p>
                                                                         <p class="m-0 font-italic">{{ $asset['Address'] }}</p>
-                                                                        <p class="m-0 font-heavy">{{ $asset['Financial Institution'] }}</p>
                                                                         <p class="m-0">{{ $asset['Year Make Model'] }}</p>
+                                                                        <p class="m-0 font-heavy">{{ $asset['Financial Institution'] }}</p>
                                                                 @endif
                                                             </td>
                                                             <td>
@@ -2204,8 +2204,8 @@
                                                             @if(isset($all[$i]['Type']))
                                                                     <p class="m-0">{{ $all[$i]['Type'] }}</p>
                                                                     <p class="m-0 font-italic">{{ $all[$i]['Address'] }}</p>
-                                                                    <p class="m-0 font-heavy">{{ $all[$i]['Financial Institution'] }}</p>
                                                                     <p class="m-0">{{ $all[$i]['Year Make Model'] }}</p>
+                                                                    <p class="m-0 font-heavy">{{ $all[$i]['Financial Institution'] }}</p>
                                                             @endif
                                                         </div>
                                                     </td>
