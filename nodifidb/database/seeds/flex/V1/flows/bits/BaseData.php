@@ -944,7 +944,7 @@ class BaseData
             'description' => 'B2B full application for consumer asset loans (BID). MyApps Version',
             'config' => 'b2b/b2b-edit-consumer-asset-bid.json',
         ],
-        
+
         // B2B Flows Hybrid Version
         [
             'slug' => 'b2b-consumer-asset-bid-8',

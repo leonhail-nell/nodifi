@@ -130,9 +130,9 @@ class SsoProviderLoginTest extends TenantedTestCase
             ->get(route('sso-callback', 'okta'))
             ->assertRedirectContains(getNodifiCloudUrl('/login/okta/redirect', ['access_token' => '']));
 
-            $this->assertTrue(EventLog::where([
+        $this->assertTrue(EventLog::where([
                 'user_id' => $user->getKey(),
-                'event_id' => $event->id
+                'event_id' => $event->id,
             ])->exists());
     }
 

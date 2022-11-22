@@ -73,7 +73,7 @@ class LenderSubmitService extends ApplicationSubmitService
             $this->responseData = [
                 'message' => $lenderSubmission->status,
                 'data' => [
-                    'external-data'=> $lenderSubmission->external_data,
+                    'external-data' => $lenderSubmission->external_data,
                 ],
             ];
         }

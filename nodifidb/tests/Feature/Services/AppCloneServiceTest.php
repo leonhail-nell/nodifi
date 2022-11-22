@@ -263,7 +263,7 @@ class AppCloneServiceTest extends TenantedTestCase
             $this->assertEquals($clonedApplication->clone, 1);
         });
     }
-    
+
     /** @test */
     public function it_should_validate_if_source_application_exists()
     {
@@ -272,12 +272,11 @@ class AppCloneServiceTest extends TenantedTestCase
         $clonedAppId = $this
             ->postJson(route('run-service', 'clone'), [
                 'data' => [
-                    'source-application-id' => 'i-do-not-exist'
+                    'source-application-id' => 'i-do-not-exist',
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertStatus(404);
 
         Event::assertNotDispatched(Cloned::class);
     }
-
 }

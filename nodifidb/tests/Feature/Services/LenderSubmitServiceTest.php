@@ -960,7 +960,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
     /**
      * @test
      */
-    public function it_should_display_external_message_when_error_encountered_using_society_one() 
+    public function it_should_display_external_message_when_error_encountered_using_society_one()
     {
         Mail::fake();
         Event::fake(TriggeredService::class);
