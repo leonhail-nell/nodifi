@@ -1,13 +1,12 @@
-name: phpunit-full
+name: phpunit
 
 on:
   pull_request:
     branches:
       master
 
-
 jobs:
-  phpunit-full:
+  phpunit:
     strategy:
       matrix:
         php-versions: ['7.4']
