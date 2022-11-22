@@ -1,22 +1,26 @@
 {
+  "type": "object",
   "$id": "person.index",
   "title": "Person list",
   "description": "Return a paginated list of person resources.",
-  "type": "object",
   "additionalProperties": false,
   "properties": {
     "data": {
       "type": "array",
       "items": {
-        "$ref": "./person.json"
+        "$ref": "person.json"
       }
     },
     "meta": {
       "$ref": "./meta/pagination.json"
     },
-    "lnks": {
+    "links": {
       "$ref": "./meta/links.json"
     }
   },
-  "required": ["data", "meta", "lnks"]
+  "required": [
+    "data",
+    "meta",
+    "links"
+  ]
 }

@@ -132,25 +132,11 @@ class PersonTest extends TenantedTestCase
         $this->assertSame($comprehensiveCreditScore, $person->fresh()->comprehensive_credit_score);
     }
 
-    /** @test */
-    public function it_returns_the_paginated_list_of_people()
-    {
-        /** @var \App\Models\Application\Person $people */
-        $people = FactoryHelpers::factory('people', 2)->create();
-
-        $this
-            ->withResourceType('people')
-            ->doSearch()
-            ->assertOk()
-            ->assertFetchedMany($people)
-            ->assertJsonSchema('schemas/person.index.json');
-    }
-
     /**
      * @test
      * @dataProvider medicareColourOfCardProvider
      */
-    public function it_sets_valid_colour_of_card_enum_values(?string $colour)
+    public function it_will_check_the_valid_medicare_colour_of_card_enum_values(?string $colour)
     {
         /* @var \App\Models\Application\Person $people */
         $people = FactoryHelpers::factory('people')->create([
@@ -161,8 +147,13 @@ class PersonTest extends TenantedTestCase
             ->withResourceType('people')
             ->doRead($people->getKey())
             ->assertOk()
-            ->assertFetchedOne($people)
-            ->assertJsonSchema('schemas/person.show.json');
+            ->assertJson([
+                'data' => [
+                    'attributes' => [
+                        'medicare-colour-of-card' => $colour,
+                    ],
+                ],
+            ]);
     }
 
     /**
@@ -181,7 +172,7 @@ class PersonTest extends TenantedTestCase
                     'first-name' => 'John',
                     'middle-name' => 'Jonah',
                     'last-name' => 'Jameson',
-                    'country-of-issue' => $country,
+                    'passport-country-of-issue' => $country,
                 ],
                 'relationships' => [
                     'application' => [

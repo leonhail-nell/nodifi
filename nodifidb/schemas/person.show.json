@@ -1,12 +1,13 @@
 {
-  "title": "person.show",
-  "x-stoplight": {
-    "id": "e28mb8xopx8sj"
-  },
+  "$id": "person.show",
+  "title": "Individual person resource",
+  "description": "Describes the formate of a people resource",
   "type": "object",
+  "additionalProperties": false,
   "properties": {
     "data": {
       "$ref": "./person.json"
     }
-  }
+  },
+  "required": ["data"]
 }

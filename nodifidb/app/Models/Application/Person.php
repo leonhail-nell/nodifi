@@ -107,13 +107,13 @@ class Person extends Model
         'lender_plenti_forsee_repayment' => 'integer',
         'passport_issue_date' => 'datetime:Y-m-d',
         'medicare_expiry' => 'datetime:Y-m-d',
-        'country_of_issue' => 'string',
         'colour_of_card' => 'string',
         'lender_society_one_visa_status' => 'string',
         'passport_country_of_issue' => 'string',
         'medicare_expiry' => 'date:m/Y',
         'medicare_colour_of_card' => 'string',
         'medicare_position_on_card' => 'integer',
+        'passport_country_of_issue' => 'string',
     ];
 
     /*

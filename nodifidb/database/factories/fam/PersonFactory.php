@@ -52,6 +52,8 @@ $factory->define(Person::class, function (Faker $faker) {
         'passport_country_of_issue' => Country::australia()->value,
         'medicare_colour_of_card' => $faker->randomElement(MedicareColourOfCard::toValues()),
         'medicare_position_on_card' => 0,
+        'lender_plenti_residency' => $faker->randomElement(config('values.lenders.plenti.residency')),
+        'lender_society_one_visa_status' => $faker->randomElement(config('values.lenders.society_one.visa_status')),
     ];
 });
 

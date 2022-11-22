@@ -2058,7 +2058,7 @@ return [
         'field_id' => '4-36', // medicare_expiry"
         'validator' => 'Laravel',
         'data' => [
-            'rule' => 'date',
+            'rule' => 'string',
         ],
     ],
     [
@@ -2079,10 +2079,10 @@ return [
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
-        'field_id' => '4-37', // medicare_colour_of_card"
+        'field_id' => '4-36', // medicare_expiry
         'validator' => 'Laravel',
         'data' => [
-            'rule' => 'in:'.implode(',', MedicareColourOfCard::toValues()),
+            'rule' => 'date_format:m/Y',
         ],
     ],
     [
