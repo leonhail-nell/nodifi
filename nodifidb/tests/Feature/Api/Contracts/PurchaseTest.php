@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Feature\Api\Resources\FAM;
+namespace Tests\Feature\Api\Contracts;
 
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
