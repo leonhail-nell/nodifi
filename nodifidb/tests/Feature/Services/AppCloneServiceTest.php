@@ -33,7 +33,7 @@ class AppCloneServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_clone_address_history()
+    public function it_can_clone_address_history_and_occupancies()
     {
         Date::setTestNow('2020-08-16');
 
@@ -61,6 +61,8 @@ class AppCloneServiceTest extends TenantedTestCase
         })->toArray();
 
         $this->assertTrue($clonedApplication->addresses->isNotEmpty());
+        $this->assertTrue($clonedApplication->occupancies->isNotEmpty());
+        $this->assertEquals($application->occupancies->count(), $clonedApplication->occupancies->count());
         $this->assertEqualsCanonicalizing([
             'Current' => [
                 'start_date' => '2020-07-17',
@@ -260,6 +262,22 @@ class AppCloneServiceTest extends TenantedTestCase
             $this->assertTrue($clonedApplication->group->is($application->group));
             $this->assertEquals($clonedApplication->clone, 1);
         });
+    }
+    
+    /** @test */
+    public function it_should_validate_if_source_application_exists()
+    {
+        Event::fake(Cloned::class);
+
+        $clonedAppId = $this
+            ->postJson(route('run-service', 'clone'), [
+                'data' => [
+                    'source-application-id' => 'i-do-not-exist'
+                ],
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertStatus(404);
+
+        Event::assertNotDispatched(Cloned::class);
     }
 
 }
