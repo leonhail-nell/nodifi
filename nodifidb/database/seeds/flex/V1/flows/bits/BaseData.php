@@ -714,6 +714,11 @@ class BaseData
             'description' => 'Lender submission flows for society-one lender w/ theme support. Added states on last step',
             'config' => 'common/lender-submission-society-one-3.json',
         ],
+        [
+            'slug' => 'lender-submission-pepper-1',
+            'description' => 'Lender submission flows for pepper lender',
+            'config' => 'common/lender-submission-pepper-1.json',
+        ],
 
         // version 5 flows
         [
@@ -940,7 +945,7 @@ class BaseData
             'description' => 'B2B full application for consumer asset loans (BID). MyApps Version',
             'config' => 'b2b/b2b-edit-consumer-asset-bid.json',
         ],
-
+        
         // B2B Flows Hybrid Version
         [
             'slug' => 'b2b-consumer-asset-bid-8',

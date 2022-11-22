@@ -105,7 +105,9 @@ return [
         'lender-submission-plenti' => [
             'default' => 'lender-submission-plenti-3',
             'medezi' => 'lender-submission-plenti-2',
-
+        ],
+        'lender-submission-pepper' => [
+            'default' => 'lender-submission-pepper-1',
         ],
 
         // ASSISTER FLOW

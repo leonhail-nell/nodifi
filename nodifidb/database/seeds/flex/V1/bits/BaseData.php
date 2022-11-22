@@ -148,6 +148,10 @@ class BaseData
         ['name' => 'AppSummary1'],
         ['name' => 'StepHeader3'],
         ['name' => 'AppResubmitter1'],
+        ['name' => 'LenderPepperEntities1'],
+        ['name' => 'LenderPepperDisclaimers1'],
+        ['name' => 'LivingExpenseEditor1'],
+
     ];
 
     // !! IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE SUBSCRIPTIONS ARRAY.
