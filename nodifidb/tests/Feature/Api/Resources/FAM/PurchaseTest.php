@@ -45,6 +45,7 @@ class PurchaseTest extends TenantedTestCase
                     'model' => 'Focus',
                     'model_code' => 'A',
                     'variant' => 'Sport',
+                    'variant_code' => 'Code',
                     'vin' => 'commodi',
                     'hin' => 'assumenda',
                     'serial_number' => '5570239261497',
@@ -80,7 +81,7 @@ class PurchaseTest extends TenantedTestCase
                 ],
             ])
             ->assertStatus(201)
-            ->assertJsonSchema('schemas/purchase.json');
+            ->assertJsonSchema('schemas/purchase.show.json');
     }
 
     /** @test */
@@ -137,6 +138,7 @@ class PurchaseTest extends TenantedTestCase
                     'model' => 'Focus',
                     'model_code' => 'A',
                     'variant' => 'Sport',
+                    'variant_code' => 'Code',
                     'vin' => 'commodi',
                     'hin' => 'assumenda',
                     'serial_number' => '5570239261497',
@@ -166,7 +168,7 @@ class PurchaseTest extends TenantedTestCase
                 ],
             ])
             ->assertOk()
-            ->assertJsonSchema('schemas/purchase.json');
+            ->assertJsonSchema('schemas/purchase.show.json');
     }
 
     /** @test */

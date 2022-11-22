@@ -1,80 +1,17 @@
 {
-  "title": "purchase.show",
+  "$id": "purchase.show",
+  "title": "Individual purchase resource",
   "x-stoplight": {
     "id": "r4ucr36uuk2co"
   },
   "type": "object",
+  "description": "Describes the format of an purchase resource.",
   "properties": {
     "data": {
       "$ref": "./purchase.json"
     }
   },
-  "examples": [
-    {
-      "data": {
-        "type": "string",
-        "id": "string",
-        "attributes": {
-          "purchase-known": "string",
-          "purchase-price": 0,
-          "cash-deposit": 0,
-          "trade-in-amount": 0,
-          "trade-in-description": "string",
-          "payout-amount": 0,
-          "payout-to": "string",
-          "required-loan-amount": 0,
-          "description": "string",
-          "condition": "string",
-          "year-of-manufacture": 0,
-          "make": "string",
-          "make-code": "string",
-          "model": "string",
-          "model-code": "string",
-          "variant": "string",
-          "variant-code": "string",
-          "vin": "string",
-          "hin": "string",
-          "serial-number": "string",
-          "engine-number": "string",
-          "registration-number": "string",
-          "registration-state": "string",
-          "nvic": "string",
-          "transmission": "string",
-          "fuel-type": "string",
-          "body-type": "string",
-          "colour": "string",
-          "odometer": 0,
-          "hours": 0,
-          "vendor-known": "string",
-          "vendor-name": "string",
-          "vendor-phone": "string",
-          "build_date": "string",
-          "compliance_date": "string"
-        },
-        "relationships": {
-          "application": {
-            "data": {
-              "type": "string",
-              "id": "string"
-            }
-          },
-          "kind": {
-            "data": {
-              "type": "string",
-              "id": "string"
-            }
-          },
-          "validations": {
-            "meta": {
-              "data-excluded": 0
-            },
-            "links": {
-              "self": "string",
-              "related": "string"
-            }
-          }
-        }
-      }
-    }
+  "required": [
+    "data"
   ]
 }

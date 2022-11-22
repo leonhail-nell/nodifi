@@ -1,9 +1,16 @@
 {
-  "title": "purchase-index",
+  "$id": "purchase.index",
+  "type": "object",
+  "title": "Purchase List",
+  "required": [
+    "data",
+    "meta",
+    "links"
+  ],
   "x-stoplight": {
     "id": "g3l9bo5v4xqvu"
   },
-  "type": "object",
+  "additionalProperties": false,
   "properties": {
     "data": {
       "type": "array",
@@ -18,90 +25,5 @@
       "$ref": "./meta/links.json"
     }
   },
-  "examples": [
-    {
-      "data": [
-        {
-          "type": "string",
-          "id": "string",
-          "attributes": {
-            "purchase-known": "string",
-            "purchase-price": 0,
-            "cash-deposit": 0,
-            "trade-in-amount": 0,
-            "trade-in-description": "string",
-            "payout-amount": 0,
-            "payout-to": "string",
-            "required-loan-amount": 0,
-            "description": "string",
-            "condition": "string",
-            "year-of-manufacture": 0,
-            "make": "string",
-            "make-code": "string",
-            "model": "string",
-            "model-code": "string",
-            "variant": "string",
-            "variant-code": "string",
-            "vin": "string",
-            "hin": "string",
-            "serial-number": "string",
-            "engine-number": "string",
-            "registration-number": "string",
-            "registration-state": "string",
-            "nvic": "string",
-            "transmission": "string",
-            "fuel-type": "string",
-            "body-type": "string",
-            "colour": "string",
-            "odometer": 0,
-            "hours": 0,
-            "vendor-known": "string",
-            "vendor-name": "string",
-            "vendor-phone": "string",
-            "build_date": "string",
-            "compliance_date": "string"
-          },
-          "relationships": {
-            "application": {
-              "data": {
-                "type": "string",
-                "id": "string"
-              }
-            },
-            "kind": {
-              "data": {
-                "type": "string",
-                "id": "string"
-              }
-            },
-            "validations": {
-              "meta": {
-                "data-excluded": 0
-              },
-              "links": {
-                "self": "string",
-                "related": "string"
-              }
-            }
-          }
-        }
-      ],
-      "meta": {
-        "page": {
-          "current-page": 2,
-          "per-page": 15,
-          "from": 16,
-          "to": 30,
-          "total": 41,
-          "last-page": 3
-        }
-      },
-      "links": {
-        "first": "http://example.com/api/v1/resource?page[number]=1&page[size]=15",
-        "prev": "http://example.com/api/v1/resource?page[number]=1&page[size]=15",
-        "next": "http://example.com/api/v1/resource?page[number]=3&page[size]=15",
-        "last": "http://example.com/api/v1/resource?page[number]=4&page[size]=15"
-      }
-    }
-  ]
+  "description": "Return a paginated list of purchase resources."
 }

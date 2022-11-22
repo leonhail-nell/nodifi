@@ -1,43 +1,48 @@
 {
+  "$id": "purchase",
   "type": "object",
   "x-examples": {
     "example-1": {
       "type": "purchases",
-      "id": "1",
+      "id": "6",
       "attributes": {
-        "purchase-known": "Yes",
-        "purchase-price": 296800.61,
-        "cash-deposit": 164.253,
-        "trade-in-amount": 1628911.31,
-        "trade-in-description": "Ipsum quia iste doloremque voluptas cum nostrum corporis.",
-        "payout-amount": 5205,
-        "payout-to": "some",
-        "required-loan-amount": 7604.92,
-        "description": "Modi blanditiis aut possimus.",
-        "condition": "New",
-        "year-of-manufacture": 1990,
-        "make": "Ford",
-        "make-code": "FOR",
-        "model": "Focus",
-        "model-code": "A",
-        "variant": "Sport",
-        "variant-code": "SPO",
-        "vin": "ut",
-        "hin": "nam",
-        "serial-number": "5449121404574",
-        "engine-number": "32002782",
-        "registration-number": "7628038438027",
-        "registration-state": "Northern Territory",
-        "nvic": "52018435",
-        "transmission": "eum",
-        "fuel-type": "et",
-        "body-type": "nostrum",
-        "colour": "red",
-        "odometer": 5,
-        "hours": 7,
+        "purchase-known": null,
+        "purchase-price": 123.45,
+        "cash-deposit": 65.43,
+        "trade-in-amount": 23.32,
+        "trade-in-description": "Not damaged.",
+        "payout-amount": 32,
+        "payout-to": "ACC001",
+        "required-loan-amount": 10,
+        "description": "A purchase.",
+        "condition": "Used",
+        "year-of-manufacture": 2020,
+        "make": "Car",
+        "make-code": null,
+        "model": "Blah",
+        "model-code": null,
+        "variant": "Sure",
+        "variant-code": null,
+        "vin": "2452345",
+        "hin": "35646765",
+        "serial-number": "SN3467875",
+        "engine-number": "EN2034895",
+        "registration-number": "SSS111",
+        "registration-state": "South Australia",
+        "nvic": "3456",
+        "transmission": "Auto",
+        "fuel-type": "Unleaded91",
+        "body-type": "Hatchback",
+        "colour": "Black",
+        "odometer": 69000,
+        "hours": 1000,
+        "created-at": "2022-11-21 23:09:33",
+        "updated-at": "2022-11-21 23:09:33",
         "vendor-known": "Yes",
-        "vendor-name": "Some Vendor",
-        "vendor-phone": "0811112222"
+        "vendor-name": "Vendorzzzzz",
+        "vendor-phone": "0899997777",
+        "build-date": null,
+        "compliance-date": null
       },
       "relationships": {
         "application": {
@@ -47,23 +52,23 @@
           }
         },
         "kind": {
-          "data": {
-            "type": "kinds",
-            "id": "13-18"
-          }
+          "data": null
         },
         "validations": {
           "meta": {
             "data-excluded": 1
           },
           "links": {
-            "self": "http://tenant.domain/api/v1/purchases/1/relationships/validations",
-            "related": "http://tenant.domain/api/v1/purchases/1/validations"
+            "self": "http://nodifi.nodifidb.test/api/v1/purchases/6/relationships/validations",
+            "related": "http://nodifi.nodifidb.test/api/v1/purchases/6/validations"
           }
         }
       }
     }
   },
+  "description": "The purchase resource definition.",
+  "title": "Purchase",
+  "additionalProperties": false,
   "properties": {
     "type": {
       "type": "string"
@@ -73,240 +78,265 @@
     },
     "attributes": {
       "type": "object",
+      "additionalProperties": false,
       "properties": {
         "purchase-known": {
-          "type": "string"
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "Yes",
+            "No"
+          ]
         },
         "purchase-price": {
-          "type": "number"
+          "type": [
+            "number",
+            "null"
+          ]
         },
         "cash-deposit": {
-          "type": "number"
+          "type": [
+            "number",
+            "null"
+          ]
         },
         "trade-in-amount": {
-          "type": "number"
+          "type": [
+            "number",
+            "null"
+          ]
         },
         "trade-in-description": {
-          "type": "string"
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 255
         },
         "payout-amount": {
-          "type": "number"
+          "type": [
+            "number",
+            "null"
+          ]
         },
         "payout-to": {
-          "type": "string"
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 50
         },
         "required-loan-amount": {
-          "type": "number"
+          "type": [
+            "number",
+            "null"
+          ]
         },
         "description": {
-          "type": "string"
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 255
         },
         "condition": {
-          "type": "string"
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 255,
+          "enum": [
+            "New",
+            "Demo",
+            "Used"
+          ]
         },
         "year-of-manufacture": {
-          "type": "integer"
+          "type": [
+            "integer",
+            "null"
+          ]
         },
         "make": {
-          "type": "string"
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 255
         },
         "make-code": {
           "type": "string"
         },
         "model": {
-          "type": "string"
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 255
         },
         "model-code": {
           "type": "string"
         },
         "variant": {
-          "type": "string"
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 128
         },
         "variant-code": {
           "type": "string"
         },
         "vin": {
-          "type": "string"
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 17
         },
         "hin": {
-          "type": "string"
+          "type": "string",
+          "maxLength": 14
         },
         "serial-number": {
-          "type": "string"
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 50
         },
         "engine-number": {
-          "type": "string"
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 50
         },
         "registration-number": {
-          "type": "string"
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 20
         },
         "registration-state": {
-          "type": "string"
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "Australian Capital Territory",
+            "New South Wales",
+            "Northern Territory",
+            "Queensland",
+            "South Australia",
+            "Tasmania",
+            "Victoria",
+            "Western Australia",
+            "Outside Australia"
+          ],
+          "maxLength": 255
         },
         "nvic": {
-          "type": "string"
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 20
         },
         "transmission": {
-          "type": "string"
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 15
         },
         "fuel-type": {
-          "type": "string"
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 100
         },
         "body-type": {
-          "type": "string"
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 30
         },
         "colour": {
-          "type": "string"
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 10
         },
         "odometer": {
-          "type": "integer"
+          "type": [
+            "integer",
+            "null"
+          ]
         },
         "hours": {
-          "type": "integer"
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "created-at": {
+          "type": "string"
+        },
+        "updated-at": {
+          "type": "string"
         },
         "vendor-known": {
-          "type": "string"
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "Yes",
+            "No"
+          ]
         },
         "vendor-name": {
-          "type": "string"
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 255
         },
         "vendor-phone": {
-          "type": "string"
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 255
         },
-        "build_date": {
-          "type": "string"
+        "build-date": {
+          "type": [
+            "null",
+            "string"
+          ]
         },
-        "compliance_date": {
-          "type": "string"
+        "compliance-date": {
+          "type": [
+            "null",
+            "string"
+          ]
         }
       }
     },
     "relationships": {
-      "type": "object",
-      "properties": {
-        "application": {
-          "type": "object",
-          "properties": {
-            "data": {
-              "type": "object",
-              "properties": {
-                "type": {
-                  "type": "string"
-                },
-                "id": {
-                  "type": "string"
-                }
-              }
-            }
-          }
-        },
-        "kind": {
-          "type": "object",
-          "properties": {
-            "data": {
-              "type": "object",
-              "properties": {
-                "type": {
-                  "type": "string"
-                },
-                "id": {
-                  "type": "string"
-                }
-              }
-            }
-          }
-        },
-        "validations": {
-          "type": "object",
-          "properties": {
-            "meta": {
-              "type": "object",
-              "properties": {
-                "data-excluded": {
-                  "type": "integer"
-                }
-              }
-            },
-            "links": {
-              "type": "object",
-              "properties": {
-                "self": {
-                  "type": "string"
-                },
-                "related": {
-                  "type": "string"
-                }
-              }
-            }
-          }
-        }
-      }
+      "type": "object"
     }
   },
-  "examples": [
-    {
-      "type": "string",
-      "id": "string",
-      "attributes": {
-        "purchase-known": "string",
-        "purchase-price": 0,
-        "cash-deposit": 0,
-        "trade-in-amount": 0,
-        "trade-in-description": "string",
-        "payout-amount": 0,
-        "payout-to": "string",
-        "required-loan-amount": 0,
-        "description": "string",
-        "condition": "string",
-        "year-of-manufacture": 0,
-        "make": "string",
-        "make-code": "string",
-        "model": "string",
-        "model-code": "string",
-        "variant": "string",
-        "variant-code": "string",
-        "vin": "string",
-        "hin": "string",
-        "serial-number": "string",
-        "engine-number": "string",
-        "registration-number": "string",
-        "registration-state": "string",
-        "nvic": "string",
-        "transmission": "string",
-        "fuel-type": "string",
-        "body-type": "string",
-        "colour": "string",
-        "odometer": 0,
-        "hours": 0,
-        "vendor-known": "string",
-        "vendor-name": "string",
-        "vendor-phone": "string",
-        "build_date": "string",
-        "compliance_date": "string"
-      },
-      "relationships": {
-        "application": {
-          "data": {
-            "type": "string",
-            "id": "string"
-          }
-        },
-        "kind": {
-          "data": {
-            "type": "string",
-            "id": "string"
-          }
-        },
-        "validations": {
-          "meta": {
-            "data-excluded": 0
-          },
-          "links": {
-            "self": "string",
-            "related": "string"
-          }
-        }
-      }
-    }
+  "required": [
+    "type",
+    "id",
+    "attributes"
   ]
 }
