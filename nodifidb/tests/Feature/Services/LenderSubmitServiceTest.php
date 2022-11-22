@@ -956,4 +956,55 @@ class LenderSubmitServiceTest extends TenantedTestCase
             $this->assertNull($application->submitted_to_lender_date);
         });
     }
+
+    /**
+     * @test
+     */
+    public function it_should_display_external_message_when_error_encountered_using_society_one() 
+    {
+        Mail::fake();
+        Event::fake(TriggeredService::class);
+
+        $this->app->bind(SocietyOneSubmitApp::class, function ($app, $parameters) {
+            return new FakeSubmitApplication($parameters['application'], $parameters['lenderSlug'], false);
+        });
+
+        $states = [
+            'target-assister',
+            'with-flowStatuses',
+            'with-loan-selected-lender-society-one',
+        ];
+
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')->states($states)->create();
+
+        $application->loan->update(['selected_lender_quote_algorithm_slug' => 'api-personal-society-one']);
+
+        $response = $this
+            ->postJson(route('run-service', 'lender-submit'), [
+                'data' => [
+                    'application' => $application->guid,
+                    'lender' => 'api-personal-society-one',
+                ],
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertOk()
+            ->json();
+
+        $this->assertSame('Lender Submission Failed', $response['message']);
+        $this->assertSame('Applicant does not meet lending criteria, please find an alternate lender', $response['data']['external-data']['message']);
+
+        Event::assertDispatched(
+            TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.lenderSubmit'
+        );
+
+        Mail::assertSent(SendMail::class);
+
+        tap($application->fresh(), function (Application $application) {
+            EnumAssertions::assertSameEnum(ApplicationTarget::assister(), $application->target);
+            EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
+            EnumAssertions::assertSameEnum(ApplicationStage::active(), $application->stage);
+            EnumAssertions::assertSameEnum(LenderSubmissionStatus::lenderSubmissionFailed(), $application->lenderSubmissions->last()->status);
+            $this->assertNull($application->submitted_to_lender_date);
+        });
+    }
 }

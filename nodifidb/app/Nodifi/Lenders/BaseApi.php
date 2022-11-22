@@ -91,8 +91,11 @@ abstract class BaseApi
 
     protected function failed(string $reason, Exception $exception = null): void
     {
+        $message = ['message' => 'Applicant does not meet lending criteria, please find an alternate lender'];
+        
         $this->lenderSubmission->update([
             'status' => LenderSubmissionStatus::lenderSubmissionFailed(),
+            'external_data' => ($this->lenderSlug == 'api-personal-society-one') ? $message : null,
         ]);
 
         if ($this->application->target->isLender()) {
