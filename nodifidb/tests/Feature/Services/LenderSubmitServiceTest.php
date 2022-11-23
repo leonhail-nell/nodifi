@@ -991,7 +991,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
             ->json();
 
         $this->assertSame('Lender Submission Failed', $response['message']);
-        $this->assertSame('Applicant does not meet lending criteria, please find an alternate lender', $response['data']['external-data']['message']);
+        $this->assertSame('Applicant does not meet lending criteria, please find an alternate lender', data_get($response, 'data.external-data.message'));
 
         Event::assertDispatched(
             TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.lenderSubmit'

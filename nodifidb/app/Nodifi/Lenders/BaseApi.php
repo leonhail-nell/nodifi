@@ -3,6 +3,7 @@
 namespace App\Nodifi\Lenders;
 
 use App\Http\Controllers\EmailController;
+use App\Http\Helpers\DataHelpers;
 use App\Http\Helpers\LenderHelpers;
 use App\Models\Application\Application;
 use App\Models\Application\Lender;
@@ -91,11 +92,15 @@ abstract class BaseApi
 
     protected function failed(string $reason, Exception $exception = null): void
     {
-        $message = ['message' => 'Applicant does not meet lending criteria, please find an alternate lender'];
-        
+        $externalData = $this->lenderSubmission->external_data;
+
+        if ($this->lenderSlug == 'api-personal-society-one') {
+            $externalData['message'] = 'Applicant does not meet lending criteria, please find an alternate lender';
+        }
+
         $this->lenderSubmission->update([
             'status' => LenderSubmissionStatus::lenderSubmissionFailed(),
-            'external_data' => ($this->lenderSlug == 'api-personal-society-one') ? $message : null,
+            'external_data' => $externalData,
         ]);
 
         if ($this->application->target->isLender()) {
@@ -156,7 +161,6 @@ abstract class BaseApi
         $url = $this->url.'/'.$endpoint;
 
         if (! app()->isLocal() && in_array($endpoint, $this->notifyEndpoints)) {
-            
             $nodifiURL = LenderHelpers::getApplicationURL($this->application);
 
             $emailData = [
@@ -171,11 +175,14 @@ abstract class BaseApi
         }
 
         try {
-
             $response = $client->request('POST', $url, $request);
             $response = $response->getBody()->getContents();
-
         } catch (Exception $exception) {
+            $this->lenderSubmission->update([
+                'external_data' => [
+                    'errors' => $exception->getMessage(),
+                ],
+            ]);
 
             if (! app()->isLocal() && in_array($endpoint, $this->notifyEndpoints)) {
                 $this->sendNotification($endpoint, $exception->getMessage(), $request);
@@ -254,7 +261,9 @@ abstract class BaseApi
 
     private function sendNotification(string $endpoint, string $message, array $request = []) : void
     {
-        if(blank($message) || $message == "null") return;
+        if (blank($message) || $message == 'null') {
+            return;
+        }
 
         $data = [
             'application' => $this->application,
