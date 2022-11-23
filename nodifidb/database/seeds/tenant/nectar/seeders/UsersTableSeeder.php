@@ -169,20 +169,20 @@ class UsersTableSeeder extends UserSeeder
                 // internal admin users (for our developers)
 
                 [
-                    'active'			=> '1',
-                    'username' 			=> 'developer',
-                    'email'    			=> 'developer@nodifi.com.au',
-                    'password' 			=> 'vpj(S.Dbzjg[W4o',
-                    'roles'				=> ['5-1', '1-1'], // admin
-                    'user_settings'		=> [
-                        'bid'                                           => 0,
-                        'b2b'                                           => 1,
-                        'can_submit_app_own' 							=> 1,
-                        'can_submit_app_others' 						=> 0,
-                        'can_select_app_owner_own' 						=> 1,
-                        'can_select_app_owner_others' 					=> 0,
-                        'attach_to_users_on_applications_created' 		=> 0,
-                        'attach_to_users_on_applications_updated' 		=> 0
+                    'active' => '1',
+                    'username' => 'developer',
+                    'email' => 'developer@nodifi.com.au',
+                    'password' => 'vpj(S.Dbzjg[W4o',
+                    'roles' => ['5-1', '1-1'], // admin
+                    'user_settings' => [
+                        'bid' => 0,
+                        'b2b' => 1,
+                        'can_submit_app_own' => 1,
+                        'can_submit_app_others' => 0,
+                        'can_select_app_owner_own' => 1,
+                        'can_select_app_owner_others' => 0,
+                        'attach_to_users_on_applications_created' => 0,
+                        'attach_to_users_on_applications_updated' => 0,
                     ],
                 ],
 

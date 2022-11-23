@@ -106,12 +106,12 @@ class UsersTableSeeder extends UserSeeder
 
                 [
                     // 'organisation_id'	=> Organisation::slug('plan'),
-                    'active'			=> '1',
-                    'username' 			=> 'developer',
-                    'email'    			=> 'developer@nodifi.com.au',
-                    'password' 			=> 'vpj(S.Dbzjg[W4o',
-                    'roles'				=> ['5-1', '1-1'], // admin
-                    'user_settings'		=> [
+                    'active' => '1',
+                    'username' => 'developer',
+                    'email' => 'developer@nodifi.com.au',
+                    'password' => 'vpj(S.Dbzjg[W4o',
+                    'roles' => ['5-1', '1-1'], // admin
+                    'user_settings' => [
                         'bid' => 0,
                         'b2b' => 1,
                         'assister' => 1,
