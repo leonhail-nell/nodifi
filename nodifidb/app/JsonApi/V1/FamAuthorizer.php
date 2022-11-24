@@ -9,6 +9,7 @@ namespace App\JsonApi\V1;
 class FamAuthorizer extends BaseAuthorizer
 {
     protected $resourceType;
+
     protected $application;
 
     /**

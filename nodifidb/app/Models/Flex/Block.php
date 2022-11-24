@@ -4,6 +4,8 @@ namespace App\Models\Flex;
 
 class Block extends FlexModel
 {
+    protected const FOREIGN_KEY_NAME = 'block_id';
+
     /**
      * The table associated with the model.
      *
@@ -19,16 +21,14 @@ class Block extends FlexModel
     protected $fillable = [/* 'step_id', 'omponent_id', 'space_id',  */'order'];
 
     protected $casts = [
-        'id'           => 'integer',
-        'step_id'      => 'integer',
+        'id' => 'integer',
+        'step_id' => 'integer',
         'component_id' => 'integer',
-        'space_id'     => 'integer',
-        'order'        => 'integer',
-        'created_at'   => 'datetime',
-        'updated_at'   => 'datetime',
+        'space_id' => 'integer',
+        'order' => 'integer',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
     ];
-
-    protected const FOREIGN_KEY_NAME = 'block_id';
 
     public static function foreignKeyName()
     {
@@ -44,12 +44,12 @@ class Block extends FlexModel
     public function getRelated()
     {
         return [
-            'settings'      => null,
-            'step'          => null,
-            'component'     => null,
-            'space'         => null,
+            'settings' => null,
+            'step' => null,
+            'component' => null,
+            'space' => null,
             'subscriptions' => null,
-            'listeners'     => null,
+            'listeners' => null,
         ];
     }
 
@@ -82,6 +82,6 @@ class Block extends FlexModel
 
     public function listeners()
     {
-        return $this->morphMany("$this->modelPath\Listener", "listenerable");
+        return $this->morphMany("$this->modelPath\Listener", 'listenerable');
     }
 }

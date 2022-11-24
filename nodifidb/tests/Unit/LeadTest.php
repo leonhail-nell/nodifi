@@ -86,8 +86,7 @@ class LeadTest extends TenantedTestCase
             'Novated Lease' => ['Novated Lease', 'No', 'Novated Lease'],
             'Empty state' => [null, null, 'Consumer - Asset'],
             'Empty loan type with business' => [null, 'Yes', 'Consumer - Asset'],
-            'Empty loan type without business' => [null, 'No', 'Consumer - Asset']
+            'Empty loan type without business' => [null, 'No', 'Consumer - Asset'],
         ];
     }
-
 }

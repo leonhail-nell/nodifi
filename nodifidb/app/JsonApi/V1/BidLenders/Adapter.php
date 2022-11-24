@@ -7,6 +7,7 @@ use App\JsonApi\V1\FamAdapter;
 class Adapter extends FamAdapter
 {
     protected $resourceType = 'bid-lenders';
+
     protected $hasAppThrough = 'bid';
 
     // RELATIONSHIPS

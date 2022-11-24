@@ -2,33 +2,34 @@
 
 namespace App\Models\Application;
 
-use Illuminate\Database\Eloquent\Model;
 use App\Models\Concerns\CastsEnums;
 use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\AppLoanType;
+use Illuminate\Database\Eloquent\Model;
 
 class Calculation extends Model
 {
     use CastsEnums;
+
+    // foreign key name
+    protected const FOREIGN_KEY_NAME = 'calculation_id';
+
+    public static $excludeFromSchemaAttributes = [];
+
     // No mass assignment.
     protected $fillable = [];
 
     protected $casts = [
-        'application_id'         => 'integer',
-        'application_type'       => 'string',
-        'loan_amount'            => 'double',
-        'primary_applicant_id'   => 'integer',
+        'application_id' => 'integer',
+        'application_type' => 'string',
+        'loan_amount' => 'double',
+        'primary_applicant_id' => 'integer',
         'primary_applicant_type' => 'string',
-        'app_loan_type'          => 'string',
-        'application_name'       => 'string',
-        'created_at'             => 'datetime',
-        'updated_at'             => 'datetime',
+        'app_loan_type' => 'string',
+        'application_name' => 'string',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
     ];
-
-    public static $excludeFromSchemaAttributes = [];
-
-    // foreign key name
-    protected const FOREIGN_KEY_NAME = 'calculation_id';
 
     /*
      * ****************************************
@@ -39,7 +40,7 @@ class Calculation extends Model
     public function getRelated()
     {
         return [
-            'application'    => null,
+            'application' => null,
         ];
     }
 
@@ -63,7 +64,7 @@ class Calculation extends Model
         return 'run.calculate';
     }
 
-     /**
+    /**
      * @throws \BadMethodCallException
      */
     public function getApplicationTypeAttribute(): ?ApplicationType
@@ -71,7 +72,7 @@ class Calculation extends Model
         return $this->getEnum(ApplicationType::class, $this->attributes['application_type']);
     }
 
-     /**
+    /**
      * @throws \BadMethodCallException
      */
     public function getAppLoanTypeAttribute(): ?AppLoanType

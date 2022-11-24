@@ -5,7 +5,9 @@ namespace App\Events\Application;
 class Created
 {
     public $application;
+
     public $eventName;
+
     public $data;
 
     /**

@@ -32,12 +32,12 @@ class UsersTableSeeder extends UserSeeder
                 // dave
 
                 [
-                    'active'			=> '1',
-                    'username' 			=> 'dave',
-                    'email'    			=> 'dave.longbottom@positivegroup.com.au',
-                    'password' 			=> TenantUserHelpers::randomPassword(),
-                    'roles'				=> ['5-1', '1-1'], // admin
-                    'user_settings'		=> [
+                    'active' => '1',
+                    'username' => 'dave',
+                    'email' => 'dave.longbottom@positivegroup.com.au',
+                    'password' => TenantUserHelpers::randomPassword(),
+                    'roles' => ['5-1', '1-1'], // admin
+                    'user_settings' => [
                         'bid' => 0,
                         'b2b' => 1,
                     ],
@@ -56,12 +56,12 @@ class UsersTableSeeder extends UserSeeder
                 // nodifi data admin user (for making calls to this API from the codebase)
 
                 [
-                    'active'			=> '1',
-                    'username' 			=> 'nodifidata.user1',
-                    'email'    			=> 'nodifidata.user1@nodifi.com.au',
-                    'password' 			=> 'qZvL=@Ix2yS}',
-                    'roles'				=> ['5-1', '1-1'], // admin
-                    'user_settings'		=> [
+                    'active' => '1',
+                    'username' => 'nodifidata.user1',
+                    'email' => 'nodifidata.user1@nodifi.com.au',
+                    'password' => 'qZvL=@Ix2yS}',
+                    'roles' => ['5-1', '1-1'], // admin
+                    'user_settings' => [
                         'bid' => 0,
                         'b2b' => 1,
                     ],
@@ -70,12 +70,12 @@ class UsersTableSeeder extends UserSeeder
                 // jitterbit admin user
 
                 [
-                    'active'			=> '1',
-                    'username' 			=> 'jitterbit.user1',
-                    'email'    			=> 'jitterbit.user1@nodifi.com.au',
-                    'password' 			=> 'nW7qXzY16n#D',
-                    'roles'				=> ['5-1', '1-1'], // admin
-                    'user_settings'		=> [
+                    'active' => '1',
+                    'username' => 'jitterbit.user1',
+                    'email' => 'jitterbit.user1@nodifi.com.au',
+                    'password' => 'nW7qXzY16n#D',
+                    'roles' => ['5-1', '1-1'], // admin
+                    'user_settings' => [
                         'bid' => 0,
                         'b2b' => 1,
                     ],
@@ -84,12 +84,12 @@ class UsersTableSeeder extends UserSeeder
                 // salesforce admin user
 
                 [
-                    'active'			=> '1',
-                    'username' 			=> 'salesforce.user1',
-                    'email'    			=> 'salesforce.user1@nodifi.com.au',
-                    'password' 			=> 'r5J$=a<gGq0r',
-                    'roles'				=> ['5-1', '1-1'], // admin
-                    'user_settings'		=> [
+                    'active' => '1',
+                    'username' => 'salesforce.user1',
+                    'email' => 'salesforce.user1@nodifi.com.au',
+                    'password' => 'r5J$=a<gGq0r',
+                    'roles' => ['5-1', '1-1'], // admin
+                    'user_settings' => [
                         'bid' => 0,
                         'b2b' => 1,
                     ],
@@ -98,43 +98,43 @@ class UsersTableSeeder extends UserSeeder
                 // internal admin users (for our developers)
 
                 [
-                    'active'			=> '1',
-                    'username' 			=> 'developer',
-                    'email'    			=> 'developer@nodifi.com.au',
-                    'password' 			=> 'vpj(S.Dbzjg[W4o',
-                    'roles'				=> ['5-1', '1-1'], // admin
-                    'user_settings'		=> [
+                    'active' => '1',
+                    'username' => 'developer',
+                    'email' => 'developer@nodifi.com.au',
+                    'password' => 'vpj(S.Dbzjg[W4o',
+                    'roles' => ['5-1', '1-1'], // admin
+                    'user_settings' => [
                         'bid' => 0,
                         'b2b' => 1,
                         'assister' => 1,
-                        'can_submit_app_own' 							=> 1,
-                        'can_submit_app_others' 						=> 1,
-                        'can_select_app_owner_own' 						=> 1,
-                        'can_select_app_owner_others' 					=> 1,
-                        'attach_to_users_on_applications_created' 		=> 0,
-                        'attach_to_users_on_applications_updated' 		=> 0,
+                        'can_submit_app_own' => 1,
+                        'can_submit_app_others' => 1,
+                        'can_select_app_owner_own' => 1,
+                        'can_select_app_owner_others' => 1,
+                        'attach_to_users_on_applications_created' => 0,
+                        'attach_to_users_on_applications_updated' => 0,
                     ],
                 ],
 
                 [
-                    'active'			=> '1',
-                    'username' 			=> 'dev.user1',
-                    'email'    			=> 'dev.positivegroup@gmail.com',
-                    'password' 			=> 'TrXmnj5lR`V+',
-                    'roles'				=> ['5-1', '1-1'], // admin
-                    'user_settings'		=> [
+                    'active' => '1',
+                    'username' => 'dev.user1',
+                    'email' => 'dev.positivegroup@gmail.com',
+                    'password' => 'TrXmnj5lR`V+',
+                    'roles' => ['5-1', '1-1'], // admin
+                    'user_settings' => [
                         'bid' => 0,
                         'b2b' => 1,
                     ],
                 ],
 
                 [
-                    'active'			=> '1',
-                    'username' 			=> 'dev.user2',
-                    'email'    			=> 'dev2.positivegroup@gmail.com',
-                    'password' 			=> 'n{w?%p^&10K8',
-                    'roles'				=> ['5-1', '1-1'], // admin
-                    'user_settings'		=> [
+                    'active' => '1',
+                    'username' => 'dev.user2',
+                    'email' => 'dev2.positivegroup@gmail.com',
+                    'password' => 'n{w?%p^&10K8',
+                    'roles' => ['5-1', '1-1'], // admin
+                    'user_settings' => [
                         'bid' => 0,
                         'b2b' => 1,
                     ],
@@ -143,69 +143,69 @@ class UsersTableSeeder extends UserSeeder
                 // test users to test user roles and permissions
 
                 [
-                    'active'			=> '1',
-                    'username'          => 'admin',
-                    'email'             => 'admin@user.com',
-                    'password'          => 'MyzEh^Rfo*N1',
-                    'roles'    			=> ['1-1', '5-1'], // admin
-                    'user_settings'		=> [
+                    'active' => '1',
+                    'username' => 'admin',
+                    'email' => 'admin@user.com',
+                    'password' => 'MyzEh^Rfo*N1',
+                    'roles' => ['1-1', '5-1'], // admin
+                    'user_settings' => [
                         'bid' => 0,
                         'b2b' => 1,
                         'assister' => 1,
-                        'can_submit_app_own' 							=> 1,
-                        'can_submit_app_others' 						=> 1,
-                        'can_select_app_owner_own' 						=> 1,
-                        'can_select_app_owner_others' 					=> 1,
-                        'attach_to_users_on_applications_created' 		=> 0,
-                        'attach_to_users_on_applications_updated' 		=> 0,
+                        'can_submit_app_own' => 1,
+                        'can_submit_app_others' => 1,
+                        'can_select_app_owner_own' => 1,
+                        'can_select_app_owner_others' => 1,
+                        'attach_to_users_on_applications_created' => 0,
+                        'attach_to_users_on_applications_updated' => 0,
                     ],
                 ],
                 [
-                    'active'			=> '1',
-                    'username' 			=> 'tenant_app_manager',
-                    'email'    			=> 'app_manager@tenant.com',
-                    'password' 			=> 'YE%Djwu6s^&P',
-                    'roles'    			=> ['2-1', '5-1'], // tenant-app-manager
-                    'user_settings'		=> [
+                    'active' => '1',
+                    'username' => 'tenant_app_manager',
+                    'email' => 'app_manager@tenant.com',
+                    'password' => 'YE%Djwu6s^&P',
+                    'roles' => ['2-1', '5-1'], // tenant-app-manager
+                    'user_settings' => [
                         'bid' => 0,
                         'b2b' => 1,
-                        'can_submit_app_own' 							=> 1,
-                        'can_submit_app_others' 						=> 1,
-                        'can_select_app_owner_own' 						=> 1,
-                        'can_select_app_owner_others' 					=> 1,
-                        'attach_to_users_on_applications_created' 		=> 0,
-                        'attach_to_users_on_applications_updated' 		=> 0,
+                        'can_submit_app_own' => 1,
+                        'can_submit_app_others' => 1,
+                        'can_select_app_owner_own' => 1,
+                        'can_select_app_owner_others' => 1,
+                        'attach_to_users_on_applications_created' => 0,
+                        'attach_to_users_on_applications_updated' => 0,
                     ],
                 ],
                 [
-                    'active'			=> '1',
-                    'username' 			=> 'tenant_app_viewer',
-                    'email'    			=> 'app_viewer@tenant.com',
-                    'password' 			=> 'VL!(6DHxb5sz',
-                    'roles'    			=> ['2-2', '5-1'], // tenant-app-viewer
-                    'user_settings'		=> [
-                        'bid' => 0,
-                        'b2b' => 1,
-                    ],
-                ],
-                [
-                    'active'			=> '1',
-                    'username' 			=> 'tenant_user_manager',
-                    'email'    			=> 'user_manager@tenant.com',
-                    'password' 			=> 'd1HeuCNg)rOy',
-                    'roles'    			=> ['2-3', '5-1'], // tenant-user_manager
-                    'user_settings'		=> [
+                    'active' => '1',
+                    'username' => 'tenant_app_viewer',
+                    'email' => 'app_viewer@tenant.com',
+                    'password' => 'VL!(6DHxb5sz',
+                    'roles' => ['2-2', '5-1'], // tenant-app-viewer
+                    'user_settings' => [
                         'bid' => 0,
                         'b2b' => 1,
                     ],
                 ],
                 [
-                    'active'			=> '1',
-                    'username' 			=> 'group_user_manager',
-                    'email'    			=> 'user_manager@group.com',
-                    'password' 			=> 's7)@&ixr3Xyu',
-                    'roles'    			=> ['4-3', '5-1'], // group-user_manager
-                    'user_settings'		=> [
+                    'active' => '1',
+                    'username' => 'tenant_user_manager',
+                    'email' => 'user_manager@tenant.com',
+                    'password' => 'd1HeuCNg)rOy',
+                    'roles' => ['2-3', '5-1'], // tenant-user_manager
+                    'user_settings' => [
+                        'bid' => 0,
+                        'b2b' => 1,
+                    ],
+                ],
+                [
+                    'active' => '1',
+                    'username' => 'group_user_manager',
+                    'email' => 'user_manager@group.com',
+                    'password' => 's7)@&ixr3Xyu',
+                    'roles' => ['4-3', '5-1'], // group-user_manager
+                    'user_settings' => [
                         'bid' => 0,
                         'b2b' => 1,
                     ],
@@ -216,20 +216,20 @@ class UsersTableSeeder extends UserSeeder
                 // 'price my car' will only push guest applications, but they need a user to access API credentials
 
                 [
-                    'active'			=> '1',
-                    'username' 			=> 'pricemycar.user1',
-                    'email'    			=> 'pricemycar.user1@nodifi.com.au',
-                    'password' 			=> 'Sa0p|iE;w\VTu^#n/~Kk',
-                    'roles'				=> ['5-1'], // admin
-                    'user_settings'		=> [
+                    'active' => '1',
+                    'username' => 'pricemycar.user1',
+                    'email' => 'pricemycar.user1@nodifi.com.au',
+                    'password' => 'Sa0p|iE;w\VTu^#n/~Kk',
+                    'roles' => ['5-1'], // admin
+                    'user_settings' => [
                         'bid' => 0,
                         'b2b' => 0,
-                        'can_submit_app_own' 							=> 1,
-                        'can_submit_app_others' 						=> 0,
-                        'can_select_app_owner_own' 						=> 1,
-                        'can_select_app_owner_others' 					=> 0,
-                        'attach_to_users_on_applications_created' 		=> 0,
-                        'attach_to_users_on_applications_updated' 		=> 0,
+                        'can_submit_app_own' => 1,
+                        'can_submit_app_others' => 0,
+                        'can_select_app_owner_own' => 1,
+                        'can_select_app_owner_others' => 0,
+                        'attach_to_users_on_applications_created' => 0,
+                        'attach_to_users_on_applications_updated' => 0,
                     ],
                 ],
 
@@ -237,22 +237,22 @@ class UsersTableSeeder extends UserSeeder
                 //
                 // 'car buyers' will only push guest applications, but they need a user to access API credentials
                 [
-                    'active'			=> '1',
-                    'username' 			=> 'carbuyers.user1',
-                    'email'    			=> 'carbuyers.user1@nodifi.com.au',
-                    'password' 			=> 'Sa0p|iE;w\VTu^#n/~Km',
-                    'roles'				=> ['5-1'],
-                    'user_settings'		=> [
+                    'active' => '1',
+                    'username' => 'carbuyers.user1',
+                    'email' => 'carbuyers.user1@nodifi.com.au',
+                    'password' => 'Sa0p|iE;w\VTu^#n/~Km',
+                    'roles' => ['5-1'],
+                    'user_settings' => [
                         'bid' => 0,
                         'b2b' => 1,
-                        'can_submit_app_own' 							=> 1,
-                        'can_submit_app_others' 						=> 0,
-                        'can_select_app_owner_own' 						=> 1,
-                        'can_select_app_owner_others' 					=> 0,
-                        'attach_to_users_on_applications_created' 		=> 0,
-                        'attach_to_users_on_applications_updated' 		=> 0
+                        'can_submit_app_own' => 1,
+                        'can_submit_app_others' => 0,
+                        'can_select_app_owner_own' => 1,
+                        'can_select_app_owner_others' => 0,
+                        'attach_to_users_on_applications_created' => 0,
+                        'attach_to_users_on_applications_updated' => 0,
                     ],
-                ]
+                ],
             ];
         }
     }

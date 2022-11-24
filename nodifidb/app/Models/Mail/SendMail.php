@@ -43,7 +43,9 @@ class SendMail extends Mailable
         $domain = tenant()->domains;
         $tenant = explode('.', array_pop($domain))[0];
 
-        if (in_array($tenant, ['loanmarket', 'fast', 'plan', 'choice']) ) $tenant = 'nodifi';
+        if (in_array($tenant, ['loanmarket', 'fast', 'plan', 'choice'])) {
+            $tenant = 'nodifi';
+        }
 
         $from = config('mail.from.'.$tenant.'.address');
         $from_name = config('mail.from.'.$tenant.'.name');

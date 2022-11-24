@@ -21,13 +21,11 @@ class TermsBaseData
 {
     const TERMS = [
 
-
-        /**
+        /*
          *
          *  test
          *
          */
-
 
         [
             'slug' => 'test-1',
@@ -45,7 +43,7 @@ class TermsBaseData
             'content' => 'test/test-term-3.jsonc',
         ],
 
-        /**
+        /*
          *
          *  plenti
          *
@@ -74,12 +72,11 @@ class TermsBaseData
             'content' => 'plenti/plenti-balloon-001.jsonc',
         ],
 
-        /**
+        /*
          *
          *  now
          *
          */
-
 
         // now - individual
 
@@ -146,7 +143,7 @@ class TermsBaseData
             'description' => '*joint application',
             'content' => 'now/now-access-002.jsonc',
         ],
-        
+
         // society one pl-submission
         [
             'slug' => 'society-privacy-disclosure-001',
@@ -158,7 +155,7 @@ class TermsBaseData
             'description' => '',
             'content' => 'society/society-credit-check-001.jsonc',
         ],
-        
+
         // b2c summary
         [
             'slug' => 'b2c-summary-accuracy-001',
@@ -181,7 +178,7 @@ class TermsBaseData
             'content' => 'b2c-summary/b2c-summary-equifax-002.jsonc',
         ],
 
-        // Pepper 
+        // Pepper
         [
             'slug' => 'pepper-broker-declaration-001',
             'description' => '',

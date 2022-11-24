@@ -17,9 +17,9 @@ class ThemesTableSeeder extends ThemeSeeder
     {
         return [
             [
-                'id'              => 1,
-                'name'            => 'Nodifi Default',
-                'slug'            => 'nodifi-default',
+                'id' => 1,
+                'name' => 'Nodifi Default',
+                'slug' => 'nodifi-default',
                 'organisation_id' => 1,
             ],
         ];

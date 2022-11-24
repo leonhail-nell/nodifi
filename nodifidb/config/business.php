@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'rules'     => [
+    'rules' => [
         /*
          *  `PERMISSIONS`
          *
@@ -11,7 +11,7 @@ return [
          * */
         'permissions' => [
             'user' => [
-                'view'   => [],
+                'view' => [],
                 'create' => [
                     'user' => [
                         'role_r_name=guest' => 'role_r_name=',
@@ -41,7 +41,7 @@ return [
     ],
     'authscope' => [
         'api' => [
-            'default'    => [
+            'default' => [
                 'api:v1:users.create' => [
                     'auth:api',
                     'can:create,App\User',
@@ -49,7 +49,7 @@ return [
             ],
             'noauth' => [
                 env('TPA_1') => [
-                    'GET'  => [
+                    'GET' => [
                         'api:v1:users.index',
                         'api:v1:types.index',
                         'api:v1:groups.index',

@@ -281,7 +281,7 @@ class LenderFlowServiceTest extends TenantedTestCase
         ];
     }
 
-    private function updateToPersonalLoanAndLender(Application $application, ?string $lender) : void
+    private function updateToPersonalLoanAndLender(Application $application, ?string $lender): void
     {
         $application->loan->update([
             'loan_type' => 'Unsecured',

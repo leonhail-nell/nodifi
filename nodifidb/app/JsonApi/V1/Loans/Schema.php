@@ -12,7 +12,7 @@ class Schema extends BaseSchema
     {
         return $this->formatRelationships($resource, [
             'application' => [],
-            'kind'        => [],
+            'kind' => [],
             'child-parts' => [],
             'validations' => 'exclude',
         ]);

@@ -4,6 +4,8 @@ namespace App\Models\Flex;
 
 class Redirect extends FlexModel
 {
+    protected const FOREIGN_KEY_NAME = 'redirect_id';
+
     /**
      * The table associated with the model.
      *
@@ -19,16 +21,14 @@ class Redirect extends FlexModel
     protected $fillable = ['name'];
 
     protected $casts = [
-        'id'                     => 'integer',
-        'flow_id'                => 'integer',
-        'on_complete_flow'       => 'string',
+        'id' => 'integer',
+        'flow_id' => 'integer',
+        'on_complete_flow' => 'string',
         'on_request_completed_flow' => 'string',
-        'created_at'             => 'datetime',
-        'updated_at'             => 'datetime',
-        'on_event_flow'          => 'array',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
+        'on_event_flow' => 'array',
     ];
-
-    protected const FOREIGN_KEY_NAME = 'redirect_id';
 
     public static function foreignKeyName()
     {

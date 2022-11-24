@@ -6,6 +6,9 @@ use Illuminate\Database\Eloquent\Model;
 
 class Software extends Model
 {
+    // foreign key name
+    protected const FOREIGN_KEY_NAME = 'software_id';
+
     public $timestamps = false;
 
     protected $fillable = [
@@ -15,17 +18,14 @@ class Software extends Model
 
     protected $table = 'softwares';
 
-    // foreign key name
-    protected const FOREIGN_KEY_NAME = 'software_id';
-
     /**
      * The attributes that should be cast to native types.
      *
      * @var array
      */
     protected $casts = [
-        'id'          => 'integer',
-        'name'        => 'string',
+        'id' => 'integer',
+        'name' => 'string',
         'description' => 'string',
     ];
 

@@ -4,14 +4,12 @@ namespace App\Nodifi\StateMethods\Traits;
 
 use App\Nodifi\Enum\Values\HybridOptionTenant;
 
-
 trait includeIndicativeQuoteForB2BConsumerMethod
 {
-
     protected function includeIndicativeQuoteForB2BConsumer()
     {
         /** @var \App\Models\Application\Application */
-        $application    = $this->app;
+        $application = $this->app;
 
         $tenant = getCurrentTenantSubDomain();
         $hasHybridOptions = in_array($tenant, [
@@ -21,8 +19,7 @@ trait includeIndicativeQuoteForB2BConsumerMethod
             HybridOptionTenant::fast()->value,
             HybridOptionTenant::nectar()->value,
         ]);
-        
+
         return  $hasHybridOptions ? $application->hybrid_tnf !== 1 : true;
-        
     }
 }

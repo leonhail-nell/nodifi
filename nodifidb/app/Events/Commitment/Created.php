@@ -5,7 +5,9 @@ namespace App\Events\Commitment;
 class Created
 {
     public $commitment;
+
     public $eventName;
+
     public $data;
 
     /**

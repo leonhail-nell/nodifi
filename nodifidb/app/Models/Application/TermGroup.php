@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class TermGroup extends Model
 {
+    protected const FOREIGN_KEY_NAME = 'term_group_id';
+
     protected $fillable = [
         'slug',
         'description',
@@ -18,13 +20,11 @@ class TermGroup extends Model
      * @var array
      */
     protected $casts = [
-        'id'              => 'integer',
-        'slug'            => 'string',
-        'description'     => 'string',
-        'source'          => 'string',
+        'id' => 'integer',
+        'slug' => 'string',
+        'description' => 'string',
+        'source' => 'string',
     ];
-
-    protected const FOREIGN_KEY_NAME = 'term_group_id';
 
     public function getRelated()
     {

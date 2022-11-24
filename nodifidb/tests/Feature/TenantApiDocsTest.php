@@ -39,7 +39,7 @@ class TenantApiDocsTest extends TenantedTestCase
             'Staging' => ['staging', 403, 403],
             'Production' => ['production', 403, 403],
             'Local' => ['local', 302, 200],
-            'Testing' => ['testing', 403, 403]
+            'Testing' => ['testing', 403, 403],
         ];
     }
 }

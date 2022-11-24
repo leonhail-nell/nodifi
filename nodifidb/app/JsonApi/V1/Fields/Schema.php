@@ -12,8 +12,8 @@ class Schema extends BaseSchema
     {
         return $this->formatRelationships($resource, [
             'validation-rules' => 'exclude',
-            'flows'            => 'exclude',
-            'validations'      => 'exclude',
+            'flows' => 'exclude',
+            'validations' => 'exclude',
         ]);
     }
 }

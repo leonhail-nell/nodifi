@@ -5,6 +5,7 @@ namespace App\Events\Application;
 class Updated
 {
     public $application;
+
     public $data;
 
     /**

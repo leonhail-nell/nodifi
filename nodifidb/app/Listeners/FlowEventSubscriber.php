@@ -2,17 +2,15 @@
 
 namespace App\Listeners;
 
-use App\Http\Controllers\EmailController;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Log;
-use App\Traits\EmailData;
-
 use App\Events\FlowStatus\Completed as FlowCompleted;
+use App\Http\Controllers\EmailController;
+use App\Traits\EmailData;
+use Illuminate\Support\Facades\Log;
 
 class FlowEventSubscriber
 {
     use EmailData;
-    
+
     public function sendFlowCompletedByApplicantEmail($event)
     {
         $flowStatus = $event->flowStatus;
@@ -53,9 +51,9 @@ class FlowEventSubscriber
                 $email = new EmailController((object) $emailData);
                 $email->sendMail();
             }
-            
+
             Log::info('Listen sendUsersStaffFlowCompletedByApplicantEmail', [
-                "sent to: ".json_encode($recipients), "application : " . $application->id
+                'sent to: '.json_encode($recipients), 'application : '.$application->id,
             ]);
         }
     }

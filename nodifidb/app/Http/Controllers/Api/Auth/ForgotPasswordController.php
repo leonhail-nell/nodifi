@@ -32,7 +32,7 @@ class ForgotPasswordController extends Controller
         $this->sendResetEmail($request->validated());
 
         return response()->json(
-            ['status'=>'success', 'message' => 'We have emailed your password reset link.'],
+            ['status' => 'success', 'message' => 'We have emailed your password reset link.'],
             200,
         );
     }
@@ -50,7 +50,7 @@ class ForgotPasswordController extends Controller
             'data' => (object) [
                 'to' => $user->email,
                 'subject' => 'Nodifi Password Setup',
-                'body' =>  $this->getForgotPasswordUserEmailBody((object) [
+                'body' => $this->getForgotPasswordUserEmailBody((object) [
                     'token' => $token,
                     'user' => $user,
                     'url' => getTokenisedUrl(data_get($input, 'data.attributes.reset-url'), $token),

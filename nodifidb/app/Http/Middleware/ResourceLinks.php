@@ -19,8 +19,8 @@ class ResourceLinks
             $links = array_filter(explode(',', $request->links));
 
             config([
-                'json-api-v1.schema.resource.links'             => empty($links) ? $hasLinks : in_array('self', $links),
-                'json-api-v1.schema.relationships.show_self'    => empty($links) ? $hasLinks : in_array('self', $links),
+                'json-api-v1.schema.resource.links' => empty($links) ? $hasLinks : in_array('self', $links),
+                'json-api-v1.schema.relationships.show_self' => empty($links) ? $hasLinks : in_array('self', $links),
                 'json-api-v1.schema.relationships.show_related' => empty($links) ? $hasLinks : in_array('related', $links),
             ]);
         }

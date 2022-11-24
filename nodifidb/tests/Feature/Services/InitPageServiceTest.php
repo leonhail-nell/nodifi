@@ -47,7 +47,7 @@ class InitPageServiceTest extends TenantedTestCase
             ->assertJsonFragment([
                 'user-settings' => [
                     'type' => 'user-settings',
-                    'id'   => (string) $user->userSetting->getKey(),
+                    'id' => (string) $user->userSetting->getKey(),
                     'attributes' => [
                         'bid' => $user->userSetting->bid,
                         'b2b' => $user->userSetting->b2b,
@@ -237,7 +237,7 @@ class InitPageServiceTest extends TenantedTestCase
             ->assertJsonFragment([
                 'active-theme' => [
                     'type' => 'themes',
-                    'id'   => (string) $theme->getKey(),
+                    'id' => (string) $theme->getKey(),
                     'attributes' => [
                         'organisation-id' => $theme->organisation_id,
                         'name' => $theme->name,

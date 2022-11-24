@@ -4,7 +4,6 @@ namespace App\JsonApi\V1\Commitments;
 
 use App\Events\Commitment\Created;
 use App\JsonApi\V1\FamAdapter;
-use App\Models\Application\Commitment;
 
 class Adapter extends FamAdapter
 {

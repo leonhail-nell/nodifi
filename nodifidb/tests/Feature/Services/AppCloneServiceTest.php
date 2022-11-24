@@ -169,11 +169,11 @@ class AppCloneServiceTest extends TenantedTestCase
         Event::fake(Cloned::class);
 
         $application = FactoryHelpers::factory('applications')->states([
-            'grouped', 
+            'grouped',
             'draft',
-            'with-assisterSubmissions', 
+            'with-assisterSubmissions',
             'consumer-individual',
-            'with-lenderSubmissions'
+            'with-lenderSubmissions',
             ])->create();
 
         $clonedAppId = $this
@@ -200,15 +200,15 @@ class AppCloneServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_will_always_set_status_to_draft_and_stage_to_active_and_target_is_null(){
-
+    public function it_will_always_set_status_to_draft_and_stage_to_active_and_target_is_null()
+    {
         Event::fake(Cloned::class);
 
         $application = FactoryHelpers::factory('applications')->states([
-            'grouped', 
-            'with-assisterSubmissions', 
+            'grouped',
+            'with-assisterSubmissions',
             'consumer-individual',
-            'with-lenderSubmissions'
+            'with-lenderSubmissions',
             ])->create();
 
         $clonedAppId = $this
@@ -238,7 +238,7 @@ class AppCloneServiceTest extends TenantedTestCase
         Event::fake(Cloned::class);
 
         $application = FactoryHelpers::factory('applications')->states([
-            'grouped', 
+            'grouped',
             'owned',
             'consumer-individual',
             ])->create();
@@ -251,19 +251,19 @@ class AppCloneServiceTest extends TenantedTestCase
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()
             ->json('data.clone-application-id');
-        
+
         Event::assertDispatched(Cloned::class, function (Cloned $e) use ($application) {
             return $e->eventName === 'run.clone'
                 && $e->application->is($application);
         });
 
-        tap(Application::find($clonedAppId), function (Application $clonedApplication)  use ($application) {
+        tap(Application::find($clonedAppId), function (Application $clonedApplication) use ($application) {
             $this->assertTrue($clonedApplication->owner->is($application->owner()->first()));
             $this->assertTrue($clonedApplication->group->is($application->group));
             $this->assertEquals($clonedApplication->clone, 1);
         });
     }
-    
+
     /** @test */
     public function it_should_validate_if_source_application_exists()
     {
@@ -272,12 +272,11 @@ class AppCloneServiceTest extends TenantedTestCase
         $clonedAppId = $this
             ->postJson(route('run-service', 'clone'), [
                 'data' => [
-                    'source-application-id' => 'i-do-not-exist'
+                    'source-application-id' => 'i-do-not-exist',
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertStatus(404);
 
         Event::assertNotDispatched(Cloned::class);
     }
-
 }

@@ -10,6 +10,8 @@ class Assister extends Model
 {
     use CastsEnums;
 
+    protected const FOREIGN_KEY_NAME = 'assister_id';
+
     protected $fillable = [
         'name',
         'slug',
@@ -21,14 +23,12 @@ class Assister extends Model
      * @var array
      */
     protected $casts = [
-        'id'         => 'integer',
-        'name'       => 'string',
-        'slug'       => 'string',
+        'id' => 'integer',
+        'name' => 'string',
+        'slug' => 'string',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
     ];
-
-    protected const FOREIGN_KEY_NAME = 'assister_id';
 
     public function getCasts()
     {

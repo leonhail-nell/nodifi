@@ -32,7 +32,9 @@ class ColumnRename extends Command
     ';
 
     private $resource;
+
     private $origColumns = [];
+
     private $newColumns = [];
 
     /**

@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\Hash;
 class Adapter extends BaseAdapter
 {
     protected $resourceType = 'users';
+
     protected $meService;
 
     public function __construct(StandardStrategy $paging)

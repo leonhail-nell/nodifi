@@ -9,6 +9,7 @@ abstract class MappingTest extends TestCase
 {
     use HasPayloads {
         fixture as baseFixture;
+
     }
 
     public function fixture(string $fixture, bool $asArray = true)

@@ -7,18 +7,18 @@ use Illuminate\Database\Eloquent\Model;
 class Tenant extends Model
 {
     /**
-     * The table associated with the model.
-     *
-     * @var string
-     */
-    protected $table = 'tenants';
-
-    /**
      * Primary key name.
      *
      * @var string
      */
     public $primaryKey = 'uuid';
+
+    /**
+     * The table associated with the model.
+     *
+     * @var string
+     */
+    protected $table = 'tenants';
 
     /**
      * Primary key type.
@@ -33,9 +33,9 @@ class Tenant extends Model
      * @var array
      */
     protected $casts = [
-        'uuid'=>'integer',
-        'domain'=>'string',
-        'created_at'=>'datetime',
-        'updated_at'=>'datetime',
+        'uuid' => 'integer',
+        'domain' => 'string',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
     ];
 }

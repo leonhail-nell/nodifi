@@ -9,6 +9,7 @@ use PDF;
 class GenerateBidPDFTestController extends Controller
 {
     const CONFIG_PATH_WINDOWS = 'storage\app\dat\tests';
+
     const CONFIG_PATH_LINUX = 'storage/app/dat/tests';
 
     public function index()
@@ -349,7 +350,7 @@ class GenerateBidPDFTestController extends Controller
         $path = CommonHelpers::isWindows() ? self::CONFIG_PATH_WINDOWS.'\application_pdf.json' : self::CONFIG_PATH_LINUX.'/application_pdf.json';
         $dummyPath = base_path($path);
         //$dummyData = include($dummyPath); //* uncomment this if you want to test the app pdf
-        
+
         $dummyData = json_decode(file_get_contents($dummyPath), true); //* comment this if you want to test app pdf
         //dd($dummyData);
         return $dummyData;

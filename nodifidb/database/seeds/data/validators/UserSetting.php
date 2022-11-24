@@ -157,7 +157,7 @@ return [
         'data' => [
             'rule' => 'integer',
         ],
-        
+
     ],
     [
         'id' => '14',
@@ -194,7 +194,7 @@ return [
         'data' => [
             'rule' => 'integer',
         ],
-        
+
     ],
     [
         'id' => '17',
@@ -207,7 +207,7 @@ return [
         'data' => [
             'rule' => 'integer',
         ],
-        
+
     ],
     [
         'id' => '18',
@@ -220,7 +220,7 @@ return [
         'data' => [
             'rule' => 'integer',
         ],
-        
+
     ],
     [
         'id' => '19',
@@ -233,7 +233,7 @@ return [
         'data' => [
             'rule' => 'integer',
         ],
-        
+
     ],
     [
         'id' => '20',
@@ -246,7 +246,7 @@ return [
         'data' => [
             'rule' => 'integer',
         ],
-        
+
     ],
     [
         'id' => '21',
@@ -259,7 +259,7 @@ return [
         'data' => [
             'rule' => 'integer',
         ],
-        
+
     ],
     [
         'id' => '22',
@@ -272,7 +272,7 @@ return [
         'data' => [
             'rule' => 'integer',
         ],
-        
+
     ],
     [
         'id' => '23',
@@ -285,6 +285,6 @@ return [
         'data' => [
             'rule' => 'integer',
         ],
-        
+
     ],
 ];

@@ -17,26 +17,29 @@ class BoxAppUser
      * @var array
      */
     public $config = [
-            'au_client_id'     	=> '',
-            'au_client_secret' 	=> '',
-            'su_client_id'         => '',
-            'su_client_secret'     => '',
-            'redirect_uri'  	=> '',
-            'enterprise_id' 	=> '',
-            'app_user_name'     => '',
-            'app_user_id'       => '',
-            'expiration'    	=> 60,
-            'public_key_id'     => '',
-            'private_key_file'  => '',
-            'passphrase'        => '',
+            'au_client_id' => '',
+            'au_client_secret' => '',
+            'su_client_id' => '',
+            'su_client_secret' => '',
+            'redirect_uri' => '',
+            'enterprise_id' => '',
+            'app_user_name' => '',
+            'app_user_id' => '',
+            'expiration' => 60,
+            'public_key_id' => '',
+            'private_key_file' => '',
+            'passphrase' => '',
     ];
 
     protected $access_token = '';
+
     protected $auth_header = '';
 
     // These urls below used for Box Content API
     protected $token_url = 'https://www.box.com/api/oauth2/token';
+
     protected $api_url = 'https://api.box.com/2.0';
+
     protected $upload_url = 'https://upload.box.com/api/2.0';
 
     // This url below used for get App User access_token in JWT

@@ -235,7 +235,7 @@ trait Plenti
                 'type' => $type,
                 'employer' => $employerName ?? 'N/A',
                 'industry' => data_get($income, 'lender_plenti_industry'),
-                'occupation' =>  data_get($income, 'lender_plenti_occupation'),
+                'occupation' => data_get($income, 'lender_plenti_occupation'),
                 'years' => (string) min(25, $years),
                 'months' => (string) min(11, $months),
                 'isCurrent' => true,
@@ -301,7 +301,7 @@ trait Plenti
 
         return [
             'status' => 200,
-            'data'   => [
+            'data' => [
                 'message' => 'User meet the criteria of Plenti API',
             ],
         ];

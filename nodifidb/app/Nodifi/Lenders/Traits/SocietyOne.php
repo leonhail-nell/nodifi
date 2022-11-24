@@ -94,7 +94,7 @@ trait SocietyOne
             $employmentJobStatus = $this->employmentJobStatusMapping($person, data_get($income, 'employment_job_status'));
 
             $secIncome[] = [
-                'type' =>  data_get($this->enums, "income_type.{$employmentJobStatus}") ?? 'Other',
+                'type' => data_get($this->enums, "income_type.{$employmentJobStatus}") ?? 'Other',
                 'name' => $income->employer_name ?? 'N/A',
                 'amount' => ! empty($income->net_standard_pay) ? (int) $income->net_standard_pay : (int) $income->investment_income,
                 'frequency' => 'Monthly',

@@ -15,8 +15,6 @@ use Illuminate\Validation\ValidationException;
 
 class AppConvertService extends Service
 {
-    protected $name = 'convert';
-
     protected const PART_KIND_IDS_TO_REMOVE = [
         '3-2', // Applicant
         '3-6', // Non-Borrowing Spouse
@@ -25,8 +23,12 @@ class AppConvertService extends Service
     ];
 
     protected const APPLICANT_PART_KIND_ID = '3-2';
+
     protected const NON_BORROWING_SPOUSE_PART_KIND_ID = '3-6';
+
     protected const TRUSTEE_PART_KIND_ID = '3-13';
+
+    protected $name = 'convert';
 
     public function runService()
     {
@@ -73,10 +75,8 @@ class AppConvertService extends Service
         ]);
 
         if ($validator->fails()) {
-
             throw new ValidationException($validator);
         }
-
     }
 
     private function setClassVars()
@@ -216,14 +216,13 @@ class AppConvertService extends Service
         }
 
         if ($this->data('data.loan-type') == 'Unsecured') {
-            if ( $app->purchases()->exists() ) 
-            {   
+            if ($app->purchases()->exists()) {
                 foreach ($app->purchases as $key => $purchase) {
                     $purchase->delete();
                 }
-                
+
                 $flowStepStatus = $app->stepStatuses()->first();
-                $flowStepStatus->value = "pristine";
+                $flowStepStatus->value = 'pristine';
                 $flowStepStatus->save();
             }
         }

@@ -6,6 +6,12 @@ use Illuminate\Database\Eloquent\Model;
 
 class Part extends Model
 {
+    // foreign key name
+    protected const FOREIGN_KEY_NAME = 'part_id';
+
+    // default `type`
+    public $type = 'parts';
+
     // No mass assignment.
     protected $fillable = [
         'priority',
@@ -19,12 +25,6 @@ class Part extends Model
     protected $casts = [
         'priority' => 'integer',
     ];
-    
-    // default `type`
-    public $type = 'parts';
-
-    // foreign key name
-    protected const FOREIGN_KEY_NAME = 'part_id';
 
     /*
      * ****************************************
@@ -35,11 +35,11 @@ class Part extends Model
     public function getRelated()
     {
         return [
-            'application'    => null,
-            'kind'           => null,
-            'parent'         => null,
-            'child'          => null,
-            'validations'    => null,
+            'application' => null,
+            'kind' => null,
+            'parent' => null,
+            'child' => null,
+            'validations' => null,
         ];
     }
 

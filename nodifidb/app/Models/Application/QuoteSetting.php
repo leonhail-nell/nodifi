@@ -10,6 +10,14 @@ use Illuminate\Support\Str;
 
 class QuoteSetting extends Model
 {
+    // default `type`
+    const TYPE = 'quote-settings';
+
+    // foreign key name
+    protected const FOREIGN_KEY_NAME = 'quote_setting_id';
+
+    public static $excludeFromSchemaAttributes = [];
+
     protected $fillable = [
         'active',
         'name',
@@ -67,6 +75,70 @@ class QuoteSetting extends Model
     ];
 
     /**
+     * The attributes that should be cast to native types.
+     *
+     * @var array
+     */
+    protected $casts = [
+        'guid' => 'string',
+        'active' => 'integer',
+        'name' => 'string',
+        'loan_product' => 'string',
+        'amount_required' => 'double',
+        'term_requested' => 'string',
+        'balloon_requested' => 'double',
+        'asset_type' => 'string',
+        'sub_asset_type' => 'string',
+        'vendor_type' => 'string',
+        'vehicle_condition' => 'string',
+        'vehicle_year' => 'string',
+        'nvic' => 'string',
+        'trade_low' => 'double',
+        'trade_value' => 'double',
+        'retail_value' => 'double',
+        'applicant_type' => 'string',
+        'residential_status' => 'string',
+        'property_owner' => 'string',
+        'employment_type' => 'string',
+        'credit_history' => 'string',
+        'requested_broker_fee' => 'string',
+        'requested_writing_rate' => 'string',
+        'term_current_employment' => 'string',
+        'previous_bankrupt' => 'string',
+        'vehicle_purchase_price' => 'double',
+        'deposit' => 'double',
+        'term_current_residential' => 'string',
+        'payout_amount' => 'double',
+        'business_in_operation_term' => 'string',
+        'abn_registered_term' => 'string',
+        'gst_registered_term' => 'string',
+        'term_previous_residential' => 'string',
+        'term_previous_employment' => 'string',
+        'gap_between_jobs' => 'string',
+        'vehicle_make' => 'string',
+        'vehicle_model' => 'string',
+        'vehicle_variant' => 'string',
+        'vehicle_series' => 'string',
+        'vehicle_transmission' => 'string',
+        'vehicle_fuel_type' => 'string',
+        'vehicle_body_type' => 'string',
+        'vehicle_glasses_description' => 'string',
+        'vehicle_doors' => 'string',
+        'vehicle_gross_mass' => 'string',
+        'vehicle_rrp' => 'string',
+        'business_income_verification_method' => 'string',
+        'status' => 'string',
+        'date_of_birth' => 'date',
+        'description' => 'string',
+        'credit_score_range' => 'string',
+        'payment_terms' => 'string',
+        'customer_discount_rate' => 'string',
+        'template' => 'integer',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
+    ];
+
+    /**
      *  Setup model event hooks for guid.
      */
     public static function boot()
@@ -76,78 +148,6 @@ class QuoteSetting extends Model
             $model->guid = (string) Str::uuid();
         });
     }
-
-    /**
-     * The attributes that should be cast to native types.
-     *
-     * @var array
-     */
-    protected $casts = [
-        'guid'                                => 'string',
-        'active'                              => 'integer',
-        'name'                                => 'string',
-        'loan_product'                        => 'string',
-        'amount_required'                     => 'double',
-        'term_requested'                      => 'string',
-        'balloon_requested'                   => 'double',
-        'asset_type'                          => 'string',
-        'sub_asset_type'                      => 'string',
-        'vendor_type'                         => 'string',
-        'vehicle_condition'                   => 'string',
-        'vehicle_year'                        => 'string',
-        'nvic'                                => 'string',
-        'trade_low'                           => 'double',
-        'trade_value'                         => 'double',
-        'retail_value'                        => 'double',
-        'applicant_type'                      => 'string',
-        'residential_status'                  => 'string',
-        'property_owner'                      => 'string',
-        'employment_type'                     => 'string',
-        'credit_history'                      => 'string',
-        'requested_broker_fee'                => 'string',
-        'requested_writing_rate'              => 'string',
-        'term_current_employment'             => 'string',
-        'previous_bankrupt'                   => 'string',
-        'vehicle_purchase_price'              => 'double',
-        'deposit'                             => 'double',
-        'term_current_residential'            => 'string',
-        'payout_amount'                       => 'double',
-        'business_in_operation_term'          => 'string',
-        'abn_registered_term'                 => 'string',
-        'gst_registered_term'                 => 'string',
-        'term_previous_residential'           => 'string',
-        'term_previous_employment'            => 'string',
-        'gap_between_jobs'                    => 'string',
-        'vehicle_make'                        => 'string',
-        'vehicle_model'                       => 'string',
-        'vehicle_variant'                     => 'string',
-        'vehicle_series'                      => 'string',
-        'vehicle_transmission'                => 'string',
-        'vehicle_fuel_type'                   => 'string',
-        'vehicle_body_type'                   => 'string',
-        'vehicle_glasses_description'         => 'string',
-        'vehicle_doors'                       => 'string',
-        'vehicle_gross_mass'                  => 'string',
-        'vehicle_rrp'                         => 'string',
-        'business_income_verification_method' => 'string',
-        'status'                              => 'string',
-        'date_of_birth'                       => 'date',
-        'description'                         => 'string',
-        'credit_score_range'                  => 'string',
-        'payment_terms'                       => 'string',
-        'customer_discount_rate'              => 'string',
-        'template'                            => 'integer',
-        'created_at'                          => 'datetime',
-        'updated_at'                          => 'datetime',
-    ];
-
-    public static $excludeFromSchemaAttributes = [];
-
-    // default `type`
-    const TYPE = 'quote-settings';
-
-    // foreign key name
-    protected const FOREIGN_KEY_NAME = 'quote_setting_id';
 
     /*
      * ****************************************
@@ -159,7 +159,7 @@ class QuoteSetting extends Model
     {
         return [
             'owner' => null,
-            'quote'   => null,
+            'quote' => null,
         ];
     }
 

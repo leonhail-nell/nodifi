@@ -12,7 +12,7 @@ class Schema extends BaseSchema
     {
         return $this->formatRelationships($resource, [
             'application' => [],
-            'mappings'    => 'hide',
+            'mappings' => 'hide',
         ]);
     }
 }

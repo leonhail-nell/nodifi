@@ -12,8 +12,8 @@ class Schema extends BaseSchema
     {
         return $this->formatRelationships($resource, [
             'application' => [],
-            'address'     => [],
-            'person'      => [],
+            'address' => [],
+            'person' => [],
             'validations' => 'exclude',
         ]);
     }

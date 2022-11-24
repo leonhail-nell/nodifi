@@ -10,7 +10,9 @@ use Illuminate\Support\Facades\Auth;
 class Created
 {
     public ?Lead $lead;
+
     public ?Application $application;
+
     public ?Assister $assister;
 
     /**

@@ -7,6 +7,9 @@ use Laravel\Passport\Passport;
 
 class EventLog extends Model
 {
+    // foreign key name
+    protected const FOREIGN_KEY_NAME = 'event_log_id';
+
     protected $fillable = [
         'client_id',
         'user_id',
@@ -18,32 +21,29 @@ class EventLog extends Model
         'group_id',
     ];
 
-    // foreign key name
-    protected const FOREIGN_KEY_NAME = 'event_log_id';
-
     protected $casts = [
-        'id'             => 'integer',
-        'client_id'      => 'integer',
-        'user_id'        => 'integer',
-        'group_id'       => 'integer',
+        'id' => 'integer',
+        'client_id' => 'integer',
+        'user_id' => 'integer',
+        'group_id' => 'integer',
         'application_id' => 'integer',
-        'flow_id'        => 'integer',
-        'event_id'       => 'integer',
-        'ip'             => 'string',
-        'group_id'       => 'integer',
-        'created_at'     => 'datetime',
-        'updated_at'     => 'datetime',
+        'flow_id' => 'integer',
+        'event_id' => 'integer',
+        'ip' => 'string',
+        'group_id' => 'integer',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
     ];
 
     public function getRelated()
     {
         return [
-            'client'      => null,
-            'user'        => null,
+            'client' => null,
+            'user' => null,
             'application' => null,
-            'event'       => null,
-            'flow'        => null,
-            'group'       => null,
+            'event' => null,
+            'flow' => null,
+            'group' => null,
         ];
     }
 

@@ -111,8 +111,8 @@ trait NowFinance
             $employerIncomeDetails = $this->getEmployerIncomeDetails($incomes, $enums, $prefix);
 
             $details = [
-                $prefix.'duration_months'=> $this->getDurationMonths($incomes, 'current'),
-                $prefix.'previous_duration_months'=> $this->getDurationMonths($incomes, 'previous'),
+                $prefix.'duration_months' => $this->getDurationMonths($incomes, 'current'),
+                $prefix.'previous_duration_months' => $this->getDurationMonths($incomes, 'previous'),
             ];
 
             $applicantEmployerDetails = array_merge($applicantEmployerDetails, $details, $employerIncomeDetails);

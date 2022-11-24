@@ -6,6 +6,15 @@ use Illuminate\Database\Eloquent\Model;
 
 class Expense extends Model
 {
+    // foreign key name
+    protected const FOREIGN_KEY_NAME = 'expense_id';
+
+    // default `type`
+    public $type = 'expenses';
+
+    // base `route`
+    public $baseRoute = 'expenses';
+
     protected $fillable = [
         'kind_id',
         'expense_group',
@@ -25,7 +34,7 @@ class Expense extends Model
         'living_education',
         'living_other_living_expenses',
         'lender_now_finance_accommodations_payed_by_partner',
-        'lender_now_finance_living_expenses_payed_by_partner'
+        'lender_now_finance_living_expenses_payed_by_partner',
     ];
 
     /**
@@ -41,36 +50,29 @@ class Expense extends Model
      * @var array
      */
     protected $casts = [
-        'id'                           => 'integer',
-        'kind_id'                      => 'string',
-        'expense_group'                => 'string',
-        'payment_amount'               => 'double',
-        'payment_frequency'            => 'string',
-        'financial_institution'        => 'string',
-        'other_institution'            => 'string',
-        'to_be_paid_out'               => 'string',
-        'living_food_and_clothing'     => 'double',
-        'living_transport'             => 'double',
-        'living_utilities_and_rates'   => 'double',
-        'living_lifestyle'             => 'double',
+        'id' => 'integer',
+        'kind_id' => 'string',
+        'expense_group' => 'string',
+        'payment_amount' => 'double',
+        'payment_frequency' => 'string',
+        'financial_institution' => 'string',
+        'other_institution' => 'string',
+        'to_be_paid_out' => 'string',
+        'living_food_and_clothing' => 'double',
+        'living_transport' => 'double',
+        'living_utilities_and_rates' => 'double',
+        'living_lifestyle' => 'double',
         'living_tv_and_communications' => 'double',
-        'living_child_care_fees'       => 'double',
-        'living_family_maintenance'    => 'double',
-        'living_insurance'             => 'double',
-        'living_education'             => 'double',
+        'living_child_care_fees' => 'double',
+        'living_family_maintenance' => 'double',
+        'living_insurance' => 'double',
+        'living_education' => 'double',
         'living_other_living_expenses' => 'double',
         'lender_now_finance_accommodations_payed_by_partner' => 'double',
         'lender_now_finance_living_expenses_payed_by_partner' => 'double',
-        'created_at'                   => 'datetime',
-        'updated_at'                   => 'datetime',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
     ];
-
-    // default `type`
-    public $type = 'expenses';
-    // base `route`
-    public $baseRoute = 'expenses';
-    // foreign key name
-    protected const FOREIGN_KEY_NAME = 'expense_id';
 
     /*
      * ****************************************
@@ -82,12 +84,12 @@ class Expense extends Model
     {
         return [
             'application' => null,
-            'businesses'  => null,
-            'people'      => null,
-            'address'     => null,
-            'assets'      => null,
+            'businesses' => null,
+            'people' => null,
+            'address' => null,
+            'assets' => null,
             'liabilities' => null,
-            'kind'        => null,
+            'kind' => null,
             'validations' => null,
         ];
     }

@@ -15,17 +15,29 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
     use NowFinance;
 
     public string $endpoint = 'customerApplicationSubmission';
+
     private $income;
+
     private $loan;
+
     private $primaryApplicant;
+
     private $occupancies;
+
     private $liabilities;
+
     private $expenses;
+
     private $customerId;
+
     private $hash;
+
     private $appType;
+
     private $termGroup = 'now-pl-submission-';
+
     private $termSlugs;
+
     private $committedTermSlugs;
 
     protected function runLender()
@@ -119,11 +131,11 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
         );
 
         $this->payload = array_merge($applicantEmployerDetails, $livingExpensesDetails, $accomodationExpensesDetails, [
-            'customer_id'=> (string) $this->customerId,
-            'hash'=> (string) $this->hash,
-            'partner_employed'=> (data_get($primaryApplicantInc, 'lender_now_finance_partner_employed') == 'Yes') ? 1 : 0,
-            'accommodations_payed_by_partner'=> $accommodationPayedByPartner,
-            'living_expenses_payed_by_partner'=> $livingExpensesPayedByPartner,
+            'customer_id' => (string) $this->customerId,
+            'hash' => (string) $this->hash,
+            'partner_employed' => (data_get($primaryApplicantInc, 'lender_now_finance_partner_employed') == 'Yes') ? 1 : 0,
+            'accommodations_payed_by_partner' => $accommodationPayedByPartner,
+            'living_expenses_payed_by_partner' => $livingExpensesPayedByPartner,
         ], $termsAndConditions);
     }
 

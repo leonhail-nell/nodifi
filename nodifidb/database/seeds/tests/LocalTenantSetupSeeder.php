@@ -35,14 +35,14 @@ class LocalTenantSetupSeeder extends Seeder
         $user = User::updateOrCreate([
             'username' => 'admin',
             'password' => Hash::make('secret'),
-            'email'    => 'your-email@domain.com',
+            'email' => 'your-email@domain.com',
             'active' => 1,
         ]);
 
         $user->roles()->sync(['1-1', '5-1']);
         $user->userSetting()->updateOrCreate([
-            'bid'         => 0,
-            'b2b'         => 1,
+            'bid' => 0,
+            'b2b' => 1,
         ]);
     }
 }

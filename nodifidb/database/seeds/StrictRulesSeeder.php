@@ -1,13 +1,14 @@
 <?php
 
+use App\Http\Helpers\CommonHelpers;
 use App\Http\Helpers\Console;
 use App\Http\Helpers\JsonApi\Resources;
-use App\Http\Helpers\CommonHelpers;
 use Illuminate\Database\Seeder;
 
 class StrictRulesSeeder extends Seeder
 {
     const DATA_PATH_WINDOWS = 'Database\Seeds\Data\ValidationRules';
+
     const DATA_PATH_LINUX = 'database/seeds/data/validationRules';
 
     /**

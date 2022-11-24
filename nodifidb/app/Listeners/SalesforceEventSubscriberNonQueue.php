@@ -35,12 +35,12 @@ class SalesforceEventSubscriberNonQueue
         }
 
         $fileNoteData = [
-            'Lead__c'          => $objectId ?? null,
-            'Case__c'          => data_get($sub->external_data, 'sf-case'),
-            'Opportunity__c'   => $SalesforceOppId ?? null,
-            'Body__c'          => $fileNote->sf_comment_body,
-            'IsPublic__c'      => true,
-            'PathNotes__c'     => true,
+            'Lead__c' => $objectId ?? null,
+            'Case__c' => data_get($sub->external_data, 'sf-case'),
+            'Opportunity__c' => $SalesforceOppId ?? null,
+            'Body__c' => $fileNote->sf_comment_body,
+            'IsPublic__c' => true,
+            'PathNotes__c' => true,
         ];
 
         $fileNoteId = SalesforceDataController::insertSalesforceObj('File_Note__c', $fileNoteData, $application);

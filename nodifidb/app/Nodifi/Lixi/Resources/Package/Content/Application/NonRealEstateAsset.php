@@ -44,7 +44,9 @@ class NonRealEstateAsset extends LixiDataTransferObject implements IdentifiesOwn
 {
     use HasOwners {
         ownership as baseOwnership;
+
     }
+
     use Sequenced;
     use UniquelyIdentified;
 

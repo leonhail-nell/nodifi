@@ -18,9 +18,9 @@ class ThemesTableSeeder extends ThemeSeeder
     {
         return [
             [
-                'id'              => 1,
-                'name'            => 'Positive Lending Solutions 2021',
-                'slug'            => 'positive-lending-solutions-2021',
+                'id' => 1,
+                'name' => 'Positive Lending Solutions 2021',
+                'slug' => 'positive-lending-solutions-2021',
                 'organisation_id' => Organisation::slug('pls'),
             ],
         ];

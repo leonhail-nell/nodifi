@@ -13,7 +13,7 @@ class ClientSeeder extends PassportClientSeeder
             'onlineloans-com-au',
             'pricemycar',
             'carbuyers',
-            'leadify'
+            'leadify',
         ];
     }
 }

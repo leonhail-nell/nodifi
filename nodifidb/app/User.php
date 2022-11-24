@@ -15,6 +15,19 @@ class User extends Authenticatable
 {
     use HasApiTokens, Notifiable;
 
+    // default `type`
+    const TYPE = 'users';
+
+    // foreign key name
+    protected const FOREIGN_KEY_NAME = 'user_id';
+
+    public static $excludeFromSchemaAttributes = [
+        'password',
+    ];
+
+    // base `route`
+    public $baseRoute = 'users';
+
     /**
      * The attributes that are mass assignable.
      *
@@ -39,32 +52,21 @@ class User extends Authenticatable
      * @var array
      */
     protected $casts = [
-        'id'                 => 'integer',
+        'id' => 'integer',
         'created_by_user_id' => 'integer',
-        'active'             => 'integer',
-        'username'           => 'string',
-        'password'           => 'string',
-        'email'              => 'string',
-        'email_verified_at'  => 'datetime',
-        'remember_token'     => 'string',
-        'created_at'         => 'datetime',
-        'updated_at'         => 'datetime',
+        'active' => 'integer',
+        'username' => 'string',
+        'password' => 'string',
+        'email' => 'string',
+        'email_verified_at' => 'datetime',
+        'remember_token' => 'string',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
     ];
-
-    public static $excludeFromSchemaAttributes = [
-        'password',
-    ];
-
-    // default `type`
-    const TYPE = 'users';
-    // base `route`
-    public $baseRoute = 'users';
-    // foreign key name
-    protected const FOREIGN_KEY_NAME = 'user_id';
 
     //laravel model hooks https://laravel.com/docs/6.x/eloquent#events
     protected $dispatchesEvents = [
-        'saved'   => Saved::class,
+        'saved' => Saved::class,
     ];
 
     public function nextId(): int
@@ -76,15 +78,15 @@ class User extends Authenticatable
     {
         return [
             'ownedApplications' => 'owned-applications',
-            'applications'        => null,
-            'groups'              => null,
-            'roles'               => null,
-            'userSetting'         => 'user-setting',
-            'quoteSettings'       => 'quote-settings',
+            'applications' => null,
+            'groups' => null,
+            'roles' => null,
+            'userSetting' => 'user-setting',
+            'quoteSettings' => 'quote-settings',
             'committedCommitments' => 'committed-commitments',
             'committerCommitments' => 'committer-commitments',
             //'preference'          => null,
-            'eventLogs'           => 'event-logs',
+            'eventLogs' => 'event-logs',
         ];
     }
 

@@ -56,32 +56,32 @@ $factory->state(Application::class, 'app-summary', [
     'submitted_to_assister_date' => '2022-08-23',
     'submitted_to_lender_date' => '2022-08-19',
     'approval_condition' => 'Approved',
-    'settlement_docs_req'=> 'Documents Settled',
+    'settlement_docs_req' => 'Documents Settled',
     'updated_at' => '2022-08-25 06:05:38',
 ]);
 
 $factory->state(Application::class, 'target-lender', [
     'target' => ApplicationTarget::lender(),
     'status' => ApplicationStatus::draft(),
-    'stage'  => ApplicationStage::active(),
+    'stage' => ApplicationStage::active(),
 ]);
 
 $factory->state(Application::class, 'target-assister', [
     'target' => ApplicationTarget::assister(),
     'status' => ApplicationStatus::draft(),
-    'stage'  => ApplicationStage::active(),
+    'stage' => ApplicationStage::active(),
 ]);
 
 $factory->state(Application::class, 'target-other', [
     'target' => ApplicationTarget::other(),
     'status' => ApplicationStatus::draft(),
-    'stage'  => ApplicationStage::active(),
+    'stage' => ApplicationStage::active(),
 ]);
 
 $factory->state(Application::class, 'target-none', [
     'target' => null,
     'status' => ApplicationStatus::draft(),
-    'stage'  => ApplicationStage::active(),
+    'stage' => ApplicationStage::active(),
 ]);
 
 $factory
@@ -494,7 +494,7 @@ $factory
 
         $income->people()->attach($person);
         $income->save();
-        
+
         /** @var \App\Models\Application\Expense $expense3 */
         $expense = $application->expenses()->save(
             FactoryHelpers::factory('expenses')->state('living-expenses')->make()
@@ -749,7 +749,7 @@ $factory
         $part4->parent()->associate($business1);
         $part4->child()->associate($person3);
         $part4->save();
-        
+
         /** @var \App\Models\Application\Income $income */
         $income = $application->incomes()->save(
             FactoryHelpers::factory('incomes')->state('current-payg-employment')->make()
@@ -877,15 +877,15 @@ $factory
                 'kind_id' => null,
                 'payment_frequency' => Frequency::monthly()->value,
                 'payment_amount' => 1000,
-                'living_food_and_clothing'     => 100,
-                'living_transport'             => 100,
-                'living_utilities_and_rates'   => 100,
-                'living_lifestyle'             => 100,
+                'living_food_and_clothing' => 100,
+                'living_transport' => 100,
+                'living_utilities_and_rates' => 100,
+                'living_lifestyle' => 100,
                 'living_tv_and_communications' => 100,
-                'living_child_care_fees'       => 100,
-                'living_family_maintenance'    => 100,
-                'living_insurance'             => 100,
-                'living_education'             => 100,
+                'living_child_care_fees' => 100,
+                'living_family_maintenance' => 100,
+                'living_insurance' => 100,
+                'living_education' => 100,
                 'living_other_living_expenses' => 100,
             ])
         );

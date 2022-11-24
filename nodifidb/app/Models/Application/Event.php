@@ -6,11 +6,14 @@ use Illuminate\Database\Eloquent\Model;
 
 class Event extends Model
 {
+    // foreign key name
+    protected const FOREIGN_KEY_NAME = 'event_id';
+
     public $incrementing = false;
 
     protected $fillable = [
-        'id'    => 'integer',
-        'name'  => 'string',
+        'id' => 'integer',
+        'name' => 'string',
     ];
 
     /**
@@ -19,14 +22,11 @@ class Event extends Model
      * @var array
      */
     protected $casts = [
-        'id'   => 'integer',
+        'id' => 'integer',
         'name' => 'string',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
     ];
-
-    // foreign key name
-    protected const FOREIGN_KEY_NAME = 'event_id';
 
     /*
      * ****************************************
@@ -47,7 +47,8 @@ class Event extends Model
         return $this->hasMany('\App\Models\Application\EventLog');
     }
 
-    public function listeners() {
+    public function listeners()
+    {
         return $this->hasMany('\App\Models\Flex\Listener');
     }
 

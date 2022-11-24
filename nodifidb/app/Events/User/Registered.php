@@ -8,7 +8,9 @@ use Illuminate\Support\Facades\Log;
 class Registered
 {
     public $user;
+
     public $eventName;
+
     public $data;
 
     /**

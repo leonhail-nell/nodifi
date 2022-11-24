@@ -6,12 +6,12 @@ use Illuminate\Database\Eloquent\Model;
 
 class MappingResult extends Model
 {
+    // foreign key name
+    protected const FOREIGN_KEY_NAME = 'mapping_result_id';
+
     protected $fillable = [
         'output',
     ];
-
-    // foreign key name
-    protected const FOREIGN_KEY_NAME = 'mapping_result_id';
 
     /**
      * The attributes that should be cast to native types.
@@ -19,10 +19,10 @@ class MappingResult extends Model
      * @var array
      */
     protected $casts = [
-        'id'             => 'string',
+        'id' => 'string',
         'application_id' => 'integer',
-        'mapping_id'     => 'string',
-        'output'         => 'string',
+        'mapping_id' => 'string',
+        'output' => 'string',
     ];
 
     /*

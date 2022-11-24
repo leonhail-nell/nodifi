@@ -6,6 +6,17 @@ use Illuminate\Database\Eloquent\Model;
 
 class Commitment extends Model
 {
+    const EVENTS = [
+        'created' => 'commitments.created',
+    ];
+
+    // foreign key name
+    protected const FOREIGN_KEY_NAME = 'commitment_id';
+
+    public static $excludeFromSchemaAttributes = [
+        'commitmentable_type',
+    ];
+
     protected $fillable = [];
 
     /**
@@ -14,22 +25,11 @@ class Commitment extends Model
      * @var array
      */
     protected $casts = [
-        'id'                       => 'integer',
-        'committer_user_id'        => 'integer',
-        'application_id'           => 'integer',
-        'created_at'               => 'datetime',
-        'updated_at'               => 'datetime',
-    ];
-
-    public static $excludeFromSchemaAttributes = [
-        'commitmentable_type',
-    ];
-
-    // foreign key name
-    protected const FOREIGN_KEY_NAME = 'commitment_id';
-
-    const EVENTS = [
-        'created'   => 'commitments.created',
+        'id' => 'integer',
+        'committer_user_id' => 'integer',
+        'application_id' => 'integer',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
     ];
 
     public static function scopeTermsForGroup($query, string $groupSlug): ?self
@@ -47,12 +47,12 @@ class Commitment extends Model
     public function getRelated()
     {
         return [
-            'application'         => null,
-            'terms'               => null,
-            'committedPeople'     => 'committed-people',
+            'application' => null,
+            'terms' => null,
+            'committedPeople' => 'committed-people',
             'committedBusinesses' => 'committed-businesses',
-            'committedUsers'      => 'committed-users',
-            'committer'           => null,
+            'committedUsers' => 'committed-users',
+            'committer' => null,
         ];
     }
 

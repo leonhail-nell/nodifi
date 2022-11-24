@@ -10,6 +10,7 @@ class SalesforceLeadToCaseService extends Service
     public static $lead;
 
     protected $name = 'salesforce-push-lead-to-case';
+
     protected $allowedActions = ['update'];
 
     protected function runService()

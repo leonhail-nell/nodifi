@@ -131,7 +131,7 @@ class LendersBaseData
             'name' => 'Selfco Leasing',
             'slug' => 'selfco',
             'logo' => 'lender-logo-selfco',
-        ]
+        ],
     ];
 
     public static function data()

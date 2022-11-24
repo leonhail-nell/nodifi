@@ -17,13 +17,13 @@ class Schema extends BaseSchema
     {
         return $this->formatRelationships($resource, [
             'application' => [],
-            'assets'      => [],
-            'businesses'  => [],
-            'expenses'    => [],
-            'incomes'     => [],
-            'location'    => [],
+            'assets' => [],
+            'businesses' => [],
+            'expenses' => [],
+            'incomes' => [],
+            'location' => [],
             'occupancies' => [],
-            'references'  => [],
+            'references' => [],
             'validations' => 'exclude',
         ]);
     }

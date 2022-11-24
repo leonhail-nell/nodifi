@@ -6,6 +6,15 @@ use Illuminate\Database\Eloquent\Model;
 
 class Person extends Model
 {
+    // foreign key name
+    protected const FOREIGN_KEY_NAME = 'people_id';
+
+    // default `type`
+    public $type = 'people';
+
+    // base `route`
+    public $baseRoute = 'people';
+
     protected $fillable = [
         'kind_id',
         'first_name',
@@ -55,51 +64,44 @@ class Person extends Model
      * @var array
      */
     protected $casts = [
-        'id'                                    => 'integer',
-        'kind_id'                               => 'string',
-        'first_name'                            => 'string',
-        'middle_name'                           => 'string',
-        'last_name'                             => 'string',
-        'date_of_birth'                         => 'datetime:Y-m-d',
-        'marital_status'                        => 'string',
-        'number_of_dependants'                  => 'integer',
-        'age_of_dependants'                     => 'string',
-        'mobile_phone'                          => 'string',
-        'other_phone'                           => 'string',
-        'email'                                 => 'string',
-        'primary_country_of_citizenship'        => 'string',
-        'secondary_country_of_citizenship'      => 'string',
-        'visa_expiry_date'                      => 'datetime:Y-m-d',
-        'previous_bankrupt'                     => 'string',
-        'bankruptcy_status'                     => 'string',
-        'bankruptcy_declared_date'              => 'datetime:Y-m-d',
-        'bankruptcy_discharge_date'             => 'datetime:Y-m-d',
-        'medicare_number'                       => 'string',
-        'drivers_licence_number'                => 'string',
-        'drivers_licence_state'                 => 'string',
-        'drivers_licence_card_number'           => 'string',
-        'drivers_licence_expiry'                => 'datetime:Y-m-d',
-        'passport_number'                       => 'string',
-        'passport_expiry'                       => 'datetime:Y-m-d',
-        'gender'                                => 'string',
-        'credit_status'                         => 'string',
-        'comprehensive_credit_score'            => 'integer',
-        'comprehensive_credit_score_source'     => 'string',
-        'visa'                                  => 'string',
-        'lender_plenti_residency'               => 'string',
-        'lender_society_one_visa_status'        => 'string',
-        'created_at'                            => 'datetime',
-        'updated_at'                            => 'datetime',
-        'position_on_card'                      => 'integer',
-        'lender_plenti_forsee_repayment'        => 'integer',
+        'id' => 'integer',
+        'kind_id' => 'string',
+        'first_name' => 'string',
+        'middle_name' => 'string',
+        'last_name' => 'string',
+        'date_of_birth' => 'datetime:Y-m-d',
+        'marital_status' => 'string',
+        'number_of_dependants' => 'integer',
+        'age_of_dependants' => 'string',
+        'mobile_phone' => 'string',
+        'other_phone' => 'string',
+        'email' => 'string',
+        'primary_country_of_citizenship' => 'string',
+        'secondary_country_of_citizenship' => 'string',
+        'visa_expiry_date' => 'datetime:Y-m-d',
+        'previous_bankrupt' => 'string',
+        'bankruptcy_status' => 'string',
+        'bankruptcy_declared_date' => 'datetime:Y-m-d',
+        'bankruptcy_discharge_date' => 'datetime:Y-m-d',
+        'medicare_number' => 'string',
+        'drivers_licence_number' => 'string',
+        'drivers_licence_state' => 'string',
+        'drivers_licence_card_number' => 'string',
+        'drivers_licence_expiry' => 'datetime:Y-m-d',
+        'passport_number' => 'string',
+        'passport_expiry' => 'datetime:Y-m-d',
+        'gender' => 'string',
+        'credit_status' => 'string',
+        'comprehensive_credit_score' => 'integer',
+        'comprehensive_credit_score_source' => 'string',
+        'visa' => 'string',
+        'lender_plenti_residency' => 'string',
+        'lender_society_one_visa_status' => 'string',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
+        'position_on_card' => 'integer',
+        'lender_plenti_forsee_repayment' => 'integer',
     ];
-
-    // default `type`
-    public $type = 'people';
-    // base `route`
-    public $baseRoute = 'people';
-    // foreign key name
-    protected const FOREIGN_KEY_NAME = 'people_id';
 
     /*
      * ****************************************
@@ -110,20 +112,20 @@ class Person extends Model
     public function getRelated()
     {
         return [
-            'application'      => null,
-            'incomes'          => null,
-            'assets'           => null,
-            'liabilities'      => null,
-            'expenses'         => null,
-            'occupancies'      => null,
-            'validations'      => null,
+            'application' => null,
+            'incomes' => null,
+            'assets' => null,
+            'liabilities' => null,
+            'expenses' => null,
+            'occupancies' => null,
+            'validations' => null,
             // ! [FLEX1-569]
             // 'parentBusinesses' => 'parent-businesses',
             // 'parentLoans'      => 'parent-loans',
-            'kind'             => null,
-            'parentParts'      => 'parent-parts',
-            'commitments'      => null,
-            'flowStatuses'     => 'flow-statuses',
+            'kind' => null,
+            'parentParts' => 'parent-parts',
+            'commitments' => null,
+            'flowStatuses' => 'flow-statuses',
         ];
     }
 

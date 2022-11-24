@@ -4,14 +4,16 @@ namespace App\Events;
 
 class CRUD
 {
+    public $record;
+
+    public $eventName;
+
+    public $data;
+
     /**
      * String - created, read, updated, deleted.
      */
     protected $type = '';
-
-    public $record;
-    public $eventName;
-    public $data;
 
     /**
      * Create a new event instance.

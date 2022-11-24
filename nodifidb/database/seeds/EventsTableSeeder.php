@@ -38,103 +38,103 @@ class EventsTableSeeder extends Seeder
 
         return [
             [
-                'id'   => 1,
+                'id' => 1,
                 'name' => 'users.loggedIn',
             ],
             [
-                'id'   => 2,
+                'id' => 2,
                 'name' => 'flows.started',
             ],
             [
-                'id'   => 3,
+                'id' => 3,
                 'name' => 'flows.completed',
             ],
             [
-                'id'   => 4,
+                'id' => 4,
                 'name' => 'leads.created',
             ],
             [
-                'id'   => 5,
+                'id' => 5,
                 'name' => $this->resource('applications')::EVENTS['created'], // note: single source of truth.
             ],
             [
-                'id'   => 6,
+                'id' => 6,
                 'name' => $this->resource('bids')::generatedPdfEvent(),
             ],
             [
-                'id'   => 7,
+                'id' => 7,
                 'name' => $this->resource('applications')::EVENTS['invite'],
             ],
             [
-                'id'   => 8,
+                'id' => 8,
                 'name' => $this->resource('applications')::EVENTS['clone'],
             ],
             [
-                'id'   => 9,
+                'id' => 9,
                 'name' => $this->resource('applications')::EVENTS['submitted'],
             ],
             [
-                'id'   => 10,
+                'id' => 10,
                 'name' => $this->resource('applications')::EVENTS['template'],
             ],
             [
-                'id'   => 11,
+                'id' => 11,
                 'name' => $this->resource('applications')::EVENTS['convert'],
             ],
             [
-                'id'   => 12,
+                'id' => 12,
                 'name' => $this->resource('leads')::EVENTS['expand'],
             ],
             [
-                'id'   => 13,
+                'id' => 13,
                 'name' => $this->resource('calculations')::createdEvent(),
             ],
             [
-                'id'   => 14,
+                'id' => 14,
                 'name' => 'run.email',
             ],
             [
-                'id'   => 15,
+                'id' => 15,
                 'name' => 'run.abnLookup',
             ],
             [
-                'id'   => 16,
+                'id' => 16,
                 'name' => 'run.glassesGuide',
             ],
             [
-                'id'   => 17,
+                'id' => 17,
                 'name' => 'run.quote',
             ],
             [
-                'id'   => 18,
+                'id' => 18,
                 'name' => $this->resource('applications')::EVENTS['updated'],
             ],
             [
-                'id'   => 19,
+                'id' => 19,
                 'name' => $this->resource('groups')::EVENTS['created'],
             ],
             [
-                'id'   => 20,
+                'id' => 20,
                 'name' => $this->resource('groups')::EVENTS['updated'],
             ],
             [
-                'id'   => 21,
+                'id' => 21,
                 'name' => $this->resource('groups')::EVENTS['deleted'],
             ],
             [
-                'id'   => 22,
+                'id' => 22,
                 'name' => 'users.registered',
             ],
             [
-                'id'   => 23,
+                'id' => 23,
                 'name' => $this->resource('commitments')::EVENTS['created'],
             ],
             [
-                'id'   => 24,
+                'id' => 24,
                 'name' => 'run.registerUser',
             ],
             [
-                'id'   => 25,
+                'id' => 25,
                 'name' => 'run.adopt',
             ],
             [
@@ -142,23 +142,23 @@ class EventsTableSeeder extends Seeder
                 'name' => $this->resource('applications')::EVENTS['adopted'],
             ],
             [
-                'id'   => 27,
+                'id' => 27,
                 'name' => 'steps.beforeLoad',
             ],
             [
-                'id'   => 28,
+                'id' => 28,
                 'name' => 'components.click',
             ],
             [
-                'id'   => 29,
+                'id' => 29,
                 'name' => 'run.assisterSubmit',
             ],
             [
-                'id'   => 30,
+                'id' => 30,
                 'name' => 'run.lenderSubmit',
             ],
             [
-                'id'   => 31,
+                'id' => 31,
                 'name' => 'components.load',
             ],
         ];

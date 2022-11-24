@@ -81,7 +81,7 @@ return [
         'data' => [
             'if' => [
                 'function' => 'and',
-                'conditions' =>  [
+                'conditions' => [
                     [
                         'field' => 'kind.id',
                         'value' => ['5-2'],
@@ -119,7 +119,7 @@ return [
         'data' => [
             'if' => [
                 'function' => 'and',
-                'conditions' =>  [
+                'conditions' => [
                     [
                         'field' => 'kind.id',
                         'value' => ['5-2', '5-3', '5-4'],

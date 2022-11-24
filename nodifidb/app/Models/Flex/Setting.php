@@ -4,6 +4,8 @@ namespace App\Models\Flex;
 
 class Setting extends FlexModel
 {
+    protected const FOREIGN_KEY_NAME = 'setting_id';
+
     /**
      * The table associated with the model.
      *
@@ -19,16 +21,14 @@ class Setting extends FlexModel
     protected $fillable = [/* 'block_id', */ 'name', 'value', 'context'];
 
     protected $casts = [
-        'id'                 => 'integer',
-        'block_id'           => 'integer',
-        'name'               => 'string',
-        'value'              => 'string',
-        'context'            => 'string',
-        'created_at'         => 'datetime',
-        'updated_at'         => 'datetime',
+        'id' => 'integer',
+        'block_id' => 'integer',
+        'name' => 'string',
+        'value' => 'string',
+        'context' => 'string',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
     ];
-
-    protected const FOREIGN_KEY_NAME = 'setting_id';
 
     public static function foreignKeyName()
     {
@@ -44,8 +44,8 @@ class Setting extends FlexModel
     public function getRelated()
     {
         return [
-            'block'         => null,
-            'listeners'     => null,
+            'block' => null,
+            'listeners' => null,
         ];
     }
 
@@ -56,6 +56,6 @@ class Setting extends FlexModel
 
     public function listeners()
     {
-        return $this->morphMany("$this->modelPath\Listener", "listenerable");
+        return $this->morphMany("$this->modelPath\Listener", 'listenerable');
     }
 }

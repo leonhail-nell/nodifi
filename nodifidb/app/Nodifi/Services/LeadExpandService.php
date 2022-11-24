@@ -12,8 +12,6 @@ use App\Nodifi\Service;
 
 class LeadExpandService extends Service
 {
-    protected $name = 'expand';
-
     const LEAD_REQUIRED_FIELDS = [
         'application_type',
         'loan_type',
@@ -36,34 +34,41 @@ class LeadExpandService extends Service
 
     const LEAD_ADDRESS_FIELDS = [
         'person_1_address_1_street_number' => 'street_number',
-        'person_1_address_1_street_name'   => 'street_name',
-        'person_1_address_1_street_type'   => 'street_type',
-        'person_1_address_1_suburb'        => 'suburb',
-        'person_1_address_1_state'         => 'state',
-        'person_1_address_1_postcode'      => 'postcode',
-        'person_1_address_1_country'       => 'country',
+        'person_1_address_1_street_name' => 'street_name',
+        'person_1_address_1_street_type' => 'street_type',
+        'person_1_address_1_suburb' => 'suburb',
+        'person_1_address_1_state' => 'state',
+        'person_1_address_1_postcode' => 'postcode',
+        'person_1_address_1_country' => 'country',
     ];
 
     const LEAD_PURCHASE_FIELDS = [
-        'purchase_1_purchase_price'         => 'purchase_price',
-        'purchase_1_nvic'                   => 'nvic',
-        'purchase_1_year_of_manufacture'    => 'year_of_manufacture',
-        'purchase_1_make'                   => 'make',
-        'purchase_1_model'                  => 'model',
-        'purchase_1_variant'                => 'variant',
+        'purchase_1_purchase_price' => 'purchase_price',
+        'purchase_1_nvic' => 'nvic',
+        'purchase_1_year_of_manufacture' => 'year_of_manufacture',
+        'purchase_1_make' => 'make',
+        'purchase_1_model' => 'model',
+        'purchase_1_variant' => 'variant',
     ];
 
     // loans resource kinds
     const COMPANY_LOANS_RESOURCE_KIND = '2-2';
+
     const PARTNERSHIP_LOANS_RESOURCE_KIND = '2-3';
+
     const TRUST_LOANS_RESOURCE_KIND = '2-4';
+
     const INDIVIDUAL_LOANS_RESOURCE_KIND = '2-5';
+
     const SOLE_TRADER_LOANS_RESOURCE_KIND = '2-6';
 
     // parts resource kinds
     const APPLICANT_PARTS_RESOURCE_KIND = '3-2';
+
     const NON_BORROWING_SPOUSE_PARTS_RESOURCE_KIND = '3-6';
+
     const PARTNER_PARTS_RESOURCE_KIND = '3-7';
+
     const TRUSTEE_PARTS_RESOURCE_KIND = '3-13';
 
     // people resource kinds
@@ -74,8 +79,12 @@ class LeadExpandService extends Service
 
     // businesses resource kinds
     const COMPANY_BUSINESSES_RESOURCE_KIND = '5-2';
+
     const PARTNERSHIP_BUSINESSES_RESOURCE_KIND = '5-3';
+
     const TRUST_BUSINESSES_RESOURCE_KIND = '5-4';
+
+    protected $name = 'expand';
 
     protected function runService()
     {
@@ -143,11 +152,11 @@ class LeadExpandService extends Service
         }
 
         $this->updateApplicationResource($person, [
-            'first_name'   => $lead->person_1_first_name,
-            'last_name'    => $lead->person_1_last_name,
-            'email'        => $lead->person_1_email,
+            'first_name' => $lead->person_1_first_name,
+            'last_name' => $lead->person_1_last_name,
+            'email' => $lead->person_1_email,
             'mobile_phone' => $lead->person_1_mobile,
-            'other_phone'  => $lead->person_1_other_phone,
+            'other_phone' => $lead->person_1_other_phone,
         ]);
 
         // * Update Business --------------------------------------------------------------------------------

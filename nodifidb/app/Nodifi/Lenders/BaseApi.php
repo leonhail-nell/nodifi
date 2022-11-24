@@ -3,7 +3,6 @@
 namespace App\Nodifi\Lenders;
 
 use App\Http\Controllers\EmailController;
-use App\Http\Helpers\DataHelpers;
 use App\Http\Helpers\LenderHelpers;
 use App\Models\Application\Application;
 use App\Models\Application\Lender;
@@ -24,7 +23,10 @@ use RuntimeException;
 
 abstract class BaseApi
 {
+    public string $endpoint;
+
     protected Application $application;
+
     protected ?LenderSubmission $lenderSubmission;
 
     protected array $enums;
@@ -54,8 +56,6 @@ abstract class BaseApi
     protected array $quoteResponse;
 
     protected ?string $url;
-
-    public string $endpoint;
 
     public function __construct(Application $application, string $lenderSlug)
     {
@@ -166,7 +166,7 @@ abstract class BaseApi
             $emailData = [
                 'to' => array_merge(config('mail.to.web_dev_support.address'), config('mail.to.product_owner.address')),
                 'subject' => ucfirst(config('app.env')).' - '.$this->lender->name.' JSON Request',
-                'body' =>  ['url'=> $nodifiURL, 'body' =>  $request['body']],
+                'body' => ['url' => $nodifiURL, 'body' => $request['body']],
                 'template' => 'emails/templates/bits/any',
             ];
 
@@ -259,7 +259,7 @@ abstract class BaseApi
         }
     }
 
-    private function sendNotification(string $endpoint, string $message, array $request = []) : void
+    private function sendNotification(string $endpoint, string $message, array $request = []): void
     {
         if (blank($message) || $message == 'null') {
             return;

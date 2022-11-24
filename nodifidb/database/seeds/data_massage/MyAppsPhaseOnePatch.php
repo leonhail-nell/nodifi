@@ -1,10 +1,8 @@
 <?php
 
-use App\Http\Helpers\DataHelpers;
-use App\Http\Helpers\JsonApi\Resources;
+use App\Models\Application\Loan;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
-use App\Models\Application\Loan;
 
 /**
  *  Seeder to update current records into new table schema
@@ -55,28 +53,26 @@ class MyAppsPhaseOnePatch extends Seeder
     public function run()
     {
         DB::table('loans')->update([
-            'requested_term_months'                 => DB::raw('quoted_term_months'),
-            'requested_payment_terms'               => DB::raw('quoted_payment_terms'),
-            'requested_balloon'                     => DB::raw('quoted_balloon'),
-            'requested_required_loan_amount'        => DB::raw('lead_loan_amount'),
+            'requested_term_months' => DB::raw('quoted_term_months'),
+            'requested_payment_terms' => DB::raw('quoted_payment_terms'),
+            'requested_balloon' => DB::raw('quoted_balloon'),
+            'requested_required_loan_amount' => DB::raw('lead_loan_amount'),
         ]);
 
         $loans = Loan::whereIn('quoted_lender_selected', array_keys($this->map))->get();
 
-        foreach($loans as $loan) {
-            
+        foreach ($loans as $loan) {
             $slug = $this->map[$loan->quoted_lender_selected];
 
             $loan->selected_lender_quote_algorithm_slug = $slug;
 
             // unique conditon to differentiate plenti lender quote algothim slugs
 
-            if ($loan->quoted_lender_selected == 'Plenti' && $loan->loan_type == "Unsecured") {
-                $loan->selected_lender_quote_algorithm_slug = "api-personal-plenti";
+            if ($loan->quoted_lender_selected == 'Plenti' && $loan->loan_type == 'Unsecured') {
+                $loan->selected_lender_quote_algorithm_slug = 'api-personal-plenti';
             }
 
             $loan->save();
         }
     }
-
 }

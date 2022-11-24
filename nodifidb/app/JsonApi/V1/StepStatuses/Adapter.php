@@ -8,6 +8,7 @@ use App\JsonApi\V1\FamAdapter;
 class Adapter extends FamAdapter
 {
     protected $resourceType = 'step-statuses';
+
     protected $hasAppThrough = 'flowStatus';
 
     protected function flowStatus()

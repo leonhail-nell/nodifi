@@ -19,6 +19,7 @@ class PartKindValidator extends RelatedRequiredValidator implements ValidatorInt
     // since, at the moment of writing, only loans, businesses, people, and references can be related to parts
     // so unless stated in a rule, the resource will fail if it's related to a part
     private $minVal = 0;
+
     private $maxVal = 0;
 
     public function validate($record, $validation_rule): bool

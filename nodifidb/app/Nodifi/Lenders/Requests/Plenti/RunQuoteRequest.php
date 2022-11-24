@@ -72,16 +72,16 @@ class RunQuoteRequest extends LenderQuoteRequest
                 'months' => round(ProxyHelpers::getTimeInEmploymentMonths($income)),
                 'isCurrent' => true,
             ],
-            'housing'=> [
-                'ownershipStatus'=> OwnershipStatus::fromNodifi($occupancy->residential_situation)->label ?? null,
+            'housing' => [
+                'ownershipStatus' => OwnershipStatus::fromNodifi($occupancy->residential_situation)->label ?? null,
             ],
-            'extraFields'=> [
+            'extraFields' => [
                 'brokerage' => OriginationFee::make(
                     $this->application->loan->requested_required_loan_amount,
                     $this->application->loan->requested_broker_fee,
                 )->originationFee(),
             ],
-            'platform'=> 'Retail',
+            'platform' => 'Retail',
         ];
     }
 

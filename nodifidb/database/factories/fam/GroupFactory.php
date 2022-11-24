@@ -24,5 +24,5 @@ $factory->state(Group::class, 'cannot-own-applications', fn () => [
 ]);
 
 $factory->state(Group::class, 'with-email-theme', fn ($faker) => [
-    'active_email_theme_id' => FactoryHelpers::factory('themes')->create(['id' => $faker->numerify('#######')])
+    'active_email_theme_id' => FactoryHelpers::factory('themes')->create(['id' => $faker->numerify('#######')]),
 ]);

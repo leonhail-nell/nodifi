@@ -70,7 +70,7 @@ abstract class ReferenceResourceTest extends TenantedTestCase
             ->withResourceType($resource)
             ->doUpdate([
                 'id' => $record->getKey(),
-                'type'=> $resource,
+                'type' => $resource,
                 'attributes' => [],
             ])
             ->assertStatus(Response::HTTP_METHOD_NOT_ALLOWED);

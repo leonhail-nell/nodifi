@@ -6,11 +6,27 @@ use Illuminate\Database\Eloquent\Model;
 
 class Group extends Model
 {
+    const EVENTS = [
+        'created' => 'groups.created',
+        'updated' => 'groups.updated',
+        'deleted' => 'groups.deleted',
+    ];
+
+    // foreign key name
+    protected const FOREIGN_KEY_NAME = 'group_id';
+
+    // default `type`
+    public $type = 'groups';
+
+    // base `route`
+    public $baseRoute = 'groups';
+
     protected $fillable = [
         'name',
         'group_type',
         'can_own_applications',
     ];
+
     /**
      * Primary key type.
      *
@@ -24,30 +40,17 @@ class Group extends Model
      * @var array
      */
     protected $casts = [
-        'id'                    => 'integer',
-        'name'                  => 'string',
-        'slug'                  => 'string',
-        'group_type'            => 'string',
-        'can_own_applications'  => 'integer',
-        'parent_id'             => 'integer',
-        'organisation_id'       => 'integer',
-        'active_theme_id'       => 'integer',
+        'id' => 'integer',
+        'name' => 'string',
+        'slug' => 'string',
+        'group_type' => 'string',
+        'can_own_applications' => 'integer',
+        'parent_id' => 'integer',
+        'organisation_id' => 'integer',
+        'active_theme_id' => 'integer',
         'active_email_theme_id' => 'integer',
-        'created_at'            => 'datetime',
-        'updated_at'            => 'datetime',
-    ];
-
-    // default `type`
-    public $type = 'groups';
-    // base `route`
-    public $baseRoute = 'groups';
-    // foreign key name
-    protected const FOREIGN_KEY_NAME = 'group_id';
-
-    const EVENTS = [
-        'created' => 'groups.created',
-        'updated' => 'groups.updated',
-        'deleted' => 'groups.deleted',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
     ];
 
     /*
@@ -59,15 +62,15 @@ class Group extends Model
     public function getRelated()
     {
         return [
-            'users'             => null,
-            'applications'      => null,
+            'users' => null,
+            'applications' => null,
             // 'creator'           => null,
-            'themes'            => null,
-            'activeTheme'       => 'active-theme',
-            'organisation'      => null,
-            'parent'            => null,
-            'children'          => null,
-            'eventLogs'         => 'event-logs',
+            'themes' => null,
+            'activeTheme' => 'active-theme',
+            'organisation' => null,
+            'parent' => null,
+            'children' => null,
+            'eventLogs' => 'event-logs',
             'activeEmailTheme' => 'active-email-theme',
         ];
     }

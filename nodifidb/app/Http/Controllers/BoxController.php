@@ -25,7 +25,7 @@ class BoxController extends Controller
         $parentFolderId = config('boxapi.folder_id');
 
         // check if domain is set (from a job)
-        if (!$domain) {
+        if (! $domain) {
             $host = request()->getHost();
             $tenant = tenancy()->findByDomain($host);
             $domain = $tenant->domains[0];

@@ -4,7 +4,6 @@ namespace App\Http\Helpers;
 
 class CentralUserHelpers
 {
-
     public static function randomPassword($length = 16)
     {
         $alphabet = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890!@#$%^&*()_+{}:<>?[];,.~`-=';
@@ -17,5 +16,4 @@ class CentralUserHelpers
 
         return implode($pass); //turn the array into a string
     }
-
 }

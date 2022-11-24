@@ -10,19 +10,21 @@ use Illuminate\Support\Collection;
 
 class EvaluateStepStatesService extends Service
 {
-    protected $name = 'evaluate-states';
-
-    protected $allowedActions = ['update'];
-
-    private $app;
-    private $currentStepStatus;
-    private $currentStep;
-
     // - if you want to prioritise states, add them here
     const STATE_PRIORITIES = [
         'included',
         'enabled',
     ];
+
+    protected $name = 'evaluate-states';
+
+    protected $allowedActions = ['update'];
+
+    private $app;
+
+    private $currentStepStatus;
+
+    private $currentStep;
 
     protected function runService()
     {
@@ -42,7 +44,8 @@ class EvaluateStepStatesService extends Service
         $this->evaluateStepStatuses($stepStatuses, $stepsWithStates);
     }
 
-    private function evaluateStepStatuses($stepStatuses, $stepsWithStates) {
+    private function evaluateStepStatuses($stepStatuses, $stepsWithStates)
+    {
         foreach ($stepStatuses as $stepStatus) {
             $stepStates = $stepsWithStates->firstWhere('id', $stepStatus->step->id);
             $states = $stepStates['data'] ?? null;
@@ -81,7 +84,7 @@ class EvaluateStepStatesService extends Service
 
         return collect(array_map(function ($step) {
             return [
-                'id'   => $step['id'],
+                'id' => $step['id'],
                 'data' => $step['states'],
             ];
         }, $steps));

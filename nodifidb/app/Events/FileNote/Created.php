@@ -10,8 +10,11 @@ use Illuminate\Support\Facades\Auth;
 class Created
 {
     public ?FileNote $fileNote;
+
     public $authuser;
+
     public ?Application $application;
+
     public ?AssisterSubmission $assisterSub;
 
     /**

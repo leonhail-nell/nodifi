@@ -8,10 +8,15 @@ use Illuminate\Support\Facades\Auth;
 class RelationshipAuthFilter
 {
     private $records;
+
     private $filteredRecords;
+
     private $unfilteredRecords;
+
     private $resource;
+
     private $relationship;
+
     private $queryType;
 
     public function __construct($resource, $relationship)

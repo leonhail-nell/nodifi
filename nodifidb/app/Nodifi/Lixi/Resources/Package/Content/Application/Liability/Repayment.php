@@ -2,7 +2,6 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\Liability;
 
-use App\Nodifi\Support\NormalisePaymentFrequency;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\Enum\LoanPaymentScheduleType;
@@ -11,6 +10,7 @@ use App\Nodifi\Lixi\Enum\PaymentType;
 use App\Nodifi\Lixi\Enum\RepaymentFrequency;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\LixiDataTransferObject;
+use App\Nodifi\Support\NormalisePaymentFrequency;
 
 class Repayment extends LixiDataTransferObject
 {

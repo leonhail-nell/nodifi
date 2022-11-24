@@ -11,12 +11,12 @@ class Schema extends BaseSchema
     public function getRelationships($resource, $isPrimary, array $includeRelationships)
     {
         return $this->formatRelationships($resource, [
-            'steps'            => [],
-            'statuses'         => 'exclude',
-            'step-statuses'    => 'exclude',
+            'steps' => [],
+            'statuses' => 'exclude',
+            'step-statuses' => 'exclude',
             'validation-rules' => [],
-            'fields'           => [],
-            'event-logs'       => 'exclude',
+            'fields' => [],
+            'event-logs' => 'exclude',
         ]);
     }
 }

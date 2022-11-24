@@ -514,7 +514,7 @@ return [
         'data' => [
             'if' => [
                 'function' => 'and',
-                'conditions' =>  [
+                'conditions' => [
                     [
                         'field' => 'kind.id',
                         'value' => [
@@ -1289,5 +1289,5 @@ return [
         'data' => [
             'rule' => 'nullable',
         ],
-    ]
+    ],
 ];

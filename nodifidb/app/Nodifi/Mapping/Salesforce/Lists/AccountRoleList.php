@@ -9,12 +9,19 @@ use App\Nodifi\Mapping\Salesforce\ApplicationData;
 class AccountRoleList
 {
     private $accounts;
+
     private $parts;
+
     private $partition;
+
     private $levin;
+
     private $loan_type;
+
     private $primary_role;
+
     private $occupancies;
+
     private $residential_situation;
 
     public function getList()
@@ -114,16 +121,16 @@ class AccountRoleList
             'attributes' => [
                 'type' => 'Account',
             ],
-            'Account_External_Id__c'            =>      "levin-$this->levin-Account-$count",
+            'Account_External_Id__c' => "levin-$this->levin-Account-$count",
             // "Name"                              =>      $attributes['first-name'] . ' ' . $attributes['last-name'],
-            'RecordTypeId'                      =>      Helpers::getRecordTypeId('Account', 'nm: '.$account_type),
-            'Gender1__pc'                       =>      $attributes['gender'],
-            'Partition__c'                      =>      $this->partition,
-            'FirstName'                         =>      $attributes['first-name'],
-            'MiddleName'                        =>      $attributes['middle-name'],
-            'LastName'                          =>      $attributes['last-name'],
-            'PersonBirthdate'                   =>      $attributes['date-of-birth'],
-            'PersonEmail'                       =>      $attributes['email'],
+            'RecordTypeId' => Helpers::getRecordTypeId('Account', 'nm: '.$account_type),
+            'Gender1__pc' => $attributes['gender'],
+            'Partition__c' => $this->partition,
+            'FirstName' => $attributes['first-name'],
+            'MiddleName' => $attributes['middle-name'],
+            'LastName' => $attributes['last-name'],
+            'PersonBirthdate' => $attributes['date-of-birth'],
+            'PersonEmail' => $attributes['email'],
         ];
     }
 
@@ -137,17 +144,17 @@ class AccountRoleList
             'attributes' => [
                 'type' => 'Account',
             ],
-            'Account_External_Id__c'            =>      "levin-$this->levin-Account-$count",
-            'Name'                              =>      $attributes['business-legal-name'],
-            'RecordTypeId'                      =>      Helpers::getRecordTypeId('Account', 'nm: '.$account_type),
-            'Business_Legal_Name__c'            =>      $attributes['business-legal-name'],
-            'ABN__c'                            =>      $attributes['abn-number'],
-            'ACN__c'                            =>      $attributes['acn-number'],
-            'Registered_Business_Name__c'       =>      $attributes['registered-business-name'],
-            'Nature_of_Business__c'             =>      $attributes['nature-of-business'],
-            'Date_Registered_ABN__c'            =>      $attributes['date-registered-abn'],
-            'Date_Registered_GST__c'            =>      $attributes['date-registered-gst'],
-            'GST_Registered__c'                 =>      ($attributes['gst-registered'] == 'Yes') ? true : false,
+            'Account_External_Id__c' => "levin-$this->levin-Account-$count",
+            'Name' => $attributes['business-legal-name'],
+            'RecordTypeId' => Helpers::getRecordTypeId('Account', 'nm: '.$account_type),
+            'Business_Legal_Name__c' => $attributes['business-legal-name'],
+            'ABN__c' => $attributes['abn-number'],
+            'ACN__c' => $attributes['acn-number'],
+            'Registered_Business_Name__c' => $attributes['registered-business-name'],
+            'Nature_of_Business__c' => $attributes['nature-of-business'],
+            'Date_Registered_ABN__c' => $attributes['date-registered-abn'],
+            'Date_Registered_GST__c' => $attributes['date-registered-gst'],
+            'GST_Registered__c' => ($attributes['gst-registered'] == 'Yes') ? true : false,
 
         ];
     }
@@ -164,37 +171,37 @@ class AccountRoleList
             'attributes' => [
                 'type' => 'Role__c',
             ],
-            'id'                                    =>          $id,
-            'Role_External_Id__c'                   =>          "levin-$this->levin-Role__c-$role_count",
-            'Application__c'                        =>          "levin-$this->levin-Application__c-0",
-            'RecordTypeId'                          =>          Helpers::getPeopleRoleRecordType($role_type),
-            'Account__c'                            =>          "levin-$this->levin-Account-$count",
-            'Role_Type__c'                          =>          Helpers::getRoleType($role_type, $this->primary_role, $id),
-            'Application__c'                        =>          "levin-$this->levin-Application__c-0",
-            'Mobile_Phone__c'                       =>          $attributes['mobile-phone'],
-            'Other_Phone__c'                        =>          $attributes['other-phone'],
-            'Email__c'                              =>          $attributes['email'],
-            'Marital_Status__c'                     =>          $attributes['marital-status'],
-            'Number_of_Dependants__c'               =>          Helpers::defaultZero($attributes['number-of-dependants']),
-            'Age_of_Dependants__c'                  =>          $attributes['age-of-dependants'],
-            'Partition__c'                          =>          $this->partition,
-            'Credit_Status__c'                      =>          $attributes['credit-status'],
-            'Primary_Country_of_Citizenship__c'     =>          $attributes['primary-country-of-citizenship'],
-            'Secondary_Country_of_Citizenship__c'   =>          $attributes['secondary-country-of-citizenship'],
-            'Previous_Bankrupt__c'                  =>          $attributes['previous-bankrupt'],
-            'Bankruptcy_Status__c'                  =>          $attributes['bankruptcy-status'],
-            'Bankruptcy_Declared_Date__c'           =>          $attributes['bankruptcy-declared-date'],
-            'Bankruptcy_Discharge_Date__c'          =>          $attributes['bankruptcy-discharge-date'],
-            'Medicare_Number__c'                    =>          $attributes['medicare-number'],
-            'Drivers_Licence_Number__c'             =>          $attributes['drivers-licence-number'],
-            'Drivers_Licence_State__c'              =>          $attributes['drivers-licence-state'],
-            'Drivers_Licence_Card_Number__c'        =>          $attributes['drivers-licence-card-number'],
-            'Drivers_Licence_Expiry__c'             =>          $attributes['drivers-licence-expiry'],
-            'Passport_No__c'                        =>          $attributes['passport-number'],
-            'Residential_Situation__c'              =>          $this->residential_situation,
-            'Visa_Sub_Class__c'                     =>          Helpers::getVisa($attributes['visa']),
-            'Visa_Expiry_Date__c'                   =>          $visa_expiry_date,
-            'Primary_Contact_for_Application__c'    =>          ($this->primary_person == $id) ? true : false,
+            'id' => $id,
+            'Role_External_Id__c' => "levin-$this->levin-Role__c-$role_count",
+            'Application__c' => "levin-$this->levin-Application__c-0",
+            'RecordTypeId' => Helpers::getPeopleRoleRecordType($role_type),
+            'Account__c' => "levin-$this->levin-Account-$count",
+            'Role_Type__c' => Helpers::getRoleType($role_type, $this->primary_role, $id),
+            'Application__c' => "levin-$this->levin-Application__c-0",
+            'Mobile_Phone__c' => $attributes['mobile-phone'],
+            'Other_Phone__c' => $attributes['other-phone'],
+            'Email__c' => $attributes['email'],
+            'Marital_Status__c' => $attributes['marital-status'],
+            'Number_of_Dependants__c' => Helpers::defaultZero($attributes['number-of-dependants']),
+            'Age_of_Dependants__c' => $attributes['age-of-dependants'],
+            'Partition__c' => $this->partition,
+            'Credit_Status__c' => $attributes['credit-status'],
+            'Primary_Country_of_Citizenship__c' => $attributes['primary-country-of-citizenship'],
+            'Secondary_Country_of_Citizenship__c' => $attributes['secondary-country-of-citizenship'],
+            'Previous_Bankrupt__c' => $attributes['previous-bankrupt'],
+            'Bankruptcy_Status__c' => $attributes['bankruptcy-status'],
+            'Bankruptcy_Declared_Date__c' => $attributes['bankruptcy-declared-date'],
+            'Bankruptcy_Discharge_Date__c' => $attributes['bankruptcy-discharge-date'],
+            'Medicare_Number__c' => $attributes['medicare-number'],
+            'Drivers_Licence_Number__c' => $attributes['drivers-licence-number'],
+            'Drivers_Licence_State__c' => $attributes['drivers-licence-state'],
+            'Drivers_Licence_Card_Number__c' => $attributes['drivers-licence-card-number'],
+            'Drivers_Licence_Expiry__c' => $attributes['drivers-licence-expiry'],
+            'Passport_No__c' => $attributes['passport-number'],
+            'Residential_Situation__c' => $this->residential_situation,
+            'Visa_Sub_Class__c' => Helpers::getVisa($attributes['visa']),
+            'Visa_Expiry_Date__c' => $visa_expiry_date,
+            'Primary_Contact_for_Application__c' => ($this->primary_person == $id) ? true : false,
         ];
     }
 
@@ -208,23 +215,23 @@ class AccountRoleList
             'attributes' => [
                 'type' => 'Role__c',
             ],
-            'id'                                    =>      $id,
-            'Role_External_Id__c'                   =>      "levin-$this->levin-Role__c-$role_count",
-            'RecordTypeId'                          =>      Helpers::getBusinessRoleRecordType($role_type, $business_type, $child_part),
-            'Account__c'                            =>      "levin-$this->levin-Account-$count",
-            'Role_Type__c'                          =>      Helpers::getRoleType($role_type, $this->primary_role, $id),
-            'Application__c'                        =>      "levin-$this->levin-Application__c-0",
-            'Business_Legal_Name__c'                =>      $attributes['business-legal-name'],
-            'Business_ABN__c'                       =>      $attributes['abn-number'],
-            'Business_ACN__c'                       =>      $attributes['acn-number'],
-            'Phone__c'                              =>      $attributes['business-phone-number'],
-            'Registered_Business_Name__c'           =>      $attributes['registered-business-name'],
-            'Deposit_Available__c'                  =>      $attributes['deposit-available'],
-            'Last_Income_Tax_Return_Available__c'   =>      $attributes['last-tax-return-available'],
-            'Cash_Flow_Forecast_Available__c'       =>      $attributes['cash-flow-forecast-available'],
-            'Nature_of_Business1__c'                =>      $attributes['nature-of-business'],
-            'Date_Registered_ABN__c'                =>      $attributes['date-registered-abn'],
-            'Date_Registered_GST__c'                =>      $attributes['date-registered-gst'],
+            'id' => $id,
+            'Role_External_Id__c' => "levin-$this->levin-Role__c-$role_count",
+            'RecordTypeId' => Helpers::getBusinessRoleRecordType($role_type, $business_type, $child_part),
+            'Account__c' => "levin-$this->levin-Account-$count",
+            'Role_Type__c' => Helpers::getRoleType($role_type, $this->primary_role, $id),
+            'Application__c' => "levin-$this->levin-Application__c-0",
+            'Business_Legal_Name__c' => $attributes['business-legal-name'],
+            'Business_ABN__c' => $attributes['abn-number'],
+            'Business_ACN__c' => $attributes['acn-number'],
+            'Phone__c' => $attributes['business-phone-number'],
+            'Registered_Business_Name__c' => $attributes['registered-business-name'],
+            'Deposit_Available__c' => $attributes['deposit-available'],
+            'Last_Income_Tax_Return_Available__c' => $attributes['last-tax-return-available'],
+            'Cash_Flow_Forecast_Available__c' => $attributes['cash-flow-forecast-available'],
+            'Nature_of_Business1__c' => $attributes['nature-of-business'],
+            'Date_Registered_ABN__c' => $attributes['date-registered-abn'],
+            'Date_Registered_GST__c' => $attributes['date-registered-gst'],
 
         ];
     }

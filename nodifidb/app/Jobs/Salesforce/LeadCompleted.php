@@ -43,8 +43,8 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
         $leadDataJSON = $this->leadData();
         $RelatedDataJSON = $this->leadRelatedData();
         $leadData = [
-            'Lead_Data__c'         =>   $leadDataJSON,
-            'Lead_Related_Data__c' =>   $RelatedDataJSON,
+            'Lead_Data__c' => $leadDataJSON,
+            'Lead_Related_Data__c' => $RelatedDataJSON,
         ];
 
         try {
@@ -63,10 +63,9 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
 
             if ($this->lead->form(Form::tickNFlick())->exists()) {
                 App::make(LeadExpandService::class, [
-                    'data' => $this->application, false
+                    'data' => $this->application, false,
                 ])->expandTo($this->lead);
             }
-
         } catch (Throwable $e) {
             Log::error('Salesforce data push failed', [
                 'error' => $e->getMessage(),
@@ -79,34 +78,34 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
     {
         $finalJSONList = [
 
-            'Finance_For_Business_Purposes__c'  =>      $this->lead->finance_for_business_purposes ?? null,
-            'Loan_Type__c'                      =>      $this->lead->salesforce_loan_type,
-            'Bypass_Dupecheck__c'               =>      true,
-            'Email'                             =>      $this->lead->person_1_email,
-            'FirstName'                         =>      $this->lead->person_1_first_name,
-            'LastName'                          =>      $this->lead->person_1_last_name ?? 'Unknown',
-            'MiddleName'                        =>      $this->lead->person_1_middle_name,
-            'MobilePhone'                       =>      $this->lead->person_1_mobile,
-            'Inbound_Submission_Comments__c'    =>      $this->lead->notes,
-            'RecordTypeId'                      =>      Helpers::getLeadRecordType($this->lead->loan_type),
-            'Closed_Reason__c'                  =>      null,
-            'From_Positive_Path__c'             =>      false,
-            'Latest_Comment__c'                 =>      null,
-            'Lead_Creation_Method__c'           =>      'Frontend Load',
-            'Positive_Path_Latest_Screen__c'    =>      'LPA - Roles',
-            'Selected_Path__c'                  =>      'Lead Preliminary Assessment',
-            'Stage__c'                          =>      'Open',
-            'Status'                            =>      'New',
-            'Channel__c'                        =>      $this->channel,
-            'Partition__c'                      =>      $this->partition,
-            'NODIFI_Submission_Type__c'         =>      ($this->partition == 'Nodifi' && is_null($this->getLeadSource($this->lead->form))) ? Helpers::setSubmissionType($this->application) : null,
-            'Lead_Loan_Amount__c'               =>      $this->lead->purchase_1_purchase_price ?? 0,
-            'Purchase_Price__c'                 =>      $this->lead->purchase_1_purchase_price ?? null,
-            'Is_FullApp__c'                     =>      false,
-            'LeadSource'                        =>      $this->getLeadSource($this->lead->form),
-            'Is_Hybrid_TnF__c'                  =>      $this->application->hybrid_tnf ? true : false,
-            'Referral_Type__c'                  =>      $this->application->salesforce_referral_type,
-            'Primary_Location__c'               =>      Helpers::getLocation(['postcode' => $this->lead->person_1_address_1_postcode, 'suburb' => $this->lead->person_1_address_1_suburb]),
+            'Finance_For_Business_Purposes__c' => $this->lead->finance_for_business_purposes ?? null,
+            'Loan_Type__c' => $this->lead->salesforce_loan_type,
+            'Bypass_Dupecheck__c' => true,
+            'Email' => $this->lead->person_1_email,
+            'FirstName' => $this->lead->person_1_first_name,
+            'LastName' => $this->lead->person_1_last_name ?? 'Unknown',
+            'MiddleName' => $this->lead->person_1_middle_name,
+            'MobilePhone' => $this->lead->person_1_mobile,
+            'Inbound_Submission_Comments__c' => $this->lead->notes,
+            'RecordTypeId' => Helpers::getLeadRecordType($this->lead->loan_type),
+            'Closed_Reason__c' => null,
+            'From_Positive_Path__c' => false,
+            'Latest_Comment__c' => null,
+            'Lead_Creation_Method__c' => 'Frontend Load',
+            'Positive_Path_Latest_Screen__c' => 'LPA - Roles',
+            'Selected_Path__c' => 'Lead Preliminary Assessment',
+            'Stage__c' => 'Open',
+            'Status' => 'New',
+            'Channel__c' => $this->channel,
+            'Partition__c' => $this->partition,
+            'NODIFI_Submission_Type__c' => ($this->partition == 'Nodifi' && is_null($this->getLeadSource($this->lead->form))) ? Helpers::setSubmissionType($this->application) : null,
+            'Lead_Loan_Amount__c' => $this->lead->purchase_1_purchase_price ?? 0,
+            'Purchase_Price__c' => $this->lead->purchase_1_purchase_price ?? null,
+            'Is_FullApp__c' => false,
+            'LeadSource' => $this->getLeadSource($this->lead->form),
+            'Is_Hybrid_TnF__c' => $this->application->hybrid_tnf ? true : false,
+            'Referral_Type__c' => $this->application->salesforce_referral_type,
+            'Primary_Location__c' => Helpers::getLocation(['postcode' => $this->lead->person_1_address_1_postcode, 'suburb' => $this->lead->person_1_address_1_suburb]),
         ];
 
         // * Set Introducer / Introducer Support -------------------------
@@ -130,8 +129,8 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
                     'attributes' => [
                         'type' => 'Application__c',
                     ],
-                    'Application_External_Id__c'    => 'levin-'.$this->levin.'-Application__c-0',
-                    'Primary_Applicant__c'          =>  $this->lead->person_1_first_name.' '.$this->lead->person_1_last_name,
+                    'Application_External_Id__c' => 'levin-'.$this->levin.'-Application__c-0',
+                    'Primary_Applicant__c' => $this->lead->person_1_first_name.' '.$this->lead->person_1_last_name,
                 ],
             ],
 

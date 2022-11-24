@@ -2,8 +2,8 @@
 
 namespace App\Nodifi\Services;
 
-use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\CommonHelpers;
+use App\Http\Helpers\JsonApi\Resources;
 use App\Libraries\Array2XML;
 use App\Nodifi\CalculationEngine;
 use App\Nodifi\Service;
@@ -46,13 +46,16 @@ class EquifaxService extends Service
     ];
 
     const CONFIG_PATH_WINDOWS = 'resources\files\lookup\Equifax';
+
     const CONFIG_PATH_LINUX = 'resources/files/lookup/Equifax';
 
-    private $application;
-    private $person;
-
     protected $name = 'equifax';
+
     protected $allowedActions = ['update'];
+
+    private $application;
+
+    private $person;
 
     protected function runService()
     {
@@ -219,10 +222,10 @@ class EquifaxService extends Service
 
             return [
                 'status' => 200,
-                'data'   => [
-                    'message' 	=> 'Credit Score Generated!',
-                    'person-id'  => $this->person->id,
-                    'score'   => $comprehensiveScore,
+                'data' => [
+                    'message' => 'Credit Score Generated!',
+                    'person-id' => $this->person->id,
+                    'score' => $comprehensiveScore,
                 ],
             ];
         } else {
@@ -233,9 +236,9 @@ class EquifaxService extends Service
 
             return [
                 'status' => 400,
-                'data'   => [
+                'data' => [
                     'message' => 'Error. Unable to generate a Credit Score.',
-                    'person-id'  => $this->person->id,
+                    'person-id' => $this->person->id,
                 ],
             ];
         }
@@ -308,7 +311,7 @@ class EquifaxService extends Service
                             ],
 
                     ],
-                    'wsa:To'     => 'https://vedaxml.corp.dmz/sys2/soap11/score-seeker-v1-0',
+                    'wsa:To' => 'https://vedaxml.corp.dmz/sys2/soap11/score-seeker-v1-0',
                     'wsa:Action' => 'http://vedaxml.com/score-seeker/EnquiryRequest',
             ],
 
@@ -318,10 +321,10 @@ class EquifaxService extends Service
 
                     'scor:enquiry-header' => [
 
-                        'scor:client-reference'        => $isProduction ? $this->application->guid : 'my-ref-101',
-                        'scor:operator-id'             => $isProduction ? '00590000000GR15' : 'I1N3',
-                        'scor:operator-name'           => $isProduction ? 'Luke Caesar' : 'Adam Hills',
-                        'scor:permission-type-code'    => 'XY',
+                        'scor:client-reference' => $isProduction ? $this->application->guid : 'my-ref-101',
+                        'scor:operator-id' => $isProduction ? '00590000000GR15' : 'I1N3',
+                        'scor:operator-name' => $isProduction ? 'Luke Caesar' : 'Adam Hills',
+                        'scor:permission-type-code' => 'XY',
                         'scor:product-data-level-code' => 'C',
 
                     ],
@@ -349,8 +352,8 @@ class EquifaxService extends Service
                     'scor:subject-identity' => [
 
                         'scor:current-name' => [
-                            'scor:family-name'      =>   $isProduction ? $this->person->last_name : 'Hunt',
-                            'scor:first-given-name' =>   $isProduction ? $this->person->first_name : 'Matthew',
+                            'scor:family-name' => $isProduction ? $this->person->last_name : 'Hunt',
+                            'scor:first-given-name' => $isProduction ? $this->person->first_name : 'Matthew',
                         ],
 
                         'scor:addresses' => [
@@ -363,10 +366,10 @@ class EquifaxService extends Service
                             'scor:number' => $isProduction ? ($this->person->drivers_licence_number ?? null) : '758811G',
                         ],
 
-                        'scor:gender-code'   => $isProduction ? self::GENDER_ALIAS[strtolower($this->person->gender ?? null)] ?? 'U' : 'M',
+                        'scor:gender-code' => $isProduction ? self::GENDER_ALIAS[strtolower($this->person->gender ?? null)] ?? 'U' : 'M',
                         'scor:date-of-birth' => $isProduction ? Carbon\Carbon::createFromFormat('Y-m-d H:i:s', $this->person->date_of_birth)->format('Y-m-d') : '1970-01-26',
 
-                        'scor:employment'         =>     [
+                        'scor:employment' => [
 
                             'scor:employer' => [
 
@@ -405,14 +408,14 @@ class EquifaxService extends Service
                     '@attributes' => [
                         'type' => 'C',
                     ],
-                    'scor:unit-number'   => '12',
+                    'scor:unit-number' => '12',
                     'scor:street-number' => '4',
-                    'scor:street-name'   => 'Hunstman',
-                    'scor:street-type'   => 'CTR',
-                    'scor:suburb'        => 'Pyrmont',
-                    'scor:state'         => 'NSW',
-                    'scor:postcode'      => '2011',
-                    'scor:country-code'  => 'AUS',
+                    'scor:street-name' => 'Hunstman',
+                    'scor:street-type' => 'CTR',
+                    'scor:suburb' => 'Pyrmont',
+                    'scor:state' => 'NSW',
+                    'scor:postcode' => '2011',
+                    'scor:country-code' => 'AUS',
                 ],
             ],
 
@@ -421,14 +424,14 @@ class EquifaxService extends Service
                     '@attributes' => [
                         'type' => 'P',
                     ],
-                    'scor:unit-number'   => '1',
+                    'scor:unit-number' => '1',
                     'scor:street-number' => '85',
-                    'scor:street-name'   => 'Walker',
-                    'scor:street-type'   => 'ACCS',
-                    'scor:suburb'        => 'Ultimo',
-                    'scor:state'         => 'NSW',
-                    'scor:postcode'      => '2031',
-                    'scor:country-code'  => 'AUS',
+                    'scor:street-name' => 'Walker',
+                    'scor:street-type' => 'ACCS',
+                    'scor:suburb' => 'Ultimo',
+                    'scor:state' => 'NSW',
+                    'scor:postcode' => '2031',
+                    'scor:country-code' => 'AUS',
                 ],
             ],
         ];
@@ -445,12 +448,12 @@ class EquifaxService extends Service
                     'type' => self::OCCUPANCY_SITUATION_ALIAS[$value->occupancy_situation ?? null],
                 ],
                 'scor:street-number' => $address->street_number,
-                'scor:street-name'   => $address->street_name,
-                'scor:street-type'   => $this->streetTypes[strtolower($address->street_type) ?? null],
-                'scor:suburb'        => $address->suburb,
-                'scor:state'         => self::STATE_CODE[strtolower($address->state ?? $address->state)] ?? 'OTH',
-                'scor:postcode'      => $address->postcode,
-                'scor:country-code'  => self::COUNTRY_CODE[$address->country ?? 'OS'],
+                'scor:street-name' => $address->street_name,
+                'scor:street-type' => $this->streetTypes[strtolower($address->street_type) ?? null],
+                'scor:suburb' => $address->suburb,
+                'scor:state' => self::STATE_CODE[strtolower($address->state ?? $address->state)] ?? 'OTH',
+                'scor:postcode' => $address->postcode,
+                'scor:country-code' => self::COUNTRY_CODE[$address->country ?? 'OS'],
             ];
         }
 

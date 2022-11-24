@@ -227,7 +227,7 @@ trait BoxContent
 
             $params = [
                     'attributes' => $json,
-                    'file'=>curl_file_create($files[$i]),
+                    'file' => curl_file_create($files[$i]),
                     ];
 
             $curl_arr[$i] = curl_init($url);

@@ -13,13 +13,19 @@ use Illuminate\Support\Facades\URL;
 class ApiDocsController extends Controller
 {
     const DATA_PATH_WINDOWS = 'Resources\Views\Api-Docs\Resources';
+
     const DATA_PATH_LINUX = 'resources/views/api-docs/resources';
 
     private static $PATH;
+
     private static $MENU;
+
     private static $RESOURCES;
+
     private static $PICKLIST;
+
     private static $PICKLIST_MAPPING;
+
     private static $SERVICES_FIELDS;
 
     public function __construct()
@@ -47,15 +53,15 @@ class ApiDocsController extends Controller
     public function page($page)
     {
         $data = [
-            'menu' 			                => $this->getMenuWithClass(self::$MENU, $page),
-            'path' 			                => self::$PATH,
-            'page' 			                => 'api-docs.pages.'.$page,
-            'next-page'		                => self::getNextPage($page),
-            'prev-page'		                => self::getPrevPage($page),
-            'values'		                => self::getValues(),
-            'reference-resource-values'		=> self::getReferenceResourceValues(),
-            'tenant-url'	                => URL::to('/'),
-            'api-url'		                => URL::to('/api/'.config('api.version')),
+            'menu' => $this->getMenuWithClass(self::$MENU, $page),
+            'path' => self::$PATH,
+            'page' => 'api-docs.pages.'.$page,
+            'next-page' => self::getNextPage($page),
+            'prev-page' => self::getPrevPage($page),
+            'values' => self::getValues(),
+            'reference-resource-values' => self::getReferenceResourceValues(),
+            'tenant-url' => URL::to('/'),
+            'api-url' => URL::to('/api/'.config('api.version')),
         ];
 
         $data['resource'] = $this->getResourceForPage($page);
@@ -104,66 +110,66 @@ class ApiDocsController extends Controller
 
         if (in_array('post', $keys)) {
             $examples['post'] = [
-                'id'				=> 'example-post',
-                'method' 			=> 'Post',
-                'endpoint-dynamic' 	=> $resource['plural'],
-                'endpoint' 			=> $resource['plural'],
-                'description' 		=> 'Creates a '.$resource['singular'].' record.',
-                'request' 			=> $resource['plural'].'/post-request.json',
-                'response' 			=> $resource['plural'].'/response-one.json',
-                'status'			=> '201 Created',
+                'id' => 'example-post',
+                'method' => 'Post',
+                'endpoint-dynamic' => $resource['plural'],
+                'endpoint' => $resource['plural'],
+                'description' => 'Creates a '.$resource['singular'].' record.',
+                'request' => $resource['plural'].'/post-request.json',
+                'response' => $resource['plural'].'/response-one.json',
+                'status' => '201 Created',
             ];
         }
 
         if (in_array('get-all', $keys)) {
             $examples['get-all'] = [
-                'id'				=> 'example-get-all',
-                'method' 			=> 'Get',
-                'endpoint-dynamic' 	=> $resource['plural'],
-                'endpoint' 			=> $resource['plural'],
-                'description' 		=> 'Gets all '.$resource['singular'].' records.',
-                'request' 			=> null,
-                'response' 			=> $resource['plural'].'/response-many.json',
-                'status'			=> '200 OK',
+                'id' => 'example-get-all',
+                'method' => 'Get',
+                'endpoint-dynamic' => $resource['plural'],
+                'endpoint' => $resource['plural'],
+                'description' => 'Gets all '.$resource['singular'].' records.',
+                'request' => null,
+                'response' => $resource['plural'].'/response-many.json',
+                'status' => '200 OK',
             ];
         }
 
         if (in_array('get-one', $keys)) {
             $examples['get-one'] = [
-                'id'				=> 'example-get-one',
-                'method' 			=> 'Get',
-                'endpoint-dynamic' 	=> $resource['plural'].'/{id}',
-                'endpoint' 			=> $resource['plural'].'/1',
-                'description' 		=> 'Gets a '.$resource['singular'].' record specified by {id}.',
-                'request' 			=> null,
-                'response' 			=> $resource['plural'].'/response-one.json',
-                'status'			=> '200 OK',
+                'id' => 'example-get-one',
+                'method' => 'Get',
+                'endpoint-dynamic' => $resource['plural'].'/{id}',
+                'endpoint' => $resource['plural'].'/1',
+                'description' => 'Gets a '.$resource['singular'].' record specified by {id}.',
+                'request' => null,
+                'response' => $resource['plural'].'/response-one.json',
+                'status' => '200 OK',
             ];
         }
 
         if (in_array('patch', $keys)) {
             $examples['patch'] = [
-                'id'				=> 'example-patch',
-                'method' 			=> 'Patch',
-                'endpoint-dynamic' 	=> $resource['plural'].'/{id}',
-                'endpoint' 			=> $resource['plural'].'/1',
-                'description' 		=> 'Updates a '.$resource['singular'].' record specified by {id}.',
-                'request' 			=> $resource['plural'].'/patch-request.json',
-                'response' 			=> $resource['plural'].'/response-one.json',
-                'status'			=> '200 OK',
+                'id' => 'example-patch',
+                'method' => 'Patch',
+                'endpoint-dynamic' => $resource['plural'].'/{id}',
+                'endpoint' => $resource['plural'].'/1',
+                'description' => 'Updates a '.$resource['singular'].' record specified by {id}.',
+                'request' => $resource['plural'].'/patch-request.json',
+                'response' => $resource['plural'].'/response-one.json',
+                'status' => '200 OK',
             ];
         }
 
         if (in_array('delete', $keys)) {
             $examples['delete'] = [
-                'id'				=> 'example-delete',
-                'method' 			=> 'Delete',
-                'endpoint-dynamic' 	=> $resource['plural'].'/{id}',
-                'endpoint' 			=> $resource['plural'].'/1',
-                'description' 		=> 'Deletes a '.$resource['singular'].' record specified by {id}.',
-                'request' 			=> null,
-                'response' 			=> null,
-                'status'			=> '204 No Content',
+                'id' => 'example-delete',
+                'method' => 'Delete',
+                'endpoint-dynamic' => $resource['plural'].'/{id}',
+                'endpoint' => $resource['plural'].'/1',
+                'description' => 'Deletes a '.$resource['singular'].' record specified by {id}.',
+                'request' => null,
+                'response' => null,
+                'status' => '204 No Content',
             ];
         }
 
@@ -420,8 +426,8 @@ class ApiDocsController extends Controller
     public static function getValues()
     {
         return [
-            'mapping' 		  => self::$PICKLIST_MAPPING,
-            'picklist' 		  => DataHelpers::flattenToEndNodeArrays(self::$PICKLIST, '.'),
+            'mapping' => self::$PICKLIST_MAPPING,
+            'picklist' => DataHelpers::flattenToEndNodeArrays(self::$PICKLIST, '.'),
             'services-fields' => self::$SERVICES_FIELDS,
         ];
     }
@@ -429,8 +435,8 @@ class ApiDocsController extends Controller
     public static function getReferenceResourceValues()
     {
         return [
-            'lenders'           => Resources::getModel('lenders')->get(),
-            'lender-slugs'      => Resources::getModel('lender-quote-algorithms')->pluck('slug'),
+            'lenders' => Resources::getModel('lenders')->get(),
+            'lender-slugs' => Resources::getModel('lender-quote-algorithms')->pluck('slug'),
         ];
     }
 }

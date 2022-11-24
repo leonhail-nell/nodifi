@@ -11,7 +11,7 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class Data extends FlexibleDataTransferObject
 {
-    use ParsesDates, NormaliseArray;
+    use NormaliseArray, ParsesDates;
 
     public ?ABRPayloadSearchResults $ABRPayloadSearchResults;
 

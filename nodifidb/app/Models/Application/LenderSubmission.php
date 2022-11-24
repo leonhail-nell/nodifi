@@ -9,7 +9,20 @@ use Illuminate\Database\Eloquent\Model;
 
 class LenderSubmission extends Model
 {
-    use PatchesJsonAttribute, CastsEnums;
+    use CastsEnums, PatchesJsonAttribute;
+
+    const EVENTS = [
+        'submitted' => 'run.lenderSubmit',
+    ];
+
+    // foreign key name
+    protected const FOREIGN_KEY_NAME = 'lender_submission_id';
+
+    // default `type`
+    public $type = 'lender_submissions';
+
+    // base `route`
+    public $baseRoute = 'lender_submissions';
 
     protected $fillable = [
         'other_lender_name',
@@ -25,28 +38,17 @@ class LenderSubmission extends Model
      * @var array
      */
     protected $casts = [
-       'id'                    => 'integer',
-       'application_id'        => 'integer',
-       'lender_id'             => 'integer',
-       'other_lender_name'     => 'string',
-       'active'                => 'integer',
-       'status'                => 'string',
-       'external_reference'    => 'string',
-       'external_data'         => 'array',
-       'created_at'            => 'datetime',
-       'updated_at'            => 'datetime',
+       'id' => 'integer',
+       'application_id' => 'integer',
+       'lender_id' => 'integer',
+       'other_lender_name' => 'string',
+       'active' => 'integer',
+       'status' => 'string',
+       'external_reference' => 'string',
+       'external_data' => 'array',
+       'created_at' => 'datetime',
+       'updated_at' => 'datetime',
    ];
-
-    // default `type`
-    public $type = 'lender_submissions';
-    // base `route`
-    public $baseRoute = 'lender_submissions';
-    // foreign key name
-    protected const FOREIGN_KEY_NAME = 'lender_submission_id';
-
-    const EVENTS = [
-        'submitted'   => 'run.lenderSubmit',
-    ];
 
     /*
     * ****************************************
@@ -57,9 +59,9 @@ class LenderSubmission extends Model
     public function getRelated()
     {
         return [
-            'application'       => null,
-            'lender'            => null,
-            'validations'       => null,
+            'application' => null,
+            'lender' => null,
+            'validations' => null,
         ];
     }
 

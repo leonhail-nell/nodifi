@@ -14,7 +14,7 @@ class AssistersTableSeeder extends Seeder
     {
         foreach ($this->data() as $record) {
             Assister::updateOrCreate(
-                ["slug" => $record['slug']],
+                ['slug' => $record['slug']],
                 $record
             );
         }
@@ -24,12 +24,12 @@ class AssistersTableSeeder extends Seeder
     {
         return [
             [
-                'name'  => 'Nodifi Referral Hub',
-                'slug'  => 'nodifi-referral-hub',
+                'name' => 'Nodifi Referral Hub',
+                'slug' => 'nodifi-referral-hub',
             ],
             [
-                'name'  => 'Nectar Referral Hub',
-                'slug'  => 'nectar-referral-hub',
+                'name' => 'Nectar Referral Hub',
+                'slug' => 'nectar-referral-hub',
             ],
         ];
     }

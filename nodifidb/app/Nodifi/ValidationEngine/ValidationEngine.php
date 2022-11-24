@@ -8,8 +8,8 @@ use App\Models\Application\Field;
 use App\Models\Application\Validation;
 use App\Models\Application\ValidationRule;
 use App\Nodifi\ValidationEngine\Validators\NotImplementedValidator;
-use App\Nodifi\ValidationEngine\Validators\Validator;
 use App\Nodifi\ValidationEngine\Validators\StrictRulesValidator;
+use App\Nodifi\ValidationEngine\Validators\Validator;
 use CloudCreativity\LaravelJsonApi\Document\Error;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Log;
@@ -20,6 +20,13 @@ use Illuminate\Support\Facades\Log;
  */
 abstract class ValidationEngine
 {
+    /**
+     * Status code constants. If adding more, copy them from here: https://www.restapitutorial.com/httpstatuscodes.html.
+     */
+    protected const STATUS_200 = '200 OK';
+
+    protected const STATUS_400 = '400 Bad Request';
+
     /**
      * The resources that can be validated by this validation engine.
      *
@@ -43,12 +50,6 @@ abstract class ValidationEngine
         'bids',
         'bid-lenders',
     ];
-
-    /**
-     * Status code constants. If adding more, copy them from here: https://www.restapitutorial.com/httpstatuscodes.html.
-     */
-    protected const STATUS_200 = '200 OK';
-    protected const STATUS_400 = '400 Bad Request';
 
     // public accessors for statuses
 
@@ -227,11 +228,9 @@ abstract class ValidationEngine
         $validator = new StrictRulesValidator();
         $validator->validateRequest($resource, new ValidationRule);
 
-        if (!$validator->passed()) {
+        if (! $validator->passed()) {
             return $validator->message();
         }
-
-        return null;
     }
 
     /**

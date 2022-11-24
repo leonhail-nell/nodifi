@@ -2,12 +2,10 @@
 
 namespace App\Nodifi\Lenders\SocietyOne;
 
-use App\Http\Helpers\DataHelpers;
 use App\Nodifi\Lenders\BaseApi;
 use App\Nodifi\Lenders\Credentials\Credentials;
 use App\Nodifi\Lenders\Traits\SocietyOne;
 use Carbon\Carbon;
-use Exception;
 
 //* This class is a pre-requisite of SocietyOne/SubmitApplication class
 
@@ -15,8 +13,10 @@ class SubmitQuoteApplication extends BaseApi
 {
     use SocietyOne;
 
-    private $request;
     public string $endpoint = 'get-quote';
+
+    private $request;
+
     private string $termGroup = 'society-pl-submission';
 
     protected function runLender()
@@ -27,8 +27,9 @@ class SubmitQuoteApplication extends BaseApi
 
         $response = $this->post($this->request, $this->endpoint);
 
-        if(!is_array($response)) return json_decode($response, true);
-
+        if (! is_array($response)) {
+            return json_decode($response, true);
+        }
     }
 
     protected function setRequest()
@@ -136,32 +137,32 @@ class SubmitQuoteApplication extends BaseApi
     private function sampleResponse()
     {
         return [
-            'quoteRequest'=> [
-                'applicationId'=> 'db92f9de-c9f3-42c4-bd27-dc292a5eebe7',
-                'createdAt'=> '2022-02-16T00=>18=>54.526Z',
-                'amount'=> 45000,
-                'term'=> 3,
-                'repaymentFrequency'=> 'Monthly',
-                'brokerServiceFee'=> 1000,
+            'quoteRequest' => [
+                'applicationId' => 'db92f9de-c9f3-42c4-bd27-dc292a5eebe7',
+                'createdAt' => '2022-02-16T00=>18=>54.526Z',
+                'amount' => 45000,
+                'term' => 3,
+                'repaymentFrequency' => 'Monthly',
+                'brokerServiceFee' => 1000,
             ],
-            'quotes'=> [
+            'quotes' => [
                 [
-                    'loanType'=> 'Unsecured',
-                    'repaymentAmount'=> 1542.81,
-                    'interestRate'=> 11.49,
-                    'totalLoanAmount'=> 46595,
-                    'establishmentFee'=> 595,
+                    'loanType' => 'Unsecured',
+                    'repaymentAmount' => 1542.81,
+                    'interestRate' => 11.49,
+                    'totalLoanAmount' => 46595,
+                    'establishmentFee' => 595,
                 ],
                 [
-                    'loanType'=> 'Secured',
-                    'repaymentAmount'=> 1520.18,
-                    'interestRate'=> 10.49,
-                    'totalLoanAmount'=> 46595,
-                    'establishmentFee'=> 595,
-                    'minSecurityValue'=> 5000,
+                    'loanType' => 'Secured',
+                    'repaymentAmount' => 1520.18,
+                    'interestRate' => 10.49,
+                    'totalLoanAmount' => 46595,
+                    'establishmentFee' => 595,
+                    'minSecurityValue' => 5000,
                 ],
             ],
-            'statusCode'=> 200,
+            'statusCode' => 200,
         ];
     }
 }

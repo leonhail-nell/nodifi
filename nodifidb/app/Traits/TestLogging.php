@@ -9,10 +9,15 @@ trait TestLogging
     protected $show = false;
 
     protected $description = '';
+
     protected $scenario = '';
+
     protected $debug = [];
+
     protected $result = false;
+
     protected $expected = '';
+
     protected $actual = '';
 
     protected static $scenarioCount = 1;
@@ -108,7 +113,6 @@ trait TestLogging
     private function _set($name, $data)
     {
         $this->$name = $data;
-
     }
 
     private function logFormattedData($data)

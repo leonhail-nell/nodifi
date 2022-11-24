@@ -18,7 +18,7 @@ class Authorizer extends FamAuthorizer
     public function delete($record, $request)
     {
         parent::delete($record, $request);
-        
+
         if ($record->commitments()->exists()) {
             $this->forbidden('Can not delete this Application because it has a commitment relation. See Commitment API docs for details.');
         }

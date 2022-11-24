@@ -9,6 +9,12 @@ class AssisterSubmission extends Model
 {
     use PatchesJsonAttribute;
 
+    const EVENTS = [
+        'submitted' => 'run.assisterSubmit',
+    ];
+
+    protected const FOREIGN_KEY_NAME = 'assister_submission_id';
+
     protected $fillable = [
         'active',
         'external_reference',
@@ -21,20 +27,14 @@ class AssisterSubmission extends Model
      * @var array
      */
     protected $casts = [
-        'id'                 => 'integer',
-        'application_id'     => 'integer',
-        'assister_id'        => 'integer',
-        'active'             => 'integer',
+        'id' => 'integer',
+        'application_id' => 'integer',
+        'assister_id' => 'integer',
+        'active' => 'integer',
         'external_reference' => 'string',
-        'external_data'      => 'array',
-        'created_at'         => 'datetime',
-        'updated_at'         => 'datetime',
-    ];
-
-    protected const FOREIGN_KEY_NAME = 'assister_submission_id';
-
-    const EVENTS = [
-        'submitted'   => 'run.assisterSubmit',
+        'external_data' => 'array',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
     ];
 
     /*
@@ -47,7 +47,7 @@ class AssisterSubmission extends Model
     {
         return [
             'application' => null,
-            'assister'    => null,
+            'assister' => null,
         ];
     }
 

@@ -8,10 +8,11 @@ use App\Nodifi\Service;
 
 class GeneratePDFService extends Service
 {
-    protected $name = 'make-file';
-
     const CONFIG_PATH_WINDOWS = 'storage\app\dat\tests';
+
     const CONFIG_PATH_LINUX = 'storage/app/dat/tests';
+
+    protected $name = 'make-file';
 
     public function runService()
     {
@@ -60,7 +61,7 @@ class GeneratePDFService extends Service
         if ($dummyData) {
             return [
                 'status' => 200,
-                'data'   => $dummyData,
+                'data' => $dummyData,
             ];
         }
     }

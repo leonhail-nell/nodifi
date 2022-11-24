@@ -2,7 +2,7 @@
 # The following may be passed via the envoy command i.e. vendor/bin/envoy --branch= --user= --env=
 $branch ??= $tag ?: 'master';
 $user ??= 'deploy';
-$repo ??= 'git@bitbucket.org:pgadevs/dat.git';
+$repo ??= 'git@github.com:positivegroup/nodifi-data.git';
 $dummyDatabase ??= 'dummy';
 $centralDatabase ??= 'central';
 $environment ??= 'stg';

@@ -6,6 +6,15 @@ use Illuminate\Database\Eloquent\Model;
 
 class Business extends Model
 {
+    // foreign key name
+    protected const FOREIGN_KEY_NAME = 'business_id';
+
+    // default `type`
+    public $type = 'businesses';
+
+    // base `route`
+    public $baseRoute = 'businesses';
+
     protected $fillable = [
         'kind_id',
         'business_legal_name',
@@ -35,30 +44,23 @@ class Business extends Model
      * @var array
      */
     protected $casts = [
-        'id'                                => 'integer',
-        'kind_id'                           => 'string',
-        'business_legal_name'               => 'string',
-        'abn_number'                        => 'string',
-        'acn_number'                        => 'string',
-        'business_phone_number'             => 'string',
-        'registered_business_name'          => 'string',
-        'nature_of_business'                => 'string',
-        'date_registered_abn'               => 'datetime:Y-m-d',
-        'date_registered_gst'               => 'datetime:Y-m-d',
-        'gst_registered'                    => 'string',
-        'deposit_available'                 => 'string',
-        'last_tax_return_available'         => 'string',
-        'cash_flow_forecast_available'      => 'string',
-        'created_at'                        => 'datetime',
-        'updated_at'                        => 'datetime',
+        'id' => 'integer',
+        'kind_id' => 'string',
+        'business_legal_name' => 'string',
+        'abn_number' => 'string',
+        'acn_number' => 'string',
+        'business_phone_number' => 'string',
+        'registered_business_name' => 'string',
+        'nature_of_business' => 'string',
+        'date_registered_abn' => 'datetime:Y-m-d',
+        'date_registered_gst' => 'datetime:Y-m-d',
+        'gst_registered' => 'string',
+        'deposit_available' => 'string',
+        'last_tax_return_available' => 'string',
+        'cash_flow_forecast_available' => 'string',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
     ];
-
-    // default `type`
-    public $type = 'businesses';
-    // base `route`
-    public $baseRoute = 'businesses';
-    // foreign key name
-    protected const FOREIGN_KEY_NAME = 'business_id';
 
     /*
      * ****************************************
@@ -69,23 +71,23 @@ class Business extends Model
     public function getRelated()
     {
         return [
-            'application'       => null,
-            'kind'              => null,
-            'addresses'         => null,
-            'incomes'           => null,
-            'assets'            => null,
-            'liabilities'       => null,
-            'expenses'          => null,
+            'application' => null,
+            'kind' => null,
+            'addresses' => null,
+            'incomes' => null,
+            'assets' => null,
+            'liabilities' => null,
+            'expenses' => null,
             // ! [FLEX1-569]
             // 'people'            => null,
             // 'businesses'        => null,
             // 'parentBusinesses'  => 'parent-businesses',
             // 'parentLoans'       => 'parent-loans',
-            'parentParts'       => 'parent-parts',
-            'childParts'        => 'child-parts',
-            'validations'       => null,
-            'commitments'       => null,
-            'flowStatuses'      => 'flow-statuses'
+            'parentParts' => 'parent-parts',
+            'childParts' => 'child-parts',
+            'validations' => null,
+            'commitments' => null,
+            'flowStatuses' => 'flow-statuses',
         ];
     }
 
@@ -238,11 +240,10 @@ class Business extends Model
         return Business::FOREIGN_KEY_NAME;
     }
 
-    public function name() {
-
+    public function name()
+    {
         $name = trim($this->business_legal_name);
 
         return strlen($name) ? $name : null;
-
     }
 }

@@ -25,18 +25,6 @@ class EventServiceProvider extends ServiceProvider
     ];
 
     /**
-     * Register any events for your application.
-     *
-     * @return void
-     */
-    public function boot()
-    {
-        parent::boot();
-
-        //
-    }
-
-    /**
      * The subscriber classes to register.
      *
      * @var array
@@ -59,4 +47,16 @@ class EventServiceProvider extends ServiceProvider
         'App\Listeners\tenant\group\LeadifyEventSubscriber',
         'App\Listeners\BidSubscriber',
     ];
+
+    /**
+     * Register any events for your application.
+     *
+     * @return void
+     */
+    public function boot()
+    {
+        parent::boot();
+
+        //
+    }
 }

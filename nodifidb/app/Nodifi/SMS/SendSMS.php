@@ -7,15 +7,15 @@ use Illuminate\Support\Facades\Log;
 
 class SendSMS
 {
-    protected $params;
-
-    protected $apiRoute = 'sms/send';
-
     const SMS_REQUIRED_FIELDS = [
         'sms_text',
         'mobile_number',
         'sender_id',
     ];
+
+    protected $params;
+
+    protected $apiRoute = 'sms/send';
 
     public function send(array $params)
     {
@@ -65,7 +65,7 @@ class SendSMS
             return [
                 'status' => 400,
                 'data' => [
-                    'message'   => 'Error. Unable to send message.',
+                    'message' => 'Error. Unable to send message.',
                     'mobile-number' => $this->params['mobile_number'],
                 ],
             ];
@@ -83,7 +83,7 @@ class SendSMS
             'headers' => [
                 'cache-control' => 'no-cache',
                 'content-type' => 'application/json',
-                'apikey' =>  config('sms.api_key'),
+                'apikey' => config('sms.api_key'),
             ],
             'json' => $this->params,
         ]);

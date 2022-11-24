@@ -30,17 +30,17 @@ class LeadToCaseData extends ApplicationData
         $finalJSONList = [
 
             'Finance_For_Business_Purposes__c' => $attributes['finance-for-business-purposes'],
-            'Additional_Information__c'        => $attributes['notes'],
-            'Subject'                          => 'Scenario - '.$attributes['name'],
-            'Description'                      => $attributes['description'],
-            'Strengths__c'                     => $attributes['strengths'],
-            'Concerns__c'                         => $attributes['concerns'],
-            'ABN__c'                           => $attributes['business-1-abn-number'] ?? null,
-            'GST_Registered__c'                => (strtolower($attributes['business-1-gst-registered']) == 'yes' ? true : false) ?? null,
-            'Financials_Available__c'          => $attributes['financials-available'],
-            'Partition__c'                     => self::$partition,
-            'Channel__c'                       => self::$channel,
-            'RecordTypeID'                     => config('app.env') == 'production' ? '0128w0000004HV2AAM' : '0122O000000sSPO',
+            'Additional_Information__c' => $attributes['notes'],
+            'Subject' => 'Scenario - '.$attributes['name'],
+            'Description' => $attributes['description'],
+            'Strengths__c' => $attributes['strengths'],
+            'Concerns__c' => $attributes['concerns'],
+            'ABN__c' => $attributes['business-1-abn-number'] ?? null,
+            'GST_Registered__c' => (strtolower($attributes['business-1-gst-registered']) == 'yes' ? true : false) ?? null,
+            'Financials_Available__c' => $attributes['financials-available'],
+            'Partition__c' => self::$partition,
+            'Channel__c' => self::$channel,
+            'RecordTypeID' => config('app.env') == 'production' ? '0128w0000004HV2AAM' : '0122O000000sSPO',
 
         ];
 

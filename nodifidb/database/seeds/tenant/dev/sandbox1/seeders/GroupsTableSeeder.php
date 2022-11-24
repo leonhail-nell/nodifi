@@ -11,11 +11,11 @@ class GroupsTableSeeder extends GroupSeeder
     {
         return [
             [
-                'active_theme_id'         => 1,
-                'name'                    => 'Sandbox Test Group A',
-                'slug'                    => 'group-a',
-                'themes'                  => [1],
-                'organisation_id'         => Organisation::slug('sandbox1'),
+                'active_theme_id' => 1,
+                'name' => 'Sandbox Test Group A',
+                'slug' => 'group-a',
+                'themes' => [1],
+                'organisation_id' => Organisation::slug('sandbox1'),
             ],
         ];
     }

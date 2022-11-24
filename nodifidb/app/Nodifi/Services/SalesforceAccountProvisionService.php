@@ -23,11 +23,11 @@ class SalesforceAccountProvisionService extends Service
 {
     use EmailData;
 
+    const allowableTenants = ['plan', 'fast', 'choice', 'loanmarket'];
+
     protected $name = 'salesforce-account-provision';
 
     protected $headers = [];
-
-    const allowableTenants = ['plan', 'fast', 'choice', 'loanmarket'];
 
     protected function runService()
     {
@@ -98,13 +98,13 @@ class SalesforceAccountProvisionService extends Service
         $url = $this->api_url.'/oauth2/token';
 
         $request = $client->request('POST', $url, [
-            'headers'     => $this->headers,
+            'headers' => $this->headers,
             'form_params' => [
-                'username'          =>  $this->config['username'],
-                'password'          =>  $this->config['password'],
-                'client_id'         =>  $this->config['client_id'],
-                'client_secret'     =>  $this->config['client_secret'],
-                'grant_type'        =>  'password',
+                'username' => $this->config['username'],
+                'password' => $this->config['password'],
+                'client_id' => $this->config['client_id'],
+                'client_secret' => $this->config['client_secret'],
+                'grant_type' => 'password',
             ],
         ]);
 
@@ -122,7 +122,7 @@ class SalesforceAccountProvisionService extends Service
         try {
             $response = $client->request('POST', $instance_url.'/'.$this->path, [
                 'headers' => array_merge($this->headers, ['Content-Type' => 'application/json']),
-                'body'    => json_encode($payload),
+                'body' => json_encode($payload),
             ]);
         } catch (\GuzzleHttp\Exception\RequestException $e) {
             $response = $e->getResponse();
@@ -136,8 +136,8 @@ class SalesforceAccountProvisionService extends Service
 
         return [
             'data' => [
-                'status'  => $response->getStatusCode().' '.$response->getReasonPhrase(),
-                'data'    => $data,
+                'status' => $response->getStatusCode().' '.$response->getReasonPhrase(),
+                'data' => $data,
             ],
             'status' => $response->getStatusCode(),
         ];

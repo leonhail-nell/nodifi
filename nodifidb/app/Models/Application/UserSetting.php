@@ -8,6 +8,16 @@ use Illuminate\Support\Collection;
 
 class UserSetting extends Model
 {
+    // default `type`
+    const TYPE = 'user-settings';
+
+    // foreign key name
+    protected const FOREIGN_KEY_NAME = 'user_setting_id';
+
+    public static $excludeFromSchemaAttributes = [
+        'settingable_type',
+    ];
+
     protected $fillable = [
         'settingable_id',
         'settingable_type',
@@ -38,28 +48,28 @@ class UserSetting extends Model
      * @var array
      */
     protected $casts = [
-        'id'                                      => 'integer',
-        'settingable_id'                          => 'integer',
-        'settingable_type'                        => 'string',
-        'bid'                                     => 'integer',
-        'b2b'                                     => 'integer',
-        'assister'                                => 'integer',
-        'locked_rate'                             => 'float',
-        'locked_discount'                         => 'float',
-        'can_submit_app_own'                      => 'integer',
-        'can_submit_app_others'                   => 'integer',
-        'can_select_app_owner_own'                => 'integer',
-        'can_select_app_owner_others'             => 'integer',
+        'id' => 'integer',
+        'settingable_id' => 'integer',
+        'settingable_type' => 'string',
+        'bid' => 'integer',
+        'b2b' => 'integer',
+        'assister' => 'integer',
+        'locked_rate' => 'float',
+        'locked_discount' => 'float',
+        'can_submit_app_own' => 'integer',
+        'can_submit_app_others' => 'integer',
+        'can_select_app_owner_own' => 'integer',
+        'can_select_app_owner_others' => 'integer',
         'attach_to_users_on_applications_created' => 'integer',
         'attach_to_users_on_applications_updated' => 'integer',
-        'can_select_application'                  => 'integer',
-        'can_select_quote'                        => 'integer',
-        'can_select_tnf'                          => 'integer',
-        'can_select_scenario'                     => 'integer',
-        'can_select_app_consumer_asset'           => 'integer',
-        'can_select_app_consumer_personal'        => 'integer',
-        'can_select_app_commercial_asset'         => 'integer',
-        'can_select_app_commercial_funding'       => 'integer',
+        'can_select_application' => 'integer',
+        'can_select_quote' => 'integer',
+        'can_select_tnf' => 'integer',
+        'can_select_scenario' => 'integer',
+        'can_select_app_consumer_asset' => 'integer',
+        'can_select_app_consumer_personal' => 'integer',
+        'can_select_app_commercial_asset' => 'integer',
+        'can_select_app_commercial_funding' => 'integer',
     ];
 
     /**
@@ -72,16 +82,6 @@ class UserSetting extends Model
         'b2b' => 0,
         'assister' => 0,
     ];
-
-    public static $excludeFromSchemaAttributes = [
-        'settingable_type',
-    ];
-
-    // default `type`
-    const TYPE = 'user-settings';
-
-    // foreign key name
-    protected const FOREIGN_KEY_NAME = 'user_setting_id';
 
     /*
      * ****************************************

@@ -20,7 +20,7 @@ class InitPageService extends Service
     {
         if (empty($this->data('data'))) {
             $this->responseStatus = 400;
-            $this->responseData = ['message'=> 'Invalid request'];
+            $this->responseData = ['message' => 'Invalid request'];
 
             return;
         }

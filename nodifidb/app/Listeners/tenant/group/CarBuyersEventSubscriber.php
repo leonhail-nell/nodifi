@@ -17,7 +17,9 @@ class CarBuyersEventSubscriber implements ShouldQueue
     {
         $lead = $event->lead;
 
-        if ($lead->form != 'Car Buyers')  return;
+        if ($lead->form != 'Car Buyers') {
+            return;
+        }
 
         $application = $lead->application;
 
@@ -47,7 +49,7 @@ class CarBuyersEventSubscriber implements ShouldQueue
 
         Log::info('LISTEN CarBuyersEventSubscriber. Params: ', [$name, $mobile]);
 
-         if (! empty($name) && empty(! $mobile)) {
+        if (! empty($name) && empty(! $mobile)) {
             return SmsSender::send([
                 'sms_text' => __('sms.online_loans.leads_quote', ['name' => $name]),
                 'mobile_number' => $mobile,

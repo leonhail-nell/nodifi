@@ -15,8 +15,8 @@ use Tests\TenantedTestCase;
  */
 class ApplicationResourceTest extends TenantedTestCase
 {
-    use MakesJsonApiRequests;
     use FiltersJsonApiRequests;
+    use MakesJsonApiRequests;
 
     protected Application $resource;
 

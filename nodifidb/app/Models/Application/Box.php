@@ -6,6 +6,15 @@ use Illuminate\Database\Eloquent\Model;
 
 class Box extends Model
 {
+    // foreign key name
+    protected const FOREIGN_KEY_NAME = 'box_id';
+
+    // default `type`
+    public $type = 'boxes';
+
+    // base `route`
+    public $baseRoute = 'boxes';
+
     protected $fillable = [
         'folder',
         'iframe_url',
@@ -14,6 +23,7 @@ class Box extends Model
         'b2c_iframe_url',
         'b2c_token',
     ];
+
     /**
      * Primary key type.
      *
@@ -27,24 +37,17 @@ class Box extends Model
      * @var array
      */
     protected $casts = [
-        'id'                =>'integer',
-        'application_id'    =>'string',
-        'folder'            =>'integer',
-        'iframe_url'        =>'string',
-        'token'             =>'string',
-        'b2c_folder'        =>'integer',
-        'b2c_iframe_url'    =>'string',
-        'b2c_token'         =>'string',
-        'created_at'        =>'datetime',
-        'updated_at'        =>'datetime',
+        'id' => 'integer',
+        'application_id' => 'string',
+        'folder' => 'integer',
+        'iframe_url' => 'string',
+        'token' => 'string',
+        'b2c_folder' => 'integer',
+        'b2c_iframe_url' => 'string',
+        'b2c_token' => 'string',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
     ];
-
-    // default `type`
-    public $type = 'boxes';
-    // base `route`
-    public $baseRoute = 'boxes';
-    // foreign key name
-    protected const FOREIGN_KEY_NAME = 'box_id';
 
     /*
      * ****************************************

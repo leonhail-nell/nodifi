@@ -12,11 +12,11 @@ class Schema extends BaseSchema
     {
         return $this->formatRelationships($resource, [
             'application' => [],
-            'terms'       => [],
+            'terms' => [],
             'committed-people' => [],
             'committed-businesses' => [],
             'committed-users' => [],
-            'committer'   => [],
+            'committer' => [],
         ]);
     }
 }

@@ -12,6 +12,7 @@ class LaravelValidator extends BaseValidator implements ValidatorInterface
     protected $message = '';
 
     protected $data;
+
     protected $resource;
 
     public function validate($record, $validation_rule): bool

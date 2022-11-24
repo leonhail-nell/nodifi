@@ -12,7 +12,7 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
     {
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')
-            ->states('grouped', 'consumer-joint', 'app-summary','target-assister')
+            ->states('grouped', 'consumer-joint', 'app-summary', 'target-assister')
             ->create();
 
         $this
@@ -24,13 +24,13 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
             ->assertOk()
             ->assertJsonSchema('schemas/services/application-summary-consumer.json');
     }
-    
+
     /** @test */
     public function it_can_summarise_without_finance_position_for_a_commercial_loan_app()
     {
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')
-            ->states('grouped', 'commercial-entity', 'app-summary','target-assister')
+            ->states('grouped', 'commercial-entity', 'app-summary', 'target-assister')
             ->create();
 
         $this

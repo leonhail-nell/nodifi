@@ -10,16 +10,16 @@ class GroupsTableSeeder extends GroupSeeder
     {
         return [
             [
-                'active_theme_id'         => 1,
-                'name'                    => 'Tyson',
-                'slug'                    => 'tyson',
-                'themes'                  => [1],
+                'active_theme_id' => 1,
+                'name' => 'Tyson',
+                'slug' => 'tyson',
+                'themes' => [1],
             ],
             [
-                'active_theme_id'         => 2,
-                'name'                    => 'Online Loans 2021',
-                'slug'                    => 'ol-2021',
-                'themes'                  => [2],
+                'active_theme_id' => 2,
+                'name' => 'Online Loans 2021',
+                'slug' => 'ol-2021',
+                'themes' => [2],
             ],
         ];
     }

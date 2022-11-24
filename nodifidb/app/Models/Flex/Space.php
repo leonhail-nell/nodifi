@@ -4,6 +4,8 @@ namespace App\Models\Flex;
 
 class Space extends FlexModel
 {
+    protected const FOREIGN_KEY_NAME = 'space_id';
+
     /**
      * The table associated with the model.
      *
@@ -19,13 +21,11 @@ class Space extends FlexModel
     protected $fillable = ['name'];
 
     protected $casts = [
-        'id'           => 'integer',
-        'name'         => 'string',
-        'created_at'   => 'datetime',
-        'updated_at'   => 'datetime',
+        'id' => 'integer',
+        'name' => 'string',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
     ];
-
-    protected const FOREIGN_KEY_NAME = 'space_id';
 
     public static function foreignKeyName()
     {
@@ -41,7 +41,7 @@ class Space extends FlexModel
     public function getRelated()
     {
         return [
-            'blocks'  => null,
+            'blocks' => null,
             'layouts' => null,
         ];
     }

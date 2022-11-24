@@ -11,22 +11,23 @@ use Illuminate\Support\Str;
 class Resources
 {
     const CORE = ['users', 'roles', 'organisations', 'groups'];
+
     const FAM = [
         'addresses', 'assets', 'boxes',
         'businesses', 'expenses', 'incomes', 'liabilities',
         'loans', 'locations', 'occupancies', 'parts',
         'people', 'purchases', 'references', 'bids', 'bid-lenders',
-        'leads', 'assister-submissions', 'lender-submissions'
+        'leads', 'assister-submissions', 'lender-submissions',
     ];
 
     const FAM_SYSTEM = [
         'subs', 'user-settings', 'mapping-results',
-    ]; 
+    ];
 
     const FAM_REFERENCE = [
         'fields', 'kinds', 'themes',
         'validation-rules', 'visas', 'assisters',
-        'lenders', 'lender-quote-algorithms'
+        'lenders', 'lender-quote-algorithms',
     ];
 
     const FAM_FIXED = [

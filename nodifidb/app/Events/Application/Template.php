@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Auth;
 class Template
 {
     public $application;
+
     public $template;
 
     /**

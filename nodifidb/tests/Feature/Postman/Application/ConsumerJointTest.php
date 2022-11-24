@@ -93,7 +93,7 @@ class ConsumerJointTest extends ApplicationTest
         $this->loan->id = $this->makeResource('loans', 'loan', [
             'kindId' => '2-5',
         ]);
-        
+
         $priority = 1;
 
         foreach ($this->applicants as $applicant) {
@@ -103,7 +103,7 @@ class ConsumerJointTest extends ApplicationTest
                 'parentId' => $this->loan->id,
                 'childType' => 'people',
                 'childId' => $applicant->id,
-                'priority' => $priority++
+                'priority' => $priority++,
             ]);
         }
 

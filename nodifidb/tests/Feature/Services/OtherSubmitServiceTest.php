@@ -49,8 +49,8 @@ class OtherSubmitServiceTest extends TenantedTestCase
             ->postJson(route('run-service', 'other-submit'), [
                 'data' => [
                     'application' => $application->guid,
-                    'name'        => 'Test Lender',
-                    'reference'   => 'A-01234567',
+                    'name' => 'Test Lender',
+                    'reference' => 'A-01234567',
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')));
 
@@ -72,8 +72,8 @@ class OtherSubmitServiceTest extends TenantedTestCase
             ->postJson(route('run-service', 'other-submit'), [
                 'data' => [
                     'application' => $application->guid,
-                    'name'        => 'Test Lender',
-                    'reference'   => 'A-01234567',
+                    'name' => 'Test Lender',
+                    'reference' => 'A-01234567',
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')));
 
@@ -98,8 +98,8 @@ class OtherSubmitServiceTest extends TenantedTestCase
             ->postJson(route('run-service', 'other-submit'), [
                 'data' => [
                     'application' => $application->guid,
-                    'name'        => 'Test Lender',
-                    'reference'   => 'A-01234567',
+                    'name' => 'Test Lender',
+                    'reference' => 'A-01234567',
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertStatus(Response::HTTP_UNPROCESSABLE_ENTITY)
@@ -118,8 +118,8 @@ class OtherSubmitServiceTest extends TenantedTestCase
             ->postJson(route('run-service', 'other-submit'), [
                 'data' => [
                     'application' => $application->guid,
-                    'name'        => 'Test Lender',
-                    'reference'   => 'A-01234567',
+                    'name' => 'Test Lender',
+                    'reference' => 'A-01234567',
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertStatus(Response::HTTP_OK);
@@ -140,8 +140,8 @@ class OtherSubmitServiceTest extends TenantedTestCase
             ->postJson(route('run-service', 'other-submit'), [
                 'data' => Arr::except([
                     'application' => $application->guid,
-                    'name'        => 'Test Lender',
-                    'reference'   => 'A-01234567',
+                    'name' => 'Test Lender',
+                    'reference' => 'A-01234567',
                 ], $field),
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertStatus(Response::HTTP_UNPROCESSABLE_ENTITY)

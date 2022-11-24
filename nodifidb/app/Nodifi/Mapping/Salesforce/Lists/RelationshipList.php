@@ -9,12 +9,19 @@ use Illuminate\Support\Facades\Log;
 class RelationshipList
 {
     private $accounts;
+
     private $parts;
+
     private $partition;
+
     private $levin;
+
     private $account_list;
+
     private $role_list;
+
     private $people;
+
     private $calculations;
 
     public function getList($role_list)
@@ -107,12 +114,12 @@ class RelationshipList
             'attributes' => [
                 'type' => 'Relationship__c',
             ],
-            'Partition__c'                  =>      $this->partition,
-            'Relationship_External_Id__c'   =>      "levin-$this->levin-Relationship__c-$rel_count",
-            'RecordTypeId'                  =>       Helpers::getRelationshipRecordType($role_type),
-            'Relationship_Type__c'          =>       $this->transformRelationshipType($role_type, $role_record_type_id),
-            'Master_Account__c'             =>       $related_parent_account,
-            'Associated_Account__c'         =>       $related_child_account,
+            'Partition__c' => $this->partition,
+            'Relationship_External_Id__c' => "levin-$this->levin-Relationship__c-$rel_count",
+            'RecordTypeId' => Helpers::getRelationshipRecordType($role_type),
+            'Relationship_Type__c' => $this->transformRelationshipType($role_type, $role_record_type_id),
+            'Master_Account__c' => $related_parent_account,
+            'Associated_Account__c' => $related_child_account,
 
         ];
     }

@@ -10,16 +10,21 @@ use App\Traits\Nodifi\APIRequest;
 
 abstract class ApplicationData extends AuthenticateController
 {
+    use APIRequest;
+
     public static $levin;
+
     public static $address_list;
+
     public static $resources;
+
     public static $application;
+
     public static $channel;
+
     public static $partition;
 
     private $include_resources = ['parts', 'loan', 'businesses', 'people', 'references', 'purchases', 'assets', 'liabilities', 'expenses', 'incomes', 'occupancies', 'addresses', 'calculation', 'box', 'leads'];
-
-    use APIRequest;
 
     public function __construct($app_id)
     {

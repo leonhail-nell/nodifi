@@ -10,10 +10,10 @@ return [
     |
     */
     'bid_documents' => [
-        'document_id'   => env('GOOGLE_BID_DOCUMENT_ID'),
-        'sheets'        => [
-            'range'     =>  env('GOOGLE_BID_SHEET_RANGE'),
-            'params'    => ['valueInputOption' => env('GOOGLE_BID_VALIDATION_OPTION')],
+        'document_id' => env('GOOGLE_BID_DOCUMENT_ID'),
+        'sheets' => [
+            'range' => env('GOOGLE_BID_SHEET_RANGE'),
+            'params' => ['valueInputOption' => env('GOOGLE_BID_VALIDATION_OPTION')],
         ],
     ],
 

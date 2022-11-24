@@ -6,6 +6,9 @@ use Illuminate\Database\Eloquent\Model;
 
 class Theme extends Model
 {
+    // foreign key name
+    protected const FOREIGN_KEY_NAME = 'active_theme_id';
+
     public $incrementing = false;
 
     // No mass assignment.
@@ -13,16 +16,13 @@ class Theme extends Model
 
     // The 'data' field is json data.
     protected $casts = [
-        'id'              => 'integer',
+        'id' => 'integer',
         'organisation_id' => 'integer',
-        'name'            => 'string',
-        'slug'            => 'string',
-        'created_at'      => 'datetime',
-        'updated_at'      => 'datetime',
+        'name' => 'string',
+        'slug' => 'string',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
     ];
-
-    // foreign key name
-    protected const FOREIGN_KEY_NAME = 'active_theme_id';
 
     /*
      * ****************************************
@@ -33,8 +33,8 @@ class Theme extends Model
     public function getRelated()
     {
         return [
-            'organisation'    => null,
-            'groups'    => null,
+            'organisation' => null,
+            'groups' => null,
         ];
     }
 

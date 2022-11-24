@@ -6,6 +6,22 @@ use Illuminate\Database\Eloquent\Model;
 
 class Visa extends Model
 {
+    // foreign key name
+    protected const FOREIGN_KEY_NAME = 'visa_id';
+
+    /**
+     * Do not automatically manage timestamps by Eloquent.
+     *
+     * @var bool
+     */
+    public $timestamps = false;
+
+    // default `type`
+    public $type = 'visas';
+
+    // base `route`
+    public $baseRoute = 'visas';
+
     protected $fillable = [
         'subclass',
         'name',
@@ -20,32 +36,18 @@ class Visa extends Model
     protected $keyType = 'bigInteger';
 
     /**
-     * Do not automatically manage timestamps by Eloquent.
-     *
-     * @var bool
-     */
-    public $timestamps = false;
-
-    /**
      * The attributes that should be cast to native types.
      *
      * @var array
      */
     protected $casts = [
-        'id'               => 'integer',
-        'subclass'         => 'string',
-        'name'             => 'string',
+        'id' => 'integer',
+        'subclass' => 'string',
+        'name' => 'string',
         'home_affairs_url' => 'string',
-        'created_at'       => 'datetime',
-        'updated_at'       => 'datetime',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
     ];
-
-    // default `type`
-    public $type = 'visas';
-    // base `route`
-    public $baseRoute = 'visas';
-    // foreign key name
-    protected const FOREIGN_KEY_NAME = 'visa_id';
 
     /*
      * ****************************************

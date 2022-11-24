@@ -48,7 +48,7 @@ class ResetPasswordController extends Controller
 
         return [
             'token' => $token,
-            'user'  => $user,
+            'user' => $user,
         ];
     }
 
@@ -78,7 +78,7 @@ class ResetPasswordController extends Controller
             } else {
                 $msg = $ex->getMessage();
             }
-            $jsonData = ['status'=>'error', 'message' => $msg];
+            $jsonData = ['status' => 'error', 'message' => $msg];
             $code = 400;
         }
 
@@ -90,17 +90,17 @@ class ResetPasswordController extends Controller
         switch ($response) {
 
             case Password::PASSWORD_RESET:
-                $jsonData = ['status'=>'success', 'message' => 'Password reset successfully.'];
+                $jsonData = ['status' => 'success', 'message' => 'Password reset successfully.'];
                 $code = 200;
             break;
 
             case Password::INVALID_USER:
-                $jsonData = ['status'=>'error', 'message' => 'Password NOT reset successfully. User does not exist in the platform.'];
+                $jsonData = ['status' => 'error', 'message' => 'Password NOT reset successfully. User does not exist in the platform.'];
                 $code = 400;
             break;
 
             case Password::INVALID_TOKEN:
-                $jsonData = ['status'=>'error', 'message' => 'Password NOT reset successfully. Invalid Token.'];
+                $jsonData = ['status' => 'error', 'message' => 'Password NOT reset successfully. Invalid Token.'];
                 $code = 400;
             break;
 

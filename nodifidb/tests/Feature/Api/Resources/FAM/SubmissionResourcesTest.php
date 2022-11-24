@@ -13,12 +13,12 @@ abstract class SubmissionResourcesTest extends TenantedTestCase
 {
     use MakesJsonApiRequests;
 
+    public string $submissionResource;
+
     /** @var class-string[] */
     protected array $seeders = [
         ValidationRulesTestSeeder::class,
     ];
-
-    public string $submissionResource;
 
     protected function setUp(): void
     {

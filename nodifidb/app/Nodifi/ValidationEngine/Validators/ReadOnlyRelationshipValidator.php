@@ -14,7 +14,9 @@ namespace App\Nodifi\ValidationEngine\Validators;
 class ReadOnlyRelationshipValidator extends Validator
 {
     protected $data;
+
     protected $resource;
+
     protected $relationship;
 
     protected $message = '';

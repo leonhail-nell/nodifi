@@ -17,9 +17,11 @@ class JitterbitJob implements ShouldQueue
         Queueable,
         SerializesModels;
 
-    protected $process_name;
-    protected $id;
     public $timeout = 300;
+
+    protected $process_name;
+
+    protected $id;
 
     /**
      * Create a new command instance.

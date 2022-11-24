@@ -10,10 +10,10 @@ class GroupsTableSeeder extends GroupSeeder
     {
         return [
             [
-                'active_theme_id'         => 1,
-                'name'                    => 'Test Rex Group',
-                'slug'                    => 'test-rex-group',
-                'themes'                  => [1],
+                'active_theme_id' => 1,
+                'name' => 'Test Rex Group',
+                'slug' => 'test-rex-group',
+                'themes' => [1],
             ],
         ];
     }

@@ -4,6 +4,8 @@ namespace App\Models\Flex;
 
 class Subscription extends FlexModel
 {
+    protected const FOREIGN_KEY_NAME = 'subscription_id';
+
     /**
      * The table associated with the model.
      *
@@ -19,13 +21,11 @@ class Subscription extends FlexModel
     protected $fillable = ['name'];
 
     protected $casts = [
-        'id'           => 'integer',
-        'name'         => 'string',
-        'created_at'   => 'datetime',
-        'updated_at'   => 'datetime',
+        'id' => 'integer',
+        'name' => 'string',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
     ];
-
-    protected const FOREIGN_KEY_NAME = 'subscription_id';
 
     public static function foreignKeyName()
     {

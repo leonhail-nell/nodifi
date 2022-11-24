@@ -22,7 +22,7 @@ class Shareholder extends FlexibleDataTransferObject
     {
         $parameters['SharesHeld'] = (float) data_get($parameters, 'SharesHeld');
         $paramteers['IsBeneficiallyHeld'] = data_get($parameters, 'IsBeneficiallyHeld') === 'true';
-        $paramteers['IsPaid'] = data_get($parameters, 'IsPaid') === 'true';
+        $paramteers['IsPaid'] = data_get($parameters, 'IsPaid')                         === 'true';
 
         parent::__construct($parameters);
     }

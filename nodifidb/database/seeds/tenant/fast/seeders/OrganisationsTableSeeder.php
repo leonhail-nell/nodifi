@@ -17,8 +17,8 @@ class OrganisationsTableSeeder extends OrganisationSeeder
     {
         return [
             [
-                'name'            => 'Fast',
-                'slug'            => 'fast',
+                'name' => 'Fast',
+                'slug' => 'fast',
             ],
         ];
     }

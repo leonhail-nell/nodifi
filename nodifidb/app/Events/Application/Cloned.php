@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Log;
 class Cloned
 {
     public $application;
+
     public $clonedApp;
 
     /**
@@ -24,7 +25,7 @@ class Cloned
         $this->eventName = $sourceApp::EVENTS['clone'];
 
         Log::info('EVENT: Application cloned.', [
-            'requesting-user-id'       => $this->user->id,
+            'requesting-user-id' => $this->user->id,
             'source-application-id' => $this->application->id,
             'cloned-application-id' => $this->clonedApp->id,
         ]);

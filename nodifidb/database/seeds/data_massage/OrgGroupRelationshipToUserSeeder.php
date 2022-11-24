@@ -53,7 +53,6 @@ class OrgGroupRelationshipToUserSeeder extends Seeder
                 continue;
             }
         }
-
     }
 
     private function removeB2CUsersGroup()
@@ -67,7 +66,6 @@ class OrgGroupRelationshipToUserSeeder extends Seeder
                 continue;
             }
         }
-
     }
 
     private function relateB2BUsersOrg()
@@ -78,7 +76,6 @@ class OrgGroupRelationshipToUserSeeder extends Seeder
             $b2bUser->organisation_id = 1;
             $b2bUser->save();
         }
-
     }
 
     private function relateB2BUsersGroup()
@@ -92,7 +89,6 @@ class OrgGroupRelationshipToUserSeeder extends Seeder
                 continue;
             }
         }
-
     }
 
     private function relateGroupOneToOrgOne()

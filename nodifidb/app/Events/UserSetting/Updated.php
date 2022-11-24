@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Events\UserSetting;
+
 use Illuminate\Support\Facades\Log;
 
 class Updated
@@ -14,7 +15,6 @@ class Updated
      */
     public function __construct($resource)
     {
-
         $this->user_setting = $resource;
         Log::debug('EVENT user-setting updated', ['user-setting' => $resource]);
     }

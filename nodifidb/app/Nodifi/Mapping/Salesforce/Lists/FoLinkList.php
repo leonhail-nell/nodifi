@@ -8,7 +8,9 @@ use Str;
 class FoLinkList
 {
     private $levin;
+
     private $foLinks;
+
     private $ids;
 
     public function getList($foLinks)
@@ -56,12 +58,12 @@ class FoLinkList
             'attributes' => [
                 'type' => 'FO_Link__c',
             ],
-            'Income__c'        =>   (isset($data['incomes'])) ? implode('; ', $data['incomes']) : '',
-            'Expense__c'       =>   (isset($data['expenses'])) ? implode('; ', $data['expenses']) : '',
-            'Liability__c'     =>   (isset($data['liabilities'])) ? implode('; ', $data['liabilities']) : '',
-            'Asset__c'         =>   (isset($data['assets'])) ? implode('; ', $data['assets']) : '',
-            'FO_Source__c'     =>   str_replace('1__c', '', $fo_source),
-            'h_Application__c' =>   'levin-'.$this->levin.'-Application__c-0',
+            'Income__c' => (isset($data['incomes'])) ? implode('; ', $data['incomes']) : '',
+            'Expense__c' => (isset($data['expenses'])) ? implode('; ', $data['expenses']) : '',
+            'Liability__c' => (isset($data['liabilities'])) ? implode('; ', $data['liabilities']) : '',
+            'Asset__c' => (isset($data['assets'])) ? implode('; ', $data['assets']) : '',
+            'FO_Source__c' => str_replace('1__c', '', $fo_source),
+            'h_Application__c' => 'levin-'.$this->levin.'-Application__c-0',
         ];
     }
 

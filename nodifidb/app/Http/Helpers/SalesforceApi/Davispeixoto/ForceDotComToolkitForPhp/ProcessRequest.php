@@ -31,5 +31,6 @@ namespace App\Http\Helpers\SalesforceApi\Davispeixoto\ForceDotComToolkitForPhp;
 abstract class ProcessRequest
 {
     public $comments;
+
     public $nextApproverIds;
 }

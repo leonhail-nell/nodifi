@@ -7,20 +7,22 @@ use GuzzleHttp\Client;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Config;
-use Illuminate\Support\Facades\Log;
 
 class Salesforce
 {
     public string $instanceUrl;
+
     public string $token;
+
     public Client $client;
+
     public array $request;
 
     public function __construct()
     {
         $this->client = App::make(Client::class);
-       
-        $this->auth();    
+
+        $this->auth();
     }
 
     /**
@@ -29,23 +31,23 @@ class Salesforce
      * @throws SalesforceException
      */
     public function auth(): void
-    {   
+    {
         $assister = getDefaultAssister();
         $salesforce = Config::get('salesforce');
         $url = data_get($salesforce, "{$assister->value}.url");
-        
+
         try {
-            $request = $this->client->request('POST', $url . '/services/oauth2/token', [
-                'headers'     => [
+            $request = $this->client->request('POST', $url.'/services/oauth2/token', [
+                'headers' => [
                     'Accept' => 'application/json',
                     'Content-Type' => 'application/x-www-form-urlencoded',
                 ],
                 'form_params' => [
-                    'client_id'     => data_get($salesforce, 'client_id'),
+                    'client_id' => data_get($salesforce, 'client_id'),
                     'client_secret' => data_get($salesforce, 'client_secret'),
-                    'username'      => data_get($salesforce, "{$assister->value}.username"),
-                    'password'      => data_get($salesforce, "{$assister->value}.password"),
-                    'grant_type'    => 'password',
+                    'username' => data_get($salesforce, "{$assister->value}.username"),
+                    'password' => data_get($salesforce, "{$assister->value}.password"),
+                    'grant_type' => 'password',
                 ],
             ]);
             $response = json_decode($request->getBody()->getContents(), true);

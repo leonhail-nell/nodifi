@@ -8,7 +8,7 @@ use Tighten\TLint\Presets\PresetInterface;
 
 class Preset implements PresetInterface
 {
-    public function getLinters() : array
+    public function getLinters(): array
     {
         return [
             NoArtisanConfigClearCall::class,
@@ -16,7 +16,7 @@ class Preset implements PresetInterface
         ];
     }
 
-    public function getFormatters() : array
+    public function getFormatters(): array
     {
         return [];
     }

@@ -117,7 +117,7 @@ class InviteApplicantService extends Service
         ]);
     }
 
-    private function dispatchEmailInvite(array $data) : void
+    private function dispatchEmailInvite(array $data): void
     {
         if (blank($this->data('data.email-template'))) {
             return;
@@ -126,7 +126,7 @@ class InviteApplicantService extends Service
         dispatch(new SendInviteToEditEmail($data));
     }
 
-    private function dispatchSMSInvite(array $data) : void
+    private function dispatchSMSInvite(array $data): void
     {
         if (blank($this->data('data.sms-template'))) {
             return;
@@ -134,21 +134,21 @@ class InviteApplicantService extends Service
 
         dispatch(new SendInviteToEditSMS([
             'firstName' => Arr::get($data, 'data.first-name'),
-            'mobile' =>  Arr::get($data, 'data.mobile-phone'),
+            'mobile' => Arr::get($data, 'data.mobile-phone'),
             'url' => Arr::get($data, 'body.url'),
             'template' => Arr::get($data, 'data.sms-template'),
             'sender' => $this->application->group->name,
         ]));
     }
 
-    private function setGuestAppOwner(User $user) : void
+    private function setGuestAppOwner(User $user): void
     {
         if (blank($this->application->owner)) {
             $this->application->owner()->associate($user)->save();
         }
     }
 
-    private function getTemplates(string $type) : string
+    private function getTemplates(string $type): string
     {
         return collect(config('nodifi-api-service-invite.templates'))
             ->where('type', $type)
@@ -159,10 +159,10 @@ class InviteApplicantService extends Service
     private function mixData($user)
     {
         $data = [
-            'user'          => $user,
-            'application'   => $this->application,
-            'urlRedirect'   => $this->data('data.redirect-url'),
-            'template'      => $this->data('data.email-template'),
+            'user' => $user,
+            'application' => $this->application,
+            'urlRedirect' => $this->data('data.redirect-url'),
+            'template' => $this->data('data.email-template'),
         ];
 
         $data['body'] = $this->getInviteApplicantEmailBody($data);

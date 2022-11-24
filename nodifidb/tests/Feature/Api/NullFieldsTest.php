@@ -12,8 +12,8 @@ use Tests\TenantedTestCase;
 
 class NullFieldsTest extends TenantedTestCase
 {
-    use YieldsResources;
     use MakesJsonApiRequests;
+    use YieldsResources;
 
     protected function setUp(): void
     {
@@ -33,7 +33,6 @@ class NullFieldsTest extends TenantedTestCase
         if ($resource === 'bid-lenders') {
             $attributes = $this->createBidLender($resource);
         } else {
-
             $this
                 ->withResourceType($resource)
                 ->doCreate($this->payload("fam/create-{$resource}", [

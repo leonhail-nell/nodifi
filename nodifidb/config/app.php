@@ -1,9 +1,8 @@
 <?php
 
 use App\Providers\CollectionServiceProvider;
-use App\Providers\TenantEncryptionProvider;
 use App\Providers\GoogleDriveServiceProvider;
-
+use App\Providers\TenantEncryptionProvider;
 
 return [
 
@@ -272,8 +271,8 @@ return [
         'View' => Illuminate\Support\Facades\View::class,
 
         // Helpers
-        'CommonHelper' =>  App\Http\Helpers\JsonApi\CommonHelper::class,
-        'Resources' =>  App\Http\Helpers\JsonApi\Resources::class,
+        'CommonHelper' => App\Http\Helpers\JsonApi\CommonHelper::class,
+        'Resources' => App\Http\Helpers\JsonApi\Resources::class,
         'NodifiData' => App\Nodifi\Facades\NodifiData::class,
     ],
 

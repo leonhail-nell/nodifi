@@ -18,6 +18,7 @@ class RelationshipModificationTest extends TenantedTestCase
     use MakesJsonApiRequests;
     use YieldsResources {
         famRelatedResourceProvider as baseFamRelatedResourceProvider;
+
     }
 
     public function actor(): User

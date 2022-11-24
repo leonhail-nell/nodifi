@@ -192,9 +192,9 @@ class GuestAppValidation
             return;
         }
 
-        $noRelationships = !array_key_exists('relationships', $data);
+        $noRelationships = ! array_key_exists('relationships', $data);
 
-        if ($noRelationships || !array_key_exists('application', $data['relationships'])) {
+        if ($noRelationships || ! array_key_exists('application', $data['relationships'])) {
             return;
         }
 

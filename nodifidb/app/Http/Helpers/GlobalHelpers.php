@@ -166,15 +166,18 @@ if (! function_exists('getGroupSlug')) {
         if ($application) {
             if (! ($application->group->activeEmailTheme->slug ?? null)) {
                 Log::debug('Application Group doesnt have an active email theme.');
+
                 return null;
             }
-            
+
             Log::debug('Application Group Active Email Theme');
+
             return $application->group->activeEmailTheme->slug;
         }
 
         if (! auth()->check()) {
             Log::debug('No authenticated user');
+
             return null;
         }
 
@@ -182,15 +185,18 @@ if (! function_exists('getGroupSlug')) {
 
         if ($authenticatedUser->groups->isEmpty()) {
             Log::debug('Authenticated User doesnt have a group.');
+
             return null;
         }
 
         if (! $authenticatedUser->groups->first()->activeEmailTheme) {
             Log::debug('Authenticated user doesnt have an active email theme.');
+
             return null;
         }
 
         Log::debug('User Active Theme');
+
         return $authenticatedUser->groups->first()->activeEmailTheme->slug;
     }
 }
@@ -198,7 +204,8 @@ if (! function_exists('getGroupSlug')) {
 if (! function_exists('getDefaultAssister')) {
     function getDefaultAssister()
     {
-       $tenant = str_replace(' ', '', strtolower(getCurrentTenant()));
-       return Assister::tryFrom(config("tenants.$tenant.assisters.default"));
+        $tenant = str_replace(' ', '', strtolower(getCurrentTenant()));
+
+        return Assister::tryFrom(config("tenants.$tenant.assisters.default"));
     }
 }

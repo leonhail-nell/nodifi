@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Route;
 class AuthScope
 {
     private $origin;
+
     private $middlewares;
 
     public function __construct()

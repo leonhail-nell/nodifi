@@ -338,7 +338,7 @@ return [
         'Monthly',
         'Annual',
     ],
-    'expense_groups'  => [
+    'expense_groups' => [
         'Property Investment',
         'Car & Asset Finance',
         'Other Loans',
@@ -765,7 +765,7 @@ return [
                 'auPermanentResident',
                 'onVisa',
             ],
-            'industry'  => [
+            'industry' => [
                 'Agribusiness',
                 'AssetWealthManagement',
                 'BankingAndCapitalMarkets',

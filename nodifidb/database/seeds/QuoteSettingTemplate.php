@@ -3,7 +3,6 @@
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\QuoteSetting;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\Artisan;
 
 class QuoteSettingTemplate extends Seeder
 {

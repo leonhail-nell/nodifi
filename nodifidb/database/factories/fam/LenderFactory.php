@@ -9,7 +9,7 @@ $factory->define(Lender::class, function (Faker $faker) {
     return [
         'name' => $faker->name(),
         'slug' => $faker->unique()->slug(),
-        'logo' => 'lender-logo-'.$faker->name()
+        'logo' => 'lender-logo-'.$faker->name(),
     ];
 });
 
@@ -20,7 +20,7 @@ $factory
             FactoryHelpers::factory('lender-submissions')->make()
         );
     });
-    
+
 $factory
     ->state(Lender::class, 'with-lenderQuoteAlgorithms', fn () => [])
     ->afterCreatingState(Lender::class, 'with-lenderQuoteAlgorithms', function (Lender $lender) {

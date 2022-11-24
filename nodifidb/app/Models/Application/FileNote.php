@@ -6,6 +6,15 @@ use Illuminate\Database\Eloquent\Model;
 
 class FileNote extends Model
 {
+    // foreign key name
+    protected const FOREIGN_KEY_NAME = 'message_id';
+
+    // default `type`
+    public $type = 'messages';
+
+    // base `route`
+    public $baseRoute = 'messages';
+
     protected $fillable = [
         'sf_comment_body',
         'sf_file_note',
@@ -33,29 +42,22 @@ class FileNote extends Model
      * @var array
      */
     protected $casts = [
-        'id'                       => 'integer',
-        'application_id'           => 'integer',
-        'sf_comment_body'          => 'string',
-        'sf_file_note'             => 'string',
-        'sf_lead'                  => 'string',
-        'sf_opportunity'           => 'string',
-        'sf_is_published'          => 'integer ',
-        'sf_created_date'          => 'datetime',
-        'sf_last_modified_date'    => 'datetime',
-        'sf_created_by'            => 'string',
-        'sf_creator_name'          => 'string',
-        'sf_last_modified_by'      => 'string',
+        'id' => 'integer',
+        'application_id' => 'integer',
+        'sf_comment_body' => 'string',
+        'sf_file_note' => 'string',
+        'sf_lead' => 'string',
+        'sf_opportunity' => 'string',
+        'sf_is_published' => 'integer ',
+        'sf_created_date' => 'datetime',
+        'sf_last_modified_date' => 'datetime',
+        'sf_created_by' => 'string',
+        'sf_creator_name' => 'string',
+        'sf_last_modified_by' => 'string',
         'sf_last_modified_by_name' => 'string',
-        'created_at'               => 'datetime',
-        'updated_at'               => 'datetime',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
     ];
-
-    // default `type`
-    public $type = 'messages';
-    // base `route`
-    public $baseRoute = 'messages';
-    // foreign key name
-    protected const FOREIGN_KEY_NAME = 'message_id';
 
     /*
      * ****************************************

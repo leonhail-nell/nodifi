@@ -21,7 +21,6 @@ class TenantsDatabaseSize extends Command
      */
     protected $description = 'Display the size of tenant database (nodifi addition)';
 
-
     /**
      * Create a new command instance.
      *
@@ -44,27 +43,23 @@ class TenantsDatabaseSize extends Command
         $dbPrefix = $config['db_prefix'];
         $tenantGuid = $this->option('tenants');
 
-        $dbName =  $dbPrefix . $tenantGuid;
+        $dbName = $dbPrefix.$tenantGuid;
 
         // make sure it has value
         if (empty($tenantGuid)) {
             return $this->error('Please specify tenant database');
         }
 
-
         // lets chec if database exisit
-        if (!$nodifiHelper->isDatabaseExist($dbName)) {
+        if (! $nodifiHelper->isDatabaseExist($dbName)) {
             return $this->error(sprintf('Tenant database %s does not exist', $dbName));
         }
-
-
 
         $size = $nodifiHelper->getDatabseSize($dbName);
         // make sure it has value
         if (is_null($size)) {
             return $this->error(sprintf('Unable to retrieve information for database %s', $dbName));
         }
-
 
         $this->info(sprintf('Database %s size is %d MB', $dbName, $size));
     }

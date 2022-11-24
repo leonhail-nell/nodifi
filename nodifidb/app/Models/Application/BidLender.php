@@ -6,6 +6,9 @@ use Illuminate\Database\Eloquent\Model;
 
 class BidLender extends Model
 {
+    // foreign key name
+    protected const FOREIGN_KEY_NAME = 'bid_lender_id';
+
     protected $fillable = [
         'lender_type',
         'lender_name',
@@ -42,41 +45,38 @@ class BidLender extends Model
      * @var array
      */
     protected $casts = [
-        'id'                        => 'integer',
-        'bid_id'                    => 'integer',
-        'lender_type'               => 'string',
-        'lender_name'               => 'string',
-        'lender_logo_class'         => 'string',
-        'loan_term'                 => 'string',
-        'balloon_amount'            => 'decimal:2',
-        'rate_range_from'           => 'decimal:2',
-        'rate_range_to'             => 'decimal:2',
-        'payment_range_from'        => 'decimal:2',
-        'payment_range_to'          => 'decimal:2',
-        'required_loan_amount'      => 'decimal:2',
-        'loan_fees_amount'          => 'decimal:2',
-        'total_loan_amount'         => 'decimal:2',
-        'total_cost_range_from'     => 'decimal:2',
-        'total_cost_range_to'       => 'decimal:2',
+        'id' => 'integer',
+        'bid_id' => 'integer',
+        'lender_type' => 'string',
+        'lender_name' => 'string',
+        'lender_logo_class' => 'string',
+        'loan_term' => 'string',
+        'balloon_amount' => 'decimal:2',
+        'rate_range_from' => 'decimal:2',
+        'rate_range_to' => 'decimal:2',
+        'payment_range_from' => 'decimal:2',
+        'payment_range_to' => 'decimal:2',
+        'required_loan_amount' => 'decimal:2',
+        'loan_fees_amount' => 'decimal:2',
+        'total_loan_amount' => 'decimal:2',
+        'total_cost_range_from' => 'decimal:2',
+        'total_cost_range_to' => 'decimal:2',
         'brokerage_commission_from' => 'decimal:2',
-        'brokerage_commission_to'   => 'decimal:2',
-        'origination_fee'           => 'decimal:2',
-        'establishment_fee'         => 'decimal:2',
-        'risk_fee'                  => 'decimal:2',
-        'ppsr_fee'                  => 'decimal:2',
-        'monthly_account_fee'       => 'decimal:2',
-        'payment_terms'             => 'string',
-        'base_rate'                 => 'decimal:2',
-        'customer_rate'             => 'decimal:2',
-        'brokerage_commission'      => 'decimal:2',
-        'total_commission'          => 'decimal:2',
-        'monthly_payment'           => 'decimal:2',
-        'created_at'                => 'datetime',
-        'updated_at'                => 'datetime',
+        'brokerage_commission_to' => 'decimal:2',
+        'origination_fee' => 'decimal:2',
+        'establishment_fee' => 'decimal:2',
+        'risk_fee' => 'decimal:2',
+        'ppsr_fee' => 'decimal:2',
+        'monthly_account_fee' => 'decimal:2',
+        'payment_terms' => 'string',
+        'base_rate' => 'decimal:2',
+        'customer_rate' => 'decimal:2',
+        'brokerage_commission' => 'decimal:2',
+        'total_commission' => 'decimal:2',
+        'monthly_payment' => 'decimal:2',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
     ];
-
-    // foreign key name
-    protected const FOREIGN_KEY_NAME = 'bid_lender_id';
 
     /*
      * ****************************************
@@ -88,7 +88,7 @@ class BidLender extends Model
     {
         return [
             //'application' => null,
-            'bid'         => null,
+            'bid' => null,
             'validations' => null,
         ];
     }

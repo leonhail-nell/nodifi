@@ -50,9 +50,9 @@ class SendInviteToEditSMS implements ShouldQueue
         ]);
 
         Log::info('JOB SendInviteToEditSMS', [
-            'message'        =>  __($this->template(), Arr::except($this->inviteData, 'url')),
-            'mobile'         =>  $this->inviteData['mobile'],
-            'sender'         =>  $this->inviteData['sender'],
+            'message' => __($this->template(), Arr::except($this->inviteData, 'url')),
+            'mobile' => $this->inviteData['mobile'],
+            'sender' => $this->inviteData['sender'],
         ]);
     }
 

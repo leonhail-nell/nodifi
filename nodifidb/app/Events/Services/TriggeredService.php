@@ -8,7 +8,9 @@ use Illuminate\Support\Facades\Auth;
 class TriggeredService
 {
     public $user;
+
     public $eventName;
+
     public ?Application $application;
 
     /**

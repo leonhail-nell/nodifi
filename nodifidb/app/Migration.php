@@ -7,13 +7,6 @@ use Illuminate\Database\Eloquent\Model;
 class Migration extends Model
 {
     /**
-     * The table associated with the model.
-     *
-     * @var string
-     */
-    protected $table = 'migrations';
-
-    /**
      * Do not automatically manage timestamps by Eloquent.
      *
      * @var bool
@@ -21,13 +14,20 @@ class Migration extends Model
     public $timestamps = false;
 
     /**
+     * The table associated with the model.
+     *
+     * @var string
+     */
+    protected $table = 'migrations';
+
+    /**
      * The attributes that should be cast to native types.
      *
      * @var array
      */
     protected $casts = [
-    'id'=>'integer',
-    'migration'=>'string',
-    'batch'=>'integer',
+    'id' => 'integer',
+    'migration' => 'string',
+    'batch' => 'integer',
   ];
 }

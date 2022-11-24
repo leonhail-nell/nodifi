@@ -36,7 +36,7 @@ class CalculateService extends Service
             CalculationEngine::calculateValuesInApplication($application);
 
             $this->responseData = [
-                'message'        => 'Application calculation finished.',
+                'message' => 'Application calculation finished.',
                 'data' => [
                     'application-id' => $application->id,
                     'calculation-id' => $application->calculation->id,
@@ -47,7 +47,7 @@ class CalculateService extends Service
         } catch (Exception $e) {
             $this->responseStatus = 500;
             $this->responseData = [
-                'message'        => 'CalculationEngine error.',
+                'message' => 'CalculationEngine error.',
                 'data' => [
                     'error' => $e->getMessage(),
                     'trace' => $e->getTrace(),

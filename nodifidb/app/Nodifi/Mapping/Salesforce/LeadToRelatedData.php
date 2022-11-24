@@ -35,24 +35,24 @@ class LeadToRelatedData extends ApplicationData
                     'attributes' => [
                         'type' => 'Application__c',
                     ],
-                    'Application_External_Id__c'    => 'levin-'.self::$levin.'-Application__c-0',
-                    'Primary_Applicant__c'          =>  $attributes['person-1-first-name'].' '.$attributes['person-1-last-name'],
+                    'Application_External_Id__c' => 'levin-'.self::$levin.'-Application__c-0',
+                    'Primary_Applicant__c' => $attributes['person-1-first-name'].' '.$attributes['person-1-last-name'],
                 ],
             ],
             [
                 'accountList' => [
                     [
 
-                    'attributes'=> [
-                        'type'=> 'Account',
+                    'attributes' => [
+                        'type' => 'Account',
                     ],
-                    'Account_External_Id__c'=> 'levin-'.self::$levin.'-Account-0',
-                    'RecordTypeId'=> Helpers::getRecordTypeId('Account', 'nm: Individual'),
-                    'Partition__c'=> self::$partition,
-                    'FirstName'=> $attributes['person-1-first-name'],
-                    'MiddleName'=> $attributes['person-1-middle-name'],
-                    'LastName'=> $attributes['person-1-last-name'],
-                    'PersonEmail'=> $attributes['person-1-email'],
+                    'Account_External_Id__c' => 'levin-'.self::$levin.'-Account-0',
+                    'RecordTypeId' => Helpers::getRecordTypeId('Account', 'nm: Individual'),
+                    'Partition__c' => self::$partition,
+                    'FirstName' => $attributes['person-1-first-name'],
+                    'MiddleName' => $attributes['person-1-middle-name'],
+                    'LastName' => $attributes['person-1-last-name'],
+                    'PersonEmail' => $attributes['person-1-email'],
                     ],
                 ],
             ],
@@ -60,19 +60,19 @@ class LeadToRelatedData extends ApplicationData
                 'roleList' => [
                     [
 
-                    'attributes'=> [
-                        'type'=> 'Role__c',
+                    'attributes' => [
+                        'type' => 'Role__c',
                     ],
-                    'Role_External_Id__c'=> 'levin-'.self::$levin.'-Role__c-0',
-                    'Application__c'=> 'levin-'.self::$levin.'-Application__c-0',
-                    'RecordTypeId'=>Helpers::getPeopleRoleRecordType('Applicant'),
-                    'Account__c'=> 'levin-'.self::$levin.'-Account-0',
-                    'Role_Type__c'=> 'Primary Applicant',
-                    'Mobile_Phone__c'=> $attributes['person-1-mobile'],
-                    'Other_Phone__c'=> $attributes['person-1-other-phone'],
-                    'Email__c'=> $attributes['person-1-email'],
-                    'Partition__c'=> self::$partition,
-                    'Primary_Contact_for_Application__c'=> true,
+                    'Role_External_Id__c' => 'levin-'.self::$levin.'-Role__c-0',
+                    'Application__c' => 'levin-'.self::$levin.'-Application__c-0',
+                    'RecordTypeId' => Helpers::getPeopleRoleRecordType('Applicant'),
+                    'Account__c' => 'levin-'.self::$levin.'-Account-0',
+                    'Role_Type__c' => 'Primary Applicant',
+                    'Mobile_Phone__c' => $attributes['person-1-mobile'],
+                    'Other_Phone__c' => $attributes['person-1-other-phone'],
+                    'Email__c' => $attributes['person-1-email'],
+                    'Partition__c' => self::$partition,
+                    'Primary_Contact_for_Application__c' => true,
                     ],
                 ],
             ],

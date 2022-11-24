@@ -55,5 +55,4 @@ class Adapter extends FamAdapter
     {
         return $this->hasMany();
     }
-
 }

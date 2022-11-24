@@ -11,18 +11,31 @@ use App\Nodifi\Mapping\Salesforce\ApplicationData;
 class LeadDataList
 {
     private $partition;
+
     private $channel;
+
     private $calculations;
+
     private $accounts;
+
     private $incomes;
+
     private $primary_role;
+
     private $loans;
+
     private $boxes;
+
     private $current_address;
+
     private $purchase_list;
+
     private $addresses;
+
     private $occupancies;
+
     private $primary_income;
+
     private $secondary_income;
 
     public function getList()
@@ -111,16 +124,16 @@ class LeadDataList
 
         return [
                 // 'ABN__c'                             =>      $attributes['abn-number'],
-                'ACN__c'                                =>      $attributes['acn-number'],
-                'Business_Legal_Name__c'                =>      $attributes['business-legal-name'],
-                'Business_Name__c'                      =>      $attributes['registered-business-name'],
-                'Cash_Flow_Forecast_Available__c'       =>      $attributes['cash-flow-forecast-available'],
-                'Date_Registered_ABN__c'                =>      $attributes['date-registered-abn'],
-                'Date_Registered_GST__c'                =>      $attributes['date-registered-gst'],
-                'Deposit_Available__c'                  =>      $attributes['deposit-available'],
-                'GST_Registered__c'                     =>      ($attributes['gst-registered'] == 'Yes') ? true : false,
-                'Last_Income_Tax_Return_Available__c'   =>      $attributes['last-tax-return-available'],
-                'Nature_of_Business__c'                 =>      $attributes['nature-of-business'],
+                'ACN__c' => $attributes['acn-number'],
+                'Business_Legal_Name__c' => $attributes['business-legal-name'],
+                'Business_Name__c' => $attributes['registered-business-name'],
+                'Cash_Flow_Forecast_Available__c' => $attributes['cash-flow-forecast-available'],
+                'Date_Registered_ABN__c' => $attributes['date-registered-abn'],
+                'Date_Registered_GST__c' => $attributes['date-registered-gst'],
+                'Deposit_Available__c' => $attributes['deposit-available'],
+                'GST_Registered__c' => ($attributes['gst-registered'] == 'Yes') ? true : false,
+                'Last_Income_Tax_Return_Available__c' => $attributes['last-tax-return-available'],
+                'Nature_of_Business__c' => $attributes['nature-of-business'],
 
         ];
     }
@@ -135,34 +148,34 @@ class LeadDataList
 
         return [
 
-            'Email'                                     =>      $attributes['email'],
-            'FirstName'                                 =>      $attributes['first-name'],
-            'LastName'                                  =>      $attributes['last-name'],
-            'MiddleName'                                =>      $attributes['middle-name'],
-            'MobilePhone'                               =>      $attributes['mobile-phone'],
+            'Email' => $attributes['email'],
+            'FirstName' => $attributes['first-name'],
+            'LastName' => $attributes['last-name'],
+            'MiddleName' => $attributes['middle-name'],
+            'MobilePhone' => $attributes['mobile-phone'],
             // 'Box_Folder_ID__c'                          =>      $this->boxes[0]['attributes']['folder'] ?? null,
-            'NOD_Box_Folder_ID_Partner_Facing__c'       =>      $this->boxes[0]['attributes']['folder'] ?? null,
-            'NOD_Box_Folder_ID_Customer_Facing__c'      =>      $this->boxes[0]['attributes']['b2c-folder'] ?? null,
-            'Primary_Age_of_Dependants__c'              =>      $attributes['age-of-dependants'],
-            'Primary_Bankruptcy_Status__c'              =>      $attributes['bankruptcy-status'],
-            'Primary_Birthdate__c'                      =>      $attributes['date-of-birth'],
-            'Primary_Credit_Status__c'                  =>      $attributes['credit-status'],
-            'Primary_Declared_Date__c'                  =>      $attributes['bankruptcy-declared-date'],
-            'Primary_Discharge_Date__c'                 =>      $attributes['bankruptcy-discharge-date'],
-            'Primary_Location__c'                       =>      $this->setLocation($this->current_address, null),
-            'Primary_Gender__c'                         =>      $attributes['gender'],
-            'Primary_Marital_Status__c'                 =>      $attributes['marital-status'],
-            'Primary_Number_of_Dependants__c'           =>      $number_of_dependants,
-            'Primary_Previous_Bankrupt__c'              =>      $attributes['previous-bankrupt'],
-            'Primary_Primary_Country_of_Citizenship__c' =>      $attributes['primary-country-of-citizenship'],
-            'Primary_Secondary_Country_of_Citizen__c'   =>      $attributes['secondary-country-of-citizenship'],
-            'Primary_Visa_Expiry_Date__c'               =>      $visa_expiry_date,
-            'Primary_Visa_Sub_Class__c'                 =>      Helpers::getVisa($attributes['visa']),
-            'Primary_Purchase_Asset_Type__c'            =>      $this->purchase_list[0]['Asset_Type__c'] ?? null,
-            'Primary_Purchase_Asset_Sub_Type__c'        =>      $this->purchase_list[0]['Asset_Sub_Type__c'] ?? null,
-            'Primary_Employment_Start_Date__c'          =>      $this->primary_income['attributes']['start-date'] ?? null,
-            'Primary_Employment_Situation__c'           =>      $this->primary_income['attributes']['income-situation'] ?? null,
-            'Referral_Type__c'                          =>      $this->app->salesforce_referral_type,
+            'NOD_Box_Folder_ID_Partner_Facing__c' => $this->boxes[0]['attributes']['folder'] ?? null,
+            'NOD_Box_Folder_ID_Customer_Facing__c' => $this->boxes[0]['attributes']['b2c-folder'] ?? null,
+            'Primary_Age_of_Dependants__c' => $attributes['age-of-dependants'],
+            'Primary_Bankruptcy_Status__c' => $attributes['bankruptcy-status'],
+            'Primary_Birthdate__c' => $attributes['date-of-birth'],
+            'Primary_Credit_Status__c' => $attributes['credit-status'],
+            'Primary_Declared_Date__c' => $attributes['bankruptcy-declared-date'],
+            'Primary_Discharge_Date__c' => $attributes['bankruptcy-discharge-date'],
+            'Primary_Location__c' => $this->setLocation($this->current_address, null),
+            'Primary_Gender__c' => $attributes['gender'],
+            'Primary_Marital_Status__c' => $attributes['marital-status'],
+            'Primary_Number_of_Dependants__c' => $number_of_dependants,
+            'Primary_Previous_Bankrupt__c' => $attributes['previous-bankrupt'],
+            'Primary_Primary_Country_of_Citizenship__c' => $attributes['primary-country-of-citizenship'],
+            'Primary_Secondary_Country_of_Citizen__c' => $attributes['secondary-country-of-citizenship'],
+            'Primary_Visa_Expiry_Date__c' => $visa_expiry_date,
+            'Primary_Visa_Sub_Class__c' => Helpers::getVisa($attributes['visa']),
+            'Primary_Purchase_Asset_Type__c' => $this->purchase_list[0]['Asset_Type__c'] ?? null,
+            'Primary_Purchase_Asset_Sub_Type__c' => $this->purchase_list[0]['Asset_Sub_Type__c'] ?? null,
+            'Primary_Employment_Start_Date__c' => $this->primary_income['attributes']['start-date'] ?? null,
+            'Primary_Employment_Situation__c' => $this->primary_income['attributes']['income-situation'] ?? null,
+            'Referral_Type__c' => $this->app->salesforce_referral_type,
 
         ];
     }
@@ -177,28 +190,28 @@ class LeadDataList
 
         return [
 
-            'Secondary_Email__c'                        =>      $attributes['email'],
-            'Secondary_First_Name__c'                   =>      $attributes['first-name'],
-            'Secondary_Last_Name__c'                    =>      $attributes['last-name'],
-            'Secondary_Middle_Name__c'                  =>      $attributes['middle-name'],
-            'Secondary_Mobile__c'                       =>      $attributes['mobile-phone'],
-            'Secondary_Age_of_Dependants__c'            =>      $attributes['age-of-dependants'],
-            'Secondary_Bankruptcy_Status__c'            =>      $attributes['bankruptcy-status'],
-            'Secondary_Birthdate__c'                    =>      $attributes['date-of-birth'],
-            'Secondary_Credit_Status__c'                =>      $attributes['credit-status'],
-            'Secondary_Declared_Date__c'                =>      $attributes['bankruptcy-declared-date'],
-            'Secondary_Discharge_Date__c'               =>      $attributes['bankruptcy-discharge-date'],
-            'Secondary_Location__c'                     =>      $this->setLocation(null, $id, $this->occupancies, $this->addresses),
-            'Secondary_Gender__c'                       =>      $attributes['gender'],
-            'Secondary_Marital_Status__c'               =>      $attributes['marital-status'],
-            'Secondary_Number_of_Dependants__c'         =>      $number_of_dependants,
-            'Secondary_Previous_Bankrupt__c'            =>      $attributes['previous-bankrupt'],
-            'Secondary_Primary_Country_of_Citizen__c'   =>      $attributes['primary-country-of-citizenship'],
-            'Secondary_Secondary_Country_of_Citiz__c'   =>      $attributes['secondary-country-of-citizenship'],
-            'Secondary_Visa_Expiry_Date__c'             =>      $visa_expiry_date,
-            'Secondary_Visa_Sub_Class__c'               =>      Helpers::getVisa($attributes['visa']),
-            'Secondary_Employment_Start_Date__c'        =>      ($this->secondary_income != null) ? $this->secondary_income['attributes']['start-date'] : null,
-            'Secondary_Employment_Situation__c'         =>      ($this->secondary_income != null) ? $this->secondary_income['attributes']['income-situation'] : null,
+            'Secondary_Email__c' => $attributes['email'],
+            'Secondary_First_Name__c' => $attributes['first-name'],
+            'Secondary_Last_Name__c' => $attributes['last-name'],
+            'Secondary_Middle_Name__c' => $attributes['middle-name'],
+            'Secondary_Mobile__c' => $attributes['mobile-phone'],
+            'Secondary_Age_of_Dependants__c' => $attributes['age-of-dependants'],
+            'Secondary_Bankruptcy_Status__c' => $attributes['bankruptcy-status'],
+            'Secondary_Birthdate__c' => $attributes['date-of-birth'],
+            'Secondary_Credit_Status__c' => $attributes['credit-status'],
+            'Secondary_Declared_Date__c' => $attributes['bankruptcy-declared-date'],
+            'Secondary_Discharge_Date__c' => $attributes['bankruptcy-discharge-date'],
+            'Secondary_Location__c' => $this->setLocation(null, $id, $this->occupancies, $this->addresses),
+            'Secondary_Gender__c' => $attributes['gender'],
+            'Secondary_Marital_Status__c' => $attributes['marital-status'],
+            'Secondary_Number_of_Dependants__c' => $number_of_dependants,
+            'Secondary_Previous_Bankrupt__c' => $attributes['previous-bankrupt'],
+            'Secondary_Primary_Country_of_Citizen__c' => $attributes['primary-country-of-citizenship'],
+            'Secondary_Secondary_Country_of_Citiz__c' => $attributes['secondary-country-of-citizenship'],
+            'Secondary_Visa_Expiry_Date__c' => $visa_expiry_date,
+            'Secondary_Visa_Sub_Class__c' => Helpers::getVisa($attributes['visa']),
+            'Secondary_Employment_Start_Date__c' => ($this->secondary_income != null) ? $this->secondary_income['attributes']['start-date'] : null,
+            'Secondary_Employment_Situation__c' => ($this->secondary_income != null) ? $this->secondary_income['attributes']['income-situation'] : null,
 
         ];
     }
@@ -223,38 +236,38 @@ class LeadDataList
 
         return  [
 
-            'Finance_For_Business_Purposes__c'  =>      $attributes['finance-for-business-purposes'],
-            'Loan_Type__c'                      =>      $loan_type,
-            'Bypass_Dupecheck__c'               =>      true,
-            'Lead_Application_Type__c'          =>      Helpers::getApplicationType($this->calculations),
-            'Lead_Loan_Amount__c'               =>      $attributes['requested-required-loan-amount'] ?? 0,
-            'Loan_Purpose__c'                   =>      Helpers::getLeadPurpose($asset_type, $sub_asset_type, $loan_type),
-            'Primary_Purchase_Sale_Type__c'     =>      $attributes['sale-type'],
-            'Purchase_Price__c'                 =>      $purchase_price,
-            'Requested_Payment_Frequency__c'    =>      $attributes['requested-payment-frequency'],
-            'Channel__c'                        =>      $this->channel,
-            'Partition__c'                      =>      $this->partition,
-            'NODIFI_Submission_Type__c'         =>      ($this->partition == 'Nodifi' && is_null($otherLeadSource)) ? $nod_submission_type : null,
-            'Is_FullApp__c'                     =>      ($nod_submission_type == 'Full Application'),
-            'Is_Hybrid_TnF__c'                  =>      boolval($this->app->hybrid_tnf),
-            'RecordTypeId'                      =>      Helpers::getLeadRecordType($attributes['loan-type']),
-            'Closed_Reason__c'                  =>      null,
-            'From_Positive_Path__c'             =>      false,
-            'Latest_Comment__c'                 =>      null,
-            'Lead_Creation_Method__c'           =>      'Frontend Load',
-            'Positive_Path_Latest_Screen__c'    =>      'LPA - Roles',
-            'Selected_Path__c'                  =>      'Lead Preliminary Assessment',
-            'Stage__c'                          =>      'Open',
-            'Status'                            =>      'New',
-            'Inbound_Submission_Comments__c'    =>      $attributes['submission-comments'],
-            'Client_Ideal_Repayment__c'         =>      number_format((float) $attributes['quoted-monthly-payments'], 2, '.', ''),
-            'Term_Requested__c'                 =>      $attributes['quoted-term-months'] ? $attributes['quoted-term-months'].' months' : null,
-            'Payment_Terms__c'                  =>      $attributes['quoted-payment-terms'],
-            'Balloon_Requested__c'              =>      $attributes['quoted-balloon'],
-            'Mentioned_Rate__c'                 =>      $attributes['quoted-customer-rate'],
-            'Scenario__c'                       =>      data_get($this->sub->external_data, 'sf-case'),
-            'LeadSource'                        =>      $otherLeadSource,
-            'Accepted_Nodifi_Terms__c'          =>      $terms,
+            'Finance_For_Business_Purposes__c' => $attributes['finance-for-business-purposes'],
+            'Loan_Type__c' => $loan_type,
+            'Bypass_Dupecheck__c' => true,
+            'Lead_Application_Type__c' => Helpers::getApplicationType($this->calculations),
+            'Lead_Loan_Amount__c' => $attributes['requested-required-loan-amount'] ?? 0,
+            'Loan_Purpose__c' => Helpers::getLeadPurpose($asset_type, $sub_asset_type, $loan_type),
+            'Primary_Purchase_Sale_Type__c' => $attributes['sale-type'],
+            'Purchase_Price__c' => $purchase_price,
+            'Requested_Payment_Frequency__c' => $attributes['requested-payment-frequency'],
+            'Channel__c' => $this->channel,
+            'Partition__c' => $this->partition,
+            'NODIFI_Submission_Type__c' => ($this->partition == 'Nodifi' && is_null($otherLeadSource)) ? $nod_submission_type : null,
+            'Is_FullApp__c' => ($nod_submission_type == 'Full Application'),
+            'Is_Hybrid_TnF__c' => boolval($this->app->hybrid_tnf),
+            'RecordTypeId' => Helpers::getLeadRecordType($attributes['loan-type']),
+            'Closed_Reason__c' => null,
+            'From_Positive_Path__c' => false,
+            'Latest_Comment__c' => null,
+            'Lead_Creation_Method__c' => 'Frontend Load',
+            'Positive_Path_Latest_Screen__c' => 'LPA - Roles',
+            'Selected_Path__c' => 'Lead Preliminary Assessment',
+            'Stage__c' => 'Open',
+            'Status' => 'New',
+            'Inbound_Submission_Comments__c' => $attributes['submission-comments'],
+            'Client_Ideal_Repayment__c' => number_format((float) $attributes['quoted-monthly-payments'], 2, '.', ''),
+            'Term_Requested__c' => $attributes['quoted-term-months'] ? $attributes['quoted-term-months'].' months' : null,
+            'Payment_Terms__c' => $attributes['quoted-payment-terms'],
+            'Balloon_Requested__c' => $attributes['quoted-balloon'],
+            'Mentioned_Rate__c' => $attributes['quoted-customer-rate'],
+            'Scenario__c' => data_get($this->sub->external_data, 'sf-case'),
+            'LeadSource' => $otherLeadSource,
+            'Accepted_Nodifi_Terms__c' => $terms,
 
         ];
     }
@@ -316,6 +329,5 @@ class LeadDataList
         if ($this->app->leads()->form(Form::carBuyers())->exists()) {
             return FORM::carBuyers()->value;
         }
-
     }
 }

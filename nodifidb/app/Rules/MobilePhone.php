@@ -35,7 +35,7 @@ class MobilePhone implements Rule
         }
 
         // starts with 04
-        if (!preg_match("/^04\d{8}$/", $value)) {
+        if (! preg_match("/^04\d{8}$/", $value)) {
             $this->error = self::STARTS_WITH;
 
             return false;
@@ -45,7 +45,7 @@ class MobilePhone implements Rule
     }
 
     /**
-     * Get the validation error message
+     * Get the validation error message.
      *
      * @return string
      */

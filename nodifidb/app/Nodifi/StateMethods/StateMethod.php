@@ -4,32 +4,34 @@ namespace App\Nodifi\StateMethods;
 
 use App\Nodifi\StateMethods\Traits\AllPreviousStepsAreValidMethod;
 use App\Nodifi\StateMethods\Traits\ApplicationTargetMethod;
-use App\Nodifi\StateMethods\Traits\EvaluateConditionsMethod;
-use App\Nodifi\StateMethods\Traits\IsApplicationTypeConsumerIndividualNonBorrowingSpouseMethod;
 use App\Nodifi\StateMethods\Traits\B2bEnableSubmitMethod;
 use App\Nodifi\StateMethods\Traits\B2bEnableSubmitWithoutQuoteStepMethod;
+use App\Nodifi\StateMethods\Traits\EvaluateConditionsMethod;
 use App\Nodifi\StateMethods\Traits\includeIndicativeQuoteForB2BCommercialMethod;
 use App\Nodifi\StateMethods\Traits\includeIndicativeQuoteForB2BConsumerMethod;
 use App\Nodifi\StateMethods\Traits\includePreferenceAndPrioritiesForB2BConsumerMethod;
 use App\Nodifi\StateMethods\Traits\includeReferencesForB2BConsumerBidMethod;
+use App\Nodifi\StateMethods\Traits\IsApplicationTypeConsumerIndividualNonBorrowingSpouseMethod;
 
 class StateMethod
 {
-    use EvaluateConditionsMethod;
     use AllPreviousStepsAreValidMethod;
-    use IsApplicationTypeConsumerIndividualNonBorrowingSpouseMethod;
-    use B2bEnableSubmitMethod;
     use ApplicationTargetMethod;
+    use B2bEnableSubmitMethod;
+    use B2bEnableSubmitWithoutQuoteStepMethod;
+    use EvaluateConditionsMethod;
     use includeIndicativeQuoteForB2BCommercialMethod;
     use includeIndicativeQuoteForB2BConsumerMethod;
     use includePreferenceAndPrioritiesForB2BConsumerMethod;
     use includeReferencesForB2BConsumerBidMethod;
-    use B2bEnableSubmitWithoutQuoteStepMethod;
+    use IsApplicationTypeConsumerIndividualNonBorrowingSpouseMethod;
 
     const VALID_RESULTS = [0, 1];
 
     private $app;
+
     private $currentStep;
+
     private $currentStatus;
 
     // You can add global functionality throughout all methods here

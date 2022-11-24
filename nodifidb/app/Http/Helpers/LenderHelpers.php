@@ -10,6 +10,7 @@ use Illuminate\Support\Collection;
 class LenderHelpers
 {
     const CONFIG_PATH_WINDOWS = 'resources\files\lookup\lenders';
+
     const CONFIG_PATH_LINUX = 'resources/files/lookup/lenders';
 
     public static function aux($resource, $type)
@@ -63,9 +64,9 @@ class LenderHelpers
                     config('mail.to.sales_support.address')
                 ),
                 'subject' => ucfirst(config('app.env')).' - '.$lenderName.' Lender Submission Error',
-                'body' =>  ['url' => $nodifiURL, 'application-id' => $data['application']->id, 'api-endpoint' => $data['api-endpoint'], 'error-message' => $data['error-message'], 'request-payload' => $data['request-payload']],
+                'body' => ['url' => $nodifiURL, 'application-id' => $data['application']->id, 'api-endpoint' => $data['api-endpoint'], 'error-message' => $data['error-message'], 'request-payload' => $data['request-payload']],
                 'template' => 'emails/templates/bits/error-lender-api',
-            ];
+        ];
 
         $email = new EmailController((object) $emailData);
         $email->sendMail();

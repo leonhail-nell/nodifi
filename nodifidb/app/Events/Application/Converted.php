@@ -22,7 +22,7 @@ class Converted
         $this->eventName = $sourceApp::EVENTS['convert'];
 
         Log::info('EVENT: Application converted.', [
-            'requesting-user-id'       => $this->user->id,
+            'requesting-user-id' => $this->user->id,
             'source-application-id' => $this->application->id,
         ]);
     }

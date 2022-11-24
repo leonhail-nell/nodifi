@@ -11,13 +11,13 @@ class Phone extends LixiDataTransferObject
 
     public ?string $countryCode;
 
+    public ?string $overseasDialingCode;
+
     /**
      * The number propery is set private such that we force access to it
      * via the magic __get method allowing us to properly reformat it.
      */
     private ?string $number;
-
-    public ?string $overseasDialingCode;
 
     public function __construct(array $parameters = [])
     {

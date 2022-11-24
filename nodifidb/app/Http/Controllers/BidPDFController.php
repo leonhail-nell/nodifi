@@ -61,7 +61,7 @@ class BidPDFController extends Controller
 
         $applicant_firstname = $pdfData['applicants']['borrower'][0]['firstname'];
         $applicant_lastname = $pdfData['applicants']['borrower'][0]['lastname'];
-        
+
         $filename = config("tenants.$tenantName.bid.document_name").'-'.$applicant_firstname.' '.$applicant_lastname.'-'.date('M-d-Y').'.pdf';
         //  $filepath = storage_path() . "/app/bid/" . $request->route('guid') . "/".$filename;
         $filepath = "files/bids/{$application->guid}/{$filename}";

@@ -30,7 +30,10 @@ namespace App\Http\Helpers\SalesforceApi\Davispeixoto\ForceDotComToolkitForPhp;
 class ProxySettings
 {
     public $host;
+
     public $port;
+
     public $login;
+
     public $password;
 }

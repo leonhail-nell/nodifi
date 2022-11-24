@@ -5,6 +5,7 @@ namespace App\Events\StepStatus;
 class Updated
 {
     public $stepStatus;
+
     public $flowStatus;
 
     /**

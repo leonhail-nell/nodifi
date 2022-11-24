@@ -19,12 +19,12 @@ class CalculationLoanTypePatchTest extends TenantedTestCase
         $app1 = FactoryHelpers::factory('applications')->create();
         DB::table('calculations')->insert([
             'application_id' => $app1->getKey(),
-            'app_loan_type'  => 'Consumer Loan',
+            'app_loan_type' => 'Consumer Loan',
         ]);
 
         DB::table('loans')->insert([
             'application_id' => $app1->getKey(),
-            'loan_type'  => 'Unsecured',
+            'loan_type' => 'Unsecured',
         ]);
 
         // app_loan_type will become Personal Loan
@@ -32,12 +32,12 @@ class CalculationLoanTypePatchTest extends TenantedTestCase
         $app2 = FactoryHelpers::factory('applications')->create();
         DB::table('calculations')->insert([
             'application_id' => $app2->getKey(),
-            'app_loan_type'  => 'Consumer Loan',
+            'app_loan_type' => 'Consumer Loan',
         ]);
 
         DB::table('loans')->insert([
             'application_id' => $app2->getKey(),
-            'loan_type'  => 'Unsecured',
+            'loan_type' => 'Unsecured',
         ]);
 
         // app_loan_type will become Consumer Asset
@@ -45,12 +45,12 @@ class CalculationLoanTypePatchTest extends TenantedTestCase
         $app3 = FactoryHelpers::factory('applications')->create();
         DB::table('calculations')->insert([
             'application_id' => $app3->getKey(),
-            'app_loan_type'  => 'Consumer Loan',
+            'app_loan_type' => 'Consumer Loan',
         ]);
 
         DB::table('loans')->insert([
             'application_id' => $app3->getKey(),
-            'loan_type'  => 'Secured',
+            'loan_type' => 'Secured',
         ]);
 
         // this should not be affected with the patch
@@ -58,12 +58,12 @@ class CalculationLoanTypePatchTest extends TenantedTestCase
         $app4 = FactoryHelpers::factory('applications')->create();
         DB::table('calculations')->insert([
             'application_id' => $app4->getKey(),
-            'app_loan_type'  => 'Personal Loan',
+            'app_loan_type' => 'Personal Loan',
         ]);
 
         DB::table('loans')->insert([
             'application_id' => $app4->getKey(),
-            'loan_type'  => 'Unsecured',
+            'loan_type' => 'Unsecured',
         ]);
 
         $this->seed(FLX8893CalculationLoanTypePatch::class);

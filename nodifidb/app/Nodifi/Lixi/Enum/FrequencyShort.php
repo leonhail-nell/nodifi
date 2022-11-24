@@ -2,8 +2,8 @@
 
 namespace App\Nodifi\Lixi\Enum;
 
-use App\Nodifi\Lixi\Enum;
 use App\Nodifi\Contracts\AnnualisedFrequency;
+use App\Nodifi\Lixi\Enum;
 
 /**
  * @method static self fortnightly()

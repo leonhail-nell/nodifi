@@ -83,7 +83,7 @@ class QuotePdf
         if (array_key_exists('test-mode', $request) && $request['test-mode'] == 1) {
             return [
                 'status' => 200,
-                'data'   => $pdfData,
+                'data' => $pdfData,
             ];
         }
 
@@ -95,7 +95,7 @@ class QuotePdf
 
         return [
             'status' => 200,
-            'data'   => [
+            'data' => [
                 'file-url' => static::fileUrl($filePath),
             ],
         ];

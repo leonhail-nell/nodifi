@@ -44,26 +44,44 @@ use stdClass;
 class SforceBaseClient
 {
     protected $sforce;
+
     protected $sessionId;
+
     protected $location;
+
     protected $version = '27.0';
 
     protected $namespace;
 
     // Header Options
     protected $callOptions;
+
     protected $assignmentRuleHeader;
+
     protected $emailHeader;
+
     protected $loginScopeHeader;
+
     protected $mruHeader;
+
     protected $queryHeader;
+
     protected $userTerritoryDeleteHeader;
+
     protected $sessionHeader;
 
     // new headers
     protected $allowFieldTruncationHeader;
+
     protected $localeOptions;
+
     protected $packageVersionHeader;
+
+    // clientId specifies which application or toolkit is accessing the
+    // salesforce.com API. For applications that are certified salesforce.com
+    // solutions, replace this with the value provided by salesforce.com.
+    // Otherwise, leave this value as 'phpClient/1.0'.
+    protected $client_id;
 
     protected function getSoapClient($wsdl, $options)
     {
@@ -74,12 +92,6 @@ class SforceBaseClient
     {
         return $this->namespace;
     }
-
-    // clientId specifies which application or toolkit is accessing the
-    // salesforce.com API. For applications that are certified salesforce.com
-    // solutions, replace this with the value provided by salesforce.com.
-    // Otherwise, leave this value as 'phpClient/1.0'.
-    protected $client_id;
 
     public function printDebugInfo()
     {

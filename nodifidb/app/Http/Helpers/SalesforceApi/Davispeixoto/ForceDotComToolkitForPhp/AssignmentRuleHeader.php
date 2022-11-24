@@ -36,6 +36,7 @@ class AssignmentRuleHeader
 {
     // int
     public $assignmentRuleId;
+
     // boolean
     public $useDefaultRuleFlag;
 

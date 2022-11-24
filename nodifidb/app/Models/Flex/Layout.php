@@ -4,6 +4,8 @@ namespace App\Models\Flex;
 
 class Layout extends FlexModel
 {
+    protected const FOREIGN_KEY_NAME = 'layout_id';
+
     /**
      * The table associated with the model.
      *
@@ -19,13 +21,11 @@ class Layout extends FlexModel
     protected $fillable = ['name'];
 
     protected $casts = [
-        'id'           => 'integer',
-        'name'         => 'string',
-        'created_at'   => 'datetime',
-        'updated_at'   => 'datetime',
+        'id' => 'integer',
+        'name' => 'string',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
     ];
-
-    protected const FOREIGN_KEY_NAME = 'layout_id';
 
     public static function foreignKeyName()
     {
@@ -41,7 +41,7 @@ class Layout extends FlexModel
     public function getRelated()
     {
         return [
-            'steps'  => null,
+            'steps' => null,
             'spaces' => null,
         ];
     }

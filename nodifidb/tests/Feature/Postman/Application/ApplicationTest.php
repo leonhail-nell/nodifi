@@ -20,11 +20,13 @@ use Tests\TenantedTestCase;
 abstract class ApplicationTest extends TenantedTestCase
 {
     use AuthenticatesApiUsers;
+    use FlushesJsonApiRequests;
     use HasPayloads {
         payload as basePayload;
+
     }
+
     use MakesJsonApiRequests;
-    use FlushesJsonApiRequests;
 
     /** @var Collection<int, Applicant> */
     protected Collection $applicants;

@@ -9,6 +9,12 @@ use Illuminate\Support\Collection;
 
 class UserPreference extends Model
 {
+    // default `type`
+    const TYPE = 'user-preferences';
+
+    // foreign key name
+    protected const FOREIGN_KEY_NAME = 'user_preference_id';
+
     /**
      * The attributes that are mass assignable.
      *
@@ -29,21 +35,15 @@ class UserPreference extends Model
      * @var array
      */
     protected $casts = [
-        'active_group_id'    => 'integer',
-        'user_id'            => 'integer',
+        'active_group_id' => 'integer',
+        'user_id' => 'integer',
     ];
-
-    // default `type`
-    const TYPE = 'user-preferences';
-
-    // foreign key name
-    protected const FOREIGN_KEY_NAME = 'user_preference_id';
 
     public function getRelated()
     {
         return [
             'active-group' => 'activeGroup',
-            'user'         => null,
+            'user' => null,
         ];
     }
 

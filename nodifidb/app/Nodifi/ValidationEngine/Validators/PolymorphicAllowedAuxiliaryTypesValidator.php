@@ -10,9 +10,13 @@ namespace App\Nodifi\ValidationEngine\Validators;
 class PolymorphicAllowedAuxiliaryTypesValidator extends Validator
 {
     protected $data;
+
     protected $resource;
+
     protected $related;
+
     protected $relationship;
+
     protected $related_resources;
 
     protected $message = '';

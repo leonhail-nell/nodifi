@@ -2,9 +2,9 @@
 
 namespace App\Nodifi\Lenders\NowFinance;
 
-use App\Nodifi\Lenders\Traits\NowFinance;
-use App\Nodifi\Enum\Values\MaritalStatus;
 use App\Nodifi\Enum\Values\ApplicationType;
+use App\Nodifi\Enum\Values\MaritalStatus;
+use App\Nodifi\Lenders\Traits\NowFinance;
 
 class AccessSeeker
 {
@@ -13,11 +13,17 @@ class AccessSeeker
     public string $endpoint = 'getCustomerAccessSeekerEligibility';
 
     private $application;
+
     private $loan;
+
     private $primaryApplicant;
+
     private $calculation;
+
     private $people;
+
     private $enums;
+
     private $commitments;
 
     public function __construct($application, $enums)
@@ -38,8 +44,8 @@ class AccessSeeker
         $maritalStatus = data_get($this->primaryApplicant, 'marital_status');
         $appType = data_get($this->calculation, 'application_type');
         $isJointApplication = $this->isJointApplication($maritalStatus, $appType);
-        
-        if($isJointApplication){
+
+        if ($isJointApplication) {
             $applicants = $this->people;
         } else {
             $applicants = collect([$this->primaryApplicant]);
@@ -54,18 +60,18 @@ class AccessSeeker
             'billing_frequency' => $this->enums['billing_frequency'][$this->loan->requested_payment_frequency],
             'joint_application' => $isJointApplication,
 
-            'no_of_debts'=> $numOfDebts,
+            'no_of_debts' => $numOfDebts,
 
             'secured_application' => '0',
 
             'origination_fee' => $this->loan->requested_broker_fee ?? 0,
         ]);
     }
-    
+
     private function isJointApplication(string $maritalStatus, string $appType)
     {
         return in_array(
-            $maritalStatus, 
+            $maritalStatus,
             [
                 MaritalStatus::married()->value,
                 MaritalStatus::deFacto()->value,

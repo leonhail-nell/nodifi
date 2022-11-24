@@ -10,8 +10,8 @@ use Tests\Concerns\FactoryHelpers;
 
 $factory->define(Expense::class, function (Faker $faker) {
     return [
-        'financial_institution'        => $faker->randomElement(config('values.financial_institutions')),
-        'other_institution'            => "Must be filled if Financial Institution is 'Other'",
+        'financial_institution' => $faker->randomElement(config('values.financial_institutions')),
+        'other_institution' => "Must be filled if Financial Institution is 'Other'",
     ];
 });
 
@@ -23,15 +23,15 @@ $factory->state(Expense::class, 'living-expenses', fn () => [
     'kind_id' => ExpenseEnum::livingExpenses()->value,
     'payment_frequency' => Frequency::monthly()->value,
     'payment_amount' => 1000,
-    'living_food_and_clothing'     => 100,
-    'living_transport'             => 100,
-    'living_utilities_and_rates'   => 100,
-    'living_lifestyle'             => 100,
+    'living_food_and_clothing' => 100,
+    'living_transport' => 100,
+    'living_utilities_and_rates' => 100,
+    'living_lifestyle' => 100,
     'living_tv_and_communications' => 100,
-    'living_child_care_fees'       => 100,
-    'living_family_maintenance'    => 100,
-    'living_insurance'             => 100,
-    'living_education'             => 100,
+    'living_child_care_fees' => 100,
+    'living_family_maintenance' => 100,
+    'living_insurance' => 100,
+    'living_education' => 100,
     'living_other_living_expenses' => 100,
 ]);
 
