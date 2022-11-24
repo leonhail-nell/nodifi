@@ -42,5 +42,5 @@ jobs:
       - name: Deploy to staging
         run: |
           cd nodifidb
-          ./vendor/bin/envoy deploy --env=stg
+          ./vendor/bin/envoy run deploy --env=stg
 
