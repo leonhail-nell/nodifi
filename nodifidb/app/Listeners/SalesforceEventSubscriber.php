@@ -36,7 +36,7 @@ class SalesforceEventSubscriber implements ShouldQueue
                 $_abortCannotSubmit();
             }
 
-            $canSubmitOwnApp = $application->isMine($authUser) && $userSetting->can_submit_app_own         === 1;
+            $canSubmitOwnApp = $application->isMine($authUser) && $userSetting->can_submit_app_own === 1;
             $canSubmitOthersApp = ! $application->isMine($authUser) && $userSetting->can_submit_app_others === 1;
 
             Log::debug('$canSubmitOwnApp '.$canSubmitOwnApp);

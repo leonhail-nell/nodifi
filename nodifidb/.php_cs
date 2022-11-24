@@ -18,7 +18,7 @@ return (new MattAllan\LaravelCodeStyle\Config())
         '@Laravel' => true,
         'binary_operator_spaces' => [
             'operators' => [
-                '===' => 'align_single_space_minimal',
+                '===' => 'single_space',
                 '=' => 'single_space',
                 '=>' => 'single_space',
             ],
