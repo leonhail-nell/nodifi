@@ -8,7 +8,8 @@
 		<div>
 			<h1 style="margin-bottom: 30px;">Something's broke.</h1>
 			<p> While the queue was processing, a job has failed.</p>
-			<p>Job ID: {{ $body['job_id'] }}</p>
+			<p>Job Name: {{ $body['job_name'] }}</p>
+			<p>Tenant: {{ $body['tenant'] }}</p>
 
 			@if($body['data']['error'])
 				<h4>Summary</h4>

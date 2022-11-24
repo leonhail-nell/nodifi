@@ -9,17 +9,17 @@ use App\Nodifi\SimpleKyc\Contracts\Client;
 use App\Nodifi\SimpleKyc\SimpleKycClient;
 use App\Nodifi\SMS\SendSMS;
 use CloudCreativity\LaravelJsonApi\LaravelJsonApi;
+use Exception;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Foundation\Application;
 use Illuminate\Queue\Events\JobFailed;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Config;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Passport\Passport;
+use Laravel\Telescope\TelescopeServiceProvider;
 use Queue;
 use Stancl\Tenancy\Middleware\PreventAccessFromTenantDomains;
-use Laravel\Telescope\TelescopeServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -63,17 +63,12 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        // if (App::runningInConsole())
-        // {
-        //     Log::debug('Boot from CLI');
-        //     if(app()->runningInConsole()){
-        //         Log::debug("Artisan command run: '".$_SERVER['argv'][1]."'");
-        //     }
-        // }else{
-        //     Log::debug('Boot from browser');
-        // }
-
-        // Set models config - to avoid a dependency loop, config vars used in the AppServiceProvider must be set in the AppServiceProvider (otherwise the app can break when running "php artisan config:.." commands after an update to the config has been made. Setting the config here means the AppServiceProvider will always use the updated config (and not use artisans cached version on boot)
+        // Set models config - to avoid a dependency loop, config vars used in
+        // the AppServiceProvider must be set in the AppServiceProvider
+        // (otherwise the app can break when running "php artisan config:.."
+        // commands after an update to the config has been made. Setting the
+        // config here means the AppServiceProvider will always use the updated
+        // config (and not use artisans cached version on boot)
         $this->setModelsConfig();
 
         $models = config('models.tenants');
@@ -85,30 +80,30 @@ class AppServiceProvider extends ServiceProvider
 
         Relation::morphMap($morphMap);
 
-        // Json-Api
         LaravelJsonApi::defaultApi('v1');
 
         Queue::failing(function (JobFailed $event) {
+            if (is_null(tenant())) {
+                return;
+            }
+
             try {
                 $data = $this->getDataForQueueFailing($event);
                 $data['error'] = '';
-            } catch (\Exception $e) {
+            } catch (Exception $e) {
                 $data['error'] = $event->exception->getMessage();
             }
 
-            // send out an alert email
-            $job_id = $event->job->getJobId();
-            $tenant = explode('.', tenant()->domains[0])[0];
             $env = ucfirst(config('app.env'));
-
             if ($env == 'Production' || $env == 'Dev') {
+                $body = json_decode($event->job->getRawBody());
+
                 $emailData = [
                     'to' => config('mail.to.web_dev_support.address'),
-                    // 'cc' => $cc,
                     'subject' => $env.' - Queue Failing',
                     'body' =>  [
-                        'job_id' => $job_id,
-                        'tenant' => $tenant,
+                        'job_name' => $body->displayName ?? 'No Display Name',
+                        'tenant' => getCurrentTenantSubDomain(),
                         'data'   => $data,
                     ],
                     'template' => 'emails.templates.bits.queue-failing',

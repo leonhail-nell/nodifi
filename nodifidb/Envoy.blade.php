@@ -24,31 +24,31 @@ switch (true) {
     $application ??= 'nd';
     break;
 
-  case $environment === 'stg': 
+  case $environment === 'stg':
     $baseDir = '/home/deploy';
     $application ??= '3nodifidata';
     $servers = [
       'primary1.stg.nodifi-anchorbuild.com',
       'admin1.stg.nodifi-anchorbuild.com',
-    ]; 
+    ];
     break;
 
-  case $environment === 'prod': 
+  case $environment === 'prod':
     $baseDir = '/home/deploy';
     $application ??= 'nodifidata';
     $servers = [
       'primary1.prod.nodifi-anchorbuild.com',
       'primary2.prod.nodifi-anchorbuild.com',
       'admin1.prod.nodifi-anchorbuild.com',
-    ]; 
+    ];
     break;
 }
 
 $docRoot ??= "{$baseDir}/{$application}";
 
 # Override remote server definition for local deployment
-$servers = $environment === 'local' 
-  ? ['127.0.0.1'] 
+$servers = $environment === 'local'
+  ? ['127.0.0.1']
   : array_map(fn ($server) => "{$user}@{$server}", $servers ?? []);
 
 # By default, the workers and servers are the same group, but allow separation
@@ -74,7 +74,7 @@ $supervised = [
   "{$application}-worker" => [
     'description' => "Run the default queue worker for {$application}",
     'processes' => 2,
-    'command' => "{$PHP} artisan queue:work database --sleep=10 --tries=3 --stop-when-empty" 
+    'command' => "{$PHP} artisan queue:work database --sleep=10 --tries=3 --stop-when-empty"
   ],
 ];
 
@@ -315,7 +315,7 @@ function logMessage($message) {
     {{ $PHP }} artisan passport:keys
 
     {{ logMessage('You must ensure these keys are on all servers manually!') }}
-  else 
+  else
     {{ logMessage('Passport keys already exist on this server...') }}
   fi
 @endtask
@@ -507,6 +507,27 @@ function logMessage($message) {
       echo ''
     fi
   done
+@endtask
+
+@task('jobs-list-failed', ['on' => 'primary'])
+  {{ logMessage("Displaying failed jobs on {$environment}...") }}
+
+  cd {{ $docRoot }}
+
+  {{ $PHP }} artisan queue:failed
+@endtask
+
+@task('jobs-retry-failed', ['on' => 'primary'])
+  @if (! isset($jobId))
+      echo 'You must define --jobId='
+      exit 1
+  @endif
+
+  {{ logMessage("Retrying failed job {$jobId} on {$environment}...") }}
+
+  cd {{ $docRoot }}
+
+  {{ $PHP }} artisan queue:retry {{ $jobId }}
 @endtask
 
 @import('deploy/tenants.blade.php')

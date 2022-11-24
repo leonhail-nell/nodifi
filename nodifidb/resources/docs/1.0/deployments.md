@@ -32,7 +32,7 @@
 Current deployments steps are:
 1. SSH into the server and `cd ~/dat/nodifidb`
 2. Backup the master branch e.g. `git branch master-backup-{YYYY}-{MM}-{DD}`
-3. Backup the central database, for now, at least on production you can run: 
+3. Backup the central database, for now, at least on production you can run:
 ```bash
 sh ~/dat/nodifidb/db/export-central-database.sh
 ```
@@ -40,7 +40,7 @@ This will create a `mysqldump` at `~/dat/nodifidb/db/prod/{timestamp}/nodifidata
 4. Backup the tenant databases - see "Importing and Exporting Tenant Databases" in [Console Commands](/{{route}}/{{version}}/commands).
 5. Pull master branch (assuming you have already merged the update to master branch and pushed to the repo)
 6. Run Deploy script - A `deploy.sh` script that has been configured for the specific environment.
-7. Update Tenants - Use the `/tenant-admin` UI to migrate and seed tenants. 
+7. Update Tenants - Use the `/tenant-admin` UI to migrate and seed tenants.
 
 >{info}
 > **Production Focus**
@@ -70,7 +70,7 @@ This is an example of the deploy script for a **local** development environment:
 composer install --no-interaction --prefer-dist
 
 # Migrate central
-php artisan migrate --database=central --force 
+php artisan migrate --database=central --force
 
 # Seed central users
 php artisan db:seed --database=central --class=CentralUserSeeder --force
@@ -89,7 +89,7 @@ This is an example of the deploy script for a **production** environment:
 composer install --no-interaction --prefer-dist --optimize-autoloader --no-dev --no-scripts
 
 # Migrate central
-php artisan migrate --database=central --force 
+php artisan migrate --database=central --force
 
 # Seed central users
 php artisan db:seed --database=central --class=CentralUserSeeder --force
@@ -120,10 +120,10 @@ All tasks that are defined within the `Envoy.blade.php` configuration file shoul
 > When not specified, deployments will default to `--environment=stg`. Deployment to production is an intentional task.
 
 ```shell
-vendor/bin/envoy run <task> 
+vendor/bin/envoy run <task>
   [--environment={local,*stg*,prod}]
   [--branch={master}]
-  [--user={deploy}] 
+  [--user={deploy}]
   [--repo={git@bitbucket.org:pgadevs/dat.git}]
   [--central-database={dat_central}]
   [--current-env={false}]
@@ -197,9 +197,9 @@ Once we have a baseline state, we clone the repository, configure our applicatio
 
 Any migrations against the `central` database _only_ are run automatically at this point.
 
-We then mark the release, joining the generated release ID (`YmdHis`) and the currently git SHA, along with the deployed branch and writing it to `public/release.txt`. 
+We then mark the release, joining the generated release ID (`YmdHis`) and the currently git SHA, along with the deployed branch and writing it to `public/release.txt`.
 
-A new git tag is created, which allows for rolling back to a particular release - within the current seven (7) day retention window - and tracks the branch that was deployed, the servers it was deployed to, and the user that made the deployment. 
+A new git tag is created, which allows for rolling back to a particular release - within the current seven (7) day retention window - and tracks the branch that was deployed, the servers it was deployed to, and the user that made the deployment.
 
 ```shell
 > git tag -l
@@ -473,7 +473,7 @@ You may list all the configured tenants for the given environment using the `lis
 
 You may migrate one or more tenants for the given environment using the `migrate-tenant` task.
 
-You _must_ pass the `--tenant` option. 
+You _must_ pass the `--tenant` option.
 
 You may migrate:
 * one tenant, by passing an individual GUID
@@ -545,6 +545,31 @@ When passed a count using the `--count` argument, configurations between ID 1 an
 
 ```bash
 > vendor/bin/envoy run flow-config --tenant=4f280310-e92f-47e0-8e5a-bbe018db202d --count=10
+```
+
+<a name="deploy-aws-queued-jobs"></a>
+## Queued Jobs
+
+Queued jobs are run by [Laravel's queue workers](https://laravel.com/docs/6.x/queues). The following Envoy tasks allow us to interact with them.
+
+### Retrying failed jobs
+
+Failed jobs can be listed:
+
+```bash
+vendor/bin/envoy run jobs-list-failed
+```
+
+Once the job you wish to retry has been identified you may rerun it:
+
+```bash
+vendor/bin/envoy run jobs-retry-failed --jobId=1
+```
+
+To retry all jobs you may pass `all` as the `jobId`:
+
+```bash
+vendor/bin/envoy run jobs-retry-failed --jobId=all
 ```
 
 <a name="deploy-aws-supervised-workers"></a>
