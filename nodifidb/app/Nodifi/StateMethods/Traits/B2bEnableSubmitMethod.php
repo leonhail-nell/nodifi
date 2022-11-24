@@ -25,7 +25,9 @@ trait B2bEnableSubmitMethod
             HybridOptionTenant::nectar()->value,
         ]);
 
-        if($application->isCommercial() && $allPreviousStepsAreValid) return true;
+        if ($application->isCommercial() && $allPreviousStepsAreValid) {
+            return true;
+        }
 
         if ($hasHybridOptions) {
             if ($application->hybrid_tnf === 1 && $allPreviousStepsAreValid) {
