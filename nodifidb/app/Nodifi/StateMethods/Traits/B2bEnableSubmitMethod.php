@@ -28,6 +28,8 @@ trait B2bEnableSubmitMethod
         
         if ($hasHybridOptions) {
             if ($application->hybrid_tnf === 1 && $allPreviousStepsAreValid) return true;
+            
+            if($application->isCommercial() && $allPreviousStepsAreValid) return true;
 
             // by default, submit is disabled to all tenants with hybrid option 
             return false;
