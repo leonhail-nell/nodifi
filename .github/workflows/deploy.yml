@@ -36,6 +36,8 @@ jobs:
 
       - name: Deploy
         run: |
+          cp .github/ssh_config ~/.ssh/config
+          chmod 600 ~/.ssh/config
           cd nodifidb
           ./vendor/bin/envoy run deploy --env=stg
 
