@@ -2058,7 +2058,7 @@ return [
         'field_id' => '4-36', // medicare_expiry"
         'validator' => 'Laravel',
         'data' => [
-            'rule' => 'string',
+            'rule' => 'date',
         ],
     ],
     [
@@ -2082,7 +2082,7 @@ return [
         'field_id' => '4-36', // medicare_expiry
         'validator' => 'Laravel',
         'data' => [
-            'rule' => 'date_format:m/Y',
+            'rule' => 'date_format:Y-m-d',
         ],
     ],
     [

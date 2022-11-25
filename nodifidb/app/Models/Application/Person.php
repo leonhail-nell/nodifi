@@ -89,7 +89,7 @@ class Person extends Model
         'bankruptcy_declared_date' => 'datetime:Y-m-d',
         'bankruptcy_discharge_date' => 'datetime:Y-m-d',
         'medicare_number' => 'string',
-        'medicare_expiry' => 'string',
+        'medicare_expiry' => 'date:Y-m-d',
         'medicare_colour_of_card' => 'string',
         'medicare_position_on_card' => 'integer',
         'drivers_licence_number' => 'string',
