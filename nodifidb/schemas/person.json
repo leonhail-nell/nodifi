@@ -487,13 +487,6 @@
           "example": "2022-11-21 23:56:34",
           "readOnly": true
         },
-        "position-on-card": {
-          "type": [
-            "integer",
-            "null"
-          ],
-          "example": 0
-        },
         "lender-plenti-forsee-repayment": {
           "type": [
             "integer",

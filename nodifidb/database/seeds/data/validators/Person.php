@@ -1898,7 +1898,7 @@ return [
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
-        'field_id' => '4-32', // position_on_card
+        'field_id' => '4-32', // medicare_position_on_card
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'nullable',
@@ -1910,7 +1910,7 @@ return [
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
-        'field_id' => '4-32', // position_on_card"
+        'field_id' => '4-32', // medicare_position_on_card"
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'digits_between:1,2',
@@ -2108,29 +2108,5 @@ return [
         'data' => [
             'rule' => 'in:'.implode(',', MedicareColourOfCard::toValues()),
         ],
-    ],
-    [
-        'id' => '164',
-        'resource' => "$resource",
-        'active' => 1,
-        'strict' => '1',
-        'level' => 'field',
-        'field_id' => '4-38', // medicare_position_on_card"
-        'validator' => 'Laravel',
-        'data' => [
-            'rule' => 'digits_between:1,2',
-        ],
-    ],
-    [
-        'id' => '165',
-        'resource' => "$resource",
-        'active' => 1,
-        'strict' => '1',
-        'level' => 'field',
-        'field_id' => '4-38', // medicare_position_on_card
-        'validator' => 'Laravel',
-        'data' => [
-            'rule' => 'nullable',
-        ],
-    ],
+    ]
 ];

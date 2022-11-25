@@ -18,7 +18,7 @@ class UpdatePeopleTable extends Migration
             $table->string('passport_country_of_issue')->nullable()->after('passport_issue_date');
             $table->date('medicare_expiry')->nullable()->after('medicare_number');
             $table->string('medicare_colour_of_card')->nullable()->after('medicare_expiry');
-            $table->integer('medicare_position_on_card')->nullable()->after('medicare_colour_of_card');
+            $table->renameColumn('position_on_card', 'medicare_position_on_card')->nullable()->after('medicare_colour_of_card');
         });
     }
 }

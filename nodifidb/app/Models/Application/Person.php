@@ -37,7 +37,6 @@ class Person extends Model
         'medicare_number',
         'medicare_expiry',
         'medicare_colour_of_card',
-        'position_on_card',
         'medicare_position_on_card',
         'drivers_licence_number',
         'drivers_licence_state',

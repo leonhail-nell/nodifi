@@ -17,16 +17,4 @@ class AddPositionOnCardColumnPeopleTable extends Migration
             $table->tinyInteger('position_on_card')->after('lender_society_one_visa_status')->nullable();
         });
     }
-
-    /**
-     * Reverse the migrations.
-     *
-     * @return void
-     */
-    public function down()
-    {
-        Schema::table('people', function (Blueprint $table) {
-            $table->dropColumn(['position_on_card']);
-        });
-    }
 }

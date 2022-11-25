@@ -160,7 +160,7 @@ return [
     [
         'id' => '32',
         'active' => 1,
-        'name' => 'position_on_card',
+        'name' => 'medicare_position_on_card',
     ],
     [
         'id' => '33',
@@ -186,10 +186,5 @@ return [
         'id' => '37',
         'active' => 1,
         'name' => 'medicare_colour_of_card',
-    ],
-    [
-        'id' => '38',
-        'active' => 1,
-        'name' => 'medicare_position_on_card',
-    ],
+    ]
 ];
