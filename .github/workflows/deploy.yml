@@ -11,7 +11,7 @@ jobs:
       matrix:
         php-versions: ['7.4']
     runs-on: ubuntu-20.04
-    environment: production
+    environment: staging
 
     steps:
       - name: Checkout
