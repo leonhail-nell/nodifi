@@ -8,6 +8,7 @@ use App\Models\Application\Application;
 use App\Nodifi\CalculationEngine;
 use App\Nodifi\Service;
 use Exception;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 
@@ -175,21 +176,17 @@ class AppCloneService extends Service
             foreach ($relResource as $resource) {
                 $resourceClone = $this->getClone($resource);
 
-                if (is_null($resourceClone) && $this->isCloneable($relModelClass)) {
-                    $resourceClone = $resource->replicate($this->getExcludedFields($relModelInstance));
-                    $resourceClone->save();
+                if ($parent->$relationship() instanceof MorphTo) {
+                    $resourceClone = $this->cloneProcess($resource, $relModelInstance, $clone, $relationship);
+                    $this->cloneRelationships($resource, $resourceClone, $relResRelationships);
+                } elseif (is_null($resourceClone) && $this->isCloneable($relModelClass) && $relationship != 'people') {
+                    $resourceClone = $this->cloneProcess($resource, $relModelInstance, $clone, $relationship);
 
                     $this->clonesContainer[] = [
                         'type' => $relModelClass,
                         'parent_id' => $resource->id,
                         'clone' => $resourceClone,
                     ];
-
-                    if (method_exists($resourceClone, 'application')) {
-                        $resourceClone->application()->associate($this->clone)->save();
-                    }
-
-                    $this->saveOrAssociate($clone, $relationship, $resourceClone);
 
                     $this->cloneRelationships($resource, $resourceClone, $relResRelationships, get_class($parent));
                 } elseif ($resourceClone || $this->isRelatable($relModelClass)) {
@@ -199,6 +196,20 @@ class AppCloneService extends Service
                 $clone->save();
             }
         }
+    }
+
+    private function cloneProcess($resource, $relModelInstance, $clone, $relationship)
+    {
+        $resourceClone = $resource->replicate($this->getExcludedFields($relModelInstance));
+        $resourceClone->save();
+
+        if (method_exists($resourceClone, 'application')) {
+            $resourceClone->application()->associate($this->clone)->save();
+        }
+
+        $this->saveOrAssociate($clone, $relationship, $resourceClone);
+
+        return $resourceClone;
     }
 
     private function createNewRelated()

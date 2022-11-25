@@ -106,12 +106,12 @@ class AppCloneServiceTest extends TenantedTestCase
                 $this->assertSame(2, $clonedPerson->incomes_count);
                 $this->assertSame(3, $clonedPerson->assets_count);
                 $this->assertSame(2, $clonedPerson->liabilities_count);
-                $this->assertSame(2, $clonedPerson->expenses_count);
+                $this->assertSame(4, $clonedPerson->expenses_count);
             } else {
                 $this->assertSame(3, $clonedPerson->incomes_count);
                 $this->assertSame(0, $clonedPerson->assets_count);
                 $this->assertSame(1, $clonedPerson->liabilities_count);
-                $this->assertSame(1, $clonedPerson->expenses_count);
+                $this->assertSame(2, $clonedPerson->expenses_count);
             }
         }
     }
