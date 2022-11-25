@@ -1,5 +1,5 @@
 {
-  "$id": "purchase.index",
+  "$id": "purchases.index",
   "type": "object",
   "title": "Purchase List",
   "required": [

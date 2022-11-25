@@ -1,5 +1,5 @@
 {
-  "$id": "purchase.show",
+  "$id": "purchases.show",
   "title": "Individual purchase resource",
   "x-stoplight": {
     "id": "r4ucr36uuk2co"
