@@ -1,8 +1,8 @@
 {
   "type": "object",
-  "$id": "person.index",
-  "title": "Person list",
-  "description": "Return a paginated list of person resources.",
+  "$id": "people.index",
+  "title": "People list",
+  "description": "Return a paginated list of people resources.",
   "additionalProperties": false,
   "properties": {
     "data": {
@@ -18,9 +18,5 @@
       "$ref": "./meta/links.json"
     }
   },
-  "required": [
-    "data",
-    "meta",
-    "links"
-  ]
+  "required": ["data", "meta", "links"]
 }
