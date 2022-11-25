@@ -2,7 +2,6 @@
 
 namespace Tests\Feature\Api\Contracts;
 
-use App\Http\Helpers\JsonApi\Resources;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
 use Tests\Concerns\FactoryHelpers;
@@ -23,7 +22,7 @@ class PersonTest extends TenantedTestCase
     public function it_returns_the_paginated_list_of_people()
     {
         /** @var \App\Models\Application\Person $people */
-    $people = FactoryHelpers::factory('people', 2)->create();
+        $people = FactoryHelpers::factory('people', 2)->create();
 
         $this
             ->withResourceType('people')
@@ -58,5 +57,4 @@ class PersonTest extends TenantedTestCase
         yield 'Blue' => ['Blue'];
         yield 'Yellow' => ['Yellow'];
     }
-
 }

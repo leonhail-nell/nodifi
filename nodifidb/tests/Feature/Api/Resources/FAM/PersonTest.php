@@ -249,7 +249,7 @@ class PersonTest extends TenantedTestCase
             'Indonesia' => ['Indonesia', 201],
             'Philippines' => ['Philippines', 201],
             'South Korea' => ['South Korea', 201],
-            'Invalid' => ['Invalid', 422]
+            'Invalid' => ['Invalid', 422],
         ];
     }
 }
