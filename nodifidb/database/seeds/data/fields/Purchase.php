@@ -153,13 +153,13 @@ return [
         'name' => 'purchase_known',
     ],
     [
-        'id'          => '31',
-        'active'      => 1,
-        'name'        => 'build_date'
+        'id' => '31',
+        'active' => 1,
+        'name' => 'build_date',
     ],
     [
-        'id'          => '32',
-        'active'      => 1,
-        'name'        => 'compliance_date'
-    ]
+        'id' => '32',
+        'active' => 1,
+        'name' => 'compliance_date',
+    ],
 ];

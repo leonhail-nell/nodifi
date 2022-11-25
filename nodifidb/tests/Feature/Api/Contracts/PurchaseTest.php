@@ -75,9 +75,9 @@ class PurchaseTest extends TenantedTestCase
                     'kind' => [
                         'data' => [
                             'type' => 'kinds',
-                            'id' => '13-18'
-                        ]
-                    ]
+                            'id' => '13-18',
+                        ],
+                    ],
                 ],
             ])
             ->assertStatus(201)
@@ -162,9 +162,9 @@ class PurchaseTest extends TenantedTestCase
                     'kind' => [
                         'data' => [
                             'type' => 'kinds',
-                            'id' => '13-18'
-                        ]
-                    ]
+                            'id' => '13-18',
+                        ],
+                    ],
                 ],
             ])
             ->assertOk()
@@ -181,5 +181,4 @@ class PurchaseTest extends TenantedTestCase
             ->doDelete($purchase->getKey())
             ->assertStatus(204);
     }
-
 }
