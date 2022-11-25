@@ -30,12 +30,14 @@ jobs:
           composer install --no-progress --prefer-dist --optimize-autoloader
 
       - name: Deploy
+        env:
+          SSH_PRIVATE_KEY: ${{secrets.SSH_PRIVATE_KEY}}
         run: |
           mkdir -p ~/.ssh
           cp .github/ssh_config ~/.ssh/config
-          echo ${{secrets.SSH_PRIVATE_KEY}}  >> ~/.ssh/id_ed25519
-          ssh-agent -s
+          echo $SSH_PRIVATE_KEY  >> ~/.ssh/id_ed25519
           chmod 600 ~/.ssh/config
+          ssh-agent -s
           cd nodifidb
           ./vendor/bin/envoy run deploy --env=stg
 
