@@ -210,4 +210,9 @@ class Resources
     {
         return self::getClass('roles')::basePermissions($action, $resource, $level)->exists();
     }
+
+    public static function __callStatic($name, $arguments)
+    {
+        return static::getModel($name, ...$arguments);
+    }
 }

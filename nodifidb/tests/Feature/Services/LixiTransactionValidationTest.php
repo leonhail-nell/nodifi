@@ -113,6 +113,99 @@ class LixiTransactionValidationTest extends TenantedTestCase
     }
 
     /** @test */
+    public function it_requires_the_loan_writer_to_be_present()
+    {
+        Storage::fake();
+
+        Passport::actingAs($this->resolveActor('admin'));
+
+        $response = $this
+            ->postJson(route('run-service', 'lixi-transaction'), [
+                'lixi' => [
+                    'Package' => [
+                        'Content' => [
+                            'Application' => [
+                                'SalesChannel' => [
+                                    'LoanWriter' => null,
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ])
+            ->assertJsonValidationErrors('lixi.Package.Content.Application.SalesChannel.LoanWriter')
+            ->assertStatus(422);
+
+        Storage::assertExists("lixi-request-{$response->headers->get('X-Request-ID')}");
+    }
+
+    /** @test */
+    public function it_requires_the_loan_writer_must_exist()
+    {
+        Storage::fake();
+
+        Passport::actingAs($this->resolveActor('admin'));
+
+        $response = $this
+            ->postJson(route('run-service', 'lixi-transaction'), [
+                'lixi' => [
+                    'Package' => [
+                        'Content' => [
+                            'Application' => [
+                                'SalesChannel' => [
+                                    'LoanWriter' => [
+                                        'Contact' => [
+                                            '@Email' => 'not.real@nodifi.test',
+                                        ],
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ])
+            ->assertJsonValidationErrors('lixi.Package.Content.Application.SalesChannel.LoanWriter.Contact.@Email')
+            ->assertStatus(422);
+
+        Storage::assertExists("lixi-request-{$response->headers->get('X-Request-ID')}");
+    }
+
+    /** @test */
+    public function it_requires_the_loan_writer_must_be_active()
+    {
+        Storage::fake();
+
+        Passport::actingAs($this->resolveActor('admin'));
+
+        FactoryHelpers::factory('users')->states('inactive')->create([
+            'email' => 'not.active@nodifi.test',
+        ]);
+
+        $response = $this
+            ->postJson(route('run-service', 'lixi-transaction'), [
+                'lixi' => [
+                    'Package' => [
+                        'Content' => [
+                            'Application' => [
+                                'SalesChannel' => [
+                                    'LoanWriter' => [
+                                        'Contact' => [
+                                            '@Email' => 'not.active@nodifi.test',
+                                        ],
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ])
+            ->assertJsonValidationErrors('lixi.Package.Content.Application.SalesChannel.LoanWriter.Contact.@Email')
+            ->assertStatus(422);
+
+        Storage::assertExists("lixi-request-{$response->headers->get('X-Request-ID')}");
+    }
+
+    /** @test */
     public function it_requires_a_group_be_present()
     {
         Passport::actingAs($this->resolveActor('admin'));
@@ -237,6 +330,10 @@ class LixiTransactionValidationTest extends TenantedTestCase
 
         /** @var \App\User $actor */
         $actor = tap($this->resolveActor('tenant_app_manager'), fn (User $actor) => $actor->groups()->attach($group));
+
+        FactoryHelpers::factory('users')->state('active')->create([
+            'email' => 'chris.sims@nodifi.test',
+        ])->groups()->attach($actor->groups->first());
 
         Passport::actingAs($actor);
 

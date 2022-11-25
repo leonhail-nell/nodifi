@@ -37,6 +37,14 @@ class LixiTransactionRequest extends FormRequest
                     }
                 },
             ],
+            'lixi.Package.Content.Application.SalesChannel.LoanWriter' => [
+                'required',
+            ],
+            'lixi.Package.Content.Application.SalesChannel.LoanWriter.Contact.@Email' => [
+                'required',
+                'email',
+                Rule::exists('users', 'email')->where('active', 1),
+            ],
             'groups.id' => [
                 'required',
                 'integer',
@@ -66,6 +74,8 @@ class LixiTransactionRequest extends FormRequest
     {
         return [
             'lixi.Package.SchemaVersion.@LIXITransactionType.in' => 'Supported LIXI transaction types are: '.implode(', ', SupportedTransactionType::cases()),
+            'lixi.Package.Content.Application.SalesChannel.LoanWriter.required' => 'The LoanWriter must be specified.',
+            'lixi.Package.Content.Application.SalesChannel.LoanWriter.Contact.@Email.exists' => 'The LoanWriter must exist in the Nodifi platform.',
             'loans.kind.in' => 'Supported loan kinds are: '.implode(', ', array_keys(Loan::toArray())),
             'loans.type.in' => 'Supported loan types are: '.implode(', ', LoanType::toArray()),
             'loans.product.in' => 'Supported loan products are: '.implode(', ', LoanProduct::toArray()),

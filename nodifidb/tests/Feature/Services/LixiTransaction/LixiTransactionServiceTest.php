@@ -45,8 +45,13 @@ class LixiTransactionServiceTest extends TenantedTestCase
         $user = FactoryHelpers::factory('users')->state('active')->create();
         $user->groups()->attach($actor->groups->first()->getKey());
 
+        /** @var \App\User $owner */
+        $owner = FactoryHelpers::factory('users')->state('active')->create([
+            'email' => 'chris.sims@nodifi.test',
+        ]);
+        $owner->groups()->attach($actor->groups->first()->getKey());
+
         $response = $this
-            ->withoutExceptionHandling()
             ->postJson(route('run-service', 'lixi-transaction'), [
                 'lixi' => $this->fixture('lixi/package/mycrm-2521439'),
                 'groups' => [
@@ -60,12 +65,13 @@ class LixiTransactionServiceTest extends TenantedTestCase
 
         tap(
             Resources::getModel('applications')->with('owner.groups')->firstWhere('guid', $response->json('application.guid')),
-            function (Application $application) use ($actor, $user) {
+            function (Application $application) use ($actor, $user, $owner) {
                 $this->assertSame('Lixi-the-uuid-is-unique (LoanScenario-2521439-)', $application->source_external_reference);
-                $this->assertTrue($application->owner->is($user));
-                $this->assertTrue($application->group->is($user->groups->first()));
+                $this->assertTrue($application->owner->is($owner));
+                $this->assertTrue($application->group->is($owner->groups->first()));
 
                 $this->assertSame(1, $application->users()->where('user_id', $user->getKey())->count());
+                $this->assertSame(1, $application->users()->where('user_id', $owner->getKey())->count());
                 $this->assertSame(1, $application->users()->where('user_id', $actor->getKey())->count());
             }
         );
@@ -91,8 +97,11 @@ class LixiTransactionServiceTest extends TenantedTestCase
         $user = FactoryHelpers::factory('users')->state('active')->create();
         $user->groups()->attach($actor->groups->first()->getKey());
 
+        FactoryHelpers::factory('users')->state('active')->create([
+            'email' => 'chris.sims@nodifi.test',
+        ])->groups()->attach($actor->groups->first());
+
         $response = $this
-            ->withoutExceptionHandling()
             ->postJson(route('run-service', 'lixi-transaction'), [
                 'lixi' => $this->fixture('lixi/package/mycrm-2521439'),
                 'groups' => [
@@ -126,6 +135,10 @@ class LixiTransactionServiceTest extends TenantedTestCase
             $actor->load('groups');
         });
 
+        $owner = tap(FactoryHelpers::factory('users')->state('active')->create([
+            'email' => 'chris.sims@nodifi.test',
+        ]), fn (User $user) => $user->groups()->attach($actor->groups->first()));
+
         $response = $this
             ->postJson(route('run-service', 'lixi-transaction'), [
                 'lixi' => $this->fixture('lixi/package/mycrm-2521440'),
@@ -143,8 +156,8 @@ class LixiTransactionServiceTest extends TenantedTestCase
             ->with('loan', 'owner')
             ->firstWhere('guid', $response->json('application.guid'));
 
-        tap($application, function (Application $application) use ($actor) {
-            $this->assertTrue($actor->is($application->owner));
+        tap($application, function (Application $application) use ($owner) {
+            $this->assertTrue($owner->is($application->owner));
             $this->assertSame(LoanType::assetFinance()->value, $application->loan->loan_type);
             $this->assertSame(LoanKind::individual()->value, $application->loan->kind_id);
         });
@@ -171,6 +184,10 @@ class LixiTransactionServiceTest extends TenantedTestCase
 
             $actor->load('groups');
         });
+
+        FactoryHelpers::factory('users')->state('active')->create([
+            'email' => 'chris.sims@nodifi.test',
+        ])->groups()->attach($actor->groups->first());
 
         $response = $this
             ->postJson(route('run-service', 'lixi-transaction'), [
@@ -201,6 +218,10 @@ class LixiTransactionServiceTest extends TenantedTestCase
 
             $actor->load('groups');
         });
+
+        FactoryHelpers::factory('users')->state('active')->create([
+            'email' => 'chris.sims@nodifi.test',
+        ])->groups()->attach($actor->groups->first());
 
         $fixture = tap($this->fixture('lixi/package/mycrm-2521440'), function (array &$fixture) {
             Arr::forget($fixture, 'Package.Content.Application.PersonApplicant');
@@ -250,6 +271,10 @@ class LixiTransactionServiceTest extends TenantedTestCase
             $actor->load('groups');
         });
 
+        $owner = tap(FactoryHelpers::factory('users')->state('active')->create([
+            'email' => 'chris.sims@nodifi.test',
+        ]), fn (User $user) => $user->groups()->attach($actor->groups->firstWhere('name', 'My Group')));
+
         $response = $this
             ->postJson(route('run-service', 'lixi-transaction'), [
                 'lixi' => $this->fixture('lixi/package/mycrm-2521440'),
@@ -274,8 +299,8 @@ class LixiTransactionServiceTest extends TenantedTestCase
 
         $this->assertNotNull($application);
 
-        $this->assertTrue($application->owner->is($actor));
-        $this->assertTrue($application->group->is($actor->groups->firstWhere('name', 'My Group')));
+        $this->assertTrue($application->owner->is($owner));
+        $this->assertTrue($application->group->is($owner->groups->firstWhere('name', 'My Group')));
 
         $this->assertTrue($application->users->contains('id', $actor->getKey()));
 
@@ -296,7 +321,7 @@ class LixiTransactionServiceTest extends TenantedTestCase
         $this->assertSame(3, $application->incomes->count());
         $this->assertSame(1, $application->expenses->count());
         $this->assertSame(1, $application->occupancies->count());
-        $this->assertSame(1, $application->users->count());
+        $this->assertSame(2, $application->users->count());
 
         // Don't store the package on successful ingest
         Storage::assertMissing("lixi-request-{$response->headers->get('X-Request-ID')}");

@@ -13,7 +13,8 @@ class CreateApplication extends LixiAction
             $application->source_external_reference = $this->sourceExternalReference($application);
 
             $application->group()->associate($this->request->input('groups.id'));
-            $application->owner()->associate($this->request->input('users.id'));
+
+            $this->attachOwner($application);
 
             $application->save();
 
@@ -28,7 +29,7 @@ class CreateApplication extends LixiAction
         $this->setApplication($application);
     }
 
-    private function sourceExternalReference(Application $application): string
+    private function sourceExternalReference(): string
     {
         $reference = 'Lixi-'.request()->header('X-Request-ID');
 
@@ -37,5 +38,14 @@ class CreateApplication extends LixiAction
         }
 
         return $reference;
+    }
+
+    private function attachOwner(Application $application)
+    {
+        $application->owner()->associate(
+            Resources::users()
+                ->active()
+                ->firstWhere('email', $this->getPackage()->application()->salesChannel->loanWriter->contact->email)
+        );
     }
 }

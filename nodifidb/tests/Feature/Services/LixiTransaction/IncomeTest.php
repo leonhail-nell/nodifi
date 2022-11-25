@@ -6,6 +6,7 @@ use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Income;
 use App\User;
 use Laravel\Passport\Passport;
+use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 /**
@@ -26,6 +27,10 @@ class IncomeTest extends TenantedTestCase
 
             $actor->load('groups');
         });
+
+        FactoryHelpers::factory('users')->state('active')->create([
+            'email' => 'chris.sims@nodifi.test',
+        ])->groups()->attach($actor->groups->first());
 
         $response = $this
             ->postJson(route('run-service', 'lixi-transaction'), [
@@ -63,6 +68,10 @@ class IncomeTest extends TenantedTestCase
             $actor->load('groups');
         });
 
+        FactoryHelpers::factory('users')->state('active')->create([
+            'email' => 'chris.sims@nodifi.test',
+        ])->groups()->attach($actor->groups->first());
+
         $response = $this
             ->postJson(route('run-service', 'lixi-transaction'), [
                 'lixi' => $this->fixture('lixi/package/mycrm-2521439'),
@@ -95,6 +104,10 @@ class IncomeTest extends TenantedTestCase
 
             $actor->load('groups');
         });
+
+        FactoryHelpers::factory('users')->state('active')->create([
+            'email' => 'chris.sims@nodifi.test',
+        ])->groups()->attach($actor->groups->first());
 
         $response = $this
             ->postJson(route('run-service', 'lixi-transaction'), [

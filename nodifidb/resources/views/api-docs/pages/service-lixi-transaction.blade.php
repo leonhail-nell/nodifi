@@ -96,6 +96,17 @@
 							<td>Yes</td>
 						</tr>
 						<tr>
+							<td><span class="type"><code>lixi.Package.Content.Application.SalesChannel.LoanWriter.Contact.@Email</code></span></td>
+							<td>
+								<span class="resource-description">
+									The Lixi <code>Package</code> object <i>must</i> contain a <code>Content.Application.SalesChannel.LoanWriter</code> object with a <code>Contact.@Email</code> value that corresponds to the email address of an Nodifi user.<br><br>
+									If this field is missing, or the <code>@Email</code> does not belong to an active user, the request will be rejected with a <code>422 Unprocessable Entity</code> response.
+							</td>
+							<td><code>string</code></td>
+							<td>&ndash;</td>
+							<td>Yes</td>
+						</tr>
+						<tr>
 							<td><span class="type"><code>groups</code></span></td>
 							<td>
 								<span class="resource-description">

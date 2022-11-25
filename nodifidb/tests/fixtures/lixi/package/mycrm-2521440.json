@@ -10,8 +10,8 @@
                         "@AustralianState": "SA",
                         "@City": "Netley",
                         "@Country": "AU",
-                        "@Latitude": -34.947408700,
-                        "@Longitude": 138.552336600,
+                        "@Latitude": -34.9474087,
+                        "@Longitude": 138.5523366,
                         "@Suburb": "Netley",
                         "@Type": "Standard",
                         "@UniqueID": "Address_3726633",
@@ -27,8 +27,8 @@
                         "@AustralianState": "SA",
                         "@City": "Parkside",
                         "@Country": "AU",
-                        "@Latitude": -34.950116700,
-                        "@Longitude": 138.620749300,
+                        "@Latitude": -34.9501167,
+                        "@Longitude": 138.6207493,
                         "@Suburb": "Parkside",
                         "@Type": "Standard",
                         "@UniqueID": "Address_3421327",
@@ -44,8 +44,8 @@
                         "@AustralianState": "SA",
                         "@City": "Edwardstown",
                         "@Country": "AU",
-                        "@Latitude": -34.978390400,
-                        "@Longitude": 138.573179500,
+                        "@Latitude": -34.9783904,
+                        "@Longitude": 138.5731795,
                         "@Suburb": "Edwardstown",
                         "@Type": "Standard",
                         "@UniqueID": "Address_6460335",
@@ -61,8 +61,8 @@
                         "@AustralianState": "SA",
                         "@City": "Stirling",
                         "@Country": "AU",
-                        "@Latitude": -35.013641900,
-                        "@Longitude": 138.710417700,
+                        "@Latitude": -35.0136419,
+                        "@Longitude": 138.7104177,
                         "@Suburb": "Stirling",
                         "@Type": "Standard",
                         "@UniqueID": "Address_6460333",
@@ -78,8 +78,8 @@
                         "@AustralianState": "VIC",
                         "@City": "Mornington",
                         "@Country": "AU",
-                        "@Latitude": -38.216679200,
-                        "@Longitude": 145.036481200,
+                        "@Latitude": -38.2166792,
+                        "@Longitude": 145.0364812,
                         "@Suburb": "",
                         "@Type": "Standard",
                         "@UniqueID": "Address_6460337",
@@ -93,8 +93,8 @@
                         "@AustralianState": "SA",
                         "@City": "Netley",
                         "@Country": "AU",
-                        "@Latitude": -34.947408700,
-                        "@Longitude": 138.552336600,
+                        "@Latitude": -34.9474087,
+                        "@Longitude": 138.5523366,
                         "@Suburb": "",
                         "@Type": "Standard",
                         "@UniqueID": "Address_6460336",
@@ -110,8 +110,8 @@
                         "@AustralianState": "QLD",
                         "@City": "Fakeville",
                         "@Country": "AU",
-                        "@Latitude": 0.000000000,
-                        "@Longitude": 0.000000000,
+                        "@Latitude": 0.0,
+                        "@Longitude": 0.0,
                         "@Suburb": "Fakeville",
                         "@UniqueID": "Address_6460338"
                     },
@@ -120,8 +120,8 @@
                         "@AustralianState": "SA",
                         "@City": "Edwardstown",
                         "@Country": "AU",
-                        "@Latitude": -34.979832600,
-                        "@Longitude": 138.568814300,
+                        "@Latitude": -34.9798326,
+                        "@Longitude": 138.5688143,
                         "@Suburb": "Edwardstown",
                         "@UniqueID": "Address_6460339"
                     },
@@ -138,8 +138,8 @@
                         "@AustralianState": "SA",
                         "@City": "EDWARDSTOWN",
                         "@Country": "AU",
-                        "@Latitude": -34.978390400,
-                        "@Longitude": 138.573179500,
+                        "@Latitude": -34.9783904,
+                        "@Longitude": 138.5731795,
                         "@Suburb": "EDWARDSTOWN",
                         "@Type": "Standard",
                         "@UniqueID": "Address_3247730",
@@ -231,7 +231,7 @@
                         "ExpenseDetails": {
                             "LivingExpense": [
                                 {
-                                    "@Amount": 100.00,
+                                    "@Amount": 100.0,
                                     "@Category": "Childcare",
                                     "@Description": "Child Care",
                                     "@Frequency": "Monthly",
@@ -240,14 +240,14 @@
                                         "@Proportions": "Specified",
                                         "Owner": [
                                             {
-                                                "@Percent": 100.00,
+                                                "@Percent": 100.0,
                                                 "@x_Party": "Family_5163095"
                                             }
                                         ]
                                     }
                                 },
                                 {
-                                    "@Amount": 20.00,
+                                    "@Amount": 20.0,
                                     "@Category": "Public or Government Primary and Secondary Education",
                                     "@Description": "Public School Costs",
                                     "@Frequency": "Monthly",
@@ -256,14 +256,14 @@
                                         "@Proportions": "Specified",
                                         "Owner": [
                                             {
-                                                "@Percent": 100.00,
+                                                "@Percent": 100.0,
                                                 "@x_Party": "Family_5163095"
                                             }
                                         ]
                                     }
                                 },
                                 {
-                                    "@Amount": 15.00,
+                                    "@Amount": 15.0,
                                     "@Category": "Private Schooling and Tuition",
                                     "@Description": "Private School Costs",
                                     "@Frequency": "Monthly",
@@ -272,14 +272,14 @@
                                         "@Proportions": "Specified",
                                         "Owner": [
                                             {
-                                                "@Percent": 100.00,
+                                                "@Percent": 100.0,
                                                 "@x_Party": "Family_5163095"
                                             }
                                         ]
                                     }
                                 },
                                 {
-                                    "@Amount": 30.00,
+                                    "@Amount": 30.0,
                                     "@Category": "Other",
                                     "@Description": "Higher Education & Vocational Training (excluding HECS/HELP)",
                                     "@Frequency": "Monthly",
@@ -288,14 +288,14 @@
                                         "@Proportions": "Specified",
                                         "Owner": [
                                             {
-                                                "@Percent": 100.00,
+                                                "@Percent": 100.0,
                                                 "@x_Party": "Family_5163095"
                                             }
                                         ]
                                     }
                                 },
                                 {
-                                    "@Amount": 45.00,
+                                    "@Amount": 45.0,
                                     "@Category": "Groceries",
                                     "@Description": "Groceries",
                                     "@Frequency": "Monthly",
@@ -304,14 +304,14 @@
                                         "@Proportions": "Specified",
                                         "Owner": [
                                             {
-                                                "@Percent": 100.00,
+                                                "@Percent": 100.0,
                                                 "@x_Party": "Family_5163095"
                                             }
                                         ]
                                     }
                                 },
                                 {
-                                    "@Amount": 25.00,
+                                    "@Amount": 25.0,
                                     "@Category": "Primary Residence Running Costs",
                                     "@Description": "Electricity & Gas",
                                     "@Frequency": "Monthly",
@@ -320,14 +320,14 @@
                                         "@Proportions": "Specified",
                                         "Owner": [
                                             {
-                                                "@Percent": 100.00,
+                                                "@Percent": 100.0,
                                                 "@x_Party": "Family_5163095"
                                             }
                                         ]
                                     }
                                 },
                                 {
-                                    "@Amount": 45.00,
+                                    "@Amount": 45.0,
                                     "@Category": "Primary Residence Running Costs",
                                     "@Description": "Council Rates",
                                     "@Frequency": "Monthly",
@@ -336,14 +336,14 @@
                                         "@Proportions": "Specified",
                                         "Owner": [
                                             {
-                                                "@Percent": 100.00,
+                                                "@Percent": 100.0,
                                                 "@x_Party": "Family_5163095"
                                             }
                                         ]
                                     }
                                 },
                                 {
-                                    "@Amount": 55.00,
+                                    "@Amount": 55.0,
                                     "@Category": "Primary Residence Running Costs",
                                     "@Description": "Water & Sewer",
                                     "@Frequency": "Monthly",
@@ -352,14 +352,14 @@
                                         "@Proportions": "Specified",
                                         "Owner": [
                                             {
-                                                "@Percent": 100.00,
+                                                "@Percent": 100.0,
                                                 "@x_Party": "Family_5163095"
                                             }
                                         ]
                                     }
                                 },
                                 {
-                                    "@Amount": 66.00,
+                                    "@Amount": 66.0,
                                     "@Category": "Primary Residence Running Costs",
                                     "@Description": "Body Corporate",
                                     "@Frequency": "Monthly",
@@ -368,14 +368,14 @@
                                         "@Proportions": "Specified",
                                         "Owner": [
                                             {
-                                                "@Percent": 100.00,
+                                                "@Percent": 100.0,
                                                 "@x_Party": "Family_5163095"
                                             }
                                         ]
                                     }
                                 },
                                 {
-                                    "@Amount": 44.00,
+                                    "@Amount": 44.0,
                                     "@Category": "Primary Residence Running Costs",
                                     "@Description": "Home Operation",
                                     "@Frequency": "Monthly",
@@ -384,14 +384,14 @@
                                         "@Proportions": "Specified",
                                         "Owner": [
                                             {
-                                                "@Percent": 100.00,
+                                                "@Percent": 100.0,
                                                 "@x_Party": "Family_5163095"
                                             }
                                         ]
                                     }
                                 },
                                 {
-                                    "@Amount": 22.00,
+                                    "@Amount": 22.0,
                                     "@Category": "Primary Residence Running Costs",
                                     "@Description": "Home Repairs",
                                     "@Frequency": "Monthly",
@@ -400,14 +400,14 @@
                                         "@Proportions": "Specified",
                                         "Owner": [
                                             {
-                                                "@Percent": 100.00,
+                                                "@Percent": 100.0,
                                                 "@x_Party": "Family_5163095"
                                             }
                                         ]
                                     }
                                 },
                                 {
-                                    "@Amount": 11.00,
+                                    "@Amount": 11.0,
                                     "@Category": "Primary Residence Running Costs",
                                     "@Description": "Furnishings & Electrical",
                                     "@Frequency": "Monthly",
@@ -416,14 +416,14 @@
                                         "@Proportions": "Specified",
                                         "Owner": [
                                             {
-                                                "@Percent": 100.00,
+                                                "@Percent": 100.0,
                                                 "@x_Party": "Family_5163095"
                                             }
                                         ]
                                     }
                                 },
                                 {
-                                    "@Amount": 56.00,
+                                    "@Amount": 56.0,
                                     "@Category": "Investment Property Running Costs",
                                     "@Description": "Building Insurance",
                                     "@Frequency": "Monthly",
@@ -432,14 +432,14 @@
                                         "@Proportions": "Specified",
                                         "Owner": [
                                             {
-                                                "@Percent": 100.00,
+                                                "@Percent": 100.0,
                                                 "@x_Party": "Family_5163095"
                                             }
                                         ]
                                     }
                                 },
                                 {
-                                    "@Amount": 33.00,
+                                    "@Amount": 33.0,
                                     "@Category": "Primary Residence Running Costs",
                                     "@Description": "Contents Insurance",
                                     "@Frequency": "Monthly",
@@ -448,14 +448,14 @@
                                         "@Proportions": "Specified",
                                         "Owner": [
                                             {
-                                                "@Percent": 100.00,
+                                                "@Percent": 100.0,
                                                 "@x_Party": "Family_5163095"
                                             }
                                         ]
                                     }
                                 },
                                 {
-                                    "@Amount": 22.00,
+                                    "@Amount": 22.0,
                                     "@Category": "Health Insurance",
                                     "@Description": "Health Insurance",
                                     "@Frequency": "Monthly",
@@ -464,14 +464,14 @@
                                         "@Proportions": "Specified",
                                         "Owner": [
                                             {
-                                                "@Percent": 100.00,
+                                                "@Percent": 100.0,
                                                 "@x_Party": "Family_5163095"
                                             }
                                         ]
                                     }
                                 },
                                 {
-                                    "@Amount": 44.00,
+                                    "@Amount": 44.0,
                                     "@Category": "General Basic Insurances",
                                     "@Description": "Income Protection",
                                     "@Frequency": "Monthly",
@@ -480,14 +480,14 @@
                                         "@Proportions": "Specified",
                                         "Owner": [
                                             {
-                                                "@Percent": 100.00,
+                                                "@Percent": 100.0,
                                                 "@x_Party": "Family_5163095"
                                             }
                                         ]
                                     }
                                 },
                                 {
-                                    "@Amount": 55.00,
+                                    "@Amount": 55.0,
                                     "@Category": "Sickness and Personal Accident Insurance, Life Insurance",
                                     "@Description": "Life Insurance",
                                     "@Frequency": "Monthly",
@@ -496,14 +496,14 @@
                                         "@Proportions": "Specified",
                                         "Owner": [
                                             {
-                                                "@Percent": 100.00,
+                                                "@Percent": 100.0,
                                                 "@x_Party": "Family_5163095"
                                             }
                                         ]
                                     }
                                 },
                                 {
-                                    "@Amount": 22.00,
+                                    "@Amount": 22.0,
                                     "@Category": "General Basic Insurances",
                                     "@Description": "Vehicle Insurance",
                                     "@Frequency": "Monthly",
@@ -512,14 +512,14 @@
                                         "@Proportions": "Specified",
                                         "Owner": [
                                             {
-                                                "@Percent": 100.00,
+                                                "@Percent": 100.0,
                                                 "@x_Party": "Family_5163095"
                                             }
                                         ]
                                     }
                                 },
                                 {
-                                    "@Amount": 98.00,
+                                    "@Amount": 98.0,
                                     "@Category": "Investment Property Running Costs",
                                     "@Description": "Electricity & Gas",
                                     "@Frequency": "Monthly",
@@ -528,14 +528,14 @@
                                         "@Proportions": "Specified",
                                         "Owner": [
                                             {
-                                                "@Percent": 100.00,
+                                                "@Percent": 100.0,
                                                 "@x_Party": "Family_5163095"
                                             }
                                         ]
                                     }
                                 },
                                 {
-                                    "@Amount": 99.00,
+                                    "@Amount": 99.0,
                                     "@Category": "Investment Property Running Costs",
                                     "@Description": "Council Rates",
                                     "@Frequency": "Monthly",
@@ -544,14 +544,14 @@
                                         "@Proportions": "Specified",
                                         "Owner": [
                                             {
-                                                "@Percent": 100.00,
+                                                "@Percent": 100.0,
                                                 "@x_Party": "Family_5163095"
                                             }
                                         ]
                                     }
                                 },
                                 {
-                                    "@Amount": 78.00,
+                                    "@Amount": 78.0,
                                     "@Category": "Investment Property Running Costs",
                                     "@Description": "Water & Sewer",
                                     "@Frequency": "Monthly",
@@ -560,14 +560,14 @@
                                         "@Proportions": "Specified",
                                         "Owner": [
                                             {
-                                                "@Percent": 100.00,
+                                                "@Percent": 100.0,
                                                 "@x_Party": "Family_5163095"
                                             }
                                         ]
                                     }
                                 },
                                 {
-                                    "@Amount": 77.00,
+                                    "@Amount": 77.0,
                                     "@Category": "Investment Property Running Costs",
                                     "@Description": "Body Corporate",
                                     "@Frequency": "Monthly",
@@ -576,14 +576,14 @@
                                         "@Proportions": "Specified",
                                         "Owner": [
                                             {
-                                                "@Percent": 100.00,
+                                                "@Percent": 100.0,
                                                 "@x_Party": "Family_5163095"
                                             }
                                         ]
                                     }
                                 },
                                 {
-                                    "@Amount": 33.00,
+                                    "@Amount": 33.0,
                                     "@Category": "Investment Property Running Costs",
                                     "@Description": "Repairs & Maintenance",
                                     "@Frequency": "Monthly",
@@ -592,14 +592,14 @@
                                         "@Proportions": "Specified",
                                         "Owner": [
                                             {
-                                                "@Percent": 100.00,
+                                                "@Percent": 100.0,
                                                 "@x_Party": "Family_5163095"
                                             }
                                         ]
                                     }
                                 },
                                 {
-                                    "@Amount": 22.00,
+                                    "@Amount": 22.0,
                                     "@Category": "Investment Property Running Costs",
                                     "@Description": "Running Costs",
                                     "@Frequency": "Monthly",
@@ -608,14 +608,14 @@
                                         "@Proportions": "Specified",
                                         "Owner": [
                                             {
-                                                "@Percent": 100.00,
+                                                "@Percent": 100.0,
                                                 "@x_Party": "Family_5163095"
                                             }
                                         ]
                                     }
                                 },
                                 {
-                                    "@Amount": 11.00,
+                                    "@Amount": 11.0,
                                     "@Category": "Investment Property Running Costs",
                                     "@Description": "Building Insurance",
                                     "@Frequency": "Monthly",
@@ -624,14 +624,14 @@
                                         "@Proportions": "Specified",
                                         "Owner": [
                                             {
-                                                "@Percent": 100.00,
+                                                "@Percent": 100.0,
                                                 "@x_Party": "Family_5163095"
                                             }
                                         ]
                                     }
                                 },
                                 {
-                                    "@Amount": 20.00,
+                                    "@Amount": 20.0,
                                     "@Category": "Body Corporate Fees, Strata Fees and Land Tax on Owner Occupied Principal Place of Residence",
                                     "@Description": "Electricity & Gas",
                                     "@Frequency": "Monthly",
@@ -640,14 +640,14 @@
                                         "@Proportions": "Specified",
                                         "Owner": [
                                             {
-                                                "@Percent": 100.00,
+                                                "@Percent": 100.0,
                                                 "@x_Party": "Family_5163095"
                                             }
                                         ]
                                     }
                                 },
                                 {
-                                    "@Amount": 500.00,
+                                    "@Amount": 500.0,
                                     "@Category": "Body Corporate Fees, Strata Fees and Land Tax on Owner Occupied Principal Place of Residence",
                                     "@Description": "Council Rates",
                                     "@Frequency": "Monthly",
@@ -656,14 +656,14 @@
                                         "@Proportions": "Specified",
                                         "Owner": [
                                             {
-                                                "@Percent": 100.00,
+                                                "@Percent": 100.0,
                                                 "@x_Party": "Family_5163095"
                                             }
                                         ]
                                     }
                                 },
                                 {
-                                    "@Amount": 200.00,
+                                    "@Amount": 200.0,
                                     "@Category": "Body Corporate Fees, Strata Fees and Land Tax on Owner Occupied Principal Place of Residence",
                                     "@Description": "Water & Sewer",
                                     "@Frequency": "Monthly",
@@ -672,14 +672,14 @@
                                         "@Proportions": "Specified",
                                         "Owner": [
                                             {
-                                                "@Percent": 100.00,
+                                                "@Percent": 100.0,
                                                 "@x_Party": "Family_5163095"
                                             }
                                         ]
                                     }
                                 },
                                 {
-                                    "@Amount": 100.00,
+                                    "@Amount": 100.0,
                                     "@Category": "Body Corporate Fees, Strata Fees and Land Tax on Owner Occupied Principal Place of Residence",
                                     "@Description": "Body Corporate",
                                     "@Frequency": "Monthly",
@@ -688,14 +688,14 @@
                                         "@Proportions": "Specified",
                                         "Owner": [
                                             {
-                                                "@Percent": 100.00,
+                                                "@Percent": 100.0,
                                                 "@x_Party": "Family_5163095"
                                             }
                                         ]
                                     }
                                 },
                                 {
-                                    "@Amount": 150.00,
+                                    "@Amount": 150.0,
                                     "@Category": "Body Corporate Fees, Strata Fees and Land Tax on Owner Occupied Principal Place of Residence",
                                     "@Description": "Repairs & Maintenance",
                                     "@Frequency": "Monthly",
@@ -704,14 +704,14 @@
                                         "@Proportions": "Specified",
                                         "Owner": [
                                             {
-                                                "@Percent": 100.00,
+                                                "@Percent": 100.0,
                                                 "@x_Party": "Family_5163095"
                                             }
                                         ]
                                     }
                                 },
                                 {
-                                    "@Amount": 75.00,
+                                    "@Amount": 75.0,
                                     "@Category": "Body Corporate Fees, Strata Fees and Land Tax on Owner Occupied Principal Place of Residence",
                                     "@Description": "Running Costs",
                                     "@Frequency": "Monthly",
@@ -720,14 +720,14 @@
                                         "@Proportions": "Specified",
                                         "Owner": [
                                             {
-                                                "@Percent": 100.00,
+                                                "@Percent": 100.0,
                                                 "@x_Party": "Family_5163095"
                                             }
                                         ]
                                     }
                                 },
                                 {
-                                    "@Amount": 29.00,
+                                    "@Amount": 29.0,
                                     "@Category": "Body Corporate Fees, Strata Fees and Land Tax on Owner Occupied Principal Place of Residence",
                                     "@Description": "Building Insurance",
                                     "@Frequency": "Monthly",
@@ -736,14 +736,14 @@
                                         "@Proportions": "Specified",
                                         "Owner": [
                                             {
-                                                "@Percent": 100.00,
+                                                "@Percent": 100.0,
                                                 "@x_Party": "Family_5163095"
                                             }
                                         ]
                                     }
                                 },
                                 {
-                                    "@Amount": 11.00,
+                                    "@Amount": 11.0,
                                     "@Category": "Body Corporate Fees, Strata Fees and Land Tax on Owner Occupied Principal Place of Residence",
                                     "@Description": "Contents Insurance",
                                     "@Frequency": "Monthly",
@@ -752,14 +752,14 @@
                                         "@Proportions": "Specified",
                                         "Owner": [
                                             {
-                                                "@Percent": 100.00,
+                                                "@Percent": 100.0,
                                                 "@x_Party": "Family_5163095"
                                             }
                                         ]
                                     }
                                 },
                                 {
-                                    "@Amount": 50.00,
+                                    "@Amount": 50.0,
                                     "@Category": "Medical and health",
                                     "@Description": "Medical & Health",
                                     "@Frequency": "Monthly",
@@ -768,14 +768,14 @@
                                         "@Proportions": "Specified",
                                         "Owner": [
                                             {
-                                                "@Percent": 100.00,
+                                                "@Percent": 100.0,
                                                 "@x_Party": "Family_5163095"
                                             }
                                         ]
                                     }
                                 },
                                 {
-                                    "@Amount": 27.00,
+                                    "@Amount": 27.0,
                                     "@Category": "Recreation and entertainment",
                                     "@Description": "Natural Therapies",
                                     "@Frequency": "Monthly",
@@ -784,14 +784,14 @@
                                         "@Proportions": "Specified",
                                         "Owner": [
                                             {
-                                                "@Percent": 100.00,
+                                                "@Percent": 100.0,
                                                 "@x_Party": "Family_5163095"
                                             }
                                         ]
                                     }
                                 },
                                 {
-                                    "@Amount": 100.00,
+                                    "@Amount": 100.0,
                                     "@Category": "Clothing and personal care",
                                     "@Description": "Clothing & Footwear",
                                     "@Frequency": "Monthly",
@@ -800,14 +800,14 @@
                                         "@Proportions": "Specified",
                                         "Owner": [
                                             {
-                                                "@Percent": 100.00,
+                                                "@Percent": 100.0,
                                                 "@x_Party": "Family_5163095"
                                             }
                                         ]
                                     }
                                 },
                                 {
-                                    "@Amount": 50.00,
+                                    "@Amount": 50.0,
                                     "@Category": "Clothing and personal care",
                                     "@Description": "Cosmetics",
                                     "@Frequency": "Monthly",
@@ -816,14 +816,14 @@
                                         "@Proportions": "Specified",
                                         "Owner": [
                                             {
-                                                "@Percent": 100.00,
+                                                "@Percent": 100.0,
                                                 "@x_Party": "Family_5163095"
                                             }
                                         ]
                                     }
                                 },
                                 {
-                                    "@Amount": 75.00,
+                                    "@Amount": 75.0,
                                     "@Category": "Clothing and personal care",
                                     "@Description": "Dry Cleaning",
                                     "@Frequency": "Monthly",
@@ -832,14 +832,14 @@
                                         "@Proportions": "Specified",
                                         "Owner": [
                                             {
-                                                "@Percent": 100.00,
+                                                "@Percent": 100.0,
                                                 "@x_Party": "Family_5163095"
                                             }
                                         ]
                                     }
                                 },
                                 {
-                                    "@Amount": 200.00,
+                                    "@Amount": 200.0,
                                     "@Category": "Clothing and personal care",
                                     "@Description": "Personal Care",
                                     "@Frequency": "Monthly",
@@ -848,14 +848,14 @@
                                         "@Proportions": "Specified",
                                         "Owner": [
                                             {
-                                                "@Percent": 100.00,
+                                                "@Percent": 100.0,
                                                 "@x_Party": "Family_5163095"
                                             }
                                         ]
                                     }
                                 },
                                 {
-                                    "@Amount": 100.00,
+                                    "@Amount": 100.0,
                                     "@Category": "Pet Care",
                                     "@Description": "Pets",
                                     "@Frequency": "Monthly",
@@ -864,14 +864,14 @@
                                         "@Proportions": "Specified",
                                         "Owner": [
                                             {
-                                                "@Percent": 100.00,
+                                                "@Percent": 100.0,
                                                 "@x_Party": "Family_5163095"
                                             }
                                         ]
                                     }
                                 },
                                 {
-                                    "@Amount": 50.00,
+                                    "@Amount": 50.0,
                                     "@Category": "Recreation and entertainment",
                                     "@Description": "Alcohol / Tobacco",
                                     "@Frequency": "Monthly",
@@ -880,14 +880,14 @@
                                         "@Proportions": "Specified",
                                         "Owner": [
                                             {
-                                                "@Percent": 100.00,
+                                                "@Percent": 100.0,
                                                 "@x_Party": "Family_5163095"
                                             }
                                         ]
                                     }
                                 },
                                 {
-                                    "@Amount": 75.00,
+                                    "@Amount": 75.0,
                                     "@Category": "Recreation and entertainment",
                                     "@Description": "Cinema/Concerts/Memberships",
                                     "@Frequency": "Monthly",
@@ -896,14 +896,14 @@
                                         "@Proportions": "Specified",
                                         "Owner": [
                                             {
-                                                "@Percent": 100.00,
+                                                "@Percent": 100.0,
                                                 "@x_Party": "Family_5163095"
                                             }
                                         ]
                                     }
                                 },
                                 {
-                                    "@Amount": 60.00,
+                                    "@Amount": 60.0,
                                     "@Category": "Recreation and entertainment",
                                     "@Description": "Dining Out",
                                     "@Frequency": "Monthly",
@@ -912,14 +912,14 @@
                                         "@Proportions": "Specified",
                                         "Owner": [
                                             {
-                                                "@Percent": 100.00,
+                                                "@Percent": 100.0,
                                                 "@x_Party": "Family_5163095"
                                             }
                                         ]
                                     }
                                 },
                                 {
-                                    "@Amount": 80.00,
+                                    "@Amount": 80.0,
                                     "@Category": "Recreation and entertainment",
                                     "@Description": "Gym / Sports",
                                     "@Frequency": "Monthly",
@@ -928,14 +928,14 @@
                                         "@Proportions": "Specified",
                                         "Owner": [
                                             {
-                                                "@Percent": 100.00,
+                                                "@Percent": 100.0,
                                                 "@x_Party": "Family_5163095"
                                             }
                                         ]
                                     }
                                 },
                                 {
-                                    "@Amount": 90.00,
+                                    "@Amount": 90.0,
                                     "@Category": "Recreation and entertainment",
                                     "@Description": "Travel & Holidays",
                                     "@Frequency": "Monthly",
@@ -944,14 +944,14 @@
                                         "@Proportions": "Specified",
                                         "Owner": [
                                             {
-                                                "@Percent": 100.00,
+                                                "@Percent": 100.0,
                                                 "@x_Party": "Family_5163095"
                                             }
                                         ]
                                     }
                                 },
                                 {
-                                    "@Amount": 100.00,
+                                    "@Amount": 100.0,
                                     "@Category": "Recreation and entertainment",
                                     "@Description": "Gifts & Miscellaneous",
                                     "@Frequency": "Monthly",
@@ -960,14 +960,14 @@
                                         "@Proportions": "Specified",
                                         "Owner": [
                                             {
-                                                "@Percent": 100.00,
+                                                "@Percent": 100.0,
                                                 "@x_Party": "Family_5163095"
                                             }
                                         ]
                                     }
                                 },
                                 {
-                                    "@Amount": 9.00,
+                                    "@Amount": 9.0,
                                     "@Category": "Recreation and entertainment",
                                     "@Description": "Gambling",
                                     "@Frequency": "Monthly",
@@ -976,14 +976,14 @@
                                         "@Proportions": "Specified",
                                         "Owner": [
                                             {
-                                                "@Percent": 100.00,
+                                                "@Percent": 100.0,
                                                 "@x_Party": "Family_5163095"
                                             }
                                         ]
                                     }
                                 },
                                 {
-                                    "@Amount": 30.00,
+                                    "@Amount": 30.0,
                                     "@Category": "Telephone, internet, pay TV and media streaming subscriptions",
                                     "@Description": "Home/Mobile Phone",
                                     "@Frequency": "Monthly",
@@ -992,14 +992,14 @@
                                         "@Proportions": "Specified",
                                         "Owner": [
                                             {
-                                                "@Percent": 100.00,
+                                                "@Percent": 100.0,
                                                 "@x_Party": "Family_5163095"
                                             }
                                         ]
                                     }
                                 },
                                 {
-                                    "@Amount": 20.00,
+                                    "@Amount": 20.0,
                                     "@Category": "Telephone, internet, pay TV and media streaming subscriptions",
                                     "@Description": "Internet, Pay TV & Media Streaming Subscriptions",
                                     "@Frequency": "Monthly",
@@ -1008,14 +1008,14 @@
                                         "@Proportions": "Specified",
                                         "Owner": [
                                             {
-                                                "@Percent": 100.00,
+                                                "@Percent": 100.0,
                                                 "@x_Party": "Family_5163095"
                                             }
                                         ]
                                     }
                                 },
                                 {
-                                    "@Amount": 300.00,
+                                    "@Amount": 300.0,
                                     "@Category": "Transport",
                                     "@Description": "Petrol",
                                     "@Frequency": "Quarterly",
@@ -1024,14 +1024,14 @@
                                         "@Proportions": "Specified",
                                         "Owner": [
                                             {
-                                                "@Percent": 100.00,
+                                                "@Percent": 100.0,
                                                 "@x_Party": "Family_5163095"
                                             }
                                         ]
                                     }
                                 },
                                 {
-                                    "@Amount": 200.00,
+                                    "@Amount": 200.0,
                                     "@Category": "Transport",
                                     "@Description": "Registration",
                                     "@Frequency": "Fortnightly",
@@ -1040,14 +1040,14 @@
                                         "@Proportions": "Specified",
                                         "Owner": [
                                             {
-                                                "@Percent": 100.00,
+                                                "@Percent": 100.0,
                                                 "@x_Party": "Family_5163095"
                                             }
                                         ]
                                     }
                                 },
                                 {
-                                    "@Amount": 100.00,
+                                    "@Amount": 100.0,
                                     "@Category": "Transport",
                                     "@Description": "Vehicle Maintenance",
                                     "@Frequency": "Yearly",
@@ -1056,14 +1056,14 @@
                                         "@Proportions": "Specified",
                                         "Owner": [
                                             {
-                                                "@Percent": 100.00,
+                                                "@Percent": 100.0,
                                                 "@x_Party": "Family_5163095"
                                             }
                                         ]
                                     }
                                 },
                                 {
-                                    "@Amount": 800.00,
+                                    "@Amount": 800.0,
                                     "@Category": "Transport",
                                     "@Description": "Public Transport",
                                     "@Frequency": "Half Yearly",
@@ -1072,14 +1072,14 @@
                                         "@Proportions": "Specified",
                                         "Owner": [
                                             {
-                                                "@Percent": 100.00,
+                                                "@Percent": 100.0,
                                                 "@x_Party": "Family_5163095"
                                             }
                                         ]
                                     }
                                 },
                                 {
-                                    "@Amount": 200.00,
+                                    "@Amount": 200.0,
                                     "@Category": "Transport",
                                     "@Description": "Taxi/Ride Sharing",
                                     "@Frequency": "Weekly",
@@ -1088,14 +1088,14 @@
                                         "@Proportions": "Specified",
                                         "Owner": [
                                             {
-                                                "@Percent": 100.00,
+                                                "@Percent": 100.0,
                                                 "@x_Party": "Family_5163095"
                                             }
                                         ]
                                     }
                                 },
                                 {
-                                    "@Amount": 100.00,
+                                    "@Amount": 100.0,
                                     "@Category": "Transport",
                                     "@Description": "Tolls/Parking etc",
                                     "@Frequency": "Quarterly",
@@ -1104,14 +1104,14 @@
                                         "@Proportions": "Specified",
                                         "Owner": [
                                             {
-                                                "@Percent": 100.00,
+                                                "@Percent": 100.0,
                                                 "@x_Party": "Family_5163095"
                                             }
                                         ]
                                     }
                                 },
                                 {
-                                    "@Amount": 1000.00,
+                                    "@Amount": 1000.0,
                                     "@Category": "Other",
                                     "@Description": "Regular Donations",
                                     "@Frequency": "Yearly",
@@ -1120,14 +1120,14 @@
                                         "@Proportions": "Specified",
                                         "Owner": [
                                             {
-                                                "@Percent": 100.00,
+                                                "@Percent": 100.0,
                                                 "@x_Party": "Family_5163095"
                                             }
                                         ]
                                     }
                                 },
                                 {
-                                    "@Amount": 222.00,
+                                    "@Amount": 222.0,
                                     "@Category": "Other",
                                     "@Description": "Voluntary Super",
                                     "@Frequency": "Fortnightly",
@@ -1136,7 +1136,7 @@
                                         "@Proportions": "Specified",
                                         "Owner": [
                                             {
-                                                "@Percent": 100.00,
+                                                "@Percent": 100.0,
                                                 "@x_Party": "Family_5163095"
                                             }
                                         ]
@@ -1145,7 +1145,7 @@
                             ],
                             "OtherCommitment": [
                                 {
-                                    "@Amount": 50.00,
+                                    "@Amount": 50.0,
                                     "@Category": "Child Maintenance",
                                     "@Description": "Child Maintenance",
                                     "@Frequency": "Monthly",
@@ -1154,7 +1154,7 @@
                                         "@Proportions": "Specified",
                                         "Owner": [
                                             {
-                                                "@Percent": 100.00,
+                                                "@Percent": 100.0,
                                                 "@x_Party": "Family_5163095"
                                             }
                                         ]
@@ -1166,10 +1166,10 @@
                 ],
                 "Liability": [
                     {
-                        "@AnnualInterestRate": 4.00,
+                        "@AnnualInterestRate": 4.0,
                         "@ClearingFromThisLoan": "No",
-                        "@ClearingFromThisLoanAmount": 1800000.00,
-                        "@CreditLimit": 1800000.00,
+                        "@ClearingFromThisLoanAmount": 1800000.0,
+                        "@CreditLimit": 1800000.0,
                         "@Description": "Mortgage",
                         "@HasArrears": "No",
                         "@Type": "Other",
@@ -1194,7 +1194,7 @@
                             "@Proportions": "Specified",
                             "Owner": [
                                 {
-                                    "@Percent": 100.00,
+                                    "@Percent": 100.0,
                                     "@x_Party": "Family_5163095"
                                 }
                             ]
@@ -1204,7 +1204,7 @@
                                 "@LoanPaymentScheduleType": "Even Total Payments",
                                 "@PaymentType": "Principal and Interest",
                                 "@Regular": "Yes",
-                                "@RepaymentAmount": 5000.00,
+                                "@RepaymentAmount": 5000.0,
                                 "@RepaymentFrequency": "Monthly",
                                 "@TaxDeductible": "No"
                             }
@@ -1218,8 +1218,8 @@
                     {
                         "@AnnualInterestRate": 3.78,
                         "@ClearingFromThisLoan": "No",
-                        "@ClearingFromThisLoanAmount": 500000.00,
-                        "@CreditLimit": 500000.00,
+                        "@ClearingFromThisLoanAmount": 500000.0,
+                        "@CreditLimit": 500000.0,
                         "@Description": "Mortgage",
                         "@HasArrears": "No",
                         "@Type": "Other",
@@ -1244,7 +1244,7 @@
                             "@Proportions": "Specified",
                             "Owner": [
                                 {
-                                    "@Percent": 100.00,
+                                    "@Percent": 100.0,
                                     "@x_Party": "Family_5163095"
                                 }
                             ]
@@ -1254,7 +1254,7 @@
                                 "@LoanPaymentScheduleType": "Even Total Payments",
                                 "@PaymentType": "Principal and Interest",
                                 "@Regular": "Yes",
-                                "@RepaymentAmount": 2500.00,
+                                "@RepaymentAmount": 2500.0,
                                 "@RepaymentFrequency": "Monthly",
                                 "@TaxDeductible": "No"
                             }
@@ -1274,7 +1274,7 @@
                         "@UniqueID": "FinancialInfo_7846726",
                         "EstimatedValue": {
                             "@EstimateBasis": "Applicant Estimate",
-                            "@Value": 200000.00
+                            "@Value": 200000.0
                         },
                         "MotorVehicle": {
                             "@Description": "A Nice Boat",
@@ -1285,7 +1285,7 @@
                             "@Proportions": "Specified",
                             "Owner": [
                                 {
-                                    "@Percent": 100.00,
+                                    "@Percent": 100.0,
                                     "@x_Party": "Family_5163095"
                                 }
                             ]
@@ -1298,7 +1298,7 @@
                         "@UniqueID": "FinancialInfo_7846727",
                         "EstimatedValue": {
                             "@EstimateBasis": "Applicant Estimate",
-                            "@Value": 50000.00
+                            "@Value": 50000.0
                         },
                         "MotorVehicle": {
                             "@Age": 0,
@@ -1311,7 +1311,7 @@
                             "@Proportions": "Specified",
                             "Owner": [
                                 {
-                                    "@Percent": 100.00,
+                                    "@Percent": 100.0,
                                     "@x_Party": "Family_5163095"
                                 }
                             ]
@@ -1324,7 +1324,7 @@
                         "@UniqueID": "FinancialInfo_7846728",
                         "EstimatedValue": {
                             "@EstimateBasis": "Applicant Estimate",
-                            "@Value": 20000.00
+                            "@Value": 20000.0
                         },
                         "MotorVehicle": {
                             "@Age": 1,
@@ -1337,7 +1337,7 @@
                             "@Proportions": "Specified",
                             "Owner": [
                                 {
-                                    "@Percent": 100.00,
+                                    "@Percent": 100.0,
                                     "@x_Party": "Family_5163095"
                                 }
                             ]
@@ -1350,7 +1350,7 @@
                         "@UniqueID": "FinancialInfo_7846729",
                         "EstimatedValue": {
                             "@EstimateBasis": "Applicant Estimate",
-                            "@Value": 25000.00
+                            "@Value": 25000.0
                         },
                         "MotorVehicle": {
                             "@Age": 4,
@@ -1363,7 +1363,7 @@
                             "@Proportions": "Specified",
                             "Owner": [
                                 {
-                                    "@Percent": 100.00,
+                                    "@Percent": 100.0,
                                     "@x_Party": "Family_5163095"
                                 }
                             ]
@@ -1376,7 +1376,7 @@
                         "@UniqueID": "FinancialInfo_7846730",
                         "EstimatedValue": {
                             "@EstimateBasis": "Applicant Estimate",
-                            "@Value": 14000.00
+                            "@Value": 14000.0
                         },
                         "MotorVehicle": {
                             "@Age": 5,
@@ -1389,7 +1389,7 @@
                             "@Proportions": "Specified",
                             "Owner": [
                                 {
-                                    "@Percent": 100.00,
+                                    "@Percent": 100.0,
                                     "@x_Party": "Family_5163095"
                                 }
                             ]
@@ -1402,7 +1402,7 @@
                         "@UniqueID": "FinancialInfo_7846731",
                         "EstimatedValue": {
                             "@EstimateBasis": "Applicant Estimate",
-                            "@Value": 12000.00
+                            "@Value": 12000.0
                         },
                         "MotorVehicle": {
                             "@Age": 6,
@@ -1415,7 +1415,7 @@
                             "@Proportions": "Specified",
                             "Owner": [
                                 {
-                                    "@Percent": 100.00,
+                                    "@Percent": 100.0,
                                     "@x_Party": "Family_5163095"
                                 }
                             ]
@@ -1428,7 +1428,7 @@
                         "@UniqueID": "FinancialInfo_7846733",
                         "EstimatedValue": {
                             "@EstimateBasis": "Applicant Estimate",
-                            "@Value": 40000.00
+                            "@Value": 40000.0
                         },
                         "FinancialAsset": {
                             "@Description": "Commonwealth Bank of Australia",
@@ -1445,7 +1445,7 @@
                             "@Proportions": "Specified",
                             "Owner": [
                                 {
-                                    "@Percent": 100.00,
+                                    "@Percent": 100.0,
                                     "@x_Party": "Family_5163095"
                                 }
                             ]
@@ -1458,7 +1458,7 @@
                         "@UniqueID": "FinancialInfo_7846734",
                         "EstimatedValue": {
                             "@EstimateBasis": "Applicant Estimate",
-                            "@Value": 230000.00
+                            "@Value": 230000.0
                         },
                         "FinancialAsset": {
                             "@Description": "ASX listed",
@@ -1472,7 +1472,7 @@
                             "@Proportions": "Specified",
                             "Owner": [
                                 {
-                                    "@Percent": 100.00,
+                                    "@Percent": 100.0,
                                     "@x_Party": "Family_5163095"
                                 }
                             ]
@@ -1485,7 +1485,7 @@
                         "@UniqueID": "FinancialInfo_7846732",
                         "EstimatedValue": {
                             "@EstimateBasis": "Applicant Estimate",
-                            "@Value": 150000.00
+                            "@Value": 150000.0
                         },
                         "FinancialAsset": {
                             "@Description": "Bond James Bond",
@@ -1499,7 +1499,7 @@
                             "@Proportions": "Specified",
                             "Owner": [
                                 {
-                                    "@Percent": 100.00,
+                                    "@Percent": 100.0,
                                     "@x_Party": "Family_5163095"
                                 }
                             ]
@@ -1512,7 +1512,7 @@
                         "@UniqueID": "FinancialInfo_7846736",
                         "EstimatedValue": {
                             "@EstimateBasis": "Applicant Estimate",
-                            "@Value": 450000.00
+                            "@Value": 450000.0
                         },
                         "FinancialAsset": {
                             "@Description": "Rest",
@@ -1526,7 +1526,7 @@
                             "@Proportions": "Specified",
                             "Owner": [
                                 {
-                                    "@Percent": 100.00,
+                                    "@Percent": 100.0,
                                     "@x_Party": "Family_5163095"
                                 }
                             ]
@@ -1539,7 +1539,7 @@
                         "@UniqueID": "FinancialInfo_7846735",
                         "EstimatedValue": {
                             "@EstimateBasis": "Applicant Estimate",
-                            "@Value": 600000.00
+                            "@Value": 600000.0
                         },
                         "OtherAsset": {
                             "@Description": "",
@@ -1549,7 +1549,7 @@
                             "@Proportions": "Specified",
                             "Owner": [
                                 {
-                                    "@Percent": 100.00,
+                                    "@Percent": 100.0,
                                     "@x_Party": "Family_5163095"
                                 }
                             ]
@@ -1618,7 +1618,7 @@
                                     },
                                     "BusinessIncomePrevious": {
                                         "@EndDate": "2016-07-05",
-                                        "@ProfitBeforeTax": 100000.00,
+                                        "@ProfitBeforeTax": 100000.0,
                                         "@StartDate": "2009-04-04"
                                     },
                                     "Duration": {
@@ -1643,16 +1643,16 @@
                                         "@Units": "Months"
                                     },
                                     "Income": {
-                                        "@BonusAmount": 20000.00,
+                                        "@BonusAmount": 20000.0,
                                         "@BonusFrequency": "Yearly",
-                                        "@CarAllowanceAmount": 1600.00,
+                                        "@CarAllowanceAmount": 1600.0,
                                         "@CarAllowanceFrequency": "Yearly",
-                                        "@CommissionAmount": 1000.00,
+                                        "@CommissionAmount": 1000.0,
                                         "@CommissionFrequency": "Monthly",
-                                        "@GrossRegularOvertimeAmount": 2000.00,
+                                        "@GrossRegularOvertimeAmount": 2000.0,
                                         "@GrossRegularOvertimeAmountConditionOfEmployment": "No",
                                         "@GrossRegularOvertimeFrequency": "Monthly",
-                                        "@GrossSalaryAmount": 60000.00,
+                                        "@GrossSalaryAmount": 60000.0,
                                         "@GrossSalaryFrequency": "Yearly",
                                         "@WorkAllowanceAmountConditionOfEmployment": "No"
                                     }
@@ -1754,13 +1754,13 @@
                         ],
                         "EstimatedValue": {
                             "@EstimateBasis": "Applicant Estimate",
-                            "@Value": 2000000.00
+                            "@Value": 2000000.0
                         },
                         "PercentOwned": {
                             "@Proportions": "Specified",
                             "Owner": [
                                 {
-                                    "@Percent": 100.00,
+                                    "@Percent": 100.0,
                                     "@x_Party": "Family_5163095"
                                 }
                             ]
@@ -1797,13 +1797,13 @@
                         ],
                         "EstimatedValue": {
                             "@EstimateBasis": "Applicant Estimate",
-                            "@Value": 3000000.00
+                            "@Value": 3000000.0
                         },
                         "PercentOwned": {
                             "@Proportions": "Specified",
                             "Owner": [
                                 {
-                                    "@Percent": 100.00,
+                                    "@Percent": 100.0,
                                     "@x_Party": "Family_5163095"
                                 }
                             ]
@@ -1934,7 +1934,7 @@
                         "@Surname": "Sims",
                         "@UniqueID": "Family_4337445",
                         "Contact": {
-                            "@Email": "chris.sims@nodifi.com.au",
+                            "@Email": "chris.sims@nodifi.test",
                             "@x_Address": "Address_3247730",
                             "Fax": {},
                             "Mobile": {
@@ -2019,9 +2019,7 @@
         "Publisher": {
             "@LIXICode": "LMKLO1"
         },
-        "Recipient": [
-            {}
-        ],
+        "Recipient": [{}],
         "SchemaVersion": {
             "@LIXITransactionType": "CAL",
             "@LIXIVersion": "2.6.35"
