@@ -29,14 +29,11 @@ jobs:
           cp .env.example .env
           composer install --no-progress --prefer-dist --optimize-autoloader
 
-      - name: Setup SSH keys
-        uses: webfactory/ssh-agent@v0.6.0
-        with:
-          ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY}}
-
       - name: Deploy
         run: |
           cp .github/ssh_config ~/.ssh/config
+          echo ${{secrets.SSH_PRIVATE_KEY}}  >> ~/.ssh/id_ed25519
+          ssh-agent -s
           chmod 600 ~/.ssh/config
           cd nodifidb
           ./vendor/bin/envoy run deploy --env=stg
