@@ -19,72 +19,6 @@ class PurchaseTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_create_a_purchase_resource()
-    {
-        /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->create();
-
-        $this
-            ->withResourceType('purchases')
-            ->doCreate([
-                'type' => 'purchases',
-                'attributes' => [
-                    'purchase_known' => 'Yes',
-                    'purchase_price' => 686.0,
-                    'cash_deposit' => 26073.63,
-                    'trade_in_amount' => 1183165.64,
-                    'trade_in_description' => 'Aut porro aut optio inventore suscipit quas.',
-                    'payout_amount' => 214599307.26,
-                    'payout_to' => 'some',
-                    'required_loan_amount' => 856.2775881,
-                    'description' => 'Dolores fugiat quo quisquam neque.',
-                    'condition' => 'New',
-                    'year_of_manufacture' => '1987',
-                    'make' => 'Ford',
-                    'make_code' => 'FOR',
-                    'model' => 'Focus',
-                    'model_code' => 'A',
-                    'variant' => 'Sport',
-                    'variant_code' => 'Code',
-                    'vin' => 'commodi',
-                    'hin' => 'assumenda',
-                    'serial_number' => '5570239261497',
-                    'engine_number' => '86473811',
-                    'registration_number' => '0799410417637',
-                    'registration_state' => 'Northern Territory',
-                    'nvic' => '05062621',
-                    'transmission' => 'sit',
-                    'fuel_type' => 'nisi',
-                    'body_type' => 'rerum',
-                    'colour' => 'green',
-                    'odometer' => 7,
-                    'hours' => 2,
-                    'vendor_known' => 'No',
-                    'vendor_name' => 'libero',
-                    'vendor_phone' => '+17162001788',
-                    'build_date' => '2022-11-22',
-                    'compliance_date' => '2022-11-22',
-                ],
-                'relationships' => [
-                    'application' => [
-                        'data' => [
-                            'type' => 'applications',
-                            'id' => (string) $application->getKey(),
-                        ],
-                    ],
-                    'kind' => [
-                        'data' => [
-                            'type' => 'kinds',
-                            'id' => '13-18',
-                        ],
-                    ],
-                ],
-            ])
-            ->assertStatus(201)
-            ->assertJsonSchema('schemas/purchase.show.json');
-    }
-
-    /** @test */
     public function it_can_list_purchase_resource()
     {
         $purchase = FactoryHelpers::factory('purchases')->state('with-application')->create();
@@ -111,74 +45,86 @@ class PurchaseTest extends TenantedTestCase
             ->assertJsonSchema('schemas/purchase.show.json');
     }
 
-    /** @test */
-    public function it_can_update_purchase_resource()
+    /**
+     * @test
+     * @dataProvider purchaseKnownDataProvider
+     */
+    public function it_sets_valid_purchase_known_enum_values(string $purchaseKnown)
     {
-        $purchase = FactoryHelpers::factory('purchases')->state('with-application')->create();
+        /** @var \App\Models\Application\Purchase */
+        $purchase = FactoryHelpers::factory('purchases')->state('with-application')->create([
+            'purchase_known' => $purchaseKnown
+        ]);
 
         $this
             ->withResourceType('purchases')
-            ->doUpdate([
-                'type' => 'purchases',
-                'id' => (string) $purchase->getKey(),
-                'attributes' => [
-                    'purchase_known' => 'Yes',
-                    'purchase_price' => 686.0,
-                    'cash_deposit' => 26073.63,
-                    'trade_in_amount' => 1183165.64,
-                    'trade_in_description' => 'Aut porro aut optio inventore suscipit quas.',
-                    'payout_amount' => 214599307.26,
-                    'payout_to' => 'some',
-                    'required_loan_amount' => 856.2775881,
-                    'description' => 'Dolores fugiat quo quisquam neque.',
-                    'condition' => 'New',
-                    'year_of_manufacture' => '1987',
-                    'make' => 'Ford',
-                    'make_code' => 'FOR',
-                    'model' => 'Focus',
-                    'model_code' => 'A',
-                    'variant' => 'Sport',
-                    'variant_code' => 'Code',
-                    'vin' => 'commodi',
-                    'hin' => 'assumenda',
-                    'serial_number' => '5570239261497',
-                    'engine_number' => '86473811',
-                    'registration_number' => '0799410417637',
-                    'registration_state' => 'Northern Territory',
-                    'nvic' => '05062621',
-                    'transmission' => 'sit',
-                    'fuel_type' => 'nisi',
-                    'body_type' => 'rerum',
-                    'colour' => 'green',
-                    'odometer' => 7,
-                    'hours' => 2,
-                    'vendor_known' => 'No',
-                    'vendor_name' => 'libero',
-                    'vendor_phone' => '+17162001788',
-                    'build_date' => '2022-11-22',
-                    'compliance_date' => '2022-11-22',
-                ],
-                'relationships' => [
-                    'kind' => [
-                        'data' => [
-                            'type' => 'kinds',
-                            'id' => '13-18',
-                        ],
-                    ],
-                ],
-            ])
+            ->doRead($purchase->getKey())
             ->assertOk()
+            ->assertFetchedOne($purchase)
             ->assertJsonSchema('schemas/purchase.show.json');
     }
 
-    /** @test */
-    public function it_can_delete_any_purchase()
+    public function purchaseKnownDataProvider(): iterable
     {
-        $purchase = FactoryHelpers::factory('purchases')->state('with-application')->create();
+        yield 'Yes' => ['Yes'];
+        yield 'No' => ['No'];
+    }
+
+    /**
+     * @test
+     * @dataProvider conditionDataProvider
+     */
+    public function it_sets_valid_condition_enum_values(string $condition)
+    {
+        /** @var \App\Models\Application\Purchase */
+        $purchase = FactoryHelpers::factory('purchases')->state('with-application')->create([
+            'condition' => $condition
+        ]);
 
         $this
             ->withResourceType('purchases')
-            ->doDelete($purchase->getKey())
-            ->assertStatus(204);
+            ->doRead($purchase->getKey())
+            ->assertOk()
+            ->assertFetchedOne($purchase)
+            ->assertJsonSchema('schemas/purchase.show.json');
+    }
+
+    public function conditionDataProvider(): iterable
+    {
+        yield 'New' => ['New'];
+        yield 'Demo' => ['Demo'];
+        yield 'Used' => ['Used'];
+    }
+
+    /**
+     * @test
+     * @dataProvider registrationStateDataProvider
+     */
+    public function it_sets_valid_registration_state_enum_values(string $registrationState)
+    {
+        /** @var \App\Models\Application\Purchase */
+        $purchase = FactoryHelpers::factory('purchases')->state('with-application')->create([
+            'registration_state' => $registrationState
+        ]);
+
+        $this
+            ->withResourceType('purchases')
+            ->doRead($purchase->getKey())
+            ->assertOk()
+            ->assertFetchedOne($purchase)
+            ->assertJsonSchema('schemas/purchase.show.json');
+    }
+
+    public function registrationStateDataProvider(): iterable
+    {
+        yield 'Australian Capital Territory' => ['Australian Capital Territory'];
+        yield 'New South Wales' => ['New South Wales'];
+        yield 'Northern Territory' => ['Northern Territory'];
+        yield 'Queensland' => ['Queensland'];
+        yield 'South Australia' => ['South Australia'];
+        yield 'Tasmania' => ['Tasmania'];
+        yield 'Victoria' => ['Victoria'];
+        yield 'Western Australia' => ['Western Australia'];
+        yield 'Outside Australia' => ['Outside Australia'];
     }
 }

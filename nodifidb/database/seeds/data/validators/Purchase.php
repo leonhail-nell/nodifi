@@ -1628,4 +1628,28 @@ return [
             'rule' => 'date',
         ],
     ],
+    [
+        'id' => '118',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '9-32', // compliance_date
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'date_format:Y-m-d',
+        ],
+    ],
+    [
+        'id' => '119',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '9-31', // build_date
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'date_format:Y-m-d',
+        ],
+    ],
 ];
