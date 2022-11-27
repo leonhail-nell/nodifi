@@ -37,10 +37,7 @@ jobs:
           eval `ssh-agent -s`
           ssh-add - <<< "${{secrets.SSH_PRIVATE_KEY}}"
           ssh-add -l
-          ssh-keyscan bastion.access.nodifi-anchorbuild.com
-          ssh-keyscan primary1.stg.nodifi-anchorbuild.com
-          ssh-keyscan proxy1.stg.nodifi-anchorbuild.com
-          ssh-keyscan admin1.stg.nodifi-anchorbuild.com
+          ssh-keyscan bastion.access.nodifi-anchorbuild.com primary1.stg.nodifi-anchorbuild.com proxy1.stg.nodifi-anchorbuild.com admin1.stg.nodifi-anchorbuild.com
           cd nodifidb
           ./vendor/bin/envoy run deploy --env=stg
 
