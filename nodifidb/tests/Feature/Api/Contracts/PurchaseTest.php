@@ -53,7 +53,7 @@ class PurchaseTest extends TenantedTestCase
     {
         /** @var \App\Models\Application\Purchase */
         $purchase = FactoryHelpers::factory('purchases')->state('with-application')->create([
-            'purchase_known' => $purchaseKnown
+            'purchase_known' => $purchaseKnown,
         ]);
 
         $this
@@ -78,7 +78,7 @@ class PurchaseTest extends TenantedTestCase
     {
         /** @var \App\Models\Application\Purchase */
         $purchase = FactoryHelpers::factory('purchases')->state('with-application')->create([
-            'condition' => $condition
+            'condition' => $condition,
         ]);
 
         $this
@@ -104,7 +104,7 @@ class PurchaseTest extends TenantedTestCase
     {
         /** @var \App\Models\Application\Purchase */
         $purchase = FactoryHelpers::factory('purchases')->state('with-application')->create([
-            'registration_state' => $registrationState
+            'registration_state' => $registrationState,
         ]);
 
         $this
