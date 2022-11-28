@@ -31,8 +31,6 @@ jobs:
 
       - name: Deploy
         run: |
-          apt-get update
-          apt-get install ssh -y
           mkdir -p ~/.ssh
           cp .github/ssh_config ~/.ssh/config
           chmod 600 ~/.ssh/config
@@ -41,5 +39,5 @@ jobs:
           #          ssh-add -l
           #          ssh-keyscan bastion.access.nodifi-anchorbuild.com primary1.stg.nodifi-anchorbuild.com proxy1.stg.nodifi-anchorbuild.com admin1.stg.nodifi-anchorbuild.com
           #          cd nodifidb
-          ./vendor/bin/envoy run deploy --env=stg
+          ./vendor/bin/envoy run deploy --env=stg -vvv
 
