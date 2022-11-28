@@ -38,6 +38,6 @@ jobs:
           #          ssh-add - <<< "${{secrets.SSH_PRIVATE_KEY}}"
           #          ssh-add -l
           #          ssh-keyscan bastion.access.nodifi-anchorbuild.com primary1.stg.nodifi-anchorbuild.com proxy1.stg.nodifi-anchorbuild.com admin1.stg.nodifi-anchorbuild.com
-          #          cd nodifidb
+          cd nodifidb
           ./vendor/bin/envoy run deploy --env=stg -vvv
 
