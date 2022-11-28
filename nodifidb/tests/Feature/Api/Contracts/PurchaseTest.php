@@ -102,7 +102,6 @@ class PurchaseTest extends TenantedTestCase
             ->assertJsonSchema('schemas/purchase.show.json');
     }
 
-    
     public function purchaseKnownDataProvider(): iterable
     {
         yield 'Yes' => ['Yes'];
@@ -110,7 +109,6 @@ class PurchaseTest extends TenantedTestCase
         yield 'Null' => [null];
     }
 
-    
     public function conditionDataProvider(): iterable
     {
         yield 'New' => ['New'];
