@@ -7,9 +7,9 @@ namespace App\Nodifi\Enum\Values;
  * @method static self blue()
  * @method static self yellow()
  *
- * @method static self isGreen(int|string $value = null)
- * @method static self isBlue(int|string $value = null)
- * @method static self isYellow(int|string $value = null)
+ * @method static bool isGreen(int|string $value = null)
+ * @method static bool isBlue(int|string $value = null)
+ * @method static bool isYellow(int|string $value = null)
  */
 class MedicareColourOfCard extends Value
 {
