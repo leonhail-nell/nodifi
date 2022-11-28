@@ -33,11 +33,12 @@ jobs:
         run: |
           mkdir -p ~/.ssh
           cp .github/ssh_config ~/.ssh/config
-          chmod 600 ~/.ssh/config
+          cp .github/known_hosts ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/*
           eval `ssh-agent -s`
-          ssh-add - <<< "${{secrets.SSH_PRIVATE_KEY}}"
+          ssh-add -v - <<< "${{secrets.SSH_PRIVATE_KEY}}"
           ssh-add -l
-          #          ssh-keyscan bastion.access.nodifi-anchorbuild.com primary1.stg.nodifi-anchorbuild.com proxy1.stg.nodifi-anchorbuild.com admin1.stg.nodifi-anchorbuild.com
           cd nodifidb
           ./vendor/bin/envoy run deploy --env=stg -vvv
+
 
