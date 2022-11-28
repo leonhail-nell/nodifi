@@ -36,7 +36,7 @@ $factory->define(Person::class, function (Faker $faker) {
         'medicare_number' => $faker->ean13(),
         'medicare_expiry' => $faker->date('Y-m-d'),
         'medicare_colour_of_card' => $faker->randomElement(MedicareColourOfCard::toValues()),
-        'medicare_position_on_card' => 0,
+        'medicare_position_on_card' => 1,
         'drivers_licence_state' => State::southAustralia()->value,
         'drivers_licence_number' => $faker->ean8(),
         'drivers_licence_card_number' => $faker->isbn13(),

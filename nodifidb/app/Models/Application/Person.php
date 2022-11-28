@@ -2,10 +2,15 @@
 
 namespace App\Models\Application;
 
+use App\Models\Concerns\CastsEnums;
+use App\Nodifi\Enum\Values\Country;
+use App\Nodifi\Lixi\Enum\MedicareCardColour;
 use Illuminate\Database\Eloquent\Model;
 
 class Person extends Model
 {
+    use CastsEnums;
+
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'people_id';
 
@@ -149,6 +154,42 @@ class Person extends Model
     public function getCasts()
     {
         return $this->casts;
+    }
+
+    /**
+     * @param  \App\Nodifi\Enum\Values\MedicareCardColour|string|null  $medicareColourOfCard
+     *
+     * @throws \BadMethodCallException
+     */
+    public function setMedicareColourOfCardAttribute($medicareColourOfCard)
+    {
+        $this->attributes['medicare_colour_of_card'] = $this->setEnum(MedicareCardColour::class, $medicareColourOfCard);
+    }
+
+    /**
+     * @throws \BadMethodCallException
+     */
+    public function getMedicareColourOfCardAttribute(?string $medicareColourOfCard): ?MedicareCardColour
+    {
+        return $this->getEnum(MedicareCardColour::class, $medicareColourOfCard);
+    }
+
+    /**
+     * @param  \App\Nodifi\Enum\Values\Country|string|null  $country
+     *
+     * @throws \BadMethodCallException
+     */
+    public function setPassportCountryOfIssueAttribute($country)
+    {
+        $this->attributes['passport_country_of_issue'] = $this->setEnum(Country::class, $country);
+    }
+
+    /**
+     * @throws \BadMethodCallException
+     */
+    public function getPassportCountryOfIssueAttribute(?string $passportCountryOfIssue): ?Country
+    {
+        return $this->getEnum(Country::class, $passportCountryOfIssue);
     }
 
     /**

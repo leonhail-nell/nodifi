@@ -51,10 +51,38 @@ class PersonTest extends TenantedTestCase
             ->assertJsonSchema('schemas/person.show.json');
     }
 
+    /**
+     * @test
+     * @dataProvider validCountriesDataProvider
+     */
+    public function it_sets_valid_passport_country_of_issue_enum_values(?string $country)
+    {
+        /* @var \App\Models\Application\Person $people */
+        $people = FactoryHelpers::factory('people')->create([
+            'passport_country_of_issue' => $country,
+        ]);
+
+        $this
+            ->withResourceType('people')
+            ->doRead($people->getKey())
+            ->assertOk()
+            ->assertFetchedOne($people)
+            ->assertJsonSchema('schemas/person.show.json');
+    }
+
     public function medicareColourOfCardProvider(): iterable
     {
         yield 'Green' => ['Green'];
         yield 'Blue' => ['Blue'];
         yield 'Yellow' => ['Yellow'];
+        yield 'Null' => [null];
+    }
+
+    public function validCountriesDataProvider(): iterable
+    {
+        yield 'Australia' => ['Australia'];
+        yield 'New Zealand' => ['New Zealand'];
+        yield 'South Korea' => ['South Korea'];
+        yield 'Null' => [null];
     }
 }

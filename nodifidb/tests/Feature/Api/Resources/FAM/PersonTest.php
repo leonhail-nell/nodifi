@@ -158,7 +158,7 @@ class PersonTest extends TenantedTestCase
 
     /**
      * @test
-     * @dataProvider valideCountriesDataProvider
+     * @dataProvider validCountriesDataProvider
      */
     public function it_will_check_the_valid_country_enum_values(?string $country, int $status)
     {
@@ -242,13 +242,14 @@ class PersonTest extends TenantedTestCase
         yield 'Yellow' => ['Yellow'];
     }
 
-    public function valideCountriesDataProvider()
+    public function validCountriesDataProvider()
     {
         return [
             'Australia' => ['Australia', 201],
             'Indonesia' => ['Indonesia', 201],
             'Philippines' => ['Philippines', 201],
             'South Korea' => ['South Korea', 201],
+            'Null' => [null, 201],
             'Invalid' => ['Invalid', 422],
         ];
     }

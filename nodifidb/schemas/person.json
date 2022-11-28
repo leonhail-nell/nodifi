@@ -15,6 +15,9 @@
       "format": "int64",
       "example": "1"
     },
+    "relationships": {
+      "type": "object"
+    },
     "attributes": {
       "type": "object",
       "additionalProperties": false,
@@ -61,7 +64,8 @@
             "Separated",
             "Divorced",
             "Widowed",
-            "Other"
+            "Other",
+            null
           ],
           "example": "DeFacto",
           "maxLength": 255
@@ -185,7 +189,8 @@
           "enum": [
             "Green",
             "Blue",
-            "Yellow"
+            "Yellow",
+            null
           ]
         },
         "medicare-position-on-card": {
@@ -218,7 +223,8 @@
             "Tasmania",
             "Victoria",
             "Western Australia",
-            "Outside Australia"
+            "Outside Australia",
+            "Null"
           ],
           "example": "South Australia"
         },
@@ -292,7 +298,8 @@
             "No Infringements",
             "Paid Infringements",
             "Unpaid Infringements",
-            "Unsure"
+            "Unsure",
+            null
           ]
         },
         "comprehensive-credit-score": {
@@ -443,7 +450,8 @@
             "956",
             "976",
             "977",
-            "988"
+            "988",
+            "Null"
           ],
           "maxLength": 255,
           "example": "010"
@@ -456,9 +464,21 @@
           "enum": [
             "auNzCitizen",
             "auPermanentResident",
-            "onVisa"
+            "onVisa",
+            null
           ],
           "example": "onVisa"
+        },
+        "lender-plenti-forsee-repayment": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "enum": [
+            1,
+            0
+          ],
+          "example": 1
         },
         "lender-society-one-visa-status": {
           "type": [
@@ -471,7 +491,8 @@
             "Permanent Resident",
             "Student Visa",
             "Working Visa",
-            "Other"
+            "Other",
+            null
           ],
           "example": "Australian Citizen"
         },
@@ -486,22 +507,8 @@
           "pattern": "\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}",
           "example": "2022-11-21 23:56:34",
           "readOnly": true
-        },
-        "lender-plenti-forsee-repayment": {
-          "type": [
-            "integer",
-            "null"
-          ],
-          "enum": [
-            1,
-            0
-          ],
-          "example": 1
         }
       }
-    },
-    "relationships": {
-      "type": "object"
     }
   },
   "required": [
