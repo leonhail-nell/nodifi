@@ -49,7 +49,7 @@ class PurchaseTest extends TenantedTestCase
      * @test
      * @dataProvider purchaseKnownDataProvider
      */
-    public function it_sets_valid_purchase_known_enum_values(string $purchaseKnown)
+    public function it_sets_valid_purchase_known_enum_values(?string $purchaseKnown)
     {
         /** @var \App\Models\Application\Purchase */
         $purchase = FactoryHelpers::factory('purchases')->state('with-application')->create([
@@ -64,17 +64,11 @@ class PurchaseTest extends TenantedTestCase
             ->assertJsonSchema('schemas/purchase.show.json');
     }
 
-    public function purchaseKnownDataProvider(): iterable
-    {
-        yield 'Yes' => ['Yes'];
-        yield 'No' => ['No'];
-    }
-
     /**
      * @test
      * @dataProvider conditionDataProvider
      */
-    public function it_sets_valid_condition_enum_values(string $condition)
+    public function it_sets_valid_condition_enum_values(?string $condition)
     {
         /** @var \App\Models\Application\Purchase */
         $purchase = FactoryHelpers::factory('purchases')->state('with-application')->create([
@@ -89,18 +83,11 @@ class PurchaseTest extends TenantedTestCase
             ->assertJsonSchema('schemas/purchase.show.json');
     }
 
-    public function conditionDataProvider(): iterable
-    {
-        yield 'New' => ['New'];
-        yield 'Demo' => ['Demo'];
-        yield 'Used' => ['Used'];
-    }
-
     /**
      * @test
      * @dataProvider registrationStateDataProvider
      */
-    public function it_sets_valid_registration_state_enum_values(string $registrationState)
+    public function it_sets_valid_registration_state_enum_values(?string $registrationState)
     {
         /** @var \App\Models\Application\Purchase */
         $purchase = FactoryHelpers::factory('purchases')->state('with-application')->create([
@@ -115,6 +102,23 @@ class PurchaseTest extends TenantedTestCase
             ->assertJsonSchema('schemas/purchase.show.json');
     }
 
+    
+    public function purchaseKnownDataProvider(): iterable
+    {
+        yield 'Yes' => ['Yes'];
+        yield 'No' => ['No'];
+        yield 'Null' => [null];
+    }
+
+    
+    public function conditionDataProvider(): iterable
+    {
+        yield 'New' => ['New'];
+        yield 'Demo' => ['Demo'];
+        yield 'Used' => ['Used'];
+        yield 'Null' => [null];
+    }
+
     public function registrationStateDataProvider(): iterable
     {
         yield 'Australian Capital Territory' => ['Australian Capital Territory'];
@@ -126,5 +130,6 @@ class PurchaseTest extends TenantedTestCase
         yield 'Victoria' => ['Victoria'];
         yield 'Western Australia' => ['Western Australia'];
         yield 'Outside Australia' => ['Outside Australia'];
+        yield 'Null' => [null];
     }
 }

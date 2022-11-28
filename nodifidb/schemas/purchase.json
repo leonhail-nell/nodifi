@@ -87,7 +87,8 @@
           ],
           "enum": [
             "Yes",
-            "No"
+            "No",
+            null
           ]
         },
         "purchase-price": {
@@ -150,7 +151,8 @@
           "enum": [
             "New",
             "Demo",
-            "Used"
+            "Used",
+            null
           ]
         },
         "year-of-manufacture": {
@@ -167,7 +169,10 @@
           "maxLength": 255
         },
         "make-code": {
-          "type": "string"
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "model": {
           "type": [
@@ -177,7 +182,10 @@
           "maxLength": 255
         },
         "model-code": {
-          "type": "string"
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "variant": {
           "type": [
@@ -187,7 +195,10 @@
           "maxLength": 128
         },
         "variant-code": {
-          "type": "string"
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "vin": {
           "type": [
@@ -197,7 +208,10 @@
           "maxLength": 17
         },
         "hin": {
-          "type": "string",
+          "type": [
+            "string",
+            "null"
+          ],
           "maxLength": 14
         },
         "serial-number": {
@@ -235,7 +249,8 @@
             "Tasmania",
             "Victoria",
             "Western Australia",
-            "Outside Australia"
+            "Outside Australia",
+            null
           ],
           "maxLength": 255
         },
@@ -287,10 +302,16 @@
           ]
         },
         "created-at": {
-          "type": "string"
+          "type": "string",
+          "pattern": "\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}",
+          "example": "2025-05-05 23:59:59",
+          "readOnly": true
         },
         "updated-at": {
-          "type": "string"
+          "type": "string",
+          "pattern": "\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}",
+          "example": "2025-05-05 23:59:59",
+          "readOnly": true
         },
         "vendor-known": {
           "type": [
