@@ -1,0 +1,52 @@
+Host nodifi
+  Hostname bitbucket.org
+  IdentitiesOnly yes
+
+#
+# AWS environment
+#
+Host *.nodifi-anchorbuild.com
+  User deploy
+
+Host bastion.access.nodifi-anchorbuild.com
+  ControlMaster auto
+  ControlPersist 10m
+
+Host !bastion.access.nodifi-anchorbuild.com *.nodifi-anchorbuild.com
+  ForwardAgent yes
+  ProxyJump bastion.access.nodifi-anchorbuild.com
+
+Host *.aws.*
+  CanonicalizeHostname yes
+
+#
+# Staging
+#
+Host stg.aws.primary1
+  HostName primary1.stg.nodifi-anchorbuild.com
+
+Host stg.aws.proxy1
+  HostName proxy1.stg.nodifi-anchorbuild.com
+
+Host stg.aws.admin1
+  Hostname admin1.stg.nodifi-anchorbuild.com
+
+#
+# Production
+#
+Host prod.aws.primary1
+  HostName primary1.prod.nodifi-anchorbuild.com
+
+Host prod.aws.primary2
+  HostName primary2.prod.nodifi-anchorbuild.com
+
+Host prod.aws.proxy1
+  HostName proxy1.prod.nodifi-anchorbuild.com
+
+Host prod.aws.proxy2
+  HostName proxy2.prod.nodifi-anchorbuild.com
+
+Host prod.aws.admin1
+  HostName admin1.prod.nodifi-anchorbuild.com
+
+
