@@ -77,7 +77,7 @@ class OtherIncomeTest extends TenantedTestCase
 
         $this->assertSame(
             ['Other Income'],
-            collect($response->json('data.0.facets'))->pluck('loan-type')->unique()->toArray()
+            collect($response->json('data.0.facets.consumer'))->pluck('loan-type')->unique()->toArray()
         );
     }
 
@@ -100,6 +100,8 @@ class OtherIncomeTest extends TenantedTestCase
                 'appendix' => 'other-income',
             ]))
             ->assertOk();
+
+        $this->assertMatchesJsonSnapshot($response->json());
 
         $this->assertTrue(
             collect($response->json('data'))->where('name', $omitted->name)->isEmpty()

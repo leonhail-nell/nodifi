@@ -63,12 +63,13 @@ class LowDocParserTest extends TestCase
         $this->assertMatchesJsonSnapshot(
             $lender
                 ->facets
-                ->map(fn (LenderFacet $lender) => [
-                    $lender->applicant_type,
-                    $lender->loan_type,
-                    $lender->type,
-                    $lender->label,
-                    $lender->summary,
+                ->map(fn (LenderFacet $facet) => [
+                    $facet->applicant_type,
+                    $facet->loan_type,
+                    $facet->name,
+                    $facet->type,
+                    $facet->label,
+                    $facet->summary,
                 ])
                 ->toArray()
         );

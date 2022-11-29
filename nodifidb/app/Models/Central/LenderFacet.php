@@ -9,6 +9,10 @@ use Illuminate\Support\Arr;
 
 class LenderFacet extends Model
 {
+    public const APPLICANT_COMMERCIAL = 'Commercial';
+
+    public const APPLICANT_CONSUMER = 'Consumer';
+
     /** @var string[] */
     public const APPENDIX_TYPES = [
         'Low Doc',
@@ -42,5 +46,15 @@ class LenderFacet extends Model
                 Arr::wrap($appendices),
                 fn ($appendix) => in_array($appendix, self::APPENDIX_TYPES)
             ));
+    }
+
+    public function isCommercial(): bool
+    {
+        return $this->applicant_type === static::APPLICANT_COMMERCIAL;
+    }
+
+    public function isConsumer(): bool
+    {
+        return $this->applicant_type === static::APPLICANT_CONSUMER;
     }
 }

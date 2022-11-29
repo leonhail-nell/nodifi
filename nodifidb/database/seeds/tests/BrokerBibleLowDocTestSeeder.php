@@ -22,33 +22,39 @@ class BrokerBibleLowDocTestSeeder extends Seeder
 
         $lender->facets()->createMany([
             [
+                'applicant_type' => 'Consumer',
                 'type' => 'age-of-vehicle',
                 'label' => '20 Years',
                 'summary' => '20 years is an old car',
             ],
             [
+                'applicant_type' => 'Consumer',
                 'loan_type' => 'Low Doc',
                 'type' => 'abn-length',
                 'label' => '2 Years',
                 'summary' => 'Applicant must have held their ABN for at least 2 years to be eligble for Low Doc applications',
             ],
             [
+                'applicant_type' => 'Consumer',
                 'type' => 'asset-types',
                 'label' => 'Cars',
                 'summary' => null,
             ],
             [
+                'applicant_type' => 'Consumer',
                 'loan_type' => 'Low Doc',
                 'type' => 'max-vehicle-age',
                 'label' => '15 Years',
                 'summary' => 'Vehicle must be under 15 years of age and the end of the loan term',
             ],
             [
+                'applicant_type' => 'Consumer',
                 'type' => 'payment-frequency',
                 'label' => 'Monthly',
                 'summary' => 'Or fortnightly, you choose',
             ],
             [
+                'applicant_type' => 'Consumer',
                 'loan_type' => 'Low Doc',
                 'type' => 'defaults',
                 'label' => 'No',

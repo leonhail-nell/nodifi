@@ -22,16 +22,22 @@ class PrimeLenderTestSeeder extends Seeder
 
         $lender->facets()->createMany([
             [
+                'applicant_type' => 'Consumer',
+                'name' => 'Age of vehicle',
                 'type' => 'age-of-vehicle',
                 'label' => '20 Years',
                 'summary' => '20 years is an old car',
             ],
             [
+                'applicant_type' => 'Consumer',
+                'name' => 'Asset types',
                 'type' => 'asset-types',
                 'label' => 'Cars',
                 'summary' => null,
             ],
             [
+                'applicant_type' => 'Consumer',
+                'name' => 'Payment frequency',
                 'type' => 'payment-frequency',
                 'label' => 'Monthly',
                 'summary' => 'Or fortnightly, you choose',

@@ -2,6 +2,7 @@
     [
         "Consumer",
         "Secured",
+        "Age of Vehicle",
         "age-of-vehicle",
         "20 Years",
         "12 Years end of Term (Bike)\n\n20 Years end of term (Boat)"
@@ -9,6 +10,7 @@
     [
         "Consumer",
         "Secured",
+        "Asset Types",
         "asset-types",
         "Other Vehicles\nWatercraft",
         "Boats, Bike, Jetskis"
@@ -16,6 +18,7 @@
     [
         "Consumer",
         "Secured",
+        "Balloon",
         "balloon",
         "Yes",
         "Balloons are available on a 24-60 month loan term. \nMotorcycle:\n24M - 45%, 36M - 40%, 48M - 35%, 60M - 25%"
@@ -23,6 +26,7 @@
     [
         "Consumer",
         "Secured",
+        "Bank Statement Conduct",
         "bank-statement-conduct",
         "Clean",
         "CLEAN"
@@ -30,6 +34,7 @@
     [
         "Consumer",
         "Secured",
+        "Bankruptcy (Full and Part 9)",
         "bankruptcy-full-and-part-9",
         "Yes",
         "Day 1 Discharged - 50% deposit Will not check Bankruptcy register"
@@ -37,6 +42,7 @@
     [
         "Consumer",
         "Secured",
+        "Centrelink Only",
         "centrelink-only",
         "No",
         null
@@ -44,6 +50,7 @@
     [
         "Consumer",
         "Secured",
+        "Certificate of Currency",
         "certificate-of-currency",
         null,
         "AMMF or Australian Motorcycle and Marine Finance"
@@ -51,6 +58,7 @@
     [
         "Consumer",
         "Secured",
+        "Court Actions",
         "court-actions",
         "Yes",
         "must be paid - see Paid Defaults"
@@ -58,6 +66,7 @@
     [
         "Consumer",
         "Secured",
+        "Credit Enquiries",
         "credit-enquiries",
         "Maximum 10",
         "Will require reasons if enquiries are excessive"
@@ -65,6 +74,7 @@
     [
         "Consumer",
         "Secured",
+        "Credit Score",
         "credit-score",
         "400+",
         "Prime Plus 800+\n\nPrime 600-799\n\nStandard 400-599"
@@ -72,6 +82,7 @@
     [
         "Consumer",
         "Secured",
+        "Defaults",
         "defaults",
         "Paid Only",
         "Paid Defaults ONLY\n\nCase by case with 20% deposit (unless asset backed then no deposit)"
@@ -79,6 +90,7 @@
     [
         "Consumer",
         "Secured",
+        "Employment",
         "employment",
         "\u2022Full time employed 1 Month\n\u2022Part time employed 1 Month\n\u2022casually employed 6 Months",
         "Full time - 1M\n\nPart time - 1M (min 20 hour week)\n\nCasual - 6M (min 20 hour week)"
@@ -86,6 +98,7 @@
     [
         "Consumer",
         "Secured",
+        "Income",
         "income",
         "Many",
         "Aged Pension\nBonus\/Commission\nCarers Allowance\nDepartment of Veteran's Affairs\nDisability Support Pension\nEnergy Supplement A&B\nFamily Tax A\nFamily Tax B\nIncome Protection\nOverseas Income\nOvertime\nPartnered Parenting Payment\nPension Supplement\nPharmaceutical Allowance\nRent Assistance\nRental Income\nSelf Funded Retirees\nSickness Allowance\nSingle Parenting Payment\nSuperannuation\nWidow Allowance\nWork Cover"
@@ -93,6 +106,7 @@
     [
         "Consumer",
         "Secured",
+        "Lend Amounts",
         "lend-amounts",
         "Min $1,500\nMax: $1,000,000",
         "$1,500 - No Limit"
@@ -100,6 +114,7 @@
     [
         "Consumer",
         "Secured",
+        "Loan Terms",
         "loan-terms",
         "Minimum 12\nMaximum 60",
         "12-60M"
@@ -107,6 +122,7 @@
     [
         "Consumer",
         "Secured",
+        "LTV\/LVR",
         "ltvlvr",
         "110%",
         "Accepts: \n\u2022 Up to 110% of Retail value"
@@ -114,6 +130,7 @@
     [
         "Consumer",
         "Secured",
+        "Negative Equity",
         "negative-equity",
         "Yes",
         "YES - Must fit within LVR"
@@ -121,6 +138,7 @@
     [
         "Consumer",
         "Secured",
+        "Pay Advance",
         "pay-advance",
         "Yes",
         "Case by case and with good reason will consider. If Reliance on Pay advance evident on banks, not likely."
@@ -128,6 +146,7 @@
     [
         "Consumer",
         "Secured",
+        "Pay Day Lender",
         "pay-day-lender",
         "No",
         "No Rule, need full explanation"
@@ -135,6 +154,7 @@
     [
         "Consumer",
         "Secured",
+        "Payment Frequency",
         "payment-frequency",
         "F \/ M",
         "Fortnightly\nMonthly"
@@ -142,6 +162,7 @@
     [
         "Consumer",
         "Secured",
+        "Payout Fees",
         "payout-fees",
         "$350",
         "$350 pro-rata, min $50"
@@ -149,6 +170,7 @@
     [
         "Consumer",
         "Secured",
+        "Private Sale",
         "private-sale",
         "Yes",
         "VERIMOTO"
@@ -156,6 +178,7 @@
     [
         "Consumer",
         "Secured",
+        "Refinance",
         "refinance",
         "Yes",
         "YES \n\nCase by case"
@@ -163,6 +186,7 @@
     [
         "Consumer",
         "Secured",
+        "Remote Location",
         "remote-location",
         "Urban",
         null
@@ -170,6 +194,7 @@
     [
         "Consumer",
         "Secured",
+        "Supplemental Income",
         "supplemental-income",
         "Yes",
         "Aged Pension, Bonuses, Commissions, Carers Allowance, Veterans Pension, DIsability Pension, Energy Suppliment, Family Tax A & B, GST, Income Protection, Overseas Income,  Overtime, Parenting Payment - Single & Partnered, Pension Suppliment, Pharmaceutical Allowance, Rent Assistance, Rental Income, Self funded Retiree, Sickness Allowance,  Superannuation Payments, Widow Allowance, Work Cover"
@@ -177,6 +202,7 @@
     [
         "Consumer",
         "Secured",
+        "Tiering",
         "tiering",
         "Tier 1\nTier 2\nTier 3",
         "Prime Plus\n\nPrime\n\nStandard"
@@ -184,6 +210,7 @@
     [
         "Consumer",
         "Secured",
+        "Upgrades",
         "upgrades",
         "Yes",
         "1 Tier Upgrade Only\n\n20% deposit or Good Credit Reference\n\nProof required upfront. WILL NOT BE ACCEPTED AFTER SUBMISSION"
@@ -191,6 +218,7 @@
     [
         "Consumer",
         "Secured",
+        "Visa's",
         "visas",
         "Skilled Visa Only",
         "457 - Loan term must expire prior to visa expiry"

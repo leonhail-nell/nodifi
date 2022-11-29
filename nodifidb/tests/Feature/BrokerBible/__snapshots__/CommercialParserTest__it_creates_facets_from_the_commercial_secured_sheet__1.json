@@ -2,6 +2,7 @@
     [
         "Commercial",
         "Secured",
+        "ABN \/ GST reg",
         "abn-gst-reg",
         "ABN Registration required\nGST Registration not required",
         "Day One ABN registered, length applicant has held the ABN"
@@ -9,6 +10,7 @@
     [
         "Commercial",
         "Secured",
+        "Age of Vehicle",
         "age-of-vehicle",
         "Cars: 20 Years\nOther Assets: 20 Years",
         "MV - max 15 years EOT\n\nPrimary - max 20 years EOT"
@@ -16,6 +18,7 @@
     [
         "Commercial",
         "Secured",
+        "Asset Types",
         "asset-types",
         "Equipment\nHeavy Vehicles\nLight Vehicles\nTrailers\nWatercraft",
         "Caravans, Cars, Bikes, Boats, Equipment, Trucks, Trailers"
@@ -23,6 +26,7 @@
     [
         "Commercial",
         "Secured",
+        "Balloon",
         "balloon",
         "Yes",
         "Chattel Mortgage \n\n36 months = 40%\n48months = 40%\n60months - 30%"
@@ -30,6 +34,7 @@
     [
         "Commercial",
         "Secured",
+        "Bankruptcy",
         "bankruptcy",
         "Discharged Bankruptcy",
         "Bankruptcy - Discharged 3 years (including part IX"
@@ -37,6 +42,7 @@
     [
         "Commercial",
         "Secured",
+        "Credit Enquiries",
         "credit-enquiries",
         "No limit",
         "No policy details for number of enquiries"
@@ -44,6 +50,7 @@
     [
         "Commercial",
         "Secured",
+        "Credit Score",
         "credit-score",
         "500+",
         "If ABN 2+ years - individual and company over 500 Veda 1.1 score for low-doc. Bank statements needed if between 600-700.\n\nIf ABN less than 2 years - individual and company over 500 veda 1.1 score."
@@ -51,6 +58,7 @@
     [
         "Commercial",
         "Secured",
+        "Credit Score Type",
         "credit-score-type",
         "Equifax Veda 1.1 score",
         null
@@ -58,6 +66,7 @@
     [
         "Commercial",
         "Secured",
+        "Defaults",
         "defaults",
         "Paid Non-Financial Only",
         "No financial defaults on file\n\nPaid Teclo and Utility considered up to $2500"
@@ -65,6 +74,7 @@
     [
         "Commercial",
         "Secured",
+        "Deposit",
         "deposit",
         "Yes",
         "Min 20% for non-property owners or less than 2 years ABN"
@@ -72,6 +82,7 @@
     [
         "Commercial",
         "Secured",
+        "Documents Required - FULL DOC",
         "documents-required-full-doc",
         "Stuff",
         "ID\nPrivacy\nRates notice within last 6 months\n\nBank statements needed if ABN less than 2 years, or if credit score between 600 and 700."
@@ -79,6 +90,7 @@
     [
         "Commercial",
         "Secured",
+        "Early Pay Out Fees",
         "early-pay-out-fees",
         "Yes",
         "30% of remaining interest and $250 admin fee"
@@ -86,6 +98,7 @@
     [
         "Commercial",
         "Secured",
+        "Grey Imports",
         "grey-imports",
         "No",
         "Grey Imports are not acceptable assets"
@@ -93,6 +106,7 @@
     [
         "Commercial",
         "Secured",
+        "Lend Amounts",
         "lend-amounts",
         "Min: $2,000\nMax: $150,000+",
         "Low Doc with  > 2 years of ABN: \nPrimary Assets $10,000 - $150,000\nSeconardy Assets - $2,000 - $150,000\nTertiary - $2,000 - $150,000\n\nFull Doc with > 2 Years of ABN: \n Primary Assets $1 - $150,000+\nSeconardy Assets - $1 - $150,000+\nTertiary - $1 - $150,000+\n\nFull Doc with < 2 years of ABN:\nPrimary Assets $10,000 - $150,000\nSeconardy Assets - N\/A\nTertiary - N\/A"
@@ -100,6 +114,7 @@
     [
         "Commercial",
         "Secured",
+        "Loan Terms",
         "loan-terms",
         "Min: 36 Months\nMax: 60 Months",
         "36 - 60 months"
@@ -107,6 +122,7 @@
     [
         "Commercial",
         "Secured",
+        "Low Doc Applications",
         "low-doc-applications",
         "Allowed",
         "Low-doc\n\nABN 5+ and GST 3+ - up to $125k (private sales - up to $65k for MV, and $90k primary)\n\nABN 2+ and GST 1+ - up to $85k (private sales $45k MV, and $65k primary)\n\nIndividual and Company equifax over 700 veda 1.1 score (if ABN over 2 years, and score is between 600 and 700, bank statements needed)"
@@ -114,6 +130,7 @@
     [
         "Commercial",
         "Secured",
+        "LTV\/LVR",
         "ltvlvr",
         "0%?",
         "No LVR listed in policy or online. Need to follow up"
@@ -121,6 +138,7 @@
     [
         "Commercial",
         "Secured",
+        "No Doc Applications",
         "no-doc-applications",
         "No",
         "Angle do not allow No Doc applications, all provided information needs to be verified"
@@ -128,6 +146,7 @@
     [
         "Commercial",
         "Secured",
+        "Private Sale Requirements",
         "private-sale-requirements",
         "Verimoto",
         "Vehicle must be VERIMOTO verified"
@@ -135,6 +154,7 @@
     [
         "Commercial",
         "Secured",
+        "Refinance",
         "refinance",
         "Yes",
         "Applicants must be ABN registered for 2 year and GST registered for 1 year"
@@ -142,6 +162,7 @@
     [
         "Commercial",
         "Secured",
+        "Repairable Write-Offs?",
         "repairable-write-offs",
         "No",
         "Repairable Write-Offs are not acceptable assets"
@@ -149,6 +170,7 @@
     [
         "Commercial",
         "Secured",
+        "Sale and BuyBack",
         "sale-and-buyback",
         "No",
         "Angle does not allow the assest to be bought back"
@@ -156,6 +178,7 @@
     [
         "Commercial",
         "Secured",
+        "Self Dec Policy",
         "self-dec-policy",
         "No",
         "Angle do not allow Self Dec applications, all provided information needs to be verified"
@@ -163,6 +186,7 @@
     [
         "Commercial",
         "Secured",
+        "Spousal Asset Backing",
         "spousal-asset-backing",
         "Yes",
         "Applicant is able to use Spousal Assets to assist with application approval"
@@ -170,6 +194,7 @@
     [
         "Commercial",
         "Secured",
+        "Start Up Policy",
         "start-up-policy",
         "Yes",
         "0-2 year ABN\u2019s must be in business for minimum 3 months, have 2 years industry experience and require 20% deposit"
@@ -177,6 +202,7 @@
     [
         "Commercial",
         "Secured",
+        "Warranties",
         "warranties",
         "No",
         "Warranties are not offered"

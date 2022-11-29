@@ -13,23 +13,29 @@
                 "Secured"
             ],
             "facets": {
-                "abn-length": {
-                    "applicant-type": null,
-                    "loan-type": "Low Doc",
-                    "label": "2 Years",
-                    "summary": "Applicant must have held their ABN for at least 2 years to be eligble for Low Doc applications"
-                },
-                "defaults": {
-                    "applicant-type": null,
-                    "loan-type": "Low Doc",
-                    "label": "No",
-                    "summary": "Applicant cannot have any defaults on file to be eligible for low doc loans"
-                },
-                "max-vehicle-age": {
-                    "applicant-type": null,
-                    "loan-type": "Low Doc",
-                    "label": "15 Years",
-                    "summary": "Vehicle must be under 15 years of age and the end of the loan term"
+                "commercial": [],
+                "consumer": {
+                    "abn-length": {
+                        "applicant-type": "Consumer",
+                        "loan-type": "Low Doc",
+                        "name": null,
+                        "label": "2 Years",
+                        "summary": "Applicant must have held their ABN for at least 2 years to be eligble for Low Doc applications"
+                    },
+                    "defaults": {
+                        "applicant-type": "Consumer",
+                        "loan-type": "Low Doc",
+                        "name": null,
+                        "label": "No",
+                        "summary": "Applicant cannot have any defaults on file to be eligible for low doc loans"
+                    },
+                    "max-vehicle-age": {
+                        "applicant-type": "Consumer",
+                        "loan-type": "Low Doc",
+                        "name": null,
+                        "label": "15 Years",
+                        "summary": "Vehicle must be under 15 years of age and the end of the loan term"
+                    }
                 }
             }
         }

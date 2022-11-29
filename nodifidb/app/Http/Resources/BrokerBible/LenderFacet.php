@@ -11,6 +11,7 @@ class LenderFacet extends JsonResource
         return [
             'applicant-type' => $this->applicant_type,
             'loan-type' => $this->loan_type,
+            'name' => $this->name,
             'label' => $this->label(),
             'summary' => $this->summary,
         ];

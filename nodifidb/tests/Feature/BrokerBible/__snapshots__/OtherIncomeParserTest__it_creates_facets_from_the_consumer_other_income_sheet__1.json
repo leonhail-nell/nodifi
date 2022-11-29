@@ -2,6 +2,7 @@
     [
         "Consumer",
         "Other Income",
+        "Age Pension",
         "age-pension",
         "Yes",
         "\u2022 80% of income received will be used"
@@ -9,6 +10,7 @@
     [
         "Consumer",
         "Other Income",
+        "AUS Study",
         "aus-study",
         "No",
         "\u2022 Not accepted as a form of Income"
@@ -16,6 +18,7 @@
     [
         "Consumer",
         "Other Income",
+        "Bonuses\/Commission",
         "bonusescommission",
         "Yes",
         "\u2022 Up to 100% (must be confirmed on ITR's"
@@ -23,6 +26,7 @@
     [
         "Consumer",
         "Other Income",
+        "Carers Allowance",
         "carers-allowance",
         "Yes",
         "\u2022 Up to 80% of Carers Allowance may be included"
@@ -30,6 +34,7 @@
     [
         "Consumer",
         "Other Income",
+        "Child Support in bank statements (private)",
         "child-support-in-bank-statements-private",
         "No",
         "\u2022 Private Child Support is not an accepted form of Income"
@@ -37,6 +42,7 @@
     [
         "Consumer",
         "Other Income",
+        "Child Support Through CSA",
         "child-support-through-csa",
         "No",
         "\u2022 Child Support is not an accepted form of Income"
@@ -44,6 +50,7 @@
     [
         "Consumer",
         "Other Income",
+        "Department of Veterans Affairs",
         "department-of-veterans-affairs",
         "Yes",
         "\u2022 Up to 80% of income from DVA may be considered"
@@ -51,6 +58,7 @@
     [
         "Consumer",
         "Other Income",
+        "Disability Support Pension",
         "disability-support-pension",
         "Yes",
         "\u2022 Up to 80% of the Disability Support Pension may be considered"
@@ -58,6 +66,7 @@
     [
         "Consumer",
         "Other Income",
+        "Energy Supplement A & B",
         "energy-supplement-a-b",
         "Yes",
         "\u2022 Up to a total 80% of Energy Supplement A and B may be considered"
@@ -65,6 +74,7 @@
     [
         "Consumer",
         "Other Income",
+        "Family Tax A",
         "family-tax-a",
         "Yes",
         "\u2022 Up to a total 80% of Family Tax Benefit Part A may be considered"
@@ -72,6 +82,7 @@
     [
         "Consumer",
         "Other Income",
+        "Family Tax B",
         "family-tax-b",
         "Yes",
         "\u2022 Up to a total 80% of Family Tax Benefit Part B may be considered"
@@ -79,6 +90,7 @@
     [
         "Consumer",
         "Other Income",
+        "Foster Care Payments",
         "foster-care-payments",
         "No",
         "\u2022 Not Accepted as a form of Income"
@@ -86,6 +98,7 @@
     [
         "Consumer",
         "Other Income",
+        "General Lender Income Notes",
         "general-lender-income-notes",
         null,
         null
@@ -93,6 +106,7 @@
     [
         "Consumer",
         "Other Income",
+        "Income Protection",
         "income-protection",
         "Yes",
         "\u2022 Up to 80% of income received may be used \n\n\u2022 Applicant must prove ongoing payments"
@@ -100,6 +114,7 @@
     [
         "Consumer",
         "Other Income",
+        "Income Support Bonus",
         "income-support-bonus",
         "No",
         "\u2022 Not Accepted as a form of Income"
@@ -107,6 +122,7 @@
     [
         "Consumer",
         "Other Income",
+        "Interest\/Dividends",
         "interestdividends",
         "No",
         "\u2022 Not Accepted as a form of Income"
@@ -114,6 +130,7 @@
     [
         "Consumer",
         "Other Income",
+        "Large Family Supplement",
         "large-family-supplement",
         "No",
         "\u2022 Only core FTB payments are included as income"
@@ -121,6 +138,7 @@
     [
         "Consumer",
         "Other Income",
+        "Maternity Leave",
         "maternity-leave",
         "No",
         "\u2022 Won't consider until applicant has returned to work."
@@ -128,6 +146,7 @@
     [
         "Consumer",
         "Other Income",
+        "Newborn Supplement",
         "newborn-supplement",
         "No",
         "\u2022 Not accepted as a form of Income"
@@ -135,6 +154,7 @@
     [
         "Consumer",
         "Other Income",
+        "Newstart",
         "newstart",
         "No",
         "\u2022 Not accepted as a form of Income"
@@ -142,6 +162,7 @@
     [
         "Consumer",
         "Other Income",
+        "Overseas Income",
         "overseas-income",
         "Yes",
         "\u2022 Up to 100% of overseas income may be accepted\n\n\u2022 Income must be paid into an Australian bank account"
@@ -149,6 +170,7 @@
     [
         "Consumer",
         "Other Income",
+        "Overseas Pension",
         "overseas-pension",
         "No",
         "\u2022 Not Accepted as a form of Income"
@@ -156,6 +178,7 @@
     [
         "Consumer",
         "Other Income",
+        "Overtime",
         "overtime",
         "Yes",
         "\u2022 Must be confirmed on Income Tax Receipts and consistently earnt"
@@ -163,6 +186,7 @@
     [
         "Consumer",
         "Other Income",
+        "Parental Leave",
         "parental-leave",
         "No",
         "\u2022 Not Accepted as a form of Income"
@@ -170,6 +194,7 @@
     [
         "Consumer",
         "Other Income",
+        "Partnered Parenting Payment",
         "partnered-parenting-payment",
         "Yes",
         "\u2022 Up to 80% of Partnered Parenting Payment may be included as income. \n\n\u2022 Applicant must prove ongoing payments"
@@ -177,6 +202,7 @@
     [
         "Consumer",
         "Other Income",
+        "Pension Supplement",
         "pension-supplement",
         "Yes",
         "\u2022 Up to 80% of income received may be used \n\n\u2022 Applicant must prove ongoing payments"
@@ -184,6 +210,7 @@
     [
         "Consumer",
         "Other Income",
+        "Pharmaceutical Allowance",
         "pharmaceutical-allowance",
         "Yes",
         "\u2022 Up to 80% of income received may be used \n\n\u2022 Applicant must prove ongoing payments"
@@ -191,6 +218,7 @@
     [
         "Consumer",
         "Other Income",
+        "Rent Assistance",
         "rent-assistance",
         "Yes",
         "\u2022 Up to 80% of income received may be used \n\n\u2022 Applicant must prove ongoing payments"
@@ -198,6 +226,7 @@
     [
         "Consumer",
         "Other Income",
+        "Rental Income (Investment Property)",
         "rental-income-investment-property",
         "Yes",
         "\u2022 Up to 80% of income received may be used \n\n\u2022 Applicant must prove ongoing payments"
@@ -205,6 +234,7 @@
     [
         "Consumer",
         "Other Income",
+        "Salary Sacrifice",
         "salary-sacrifice",
         "No",
         "\u2022 Not Accepted as a form of Income"
@@ -212,6 +242,7 @@
     [
         "Consumer",
         "Other Income",
+        "Self Funded Retirees",
         "self-funded-retirees",
         "Yes",
         "\u2022 80% of income received may be used \n\n\u2022 Must be confirmed on ITR's"
@@ -219,6 +250,7 @@
     [
         "Consumer",
         "Other Income",
+        "Sickness Allowance",
         "sickness-allowance",
         "Yes",
         "\u2022 Up to 80% of income received may be used \n\n\u2022 Applicant must prove ongoing payments"
@@ -226,6 +258,7 @@
     [
         "Consumer",
         "Other Income",
+        "Single Parenting Payment",
         "single-parenting-payment",
         "Yes",
         "\u2022 Up to 80% of income received may be used \n\n\u2022 Applicant must prove ongoing payments"
@@ -233,6 +266,7 @@
     [
         "Consumer",
         "Other Income",
+        "Superannuation Payments",
         "superannuation-payments",
         "Yes",
         "\u2022 Up to 80% of income received may be used \n\n\u2022 Applicant must prove ongoing payments"
@@ -240,6 +274,7 @@
     [
         "Consumer",
         "Other Income",
+        "Widow Allowance",
         "widow-allowance",
         "Yes",
         "\u2022 Up to 80% of income received may be used \n\n\u2022 Applicant must prove ongoing payments"
@@ -247,6 +282,7 @@
     [
         "Consumer",
         "Other Income",
+        "Workcover",
         "workcover",
         "Yes",
         "\u2022 Up to 80% of income received will be used \n\n\u2022 Applicant must prove ongoing payments and must continue past the end of loan"
@@ -254,6 +290,7 @@
     [
         "Consumer",
         "Other Income",
+        "Youth Allowance",
         "youth-allowance",
         "No",
         "\u2022 Not Accepted as a form of Income"

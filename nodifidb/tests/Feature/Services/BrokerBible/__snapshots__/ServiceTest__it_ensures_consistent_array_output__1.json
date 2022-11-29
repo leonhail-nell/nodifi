@@ -6,7 +6,10 @@
             "categories": [],
             "applicant-types": [],
             "loan-types": [],
-            "facets": []
+            "facets": {
+                "commercial": [],
+                "consumer": []
+            }
         }
     ]
 }

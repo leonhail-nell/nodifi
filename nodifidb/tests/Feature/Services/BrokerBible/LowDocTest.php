@@ -77,7 +77,7 @@ class LowDocTest extends TenantedTestCase
 
         $this->assertSame(
             ['Low Doc'],
-            collect($response->json('data.0.facets'))->pluck('loan-type')->unique()->toArray()
+            collect($response->json('data.0.facets.consumer'))->pluck('loan-type')->unique()->toArray()
         );
     }
 

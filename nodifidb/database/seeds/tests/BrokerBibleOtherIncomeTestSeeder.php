@@ -22,33 +22,39 @@ class BrokerBibleOtherIncomeTestSeeder extends Seeder
 
         $lender->facets()->createMany([
             [
+                'applicant_type' => 'Consumer',
                 'type' => 'age-of-vehicle',
                 'label' => '20 Years',
                 'summary' => '20 years is an old car',
             ],
             [
+                'applicant_type' => 'Consumer',
                 'loan_type' => 'Other Income',
                 'type' => 'general-lender-income-notes',
                 'label' => '',
                 'summary' => 'There is something to be said about this',
             ],
             [
+                'applicant_type' => 'Consumer',
                 'type' => 'asset-types',
                 'label' => 'Cars',
                 'summary' => null,
             ],
             [
+                'applicant_type' => 'Consumer',
                 'loan_type' => 'Other Income',
                 'type' => 'age-pension',
                 'label' => 'Yes',
                 'summary' => '80% of income received will be used',
             ],
             [
+                'applicant_type' => 'Consumer',
                 'type' => 'payment-frequency',
                 'label' => 'Monthly',
                 'summary' => 'Or fortnightly, you choose',
             ],
             [
+                'applicant_type' => 'Consumer',
                 'loan_type' => 'Other Income',
                 'type' => 'family-tax-a',
                 'label' => 'Yes',

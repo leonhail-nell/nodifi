@@ -14,9 +14,7 @@ class Lender extends JsonResource
             'categories' => collect($this->categories ?: [])->filter()->keys(),
             'applicant-types' => collect($this->applicant_types ?: [])->sort()->values(),
             'loan-types' => collect($this->loan_types ?: [])->sort()->values(),
-            'facets' => LenderFacet::collection(
-                $this->whenLoaded('facets')->keyBy->type ?? []
-            ),
+            'facets' => $this->whenLoaded('facets', Facets::make($this->facets)),
         ];
     }
 }

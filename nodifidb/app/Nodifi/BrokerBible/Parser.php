@@ -29,6 +29,8 @@ abstract class Parser
 
     public const COMMERCIAL_LOW_DOC = 'commercial-low-doc';
 
+    protected Collection $headers;
+
     protected static array $parsers = [
         self::CONSUMER_SECURED => SecuredConsumer::class,
         self::CONSUMER_UNSECURED => UnsecuredConsumer::class,
@@ -77,9 +79,15 @@ abstract class Parser
     public function getHeaders(): Collection
     {
         return collect($this->records->shift())
-            ->map(fn ($value) => Str::slug(trim($value)))
+            ->map(fn ($value) => [
+                'slug' => Str::slug(trim($value)),
+                'label' => trim($value),
+            ])
             ->pipe(fn (Collection $headers) => $headers->map(
-                fn ($value, $key) => blank($value) ? "{$headers[$key - 1]}-summary" : $value
+                fn ($value, $key) => [
+                    'slug' => blank($value['slug']) ? "{$headers[$key - 1]['slug']}-summary" : $value['slug'],
+                    'name' => blank($value['slug']) ? null : $value['label'],
+                ]
             ));
     }
 
@@ -100,12 +108,12 @@ abstract class Parser
 
         $this->records = $this->records->transpose();
 
-        $headers = $this->getHeaders();
+        $this->headers = $this->getHeaders();
 
         $this
             ->records
             ->transform(fn ($record) => $record->map(fn ($value) => trim($value))->toArray())
-            ->transform(fn ($record) => $headers->combine($record)->toArray())
+            ->transform(fn ($record) => $this->headers->map(fn ($header) => $header['slug'])->combine($record)->toArray())
             ->transform(fn ($record) => [
                 'lender' => $this->parseLender($record),
                 'facets' => $this->parseFacets($record),
@@ -143,6 +151,10 @@ abstract class Parser
             ->map(fn ($facet, $type) => [
                 'applicant_type' => $this->applicantType(),
                 'loan_type' => $this->facetLoanType(),
+                'name' => data_get(
+                    $this->headers->first(fn (array $header): bool => $header['slug'] === $type),
+                    'name'
+                ),
                 'type' => $type,
                 'label' => trim($facet[0] ?? '') ?: null,
                 'summary' => trim($facet[1] ?? '') ?: null,

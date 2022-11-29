@@ -2,6 +2,7 @@
     [
         "Commercial",
         "Low Doc",
+        null,
         "abn-length",
         "2 Years",
         "\u2022 Applicant must have held their ABN for at least 2 years to be eligble for Low Doc applications"
@@ -9,6 +10,7 @@
     [
         "Commercial",
         "Low Doc",
+        null,
         "credit-reference-required",
         "No",
         "\u2022 Angle will not request a credit reference as part of a low doc application"
@@ -16,6 +18,7 @@
     [
         "Commercial",
         "Low Doc",
+        null,
         "defaults",
         "No",
         "\u2022 Applicant cannot have any defaults on file to be eligible for low doc loans"
@@ -23,6 +26,7 @@
     [
         "Commercial",
         "Low Doc",
+        null,
         "financial-docs-rquired",
         "Nil",
         "\u2022 No financial documentation requested as part of a Low Doc application"
@@ -30,6 +34,7 @@
     [
         "Commercial",
         "Low Doc",
+        null,
         "gst-length",
         "Day 1",
         "\u2022 Applicant must be registered for GST from the day of application"
@@ -37,6 +42,7 @@
     [
         "Commercial",
         "Low Doc",
+        null,
         "max-loan-amount",
         "$250,000",
         "\u2022 Maximum lend for a low doc loan is $250,000"
@@ -44,6 +50,7 @@
     [
         "Commercial",
         "Low Doc",
+        null,
         "max-vehicle-age",
         "15 Years",
         "\u2022 Vehicle must be under 15 years of age and the end of the loan term"
@@ -51,6 +58,7 @@
     [
         "Commercial",
         "Low Doc",
+        null,
         "min-credit-score",
         "500",
         "\u2022 Applicant must have a minimum credit score of 500 on Veda 1.1 to be eligible for Low Doc applications of up to $150,000\n\n\u2022 Applicant must have a minimum credit score of 550 on Veda 1.1 to be eligible for Low Doc applications of up to $250,000"
@@ -58,6 +66,7 @@
     [
         "Commercial",
         "Low Doc",
+        null,
         "other-conditionsinformation",
         "Nil",
         "\u2022 No other applicant criteria or conditions for low doc applications"
@@ -65,6 +74,7 @@
     [
         "Commercial",
         "Low Doc",
+        null,
         "property-ownership",
         "No",
         "\u2022 If not property backed Applicant will need to provide a minimum of 20% deposit"
@@ -72,6 +82,7 @@
     [
         "Commercial",
         "Low Doc",
+        null,
         "vendor-type",
         "Dealer or Private",
         "\u2022 No limitations on private sales for low doc loans"
