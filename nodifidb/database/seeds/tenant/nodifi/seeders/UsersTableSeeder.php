@@ -143,7 +143,6 @@ class UsersTableSeeder extends UserSeeder
                     'password' => 'vpj(S.Dbzjg[W4o',
                     'roles' => ['5-1', '1-1'], // admin
                     'user_settings' => [
-                    'user_settings' => [
                         'bid' => 0,
                         'b2b' => 1,
                         'assister' => 1,
@@ -1168,7 +1167,6 @@ class UsersTableSeeder extends UserSeeder
                     'groups' => $groupIds['nodifi'],
 
                 ],
-            ],
             ];
         }
     }
