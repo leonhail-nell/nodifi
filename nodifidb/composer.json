@@ -34,6 +34,7 @@
         "laravel/tinker": "^1.0",
         "lcobucci/jwt": "3.3.3",
         "league/flysystem-aws-s3-v3": "~1.0",
+        "moneyphp/money": "^3.3",
         "sammyjo20/saloon-laravel": "dev-v1-php74",
         "socialiteproviders/okta": "^4.1",
         "spatie/data-transfer-object": "^2.8",

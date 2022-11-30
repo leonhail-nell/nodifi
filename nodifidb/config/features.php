@@ -8,4 +8,8 @@ return [
     'broker_bible' => [
         'enabled' => env('FEATURE_BROKER_BIBLE_ENABLED', false),
     ],
+
+    'serviceability_calculator' => [
+        'enabled' => env('FEATURE_SERVICEABILITY_CALCULATOR_ENABLED', false),
+    ],
 ];

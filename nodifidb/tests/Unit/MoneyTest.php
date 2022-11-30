@@ -1,0 +1,44 @@
+<?php
+
+namespace Tests\Unit;
+
+use App\Nodifi\Money\Money;
+use Money\Currency;
+use Tests\TestCase;
+
+class MoneyTest extends TestCase
+{
+    /** @test */
+    public function it_always_uses_aud()
+    {
+        $this->assertTrue(Money::make(10000)->getCurrency()->equals(new Currency('AUD')));
+    }
+
+    /** @test */
+    public function it_can_convert_money_to_decimal()
+    {
+        $this->assertSame('10000.00', Money::make(10000)->toDecimal());
+        $this->assertSame('5000.10', Money::make(5000.10)->toDecimal());
+        $this->assertSame('0.00', Money::make(0)->toDecimal());
+        $this->assertSame('0.00', Money::make(null)->toDecimal());
+    }
+
+    /** @test */
+    public function it_can_convert_money_to_dollars()
+    {
+        $this->assertSame('$10,000.00', Money::make(10000)->toDollars());
+        $this->assertSame('$5,000.10', Money::make(5000.10)->toDollars());
+        $this->assertSame('$0.00', Money::make(0)->toDollars());
+        $this->assertSame('$0.00', Money::make(null)->toDollars());
+    }
+
+    /** @test */
+    public function it_can_convert_money_to_integer()
+    {
+        $this->assertSame(10000, Money::make(10000)->toInteger());
+        $this->assertSame(5000, Money::make(5000.10)->toInteger());
+        $this->assertSame(5000, Money::make(5000.60)->toInteger());
+        $this->assertSame(0, Money::make(0)->toInteger());
+        $this->assertSame(0, Money::make(null)->toInteger());
+    }
+}

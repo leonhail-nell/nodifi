@@ -2,6 +2,7 @@
 
 use App\Providers\CollectionServiceProvider;
 use App\Providers\GoogleDriveServiceProvider;
+use App\Providers\MoneyProvider;
 use App\Providers\TenantEncryptionProvider;
 
 return [
@@ -216,6 +217,7 @@ return [
         CollectionServiceProvider::class,
         TenantEncryptionProvider::class,
         GoogleDriveServiceProvider::class,
+        MoneyProvider::class,
 
     ],
 

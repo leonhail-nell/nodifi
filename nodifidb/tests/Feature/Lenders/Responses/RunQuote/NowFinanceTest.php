@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Features\Lenders\Responses\RunQuote;
+namespace Tests\Feature\Lenders\Responses\RunQuote;
 
 use App\Nodifi\Lenders\DataTransferObjects\RunQuote\ActualPayment;
 use App\Nodifi\Lenders\DataTransferObjects\RunQuote\NowFinance;

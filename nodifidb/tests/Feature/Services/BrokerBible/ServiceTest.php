@@ -11,6 +11,7 @@ use Tests\Concerns\FlagsFeatures;
 use Tests\TenantedTestCase;
 
 /**
+ * @group Services
  * @group BrokerBible
  */
 class ServiceTest extends TenantedTestCase

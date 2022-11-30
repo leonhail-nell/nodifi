@@ -10,6 +10,16 @@ use Illuminate\Support\Facades\Date;
 
 class Lender extends Model
 {
+    public const LATITUDE = 15;
+
+    public const MACQUARIE = 7;
+
+    public const PEPPER = 4;
+
+    public const PLENTI = 5;
+
+    public const WISR = 6;
+
     protected $connection = 'central';
 
     protected $guarded = [];
