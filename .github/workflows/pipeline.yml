@@ -1,9 +1,17 @@
-name: php-cs-fixer
+name: pipeline
 
 on:
   - push
 
 jobs:
+  php-security:
+    runs-on: ubuntu-20.04
+    steps:
+        - uses: actions/checkout@v2
+        - uses: symfonycorp/security-checker-action@v4
+          with:
+            lock: nodifidb/composer.lock
+
   php-cs-fixer:
     strategy:
       matrix:
