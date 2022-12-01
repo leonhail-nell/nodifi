@@ -186,5 +186,5 @@ return [
         'id' => '37',
         'active' => 1,
         'name' => 'medicare_colour_of_card',
-    ]
+    ],
 ];

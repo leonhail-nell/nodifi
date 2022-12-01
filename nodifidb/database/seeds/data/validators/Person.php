@@ -2108,5 +2108,5 @@ return [
         'data' => [
             'rule' => 'in:'.implode(',', MedicareColourOfCard::toValues()),
         ],
-    ]
+    ],
 ];
