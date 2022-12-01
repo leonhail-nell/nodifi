@@ -1,9 +1,13 @@
 name: deploy
 
 on:
-  push:
+  workflow_run:
+    workflows:
+      - phpunit
+    types:
+      - completed
     branches:
-      feature/deployment
+      - master
 
 jobs:
   deploy:
