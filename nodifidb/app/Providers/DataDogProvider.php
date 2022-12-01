@@ -2,10 +2,10 @@
 
 namespace App\Providers;
 
-use function DDTrace\current_context;
 use Illuminate\Support\ServiceProvider;
 use Monolog\Formatter\JsonFormatter;
 use Monolog\Handler\FormattableHandlerInterface;
+use function DDTrace\current_context;
 
 class DataDogProvider extends ServiceProvider
 {
