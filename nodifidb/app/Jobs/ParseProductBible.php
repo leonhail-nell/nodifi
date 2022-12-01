@@ -52,8 +52,8 @@ class ParseProductBible implements ShouldQueue
             'active_from' => $lender->active_from ?: Arr::get($record, 'lender.active_from'),
         ]);
 
-        $lender->facets()->createMany(
-            data_get($record, 'facets')->toArray()
+        data_get($record, 'facets')->each(
+            fn ($facet) => rescue(fn () => $lender->facets()->create($facet))
         );
     }
 
