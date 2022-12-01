@@ -132,6 +132,11 @@ class LendersBaseData
             'slug' => 'selfco',
             'logo' => 'lender-logo-selfco',
         ],
+        [
+            'name' => 'Finance One Commercial',
+            'slug' => 'finance-one',
+            'logo' => 'lender-logo-financeone',
+        ],
     ];
 
     public static function data()
