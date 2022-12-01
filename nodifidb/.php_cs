@@ -51,7 +51,8 @@ return (new MattAllan\LaravelCodeStyle\Config())
             ],
         ],
         'ordered_imports' => [
-            'sort_algorithm' => 'alpha', 
+            'sort_algorithm' => 'alpha',
+            'imports_order' => ['const', 'class', 'function']
         ],
         'ordered_interfaces' => true,
         'ordered_traits' => true,
