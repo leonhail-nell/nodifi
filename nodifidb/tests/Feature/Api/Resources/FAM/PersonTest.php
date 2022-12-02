@@ -240,6 +240,7 @@ class PersonTest extends TenantedTestCase
         yield 'Green' => ['Green'];
         yield 'Blue' => ['Blue'];
         yield 'Yellow' => ['Yellow'];
+        yield 'Null' => [null];
     }
 
     public function validCountriesDataProvider()
@@ -249,8 +250,8 @@ class PersonTest extends TenantedTestCase
             'Indonesia' => ['Indonesia', 201],
             'Philippines' => ['Philippines', 201],
             'South Korea' => ['South Korea', 201],
-            'Null' => [null, 201],
             'Invalid' => ['Invalid', 422],
+            'Null' => [null, 201],
         ];
     }
 }
