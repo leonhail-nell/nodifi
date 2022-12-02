@@ -38,8 +38,6 @@ class LenderQuoteTest extends TenantedTestCase
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->state('consumer-individual')->create();
 
-        $application->loan->update(['actual_term_months' => 36]);
-
         $this->mockGuzzle([
             new Response(200, [], json_encode(['data' => ['token' => 'thisisthetoken']])),
             new Response(200, [], $this->fixture('lightning-response-run-quote-consumer-individual', false)),

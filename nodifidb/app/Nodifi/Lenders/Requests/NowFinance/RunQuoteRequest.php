@@ -46,7 +46,7 @@ class RunQuoteRequest extends LenderQuoteRequest
 
     protected function originationFee(): float
     {
-        switch ($amount = $this->application->loan->actual_required_loan_amount) {
+        switch ($amount = $this->application->loan->requested_required_loan_amount) {
             case $amount >= 5000 && $amount <= 7999: $criteriaBasedFee = 550; break;
             case $amount >= 8000 && $amount <= 9999: $criteriaBasedFee = 880; break;
             case $amount >= 10000 && $amount <= 19999: $criteriaBasedFee = 990; break;
@@ -54,16 +54,16 @@ class RunQuoteRequest extends LenderQuoteRequest
             default: $criteriaBasedFee = 1990; break;
         }
 
-        return min($this->application->loan->actual_broker_fee ?: 0, $criteriaBasedFee);
+        return min($this->application->loan->requested_broker_fee ?: 0, $criteriaBasedFee);
     }
 
     protected function payload(): array
     {
         return [
             'score' => $this->application->primaryApplicant()->comprehensive_credit_score,
-            'loan_amount' => $this->application->loan->actual_required_loan_amount,
-            'term_in_months' => $this->application->loan->actual_term_months,
-            'billing_frequency' => BillingFrequency::fromNodifi($this->application->loan->actual_payment_frequency)->label ?? null,
+            'loan_amount' => $this->application->loan->requested_required_loan_amount,
+            'term_in_months' => $this->application->loan->requested_term_months,
+            'billing_frequency' => BillingFrequency::fromNodifi($this->application->loan->requested_payment_frequency)->label ?? null,
             'origination_fee' => $this->originationFee(),
         ];
     }

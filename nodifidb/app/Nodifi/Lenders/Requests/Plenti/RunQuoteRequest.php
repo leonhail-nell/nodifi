@@ -46,7 +46,7 @@ class RunQuoteRequest extends LenderQuoteRequest
     protected function castToDto(SaloonResponse $response): RunQuoteResponse
     {
         return RunQuoteResponse::fromPlenti($response->json(), [
-            'term' => $this->application->loan->actual_term_months,
+            'term' => $this->application->loan->requested_term_months,
         ]);
     }
 
@@ -62,7 +62,7 @@ class RunQuoteRequest extends LenderQuoteRequest
                 'creditScore' => $primaryApplicant->comprehensive_credit_score,
             ],
             'loan' => [
-                'amount' => $this->application->loan->actual_required_loan_amount,
+                'amount' => $this->application->loan->requested_required_loan_amount,
                 'purpose' => Purpose::fromNodifi($this->application->loan->personal_loan_reason)->label ?? null,
                 'securedLoan' => false,
             ],
@@ -77,8 +77,8 @@ class RunQuoteRequest extends LenderQuoteRequest
             ],
             'extraFields' => [
                 'brokerage' => OriginationFee::make(
-                    $this->application->loan->actual_required_loan_amount,
-                    $this->application->loan->actual_broker_fee,
+                    $this->application->loan->requested_required_loan_amount,
+                    $this->application->loan->requested_broker_fee,
                 )->originationFee(),
             ],
             'platform' => 'Retail',
