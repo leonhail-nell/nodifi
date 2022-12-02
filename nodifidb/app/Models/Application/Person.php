@@ -169,9 +169,9 @@ class Person extends Model
     /**
      * @throws \BadMethodCallException
      */
-    public function getMedicareColourOfCardAttribute(?string $medicareColourOfCard): ?MedicareCardColour
+    public function getMedicareColourOfCardAttribute(): ?MedicareCardColour
     {
-        return $this->getEnum(MedicareCardColour::class, $medicareColourOfCard);
+        return $this->getEnum(MedicareCardColour::class, $this->attributes['medicare_colour_of_card'] ?? null);
     }
 
     /**
@@ -187,9 +187,9 @@ class Person extends Model
     /**
      * @throws \BadMethodCallException
      */
-    public function getPassportCountryOfIssueAttribute(?string $passportCountryOfIssue): ?Country
+    public function getPassportCountryOfIssueAttribute(): ?Country
     {
-        return $this->getEnum(Country::class, $passportCountryOfIssue);
+        return $this->getEnum(Country::class, $this->attributes['passport_country_of_issue'] ?? null);
     }
 
     /**
