@@ -287,7 +287,7 @@ trait Plenti
     {
         $excludeMonths = ['12', '24', '48', '72'];
 
-        if (in_array($loan->requested_term_months, $excludeMonths) || is_null($loan->requested_term_months)) {
+        if (in_array($loan->actual_term_months, $excludeMonths) || is_null($loan->actual_term_months)) {
             return 'Term Selected Not Acceptable';
         }
 
@@ -353,7 +353,7 @@ trait Plenti
                 $totalLoanAmount += $purchase->required_loan_amount;
             }
         } else {
-            $totalLoanAmount = $loan->requested_required_loan_amount;
+            $totalLoanAmount = $loan->actual_required_loan_amount;
         }
 
         return (int) $totalLoanAmount;
@@ -485,10 +485,10 @@ trait Plenti
         $saleType = data_get($loan, 'sale_type');
 
         $loan = [
-            'amount' => data_get($loan, 'requested_required_loan_amount') ?? 0,
+            'amount' => data_get($loan, 'actual_required_loan_amount') ?? 0,
             'purpose' => data_get($enums, "purpose.{$personalLoanReason}"),
             'purposeReason' => data_get($enums, "purpose.{$personalLoanReason}") == 'Other' ? $personalLoanReason : null,
-            'term' => $this->mapTermInMonths(data_get($loan, 'quoted_term_months')),
+            'term' => $this->mapTermInMonths(data_get($loan, 'actual_term_months')),
             'financeType' => data_get($enums, "finance_type.{$saleType}"),
         ];
 

@@ -117,11 +117,11 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
 
             'quote' => [
                 'applicationId' => $this->applicationId,
-                'amount' => (int) $loan->requested_required_loan_amount,
-                'term' => $this->mapTerms(data_get($loan, 'quoted_term_months')),
-                'repaymentFrequency' => $loan->requested_payment_frequency ?? 'Monthly',
+                'amount' => (int) $loan->actual_required_loan_amount,
+                'term' => $this->mapTerms(data_get($loan, 'actual_term_months')),
+                'repaymentFrequency' => $loan->actual_payment_frequency ?? 'Monthly',
                 'loanType' => $this->enums['loan_type'][$loan->loan_type],
-                'brokerServiceFee' => (int) $loan->requested_broker_fee,
+                'brokerServiceFee' => (int) $loan->actual_broker_fee,
             ],
             'primaryIncome' => [
                 'type' => data_get($this->enums, "income_type.{$employmentJobStatus}"),
