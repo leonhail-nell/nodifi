@@ -56,8 +56,8 @@ class Person extends Model
         'visa',
         'comprehensive_credit_score',
         'lender_plenti_residency',
-        'lender_society_one_visa_status',
         'lender_plenti_forsee_repayment',
+        'lender_society_one_visa_status',
     ];
 
     /**
@@ -110,19 +110,10 @@ class Person extends Model
         'comprehensive_credit_score_source' => 'string',
         'visa' => 'string',
         'lender_plenti_residency' => 'string',
+        'lender_plenti_forsee_repayment' => 'integer',
         'lender_society_one_visa_status' => 'string',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
-        'lender_plenti_forsee_repayment' => 'integer',
-        'passport_issue_date' => 'datetime:Y-m-d',
-        'medicare_expiry' => 'datetime:Y-m-d',
-        'colour_of_card' => 'string',
-        'lender_society_one_visa_status' => 'string',
-        'passport_country_of_issue' => 'string',
-        'medicare_expiry' => 'date:m/Y',
-        'medicare_colour_of_card' => 'string',
-        'medicare_position_on_card' => 'integer',
-        'passport_country_of_issue' => 'string',
     ];
 
     /*
