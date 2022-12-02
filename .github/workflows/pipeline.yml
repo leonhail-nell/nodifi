@@ -37,7 +37,7 @@ jobs:
     strategy:
       matrix:
         php-versions: ['7.4']
-    runs-on: ubuntu-20.04-8core
+    runs-on: ubuntu-latest-8-cores
     # Docs: https://docs.github.com/en/actions/using-containerized-services
     services:
       mariadb:
