@@ -224,7 +224,7 @@
             "Victoria",
             "Western Australia",
             "Outside Australia",
-            "Null"
+            null
           ],
           "example": "South Australia"
         },
@@ -283,7 +283,8 @@
           "enum": [
             "Male",
             "Female",
-            "Other"
+            "Other",
+            null
           ],
           "example": "Male"
         },
@@ -451,7 +452,7 @@
             "976",
             "977",
             "988",
-            "Null"
+            null
           ],
           "maxLength": 255,
           "example": "010"
@@ -476,7 +477,8 @@
           ],
           "enum": [
             1,
-            0
+            0,
+            null
           ],
           "example": 1
         },
