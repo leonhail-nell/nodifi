@@ -44,7 +44,7 @@ $factory->define(Person::class, function (Faker $faker) {
         'passport_number' => $faker->isbn13(),
         'passport_expiry' => $faker->date(),
         'passport_issue_date' => $faker->date(),
-        'passport_country_of_issue' => Country::australia()->value,
+        'passport_country_of_issue' => Country::australia(),
         'gender' => $faker->randomElement(config('values.genders')),
         'credit_status' => CreditStatus::noInfringements()->value,
         'visa' => '010',
