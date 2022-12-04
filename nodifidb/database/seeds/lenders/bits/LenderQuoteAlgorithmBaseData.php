@@ -155,6 +155,11 @@ class LenderQuoteAlgorithmBaseData
             'lender_slug' => 'selfco',
             'lender_submission_connector_type_id' => null,
         ],
+        [
+            'slug' => 'nod-asset-finance-one-commercial',
+            'lender_slug' => 'finance-one',
+            'lender_submission_connector_type_id' => null,
+        ],
     ];
 
     public static function data()

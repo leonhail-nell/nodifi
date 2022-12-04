@@ -68,11 +68,11 @@ class SubmitQuoteApplication extends BaseApi
         $this->payload = [
 
             'loan' => [
-                'amount' => (int) $loan->requested_required_loan_amount,
+                'amount' => (int) $loan->actual_required_loan_amount,
                 'purpose' => $this->enums['purpose'][$loan->personal_loan_reason] ?? null,
-                'term' => $this->mapTerms(data_get($loan, 'quoted_term_months')),
-                'repaymentFrequency' => $loan->requested_payment_frequency ?? 'Monthly',
-                'brokerServiceFee' => (int) $loan->requested_broker_fee, //* max is $990, FE should add validation to this before allowing the user to submit app
+                'term' => $this->mapTerms(data_get($loan, 'actual_term_months')),
+                'repaymentFrequency' => $loan->actual_payment_frequency ?? 'Monthly',
+                'brokerServiceFee' => (int) $loan->actual_broker_fee, //* max is $990, FE should add validation to this before allowing the user to submit app
             ],
             'applicant' => [
                 'firstName' => $this->isLocal ? 'Frank' : $person->first_name,
