@@ -181,6 +181,10 @@ return [
             'default' => 'flow-8-2',
         ],
 
+        'flow-5-5' => [
+            'default' => 'flow-5-5',
+        ],
+
         // B2B EDIT FLOW
         'b2b-edit-consumer-asset' => [
             'default' => 'b2b-edit-consumer-asset',
