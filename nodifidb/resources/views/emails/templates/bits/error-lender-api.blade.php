@@ -10,10 +10,6 @@
 			<p> Application Id: {{ $body['application-id'] }}</p>
 			<p> API Endpoint: {{ $body['api-endpoint'] }}</p>
 			<p> Error: {{ $body['error-message'] }}</p>
-			@if(!empty($body['request-payload']))
-				<p> Request Payload: </p>
-				{{ $body['request-payload'] }}
-			@endif
 		</div>
 	
 	</div>

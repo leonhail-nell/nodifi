@@ -39,6 +39,10 @@ class LenderHelpers
 
     public static function getApplicationURL(Application $application)
     {
+        if ($application->flowStatuses()->doesntExist()) {
+            return;
+        }
+
         $flowStatus = $application->flowStatuses()->latest()->first();
 
         // https://medezi.nodificloud.com/medezi/flows/lender-submission-plenti-2/2/2510543e-baf6-0ffb-62aa-ed347f01f325
@@ -64,7 +68,7 @@ class LenderHelpers
                     config('mail.to.sales_support.address')
                 ),
                 'subject' => ucfirst(config('app.env')).' - '.$lenderName.' Lender Submission Error',
-                'body' => ['url' => $nodifiURL, 'application-id' => $data['application']->id, 'api-endpoint' => $data['api-endpoint'], 'error-message' => $data['error-message'], 'request-payload' => $data['request-payload']],
+                'body' => ['url' => $nodifiURL, 'application-id' => $data['application']->id, 'api-endpoint' => $data['api-endpoint'], 'error-message' => $data['error-message']],
                 'template' => 'emails/templates/bits/error-lender-api',
         ];
 
