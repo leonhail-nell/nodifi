@@ -252,7 +252,7 @@ class Loan extends Model
 
     public function getLoanAmount()
     {
-        if ($this->target->isAssister()){
+        if ($this->target->isAssister()) {
             return $this->actual_required_loan_amount;
         }
 
