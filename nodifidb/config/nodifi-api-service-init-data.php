@@ -180,7 +180,7 @@ return [
         'flow-8-2' => [
             'default' => 'flow-8-2',
         ],
-        
+
         'flow-5-5' => [
             'default' => 'flow-5-5',
         ],
